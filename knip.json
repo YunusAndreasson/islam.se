@@ -20,10 +20,7 @@
 			"project": ["src/**/*.ts", "scripts/**/*.ts"]
 		},
 		"apps/web": {
-			"entry": [
-				"functions/api/{rattelse,moske-rattelse}.js!",
-				"scripts/*.{ts,mjs}"
-			],
+			"entry": ["functions/api/{rattelse,moske-rattelse}.js!", "scripts/*.{ts,mjs}"],
 			"project": [
 				"src/**/*.{ts,astro}",
 				"functions/**/*.{js,ts}",
