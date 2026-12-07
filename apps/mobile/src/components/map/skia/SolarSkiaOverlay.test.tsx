@@ -129,12 +129,12 @@ it('updates palette uniforms without recompiling the twilight effect on a theme 
   expect(compile).toHaveBeenCalledTimes(1);
 });
 
-it.each(['null', 'exception'])('keeps the prayer lines when shader compilation fails with %s', async (failure) => {
-  // The native Skia factory throws for an invalid effect. The nullable TypeScript
-  // signature alone hid the render error that took down the whole map.
+it('keeps the prayer lines when shader compilation fails', async () => {
+  // The native Skia factory throws for an invalid effect (since react-native-skia 3.14 a
+  // named SkSLCompilationError, and the type says so). Uncaught, that render error took
+  // down the whole map; the overlay must fall back to plain strokes and report it.
   jest.spyOn(Skia.RuntimeEffect, 'Make').mockImplementation(() => {
-    if (failure === 'exception') throw new Error('Error in sksl');
-    return null;
+    throw new Error('Error in sksl');
   });
   const report = jest.spyOn(Sentry, 'captureException');
   await renderOverlay({ lines: LINE });
