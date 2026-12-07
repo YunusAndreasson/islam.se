@@ -3,7 +3,9 @@
  * Haiku: the request settings, and how the answer is read out of the reply.
  */
 
-import type Anthropic from "@anthropic-ai/sdk";
+import Anthropic from "@anthropic-ai/sdk";
+import { MODEL_MAP } from "../models.js";
+import { sleep } from "./json-utils.js";
 
 /**
  * Request settings for one extraction call.
@@ -56,4 +58,48 @@ export function replyText(message: Anthropic.Message): string {
 		throw new Error(`Claude's reply had no answer text (stop_reason: ${message.stop_reason}).`);
 	}
 	return text;
+}
+
+/** How many times one chunk is sent before a rate limit is given up on. */
+export const RATE_LIMIT_ATTEMPTS = 5;
+
+/**
+ * Send one chunk to Haiku, waiting out a rate limit.
+ *
+ * The SDK already retries a 429, a 5xx and a dropped connection a couple of times
+ * within seconds. A batch run that has used up its rate limit needs minutes, so a
+ * `RateLimitError` that gets through the SDK is waited out here: 1, 2, 4 and 8 minutes.
+ * Any other error is thrown at once. The system prompt is cached, since every chunk of
+ * a source sends the same one.
+ */
+export async function createExtraction(
+	client: Pick<Anthropic, "messages">,
+	systemPrompt: string,
+	userPrompt: string,
+	onProgress?: (message: string) => void,
+	wait: (ms: number) => Promise<void> = sleep,
+): Promise<Anthropic.Message> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await client.messages.create({
+				model: MODEL_MAP.haiku,
+				...EXTRACTION_REQUEST,
+				messages: [{ role: "user", content: userPrompt }],
+				system: [{ type: "text", text: systemPrompt, cache_control: { type: "ephemeral" } }],
+			});
+		} catch (error) {
+			if (error instanceof Anthropic.RateLimitError && attempt < RATE_LIMIT_ATTEMPTS) {
+				const minutes = 2 ** (attempt - 1);
+				onProgress?.(
+					`Rate limited. Waiting ${minutes} minute(s) before attempt ${attempt + 1}/${RATE_LIMIT_ATTEMPTS}...`,
+				);
+				await wait(minutes * 60_000);
+				continue;
+			}
+			if (error instanceof Anthropic.APIError) {
+				onProgress?.(`API Error: ${error.status} - ${error.message}`);
+			}
+			throw error;
+		}
+	}
 }

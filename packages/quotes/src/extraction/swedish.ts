@@ -3,10 +3,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-import { MODEL_MAP } from "../models.js";
 import { splitIntoChunks } from "./chunker.js";
-import { parseQuotesResponse, sleep } from "./json-utils.js";
-import { EXTRACTION_REQUEST, replyText } from "./reply.js";
+import { parseQuotesResponse } from "./json-utils.js";
+import { createExtraction, replyText } from "./reply.js";
 
 // Find the project root (where this package is installed)
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -206,57 +205,8 @@ ${chunk}
 
 Extract 30-50 quotes. Prioritize standalone scores 4-5. Output ONLY JSON.`;
 
-	// Retry logic with exponential backoff for rate limits
-	const maxRetries = 5;
-	let lastError: Error | null = null;
-
-	for (let attempt = 0; attempt < maxRetries; attempt++) {
-		try {
-			const response = await client.messages.create({
-				model: MODEL_MAP.haiku,
-				...EXTRACTION_REQUEST,
-				messages: [
-					{
-						role: "user",
-						content: userPrompt,
-					},
-				],
-				// Use prompt caching for system prompt (90% cost reduction on cache hits)
-				system: [
-					{
-						type: "text",
-						text: systemPrompt,
-						cache_control: { type: "ephemeral" },
-					},
-				],
-			});
-
-			return parseQuotesResponse(replyText(response), QuoteSchema);
-		} catch (error) {
-			lastError = error instanceof Error ? error : new Error(String(error));
-
-			// Use typed error classes for better error handling (modern SDK pattern)
-			if (error instanceof Anthropic.RateLimitError) {
-				if (attempt < maxRetries - 1) {
-					// Exponential backoff: 60s, 120s, 240s, 480s
-					const waitTime = 60000 * 2 ** attempt;
-					const waitMinutes = Math.round(waitTime / 60000);
-					onProgress?.(
-						`Rate limited. Waiting ${waitMinutes} minute(s) before retry ${attempt + 2}/${maxRetries}...`,
-					);
-					await sleep(waitTime);
-					continue;
-				}
-			} else if (error instanceof Anthropic.APIError) {
-				// Log API error details for debugging
-				onProgress?.(`API Error: ${error.status} - ${error.message}`);
-			}
-
-			throw lastError;
-		}
-	}
-
-	throw lastError || new Error("Max retries exceeded");
+	const response = await createExtraction(client, systemPrompt, userPrompt, onProgress);
+	return parseQuotesResponse(replyText(response), QuoteSchema);
 }
 
 /**
