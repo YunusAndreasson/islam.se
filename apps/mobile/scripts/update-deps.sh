@@ -41,11 +41,9 @@ fi
 # Held back on purpose, as in the sibling apps — crossing these breaks the build:
 #   typescript  TS 7 has no stable programmatic API until 7.1, and
 #               scripts/check-deprecated-apis.mjs (api:check) uses it.
-#   eslint      eslint-plugin-react (via eslint-config-expo) still calls
-#               context.getFilename(), removed in ESLint 10.
 #   react,      RN's renderer is compiled against the exact React the SDK
 #   react-dom   pins; react-dom must match react exactly.
-PATCH_EXCLUDES=("!expo" "!typescript" "!eslint")
+PATCH_EXCLUDES=("!expo" "!typescript")
 # Expo owns these versions. Installing their registry latest first can pull in
 # incompatible peers and make the subsequent repair add plugins a second time.
 while IFS= read -r pkg; do

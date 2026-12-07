@@ -11,6 +11,10 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*', 'expo-env.d.ts'],
   },
+  // eslint-plugin-react's `version: 'detect'` (eslint-config-expo's default) resolves the
+  // file through context.getFilename(), which ESLint 10 removed: every react/* rule then
+  // crashes the run. Reading the installed React here is the same answer without that call.
+  { settings: { react: { version: require('react/package.json').version } } },
 
   // CommonJS config/setup files run in Node — give them `__dirname`, `module`,
   // `require`, `process`, etc. so they don't trip `no-undef`.

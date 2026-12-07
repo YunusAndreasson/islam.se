@@ -7,8 +7,9 @@ packages: []
 
 # Dependencies explicitly allowed (or denied) to run install/build scripts (pnpm 11).
 allowBuilds:
-  # Skia 3 reads prebuilt Graphite/Dawn libraries from sibling packages.
-  # Keep lifecycle scripts explicitly allowed for native package updates.
+  # Since 3.11/3.12 Skia has no install script: Gradle and the CocoaPods script phase
+  # download its Graphite/Dawn binaries from GitHub releases (sha256-pinned in
+  # binaries.json) during the native build. Kept allowed for a future install step.
   react-native-skia: true
   # Optional native msgpack accelerator; the pure-JS fallback is fine for us.
   msgpackr-extract: false
@@ -96,7 +97,7 @@ minimumReleaseAgeExclude:
 nodeLinker: hoisted
 
 patchedDependencies:
-  expo-widgets@58.0.29: patches/expo-widgets@58.0.29.patch
+  expo-widgets@58.0.31: patches/expo-widgets@58.0.31.patch
 
 permissions:
   '@swmansion/argent':

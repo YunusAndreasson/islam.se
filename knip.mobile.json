@@ -6,6 +6,8 @@
 	"ignoreBinaries": ["rsvg-convert"],
 	"ignoreDependencies": [
 		"@expo/agent-cli",
+		"@swmansion/argent",
+		"babel-preset-expo",
 		"babel-plugin-react-compiler",
 		"expo-modules-autolinking",
 		"expo-modules-core",
