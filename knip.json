@@ -21,10 +21,7 @@
 		},
 		"apps/web": {
 			"entry": [
-				"functions/_middleware.js!",
 				"functions/api/{rattelse,moske-rattelse}.js!",
-				"functions/nyheter/index.js!",
-				"workers/rattelse-mailer/src/index.js!",
 				"scripts/*.{ts,mjs}"
 			],
 			"project": [
