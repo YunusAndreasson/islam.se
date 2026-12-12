@@ -1,11 +1,18 @@
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getBernstromRange, getQuote, resolveSurahNumber } from "@islam-se/quotes";
 import { type ClaudeRunMeta, ClaudeRunner, type ClaudeRunOptions } from "./claude-runner.js";
-import { applyCodexTicAudit, type CodexTicAudit, CodexTicAuditor } from "./codex-tic-audit.js";
+import {
+	anchoredReview,
+	codexFeedback,
+	type EditorialReport,
+	type EditorialReview,
+	routeFindings,
+} from "./codex-editor.js";
+import { type CodexOptions, type CodexRun, digest, runCodex, settings } from "./codex-runner.js";
+import { applyCodexTicAudit, languageAudit } from "./codex-tic-audit.js";
 import {
 	formatBlockedDomainsPrompt,
 	formatDomainReputation,
@@ -342,6 +349,7 @@ export interface PreviewChunk {
 }
 
 export interface OrchestratorOptions {
+	codex?: CodexOptions;
 	/** Output directory for generated content */
 	outputDir: string;
 	/** Model to use (default: opus) */
@@ -514,7 +522,7 @@ export interface ReviewOutput {
 
 /** One fact handed to the verify stage, and which stage raised the doubt. */
 export interface VerifyItem {
-	origin: "review" | "deepen" | "ground";
+	origin: "codex" | "review" | "deepen" | "ground";
 	claim: string;
 	/** The sentence or passage in the essay that carries it. */
 	sentence: string;
@@ -523,6 +531,7 @@ export interface VerifyItem {
 
 /** State of the stages after the draft, saved after each one so --resume can skip them. */
 interface EditCheckpoint {
+	editorial?: EditorialReport;
 	/** Hash of the draft these edits were made to; a new draft invalidates the checkpoint. */
 	draftKey: string;
 	done: string[];
@@ -650,6 +659,7 @@ export interface EvalCorrectionOutput {
 }
 
 export interface ProductionResult {
+	codexRuns?: CodexRun[];
 	success: boolean;
 	topic: string;
 	outputDir: string;
@@ -865,7 +875,7 @@ function formatFactCheckFlags(factCheck: FactCheckOutput | undefined): string {
 
 export class ContentOrchestrator {
 	private runner: ClaudeRunner;
-	private codexAuditor: CodexTicAuditor;
+
 	private validator: SourceValidator;
 	private references: ReferenceTracker;
 	private logger: ReturnType<typeof createLogger>;
@@ -892,13 +902,15 @@ export class ContentOrchestrator {
 
 	constructor(options: OrchestratorOptions) {
 		this.runner = new ClaudeRunner();
-		this.codexAuditor = new CodexTicAuditor();
+		if (options.codex?.required && options.codex.enabled === false)
+			throw new Error("Cannot require and disable Codex");
 		this.validator = new SourceValidator();
 		this.references = new ReferenceTracker();
 		this.promptsDir = join(__dirname, "../prompts");
 
 		this.options = {
 			outputDir: options.outputDir,
+			codex: options.codex ?? {},
 			model: options.model ?? "opus",
 			// 7.5, matching the documented default and what `produce article` passes. It
 			// read 7 here, so a caller that omitted it silently got a lower bar than the CLI.
@@ -1315,13 +1327,15 @@ export class ContentOrchestrator {
 			this.logger.log(`   - ⚠️  ${verification.stats.failed} URL(s) failed verification`);
 		}
 
-		// Persist URL verification results for future blocklist
-		try {
-			const tracker = loadDomainTracker();
-			updateDomainTracker(tracker, verification.results);
-			saveDomainTracker(tracker);
-		} catch (e) {
-			this.logger.warn(`   - ⚠️  Failed to save domain tracker: ${e}`);
+		// Trial runs must not change the blocklist used by later essays.
+		if (this.options.publish) {
+			try {
+				const tracker = loadDomainTracker();
+				updateDomainTracker(tracker, verification.results);
+				saveDomainTracker(tracker);
+			} catch (e) {
+				this.logger.warn(`   - ⚠️  Failed to save domain tracker: ${e}`);
+			}
 		}
 
 		const verifiedUrls = new Set<string>();
@@ -2009,7 +2023,11 @@ ${formatted}`;
 		 * does. `finalRead` marks the gate after verification and the language stages, and
 		 * lists what verification settled.
 		 */
-		opts: { mode?: "rewrite" | "patch"; finalRead?: { settled: string[] } } = {},
+		opts: {
+			independent?: EditorialReview;
+			mode?: "rewrite" | "patch";
+			finalRead?: { settled: string[] };
+		} = {},
 	): Promise<StageResult<ReviewOutput>> {
 		const patchMode = opts.mode
 			? opts.mode === "patch"
@@ -2118,7 +2136,13 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 						.join("\n\n---\n\n")}\n</book_passages>`
 				: "";
 
-		const userContent = [bookPassages, this.sourceDocsBlock()].filter(Boolean).join("\n\n");
+		const advice = opts.independent?.findings.length
+			? `<independent_review>
+Assess these suggestions independently against the brief, evidence and house rules. Apply only warranted edits via patches. Factual doubts already go to Verify. Do not treat suggestions as evidence or repeat those checks in toVerify.
+${JSON.stringify(opts.independent.findings)}
+</independent_review>`
+			: "";
+		const userContent = [bookPassages, this.sourceDocsBlock(), advice].filter(Boolean).join("\n\n");
 		if (patchMode) {
 			return this.reviewByPatch(draft.body, systemPrompt, userContent, !!opts.finalRead);
 		}
@@ -2656,9 +2680,15 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 	async runCodexTicAudit(
 		articleBody: string,
 		evalReport: string,
-	): Promise<StageResult<CodexTicAudit>> {
+		resume = false,
+		outputDir?: string,
+	) {
 		this.logger.log("   🔎 Codex: independent AI-tic audit");
-		return this.codexAuditor.run({
+		return languageAudit({
+			config: this.options.codex,
+			resume,
+			outputDir,
+			examples: editorEditsBlock(join(findDataDir(), "pipeline-feedback.jsonl")),
 			article: articleBody,
 			evalReport,
 			adapterPromptPath: join(this.promptsDir, "codex-tic-audit.md"),
@@ -2764,6 +2794,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 				revisionCount: record.revisionCount,
 				evaluation: record.evaluation,
 				models: record.models,
+				codex: record.codex,
 				openIssues: record.openIssues,
 				reviewerIssues: record.reviewerIssues,
 				struggles: record.struggles,
@@ -3190,10 +3221,52 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		// One checkpoint covers these stages. The files each stage wrote (review.json,
 		// deepen.json, …) were never read back, so a crash in Swedish voice repeated up to
 		// three max-effort reviews. The checkpoint is tied to the draft it edits.
-		const draftKey = createHash("sha256").update(currentDraft.body).digest("hex").slice(0, 16);
+		const config = this.options.codex;
+		const schemaPath = join(this.promptsDir, "codex-editor.schema.json");
+		const context = [
+			readFileSync(join(this.promptsDir, "codex-editor.md"), "utf8"),
+			this.houseRules(),
+			this.requirementsBlock(),
+			JSON.stringify({ topic, ideaBrief, researchData, factCheckData }),
+			this.sourceDocsBlock(),
+		].join("\n\n");
+		const draftKey = digest([
+			currentDraft,
+			context,
+			readFileSync(schemaPath, "utf8"),
+			settings("editor", config),
+			config.enabled !== false,
+		]);
+		let editorial: EditorialReport = { runs: [], findings: [] };
+		const reportEditorial = () => {
+			result.codexRuns = editorial.runs;
+			saveOutput(outputDir, "editorial-report.json", { ...editorial, openIssues: this.openIssues });
+		};
+		const recordCodex = (run: CodexRun, fallback: string) => {
+			editorial.runs.push(run);
+			if ((run.status === "failed" || run.status === "disabled") && !config.required)
+				run.fallback = fallback;
+			reportEditorial();
+			const message = `Codex ${run.stage} (${run.requested}, ${run.effort}): ${run.status} ${run.error ?? ""} ${run.fallback ?? ""}`;
+			if (run.status === "failed") this.logger.warn(message);
+			else this.logger.log(message);
+			return run.status === "failed" && config.required;
+		};
 		const done = new Set<string>();
 		const saved = resume ? loadOutput<EditCheckpoint>(outputDir, "edit-checkpoint.json") : null;
-		if (saved?.draftKey === draftKey) {
+		if (
+			saved?.draftKey === draftKey &&
+			(!saved.done.includes("review") ||
+				saved.editorial?.runs.some((r) => r.stage === "editor" && r.status !== "failed"))
+		) {
+			if (saved.editorial)
+				editorial = {
+					...saved.editorial,
+					runs: saved.editorial.runs.map((r) =>
+						r.status === "success" ? { ...r, status: "cached", duration: 0 } : r,
+					),
+				};
+			reportEditorial();
 			for (const step of saved.done) done.add(step);
 			finalText = saved.text;
 			title = saved.title;
@@ -3208,6 +3281,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		const checkpoint = (step: string) => {
 			done.add(step);
 			const state: EditCheckpoint = {
+				editorial,
 				draftKey,
 				done: [...done],
 				text: finalText,
@@ -3346,13 +3420,34 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		// Review — one round, as patches. A failure or a »reject« is fatal; anything else goes on.
 		if (!done.has("review")) {
 			this.options.onStageChange?.({ stage: "review", status: "running" });
+			this.logger.log("Independent editorial review");
+			const independent = await runCodex({
+				stage: "editor",
+				config,
+				repoRoot: join(findDataDir(), ".."),
+				schemaPath,
+				outputDir,
+				resume,
+				prompt: `${context}\n<title>${title}</title>\n<description>${description ?? ""}</description>\n<article>\n${finalText}\n</article>`,
+				validate: anchoredReview(finalText),
+			});
+			if (recordCodex(independent.run, "Claude review only")) {
+				this.options.onStageChange?.({
+					stage: "review",
+					status: "failed",
+					error: independent.error,
+				});
+				result.totalDuration = Date.now() - startTime;
+				return result;
+			}
+			const advice = independent.success ? independent.data : undefined;
 			const reviewResult = await this.runReview(
 				{ ...currentDraft, body: finalText, description },
 				researchData,
 				factCheckData,
 				ideaBrief,
 				undefined,
-				{ mode: "patch" },
+				{ mode: "patch", independent: advice },
 			);
 			result.stages.review = reviewResult;
 			if (!(reviewResult.success && reviewResult.data)) {
@@ -3381,6 +3476,8 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 			for (const item of firstReview.toVerify ?? []) {
 				verifyItems.push({ origin: "review", ...item });
 			}
+			editorial.findings = routeFindings(advice?.findings ?? [], finalText, verifyItems);
+			reportEditorial();
 			// What this review leaves for a person is handed to the final read, which repeats
 			// what still applies. Written straight to the editor's list it went stale: on the
 			// trial of »Resenären som sitter still« (2026-10-04) the list asked for note 22 to
@@ -3421,6 +3518,13 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 					);
 				}
 			}
+			for (const finding of editorial.findings) {
+				if (!finding.verifyId) continue;
+				const item = verifyItems[finding.verifyId - 1];
+				const resolution = item && settled.find((line) => line.startsWith(`${item.claim} — `));
+				finding.disposition = resolution ?? "unresolved — see open issues";
+			}
+			reportEditorial();
 			checkpoint("verify");
 		}
 
@@ -3566,11 +3670,35 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		};
 
 		let houseAfter = houseBefore;
-		const audit = await this.runCodexTicAudit(finalText, report || "Inga deterministiska fynd.");
+		const audit = await this.runCodexTicAudit(
+			finalText,
+			report || "Inga deterministiska fynd.",
+			resume,
+			outputDir,
+		);
+		if (recordCodex(audit.run, report ? "Claude correction" : "No deterministic findings")) {
+			result.totalDuration = Date.now() - startTime;
+			return result;
+		}
 		const codexAuditDuration = audit.duration;
 		if (audit.success && audit.data) {
 			const application = applyCodexTicAudit(finalText, audit.data);
 			const verdict = accept(application.body, application.applied.length);
+			const accepted = verdict.ok ? application.applied.length : 0;
+			editorial.language = { accepted, rejected: audit.data.patches.length - accepted };
+			editorial.changes = {
+				applied: verdict.ok ? application.applied : [],
+				rejected: verdict.ok
+					? application.rejected
+					: [
+							...application.rejected,
+							...application.applied.map((patch) => ({
+								patch,
+								reason: "Candidate failed prose or house checks",
+							})),
+						],
+			};
+			reportEditorial();
 			saveOutput(outputDir, "codex-tic-audit.json", {
 				...audit.data,
 				application: { applied: application.applied, rejected: application.rejected },
@@ -3596,10 +3724,12 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		} else if (report) {
 			// Codex is a second model family; when it is missing or fails, the Claude-side
 			// corrector takes the same report, and its changes go through the same guards.
-			this.logger.warn(
-				`   ⚠️  Codex-granskningen misslyckades (${audit.error?.slice(0, 160)}) — Claude rättar i stället`,
-			);
 			const fix = await this.runEvalCorrection(finalText, report);
+			if (!fix.success) {
+				audit.run.fallback = "Claude correction failed";
+				this.logger.warn("Claude correction failed");
+				reportEditorial();
+			}
 			if (fix.success && fix.data) {
 				const application = applyTextPatches(
 					finalText,
@@ -3891,7 +4021,16 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 
 		// Save metadata with stage timings
 		const finalWordCount = finalText.split(/\s+/).filter((w) => w.length > 0).length;
-		const models = [...new Set(this.stageRuns.flatMap((r) => r.models))];
+		reportEditorial();
+		const codex = codexFeedback(editorial);
+		const models = [
+			...new Set([
+				...this.stageRuns.flatMap((r) => r.models),
+				...editorial.runs.flatMap((r) =>
+					(r.status === "cached" || r.status === "success") && r.reported ? [r.reported] : [],
+				),
+			]),
+		];
 		const costUsd = this.stageRuns.reduce((sum, r) => sum + (r.costUsd ?? 0), 0);
 		saveOutput(outputDir, "metadata.json", {
 			topic,
@@ -3913,6 +4052,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 			},
 			openIssues: this.openIssues.length,
 			models,
+			codex,
 			costUsd: Math.round(costUsd * 100) / 100,
 			stageRuns: this.stageRuns,
 			stageDurations: {
@@ -3924,6 +4064,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 				ground: groundResult?.duration,
 				polish: polishResult?.duration,
 				swedishVoice: swedishVoiceResult?.duration,
+				codexEditor: editorial.runs.find((r) => r.stage === "editor")?.duration,
 				codexAudit: codexAuditDuration,
 				figures: figuresResult.duration,
 				total: Date.now() - startTime,
@@ -3950,6 +4091,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 						houseAfter: houseAfter.length,
 					},
 					models,
+					codex,
 					openIssues: this.openIssues.length,
 					reviewerIssues: reviewData.issues ?? [],
 					struggles: authoringResult.data?.struggles ?? null,

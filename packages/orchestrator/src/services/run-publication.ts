@@ -1,3 +1,4 @@
+import type { codexFeedback } from "../codex-editor.js";
 /**
  * What publishing records about a run, and how to read it back from a finished run.
  *
@@ -27,6 +28,7 @@ export interface PublicationRecord {
 	revisionCount: number;
 	evaluation: { before?: number; after?: number; houseBefore?: number; houseAfter?: number };
 	models: string[];
+	codex?: ReturnType<typeof codexFeedback>;
 	openIssues: number;
 	reviewerIssues: string[];
 	struggles: string | null;
@@ -69,6 +71,7 @@ export function publicationFromRun(outputDir: string): PublicationRecord {
 		};
 		openIssues?: number;
 		models?: string[];
+		codex?: PublicationRecord["codex"];
 	}>(outputDir, "metadata.json");
 	if (!meta?.title || typeof meta.qualityScore !== "number") {
 		throw new Error(
@@ -100,6 +103,7 @@ export function publicationFromRun(outputDir: string): PublicationRecord {
 			houseAfter: meta.evaluation?.houseAfter,
 		},
 		models: meta.models ?? [],
+		codex: meta.codex,
 		openIssues: meta.openIssues ?? 0,
 		reviewerIssues: review?.issues ?? [],
 		struggles: draft?.struggles ?? null,

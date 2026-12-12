@@ -43,7 +43,7 @@ describe("applyCodexTicAudit", () => {
 		expect(result.rejected).toHaveLength(3);
 	});
 
-	it("rejects the complete patch set if protected material changes", () => {
+	it("rejects an edit when protected material changes", () => {
 		const body = '# Titel\n\nHan sade "samma ord" år 2026.[^1]\n\n[^1]: Källa.';
 		const result = applyCodexTicAudit(
 			body,
@@ -58,4 +58,31 @@ describe("applyCodexTicAudit", () => {
 		expect(result.applied).toHaveLength(0);
 		expect(result.rejected[0]?.reason).toContain("protected content");
 	});
+});
+
+// An unsafe edit used to discard unrelated corrections in the same response.
+it.each([
+	"[källa](/link/)",
+	"![källa](bild.jpg)",
+	"”källa”",
+	"[^1]: källa",
+	"<figure>källa</figure>",
+	"[@källa]",
+	"```chart\nkälla\n```",
+])("preserves %s without losing safe edits", (protectedText) => {
+	const result = applyCodexTicAudit(
+		`${protectedText}\n${patch().original}`,
+		audit([patch({ original: "källa", replacement: "referens" }), patch()]),
+	);
+	expect(result.body).toBe(`${protectedText}\n${patch().replacement}`);
+	expect(result.rejected).toHaveLength(1);
+});
+
+// On Allhelgona the auditor changed who was addressed while labelling the edit safe.
+it("preserves attribution even when a patch only replaces a preposition", () => {
+	const body = "Om en man vars far hade dött sade profeten följande.";
+	expect(
+		applyCodexTicAudit(body, audit([patch({ original: "Om en man", replacement: "Till en man" })]))
+			.body,
+	).toBe(body);
 });

@@ -10,6 +10,7 @@ This is the last stage that reads sources. What you leave open goes to the edito
 `<items>` is a numbered list. Each item names a claim, quotes the sentence that carries it, and says where the doubt came from:
 
 - **review** — the reviewer found it in none of the research material.
+- **codex** — an independent reader flagged this claim before review. Locate it in the current text even if reworded. If already removed, report that explicitly and do not restore it.
 - **fact-check** — the fact-checker could not verify it, and it is still in the text.
 - **deepen** / **ground** — a passage added after the fact-check. Most of an added passage is reasoning, which needs no source. Check the facts inside it: a name, a date, a number, an attribution, a quotation.
 
