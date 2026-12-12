@@ -4,7 +4,11 @@ import SearchInput from "../finder/SearchInput.astro";
 import SectionLink from "../SectionLink.astro";
 import LocationButton from "../finder/LocationButton.astro";
 import { placesByCounty } from "../../lib/bonetider/places-index";
-const entries = placesByCounty().flatMap(g => g.places.map(p => ({name: p.name, county: g.county, href: `/bonetider/${p.slug}/`})));
+import { orderPlaces } from "../../lib/bonetider/place-search";
+
+const entries = orderPlaces(placesByCounty().flatMap(({ county, places }) =>
+	places.map(({ name, slug }) => ({ name, county, href: `/bonetider/${slug}/` })),
+));
 ---
 
 <search class="place-search" id="place-search" aria-label="Hitta bönetider">
@@ -46,10 +50,16 @@ const entries = placesByCounty().flatMap(g => g.places.map(p => ({name: p.name, 
 		const results = document.querySelector<HTMLUListElement>("#place-results");
 		const status = document.querySelector<HTMLElement>("#place-result-status");
 		if (!input || !results || !status) return;
-		const search = createPlaceSearch(readJsonScript(document.querySelector("#place-search-data"), []));
+		// Defer parsing and normalizing the directory until focus or a restored query.
+		let search: ReturnType<typeof createPlaceSearch> | undefined;
+		const prepare = () => {
+			search ??= createPlaceSearch(readJsonScript(document.querySelector("#place-search-data"), []));
+		};
+		input.addEventListener("focus", prepare, { once: true, signal });
 		const render = () => {
 			const query = input.value.trim();
-			const matches = search(query);
+			if (query) prepare();
+			const matches = search?.(query) ?? [];
 			const shown = matches.slice(0, 8);
 			results.replaceChildren(...shown.map((place) => {
 				const li = document.createElement("li");

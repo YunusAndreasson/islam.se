@@ -1,15 +1,13 @@
 ---
-import { Settings } from "@lucide/astro";
 import PageHead from "../../components/PageHead.astro";
-import PoddAppHome from "../../components/PoddAppHome.astro";
-import { APP_CAMPAIGNS } from "../../lib/app";
+import PodcastBrandIcon from "../../components/PodcastBrandIcon.astro";
+import { APP_CAMPAIGNS, appStoreUrl, playStoreUrl } from "../../lib/app";
 import Directions from "../../components/moskeer/Directions.astro";
 import DefinitionList from "../../components/DefinitionList.astro";
 import LinkList from "../../components/LinkList.astro";
 import OmBonen from "../../components/bonetider/OmBonen.astro";
 import CityPrayerPlanning from "../../components/bonetider/CityPrayerPlanning.astro";
 import PrayerField from "../../components/bonetider/PrayerField.astro";
-import PrayerSettings from "../../components/bonetider/PrayerSettings.astro";
 import PrayerTable from "../../components/bonetider/PrayerTable.astro";
 import LocationButton from "../../components/finder/LocationButton.astro";
 import SectionLink from "../../components/SectionLink.astro";
@@ -352,6 +350,7 @@ if (hasScb) {
 ---
 
 <Base
+	mastLocation={location}
 	title={`Bönetider i ${titlePlace} idag · ${year}`}
 	description={description}
 	ogImage={ogImage}
@@ -381,37 +380,38 @@ if (hasScb) {
 	]}
 >
 	<main id="main" class="home bonetider-stad">
-		{/* `titlePlace`, not `place.name`: 150 pages shared an H1 with the town that owns
-		    the bare slug (two "Bönetider i Alvik"), while their titles already differed.
-		    »i dag« in the page's own words, as Språkrådet writes it and as the FAQ answer
-		    already did; the <title> and meta description keep »idag«, the spelling the
-		    query is typed in (»bönetider stockholm idag«), where a mismatch costs the
-		    search result rather than the reader. */}
-		<PageHead title={`Bönetider i ${titlePlace} i dag`} titleId="bt-city-title" crumbs={crumbs}>
-			{/* One meta line — the hub's caption device. It replaced a county line and a
-			    separate date line that between them said the same thing in three blocks. */}
+		<PageHead title={`Bönetider i ${titlePlace}`} titleId="bt-city-title" crumbs={crumbs}>
 			<Fragment slot="meta">
+				{place.county && <>{place.county}<span aria-hidden="true"> · </span></>}
+				<a class="bt-change" href="/bonetider/#place-query">Byt ort</a>
 				<span class="bt-stad-when">
-					{place.county && <>{place.county}<span aria-hidden="true"> · </span></>}
 					<time datetime={todayIso} class="bt-today-date">{todayLabel}</time>
 					<span aria-hidden="true"> · </span><span class="bt-today-hijri">{hijriToday}</span>
 				</span>
 			</Fragment>
 		</PageHead>
 
-		{/* The map leads (PrayerField mapFirst) because it is what this page argues: the
-		    times come from the sun over this spot, not from a table. The six times are
-		    still written before it in the source, and all of it is server-rendered. */}
 		<section class="bt-stad-section bt-stad-idag" id="bt-stad-idag" aria-labelledby="bt-city-title">
-			<PrayerField location={location} variant="full" fixed={true} mapFirst>
+			<PrayerField location={location} variant="full" fixed={true} cityLayout>
+				<Fragment slot="tools">
+					<CityPrayerPlanning location={location} />
+					<div class="bt-app">
+						<div>
+							<strong>Bönetider i mobilen</strong>
+							<p>Få en påminnelse före varje bön. Appen är gratis och utan reklam.</p>
+						</div>
+						<a class="pill pill--primary bt-ios" href={appStoreUrl(APP_CAMPAIGNS.city)}>
+							<PodcastBrandIcon platform="appstore" size={16} /> Hämta på App Store
+						</a>
+						<a class="pill pill--primary bt-android" href={playStoreUrl(APP_CAMPAIGNS.city)}>
+							<PodcastBrandIcon platform="googleplay" size={16} /> Hämta på Google Play
+						</a>
+					</div>
+				</Fragment>
 				<Fragment slot="legend">
 					Linjerna visar var Maghrib och ʿIshāʾ går in över landet just nu. {place.name} ligger på {lat1}° nordlig bredd.
 				</Fragment>
 			</PrayerField>
-			<CityPrayerPlanning location={location} part="today" />
-			{/* The same map and the same times, sized for a wall. Placed here rather than in
-			    the footer because the reader who wants it is the one already looking at the
-			    map — usually somebody who helps run a mosque. */}
 			<p class="bt-stad-screen">
 				<a href={`/bonetider/skarm/visa/#ort=${place.slug}&ortnamn=${encodeURIComponent(place.name)}&lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}`}>
 					{/* Not "{place.name}s": Västerås, Borås and Kramfors take no genitive s. */}
@@ -426,24 +426,9 @@ if (hasScb) {
 				<a href="/bonetider/orter/">Alla orter</a>
 			</p>
 			<p id="bt-geo-status" class="bt-geo-status" role="status"></p>
-			<details id="bt-stad-settings" class="bt-city-settings disclosure">
-				<summary class="bt-settings-summary">
-					<Settings size={16} aria-hidden="true" />
-					Beräkningsinställningar
-				</summary>
-				<div class="bt-settings-body"><PrayerSettings /></div>
-			</details>
 		</section>
 
-		{/* The reader who came for one number, got it, and would like to keep it. A
-		    subscription is the only thing on this page that requires a click and is still
-		    there tomorrow (see lib/bonetider/ics.ts), and the app is the only one of these
-		    that can wake someone for Fajr. All three used to be footnotes: the calendar and
-		    PDF as inline links in a muted paragraph under a 31-row table, the app in a card
-		    below the FAQ and the facts list, ~6 000 px down on the phone that 91 % of these
-		    readers are holding. */}
 		<TitledSection class="bt-stad-section bt-stad-take" id="bt-stad-ta-med" title="Ta med tiderna">
-			<PoddAppHome only="appen" nested campaign={APP_CAMPAIGNS.city} />
 			<ul class="bt-take">
 				<li>
 					<a href={`webcal://islam.se/bonetider/${place.slug}/kalender.ics`}>
@@ -466,7 +451,6 @@ if (hasScb) {
 					</li>
 				)}
 			</ul>
-			<CityPrayerPlanning location={location} part="take" />
 			<p class="bt-stad-note">
 				Standardmetod: Muslim World League. Egna inställningar följer inte med i kalendern{hasPdf ? " eller PDF:en" : ""}.
 			</p>
@@ -640,10 +624,13 @@ if (hasScb) {
 	.bt-stad-when time { color: var(--color-text); }
 	.bt-stad-when time::first-letter { text-transform: uppercase; }
 
-	/* The map keeps a full step of air above it: proximity was grouping it with the
-	   header text instead of letting it open its own movement. */
-	.bt-stad-idag :global(.bonetider-field) {
-		margin-block-start: var(--space-unit);
+	.bt-change { padding-block: .4rem; white-space: nowrap; }
+	.bt-stad-when { margin-inline-start: .75rem; }
+	.bt-today-hijri { display: inline-block; }
+	@media (width < 48rem) {
+		.bt-stad-when { display: block; margin-inline-start: 0; }
+		.bonetider-stad :global(.page-head) { margin-block-end: .75rem; }
+		.bt-stad-idag { margin-block-start: .75rem; }
 	}
 
 	/* Wrong town. Two controls, not the hub's full search: that one inlines all 2 128
@@ -668,48 +655,21 @@ if (hasScb) {
 	.bt-geo-status { margin: .5rem 0 0; font-size: var(--step--2); color: var(--color-muted); }
 	.bt-geo-status:empty { margin: 0; }
 
-	/* Settings: the hub's disclosure, which was already the better one. */
-	.bt-city-settings { margin-block: var(--space-half); }
-	.bt-settings-summary {
+	.bt-app {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: .5rem;
-		inline-size: fit-content;
-		min-block-size: var(--tap-target);
+		gap: .75rem;
+		padding: 1rem;
+		margin-block-start: .5rem;
+		background: var(--surface-1);
+		border-radius: var(--radius-sm);
 		font-family: var(--font-heading);
-		font-size: var(--step--2);
-		color: var(--color-muted);
 	}
-	.bt-city-settings[open] .bt-settings-summary { color: var(--color-text); }
-	.bt-settings-body { margin-block: var(--space-half); }
-
-	/* "Ta med tiderna" in two halves from 64rem: the app on the left, in the promotion
-	   form the front page closes on (Promo: its words, its drawing, the two stores), the
-	   calendar, the file and the PDF on the right. It was a bordered card with three
-	   screenshots until 2026-11-20, the one boxed panel on the site's pages; the
-	   screenshots are /app/'s. ⚠️ :global — the <section> is TitledSection's. */
-	@media (width >= 64rem) {
-		:global(.bt-stad-take) {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: auto auto auto auto 1fr;
-			column-gap: var(--grid-gutter);
-			align-items: start;
-		}
-
-		:global(.bt-stad-take > h2) {
-			grid-column: 1 / -1;
-		}
-
-		:global(.bt-stad-take > .promo) {
-			grid-column: 1;
-			grid-row: 2 / -1;
-		}
-
-		:global(.bt-stad-take > :not(h2, .promo)) {
-			grid-column: 2;
-		}
-	}
+	.bt-app div { flex: 1 1 20rem; }
+	.bt-app p { margin: .25rem 0 0; font-size: var(--step--1); }
+	:global(html[data-platform="ios"]) .bt-android,
+	:global(html[data-platform="android"]) .bt-ios { display: none; }
 
 	/* "Ta med tiderna" — the ruled rows the site already uses for a list of things to
 	   go and do, with a gloss under each so the choice is legible before the tap. */

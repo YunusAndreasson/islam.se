@@ -1,4 +1,5 @@
 ---
+import PrayerSettings from "./PrayerSettings.astro";
 import { cityPlanning } from "../../lib/bonetider/city-planning";
 import { stockholmDateLabel, formatTime, PRAYER_LABELS, PRAYER_ORDER } from "../../lib/bonetider/prayer-times";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
@@ -6,44 +7,37 @@ import { methodLabel, madhabLabel } from "../../lib/bonetider/settings-options";
 
 interface Props {
 	location: { name: string; latitude: number; longitude: number };
-	/** "today" rides with the day's times and carries only the fasting line, which is
-	 *  the most-wanted fact on the page for one month a year. "take" sits in the
-	 *  "Ta med tiderna" section with tomorrow and the method readout. Both render a
-	 *  .city-planning element; refreshPlanning() below updates whichever parts exist. */
-	part?: "today" | "take";
 }
-const { location, part = "take" } = Astro.props;
+const { location } = Astro.props;
 const plan = cityPlanning(location, new Date(), DEFAULT_SETTINGS);
 const dateLabel = stockholmDateLabel(plan.tomorrow, "short");
 ---
 
 <div class="city-planning" data-lat={location.latitude} data-lon={location.longitude}>
-	{part === "today" && (
-		<p class="city-ramadan" hidden={!plan.isRamadan}>
-			<strong>Fastan i dag:</strong> Suhūr slutar <span data-fasting="fajr">{formatTime(plan.today.fajr)}</span>
-			· Iftar <span data-fasting="maghrib">{formatTime(plan.today.maghrib)}</span>.
-			{" "}<a href="#bt-stad-ramadan">Om ramadans datum</a>
-		</p>
-	)}
-	{part === "take" && (
-		<>
-			<details class="city-tomorrow disclosure">
-				<summary>Bönetider i morgon · <span data-tomorrow-date>{dateLabel}</span></summary>
-				<dl class="city-tomorrow-times">
-					{PRAYER_ORDER.map((key) => (
-						<div><dt>{PRAYER_LABELS[key]}</dt><dd data-tomorrow-prayer={key}>{formatTime(plan.times[key])}</dd></div>
-					))}
-				</dl>
-			</details>
-			<p class="city-method">Metod: <span data-city-method>{methodLabel(DEFAULT_SETTINGS)} · {madhabLabel(DEFAULT_SETTINGS)}</span>. Tiderna gäller svensk lokal tid.</p>
-		</>
-	)}
+	<p class="city-ramadan" hidden={!plan.isRamadan}>
+		<strong>Fastan i dag:</strong> Suhūr slutar <span data-fasting="fajr">{formatTime(plan.today.fajr)}</span>
+		· Iftar <span data-fasting="maghrib">{formatTime(plan.today.maghrib)}</span>.
+		{" "}<a href="#bt-stad-ramadan">Om ramadans datum</a>
+	</p>
+	<details class="city-tomorrow disclosure">
+		<summary>Bönetider i morgon · <span data-tomorrow-date>{dateLabel}</span></summary>
+		<dl class="city-tomorrow-times">
+			{PRAYER_ORDER.map((key) => (
+				<div><dt>{PRAYER_LABELS[key]}</dt><dd data-tomorrow-prayer={key}>{formatTime(plan.times[key])}</dd></div>
+			))}
+		</dl>
+	</details>
+	<details id="bt-stad-settings" class="disclosure">
+		<summary>Beräkningsinställningar</summary>
+		<p class="city-method">Metod: <span data-city-method>{methodLabel(DEFAULT_SETTINGS)} · {madhabLabel(DEFAULT_SETTINGS)}</span>. Tiderna gäller svensk lokal tid.</p>
+		<PrayerSettings />
+	</details>
 </div>
 
 <style>
 	.city-method { color: var(--color-muted); font-size: var(--step--2); margin-block: 1rem; }
-	summary { display: list-item; padding-block: .75rem; cursor: pointer; }
-	.city-tomorrow { margin-block-start: .5rem; border-block-start: var(--border-rule); }
+	summary { display: list-item; min-block-size: var(--tap-target); font: 500 var(--step--1)/1.4 var(--font-heading); padding-block: .7rem; cursor: pointer; }
+	details + details { border-block-start: var(--border-row); }
 	.city-tomorrow-times { margin: .5rem 0; max-inline-size: 32rem; }
 	.city-tomorrow-times div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .5rem; border-block-end: var(--border-row); }
 	dd { margin: 0; font-variant-numeric: tabular-nums; }

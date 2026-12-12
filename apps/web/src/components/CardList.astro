@@ -37,7 +37,6 @@ interface Props {
 	headingLevel?: 2 | 3;
 	/** Compact cards for collection indexes and related reading. */
 	compact?: boolean;
-	prefetch?: "tap" | "hover" | "viewport" | "load";
 	/** The caller knows how wide its column is; the default suits the two-up grid
 	 *  of the default 26rem --card-list-min: two ~29rem tracks in the 61rem canvas,
 	 *  one full-width track below ~60rem. It said `26rem` — the track's MINIMUM,
@@ -49,7 +48,6 @@ const {
 	items,
 	headingLevel = 2,
 	compact = false,
-	prefetch,
 	sizes = "(width >= 67rem) 29rem, (width >= 60rem) 45vw, 100vw",
 } = Astro.props;
 
@@ -59,7 +57,7 @@ const Heading = `h${headingLevel}` as const;
 <ul class:list={["card-list", compact && "card-list--compact"]}>
 	{items.map((item) => (
 		<li class="card-list-item">
-			<a href={item.href} data-astro-prefetch={prefetch}>
+			<a href={item.href}>
 				{item.image && (
 					<span class="card-list-thumb media-frame">
 						<EssayImage

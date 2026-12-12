@@ -79,7 +79,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 				{also.map((a) => (
 					<li>
 						<h3 class="feature-also-titel">
-							<a href={`/${a.slug}/`} data-astro-prefetch="viewport">{a.title}</a>
+							<a href={`/${a.slug}/`}>{a.title}</a>
 						</h3>
 						<ArticleMeta class="label feature-also-meta" publishedAt={a.publishedAt} readingTime={a.readingTime} />
 					</li>

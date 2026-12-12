@@ -3,10 +3,7 @@
  * GLOBAL, not scoped, for the same reason quran-verse.css is: these elements are built by
  * a rehype plugin at compile time and can never carry Astro's scoped-style hash.
  *
- * ⚠️ WEIGHT. `inlineStylesheets: "always"` inlines this into all 2 400+ pages, against
- * DESIGN.md's 30 kB HTML+CSS budget — including the ~2 100 bönetider pages that will never
- * hold a chart. Keep it small. If a form needs more than a screenful of rules, the form is
- * too elaborate for this site.
+ * Used by Markdown articles and AI-barometern, including its chart captions.
  *
  * ONE DATA COLOUR. Brass encodes; muted recedes. Series are told apart by direct labels
  * and by position, never by hue (DESIGN.md Principle 4 and 7). There is deliberately no

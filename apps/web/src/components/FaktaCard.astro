@@ -24,7 +24,7 @@ const hasPhoto = Boolean(art ?? image?.heroImage);
 const imageSource = art ? { src: art } : image ? { article: image } : {};
 ---
 
-<a class="fakta-card" href={href} data-astro-prefetch="viewport">
+<a class="fakta-card" href={href}>
 	{hasPhoto && (
 		<div class="fakta-card-media media-frame">
 			<EssayImage

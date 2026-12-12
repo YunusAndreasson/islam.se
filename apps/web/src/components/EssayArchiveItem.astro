@@ -40,7 +40,7 @@ const isCard = variant === "card";
 	data-slug={article.slug}
 	data-minutes={showMinutesAttr ? article.readingTime : undefined}
 >
-	<a href={`/${article.slug}/`} data-astro-prefetch="viewport">
+	<a href={`/${article.slug}/`}>
 		{isCard && article.heroImage && (
 			<div class="essay-card-media media-frame">
 				<EssayImage article={article} widths={CARD_WIDTHS} sizes={cardSizes} />

@@ -58,7 +58,7 @@ const Title = titleElement;
 <ul {...attrs} class:list={["text-row-list", `text-row-list--${variant}`, className]}>
 	{items.map((item) => (
 		<li {...item.attrs} class:list={[item.audio && "text-row-playable"]}>
-			<a href={item.href} data-astro-prefetch="viewport">
+			<a href={item.href}>
 				{item.image && (
 					<span class="text-row-thumb media-frame">
 						<EssayImage

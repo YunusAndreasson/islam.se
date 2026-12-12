@@ -7,6 +7,7 @@ import {
 	countdownLabel,
 	formatTime,
 	nextPrayer,
+	nextTimeLead,
 	PRAYER_LABELS,
 	PRAYER_ORDER,
 	PRAYER_SWEDISH_NAMES,
@@ -55,6 +56,8 @@ interface Instance {
 	 *  skipped while off-screen — it's pure GPU/CPU waste on a long page. Defaults
 	 *  true (fail-open: a field always renders unless proven off-screen). */
 	visible: boolean;
+	canvas: HTMLCanvasElement | null;
+	startRenderer?: () => void;
 	/** Present for map fields; absent for the canvas-less top strip. */
 	render?: (
 		cfg: Parameters<ReturnType<typeof createFieldRenderer>["render"]>[0],
@@ -121,12 +124,15 @@ function invalidateStorageCache(): void {
 const visObserver = new IntersectionObserver(
 	(entries) => {
 		for (const e of entries) {
-			const inst = instances.find((i) => i.el === e.target);
+			const inst = instances.find((i) => i.canvas === e.target);
 			if (!inst) continue;
 			const wasVisible = inst.visible;
 			inst.visible = e.isIntersecting;
 			// Becoming visible: render now rather than waiting for the next minute tick.
-			if (inst.visible && !wasVisible) paint(inst, new Date());
+			if (inst.visible && !wasVisible) {
+				if (inst.startRenderer) inst.startRenderer();
+				else paint(inst, new Date());
+			}
 		}
 	},
 	{ rootMargin: "200px" },
@@ -171,6 +177,7 @@ function mountOne(el: HTMLElement): void {
 		fixed,
 		base,
 		visible: true,
+		canvas,
 		readout: {
 			nextName: el.querySelector(".bf-next-name"),
 			nextSub: el.querySelector(".bf-next-sub"),
@@ -186,27 +193,23 @@ function mountOne(el: HTMLElement): void {
 	instances.push(inst);
 	// Only canvas fields are worth observing; the strip/readout have no render to skip.
 	if (canvas) {
-		// A below-the-fold canvas must NOT render at boot: the per-pixel twilight wash +
-		// marching-squares contour build is a ~550ms long task that, on the homepage (the
-		// map sits far down the page), blocks the hero image's LCP paint.
-		//
-		// Hand the visibility decision to the IntersectionObserver rather than reading
-		// getBoundingClientRect here: a synchronous rect read at boot forces a full layout
-		// (~30ms forced reflow on the long homepage) only to learn the map is off-screen.
-		// The observer reports the same thing asynchronously, off the critical path, and
-		// paints the field the instant it scrolls in — or right away (pre-paint) if it is
-		// already on screen. Start hidden so the boot paint below skips the canvas; the
-		// cheap readout still paints now, so times/countdown are live immediately.
+		// A collapsed city map has no layout box. Observe the canvas itself so
+		// reading the timetable alone never requests either map chunk.
 		inst.visible = false;
-		visObserver.observe(el);
-		// ...and idle-gate the chunk itself. Until the city pages led with the map, every
-		// canvas on the site sat below the fold, so the observer alone kept the ~550ms
-		// contour build off the critical path. An above-the-fold stage intersects
-		// immediately, which would run that long task inside the initial load of all
-		// 2 128 city pages — 91 % of them on a phone. The stage holds its space with the
-		// flat SEA colour meanwhile and the times are already painted, so nothing the
-		// reader actually came for is waiting on this.
-		whenIdle(() => loadRenderer(inst, canvas, variant));
+		inst.startRenderer = () => {
+			delete inst.startRenderer;
+			whenIdle(() => loadRenderer(inst, canvas, variant));
+		};
+		visObserver.observe(canvas);
+		const toggle = el.querySelector<HTMLButtonElement>(".bf-map-toggle");
+		if (toggle) {
+			toggle.hidden = false;
+			toggle.addEventListener("click", () => {
+				const open = toggle.getAttribute("aria-expanded") !== "true";
+				toggle.setAttribute("aria-expanded", String(open));
+				toggle.textContent = open ? "Dölj solkartan" : "Visa solkartan";
+			});
+		}
 	}
 	// The front page's horizon fits its labels to the line as drawn, so a resize (a phone
 	// turned, a window dragged) re-runs the fit instead of waiting for the minute tick.
@@ -378,10 +381,13 @@ function writeReadout(inst: Instance, now: Date, st: PrayerState, location: Fiel
 			: "—";
 	}
 	if (inst.readout.place) inst.readout.place.textContent = location.name;
+	const lead = nextTimeLead(st.nextKey, st.target, st.today);
+	const label = inst.el.querySelector(".bf-next-lead");
+	if (label) label.textContent = lead;
 	if (inst.el.matches(".mast-prayer")) {
 		inst.el.setAttribute(
 			"aria-label",
-			`Nästa bön: ${PRAYER_LABELS[st.nextKey]} ${formatTime(new Date(st.target))} ${location.name} – visa bönetider`,
+			`${lead}: ${PRAYER_LABELS[st.nextKey]} ${formatTime(new Date(st.target))} ${location.name} – visa bönetider`,
 		);
 	}
 	inst.el
@@ -498,7 +504,7 @@ function runTick(): void {
 			const inst = instances[i];
 			if (!inst) continue;
 			if (!inst.el.isConnected) {
-				visObserver?.unobserve(inst.el);
+				if (inst.canvas) visObserver.unobserve(inst.canvas);
 				inst.resizeObserver?.disconnect();
 				instances.splice(i, 1);
 				continue;
@@ -531,16 +537,8 @@ function updateCountdownOnly(inst: Instance, now: Date): void {
 	const location = resolveLocation(inst);
 	const st = ensureState(inst, now, location, settings);
 	if (inst.renderedNextKey !== st.nextKey) {
-		for (const [key, row] of inst.readout.rows) {
-			row.classList.toggle(
-				"is-next-today",
-				key === st.nextKey && st.target === st.today[key].getTime(),
-			);
-		}
-		if (inst.readout.nextName) inst.readout.nextName.textContent = PRAYER_LABELS[st.nextKey];
-		if (inst.readout.nextSub) inst.readout.nextSub.textContent = PRAYER_SWEDISH_NAMES[st.nextKey];
-		if (inst.readout.nextTime) inst.readout.nextTime.textContent = formatTime(new Date(st.target));
-		inst.renderedNextKey = st.nextKey;
+		writeReadout(inst, now, st, location);
+		return;
 	}
 	inst.readout.countdown.textContent = Number.isFinite(st.target)
 		? countdownLabel(st.target - now.getTime())

@@ -77,7 +77,6 @@ const routes = await Promise.all(threads.map(async (thread) => {
 			threads={threads}
 			headingLevel={3}
 			compact
-			prefetch="viewport"
 			sizes="(width >= 79rem) 24rem, (width >= 63rem) 30vw, (width >= 42rem) 45vw, 100vw"
 		/>
 	) : (
@@ -127,7 +126,7 @@ const routes = await Promise.all(threads.map(async (thread) => {
 						<span data-slug={essay.slug} hidden />
 					))}
 					<p class="home-tab-more">
-						<SectionLink href={`/tradar/${route.id}/`} data-astro-prefetch="viewport">Hela essäserien</SectionLink>
+						<SectionLink href={`/tradar/${route.id}/`}>Hela essäserien</SectionLink>
 						<span class="label article-meta trad-meta">
 							{route.length}
 							<span class="trad-progress" hidden />

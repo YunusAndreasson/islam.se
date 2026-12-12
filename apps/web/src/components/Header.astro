@@ -1,7 +1,7 @@
 ---
 import { Menu, Moon, Search, Sun } from "@lucide/astro";
 import { liveMountAttrs } from "../lib/bonetider/live-mount";
-import { computePrayerTimes, formatTime, nextPrayer, PRAYER_LABELS } from "../lib/bonetider/prayer-times";
+import { computePrayerTimes, formatTime, nextPrayer, nextTimeLead, PRAYER_LABELS } from "../lib/bonetider/prayer-times";
 import Wordmark from "./Wordmark.astro";
 import { DEFAULT_COORDS, DEFAULT_SETTINGS } from "../lib/bonetider/settings";
 import { solarParams, sunPositionAt } from "../lib/bonetider/solar/sun";
@@ -10,9 +10,11 @@ import { currentNavHref, MAST_SECTION_LINKS, MAST_UTILITY_LINKS } from "../lib/n
 interface Props {
 	/** Section to mark current when the URL alone cannot express it. */
 	activeHref?: string;
+	mastLocation?: typeof DEFAULT_COORDS | undefined;
 }
 
-const { activeHref } = Astro.props;
+const { activeHref, mastLocation } = Astro.props;
+const mastPlace = mastLocation ?? DEFAULT_COORDS;
 
 const path = Astro.url.pathname;
 const isHome = path === "/";
@@ -20,16 +22,14 @@ const mastLinks = [...MAST_SECTION_LINKS, ...MAST_UTILITY_LINKS];
 const currentHref = currentNavHref(path, mastLinks.map((link) => link.href), activeHref);
 const here = (href: string) => href === currentHref;
 
-// Next-prayer chip in the mast: a build-time Stockholm baseline (no flash); the
-// client script (bonetider-field) recomputes it live for the real now and the
-// visitor's saved location, and toggles the sun/moon icon by day vs night.
 const mastNow = new Date();
-const mastTimes = computePrayerTimes(DEFAULT_COORDS, mastNow, DEFAULT_SETTINGS);
-const mastNext = nextPrayer(DEFAULT_COORDS, mastTimes, mastNow, DEFAULT_SETTINGS);
+const mastTimes = computePrayerTimes(mastPlace, mastNow, DEFAULT_SETTINGS);
+const mastNext = nextPrayer(mastPlace, mastTimes, mastNow, DEFAULT_SETTINGS);
+const lead = nextTimeLead(mastNext.key, mastNext.at.getTime(), mastTimes);
 const { declRad: mastDecl, eotMin: mastEot } = solarParams(mastNow);
 const mastUtcMin = mastNow.getUTCHours() * 60 + mastNow.getUTCMinutes();
 const mastIsDay =
-	sunPositionAt(DEFAULT_COORDS.latitude, DEFAULT_COORDS.longitude, mastUtcMin, mastDecl, mastEot)
+	sunPositionAt(mastPlace.latitude, mastPlace.longitude, mastUtcMin, mastDecl, mastEot)
 		.altDeg >= 0;
 ---
 
@@ -60,14 +60,15 @@ const mastIsDay =
 			<a
 				class="bonetider-mast mast-prayer"
 				href="/bonetider/"
-				{...liveMountAttrs(DEFAULT_COORDS)}
-				aria-label={`Nästa bön: ${PRAYER_LABELS[mastNext.key]} ${formatTime(mastNext.at)} ${DEFAULT_COORDS.name} – visa bönetider`}
+				{...liveMountAttrs(mastPlace)}
+				data-fixed={mastLocation ? "1" : "0"}
+				aria-label={`${lead}: ${PRAYER_LABELS[mastNext.key]} ${formatTime(mastNext.at)} ${mastPlace.name} – visa bönetider`}
 			>
 				<span class="bs-icon mast-prayer-icon" data-day={mastIsDay ? "true" : "false"} aria-hidden="true">
 					<Sun class="mp-sun" stroke-width={1.75} />
 					<Moon class="mp-moon" stroke-width={1.75} />
 				</span>
-				<span class="mast-prayer-label">Nästa bön</span>
+				<span class="mast-prayer-label bf-next-lead">{lead}</span>
 				{/* The space is the chip's text, not its layout (the flex gap draws the
 				    distance): without it the visible string is »Ẓuhr12:36« and the label
 				    »Ẓuhr 12:36« does not contain it, which fails WCAG 2.5.3 for a reader
@@ -77,7 +78,7 @@ const mastIsDay =
 						<span class="bf-next-name mast-prayer-name">{PRAYER_LABELS[mastNext.key]}</span>{" "}
 						<span class="bf-next-time mast-prayer-time">{formatTime(mastNext.at)}</span>
 					</span>{" "}
-					<span class="bf-place mast-prayer-place">{DEFAULT_COORDS.name}</span>
+					<span class="bf-place mast-prayer-place">{mastPlace.name}</span>
 				</span>
 			</a>
 			{/* No aria-label: the accessible name comes from the visible label span, which

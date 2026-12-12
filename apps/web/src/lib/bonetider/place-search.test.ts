@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPlaceSearch, type PlaceSearchEntry } from "./place-search";
+import { createPlaceSearch, orderPlaces, type PlaceSearchEntry } from "./place-search";
 
 const entry = (name: string, county = "Skåne"): PlaceSearchEntry => ({
 	name,
@@ -21,6 +21,12 @@ describe("place search", () => {
 		const search = createPlaceSearch(entries);
 		expect(search("malmo").map((p) => p.name)).toEqual(["Malmö", "Malmön"]);
 		expect(entries).toEqual(original);
+	});
+
+	it("orders equal matches in Swedish alphabetical order", () => {
+		const entries = ["Örebro", "Älmhult", "Åmål", "Zinkgruvan"].map((name) => entry(name, "Test"));
+		const search = createPlaceSearch(orderPlaces(entries));
+		expect(search("test").map((p) => p.name)).toEqual(["Zinkgruvan", "Åmål", "Älmhult", "Örebro"]);
 	});
 
 	it("uses county qualifiers to distinguish places with the same name", () => {

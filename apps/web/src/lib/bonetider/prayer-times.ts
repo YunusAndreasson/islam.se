@@ -340,6 +340,13 @@ export function nextPrayer(
 	};
 }
 
+/** Sunrise marks the end of Fajr. After Isha the next time belongs to tomorrow. */
+export function nextTimeLead(key: PrayerKey, target: number, today: PrayerTimes): string {
+	if (!Number.isFinite(target)) return "Tid saknas";
+	if (key === "sunrise") return "Nästa tid";
+	return target === today[key].getTime() ? "Nästa bön" : "Nästa bön i morgon";
+}
+
 // Arabic prayer names in academic transliteration (DIN 31635 / ALA-LC style):
 //   ʿayn  = ʿ        ḍ = emphatic d        ī = long i
 //   hamza = ʾ        ḥ = pharyngeal h      ū = long u

@@ -103,7 +103,7 @@ const STROKE = { 1: 1, 2: 1.75, 3: 2.75 } as const;
 			<ul class="tankare-list tankare-col-a">
 				{classical.items.map((t, i) => (
 					<li class="tankare-row">
-						<a href={`/tankare/${t.slug}/`} data-astro-prefetch="viewport" data-a={i} data-pb={partnersOfA(i)}>
+						<a href={`/tankare/${t.slug}/`} data-a={i} data-pb={partnersOfA(i)}>
 							<span class="tankare-name">{t.name}</span>
 							{/* A bare "5" is meaningless read aloud, and aria-label on a role-less
 							    <span> is ignored — so the unit is real, visually hidden text. */}
@@ -138,7 +138,7 @@ const STROKE = { 1: 1, 2: 1.75, 3: 2.75 } as const;
 			<ul class="tankare-list tankare-col-b">
 				{swedish.items.map((t, i) => (
 					<li class="tankare-row">
-						<a href={`/tankare/${t.slug}/`} data-astro-prefetch="viewport" data-b={i} data-pa={partnersOfB(i)}>
+						<a href={`/tankare/${t.slug}/`} data-b={i} data-pa={partnersOfB(i)}>
 							<span class="tankare-name">{t.name}</span>
 							<span class="tankare-count">
 								{t.essays.length}
@@ -179,7 +179,7 @@ const STROKE = { 1: 1, 2: 1.75, 3: 2.75 } as const;
 					<ul class="tankare-list">
 						{group.items.map((t) => (
 							<li class="tankare-row">
-								<a href={`/tankare/${t.slug}/`} data-astro-prefetch="viewport">
+								<a href={`/tankare/${t.slug}/`}>
 									<span class="tankare-name">{t.name}</span>
 									<span class="tankare-count">
 										{t.essays.length}

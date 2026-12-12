@@ -5,6 +5,7 @@ import {
 	stockholmIsoDate,
 	formatTime,
 	nextPrayer,
+	nextTimeLead,
 	PRAYER_LABELS,
 	PRAYER_ORDER,
 	PRAYER_SWEDISH_NAMES,
@@ -22,15 +23,11 @@ interface Props {
 	caption?: boolean;
 	/** Prioritize the schedule over the explanatory map on the national hub. */
 	scheduleFirst?: boolean;
-	/** City pages lead with the map: it is the page's whole argument — these times come
-	 *  from the sun's real position over this spot, not from a table — and the app's
-	 *  signature screen. The stage is rendered AFTER the list so the six times stay
-	 *  first in the source on the template that carries the site's search traffic;
-	 *  grid-template-areas paints it above them. */
-	mapFirst?: boolean;
+	/** City layout with a live summary and optional map on small screens. */
+	cityLayout?: boolean;
 }
 
-const { location, variant = "home", fixed = false, caption = false, scheduleFirst = false, mapFirst = false } = Astro.props;
+const { location, variant = "home", fixed = false, caption = false, scheduleFirst = false, cityLayout = false } = Astro.props;
 
 // Build-time "today" with default settings — the no-JS / no-flash baseline. The client
 // recomputes live against the real now and the visitor's saved settings.
@@ -52,14 +49,14 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 
 <div
 	class="bonetider-field"
-	class:list={[`bf-${variant}`, { "bf-schedule-first": scheduleFirst, "bf-map-first": mapFirst }]}
+	class:list={[`bf-${variant}`, { "bf-schedule-first": scheduleFirst, "bf-city": cityLayout }]}
 	data-name={location.name}
 	data-lat={location.latitude}
 	data-lon={location.longitude}
 	data-variant={variant}
 	data-fixed={fixed ? "1" : "0"}
 >
-	{!mapFirst && <div class="bf-stage">
+	{!cityLayout && <div class="bf-stage">
 		<canvas class="bf-canvas" aria-hidden="true"></canvas>
 		{variant === "home" && (
 			<div class="bf-overlay">
@@ -86,11 +83,11 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		)
 	}
 
-	{mapFirst && (
+	{cityLayout && (
 			<div class="bf-summary">
 				<p class="bf-next">
 					<span class="bf-next-prayer">
-						<span class="bf-next-lead">Nästa bön</span>
+						<span class="bf-next-lead">{nextTimeLead(nextKey, nextTime.getTime(), times)}</span>
 						<span class="bf-next-name">{PRAYER_LABELS[nextKey]}</span>
 						<span class="bf-next-sub">{PRAYER_SWEDISH_NAMES[nextKey]}</span>
 					</span>
@@ -111,24 +108,22 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 				class:list={{ "is-next-today": r.key === nextKey && nextTime.getTime() === times[r.key].getTime() }}
 				style={`--prayer-line: ${r.line}`}
 			>
-				<span class="bf-t-name">{r.label}{scheduleFirst && <span class="bf-next-label">Nästa bön</span>}</span>
+				<span class="bf-t-name">{r.label}{scheduleFirst && <span class="bf-next-label">{r.key === "sunrise" ? "Nästa tid" : "Nästa bön"}</span>}</span>
 				<span class="bf-t-sv">{r.sv}</span>
 				<span class="bf-t-time">{r.time}</span>
 			</li>
 		))}
 	</ul>
 
-	{/* The map-first stage. Rendered here, last, so the times precede it in the source;
-	    .bf-map-first paints it above them. The dock carries the one fact the list cannot
-	    show — how long is left — which is why it repeats the next prayer at all. */}
-	{mapFirst && (
-		<div class="bf-stage">
-			<canvas class="bf-canvas" aria-hidden="true"></canvas>
-
-		</div>
-	)}
-	{mapFirst && (
-		<p class="bf-legend"><slot name="legend" /></p>
+	{cityLayout && (
+		<>
+			<div class="bf-tools"><slot name="tools" /></div>
+			<button hidden class="bf-map-toggle" type="button" aria-expanded="false" aria-controls="city-map">Visa solkartan</button>
+			<div id="city-map" class="bf-city-map">
+				<div class="bf-stage"><canvas class="bf-canvas" aria-hidden="true"></canvas></div>
+				<p class="bf-legend"><slot name="legend" /></p>
+			</div>
+		</>
 	)}
 	{/* What belongs to the schedule and stands under it in its column, beside the map:
 	    the hub's calculation settings and its link to the wall screen. */}
@@ -418,30 +413,46 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		.bf-schedule-first .bf-t { padding-block: 0.375rem; }
 	}
 
-	/* City pages lead with the map — it is the page's argument and the app's signature
-	   screen, and it was previously a 342x256 diagram at position 6 of 12. Areas, not
-	   source order: the six times are written before the stage so the answer stays first
-	   in the document on the template that carries ~86% of the site's search clicks.
-	   Only the paint order changes. */
-	.bf-map-first {
+	.bf-city {
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: "summary" "times" "map" "legend";
+		grid-template-areas: "summary" "times" "tools" "toggle" "map";
 		gap: 0.9rem;
 	}
+	.bf-tools { grid-area: tools; }
+	.bf-city-map { grid-area: map; }
+	.bf-map-toggle {
+		grid-area: toggle;
+		justify-self: start;
+		min-block-size: var(--tap-target);
+		background: transparent;
+		border: 0;
+		padding: 0;
+		color: var(--color-text);
+		font: 500 var(--step--1)/1.4 var(--font-heading);
+		cursor: pointer;
+		text-decoration: underline;
+		text-underline-offset: .2em;
+	}
+	@media (width < 48rem) {
+		.bf-map-toggle[aria-expanded="false"] + .bf-city-map { display: none; }
+		.bf-city { gap: .5rem; }
+		.bf-city .bf-t { padding-block: .25rem; line-height: 1.35; }
+		.bf-city .bf-summary { padding: .5rem .75rem; }
+	}
 	.bf-summary { grid-area: summary; padding: var(--space-control) var(--space-group); border: var(--border-rule); border-radius: var(--radius-sm); background: var(--surface-1); }
-	.bf-map-first .bf-summary .bf-next { margin: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; }
-	.bf-map-first .bf-stage { grid-area: map; aspect-ratio: auto; block-size: 26.25rem; }
-	.bf-map-first .bf-legend { grid-area: legend; margin: 0; font-size: var(--step--3); line-height: 1.5; color: var(--color-muted); text-wrap: pretty; }
-	.bf-map-first .bf-legend:empty { display: none; }
-	.bf-map-first .bf-times { grid-area: times; }
+	.bf-city .bf-summary .bf-next { margin: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; }
+	.bf-city .bf-stage { grid-area: map; aspect-ratio: auto; block-size: 26.25rem; }
+	.bf-city .bf-legend { margin: .5rem 0 0; font-size: var(--step--3); line-height: 1.5; color: var(--color-muted); text-wrap: pretty; }
+	.bf-city .bf-legend:empty { display: none; }
+	.bf-city .bf-times { grid-area: times; }
 	/* Match the hub: the time is apparatus, so it takes the sans face at a step up. */
-	.bf-map-first .bf-t-time { font-family: var(--font-heading); font-size: var(--step-1); font-weight: 600; }
+	.bf-city .bf-t-time { font-family: var(--font-heading); font-size: var(--step-1); font-weight: 600; }
 
 	/* The dock. The list below already names the next prayer and highlights its row, so
 	   the dock exists for the countdown — the one fact the list cannot carry. */
 	.bf-next-lead { font-family: var(--font-heading); font-size: var(--step--3); color: var(--color-muted); }
 	.bf-next-when { display: flex; flex-direction: column; align-items: flex-end; gap: 0.05rem; }
-	.bf-map-first .bf-next-time {
+	.bf-city .bf-next-time {
 		font-family: var(--font-heading);
 		font-size: var(--step-1);
 		font-weight: 600;
@@ -449,7 +460,7 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		color: var(--color-text);
 		line-height: 1.1;
 	}
-	.bf-map-first .bf-countdown { font-size: var(--step--3); color: var(--color-muted); }
+	.bf-city .bf-countdown { font-size: var(--step--3); color: var(--color-muted); }
 
 	/* Meta on a tinted ground takes --text-meta, not --color-muted. On the summary's warm
 	   8 % and the next row's hue tint, muted measured 4.37–4.40:1 — under AA for this
@@ -459,26 +470,15 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 	.bf-summary .bf-countdown,
 	.bf-t.is-next-today .bf-t-sv { color: var(--text-meta); }
 
-	/* The dock hugs the bottom LEFT and stops short of half the frame. Full width, it
-	   sat over southern Sweden and hid Goteborg and Malmo behind the readout — on the
-	   two pages most likely to be read. Open sea and Norway are what it covers here. */
-	.bf-map-first .bf-overlay {
-		inset-inline-end: auto;
-		max-inline-size: min(62%, 16rem);
-	}
-	.bf-map-first .bf-next { flex-direction: column; align-items: stretch; gap: 0.15rem; }
-	.bf-map-first .bf-next-when { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
-
-	@media (width >= 40rem) {
-		/* The hub's sizes the other way round: the map leads here, so it takes the wider
-		   column on the left. */
-		.bf-map-first {
+	@media (width >= 48rem) {
+		.bf-map-toggle { display: none; }
+		.bf-city {
 			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-			grid-template-areas: "summary summary" "map times" "legend times";
+			grid-template-areas: "summary summary" "map times" "tools tools";
 			align-items: start;
 			column-gap: var(--grid-gutter);
 		}
-		.bf-map-first .bf-stage { block-size: 33.75rem; }
+		.bf-city .bf-stage { block-size: 26rem; }
 	}
 
 </style>

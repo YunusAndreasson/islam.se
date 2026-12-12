@@ -480,6 +480,9 @@
 	.fn-popover {
 		position: absolute;
 		z-index: 100;
+		/* A shrink-to-fit note can change width after its left offset is set. */
+		inline-size: max-content;
+		overflow-wrap: anywhere;
 		max-inline-size: min(28rem, calc(100vw - 24px));
 		max-block-size: calc(100dvh - 24px);
 		overflow-y: auto;

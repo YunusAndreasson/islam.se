@@ -15,12 +15,11 @@ import "../styles/reset.css";
 import "../styles/typography.css";
 import "../styles/layout.css";
 import "../styles/dialog.css";
-import "../styles/quran-verse.css";
-import "../styles/chart.css";
 import "../styles/editorial.css";
 import { SITE_URL } from "../lib/config";
 
 interface Props {
+	mastLocation?: import("../lib/bonetider/settings").NamedLocation;
 	title: string;
 	description?: string;
 	ogImage?: string;
@@ -400,7 +399,7 @@ if (articleMeta) {
 		<a href="#main" class="skip-link">Hoppa till innehållet</a>
 		{/* Reading progress is an essay metaphor — browse pages get no bar. */}
 		{articleMeta && <div class="reading-progress" aria-hidden="true" data-slug={articleMeta.slug} />}
-		<Header {...(mastSectionHref === undefined ? {} : { activeHref: mastSectionHref })} />
+		<Header mastLocation={Astro.props.mastLocation} {...(mastSectionHref === undefined ? {} : { activeHref: mastSectionHref })} />
 		<slot />
 		<Footer {...(essaySectionHref === undefined ? {} : { activeHref: essaySectionHref })} />
 		<div class="fixed-actions">

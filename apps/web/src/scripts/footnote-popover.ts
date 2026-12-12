@@ -33,12 +33,16 @@ export function initFootnotePopovers(): void {
 		const pad = 12;
 		const gap = 8;
 		let left = rect.left + window.scrollX + rect.width / 2 - popW / 2;
-		left = Math.max(pad, Math.min(left, window.innerWidth - popW - pad));
+		// On mobile the previous note's offset can temporarily widen innerWidth.
+		left = Math.max(pad, Math.min(left, document.documentElement.clientWidth - popW - pad));
 		// Prefer above, then below; keep long notes inside the visible viewport.
 		// CSS caps the height and lets the note itself scroll at enlarged text sizes.
 		const above = rect.top - gap - popH;
 		const preferredTop = above >= pad ? above : rect.bottom + gap;
-		const top = Math.max(pad, Math.min(preferredTop, window.innerHeight - popH - pad));
+		const top = Math.max(
+			pad,
+			Math.min(preferredTop, document.documentElement.clientHeight - popH - pad),
+		);
 		popover.style.top = `${top + window.scrollY}px`;
 		popover.style.left = `${left}px`;
 	}
