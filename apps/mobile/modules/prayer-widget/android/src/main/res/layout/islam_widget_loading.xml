@@ -3,7 +3,7 @@
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/islam_widget_paper"
+    android:background="@drawable/islam_widget_sunset"
     android:gravity="center_vertical"
     android:orientation="vertical"
     android:padding="16dp">
@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:text="@string/islam_widget_name"
-        android:textColor="@color/islam_widget_ink"
+        android:textColor="#fff4e0"
         android:textSize="19sp" />
 
     <TextView
@@ -21,6 +21,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="@string/islam_widget_loading"
-        android:textColor="@color/islam_widget_muted"
+        android:textColor="#ffe7cc"
         android:textSize="13sp" />
 </LinearLayout>

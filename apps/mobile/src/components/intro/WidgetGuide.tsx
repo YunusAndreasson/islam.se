@@ -9,7 +9,8 @@ import { useLocation } from '@/lib/location/context';
 import { useSettings } from '@/lib/settings/context';
 import { buildPayloadAt } from '@/widget/payload';
 import { observeWidgetPin, requestWidgetPin, supportsWidgetPin } from '@/widget/placement';
-import { useColors } from '@/theme/useColors';
+import { startOfZoneDay, zoneDayLength } from '@/lib/zone-time';
+import { useActiveScheme, useColors } from '@/theme/useColors';
 import { mono, radius, space, type } from '@/theme/tokens';
 import { useReadingColumn } from '@/theme/window-layout';
 import { PreviewPhoto } from './PreviewPhoto';
@@ -23,7 +24,16 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
   const column = useReadingColumn();
   const { coords, label } = useLocation();
   const { settings } = useSettings();
-  const payload = buildPayloadAt(coords, settings, now, label);
+  const scheme = useActiveScheme();
+  const [size, setSize] = useState('Mellan');
+  const [moment, setMoment] = useState('Nu');
+  const start = startOfZoneDay(now);
+  const fraction = moment === 'Morgon' ? 0.25 : moment === 'Kväll' ? 0.75 : 0.5;
+  const at = moment === 'Nu' ? now : start + zoneDayLength(start) * fraction;
+  const payload = buildPayloadAt(coords, settings, at, label);
+  const colors = payload.sky?.[scheme];
+  const small = size === 'Liten';
+  const large = size === 'Stor';
   const google = Platform.OS === 'android';
   const [mode, setMode] = useState<'loading' | 'pin' | 'manual'>(google ? 'loading' : 'manual');
   const [busy, setBusy] = useState(false);
@@ -72,15 +82,21 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
   }
   const ink = { color: c.ink };
   const muted = { color: c.inkMuted };
-  const minutes = Math.max(0, Math.round(((payload.nextAtMs ?? now) - now) / 60000));
-  const nextLabel = payload.nextIsTomorrow ? 'Nästa bön i morgon' : 'Nästa bön';
-  const solar = payload.solar;
-  const graphWidth = 100;
-  const graphHeight = 48;
-  const x = (progress: number) => 7 + (graphWidth - 14) * progress;
-  const y = (altitude: number) => altitude >= 0
-    ? 32 - 25 * Math.min(1, altitude / 64)
-    : 32 + 9 * Math.min(1, -altitude / 45);
+  const minutes = Math.max(0, Math.round(((payload.nextAtMs ?? at) - at) / 60000));
+  const marker = payload.nextKey === 'sunrise';
+  const nextLabel = payload.nextIsTomorrow ? 'Nästa bön i morgon' : marker ? 'Soluppgång' : 'Nästa bön';
+  const name = marker ? 'Fajr slutar' : payload.nextArabic;
+  const sunrise = payload.rows.find(row => row.isMarker);
+  const choice = (values: string[], selected: string, select: (value: string) => void) => (
+    <View style={[styles.choices, { backgroundColor: c.paperSunken }]}>
+      {values.map(value => (
+        <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: selected === value }}
+          style={[styles.choice, selected === value && { backgroundColor: c.surface }]} onPress={() => select(value)}>
+          <Text style={[type.caption, selected === value ? ink : muted]}>{value}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
   const target = google ? 48 : 44;
   return <Modal visible onRequestClose={close}>
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}>
@@ -91,57 +107,74 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
         </Pressable>
         <ScrollView contentContainerStyle={styles.content}>
           <Text accessibilityRole="header" style={[type.title, ink]}>Bönetider på{'\n'}{google ? 'startskärmen' : 'hemskärmen'}</Text>
-          <View accessible accessibilityLabel={`Bönetider för ${label}, ${nextLabel.toLowerCase()} ${payload.nextArabic} ${payload.nextTime}${payload.nextIsTomorrow ? '. Bönetider för i dag.' : ''}`}
+          {choice(['Liten', 'Mellan', 'Stor'], size, setSize)}
+          <View accessible accessibilityLabel={`Bönetider för ${label}, ${nextLabel.toLowerCase()} ${name} ${payload.nextTime}${payload.nextIsTomorrow && !small ? '. Bönetider för i dag.' : ''}`}
             style={[styles.backdrop, { borderColor: c.hairline }]}>
             <PreviewPhoto testID="widget-preview-photo" />
-            <View style={[styles.widget, { backgroundColor: c.paper, borderColor: c.hairline }]}>
-              <View style={styles.context}>
-                <Text style={[type.caption, ink]}>{label}</Text>
-                <Text style={[type.caption, muted]}>{payload.hijri}</Text>
-              </View>
+            <View style={[styles.widget, { backgroundColor: c.paper, borderColor: c.hairline },
+              small && { width: 167, alignSelf: 'center' },
+              colors && { backgroundImage: [{ type: 'linear-gradient', direction: 'to bottom',
+                colorStops: [{ color: colors[0] }, { color: colors[1] }] }] }]}>
+              {!small && <View style={styles.context}>
+                <Text numberOfLines={1} style={[type.caption, ink, { flexShrink: 1 }]}>{label}</Text>
+                <Text style={[type.caption, ink]}>{payload.hijri}</Text>
+              </View>}
               <View style={styles.context}>
                 <View style={styles.hero}>
-                  <Text style={[type.caption, muted]}>{nextLabel}</Text>
-                  <Text style={[type.headline, mono, styles.time, ink]}>{payload.nextArabic} {payload.nextTime}</Text>
-                  {payload.nextAtMs != null && <Text style={[type.caption, { color: c.highlightText }]}>
+                  <Text style={[type.caption, ink]}>{nextLabel}</Text>
+                  <Text adjustsFontSizeToFit numberOfLines={small ? 2 : 1}
+                    style={[type.headline, mono, styles.time, ink, small && type.title]}>
+                    {name + (small ? '\n' : '  ') + payload.nextTime}
+                  </Text>
+                  {payload.nextAtMs != null && <Text style={[type.caption, mono, ink]}>
                     om {minutes >= 60 ? Math.floor(minutes / 60) + ' tim ' : ''}{minutes % 60} min
                   </Text>}
                 </View>
-                {solar && <View style={{ direction: 'ltr', width: graphWidth, height: graphHeight, borderRadius: radius.sm, backgroundColor: c.surface }}>
-                  <View style={[styles.line, { left: x(0), top: y(0), width: x(1) - x(0), backgroundColor: c.hairline }]} />
-                  {solar.altitudes.slice(1).map((altitude, index) => {
-                    const x1 = x(index / (solar.altitudes.length - 1));
-                    const x2 = x((index + 1) / (solar.altitudes.length - 1));
-                    const y1 = y(solar.altitudes[index]!);
-                    const y2 = y(altitude);
-                    const width = Math.hypot(x2 - x1, y2 - y1);
-                    return <View key={index} style={[styles.line, { width: width + 0.5,
-                      left: (x1 + x2 - width) / 2, top: (y1 + y2) / 2, backgroundColor: c.highlightText,
-                      transform: [{ rotate: Math.atan2(y2 - y1, x2 - x1) + 'rad' }],
-                    }]} />;
-                  })}
-                  <View style={{ position: 'absolute', left: x(solar.progress) - 3, top: y(solar.altitude) - 3,
-                    width: 6, height: 6, borderRadius: 3, backgroundColor: c.highlightText }} />
+                {colors && <View style={[styles.horizon, { backgroundColor: colors[2] }, small && styles.smallHorizon]}>
+                  <View style={[styles.sun, { backgroundColor: colors[2],
+                    transform: [{ translateY: -Math.max(-8, Math.min(20, (payload.solar?.altitude ?? 0) * 0.4)) },
+                      { scale: (payload.solar?.altitude ?? 0) < -12 ? 0.25 : small ? 0.55 : 1 }] }]} />
                 </View>}
               </View>
-              <View style={[styles.table, { borderColor: c.hairline }]}>
-                {payload.nextIsTomorrow && <Text style={[type.caption, muted]}>I dag</Text>}
-                <View style={styles.schedule}>
-                  {payload.rows.filter(row => !row.isMarker).map(row => {
-                    const tint = { color: row.isCurrent ? c.highlightText : c.ink };
-                    return <View key={row.key} style={[styles.cell, row.isCurrent && { backgroundColor: c.highlightSoft }]}>
-                      <Text style={[type.caption, tint]}>{row.arabic}</Text><Text style={[type.caption, mono, tint]}>{row.time}</Text>
-                    </View>;
-                  })}
+              {small ? <Text numberOfLines={1} style={[type.caption, ink]}>{label}</Text> : (
+                <View style={[styles.table, { borderColor: c.hairline }]}>
+                  {payload.nextIsTomorrow && <Text style={[type.caption, ink]}>I dag</Text>}
+                  <View style={[styles.schedule, large && { flexDirection: 'column' }]}>
+                    {payload.rows.filter(row => !row.isMarker).map(row => (
+                      <View key={row.key} style={[styles.cell, large && styles.row, row.isCurrent && { backgroundColor: '#ffffff30' }]}>
+                        <Text style={[type.caption, ink, row.isNext && { fontWeight: '700' }]}>{row.arabic}</Text>
+                        <Text style={[type.caption, mono, ink]}>{row.time}</Text>
+                      </View>
+                    ))}
+                  </View>
+                  {large && <>
+                    <View style={styles.context}>
+                      {sunrise && !marker && <Text style={[type.caption, ink]}>Soluppgång {sunrise.time}</Text>}
+                      {!(payload.nextIsTomorrow && payload.nextKey === 'fajr') &&
+                        <Text style={[type.caption, ink]}>Fajr i morgon {payload.tomorrowFajr}</Text>}
+                    </View>
+                    <View style={styles.context}>
+                      <Text style={[type.bodyStrong, ink]}>Qibla</Text>
+                      <Text style={[type.bodyStrong, ink]}>Kalender</Text>
+                    </View>
+                  </>}
                 </View>
-              </View>
+              )}
             </View>
           </View>
+          {choice(['Nu', 'Morgon', 'Mitt på dagen', 'Kväll'], moment, setMoment)}
+          <Text style={[type.caption, muted]}>
+            {small ? 'Se nästa tid och hur länge det är kvar.' : large ? 'Planera dagen och öppna Qibla eller kalendern direkt.' : 'Se dagens fem böner och tryck på en tid för att utforska den.'}
+          </Text>
+          {google && <Text style={[type.caption, muted]}>Håll ned widgeten på startskärmen och dra i kanterna för att ändra storlek.</Text>}
           {mode === 'manual' && (google ? android : ios).map((line, i) =>
             <View key={line} accessible accessibilityLabel={`${i + 1}. ${line}`} style={styles.step}>
               <Text style={[type.bodyStrong, { color: c.accent }]}>{i + 1}.</Text>
               <Text style={[type.body, muted, { flex: 1 }]}>{line}</Text>
             </View>)}
+          {!google && <Text style={[type.body, muted]}>
+            På låsskärmen håller du ned, väljer Anpassa och sedan Låsskärm. Tryck på widgetområdet och välj islam.se.
+          </Text>}
         </ScrollView>
         {mode === 'pin' && <FirstRunButton filled label="Lägg till widget" disabled={busy} onPress={() => void pin()} />}
         {google && mode === 'manual' && <FirstRunButton filled label="Klart" onPress={close} />}
@@ -159,13 +192,18 @@ const styles = StyleSheet.create({
   backdrop: { overflow: 'hidden', borderWidth: 1, borderRadius: radius.xl, minHeight: 192, justifyContent: 'center', marginVertical: space.sm },
   widget: { margin: space.lg, gap: space.sm, borderRadius: radius.lg, borderWidth: 1, padding: space.lg },
   context: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: space.xs },
-  hero: { flexGrow: 1, flexBasis: 125, gap: 2 },
+  hero: { flex: 1, gap: 2 },
+  choices: { flexDirection: 'row', borderRadius: radius.lg, padding: 3 },
+  choice: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg },
+  horizon: { width: 52, height: 1, alignItems: 'center', justifyContent: 'center' },
+  smallHorizon: { position: 'absolute', right: 0, top: 16, width: 26 },
+  sun: { width: 24, height: 24, borderRadius: radius.round },
+  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: space.xs },
   // The widget's own numeral, drawn the way the real widget draws it — a mock of another
   // surface, so it is not a tier of this app's scale.
   time: { fontSize: 22, lineHeight: 28 },
   table: { paddingTop: space.xs, borderTopWidth: StyleSheet.hairlineWidth, gap: space.xs },
   schedule: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   cell: { alignItems: 'center', flexGrow: 1, paddingHorizontal: space.xs, paddingVertical: 2, borderRadius: radius.sm },
-  line: { position: 'absolute', height: 1 },
   step: { flexDirection: 'row', gap: space.sm, alignItems: 'baseline', paddingHorizontal: space.xs },
 });

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="se.islam.widget.WidgetDetailActivity"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:initialLayout="@layout/islam_widget_loading"
     android:previewLayout="@layout/islam_widget_preview"
     android:description="@string/islam_widget_description"

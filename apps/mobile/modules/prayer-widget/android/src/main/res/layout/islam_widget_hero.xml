@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:id="@+id/widget_headline"
     android:orientation="horizontal"
     android:gravity="center_vertical">
 
@@ -49,11 +50,5 @@
             android:textSize="13sp" />
     </LinearLayout>
 
-    <ImageView
-        android:id="@+id/widget_solar"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="8dp"
-        android:layout_weight="0.75"
-        android:scaleType="fitXY" />
+
 </LinearLayout>

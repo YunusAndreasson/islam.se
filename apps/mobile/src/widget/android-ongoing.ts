@@ -58,7 +58,7 @@ export function applyOngoingPrayerNotification(
       autoCancel: false,
       url: PRAYER_COUNTDOWN_URL,
       timeoutAfter: remaining,
-      title: `${props.isMarker ? 'Nästa tid' : 'Nästa bön'}: ${props.nextArabic}`,
+      title: `${props.isMarker ? 'Fajr slutar' : 'Nästa bön: ' + props.nextArabic}`,
       text: `${props.nextTime} · ${props.nextSwedish}`,
     });
     appliedKey = key;

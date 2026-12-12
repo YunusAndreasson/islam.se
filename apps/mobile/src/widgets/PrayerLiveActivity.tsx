@@ -17,7 +17,7 @@
 // next prayer or ends it. The current sync ends each activity immediately with delayed
 // Lock Screen dismissal at prayer time. This guarantees expiry while suspended, but
 // removes Dynamic Island immediately; those layouts remain available for active activities.
-import { HStack, Spacer, Text, VStack } from '@expo/ui/swift-ui';
+import { HStack, ProgressView, Spacer, Text, VStack } from '@expo/ui/swift-ui';
 import {
   font,
   foregroundStyle,
@@ -112,7 +112,7 @@ function PrayerLiveActivityLayout(
   const time = typeof p.nextTime === 'string' && p.nextTime ? p.nextTime : '–';
   const nextAtMs = typeof p.nextAtMs === 'number' ? p.nextAtMs : null;
   const startedAtMs = typeof p.startedAtMs === 'number' ? p.startedAtMs : null;
-  const kindLabel = p.isMarker === true ? 'NÄSTA TID' : 'NÄSTA BÖN';
+  const kindLabel = p.isMarker === true ? 'FAJR SLUTAR' : 'NÄSTA BÖN';
   // The prayer has arrived (ActivityKit passed the staleDate): the countdown would only say
   // 0:00, so the views below say what has happened and what comes after it instead.
   const stale = environment?.isStale === true;
@@ -212,8 +212,12 @@ function PrayerLiveActivityLayout(
             <Text modifiers={[font({ size: 13 }), foregroundStyle(C.inkMuted)]}>{swedish}</Text>
           ) : null}
           <Spacer />
-          {countdown(15, C.inkMuted)}
+          {countdown(21, C.ink)}
         </HStack>
+        {nextAtMs != null && startedAtMs != null && startedAtMs < nextAtMs && !dimmed ? (
+          <ProgressView countsDown timerInterval={{ lower: new Date(startedAtMs), upper: new Date(nextAtMs) }}
+            modifiers={[padding({ top: 4 })]} />
+        ) : null}
       </VStack>
     ),
     // The `small` activity family — CarPlay and the Apple Watch Smart Stack, which

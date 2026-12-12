@@ -7,6 +7,7 @@ import type { WidgetTimelineEntry } from 'expo-widgets';
 import type { LatLng } from '@/lib/prayer-times';
 import { computePrayerTimes, PRAYER_ORDER } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
+import { sunAltitudeDeg } from '@/lib/solar/sun';
 import { addZoneDays, startOfZoneDay, zonePrayerDate } from '@/lib/zone-time';
 import { buildPayloadAt, type WidgetPayload, widgetSolarDay } from './payload';
 
@@ -18,13 +19,13 @@ export type PrayerTimelineEntry = WidgetTimelineEntry<WidgetPayload>;
  *  only the app can produce a fresh one and the app may not have been opened. At the
  *  old 36 h that left the widget frozen on a stale "next prayer" after a day and a
  *  half away, while `.atEnd` re-requested against the (budgeted) background reload
- *  allowance. Five days covers a working week away from the app; the cost is ~36
- *  small entries in the shared UserDefaults instead of ~13. A terminal placeholder
+ *  allowance. Five days covers a working week away from the app; additional sky
+ *  transitions fit within the shared storage budget. A terminal placeholder
  *  clears the schedule at the horizon, even if the app/background task never runs.
  *  The next foreground re-pushes from `now`. */
 const SPAN_DAYS = 5;
 const SPAN_MS = SPAN_DAYS * 24 * 60 * 60 * 1000;
-/** Enough for two-hour solar updates, prayer boundaries and DST headroom. */
+/** Enough for solar phase transitions, prayer boundaries and DST headroom. */
 const MAX_ENTRIES = 112;
 
 /**
@@ -68,6 +69,7 @@ export function buildTimeline(
   };
 
   const boundaries = new Set<number>([now]);
+  const skyUpdates = new Set<number>();
   const horizon = now + SPAN_MS;
 
   // Include yesterday for prayers that still fall within the span. Day SPAN_DAYS is the last one that can still
@@ -93,13 +95,35 @@ export function buildTimeline(
     if (dayStart > now) boundaries.add(dayStart);
     const nextStart = addZoneDays(dayStart, 1);
     if (includeSolarUpdates) {
-      for (let at = dayStart + 7_200_000; at < nextStart && at < horizon; at += 7_200_000) {
-        if (at > now) boundaries.add(at);
+      // Bracket crossings with the daily samples, then refine to within a minute.
+      // Linear interpolation alone can land on the wrong side of a long twilight.
+      const { altitudes } = resolveSolar(dayStart);
+      const step = (nextStart - dayStart) / (altitudes.length - 1);
+      for (let i = 1; i < altitudes.length; i++) {
+        const a = altitudes[i - 1]!, b = altitudes[i]!;
+        for (const threshold of [-12, -2, 4, 25]) {
+          if ((a < threshold) === (b < threshold)) continue;
+          let lo = dayStart + step * (i - 1);
+          let hi = lo + step;
+          while (hi - lo > 60_000) {
+            const mid = Math.floor((hi + lo) / 2);
+            const altitude = sunAltitudeDeg(coords.latitude, coords.longitude, new Date(mid));
+            if ((altitude < threshold) === (a < threshold)) lo = mid;
+            else hi = mid;
+          }
+          const at = Math.ceil(hi);
+          if (at > now && at < horizon) skyUpdates.add(at);
+        }
       }
     }
     dayStart = nextStart;
   }
 
+  // Reserve every schedule boundary and expiry before spending slots on artwork.
+  for (const at of skyUpdates) {
+    if (boundaries.size >= MAX_ENTRIES - 1) break;
+    if (![...boundaries].some(t => t >= at && t - at < 300_000)) boundaries.add(at);
+  }
   const entries = [...boundaries]
     .sort((a, b) => a - b)
     .slice(0, MAX_ENTRIES - 1)

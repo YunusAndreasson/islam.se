@@ -93,3 +93,15 @@ it('identifies tomorrow’s next prayer beside today’s timetable after Isha', 
   expect(screen.getByText('I dag', { includeHiddenElements: true })).toBeTruthy();
   expect(screen.getByLabelText(/nästa bön i morgon Fajr.*Bönetider för i dag/i)).toBeTruthy();
 });
+
+it('previews different sizes and moments without requesting placement', async () => {
+  jest.mocked(supportsWidgetPin).mockResolvedValue(true);
+  await show();
+  await fireEvent.press(screen.getByText('Stor'));
+  expect(screen.getByText('Qibla', { includeHiddenElements: true })).toBeTruthy();
+  await fireEvent.press(screen.getByText('Kväll'));
+  expect(screen.getByRole('button', { name: 'Kväll' }).props.accessibilityState.selected).toBe(true);
+  await fireEvent.press(screen.getByText('Liten'));
+  expect(screen.queryByText('Qibla', { includeHiddenElements: true })).toBeNull();
+  expect(requestWidgetPin).not.toHaveBeenCalled();
+});

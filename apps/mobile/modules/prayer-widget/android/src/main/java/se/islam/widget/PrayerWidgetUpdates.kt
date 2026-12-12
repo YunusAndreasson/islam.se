@@ -90,7 +90,8 @@ internal object PrayerWidgetUpdates {
 
     ids.forEach { id ->
       manager.updateAppWidget(id, PrayerWidgetViews.render(context, manager.getAppWidgetOptions(id),
-        current, snapshot?.optString("theme"), status, now))
+        current, snapshot?.optString("theme"), status, now, snapshot?.optJSONArray("skies"),
+        details(context).getString(id.toString(), "automatic")))
     }
   }
 

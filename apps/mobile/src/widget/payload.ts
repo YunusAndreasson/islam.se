@@ -4,6 +4,7 @@
 // screens use, so the widget can never show a different schedule than the app. The
 // iOS widget UI (src/widgets/PrayerTimesWidget.tsx) consumes a WidgetPayload as its
 // props; the timeline builder (./timeline.ts) calls buildPayloadAt once per segment.
+import { skyAt } from './sky';
 import { prayerDateKey } from '@/lib/prayer-preview';
 import { formatGregorian, formatHijri } from '@/lib/hijri';
 import {
@@ -84,6 +85,9 @@ export interface WidgetPayload {
   nextAtMs: number | null;
   /** True when the event occurs on tomorrow's civil date in the display zone. */
   nextIsTomorrow: boolean;
+  nextKey?: PrayerKey;
+  previousAtMs?: number;
+  sky?: ReturnType<typeof skyAt>;
   nextDayKey?: PrayerKey;
   /** The hero may count down to a slot outside the displayed rows. */
   previousDayNextKey?: PrayerKey;
@@ -162,6 +166,9 @@ export function buildPayloadAt(
     gregorian: formatGregorian(date),
     hijri: formatHijri(civilDay, settings.hijriOffset),
     rows,
+    ...(next ? { nextKey: next.key } : {}),
+    ...(current ? { previousAtMs: current.at } : {}),
+    sky: skyAt(altitude, rising),
     nextArabic,
     nextSwedish,
     nextTime,

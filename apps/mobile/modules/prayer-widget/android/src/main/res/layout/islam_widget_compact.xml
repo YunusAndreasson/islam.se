@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:id="@+id/widget_headline"
     android:orientation="vertical">
 
     <TextView
@@ -50,21 +51,6 @@
         android:textDirection="ltr"
         android:textSize="15sp" />
 
-    <ImageView
-        android:id="@id/widget_solar"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="9dp"
-        android:scaleType="fitXY" />
 
-    <TextView
-        android:id="@id/widget_hijri"
-        android:textAlignment="viewStart"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
-        android:ellipsize="end"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:textSize="10sp" />
+
 </LinearLayout>

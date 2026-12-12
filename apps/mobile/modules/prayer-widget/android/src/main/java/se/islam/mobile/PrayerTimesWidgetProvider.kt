@@ -31,6 +31,9 @@ class PrayerTimesWidgetProvider : AppWidgetProvider() {
   }
 
   override fun onDeleted(context: Context, ids: IntArray) {
+    val preferences = se.islam.widget.details(context).edit()
+    ids.forEach { preferences.remove(it.toString()) }
+    preferences.apply()
     PlacementReceipts.observe(context)
   }
 

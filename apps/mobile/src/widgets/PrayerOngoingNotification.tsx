@@ -13,7 +13,7 @@ function PrayerOngoingNotificationLayout(
   'widget';
   const color = environment.colorScheme === 'dark' ? '#e8e3d8' : '#1a1712';
   const muted = environment.colorScheme === 'dark' ? '#c1c6d4' : '#6f6456';
-  const heading = `${props.isMarker ? 'Nästa tid' : 'Nästa bön'}: ${props.nextArabic} ${props.nextTime}`;
+  const heading = `${props.isMarker ? 'Fajr slutar' : 'Nästa bön: ' + props.nextArabic} ${props.nextTime}`;
   return {
     collapsed: (
       <Column modifiers={[paddingAll(4)]}>

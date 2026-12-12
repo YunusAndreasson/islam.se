@@ -6,6 +6,7 @@ import type { LatLng } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import { getDisplayZone } from '@/lib/zone-time';
 import type { WidgetPayload } from './payload';
+import { skies } from './sky';
 import { buildTimeline, SPAN_MS } from './timeline';
 
 /** From `fromMs` until the next entry begins, the widget shows `payload`. */
@@ -15,6 +16,7 @@ export interface AndroidWidgetEntry {
 }
 
 export interface AndroidWidgetSnapshot {
+  skies?: typeof skies;
   timeZone?: string;
   theme?: PrayerSettings['theme'];
   /** In time order; the first begins at the moment the snapshot was built. */
@@ -36,6 +38,7 @@ export function buildAndroidSnapshot(
   now: number = Date.now(),
 ): AndroidWidgetSnapshot {
   return {
+    skies,
     timeZone: getDisplayZone(),
     theme: settings.theme,
     entries: buildTimeline(coords, settings, location, now, false).map((entry) => ({

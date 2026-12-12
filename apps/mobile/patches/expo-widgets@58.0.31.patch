@@ -1,7 +1,7 @@
-diff --git i/android/src/main/java/expo/modules/widgets/ExpoWidgetsAppWidgetProvider.kt w/android/src/main/java/expo/modules/widgets/ExpoWidgetsAppWidgetProvider.kt
-index 84c025f..cd7dee1 100644
---- i/android/src/main/java/expo/modules/widgets/ExpoWidgetsAppWidgetProvider.kt
-+++ w/android/src/main/java/expo/modules/widgets/ExpoWidgetsAppWidgetProvider.kt
+diff --git a/android/src/main/java/expo/modules/widgets/ExpoWidgetsAppWidgetProvider.kt b/android/src/main/java/expo/modules/widgets/ExpoWidgetsAppWidgetProvider.kt
+index 84c025ff457c29bbdcf6c3f4752cfd5e2238d28c..cd7dee1f5e709d70192bda3942612395043404b4 100644
+--- a/android/src/main/java/expo/modules/widgets/ExpoWidgetsAppWidgetProvider.kt
++++ b/android/src/main/java/expo/modules/widgets/ExpoWidgetsAppWidgetProvider.kt
 @@ -1,12 +1,15 @@
  package expo.modules.widgets
  
@@ -44,10 +44,10 @@ index 84c025f..cd7dee1 100644
      super.onReceive(context, intent)
    }
  }
-diff --git i/android/src/main/java/expo/modules/widgets/ExpoWidgetsPeekWidget.kt w/android/src/main/java/expo/modules/widgets/ExpoWidgetsPeekWidget.kt
-index edabde8..1d499be 100644
---- i/android/src/main/java/expo/modules/widgets/ExpoWidgetsPeekWidget.kt
-+++ w/android/src/main/java/expo/modules/widgets/ExpoWidgetsPeekWidget.kt
+diff --git a/android/src/main/java/expo/modules/widgets/ExpoWidgetsPeekWidget.kt b/android/src/main/java/expo/modules/widgets/ExpoWidgetsPeekWidget.kt
+index edabde8f51b3bd9162b634e46f2f09686c3a3b8a..1d499beb668119498be80e66adf90761a11d2a93 100644
+--- a/android/src/main/java/expo/modules/widgets/ExpoWidgetsPeekWidget.kt
++++ b/android/src/main/java/expo/modules/widgets/ExpoWidgetsPeekWidget.kt
 @@ -3,12 +3,17 @@ package expo.modules.widgets
  
  import android.annotation.SuppressLint
@@ -96,10 +96,30 @@ index edabde8..1d499be 100644
 +    return root
    }
  }
-diff --git i/ios/LiveActivityFactory.swift w/ios/LiveActivityFactory.swift
-index 29e4f15..a2a8255 100644
---- i/ios/LiveActivityFactory.swift
-+++ w/ios/LiveActivityFactory.swift
+diff --git a/android/src/main/java/expo/modules/widgets/notifications/CustomNotificationBuilder.kt b/android/src/main/java/expo/modules/widgets/notifications/CustomNotificationBuilder.kt
+index 82cabeaa5dc7d73ace29c813d3a7e3e64a1c2972..b486b12aed88cacd22c93c8358673767454a43ca 100644
+--- a/android/src/main/java/expo/modules/widgets/notifications/CustomNotificationBuilder.kt
++++ b/android/src/main/java/expo/modules/widgets/notifications/CustomNotificationBuilder.kt
+@@ -39,7 +39,14 @@ internal object CustomNotificationBuilder {
+ 
+     options.title?.let(builder::setContentTitle)
+     options.text?.let(builder::setContentText)
+-    options.timeoutAfter?.let(builder::setTimeoutAfter)
++    val target = (state.props?.get("nextAtMs") as? Number)?.toLong()
++    if (state.name == "PrayerOngoingNotification" && target != null) {
++      // The system owns the ticking header even if the React process exits.
++      builder.setWhen(target).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
++        .setTimeoutAfter((target - System.currentTimeMillis()).coerceAtLeast(1L))
++    } else {
++      options.timeoutAfter?.let(builder::setTimeoutAfter)
++    }
+     resolveColor(context, options.color)?.let { builder.color = it }
+     contentIntent(context, state.tag, options.url)?.let(builder::setContentIntent)
+     builder.addExtras(state.toExtras())
+diff --git a/ios/LiveActivityFactory.swift b/ios/LiveActivityFactory.swift
+index 29e4f1566d188665e301d32bc1ad85640f83e68c..a2a8255292ecfc5d51d7435075003aeeb6fc9a89 100644
+--- a/ios/LiveActivityFactory.swift
++++ b/ios/LiveActivityFactory.swift
 @@ -40,9 +40,10 @@ final class LiveActivityFactory: SharedObject {
      let activities = Activity<LiveActivityAttributes>.activities
        // Filter LiveActivity instances for activities that don't match the factory's name.
@@ -114,10 +134,10 @@ index 29e4f15..a2a8255 100644
      let activeIDs = Set(activities.map(\.id))
      instances = instances.filter { activeIDs.contains($0.key) }
  
-diff --git i/plugin/build/android/withAndroidWidgetManifest.js w/plugin/build/android/withAndroidWidgetManifest.js
-index d30d483..9a83c6e 100644
---- i/plugin/build/android/withAndroidWidgetManifest.js
-+++ w/plugin/build/android/withAndroidWidgetManifest.js
+diff --git a/plugin/build/android/withAndroidWidgetManifest.js b/plugin/build/android/withAndroidWidgetManifest.js
+index d30d483e869c78e5f0f279f8bbd6b24e59af052f..9a83c6e166dfcd8ce302fd4a3bf539509879beb2 100644
+--- a/plugin/build/android/withAndroidWidgetManifest.js
++++ b/plugin/build/android/withAndroidWidgetManifest.js
 @@ -37,7 +37,11 @@ const createWidgetReceiver = (widget)=>{
                          $: {
                              'android:name': EXPO_WIDGETS_INTERACTION_ACTION
@@ -131,10 +151,30 @@ index d30d483..9a83c6e 100644
                  ]
              }
          ],
-diff --git i/plugin/src/android/withAndroidWidgetManifest.ts w/plugin/src/android/withAndroidWidgetManifest.ts
-index d7d8cf7..3762a34 100644
---- i/plugin/src/android/withAndroidWidgetManifest.ts
-+++ w/plugin/src/android/withAndroidWidgetManifest.ts
+diff --git a/plugin/build/ios/withWidgetSourceFiles.js b/plugin/build/ios/withWidgetSourceFiles.js
+index a43f48f6ac5697dae18a30e69b76030e1505e0cb..043650cefd1c182947c10e58e35e6c959f986e33 100644
+--- a/plugin/build/ios/withWidgetSourceFiles.js
++++ b/plugin/build/ios/withWidgetSourceFiles.js
+@@ -375,7 +375,14 @@ struct ${widget.name}TimelineProvider: AppIntentTimelineProvider {
+ 
+   func snapshot(for configuration: ${widget.name}ConfigurationAppIntent, in context: Context) async -> ${widget.name}TimelineEntry {
+     let entries = parseTimeline(configuration: configuration)
+-    return entries.first ?? ${widget.name}TimelineEntry(date: Date(), name: "${widget.name}", props: WidgetsLayoutRegistry.initialProps(for: "${widget.name}"), entryIndex: nil, configuration: configuration)
++    let now = Date()
++    if let current = entries.last(where: { $0.date <= now }), current.props?["status"] == nil, current.entryIndex != nil {
++      return current
++    }
++    if context.isPreview && "${widget.name}" == "PrayerTimesWidget" {
++      return ${widget.name}TimelineEntry(date: now, name: "${widget.name}", props: ["gallery": true], entryIndex: nil, configuration: configuration)
++    }
++    return entries.last(where: { $0.date <= now }) ?? ${widget.name}TimelineEntry(date: Date(), name: "${widget.name}", props: WidgetsLayoutRegistry.initialProps(for: "${widget.name}"), entryIndex: nil, configuration: configuration)
+   }
+ 
+   func timeline(for configuration: ${widget.name}ConfigurationAppIntent, in context: Context) async -> Timeline<${widget.name}TimelineEntry> {
+diff --git a/plugin/src/android/withAndroidWidgetManifest.ts b/plugin/src/android/withAndroidWidgetManifest.ts
+index d7d8cf70e8a9ae28bfbb975f1a5cfd37d2bd15bb..3762a348d08fcbb595afbbc0c904a4f4360af974 100644
+--- a/plugin/src/android/withAndroidWidgetManifest.ts
++++ b/plugin/src/android/withAndroidWidgetManifest.ts
 @@ -53,6 +53,10 @@ const createWidgetReceiver = (widget: WidgetConfig): ManifestReceiver => {
                'android:name': EXPO_WIDGETS_INTERACTION_ACTION,
              },
@@ -146,3 +186,23 @@ index d7d8cf7..3762a34 100644
          ],
        },
      ],
+diff --git a/plugin/src/ios/withWidgetSourceFiles.ts b/plugin/src/ios/withWidgetSourceFiles.ts
+index 33a8283dda4344993aac2f42828abce2671a37b8..e1bc65a477865b5e6af0404e08dbd5e224e06e65 100644
+--- a/plugin/src/ios/withWidgetSourceFiles.ts
++++ b/plugin/src/ios/withWidgetSourceFiles.ts
+@@ -409,7 +409,14 @@ struct ${widget.name}TimelineProvider: AppIntentTimelineProvider {
+ 
+   func snapshot(for configuration: ${widget.name}ConfigurationAppIntent, in context: Context) async -> ${widget.name}TimelineEntry {
+     let entries = parseTimeline(configuration: configuration)
+-    return entries.first ?? ${widget.name}TimelineEntry(date: Date(), name: "${widget.name}", props: WidgetsLayoutRegistry.initialProps(for: "${widget.name}"), entryIndex: nil, configuration: configuration)
++    let now = Date()
++    if let current = entries.last(where: { $0.date <= now }), current.props?["status"] == nil, current.entryIndex != nil {
++      return current
++    }
++    if context.isPreview && "${widget.name}" == "PrayerTimesWidget" {
++      return ${widget.name}TimelineEntry(date: now, name: "${widget.name}", props: ["gallery": true], entryIndex: nil, configuration: configuration)
++    }
++    return entries.last(where: { $0.date <= now }) ?? ${widget.name}TimelineEntry(date: Date(), name: "${widget.name}", props: WidgetsLayoutRegistry.initialProps(for: "${widget.name}"), entryIndex: nil, configuration: configuration)
+   }
+ 
+   func timeline(for configuration: ${widget.name}ConfigurationAppIntent, in context: Context) async -> Timeline<${widget.name}TimelineEntry> {

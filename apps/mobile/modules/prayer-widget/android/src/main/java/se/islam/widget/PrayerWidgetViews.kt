@@ -9,7 +9,9 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Path
+import android.graphics.LinearGradient
+import android.graphics.RadialGradient
+import android.graphics.Shader
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
@@ -19,6 +21,7 @@ import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
+import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -28,11 +31,11 @@ internal object PrayerWidgetViews {
   private data class Palette(val paper: Int, val ink: Int, val muted: Int, val brass: Int, val rule: Int)
 
   private fun rgb(hex: String) = Color.parseColor(hex)
-  private val light = Palette(rgb("#f6f3ed"), rgb("#1a1712"), rgb("#6f6456"), rgb("#805b1f"), rgb("#ded7ca"))
-  private val dark = Palette(rgb("#161a26"), rgb("#e8e3d8"), rgb("#c1c6d4"), rgb("#fad486"), rgb("#343b4c"))
+  private val light = Palette(rgb("#f6f3ed"), rgb("#191821"), rgb("#403743"), rgb("#633b13"), rgb("#68403743"))
+  private val dark = Palette(rgb("#161a26"), rgb("#fff5e3"), rgb("#e5dfdf"), rgb("#ffda92"), rgb("#62ffffff"))
   private const val HORIZONTAL_PADDING = 14f
 
-  fun render(context: Context, options: Bundle, payload: JSONObject?, preference: String?, status: String?, now: Long): RemoteViews {
+  fun render(context: Context, options: Bundle, payload: JSONObject?, preference: String?, status: String?, now: Long, skies: JSONArray?, detail: String?): RemoteViews {
     val useDark = when (preference) {
       "light" -> false
       "dark" -> true
@@ -47,16 +50,16 @@ internal object PrayerWidgetViews {
     } else null
     if (Build.VERSION.SDK_INT >= 31 && !sizes.isNullOrEmpty() && sizes.size <= 16) {
       return RemoteViews(sizes.associateWith { size ->
-        card(context, palette, useDark, payload, status, now, size.width, size.height)
+        card(context, palette, useDark, payload, status, now, skies, detail, size.width, size.height)
       })
     }
-    return card(context, palette, useDark, payload, status, now,
+    return card(context, palette, useDark, payload, status, now, skies, detail,
       options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 136).toFloat(),
       options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 124).toFloat())
   }
 
   private fun card(context: Context, c: Palette, darkMode: Boolean, payload: JSONObject?, status: String?,
-    now: Long, width: Float, height: Float): RemoteViews {
+    now: Long, skies: JSONArray?, detail: String?, width: Float, height: Float): RemoteViews {
     fun view(layout: Int) = RemoteViews(context.packageName, layout)
     val root = view(R.layout.islam_widget)
     val destination = Intent(Intent.ACTION_VIEW, Uri.parse("islamse:///widget/prayer-times"))
@@ -94,6 +97,11 @@ internal object PrayerWidgetViews {
       return root
     }
 
+    fun link(view: RemoteViews, id: Int, query: String, value: String) {
+      val uri = destination.data!!.buildUpon().appendQueryParameter(query, value).build()
+      view.setOnClickPendingIntent(id, PendingIntent.getActivity(context, 0,
+        Intent(destination).setData(uri), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+    }
     val text = WidgetText(context)
     // The host can round down its reported bounds. Leave clearance for that rounding,
     // and reserve the whole timetable before adding the hero's secondary elements.
@@ -140,27 +148,29 @@ internal object PrayerWidgetViews {
     val nextName = payload.optString("nextArabic")
     val hasNext = nextAt > now && nextName.isNotEmpty()
     val target = payload.optString("nextTime")
+    val marker = payload.optString("nextKey") == "sunrise"
+    val headline = if (marker) "Fajr slutar" else nextName
     val title = when {
       !hasNext -> if (expanded) "Ingen kommande tid" else "Ingen tid"
-      expanded -> "$nextName  $target"
-      else -> nextName
+      expanded -> "$headline  $target"
+      else -> headline
     }
     val requestedTitle = when {
       !hasNext -> 16f
-      large -> 29f
+      large -> 34f
       expanded && roomy -> 27f
-      expanded -> 21f
+      expanded -> 25f
       roomy -> 21f
       else -> 17f
     }
     val titleSize = text.size(requestedTitle, if (expanded && roomy) 32f else if (roomy) 25f else 20f)
-    val compactTime = text.fit(text.size(if (roomy) 37f else 25f, if (roomy) 43f else 29f), contentWidth, listOf(target))
+    val compactTime = text.fit(text.size(if (roomy) 41f else 33f, if (roomy) 46f else 36f), contentWidth, listOf(target))
     val fullTitle = text.fit(titleSize, contentWidth, listOf(title))
     val solar = payload.optJSONObject("solar")
-    val splitWidth = (contentWidth - 8) / 1.75f
-    val splitTitle = text.fit(titleSize, splitWidth, listOf(title))
-    val split = expanded && solar != null && splitTitle >= minOf(fullTitle, 22f)
-    val fittedTitle = if (split) splitTitle else fullTitle
+    if (solar != null && skies != null) {
+      root.setImageViewBitmap(R.id.widget_paper, sky(solar, now, darkMode, skies, width, height))
+    }
+    val fittedTitle = if (expanded) text.fit(titleSize, contentWidth * .78f, listOf(title)) else fullTitle
     var heroHeight = text.line(fittedTitle) + if (expanded) 2 else 3
     if (!expanded && hasNext) heroHeight += text.line(compactTime)
     remaining -= heroHeight
@@ -168,40 +178,34 @@ internal object PrayerWidgetViews {
     val gapUnit = if (flexibleDimensions) 4f else 6f
     val citySize = text.size(if (roomy) 13f else 11f, if (roomy) 17f else 13f)
     val hijriSize = text.size(11f, 15f)
-    val showCity = reserve(maxOf(text.line(citySize), text.line(hijriSize)) + gapUnit)
     val labelSize = text.size(if (roomy) 13f else 11f, if (roomy) 17f else 13f)
-    val showLabel = hasNext && reserve(text.line(labelSize))
-    if (showLabel) heroHeight += text.line(labelSize)
     val timerSize = text.fit(text.size(if (roomy) 16f else 12f, if (roomy) 20f else 15f),
-      if (split) splitWidth else contentWidth, listOf("00:00:00"))
+      contentWidth, listOf("00:00:00"))
+    val tomorrowLabel = hasNext && payload.optBoolean("nextIsTomorrow") && reserve(text.line(labelSize))
     val showTimer = hasNext && reserve(text.line(timerSize) + 2)
-    if (showTimer) heroHeight += text.line(timerSize) + 2
-    val footerLabel = text.size(14f, 18f)
-    val footerTime = text.size(16f, 20f)
-    val showTomorrow = large && reserve(maxOf(text.line(footerLabel), text.line(footerTime)) + gapUnit)
+    val showLabel = tomorrowLabel || (hasNext && roomy && !marker && reserve(text.line(labelSize)))
+    val showCity = detail != "times" && reserve(maxOf(text.line(citySize), text.line(hijriSize)) + gapUnit)
+    val actions = large && reserve(40f)
+    val footerLabel = text.size(12f, 15f)
+    val footerTime = text.size(14f, 17f)
+    fun footerSpace() = large && reserve(maxOf(text.line(footerLabel), text.line(footerTime)) + gapUnit)
+    val sunrise = (0 until (rows?.length() ?: 0)).mapNotNull { rows?.optJSONObject(it) }.find { it.optBoolean("isMarker") }
+    val showSunrise = sunrise != null && !marker && footerSpace()
+    val showTomorrow = !(payload.optBoolean("nextIsTomorrow") && payload.optString("nextKey") == "fajr") && footerSpace()
     val showDivider = expanded && prayers.isNotEmpty() && reserve(gapUnit)
-    val chartHeight = if (split) {
-      when {
-        !flexibleDimensions -> 55f.takeIf { it <= heroHeight + remaining } ?: 0f
-        else -> minOf(heroHeight + remaining, if (tall) 104f else if (large) 78f else 58f)
-          .takeIf { it >= 24 } ?: 0f
-      }
-    } else if (!expanded && solar != null) {
-      val compactChart = if (flexibleDimensions) minOf(44f, remaining - 9) else 44f
-      compactChart.takeIf { it >= 28 && reserve(it + 9) } ?: 0f
-    } else 0f
-    val compactHijri = !expanded && roomy && hijri.isNotEmpty() && reserve(text.line(hijriSize) + 7)
-    if (split && chartHeight > heroHeight) remaining -= chartHeight - heroHeight
-    val extraGap = if (flexibleDimensions) (remaining / 3).coerceIn(0f, 7f) else 0f
+    val gaps = listOf(showCity, showDivider, showSunrise, showTomorrow).count { it }.coerceAtLeast(1)
+    val extraGap = if (flexibleDimensions) (remaining / gaps).coerceIn(0f, 7f) else 0f
 
     if (showCity) {
       val contextLine = view(R.layout.islam_widget_context)
-      contextLine.label(R.id.widget_city, city, c.ink)
+      contextLine.label(R.id.widget_city, if (detail == "hijri") hijri else city, c.ink)
+      if (detail == "hijri") link(contextLine, R.id.widget_city, "shortcut", "manen")
+      link(contextLine, R.id.widget_hijri, "shortcut", "manen")
       contextLine.size(R.id.widget_city, citySize)
       contextLine.label(R.id.widget_hijri, hijri, c.muted)
       contextLine.size(R.id.widget_hijri, hijriSize)
       contextLine.setViewVisibility(R.id.widget_hijri,
-        if (expanded && hijri.isNotEmpty() && text.width(hijri, hijriSize) < contentWidth / 2) View.VISIBLE else View.GONE)
+        if (detail == "automatic" && expanded && hijri.isNotEmpty() && text.width(hijri, hijriSize) < contentWidth / 2) View.VISIBLE else View.GONE)
       add(contextLine)
       gap(gapUnit + extraGap)
     }
@@ -216,9 +220,6 @@ internal object PrayerWidgetViews {
       hero.setViewVisibility(R.id.widget_target_time, if (hasNext) View.VISIBLE else View.GONE)
       hero.label(R.id.widget_target_time, target, c.ink)
       hero.size(R.id.widget_target_time, compactTime)
-      hero.setViewVisibility(R.id.widget_hijri, if (compactHijri) View.VISIBLE else View.GONE)
-      hero.label(R.id.widget_hijri, hijri, c.muted)
-      hero.size(R.id.widget_hijri, hijriSize)
     }
     hero.setViewVisibility(R.id.widget_timer, if (showTimer) View.VISIBLE else View.GONE)
     if (showTimer) {
@@ -227,18 +228,10 @@ internal object PrayerWidgetViews {
       hero.setChronometer(R.id.widget_timer, SystemClock.elapsedRealtime() + nextAt - now, null, true)
       hero.setChronometerCountDown(R.id.widget_timer, true)
     }
-    hero.setViewVisibility(R.id.widget_solar, if (chartHeight > 0) View.VISIBLE else View.GONE)
-    if (chartHeight > 0 && solar != null) {
-      // Match the preview bitmap to its weighted layout so the sun stays circular.
-      val chartWidth = if (expanded) (width - 36) * 0.75f / 1.75f else width - 28
-      val graph = solarGraph(solar, now, darkMode, c, (chartWidth * 2).roundToInt(), (chartHeight * 2).roundToInt())
-      hero.setImageViewBitmap(R.id.widget_solar, graph.bitmap)
-      hero.setContentDescription(R.id.widget_solar, "Solens läge · ${graph.phase}")
-      if (flexibleDimensions) {
-        hero.setViewLayoutHeight(R.id.widget_solar, chartHeight, TypedValue.COMPLEX_UNIT_DIP)
-      }
+    prayers.find { it.optBoolean("isNext") && it.optString("time").length == 5 }?.let {
+      val day = payload.optString("prayerDate")
+      if (day.isNotEmpty()) link(hero, R.id.widget_headline, "preview", "$day/${it.optString("key")}")
     }
-
     add(hero)
     if (!expanded) return root
     if (showDivider) gap(gapUnit + extraGap, line = true)
@@ -249,12 +242,14 @@ internal object PrayerWidgetViews {
       val key = row.optString("key")
       if (day.isNotEmpty() && key.isNotEmpty() && row.optString("time").length == 5) {
         // PendingIntent identity includes the URI. Extras alone would make every cell open the last prayer.
-        val uri = destination.data!!.buildUpon().appendQueryParameter("preview", "$day/$key").build()
-        cell.setOnClickPendingIntent(R.id.widget_cell_content, PendingIntent.getActivity(
-          context, 0, Intent(destination).setData(uri), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+        link(cell, R.id.widget_cell_content, "preview", "$day/$key")
       }
       val current = row.optBoolean("isCurrent")
       val name = row.optString("arabic")
+      if (row.optBoolean("isNext")) {
+        cell.setContentDescription(R.id.widget_cell_name, "$name, nästa bön")
+        cell.setImageViewResource(R.id.widget_cell_fill, R.drawable.islam_widget_next)
+      }
       cell.label(R.id.widget_cell_name, name, if (current) c.brass else c.muted)
       cell.label(R.id.widget_cell_time, row.optString("time"), if (current) c.brass else c.ink)
       cell.size(R.id.widget_cell_name, rowName)
@@ -270,14 +265,25 @@ internal object PrayerWidgetViews {
       if (schedule == null) add(cell) else schedule.addView(R.id.widget_schedule, cell)
     }
     if (schedule != null) add(schedule)
-    if (showTomorrow) {
+    fun footer(label: String, time: String) {
       gap(gapUnit + extraGap, line = true)
       val tomorrow = view(R.layout.islam_widget_large_footer)
-      tomorrow.label(R.id.widget_tomorrow_label, "Fajr i morgon", c.muted)
-      tomorrow.label(R.id.widget_tomorrow, payload.optString("tomorrowFajr", "–"), c.brass)
+      tomorrow.label(R.id.widget_tomorrow_label, label, c.muted)
+      tomorrow.label(R.id.widget_tomorrow, time, c.brass)
       tomorrow.size(R.id.widget_tomorrow_label, footerLabel)
       tomorrow.size(R.id.widget_tomorrow, footerTime)
       add(tomorrow)
+    }
+    if (showSunrise) footer("Soluppgång", sunrise?.optString("time") ?: "–")
+    if (showTomorrow) footer("Fajr i morgon", payload.optString("tomorrowFajr", "–"))
+    if (actions) {
+      val bar = view(R.layout.islam_widget_actions)
+      for ((id, action) in listOf(R.id.widget_qibla to "qibla", R.id.widget_calendar to "calendar")) {
+        bar.setTextColor(id, c.brass)
+        bar.size(id, footerTime)
+        link(bar, id, "shortcut", action)
+      }
+      add(bar)
     }
     return root
   }
@@ -327,9 +333,7 @@ internal object PrayerWidgetViews {
     setPixel(0, 6, color)
   }
 
-  private data class SolarGraph(val bitmap: Bitmap, val phase: String)
-
-  private fun solarGraph(solar: JSONObject, now: Long, darkMode: Boolean, c: Palette, width: Int, height: Int): SolarGraph {
+  private fun sky(solar: JSONObject, now: Long, dark: Boolean, skies: JSONArray, width: Float, height: Float): Bitmap {
     val start = solar.optLong("startMs")
     val end = solar.optLong("endMs")
     val samples = solar.optJSONArray("altitudes")
@@ -341,53 +345,37 @@ internal object PrayerWidgetViews {
     val before = samples?.optDouble(index, 0.0) ?: 0.0
     val after = samples?.optDouble(index + 1, before) ?: before
     val altitude = before + (after - before) * (cursor - index)
+    val rising = after >= before
     val phase = when {
-      altitude >= 0 -> 0
       altitude < -12 -> 3
-      after >= before -> 1
-      else -> 2
+      altitude < -2 -> if (rising) 1 else 2
+      altitude < 4 -> if (rising) 4 else 5
+      else -> 0
     }
-    // The tint belongs to the curve so the graph shares the widget's paper.
-    val curve = when (phase) {
-      0 -> c.brass
-      1 -> rgb(if (darkMode) "#a7badf" else "#4e658a")
-      2 -> rgb(if (darkMode) "#e4b1c0" else "#80536b")
-      else -> rgb(if (darkMode) "#adb6dd" else "#585d84")
-    }
-    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    val colors = skies.getJSONObject(phase).getJSONArray(if (dark) "dark" else "light")
+    // Bound the memory cost even for a host supplying 16 different sizes.
+    val scale = 216f / maxOf(width, height, 1f)
+    val w = (width * scale).roundToInt().coerceAtLeast(1)
+    val h = (height * scale).roundToInt().coerceAtLeast(1)
+    val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    // Squeeze deep night into the lower third so a winter arc stays legible above the horizon.
-    val horizon = height * .68f
-    fun y(degrees: Double): Float = if (degrees >= 0) {
-      horizon - (horizon - 14) * (degrees / 64).coerceAtMost(1.0).toFloat()
-    } else {
-      horizon + (height - horizon - 13) * (-degrees / 45).coerceAtMost(1.0).toFloat()
-    }
-    fun x(fraction: Double) = 13f + (width - 26) * fraction.toFloat()
-    paint.color = c.muted
-    paint.alpha = 95
-    paint.strokeWidth = 1.4f
-    canvas.drawLine(x(0.0), horizon, x(1.0), horizon, paint)
-    val path = Path()
-    for (sample in 0 until count) {
-      val sx = x(sample.toDouble() / (count - 1).coerceAtLeast(1))
-      val sy = y(samples?.optDouble(sample, 0.0) ?: 0.0)
-      if (sample == 0) path.moveTo(sx, sy) else path.lineTo(sx, sy)
-    }
-    paint.color = curve
-    paint.style = Paint.Style.STROKE
-    paint.strokeWidth = 2.4f
-    paint.strokeJoin = Paint.Join.ROUND
-    canvas.drawPath(path, paint)
-    paint.style = Paint.Style.FILL
-    paint.alpha = 255
-    val sx = x(progress)
-    val sy = y(altitude)
-    paint.color = c.paper
-    canvas.drawCircle(sx, sy, 9f, paint)
-    paint.color = c.brass
-    canvas.drawCircle(sx, sy, 6f, paint)
-    return SolarGraph(bitmap, listOf("Dagsljus", "Gryning", "Skymning", "Natt")[phase])
+    paint.shader = LinearGradient(0f, 0f, 0f, h.toFloat(), rgb(colors.getString(0)), rgb(colors.getString(1)), Shader.TileMode.CLAMP)
+    canvas.drawPaint(paint)
+    val x = w * .855f
+    val horizon = h * (if (width >= 255 && height >= 280) .26f else .41f)
+    val y = horizon - horizon * .56f * (altitude.toFloat() / 55f).coerceIn(-.45f, 1f)
+    val radius = minOf(w * .068f, h * .105f)
+    val disc = rgb(colors.getString(2))
+    paint.shader = RadialGradient(x, y, radius * 2.8f, disc, Color.TRANSPARENT, Shader.TileMode.CLAMP)
+    paint.alpha = 92
+    canvas.drawCircle(x, y, radius * 2.8f, paint)
+    paint.shader = null
+    paint.color = disc
+    canvas.drawCircle(x, y, if (phase == 3) radius * .32f else radius, paint)
+    paint.alpha = 156
+    paint.strokeWidth = 1f
+    canvas.drawLine(x - radius * 1.7f, horizon, x + radius * 1.7f, horizon, paint)
+    return bitmap
   }
 }

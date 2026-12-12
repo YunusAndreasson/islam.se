@@ -1245,6 +1245,14 @@ export default function Bonetider() {
     setSelectedBurialGround(null);
     setLineMessage(null);
     prayerDockRef.current?.dismissCalendar();
+    if (widgetTarget === 'calendar') {
+      router.setParams({ calendar: 'open' });
+      return;
+    }
+    if (widgetTarget === 'manen' || widgetTarget === 'qibla') {
+      router.push(widgetTarget === 'manen' ? '/manen' : '/qibla');
+      return;
+    }
     const at = key && computePrayerTimes(coords, zonePrayerDate(now), settings)[key].getTime();
     if (key && typeof at === 'number' && Number.isFinite(at)) selectPrayer({ key, at }, true, startOfZoneDay(now));
     else clock.reset();

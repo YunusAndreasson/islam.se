@@ -4,6 +4,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { buildPayloadAt } from '@/widget/payload';
+import { skyAt } from '@/widget/sky';
 import { buildTimeline } from '@/widget/timeline';
 import type { PrayerActivityProps } from './PrayerLiveActivity';
 import PrayerLiveActivity from './PrayerLiveActivity';
@@ -18,9 +19,9 @@ jest.mock('expo-widgets', () => ({
 jest.mock('@expo/ui/swift-ui/modifiers', () => ({}));
 jest.mock('@expo/ui/jetpack-compose/modifiers', () => ({}));
 
-const components = ['Link', 'Text', 'VStack', 'HStack', 'Spacer', 'Divider', 'ZStack', 'AccessoryWidgetBackground', 'Column',
+const components = ['ProgressView', 'Link', 'Text', 'VStack', 'HStack', 'Spacer', 'Divider', 'ZStack', 'AccessoryWidgetBackground', 'Column',
   'Circle', 'Rectangle', 'RoundedRectangle'];
-const modifiers = ['accessibilityLabel', 'background', 'cornerRadius', 'frame', 'offset', 'rotationEffect',
+const modifiers = ['progressViewStyle', 'accessibilityLabel', 'background', 'cornerRadius', 'frame', 'offset', 'rotationEffect',
   'containerBackground', 'environment', 'font', 'foregroundStyle', 'kerning',
   'lineLimit', 'minimumScaleFactor', 'monospacedDigit', 'multilineTextAlignment', 'padding', 'paddingAll',
   'truncationMode', 'widgetURL'];
@@ -82,7 +83,7 @@ describe('serialized prayer surface layouts', () => {
   });
   it('draws the solar horizon and five prayers in the medium widget', () => {
     const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'systemMedium' });
-    for (const row of payload.rows.filter(row => !row.isMarker)) expect(texts(tree)).toContain(row.arabic);
+    for (const row of payload.rows.filter(row => !row.isMarker)) expect(texts(tree)).toContain(row.isNext ? '• ' + row.arabic : row.arabic);
     expect(texts(tree)).not.toContain('Shurūq');
     expect(nodes(tree).filter(node => node.type === 'Circle')).toHaveLength(2);
   });
@@ -101,7 +102,8 @@ describe('serialized prayer surface layouts', () => {
     widgetFamily, colorScheme, altitude, rising, label,
   }) => {
     const solar = { ...payload.solar, altitude, rising };
-    const tree = render(PrayerTimesWidget, { ...payload, solar }, { widgetFamily, colorScheme });
+    const sky = skyAt(altitude, rising);
+    const tree = render(PrayerTimesWidget, { ...payload, solar, sky }, { widgetFamily, colorScheme });
     const chart = nodes(tree).find(node => node.type === 'ZStack');
     expect(chart?.props.modifiers).toContainEqual({
       modifier: 'accessibilityLabel', args: [`Solens läge, ${label}`],
@@ -110,7 +112,9 @@ describe('serialized prayer surface layouts', () => {
     expect(shapes.some(node => node.type === 'RoundedRectangle')).toBe(false);
     expect(shapes.filter(node => node.type === 'Circle')).toHaveLength(2);
     expect(tree.props.modifiers).toContainEqual({
-      modifier: 'containerBackground', args: [colorScheme === 'dark' ? '#161a26' : '#f6f3ed', 'widget'],
+      modifier: 'containerBackground', args: [expect.objectContaining({
+        type: 'linearGradient', colors: (colorScheme === 'dark' ? sky.dark : sky.light).slice(0, 2),
+      }), 'widget'],
     });
   });
   it('shows both city and Hijri date and truncates a long city label', () => {
@@ -138,11 +142,11 @@ describe('serialized prayer surface layouts', () => {
     expect(texts(tomorrow)).toContain('I morgon');
     const sunrise = { ...payload, nextIsTomorrow: false,
       rows: payload.rows.map(row => ({ ...row, isNext: row.isMarker })) };
-    expect(texts(render(PrayerTimesWidget, sunrise, { widgetFamily: 'systemSmall' }))).toContain('Nästa tid');
+    expect(texts(render(PrayerTimesWidget, sunrise, { widgetFamily: 'systemSmall' }))).toContain('Fajr slutar');
   });
   it.each(['systemMedium', 'systemLarge'])('opens each resolved prayer on its own date in %s', widgetFamily => {
     const links = (data: unknown) => nodes(render(PrayerTimesWidget, data, { widgetFamily }))
-      .filter(n => n.type === 'Link').map(n => n.props.destination);
+      .filter(n => n.type === 'Link' && String(n.props.destination).includes('?preview=')).map(n => n.props.destination);
     expect(links(payload)).toEqual(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']
       .map(key => `islamse:///widget/prayer-times?preview=2026-10-17/${key}`));
     expect(links({ ...payload, prayerDate: undefined })).toEqual([]);
@@ -161,9 +165,31 @@ describe('serialized prayer surface layouts', () => {
       const tree = render(PrayerTimesWidget, payload, { widgetFamily });
       const links = nodes(tree).flatMap(node => (node.props.modifiers ?? []) as { modifier: string; args: unknown[] }[])
         .filter(modifier => modifier.modifier === 'widgetURL');
-      expect(links).toEqual([{ modifier: 'widgetURL', args: ['islamse:///widget/prayer-times'] }]);
+      expect(links).toEqual([{ modifier: 'widgetURL', args: ['islamse:///widget/prayer-times?preview=2026-10-17/' + payload.nextKey] }]);
     },
   );
+  it('keeps shortcuts independent of the selected secondary information', () => {
+    const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'systemLarge', configuration: { detail: 'times' } });
+    expect(texts(tree)).not.toContain(payload.hijri);
+    expect(texts(tree)).not.toContain(payload.location);
+    const links = nodes(tree).map(node => node.props.destination);
+    expect(links).toContain('islamse:///widget/prayer-times?shortcut=qibla');
+    expect(links).toContain('islamse:///widget/prayer-times?shortcut=calendar');
+    expect(links).not.toContain('islamse:///widget/prayer-times?shortcut=manen');
+  });
+  it('shows a real interval for the circular ring and suppresses unsupported artwork', () => {
+    const ring = render(PrayerTimesWidget, payload, { widgetFamily: 'accessoryCircular' });
+    expect(nodes(ring).find(node => node.type === 'ProgressView')?.props.timerInterval)
+      .toEqual({ lower: new Date(payload.previousAtMs!), upper: new Date(payload.nextAtMs!) });
+    const quiet = render(PrayerTimesWidget, payload, { widgetFamily: 'systemSmall', widgetRenderingMode: 'accented' });
+    expect(nodes(quiet).some(node => node.type === 'Circle')).toBe(false);
+    expect(texts(quiet)).toContain(payload.nextTime);
+  });
+  it('keeps sample times exclusive to the gallery', () => {
+    const env = { widgetFamily: 'systemSmall' };
+    expect(texts(render(PrayerTimesWidget, { gallery: true }, env))).toContain('18:42');
+    expect(texts(render(PrayerTimesWidget, {}, env))).not.toContain('18:42');
+  });
   it('keeps the arrived state in a simplified Live Activity', () => {
     const tree = render(PrayerLiveActivity, activity, { levelOfDetail: 'simplified', isStale: true });
     expect(texts(tree.banner)).toEqual([activity.arrivedTitle, '19:30']);

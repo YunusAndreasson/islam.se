@@ -23,7 +23,10 @@ export function redirectSystemPath({ path, initial }: { path: string; initial: b
     return path;
   }
   const preview = url.searchParams.get('preview');
-  const query = preview && /^\d{4}-\d{2}-\d{2}\/(fajr|dhuhr|asr|maghrib|isha)$/.test(preview)
+  const shortcut = url.pathname === '/widget/prayer-times' && url.searchParams.get('shortcut');
+  const query = shortcut === 'calendar' || shortcut === 'qibla' || shortcut === 'manen'
+    ? `preview=${shortcut}`
+    : preview && /^\d{4}-\d{2}-\d{2}\/(fajr|dhuhr|asr|maghrib|isha)$/.test(preview)
     ? `preview=${encodeURIComponent(preview)}` : '';
   if (initial) return query ? `/?${query}` : '/';
   // A calendar opened from Månen is controlled by a route parameter. Close it on a countdown tap.

@@ -17,6 +17,14 @@ describe('prayer widget links', () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
+  it.each(['calendar', 'qibla', 'manen'])('passes %s through the map gate', shortcut => {
+    const path = url + '?shortcut=' + shortcut;
+    expect(redirectSystemPath({ path, initial: true })).toBe('/?preview=' + shortcut);
+    expect(redirectSystemPath({ path, initial: false })).toBeNull();
+    expect(dismissTo).toHaveBeenCalledWith(`/bonetider?preview=${shortcut}`);
+    expect(redirectSystemPath({ path: url + '?shortcut=other', initial: true })).toBe('/');
+  });
+
   it('sends cold widget launches through the existing introduction gate', () => {
     expect(redirectSystemPath({ path: url, initial: true })).toBe('/');
     expect(dismissTo).not.toHaveBeenCalled();

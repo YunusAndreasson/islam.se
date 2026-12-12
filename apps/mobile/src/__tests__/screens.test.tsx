@@ -467,6 +467,20 @@ describe('tab screens', () => {
     });
   });
 
+  it.each(['qibla', 'manen', 'calendar'])('opens the %s widget shortcut from the map', async target => onForegroundMap(async flushFrame => {
+    const params = jest.mocked(useLocalSearchParams);
+    params.mockReturnValue({ preview: target });
+    try {
+      await renderSettled(withProviders(<Bonetider />));
+      await flushFrame();
+      expect(router.setParams).toHaveBeenCalledWith({ preview: undefined, calendar: undefined });
+      if (target === 'calendar') expect(router.setParams).toHaveBeenCalledWith({ calendar: 'open' });
+      else expect(router.push).toHaveBeenCalledWith(target === 'qibla' ? '/qibla' : '/manen');
+    } finally {
+      params.mockReturnValue({});
+    }
+  }));
+
   it('opens the widget prayer, steps between prayers and releases preview on reset', async () => onForegroundMap(async flushFrame => {
     const params = jest.mocked(useLocalSearchParams);
     params.mockReturnValue({ preview: prayerDateKey(Date.now()) + '/dhuhr' });
