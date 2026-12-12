@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 
-import { addZoneDays, startOfZoneDay, zoneParts } from '@/lib/zone-time';
+import { addZoneDays, getDisplayZone, setDisplayZone, startOfZoneDay, zoneParts } from '@/lib/zone-time';
 import { adjacentMonth, DayPicker, GRID_CELLS, hijriSpan, monthGrid } from './DayPicker';
 import { first } from '@/test-utils/at';
 import { allOfType, hostsOfType } from '@/test-utils/rendered';
@@ -185,6 +185,22 @@ describe('DayPicker', () => {
   it('opens on the month of the day being viewed', async () => {
     await renderPicker(day(2026, 9, 14));
     expect(screen.getByText('September 2026')).toBeTruthy();
+  });
+
+  it('rebuilds the open calendar with local midnights after a zone change', async () => {
+    const original = getDisplayZone();
+    try {
+      const { onPick, onClose } = await renderPicker(day(2026, 9, 14));
+      setDisplayZone('America/New_York');
+      const local = day(2026, 9, 14);
+      await screen.rerender(
+        <DayPicker dayStart={local} todayStart={local} onPick={onPick} onClose={onClose} />,
+      );
+      await fireEvent.press(screen.getByRole('button', { name: /^3 september 2026/ }));
+      expect(onPick).toHaveBeenCalledWith(day(2026, 9, 3));
+    } finally {
+      setDisplayZone(original);
+    }
   });
 
   it('hands back the picked day', async () => {

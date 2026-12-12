@@ -5,7 +5,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { PLACES } from './data';
-import { haversineKm, nearestPlace } from './nearest';
+import { haversineKm, nearestPlace, placeTitle } from './nearest';
 import { first } from '@/test-utils/at';
 
 describe('haversineKm', () => {
@@ -28,7 +28,20 @@ describe('haversineKm', () => {
   });
 });
 
+it('adds the county only for ambiguous place names', () => {
+  expect(placeTitle({ name: 'Alby', county: 'Stockholm' })).toBe('Alby, Stockholm');
+  expect(placeTitle({ name: 'Stockholm', county: 'Stockholm' })).toBe('Stockholm');
+});
+
 describe('nearestPlace', () => {
+  it.each([[59.33, 18.06], [67.8, 20.2], [58.85, 13.25], [0, 179], [-90, -180]])(
+    'matches a full great-circle scan at %f, %f', (lat, lon) => {
+      const distances = PLACES.map(p => haversineKm(lat, lon, p.lat, p.lon));
+      const distanceKm = Math.min(...distances);
+      expect(nearestPlace(lat, lon)).toEqual({ place: PLACES[distances.indexOf(distanceKm)], distanceKm });
+    },
+  );
+
   it('snaps to the exact place when given that place\'s own coords', () => {
     // Markaryd is a small Kronoberg town — exactly the case the user wants
     // to work. Giving its own coords back must round-trip to itself.

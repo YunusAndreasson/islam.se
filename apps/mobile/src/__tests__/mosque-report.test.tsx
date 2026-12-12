@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import { Alert, BackHandler, type AlertButton } from 'react-native';
+import { Alert, BackHandler, Pressable, type AlertButton } from 'react-native';
 
 import MoskeRattelse from '@/app/moske-rattelse';
 import { MosqueCard } from '@/components/map/MosqueCard';
 import { mosqueById } from '@/lib/mosques';
 import { REPORT_ENDPOINT } from '@/lib/mosques/report';
+import { allOfType } from '@/test-utils/rendered';
 import { jsonBodyOf } from '@/test-utils/fetch-body';
 
 // A real record from the vendored dataset — using a fixture would let the test pass while
@@ -128,6 +129,34 @@ describe('mosque correction form', () => {
     ).toBe(false);
   });
 
+  it('prevents the server from truncating a pasted email address', async () => {
+    await render(<MoskeRattelse />);
+    await fillValidReport();
+    const email = screen.getByTestId('mosque-report-email');
+    const address = 'a'.repeat(60) + '@' + 'example.'.repeat(17) + 'com';
+    expect(address).toHaveLength(200);
+    await fireEvent.changeText(email, 'b' + address);
+    expect(screen.getByText(/högst 200 tecken/)).toBeTruthy();
+    const submit = () => screen.getByRole('button', { name: 'Skicka rättelse' });
+    expect(submit().props.accessibilityState.disabled).toBe(true);
+    await fireEvent.changeText(email, ` ${address} `);
+    expect(submit().props.accessibilityState.disabled).toBe(false);
+  });
+
+  it('sends only once when two presses arrive before the disabled state commits', async () => {
+    const fetchMock = respond(200, { ok: true, id: 7 });
+    await render(<MoskeRattelse />);
+    await fillValidReport();
+    const submit = allOfType(Pressable).find(
+      button => button.props.accessibilityLabel === 'Skicka rättelse',
+    )!.props.onPress;
+    await act(() => {
+      submit();
+      submit();
+    });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  });
+
   it('posts the report and confirms it in the app', async () => {
     const fetchMock = respond(200, { ok: true, id: 7 });
     await render(<MoskeRattelse />);
@@ -190,6 +219,10 @@ describe('mosque correction form', () => {
     expect(
       screen.getByRole('button', { name: 'Skicka rättelse' }).props.accessibilityState.disabled,
     ).toBe(false);
+
+    const retry = respond(200, { ok: true, id: 8 });
+    await fireEvent.press(screen.getByRole('button', { name: 'Skicka rättelse' }));
+    await waitFor(() => expect(retry).toHaveBeenCalledTimes(1));
   });
 
   it('reports a dead network as something the user can retry', async () => {

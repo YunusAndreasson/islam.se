@@ -23,8 +23,21 @@ export function namedPlace(p: SwedishPlace) {
   return { name: p.name, county: p.county, population: p.population, latitude: p.lat, longitude: p.lon };
 }
 
+// Only duplicate names need a county. Keep the gazetteer lazy and avoid
+// filtering the whole catalogue each time a GPS label is resolved.
+let duplicateNames: Set<string> | undefined;
+function findDuplicateNames() {
+  const seen = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const { name } of getPlaces()) {
+    if (seen.has(name)) duplicates.add(name);
+    else seen.add(name);
+  }
+  return duplicates;
+}
+
 export function placeTitle(place: { name: string; county?: string }) {
-  return place.county && getPlaces().filter(p => p.name === place.name).length > 1
+  return place.county && (duplicateNames ??= findDuplicateNames()).has(place.name)
     ? `${place.name}, ${place.county}` : place.name;
 }
 
@@ -47,6 +60,9 @@ export function nearestPlace(lat: number, lon: number): NearestPlaceMatch {
   let best: SwedishPlace = places[0];
   let bestKm = haversineKm(lat, lon, best.lat, best.lon);
   for (const candidate of places) {
+    // A degree of latitude alone costs ~111.195 km on our sphere. Round
+    // down for a conservative lower bound before doing any trigonometry.
+    if (Math.abs(candidate.lat - lat) * 111 >= bestKm) continue;
     const km = haversineKm(lat, lon, candidate.lat, candidate.lon);
     if (km < bestKm) {
       bestKm = km;

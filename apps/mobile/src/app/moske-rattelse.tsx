@@ -25,7 +25,7 @@
 //
 // Failure never loses work: an error keeps everything typed and offers the button again.
 import { useCanGoBack, useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -88,6 +88,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   const [description, setDescription] = useState('');
   const [email, setEmail] = useState('');
   const [phase, setPhase] = useState<Phase>({ state: 'editing' });
+  const submitting = useRef(false);
   const [discarded, setDiscarded] = useState(false);
 
   // A swipe down, the ✕ or Android Back would otherwise throw away what the reader typed
@@ -128,46 +129,33 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   }
 
   const spec = reason ? reasonSpec(reason) : null;
-  // The submit button is disabled while the form is invalid, which means submit()'s own
-  // validation branch — the one that produces the message explaining what is wrong — can
-  // never be reached: the control that would surface it is dimmed for exactly as long as
-  // the message applies. A reader who picks "Adressen stämmer inte" and types nothing was
-  // left with a dead button and no reason at all. validateReport already returns WHICH
-  // field is at fault and that answer was being thrown away; keep the whole result so each
-  // field can carry its own requirement in the footnote slot it already has. Neither
-  // footnote is styled as an error — nothing has failed yet, the form is simply not done.
   const check = reason === null ? null : validateReport(reason, description, email);
   const valid = check?.ok === true;
   const pendingField = check?.ok === false ? check.field : null;
   const sending = phase.state === 'sending';
 
-  const submit = (): void => {
-    if (!reason || sending) return;
-    const check = validateReport(reason, description, email);
-    if (!check.ok) {
-      setPhase({ state: 'editing', error: check.message });
-      hapticWarning();
+  const submit = async (): Promise<void> => {
+    // Two presses can reach the same render before the disabled state commits.
+    if (!reason || !valid || submitting.current) return;
+    submitting.current = true;
+    setPhase({ state: 'sending' });
+    const result = await submitMosqueReport(
+      buildReportPayload(mosque, reason, description, email),
+    );
+    if (result.ok) {
+      // An outcome the user asked for has landed — the one thing the haptics policy
+      // reserves a success buzz for.
+      setPhase({ state: 'sent' });
+      hapticSuccess();
+      // The reason only: the mosque is a place, and no place goes to Mixpanel.
+      void analytics.track(ANALYTICS_EVENTS.MOSQUE_REPORT_SENT, { reason });
       return;
     }
-    setPhase({ state: 'sending' });
-    void (async () => {
-      const result = await submitMosqueReport(
-        buildReportPayload(mosque, reason, description, email),
-      );
-      if (result.ok) {
-        // An outcome the user asked for has landed — the one thing the haptics policy
-        // reserves a success buzz for.
-        setPhase({ state: 'sent' });
-        hapticSuccess();
-        // The reason only: the mosque is a place, and no place goes to Mixpanel.
-        void analytics.track(ANALYTICS_EVENTS.MOSQUE_REPORT_SENT, { reason });
-        return;
-      }
-      // Everything typed survives: the same values are still in state, so the form
-      // re-renders exactly as it was with the reason for the failure above the button.
-      setPhase({ state: 'editing', error: result.message });
-      hapticWarning();
-    })();
+    // Everything typed survives: the same values are still in state, so the form
+    // re-renders exactly as it was with the reason for the failure above the button.
+    submitting.current = false;
+    setPhase({ state: 'editing', error: result.message });
+    hapticWarning();
   };
 
   if (phase.state === 'sent') {
@@ -277,8 +265,8 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
             // a half-typed one — that is, for exactly as long as the reader is still
             // deciding whether to hand it over.
             footnote={
-              pendingField === 'email'
-                ? `Kontrollera e-postadressen, eller lämna fältet tomt. ${EMAIL_DISCLOSURE}`
+              check?.ok === false && check.field === 'email'
+                ? `${check.message} ${EMAIL_DISCLOSURE}`
                 : EMAIL_DISCLOSURE
             }
           >
@@ -322,7 +310,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
           ) : null}
 
           <Pressable
-            onPress={submit}
+            onPress={() => void submit()}
             disabled={!valid || sending}
             accessibilityRole="button"
             accessibilityLabel="Skicka rättelse"

@@ -21,7 +21,7 @@ import { hapticSelection } from '@/lib/haptics';
 import { HIJRI_MONTHS, SWEDISH_MONTHS, toHijri } from '@/lib/hijri';
 import { relativeDayLabel } from '@/lib/relative-day';
 import { MAX_DAY_OFFSET } from '@/lib/solar/useSolarClock';
-import { addZoneDays, zonePrayerDate, zoneParts } from '@/lib/zone-time';
+import { addZoneDays, getDisplayZone, zonePrayerDate, zoneParts } from '@/lib/zone-time';
 import { motion, type Palette, radius, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
 import { useColors } from '@/theme/useColors';
@@ -169,7 +169,8 @@ export function DayPicker({ open = true, onClose, ...rest }: Props & { open?: bo
           { paddingBottom: insets.bottom + space.sm, paddingTop: insets.top + space.sm },
         ]}
       >
-        {open && <DayPickerSheet {...rest} onClose={onClose} />}
+        {/* A browsed month holds midnights in the previous zone after travelling. */}
+        {open && <DayPickerSheet key={getDisplayZone()} {...rest} onClose={onClose} />}
       </GestureHandlerRootView>
     </Modal>
   );
@@ -194,14 +195,19 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
   // Seeded from the viewed day so the sheet opens showing where they already are.
   const [anchor, setAnchor] = useState(dayStart);
   const grid = useMemo(() => monthGrid(anchor), [anchor]);
+  const cells = useMemo(() => grid.cells.map(day => day === null ? null : {
+    day,
+    label: zoneParts(day).d,
+    phase: moonPhaseAt(new Date(day + 12 * 60 * 60 * 1000)),
+  }), [grid]);
 
   const minDay = addZoneDays(todayStart, -MAX_DAY_OFFSET);
   const maxDay = addZoneDays(todayStart, MAX_DAY_OFFSET);
 
   // Paging stops exactly where the range does: the adjacent month is reachable when the
   // day immediately outside this one still falls inside the rails.
-  const canPageBack = adjacentMonth(anchor, -1) >= minDay;
-  const canPageForward = adjacentMonth(anchor, 1) <= maxDay;
+  const canPageBack = grid.first > minDay;
+  const canPageForward = grid.last < maxDay;
   // Pages off the PENDING anchor, not the rendered `grid`. Both look equivalent and are
   // not: re-rendering the sheet (42 cells) over the open dock takes long enough that taps
   // arriving during it are delivered together the moment JS frees, React batches them into
@@ -294,19 +300,18 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
 
             <GestureDetector gesture={page.gesture}>
               <Animated.View testID="calendar-grid" style={[styles.grid, page.style]}>
-                {grid.cells.map((day, i) => {
-                  if (day == null) {
+                {cells.map((cell, i) => {
+                  if (cell === null) {
                     // Blanks: before the 1st, and after the last out to the fixed six rows.
                     // Keyed by index because they carry no identity of their own; they are pure
                     // layout — an empty cell holds the grid's height, nothing more.
                     // biome-ignore lint/suspicious/noArrayIndexKey: padding cells have no id
                     return <View key={`pad-${i}`} style={[styles.cell, { height: cellHeight }]} />;
                   }
+                  const { day, label, phase } = cell;
                   const selected = day === dayStart;
                   const isToday = day === todayStart;
                   const outOfRange = day < minDay || day > maxDay;
-                  const label = zoneParts(day).d;
-                  const phase = moonPhaseAt(new Date(day + 12 * 60 * 60 * 1000));
                   return (
                     <Pressable
                       key={day}

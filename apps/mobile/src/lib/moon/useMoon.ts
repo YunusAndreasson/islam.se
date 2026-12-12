@@ -27,19 +27,22 @@ export function useCoarseNow(periodMs: number = DEFAULT_PERIOD_MS, active = true
   // Quantised so the value is stable between ticks even if a re-render lands mid-period —
   // which is what makes the useMemo below actually hold rather than recompute on every
   // parent render that happens to arrive at a new millisecond.
-  const [bucket, setBucket] = useState(() => Math.floor(Date.now() / periodMs));
+  const [at, setAt] = useState(() => Math.floor(Date.now() / periodMs) * periodMs);
   useEffect(() => {
     if (!active) return;
-    const sync = () => setBucket(Math.floor(Date.now() / periodMs));
-    let timer: ReturnType<typeof setInterval> | undefined;
-    const stop = () => {
-      if (timer !== undefined) clearInterval(timer);
-      timer = undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => clearTimeout(timer);
+    const tick = () => {
+      const now = Date.now();
+      const bucketStart = Math.floor(now / periodMs) * periodMs;
+      setAt(bucketStart);
+      // Align to the clock even after a late callback. A minute-long interval
+      // started at 23:59:59 would keep yesterday's date until 00:00:59.
+      timer = setTimeout(tick, bucketStart + periodMs - now);
     };
     const start = () => {
       stop();
-      sync();
-      timer = setInterval(sync, periodMs);
+      tick();
     };
     // A mounted route can remain behind another screen, and a focused route can
     // remain mounted while the app is backgrounded. Neither needs a lunar clock.
@@ -53,7 +56,7 @@ export function useCoarseNow(periodMs: number = DEFAULT_PERIOD_MS, active = true
       sub.remove();
     };
   }, [periodMs, active]);
-  return bucket * periodMs;
+  return at;
 }
 
 /**

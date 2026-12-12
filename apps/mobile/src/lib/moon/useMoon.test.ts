@@ -9,25 +9,39 @@ const MINUTE = 60_000;
 let listeners: Set<(state: AppStateStatus) => void>;
 let originalState: typeof AppState.currentState;
 
-/** setInterval timers the code under test has started and not yet cleared. Counted directly
- *  rather than through jest.getTimerCount(): since React 19.3 / RNTL 14 the renderer keeps
- *  timers of its own under fake timers (three after a bare render), so the global count no
- *  longer says anything about the clock hooks, which tick with setInterval. */
-let liveIntervals: Set<unknown>;
+// React's renderer keeps its own timers, so count just the clock timers.
+let liveClockTimers: Set<unknown>;
 
 beforeEach(() => {
   jest.useFakeTimers();
-  liveIntervals = new Set();
+  liveClockTimers = new Set();
   const startInterval = globalThis.setInterval;
   const stopInterval = globalThis.clearInterval;
   jest.spyOn(globalThis, 'setInterval').mockImplementation((...args: Parameters<typeof setInterval>) => {
     const id = startInterval(...args);
-    liveIntervals.add(id);
+    liveClockTimers.add(id);
     return id;
   });
   jest.spyOn(globalThis, 'clearInterval').mockImplementation((id?: Parameters<typeof clearInterval>[0]) => {
-    liveIntervals.delete(id);
+    liveClockTimers.delete(id);
     stopInterval(id);
+  });
+  // Lunar ticks use a self-rescheduling timeout. The cleanup tests start
+  // on a whole minute, so their delay distinguishes them from renderer timers.
+  const schedule = globalThis.setTimeout;
+  const cancel = globalThis.clearTimeout;
+  jest.spyOn(globalThis, 'setTimeout').mockImplementation((...args: Parameters<typeof setTimeout>) => {
+    if (args[1] !== MINUTE) return schedule(...args);
+    const id = schedule(() => {
+      liveClockTimers.delete(id);
+      args[0]();
+    }, MINUTE);
+    liveClockTimers.add(id);
+    return id;
+  });
+  jest.spyOn(globalThis, 'clearTimeout').mockImplementation((id?: Parameters<typeof clearTimeout>[0]) => {
+    liveClockTimers.delete(id);
+    cancel(id);
   });
   jest.setSystemTime(new Date('2026-09-15T10:00:00Z'));
   originalState = AppState.currentState;
@@ -51,6 +65,20 @@ async function changeState(state: AppStateStatus) {
 }
 
 describe('visible clocks', () => {
+  it('rolls over at midnight even when opened one second before it', async () => {
+    const midnight = Date.parse('2026-09-15T00:00:00+02:00');
+    jest.setSystemTime(midnight - 1000);
+    const { result } = await renderHook(() => useCoarseNow(MINUTE));
+    expect(result.current).toBe(midnight - MINUTE);
+    await act(() => jest.advanceTimersByTime(1000));
+    expect(result.current).toBe(midnight);
+    await act(() => jest.advanceTimersByTime(MINUTE));
+    expect(result.current).toBe(midnight + MINUTE);
+    expect(liveClockTimers.size).toBe(1);
+    await changeState('background');
+    expect(liveClockTimers.size).toBe(0);
+  });
+
   it('removes 10 lunar updates per 10 hidden minutes, resynchronizing on focus', async () => {
     const { result, rerender } = await renderHook<number, { active: boolean }>(
       ({ active }) => useCoarseNow(MINUTE, active),
@@ -81,13 +109,13 @@ describe('visible clocks', () => {
     await changeState('background');
     await act(() => jest.advanceTimersByTime(10 * MINUTE));
     expect(result.current).toBe(before);
-    expect(liveIntervals.size).toBe(0);
+    expect(liveClockTimers.size).toBe(0);
     await changeState('active');
     expect(result.current).toBe(Date.now());
     await changeState('active');
-    expect(liveIntervals.size).toBe(1);
+    expect(liveClockTimers.size).toBe(1);
     await unmount();
-    expect(liveIntervals.size).toBe(0);
+    expect(liveClockTimers.size).toBe(0);
     expect(listeners.size).toBe(0);
   });
 
@@ -97,7 +125,7 @@ describe('visible clocks', () => {
     const before = result.current;
     await act(() => jest.advanceTimersByTime(10 * MINUTE));
     expect(result.current).toBe(before);
-    expect(liveIntervals.size).toBe(0);
+    expect(liveClockTimers.size).toBe(0);
     await changeState('active');
     expect(result.current).toBe(Date.now());
   });
@@ -118,7 +146,7 @@ describe('visible clocks', () => {
     await rerender({ active: false });
     await act(() => jest.advanceTimersByTime(10 * MINUTE));
     expect(result.current.now).toBe(previous);
-    expect(liveIntervals.size).toBe(0);
+    expect(liveClockTimers.size).toBe(0);
     await rerender({ active: true });
     expect(result.current.now).toBe(Date.now());
     await act(() => result.current.setFraction(0.25));

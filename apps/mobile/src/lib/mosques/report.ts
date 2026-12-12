@@ -145,6 +145,8 @@ export function buildReportPayload(
 
 // Same shape as the server's check (functions/api/moske-rattelse.js). Deliberately
 // permissive: the server is the authority, this only spares the user a round trip.
+// The endpoint truncates reporter_email at 200 characters. Reject longer addresses intact.
+const MAX_EMAIL = 200;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type ValidationResult =
@@ -162,8 +164,11 @@ export function validateReport(
     return { ok: false, field: 'description', message: spec.prompt };
   }
   const email = reporterEmail.trim();
+  if (email.length > MAX_EMAIL) {
+    return { ok: false, field: 'email', message: `E-postadressen får vara högst ${MAX_EMAIL} tecken.` };
+  }
   if (email && !EMAIL_PATTERN.test(email)) {
-    return { ok: false, field: 'email', message: 'Kontrollera e-postadressen.' };
+    return { ok: false, field: 'email', message: 'Kontrollera e-postadressen, eller lämna fältet tomt.' };
   }
   return { ok: true };
 }
