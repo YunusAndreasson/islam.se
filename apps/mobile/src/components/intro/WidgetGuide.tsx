@@ -91,7 +91,6 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
         </Pressable>
         <ScrollView contentContainerStyle={styles.content}>
           <Text accessibilityRole="header" style={[type.title, ink]}>Bönetider på{'\n'}{google ? 'startskärmen' : 'hemskärmen'}</Text>
-          <Text style={[type.lead, muted]}>Se nästa bön i {label} utan att öppna appen.</Text>
           <View accessible accessibilityLabel={`Bönetider för ${label}, ${nextLabel.toLowerCase()} ${payload.nextArabic} ${payload.nextTime}${payload.nextIsTomorrow ? '. Bönetider för i dag.' : ''}`}
             style={[styles.backdrop, { borderColor: c.hairline }]}>
             <PreviewPhoto testID="widget-preview-photo" />

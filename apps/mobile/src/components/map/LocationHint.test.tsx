@@ -67,7 +67,7 @@ describe('LocationHint', () => {
     expect(screen.getByText('Använd min plats')).toBeTruthy();
     // The privacy sentence is the reason a user says yes to a faith app reading their
     // position at all — it must not quietly disappear in a restyle.
-    expect(screen.getByText(/stannar i din enhet – inget skickas iväg/)).toBeTruthy();
+    expect(screen.getByText(/Din plats lämnar aldrig enheten/)).toBeTruthy();
   });
 
   // THE regression this file exists to prevent. If dismissing ever reached the OS, a user
@@ -82,16 +82,16 @@ describe('LocationHint', () => {
     expect(requestPermission).not.toHaveBeenCalled();
   });
 
-  it('asks the OS once and confirms when the user accepts', async () => {
+  it('asks the OS once and closes after a successful fix', async () => {
     requestPermission.mockResolvedValue(permission('granted') as never);
-    await renderHint();
+    const { onClose } = await renderHint();
 
     await act(async () => {
       await fireEvent.press(screen.getByText('Använd min plats'));
     });
 
     expect(requestPermission).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(screen.getByText('Använder din plats')).toBeTruthy());
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
   // A refusal must not leave a dead end. The card stays put and becomes the door onward —

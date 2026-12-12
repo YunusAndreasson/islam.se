@@ -77,7 +77,7 @@ describe('NotificationHint', () => {
       status: PermissionStatus.GRANTED,
       expires: 'never',
     });
-    const { onEnable } = await renderHint();
+    const { onEnable, onClose } = await renderHint();
 
     await act(async () => {
       await fireEvent.press(screen.getByText('Slå på påminnelser'));
@@ -85,7 +85,7 @@ describe('NotificationHint', () => {
 
     expect(requestPermissionsMock).toHaveBeenCalledTimes(1);
     expect(onEnable).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(screen.getByText('Påminnelser är på')).toBeTruthy());
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
   // A refusal must not leave a dead end. The card stays put and becomes the door to system

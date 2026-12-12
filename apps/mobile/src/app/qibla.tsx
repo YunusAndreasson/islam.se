@@ -382,15 +382,14 @@ export default function Qibla() {
             </>
           ) : calibrating ? (
             <Text style={styles.note}>
-              Rör telefonen i en åtta tills riktningen stabiliseras – då låser nålen mot Mecka.
-              Håll den borta från metall och magnetiska fodral.
+              Undvik metall och magnetiska fodral.
             </Text>
           ) : !near && !aligned ? (
             // The one thing every other qibla app says and this one never did. A tilted
             // phone is the commonest cause of a confidently wrong reading, and the compass
             // has no way to detect it — so it has to be said. It leaves once you are
             // closing in, because by then the reader is plainly doing it right.
-            <Text style={styles.note}>Håll telefonen plant och vrid dig tills märket når toppen.</Text>
+            <Text style={styles.note}>Håll telefonen plant.</Text>
           ) : null}
         </View>
       </View>

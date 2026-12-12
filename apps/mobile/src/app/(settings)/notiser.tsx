@@ -108,7 +108,7 @@ export default function Notiser() {
     // name that state before interpreting the null as a calculation failure.
     if (blocked) return 'Notiser är avstängda för islam.se.';
     if (!settings.notifications.enabled) {
-      return 'Påminnelser är avstängda – ingenting schemaläggs.';
+      return 'Påminnelser avstängda';
     }
     // Two different silences, told apart before they are described. Every slot switched
     // off is a choice the reader made and can see in the toggles below; no COMPUTABLE
@@ -116,10 +116,10 @@ export default function Notiser() {
     // have no solution) is the app failing to find one, and saying "inga påminnelser är
     // påslagna" to someone looking at switches that are visibly on would be nonsense.
     if (alertsPerDay(settings.notifications) === 0) {
-      return 'Inga påminnelser är påslagna – ingenting schemaläggs.';
+      return 'Inga påminnelser valda';
     }
     const next = nextAlertAt(coords, settings, now);
-    if (!next) return 'Ingen tid går att räkna ut för det närmaste dygnet här.';
+    if (!next) return 'Ingen beräknad tid nästa dygn.';
     const label =
       next.key === 'lastThird'
         ? 'Nattens sista tredjedel'
@@ -133,7 +133,7 @@ export default function Notiser() {
     const days = Math.round(
       (startOfZoneDay(next.fireAt.getTime()) - startOfZoneDay(now)) / 86_400_000,
     );
-    return `Nästa påminnelse: ${label} ${formatTime(next.fireAt)} ${relativeDayLabel(days)}.`;
+    return `Nästa · ${label} ${formatTime(next.fireAt)} ${relativeDayLabel(days)}`;
   }, [blocked, coords, settings, now]);
 
   return (
@@ -151,7 +151,7 @@ export default function Notiser() {
         {!blocked && <SettingSection title="Gäller alla fem böner">
           <SubGroup styles={styles} title="Påminn i förväg">
             {mixedLead ? (
-              <Text style={styles.mixed}>Olika tider per bön. Välj här för att ändra alla fem.</Text>
+              <Text style={styles.mixed}>Olika tider per bön</Text>
             ) : null}
             <OptionGroup
               options={LEAD_OPTIONS(commonPrayerLead(n))}
@@ -163,7 +163,7 @@ export default function Notiser() {
           </SubGroup>
           <SubGroup styles={styles} title="Ljud" divider>
             {sharedSound === null ? (
-              <Text style={styles.mixed}>Olika ljud per bön. Välj här för att ändra alla fem.</Text>
+              <Text style={styles.mixed}>Olika ljud per bön</Text>
             ) : null}
             <OptionGroup
               options={SOUND_OPTIONS}
@@ -209,7 +209,7 @@ export default function Notiser() {
             "alla böner", and neither of these is one. */}
         {!blocked && <SettingSection
           title="Inte bönetider"
-          footnote="Shurūq är soluppgången, då tiden för Fajr tar slut. Nattens sista tredjedel räknas från Maghrib till nästa Fajr – den tid de lärda framhåller för den frivilliga nattbönen. Varje påminnelse här tar en plats i notisbudgeten."
+          footnote="Fajr slutar vid soluppgången (Shurūq). Sista tredjedelen av natten mellan Maghrib och Fajr är en tid för frivillig nattbön. Fler påminnelser kan förkorta schemat."
         >
           <DisclosureGroup
             title="Fajr-fönstret slutar"

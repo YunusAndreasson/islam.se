@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Icon, type IconName } from '@/components/ui/Icon';
+import { Icon } from '@/components/ui/Icon';
 import { space, type } from '@/theme/tokens';
 import { type SettingsColors, useSettingsColors } from './theme';
 import { useCompactLayout } from './useCompactLayout';
@@ -48,7 +48,6 @@ export function NavRow({
   divider = false,
   accessibilityLabel,
   role = 'button',
-  leadingIcon,
   trailing,
 }: {
   label: string;
@@ -63,10 +62,6 @@ export function NavRow({
   /** Spelled out when the row says more than its label — "Stad: Malmö. Tryck för att
    *  byta." The icons are decorative and hidden, so nothing composes it for us. */
   accessibilityLabel?: string;
-  /** A glyph before the label, in the same ink as the label. The momentary "Uppdaterad ✓"
-   *  confirmation after a GPS fix is the only one today: it takes over the verb slot, so
-   *  the swap reads as that verb's success state rather than as a new row. */
-  leadingIcon?: IconName;
   /** A caller-drawn trailing element, replacing the glyph. */
   trailing?: React.ReactNode;
 }) {
@@ -94,15 +89,6 @@ export function NavRow({
       ]}
     >
       <View style={[styles.leading, value === undefined && styles.labelOnlyLeading]}>
-        {leadingIcon ? (
-          <Icon
-            name={leadingIcon}
-            size={18}
-            color={tone === 'action' ? colors.accent : colors.text}
-            accessibilityElementsHidden
-            importantForAccessibility="no"
-          />
-        ) : null}
         <Text
           style={[tone === 'action' ? styles.action : styles.label, stacked && styles.stackedLabel]}
         >

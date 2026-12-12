@@ -7,7 +7,6 @@
 import * as Application from 'expo-application';
 import type { AppleAppStoreEnvironment } from 'expo-application';
 import Constants from 'expo-constants';
-import * as Updates from 'expo-updates';
 import { Linking, Platform } from 'react-native';
 import * as MailComposer from 'expo-mail-composer';
 import * as StoreReview from 'expo-store-review';
@@ -33,50 +32,11 @@ export const MAPTILER_URL = 'https://www.maptiler.com/copyright/';
 export const AWS_TERRAIN_URL = 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md';
 
 /**
- * The version of the BINARY the reader installed — not of the JS running inside it.
- *
- * `Constants.expoConfig.version` reads the manifest, and after an OTA that is the UPDATE's
- * manifest: a 1.0.8 binary carrying a 1.0.9 update reports 1.0.9, which is a version that
- * exists in no store and matches nothing the reader can check. It sits two lines above
- * OTA_LABEL, whose entire job is to say exactly what is running, so a number that quietly
- * drifts from the installed app is the one thing this line must not be. expo-application
- * reads it from the bundle itself, where an OTA cannot reach.
- *
- * The manifest stays as the fallback for the one place expo-application has no answer:
- * `expo start`, where there is no installed binary to ask.
+ * Use the installed version even if a downloaded update has a newer manifest.
+ * Fall back to the manifest in development.
  */
 export const APP_VERSION: string =
   Application.nativeApplicationVersion ?? Constants.expoConfig?.version ?? '1.0.0';
-
-/**
- * Short, human-readable label for the JS bundle that's actually running, so the
- * colophon shows precisely what landed: an OTA update (e.g. "OTA 019e7195 · 29
- * maj 2026") or the binary's embedded bundle ("Inbäddad"). On dev builds (`expo
- * start`) the JS is served from Metro — neither an OTA nor the embedded bundle —
- * so we report "Utveckling" for honesty.
- *
- * `Updates.updateId` is null until an OTA has been downloaded and applied; once
- * applied, every subsequent launch returns it. `isEmbeddedLaunch` is true when
- * the binary's baked-in bundle is what booted (no OTA, or OTA on a different
- * runtimeVersion sitting waiting — the case for users on a 1.0.1 binary while a
- * 1.0.2 OTA exists).
- */
-export const OTA_LABEL: string = (() => {
-  if (__DEV__) return 'Utveckling';
-  if (Updates.isEmbeddedLaunch) return 'Inbäddad';
-  const id = Updates.updateId;
-  if (!id) return 'Inbäddad';
-  const short = id.slice(0, 8);
-  const at = Updates.createdAt;
-  if (!at) return `OTA ${short}`;
-  // Swedish short-form date — keep the colophon scannable.
-  const date = new Intl.DateTimeFormat('sv-SE', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(at);
-  return `OTA ${short} · ${date}`;
-})();
 
 /**
  * The colophon's word for a build that is not the App Store's: TestFlight, App Review and
@@ -92,8 +52,7 @@ let storeEnvironment: Promise<string | null> | null = null;
 
 /**
  * storeEnvironmentLabel for the running build, read once per process. iOS only — Android's
- * expo-application has no such call and throws UnavailabilityError — and skipped under Metro,
- * where OTA_LABEL already says »Utveckling«. Never rejects: the colophon must render either way.
+ * expo-application has no such call and throws UnavailabilityError — and skipped under Metro. Never rejects: the colophon must render either way.
  */
 export function readStoreEnvironmentLabel(): Promise<string | null> {
   if (Platform.OS !== 'ios' || __DEV__) return Promise.resolve(null);

@@ -42,9 +42,6 @@ import { GlassRoundButton } from '@/components/nav/GlassRoundButton';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import { Icon } from '@/components/ui/Icon';
 
-/** How long the "Påminnelser är på" confirmation lingers before the card retires itself. */
-const CONFIRM_MS = 1600;
-
 interface Props {
   /** Distance in dp from the screen top — set by the caller to clear the nav discs. */
   top: number;
@@ -54,7 +51,7 @@ interface Props {
   onClose: () => void;
 }
 
-type CardState = 'ask' | 'granted' | 'denied';
+type CardState = 'ask' | 'denied';
 
 export function NotificationHint({ top, onEnable, onClose }: Props) {
   const cardInsets = useCardInsets(space.lg);
@@ -68,7 +65,6 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
   // put two OS dialogs in flight. The state exists only to grey the button out.
   const inFlight = useRef(false);
   const [busy, setBusy] = useState(false);
-  const confirmTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mounted = useRef(false);
 
   useEffect(
@@ -76,7 +72,6 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
       mounted.current = true;
       return () => {
         mounted.current = false;
-        if (confirmTimer.current) clearTimeout(confirmTimer.current);
       };
     },
     [],
@@ -98,13 +93,12 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
       if (result === 'granted') onEnable();
       if (result === 'denied') await recordReminderDenial();
       // The permission answer still updates preferences after dismissal; the
-      // card's haptics and delayed close belong only to its visible lifetime.
+      // card's haptics and close belong only to its visible lifetime.
       if (!mounted.current) return;
       if (result === 'granted') {
         // A discrete outcome the user just triggered — the haptics policy's success case.
         hapticSuccess();
-        setState('granted');
-        confirmTimer.current = setTimeout(onClose, CONFIRM_MS);
+        onClose();
       } else {
         hapticWarning();
         // Stay on screen: a refusal with no visible way back is a dead end, so the card
@@ -140,16 +134,16 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
       <GlassSurface style={styles.card} borderRadius={radius.xl} tint={sky.cardGlass}>
         <View style={styles.header}>
           <Icon
-            name={state === 'granted' ? 'notificationsOn' : 'notificationsOff'}
+            name="notificationsOff"
             size={20}
-            color={state === 'granted' ? c.highlight : c.accent}
+            color={c.accent}
             style={styles.icon}
           />
           {/* Two lines, like MosqueCard's name: at 20/700 the title needs ~209 dp, and a
               320 dp-wide phone leaves only ~186 dp once the icon, gap and close disc are
               subtracted. Wrapping is the graceful failure; "Påminn om böneti…" is not. */}
           <Text style={styles.title} numberOfLines={2}>
-            {state === 'granted' ? 'Påminnelser är på' : 'Påminn om bönetider'}
+            Påminn om bönetider
           </Text>
           <GlassRoundButton
             onPress={close}
@@ -163,21 +157,16 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
         </View>
 
         {state === 'ask' ? (
-          <>
-            <Text style={styles.body}>
-              Få en notis när det är dags för bön.
-            </Text>
-            <Pressable
-              onPress={onAllow}
-              disabled={busy}
-              accessibilityRole="button"
-              accessibilityLabel="Slå på påminnelser om bönetider"
-              accessibilityState={{ disabled: busy }}
-              style={({ pressed }) => [styles.cta, pressed && styles.ctaPressed]}
-            >
-              <Text style={styles.ctaText}>Slå på påminnelser</Text>
-            </Pressable>
-          </>
+          <Pressable
+            onPress={onAllow}
+            disabled={busy}
+            accessibilityRole="button"
+            accessibilityLabel="Slå på påminnelser om bönetider"
+            accessibilityState={{ disabled: busy }}
+            style={({ pressed }) => [styles.cta, pressed && styles.ctaPressed]}
+          >
+            <Text style={styles.ctaText}>Slå på påminnelser</Text>
+          </Pressable>
         ) : null}
 
         {state === 'denied' ? (
@@ -196,10 +185,6 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
               <Icon name="externalLink" size={18} color={c.accent} />
             </Pressable>
           </>
-        ) : null}
-
-        {state === 'granted' ? (
-          <Text style={styles.body}>Du får en notis när det är dags för bön.</Text>
         ) : null}
       </GlassSurface>
     </Animated.View>

@@ -327,12 +327,12 @@ describe('PrayerDock day navigation', () => {
   it('still offers the way back when there is no next prayer at all', async () => {
     await render(<PrayerDock {...dockProps(false, { ...scrubbed, dayOffset: 4 })} next={null} />);
     expect(screen.getByLabelText('Återgå till i dag')).toBeTruthy();
-    expect(screen.getByText('Inga fler böner den här dagen')).toBeTruthy();
+    expect(screen.getByText('Inga fler böner')).toBeTruthy();
   });
 
-  it('keeps the today-specific empty copy on today', async () => {
+  it('shows the empty state for today', async () => {
     await render(<PrayerDock {...dockProps(false)} next={null} />);
-    expect(screen.getByText('Inga fler böner i dag')).toBeTruthy();
+    expect(screen.getByText('Inga fler böner')).toBeTruthy();
   });
 
   it('speaks BOTH dates from the date crown, in printed order', async () => {

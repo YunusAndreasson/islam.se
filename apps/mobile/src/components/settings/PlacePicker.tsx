@@ -208,7 +208,7 @@ export function PlacePicker({ selected, onPick, children }: Props) {
         contentContainerStyle={styles.listContent}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         ListEmptyComponent={() => (
-          <Text style={styles.empty}>Ingen träff. Försök med en annan stavning.</Text>
+          <Text style={styles.empty}>Ingen träff</Text>
         )}
       />
     </View>

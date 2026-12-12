@@ -24,7 +24,7 @@ interface Props {
   total: number;
   title: string;
   /** The one paragraph that says why this step exists. */
-  lead: string;
+  lead?: string;
   /** A quiet line under the controls — the reassurance, not the instruction. */
   footnote?: string;
   children?: ReactNode;
@@ -116,7 +116,7 @@ export function IntroStep({
           keyboardShouldPersistTaps="handled">
           <View style={styles.message}>
             <Text style={styles.title} accessibilityRole="header">{title}</Text>
-            <Text style={styles.lead}>{lead}</Text>
+            {lead && <Text style={styles.lead}>{lead}</Text>}
           </View>
           <View style={styles.bandContent}>
             {content}

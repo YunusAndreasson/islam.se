@@ -81,7 +81,7 @@ it('keeps Malmö after a refusal and opens the widget guide only when the reader
   jest.mocked(Notifications.requestPermissionsAsync).mockResolvedValue(permission('denied'));
   await openPreview();
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText(/Vill du hellre se tiderna/)).toBeTruthy();
+  expect(await screen.findByText('Lägg till widget')).toBeTruthy();
   const preferences = JSON.parse((await storage.getItem('prayerSettings:v1'))!);
   expect(preferences.manualLocation).toMatchObject({ name: 'Malmö', county: 'Skåne', latitude: 55.60587, longitude: 13.00073 });
   expect(preferences.notifications.enabled).toBe(false);
@@ -96,7 +96,7 @@ it('replaces the denial offer when reminders are enabled and only offers Retry a
   await fireEvent.press(screen.getByText('Malmö'));
   await fireEvent.press(screen.getByText('Påminn mig vid varje bön'));
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText(/Vill du hellre se tiderna/)).toBeTruthy();
+  expect(await screen.findByText('Lägg till widget')).toBeTruthy();
 
   let finish!: (requests: Notifications.NotificationRequest[]) => void;
   jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue(permission('granted'));
@@ -105,10 +105,10 @@ it('replaces the denial offer when reminders are enabled and only offers Retry a
   await fireEvent.press(screen.getByText('Aktivera från inställningar'));
   expect(screen.getByText('Kontrollerar påminnelserna…')).toBeTruthy();
   expect(screen.queryByText('Försök igen')).toBeNull();
-  expect(screen.queryByText(/Vill du hellre se tiderna/)).toBeNull();
+  expect(screen.queryByText('Lägg till widget')).toBeNull();
 
   await act(() => finish([]));
-  expect(screen.getByText('Ingen framtida påminnelse är bekräftad.')).toBeTruthy();
+  expect(screen.getByText('Ingen bekräftad påminnelse')).toBeTruthy();
   expect(screen.getByText('Försök igen')).toBeTruthy();
   expect(screen.getByText('Ändra påminnelser ›')).toBeTruthy();
 });
@@ -135,7 +135,7 @@ it('commits the edited mask on a full grant and withholds success if the OS has 
   });
   jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockResolvedValue([]);
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Ingen framtida påminnelse är bekräftad.')).toBeTruthy();
+  expect(await screen.findByText('Ingen bekräftad påminnelse')).toBeTruthy();
   expect(screen.queryByText(/^Klart/)).toBeNull();
   expect(JSON.parse((await storage.getItem('prayerSettings:v1'))!).notifications).toMatchObject({
     enabled: true, prayers: { fajr: false, dhuhr: true, asr: true, maghrib: true, isha: true }, lastThird: false, fajrWindowEnd: false,
@@ -148,10 +148,10 @@ it('confirms the first dated OS request and leaves the widget as a quiet link', 
   // An already-granted install must reconcile silently from Continue.
   jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue(permission('granted'));
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Klart. Vi påminner dig i dag kl. 11:59.')).toBeTruthy();
+  expect(await screen.findByText('Nästa påminnelse · i dag 11:59')).toBeTruthy();
   expect(screen.getByText('Ändra påminnelser ›')).toBeTruthy();
   expect(screen.getByText('Lägg till widget ›')).toBeTruthy();
-  expect(screen.queryByText(/Vill du hellre/)).toBeNull();
+  expect(screen.queryByText('Lägg till widget')).toBeNull();
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });
 
@@ -233,7 +233,7 @@ it('clears Stockholm alarms and offers retry when Malmö registrations all fail'
   expect(armed.size).toBe(60);
   jest.mocked(Notifications.scheduleNotificationAsync).mockRejectedValue(new Error('Registration refused'));
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Ingen framtida påminnelse är bekräftad.')).toBeTruthy();
+  expect(await screen.findByText('Ingen bekräftad påminnelse')).toBeTruthy();
   expect(screen.getByText('Försök igen')).toBeTruthy();
   expect(armed.size).toBe(0);
 });
@@ -292,7 +292,7 @@ it('keeps the preview retryable when its draft write fails', async () => {
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
   jest.mocked(Notifications.requestPermissionsAsync).mockResolvedValueOnce(permission('denied'));
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText(/Vill du hellre se tiderna/)).toBeTruthy();
+  expect(await screen.findByText('Lägg till widget')).toBeTruthy();
 });
 
 it('leaves the widget cache and reading at the default when the Berlin confirmation is closed', async () => {

@@ -69,7 +69,7 @@ describe('StepLocation pending GPS choice', () => {
       await fireEvent.press(screen.getByLabelText('Malmö, Skåne'));
       await act(async () => { finish(outcome); });
       expect(screen.getByTestId('location-choice').props.children).toBe('manual:Malmö');
-      expect(screen.getByText('Tiderna räknas ut för Malmö.')).toBeTruthy();
+      expect(screen.getByText('Malmö')).toBeTruthy();
       expect(hapticSuccess).not.toHaveBeenCalled();
       expect(hapticWarning).not.toHaveBeenCalled();
     },
@@ -97,7 +97,7 @@ describe('StepLocation pending GPS choice', () => {
     await fireEvent.press(screen.getByLabelText('Malmö, Skåne'));
     await act(async () => { finishPersist(); });
     expect(screen.getByTestId('location-choice').props.children).toBe('manual:Malmö');
-    expect(screen.getByText('Tiderna räknas ut för Malmö.')).toBeTruthy();
+    expect(screen.getByText('Malmö')).toBeTruthy();
     expect(hapticSuccess).not.toHaveBeenCalled();
   });
 });

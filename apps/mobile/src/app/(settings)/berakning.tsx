@@ -107,7 +107,7 @@ export default function Berakning() {
 
         <SettingSection
           title="Höga breddgrader"
-          footnote="Hur Fajr och Isha beräknas när solen inte sjunker tillräckligt långt under horisonten – viktigt i Sverige."
+          footnote="Gäller Fajr och Isha när solen inte sjunker tillräckligt långt under horisonten."
         >
           <OptionGroup
             options={HIGHLAT_OPTIONS}
@@ -119,7 +119,7 @@ export default function Berakning() {
 
         <SettingSection
           title="Polcirkeln"
-          footnote="Vad som visas norr om polcirkeln (t.ex. Kiruna) under midnattssol, då Fajr och Isha annars inte går att räkna ut."
+          footnote="Vid midnattssol kan Fajr och Isha sakna beräknad tid."
         >
           <OptionGroup
             options={POLAR_OPTIONS}
@@ -146,7 +146,6 @@ export default function Berakning() {
             below — and rounding Maghrib the wrong way changes when a fast ends. */}
         <SettingSection
           title="Avrundning"
-          footnote="Hur en beräknad tid rundas till hela minuter innan den visas."
         >
           <OptionGroup
             options={ROUNDING_OPTIONS}
@@ -157,8 +156,7 @@ export default function Berakning() {
         </SettingSection>
 
         <SettingSection
-          title="Manuella justeringar"
-          footnote="Förskjut varje tid i minuter för att matcha din lokala moské, till exempel vid Ramadan-justeringar."
+          title="Manuella justeringar (min)"
         >
           {PRAYER_ORDER.map((key, i) => (
             <Stepper

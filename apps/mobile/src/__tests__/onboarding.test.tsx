@@ -136,7 +136,7 @@ describe('the introduction', () => {
 
     expect(await loadIntroStatus()).toBe('pending');
     await launch();
-    expect(screen.getByText('Ska vi påminna dig?')).toBeTruthy();
+    expect(screen.getByText('Påminnelser vid bönestart')).toBeTruthy();
     expect(screen.getByText(/Notiser är blockerade/)).toBeTruthy();
     expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
   });
@@ -158,8 +158,8 @@ describe('the introduction', () => {
       await fireEvent.press(welcome);
       await fireEvent.press(welcome);
     });
-    expect(screen.getByText('Var är du?')).toBeTruthy();
-    expect(screen.queryByText('Ska vi påminna dig?')).toBeNull();
+    expect(screen.getByText('Plats')).toBeTruthy();
+    expect(screen.queryByText('Påminnelser vid bönestart')).toBeNull();
     expect(hapticSelection).toHaveBeenCalledTimes(1);
   });
 
@@ -180,13 +180,13 @@ describe('the introduction', () => {
     await launch();
 
     await press('Kom igång');
-    expect(screen.getByText('Var är du?')).toBeTruthy();
+    expect(screen.getByText('Plats')).toBeTruthy();
 
     await press('Nästa');
-    expect(screen.getByText('Ska vi påminna dig?')).toBeTruthy();
+    expect(screen.getByText('Påminnelser vid bönestart')).toBeTruthy();
 
     await press('Inte nu');
-    expect(screen.getByText('Hur ska tiderna räknas ut?')).toBeTruthy();
+    expect(screen.getByText('Beräkning')).toBeTruthy();
 
     // The last step: no separate skip, "Visa bönetider" is the only way out — the map
     // lesson this used to lead into now lives on bonetider.tsx itself, driving the real
@@ -213,7 +213,7 @@ describe('the introduction', () => {
     expect(screen.queryByText('Tillbaka')).toBeNull();
 
     await press('Inte nu');
-    expect(screen.getByText('Hur ska tiderna räknas ut?')).toBeTruthy();
+    expect(screen.getByText('Beräkning')).toBeTruthy();
     expect(screen.queryByText('Tillbaka')).toBeNull();
   });
 
@@ -221,12 +221,12 @@ describe('the introduction', () => {
     await launch();
 
     await press('Kom igång');
-    expect(screen.getByText('Var är du?')).toBeTruthy();
+    expect(screen.getByText('Plats')).toBeTruthy();
     await press('Nästa');
-    expect(screen.getByText('Ska vi påminna dig?')).toBeTruthy();
+    expect(screen.getByText('Påminnelser vid bönestart')).toBeTruthy();
 
     expect(await pressAndroidBack()).toBe(true);
-    expect(screen.getByText('Var är du?')).toBeTruthy();
+    expect(screen.getByText('Plats')).toBeTruthy();
     // Returning to a step must not re-ask the OS. Each step writes straight to settings
     // and only prompts from its own button, so coming back is a view of what is already
     // chosen — not a second dialog the user has to dismiss again.
@@ -234,7 +234,7 @@ describe('the introduction', () => {
 
     // And forward again from where they left off, not from the beginning.
     await press('Nästa');
-    expect(screen.getByText('Ska vi påminna dig?')).toBeTruthy();
+    expect(screen.getByText('Påminnelser vid bönestart')).toBeTruthy();
   });
 
   it('hands the gesture back to the system on the first step', async () => {
@@ -256,11 +256,11 @@ describe('the introduction', () => {
     await press('Kom igång');
     await press('Nästa');
     await press('Inte nu');
-    expect(screen.getByText('Hur ska tiderna räknas ut?')).toBeTruthy();
+    expect(screen.getByText('Beräkning')).toBeTruthy();
     expect(screen.queryByText('Hoppa över')).toBeNull();
 
     expect(await pressAndroidBack()).toBe(true);
-    expect(screen.getByText('Ska vi påminna dig?')).toBeTruthy();
+    expect(screen.getByText('Påminnelser vid bönestart')).toBeTruthy();
   });
 
   // "Nästa" and "Hoppa över" ran the IDENTICAL line of code on the two middle steps —
@@ -275,11 +275,11 @@ describe('the introduction', () => {
     expect(screen.getByText('Hoppa över')).toBeTruthy();
 
     await press('Kom igång');
-    expect(screen.getByText('Var är du?')).toBeTruthy();
+    expect(screen.getByText('Plats')).toBeTruthy();
     expect(screen.queryByText('Hoppa över')).toBeNull();
 
     await press('Nästa');
-    expect(screen.getByText('Ska vi påminna dig?')).toBeTruthy();
+    expect(screen.getByText('Påminnelser vid bönestart')).toBeTruthy();
     expect(screen.queryByText('Hoppa över')).toBeNull();
     expect(screen.getByText('Inte nu')).toBeTruthy();
   });
@@ -413,9 +413,7 @@ describe('the introduction', () => {
       await press('Använd min plats');
 
       expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(2);
-      // Exact, not a prefix: the GPS branch once borrowed the resolver's capitalised label
-      // and printed "…räknas ut för Din plats." mid-sentence.
-      expect(screen.getByText('Tiderna räknas ut för din plats.')).toBeTruthy();
+      expect(screen.getByText('Din plats')).toBeTruthy();
     });
 
     it('leaves the map card its second chance when the step is walked past', async () => {
@@ -442,7 +440,7 @@ describe('the introduction', () => {
       expect(stored.manualLocation.name).toBe('Göteborg');
       await press('Nästa');
       expect(await pressAndroidBack()).toBe(true);
-      expect(screen.getByText('Tiderna räknas ut för Göteborg.')).toBeTruthy();
+      expect(screen.getByText('Göteborg')).toBeTruthy();
       await press('Byt stad');
       expect(screen.getByText('Välj stad')).toBeTruthy();
     });
@@ -468,7 +466,7 @@ describe('the introduction', () => {
       await press('Nästa');
       await press('Slå på påminnelser');
 
-      expect(screen.getByText('Vilka böner?')).toBeTruthy();
+      expect(screen.getByRole('switch', { name: /Fajr/ })).toBeTruthy();
       const stored = JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY)) as string);
       expect(stored.notifications.enabled).toBe(true);
       const record = JSON.parse((await AsyncStorage.getItem(NOTIFICATION_HINT_KEY)) as string);
@@ -481,7 +479,7 @@ describe('the introduction', () => {
       await press('Nästa');
       jest.mocked(Notifications.requestPermissionsAsync).mockRejectedValueOnce(new Error('bridge interrupted'));
       await press('Slå på påminnelser');
-      expect(screen.queryByText('Påminnelserna är på.')).toBeNull();
+      expect(screen.queryByRole('switch', { name: /Fajr/ })).toBeNull();
       expect(screen.getByText('Slå på påminnelser')).toBeTruthy();
     });
 
@@ -513,9 +511,9 @@ describe('the introduction', () => {
           if (event === 'change') listener('active');
         }
       });
-      expect(screen.queryByText('Påminnelserna är på.')).toBeNull();
+      expect(screen.queryByRole('switch', { name: /Fajr/ })).toBeNull();
       await press('Slå på påminnelser');
-      expect(screen.getByText('Påminnelserna är på.')).toBeTruthy();
+      expect(screen.getByRole('switch', { name: /Fajr/ })).toBeTruthy();
     });
 
     it('leaves the map card its second chance when the step is walked past', async () => {
@@ -544,7 +542,7 @@ describe('the introduction', () => {
     await press('Kom igång');
     await press('Nästa');
 
-    expect(screen.getByText('Vilka böner?')).toBeTruthy();
+    expect(screen.getByRole('switch', { name: /Fajr/ })).toBeTruthy();
     expect(screen.queryByText('Slå på påminnelser')).toBeNull();
     expect(screen.getByText('Nästa')).toBeTruthy();
     expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();

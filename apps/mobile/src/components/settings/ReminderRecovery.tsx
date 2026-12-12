@@ -49,8 +49,7 @@ export function ReminderRecovery({ blocked, now }: { blocked: boolean; now: numb
   if (!offer && !blocked) return null;
   return <>
     <View style={{ backgroundColor: c.surface, borderRadius: radius.md, padding: space.lg, gap: space.sm, alignItems: 'flex-start' }}>
-      {offer && <Text accessibilityRole="header" style={[type.headline, { color: c.ink }]}>Påminnelser vid bönetiderna</Text>}
-      {offer && <Text style={[type.body, { color: c.inkMuted }]}>Vill du ha påminnelser vid dina valda böner?{!askable && ' Tillåt notiser i Inställningar.'}</Text>}
+      {offer && !blocked && !askable && <Text style={[type.body, { color: c.inkMuted }]}>Tillåt notiser i Inställningar.</Text>}
       {offer && askable && <FirstRunButton label="Välj påminnelser" onPress={() => setPreview(true)} />}
       {(blocked || (offer && !askable)) && <FirstRunButton label="Öppna appinställningar" onPress={openNotificationSettings} />}
     </View>

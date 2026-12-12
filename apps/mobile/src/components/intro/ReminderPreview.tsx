@@ -106,9 +106,7 @@ export function ReminderPreview({ now, initial, placeKey, onClose, onMethod, onA
       <View style={[{ flex: 1, paddingHorizontal: space.xl }, column]} onAccessibilityEscape={back}>
         <View style={{ alignItems: 'flex-start' }}><FirstRunButton label="Tillbaka" icon="back" onPress={back} /></View>
         <ScrollView contentContainerStyle={{ gap: space.md, paddingBottom: space.xl }}>
-          <Text accessibilityRole="header" style={[type.title, { color: c.ink }]}>Påminnelser vid bönetiderna</Text>
-          <Text style={[type.lead, { color: c.inkMuted }]}>{!count ? 'Välj minst en bön för att få påminnelser.'
-            : (count === 5 ? 'En påminnelse när varje bön börjar i ' : 'En påminnelse vid de böner du väljer i ') + label + '.'}</Text>
+          <Text accessibilityRole="header" style={[type.title, { color: c.ink }]}>Påminnelser · {label}</Text>
           {first && sample && <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.sample}>
             <PreviewPhoto testID="reminder-preview-photo" />
             <View style={styles.sampleContent}>
@@ -119,8 +117,6 @@ export function ReminderPreview({ now, initial, placeKey, onClose, onMethod, onA
                   <Text style={[type.caption, styles.white]}>{sample.body}</Text></View></View>
             </View>
           </View>}
-          <View style={styles.between}><Text style={[type.bodyStrong, { color: c.ink }]}>Dina påminnelser</Text>
-            <Text style={[type.caption, { color: c.inkMuted }]}>Nästa tid</Text></View>
           <View style={{ backgroundColor: c.surface, borderRadius: radius.md }}>
             {NOTIFY_PRAYERS.map((key, index) => {
               const slot = choices.find(a => a.key === key);
@@ -148,7 +144,6 @@ export function ReminderPreview({ now, initial, placeKey, onClose, onMethod, onA
 }
 
 const styles = StyleSheet.create({
-  between: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', marginTop: space.sm },
   sample: { overflow: 'hidden', borderRadius: radius.lg },
   sampleContent: { minHeight: 129, justifyContent: 'space-between', padding: space.md, gap: space.md },
   // The sample is a mock of the SYSTEM's notification over a photograph, so its colours are

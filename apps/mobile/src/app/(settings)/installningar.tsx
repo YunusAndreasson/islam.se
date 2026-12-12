@@ -61,7 +61,7 @@ import { Stepper } from '@/components/settings/Stepper';
 import { type SettingsColors, useSettingsColors } from '@/components/settings/theme';
 import { Toggle } from '@/components/settings/Toggle';
 import { ModalBar } from '@/components/ui/ModalBar';
-import { APP_VERSION, OTA_LABEL, emailSupport, readStoreEnvironmentLabel } from '@/lib/about';
+import { APP_VERSION, emailSupport, readStoreEnvironmentLabel } from '@/lib/about';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { useIntro } from '@/lib/intro-context';
@@ -167,39 +167,24 @@ export default function Installningar() {
     void notifications.setEnabled(enabled, 'settings');
   };
 
-  // "Uppdatera plats" confirmation — a brief "Uppdaterad ✓" flash after a TAP-initiated
-  // refresh resolves, so the user knows the action did something. Auto-acquires (mount /
-  // permission flip) do NOT trigger this — we'd be lying about user intent and firing a
-  // haptic on a fix the user never asked for. The flash window is short so it never
-  // lingers after a second tap.
-  // `ok` flashes "Uppdaterad ✓" in the verb slot; `fail` swaps the section footnote for a
-  // reason. A haptic alone was the ONLY feedback on failure — invisible to anyone with
-  // haptics off (or on a device that doesn't buzz), so a refresh that couldn't get a fix
-  // looked identical to one that changed nothing. The footnote carries it rather than the
-  // row, because it has the full card width and the row's verb slot does not.
-  const [flash, setFlash] = useState<'ok' | 'fail' | null>(null);
-  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [refreshFailed, setRefreshFailed] = useState(false);
+  const failureTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
-    if (flashTimer.current) clearTimeout(flashTimer.current);
+    if (failureTimer.current) clearTimeout(failureTimer.current);
   }, []);
   const onRefreshTap = async (): Promise<void> => {
     const outcome = await refresh('settings');
-    // A fix was already in flight (double-tap) — don't double-signal.
     if (outcome === 'busy') return;
-    const kind = outcome === 'ok' ? 'ok' : 'fail';
-    if (kind === 'ok') {
+    if (failureTimer.current) clearTimeout(failureTimer.current);
+    setRefreshFailed(outcome !== 'ok');
+    if (outcome === 'ok') {
       void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source: 'gps', context: 'settings' });
+      hapticSuccess();
+    } else {
+      hapticWarning();
+      failureTimer.current = setTimeout(() => setRefreshFailed(false), 4000);
     }
-    // denied / error: the fix the user asked for didn't land. Warn instead of lying with a
-    // success buzz + "Uppdaterad ✓" flash (the pre-branch code fired success unconditionally).
-    if (kind === 'ok') hapticSuccess();
-    else hapticWarning();
-    if (flashTimer.current) clearTimeout(flashTimer.current);
-    setFlash(kind);
-    // The failure line is prose the user has to read, so it lingers longer than the tick.
-    flashTimer.current = setTimeout(() => setFlash(null), kind === 'ok' ? 1800 : 4000);
   };
-  const justUpdated = flash === 'ok';
 
   // "Återställ till standard" — wipes every preference back to DEFAULT_SETTINGS
   // (method, madhab, location, theme, notifications, haptics, the lot). It's a
@@ -258,7 +243,7 @@ export default function Installningar() {
           // the manual mode is self-explanatory from the row's state.
           footnote={
             settings.locationMode === 'gps'
-              ? flash === 'fail'
+              ? refreshFailed
                 ? 'Kunde inte hämta din plats. Kontrollera att platstjänster är på.'
                 : permissionStatus === 'denied'
                   ? locationDeniedMessage()
@@ -275,27 +260,14 @@ export default function Installningar() {
           />
           {settings.locationMode === 'gps' ? (
             <>
-              {/* "Uppdatera plats" is an action — accent reads as a tappable verb
-                  (matches the iOS-Settings "Tap to share" pattern), with the resolved
-                  place name muted on the right. After the GPS fix resolves we flash
-                  "Uppdaterad ✓" briefly so the user knows the tap landed: a fresh fix
-                  often returns the SAME tätort and the muted value on the right would
-                  look unchanged otherwise. Paired with a hapticSuccess in onRefreshTap. */}
               <NavRow
                 variant="action"
                 divider
-                leadingIcon={justUpdated && !locating ? 'checkCircle' : undefined}
-                label={
-                  justUpdated && !locating
-                    ? 'Uppdaterad'
-                    : locating
-                      ? 'Hämtar plats…'
-                      : 'Uppdatera plats'
-                }
+                label={locating ? 'Hämtar plats…' : 'Uppdatera plats'}
                 value={source === 'gps' ? label : '–'}
                 onPress={() => void onRefreshTap()}
                 accessibilityLabel={
-                  locating ? 'Hämtar plats' : justUpdated ? 'Plats uppdaterad' : 'Uppdatera plats'
+                  locating ? 'Hämtar plats' : 'Uppdatera plats'
                 }
               />
               {/* The footnote above names iOS-inställningar as the remedy; without this row
@@ -415,7 +387,7 @@ export default function Installningar() {
             below the card, where it also covers the qibla and moon rows. */}
         <SettingSection
           title="Karta"
-          footnote="Moskéer och gravkvarter ritas först när du zoomar in på en ort."
+          footnote="Moskéer och gravkvarter syns först vid inzoomning."
         >
           {/* Moskéer — Sweden's mosques as quiet POIs, revealed as you zoom into a
               city. On by default; off leaves a pure solar field. See MosqueLayer. */}
@@ -442,14 +414,8 @@ export default function Installningar() {
             onValueChange={(showQibla) => update({ showQibla })}
             divider
           />
-          {/* Månen — the disc beside the compass. It carries a DESCRIPTION where the qibla
-              toggle above needs none, because the two hide different kinds of thing: the
-              qibla arc is a decoration and its screen stays reachable from the compass,
-              while this disc is the only door to Månen. A reader turning it off should know
-              what leaves with it. */}
           <Toggle
-            label="Visa månen"
-            description="Knappen bredvid kompassen, som öppnar månfasen och månadens dagar."
+            label="Visa knapp för månfas och månkalender"
             value={settings.showMoon}
             onValueChange={(showMoon) => update({ showMoon })}
             divider
@@ -475,7 +441,7 @@ export default function Installningar() {
         <View onLayout={(e) => { appSectionY.current = e.nativeEvent.layout.y; }}>
           <SettingSection
             title="Appen"
-            footnote={`I dag: ${preview.hijri}. Justera Hijri-dagar för att matcha lokal månsiktning.`}
+            footnote={`I dag · ${preview.hijri}`}
           >
             {/* Tema — Apple Maps-style theme override; defaults to "Följ system" (the OS
                 Display setting decides). The dock, basemap, wash and prayer-line colours
@@ -576,14 +542,9 @@ export default function Installningar() {
           </Pressable>
         )}
 
-        {/* A quiet sign-off at the end of the screen — project line + version +
-            © in the faintest ink tier, the natural imprint position. The OTA line
-            sits underneath so a user (or I, debugging "did the update arrive?")
-            can see at a glance which JS bundle is actually running: an applied
-            OTA (id prefix + publish date) or the binary's embedded bundle. */}
         <Text style={styles.colophon}>islam.se · Version {APP_VERSION} · © 2026</Text>
         <PendingUpdateNotice style={styles.updateNotice} />
-        <Text style={styles.colophonSub}>{[storeLabel, OTA_LABEL].filter(Boolean).join(' · ')}</Text>
+        {storeLabel && <Text style={styles.colophonSub}>{storeLabel}</Text>}
       </ScrollView>
     </SafeAreaView>
   );
@@ -636,9 +597,6 @@ function makeStyles(colors: SettingsColors) {
       marginTop: space.sm,
     },
     updateNotice: { ...type.caption, color: colors.textMuted, textAlign: 'center', marginTop: space.xs },
-    // OTA line — quieter still than the colophon (one opacity step below the faint
-    // tier, no bottom air until the screen end), so it reads as a subsidiary
-    // debug-y imprint, not as a second sign-off.
     colophonSub: {
       ...type.micro,
       color: colors.textFaint,

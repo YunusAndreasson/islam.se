@@ -894,7 +894,7 @@ export function PrayerDock({
   // replaces a hard-coded " i morgon" that was a mislabel on every day but today.
   const viewedDayLabel = relativeDayLabel(clock.dayOffset);
   const nextDayLabel = relativeDayLabel(clock.dayOffset + 1);
-  const emptyDayLabel = onToday ? 'Inga fler böner i dag' : 'Inga fler böner den här dagen';
+  const emptyDayLabel = 'Inga fler böner';
 
   // The "time left" / return-to-now control, shared by both hero layouts: live →
   // the countdown; scrubbed → a chip that taps back to now (the only such control,

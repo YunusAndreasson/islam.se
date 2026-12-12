@@ -120,16 +120,10 @@ export function StepNotifications() {
 
   return (
     <View style={styles.wrap}>
-      <View style={styles.done}>
-        <Icon name="checkCircle" size={20} color={c.highlight} />
-        {/* A state, not a promise: the lead above already says what a reminder is, and
-            this line used to say it again in the second person. */}
-        <Text style={styles.doneText}>Påminnelserna är på.</Text>
-      </View>
       {/* Sunrise is deliberately absent: Shurūq is a MARKER that closes Fajr's window,
           not a prayer, and its opt-in warning lives in Notiser where it can be explained.
           NOTIFY_PRAYERS is the five — see lib/notifications. */}
-      <SettingSection title="Vilka böner?">
+      <SettingSection>
         {NOTIFY_PRAYERS.map((key, i) => (
           <Toggle
             key={key}
@@ -168,8 +162,6 @@ function makeStyles(c: Palette) {
     },
     linkText: { ...type.bodyStrong, color: c.accent },
     problem: { ...type.body, color: c.inkMuted },
-    done: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 48 },
-    doneText: { ...type.body, color: c.ink, flex: 1 },
     pressed: { opacity: 0.85 },
     pressedQuiet: { opacity: 0.6 },
   });

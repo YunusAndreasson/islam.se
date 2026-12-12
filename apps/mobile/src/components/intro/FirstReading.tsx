@@ -388,12 +388,12 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
             {hasBell(tomorrow, 'fajr') && bell}<Text style={[type.label, { color: c.ink }]}>Fajr {formatTime(tomorrow)}</Text></View>
           {!isLive ? <FirstRunButton label="Nu" onPress={onLive} /> : declined && widgetPlaced ? null : declined ? <View onLayout={e => measure('widget', e)} style={[styles.widget, { backgroundColor: c.paperSunken }]}>
             <View style={{ flexShrink: 1 }}><Text style={muted}>Nästa bön</Text><Text style={normal}>{name}</Text><Text style={[type.headline, { color: c.ink }]}>{time}</Text></View>
-            <View style={{ flex: 1 }}><Text style={[type.bodyStrong, { color: c.ink }]}>Vill du hellre se tiderna på {home}?</Text>
+            <View style={{ flex: 1 }}>
               <FirstRunButton filled label="Lägg till widget" onPress={openWidget} /></View></View>
             : <>
               {enabled ? <>
                 <Text accessibilityLiveRegion="polite" style={[type.bodyStrong, { color: first ? c.highlightText : c.inkMuted }]}>
-                  {first ? `${missing ? '' : 'Klart. '}${Platform.OS === 'android' && proof?.exact !== 'granted' ? 'Nästa tid är' : 'Vi påminner dig'} ${dayWord(first.fireAt, now)} kl. ${formatTime(first.fireAt)}.` : proof ? 'Ingen framtida påminnelse är bekräftad.' : 'Kontrollerar påminnelserna…'}</Text>
+                  {first ? `Nästa påminnelse · ${dayWord(first.fireAt, now)} ${formatTime(first.fireAt)}` : proof ? 'Ingen bekräftad påminnelse' : 'Kontrollerar påminnelserna…'}</Text>
                 {first && Platform.OS === 'android' && proof?.exact === 'unknown' && <FirstRunButton label="Kontrollera alarmåtkomst" onPress={() => setRetry(v => v + 1)} />}
                 {proof?.channelBlocked && <FirstRunButton label="Öppna notisinställningar" onPress={openNotificationSettings} />}
                 {first && missing && <Text style={muted}>Alla valda påminnelser kunde inte bekräftas.</Text>}
@@ -428,7 +428,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
             <Text style={muted}>{travelFix.latitude.toFixed(2)}°, {travelFix.longitude.toFixed(2)}°</Text>
             {!!error && <Text accessibilityLiveRegion="polite" style={normal}>{error}</Text>}
             <FirstRunButton filled label="Använd den här platsen" onPress={() => void acceptFix(travelFix)} /><FirstRunButton label="Välj stad" onPress={() => setPanel('city')} /></>
-          : panel === 'location' ? <><Text style={normal}>En ungefärlig plats räcker för att räkna ut dina bönetider.</Text>
+          : panel === 'location' ? <><Text style={normal}>Ungefärlig plats räcker.</Text>
             <FirstRunButton filled disabled={locating} label="Fortsätt" onPress={() => void locate()} />
             <FirstRunButton label="Välj stad" onPress={() => { gpsIntent.current += 1; setPanel('city'); }} /></>
           : null}

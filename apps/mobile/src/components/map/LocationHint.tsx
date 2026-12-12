@@ -40,9 +40,6 @@ import { GlassRoundButton } from '@/components/nav/GlassRoundButton';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import { Icon } from '@/components/ui/Icon';
 
-/** How long the "Använder din plats" confirmation lingers before the card retires itself. */
-const CONFIRM_MS = 1600;
-
 interface Props {
   /** Distance in dp from the screen top — set by the caller to clear the nav discs. */
   top: number;
@@ -50,7 +47,7 @@ interface Props {
   onClose: () => void;
 }
 
-type CardState = 'ask' | 'granted' | 'denied' | 'error';
+type CardState = 'ask' | 'denied' | 'error';
 
 export function LocationHint({ top, onClose }: Props) {
   const router = useRouter();
@@ -66,7 +63,6 @@ export function LocationHint({ top, onClose }: Props) {
   // put two OS dialogs in flight. The state exists only to grey the button out.
   const inFlight = useRef(false);
   const [busy, setBusy] = useState(false);
-  const confirmTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mounted = useRef(false);
 
   useEffect(
@@ -74,7 +70,6 @@ export function LocationHint({ top, onClose }: Props) {
       mounted.current = true;
       return () => {
         mounted.current = false;
-        if (confirmTimer.current) clearTimeout(confirmTimer.current);
       };
     },
     [],
@@ -108,8 +103,7 @@ export function LocationHint({ top, onClose }: Props) {
       if (outcome === 'ok') {
         // A discrete outcome the user just triggered — the haptics policy's success case.
         hapticSuccess();
-        setState('granted');
-        confirmTimer.current = setTimeout(onClose, CONFIRM_MS);
+        onClose();
         return;
       }
       hapticWarning();
@@ -135,12 +129,7 @@ export function LocationHint({ top, onClose }: Props) {
     onClose();
   };
 
-  const title =
-    state === 'granted'
-      ? 'Använder din plats'
-      : state === 'error'
-        ? 'Platsen kunde inte hämtas'
-        : 'Visa tider för din plats';
+  const title = state === 'error' ? 'Platsen kunde inte hämtas' : 'Visa tider för din plats';
 
   return (
     <Animated.View
@@ -159,10 +148,10 @@ export function LocationHint({ top, onClose }: Props) {
         <View style={styles.header}>
           <Icon
             name={
-              state === 'granted' ? 'locationOn' : state === 'ask' ? 'myLocation' : 'locationOff'
+              state === 'ask' ? 'myLocation' : 'locationOff'
             }
             size={20}
-            color={state === 'granted' ? c.highlight : c.accent}
+            color={c.accent}
             style={styles.icon}
           />
           {/* Two lines, like NotificationHint's title: at 20/700 a 320 dp phone leaves
@@ -185,8 +174,7 @@ export function LocationHint({ top, onClose }: Props) {
         {state === 'ask' ? (
           <>
             <Text style={styles.body}>
-              Bönetiderna räknas ut för din plats. Platsen stannar i din enhet – inget skickas
-              iväg.
+              Din plats lämnar aldrig enheten.
             </Text>
             <Pressable
               onPress={onAllow}
@@ -210,7 +198,7 @@ export function LocationHint({ top, onClose }: Props) {
 
         {state === 'error' ? (
           <Text style={styles.body}>
-            Kontrollera att platstjänster är på, eller välj en stad så räknas tiderna ut för den.
+            Kontrollera att platstjänster är på eller välj stad.
           </Text>
         ) : null}
 
@@ -226,22 +214,15 @@ export function LocationHint({ top, onClose }: Props) {
           </Pressable>
         ) : null}
 
-        {/* The alternative route, offered in every state where the user does not have a
-            working fix. Quiet text, not a second filled button — the CTA above is the
-            recommended path, this is the way around it. */}
-        {state === 'granted' ? (
-          <Text style={styles.body}>Bönetiderna räknas ut där du är.</Text>
-        ) : (
-          <Pressable
-            onPress={pickCity}
-            accessibilityRole="button"
-            accessibilityLabel="Välj stad i stället"
-            style={({ pressed }) => [styles.link, pressed && styles.linkPressed]}
-          >
-            <Text style={styles.linkText}>Välj stad i stället</Text>
-            <Icon name="chevronRight" size={18} color={c.accent} />
-          </Pressable>
-        )}
+        <Pressable
+          onPress={pickCity}
+          accessibilityRole="button"
+          accessibilityLabel="Välj stad i stället"
+          style={({ pressed }) => [styles.link, pressed && styles.linkPressed]}
+        >
+          <Text style={styles.linkText}>Välj stad i stället</Text>
+          <Icon name="chevronRight" size={18} color={c.accent} />
+        </Pressable>
       </GlassSurface>
     </Animated.View>
   );

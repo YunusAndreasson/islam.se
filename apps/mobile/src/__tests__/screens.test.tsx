@@ -1151,10 +1151,10 @@ describe('tab screens', () => {
 
     await waitFor(() =>
       expect(
-        screen.getByText('Påminnelser är avstängda – ingenting schemaläggs.'),
+        screen.getByText('Påminnelser avstängda'),
       ).toBeTruthy(),
     );
-    expect(screen.queryByText(/Ingen tid går att räkna ut/)).toBeNull();
+    expect(screen.queryByText(/Ingen beräknad tid/)).toBeNull();
   });
 
   it('shows the OS recovery action and the five disabled prayers after a refusal', async () => {
@@ -1191,8 +1191,8 @@ describe('tab screens', () => {
       },
     }));
     await renderSettled(withProviders(<Notiser />));
-    expect(screen.getByText('Olika tider per bön. Välj här för att ändra alla fem.')).toBeTruthy();
-    expect(screen.getByText('Olika ljud per bön. Välj här för att ändra alla fem.')).toBeTruthy();
+    expect(screen.getByText('Olika tider per bön')).toBeTruthy();
+    expect(screen.getByText('Olika ljud per bön')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('radio', { name: /^5\smin innan/ }));
     await fireEvent.press(screen.getByRole('radio', { name: /^Systemets standardljud/ }));
@@ -1472,7 +1472,7 @@ describe('tab screens', () => {
     expect(screen.getByRole('switch', { name: 'Visa gravkvarter' })).toBeTruthy();
     // The shared fact they were both circling is said once, below the card.
     expect(
-      screen.getByText('Moskéer och gravkvarter ritas först när du zoomar in på en ort.'),
+      screen.getByText('Moskéer och gravkvarter syns först vid inzoomning.'),
     ).toBeTruthy();
 
     // The night-times caption opened by naming the two rows it was about to add to the

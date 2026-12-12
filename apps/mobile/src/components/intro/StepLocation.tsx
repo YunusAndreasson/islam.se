@@ -139,10 +139,7 @@ export function StepLocation() {
     );
   }
 
-  // Lower-case "din plats": it lands mid-sentence below. The resolver's own label is the
-  // capitalised "Din plats", which is how this once read "…räknas ut för Din plats."
-  const chosen =
-    settings.locationMode === 'manual' ? settings.manualLocation?.name : 'din plats';
+  const chosen = settings.locationMode === 'manual' ? settings.manualLocation?.name : undefined;
   const hasLocation = phase === 'granted' || source !== 'default';
   const cityAction = source === 'manual' ? 'Byt stad' : 'Välj stad i stället';
 
@@ -151,7 +148,7 @@ export function StepLocation() {
       {hasLocation ? (
         <View style={styles.done}>
           <Icon name="checkCircle" size={20} color={c.highlight} />
-          <Text style={styles.doneText}>Tiderna räknas ut för {chosen ?? 'din plats'}.</Text>
+          <Text style={styles.doneText}>{chosen ?? 'Din plats'}</Text>
         </View>
       ) : null}
       {phase === 'denied' ? (
@@ -163,8 +160,7 @@ export function StepLocation() {
       ) : null}
       {phase === 'error' ? (
         <Text style={styles.problem}>
-          Kontrollera att platstjänster är på, eller välj en stad så räknas tiderna ut för
-          den.
+          Platsen kunde inte hämtas. Kontrollera att platstjänster är på.
         </Text>
       ) : null}
 
