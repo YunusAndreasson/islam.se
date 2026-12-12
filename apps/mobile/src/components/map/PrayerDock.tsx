@@ -57,6 +57,7 @@ import {
 import {
   GestureDetector,
   useExclusiveGestures,
+  useCompetingGestures,
   usePanGesture,
   useTapGesture,
 } from 'react-native-gesture-handler';
@@ -90,6 +91,8 @@ import {
   NIGHT_SWEDISH_NAMES,
   type NightTimes,
 } from '@/lib/night-times';
+import { usePageSwipe } from './usePageSwipe';
+import type { PrayerSelection } from '@/lib/prayer-preview';
 import { relativeDayLabel } from '@/lib/relative-day';
 import {
   formatTime,
@@ -385,6 +388,8 @@ interface Props {
   onCalendarClose?: () => void;
   ref?: Ref<PrayerDockHandle>;
   clock: SolarClock;
+  onPrayer: (selection: PrayerSelection) => void;
+  onStepPrayer: (direction: 1 | -1) => void;
   /** The user's own prayer times for the viewed day, straight from adhan. Typed as the
    *  library's own object rather than a `Record<PrayerKey, Date>` projection because the
    *  night group derives from the whole day (SunnahTimes needs the coordinates and
@@ -442,6 +447,8 @@ export function PrayerDock({
   calendarRequested = false,
   onCalendarClose,
   clock,
+  onPrayer,
+  onStepPrayer,
   times,
   marks,
   next,
@@ -765,9 +772,11 @@ export function PrayerDock({
   // native gesture on each nested button plus a hero tap that blocks them, which is a lot
   // of arbitration to hang on the dock's two most delicate controls. The handle above
   // remains the toggle.
+  const horizontal = usePageSwipe(onStepPrayer);
   const handlePan = useTogglePan(togglePan);
   const gesture = useExclusiveGestures(handlePan, tap);
-  const heroGesture = useTogglePan(togglePan);
+  const vertical = useTogglePan(togglePan);
+  const heroGesture = useCompetingGestures(horizontal.gesture, vertical);
 
   const dragging = useSharedValue(false);
   useImperativeHandle(ref, () => ({
@@ -803,21 +812,6 @@ export function PrayerDock({
     hapticSelection();
     resetClock();
   }, [resetClock]);
-
-  // Tapping a prayer in the list time-travels the scrubber to that prayer. The
-  // thumb eases there (see Scrubber's reconcile effect), so the move is legible.
-  const setClockInstant = clock.setInstant;
-  const scrubTo = useCallback(
-    (at: number) => {
-      if (!Number.isFinite(at)) return;
-      hapticSelection();
-      // Land EXACTLY on the prayer's instant (not via a lossy fraction round-trip), so
-      // the tapped prayer reads as "current" and highlights — see nextPrayerKeyAt. The
-      // thumb still eases there off the derived `fraction`.
-      setClockInstant(at);
-    },
-    [setClockInstant],
-  );
 
   // The night that BEGINS on the viewed day. Derived from the same `times` object the
   // rows above render, so the two can never disagree; computeNightTimes returns null where
@@ -1116,14 +1110,8 @@ export function PrayerDock({
                           accessibilityLabel={`${PRAYER_LABELS[key]} ${valid ? time : 'kan inte beräknas'}${
                             side === 1 ? ', efter midnatt' : side === -1 ? ', kvällen innan' : ''
                           }${next?.key === key && !next.nextDay && !next.previousDay ? ', nästa bön' : ''}`}
-                          // Only rows that land INSIDE the viewed day can be scrubbed to:
-                          // clock.setInstant clamps to that day, so tapping a 00:36 Maghrib
-                          // parked the thumb on the far rail at 24:00 and — where two slots sit
-                          // past midnight, as at Luleå in mid-June — lit up the EARLIER one as
-                          // current. The same reasoning already keeps the night landmarks
-                          // unpressable; see NightGroup.
-                          at={valid && side === 0 ? at : undefined}
-                          onSelect={scrubTo}
+                          at={valid ? at : undefined}
+                          onSelect={instant => onPrayer({ key, at: instant })}
                         />
                       </Fragment>
                     );
@@ -1152,10 +1140,16 @@ export function PrayerDock({
             <GestureDetector gesture={heroGesture}>
               <View style={styles.hero} testID="dock-summary">
                 <Animated.View key={cityTransitionKey ?? 'home'} entering={cityEntering} exiting={cityExiting}
-                  style={styles.heroLayer} pointerEvents="auto">
+                  style={[styles.heroLayer, horizontal.style]} pointerEvents="auto">
                   <View style={[styles.heroTop, stackedSummary && styles.heroTopStacked]}>
                     {next ? (
-                      <Text style={styles.heroPrayer} numberOfLines={1}>
+                      <Text style={styles.heroPrayer} numberOfLines={1}
+                        accessibilityActions={[{ name: 'previousPrayer', label: 'Föregående bön' },
+                          { name: 'nextPrayer', label: 'Nästa bön' }]}
+                        onAccessibilityAction={({ nativeEvent }) => {
+                          if (nativeEvent.actionName === 'previousPrayer') onStepPrayer(-1);
+                          if (nativeEvent.actionName === 'nextPrayer') onStepPrayer(1);
+                        }}>
                         {PRAYER_LABELS[next.key]}
                         {next.nextDay ? (
                           <Text style={styles.heroNextDay}> {nextDayLabel}</Text>

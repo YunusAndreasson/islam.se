@@ -36,6 +36,7 @@ module.exports = {
     // (console coordinates, tile URLs, touches) out of every report sent to Sentry.
     'src/lib/sentry-breadcrumbs.ts',
     'src/lib/prayer-times.ts',
+    'src/lib/prayer-preview.ts',
     'src/lib/first-run.ts',
     'src/lib/night-times.ts',
     // What every alert says, shared with the Live Activity's stale view.

@@ -4,6 +4,7 @@
 // screens use, so the widget can never show a different schedule than the app. The
 // iOS widget UI (src/widgets/PrayerTimesWidget.tsx) consumes a WidgetPayload as its
 // props; the timeline builder (./timeline.ts) calls buildPayloadAt once per segment.
+import { prayerDateKey } from '@/lib/prayer-preview';
 import { formatGregorian, formatHijri } from '@/lib/hijri';
 import {
   computePrayerTimes,
@@ -65,6 +66,7 @@ export function widgetSolarDay(coords: LatLng, startMs: number): WidgetSolarDay 
 /** Everything the widget needs to render a single timeline entry. Plain JSON so it
  *  can cross the bridge to the native WidgetKit extension unchanged. */
 export interface WidgetPayload {
+  prayerDate?: string;
   /** City / tätort label, e.g. "Göteborg". */
   location: string;
   /** "Tisdag 26 maj". */
@@ -156,6 +158,7 @@ export function buildPayloadAt(
 
   return {
     location,
+    prayerDate: prayerDateKey(atMs),
     gregorian: formatGregorian(date),
     hijri: formatHijri(civilDay, settings.hijriOffset),
     rows,

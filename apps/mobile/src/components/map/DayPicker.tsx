@@ -12,6 +12,7 @@
 // A modal sheet owns Back, outside-tap dismissal and accessibility focus while open.
 import { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -30,6 +31,7 @@ import { Icon } from '@/components/ui/Icon';
 import { StepperPill } from '@/components/ui/StepperPill';
 import { almanacTilt, MoonDisc } from '@/components/moon/MoonDisc';
 import { useMoonInk } from '@/components/moon/moonInk';
+import { usePageSwipe } from './usePageSwipe';
 import { moonPhaseAt } from '@/lib/moon/ephemeris';
 
 // Monday-first, as Swedish calendars are. Single letters would be ambiguous (måndag and
@@ -161,14 +163,14 @@ export function DayPicker({ open = true, onClose, ...rest }: Props & { open?: bo
   return (
     // Back during the fade-out must not close it a second time.
     <Modal transparent visible onRequestClose={open ? onClose : undefined} statusBarTranslucent animationType="none">
-      <View
+      <GestureHandlerRootView
         style={[
           styles.modalRoot,
           { paddingBottom: insets.bottom + space.sm, paddingTop: insets.top + space.sm },
         ]}
       >
         {open && <DayPickerSheet {...rest} onClose={onClose} />}
-      </View>
+      </GestureHandlerRootView>
     </Modal>
   );
 }
@@ -209,12 +211,15 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
   // exactly what this control is for. Compute the next anchor directly and check the
   // range in the updater so a burst stops at the boundary.
   const monthStep = (delta: 1 | -1): void => {
+    if (delta < 0 ? !canPageBack : !canPageForward) return;
     hapticSelection();
     setAnchor((prev) => {
       const next = adjacentMonth(prev, delta);
       return next < minDay || next > maxDay ? prev : next;
     });
   };
+
+  const page = usePageSwipe(monthStep);
 
   return (
     <>
@@ -287,67 +292,69 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
               ))}
             </View>
 
-            <View testID="calendar-grid" style={styles.grid}>
-              {grid.cells.map((day, i) => {
-                if (day == null) {
-                  // Blanks: before the 1st, and after the last out to the fixed six rows.
-                  // Keyed by index because they carry no identity of their own; they are pure
-                  // layout — an empty cell holds the grid's height, nothing more.
-                  // biome-ignore lint/suspicious/noArrayIndexKey: padding cells have no id
-                  return <View key={`pad-${i}`} style={[styles.cell, { height: cellHeight }]} />;
-                }
-                const selected = day === dayStart;
-                const isToday = day === todayStart;
-                const outOfRange = day < minDay || day > maxDay;
-                const label = zoneParts(day).d;
-                const phase = moonPhaseAt(new Date(day + 12 * 60 * 60 * 1000));
-                return (
-                  <Pressable
-                    key={day}
-                    disabled={outOfRange}
-                    onPress={() => {
-                      // Picking one day from the grid is a selection (class 3), like
-                      // PlacePicker's city — the tick lands before the sheet closes.
-                      hapticSelection();
-                      onPick(day);
-                    }}
-                    accessibilityRole="button"
-                    // The spoken label carries the relative day too, so a screen-reader user
-                    // hears "14 — om 12 dagar" rather than a bare number with no anchor.
-                    accessibilityLabel={`${label} ${grid.title}, ${relativeDayLabel(
-                      Math.round((day - todayStart) / 86_400_000),
-                    )}`}
-                    accessibilityState={{ selected, disabled: outOfRange }}
-                    // Distinct cells: expanding hit slop would select neighboring days.
-                    style={({ pressed }) => [styles.cell, { height: cellHeight }, pressed && styles.pressed]}
-                  >
-                    <View style={[styles.dayBubble, { width: bubbleHeight, height: bubbleHeight }, selected && styles.daySelected]}>
-                      <Text
-                        numberOfLines={1}
-                        adjustsFontSizeToFit
-                        style={[
-                          styles.dayText,
-                          day < todayStart && styles.dayPast,
-                          isToday && styles.dayMarked,
-                          selected && styles.daySelectedText,
-                          outOfRange && styles.off,
-                        ]}
-                      >
-                        {label}
-                      </Text>
-                      {isToday && !selected ? <View pointerEvents="none" style={styles.dayToday} /> : null}
-                    </View>
-                    <MoonDisc
-                      staticIcon
-                      size={MOON_PX}
-                      illumination={phase.illumination}
-                      tilt={almanacTilt(phase.phaseAngle < 180)}
-                      {...ink}
-                    />
-                  </Pressable>
-                );
-              })}
-            </View>
+            <GestureDetector gesture={page.gesture}>
+              <Animated.View testID="calendar-grid" style={[styles.grid, page.style]}>
+                {grid.cells.map((day, i) => {
+                  if (day == null) {
+                    // Blanks: before the 1st, and after the last out to the fixed six rows.
+                    // Keyed by index because they carry no identity of their own; they are pure
+                    // layout — an empty cell holds the grid's height, nothing more.
+                    // biome-ignore lint/suspicious/noArrayIndexKey: padding cells have no id
+                    return <View key={`pad-${i}`} style={[styles.cell, { height: cellHeight }]} />;
+                  }
+                  const selected = day === dayStart;
+                  const isToday = day === todayStart;
+                  const outOfRange = day < minDay || day > maxDay;
+                  const label = zoneParts(day).d;
+                  const phase = moonPhaseAt(new Date(day + 12 * 60 * 60 * 1000));
+                  return (
+                    <Pressable
+                      key={day}
+                      disabled={outOfRange}
+                      onPress={() => {
+                        // Picking one day from the grid is a selection (class 3), like
+                        // PlacePicker's city — the tick lands before the sheet closes.
+                        hapticSelection();
+                        onPick(day);
+                      }}
+                      accessibilityRole="button"
+                      // The spoken label carries the relative day too, so a screen-reader user
+                      // hears "14 — om 12 dagar" rather than a bare number with no anchor.
+                      accessibilityLabel={`${label} ${grid.title}, ${relativeDayLabel(
+                        Math.round((day - todayStart) / 86_400_000),
+                      )}`}
+                      accessibilityState={{ selected, disabled: outOfRange }}
+                      // Distinct cells: expanding hit slop would select neighboring days.
+                      style={({ pressed }) => [styles.cell, { height: cellHeight }, pressed && styles.pressed]}
+                    >
+                      <View style={[styles.dayBubble, { width: bubbleHeight, height: bubbleHeight }, selected && styles.daySelected]}>
+                        <Text
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          style={[
+                            styles.dayText,
+                            day < todayStart && styles.dayPast,
+                            isToday && styles.dayMarked,
+                            selected && styles.daySelectedText,
+                            outOfRange && styles.off,
+                          ]}
+                        >
+                          {label}
+                        </Text>
+                        {isToday && !selected ? <View pointerEvents="none" style={styles.dayToday} /> : null}
+                      </View>
+                      <MoonDisc
+                        staticIcon
+                        size={MOON_PX}
+                        illumination={phase.illumination}
+                        tilt={almanacTilt(phase.phaseAngle < 180)}
+                        {...ink}
+                      />
+                    </Pressable>
+                  );
+                })}
+              </Animated.View>
+            </GestureDetector>
           </ScrollView>
         </GlassSurface>
       </Animated.View>

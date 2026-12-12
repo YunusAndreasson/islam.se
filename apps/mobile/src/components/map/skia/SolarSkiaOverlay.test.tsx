@@ -466,3 +466,14 @@ describe('the polar boundary dashes', () => {
     }
   });
 });
+
+it('adds a finite trace only for an explicit, motion-enabled preview', async () => {
+  const props = { lines: LINE, nextKey: 'dhuhr' as const, preview: true, entranceEnabled: true };
+  const view = await renderOverlay(props);
+  const count = () => allOfType(Path).filter(p => p.props.strokeWidth === 6).length;
+  expect(count()).toBe(0);
+  await view.rerender(overlay({ ...props, selectionAt: DAY_START }));
+  expect(count()).toBe(1);
+  await view.rerender(overlay({ ...props, selectionAt: DAY_START, entranceEnabled: false }));
+  expect(count()).toBe(0);
+});

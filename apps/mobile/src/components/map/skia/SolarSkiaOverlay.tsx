@@ -88,6 +88,7 @@ interface Props {
   lines: PrayerLineData[];
   /** The user's next prayer — its line is drawn brighter/thicker. Null if tomorrow's. */
   nextKey: PrayerKey | null;
+  selectionAt?: number;
   /** The next prayer when it is IMMINENT (within the breathing window) — its halo
    *  breathes gently, the visual "prayer is about to begin" signal. Null otherwise. */
   imminentKey: PrayerKey | null;
@@ -117,6 +118,7 @@ export function SolarSkiaOverlay({
   camera,
   lines,
   nextKey,
+  selectionAt,
   imminentKey,
   userPoint,
   arrival,
@@ -331,6 +333,7 @@ export function SolarSkiaOverlay({
             geometryNow={byPrayer.has(prayer) ? geometryNow : 0}
             preview={preview}
             entranceEnabled={entranceEnabled}
+            selectionAt={prayer === nextKey ? selectionAt : undefined}
             isNext={prayer === nextKey}
             imminent={prayer === imminentKey}
             color={prayerColorFor(prayer, scheme)}
@@ -359,6 +362,7 @@ export function SolarSkiaOverlay({
           geometryNow={byPrayer.has(prayer) ? geometryNow : 0}
           preview={preview}
           entranceEnabled={entranceEnabled}
+          selectionAt={prayer === nextKey ? selectionAt : undefined}
           isNext={prayer === nextKey}
           imminent={prayer === imminentKey}
           color={prayerColorFor(prayer, scheme)}
@@ -613,6 +617,7 @@ function PrayerLine({
   preview,
   entranceEnabled,
   isNext,
+  selectionAt,
   imminent,
   color,
 }: {
@@ -625,6 +630,7 @@ function PrayerLine({
   preview: boolean;
   entranceEnabled: boolean;
   isNext: boolean;
+  selectionAt?: number;
   /** The next prayer inside the breathing window: the halo inhales/exhales gently. */
   imminent: boolean;
   color: string;
@@ -847,6 +853,9 @@ function PrayerLine({
         start={preview ? 0 : trimStart}
         end={preview ? 1 : trimEnd}
       />
+      {selectionAt !== undefined && entranceEnabled && !reduceMotion && (
+        <PreviewTrace key={selectionAt} path={path} color={color} />
+      )}
       {/* Comet tip — only luminous while the reveal is running (opacity hits 0 at 1). */}
       {animateEntrance && tipLive && (
         <Path
@@ -890,4 +899,23 @@ function useLastActiveGeometry(
   }, [active, polylines, builtAt]);
   // eslint-disable-next-line react-hooks/refs -- committed snapshot; invariant above
   return active ? [polylines, builtAt] : [lastGeom.current, lastBuiltAt.current];
+}
+
+// A finite accent over a fully drawn preview. The gesture never has to wait
+// for the trace, and the extra stroke disappears completely at rest.
+function PreviewTrace({ path, color }: { path: React.ComponentProps<typeof Path>['path']; color: string }) {
+  const progress = useSharedValue(0);
+  const [finished, setFinished] = useState(false);
+  useEffect(() => {
+    progress.set(withTiming(1, { duration: 620, easing: Easing.inOut(Easing.cubic) }, done => {
+      'worklet';
+      if (done) scheduleOnRN(setFinished, true);
+    }));
+  }, [progress]);
+  const start = useDerivedValue(() => Math.max(0, progress.get() * 1.16 - 0.16));
+  const end = useDerivedValue(() => Math.min(1, progress.get() * 1.16));
+  return finished ? null : (
+    <Path path={path} style="stroke" color={color} strokeCap="round" strokeWidth={6}
+      start={start} end={end} />
+  );
 }

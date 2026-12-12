@@ -18,7 +18,7 @@ jest.mock('expo-widgets', () => ({
 jest.mock('@expo/ui/swift-ui/modifiers', () => ({}));
 jest.mock('@expo/ui/jetpack-compose/modifiers', () => ({}));
 
-const components = ['Text', 'VStack', 'HStack', 'Spacer', 'Divider', 'ZStack', 'AccessoryWidgetBackground', 'Column',
+const components = ['Link', 'Text', 'VStack', 'HStack', 'Spacer', 'Divider', 'ZStack', 'AccessoryWidgetBackground', 'Column',
   'Circle', 'Rectangle', 'RoundedRectangle'];
 const modifiers = ['accessibilityLabel', 'background', 'cornerRadius', 'frame', 'offset', 'rotationEffect',
   'containerBackground', 'environment', 'font', 'foregroundStyle', 'kerning',
@@ -140,6 +140,15 @@ describe('serialized prayer surface layouts', () => {
       rows: payload.rows.map(row => ({ ...row, isNext: row.isMarker })) };
     expect(texts(render(PrayerTimesWidget, sunrise, { widgetFamily: 'systemSmall' }))).toContain('Nästa tid');
   });
+  it.each(['systemMedium', 'systemLarge'])('opens each resolved prayer on its own date in %s', widgetFamily => {
+    const links = (data: unknown) => nodes(render(PrayerTimesWidget, data, { widgetFamily }))
+      .filter(n => n.type === 'Link').map(n => n.props.destination);
+    expect(links(payload)).toEqual(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']
+      .map(key => `islamse:///widget/prayer-times?preview=2026-10-17/${key}`));
+    expect(links({ ...payload, prayerDate: undefined })).toEqual([]);
+    expect(links({ ...payload, rows: payload.rows.map(row => ({ ...row, time: '–' })) })).toEqual([]);
+  });
+
   it('gives the large widget tomorrow’s Fajr and a live countdown', () => {
     const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'systemLarge' });
     expect(texts(tree)).toContain('Fajr i morgon');
@@ -148,7 +157,7 @@ describe('serialized prayer surface layouts', () => {
     expect(timer?.props.timerInterval).toMatchObject({ upper: new Date(payload.nextAtMs!) });
   });
   it.each(['systemSmall', 'systemMedium', 'systemLarge', 'accessoryInline', 'accessoryCircular', 'accessoryRectangular'])(
-    'provides exactly one prayer-times tap destination for %s', (widgetFamily) => {
+    'provides exactly one whole-widget destination for %s', (widgetFamily) => {
       const tree = render(PrayerTimesWidget, payload, { widgetFamily });
       const links = nodes(tree).flatMap(node => (node.props.modifiers ?? []) as { modifier: string; args: unknown[] }[])
         .filter(modifier => modifier.modifier === 'widgetURL');

@@ -59,7 +59,7 @@ import { MapLineToast } from '@/components/map/MapLineToast';
 import { distanceToLine } from '@/lib/map/line-hit';
 import { greatCirclePoints, KAABA, qiblaDistanceKm } from '@/lib/qibla';
 
-import { hapticLight } from '@/lib/haptics';
+import { hapticLight, hapticSelection } from '@/lib/haptics';
 
 import {
   type DayMark,
@@ -110,7 +110,7 @@ import {
 } from '@/lib/map/approach';
 import { openingSwedenCamera, CAMERA_MAX_BOUNDS, CAMERA_MIN_ZOOM } from '@/lib/map/camera-bounds';
 import { GLYPH_MIN_ZOOM } from '@/lib/map/dust';
-import { cameraTravelMs, TRAVEL_MAX_MS } from '@/lib/map/camera-travel';
+import { cameraTravelMs, cityCameraTarget, cityIsInView, TRAVEL_MAX_MS } from '@/lib/map/camera-travel';
 import { type Camera as MapCamera, invMercY, mercY, project, unproject } from '@/lib/map/projection';
 import { createTroubleBurst, watchResourceFailures } from '@/lib/map/map-diagnostics';
 import { ensureBasemapCache } from '@/lib/map/offline';
@@ -146,7 +146,8 @@ import { demoDayStart, demoFrame, demoMoment, MAP_LESSON_EXAMPLES } from '@/lib/
 import { gridForDay } from '@/lib/solar/grid-cache';
 import { polarBoundaryFor } from '@/lib/solar/sun';
 import { LIVE_TICK_MS, useSolarClock } from '@/lib/solar/useSolarClock';
-import { startOfZoneDay, zoneDayLength, zonePrayerDate } from '@/lib/zone-time';
+import { addZoneDays, startOfZoneDay, zoneDayLength, zonePrayerDate } from '@/lib/zone-time';
+import { adjacentPrayer, widgetPrayer, type PrayerSelection } from '@/lib/prayer-preview';
 import { PRAYER_COUNTDOWN_URL } from '@/widget/links';
 import { motion, radius, space, type } from '@/theme/tokens';
 import { skyChromeAt } from '@/lib/solar/sky-chrome';
@@ -363,7 +364,7 @@ async function pickOffer(
 
 export default function Bonetider() {
   const router = useRouter();
-  const { calendar } = useLocalSearchParams<{ calendar?: string }>();
+  const { calendar, preview: widgetTarget } = useLocalSearchParams<{ calendar?: string; preview?: string }>();
   const scheme = useActiveScheme();
   const colors = useColors();
   const cameraRef = useRef<CameraRef>(null);
@@ -946,6 +947,9 @@ export default function Bonetider() {
     () => lonLatOf({ latitude: userLat, longitude: userLon }),
     [userLat, userLon],
   );
+  const [selection, setSelection] = useState<(PrayerSelection & { scheduleStart: number }) | null>(null);
+  const selectedPrayer = clock.mode === 'scrub' && selection?.at === clock.now ? selection : null;
+  if (selection && !selectedPrayer) setSelection(null);
   const [settledCamera, setSettledCamera] = useState<MapCamera | null>(null);
   const offerPreview = firstRun && !mapTakenOver && clock.mode === 'live' && clock.dayOffset === 0;
   const liveInView = useMemo(() => {
@@ -981,7 +985,10 @@ export default function Bonetider() {
   const appointmentFraction = useSharedValue(0);
   useEffect(() => { appointmentFraction.set((mapNow - mapDayStart) / mapDayLength); },
     [mapNow, mapDayStart, mapDayLength, appointmentFraction]);
-  const fieldDayStart = useDeferredValue(mapDayStart);
+  // A post-midnight prayer needs the originating schedule's grid. The sky
+  // and clock still follow the instant's actual civil day.
+  const gridDay = selectedPrayer?.scheduleStart ?? mapDayStart;
+  const fieldDayStart = useDeferredValue(gridDay);
   // During that one trailing pass `fieldDayStart` is still the previous day while
   // `clock.now` has already moved to the new one — and buildLines contours (prayerTime −
   // now) per cell, so feeding it the two mismatched would paint a frame of nonsense.
@@ -989,7 +996,7 @@ export default function Bonetider() {
   // instant it is already showing, until its own day arrives. On a scrub (same day) the
   // two are always equal and this is exactly today's behaviour.
   const fieldNow =
-    fieldDayStart + (mapNow - mapDayStart);
+    fieldDayStart + (mapNow - gridDay);
   // What the cards floating on this map are painted with. Derived from the sky at the
   // reader's OWN location for the instant being viewed, so the dock and the nav discs belong
   // to the ground under them at every hour instead of only at noon — see lib/solar/sky-chrome.
@@ -1201,9 +1208,58 @@ export default function Bonetider() {
     ? selectNextPrayer(preview.times, preview.tomorrow, clock.now, preview.yesterday)
     : next;
 
+  function selectPrayer(event: PrayerSelection, fromWidget = false, scheduleStart?: number) {
+    if (!Number.isFinite(event.at)) return;
+    const point = fromWidget ? coords : previewPlace ?? coords;
+    const from = cam.get();
+    const top = insets.top + navLaneTop + 40;
+    const bottom = fitPadding.bottom + dockTravel.get() + 24;
+    const city = { lon: point.longitude, lat: point.latitude, zoom: from.zoom };
+    if (cameraReady && !mapMoving.current && !cityIsInView(from, city, top, bottom)) {
+      const target = cityCameraTarget(from, city, top, bottom);
+      cameraRef.current?.easeTo({
+        center: [target.lon, target.lat], zoom: from.zoom,
+        duration: reduceMotion ? 0 : cameraTravelMs(from, target),
+      });
+    }
+    if (!fromWidget) hapticSelection();
+    setSelection({ ...event, scheduleStart: scheduleStart ?? clock.dayStart });
+    clock.previewInstant(event.at);
+  }
+
+  function stepPrayer(direction: 1 | -1) {
+    const days: Parameters<typeof adjacentPrayer>[0] = preview ? [preview.yesterday, preview.times, preview.tomorrow]
+      : [previousTimes, userTimes, tomorrowTimes];
+    const event = adjacentPrayer(days, clock.now, direction);
+    if (event) selectPrayer(event, false, addZoneDays(clock.dayStart, event.scheduleOffset));
+  }
+
+  const openWidgetPrayer = useEffectEvent(() => {
+    const now = Date.now();
+    const key = widgetPrayer(widgetTarget, now);
+    router.setParams({ preview: undefined, calendar: undefined });
+    finishLookup();
+    setSearchOpen(false);
+    cityPreview.close(true);
+    setSelectedMosque(null);
+    setSelectedBurialGround(null);
+    setLineMessage(null);
+    prayerDockRef.current?.dismissCalendar();
+    const at = key && computePrayerTimes(coords, zonePrayerDate(now), settings)[key].getTime();
+    if (key && typeof at === 'number' && Number.isFinite(at)) selectPrayer({ key, at }, true, startOfZoneDay(now));
+    else clock.reset();
+  });
+  useEffect(() => {
+    if (!widgetTarget || !mapActive || !settingsLoaded || firstRun || mapLessonPending) return;
+    // Allow the native stack to finish dismissing before targeting the dock.
+    // Cancel a pending handoff if a newer link replaces it or focus is lost.
+    const frame = requestAnimationFrame(() => openWidgetPrayer());
+    return () => cancelAnimationFrame(frame);
+  }, [widgetTarget, mapActive, settingsLoaded, firstRun, mapLessonPending]);
+
   // The user's next prayer drives the emphasised line/pill on the map (only when
   // it's today — tomorrow's Fajr has no line sweeping the country yet).
-  const nextKey = next && !next.nextDay && !next.previousDay ? next.key : null;
+  const nextKey = selectedPrayer?.key ?? (next && !next.nextDay && !next.previousDay ? next.key : null);
 
   // "About to begin": when the viewed instant is within the breathing window of the
   // next prayer, its line's halo breathes (see PrayerLine). Works in scrub too — parking
@@ -1852,7 +1908,8 @@ export default function Bonetider() {
           nextKey={appointment?.key ?? nextKey}
           // Do not keep the repeating halo animation running behind another screen or
           // while the app is backgrounded. It resumes when the map is visible again.
-          imminentKey={mapActive ? imminentKey : null}
+          selectionAt={selectedPrayer && fieldNow === selectedPrayer.at ? selectedPrayer.at : undefined}
+          imminentKey={mapActive && !reduceMotion && !selectedPrayer ? imminentKey : null}
           userPoint={userPoint}
           arrival={arrival}
           polarBoundary={polarBoundary}
@@ -2007,6 +2064,8 @@ export default function Bonetider() {
           calendarRequested={calendar === 'open'}
           onCalendarClose={() => router.setParams({ calendar: undefined })}
           clock={clock}
+          onPrayer={selectPrayer}
+          onStepPrayer={stepPrayer}
           times={dockTimes}
           marks={marks}
           next={dockNext}

@@ -5,6 +5,7 @@ import {
   Circle,
   Divider,
   HStack,
+  Link,
   Rectangle,
   Spacer,
   Text,
@@ -177,6 +178,12 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, environment: WidgetE
     );
   }
 
+  const prayerLink = (row: WidgetPayload['rows'][number], content: React.ReactElement) =>
+    p.prayerDate && row.time.length === 5
+      ? <Link key={row.key} destination={`islamse:///widget/prayer-times?preview=${p.prayerDate}/${row.key}`}>
+          {content}
+        </Link>
+      : content;
   const large = family === 'systemLarge';
   const context = (
     <HStack spacing={7}>
@@ -203,7 +210,7 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, environment: WidgetE
       <Divider />
       {large ? (
         <VStack spacing={2}>
-          {prayers.map(row => (
+          {prayers.map(row => prayerLink(row,
             <HStack key={row.key} modifiers={[
               padding({ horizontal: 6, vertical: 3 }), background(row.isCurrent ? c.tint : '#00000000'), cornerRadius(6),
             ]}>
@@ -217,7 +224,7 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, environment: WidgetE
         </VStack>
       ) : (
         <HStack spacing={2}>
-          {prayers.map(row => (
+          {prayers.map(row => prayerLink(row,
             <VStack key={row.key} spacing={1} modifiers={[
               frame({ maxWidth: 1000 }), padding({ vertical: 2 }),
               background(row.isCurrent ? c.tint : '#00000000'), cornerRadius(6),

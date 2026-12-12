@@ -37,6 +37,8 @@ function dockProps(revealSchedule: boolean, clockOverrides: Partial<SolarClock> 
   const times = computePrayerTimes(STOCKHOLM, new Date(NOW), DEFAULT_SETTINGS);
   const marks: DayMark[] = PRAYER_ORDER.map((key, i) => ({ key, fraction: i / PRAYER_ORDER.length }));
   return {
+    onPrayer: jest.fn(),
+    onStepPrayer: jest.fn(),
     clock: {
       now: NOW,
       mode: 'live' as const,
@@ -49,6 +51,7 @@ function dockProps(revealSchedule: boolean, clockOverrides: Partial<SolarClock> 
       dayOffset: 0,
       setFraction: jest.fn(),
       setInstant: jest.fn(),
+      previewInstant: jest.fn(),
       stepDay: jest.fn(),
       goToDay: jest.fn(),
       reset: jest.fn(),
@@ -547,16 +550,13 @@ describe('PrayerDock midnight crossing', () => {
     expect(screen.getByLabelText(/^Ẓuhr \d{2}:\d{2}$/)).toBeTruthy();
   });
 
-  it('does not offer a post-midnight row as a button', async () => {
-    // clock.setInstant clamps to the viewed day, so this row can never be scrubbed to: the
-    // thumb would park on the far rail at 24:00, and where two slots sit past midnight the
-    // EARLIER one would light up as current. Same reasoning as the night landmarks.
+  it('hands post-midnight rows to the same exact preview as ordinary rows', async () => {
     const props = polarProps();
     await render(<PrayerDock {...props} />);
-    expect(screen.queryByRole('button', { name: /^Maghrib / })).toBeNull();
-    // Rows inside the day still scrub, so this is a difference and not a dead list.
+    await fireEvent.press(screen.getByRole('button', { name: /^Maghrib / }));
+    expect(props.onPrayer).toHaveBeenCalledWith({ key: 'maghrib', at: props.times.maghrib.getTime() });
     await fireEvent.press(screen.getByRole('button', { name: /^Ẓuhr / }));
-    expect(props.clock.setInstant).toHaveBeenCalled();
+    expect(props.onPrayer).toHaveBeenCalledWith({ key: 'dhuhr', at: props.times.dhuhr.getTime() });
   });
 
   it('still paints the next-prayer row brass when it is the one past midnight', async () => {

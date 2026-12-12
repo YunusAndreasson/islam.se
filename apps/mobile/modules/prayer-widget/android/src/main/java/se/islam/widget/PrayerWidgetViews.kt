@@ -245,6 +245,14 @@ internal object PrayerWidgetViews {
     val schedule = if (large) null else view(R.layout.islam_widget_schedule)
     for (row in prayers) {
       val cell = view(if (large) R.layout.islam_widget_row else R.layout.islam_widget_cell)
+      val day = payload.optString("prayerDate")
+      val key = row.optString("key")
+      if (day.isNotEmpty() && key.isNotEmpty() && row.optString("time").length == 5) {
+        // PendingIntent identity includes the URI. Extras alone would make every cell open the last prayer.
+        val uri = destination.data!!.buildUpon().appendQueryParameter("preview", "$day/$key").build()
+        cell.setOnClickPendingIntent(R.id.widget_cell_content, PendingIntent.getActivity(
+          context, 0, Intent(destination).setData(uri), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+      }
       val current = row.optBoolean("isCurrent")
       val name = row.optString("arabic")
       cell.label(R.id.widget_cell_name, name, if (current) c.brass else c.muted)

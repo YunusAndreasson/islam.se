@@ -4,7 +4,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import * as MailComposer from 'expo-mail-composer';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
+import { prayerDateKey } from '@/lib/prayer-preview';
 import * as Updates from 'expo-updates';
 import * as StoreReview from 'expo-store-review';
 import * as WebBrowser from 'expo-web-browser';
@@ -465,6 +466,28 @@ describe('tab screens', () => {
       expect(button).toBeEnabled();
     });
   });
+
+  it('opens the widget prayer, steps between prayers and releases preview on reset', async () => onForegroundMap(async flushFrame => {
+    const params = jest.mocked(useLocalSearchParams);
+    params.mockReturnValue({ preview: prayerDateKey(Date.now()) + '/dhuhr' });
+    try {
+      await renderSettled(withProviders(<Bonetider />));
+      const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
+      await flushFrame();
+      expect(dock().clock.mode).toBe('scrub');
+      expect(dock().clock.now).toBe(dock().times.dhuhr.getTime());
+      expect(router.setParams).toHaveBeenCalledWith({ preview: undefined, calendar: undefined });
+      params.mockReturnValue({});
+      await act(() => dock().onStepPrayer(-1));
+      expect(dock().clock.now).toBe(dock().times.fajr.getTime());
+      await act(() => dock().onStepPrayer(1));
+      expect(dock().clock.now).toBe(dock().times.dhuhr.getTime());
+      await fireEvent.press(screen.getByLabelText('Återgå till nu'));
+      expect(dock().clock.mode).toBe('live');
+    } finally {
+      params.mockReturnValue({});
+    }
+  }));
 
   it('restores the live local timetable when a countdown opens over a city and date preview', async () => withPlatform('android', async () => {
     // A live reminder can be tapped while yesterday or another town is still on screen.

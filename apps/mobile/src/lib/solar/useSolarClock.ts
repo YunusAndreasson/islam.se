@@ -62,6 +62,8 @@ export interface SolarClock {
    *  lands `now` on it to the millisecond — which is what lets the tapped prayer (not the
    *  one after it) read as current. */
   setInstant: (ms: number) => void;
+  /** A prayer may belong to a schedule on the other side of midnight. */
+  previewInstant: (ms: number) => void;
   /** Return to following the real clock. */
   reset: () => void;
   /** Run a tick that `shouldDefer` held back, and nothing otherwise. The caller that
@@ -214,6 +216,14 @@ export function useSolarClock(active = true, shouldDefer?: () => boolean): Solar
     });
   }, []);
 
+  const previewInstant = useCallback((ms: number) => {
+    if (!Number.isFinite(ms)) return;
+    const target = atInstant(ms);
+    if (Math.abs(dayOffsetFrom(target.dayStart, todayStart)) > MAX_DAY_OFFSET) return;
+    setMode('scrub');
+    setView(target);
+  }, [todayStart]);
+
   const reset = useCallback(() => {
     setMode('live');
     const t = Date.now();
@@ -316,6 +326,7 @@ export function useSolarClock(active = true, shouldDefer?: () => boolean): Solar
       dayOffset,
       setFraction,
       setInstant,
+      previewInstant,
       stepDay,
       goToDay,
       reset,
@@ -331,6 +342,7 @@ export function useSolarClock(active = true, shouldDefer?: () => boolean): Solar
       dayOffset,
       setFraction,
       setInstant,
+      previewInstant,
       stepDay,
       goToDay,
       reset,

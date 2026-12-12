@@ -102,6 +102,17 @@ describe('useSolarClock spans the Stockholm day', () => {
 });
 
 describe('useSolarClock setInstant', () => {
+  it('moves exact prayer previews to their real day across DST and rejects invalid jumps', async () => {
+    freeze('2026-03-28T15:00:00Z');
+    const { result } = await renderHook(() => useSolarClock());
+    const target = Date.parse('2026-03-28T23:36:00.123Z');
+    await act(() => result.current.previewInstant(target));
+    expect(result.current).toMatchObject({ now: target, mode: 'scrub', dayOffset: 1, dayLength: 23 * HOUR });
+    await act(() => result.current.previewInstant(NaN));
+    await act(() => result.current.previewInstant(target + 400 * 24 * HOUR));
+    expect(result.current.now).toBe(target);
+  });
+
   it('lands `now` on the EXACT instant (no fraction round-trip) and enters scrub mode', async () => {
     freeze('2026-07-01T15:00:00Z');
     const { result } = await renderHook(() => useSolarClock());

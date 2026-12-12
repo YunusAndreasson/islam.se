@@ -22,9 +22,14 @@ export function redirectSystemPath({ path, initial }: { path: string; initial: b
   } else if (path !== PRAYER_COUNTDOWN_URL) {
     return path;
   }
-  if (initial) return '/';
+  const preview = url.searchParams.get('preview');
+  const query = preview && /^\d{4}-\d{2}-\d{2}\/(fajr|dhuhr|asr|maghrib|isha)$/.test(preview)
+    ? `preview=${encodeURIComponent(preview)}` : '';
+  if (initial) return query ? `/?${query}` : '/';
   // A calendar opened from Månen is controlled by a route parameter. Close it on a countdown tap.
-  const destination = path === PRAYER_COUNTDOWN_URL ? '/bonetider?calendar=closed' : '/bonetider';
+  const destination = path === PRAYER_COUNTDOWN_URL
+    ? '/bonetider?calendar=closed'
+    : query ? `/bonetider?${query}` as const : '/bonetider';
   try {
     router.dismissTo(destination);
     return null;

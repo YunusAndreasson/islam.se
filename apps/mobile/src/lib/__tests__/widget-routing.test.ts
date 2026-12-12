@@ -28,6 +28,14 @@ describe('prayer widget links', () => {
     expect(dismissTo).not.toHaveBeenCalled();
   });
 
+  it('preserves row intent across onboarding and warm dismissal, discarding malformed targets', () => {
+    const path = url + '?preview=2026-10-17/isha';
+    expect(redirectSystemPath({ path, initial: true })).toBe('/?preview=2026-10-17%2Fisha');
+    expect(redirectSystemPath({ path: path.replace('/isha', '%2Fisha'), initial: false })).toBeNull();
+    expect(dismissTo).toHaveBeenCalledWith('/bonetider?preview=2026-10-17%2Fisha');
+    expect(redirectSystemPath({ path: url + '?preview=2026-10-17/sunrise', initial: true })).toBe('/');
+  });
+
   it('falls back to Router handling if navigation is not ready', () => {
     dismissTo.mockImplementationOnce(() => { throw new Error('navigator not ready'); });
     expect(redirectSystemPath({ path: `${url}?source=widget`, initial: false })).toBe('/bonetider');
