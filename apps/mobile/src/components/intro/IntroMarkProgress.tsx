@@ -1,5 +1,5 @@
 // The wizard's progress indicator: the app's own mark (theme/tokens.ts `brand` — the same
-// blue ring / gold disc as the splash screen), split into `total` equal wedges instead of
+// blue ring / gold disc as the site wordmark), split into `total` equal wedges instead of
 // a row of dots. A step you've reached shows its wedge in the mark's true colour; a step
 // still ahead shows it dimmed. By the last step the full two-tone mark is on screen,
 // whole — which is also the first thing bönetider itself never shows you again, so
@@ -28,10 +28,8 @@ import { useActiveScheme, useColors } from '@/theme/useColors';
 const DEFAULT_SIZE = 72;
 // 12 o'clock. Skia measures arc angles from 3 o'clock, so the first wedge starts here.
 const START_ANGLE = -90;
-// Measured from splash-icon.png along its horizontal diameter: the gold disc's edge sits
-// at 70.6% of the outer ring's radius, and the ring itself is the remaining 29.4% —
-// keeping this component's proportions true to the actual artwork rather than guessed.
-const GOLD_RATIO = 0.706;
+// Equal areas for the blue ring and gold core, as in the web wordmark.
+const GOLD_RATIO = Math.SQRT1_2;
 // The old `CENTER - 2` at size 72, kept as a ratio so every size insets proportionally.
 const INSET_RATIO = 1 / 36;
 

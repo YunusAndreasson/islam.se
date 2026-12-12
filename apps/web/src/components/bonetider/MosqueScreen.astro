@@ -28,6 +28,7 @@
 // SIZING IS IN CONTAINER-QUERY UNITS, not vh. That is what lets this exact component
 // render as a live miniature inside the setup page — the mosque sees what the wall will
 // show while it configures, which is the most useful thing the builder can do.
+import MarkDot from "../MarkDot.astro";
 import JsonScript from "../JsonScript.astro";
 import qrcode from "qrcode-generator";
 import { PRAYER_LABELS, PRAYER_ORDER, PRAYER_SWEDISH_NAMES } from "../../lib/bonetider/prayer-times";
@@ -152,10 +153,7 @@ const lights = getMosques().map((m) => [Number(m.lng.toFixed(3)), Number(m.lat.t
 				<span class="ms-app-text">
 					<span class="ms-app-label">Bönetider i mobilen</span>
 					<span class="ms-mark" aria-label="islam.se">
-						islam<svg class="ms-dot" viewBox="0 0 20 20" aria-hidden="true">
-							<circle cx="10" cy="10" r="9" fill="var(--mark-blue)"></circle>
-							<circle cx="10" cy="10" r="6.364" fill="var(--mark-gold)"></circle>
-						</svg>se
+						islam<MarkDot class="ms-dot" />se
 					</span>
 				</span>
 			</div>

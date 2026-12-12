@@ -11,5 +11,5 @@ const props = Astro.props;
 
 <svg {...props} viewBox="0 0 20 20" aria-hidden="true">
 	<circle cx="10" cy="10" r="9" fill="var(--mark-blue)" />
-	<circle cx="10" cy="10" r="6.364" fill="var(--mark-gold)" />
+	<circle cx="10" cy="10" r={9 * Math.SQRT1_2} fill="var(--mark-gold)" />
 </svg>

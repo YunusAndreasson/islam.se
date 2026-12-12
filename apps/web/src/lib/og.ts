@@ -62,7 +62,7 @@ const MARK_GOLD_DARK = "#fad486";
  */
 function wordmark(fontSize: number, colour: string, dark = false) {
 	const d = Math.round(fontSize * 0.62);
-	const core = Math.round(d / Math.SQRT2);
+	const core = d * Math.SQRT1_2;
 	return el(
 		"div",
 		{

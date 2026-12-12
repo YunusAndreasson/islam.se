@@ -29,7 +29,18 @@ const GOLD = "#e1b761";
 const BLUE_DARK = "#4b739d";
 const GOLD_DARK = "#fad486";
 const CREAM = "#fff6e8";
-const NIGHT = "#1d1912";
+// Installed icons use the blue tile itself as the outer field. The gold
+// diameter is relative to the visible tile after each platform masks it.
+const TILE_CORE = 0.54;
+const ANDROID_VIEWPORT = 72 / 108;
+const MASKABLE_VIEWPORT = 0.8;
+
+function tile(size, viewport = 1) {
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
+	<rect width="100%" height="100%" fill="${BLUE}"/>
+	<circle cx="${size / 2}" cy="${size / 2}" r="${(size * TILE_CORE * viewport) / 2}" fill="${GOLD}"/>
+</svg>`;
+}
 // Greys for the iOS tinted variant. NOT the mark's true luminance (#525252/#bdbdbd):
 // iOS composites a tinted icon over its own dark background, where a ring that dark
 // disappears. Lifted so both sit clear of that ground, keeping the ring↔core order
@@ -38,13 +49,10 @@ const BLUE_GREY = "#8f8f8f";
 const GOLD_GREY = "#ebebeb";
 
 /** Two-tone concentric mark. `scale` is mark diameter ÷ canvas edge. */
-function disc({ size, bg, blue, gold, scale, radius = 0 }) {
+function disc({ size, blue, gold, scale }) {
 	const c = size / 2;
 	const R = (size * scale) / 2;
-	const ground = bg
-		? `<rect width="${size}" height="${size}"${radius ? ` rx="${radius}"` : ""} fill="${bg}"/>`
-		: "";
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${ground}<circle cx="${c}" cy="${c}" r="${R.toFixed(3)}" fill="${blue}"/><circle cx="${c}" cy="${c}" r="${(R * RATIO).toFixed(3)}" fill="${gold}"/></svg>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${c}" cy="${c}" r="${R.toFixed(3)}" fill="${blue}"/><circle cx="${c}" cy="${c}" r="${(R * RATIO).toFixed(3)}" fill="${gold}"/></svg>`;
 }
 
 /** One-colour reduction: an annulus, so "circle in circle" survives without hue.
@@ -59,9 +67,10 @@ function annulus({ size, colour = "#ffffff", scale }) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><path d="${ring}" fill="${colour}" fill-rule="evenodd"/></svg>`;
 }
 
-async function png(svg, out, { jpeg = false } = {}) {
+async function png(svg, out, { opaque = false, jpeg = false } = {}) {
 	mkdirSync(dirname(out), { recursive: true });
 	const img = sharp(Buffer.from(svg));
+	if (opaque) img.removeAlpha();
 	await (jpeg ? img.jpeg({ quality: 92 }) : img.png()).toFile(out);
 	return out;
 }
@@ -117,110 +126,55 @@ writeFileSync(
 );
 note(join(WEB, "brand-mark.svg"), "standalone vector mark");
 
-// Section dinkus: the same two circles as the mark, reduced to an annulus and
-// flanked by rules. ⚠️ The site consumes this as a CSS *mask*, so only the alpha
-// matters — and typography.css carries a ?v= cache key that MUST be bumped when
-// this shape changes, or readers keep the old ornament.
-{
-	const c = 60;
-	const cy = 9;
-	const R = 4.2;
-	const r = +(R * RATIO).toFixed(3);
-	const ring =
-		`M ${c} ${cy - R} A ${R} ${R} 0 1 0 ${c} ${cy + R} A ${R} ${R} 0 1 0 ${c} ${cy - R} Z ` +
-		`M ${c} ${cy - r} A ${r} ${r} 0 1 1 ${c} ${cy + r} A ${r} ${r} 0 1 1 ${c} ${cy - r} Z`;
-	// ⚠️ White, not grey. The site applies this as a CSS mask, where the channel IS
-	// the alpha — a grey ornament renders at ~60% opacity. generate-pdf.ts recolours
-	// it to a real grey for print, where it is a normal image.
-	writeFileSync(
-		join(WEB, "ornament.svg"),
-		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 120 22" fill="none">
-	<title>Ornament</title>
-	<line x1="0" y1="9" x2="${c - R - 3}" y2="9" stroke="white" stroke-width="0.85" stroke-linecap="round"/>
-	<path d="${ring}" fill="white" fill-rule="evenodd"/>
-	<line x1="${c + R + 3}" y1="9" x2="120" y2="9" stroke="white" stroke-width="0.85" stroke-linecap="round"/>
-</svg>
-`,
-	);
-	note(join(WEB, "ornament.svg"), "dinkus — annulus + rules");
-}
-
-for (const [size, name] of [
+for (const [size, name, viewport = 1] of [
 	[180, "apple-touch-icon.png"],
 	[192, "icon-192.png"],
 	[512, "icon-512.png"],
+	[512, "icon-maskable-512.png", MASKABLE_VIEWPORT],
 ]) {
-	// No corner rounding: iOS and Android mask these themselves.
-	await png(disc({ size, bg: CREAM, blue: BLUE, gold: GOLD, scale: 0.62 }), join(WEB, name));
-	note(join(WEB, name), `${size}px, mark 0.62`);
+	// Leave corners square for the system mask.
+	await png(tile(size, viewport), join(WEB, name), { opaque: true });
+	note(join(WEB, name), `${size}px, blue tile`);
 }
 
-// Maskable: Android may crop to a circle of 80% of the canvas, so the mark shrinks
-// to sit well inside that safe zone rather than being clipped.
-await png(
-	disc({ size: 512, bg: CREAM, blue: BLUE, gold: GOLD, scale: 0.5 }),
-	join(WEB, "icon-maskable-512.png"),
-);
-note(join(WEB, "icon-maskable-512.png"), "512px, mark 0.50 (safe zone)");
-
 // ---------------------------------------------------------------- mobile
-await png(
-	disc({ size: 1024, bg: CREAM, blue: BLUE, gold: GOLD, scale: 0.62 }),
-	join(MOBILE, "icon.png"),
-);
-note(join(MOBILE, "icon.png"), "1024, light");
+// Both iOS appearances and the fallback use the same opaque artwork.
+await png(tile(1024), join(MOBILE, "icon.png"), { opaque: true });
+note(join(MOBILE, "icon.png"), "1024, light and dark");
 
 await png(
-	disc({ size: 1024, bg: NIGHT, blue: BLUE_DARK, gold: GOLD_DARK, scale: 0.62 }),
-	join(MOBILE, "ios-dark.png"),
-);
-note(join(MOBILE, "ios-dark.png"), "1024, dark pair on night ground");
-
-await png(
-	disc({ size: 1024, bg: null, blue: BLUE_GREY, gold: GOLD_GREY, scale: 0.62 }),
+	disc({ size: 1024, blue: BLUE_GREY, gold: GOLD_GREY, scale: TILE_CORE / RATIO }),
 	join(MOBILE, "ios-tinted.png"),
 );
 note(join(MOBILE, "ios-tinted.png"), "1024, luminance greys, alpha");
 
-// Android adaptive foreground: only the inner 66.7% of the canvas is guaranteed
-// visible, so the mark stays inside that.
+// Keep the blue surround for launcher motion and a matching themed silhouette.
+const adaptiveScale = (TILE_CORE * ANDROID_VIEWPORT) / RATIO;
 await png(
-	disc({ size: 1024, bg: null, blue: BLUE, gold: GOLD, scale: 0.6 }),
+	disc({ size: 1024, blue: BLUE, gold: GOLD, scale: adaptiveScale }),
 	join(MOBILE, "adaptive-icon.png"),
 );
-note(join(MOBILE, "adaptive-icon.png"), "1024, foreground, mark 0.60");
+note(join(MOBILE, "adaptive-icon.png"), "1024, adaptive foreground");
 
-await png(annulus({ size: 1024, scale: 0.6 }), join(MOBILE, "adaptive-icon-monochrome.png"));
+await png(annulus({ size: 1024, scale: adaptiveScale }), join(MOBILE, "adaptive-icon-monochrome.png"));
 note(join(MOBILE, "adaptive-icon-monochrome.png"), "1024, Material You silhouette");
 
 // Android strips colour from notification icons and keeps only the alpha.
 await png(annulus({ size: 512, scale: 0.78 }), join(MOBILE, "notification-icon.png"));
 note(join(MOBILE, "notification-icon.png"), "512, alpha silhouette");
 
-// Two splash marks, because the splash ground flips with the OS theme and the deep
-// blue only measures 2.07:1 against the night ground.
+// Retain the transparent mark exports. The native launch screen stays plain.
 await png(
-	disc({ size: 1024, bg: null, blue: BLUE, gold: GOLD, scale: 0.62 }),
+	disc({ size: 1024, blue: BLUE, gold: GOLD, scale: 0.62 }),
 	join(MOBILE, "splash-icon.png"),
 );
 note(join(MOBILE, "splash-icon.png"), "1024, transparent, light pair");
 
 await png(
-	disc({ size: 1024, bg: null, blue: BLUE_DARK, gold: GOLD_DARK, scale: 0.62 }),
+	disc({ size: 1024, blue: BLUE_DARK, gold: GOLD_DARK, scale: 0.62 }),
 	join(MOBILE, "splash-icon-dark.png"),
 );
 note(join(MOBILE, "splash-icon-dark.png"), "1024, transparent, dark pair");
-
-await png(
-	disc({ size: 256, bg: CREAM, blue: BLUE, gold: GOLD, scale: 0.62 }),
-	join(MOBILE, "favicon.png"),
-);
-note(join(MOBILE, "favicon.png"), "256, expo web");
-
-// CompassButton recolours this with tintColor at runtime (ink / accent / brass),
-// so it MUST stay a single-colour silhouette — a two-tone disc cannot be tinted.
-await png(annulus({ size: 980, scale: 0.94 }), join(MOBILE, "logo-mark.png"));
-note(join(MOBILE, "logo-mark.png"), "980, tintable silhouette");
 
 // ------------------------------------------------- artwork carrying the name
 // BRAND RULE: where the mark stands alone as a graphic, the wordmark is set as
@@ -237,7 +191,7 @@ const node = (type, style, children) => ({ type, props: { style, children } });
 
 /** Standalone mark as a satori node (nested rounded divs — satori has no <circle>). */
 function markNode(d) {
-	const core = Math.round(d / Math.SQRT2);
+	const core = d * RATIO;
 	return node(
 		"div",
 		{
