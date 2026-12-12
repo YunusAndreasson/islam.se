@@ -164,6 +164,7 @@ it('places one bare, haloed city name beside the pin without needing basemap til
 it.each([
   ['Stockholm', 4.5, 74, 24, 195], ['Malmö', 12, 150, 66, 365],
 ] as const)('keeps the full measured %s label on screen at zoom %s', async (name, zoom, width, height, x) => {
+  jest.useFakeTimers();
   const camera = { ...CITY, zoom };
   const point = unproject(x, 330, camera);
   const label = () => <FirstCityLabel camera={shared(camera)} point={[point.lon, point.lat]} name={name} />;
@@ -171,6 +172,8 @@ it.each([
   const text = () => screen.getByText(name, { includeHiddenElements: true });
   await fireEvent(text().parent!, 'layout', { nativeEvent: { layout: { width, height } } });
   await view.rerender(label());
+  // Reanimated applies the measured height on the next frame.
+  await nextFrame();
   expect(StyleSheet.flatten(text().props.style).transform).toBeUndefined();
   const box = animatedStyle(text().parent!);
   const [dx, dy] = box.transform;
