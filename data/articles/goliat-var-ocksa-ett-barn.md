@@ -5,8 +5,8 @@ wordCount: 3480
 qualityScore: 8.7
 description: "Varje juni sjunger svenska skolbarn att de ska bli stora och mäktiga och slåss mot Goliat. Koranen berättar samma historia men slutar inte vid segern: den följer segraren upp på tronen och frågar vem han svarar inför."
 category: "Samhälle"
-imageAlt: "Ett barn i ljus sommarklänning och grå stickad kofta sitter på huk vid nedersta steget av en bred, sliten granittrappa och knyter sin sko, sett bakifrån; högst upp står en träport på glänt, och bredvid den en björkruska i en zinkhink."
-imageCaption: "Vid trappans fot efter skolavslutningen. Ett barn glömmer inte att det behöver andra; det blir påmint varje gång skorna ska knytas."
+imageAlt: "En flicka med blomsterkrans håller upp ett rött skosnöre medan andra barn springer förbi i en stentrappa."
+imageCaption: "Sången är slut. Ett skosnöre har gått upp."
 ---
 Barnen står i tre led på kyrktrappan, de minsta längst fram. Någon har blommor i håret, någon har redan tappat sin lapp. Fröken ger ton, och så sjunger de rätt ut i juniljuset, med den höga röst barn har när de kan en text utantill: "Vi ska bli stora! Vi ska bli mäktiga!"[^1]
 

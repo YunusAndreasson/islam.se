@@ -6,8 +6,8 @@ qualityScore: 8.9
 description: "Nästan varannan vuxen svensk har sömnbesvär, fast vi aldrig har vetat mer om hur sömnen fungerar. Profeten ﷺ lade sig varje kväll med en bön till den som äger själen. Koranen beskriver sömnen som ett slags död, där själen över natten ligger i Guds hand."
 audioFile: "somnens-lilla-dod.mp3"
 audioDuration: 410
-imageAlt: "En person sover i en bädd i ett nästan helmörkt rum, med svagt blått nattljus genom ett litet fönster."
-imageCaption: "Sömnen, dödens lilla syster – överlämnandet varje natt."
+imageAlt: "En man ligger vaken med kinden mot en blå kudde och blicken riktad mot en mobiltelefon på nattduksbordet."
+imageCaption: "Telefonen ligger med skärmen nedåt. Han är fortfarande vaken."
 category: "Själen"
 ---
 Klockan tre på natten. Du ligger vaken. Kroppen är trött men tankarna kretsar – sluter aldrig sin bana. Telefonen lyser. Du vet att skärmljuset förvärrar allt. Ändå griper du den – inte för att du behöver veta något, utan för att din hand behöver hålla.

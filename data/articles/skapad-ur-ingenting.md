@@ -6,8 +6,8 @@ qualityScore: 8.9
 description: "Under åren kring Inferno gick Strindberg från ateism till ockultism, alkemi och Swedenborg, och varje hållning föll ihop av sig själv. Tretton sekler tidigare ställde Koranen frågan i tre korta rader: skapades de ur ingenting, eller är de själva skaparna?"
 audioFile: "skapad-ur-ingenting.mp3"
 audioDuration: 512
-imageAlt: "Mörk siluett av en man vid en skogssjö om natten som blickar upp mot en stjärnströdd himmel och Vintergatan."
-imageCaption: "En natthimmel över sjön, och frågan om varifrån den kom."
+imageAlt: "En man med glasögon granskar ett guldfärgat korn i en svartnad degel med en pincett."
+imageCaption: "Ett korn som glänser i degeln. En tänkt scen ur alkemins historia."
 category: "Livsfrågor"
 ---
 Först ateismen. Sedan ockultismen, alkemin, spiritismen. Sedan Swedenborg. Under de år som omspänner *Inferno* prövade Strindberg varje hållning han kunde nå – och ingen bar hans vikt.

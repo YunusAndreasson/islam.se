@@ -91,8 +91,8 @@ related:
   - "skrev-muhammed-koranen"
   - "vad-var-hijra"
   - "de-rattledda-kaliferna"
-imageAlt: "Hand lagd platt över hjärtat på en mörk ylletröja, bilden beskuren nedanför nyckelbenet"
-imageCaption: "Hälsningen med handen mot hjärtat. I AD 2018 nr 51 prövade Arbetsdomstolen ett avbrutet anställningssamtal sedan den sökande avböjt att ta en manlig företrädare i hand."
+imageAlt: "En äldre man i vit virkad mössa står i folkmassan. Ovanför syns den gröna kupolen på Profetens moské i Medina."
+imageCaption: "Bland besökare vid Profetens moské i Medina. AI-genererad illustration."
 essays:
   - "silvertarnans-hijra"
   - "en-handsbredd-over-marken"

@@ -5,8 +5,8 @@ wordCount: 2875
 qualityScore: 8.7
 description: "Veckan efter valet anklagades moskéerna från två håll för att ha styrt väljarna. Traditionen förbjuder inte politik i moskén; Profetens ﷺ moské var styrelsens säte. Den drar gränsen vid marknadernas tumult, och varningen står i samma hadith som befaller raka rader."
 category: "Samhälle"
-imageAlt: "En man i mörk jacka sitter ensam på mattan längst bak i en enkel bönesal i en förortsmoské, med ryggen mot kameran; framför honom löper ljusa radlinjer över en dämpat grön matta, och grått dagsljus faller in genom höga fönster längs sidoväggen."
-imageCaption: "En bönesal i förorten en eftermiddag i september. Raderna är dragna innan någon har ställt sig i dem."
+imageAlt: "Två män står axel mot axel i böneraden, den ene i gul varseljacka och den andre i mörk kavaj."
+imageCaption: "Före fredagsbönen sluter sig raden."
 ---
 Innan bönen började gick Guds sändebud ﷺ genom raderna, från den ena ändan till den andra, och strök över deras axlar och bröst.[^1] Så minns al-Barāʾ ibn ʿĀzib det. Abū Masʿūd al-Anṣārī minns handen på skuldrorna och orden som följde med den:
 

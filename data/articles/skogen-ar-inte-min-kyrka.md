@@ -4,8 +4,8 @@ publishedAt: "2026-06-05T20:58:03.598Z"
 wordCount: 1423
 qualityScore: 8.6
 description: "Religionsforskaren David Thurfjell mötte svensk efter svensk som sökte det heliga i skogen. Fröding gick den vägen tills Gud löstes upp i naturen. Koranen kallar naturen för tecken, och ett tecken pekar mot den som har gjort det."
-imageAlt: "En mamma i svart hijab och regnjacka sitter på huk i en dimmig skog bredvid sin lilla dotter, som håller en stor kotte i båda händerna. Mamman pekar på kottens fjäll, och morgonsolen bryter igenom dimman bakom dem."
-imageCaption: "En dimmig morgon i skogen. Kotten är ett tecken, och ett tecken pekar bortom sig självt."
+imageAlt: "En pojke i gul regnoverall lutar sig bakåt för att se upp mot en väldig rotvälta. En kvinna i hijab håller honom i handen."
+imageCaption: "När granen föll kom det som växt i mörkret upp i ljuset."
 category: "Skapelsen"
 ---
 Det finns en mening som de flesta sekulariserade svenskar kan skriva under på utan att tveka. Religionssociologen David Thurfjell hörde den gång på gång när han intervjuade ett sjuttiotal vandrare i skogsområdena kring Stockholm och Uppsala:

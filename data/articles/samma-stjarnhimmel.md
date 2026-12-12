@@ -4,8 +4,8 @@ publishedAt: "2026-06-05T22:52:56.907Z"
 wordCount: 1438
 qualityScore: 8.8
 description: "För tretusen år sedan frågade en indisk hymn om världen alls blev skapad och lät frågan stå öppen. Carl Sagan hörde vetenskapens ödmjukhet i den. Koranen ser samma himmel och kallar den ett tecken, men ett tecken för dem som tänker efter."
-imageAlt: "En pappa och hans son ligger på rygg på en gammal träbrygga vid en skogssjö en klar natt och ser upp mot Vintergatan. Pojken pekar upp mot himlen, och vid bryggan ligger en roddbåt förtöjd."
-imageCaption: "En brygga vid en skogssjö en klar natt i augusti. Samma himmel som siaren såg, och samma som Koranen kallar ett tecken."
+imageAlt: "En kvinna i grå hijab och en man i mörk mössa blickar upp mot stjärnorna från ett färjedäck."
+imageCaption: "Två resenärer under samma stjärnhimmel."
 category: "Skapelsen"
 ---
 Tre tusen år innan någon brydde sig om att räkna åren satt en namnlös siare under den nordindiska natthimlen och försökte säga något sant om världens början. Rigvedas hundratjugonionde hymn i den tionde mandalan – Nasadiya-sukta – är förmodligen den äldsta bevarade dikt som ställer ursprungsfrågan rakt ut, och dess storhet ligger i att den vägrar att låtsas veta.

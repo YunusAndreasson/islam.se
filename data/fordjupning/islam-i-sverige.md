@@ -93,8 +93,8 @@ essays:
   - "kompassnalens-moske"
   - "fragan-levertin-aldrig-stallde"
 heroEssay: "kompassnalens-moske"
-imageAlt: "Stockholms moské på Södermalm en höstkväll, med kupolens och minaretens halvmånar mot blå himmel och gulnande lövverk framför entrén"
-imageCaption: "Stockholms moské på Södermalm, invigd år 2000 i Ferdinand Bobergs Katarina elstation från 1902–1905. Genom en stadsplanemässig slump låg ena långväggen redan vänd mot Mecka."
+imageAlt: "En kvinna och ett barn i gul regnoverall går hand i hand förbi en moské mellan två röda bussar."
+imageCaption: "På väg genom staden. AI-genererad illustration av en tänkt svensk gatumiljö."
 ---
 
 **Islam i Sverige** är den religion som i dag utövas av mellan ett par hundra tusen och närmare en miljon människor i landet. Kontakterna med den muslimska världen är äldre än det samlade svenska riket: arabiska silvermynt från 800-talet har grävts upp ur gotländsk jord i tiotusental. Den första lokal som fick heta moské invigdes 1974.

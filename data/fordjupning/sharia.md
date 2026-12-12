@@ -98,8 +98,8 @@ related:
   - "fyra-vittnen-och-valdtakt"
   - "aktenskap-i-islam"
   - "sunni-och-shia"
-imageAlt: "En ung kvinna i svart hijab ställer en fråga till en äldre lärarinna i vit hijab över ett lågt bord, där en uppslagen bok och ett anteckningshäfte ligger i skenet från en bordslampa. Genom fönstret faller snö."
-imageCaption: "Frågan ställs över ett lågt bord, och svaret söks i källorna."
+imageAlt: "En vitklädd man sitter på huk på en sliten stentrappa och doppar handen i klart, grönt vatten."
+imageCaption: "Ordet sharia betyder ursprungligen vägen ner till vattenkällan."
 essays:
   - "lagen-ingen-skrev"
   - "domaren-utan-svard"

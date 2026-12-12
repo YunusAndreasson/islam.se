@@ -62,11 +62,6 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Trosbekännelsen",
 				translit: "ash-shahāda",
 				blurb: "Vittnesbördet: ingen gud utom Gud, och Muhammed ﷺ är hans sändebud.",
-				// A man under the Nordic night sky, looking up. The shahāda is a
-				// witnessing, and this is what witnessing looks like. It replaced a
-				// café window with coffee and a bun — a fine picture of seeking, which
-				// is what its own essay is about, but the wrong register for the
-				// testimony itself: it read as an ordinary Swedish afternoon.
 				image: "skapad-ur-ingenting",
 			},
 			{
@@ -95,8 +90,6 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Vallfärden",
 				translit: "al-ḥajj",
 				blurb: "Resan till Mecka, en plikt en gång i livet för den som har möjlighet.",
-				// The arch shot, not an aerial of the Grand Mosque: pilgrims at eye level,
-				// people who have travelled, rather than a postcard of a monument.
 				image: "kompassnalens-moske",
 			},
 		],
@@ -140,8 +133,6 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Domedagen",
 				translit: "al-yawm al-ākhir",
 				blurb: "Tron på uppståndelsen och räkenskapen inför Gud.",
-				// A figure waiting before a monumental clock — as-Sāʿah, the Hour, which
-				// is the Quran's own name for this day.
 				image: "tid-till-salu",
 			},
 			{
@@ -164,16 +155,9 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
  *  `image` takes over again. No data edit either way. The file is also the
  *  answer page's top picture (svar/[slug].astro).
  *
- *  A card picture joins the series or the card keeps borrowing. The series is made
- *  pictures of lamplit rooms, dark and warm, and Bönen, Vallfärden and Domedagen
- *  borrow essay heroes in that hand on purpose: daylight documentary photographs
- *  were tried on those three cards (2026-10-11 and 2026-10-16), and the user asked
- *  for the old pictures that match (2026-10-17). The photographs now stand in the
- *  texts, beside the sentences they show: the prayer answer, the Kaaba answer and
- *  the burial fördjupning. The pillars overview has no picture of its own either.
- *  On 2026-11-21 the two essays those cards borrowed from (Kompassnålens moské,
- *  Vad köper du när du betalar ränta?) got new pictures, so Vallfärden, Domedagen
- *  and the pillars overview's answer page now keep the old ones as files here.
+ *  All eleven cards have their own AI-generated illustrations, reviewed as a
+ *  set. The five pillars overview keeps its separate wide view of the Grand
+ *  Mosque. The Hajj card and its answer show two pilgrims walking together.
  *
  *  The subfolder is deliberate: lib/articles.ts globs `images/*` NON-recursively
  *  for essay heroes, so FAKTA art can never collide with an essay slug — which it

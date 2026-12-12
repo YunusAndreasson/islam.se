@@ -5,8 +5,8 @@ wordCount: 3759
 qualityScore: 8.7
 description: "Sverige tog emot 15,2 kilo nya textilier per person 2025 och fick samma år regler om vilken säck de ska läggas i. Över en liten flickas nya mantel bad Profeten ﷺ att den skulle slitas ut, och samma verb står i frågan om vad kroppen slets ut på."
 category: "Själen"
-imageAlt: "En äldre man med stickad mössa och glasögon sitter på en pall i en smal hall och syr ihop en sliten brun lädersandal under en vägglampa. Bredvid honom sitter en pojke på huk och följer hans händer. Genom köksfönstret längst in syns stadens ljus i regnet."
-imageCaption: "Fredag kväll efter maghrib. Remmen har släppt, och sandalen ska bäras en vinter till."
+imageAlt: "En äldre mans profil och glasögon syns genom tyget i en blå skjorta som han håller upp mot ljuset."
+imageCaption: "Skjortan har blivit genomskinlig. Vid sömmarna är den ännu blå."
 ---
 I går, torsdagen den 26 november, firades Thanksgiving i USA, den amerikanska tacksägelsedagen. I Sverige gick torsdagen förbi som vilken torsdag som helst. I dag, fredagen den 27 november 2026, är det Black Friday, och den har kommit hit utan dagen före.
 

@@ -8,8 +8,8 @@ category: "Rättvisa"
 pullquotes:
   - "Med lagen som enda gräns räckte det med en ny rubrik."
   - "Ett godkännande är ingen frånvaro av beslut. Det är mässans beslut."
-imageAlt: "En ung kvinna i svart hijab med en svartvit palestinasjal över axlarna står stilla med en stängd bok mot bröstet i en folkfylld mässhall. Människor med tygkassar passerar suddiga förbi, och långt bort talar en man i kostym från en upplyst scen."
-imageCaption: "Mässhallen i Göteborg. Hon står stilla medan strömmen går förbi."
+imageAlt: "En kvinna i svart hijab och palestinasjal ser sig över axeln bland sittande mässbesökare. Hon bär en röd bok under armen."
+imageCaption: "En sista blick över axeln. AI-genererad illustration av en tänkt scen på en bokmässa."
 ---
 Bisan Edwan skulle ha läst poesi på Bokmässan i Göteborg i september 2026. Den palestinska poeten ställde in. "Jag kan inte läsa poesi i ett rum medan det pågår militärpropaganda", sade hon till SVT.[^1]
 

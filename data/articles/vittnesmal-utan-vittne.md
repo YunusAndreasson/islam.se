@@ -5,7 +5,7 @@ wordCount: 2222
 qualityScore: 8.8
 description: "Ingen kan i dag avgöra om en språkmodell upplever något, och ändå låter debatten hela frågan om ansvar hänga på det. Redan al-Shāfiʿī skrev att domaren dömer efter det som syns och lämnar det dolda åt Gud. Det är en bättre grund för krav på maskinerna än gissningar om vad som finns inuti."
 category: "Rättvisa"
-imageAlt: "En ung kvinna i svart hijab och gul varselväst står i en fabrikshall med en surfplatta mot bröstet och betraktar en orange industrirobot som arbetar över ett blankt metallstycke."
+imageAlt: "En kvinna i mörkblå hijab och skyddsglasögon granskar en stålring. Genom ringen syns hennes ena öga. Bakom henne står en orange industrirobot."
 imageCaption: "Hon kan inte se in i maskinen. Hon kan se vad den gör."
 ---
 Någon ber en språkmodell om hjälp med ett svårt beslut. Svaret inleds: "Jag är osäker här. Låt mig tänka igenom det steg för steg." Något ger vika i bröstet. Här finns någon som tvekar.
