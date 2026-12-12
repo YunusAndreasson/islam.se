@@ -422,6 +422,7 @@ export default function Bonetider() {
   // Space the floating dock occupies from the screen bottom = card height + the
   // safe-area inset + the float gap beneath it. The map reserves this much so
   // southern Sweden (Malmö) is never hidden behind the dock.
+  const dockTravel = useSharedValue(0);
   const collapsedDock = dockMetrics(fontScale).collapsed + insets.bottom + DOCK_FLOAT;
   // The camera's bottom padding for the Sweden framing — one value for the initial fit, the
   // reset and the lean, so the three can never frame against different docks. Always the
@@ -1883,6 +1884,7 @@ export default function Bonetider() {
           lines={prayerLines}
           headerBottom={headerBottom}
           topInset={insets.top + navLaneTop + 64}
+          dockTravel={firstRun || mapLessonPending ? undefined : dockTravel}
           bottomInset={(firstRun ? readingHeight + insets.bottom : collapsedDock) + 24}
           nextKey={appointment?.key ?? nextKey}
           polarBoundary={introMeasured && !placeCardOpen && !dockExpanded ? polarBoundary : null}
@@ -2000,6 +2002,7 @@ export default function Bonetider() {
         <PrayerDock
           onWidget={setWidgetOpenedAt}
           ref={prayerDockRef}
+          dockTravel={dockTravel}
           onExpandedChange={setDockExpanded}
           calendarRequested={calendar === 'open'}
           onCalendarClose={() => router.setParams({ calendar: undefined })}

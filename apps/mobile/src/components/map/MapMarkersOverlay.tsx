@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, type SharedValue, useAnimatedStyle, useDerivedValue, useSharedValue } from 'react-native-reanimated';
 
 import { driftedCamera, projectedContour, solarDrift } from '@/lib/map/line-geometry';
+import { segmentBounds } from '@/lib/map/segment-bounds';
 import { type Camera, project } from '@/lib/map/projection';
 import { useSolarRenderNow } from '@/lib/map/useSolarRenderNow';
 import { insideLabelBand, visibleLineLabel } from '@/lib/map/visible-line-label';
@@ -37,6 +38,7 @@ interface Props {
   lines: PrayerLineData[];
   topInset: number;
   bottomInset: number;
+  dockTravel?: SharedValue<number>;
   /** Bottom of the occupied header band, including the status bar. */
   headerBottom?: number;
   nextKey: PrayerKey | null;
@@ -85,6 +87,7 @@ export function MapMarkersOverlay({
   lines,
   topInset,
   bottomInset,
+  dockTravel,
   headerBottom = 0,
   nextKey,
   polarBoundary,
@@ -108,6 +111,7 @@ export function MapMarkersOverlay({
           polylines={lines.find((line) => line.prayer === l.prayer)?.polylines ?? []}
           topInset={topInset}
           bottomInset={bottomInset}
+          dockTravel={dockTravel}
           camera={camera}
           renderNow={renderNow}
           geometryNow={geometryNow}
@@ -184,6 +188,7 @@ function PrayerPill({
   polylines,
   topInset,
   bottomInset,
+  dockTravel,
   camera,
   renderNow,
   geometryNow,
@@ -198,6 +203,7 @@ function PrayerPill({
   polylines: PrayerLineData['polylines'];
   topInset: number;
   bottomInset: number;
+  dockTravel?: SharedValue<number>;
   camera: SharedValue<Camera>;
   renderNow: SharedValue<number>;
   geometryNow: number;
@@ -219,6 +225,7 @@ function PrayerPill({
   const hue = prayerColorFor(label.prayer, scheme);
   const textHue = prayerTextColorFor(label.prayer, scheme);
   const mercLines = projectedContour(polylines);
+  const bounds = mercLines.map(segmentBounds);
   // A translate, not `left`/`top` — see `anchor` in the styles for why.
   // Projected through the drifted camera, so the pill sits on the line where Skia draws it
   // (see driftedCamera) rather than where the line was 0–45 s ago — ~550 px at z11.
@@ -229,9 +236,11 @@ function PrayerPill({
     const cam = driftedCamera(camera.get(), solarDrift(renderNow.get(), geometryNow, preview));
     const anchor = project(label.lngLat[0], label.lngLat[1], cam);
     const pin = cityPoint && project(cityPoint[0], cityPoint[1], cam);
-    const clearance = pin && pin.y - 46 > topInset ? Math.max(bottomInset, cam.height - pin.y + 46) : bottomInset;
-    const p = visibleLineLabel(anchor, mercLines, cam, topInset, clearance);
-    return { x: p.x, y: p.y, shown: insideLabelBand(p, cam, topInset, bottomInset) };
+    // Follow the moving edge even during a half-open drag, without a React commit.
+    const bottom = bottomInset + (dockTravel?.get() ?? 0);
+    const clearance = pin && pin.y - 46 > topInset ? Math.max(bottom, cam.height - pin.y + 46) : bottom;
+    const p = visibleLineLabel(anchor, mercLines, cam, topInset, clearance, bounds);
+    return { x: p.x, y: p.y, shown: insideLabelBand(p, cam, topInset, bottom) };
   });
   const posStyle = useAnimatedStyle(() => {
     const p = placement.get();

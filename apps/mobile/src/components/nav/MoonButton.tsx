@@ -44,7 +44,7 @@ import { useCoarseNow, useMoonAppearance } from '@/lib/moon/useMoon';
 import { useSettings } from '@/lib/settings/context';
 import { useAim } from '@/lib/useAim';
 import { zonePrayerDate } from '@/lib/zone-time';
-import { useSkyGlass } from '@/theme/skyChrome';
+import { SKY_TINT } from '@/components/ui/GlassSurface';
 import { useColors } from '@/theme/useColors';
 import { LOCK_SPRING } from './CompassButton';
 import { useNavMetrics } from './metrics';
@@ -63,7 +63,6 @@ const AIM_TICK_MS = 60_000;
 export function MoonButton({ active, gpuReady }: { active: boolean; gpuReady: boolean }) {
   const navigate = useMapNavigate();
   const c = useColors();
-  const glass = useSkyGlass();
   const { disc, glyph } = useNavMetrics();
   const { coords } = useLocation();
   const { settings } = useSettings();
@@ -117,7 +116,7 @@ export function MoonButton({ active, gpuReady }: { active: boolean; gpuReady: bo
   const phase = PHASE_NAMES[phaseKey(sky.phaseAngle)].toLowerCase();
   return (
     <GlassRoundButton
-      tint={aimed ? c.highlightSoft : glass.surface}
+      tint={aimed ? c.highlightSoft : SKY_TINT}
       tintOpacity={aimed ? undefined : 0.86}
       rim={aimed ? c.highlightText : c.hairline}
       largeContentTitle="Månen"

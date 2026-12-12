@@ -30,6 +30,7 @@ import {
 } from 'expo-glass-effect';
 import { BlurView, BlurTargetView } from 'expo-blur';
 import Animated from 'react-native-reanimated';
+import { useSkyGlass } from '@/theme/skyChrome';
 import {
   createContext,
   type ComponentProps,
@@ -124,6 +125,20 @@ function useReduceTransparency(): boolean {
   return reduce;
 }
 
+// Keep the sky subscription at the paint layer. A time scrub changes this
+// colour frequently, while the blur, icons, gestures and sensors stay put.
+export const SKY_TINT = 'sky';
+
+function SkyTint({ borderRadius, tintStyle }: Pick<Props, 'borderRadius' | 'tintStyle'>) {
+  const { surface } = useSkyGlass();
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[StyleSheet.absoluteFill, { borderRadius, backgroundColor: surface }, tintStyle]}
+    />
+  );
+}
+
 type Props = {
   children?: ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -196,7 +211,9 @@ export function GlassSurface({
   return (
     <View style={[style, radius, styles.clip]}>
       {material}
-      {tint ? (
+      {tint === SKY_TINT ? (
+        <SkyTint borderRadius={borderRadius} tintStyle={reduce ? undefined : tintStyle} />
+      ) : tint ? (
         <Animated.View
           pointerEvents="none"
           style={[StyleSheet.absoluteFill, radius, { backgroundColor: tint }, !reduce && tintStyle]}

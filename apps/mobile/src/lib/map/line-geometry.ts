@@ -8,6 +8,7 @@
 import type { SkPathBuilder } from 'react-native-skia';
 
 import type { LonLat } from '@/lib/coordinates';
+import { BLOCK_STRIDE, outsideBlock, segmentBounds } from './segment-bounds';
 import { type Camera, mercX, mercY, worldSize } from './projection';
 
 /** The drift ceiling (ms): slightly longer than one live tick. A geometry older than this
@@ -19,6 +20,7 @@ const SOLAR_DAY_MS = 86_400_000;
 export interface LineGeometry {
   /** Each polyline as interleaved normalised-Mercator x, y — camera-independent. */
   merc: Float64Array[];
+  bounds: Float64Array[];
   /** The first vertex. Native float32 geometry is stored relative to it, where float32
    *  keeps far more precision than near world x = 0.5. */
   originX: number;
@@ -39,10 +41,11 @@ export function projectedPolyline(line: Polyline): Float64Array {
   const cached = projectedPaths.get(line);
   if (cached) return cached;
   const points = new Float64Array(line.length * 2);
-  line.forEach(([lon, lat], i) => {
-    points[i * 2] = mercX(lon);
-    points[i * 2 + 1] = mercY(lat);
-  });
+  for (let i = 0; i < line.length; i++) {
+    const point = line[i]!;
+    points[i * 2] = mercX(point[0]);
+    points[i * 2 + 1] = mercY(point[1]);
+  }
   projectedPaths.set(line, points);
   return points;
 }
@@ -61,13 +64,14 @@ export function lineGeometry(polylines: Contour, builtAt: number): LineGeometry 
   const first = merc[0];
   const originX = first?.[0] ?? 0;
   const originY = first?.[1] ?? 0;
-  let radius = 0;
+  let radiusSquared = 0;
   for (const arr of merc) {
     for (let i = 0; i + 1 < arr.length; i += 2) {
-      radius = Math.max(radius, Math.hypot((arr[i] ?? 0) - originX, (arr[i + 1] ?? 0) - originY));
+      const dx = arr[i]! - originX, dy = arr[i + 1]! - originY;
+      radiusSquared = Math.max(radiusSquared, dx * dx + dy * dy);
     }
   }
-  return { merc, originX, originY, radius, builtAt };
+  return { merc, bounds: merc.map(segmentBounds), originX, originY, radius: Math.sqrt(radiusSquared), builtAt };
 }
 
 /**
@@ -121,6 +125,7 @@ export function appendProjected(
   driftX: number,
   margin: number,
   cull: boolean,
+  bounds?: readonly Float64Array[],
 ): void {
   'worklet';
   const ws = worldSize(cam.zoom);
@@ -130,11 +135,26 @@ export function appendProjected(
   const minY = -margin;
   const maxX = cam.width + margin;
   const maxY = cam.height + margin;
-  for (const arr of merc) {
+  // Expand the coarse rejection rectangle by one pixel to keep rounding at
+  // its edges conservative. The exact per-segment test below is unchanged.
+  const left = (minX - 1 - ox) / ws - driftX, right = (maxX + 1 - ox) / ws - driftX;
+  const top = (minY - 1 - oy) / ws, bottom = (maxY + 1 - oy) / ws;
+  for (let j = 0; j < merc.length; j++) {
+    const arr = merc[j]!;
+    const boxes = cull && bounds?.[j];
     let penDown = false;
     let px = 0;
     let py = 0;
     for (let i = 0; i + 1 < arr.length; i += 2) {
+      if (boxes && i % BLOCK_STRIDE === 2 &&
+          outsideBlock(boxes, (i - 2) / BLOCK_STRIDE * 4, left, top, right, bottom)) {
+        penDown = false;
+        i += BLOCK_STRIDE - 2;
+        if (i + 1 >= arr.length) break;
+        px = (arr[i]! + driftX) * ws + ox;
+        py = arr[i + 1]! * ws + oy;
+        continue;
+      }
       const mx = arr[i];
       const my = arr[i + 1];
       // Pairs by construction; a half pair would put a NaN in the path, and one NaN vertex

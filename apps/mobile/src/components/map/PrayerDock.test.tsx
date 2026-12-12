@@ -10,6 +10,7 @@ import {
   NIGHT_ORDER,
   NIGHT_SWEDISH_NAMES,
 } from '@/lib/night-times';
+import * as prayerTimes from '@/lib/prayer-times';
 import { computePrayerTimes, PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
@@ -79,6 +80,23 @@ describe('PrayerDock schedule reveal', () => {
       expect(within(summary).getByText('Stockholm')).toBeTruthy();
       expect(within(summary).getByTestId('prayer-preview-time').props.children).toBe('14:00');
       expect(within(summary).getByLabelText('Återgå till nu')).toBeTruthy();
+    }
+  });
+
+  it('formats the schedule once across repeated opens, closes and scrubs', async () => {
+    const props = dockProps(false);
+    const format = jest.spyOn(prayerTimes, 'formatTime');
+    try {
+      const { rerender } = await render(<PrayerDock {...props} />);
+      format.mockClear();
+      for (let i = 1; i <= 12; i++) {
+        const clock = { ...props.clock, now: NOW + i * 60_000, mode: 'scrub' as const };
+        await rerender(<PrayerDock {...props} clock={clock} revealSchedule={i % 3 !== 0} />);
+      }
+      const dates = PRAYER_ORDER.map(key => props.times[key]);
+      expect(format.mock.calls.filter(([date]) => dates.some(d => d === date))).toHaveLength(0);
+    } finally {
+      format.mockRestore();
     }
   });
 

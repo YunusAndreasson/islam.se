@@ -241,3 +241,55 @@ From the Sentry reports of 1.3.3, read through the full thread dumps.
   `queryRenderedFeatures` per pressable source on the main thread, which waits for
   MapLibre's render thread. Below the glyphs' minzoom the two POI sources now take no
   `onPress`, so a tap at the national view asks nothing.
+
+## Map and prayer dock interactions — 12 December 2026
+
+The map now shares a bounding box per 32 consecutive line segments across Skia's
+close-zoom path, label placement and tap detection. Adjacent boxes share an
+endpoint. Exact clipping and nearest-point calculations still run on candidate
+segments. Entrance trims use the full path. The map keeps its blur, glow,
+solar wash, line sampling density and Float64 fallback throughout gestures.
+
+### Geometry benchmark
+
+Local Node 26.13.1, baseline commit `09008970`. Each sample was the mean of
+120 calls, alternating old and new implementations for 8 warm-up pairs and
+40 measured pairs. Values are microseconds per call, rounded. Host load varied.
+These results describe a deliberately long contour at city zoom.
+
+| Operation | Baseline median / p95 | Indexed median / p95 | Median ratio |
+| --- | ---: | ---: | ---: |
+| Place an offscreen label | 113.96 / 124.40 | 4.63 / 6.50 | 24.6× |
+| Project and cull the close-zoom path | 44.07 / 47.12 | 5.02 / 7.33 | 8.8× |
+| Find distance from tap to line | 43.86 / 51.37 | 6.47 / 7.40 | 6.8× |
+| Build fresh projected geometry including bounds | 722.50 / 1117.66 | 323.32 / 607.95 | 2.2× |
+
+The synthetic line had 1,816 vertices at [18 + sin(i / 300), 80 − i / 40].
+The 411 × 914 viewport at zoom 11 and latitude 60 panned from longitude 17
+in increments of 1/60°. The label anchor was (−500, −500) with 100 and 180
+points of top and bottom clearance. The tap was at (200, 420). Path projection
+used zero drift, 40 points of margin and a recording sink. Geometry builds used
+a fresh copy of the input array on each call. The accumulated output matched.
+The tests also compare whole path commands, label positions and tap distances
+across zooms, block boundaries and disconnected paths.
+
+### Interaction checks and limits
+
+The Android API 35 Pixel development build exercised the dock toggle in both
+directions, a 600 ms horizontal pan and a 1.5 s timeline drag. The recorded
+flow checks both toggle states. Its swipe steps confirm delivery only. The
+expanded schedule and the position of the Maghrib label above its edge were
+also inspected on screen. Schedule text now reuses the day's formatted times,
+and sky colour updates reach the tint layer directly.
+
+The initial replay series lost foreground focus. Five subsequent replays
+completed after the geometry and dock changes. A later profiling session for
+the tint change lost its Metro connection. The emulator showed native stalls
+and shared the host with other workloads. There is no controlled estimate of
+whole-interaction speedup, release FPS or touch latency from these captures.
+
+Five replays also passed with the tint change. A separate final native trace
+reported 149 UI hang events including 8 severe events, with emulator GPU
+transport (`goldfish_pipe_read_write`) leading both RenderThread and Skia
+presentation samples. No frames were deliberately dropped to accelerate
+gestures. Physical-device measurement remains necessary.

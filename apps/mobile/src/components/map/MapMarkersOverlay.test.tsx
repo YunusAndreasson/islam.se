@@ -28,6 +28,7 @@ async function pillAt(
   preview: boolean,
   polylines: [number, number][][] = [[[18.07, 59.0], [18.07, 59.7]]],
   labelAt: [number, number] = ANCHOR,
+  travel = 0,
 ) {
   await render(
     <MapMarkersOverlay
@@ -40,6 +41,7 @@ async function pillAt(
       labels={[{ prayer: 'maghrib', lngLat: labelAt, tangent: [0, 1] }]}
       lines={[{ prayer: 'maghrib', polylines }]}
       topInset={0}
+      dockTravel={shared(travel)}
       bottomInset={0}
       nextKey={null}
       polarBoundary={null}
@@ -55,6 +57,13 @@ async function pillAt(
 }
 
 describe('a prayer pill between live rebuilds', () => {
+  it('slides up the line as the dock covers its original anchor', async () => {
+    const at = await pillAt(NOW, true, undefined, ANCHOR, 500);
+    expect(at.x).toBeCloseTo(CITY.width / 2, 6);
+    expect(at.y).toBeCloseTo(CITY.height - 500, 6);
+    expect(at.opacity).toBe(1);
+  });
+
   // THE BUG THIS PINS: only the Skia line applied the sun's drift, so for up to 45 s after
   // each rebuild the pill stayed where its line HAD been. At z11 that is ~550 px: the pill
   // named a line that was no longer under it.

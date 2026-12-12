@@ -676,7 +676,7 @@ function PrayerLine({
     }
     return builder.detach();
   }, [geometry]);
-  const { originX, originY, radius } = geometry;
+  const { originX, originY, radius, bounds } = geometry;
 
   // Pan/zoom/scrub/drift applies a native scale + translate where float32 is safe;
   // the close-zoom fallback projects the original doubles before handing them to Skia.
@@ -701,7 +701,7 @@ function PrayerLine({
     // viewport are handed to Skia — except while a reveal is trimming the path, when a
     // trim fraction has to mean the same point of the line as it does on the full path.
     const trimming = animateEntrance && entered.get() && reveal.get() < 1;
-    appendProjected(b, merc, cam, dx, CULL_MARGIN_PX, !trimming);
+    appendProjected(b, merc, cam, dx, CULL_MARGIN_PX, !trimming, bounds);
     return b.detach();
   });
 

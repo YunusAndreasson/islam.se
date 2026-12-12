@@ -28,7 +28,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSprin
 import { useLocation } from '@/lib/location/context';
 import { qiblaBearing } from '@/lib/qibla';
 import { useAim } from '@/lib/useAim';
-import { useSkyGlass } from '@/theme/skyChrome';
+import { SKY_TINT } from '@/components/ui/GlassSurface';
 import { useColors } from '@/theme/useColors';
 import { Icon } from '@/components/ui/Icon';
 import { GlassRoundButton } from './GlassRoundButton';
@@ -43,7 +43,6 @@ export const LOCK_SPRING = { damping: 14, stiffness: 240, mass: 0.5 };
 export function CompassButton({ active }: { active: boolean }) {
   const navigate = useMapNavigate();
   const c = useColors();
-  const sky = useSkyGlass();
   const { disc, glyph } = useNavMetrics();
   const { coords } = useLocation();
   const bearing = useMemo(() => qiblaBearing(coords), [coords]);
@@ -104,7 +103,7 @@ export function CompassButton({ active }: { active: boolean }) {
   // Unlit, the disc is a card on the map and takes the sky's ground like the rest of the
   // chrome (theme/skyChrome). Lit, `highlightSoft` owns it — the lock is the one thing on
   // this screen allowed to ignore the weather.
-  const tint = aligned ? c.highlightSoft : sky.surface;
+  const tint = aligned ? c.highlightSoft : SKY_TINT;
   const rim = aligned ? c.highlightText : c.hairline;
 
   return (

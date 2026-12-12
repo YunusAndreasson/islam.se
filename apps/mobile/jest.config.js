@@ -76,6 +76,7 @@ module.exports = {
     // Where a prayer line is drawn, how far it has drifted and where its pill and taps
     // land: three consumers, one module, so a disagreement between them is a red test.
     'src/lib/map/line-geometry.ts',
+    'src/lib/map/segment-bounds.ts',
     'src/lib/map/layer-slots.ts',
     'src/lib/map/scrub-pipeline.ts',
     // The rest of the map's pure core: where a line may be drawn in float32, how often the

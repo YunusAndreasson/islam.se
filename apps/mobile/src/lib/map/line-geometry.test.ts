@@ -2,6 +2,8 @@ import { describe, expect, it } from '@jest/globals';
 import * as fc from 'fast-check';
 
 import { appendProjected, driftedCamera, lineGeometry, MAX_DRIFT_MS, solarDrift } from './line-geometry';
+import { distanceToLine } from './line-hit';
+import { visibleLineLabel } from './visible-line-label';
 import { type Camera, project, worldSize } from './projection';
 
 /** Records a sink's calls as screen-space polylines (a moveTo starts a new one). */
@@ -153,5 +155,29 @@ describe('driftedCamera', () => {
 
   it('is the camera itself when nothing has drifted', () => {
     expect(driftedCamera(SWEDEN, 0)).toBe(SWEDEN);
+  });
+});
+
+describe('indexed prayer lines', () => {
+  it('matches full scans across block edges, disjoint paths, drift and partial final blocks', () => {
+    for (const count of [32, 33, 34, 65, 66, 130, 513]) {
+      const points: [number, number][] = Array.from({ length: count }, (_, i) =>
+        [17 + Math.sin(i / 11), 62 + Math.cos(i / 7)]);
+      const g = lineGeometry([[], points, points.slice(5).reverse()], 0);
+      for (const zoom of [4, 8, 11, 14]) {
+        const cam = { ...SWEDEN, zoom, lon: points[31]![0], lat: points[31]![1] };
+        const anchor = { x: 180, y: 920 };
+        for (const cull of [true, false]) {
+          const full = recorder(), indexed = recorder();
+          appendProjected(full.sink, g.merc, cam, -0.0001, 40, cull);
+          appendProjected(indexed.sink, g.merc, cam, -0.0001, 40, cull, g.bounds);
+          expect(indexed.runs).toEqual(full.runs);
+        }
+        expect(visibleLineLabel(anchor, g.merc, cam, 80, 140, g.bounds))
+          .toEqual(visibleLineLabel(anchor, g.merc, cam, 80, 140));
+        const distances = points.slice(1).map((point, i) => distanceToLine(anchor, [points[i]!, point], cam));
+        expect(distanceToLine(anchor, points, cam)).toBeCloseTo(Math.min(...distances), 8);
+      }
+    }
   });
 });

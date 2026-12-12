@@ -104,9 +104,8 @@ import { ackScrub, beginScrub, EMPTY_SCRUB_MAILBOX, offerScrub, type ScrubMailbo
 import { prayerColorFor, prayerTextColorFor } from '@/lib/solar/palette';
 import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
 import { motion, type Palette, radius, shadow, space, type } from '@/theme/tokens';
-import { useSkyGlass } from '@/theme/skyChrome';
 import { useActiveScheme, useColors } from '@/theme/useColors';
-import { GlassSurface } from '@/components/ui/GlassSurface';
+import { GlassSurface, SKY_TINT } from '@/components/ui/GlassSurface';
 import { DayPicker } from './DayPicker';
 import { Icon } from '@/components/ui/Icon';
 import { chipStyles } from '@/components/ui/chip';
@@ -380,6 +379,7 @@ export interface PrayerDockHandle {
 }
 
 interface Props {
+  dockTravel?: SharedValue<number>;
   /** Other entry points open the dock's own calendar instead of a second picker. */
   calendarRequested?: boolean;
   onCalendarClose?: () => void;
@@ -438,6 +438,7 @@ function countdownParts(ms: number): Countdown {
 
 export function PrayerDock({
   ref,
+  dockTravel,
   calendarRequested = false,
   onCalendarClose,
   clock,
@@ -464,7 +465,6 @@ export function PrayerDock({
   const cityExiting = reduceCityMotion ? undefined : FadeOut.duration(motion.base);
   // The card's own ground follows the sky it floats on (see theme/skyChrome); everything
   // else about the dock — ink, accent, brass — stays on the palette.
-  const sky = useSkyGlass();
   const cardInsets = useCardInsets(space.md);
   const { fontScale, scale, width: screenWidth, height: screenHeight } = useWindowDimensions();
   const roomyDate = screenWidth < 360 || fontScale > 1.3;
@@ -593,11 +593,12 @@ export function PrayerDock({
   };
 
   useAnimatedReaction(
-    () => progress.get(),
-    (p) => {
+    () => height.get() - COLLAPSED,
+    (travel) => {
+      if (dockTravel) dockTravel.set(Math.max(0, travel));
       // In the tree as soon as the card is off its seat (~1px of the travel), out again once
       // it has settled back onto it — so rows are never torn out from under a moving edge.
-      const wantMounted = p > MOUNT_EPSILON;
+      const wantMounted = travel > MOUNT_EPSILON * (expandedSV.get() - COLLAPSED);
       if (wantMounted !== mountedSV.get()) {
         mountedSV.set(wantMounted);
         scheduleOnRN(setMounted, wantMounted);
@@ -836,12 +837,13 @@ export function PrayerDock({
   // side, and this stays free of Intl. Memoised on the day rather than computed in the render
   // body because the dock re-renders every 30 s for the countdown while the schedule beneath
   // it changes only when the viewed day does.
+  const { stepDay, goToDay } = clock;
   const daySides = useMemo(() => {
     const dayEnd = clock.dayStart + clock.dayLength;
     let lastSide: number | null = null;
     // Keyed by prayer rather than by position: the rows are rendered from PRAYER_ORDER, and a
     // Record makes that lookup total where an array index would be `| undefined`.
-    const out = {} as Record<PrayerKey, { at: number; valid: boolean; side: number | null; crosses: boolean }>;
+    const out = {} as Record<PrayerKey, { at: number; valid: boolean; time: string; side: number | null; crosses: boolean }>;
     for (const key of PRAYER_ORDER) {
       const date = times[key];
       const at = date instanceof Date ? date.getTime() : Number.NaN;
@@ -850,7 +852,7 @@ export function PrayerDock({
       // Only a real time can move the boundary: a "–" belongs to no day.
       const crosses = side !== null && lastSide !== null && side !== lastSide;
       if (side !== null) lastSide = side;
-      out[key] = { at, valid, side, crosses };
+      out[key] = { at, valid, time: valid ? formatTime(date) : '–', side, crosses };
     }
     return out;
   }, [times, clock.dayStart, clock.dayLength]);
@@ -999,21 +1001,22 @@ export function PrayerDock({
           style={StyleSheet.absoluteFill}
           borderRadius={radius.xl}
           interactive
-          tint={sky.surface}
+          tint={SKY_TINT}
           tintStyle={glassTintStyle}
         />
 
         {/* The card floats above the gesture bar (see DOCK_FLOAT), so the content only
             needs its own internal breathing here — no system-inset clearance. */}
         <View style={[styles.content, { paddingBottom: space.sm }]} pointerEvents="box-none">
-          {/* Keep the date at the top once open. If the viewport is short while the
-              dock settles, the rows give up space first and stay scrollable. */}
+          {/* Keep the scroll view at its final size throughout the spring. Only
+              the clipping viewport changes, so releasing a partial drag never
+              flips the alignment or reflows the rows under the finger. */}
           <View
             testID="dock-schedule-viewport"
-            style={[styles.scheduleViewport, { bottom: COLLAPSED - DOCK_HANDLE_H }, expanded && styles.scheduleViewportOpen]}
+            style={[styles.scheduleViewport, { bottom: COLLAPSED - DOCK_HANDLE_H }]}
           >
             <Animated.View
-              style={[{ maxHeight: scheduleRoom, flexShrink: expanded ? 1 : 0 }, scheduleReveal]}
+              style={[{ maxHeight: scheduleRoom, flexShrink: 0 }, scheduleReveal]}
               pointerEvents={expanded ? 'auto' : 'none'}
               accessibilityElementsHidden={!expanded}
               importantForAccessibility={expanded ? 'auto' : 'no-hide-descendants'}
@@ -1065,7 +1068,7 @@ export function PrayerDock({
                 <StepperPill
                   onStep={(delta) => {
                     hapticSelection();
-                    clock.stepDay(delta);
+                    stepDay(delta);
                   }}
                   canStepBack={clock.dayOffset > -MAX_DAY_OFFSET}
                   canStepForward={clock.dayOffset < MAX_DAY_OFFSET}
@@ -1083,11 +1086,7 @@ export function PrayerDock({
                 <Animated.View key={cityTransitionKey ?? 'home'} entering={cityEntering} exiting={cityExiting}
                   style={styles.list} testID="dock-schedule" onLayout={onScheduleLayout}>
                   {showSchedule && PRAYER_ORDER.map((key) => {
-                    const { at, valid, side, crosses } = daySides[key];
-                    // One Intl pass per row. This map runs again when the dock opens/closes,
-                    // and formatting the same Date separately for the visible time and the
-                    // spoken label doubled that work across all six rows.
-                    const time = valid ? formatTime(times[key]) : '–';
+                    const { at, valid, time, side, crosses } = daySides[key];
                     return (
                       <Fragment key={key}>
                         {crosses ? (
@@ -1245,7 +1244,7 @@ export function PrayerDock({
         todayStart={clock.todayStart}
         hijriOffset={settings.hijriOffset}
         onPick={(instant) => {
-          clock.goToDay(instant);
+          goToDay(instant);
           setPickingDay(false);
           onCalendarClose?.();
         }}
@@ -1583,12 +1582,18 @@ function SolarTimeline({
    *  mount-time plain style reads this; `fraction` stays the time and is what goes back to
    *  the clock. Mixing the two up is the whole bug class this pair of names exists to stop. */
   const trackFraction = warp.toTrack(fraction);
+  // Only seed the native transforms at mount. React commits for older clock
+  // positions must never compete with the UI thread for the thumb or fill.
+  const [initialTrack] = useState(trackFraction);
   /** The prayers' track positions, precomputed so the gesture — which lives in track space
    *  from end to end — never calls the JS-side warp from a worklet. */
   const markTracks = useMemo(
     () => markFractions.map((f) => warp.toTrack(f)),
     [markFractions, warp],
   );
+  // Reconcile marks only when a prayer is crossed. A bit per key also
+  // covers schedules where the printed order crosses midnight.
+  const pastMask = markFractions.reduce((mask, f, i) => f <= fraction ? mask | (1 << i) : mask, 0);
   // Latest wins between the finger and the clock (lib/map/scrub-pipeline): at most one
   // position is on its way to JS; newer ones overwrite a single held slot on the UI thread.
   // Before, every step was its own scheduleOnRN, and behind a slow field rebuild they queued
@@ -1600,7 +1605,9 @@ function SolarTimeline({
   // goes back as soon as JS has TAKEN the position, not after a commit: a position that
   // changes nothing commits nothing, and an ack waiting for that commit would leave the
   // mailbox in flight for good, freezing the scrub.
+  const lastDragTrack = useRef<number | null>(null);
   function scrubToTrack(x: number): void {
+    lastDragTrack.current = x;
     onScrub(warp.toTime(x));
     scheduleOnUI(ackScrubStep);
   }
@@ -1662,6 +1669,11 @@ function SolarTimeline({
   // stale, pre-drag value for several frames at drag-release and snap the thumb back
   // before the committed time lands. Written only here, so no worklet mutates it.
   useEffect(() => {
+    // The gesture already positioned the thumb and hands it to follow on
+    // release. Avoid starting an invisible timing animation for every echo.
+    const sent = lastDragTrack.current;
+    lastDragTrack.current = null;
+    if (sent !== null && Math.abs(sent - trackFraction) < 1e-8) return;
     follow.set(withTiming(trackFraction, { duration: motion.base }));
   }, [trackFraction, follow]);
 
@@ -1786,7 +1798,7 @@ function SolarTimeline({
             <Animated.View
               style={[
                 styles.trackFill,
-                { transform: [{ translateX: direction * (trackFraction - 1) * trackW }] },
+                { transform: [{ translateX: direction * (initialTrack - 1) * trackW }] },
                 fillStyle,
               ]}
             />
@@ -1798,8 +1810,8 @@ function SolarTimeline({
               redundant chrome. The past/future axis still reads: past prayers
               draw at full opacity, future ones soften. */}
           {trackW > 0 &&
-            marks.map((m) => {
-              const isPast = m.fraction <= fraction;
+            marks.map((m, i) => {
+              const isPast = (pastMask & (1 << i)) !== 0;
               return (
                 <Animated.View
                   key={m.key}
@@ -1810,7 +1822,7 @@ function SolarTimeline({
                     isPast && styles.markPast,
                     {
                       position: 'absolute',
-                      start: warp.toTrack(m.fraction) * trackW - PRAYER_DOT / 2,
+                      start: markTracks[i]! * trackW - PRAYER_DOT / 2,
                       backgroundColor: prayerColorFor(m.key, scheme),
                     },
                   ]}
@@ -1825,7 +1837,7 @@ function SolarTimeline({
               pointerEvents="none"
               style={[
                 styles.thumb,
-                { transform: [{ translateX: direction * (trackFraction * trackW - THUMB / 2) }] },
+                { transform: [{ translateX: direction * (initialTrack * trackW - THUMB / 2) }] },
                 thumbStyle,
               ]}
             />
@@ -1920,7 +1932,6 @@ function makeStyles(c: Palette, fontScale = 1) {
       paddingHorizontal: space.sm,
       overflow: 'hidden', justifyContent: 'flex-end',
     },
-    scheduleViewportOpen: { justifyContent: 'flex-start' },
     footer: { position: 'absolute', bottom: DOCK_FOOTER_PAD, left: space.lg, right: space.lg },
 
     dateHeader: { flexDirection: 'row', alignItems: 'center', flexShrink: 0, gap: space.md, paddingBottom: space.md },

@@ -21,7 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/lib/settings/context';
 import { motion, space } from '@/theme/tokens';
-import { useSkyGlass } from '@/theme/skyChrome';
+import { SKY_TINT } from '@/components/ui/GlassSurface';
 import { useColors } from '@/theme/useColors';
 import { CompassButton } from './CompassButton';
 import { GlassRoundButton } from './GlassRoundButton';
@@ -103,7 +103,6 @@ export function MapNav({
   }, [kind]);
   const c = useColors();
   // Discs take their ground from the sky, like the dock below them (theme/skyChrome).
-  const sky = useSkyGlass();
   const { settings } = useSettings();
   const { disc, glyph } = useNavMetrics();
   const appearance = action && MAP_ACTION_APPEARANCE[action.kind];
@@ -136,7 +135,7 @@ export function MapNav({
             did, where locate is an ordinary way in. */}
         {onLookup && (
           <GlassRoundButton
-            tint={sky.surface}
+            tint={SKY_TINT}
             rim={c.hairline}
             size={disc}
             accessibilityLabel="Sök bönetider på annan plats"
@@ -151,7 +150,7 @@ export function MapNav({
             exiting={reduceMotion ? undefined : FadeOut.duration(motion.fast)}
           >
             <GlassRoundButton
-              tint={sky.surface}
+              tint={SKY_TINT}
               tintOpacity={0.86}
               rim={c[appearance.rim]}
               size={disc}
@@ -171,7 +170,7 @@ export function MapNav({
         )}
         <GlassRoundButton
           ref={cogRef}
-          tint={sky.surface}
+          tint={SKY_TINT}
           tintOpacity={0.86}
           rim={c.hairline}
           size={disc}
