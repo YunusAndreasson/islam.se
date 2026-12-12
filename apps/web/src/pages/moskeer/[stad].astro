@@ -143,9 +143,9 @@ const listedMosques = isSeat ? [...mosques, ...siblings.flatMap((g) => g.mosques
 
 const leadTail =
 	isSeat && siblingTotal > 0
-		? ` Ytterligare ${pluralMoske(siblingTotal, false, true)} finns i stadsdelarna, längre ned på sidan.`
+		? ` Längre ned listar vi ytterligare ${pluralMoske(siblingTotal, false, true)} i stadsdelarna.`
 		: "";
-const lead = `I ${city}${whereKommun} finns ${pluralMoske(n, true, true)}. Här hittar du adress, öppningsår, huvudman och vägbeskrivning till ${n === 1 ? "moskén" : "varje moské"}.${popClause}${leadTail}`;
+const lead = `I ${city}${whereKommun} finns ${pluralMoske(n, true, true)}. Vi visar adress och vägbeskrivning samt uppgifter om öppningsår och huvudman där de är kända.${popClause}${leadTail}`;
 
 // The bönetider side suppresses this parenthetical when the name repeats the county —
 // "Örebro (Örebro län)" in a snippet. ⚠️ Test the SHORT county form: `lanLabel` is

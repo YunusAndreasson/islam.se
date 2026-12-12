@@ -2,12 +2,12 @@
 import ArticlePage from "../../components/ArticlePage.astro";
 import RuledFacts from "../../components/RuledFacts.astro";
 import figures from "../../data/library-figures.json";
-import { formatDate } from "../../lib/articles";
 import { nf0 } from "../../lib/format";
 import { ORG_ID, breadcrumbList, webPageJsonLd } from "../../lib/jsonld";
 
 // By hand when the principles change — never the build date.
 const POLICY_UPDATED = "2026-07-29";
+const fullDate = new Intl.DateTimeFormat("sv-SE", { dateStyle: "long", timeZone: "Europe/Stockholm" });
 
 // Recounted from data/*.db by scripts/build-library-figures.ts at the head of every
 // build. Non-breaking spaces so a figure never wraps across a line.
@@ -17,7 +17,7 @@ const description =
 	"Redaktionella principer för islam.se: vad vi publicerar, vilka källor texterna bygger på, hur de granskas och hur du anmäler ett fel.";
 
 const mastheadFacts = [
-	{ term: "Grundad", html: '2003, av <a href="https://bilal.se" rel="author">Bilal</a>' },
+	{ term: "Grundad", html: '2003 av <a href="https://bilal.se" rel="author">Bilal</a>' },
 	{
 		term: "Redaktion",
 		html: '<a href="https://bilal.se" rel="author">Bilal</a> och <a href="https://andreassonphoto.com" rel="author">Yunus</a>',
@@ -26,7 +26,7 @@ const mastheadFacts = [
 	{ term: "Kontakt", html: '<a href="mailto:support@islam.se">support@islam.se</a>' },
 	{
 		term: "Sidan uppdaterad",
-		html: `<time datetime="${POLICY_UPDATED}">${formatDate(POLICY_UPDATED)}</time>`,
+		html: `<time datetime="${POLICY_UPDATED}">${fullDate.format(new Date(POLICY_UPDATED))}</time>`,
 	},
 ];
 
@@ -119,13 +119,13 @@ const pipelineSteps: readonly PipelineStep[] = [
 	</Fragment>
 
 		{/* Utgivningsruta. Facts only — nothing asserted the site can't show. */}
-		<RuledFacts items={mastheadFacts} />
+		<RuledFacts class="redaktion-figures" items={mastheadFacts} />
 
 		<div class="article-body prose redaktion-prose">
 			<h2>Vad vi publicerar</h2>
 			<p>
 				islam.se publicerar tre slags texter. Essäerna jämför islamisk tradition med svensk
-				och nordisk litteratur. Frågor och svar ger korta svar med källhänvisningar.
+				och nordisk litteratur. Under Frågor och svar besvarar vi vanliga frågor med hänvisningar till källorna.
 				Fördjupningarna är längre artiklar om islams lära, historia och vardagsliv,
 				med exempel från Sverige.
 			</p>
@@ -144,7 +144,7 @@ const pipelineSteps: readonly PipelineStep[] = [
 
 			<RuledFacts class="redaktion-figures" items={libraryFacts} />
 			<p class="redaktion-figures-note">
-				Siffrorna gäller den <time datetime={figures.countedAt}>{formatDate(figures.countedAt)}</time>.
+				Siffrorna gäller den <time datetime={figures.countedAt}>{fullDate.format(new Date(figures.countedAt))}</time>.
 			</p>
 
 			<h2>Så blir en text till</h2>
@@ -175,17 +175,19 @@ const pipelineSteps: readonly PipelineStep[] = [
 
 			<h2 id="rattelser">Rättelser</h2>
 			<p>
-				Vi rättar sakfel så snart vi får veta om dem. Hittar du ett – i en översättning, en
-				hänvisning eller en uppgift – finns ett{" "}
-				<a href="/ratta/">formulär för rättelser</a>, och längst ned i varje text ligger en länk
-				dit med sidan redan ifylld. Citera meningen och ange gärna en källa som hjälper oss
-				att kontrollera uppgiften. Ändras en text i sak efter publicering får den
-				ett synligt datum för när den senast ändrades; små språkliga justeringar stämplas inte om.
+				Vi rättar sakfel så snart vi får veta om dem. Använd gärna vårt{" "}
+				<a href="/ratta/">formulär för rättelser</a>. Följer du länken längst ned i en text
+				är sidans adress redan ifylld. Citera meningen och ange gärna en källa så att vi
+				kan kontrollera uppgiften.
+			</p>
+			<p>
+				När vi ändrar en text i sak visar vi datumet för ändringen. Mindre språkliga
+				justeringar påverkar inte datumet.
 			</p>
 
 			<p>
-				Mer om tanken bakom webbplatsen finns på <a href="/om/">Om-sidan</a>. Vill du läsa eller söka i
-				texterna med en AI-assistent beskriver <a href="/ai/">AI-sidan</a> hur du kopplar in dem.
+				Läs mer <a href="/om/">om islam.se</a> eller se hur du kan{" "}
+				<a href="/ai/">söka i essäerna med en AI-assistent</a>.
 			</p>
 		</div>
 </ArticlePage>

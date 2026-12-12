@@ -415,9 +415,8 @@ if (hasScb) {
 			<p class="bt-stad-screen">
 				<a href={`/bonetider/skarm/visa/#ort=${place.slug}&ortnamn=${encodeURIComponent(place.name)}&lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}`}>
 					{/* Not "{place.name}s": Västerås, Borås and Kramfors take no genitive s. */}
-					Visa tiderna för {place.name} på storbild
-				</a>{" "}
-				– en skärm för moskéns entré. <a href="/bonetider/skarm/">Ställ in den</a>.
+					Visa bönetiderna för {place.name} på storbild</a>{" "}
+				eller <a href="/bonetider/skarm/">anpassa skärmen för din moské</a>.
 			</p>
 			{/* Landed on the wrong town — common, since a bare "bönetider" search can drop a
 			    reader on any of 2 128 pages. The full PlaceSearch inlines every place as JSON
@@ -455,7 +454,7 @@ if (hasScb) {
 				<li>
 					<a href={`/bonetider/${place.slug}/kalender.ics`} type="text/calendar">
 						<span class="bt-take-title">Hämta .ics-filen</span>
-						<span class="bt-take-gloss">Samma tider som en fil att spara eller skicka vidare.</span>
+						<span class="bt-take-gloss">Spara tiderna eller skicka dem vidare.</span>
 					</a>
 				</li>
 				{hasPdf && (

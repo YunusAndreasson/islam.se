@@ -753,6 +753,12 @@
 		max-inline-size: var(--content-width);
 	}
 
+	/* Separate paragraphs on information pages, keeping book-style indents in essays. */
+	.article-page .prose > p + p:not([class]) {
+		margin-block-start: var(--space-half);
+		text-indent: 0;
+	}
+
 	/* ============================================================
    The front page's shell (index.astro). <main class="front"> is a full-width
    inline-size query container around the ordinary .home canvas, so a movement
@@ -1101,7 +1107,17 @@
 		max-inline-size: 42rem;
 		margin: var(--space-group) 0;
 		font-size: var(--step--1);
-		color: var(--text-quiet);
+		line-height: 1.55;
+		text-wrap: pretty;
+		color: var(--text-body);
+	}
+
+	.home-kicker:has(+ .home-tab-framing) {
+		margin-block-end: 0;
+	}
+
+	.home-kicker + .home-tab-framing {
+		margin-block-start: var(--space-half);
 	}
 
 	.home-cards {
@@ -1610,8 +1626,8 @@
 	   and current-page rules below, so those still win on a utility. */
 	.site-links.site-links--util a {
 		font-size: var(--step--4);
-		font-weight: 400;
-		color: var(--color-muted);
+		font-weight: 500;
+		color: var(--text-meta);
 	}
 
 	.site-nav a {
@@ -1626,7 +1642,7 @@
 
 	/* A colour shift alone is too faint in the dark (ink to accent is ΔL* 5.9 there): the
 	   mast's links take a line on hover as well, the current page's line in a hair. */
-	.site-links a:hover {
+	.site-links a:is(:hover, :focus-visible) {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.55em;
@@ -2254,6 +2270,7 @@
 		align-items: center;
 		gap: 0.4em;
 
+		&[hidden],
 		&:empty {
 			display: none;
 		}
@@ -2526,7 +2543,7 @@
 		border: 1px solid var(--color-warm);
 		border-radius: var(--radius-pill);
 		background: transparent;
-		color: var(--color-muted);
+		color: var(--text-meta);
 		/* Sentence case, the front page's tabs' case. Capitals name a section or a kind
 		   (the kickers) and nothing else; a row of nine tracked-caps pills over a list
 		   of questions was nine more shouting labels (2026-10-16). Overrides `.label`,
@@ -2546,7 +2563,7 @@
 		}
 	}
 
-	.filter-chip:hover {
+	.filter-chip:is(:hover, :focus-visible) {
 		background: var(--wash-hover);
 		color: var(--color-text);
 	}

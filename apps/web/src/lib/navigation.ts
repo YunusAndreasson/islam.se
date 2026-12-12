@@ -40,7 +40,7 @@ const pages = {
 		href: "/vad-ar-islam/",
 		label: "Tro och lära",
 		menuSub: "Islams fem pelare och trons sex pelare.",
-		sub: "En introduktion till islam, islams fem pelare och trons sex pelare.",
+		sub: "Islams fem pelare och trons sex pelare.",
 	},
 	svar: {
 		href: "/svar/",
@@ -70,7 +70,7 @@ const pages = {
 	tradar: {
 		href: "/tradar/",
 		label: "Essäserier",
-		sub: "Essäer som hör ihop, att läsa i ordning.",
+		sub: "Essäer i flera delar, ordnade efter ämne.",
 	},
 	tankare: {
 		href: "/tankare/",
@@ -80,12 +80,12 @@ const pages = {
 	calendar: {
 		href: "/det-islamiska-aret/",
 		label: "Det islamiska året",
-		sub: "Islamiska högtider och fastedagar med datum.",
+		sub: "Datum för islamiska högtider och fastedagar.",
 	},
 	mosqueScreen: {
 		href: "/bonetider/skarm/",
 		label: "Moskéskärm",
-		menuSub: "Dagens tider på storbild i moskéns entré.",
+		menuSub: "Visa bönetiderna på en skärm i moskén.",
 		sub: "Dagens bönetider och iqāma på en skärm i moskén.",
 	},
 	prayerTimes: {
@@ -116,7 +116,7 @@ const pages = {
 		href: "/ai-barometern/",
 		label: "AI-barometern",
 		menuSub: "Så svarar fem AI-modeller på samma frågor.",
-		sub: "Vad ChatGPT, Claude, Gemini, Grok och DeepSeek svarar om klimatet, AI, krig och tro, varje månad.",
+		sub: "Vi jämför svar från ChatGPT, Claude, Gemini, Grok och DeepSeek om bland annat klimat, krig och tro.",
 	},
 	podcast: {
 		href: "/podcast/",
@@ -129,7 +129,7 @@ const pages = {
 	ai: {
 		href: "/ai/",
 		label: "För AI-assistenter",
-		sub: "Koppla hela arkivet till din AI-assistent.",
+		sub: "Sök i essäerna med en AI-assistent.",
 	},
 	corrections: { href: "/ratta/", label: "Föreslå en rättelse" },
 	privacy: { href: "/integritetspolicy/", label: "Integritetspolicy" },

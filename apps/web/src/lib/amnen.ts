@@ -49,20 +49,19 @@ export const AMNEN: Amne[] = [
 		name: "Koranen",
 		slug: "skriften",
 		omForm: "Koranen",
-		framing: "Vad Koranen säger, vad dess språk förmår och hur den uppenbarades och bevarades.",
+		framing: "Om Koranens språk, hur den uppenbarades och hur den bevarades.",
 	},
 	{
 		name: "Själen",
 		slug: "sjalen",
 		omForm: "själen",
-		framing:
-			"Begäret och samvetet, sorgen och förlåtelsen. Det som tär på en själ och det som läker den.",
+		framing: "Om samvete och begär, sorg och förlåtelse.",
 	},
 	{
 		name: "Rättvisa",
 		slug: "rattvisa",
 		omForm: "rättvisa",
-		framing: "Rätt handling och lag. Om makt, om rättigheter och om vad vi är skyldiga varandra.",
+		framing: "Om lag, makt och vad vi är skyldiga varandra.",
 	},
 	{
 		name: "Samhälle",
@@ -74,8 +73,7 @@ export const AMNEN: Amne[] = [
 		name: "Livsfrågor",
 		slug: "sokandet",
 		omForm: "livsfrågor",
-		framing:
-			"Om att söka mening i livet, med utgångspunkt i islamisk tradition och svensk litteratur.",
+		framing: "Hur skildras sökandet efter mening i islamisk tradition och svensk litteratur?",
 	},
 	{
 		name: "Norden",

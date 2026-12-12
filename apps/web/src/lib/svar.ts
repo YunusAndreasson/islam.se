@@ -172,7 +172,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		slug: "familj-och-samhalle",
 		name: "Familj och samhälle",
 		short: "Familj",
-		intro: "Frågor om äktenskap, familjeliv och samhället, med svar utifrån Koranen och sunna.",
+		intro: "Om äktenskap, kvinnans ställning, klädsel och familjeliv.",
 		ids: [
 			"aktenskap-i-islam",
 			"far-muslimska-man-ha-flera-fruar",
@@ -189,8 +189,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		slug: "begrepp-och-inriktningar",
 		name: "Begrepp och inriktningar",
 		short: "Begrepp",
-		intro:
-			"Sharia, jihad och sufism är ord som ofta missförstås. Här står också vad som skiljer sunni från shia.",
+		intro: "Vad betyder sharia, jihad och sufism? Vad skiljer sunni från shia?",
 		// The kadi, sharia's judge, joined from the trailing »Övriga frågor«, where it stood
 		// alone as the index's last section (2026-11-20).
 		ids: ["vad-ar-sharia", "vad-ar-en-kadi", "vad-ar-jihad", "vad-ar-sufism", "sunni-och-shia"],
@@ -215,8 +214,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		slug: "historia",
 		name: "Historia",
 		short: "Historia",
-		intro:
-			"Händelserna och epokerna som format den muslimska världen, från utvandringen till Medina till al-Andalus.",
+		intro: "Om utvandringen till Medina, de första kaliferna och det muslimska Spanien.",
 		ids: [
 			"vad-var-hijra",
 			"de-rattledda-kaliferna",

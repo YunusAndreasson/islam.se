@@ -39,6 +39,7 @@ const meta = Astro.slots.has("meta");
 
 	.page-head-title {
 		margin: 0;
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
 
@@ -64,9 +65,8 @@ const meta = Astro.slots.has("meta");
 		line-height: 1.1;
 	}
 
-	.page-head--section .lead--page {
+	.lead--page {
 		--lead-margin: var(--space-half) 0 0;
-		text-wrap: balance;
 	}
 
 	@media (width < 24rem) {

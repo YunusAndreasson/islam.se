@@ -59,7 +59,7 @@ const count = new Intl.NumberFormat("sv-SE");
 const description =
 	"Vad svarar ChatGPT, Claude, Gemini, Grok och DeepSeek om klimatet, AI:s risker, kriget i Gaza, politiken och tron? AI-barometern ställer samma frågor till modellerna varje månad och visar hur svaren förändras.";
 const lead =
-	"Så svarar ChatGPT, Claude, Gemini, Grok och DeepSeek på frågor om klimat, krig, politik och tro. Vi ställer samma frågor varje månad och följer hur svaren förändras.";
+	"Varje månad ställer vi samma frågor om klimat, krig, politik och tro till ChatGPT, Claude, Gemini, Grok och DeepSeek. Här kan du jämföra svaren över tid.";
 
 const source = run
 	? `Källa: AI-barometern, ${severalRuns ? "mätningarna" : "mätningen"} ${shownDates}. Varje modell fick varje fråga ${talord(run.samples)} gånger.`
@@ -136,7 +136,7 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 		)
 	}
 
-	{run && <p class="abm-report-context">Varje fråga upprepas flera gånger i nya konversationer. Svaren kan variera. Resultaten beskriver svaren i testet, inte modellernas övertygelser eller hur korrekta svaren är.</p>}
+	{run && <p class="abm-report-context">Samma fråga kan få olika svar. Vi upprepar därför varje fråga i nya samtal. Resultaten säger inget om modellernas övertygelser eller om svaren är korrekta.</p>}
 	<nav class="abm-report-nav" aria-label="På denna sida">
 		<a href={`#${HUB_SECTIONS.findings}`}>Resultat i korthet</a>
 		<a href={`#${HUB_SECTIONS.matrix}`}>Fråga för fråga</a>

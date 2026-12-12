@@ -26,7 +26,7 @@ export const PODCAST_TITLE = "islam.se: essäer, inlästa";
 // description: Koranen, islamisk, muslim, Sverige, litteratur and historia are what a
 // listener types. Also the /podcast/ page's lead.
 export const PODCAST_DESCRIPTION =
-	"Essäerna från islam.se, inlästa. Om tro, samvete och samhälle: vad Koranen och den islamiska traditionen har att säga om livet som muslim i Sverige i dag, i samtal med svensk litteratur och historia. Texterna, med källor, finns på islam.se.";
+	"Lyssna på essäer om tro, samvete och livet som muslim i Sverige. Vi läser Koranen och andra islamiska källor tillsammans med texter ur svensk litteratur och historia. På islam.se finns varje essä med källhänvisningar.";
 /** The show's own page on the site: the feed's channel <link>, which Apple shows as
  *  the show's website, and the last line of every episode's notes. */
 export const PODCAST_PAGE_URL = "https://islam.se/podcast/";

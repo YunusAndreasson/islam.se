@@ -65,7 +65,7 @@ const burialPayload = getBurialGrounds().map((b) => ({
 	source: b.source,
 }));
 
-const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sverige. Karta, adresser och vägbeskrivningar, ordnade efter län. Uppdaterad ${updated}.`;
+const description = `Karta över ${total} moskéer på ${cityCount} orter i Sverige. Sök efter en moské eller välj län för att se adresser och vägbeskrivningar. Uppdaterad ${updated}.`;
 
 
 ---
@@ -191,7 +191,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 				))}
 			</div>
 			<div id="mk-empty" class="mk-empty" hidden>
-				<p class="mk-empty-msg">Inga moskéer matchar din sökning.</p>
+				<p class="mk-empty-msg">Inga träffar. Prova en annan ort eller välj ett annat län.</p>
 				<button type="button" id="mk-clear" class="mk-clear">Rensa filter</button>
 			</div>
 		</TitledSection>
