@@ -308,8 +308,9 @@
    Same size as body text (DESIGN.md: quotes carry the argument's weight). */
 	blockquote {
 		border-inline-start: 3px solid var(--color-quote-mark);
-		padding-inline-start: var(--space-unit);
+		padding-inline-start: var(--space-group);
 		margin-block: var(--space-phi);
+		text-wrap: pretty;
 
 		p:last-child {
 			margin-block-end: 0;
@@ -325,7 +326,7 @@
 	.q-attr,
 	.q-attr-p {
 		display: block;
-		margin-block-start: calc(var(--space-unit) * 0.5);
+		margin-block-start: var(--space-half);
 		font-size: var(--step--2);
 		font-style: normal;
 		color: var(--color-muted);
@@ -581,9 +582,15 @@
 		margin-block-start: 0;
 		padding-block-start: 0;
 		margin-block-end: calc(var(--space-phi2) + env(safe-area-inset-bottom, 0px));
-		font-size: var(--step--3);
-		line-height: 1.5;
-		color: var(--color-text);
+		font-size: var(--step--2);
+		line-height: 1.55;
+		color: var(--text-quiet);
+		overflow-wrap: anywhere;
+
+		li::marker {
+			color: var(--color-accent);
+			font-weight: 600;
+		}
 
 		ol {
 			list-style: decimal;

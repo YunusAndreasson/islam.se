@@ -99,11 +99,10 @@ const Heading = `h${headingLevel}` as const;
 	}
 
 	.card-list a {
-		display: block;
 		text-decoration: none;
 		color: inherit;
 
-		&:hover .card-list-title {
+		&:is(:hover, :focus-visible) .card-list-title {
 			text-decoration: underline;
 			text-underline-offset: var(--underline-offset);
 		}

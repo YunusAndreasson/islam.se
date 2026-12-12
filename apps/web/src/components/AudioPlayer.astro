@@ -61,6 +61,7 @@ const { src, title, artwork, label = "Lyssna", episode } = Astro.props;
 	/* The one place a play button outranks a link pill: while it is playing it is the
 	   page's live object, and it says so. */
 	.audio-trigger[data-playing] {
+		background: var(--wash-selected);
 		border-color: var(--color-accent);
 		color: var(--color-text);
 	}

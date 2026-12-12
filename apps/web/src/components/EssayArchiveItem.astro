@@ -36,7 +36,7 @@ const isCard = variant === "card";
 
 <li
 	{...attrs}
-	class:list={["archive-item", isCard && "essay-card", className]}
+	class:list={["archive-item", isCard && "essay-card", isCard && !article.heroImage && "essay-card--plain", className]}
 	data-slug={article.slug}
 	data-minutes={showMinutesAttr ? article.readingTime : undefined}
 >

@@ -102,7 +102,7 @@ const heroPreload = feature?.heroImage
 			<FeatureEssay article={feature} also={recent}>
 				<nav class="home-pillars" aria-label="Sajtens huvudingångar">
 					{HOME_DOORWAYS.map((link) => (
-						<a class="home-pillar" href={link.href}>{link.label}</a>
+						<a class="home-pillar arrow-link" href={link.href}>{link.label}</a>
 					))}
 				</nav>
 			</FeatureEssay>
@@ -160,7 +160,7 @@ const heroPreload = feature?.heroImage
 			order: 5;
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--space-group);
+			column-gap: var(--space-half);
 			margin-block-start: var(--space-group);
 			border-block-start: var(--border-rule);
 		}
@@ -171,13 +171,13 @@ const heroPreload = feature?.heroImage
 		align-items: center;
 		min-block-size: var(--tap-target);
 		font-family: var(--font-heading);
-		font-size: var(--step--1);
+		font-size: var(--step--2);
 		font-weight: 600;
 		color: var(--color-accent);
 		text-decoration: none;
 	}
 
-	.home-pillar:hover {
+	.home-pillar:is(:hover, :focus-visible) {
 		text-decoration: underline;
 		text-underline-offset: var(--underline-offset);
 	}

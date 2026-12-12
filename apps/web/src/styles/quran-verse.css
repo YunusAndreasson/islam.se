@@ -31,6 +31,9 @@
 		/* Amiri Quran ships a single weight/style — never let the engine fake-bold
 	   or slant a mushaf naskh. */
 		font-synthesis: none;
+		unicode-bidi: isolate;
+		letter-spacing: normal;
+		hyphens: none;
 		/* Display type for the verse alone (DESIGN.md, »The Scale«: a deliberate exception):
 		   Amiri's naskh runs small on its em, so it is set a size above the Swedish around it. */
 		font-size: 1.5rem;

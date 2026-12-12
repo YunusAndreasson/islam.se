@@ -23,7 +23,7 @@ const { article, also = [] } = Astro.props;
 
 // Inlined 20px blur of this very photograph, so the spread is never an empty
 // rectangle while the real file lands. ~150 bytes, no extra request.
-const placeholder = await heroPlaceholder(article.slug);
+const placeholder = article.heroImage && await heroPlaceholder(article.slug);
 
 // The eyebrow names the DEPARTMENT this essay belongs to, not the shelf it was put
 // on. "Senast publicerat" told a reader the one thing the position on the page
@@ -45,7 +45,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 		<Kicker form="quiet" class="feature-kicker" href={amne ? `/amnen/${amne.slug}/` : undefined}>
 			{amne ? amne.name : "Senast publicerat"}
 		</Kicker>
-		<h2 id="feature-title" class:list={["feature-title", { "feature-title--long": isLongTitle(article.title) }]}>
+		<h2 id="feature-title" class:list={["feature-title", "cover-title", { "cover-title--long": isLongTitle(article.title) }]}>
 			<a class="feature-link" href={`/${article.slug}/`} data-astro-prefetch="viewport">{article.title}</a>
 		</h2>
 		{article.description && (
@@ -55,7 +55,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 			<ArticleMeta class="label feature-meta" publishedAt={article.publishedAt} readingTime={article.readingTime} />
 		</div>
 	</div>
-	<a class="feature-media-link" href={`/${article.slug}/`} tabindex="-1" aria-hidden="true">
+	{article.heroImage && <a class="feature-media-link" href={`/${article.slug}/`} tabindex="-1" aria-hidden="true">
 		<div
 			class="feature-media media-frame"
 			style={placeholder ? `--lqip: url("${placeholder}")` : undefined}
@@ -68,7 +68,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 				fetchpriority="high"
 			/>
 		</div>
-	</a>
+	</a>}
 	<slot />
 	{also.length > 0 && (
 		<section class="feature-also" aria-labelledby="feature-also-rubrik">
@@ -132,8 +132,8 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 	   rule says where the lead's own words end. */
 	.feature-also {
 		order: 6;
-		margin-block-start: var(--space-section);
-		padding-block-start: var(--space-phi);
+		margin-block-start: var(--space-group);
+		padding-block-start: var(--space-group);
 		border-block-start: var(--border-rule);
 	}
 
@@ -166,7 +166,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 	}
 
 	.feature-also :global(.feature-also-meta) {
-		margin: 0.5rem 0 0;
+		margin: 0.25rem 0 0;
 	}
 
 	/* The head row brings its own space below; the list already carries the gap. */
@@ -190,12 +190,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 	   site composed for one place — stepped at breakpoints, never with vw, so it
 	   answers to zoom. */
 	.feature-title {
-		font-family: var(--font-headline);
-		font-size: var(--title-cover);
-		font-weight: var(--weight-display);
-		line-height: 1.04;
-		letter-spacing: -0.012em;
-		margin: 0 0 var(--space-half);
+		margin: 0 0 var(--space-group);
 		max-inline-size: 18ch;
 		text-wrap: balance;
 		font-feature-settings: "dlig" 1;
@@ -246,7 +241,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 	}
 
 	.feature-lead {
-		margin: var(--space-unit) 0 0;
+		margin: var(--space-half) 0 0;
 		max-inline-size: 38em;
 	}
 
@@ -297,7 +292,10 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 	}
 
 	@media (width >= 64rem) {
-		.feature {
+		.feature:not(:has(.feature-media-link)) .feature-also {
+			margin-block-start: var(--space-section);
+		}
+		.feature:has(.feature-media-link) {
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			/* The words take what they need; the picture takes the rest of the rail. */
@@ -311,7 +309,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 			grid-row: 1;
 		}
 
-		.feature-kicker {
+		.feature-title {
 			margin-block-end: var(--space-half);
 		}
 
@@ -322,12 +320,8 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 			max-inline-size: none;
 		}
 
-		.feature-title--long {
-			font-size: var(--title-cover-long);
-		}
-
 		.feature-lead {
-			max-inline-size: 40rem;
+			max-inline-size: var(--content-width);
 			margin-block-start: var(--space-half);
 		}
 
@@ -338,7 +332,7 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 			position: relative;
 			grid-column: 1 / 3;
 			grid-row: 2;
-			margin-block-start: var(--space-unit);
+			margin-block-start: var(--space-group);
 		}
 
 		/* THE FLOOR IS 2:1 (2026-11-07; 5:2 before). Every hero is made 16:9, and 5:2 showed

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import CollectionIndexPage from "../../components/CollectionIndexPage.astro";
 import FordjupningCards from "../../components/FordjupningCards.astro";
+import SearchInput from "../../components/finder/SearchInput.astro";
 import HomeHead from "../../components/HomeHead.astro";
 import Kicker from "../../components/Kicker.astro";
 import TextRowList from "../../components/TextRowList.astro";
@@ -111,9 +112,9 @@ const description =
 			<>
 
 
-				<div class="svar-search" role="search" aria-label="Frågor och svar" hidden>
+				<div class="svar-search" role="search" aria-label="Frågor och svar">
 					<label class="sr-only" for="svar-search">Sök bland frågor</label>
-					<input id="svar-search" type="search" placeholder="Sök bland frågor" aria-controls="svar-results" />
+					<SearchInput id="svar-search" placeholder="Sök bland frågor" controls="svar-results" />
 					<p class="svar-search-status" role="status"></p>
 				</div>
 				<nav class="svar-nav" aria-label="Kategorier">
@@ -184,30 +185,31 @@ const description =
 	// Progressive enhancement: highlight the category chip whose section is in view.
 	// Plain anchors already work without this (jump + scroll-margin handle landing).
 	import { fold } from "../../lib/search-text";
+	import { revealInRow } from "../../scripts/reveal-in-row";
 	import { onPage } from "../../scripts/page";
 
-	function bindSvarNav(): (() => void) | undefined {
-		const sections = Array.from(document.querySelectorAll<HTMLElement>(".svar-section"));
+	function bindSvarNav(sections: HTMLElement[], nav: HTMLElement): (() => void) | undefined {
+		const row = nav.querySelector("ul");
 		const chips = new Map(
-			Array.from(document.querySelectorAll<HTMLAnchorElement>(".svar-nav a")).map((a) => [
+			Array.from(nav.querySelectorAll<HTMLAnchorElement>("a")).map((a) => [
 				a.dataset.cat ?? "",
 				a,
 			]),
 		);
 		if (!sections.length || !chips.size) return;
 
+		let current: HTMLAnchorElement | undefined;
 		const obs = new IntersectionObserver(
 			(items) => {
 				for (const it of items) {
 					if (!it.isIntersecting) continue;
 					const id = (it.target as HTMLElement).id;
-					// Remove rather than set "false": aria-current="false" means
-					// "not current" but still counts as the attribute being present,
-					// and it left ~12 links carrying it on every scroll.
-					for (const [cat, chip] of chips) {
-						if (cat === id) chip.setAttribute("aria-current", "true");
-						else chip.removeAttribute("aria-current");
-					}
+					const chip = chips.get(id);
+					if (!chip || chip === current) continue;
+					current?.removeAttribute("aria-current");
+					current = chip;
+					chip.setAttribute("aria-current", "true");
+					if (row && !nav.hidden && !nav.matches(":focus-within")) revealInRow(row, chip);
 				}
 			},
 			// Trip when a heading reaches the upper third of the viewport.
@@ -248,33 +250,26 @@ const description =
 				}
 				nav.hidden = terms.length > 0;
 				status.textContent = terms.length === 0 ? "" :
-					matches === 0 ? "Inga frågor hittades." :
+					matches === 0 ? "Inga frågor hittades. Prova färre sökord eller rensa sökfältet." :
 					matches === 1 ? "1 fråga hittades." : `${matches} frågor hittades.`;
 			};
 			input.addEventListener("input", filter, { signal });
 			window.addEventListener("pageshow", filter, { signal });
 			filter();
-			search.hidden = false;
 		}
 
-		return bindSvarNav();
+		return nav && bindSvarNav(sections.map(({ section }) => section), nav);
 	});
 </script>
 
 <style>
 	.svar-search {
+		max-inline-size: 24rem;
 		margin-block-end: var(--space-control);
 	}
 
-	.svar-search input {
-		inline-size: min(100%, 24rem);
-		min-block-size: var(--tap-target);
-		padding-inline: var(--space-control);
-		border: var(--border-row);
-		border-radius: var(--radius-sm);
-		background: var(--color-bg);
-		color: var(--color-text);
-		font: 1rem var(--font-heading);
+	@media (scripting: none) {
+		.svar-search { display: none; }
 	}
 
 	.svar-search-status {
@@ -381,6 +376,7 @@ const description =
 			scrollbar-width: none;
 			scroll-snap-type: x proximity;
 		}
+		.svar-nav .filter-chip { --focus-offset: -2px; }
 		.svar-nav li {
 			flex: 0 0 auto;
 			scroll-snap-align: start;

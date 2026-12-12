@@ -540,12 +540,20 @@ const here = (href: string) => href === currentHref;
 		background: var(--wash-hover);
 	}
 
+	.palette-row:focus-visible { --focus-offset: -2px; }
+
+	.palette-row:is(:hover, :focus-visible) .palette-row-label {
+		text-decoration: underline;
+		text-underline-offset: var(--underline-offset);
+	}
+
 	/* The result the arrow keys have chosen (aria-selected): the selection wash. */
 	.palette-row.is-active {
+		box-shadow: inset 2px 0 var(--color-warm);
 		background: var(--wash-selected);
 	}
 
-	.palette-row-main { min-inline-size: 0; }
+	.palette-row-main { min-inline-size: 0; text-wrap: pretty; }
 
 	.palette-row-label {
 		display: block;
@@ -575,6 +583,8 @@ const here = (href: string) => href === currentHref;
 	}
 
 	.palette-empty {
+		overflow-wrap: anywhere;
+		text-wrap: pretty;
 		font-family: var(--font-body);
 		font-size: var(--step--1);
 		color: var(--color-muted);
@@ -693,7 +703,7 @@ const here = (href: string) => href === currentHref;
 		let opts: HTMLAnchorElement[] = [];
 		let active = -1;
 
-		function setActive(idx: number) {
+		function setActive(idx: number, reveal = true) {
 			const prev = opts[active];
 			if (prev) { prev.classList.remove("is-active"); prev.removeAttribute("aria-selected"); }
 			active = idx;
@@ -702,7 +712,7 @@ const here = (href: string) => href === currentHref;
 				cur.classList.add("is-active");
 				cur.setAttribute("aria-selected", "true");
 				input.setAttribute("aria-activedescendant", cur.id);
-				cur.scrollIntoView({ block: "nearest" });
+				if (reveal) cur.scrollIntoView({ block: "nearest" });
 			} else {
 				input.removeAttribute("aria-activedescendant");
 			}
@@ -805,7 +815,7 @@ const here = (href: string) => href === currentHref;
 			if (dialog.open) return;
 			menuMode = !focusField;
 			if (menuMode) input.value = "";
-			void loadIndex();
+			if (focusField) void loadIndex();
 			dialog.showModal();
 			render();
 			if (focusField) {
@@ -852,7 +862,7 @@ const here = (href: string) => href === currentHref;
 		});
 		results.addEventListener("mouseover", (e) => {
 			const o = (e.target as HTMLElement).closest<HTMLElement>(".palette-opt");
-			if (o?.dataset.i) setActive(+o.dataset.i);
+			if (o?.dataset.i && +o.dataset.i !== active) setActive(+o.dataset.i, false);
 		});
 		// Clicks on a link: let the router navigate it; just close behind us.
 		dialog.addEventListener("click", (e) => {
@@ -888,7 +898,7 @@ const here = (href: string) => href === currentHref;
 		// Start the index fetch on the press, not the click: it buys the round trip back
 		// that inlining used to hide, so the results pane is ready before the first keypress.
 		document.addEventListener("pointerdown", (e) => {
-			if ((e.target as HTMLElement).closest?.(".search-trigger, [data-open-search]")) void loadIndex();
+			if ((e.target as HTMLElement).closest?.(".palette-input")) void loadIndex();
 		}, { passive: true });
 	}
 

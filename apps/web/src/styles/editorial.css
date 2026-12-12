@@ -49,7 +49,7 @@
    news bar closes the opening (nyheter.css), and where it is absent the next
    movement's own margin is the gap. */
 .home .feature {
-	margin-block: var(--space-unit) 0;
+	margin-block: var(--space-group) 0;
 }
 
 /* TWO ROOMS. Paper is for what is written and the one tint for what is measured: the
@@ -177,7 +177,7 @@
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
-		scroll-padding-inline: var(--safe-left);
+		scroll-padding-inline: var(--safe-left) var(--safe-right);
 		margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
 		padding-inline: var(--safe-left) var(--safe-right);
 		/* Room for the scrollbar where the platform draws one; it is left as drawn. */
@@ -221,7 +221,7 @@
 		.front .home .fordjupning-home .card-list,
 		.essay-connections .ec-cards
 	) {
-		grid-auto-columns: 80%;
+		grid-auto-columns: 78%;
 	}
 }
 
@@ -278,14 +278,72 @@
 	pointer-events: none;
 }
 
+.card-list-title {
+	text-wrap: balance;
+}
+
+.card-list-framing {
+	text-wrap: pretty;
+}
+
+/* Let the words grow to put the last line of each card on the same baseline. */
+.card-list-item > a,
+.essay-card > a {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+}
+
+.card-list-count,
+.essay-card .archive-meta {
+	align-self: start;
+}
+
+.card-list-framing,
+.essay-card-desc {
+	flex: auto;
+}
+
+/* The three pictured essays share title and deck tracks as well as a baseline.
+   Keep the natural flow for the stacked, scrolling and text-only variants. */
+@media (width >= 60rem) {
+	.home-cards:not(:has(.essay-card--plain)) > .essay-card {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+	}
+
+	.home-cards:not(:has(.essay-card--plain)) > .essay-card > a {
+		display: grid;
+		grid-row: 1 / -1;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		block-size: auto;
+	}
+
+	.home-cards .archive-meta {
+		grid-row: 4;
+	}
+}
+
 .archive-meta,
 .meta-line {
 	font-variant-numeric: tabular-nums;
 }
-.article-header h1,
-.svar-header h1 {
+.cover-title {
+	font-family: var(--font-headline);
+	font-size: var(--title-cover);
+	font-weight: var(--weight-display);
+	line-height: 1.04;
+	letter-spacing: -0.012em;
 	text-wrap: balance;
 }
+
+.cover-title--long {
+	font-size: var(--title-cover-long);
+}
+
 /* A PAGE'S TITLE in Literata's display cut, as the front page's lead title (FeatureEssay)
    sets it: at 39px the text cut is a paragraph enlarged. Weight and tracking follow the
    lead, since the display masters are already drawn tight. The swash ligatures (c‿h, c‿t,
@@ -529,8 +587,12 @@
    chip keeps the sun or moon and the time, the pill and the wordmark give up a little
    air, and the row holds. The aria-label still names the prayer. */
 @media (width < 22.5rem) {
+	.site-header .mast-prayer-place,
 	.site-header .mast-prayer-name {
 		display: none;
+	}
+	.site-header .mast-prayer-text {
+		min-inline-size: auto;
 	}
 	.site-header .mast-prayer-icon {
 		display: grid;

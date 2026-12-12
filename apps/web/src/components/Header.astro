@@ -85,13 +85,14 @@ const mastIsDay =
 			    matches only one, tripping WCAG 2.5.3 (label-in-name) on the other; letting the
 			    visible text be the name keeps them in sync in every mode. The ⌘K / Ctrl K kbd is
 			    aria-hidden, so it never pollutes the name. */}
-			<button class="search-trigger" type="button" aria-keyshortcuts="Meta+K Control+K">
-			<Search class="search-trigger-icon search-trigger-icon--search" size={16} stroke-width={1.75} />
-			<Menu class="search-trigger-icon search-trigger-icon--menu" size={16} stroke-width={1.75} />
-			<span class="search-trigger-label search-trigger-label--search">Sök</span>
-			<span class="search-trigger-label search-trigger-label--menu">Meny</span>
-			<kbd class="search-trigger-kbd" aria-hidden="true"><span class="search-trigger-cmd">⌘</span><span class="search-trigger-ctrl">Ctrl</span>K</kbd>
-		</button>
+			<button class="search-trigger" aria-haspopup="dialog" aria-controls="search-overlay" type="button" aria-keyshortcuts="Meta+K Control+K">
+				<Search class="search-trigger-icon search-trigger-icon--search" size={16} stroke-width={1.75} />
+				<Menu class="search-trigger-icon search-trigger-icon--menu" size={16} stroke-width={1.75} />
+				<span class="search-trigger-label search-trigger-label--search">Sök</span>
+				<span class="search-trigger-label search-trigger-label--menu">Meny<span class="menu-search"> och sök</span></span>
+				<kbd class="search-trigger-kbd" aria-hidden="true"><span class="search-trigger-cmd">⌘</span><span class="search-trigger-ctrl">Ctrl</span>K</kbd>
+			</button>
+			<noscript><a class="search-trigger" href="#site-menu">Meny</a></noscript>
 		</div>
 	</nav>
 </header>
@@ -131,16 +132,19 @@ const mastIsDay =
 		// The mast's padding is fluid, so its height is not a number a stylesheet can
 		// state. Anything that sticks below it reads this instead of guessing.
 		let headerHeight = 0;
-		const publishHeight = () => {
-			headerHeight = header.offsetHeight;
+		const publishHeight = (height: number) => {
+			if (height === headerHeight) return;
+			headerHeight = height;
 			document.documentElement.style.setProperty(
 				"--mast-height",
 				`${headerHeight}px`,
 			);
 		};
-		publishHeight();
+		publishHeight(header.offsetHeight);
 		// Font loading and content changes can resize the mast without a window resize.
-		const sizeObserver = new ResizeObserver(publishHeight);
+		const sizeObserver = new ResizeObserver(([entry]) => {
+			publishHeight(entry?.borderBoxSize[0]?.blockSize ?? header.offsetHeight);
+		});
 		sizeObserver.observe(header, { box: "border-box" });
 		window.addEventListener(
 			"scroll",

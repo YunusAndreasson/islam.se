@@ -501,7 +501,9 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
  .mk-lan summary { min-block-size: var(--tap-target); align-items: center; font-size: var(--step--2); font-weight: 500; }
  .mk-lan-list li + li { border-block-start: var(--border-row); }
  .mk-lan-name { min-inline-size: 0; overflow-wrap: anywhere; }
- .mk-lan-count { margin-inline-start: auto; flex: none; }
+ .mk-lan-count { margin-inline-start: auto; flex: none; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+ .mk-lan[open] .mk-lan-name { font-weight: 600; }
+ .mk-lan summary:is(:hover, :focus-visible) .mk-lan-name { text-decoration: underline; text-underline-offset: var(--underline-offset); }
  .mk-item { min-block-size: var(--tap-target); padding: .85rem .5rem; gap: .2rem; }
  .mk-item:hover { background: var(--wash-hover); }
  /* The mosque on the map: the selection wash, not the hover's. */
@@ -542,7 +544,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 	@media (width < 48rem) {
 		.mk-view-switch:not([hidden]) { display: inline-flex; padding: 3px; border: var(--border-row); border-radius: var(--radius-pill); }
 		.mk-view-switch button { min-block-size: var(--tap-target); padding-inline: 1.1rem; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-muted); font: 500 var(--step--2) var(--font-heading); cursor: pointer; }
-		.mk-view-switch button:hover { color: var(--color-accent); }
+		.mk-view-switch button:hover { color: var(--color-accent); background: var(--wash-hover); }
 		.mk-view-switch button[aria-pressed="true"] { color: var(--color-accent); background: var(--wash-selected); }
 		.moskeer[data-view="list"] .mk-stage,
 		.moskeer[data-view="map"] .mk-results { display: none; }

@@ -508,6 +508,12 @@
 		border-block-end: var(--border-row);
 	}
 
+	@media (hover: hover) {
+		.data-table tbody tr:hover {
+			background: var(--wash-hover);
+		}
+	}
+
 	.data-table tbody th {
 		font-weight: 600;
 	}
@@ -939,12 +945,17 @@
 		margin-block: -0.3rem;
 	}
 
-	.home-head-all:hover {
+	.home-head-all:is(:hover, :focus-visible) {
 		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: var(--underline-offset);
 	}
 
-	.home-head-all {
-		--focus-offset: 3px;
+	@media (pointer: coarse) {
+		.home-head-all {
+			min-block-size: var(--tap-target);
+			margin-block: -0.6rem;
+		}
 	}
 
 	/* TABS — one glimpse at a time of a set that has several: the essays by ämne, the
@@ -974,8 +985,13 @@
 		text-decoration: none;
 	}
 
-	.home-tab:hover {
+	.home-tab:is(:hover, :focus-visible) {
 		color: var(--color-text);
+		border-block-end-color: var(--color-rule);
+	}
+
+	.home-tab:active {
+		background: var(--wash-selected);
 	}
 
 	.home-tab[data-selected="true"] {
@@ -1027,6 +1043,9 @@
 
 		:is(.amnen, .tradar-home) .home-tab {
 			flex: none;
+			padding-inline: 0.35rem;
+			margin-inline: -0.35rem;
+			--focus-offset: -2px;
 		}
 
 		/* Eases the row's scroll to a chosen tab (home-tabs.ts), which passed an explicit
@@ -1106,14 +1125,8 @@
 		text-decoration: none;
 	}
 
-	.home-cards .essay-card a:hover .essay-card-title {
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: var(--underline-offset-title);
-	}
-
 	/* An essay without art keeps its place in the row under a rule. */
-	.home-cards .essay-card:not(:has(.essay-card-media)) {
+	.home-cards .essay-card--plain {
 		border-block-start: var(--border-row);
 		padding-block-start: var(--space-half);
 	}
@@ -1331,7 +1344,7 @@
 		/* Its own transition group; see the page-transition rules above. */
 		view-transition-name: mast;
 
-		&.header-hidden {
+		&.header-hidden:not(:has(:focus-visible)) {
 			translate: 0 -100%;
 		}
 
@@ -1656,10 +1669,10 @@
 		align-items: center;
 		gap: 0.45rem;
 		padding: 0.4rem 0.7rem;
-		border: var(--border-row);
+		border: var(--border-rule);
 		border-radius: var(--radius-pill);
 		background: transparent;
-		color: var(--color-muted);
+		color: var(--color-text);
 		font-family: var(--font-heading);
 		font-size: var(--step--2);
 		font-weight: 500;
@@ -1684,6 +1697,7 @@
 
 	/* The menu (☰) icon + "Meny" label belong to touch only; hidden on pointer
    devices, where the magnifier + "Sök" + ⌘K pill stands. */
+	.menu-search,
 	.search-trigger-icon--menu,
 	.search-trigger-label--menu {
 		display: none;
@@ -1748,14 +1762,25 @@
 		}
 
 		.search-trigger {
-			min-block-size: var(--tap-target);
 			padding-inline: 0.85rem;
 		}
+	}
 
-		/* The pill grows to 2.75rem here, so the chip beside it has to follow or the
-	   mast stops being one row of equal thumb targets. */
-		.mast-prayer {
-			min-block-size: var(--tap-target);
+	@media (scripting: none) {
+		button.search-trigger {
+			display: none;
+		}
+	}
+
+	@media (26rem <= width <= 56.25rem) {
+		.menu-search {
+			display: inline;
+		}
+	}
+
+	@media (pointer: coarse) {
+		.search-trigger-kbd {
+			display: none;
 		}
 	}
 
@@ -2461,11 +2486,6 @@
 		border-block-end: none;
 	}
 
-	.essay-card a {
-		display: flex;
-		flex-direction: column;
-	}
-
 	.essay-card-media {
 		margin: 0 0 var(--card-media-gap);
 	}
@@ -2528,20 +2548,19 @@
 			border-color var(--dur-fast),
 			color var(--dur-fast);
 	}
-	.filter-chip:hover,
-	.filter-chip[aria-pressed="true"],
-	.filter-chip[aria-current="true"],
-	.filter-chip.is-active {
-		border-color: var(--color-text);
+	.filter-chip:hover {
+		background: var(--wash-hover);
 		color: var(--color-text);
 	}
 
-	@media (hover: none), (pointer: coarse) {
-		.filter-chip {
-			display: inline-flex;
-			align-items: center;
-			min-block-size: var(--tap-target);
-		}
+	.filter-chip:active,
+	.filter-chip[aria-expanded="true"],
+	.filter-chip[aria-pressed="true"],
+	.filter-chip[aria-current="true"],
+	.filter-chip.is-active {
+		background: var(--wash-selected);
+		border-color: var(--color-text);
+		color: var(--color-text);
 	}
 
 	/* Ruled definition list — the "Vanliga frågor" Q/A blocks and the prayer
@@ -2659,12 +2678,13 @@
 	   ⚠️ Global, not per-template. This lived in the essay template's scoped block,
 	   so /fordjupning/ rendered the same figcaption.hero-caption with no type at all and its captions came out at body size. Both templates emit this
 	   class; one definition serves them. */
-	.hero-caption {
+	.hero-caption,
+	.prose-figure-caption {
 		max-inline-size: var(--content-width);
 		margin-inline: auto;
-		margin-block-start: 0.7rem;
-		font-size: var(--step--3);
-		line-height: 1.45;
+		margin-block-start: var(--space-control);
+		font-size: var(--step--2);
+		line-height: 1.5;
 		font-style: italic;
 		/* The ramp's tier for captions (DESIGN.md, »The Text Ramp«), not the meta grey. */
 		color: var(--text-quiet);
@@ -2688,18 +2708,6 @@
 		inline-size: 100%;
 		block-size: auto;
 		border-radius: var(--radius-xs);
-	}
-
-	.prose-figure-caption {
-		max-inline-size: var(--content-width);
-		margin-inline: auto;
-		margin-block-start: 0.7rem;
-		font-size: var(--step--3);
-		line-height: 1.45;
-		font-style: italic;
-		/* The ramp's tier for captions (DESIGN.md, »The Text Ramp«), not the meta grey. */
-		color: var(--text-quiet);
-		text-wrap: pretty;
 	}
 
 	/* AN UPRIGHT IN TWO THIRDS OF THE COLUMN, its caption beside it at its foot, as a
@@ -2931,6 +2939,7 @@
 	}
 
 	.md-greg {
+		font-variant-numeric: lining-nums tabular-nums;
 		margin: 0;
 		color: var(--color-text);
 		text-transform: none;
@@ -2956,6 +2965,7 @@
 	}
 
 	.md-name {
+		text-wrap: balance;
 		font-family: var(--font-heading);
 		font-size: var(--step--1);
 		font-weight: 500;
@@ -2964,6 +2974,7 @@
 	}
 
 	.md-note {
+		text-wrap: pretty;
 		font-family: var(--font-body);
 		font-size: var(--step--3);
 		line-height: 1.45;
@@ -3002,7 +3013,7 @@
 				"hijri";
 			grid-template-rows: auto;
 			gap: 0.35rem;
-			padding-block: var(--space-unit);
+			padding-block: var(--space-half);
 		}
 	}
 

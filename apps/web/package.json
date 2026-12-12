@@ -24,6 +24,7 @@
 		"preview": "astro preview",
 		"check": "astro check",
 		"bench": "node scripts/bench/bench.mjs",
+		"test:editorial": "node --test scripts/bench/editorial.mjs",
 		"pdf": "tsx scripts/generate-pdf.ts",
 		"library-figures": "tsx scripts/build-library-figures.ts",
 		"rattelser": "tsx scripts/rattelser.ts",

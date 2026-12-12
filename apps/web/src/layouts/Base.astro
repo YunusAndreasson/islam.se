@@ -381,7 +381,15 @@ if (articleMeta) {
 		    ClientRouter swap keeps this element and the beacon counts each navigation
 		    itself through the History API. It also waits out a Speculation Rules
 		    prerender, so a hovered link is not a visit. */}
-		<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e6a5b584f5274630b5e6e1800342fabb"}'></script>
+		<script>
+			// A local preview or a branch build must never report visits as production.
+			if (location.hostname === "islam.se" || location.hostname === "www.islam.se") {
+				const beacon = document.createElement("script");
+				beacon.dataset.cfBeacon = '{"token": "e6a5b584f5274630b5e6e1800342fabb"}';
+				beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+				document.head.append(beacon);
+			}
+		</script>
 
 		<!-- JSON-LD -->
 		{jsonLdBlocks.map((block) => (

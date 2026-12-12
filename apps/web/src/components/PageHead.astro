@@ -153,6 +153,21 @@ const medRitning = ritning !== undefined && ingress;
 		grid-area: ritning;
 	}
 
+	/* Reserve enough measure for Swedish compounds even at 320px. */
+	@media (width < 24rem) {
+		.page-head--ritning {
+			column-gap: var(--space-control);
+		}
+
+		.page-head-ritning {
+			max-inline-size: 21vw;
+		}
+
+		.page-head-ritning :global(.ritning img) {
+			max-inline-size: 21vw;
+		}
+	}
+
 	/* Beside the words: the measure, then the drawing's column to the canvas's edge (at
 	   least 8rem, so a narrow window takes it from the measure, not from the drawing).
 	   The cell spans every row of the opening and the drawing fills it (Ritning `fyll`)

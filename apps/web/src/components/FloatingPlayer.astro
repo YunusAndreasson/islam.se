@@ -103,14 +103,14 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 	   property write per tick instead of recomputing a gradient string. */
 	.fp-progress {
 		flex: 1;
-		block-size: 0.1875rem;
+		block-size: var(--tap-target);
 		appearance: none;
 		background: linear-gradient(
 			to right,
 			var(--color-accent) var(--fp-fill, 0%),
 			var(--color-divider) var(--fp-fill, 0%)
-		);
-		border-radius: 0.09375rem;
+		) center / 100% 0.1875rem no-repeat;
+		border-radius: var(--radius-sm);
 		cursor: pointer;
 		min-inline-size: 3rem;
 	}
@@ -140,6 +140,7 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 	}
 
 	.fp-time {
+		font-variant-numeric: lining-nums tabular-nums;
 		color: var(--color-muted);
 		min-inline-size: 3em;
 		text-align: end;
@@ -147,6 +148,7 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 	}
 
 	.fp-speed {
+		min-block-size: var(--tap-target);
 		color: var(--color-muted);
 		background: transparent;
 		border: var(--border-row);
@@ -224,6 +226,11 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		.fp-title {
 			display: none;
 		}
+	}
+
+	@media (width < 24rem) {
+		.fp-inner { gap: 0.35rem; }
+		.fp-speed { padding-inline: var(--space-control); }
 	}
 
 	@media print {
@@ -363,7 +370,15 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 			playBtn.toggleAttribute("data-playing", on);
 			playBtn.setAttribute("aria-label", on ? "Pausa" : "Spela upp");
 		};
-		const fillBar = (pct: number) => { progress.style.setProperty("--fp-fill", `${pct}%`); };
+		const fillBar = (pct: number) => {
+			progress.value = String(pct);
+			progress.style.setProperty("--fp-fill", `${pct}%`);
+			if (audio?.duration) {
+				progress.setAttribute("aria-valuetext", `${fmt(audio.currentTime)} av ${fmt(audio.duration)}`);
+			} else {
+				progress.removeAttribute("aria-valuetext");
+			}
+		};
 
 		// Reset UI
 		titleEl.textContent = title || "";
@@ -375,7 +390,6 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 			link.href = own || link.dataset.showHref;
 		}
 		timeEl.textContent = "0:00";
-		progress.value = "0";
 		fillBar(0);
 		speedBtn.textContent = "1×";
 		playBtn.disabled = false;
@@ -385,12 +399,12 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		audio.addEventListener("loadedmetadata", () => {
 			timeEl.textContent = fmt(audio!.duration);
 			setupMedia(title, artwork);
+			fillBar(0);
 			const saved = readStoredJson(storageKey(src)) as { time?: unknown } | null;
 			const time = typeof saved?.time === "number" ? saved.time : 0;
 			if (time > 0 && time < audio!.duration - 1) {
 				audio!.currentTime = time;
 				const pct = (time / audio!.duration) * 100;
-				progress.value = String(pct);
 				fillBar(pct);
 				timeEl.textContent = fmt(time);
 			}
@@ -402,7 +416,6 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		audio.addEventListener("timeupdate", () => {
 			if (!audio?.duration) return;
 			const pct = (audio.currentTime / audio.duration) * 100;
-			progress.value = String(pct);
 			fillBar(pct);
 			timeEl.textContent = fmt(audio.currentTime);
 			posState();

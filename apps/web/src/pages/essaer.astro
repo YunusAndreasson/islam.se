@@ -195,6 +195,10 @@ const lengthFilterItems = [
 	   the global .archive-item border/padding lives in EssayArchiveItem.astro. */
 	/* .essay-cards and the card itself are global — see styles/layout.css. */
 
+	@media (scripting: none) {
+		.archive-controls { display: none; }
+	}
+
 	.archive-controls {
 		margin-block-end: var(--space-unit);
 	}
@@ -206,8 +210,8 @@ const lengthFilterItems = [
 		gap: var(--space-control);
 	}
 
-	.filter-row--options .filter-chip:not(:hover, [aria-pressed="true"], [aria-expanded="true"]) {
-		border-color: transparent;
+	.filter-row--options {
+		margin-block-start: var(--space-control);
 	}
 
 	/* The read ring stands after the chips, a little apart: a statement, not a control. */

@@ -14,6 +14,7 @@
 //   [data-tab-panel]   a panel; needs an id
 
 import { onPage } from "./page";
+import { revealInRow } from "./reveal-in-row";
 
 /** The tab a key moves to from tab `index` of `count`, or undefined for any other key.
  *  Space re-selects the focused tab. */
@@ -36,33 +37,20 @@ function keyTarget(key: string, index: number, count: number): number | undefine
 	}
 }
 
-function initHomeTabs(): void {
+function initHomeTabs(signal: AbortSignal): void {
 	for (const set of document.querySelectorAll<HTMLElement>("[data-home-tabs]")) {
-		if (set.dataset.ready) continue;
-		set.dataset.ready = "true";
 		const tabs = [...set.querySelectorAll<HTMLAnchorElement>("[data-tab]")];
 		const panels = [...set.querySelectorAll<HTMLElement>("[data-tab-panel]")];
 		if (tabs.length === 0 || tabs.length !== panels.length) continue;
 		const row = set.querySelector<HTMLElement>(".home-tabs");
-		row?.setAttribute("role", "tablist");
+		if (!row) continue;
+		row.setAttribute("role", "tablist");
 
-		// On a phone the row scrolls sideways (layout.css); a tab the reader chooses is
-		// brought whole into it. The row's own scroll, never scrollIntoView, which would
-		// scroll the page as well, and only on the reader's choice: select(0) runs on
-		// every load and must not move anything.
-		const reveal = (tab: HTMLElement) => {
-			if (!row || row.scrollWidth <= row.clientWidth) return;
-			const style = getComputedStyle(row);
-			const start = row.getBoundingClientRect().left + Number.parseFloat(style.paddingInlineStart);
-			const end = row.getBoundingClientRect().right - Number.parseFloat(style.paddingInlineEnd);
-			const box = tab.getBoundingClientRect();
-			// The easing is the row's scroll-behavior (layout.css), off for reduced motion.
-			if (box.left < start) row.scrollBy({ left: box.left - start });
-			else if (box.right > end) row.scrollBy({ left: box.right - end });
-		};
-
+		let current = -1;
 		const select = (index: number, focus = false) => {
+			if (index === current) return;
 			tabs.forEach((tab, i) => {
+				if (current !== -1 && i !== current && i !== index) return;
 				const selected = i === index;
 				tab.setAttribute("aria-selected", String(selected));
 				tab.dataset.selected = String(selected);
@@ -70,7 +58,10 @@ function initHomeTabs(): void {
 				const panel = panels[i];
 				if (panel) panel.hidden = !selected;
 			});
-			if (focus) tabs[index]?.focus({ preventScroll: true });
+			current = index;
+			const tab = tabs[index];
+			if (focus) tab?.focus({ preventScroll: true });
+			if (focus && tab) revealInRow(row, tab);
 		};
 
 		tabs.forEach((tab, index) => {
@@ -80,20 +71,26 @@ function initHomeTabs(): void {
 			tab.setAttribute("aria-controls", panel.id);
 			panel.setAttribute("role", "tabpanel");
 			panel.setAttribute("aria-labelledby", tab.id);
-			tab.addEventListener("click", (event) => {
-				if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-				event.preventDefault();
-				select(index);
-				reveal(tab);
-			});
-			tab.addEventListener("keydown", (event) => {
-				const next = keyTarget(event.key, index, tabs.length);
-				if (next === undefined) return;
-				event.preventDefault();
-				select(next, true);
-				const chosen = tabs[next];
-				if (chosen) reveal(chosen);
-			});
+			tab.addEventListener(
+				"click",
+				(event) => {
+					if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+					event.preventDefault();
+					select(index, true);
+				},
+				{ signal },
+			);
+			tab.addEventListener(
+				"keydown",
+				(event) => {
+					if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+					const next = keyTarget(event.key, index, tabs.length);
+					if (next === undefined) return;
+					event.preventDefault();
+					select(next, true);
+				},
+				{ signal },
+			);
 		});
 		select(0);
 	}

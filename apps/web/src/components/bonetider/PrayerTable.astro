@@ -46,7 +46,7 @@ const rows = Array.from({ length: daysInMonth }, (_, i) => {
 	aria-labelledby={labelledBy}
 	data-bt-heading={labelledBy}
 >
-	<div class="bt-scroll">
+	<div class="bt-scroll" tabindex="0" role="region" aria-labelledby={labelledBy}>
 		<table class="data-table bt-table">
 			<thead>
 				<tr>
@@ -58,7 +58,7 @@ const rows = Array.from({ length: daysInMonth }, (_, i) => {
 				{rows.map((r) => (
 					<tr data-day={r.d} class:list={{ "is-today": r.d === todayD }}>
 						<th scope="row">
-							<time datetime={r.iso}>{r.weekday} {r.d}</time>
+							<time datetime={r.iso} aria-current={r.d === todayD ? "date" : undefined}>{r.weekday} {r.d}</time>
 						</th>
 						{r.times.map((time) => <td>{time}</td>)}
 					</tr>
@@ -77,18 +77,19 @@ const rows = Array.from({ length: daysInMonth }, (_, i) => {
 		margin: var(--space-unit) 0 0;
 	}
 
-	.bt-table-cap {
-		font-family: var(--font-heading);
-		font-weight: 600;
-		font-size: var(--step--1);
-		color: var(--color-accent);
-		margin-block-end: var(--space-half);
-	}
-
 	.bt-scroll {
+		container-type: inline-size;
+		overscroll-behavior-x: contain;
 		overflow-x: auto;
 		border: var(--border-row);
 		border-radius: var(--radius-md);
+	}
+
+	/* Borrow the side margins before asking the reader to scroll past the last prayer. */
+	@media (width < 23rem) {
+		.bt-scroll {
+			margin-inline: -0.875rem;
+		}
 	}
 
 	/* The shared table (layout.css, .data-table) a step denser: a month of seven columns
@@ -102,31 +103,36 @@ const rows = Array.from({ length: daysInMonth }, (_, i) => {
 		padding: 0.4rem 0.6rem;
 	}
 
-	/* Seven columns at 0.6rem inline padding measure ~398px and push ʿIshāʾ — the
-	   day's last prayer — off a 390px phone. .bt-scroll still catches anything
-	   narrower. */
-	@media (width <= 30rem) {
-		.bt-table th,
-		.bt-table td {
-			padding-inline: 0.3rem;
-		}
-	}
-
-	/* ⚠️ 0.3rem still measured 370px against a 348px container on a 390px phone, so
-	   ʿIshāʾ sat behind a scroll nobody asked for — the one column a reader scrolls
-	   this table to reach. 0.15rem brings it to ~336px and the whole day fits. The
-	   digits are tabular and four characters wide, so the columns stay separable at
-	   this padding; .bt-scroll remains as the backstop for narrower screens still. */
-	@media (width <= 26rem) {
-		.bt-table th,
-		.bt-table td {
+	/* The table can also sit in a narrow column on a wide page. */
+	@container (width < 26rem) {
+		.bt-table :is(th, td) {
 			padding-inline: 0.15rem;
 		}
 	}
 
+	@container (width < 21rem) {
+		.bt-table thead th {
+			font-size: var(--step--4);
+		}
+
+		.bt-table {
+			font-family: var(--font-heading);
+		}
+
+		.bt-table :is(th, td) {
+			padding-inline: 0.1rem;
+		}
+	}
+
 	.bt-table thead th {
+		border-block-end: var(--border-rule);
+		background: var(--color-bg);
+	}
+
+	/* Keep the day beside the times when zoom forces a horizontal scroll. */
+	.bt-table tr > th:first-child {
 		position: sticky;
-		inset-block-start: 0;
+		inset-inline-start: 0;
 		background: var(--color-bg);
 	}
 
@@ -139,6 +145,7 @@ const rows = Array.from({ length: daysInMonth }, (_, i) => {
 	.bt-table tbody tr.is-today th,
 	.bt-table tbody tr.is-today td {
 		background: var(--wash-selected);
+		font-weight: 600;
 		color: var(--color-accent);
 	}
 
@@ -166,8 +173,6 @@ const rows = Array.from({ length: daysInMonth }, (_, i) => {
 	import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
 	import { MINUTE_EVENT } from "../../lib/bonetider/storage";
 	import { onPage } from "../../scripts/page";
-
-	let renderedMonthKey = "";
 
 	function renderTable(fig: HTMLElement): void {
 		const tbody = fig.querySelector<HTMLElement>("[data-bt-table-body]");
@@ -214,6 +219,7 @@ const rows = Array.from({ length: daysInMonth }, (_, i) => {
 				th.scope = "row";
 				const time = scope(document.createElement("time"));
 				time.dateTime = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+				if (d === todayD) time.setAttribute("aria-current", "date");
 				time.textContent = `${stockholmWeekdayLabel(date)} ${d}`;
 				th.append(time);
 				tr.append(th);
@@ -228,20 +234,21 @@ const rows = Array.from({ length: daysInMonth }, (_, i) => {
 		);
 	}
 
-	function renderAllTables(): void {
-		const { year, month, day } = stockholmDateParts(new Date());
-		const monthKey = `${year}-${month}-${day}`;
-		if (monthKey === renderedMonthKey) return;
-		renderedMonthKey = monthKey;
-		for (const fig of document.querySelectorAll<HTMLElement>(".bt-table-wrap")) {
-			renderTable(fig);
-		}
-	}
-
-	onPage(() => {
-		renderedMonthKey = "";
-		renderAllTables();
+	onPage((signal) => {
+		const tables = document.querySelectorAll<HTMLElement>(".bt-table-wrap");
+		if (!tables.length) return;
+		let dayKey = "";
+		const refresh = () => {
+			const { year, month, day } = stockholmDateParts(new Date());
+			const today = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+			if (today === dayKey) return;
+			dayKey = today;
+			for (const table of tables) {
+				// The static month already uses the default settings. Only a stale day needs rebuilding.
+				if (table.querySelector("time[aria-current]")?.getAttribute("datetime") !== today) renderTable(table);
+			}
+		};
+		refresh();
+		window.addEventListener(MINUTE_EVENT, refresh, { signal });
 	});
-	// A new Stockholm day re-renders the month (the key above); the field's clock is the minute.
-	window.addEventListener(MINUTE_EVENT, renderAllTables);
 </script>
