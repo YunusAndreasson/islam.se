@@ -12,6 +12,7 @@ import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { notifyScheduleVerified, setReminderOrigin } from '@/lib/analytics/return-setup';
 import { acceptedGpsForResume, clearReminderDraft, firstReadingEventOnce, reminderPlace, reminderSelection, observeReadingVisit, readReminderDraft, saveReminderDraft, type PrayerMask } from '@/lib/first-run';
 import { formatGregorian, formatHijri } from '@/lib/hijri';
+import { prayerCountdown, prayerDayLabel } from '@/lib/prayer-summary';
 import { useDeviceClockRevision } from '@/lib/device-zone';
 import { useIntro } from '@/lib/intro-context';
 import { saveIntroStep } from '@/lib/intro';
@@ -232,8 +233,8 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
   }, [proof, enabled, coords, settings, now, observedAt]);
   const hasBell = (at: Date, key: string) => verified.some(a => a.key === key && a.at.getTime() === at.getTime());
   const places = useMemo(() => getPlaces().filter(p => ['Stockholm', 'Göteborg', 'Malmö'].includes(p.name)).slice(0, 3), []);
-  const minutes = Math.max(0, Math.round(((next?.at ?? now) - now) / 60000));
-  const remaining = minutes ? 'om ' + (minutes >= 60 ? Math.floor(minutes / 60) + ' tim ' : '') + minutes % 60 + ' min' : 'nu';
+  const remaining = next ? prayerCountdown(next.at - now).text : null;
+  const occurrenceDay = next ? prayerDayLabel(next.at, clock.todayStart) : null;
   const time = next ? formatTime(new Date(next.at)) : '—';
   const name = next ? PRAYER_LABELS[next.key] : 'Ingen beräknad tid';
   const home = Platform.OS === 'android' ? 'startskärmen' : 'hemskärmen';
@@ -345,9 +346,9 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
               <Text style={[type.headline, { color: c.ink }]}>{place}<Text style={muted}>{!personal && ' · förvald'}</Text></Text></View>
             <Icon name="chevronDown" color={c.inkMuted} size={16} /></Pressable>
           <View onLayout={e => measure('reading', e)} style={[styles.reading, { borderColor: c.hairline }]}>
-            <View><Text style={muted}>Nästa bön{next?.nextDay && ' · ' + dayWord(new Date(next.at), now)}</Text><Text style={[type.title, { color: c.ink }]}>{name}</Text></View>
+            <View><Text style={muted}>Nästa bön{occurrenceDay && ' · ' + occurrenceDay}</Text><Text style={[type.title, { color: c.ink }]}>{name}</Text></View>
             <View style={{ alignItems: 'flex-end' }}><Text style={[styles.hero, mono, { color: c.ink }]}>{time}</Text>
-              <Text style={[type.body, { color: c.highlightText }]}>{remaining}</Text></View></View>
+              {remaining && <Text style={[type.body, { color: c.highlightText }]}>{remaining}</Text>}</View></View>
           {method}<View style={[styles.crown, { borderTopWidth: 1, borderColor: c.hairline }]}>
             <Text style={[type.bodyStrong, { color: c.ink }]}>Välj din stad</Text>
             <FirstRunButton icon="search" label="Sök ort" onPress={() => setPanel('city')} /></View>

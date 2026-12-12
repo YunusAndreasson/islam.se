@@ -1,0 +1,20 @@
+import { relativeDayLabel } from './relative-day';
+import { startOfZoneDay } from './zone-time';
+
+// A timetable's Fajr can be this evening, and its Isha can fall after midnight.
+// Keep one date beside the displayed time, independent of the selected timetable.
+export function prayerDayLabel(at: number, todayStart: number) {
+  const offset = Math.round((startOfZoneDay(at) - todayStart) / 86_400_000);
+  return offset === 0 ? null : relativeDayLabel(offset);
+}
+
+export function prayerCountdown(ms: number) {
+  if (ms <= 0) return { kind: 'now', text: 'nu' } as const;
+  if (ms < 60_000) return { kind: 'soon', text: 'om mindre än 1 min' } as const;
+
+  const minutes = Math.round(ms / 60_000);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  const text = 'om ' + [h && h + ' tim', m && m + ' min'].filter(Boolean).join(' ');
+  return { kind: 'duration', h, m, text } as const;
+}

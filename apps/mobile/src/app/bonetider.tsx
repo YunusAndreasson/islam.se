@@ -940,8 +940,11 @@ export default function Bonetider() {
     [coords, clock.dayStart, settings]);
   const previousTimes = useMemo(() => computePrayerTimes(coords, zonePrayerDate(clock.dayStart, -1), settings),
     [coords, clock.dayStart, settings]);
-  const next = useMemo<NextPrayer | null>(() => selectNextPrayer(userTimes, tomorrowTimes, clock.now, previousTimes),
-    [userTimes, tomorrowTimes, clock.now, previousTimes]);
+  // Like the widgets, advance at the live instant. Preview is inclusive so
+  // selecting a timetable row keeps that prayer highlighted.
+  const selectionTime = clock.mode === 'live' ? clock.now + 1 : clock.now;
+  const next = useMemo<NextPrayer | null>(() => selectNextPrayer(userTimes, tomorrowTimes, selectionTime, previousTimes),
+    [userTimes, tomorrowTimes, selectionTime, previousTimes]);
   const { latitude: userLat, longitude: userLon } = coords;
   const userPoint = useMemo<LonLat>(
     () => lonLatOf({ latitude: userLat, longitude: userLon }),
@@ -1205,7 +1208,7 @@ export default function Bonetider() {
   // A tick or scrub changes which slot is next, but the three preview timetables
   // stay valid until the place, day or calculation settings change.
   const dockNext = preview
-    ? selectNextPrayer(preview.times, preview.tomorrow, clock.now, preview.yesterday)
+    ? selectNextPrayer(preview.times, preview.tomorrow, selectionTime, preview.yesterday)
     : next;
 
   function selectPrayer(event: PrayerSelection, fromWidget = false, scheduleStart?: number) {
@@ -1277,22 +1280,22 @@ export default function Bonetider() {
       ? nextKey
       : null;
 
-  // The arrival bloom trigger: in live mode, fire exactly at the next prayer's instant
-  // (a timer, not the 30 s tick — the tick would land the bloom up to 30 s late, and
-  // the climax of the whole sweep deserves the exact minute). The id is the prayer's
-  // epoch instant, so re-arming the timer across ticks can never replay a bloom, and
-  // scrubbing never fires one (mode gate). The timer also pauses with focus — the
-  // bloom only matters while the map is watched.
+  // The live countdown changes with the arrival bloom, even between 30 s
+  // ticks. A city preview can reach its prayer first, but only a real local
+  // arrival should radiate from the user's dot.
   const [arrival, setArrival] = useState<PrayerArrival | null>(null);
+  const localAt = next?.at;
+  const localKey = next?.key;
+  const boundary = Math.min(localAt ?? Infinity, dockNext?.at ?? Infinity);
+  const resetClock = clock.reset;
   useEffect(() => {
-    if (!mapActive || clock.mode !== 'live' || !next) return;
-    const delay = next.at - Date.now();
-    if (delay < 0) return;
-    const key = next.key;
-    const at = next.at;
-    const id = setTimeout(() => setArrival({ prayer: key, id: at }), delay);
+    if (!mapActive || clock.mode !== 'live' || !Number.isFinite(boundary)) return;
+    const id = setTimeout(() => {
+      if (localKey && localAt === boundary) setArrival({ prayer: localKey, id: boundary });
+      resetClock();
+    }, Math.max(0, boundary - Date.now()));
     return () => clearTimeout(id);
-  }, [next, clock.mode, mapActive]);
+  }, [boundary, localAt, localKey, clock.mode, mapActive, resetClock]);
 
   // Every prayer the lean answers to — the five, never Shurūq (a marker closing Fajr's
   // window, not a prayer) — from yesterday to tomorrow. Yesterday is not decoration: a

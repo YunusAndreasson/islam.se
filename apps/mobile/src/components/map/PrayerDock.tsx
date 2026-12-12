@@ -93,7 +93,7 @@ import {
 } from '@/lib/night-times';
 import { usePageSwipe } from './usePageSwipe';
 import type { PrayerSelection } from '@/lib/prayer-preview';
-import { relativeDayLabel } from '@/lib/relative-day';
+import { prayerCountdown, prayerDayLabel } from '@/lib/prayer-summary';
 import {
   formatTime,
   PRAYER_LABELS,
@@ -102,6 +102,7 @@ import {
   type NextPrayer,
 } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
+import { relativeDayLabel } from '@/lib/relative-day';
 import { zonePrayerDate } from '@/lib/zone-time';
 import { ackScrub, beginScrub, EMPTY_SCRUB_MAILBOX, offerScrub, type ScrubMailbox } from '@/lib/map/scrub-pipeline';
 import { prayerColorFor, prayerTextColorFor } from '@/lib/solar/palette';
@@ -417,28 +418,6 @@ interface Props {
   /** Optional host notification for analytics or layout hooks. The map does not refit
       on expansion; the dock opens over the current slice. */
   onExpandedChange?: (expanded: boolean, expandedHeight: number) => void;
-}
-
-// The glanceable answer: how long until the next prayer, without the "om" prefix
-// (rendered separately so the duration can carry the visual weight). Each unit hugs
-// its number with a narrow no-break space (proximity: "t" binds to the hours, "min"
-// to the minutes), while a normal space separates the two groups — so "3 t 22 min"
-// never reads as an ambiguous run of equal gaps.
-// Structured so the caller can render the digits big and brass and the units
-// small and snug — the previous "3 t 22 min" string had digits and units at
-// the same weight, so the gaps between them all looked equal and the text read
-// as four separate beats rather than two number-with-unit groups.
-type Countdown = { kind: 'now' } | { kind: 'mins'; m: number } | { kind: 'hrs'; h: number; m: number };
-function countdownParts(ms: number): Countdown {
-  if (ms <= 0) return { kind: 'now' };
-  const mins = Math.round(ms / 60_000);
-  // Under 30 s the rounded count is 0, and "om 0 min" reads as broken — the honest
-  // rounding of "less than half a minute away" is the same "nu" the zero case shows.
-  if (mins === 0) return { kind: 'now' };
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  if (h === 0) return { kind: 'mins', m };
-  return { kind: 'hrs', h, m };
 }
 
 export function PrayerDock({
@@ -851,7 +830,7 @@ export function PrayerDock({
     return out;
   }, [times, clock.dayStart, clock.dayLength]);
 
-  const cd = next ? countdownParts(next.at - clock.now) : null;
+  const cd = next ? prayerCountdown(next.at - clock.now) : null;
 
   // The day being viewed (midday avoids any DST edge), labelled in both calendars.
   // The Hijri line is the point — it honours the user's `hijriOffset` so it can be
@@ -883,11 +862,9 @@ export function PrayerDock({
     [clock.dayStart, clock.todayStart, settings.hijriOffset],
   );
 
-  // "i dag" / "i morgon" / "om 12 dagar", for the day on screen and for the day AFTER it
-  // (which is where `next` lives once the viewed day's Ishaʾ has passed). The second one
-  // replaces a hard-coded " i morgon" that was a mislabel on every day but today.
-  const viewedDayLabel = relativeDayLabel(clock.dayOffset);
-  const nextDayLabel = relativeDayLabel(clock.dayOffset + 1);
+  const nextAt = next?.at;
+  const occurrenceDay = useMemo(() => nextAt == null ? null : prayerDayLabel(nextAt, clock.todayStart),
+    [nextAt, clock.todayStart]);
   const emptyDayLabel = 'Inga fler böner';
 
   // The "time left" / return-to-now control, shared by both hero layouts: live →
@@ -895,28 +872,29 @@ export function PrayerDock({
   // so it's never duplicated or shown dead).
   // Shared with the timeline's spoken value: one formatting pass per clock update.
   const viewedTime = formatTime(new Date(clock.now));
+  const viewedWhen = onToday ? viewedTime : `${relativeDayLabel(clock.dayOffset)} ${viewedTime}`;
+  // A listener stepping between landmarks should hear what they landed on,
+  // including sunrise, which is deliberately absent from the next-prayer heading.
+  const landmark = clock.mode === 'scrub'
+    ? PRAYER_ORDER.find(key => Math.abs(daySides[key].at - clock.now) <= 1)
+    : undefined;
+  const spokenTime = landmark ? `${landmark === 'sunrise' ? 'Soluppgång' : PRAYER_LABELS[landmark]}, ${viewedWhen}` : viewedWhen;
   const aside =
     clock.mode === 'live' ? (
       cd ? (
-        <Text style={styles.countdown} numberOfLines={1}>
-          {cd.kind !== 'now' ? <Text style={styles.countdownPrefix}>om </Text> : null}
-          {cd.kind === 'now' ? (
-            'nu'
-          ) : cd.kind === 'hrs' ? (
-            // "4t 48min" — units sit FLUSH against their digits (no inter-character
-            // space) and render small + medium-weight, so the eye groups each
-            // number-with-unit as one beat. A regular space separates the two
-            // beats. This is the proximity/hierarchy fix for the old "4 t 48 min".
-            <>
-              {cd.h}
-              <Text style={styles.countdownUnit}>t</Text>
-              {` ${cd.m}`}
-              <Text style={styles.countdownUnit}>min</Text>
-            </>
+        <Text style={styles.countdown} numberOfLines={1} accessibilityLabel={cd.text}>
+          {cd.kind === 'now' ? cd.text : cd.kind === 'soon' ? (
+            <>{'< 1'}<Text style={styles.countdownUnit}> min</Text></>
           ) : (
             <>
-              {cd.m}
-              <Text style={styles.countdownUnit}>min</Text>
+              <Text style={styles.countdownPrefix}>om </Text>
+              {cd.h > 0 ? <>{cd.h}<Text style={styles.countdownUnit}>t</Text></> : null}
+              {cd.m > 0 ? (
+                <>
+                  {cd.h > 0 ? ' ' : ''}{cd.m}
+                  <Text style={styles.countdownUnit}>min</Text>
+                </>
+              ) : null}
             </>
           )}
         </Text>
@@ -927,8 +905,11 @@ export function PrayerDock({
       // bigger fact is the date, so it says "I dag". Both land on live-mode now, which is
       // the same journey — only the name of the thing being restored changes.
       <View style={styles.previewControls}>
+        {screenWidth >= 360 && fontScale <= 1.15 ? (
+          <Text style={styles.countdownPrefix} accessible={false} importantForAccessibility="no">Visar </Text>
+        ) : null}
         <Text style={styles.previewTime} testID="prayer-preview-time" numberOfLines={1}
-          accessibilityLabel={`Visad tid ${viewedTime}`}>
+          accessibilityLabel={`Visad tid ${viewedWhen}`}>
           {viewedTime}
         </Text>
         <Pressable
@@ -1151,9 +1132,6 @@ export function PrayerDock({
                           if (nativeEvent.actionName === 'nextPrayer') onStepPrayer(1);
                         }}>
                         {PRAYER_LABELS[next.key]}
-                        {next.nextDay ? (
-                          <Text style={styles.heroNextDay}> {nextDayLabel}</Text>
-                        ) : null}
                       </Text>
                     ) : (
                       <Text style={styles.heroNone} numberOfLines={1}>
@@ -1172,18 +1150,12 @@ export function PrayerDock({
                     <View style={styles.heroSub}>
                       <Text style={styles.subTime}>{formatTime(new Date(next.at))}</Text>
                       <Text style={styles.subSep}>·</Text>
-                      {/* The viewed day rides the sub-line rather than taking a row of its
-                          own — the hero shares a stable height between its two states. It does
-                          not shrink, so a long place name truncates before the date does:
-                          "Stockho…" still tells you where, "i morg…" tells you nothing. */}
-                      {onToday ? null : (
+                      {occurrenceDay ? (
                         <>
-                          <Text style={styles.subDay} numberOfLines={1}>
-                            {viewedDayLabel}
-                          </Text>
+                          <Text style={styles.subDay} numberOfLines={1}>{occurrenceDay}</Text>
                           <Text style={styles.subSep}>·</Text>
                         </>
-                      )}
+                      ) : null}
                       {place}
                     </View>
                   ) : previewingPlace ? place : null}
@@ -1199,7 +1171,7 @@ export function PrayerDock({
               marks={marks}
               dayLength={clock.dayLength}
               onScrub={clock.setFraction}
-              viewedTime={viewedTime}
+              spokenTime={spokenTime}
               scheme={scheme}
             />
           </View>
@@ -1529,7 +1501,7 @@ function SolarTimeline({
   marks,
   dayLength,
   onScrub,
-  viewedTime,
+  spokenTime,
   scheme,
 }: {
   dragging: SharedValue<boolean>;
@@ -1538,8 +1510,7 @@ function SolarTimeline({
   marks: DayMark[];
   /** Real length of the viewed Stockholm day in ms — 23/24/25 h across DST. */
   dayLength: number;
-  /** Shared visible/spoken time, formatted once by the dock. */
-  viewedTime: string;
+  spokenTime: string;
   onScrub: (f: number) => void;
   scheme: ColorSchemeName;
 }) {
@@ -1774,8 +1745,8 @@ function SolarTimeline({
           onLayout={(e) => setTrackW(e.nativeEvent.layout.width)}
           accessibilityRole="adjustable"
           accessibilityLabel="Dagens tidslinje"
-          accessibilityHint="Dra för att resa genom dygnet och se bönetiderna."
-          accessibilityValue={{ text: viewedTime }}
+          accessibilityHint="Justera för att gå mellan bönetider och soluppgång."
+          accessibilityValue={{ text: spokenTime }}
           accessibilityActions={TIMELINE_ACTIONS}
           onAccessibilityAction={(e) => {
             if (e.nativeEvent.actionName === 'increment') stepTime(1);
@@ -2016,14 +1987,8 @@ function makeStyles(c: Palette, fontScale = 1) {
     // summary fits the 42 dp hero with the same proportions it had at 48. The open card's
     // date crown is also 18/700, so the two bold lines on the open card match.
     heroPrayer: { ...type.subhead, lineHeight: 23, color: c.ink, flexShrink: 1 },
-    // Expanded hero name: a touch smaller than collapsed (the date header crowns the
     heroNone: { ...type.callout, color: c.inkMuted },
-    // ── Dock countdown numerals — intentionally bespoke, NOT on the type scale: a big
-    //    tabular brass digit (16) with a flush small unit (11) and a quiet prefix (12),
-    //    plus the 13px relative-day sibling — each a step down from 18/12/13/14 with the
-    //    prayer name, so the digit still outranks its unit by the same ratio. These numeric-display sizes are used nowhere
-    //    else; tokenizing them would pollute the global scale for one component. ──
-    heroNextDay: { fontSize: 13, fontWeight: '400', color: c.inkMuted },
+    // Tabular brass digits stay steady as the duration changes.
     countdown: { marginLeft: fontScale > 1.3 ? 0 : space.sm, fontSize: 16, fontWeight: '700', color: c.highlightText, fontVariant: ['tabular-nums'] },
     countdownPrefix: { fontSize: 12, fontWeight: '400', color: c.inkMuted },
     // Unit ("t" / "min") at ~65% of the digit size, medium-weight, same brass.
@@ -2031,13 +1996,11 @@ function makeStyles(c: Palette, fontScale = 1) {
     // proximity that the old equal-weight string lacked.
     countdownUnit: { fontSize: 11, fontWeight: '600', color: c.highlightText },
     heroSub: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: 1 }, // optical nudge
-    subTime: { ...type.caption, color: c.inkMuted, fontVariant: ['tabular-nums'] },
+    subTime: { ...type.caption, color: c.ink, fontWeight: '600', fontVariant: ['tabular-nums'] },
     subSep: { ...type.caption, color: c.inkMuted },
-    // Same caption size as the time beside it — one quiet line, ONE size; the place
-    // de-emphasises through ink alone (faint vs muted), not a second tier of
-    // size/weight/tracking on the same baseline (which read as a mismatch, not hierarchy).
+    // Let long place names yield space to the exact time and date.
     subPlace: { ...type.caption, color: c.inkFaint, flexShrink: 1 },
-    // The viewed day, when it is not today. flexShrink: 0 on purpose — the place name
+    // The date of the prayer, when it is not today. flexShrink: 0 on purpose — the place name
     // beside it truncates first, because "Stockho…" still says where you are while
     // "i morg…" says nothing at all. Muted rather than faint: on another day this is the
     // most important word on the line, since every time above it belongs to that day.

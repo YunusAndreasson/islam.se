@@ -230,7 +230,7 @@ describe('computePrayerTimes — an unplaceable slot only ever invalidates ITSEL
 });
 
 describe('selectNextPrayer — the countdown never points backwards', () => {
-  // The dock renders any gap ≤ 0 as "nu" (see countdownParts), so a `next` in the past is not
+  // The dock renders any gap ≤ 0 as "nu" (see prayerCountdown), so a `next` in the past is not
   // a small numeric error — it pins the hero on "nu" at an instant when nothing is due, with
   // nothing on screen admitting it.
   const TRERIKSROSET = { latitude: 69.0601, longitude: 20.5486 };

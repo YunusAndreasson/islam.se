@@ -192,6 +192,14 @@ describe('PrayerDock day navigation', () => {
     expect(props.clock.reset).toHaveBeenCalledTimes(1);
   });
 
+  it('names sunrise when the preview lands on the end of Fajr', async () => {
+    const props = dockProps(false, scrubbed);
+    const sunrise = props.times.sunrise;
+    await render(<PrayerDock {...props} clock={{ ...props.clock, now: sunrise.getTime() }} />);
+    expect(screen.getByRole('adjustable').props.accessibilityValue.text)
+      .toBe('Soluppgång, ' + prayerTimes.formatTime(sunrise));
+  });
+
   it('keeps the preview time out of live mode', async () => {
     await render(<PrayerDock {...dockProps(false)} />);
     expect(screen.queryByTestId('prayer-preview-time')).toBeNull();
@@ -303,24 +311,43 @@ describe('PrayerDock day navigation', () => {
     expect(screen.getByLabelText('Återgå till i dag')).toBeTruthy();
   });
 
-  it('names the viewed day on the sub-line, but only when it is not today', async () => {
+  it('names the occurrence day beside the time, omitting today', async () => {
     await render(<PrayerDock {...dockProps(false)} />);
     expect(screen.queryByText('i dag')).toBeNull(); // today needs no label
 
-    await render(<PrayerDock {...dockProps(false, { ...scrubbed, dayOffset: 1 })} />);
+    const tomorrow = NOW + 86_400_000;
+    const props = dockProps(false, { ...scrubbed, dayOffset: 1, now: tomorrow, dayStart: startOfZoneDay(tomorrow) });
+    await render(<PrayerDock {...props} next={{ key: 'asr', at: tomorrow + 3_600_000, nextDay: false }} />);
     expect(screen.getByText('i morgon')).toBeTruthy();
   });
 
-  // THE MISLABEL THIS GUARDS. The next-day marker used to be a hard-coded " i morgon".
-  // Viewed from two days out, past that day's Ishaʾ, the next prayer is FOUR days from
-  // today — and the dock confidently called it tomorrow.
-  it('names the next-day prayer relative to the VIEWED day, not to today', async () => {
-    const props = dockProps(false, { ...scrubbed, dayOffset: 2 });
-    await render(<PrayerDock {...props} next={{ key: 'fajr', at: NOW + 86_400_000, nextDay: true }} />);
-
-    // dayOffset 2 + one more day = three days out.
+  it('displays one unambiguous date after Isha on a future day', async () => {
+    const evening = NOW + 2 * 86_400_000 + 8 * 3_600_000;
+    const props = dockProps(false, { ...scrubbed, now: evening, dayStart: startOfZoneDay(evening), dayOffset: 2 });
+    await render(<PrayerDock {...props} next={{ key: 'fajr', at: evening + 6 * 3_600_000, nextDay: true }} />);
     expect(screen.getByText('om 3 dagar')).toBeTruthy();
+    expect(screen.getByRole('adjustable').props.accessibilityValue.text).toBe('i övermorgon 22:00');
+    expect(screen.queryByText('i övermorgon')).toBeNull();
+  });
+
+  it('dates high-latitude prayers by their instant, regardless of timetable membership', async () => {
+    const props = dockProps(false);
+    const midnight = props.clock.dayStart + props.clock.dayLength;
+    const { rerender } = await render(<PrayerDock {...props}
+      next={{ key: 'fajr', at: midnight - 60_000, nextDay: true }} />);
     expect(screen.queryByText('i morgon')).toBeNull();
+    await rerender(<PrayerDock {...props} next={{ key: 'isha', at: midnight, nextDay: false }} />);
+    expect(screen.getByText('i morgon')).toBeTruthy();
+  });
+
+  it.each([
+    [3_600_000, 'om 1 tim'], [60_000, 'om 1 min'], [59_999, 'om mindre än 1 min'],
+    [1, 'om mindre än 1 min'], [0, 'nu'],
+  ] as const)('announces the remaining time at %i ms', async (ms, label) => {
+    await render(<PrayerDock {...dockProps(false)} next={{ key: 'asr', at: NOW + ms, nextDay: false }} />);
+    const summary = within(screen.getByTestId('dock-summary'));
+    expect(summary.getByLabelText(label)).toBeTruthy();
+    if (ms > 0) expect(summary.queryByText('nu')).toBeNull();
   });
 
   // THE DEAD END THIS GUARDS. Layer A rendered `next ? aside : null`, so with no next

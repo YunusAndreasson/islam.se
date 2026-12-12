@@ -574,7 +574,9 @@ describe('tab screens', () => {
     Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });
     jest.useFakeTimers({ now: at - 1000 });
     const selection = jest.spyOn(prayerTimes, 'selectNextPrayer')
-      .mockReturnValue({ key: 'isha', at, previousDay: true, nextDay: false });
+      .mockImplementation((_today, _tomorrow, now) => now <= at
+        ? { key: 'isha', at, previousDay: true, nextDay: false }
+        : { key: 'fajr', at: at + 3_600_000, nextDay: false });
     try {
       await renderSettled(withProviders(<Bonetider />));
       const map = screen.getByTestId('sweden-map');
@@ -584,9 +586,12 @@ describe('tab screens', () => {
       await fireEvent(map, 'didFinishRenderingMapFully');
       const props = () => oneOfType(SolarSkiaOverlay, 'solar overlay').props;
       expect(props().arrival).toBeNull();
+      expect(props().nextKey).toBeNull();
+      expect(screen.getByLabelText('om mindre än 1 min')).toBeTruthy();
       await act(async () => { jest.advanceTimersByTime(1000); });
       expect(props().arrival).toEqual({ prayer: 'isha', id: at });
-      expect(props().nextKey).toBeNull();
+      expect(props().nextKey).toBe('fajr');
+      expect(screen.getByLabelText('om 1 tim')).toBeTruthy();
     } finally {
       Object.defineProperty(AppState, 'currentState', appState);
       selection.mockRestore();

@@ -183,5 +183,9 @@ it('agrees with the map at Kiruna just before the next prayer date’s Fajr', ()
   const day = (offset: number) => computePrayerTimes(city, zonePrayerDate(at, offset), prefs);
   const next = selectNextPrayer(day(0), day(1), at, day(-1));
   expect(next?.key).toBe('fajr');
-  expect(buildPayloadAt(city, prefs, at, 'Kiruna')).toMatchObject({ nextAtMs: next?.at, nextTime: '23:58', nextIsTomorrow: false, nextDayKey: 'fajr' });
+  const payload = buildPayloadAt(city, prefs, at, 'Kiruna');
+  const tomorrow = startOfZoneDay(at + 3_600_000);
+  const dawn = day(2).fajr;
+  expect(payload.tomorrowFajr).toBe(startOfZoneDay(dawn.getTime()) === tomorrow ? formatTime(dawn) : '–');
+  expect(payload).toMatchObject({ nextAtMs: next?.at, nextTime: '23:58', nextIsTomorrow: false, nextDayKey: 'fajr' });
 });

@@ -150,6 +150,14 @@ export function buildPayloadAt(
   const nextAtMs = next ? next.at : null;
   const nextIsTomorrow = next != null && zonePrayerDate(next.at).getTime() === tomorrow.getTime();
 
+  // The widget footer promises a civil date. In the far north the next
+  // schedule's Fajr can be tonight, so check the following schedule too.
+  const tomorrowStart = solarDay.endMs;
+  const dawn = tomorrowTimes.fajr.getTime() < tomorrowStart
+    ? compute(zonePrayerDate(atMs, 2)).fajr : tomorrowTimes.fajr;
+  const tomorrowFajr = dawn.getTime() >= tomorrowStart && zonePrayerDate(dawn.getTime()).getTime() === tomorrow.getTime()
+    ? formatTime(dawn) : '–';
+
   const rows: WidgetPrayerRow[] = PRAYER_ORDER.map((key) => ({
     key,
     arabic: PRAYER_LABELS[key],
@@ -174,7 +182,7 @@ export function buildPayloadAt(
     nextTime,
     nextAtMs,
     nextIsTomorrow,
-    tomorrowFajr: formatTime(tomorrowTimes.fajr),
+    tomorrowFajr,
     solar: {
       ...solarDay,
       progress: (atMs - dayStart) / (solarDay.endMs - dayStart),
