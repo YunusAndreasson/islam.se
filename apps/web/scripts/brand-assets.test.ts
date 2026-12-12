@@ -44,7 +44,10 @@ it.each([
 	expect(pixel(0, 0)).toBe(blue);
 	expect(pixel(c, c)).toBe(gold);
 	for (const sign of [-1, 1]) {
-		for (const [offset, color] of [[r - 2, gold], [r + 2, blue]] as const) {
+		for (const [offset, color] of [
+			[r - 2, gold],
+			[r + 2, blue],
+		] as const) {
 			expect(pixel(c + sign * offset, c)).toBe(color);
 			expect(pixel(c, c + sign * offset)).toBe(color);
 		}
@@ -55,9 +58,14 @@ it("keeps adaptive, themed and tinted layers transparent outside the mark", asyn
 	const foreground = await raster(new URL(adaptive.foregroundImage, mobile), 1024, true);
 	const mono = await raster(new URL(adaptive.monochromeImage, mobile), 1024, true);
 	const tinted = await raster(new URL(config.ios.icon.tinted, mobile), 1024, true);
-	const notification = await raster(new URL(config.plugins.find(
-		(plugin: string[]) => plugin[0] === "expo-notifications",
-	)[1].icon, mobile), 512, true);
+	const notification = await raster(
+		new URL(
+			config.plugins.find((plugin: string[]) => plugin[0] === "expo-notifications")[1].icon,
+			mobile,
+		),
+		512,
+		true,
+	);
 	for (const layer of [foreground, mono, tinted, notification]) {
 		expect(layer(0, 0).slice(-2)).toBe("00");
 	}

@@ -156,7 +156,10 @@ await png(
 );
 note(join(MOBILE, "adaptive-icon.png"), "1024, adaptive foreground");
 
-await png(annulus({ size: 1024, scale: adaptiveScale }), join(MOBILE, "adaptive-icon-monochrome.png"));
+await png(
+	annulus({ size: 1024, scale: adaptiveScale }),
+	join(MOBILE, "adaptive-icon-monochrome.png"),
+);
 note(join(MOBILE, "adaptive-icon-monochrome.png"), "1024, Material You silhouette");
 
 // Android strips colour from notification icons and keeps only the alpha.
