@@ -24,9 +24,6 @@ changes:
 
 ## Making one
 
-The `ritning` skill (`.claude/skills/ritning`) runs the whole chain; this is what it does
-and why.
-
 1. **Four to a sheet, one call.** Codex's image tool draws a landscape 3:2 sheet with
    four vignettes in an invisible 2×2 grid (768×512 cells). Four drawn together share
    one hand; drawn one by one they drift in weight. The reference attached to every call
@@ -73,7 +70,7 @@ and why.
    sundial (a row of letter-like marks on its plinth removed, and engraved lines laid over
    its gnomon, a flat brass cut-out that read as a sticker, 2026-11-21) were made this way.
 
-5. **Processing**, per cell (`spara` in the skill): flatten on white (black for the dark),
+5. **Processing**, per cell: flatten on white (black for the dark),
    re-ink the engraving in the type's own colour — the grey to `+level-colors
    '#1a1914',white` after `-level 0%,93%,0.95`, the dark sheet to `black,'#e8e5e0'` after
    `-level 6%,100%,1.15` — and lay the brass back over it unchanged (the pixels with HSL

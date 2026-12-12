@@ -28,9 +28,31 @@ module.exports = defineConfig([
   // Jest globals for the setup file and test files — without this, `jest`,
   // `describe`, `expect`, etc. trip `no-undef` and turn the whole lint gate red.
   {
-    files: ['jest.setup.js', '**/*.test.ts', '**/*.test.tsx', 'src/__tests__/**'],
+    files: ['scripts/**/*.test.js', 'jest.setup.js', '**/*.test.ts', '**/*.test.tsx', 'src/__tests__/**'],
     languageOptions: {
       globals: { ...globals.jest },
+    },
+  },
+
+  {
+    files: ['**/*.test.{ts,tsx,js}', '**/*.spec.{ts,tsx,js}'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        { name: 'fetch', message: 'Stub network access in tests.' },
+        { name: 'XMLHttpRequest', message: 'Stub network access in tests.' },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "ImportDeclaration[source.value=/^(node:)?(https?|timers\\/promises)$/]",
+          message: 'Use a network stub or fake timers in tests.',
+        },
+        {
+          selector: "NewExpression[callee.name='Promise'] CallExpression[callee.name='setTimeout'][arguments.1.value>0]",
+          message: 'Wait for an observable result or advance fake timers.',
+        },
+      ],
     },
   },
 
@@ -138,7 +160,7 @@ module.exports = defineConfig([
   // polyfills.
   {
     files: ['src/**/*.ts', 'src/**/*.tsx'],
-    ignores: ['**/*.test.ts', '**/*.test.tsx', 'src/__tests__/**'],
+    ignores: ['**/*.test.ts', '**/*.test.tsx', '**/*.spec.ts', '**/*.spec.tsx', 'src/__tests__/**'],
     rules: {
       'no-restricted-properties': [
         'error',

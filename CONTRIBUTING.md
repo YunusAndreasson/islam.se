@@ -9,10 +9,8 @@ rättelse« link at the end of the page, not through a pull request.
 
 The site and the pipeline share one pnpm workspace; the app in `apps/mobile` is
 a separate pnpm root. You need Node 26 and the pnpm version in
-`packageManager`, Python 3, and Typst 0.15.1 for the full build. Each area has
-its own notes: [apps/web/README.md](apps/web/README.md),
-[apps/mobile/AGENTS.md](apps/mobile/AGENTS.md) and
-[packages/CLAUDE.md](packages/CLAUDE.md).
+`packageManager`, Python 3, and Typst 0.15.1 for the full build. See the [web setup](apps/web/README.md) and
+[mobile scripts](apps/mobile/package.json).
 
 Before a pull request:
 
@@ -33,7 +31,7 @@ Some choices are deliberate and changes to them need a strong case:
 
 - Doctrine is stated from *ahl as-sunna* and the four schools of law, hanafi,
   maliki, shafii and hanbali. Shia and sufi positions aren't presented beside
-  them ([AGENTS.md](AGENTS.md) has the full rule).
+  them.
 - An objection to a ruling may be stated in full, but the classical position
   answers it before the section ends.
 - No text is published without a person reading it, and a fact that can't be

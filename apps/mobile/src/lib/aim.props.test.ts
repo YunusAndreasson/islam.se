@@ -206,7 +206,7 @@ describe('aimTurn — how far, and which way', () => {
     //
     // This is deliberately the ONLY test of the side, and it is behavioural. Asserting
     // `dir === (shortestTurn(h, b) >= 0 ? 'right' : 'left')` was tried and removed: it
-    // restates the implementation line for line, which CLAUDE.md forbids for good reason.
+    // restates the implementation line for line.
     // This one catches the same inversion strictly harder — flip the sign inside aimTurn
     // and `turned` lands 2·deg away from the bearing — while saying something a reader
     // could check with their own feet.

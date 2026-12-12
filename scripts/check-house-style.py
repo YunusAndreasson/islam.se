@@ -6,7 +6,7 @@ den här kollar de bindande husreglerna — tankstreck, citattecken, tilltal,
 rubriker — som är olika för essäer (data/articles) och svarssidor (data/svar).
 
 Reglerna kommer från fix-passet 2026-07-09 (svar) och dash/dropcap-beslutet
-(essäer). Se .claude/skills/language-pass/SKILL.md för sammanhanget.
+(essäer).
 
 Användning:
     python scripts/check-house-style.py data/svar/vad-ar-zakat.md
@@ -115,7 +115,7 @@ class Doc:
 
         Trosreglerna får inte läsa samma smala urval som registerreglerna. `prose()`
         sållar bort rubriker, citat och fotnotsdefinitioner, och alla tre är ställen där
-        en överträdelse hör hemma: CLAUDE.md förbjuder uttryckligen en rubrik av formen
+        en överträdelse hör hemma: vi förbjuder uttryckligen en rubrik av formen
         "Rättsskolorna och shia om X", källapparaten är precis där en shiitisk auktoritet
         bärs in som det som avgör en fråga, och ett blockcitat som lämnas att avgöra saken
         avgör den lika mycket som en mening i brödtexten. Med prose() passerade allt det
@@ -450,13 +450,13 @@ def rule_quran_scan_artifacts(doc: Doc) -> list[dict]:
     return hits
 
 
-def rule_athari(doc: Doc) -> list[dict]:
-    """Skolterminologin "athari" hör inte hemma i läsartext — namnge de lärda."""
+def rule_school_label(doc: Doc) -> list[dict]:
+    """Undvik etiketter i läsartext — namnge de lärda."""
     return [
-        _hit("athari", ERROR, n, line,
+        _hit("skolbeteckning", ERROR, n, line,
              "för teknisk skolterminologi i läsartext — namnge den lärde i stället")
-        for n, line in doc.prose()
-        if re.search(r"\bathari\w*\b", line, re.IGNORECASE)
+        for n, line in doc.doctrine()
+        if re.search(r"\b(?:athari|salafi|wahhabi)\w*\b", line, re.IGNORECASE)
     ]
 
 
@@ -516,8 +516,7 @@ SHIA_AUTHORITIES = (
     r"Sistani", r"al-Sistani", r"Khomeini", r"al-Ṣadūq", r"al-Saduq",
 )
 
-# Utgående länkar till shiitiska sajter. CLAUDE.md räknar upp dem vid namn ("länka ut
-# till shiasajter (al-islam.org, sistani.org och liknande)"), och till skillnad från ett
+# Utgående länkar till shiitiska sajter. Till skillnad från ett
 # omnämnande finns det ingen läsning där en sådan länk är tillåten — den gör sajten till
 # vidare läsning. Därför ERROR, inte WARN. Matchade varken namnlistan ovan eller den
 # allmänna regeln nedan: en URL bär inga av de orden.
@@ -585,7 +584,7 @@ RULES = [
     rule_em_dash, rule_guillemets, rule_curly_quotes, rule_idag, rule_mekka,
     rule_double_space, rule_unspaced_dash, rule_du_tilltal, rule_body_kallor,
     rule_dropcap_opening, rule_sunnitisk, rule_dot_under, rule_seesaw_closers,
-    rule_dash_budget, rule_quran_scan_artifacts, rule_athari,
+    rule_dash_budget, rule_quran_scan_artifacts, rule_school_label,
     rule_fordjupning_verse_attribution, rule_fordjupning_generic_headings,
     rule_shia_sufi_mention, rule_genre_dismissal,
 ]
@@ -633,8 +632,11 @@ def print_report(result: dict) -> None:
 # Varje fall är en rad som SKA fällas, och den radklass den står i. Klassen är själva
 # poängen: trosreglerna läste länge bara prose(), som sållar bort rubriker, blockcitat
 # och fotnoter — så en shiitisk auktoritet buren i källapparaten, eller en rubrik av den
-# form CLAUDE.md förbjuder vid namn, passerade grinden orörd. De fallen står först.
+# form vi förbjuder vid namn, passerade grinden orörd. De fallen står först.
 DOCTRINE_CASES = [
+    ("## Salafister", "skolbeteckning", "även rubriker"),
+    ("En WAHHABIT hävdar det.", "skolbeteckning", "även versaler"),
+    ("En atharitisk fråga.", "skolbeteckning", "även böjningsformer"),
     ("## Rättsskolorna och shia om tvagning", "shia-sufi-omnamnande",
      "rubrik — prose() ser inga rubriker"),
     ("[^1]: al-Sharīf al-Murtadā avgör frågan i sin helhet.", "shia-auktoritet",
@@ -646,7 +648,7 @@ DOCTRINE_CASES = [
     ("Läs vidare hos [al-islam.org](https://al-islam.org/x).", "shia-lank",
      "utgående shialänk — en URL bär inga av de sökta orden"),
     ("Han var en marjaʿ i Najaf.", "shia-sufi-omnamnande",
-     "marjaʿ — saknades trots att CLAUDE.md:s egen grep har det"),
+     "marjaʿ — saknades trots att tidigare grep har det"),
     ("Begreppet khamsa hör hit.", "shia-sufi-omnamnande",
      "khamsa — samma sak"),
     ("De fem rättsskolorna är oense.", "fem-skolor",
@@ -764,7 +766,7 @@ def self_test() -> int:
     failures = 0
     for line, rule, why in DOCTRINE_CASES:
         doc = _self_test_doc([line])
-        rules = rule_shia_sufi_mention(doc) + rule_genre_dismissal(doc)
+        rules = rule_shia_sufi_mention(doc) + rule_genre_dismissal(doc) + rule_school_label(doc)
         ok = any(h["rule"] == rule for h in rules)
         failures += 0 if ok else 1
         print(f"  {'OK ' if ok else 'FEL'} {rule:20s} {why}")
@@ -773,7 +775,7 @@ def self_test() -> int:
 
     for line in DOCTRINE_CLEAN:
         doc = _self_test_doc([line])
-        rules = rule_shia_sufi_mention(doc) + rule_genre_dismissal(doc)
+        rules = rule_shia_sufi_mention(doc) + rule_genre_dismissal(doc) + rule_school_label(doc)
         ok = not rules
         failures += 0 if ok else 1
         print(f"  {'OK ' if ok else 'FEL'} {'(ska passera)':20s} {line[:50]}")

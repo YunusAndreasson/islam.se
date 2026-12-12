@@ -2,7 +2,6 @@
 
 Static Astro website with Cloudflare Pages Functions for Markdown negotiation,
 news rendering and reader corrections. Publishing content lives in `../../data`.
-Read `CLAUDE.md` for content, design, dataset and deployment rules.
 
 ## Local setup
 
@@ -65,4 +64,4 @@ These are external CLI prerequisites, not npm dependencies.
 
 Only `pnpm -w ship` deploys the site. A sampled build must never be deployed:
 Cloudflare Pages replaces the whole deployment snapshot. CI verifies and builds;
-it does not deploy. See `CLAUDE.md` for the full workflow.
+it does not deploy.

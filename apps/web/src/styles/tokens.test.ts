@@ -541,3 +541,16 @@ describe.each(["light", "dark"] as const)("%s scheme — prefers-contrast: more"
 		expect(r, `--color-rule measures ${fmt(r)}:1.`).toBeGreaterThanOrEqual(3);
 	});
 });
+
+it("keeps prose narrower than its reading frame and the publication canvas", () => {
+	const tokens = declarations(tokensCss);
+	expect(tokens.get("--content-width")).toBe("42rem");
+	expect(tokens.get("--reading-frame")).toBe("64rem");
+	expect(tokens.get("--art-width")).toBe("76rem");
+});
+
+it("keeps the minimum touch target at least 44px at a 16px root and scales it with type", () => {
+	const size = declarations(tokensCss).get("--tap-target") ?? "";
+	expect(size).toMatch(/^\d+(?:\.\d+)?rem$/);
+	expect(Number.parseFloat(size) * 16).toBeGreaterThanOrEqual(44);
+});

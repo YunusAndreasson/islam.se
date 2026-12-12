@@ -46,5 +46,7 @@ jobs:
           typst-version: '0.15.1'
       - run: pnpm install --frozen-lockfile
       # Includes the full build and page budgets. No deployment or credentials.
+      - name: Check mobile mirrors against canonical map data
+        run: node apps/mobile/scripts/sync-web-data.mjs --check
       - name: Verify workspace
         run: pnpm verify

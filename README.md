@@ -118,7 +118,7 @@ pnpm verify
 ```
 
 It needs a development build to run on a device, since it doesn't work in Expo
-Go; [apps/mobile/AGENTS.md](apps/mobile/AGENTS.md) has the commands.
+Go. See [mobile scripts](apps/mobile/package.json).
 
 ## Docs
 
@@ -128,8 +128,7 @@ Go; [apps/mobile/AGENTS.md](apps/mobile/AGENTS.md) has the commands.
   deployment
 - [apps/mobile/docs/](apps/mobile/docs/): store submission and over-the-air
   updates
-- [AGENTS.md](AGENTS.md): the editorial position, and where each area's
-  instructions live
+- [AGENTS.md](AGENTS.md): editorial and approval boundaries
 
 ## Under the hood
 

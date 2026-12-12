@@ -34,7 +34,7 @@ import type { Area, Question, Theme } from "./types";
 // keeps the questions from being dismissed as loaded.
 //
 // Religious questions carry a classical note, shown last on the question page so the
-// classical position has the last word (CLAUDE.md). Political and general questions carry
+// classical position has the last word. Political and general questions carry
 // none: on those the site reports and takes no position.
 //
 // The notes are written in the site's voice: »de lärda«, »de fyra rättsskolorna«, never a
