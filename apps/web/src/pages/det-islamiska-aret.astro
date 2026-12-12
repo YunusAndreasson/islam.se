@@ -19,7 +19,6 @@ import { CalendarPlus, Download } from "@lucide/astro";
 import { fastRows } from "../lib/fastelangd";
 import { breadcrumbList, faqPageJsonLd } from "../lib/jsonld";
 import { SITE_URL } from "../lib/config";
-import { RITNINGAR } from "../lib/ritningar";
 import {
 	type Markesdag,
 	getUpcomingMarkesdagar,
@@ -136,7 +135,6 @@ const description =
 
 <CollectionIndexPage
 	title="Det islamiska året"
-	ritning={RITNINGAR.aret}
 	pageTitle={pageTitle}
 	description={description}
 			lead="Islamiska högtider och fastedagar med datum i den islamiska och gregorianska kalendern. Den islamiska tideräkningen börjar med utvandringen (hijra) till Medina år 622. Datumen följer Umm al-Qura-kalendern men kan skilja sig en dag beroende på månsiktningen. Urvalet omfattar bara högtider och fastedagar som har stöd i hadith."

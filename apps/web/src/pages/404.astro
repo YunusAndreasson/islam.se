@@ -1,10 +1,8 @@
 ---
 import { Search } from "@lucide/astro";
-import Ritning from "../components/Ritning.astro";
 import SectionOrnament from "../components/SectionOrnament.astro";
 import Base from "../layouts/Base.astro";
 import { MAST_SECTION_LINKS, MAST_UTILITY_LINKS } from "../lib/navigation";
-import { RITNINGAR } from "../lib/ritningar";
 
 // A miss should end somewhere: the search, then the doorways the mast offers. Built
 // from the mast arrays so the list cannot drift from the site's own navigation.
@@ -20,9 +18,7 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 	description="Sidan du söker finns inte."
 	noindex={true}
 >
-	<main id="main" class="page-centred notfound">
-		{/* An empty bench and a lantern by a path that turns away: the page went elsewhere. */}
-		<Ritning {...RITNINGAR.vilse} class="notfound-ritning" hojd={[7, 10]} bredd={[10, 14]} />
+	<main id="main" class="home notfound">
 		<p class="label notfound-code">404</p>
 		<h1 class="notfound-title">Sidan finns inte</h1>
 		<p class="notfound-lead">
@@ -45,18 +41,10 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 		min-block-size: 56vh;
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
-		text-align: center;
-		padding-block: var(--space-phi2);
 	}
 
 	/* .label sets this at small-caps size, so it is small text and takes the
 	   4.5:1 tier. --color-warm is the 3:1 UI/border tier (3.01:1) and fails it. */
-	.notfound-ritning {
-		align-self: center;
-		margin-block-end: var(--space-unit);
-	}
-
 	.notfound-code {
 		color: var(--color-muted);
 		margin: 0 0 var(--space-half);
@@ -72,12 +60,11 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 		line-height: 1.55;
 		color: var(--text-body);
 		max-inline-size: 30rem;
-		margin: var(--space-unit) auto 0;
+		margin: var(--space-half) 0 0;
 	}
 
-	/* The site's pill (layout.css), centred on the page's axis. */
 	.notfound-search {
-		align-self: center;
+		align-self: start;
 		margin-block-start: var(--space-unit);
 	}
 
@@ -86,7 +73,6 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: center;
 		column-gap: 1.25rem;
 		margin-block-start: var(--space-half);
 		font-family: var(--font-heading);
@@ -109,6 +95,6 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 	}
 
 	.notfound .section-ornament {
-		margin-block-start: var(--space-phi);
+		margin: var(--space-phi) 0 0;
 	}
 </style>

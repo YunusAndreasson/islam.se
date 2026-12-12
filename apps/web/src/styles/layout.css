@@ -719,14 +719,6 @@
 }
 
 @layer layout {
-	/* THE ONE CENTRED PAGE: the 404, set on its own axis with its drawing above the words
-	   (DESIGN.md, »The Drawings«, rule 3). Every other page stands on the mast's frame. */
-	.page-centred {
-		max-inline-size: var(--content-width);
-		margin-inline: auto;
-		padding-inline: var(--safe-left) var(--safe-right);
-	}
-
 	/* ============================================================
    Home shell — a wider editorial canvas than the reading column.
    Modules share this left/right edge and inner measure so the page
@@ -2548,6 +2540,12 @@
 			border-color var(--dur-fast),
 			color var(--dur-fast);
 	}
+	@media (width < 22rem) {
+		.filter-chip {
+			padding-inline: 0.5rem;
+		}
+	}
+
 	.filter-chip:hover {
 		background: var(--wash-hover);
 		color: var(--color-text);

@@ -31,6 +31,7 @@ interface Props {
 }
 
 const { id, kicker, titel, href, markHref = href, markDownload = false, ritning, nested = false } = Astro.props;
+const illustrated = Astro.url.pathname === "/";
 const KickerTag = nested ? "h3" : "h2";
 const TitelTag = nested ? "h4" : "h3";
 // The drawings' box: 7rem above the words on a phone, 10rem from 48rem. The widest of
@@ -38,10 +39,12 @@ const TitelTag = nested ? "h4" : "h3";
 const BOX: [number, number] = [7, 10];
 ---
 
-<section class="promo" aria-labelledby={id}>
-	<a class="promo-mark" href={markHref} download={markDownload} tabindex="-1" aria-hidden="true">
-		<Ritning {...ritning} hojd={BOX} bredd={BOX} />
-	</a>
+<section class:list={["promo", illustrated && "promo--illustrated"]} aria-labelledby={id}>
+	{illustrated && (
+		<a class="promo-mark" href={markHref} download={markDownload} tabindex="-1" aria-hidden="true">
+			<Ritning {...ritning} hojd={BOX} bredd={BOX} />
+		</a>
+	)}
 	<div class="promo-text">
 		<Kicker form="quiet" as={KickerTag} class="promo-kicker" id={id}>{kicker}</Kicker>
 		<TitelTag class="promo-titel">{href ? <a href={href}>{titel}</a> : titel}</TitelTag>
@@ -137,7 +140,7 @@ const BOX: [number, number] = [7, 10];
 	   user review 2026-10-10). The drawing is first in the markup, so it is placed, not
 	   flowed. */
 	@media (width >= 64rem) {
-		.promo {
+		.promo--illustrated {
 			grid-template-columns: minmax(0, 1fr) calc((100% - 2 * var(--grid-gutter)) / 3);
 			column-gap: var(--grid-gutter);
 		}

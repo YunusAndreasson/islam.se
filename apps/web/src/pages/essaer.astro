@@ -11,7 +11,6 @@ import TradarHome from "../components/TradarHome.astro";
 import { AMNEN, amnenWithEssays } from "../lib/amnen";
 import { getArticles } from "../lib/articles";
 import { breadcrumbList, webPageJsonLd } from "../lib/jsonld";
-import { RITNINGAR } from "../lib/ritningar";
 import { byTradition } from "../lib/traditions";
 
 const articles = await getArticles();
@@ -53,7 +52,6 @@ const lengthFilterItems = [
 	title="Essäer"
 	description="Samtliga essäer om islamisk intellektuell tradition och svenskt kulturarv, ordnade efter ämne. Al-Ghazālī, Ibn Khaldūn, Strindberg, Lagerlöf och fler."
 	lead="Essäer om tro, samvete och samhälle med utgångspunkt i islamisk tradition och svensk litteratur."
-	ritning={RITNINGAR.essaer}
 	mainClass="home essaer-page"
 	jsonLd={[
 		webPageJsonLd({
@@ -73,7 +71,7 @@ const lengthFilterItems = [
 			<button class="filter-chip label" type="button" data-overlay="tradar" aria-haspopup="dialog" aria-expanded="false">Essäserier</button>
 			<button class="filter-chip label" type="button" data-overlay="tankare" aria-haspopup="dialog" aria-expanded="false">Tänkare</button>
 		</nav>
-		<div class="filter-row filter-row--options" role="group" aria-label="Filtrera och sortera">
+		<div class="filter-row" role="group" aria-label="Filtrera och sortera">
 			<button class="filter-chip label" type="button" data-overlay="langd" aria-haspopup="dialog" aria-expanded="false">Längd</button>
 			<button class="filter-chip label" type="button" data-sort-toggle aria-pressed="false">Kronologiskt</button>
 			{/* How much of the archive this reader has read: a ring and a count (DESIGN.md,
@@ -195,14 +193,11 @@ const lengthFilterItems = [
 	   the global .archive-item border/padding lives in EssayArchiveItem.astro. */
 	/* .essay-cards and the card itself are global — see styles/layout.css. */
 
-	@media (scripting: none) {
-		.archive-controls { display: none; }
-	}
-
 	.archive-controls {
 		margin-block-end: var(--space-unit);
 	}
 
+	.archive-controls,
 	.filter-row {
 		display: flex;
 		flex-wrap: wrap;
@@ -210,8 +205,8 @@ const lengthFilterItems = [
 		gap: var(--space-control);
 	}
 
-	.filter-row--options {
-		margin-block-start: var(--space-control);
+	@media (scripting: none) {
+		.archive-controls { display: none; }
 	}
 
 	/* The read ring stands after the chips, a little apart: a statement, not a control. */

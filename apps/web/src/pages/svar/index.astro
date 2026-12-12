@@ -6,10 +6,9 @@ import SearchInput from "../../components/finder/SearchInput.astro";
 import HomeHead from "../../components/HomeHead.astro";
 import Kicker from "../../components/Kicker.astro";
 import TextRowList from "../../components/TextRowList.astro";
-import { FORDJUPNING_INGRESS, getSortedFordjupning, resolveHero } from "../../lib/fordjupning";
+import { getSortedFordjupning, resolveHero } from "../../lib/fordjupning";
 import { leadSentences } from "../../lib/format";
 import { breadcrumbList, collectionPageJsonLd } from "../../lib/jsonld";
-import { RITNINGAR } from "../../lib/ritningar";
 import { groupSvar } from "../../lib/svar";
 
 // FRÅGOR & SVAR — the full, browsable question list. `groupSvar` arranges the
@@ -19,24 +18,8 @@ import { groupSvar } from "../../lib/svar";
 // to a theme, and an observer marks which one they are currently in.
 const entries = await getCollection("svar");
 
-// The long reference articles, after the questions: six curated topics as cards, and
-// the way on to the full index in their head row. /fordjupning/ has no mast entry, so
-// this band, the front page's Fördjupning section, the footer and the palette are its
-// doors. On phones the cards become thumbnail rows, so the band stays shorter than the
-// question directory it closes.
-const fordjupningar = await Promise.all(
-	(await getSortedFordjupning()).map(async (entry) => ({ entry, hero: await resolveHero(entry) })),
-);
-// Named, not sliced off the alphabetical list: the first three by letter are Abort,
-// Döden and Griskött — a macabre trio by accident, and the first thing a reader meets.
-// The order answers a Swedish reader's arrival questions in turn — how did it get here,
-// then dress and food, then the book, the law and the man. Ramadan is deliberately not
-// here: fasting is a pillar, so it already has a card with art on Pelare & tro, and the
-// page's own intro sends readers there. Each of the six was also
-// checked at thumbnail size; a page whose art goes muddy small does not belong here
-// however common its question (Moskén and Sunni och shia both fail that test today).
-// ⚠️ Dropping a slug from this list removes its only direct link on /svar/: everything
-// not named here is reachable from this page only through »Alla fördjupningar«.
+// Keep the curated order independent of the alphabetical reference index.
+const fordjupningar = await getSortedFordjupning();
 const PELAR_KORT = [
 	"islam-i-sverige",
 	"hijab",
@@ -45,16 +28,18 @@ const PELAR_KORT = [
 	"sharia",
 	"muhammed",
 ];
-const pelarKort = PELAR_KORT.map((id) => {
-	const found = fordjupningar.find((f) => f.entry.id === id);
-	if (!found) {
-		throw new Error(
-			`svar/index.astro: PELAR_KORT names "${id}", which is not a page in data/fordjupning/. ` +
-				"Use a filename without .md, or drop it from the list.",
-		);
-	}
-	return found;
-});
+const pelarKort = await Promise.all(
+	PELAR_KORT.map(async (id) => {
+		const found = fordjupningar.find((entry) => entry.id === id);
+		if (!found) {
+			throw new Error(
+				`svar/index.astro: PELAR_KORT names "${id}", which is not a page in data/fordjupning/. ` +
+					"Use a filename without .md, or drop it from the list.",
+			);
+		}
+		return { entry: found, hero: await resolveHero(found) };
+	}),
+);
 
 const groups = groupSvar(entries);
 const listed = groups.flatMap((g) => g.entries);
@@ -89,7 +74,6 @@ const description =
 	pageTitle="Frågor och svar om islam"
 	description={description}
 	lead="Svar på frågor om tron, vardagen och livet som muslim, med stöd i Koranen, sunna och klassiska islamiska lärda."
-	ritning={RITNINGAR.svar}
 	ogImageAlt="Frågor och svar om islam – islam.se"
 	mainClass="svar-index home"
 	jsonLd={[
@@ -105,80 +89,63 @@ const description =
 		]),
 	]}
 >
+	<Fragment slot="efter">
+		{groups.length > 0 && (
+			<div class="svar-search" role="search" aria-label="Frågor och svar">
+				<label class="sr-only" for="svar-search">Sök bland frågor</label>
+				<SearchInput id="svar-search" placeholder="Sök bland frågor" controls="svar-results" />
+				<p class="svar-search-status" role="status"></p>
+			</div>
+		)}
+	</Fragment>
 
+	<section class="svar-pelare" aria-labelledby="svar-pelare-rubrik">
+		<HomeHead
+			label="Fördjupningar"
+			id="svar-pelare-rubrik"
+			href="/fordjupning/"
+			linkLabel="Alla fördjupningar"
+		/>
+		<FordjupningCards
+			entries={pelarKort}
+			headingLevel={3}
+			sizes="(width >= 79rem) 24rem, (width >= 60rem) 31vw, (width >= 31rem) 22rem, 76vw"
+		/>
+	</section>
 
-
-		{groups.length > 0 ? (
-			<>
-
-
-				<div class="svar-search" role="search" aria-label="Frågor och svar">
-					<label class="sr-only" for="svar-search">Sök bland frågor</label>
-					<SearchInput id="svar-search" placeholder="Sök bland frågor" controls="svar-results" />
-					<p class="svar-search-status" role="status"></p>
-				</div>
-				<nav class="svar-nav" aria-label="Kategorier">
-					<ul>
-						{groups.map((g) => (
-							<li data-cat-item={g.category.slug}>
-								<a href={`#${g.category.slug}`} data-cat={g.category.slug} class="filter-chip label">{g.category.short ?? g.category.name}</a>
-							</li>
-						))}
-					</ul>
-				</nav>
-
-				{/* THE QUESTIONS FIRST (DESIGN.md, »Reference and Practical Pages«). Each
-				    category opens like a section on the front page: a rule, its name as
-				    the kicker, its sentence as the framing line; the first stands under
-				    the category row and takes no rule. The questions stay a sans list,
-				    the reference register (TextRowList). */}
-				<div id="svar-results">
-					{groups.map((g, i) => (
-						<section
-							class:list={["svar-section", "page-section", i === 0 && "page-section--first"]}
-							id={g.category.slug}
-							aria-labelledby={`sc-${g.category.slug}`}
-						>
-							<Kicker form="head" as="h2" id={`sc-${g.category.slug}`}>{g.category.name}</Kicker>
-							{g.category.intro && <p class="home-tab-framing">{g.category.intro}</p>}
-							<TextRowList
-								class="svar-list"
-								variant="question"
-								items={svarRows(g.entries)}
-							/>
-						</section>
+	{groups.length > 0 ? (
+		<>
+			<nav class="svar-nav" aria-label="Kategorier">
+				<ul>
+					{groups.map((g) => (
+						<li data-cat-item={g.category.slug}>
+							<a href={`#${g.category.slug}`} data-cat={g.category.slug} class="filter-chip label">{g.category.short ?? g.category.name}</a>
+						</li>
 					))}
-				</div>
+				</ul>
+			</nav>
 
-				{/* Then the long reference pages, in the front page's Fördjupning form: the
-				    way on in the head row, the index page's own ingress as the framing line,
-				    the six as cards on the page's thirds. They stood first until
-				    2026-10-16, 1 100px of pictures before the first question at 1440 and
-				    a screen and a half on a phone, on the grounds that /svar/ was their
-				    only door; the front page has had a Fördjupning section since
-				    2026-10-10, and the footer and the palette link the index. */}
-				{fordjupningar.length > 0 && (
-					<section class="svar-pelare page-section" aria-labelledby="svar-pelare-rubrik">
-						<HomeHead
-							label="Fördjupning"
-							id="svar-pelare-rubrik"
-							href="/fordjupning/"
-							linkLabel="Alla fördjupningar"
-						/>
-						<p class="home-tab-framing">{FORDJUPNING_INGRESS}</p>
-						<FordjupningCards
-							entries={pelarKort}
-							headingLevel={3}
-							sizes="(width <= 42rem) 6rem, (width >= 79rem) 24rem, (width >= 63rem) 30vw, (width >= 42rem) 45vw, 100vw"
+			<div id="svar-results">
+				{groups.map((g, i) => (
+					<section
+						class:list={["svar-section", "page-section", i === 0 && "page-section--first"]}
+						id={g.category.slug}
+						aria-labelledby={`sc-${g.category.slug}`}
+					>
+						<Kicker form="head" as="h2" id={`sc-${g.category.slug}`}>{g.category.name}</Kicker>
+						{g.category.intro && <p class="home-tab-framing">{g.category.intro}</p>}
+						<TextRowList
+							class="svar-list"
+							variant="question"
+							items={svarRows(g.entries)}
 						/>
 					</section>
-				)}
-
-
-			</>
-		) : (
-			<p>Inga frågor publicerade ännu.</p>
-		)}
+				))}
+			</div>
+		</>
+	) : (
+		<p>Inga frågor publicerade ännu.</p>
+	)}
 </CollectionIndexPage>
 
 <script>
@@ -225,6 +192,7 @@ const description =
 		const input = search?.querySelector<HTMLInputElement>("input");
 		const status = search?.querySelector<HTMLElement>("[role=status]");
 		const nav = document.querySelector<HTMLElement>(".svar-nav");
+		const features = document.querySelector<HTMLElement>(".svar-pelare");
 		const sections = Array.from(document.querySelectorAll<HTMLElement>(".svar-section"), (section) => ({
 			section,
 			rows: Array.from(section.querySelectorAll<HTMLLIElement>(".svar-list > li"), (row) => ({
@@ -249,6 +217,7 @@ const description =
 					matches += visible;
 				}
 				nav.hidden = terms.length > 0;
+				if (features) features.hidden = nav.hidden;
 				status.textContent = terms.length === 0 ? "" :
 					matches === 0 ? "Inga frågor hittades. Prova färre sökord eller rensa sökfältet." :
 					matches === 1 ? "1 fråga hittades." : `${matches} frågor hittades.`;
@@ -264,12 +233,71 @@ const description =
 
 <style>
 	.svar-search {
+		margin-block-start: var(--space-half);
 		max-inline-size: 24rem;
-		margin-block-end: var(--space-control);
+	}
+
+	/* The search field shares the opening with the introduction. Keep it
+	   above the articles so filtering never moves the input out of reach. */
+	@media (width >= 60rem) and (scripting: enabled) {
+		:global(.svar-index > .page-head) {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+		}
+
+		:global(.svar-index > .page-head > :is(h1, .lead)) {
+			grid-column: 1 / span 2;
+		}
+
+		:global(.svar-index > .page-head .page-head-efter) {
+			grid-column: 3;
+			grid-row: 2;
+		}
 	}
 
 	@media (scripting: none) {
 		.svar-search { display: none; }
+	}
+
+	.svar-pelare {
+		margin-block-end: var(--space-group);
+		padding-block-end: var(--space-unit);
+		border-block-end: var(--border-rule);
+	}
+
+	.svar-pelare :global(.card-list) {
+		margin: 0;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.svar-pelare :global(.card-list-framing) {
+		text-wrap: balance;
+	}
+
+	.svar-pelare :global(.card-list-thumb img) {
+		aspect-ratio: 16 / 9;
+	}
+
+	/* A single swipeable row leaves room for the questions on phones. */
+	@media (width < 60rem) {
+		.svar-pelare :global(.card-list) {
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: min(80%, 22rem);
+			column-gap: var(--space-group);
+			overflow-x: auto;
+			scroll-snap-type: x proximity;
+			padding-block-end: var(--space-control);
+		}
+
+		.svar-pelare :global(.card-list-item) {
+			scroll-snap-align: start;
+		}
+
+		.svar-pelare :global(.card-list a:focus-visible) {
+			--focus-offset: -2px;
+		}
 	}
 
 	.svar-search-status {
@@ -288,12 +316,6 @@ const description =
 		display: none;
 	}
 
-
-	.svar-index :global(.lead--page:empty) { display: none; }
-
-	/* The categories and the fördjupning band are `.page-section`s (layout.css): their
-	   rules, gaps and kickers are the shared grammar's, so none are set here. */
-
 	/* Category jump-nav: a wrapping pill row borrowed from Essäer's filter row so the
 	   two index pages divide their content the same way — but sticky here, because
 	   this page is nine sections deep and the row is its table of contents.
@@ -307,8 +329,6 @@ const description =
 		/* Under the mast (z-index 10), over the rows. */
 		z-index: 9;
 		background: var(--color-bg);
-		/* Top gap is owned by .page-head's margin-bottom (shared by every section
-		   page); the nav only sets its space down to the first category. */
 		margin: 0 0 var(--space-unit);
 		padding-block: 0.55rem;
 
@@ -344,25 +364,6 @@ const description =
 		gap: 0.5rem;
 		margin: 0;
 		padding: 0;
-	}
-
-	@media (width <= 42rem) {
-		/* The band that closes the questions stays a short list on a phone, not six
-		   full-width photographs. Keep the 3:2 art beside each title and its line. */
-		.svar-pelare :global(.card-list a:has(.card-list-thumb)) {
-			display: grid;
-			grid-template-columns: 6rem minmax(0, 1fr);
-			column-gap: var(--space-half);
-			align-items: start;
-		}
-		.svar-pelare :global(.card-list-thumb) {
-			grid-row: 1 / span 2;
-			margin: 0;
-		}
-		.svar-pelare :global(.card-list) {
-			margin-block-end: 0;
-		}
-
 	}
 
 	/* Phones: eight chips wrap to three rows, and three sticky rows eat a quarter of

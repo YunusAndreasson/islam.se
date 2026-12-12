@@ -781,11 +781,6 @@
 			word-break: break-all;
 		}
 
-		.page-centred {
-			max-inline-size: none;
-			padding: 0;
-		}
-
 		.article-page > * {
 			max-inline-size: none;
 		}

@@ -1,13 +1,6 @@
 # Ritningar
 
-The site's own drawings — engraved vignettes in one hand: wood engraving in the manner of
-19th-century book and catalogue xylography, printed in the type's own ink, with one flat
-brass tint per drawing for the one thing that is gold. Each is one thing that is its
-section, seen whole and standing alone on a short strip of hatched ground: headphones for
-the podcast, a card drawer for the answers. `src/lib/ritningar.ts` lists them,
-`src/components/Ritning.astro` draws them, and DESIGN.md (»The Drawings«) says where one
-may stand, why the hand is engraving and why one object. Things and buildings only: no
-people and no animals.
+The homepage uses these engravings. Section headers use type alone.
 
 Each is drawn twice: `<name>.webp`, ink on white paper, for the light theme, and
 `<name>-mork.webp`, the same vignette cut as a white-line engraving on black, for the
