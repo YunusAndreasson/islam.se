@@ -6,6 +6,7 @@ import { AppSwitch } from '@/components/ui/AppSwitch';
 import { alertContent } from '@/lib/alert-copy';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { clearReminderDraft, reminderSelection, saveReminderDraft, type PrayerMask } from '@/lib/first-run';
+import { hapticToggle } from '@/lib/haptics';
 import { useLocation } from '@/lib/location/context';
 import { getNotificationPermissionState, NOTIFY_PRAYERS, upcomingPrayerAlerts } from '@/lib/notifications';
 import { beginNotificationPreferenceIntent, useNotificationPermission } from '@/lib/notifications-permission';
@@ -124,7 +125,11 @@ export function ReminderPreview({ now, initial, placeKey, onClose, onMethod, onA
               const time = slot ? formatTime(slot.at) : 'Ingen beräknad tid';
               return <Pressable key={key} accessibilityRole="switch" accessibilityState={{ checked: mask[key], disabled: busy }}
                 accessibilityLabel={[PRAYER_LABELS[key], PRAYER_SWEDISH_NAMES[key], day, time].filter(Boolean).join(', ')}
-                disabled={busy} onPress={() => setMask(old => ({ ...old, [key]: !old[key] }))}
+                disabled={busy} onPress={() => {
+                  if (pending.current) return;
+                  hapticToggle(!mask[key]);
+                  setMask(old => ({ ...old, [key]: !old[key] }));
+                }}
                 style={[styles.row, { borderBottomColor: c.hairline }, index === NOTIFY_PRAYERS.length - 1 && styles.rowLast]}>
                 <Text style={[type.body, { color: c.ink, flexGrow: 1 }]}>{PRAYER_LABELS[key]}</Text>
                 <Text style={[type.callout, mono, { color: c.inkMuted, flexShrink: 1 }]}>{day === 'i morgon' && 'i morgon '}{time}</Text>

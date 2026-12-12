@@ -5,11 +5,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useReadingColumn } from '@/theme/window-layout';
 import { PlacePicker } from '@/components/settings/PlacePicker';
 import { Icon } from '@/components/ui/Icon';
+import type { NamedLocation } from '@/lib/settings/types';
 import type { SwedishPlace } from '@/lib/places/data';
 import { space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
-export function PrayerPlaceSearch({ onPick, onClose }: {
+export function PrayerPlaceSearch({ onPick, onClose, selected = null }: {
+  selected?: NamedLocation | null;
   onPick: (place: SwedishPlace) => void;
   onClose: () => void;
 }) {
@@ -87,7 +89,7 @@ export function PrayerPlaceSearch({ onPick, onClose }: {
               <Icon name="close" size={22} color={colors.ink} />
             </Pressable>
           </View>
-          <PlacePicker selected={null} onPick={pick} />
+          <PlacePicker selected={selected} onPick={pick} />
         </View>
       </SafeAreaView>
     </Modal>

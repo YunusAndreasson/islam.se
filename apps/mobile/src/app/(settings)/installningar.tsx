@@ -63,6 +63,7 @@ import { Toggle } from '@/components/settings/Toggle';
 import { ModalBar } from '@/components/ui/ModalBar';
 import { APP_VERSION, emailSupport, readStoreEnvironmentLabel } from '@/lib/about';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
+import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { useIntro } from '@/lib/intro-context';
 import { useLocation, useLocationStatus } from '@/lib/location/context';
@@ -167,21 +168,23 @@ export default function Installningar() {
     void notifications.setEnabled(enabled, 'settings');
   };
 
+  const beginFeedback = useHapticFeedback();
   const [refreshFailed, setRefreshFailed] = useState(false);
   const failureTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (failureTimer.current) clearTimeout(failureTimer.current);
   }, []);
   const onRefreshTap = async (): Promise<void> => {
+    const feedback = beginFeedback();
     const outcome = await refresh('settings');
     if (outcome === 'busy') return;
     if (failureTimer.current) clearTimeout(failureTimer.current);
     setRefreshFailed(outcome !== 'ok');
     if (outcome === 'ok') {
       void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source: 'gps', context: 'settings' });
-      hapticSuccess();
+      feedback(hapticSuccess);
     } else {
-      hapticWarning();
+      feedback(hapticWarning);
       failureTimer.current = setTimeout(() => setRefreshFailed(false), 4000);
     }
   };

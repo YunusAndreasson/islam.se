@@ -24,6 +24,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInUp, FadeOutUp, useReducedMotion } from 'react-native-reanimated';
 
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
+import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { useLocationStatus } from '@/lib/location/context';
 import { noteLocationResolved } from '@/lib/location-hint';
@@ -63,6 +64,7 @@ export function LocationHint({ top, onClose }: Props) {
   // put two OS dialogs in flight. The state exists only to grey the button out.
   const inFlight = useRef(false);
   const [busy, setBusy] = useState(false);
+  const beginFeedback = useHapticFeedback();
   const mounted = useRef(false);
 
   useEffect(
@@ -77,6 +79,7 @@ export function LocationHint({ top, onClose }: Props) {
 
   const onAllow = (): void => {
     if (inFlight.current) return;
+    const feedback = beginFeedback();
     inFlight.current = true;
     setBusy(true);
     void (async () => {
@@ -102,11 +105,11 @@ export function LocationHint({ top, onClose }: Props) {
       if (!mounted.current) return;
       if (outcome === 'ok') {
         // A discrete outcome the user just triggered — the haptics policy's success case.
-        hapticSuccess();
+        feedback(hapticSuccess);
         onClose();
         return;
       }
-      hapticWarning();
+      feedback(hapticWarning);
       // Stay on screen for both failures: a refusal (or location services being off at
       // the OS level) with no visible way back is a dead end, so the card becomes the
       // route onward. The user closes it themselves.

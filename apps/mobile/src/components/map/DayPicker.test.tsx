@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 
+import * as haptics from '@/lib/haptics';
 import { addZoneDays, getDisplayZone, setDisplayZone, startOfZoneDay, zoneParts } from '@/lib/zone-time';
 import { adjacentMonth, DayPicker, GRID_CELLS, hijriSpan, monthGrid } from './DayPicker';
 import { first } from '@/test-utils/at';
@@ -200,6 +201,20 @@ describe('DayPicker', () => {
       expect(onPick).toHaveBeenCalledWith(day(2026, 9, 3));
     } finally {
       setDisplayZone(original);
+    }
+  });
+
+  it('accepts a repeated day silently and ticks once for a different date', async () => {
+    const { onPick } = await renderPicker(day(2026, 9, 14));
+    const tick = jest.spyOn(haptics, 'hapticSelection');
+    try {
+      await fireEvent.press(screen.getByRole('button', { name: /^14 september 2026/ }));
+      expect(tick).not.toHaveBeenCalled();
+      await fireEvent.press(screen.getByRole('button', { name: /^15 september 2026/ }));
+      expect(tick).toHaveBeenCalledTimes(1);
+      expect(onPick).toHaveBeenCalledTimes(2);
+    } finally {
+      tick.mockRestore();
     }
   });
 

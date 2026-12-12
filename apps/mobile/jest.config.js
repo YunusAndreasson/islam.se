@@ -97,6 +97,8 @@ module.exports = {
     'src/lib/solar/contour.ts',
     'src/lib/solar/palette.ts',
     'src/lib/solar/useSolarClock.ts',
+    'src/lib/useDayStepper.ts',
+    'src/lib/useHapticFeedback.ts',
     'src/lib/solar/grid-cache.ts',
   ],
   coverageThreshold: {

@@ -4,7 +4,7 @@ import { act, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
 import { analytics } from '@/lib/analytics';
-import { hapticWarning } from '@/lib/haptics';
+import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { getNotificationPermissionState, requestNotificationPermission, type NotificationPermissionState } from '@/lib/notifications';
 import { SettingsProvider, useSettings } from '@/lib/settings/context';
 import { useNotificationPermission, type NotificationPermissionControl } from './notifications-permission';
@@ -13,7 +13,7 @@ jest.mock('@/lib/notifications', () => ({
   getNotificationPermissionState: jest.fn(),
   requestNotificationPermission: jest.fn(),
 }));
-jest.mock('@/lib/haptics', () => ({ hapticWarning: jest.fn(), setHapticsEnabled: jest.fn() }));
+jest.mock('@/lib/haptics', () => ({ hapticSuccess: jest.fn(), hapticWarning: jest.fn(), setHapticsEnabled: jest.fn() }));
 
 function deferredAnswer() {
   let resolve!: (state: NotificationPermissionState) => void;
@@ -53,6 +53,25 @@ describe('notification permission intent', () => {
     jest.clearAllMocks();
     await AsyncStorage.clear();
     jest.mocked(getNotificationPermissionState).mockResolvedValue('granted');
+  });
+
+  it.each(['intro', 'first_reading', 'settings_recovery', 'settings'] as const)(
+    'confirms custom permission actions once and leaves the settings switch alone (%s)', async source => {
+      const hook = await mountControl();
+      jest.mocked(requestNotificationPermission).mockResolvedValueOnce('granted');
+      await act(async () => { await hook.current().setEnabled(true, source); });
+      expect(hapticSuccess).toHaveBeenCalledTimes(source === 'settings' ? 0 : 1);
+    },
+  );
+
+  it('leaves a grant silent after the requesting step unmounts', async () => {
+    const hook = await mountControl();
+    const pending = deferredAnswer();
+    jest.mocked(requestNotificationPermission).mockReturnValueOnce(pending.promise);
+    const enabling = hook.current().setEnabled(true, 'intro');
+    await hook.leave();
+    await act(async () => { pending.resolve('granted'); await enabling; });
+    expect(hapticSuccess).not.toHaveBeenCalled();
   });
 
   it.each(['granted', 'denied', 'undetermined'] as const)(
@@ -150,6 +169,7 @@ describe('what the switch reports', () => {
     await act(async () => { await hook.current().setEnabled(true, 'intro'); });
     await act(async () => { await hook.current().setEnabled(false, 'settings'); });
 
+    expect(hapticSuccess).toHaveBeenCalledTimes(1);
     expect(requestNotificationPermission).toHaveBeenCalledWith('intro');
     expect(track.mock.calls).toEqual([
       ['Reminders Toggled', { enabled: true, source: 'intro' }],

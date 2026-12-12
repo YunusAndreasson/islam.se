@@ -15,7 +15,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { Icon } from '@/components/ui/Icon';
 import { Toggle } from '@/components/settings/Toggle';
-import { hapticSuccess } from '@/lib/haptics';
 import { noteNotificationResolved } from '@/lib/notification-hint';
 import { NOTIFY_PRAYERS, readReminderAuthorization } from '@/lib/notifications';
 import { useNotificationPermission } from '@/lib/notifications-permission';
@@ -62,8 +61,7 @@ export function StepNotifications() {
         setBusy(false);
         return;
       }
-      if (state === 'granted') hapticSuccess();
-      // The warning haptic for a refusal already fired inside setEnabled.
+      // setEnabled owns both permission outcome cues.
       inFlight.current = false;
       setBusy(false);
     })();

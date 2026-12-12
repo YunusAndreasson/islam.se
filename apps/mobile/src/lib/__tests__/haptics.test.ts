@@ -37,7 +37,7 @@ function setAndroidVersion(v: number): void {
 
 beforeEach(() => {
   jest.clearAllMocks();
-  setHapticsEnabled(true); // restore the default so each test is isolated from the last
+  setHapticsEnabled(true); // simulate successful settings hydration
 });
 
 afterEach(() => {
@@ -46,9 +46,25 @@ afterEach(() => {
 });
 
 describe('haptics gate', () => {
+  it('handles synchronous native failures and rejected promises without disabling later cues', async () => {
+    setPlatform('ios');
+    jest.mocked(Haptics.selectionAsync)
+      .mockImplementationOnce(() => { throw new Error('module unavailable'); })
+      .mockRejectedValueOnce(new Error('engine unavailable'));
+    hapticSelection();
+    hapticSelection();
+    await Promise.resolve();
+    hapticSelection();
+    expect(Haptics.selectionAsync).toHaveBeenCalledTimes(3);
+  });
+
   it('stays completely silent once the user turns haptics off (iOS)', () => {
     setPlatform('ios');
     setHapticsEnabled(false);
+    hapticToggle(true);
+    hapticToggle(false);
+    hapticGrab();
+    hapticRelease();
     hapticSelection();
     hapticLight();
     hapticSuccess();
@@ -63,6 +79,10 @@ describe('haptics gate', () => {
     setPlatform('android');
     setAndroidVersion(34);
     setHapticsEnabled(false);
+    hapticToggle(true);
+    hapticToggle(false);
+    hapticGrab();
+    hapticRelease();
     hapticSelection();
     hapticLight();
     hapticSuccess();
@@ -131,7 +151,7 @@ describe('haptics on Android reach the semantic engine (API 30+)', () => {
   });
 
   it('falls back to Clock_Tick for a selection on Android 13, which has no Segment_Tick', () => {
-    // Segment_Tick is API 34. expo-haptics resolves constants by reflection and throws for a
+    // Segment_Tick is API 34. expo-haptics throws for a
     // missing one, so sending it to Android 13 would make every class-3 tick silent.
     setAndroidVersion(33);
     hapticSelection();
@@ -215,7 +235,7 @@ describe('the named class-4 helpers', () => {
 
   it('falls back to Virtual_Key rather than throwing on a device that lacks it', () => {
     // Android 11: Gesture_* landed at API 30 and DO exist; Toggle_* are API 34 and do not.
-    // expo-haptics resolves by reflection and throws for a missing constant, so sending one
+    // expo-haptics throws for a missing constant, so sending one
     // here would be silence — the fallback is what keeps an old phone buzzing at all.
     setPlatform('android');
     setAndroidVersion(30);
@@ -245,6 +265,10 @@ describe('the named class-4 helpers', () => {
     setPlatform('android');
     setAndroidVersion(34);
     setHapticsEnabled(false);
+    hapticToggle(true);
+    hapticToggle(false);
+    hapticGrab();
+    hapticRelease();
     hapticToggle(true);
     hapticGrab();
     hapticRelease();

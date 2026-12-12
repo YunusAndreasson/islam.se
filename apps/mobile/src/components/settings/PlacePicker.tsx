@@ -60,7 +60,7 @@ interface Props {
   children?: React.ReactNode;
   /** The place currently stored as `manualLocation`, so its row shows a check. */
   selected: NamedLocation | null;
-  /** A place was tapped. The selection haptic has already fired. */
+  /** A place was tapped. The picker owns feedback for a changed selection. */
   onPick: (place: SwedishPlace) => void;
 }
 
@@ -123,7 +123,7 @@ export function PlacePicker({ selected, onPick, children }: Props) {
   }, [places, flexibleRows, query, initialIndex, results]);
 
   const pick = (place: SwedishPlace) => {
-    hapticSelection();
+    if (keyFor({ name: place.name, latitude: place.lat, longitude: place.lon }) !== selectedKey) hapticSelection();
     onPick(place);
   };
   const onlyMatch = results.length === 1 ? results[0] : undefined;

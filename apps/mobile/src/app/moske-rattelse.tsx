@@ -44,6 +44,7 @@ import { Icon } from '@/components/ui/Icon';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { ModalBar } from '@/components/ui/ModalBar';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
+import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { locationLabel, mosqueById } from '@/lib/mosques';
 import {
@@ -88,6 +89,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   const [description, setDescription] = useState('');
   const [email, setEmail] = useState('');
   const [phase, setPhase] = useState<Phase>({ state: 'editing' });
+  const beginFeedback = useHapticFeedback();
   const submitting = useRef(false);
   const [discarded, setDiscarded] = useState(false);
 
@@ -137,6 +139,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   const submit = async (): Promise<void> => {
     // Two presses can reach the same render before the disabled state commits.
     if (!reason || !valid || submitting.current) return;
+    const feedback = beginFeedback();
     submitting.current = true;
     setPhase({ state: 'sending' });
     const result = await submitMosqueReport(
@@ -146,7 +149,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
       // An outcome the user asked for has landed — the one thing the haptics policy
       // reserves a success buzz for.
       setPhase({ state: 'sent' });
-      hapticSuccess();
+      feedback(hapticSuccess);
       // The reason only: the mosque is a place, and no place goes to Mixpanel.
       void analytics.track(ANALYTICS_EVENTS.MOSQUE_REPORT_SENT, { reason });
       return;
@@ -155,7 +158,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
     // re-renders exactly as it was with the reason for the failure above the button.
     submitting.current = false;
     setPhase({ state: 'editing', error: result.message });
-    hapticWarning();
+    feedback(hapticWarning);
   };
 
   if (phase.state === 'sent') {

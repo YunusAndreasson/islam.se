@@ -27,7 +27,10 @@ import { useSettings } from '@/lib/settings/context';
 import { methodLabel } from '@/lib/settings/options';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { openNotificationSettings, openExactAlarmSettings, openSystemSettings, openSystemSettingsLabel } from '@/lib/system-settings';
-import type { SolarClock } from '@/lib/solar/useSolarClock';
+import { hapticGrab, hapticSelection, hapticSuccess, hapticWarning } from '@/lib/haptics';
+import { useDayStepper } from '@/lib/useDayStepper';
+import { useHapticFeedback } from '@/lib/useHapticFeedback';
+import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
 import { mono, radius, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 import { useCardInsets, useReadingColumn } from '@/theme/window-layout';
@@ -46,6 +49,14 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
   onModalChange?: (visible: boolean) => void;
 }) {
   const router = useRouter();
+  const stepDay = useDayStepper(clock);
+  const beginFeedback = useHapticFeedback();
+  function setTime(value: number, cue: () => void) {
+    const next = Math.max(0, Math.min(1, value));
+    if (!Number.isFinite(next) || next === clock.fraction) return;
+    cue();
+    clock.setFraction(next);
+  }
   const c = useColors();
   const column = useReadingColumn();
   const inset = useSafeAreaInsets();
@@ -258,11 +269,16 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
   function openWidget() {
     setPanel('widget');
   }
-  async function pick(p: SwedishPlace) {
+  async function pick(p: SwedishPlace, shortcut = false) {
+    const feedback = beginFeedback();
     const intent = ++gpsIntent.current;
     if (!await persistStep(1) || intent !== gpsIntent.current) return;
     dismissResumedCandidate();
     void clearReminderDraft();
+    const previous = settings.manualLocation;
+    if (shortcut && (settings.locationMode !== 'manual' || previous?.latitude !== p.lat || previous.longitude !== p.lon || previous.name !== p.name)) {
+      feedback(hapticSelection);
+    }
     update({ locationMode: 'manual', manualLocation: namedPlace(p) });
     void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source: 'manual', context: 'intro' });
     showReading();
@@ -273,7 +289,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
     setError('');
     setPanel(null);
   }
-  async function acceptFix(fix: LatLng) {
+  async function acceptFix(fix: LatLng, feedback = beginFeedback()) {
     const intent = ++gpsIntent.current;
     if (!await persistStep(2) || intent !== gpsIntent.current) return;
     if (fix === pendingTravel) {
@@ -288,6 +304,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
     } else await clearReminderDraft();
     if (intent !== gpsIntent.current) return;
     confirmFirstRunGps(fix);
+    feedback(hapticSuccess);
     update({ locationMode: 'gps' });
     void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source: 'gps', context: 'intro' });
     showReading();
@@ -295,6 +312,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
   async function locate() {
     if (locatingRequest.current) return;
     locatingRequest.current = true;
+    const feedback = beginFeedback();
     const intent = ++gpsIntent.current;
     let fix: LatLng | undefined;
     const result = await refresh('intro', coords => { fix = coords; }, true);
@@ -306,9 +324,10 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
       if (nearestPlace(fix.latitude, fix.longitude).distanceKm > MAX_PLACE_LABEL_DISTANCE_KM) {
         setTravelFix(fix);
         setPanel('travel');
-      } else await acceptFix(fix);
+      } else await acceptFix(fix, feedback);
     } else {
       setPanel('city');
+      feedback(hapticWarning);
       setError(result === 'blocked' ? '' : 'Det gick inte att hämta din plats.');
     }
   }
@@ -352,7 +371,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
           {method}<View style={[styles.crown, { borderTopWidth: 1, borderColor: c.hairline }]}>
             <Text style={[type.bodyStrong, { color: c.ink }]}>Välj din stad</Text>
             <FirstRunButton icon="search" label="Sök ort" onPress={() => setPanel('city')} /></View>
-          <View style={styles.cities}>{places.map(p => <FirstRunButton key={p.lon} outline label={p.name} onPress={() => void pick(p)} />)}</View>
+          <View style={styles.cities}>{places.map(p => <FirstRunButton key={p.lon} outline label={p.name} onPress={() => void pick(p, true)} />)}</View>
         </> : <>
           <Pressable accessibilityRole="button" accessibilityLabel="Stäng tidtabellen" hitSlop={8} onPress={dismiss} style={styles.gripArea}>
             <View style={[styles.grip, { backgroundColor: c.handle }]} /></Pressable>
@@ -360,7 +379,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
             <Text style={[type.bodyStrong, { color: c.ink }]}>{formatGregorian(new Date(now))}</Text>
             <Text style={muted}>{formatHijri(new Date(now), settings.hijriOffset)}</Text></View>
             <View style={styles.controls}>{([-1, 1] as const).map(n => <Pressable key={n} accessibilityRole="button"
-              accessibilityLabel={n < 0 ? 'Föregående dag' : 'Nästa dag'} onPress={() => clock.stepDay(n)} style={styles.arrow}>
+              accessibilityLabel={n < 0 ? 'Föregående dag' : 'Nästa dag'} disabled={n * clock.dayOffset >= MAX_DAY_OFFSET} onPress={() => stepDay(n)} style={styles.arrow}>
               <Icon name={n < 0 ? 'chevronLeft' : 'chevronRight'} size={14} color={c.accent} /></Pressable>)}</View></View>
           {PRAYER_ORDER.map(key => {
             const highlighted = next?.at === times[key].getTime() && next.key === key;
@@ -375,10 +394,14 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
             <Text style={[muted, { flexShrink: 1 }]}>{place}{!personal && ' · förvald'}</Text></View>
           <Pressable accessibilityRole="adjustable" accessibilityLabel="Tid på kartan" accessibilityValue={{ text: formatTime(new Date(now)) }}
             accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-            onAccessibilityAction={e => clock.setFraction(Math.min(1, Math.max(0, clock.fraction + (e.nativeEvent.actionName === 'increment' ? 1 : -1) / 48)))}
+            onAccessibilityAction={({ nativeEvent: { actionName } }) => {
+              if (actionName === 'increment' || actionName === 'decrement') {
+                setTime(clock.fraction + (actionName === 'increment' ? 1 : -1) / 48, hapticSelection);
+              }
+            }}
             onPress={e => {
               const x = e.nativeEvent.locationX / railWidth;
-              clock.setFraction(Math.max(0, Math.min(1, I18nManager.isRTL ? 1 - x : x)));
+              setTime(I18nManager.isRTL ? 1 - x : x, hapticGrab);
             }}
             onLayout={e => setRailWidth(Math.max(1, e.nativeEvent.layout.width))} hitSlop={8} style={{ paddingVertical: space.xs }}>
           <View pointerEvents="none" style={[styles.rail, { backgroundColor: c.border }]}>{PRAYER_ORDER.map(k => {
@@ -387,7 +410,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
           })}<View style={[styles.thumb, { start: `${clock.fraction * 100}%`, backgroundColor: c.highlightText }]} /></View></Pressable>
           <View style={styles.tomorrow}><Text style={muted}>{Number.isFinite(tomorrow.getTime()) ? dayWord(tomorrow, clock.todayStart).replace(/^./, ch => ch.toUpperCase()) : 'Nästa dag'} i {place} · </Text>
             {hasBell(tomorrow, 'fajr') && bell}<Text style={[type.label, { color: c.ink }]}>Fajr {formatTime(tomorrow)}</Text></View>
-          {!isLive ? <FirstRunButton label="Nu" onPress={onLive} /> : declined && widgetPlaced ? null : declined ? <View onLayout={e => measure('widget', e)} style={[styles.widget, { backgroundColor: c.paperSunken }]}>
+          {!isLive ? <FirstRunButton label="Nu" onPress={() => { hapticSelection(); onLive(); }} /> : declined && widgetPlaced ? null : declined ? <View onLayout={e => measure('widget', e)} style={[styles.widget, { backgroundColor: c.paperSunken }]}>
             <View style={{ flexShrink: 1 }}><Text style={muted}>Nästa bön</Text><Text style={normal}>{name}</Text><Text style={[type.headline, { color: c.ink }]}>{time}</Text></View>
             <View style={{ flex: 1 }}>
               <FirstRunButton filled label="Lägg till widget" onPress={openWidget} /></View></View>

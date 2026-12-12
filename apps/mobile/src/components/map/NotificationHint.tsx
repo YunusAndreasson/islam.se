@@ -22,6 +22,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInUp, FadeOutUp, useReducedMotion } from 'react-native-reanimated';
 
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
+import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { noteNotificationResolved, recordReminderDenial } from '@/lib/notification-hint';
 import { beginNotificationPreferenceIntent } from '@/lib/notifications-permission';
@@ -65,6 +66,7 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
   // put two OS dialogs in flight. The state exists only to grey the button out.
   const inFlight = useRef(false);
   const [busy, setBusy] = useState(false);
+  const beginFeedback = useHapticFeedback();
   const mounted = useRef(false);
 
   useEffect(
@@ -79,6 +81,7 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
 
   const onAllow = (): void => {
     if (inFlight.current) return;
+    const feedback = beginFeedback();
     inFlight.current = true;
     const isLatestIntent = beginNotificationPreferenceIntent();
     setBusy(true);
@@ -95,12 +98,17 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
       // The permission answer still updates preferences after dismissal; the
       // card's haptics and close belong only to its visible lifetime.
       if (!mounted.current) return;
+      if (!isLatestIntent()) {
+        inFlight.current = false;
+        setBusy(false);
+        return;
+      }
       if (result === 'granted') {
         // A discrete outcome the user just triggered — the haptics policy's success case.
-        hapticSuccess();
+        feedback(hapticSuccess);
         onClose();
       } else {
-        hapticWarning();
+        feedback(hapticWarning);
         // Stay on screen: a refusal with no visible way back is a dead end, so the card
         // becomes the route into system settings. The user closes it themselves.
         setState('denied');

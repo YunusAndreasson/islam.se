@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
 
+import * as haptics from '@/lib/haptics';
 import { storage } from '@/lib/storage';
 import { SettingsProvider, useSettings } from './context';
 import { DEFAULT_SETTINGS } from './types';
@@ -19,6 +20,25 @@ afterEach(() => { jest.restoreAllMocks(); });
 const mount = () => renderHook(() => useSettings(), { wrapper: SettingsProvider });
 
 describe('settings persistence recovery', () => {
+  it('keeps haptics gated through failed hydration, a saved opt-out and later edits', async () => {
+    const gate = jest.spyOn(haptics, 'setHapticsEnabled');
+    jest.spyOn(storage, 'getItem').mockRejectedValueOnce(new Error('disk busy'))
+      .mockResolvedValue(JSON.stringify({ ...DEFAULT_SETTINGS, haptics: false }));
+    jest.spyOn(storage, 'setItem').mockResolvedValue();
+    const { result, unmount } = await mount();
+    await waitFor(() => expect(result.current.loaded).toBe(true));
+    expect(gate).toHaveBeenLastCalledWith(false);
+    await act(() => foreground?.('active'));
+    await waitFor(() => expect(result.current.settingsReady).toBe(true));
+    expect(gate).not.toHaveBeenCalledWith(true);
+    await act(() => result.current.update({ haptics: true }));
+    expect(gate).toHaveBeenLastCalledWith(true);
+    await act(() => result.current.update({ haptics: false }));
+    expect(gate).toHaveBeenLastCalledWith(false);
+    await unmount();
+    expect(gate).toHaveBeenLastCalledWith(false);
+  });
+
   it('does not write defaults after a read failure and merges pending edits on recovery', async () => {
     const stored = { ...DEFAULT_SETTINGS, madhab: 'hanafi' as const };
     jest.spyOn(storage, 'getItem').mockRejectedValueOnce(new Error('disk busy'))

@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { FlatList, useWindowDimensions } from 'react-native';
 
+import * as haptics from '@/lib/haptics';
 import { PlacePicker } from './PlacePicker';
 import { PLACES } from '@/lib/places/data';
 import { at } from '@/test-utils/at';
@@ -47,6 +48,10 @@ describe('PlacePicker', () => {
       );
 
       const list = oneOfType(FlatList, 'place list');
+      const tick = jest.spyOn(haptics, 'hapticSelection');
+      await fireEvent.press(screen.getByText(DEEP.name));
+      expect(onPick).toHaveBeenCalledWith(DEEP);
+      expect(tick).not.toHaveBeenCalled();
       expect(list.props.data[0]).toBe(DEEP);
       expect(list.props.getItemLayout).toBeUndefined();
       expect(list.props.initialScrollIndex).toBeUndefined();
@@ -56,6 +61,7 @@ describe('PlacePicker', () => {
       await fireEvent.press(screen.getByLabelText('Skanör med Falsterbo, Skåne'));
       expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ name: 'Skanör med Falsterbo' }));
 
+      expect(tick).toHaveBeenCalledTimes(1);
       await fireEvent.press(screen.getByLabelText('Rensa sökning'));
       expect(screen.getByText(DEEP.name)).toBeTruthy();
     },

@@ -6,6 +6,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text } from 'react-native';
 
+import * as haptics from '@/lib/haptics';
 import { IntroProvider } from '@/lib/intro-context';
 import { LocationProvider, useLocation } from '@/lib/location/context';
 import { getPlaces, namedPlace } from '@/lib/places/nearest';
@@ -27,7 +28,7 @@ jest.setTimeout(20_000);
 const now = Date.parse('2026-11-23T09:41:00+01:00');
 const clock = { now, mode: 'live', dayOffset: 0, fraction: 0.4, dayStart: startOfZoneDay(now),
   todayStart: startOfZoneDay(now), dayLength: 86400_000 } as SolarClock;
-function Home({ at = now, opened = true, recovery = false }: { at?: number; opened?: boolean; recovery?: boolean }) {
+function Home({ at = now, opened = true, recovery = false, overrides }: { at?: number; opened?: boolean; recovery?: boolean; overrides?: Partial<SolarClock> }) {
   const { settings, update } = useSettings();
   const { coords } = useLocation();
   const [opening, setOpening] = useState(opened);
@@ -37,7 +38,7 @@ function Home({ at = now, opened = true, recovery = false }: { at?: number; open
     {recovery && <Pressable onPress={() => update({ notifications: { ...settings.notifications, enabled: true } })}>
       <Text>Aktivera från inställningar</Text>
     </Pressable>}
-    <FirstReading opening={opening} active clock={{ ...clock, now: at, todayStart: startOfZoneDay(at), dayStart: startOfZoneDay(at) }} next={selectNextPrayer(times, tomorrow, at)} times={times}
+    <FirstReading opening={opening} active clock={{ ...clock, ...overrides, now: at, todayStart: startOfZoneDay(at), dayStart: startOfZoneDay(at) }} next={selectNextPrayer(times, tomorrow, at)} times={times}
     tomorrow={tomorrow.fajr} onLive={() => undefined} onRead={() => setOpening(false)} onDismiss={() => undefined} onHeight={() => undefined} />
   </>;
 }
@@ -64,6 +65,42 @@ async function openPreview() {
   expect(screen.getAllByRole('switch')).toHaveLength(5);
   expect(screen.getByText('Dags för Ẓuhr', { includeHiddenElements: true })).toBeTruthy();
 }
+
+it('matches dock day, timeline and Nu cues and stays silent at the time limit', async () => {
+  const stepDay = jest.fn();
+  const setFraction = jest.fn();
+  const tick = jest.spyOn(haptics, 'hapticSelection');
+  const grab = jest.spyOn(haptics, 'hapticGrab');
+  await render(<SettingsProvider><IntroProvider><LocationProvider>
+    <Home opened={false} overrides={{ mode: 'scrub', fraction: 1, stepDay, setFraction }} />
+  </LocationProvider></IntroProvider></SettingsProvider>);
+  const rail = screen.getByLabelText('Tid på kartan');
+  await fireEvent(rail, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+  expect(tick).not.toHaveBeenCalled();
+  expect(setFraction).not.toHaveBeenCalled();
+  await fireEvent(rail, 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
+  expect(tick).toHaveBeenCalledTimes(1);
+  await fireEvent.press(rail, { nativeEvent: { locationX: 0.5 } });
+  expect(grab).toHaveBeenCalledTimes(1);
+  await fireEvent.press(screen.getByLabelText('Nästa dag'));
+  expect(stepDay).toHaveBeenCalledWith(1);
+  expect(tick).toHaveBeenCalledTimes(2);
+  await fireEvent.press(screen.getByText('Nu'));
+  expect(tick).toHaveBeenCalledTimes(3);
+});
+
+it('ticks once for the city shortcut and once for each custom reminder switch', async () => {
+  const tick = jest.spyOn(haptics, 'hapticSelection');
+  const toggle = jest.spyOn(haptics, 'hapticToggle');
+  await openPreview();
+  expect(tick).toHaveBeenCalledTimes(1);
+  expect(toggle).not.toHaveBeenCalled();
+  for (const enabled of [false, true]) {
+    await fireEvent.press(screen.getByRole('switch', { name: /^Fajr/ }));
+    expect(toggle).toHaveBeenLastCalledWith(enabled);
+  }
+  expect(toggle).toHaveBeenCalledTimes(2);
+});
 
 it('updates the real notification sample, then returns to the reading when all five are off', async () => {
   await openPreview();

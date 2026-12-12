@@ -1225,7 +1225,7 @@ export default function Bonetider() {
         duration: reduceMotion ? 0 : cameraTravelMs(from, target),
       });
     }
-    if (!fromWidget) hapticSelection();
+    if (!fromWidget && (selectedPrayer?.key !== event.key || selectedPrayer.at !== event.at)) hapticSelection();
     setSelection({ ...event, scheduleStart: scheduleStart ?? clock.dayStart });
     clock.previewInstant(event.at);
   }
@@ -2135,7 +2135,7 @@ export default function Bonetider() {
           position lies outside the Sweden view (abroad), a way to their dot, which home
           cannot show; otherwise nothing. See MapAction. */}
       {searchOpen && (
-        <PrayerPlaceSearch onClose={() => setSearchOpen(false)} onPick={(place) => {
+        <PrayerPlaceSearch selected={cityPreview.destination} onClose={() => setSearchOpen(false)} onPick={(place) => {
           setSearchOpen(false);
           if (!cityPreview.select({ name: place.name, latitude: place.lat, longitude: place.lon })) return;
           prayerDockRef.current?.collapse();

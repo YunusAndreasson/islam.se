@@ -61,7 +61,7 @@ export function GlassRoundButton({
       // No haptic: every disc here is navigation chrome (open Qibla / Settings, modal
       // close ✕ / back ←). Routine transitions don't buzz — the screen change is the
       // feedback, and buzzing them all drains the signal value of the meaningful haptics
-      // (e.g. the qibla lock, fired separately in CompassButton). See lib/haptics policy.
+      // (e.g. the qibla lock, fired on the Qibla screen). See lib/haptics policy.
       // A caller that DOES want a tick (MapLessonCard's chevrons) fires its own, in the
       // onPress it hands us — this component still never does it internally.
       onPress={onPress}

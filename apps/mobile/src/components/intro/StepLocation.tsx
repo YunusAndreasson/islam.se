@@ -17,6 +17,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { PlacePicker } from '@/components/settings/PlacePicker';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
+import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { Icon } from '@/components/ui/Icon';
 import { useLocation, useLocationStatus } from '@/lib/location/context';
@@ -49,12 +50,14 @@ export function StepLocation() {
   const inFlight = useRef(false);
   // Native GPS cannot be cancelled. A later city choice (or leaving this step)
   // must win over a request that finishes after the reader has moved on.
+  const beginFeedback = useHapticFeedback();
   const requestGeneration = useRef(0);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => () => { requestGeneration.current += 1; }, []);
 
   const resolveGps = async (generation: number): Promise<void> => {
+    const feedback = beginFeedback();
     const outcome = await refresh('intro', fix => {
       if (generation === requestGeneration.current) confirmFirstRunGps(fix);
     }, true);
@@ -69,7 +72,7 @@ export function StepLocation() {
     await noteLocationResolved();
     if (generation !== requestGeneration.current) return;
     if (outcome === 'ok') {
-      hapticSuccess();
+      feedback(hapticSuccess);
       // GPS is already the default mode, but say so explicitly: a user replaying the
       // intro after having picked a city expects "Använd min plats" to mean it.
       update({ locationMode: 'gps' });
@@ -77,7 +80,7 @@ export function StepLocation() {
       setPhase('granted');
       return;
     }
-    hapticWarning();
+    feedback(hapticWarning);
     setPhase(outcome === 'denied' || outcome === 'blocked' ? 'denied' : 'error');
   };
 

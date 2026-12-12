@@ -7,6 +7,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -93,13 +94,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Keep the haptics wrapper's module flag in lockstep with the preference. The
-  // helpers are called from gesture worklets / non-component code where context
-  // isn't reachable, so the value is pushed to them here instead. Runs on mount
-  // (default on) and re-runs after hydration and on every toggle.
-  useEffect(() => {
-    setHapticsEnabled(settings.haptics);
-  }, [settings.haptics]);
+  // A failed read exposes fallback settings, but the saved opt-out is still unknown.
+  useLayoutEffect(() => {
+    setHapticsEnabled(settingsReady && settings.haptics);
+    return () => setHapticsEnabled(false);
+  }, [settingsReady, settings.haptics]);
 
   // Serialize writes so a slow older save cannot overwrite a newer edit. Failed
   // saves remain dirty and retry when the app next becomes active.

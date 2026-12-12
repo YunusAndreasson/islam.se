@@ -215,6 +215,11 @@ module.exports = defineConfig([
         {
           paths: [
             {
+              name: 'react-native',
+              importNames: ['Vibration'],
+              message: 'Use @/lib/haptics to respect app and system preferences.',
+            },
+            {
               name: 'expo-haptics',
               message:
                 'Import from @/lib/haptics — it owns the policy, the Haptik setting and the platform mapping.',

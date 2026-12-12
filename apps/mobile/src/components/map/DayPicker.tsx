@@ -10,7 +10,7 @@
 // Moon phases remain equally legible for past and future dates; only past numerals are muted.
 //
 // A modal sheet owns Back, outside-tap dismissal and accessibility focus while open.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
@@ -194,6 +194,7 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
   // The month being BROWSED, which drifts away from the selected day as the user pages.
   // Seeded from the viewed day so the sheet opens showing where they already are.
   const [anchor, setAnchor] = useState(dayStart);
+  const pendingAnchor = useRef(dayStart);
   const grid = useMemo(() => monthGrid(anchor), [anchor]);
   const cells = useMemo(() => grid.cells.map(day => day === null ? null : {
     day,
@@ -214,15 +215,13 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
   // one render, and every call in the batch would read the same committed `grid` and ask
   // for the same neighbouring month. Twelve taps on "Nästa månad" paged TWO months
   // (measured on an emulator, 2026-08-25) — and paging a year ahead to find Ramadan is
-  // exactly what this control is for. Compute the next anchor directly and check the
-  // range in the updater so a burst stops at the boundary.
+  // exactly what this control is for. Check the pending anchor before ticking.
   const monthStep = (delta: 1 | -1): void => {
-    if (delta < 0 ? !canPageBack : !canPageForward) return;
+    const next = adjacentMonth(pendingAnchor.current, delta);
+    if (next < minDay || next > maxDay) return;
+    pendingAnchor.current = next;
     hapticSelection();
-    setAnchor((prev) => {
-      const next = adjacentMonth(prev, delta);
-      return next < minDay || next > maxDay ? prev : next;
-    });
+    setAnchor(next);
   };
 
   const page = usePageSwipe(monthStep);
@@ -319,7 +318,7 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
                       onPress={() => {
                         // Picking one day from the grid is a selection (class 3), like
                         // PlacePicker's city — the tick lands before the sheet closes.
-                        hapticSelection();
+                        if (!selected) hapticSelection();
                         onPick(day);
                       }}
                       accessibilityRole="button"

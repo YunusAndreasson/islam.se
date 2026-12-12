@@ -106,6 +106,7 @@ import { relativeDayLabel } from '@/lib/relative-day';
 import { zonePrayerDate } from '@/lib/zone-time';
 import { ackScrub, beginScrub, EMPTY_SCRUB_MAILBOX, offerScrub, type ScrubMailbox } from '@/lib/map/scrub-pipeline';
 import { prayerColorFor, prayerTextColorFor } from '@/lib/solar/palette';
+import { useDayStepper } from '@/lib/useDayStepper';
 import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
 import { motion, type Palette, radius, shadow, space, type } from '@/theme/tokens';
 import { useActiveScheme, useColors } from '@/theme/useColors';
@@ -810,7 +811,8 @@ export function PrayerDock({
   // side, and this stays free of Intl. Memoised on the day rather than computed in the render
   // body because the dock re-renders every 30 s for the countdown while the schedule beneath
   // it changes only when the viewed day does.
-  const { stepDay, goToDay } = clock;
+  const { goToDay } = clock;
+  const stepDay = useDayStepper(clock);
   const daySides = useMemo(() => {
     const dayEnd = clock.dayStart + clock.dayLength;
     let lastSide: number | null = null;
@@ -1041,10 +1043,7 @@ export function PrayerDock({
                   </Text>
                 </Pressable>
                 <StepperPill
-                  onStep={(delta) => {
-                    hapticSelection();
-                    stepDay(delta);
-                  }}
+                  onStep={stepDay}
                   canStepBack={clock.dayOffset > -MAX_DAY_OFFSET}
                   canStepForward={clock.dayOffset < MAX_DAY_OFFSET}
                   backLabel="Föregående dag"
@@ -1598,6 +1597,7 @@ function SolarTimeline({
   const prog = useSharedValue(trackFraction);
   const follow = useSharedValue(trackFraction);
   const lastHaptic = useSharedValue(trackFraction);
+  const mutedMark = useSharedValue<number | null>(null);
   const lastSent = useSharedValue(trackFraction);
   const grabOffset = useSharedValue(0);
   /** Where this drag took hold, so letting go without moving is a tap, not a drag. */
@@ -1621,8 +1621,10 @@ function SolarTimeline({
           ? ordered.find((f) => f > fraction + epsilon)
           : ordered.reverse().find((f) => f < fraction - epsilon);
       const target = landing ?? fraction + dir * (TIMELINE_STEP_MS / dayLength);
+      const next = Math.max(0, Math.min(1, target));
+      if (next === fraction) return;
       hapticSelection();
-      onScrub(Math.max(0, Math.min(1, target)));
+      onScrub(next);
     },
     [markFractions, fraction, dayLength, onScrub],
   );
@@ -1652,10 +1654,12 @@ function SolarTimeline({
     // dock's own toggle pan.
     hitSlop: { bottom: DOCK_FOOTER_PAD },
     onBegin: (e) => {
+      // Block map taps for the entire gesture, even before the track is measured.
       dragging.set(true);
+      if (trackW <= 0) return;
+      mutedMark.set(null);
       thumbScale.set(withSpring(THUMB_GRAB_SCALE, SPRING));
       scheduleOnRN(hapticGrab);
-      if (trackW <= 0) return;
       const x = rtl ? trackW - e.x : e.x;
       grabOffset.set(scrubGrabOffset(x, follow.get() * trackW));
       const f = Math.max(0, Math.min(1, (x + grabOffset.get()) / trackW));
@@ -1674,10 +1678,15 @@ function SolarTimeline({
       // Selection tick when the thumb sweeps past one of the day's prayers. Compared in
       // track space: `f` is where the finger is, and a prayer's place on the track is not
       // its fraction of the day any more.
+      // Re-arm the same landmark after 4 dp of travel. Other prayers stay responsive.
+      const muted = mutedMark.get();
+      const previous = lastHaptic.get();
+      if (muted !== null && Math.abs(previous - muted) * trackW >= 4) mutedMark.set(null);
       for (let i = 0; i < markTracks.length; i++) {
         const m = markTracks[i];
-        if (m === undefined) continue;
-        if ((lastHaptic.get() < m && f >= m) || (lastHaptic.get() > m && f <= m)) {
+        if (m === undefined || m === mutedMark.get()) continue;
+        if ((previous < m && f >= m) || (previous > m && f <= m)) {
+          mutedMark.set(m);
           scheduleOnRN(hapticSelection);
           break;
         }
@@ -1693,16 +1702,18 @@ function SolarTimeline({
         offerScrubStep(f);
       }
     },
-    onFinalize: () => {
+    onFinalize: (event) => {
+      if (!dragging.get()) return;
+      dragging.set(false);
+      if (trackW <= 0) return;
       const f = prog.get();
       // The thumb stays where the finger left it. Handed back to `follow` as it stood, the
       // thumb jumped to the last COMMITTED time — still behind the finger while JS caught
       // up — and then glided forward again.
       follow.set(f);
-      dragging.set(false);
       thumbScale.set(withSpring(1, SPRING));
       // A tap took hold and let go in place: one tick (the grab), not two.
-      if (Math.abs(f - grabbedAt.get()) >= SCRUB_SEND_STEP) scheduleOnRN(hapticRelease);
+      if (!event?.canceled && Math.abs(f - grabbedAt.get()) >= SCRUB_SEND_STEP) scheduleOnRN(hapticRelease);
       // Never dropped, only coalesced: the clock always ends on the finger's last position.
       offerScrubStep(f);
     },

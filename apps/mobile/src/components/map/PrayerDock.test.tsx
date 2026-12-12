@@ -10,6 +10,7 @@ import {
   NIGHT_ORDER,
   NIGHT_SWEDISH_NAMES,
 } from '@/lib/night-times';
+import { makeTimelineWarp } from '@/lib/timeline-warp';
 import * as prayerTimes from '@/lib/prayer-times';
 import { computePrayerTimes, PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
@@ -852,7 +853,7 @@ describe('the scrubber gesture', () => {
     hitSlop?: { bottom?: number };
     onBegin: (e: { x: number }) => void;
     onUpdate: (e: { x: number }) => void;
-    onFinalize: () => void;
+    onFinalize: (event?: { canceled: boolean }) => void;
   };
 
   async function scrubber() {
@@ -924,6 +925,25 @@ describe('the scrubber gesture', () => {
     pan.onFinalize();
     await crossToJs();
     expect(setFraction.mock.calls.length).toBeGreaterThan(afterFirst);
+  });
+
+  it('ignores jitter around a prayer, re-arms after travel and skips a cancelled release', async () => {
+    const haptics = jest.requireActual<typeof import('@/lib/haptics')>('@/lib/haptics');
+    const tick = jest.spyOn(haptics, 'hapticSelection');
+    const release = jest.spyOn(haptics, 'hapticRelease');
+    const { pan } = await scrubber();
+    const { marks, clock } = dockProps(false);
+    const warp = makeTimelineWarp(marks.map(m => m.fraction), clock.dayLength);
+    const x = warp.toTrack(1 / PRAYER_ORDER.length) * 300;
+    pan.onBegin({ x: x - 10 });
+    for (const delta of [1, -1, 1, -1, 2, 8]) pan.onUpdate({ x: x + delta });
+    await crossToJs();
+    expect(tick).toHaveBeenCalledTimes(1);
+    pan.onUpdate({ x: x - 6 });
+    pan.onFinalize({ canceled: true });
+    await crossToJs();
+    expect(tick).toHaveBeenCalledTimes(2);
+    expect(release).not.toHaveBeenCalled();
   });
 
   it('gives a tap one tick and a drag two', async () => {

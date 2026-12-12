@@ -15,7 +15,8 @@ import { clearReminderDraft } from './first-run';
 import { setReminderOrigin } from './analytics/return-setup';
 import { ANALYTICS_EVENTS, analytics, type PermissionSource } from '@/lib/analytics';
 import { storage } from '@/lib/storage';
-import { hapticWarning } from '@/lib/haptics';
+import { useHapticFeedback } from './useHapticFeedback';
+import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { markRemindersDisabled, noteNotificationResolved, recordReminderDenial, REMINDERS_DECLINED_KEY } from '@/lib/notification-hint';
 import {
   type ExactAlarmState,
@@ -67,6 +68,7 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
   const { settings, update } = useSettings();
   const [permission, setPermission] = useState<NotificationPermissionState>('unknown');
   const enabled = settings.notifications.enabled;
+  const beginFeedback = useHapticFeedback(active);
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
@@ -111,6 +113,7 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
       // that fires the notification prompt (the other is the map's notification hint).
       // syncPrayerNotifications deliberately never asks: it runs on every foreground, so
       // prompting from it would spend iOS's single lifetime dialog with no tap behind it.
+      const feedback = beginFeedback();
       const state = await requestNotificationPermission(source);
       // An off tap must win even when the earlier OS prompt answers later.
       if (!isLatestIntent() || (current && !current())) return null;
@@ -123,20 +126,24 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
       if (state === 'denied' || state === 'granted') void noteNotificationResolved();
       if (mounted.current) setPermission(state);
       if (state === 'granted') {
+        // A custom confirmation button owns an outcome. The settings switch already
+        // acknowledged a normal toggle and only needs extra feedback on refusal.
+        if (source !== 'settings') feedback(hapticSuccess);
         void setReminderOrigin(source === 'first_reading' ? 'first_reading' : source.startsWith('settings') ? 'settings' : 'other');
         update((prev) => ({ notifications: { ...(selection ?? prev.notifications), enabled: true } }));
         void analytics.track(ANALYTICS_EVENTS.REMINDERS_TOGGLED, { enabled: true, source });
       } else if (state === 'denied') {
         update(prev => ({ notifications: { ...prev.notifications, enabled: false } }));
         await recordReminderDenial();
-        if (mounted.current) hapticWarning();
+        if (!isLatestIntent() || (current && !current())) return null;
+        feedback(hapticWarning);
       }
       return state;
     },
     // `settings` is deliberately absent: both writes are functional patches that read the
     // latest state themselves, so this callback no longer goes stale when a notification
     // sub-setting changes — and no longer churns identity on every one.
-    [update],
+    [beginFeedback, update],
   );
 
   // Older installs may lack the Android prompt marker. While the switch is on,
