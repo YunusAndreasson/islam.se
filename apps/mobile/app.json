@@ -195,7 +195,8 @@
     },
     "updates": {
       "url": "https://u.expo.dev/ae3f5ac8-8773-4205-b590-ecb11f9a097e",
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "excludeFromBackup": true
     },
     "runtimeVersion": {
       "policy": "appVersion"
