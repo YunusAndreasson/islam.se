@@ -1,4 +1,5 @@
 ---
+import PrayerWeather from "../../components/bonetider/PrayerWeather.astro";
 import PageHead from "../../components/PageHead.astro";
 import PodcastBrandIcon from "../../components/PodcastBrandIcon.astro";
 import { APP_CAMPAIGNS, appStoreUrl, playStoreUrl } from "../../lib/app";
@@ -394,6 +395,7 @@ if (hasScb) {
 		<section class="bt-stad-section bt-stad-idag" id="bt-stad-idag" aria-labelledby="bt-city-title">
 			<PrayerField location={location} variant="full" fixed={true} cityLayout>
 				<Fragment slot="tools">
+					<PrayerWeather />
 					<CityPrayerPlanning location={location} />
 					<div class="bt-app">
 						<div>

@@ -1,4 +1,5 @@
 ---
+import PrayerWeather from "../../components/bonetider/PrayerWeather.astro";
 import { Settings, X } from "@lucide/astro";
 import PrayerField from "../../components/bonetider/PrayerField.astro";
 import PlaceSearch from "../../components/bonetider/PlaceSearch.astro";
@@ -19,6 +20,7 @@ const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Euro
   <section class="today" aria-label="Dagens bönetider">
    <PrayerField location={stockholm} variant="full" fixed={false} caption scheduleFirst>
 		<Fragment slot="under">
+		<PrayerWeather />
 		<div class="bh2-android-app" hidden>
 			<p>
 				Få en påminnelse före nästa bön.

@@ -1,0 +1,16 @@
+<details class="disclosure" data-prayer-weather hidden>
+	<summary>Väder vid nästa bön</summary>
+	<p role="status"></p>
+	<small hidden>
+		Bearbetad prognos från <a href="https://opendata.smhi.se/metfcst/snow1gv1" rel="noreferrer">SMHI</a>{" "}
+		· <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>
+	</small>
+</details>
+
+<style>
+	details { color: var(--color-muted); font: var(--step--2)/1.5 var(--font-heading); }
+	summary { display: list-item; cursor: pointer; min-block-size: var(--tap-target); padding-block: .7rem; }
+	details[open] { padding-block-end: .75rem; }
+	p { margin: 0; color: var(--color-text); }
+	small { font-size: var(--step--3); }
+</style>

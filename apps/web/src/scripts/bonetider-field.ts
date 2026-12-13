@@ -398,6 +398,44 @@ function writeReadout(inst: Instance, now: Date, st: PrayerState, location: Fiel
 		inst.readout.captionDate.textContent = stockholmDateLabel(now);
 	}
 	inst.renderedNextKey = st.nextKey;
+	const weather = inst.el.querySelector<HTMLDetailsElement>("[data-prayer-weather]");
+	if (weather) updateWeather(weather, st, location);
+}
+
+function updateWeather(panel: HTMLDetailsElement, st: PrayerState, location: FieldLocation) {
+	// Sunrise is shown in the timetable but isn't a prayer.
+	const key = st.nextKey === "sunrise" ? "dhuhr" : st.nextKey;
+	const time = st.nextKey === "sunrise" ? st.today.dhuhr.getTime() : st.target;
+	panel.hidden =
+		!Number.isFinite(time) ||
+		location.latitude < 55 ||
+		location.latitude > 70 ||
+		location.longitude < 10 ||
+		location.longitude > 25;
+	const result = panel.querySelector("p");
+	const credit = panel.querySelector("small");
+	if (!(result && credit)) return;
+	const target = [location.latitude, location.longitude, time].join("/");
+	const show = async () => {
+		if (!panel.open || panel.hidden) return;
+		if (panel.dataset.target !== target) {
+			panel.dataset.target = target;
+			result.textContent = "Hämtar prognos …";
+			credit.hidden = true;
+		}
+		const forecast = await import("../lib/bonetider/weather")
+			.then(({ prayerWeather }) => prayerWeather(location, time))
+			.catch(() => undefined);
+		if (!panel.isConnected || panel.ontoggle !== show) return;
+		const day = time === st.today[key].getTime() ? "" : " i morgon";
+		const text = forecast
+			? `${PRAYER_LABELS[key]}${day} kl. ${formatTime(new Date(time))} · ${forecast}`
+			: "Prognosen är inte tillgänglig just nu.";
+		if (result.textContent !== text) result.textContent = text;
+		credit.hidden = !forecast;
+	};
+	panel.ontoggle = show;
+	show();
 }
 
 /** Hide every "use my location" button when the browser has no Geolocation API
