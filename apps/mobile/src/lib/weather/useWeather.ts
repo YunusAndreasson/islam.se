@@ -6,6 +6,9 @@ import { type Bundle, forecastExpiry, HOUR, localForecast, validBundle, validSna
 
 const endpoint = 'https://islam.se/api/weather/v1/';
 const key = 'weather:sweden:v1';
+const QUICK_RETURN_MS = 2 * 60_000;
+
+type ForecastCache = { bundle?: Bundle; checkedAt?: number };
 
 // No place, clock or prayer data crosses this boundary.
 export async function refresh(previous: Bundle | undefined, signal: AbortSignal): Promise<Bundle | undefined> {
@@ -30,7 +33,8 @@ export async function refresh(previous: Bundle | undefined, signal: AbortSignal)
   return validBundle(next, Date.now()) ? next : undefined;
 }
 
-function subscribeToForecast(previous: Bundle | undefined, setBundle: (value: Bundle) => void) {
+function subscribeToForecast(cache: ForecastCache, setBundle: (value: Bundle) => void) {
+  let previous = cache.bundle;
   let stopped = false;
   let controller: AbortController | undefined;
   let timer: ReturnType<typeof setTimeout>;
@@ -43,9 +47,11 @@ function subscribeToForecast(previous: Bundle | undefined, setBundle: (value: Bu
     try {
       const next = await refresh(previous, request.signal);
       if (!stopped && !request.signal.aborted && next) {
-        delay = Math.min(HOUR, Math.max(1000, forecastExpiry(next.forecast) - Date.now()));
+        cache.checkedAt = Date.now();
+        delay = Math.min(HOUR, Math.max(1000, forecastExpiry(next.forecast) - cache.checkedAt));
         if (previous !== next) {
           previous = next;
+          cache.bundle = next;
           setBundle(next);
           await storage.setItem(key, JSON.stringify(next));
         }
@@ -59,7 +65,19 @@ function subscribeToForecast(previous: Bundle | undefined, setBundle: (value: Bu
   async function start() {
     // A previous disk write can have failed. Keep the newer in-memory run
     // across foreground changes, including its ETag for revalidation.
-    if (previous && validWindow(previous.forecast, Date.now())) return update();
+    const now = Date.now();
+    if (previous && validWindow(previous.forecast, now)) {
+      // A quick lock/unlock can reuse a successful check (including a 304).
+      // Anchor the pending refresh to that check so resumes never extend it.
+      const checked = cache.checkedAt;
+      if (checked != null && checked <= now && now - checked < QUICK_RETURN_MS) {
+        const due = Math.min(checked + HOUR, forecastExpiry(previous.forecast));
+        timer = setTimeout(() => { void update(); }, due - now);
+        return;
+      }
+      return update();
+    }
+    cache.checkedAt = undefined;
     previous = undefined;
     try {
       const raw = await storage.getItem(key);
@@ -67,6 +85,7 @@ function subscribeToForecast(previous: Bundle | undefined, setBundle: (value: Bu
         const cached = JSON.parse(raw);
         if (validBundle(cached, Date.now())) {
           previous = cached;
+          cache.bundle = cached;
           setBundle(cached);
         }
       }
@@ -79,21 +98,18 @@ function subscribeToForecast(previous: Bundle | undefined, setBundle: (value: Bu
 
 export function useWeather(enabled: boolean, active: boolean, { latitude, longitude }: LatLng) {
   const clockRevision = useDeviceClockRevision();
-  const latest = useRef<Bundle | undefined>(undefined);
+  const latest = useRef<ForecastCache>({});
   const [bundle, setBundle] = useState<Bundle>();
   useEffect(() => {
     if (!enabled || !active) return;
-    return subscribeToForecast(latest.current, next => {
-      latest.current = next;
-      setBundle(next);
-    });
+    return subscribeToForecast(latest.current, setBundle);
   }, [enabled, active, clockRevision]);
   useEffect(() => {
     if (!bundle) return;
     const now = Date.now();
     const remaining = validWindow(bundle.forecast, now) ? forecastExpiry(bundle.forecast) - now : 0;
     const timeout = setTimeout(() => {
-      if (latest.current === bundle) latest.current = undefined;
+      if (latest.current.bundle === bundle) latest.current.bundle = undefined;
       setBundle(current => current === bundle ? undefined : current);
     }, remaining);
     return () => clearTimeout(timeout);

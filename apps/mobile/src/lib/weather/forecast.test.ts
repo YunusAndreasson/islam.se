@@ -198,7 +198,30 @@ it('rejects malformed or truncated forecast data before using it', async () => {
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
+it('reuses a checked forecast across brief locks without postponing its original refresh', async () => {
+  jest.useFakeTimers({ now: start });
+  const read = jest.spyOn(storage, 'getItem').mockResolvedValue(JSON.stringify(fixture()));
+  const fetch = jest.mocked(global.fetch);
+  fetch.mockClear();
+  fetch.mockResolvedValueOnce({ status: 304 } as Response).mockResolvedValueOnce({ status: 304 } as Response);
+  try {
+    const view = await renderHook((active: boolean) => useWeather(true, active, here), { initialProps: true });
+    await view.rerender(false);
+    await act(async () => { await jest.advanceTimersByTimeAsync(60_000); });
+    await view.rerender(true);
+    expect(view.result.current?.at(Date.now())).toBeDefined();
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await act(async () => { await jest.advanceTimersByTimeAsync(HOUR - 60_000); });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    await view.unmount();
+  } finally {
+    read.mockRestore();
+    jest.useRealTimers();
+  }
+});
+
 it('does not revert to an older run after a disk write failure and resume', async () => {
+  jest.useFakeTimers();
   const old = fixture();
   const now = Date.now();
   old.forecast.start = old.forecast.created = now - HOUR;
@@ -212,12 +235,14 @@ it('does not revert to an older run after a disk write failure and resume', asyn
     const view = await renderHook((active: boolean) => useWeather(true, active, here), { initialProps: true });
     await waitFor(() => expect(view.result.current?.created).toBe(now));
     await view.rerender(false);
+    await act(async () => { await jest.advanceTimersByTimeAsync(120_000); });
     await view.rerender(true);
     expect(fetch.mock.calls[1]?.[1]?.headers).toEqual({ 'If-None-Match': '"fresh"' });
     expect(view.result.current?.created).toBe(now);
     await view.unmount();
   } finally {
     read.mockRestore();
+    jest.useRealTimers();
     save.mockRestore();
   }
 });

@@ -32,6 +32,7 @@ import { type LocationSource, resolveLocation } from './resolve';
 
 // Disk coordinates have no capture time. Only a fix confirmed this session
 // can be current, and a long foreground session also needs to follow travel.
+const QUICK_RESUME_MS = 2 * 60_000;
 const GPS_REFRESH_MS = 30 * 60_000;
 
 type GpsReading = { coords: LatLng; confirmedAt: number | null };
@@ -241,7 +242,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
    *  map now offers a soft-ask card instead (components/map/LocationHint), whose button
    *  is the one thing in the app that prompts. Until then the cached fix and the
    *  Stockholm fallback already keep times on screen, so nothing is blank meanwhile. */
-  const acquireIfPermitted = useCallback(async (isCurrent: () => boolean): Promise<void> => {
+  const acquireIfPermitted = useCallback(async (isCurrent: () => boolean, reuseRecent: boolean): Promise<void> => {
     if (inFlight.current) return;
     inFlight.current = true;
     const generation = resumeGeneration.current;
@@ -257,6 +258,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
         return;
       }
       if (!await allowsAutomaticGps() || !isCurrent()) return;
+      if (reuseRecent) return;
       // Returning from Android's accuracy settings also triggers this refresh.
       // Only a reader-initiated lookup may open that system dialog.
       if (gpsPolicy === 'fresh') {
@@ -305,8 +307,11 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const previousPolicy = useRef(gpsPolicy);
-  const hasFreshConfirmation = useEffectEvent(() =>
-    confirmedAt !== null && Date.now() - confirmedAt < GPS_REFRESH_MS);
+  const hasFreshConfirmation = useEffectEvent((maxAge: number) => {
+    if (confirmedAt === null) return false;
+    const age = Date.now() - confirmedAt;
+    return age >= 0 && age < maxAge;
+  });
   // Mount, resume and expiry share one permission check and in-flight guard.
   // Expiry changes the reading, so the request belongs to this subscription
   // and must survive cleanup of the timer effect below.
@@ -316,13 +321,16 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     if (!settingsReady || locationMode !== 'gps' || gpsPolicy === 'explicit') return;
     let current = true;
     const isCurrent = () => current;
-    const refresh = () => { void acquireIfPermitted(isCurrent); };
+    const refresh = () => { void acquireIfPermitted(isCurrent, false); };
     refreshActiveGps.current = refresh;
     // Finishing the intro switches policies. An immediate second GPS fix can
     // replace the coordinate the reader just confirmed before the grant saves.
-    if (!leavingIntro || !hasFreshConfirmation()) refresh();
+    if (!leavingIntro || !hasFreshConfirmation(GPS_REFRESH_MS)) refresh();
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') refresh();
+      if (state !== 'active') return;
+      // Always recheck permission, including after a visit to system settings.
+      // Only a recent confirmed fix can replace a passive one-shot request.
+      void acquireIfPermitted(isCurrent, gpsPolicy === 'normal' && hasFreshConfirmation(QUICK_RESUME_MS));
     });
     return () => {
       current = false;

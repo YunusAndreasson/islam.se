@@ -15,7 +15,7 @@ import type { LatLng } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
 import { PRAYER_COUNTDOWN_URL } from './links';
-import { buildPayloadAt, liveActivityPayloadAt, type WidgetPayload } from './payload';
+import { activityTargetAt, liveActivityPayloadAt, type ActivityTarget, type WidgetPayload } from './payload';
 
 /** Only show the activity when the next prayer is this close. */
 export const LIVE_ACTIVITY_WINDOW_MS = 60 * 60 * 1000;
@@ -41,14 +41,17 @@ export function isWithinLiveActivityWindow(nextAtMs: number | null, now: number)
  * is what lets {@link syncPrayerLiveActivity} skip a redundant ActivityKit update.
  */
 export function buildPrayerActivityProps(
-  payload: WidgetPayload,
+  payload: WidgetPayload | ActivityTarget,
   now: number,
-  following: WidgetPayload | null = null,
+  following: ActivityTarget | null = null,
 ): PrayerActivityProps | null {
   if (!isWithinLiveActivityWindow(payload.nextAtMs, now)) return null;
-  // A slot from another calculation day has no highlighted row in today's schedule.
-  const nextKey = payload.nextDayKey ?? payload.previousDayNextKey ?? payload.rows.find(row => row.isNext)?.key ??
-    (payload.nextIsTomorrow ? 'fajr' : undefined); // Older payloads omitted the rollover Fajr key.
+  // Older widget payloads omitted the explicit key on rollover.
+  let nextKey = payload.nextKey;
+  if (!nextKey && 'rows' in payload) {
+    nextKey = payload.nextDayKey ?? payload.previousDayNextKey ?? payload.rows.find(row => row.isNext)?.key ??
+      (payload.nextIsTomorrow ? 'fajr' : undefined);
+  }
   if (!nextKey || payload.nextAtMs == null) return null;
   const after = following?.nextAtMs != null ? following : null;
   return {
@@ -77,12 +80,10 @@ export function prayerActivityPropsAt(
   coords: LatLng,
   settings: PrayerSettings,
   now: number,
-  location: string,
-  resolvePayload = buildPayloadAt,
+  payload: ActivityTarget = activityTargetAt(coords, settings, now),
 ): PrayerActivityProps | null {
-  const payload = resolvePayload(coords, settings, now, location);
   if (payload.nextAtMs == null || !isWithinLiveActivityWindow(payload.nextAtMs, now)) return null;
-  const following = buildPayloadAt(coords, settings, payload.nextAtMs + 1, location);
+  const following = activityTargetAt(coords, settings, payload.nextAtMs + 1);
   return buildPrayerActivityProps(payload, now, following);
 }
 
@@ -221,9 +222,8 @@ async function reconcileActivity(
 export async function syncPrayerLiveActivity(
   coords: LatLng,
   settings: PrayerSettings,
-  location: string,
   now: number = Date.now(),
-  { canStart }: ReconcileOptions = { canStart: true },
+  { canStart, current }: ReconcileOptions & { current?: ActivityTarget } = { canStart: true },
 ): Promise<void> {
   if (Platform.OS !== 'ios') return;
   try {
@@ -232,7 +232,7 @@ export async function syncPrayerLiveActivity(
     const { default: PrayerLiveActivity } = await import('../widgets/PrayerLiveActivity');
     await applyPrayerActivity(
       PrayerLiveActivity,
-      prayerActivityPropsAt(coords, settings, now, location, liveActivityPayloadAt),
+      prayerActivityPropsAt(coords, settings, now, current ?? liveActivityPayloadAt(coords, settings, now)),
       { canStart },
     );
   } catch {

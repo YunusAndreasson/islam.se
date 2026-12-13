@@ -121,7 +121,7 @@ import { ensureBasemapCache } from '@/lib/map/offline';
 import { insideLabelBand, visibleLineLabel } from '@/lib/map/visible-line-label';
 import { driftedCamera, projectedContour, solarDrift } from '@/lib/map/line-geometry';
 import { reportProjectionDrift } from '@/lib/map/projection-guard';
-import { solarRenderInstant } from '@/lib/map/solar-render-clock';
+import { idleSolarInterval, solarRenderInstant } from '@/lib/map/solar-render-clock';
 import { exposeMapDevHooks } from '@/lib/map/dev-hooks';
 import { burialGroundForPress, type BurialGround } from '@/lib/burial-grounds';
 import { getMosques, mosqueForPress, type Mosque } from '@/lib/mosques';
@@ -415,6 +415,7 @@ export default function Bonetider() {
   // see useSolarClock's `shouldDefer` for the bound that keeps this from ever sticking.
   const mapMoving = useRef(false);
   const settledZoom = useRef(0);
+  const [idleInterval, setIdleInterval] = useState(0);
   const tapSequence = useRef(0);
   const pendingCard = useRef<{ place: Mosque | BurialGround; sequence: number } | null>(null);
   const movingAtTouchStart = useRef(false);
@@ -757,14 +758,8 @@ export default function Bonetider() {
   // The displayed instant as a fraction of the Stockholm day, on the UI thread, so the
   // wash shader redraws as the day is scrubbed without a React render or basemap re-tile.
   //
-  // Live mode GLIDES instead of stepping: each 30 s tick re-anchors at the true now and
-  // eases linearly toward the PREDICTED next tick (now + LIVE_TICK), so the wash (per
-  // pixel) and the prayer lines (worklet drift in SolarSkiaOverlay) move at the sun's
-  // real rate continuously. Because each segment's target is exactly where the next
-  // tick lands, consecutive segments join seamlessly — withTiming animates from the
-  // current value, so no snap is needed tick-to-tick. A value left STALE (returning
-  // from scrub or a paused background clock) is snapped first, then glides. Scrub mode
-  // pins the value directly — the finger is the clock there.
+  // The wash and prayer lines share wall time. At rest the clock can sleep
+  // between visible changes. Scrubbing pins it to the finger instead.
   const nowFraction = useSharedValue(clock.fraction);
 
   // The launch's soft ask: the ONE question this launch has earned the right to ask, or
@@ -839,39 +834,6 @@ export default function Bonetider() {
     };
   }, [armOffer, locationMode, notificationsEnabled]);
 
-  // The single owner of nowFraction. Keeping every nowFraction write in ONE effect is
-  // deliberate — the React Compiler forbids mutating a shared value across multiple
-  // effects. (It used to share the job with the daybreak intro; see the note at the top.)
-  useEffect(() => {
-    // Live mode GLIDES instead of stepping: each 30 s tick re-anchors at the true now and
-    // eases linearly toward the PREDICTED next tick, so the wash and lines move at the
-    // sun's real rate. A stale value (from a paused/backgrounded clock) is snapped first,
-    // then glides. Scrub mode pins the value directly.
-    if (!mapActive) {
-      cancelAnimation(nowFraction);
-      return;
-    }
-    if (clock.mode === 'live') {
-      const staleBy = Math.abs(nowFraction.get() - clock.fraction);
-      if (staleBy > (2 * LIVE_TICK_MS) / clock.dayLength) nowFraction.set(clock.fraction);
-      const target = Math.min(1, clock.fraction + LIVE_TICK_MS / clock.dayLength);
-      // Exempt from Reduce Motion, deliberately. This is the CLOCK, not an effect: it
-      // carries the displayed instant forward at the sun's own rate, about a pixel a
-      // minute. Under the system setting `withTiming` returns its target at once
-      // (Reanimated's documented reduce-motion behaviour), which would pin the wash and
-      // the lines thirty seconds AHEAD of the true time for the whole tick and then step
-      // them — a map that is both wrong and jerkier than the glide it replaced.
-      nowFraction.set(withTiming(target, {
-        duration: LIVE_TICK_MS,
-        easing: Easing.linear,
-        reduceMotion: ReduceMotion.Never,
-      }));
-    } else {
-      nowFraction.set(clock.fraction);
-    }
-    return () => cancelAnimation(nowFraction);
-  }, [clock.fraction, clock.mode, clock.dayLength, mapActive, nowFraction]);
-
   const sig = computeSignature(settings);
 
   // The map lesson's currently-shown frame — built with the SAME sig, but through
@@ -900,7 +862,7 @@ export default function Bonetider() {
     if (!lesson || !mapLessonPending) return null;
     return lessonFrame ?? demoMoment(demoDayStart(new Date(lessonToday).getFullYear(), lesson.month), settings);
   }, [lesson, mapLessonPending, lessonFrame, lessonToday, settings]);
-  // Own shared value rather than reusing `nowFraction` above — that one's effect is the
+  // Own shared value rather than reusing `nowFraction` — that one's effect is the
   // single owner of the live glide's timing (see its comment), and the lesson's fraction
   // is a plain snap, not a glide, so keeping them apart means neither has to know the
   // other exists.
@@ -1052,6 +1014,39 @@ export default function Bonetider() {
       })) ?? [],
     [solar],
   );
+
+  // The map lesson and the first-run preview have separate clocks. Suspend
+  // wall-time sampling until the live overlays actually consume it.
+  const drawingLiveMap = mapActive && !!solar && !appointment;
+  // The single owner of nowFraction. Keeping every nowFraction write in ONE effect is
+  // deliberate — the React Compiler forbids mutating a shared value across multiple
+  // effects. (It used to share the job with the daybreak intro; see the note at the top.)
+  useEffect(() => {
+    if (!drawingLiveMap) return;
+    if (clock.mode !== 'live') {
+      nowFraction.set(clock.fraction);
+      return;
+    }
+    // Read wall time on each sample so a delayed timer never accumulates drift.
+    // Only the drawing clock changes here. Prayer calculations stay on useSolarClock.
+    const sample = () => Math.min(1, Math.max(0, (Date.now() - clock.dayStart) / clock.dayLength));
+    nowFraction.set(sample());
+    if (idleInterval) {
+      const timer = setInterval(() => nowFraction.set(sample()), idleInterval);
+      return () => clearInterval(timer);
+    }
+    // While moving or zoomed in, start at the actual instant even when a
+    // gesture begins halfway through the current 30-second clock tick.
+    const target = Math.min(1, clock.fraction + LIVE_TICK_MS / clock.dayLength);
+    const remaining = clock.dayStart + target * clock.dayLength - Date.now();
+    if (remaining <= 0) return;
+    nowFraction.set(withTiming(target, {
+      duration: remaining,
+      easing: Easing.linear,
+      reduceMotion: ReduceMotion.Never,
+    }));
+    return () => cancelAnimation(nowFraction);
+  }, [clock.fraction, clock.mode, clock.dayStart, clock.dayLength, drawingLiveMap, nowFraction, idleInterval]);
 
   const openingCamera = useMemo(() => opening && readingHeight
     ? openingSwedenCamera(viewportSize.width, viewportSize.height, readingHeight) : null,
@@ -1460,6 +1455,7 @@ export default function Bonetider() {
   // fitBounds animations alike, and both are moments where a field rebuild is unwelcome.
   const onRegionWillChange = useCallback(() => {
     mapMoving.current = true;
+    setIdleInterval(0);
     tapSequence.current += 1;
   }, []);
 
@@ -1499,6 +1495,7 @@ export default function Bonetider() {
       if (offline) setMapComplete(false);
       const { zoom, bounds } = e.nativeEvent;
       settledZoom.current = zoom;
+      setIdleInterval(idleSolarInterval(zoom));
       const [west, south, east, north] = bounds;
       const vc = viewportCentreFromBounds(west, south, east, north);
       // Feed the overlay the UNPADDED viewport centre (from bounds), not MapLibre's
@@ -1926,11 +1923,7 @@ export default function Bonetider() {
         // stay on — the projection handles zoom exactly.
         touchPitch={false}
         touchRotate={false}
-        // The basemap animates under a Skia canvas that redraws every frame. Left at the
-        // default, iOS picks a frame rate adaptively for the map alone, which can leave
-        // the two layers running at different cadences — the wash gliding at the display's
-        // rate while the tiles beneath it step. Asking for 120 lets both keep up on
-        // ProMotion and high-refresh Android; devices that can't simply cap themselves.
+        // Keep camera gestures in sync with Skia on high-refresh displays.
         preferredFramesPerSecond={120}
         onPress={onMapPress}
         onRegionWillChange={onRegionWillChange}

@@ -2,8 +2,16 @@ import { worldSize } from './projection';
 
 const SOLAR_DAY_MS = 86_400_000;
 const MAX_LAG_MS = 500;
-const MAX_DRIFT_PX = 0.05;
+const MAX_DRIFT_PX = 0.35;
 const FRAME_MS = 16;
+
+/** At rest, a JS timer can advance the shared clock without keeping a display
+ * link running. Reserve some of the subpixel budget for sampling below. At
+ * close zooms use the UI-thread glide (zero) instead of frequent JS wakeups. */
+export function idleSolarInterval(zoom: number): number {
+  const ms = Math.min(2000, 0.25 * SOLAR_DAY_MS / worldSize(zoom));
+  return ms >= 100 ? Math.floor(ms) : 0;
+}
 
 /** Sample the live drawing clock, without changing prayer times or the actual clock.
  *

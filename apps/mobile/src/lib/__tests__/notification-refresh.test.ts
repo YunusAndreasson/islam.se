@@ -212,7 +212,7 @@ describe('the other surfaces the same wake-up refreshes', () => {
     // previous run, so reconciliation cannot be gated on the enabled flag here.
     expect(ongoingSync).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
       notifications: expect.objectContaining({ enabled: false }),
-    }), expect.any(String));
+    }));
   });
 
   // ActivityKit refuses to START an activity from the background. The task may update or
@@ -220,7 +220,7 @@ describe('the other surfaces the same wake-up refreshes', () => {
   it('never asks for a Live Activity to be started', async () => {
     await storage.setItem(SETTINGS_STORAGE_KEY, remindersOff);
     await taskExecutor()();
-    const options = liveActivitySync.mock.calls[0]?.[4];
+    const options = liveActivitySync.mock.calls[0]?.[3];
     expect(options).toEqual({ canStart: false });
   });
 

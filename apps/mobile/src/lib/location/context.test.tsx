@@ -338,6 +338,31 @@ describe('GPS freshness', () => {
     expect(JSON.parse((await AsyncStorage.getItem('lastGpsCoords:v1'))!)).toEqual(gothenburg);
   });
 
+  it('rechecks permission on quick resumes but waits for a new fix until two minutes', async () => {
+    jest.useFakeTimers();
+    const listeners = jest.spyOn(AppState, 'addEventListener');
+    try {
+      jest.mocked(Location.getCurrentPositionAsync)
+        .mockResolvedValueOnce({ coords: stockholm } as never)
+        .mockResolvedValueOnce({ coords: gothenburg } as never);
+      const result = await mountLocation();
+      const change = listeners.mock.calls.at(-1)?.[1];
+      expect(change).toBeDefined();
+      await act(async () => change?.('active'));
+      expect(Location.getForegroundPermissionsAsync).toHaveBeenCalledTimes(2);
+      expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(1);
+      await act(async () => { await jest.advanceTimersByTimeAsync(120_000); });
+      await act(async () => change?.('active'));
+      expect(result.current.coords).toEqual(gothenburg);
+      jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValueOnce(permission('denied') as never);
+      await act(async () => change?.('active'));
+      expect(result.current.locationIsCached).toBe(true);
+      expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(2);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('refreshes after travel, marks a failed fix and avoids background lookups', async () => {
     const original = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
     Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });

@@ -51,7 +51,7 @@ describe('buildPrayerActivityProps', () => {
   it('builds the native countdown for a previous day’s slot and names the following prayer', () => {
     const coords = { latitude: 67.86, longitude: 20.23 };
     const now = Date.parse('2026-06-02T00:01:00+02:00');
-    expect(prayerActivityPropsAt(coords, settings(), now, 'Kiruna')).toMatchObject({
+    expect(prayerActivityPropsAt(coords, settings(), now)).toMatchObject({
       nextKey: 'maghrib',
       nextTime: '00:15',
       followingArabic: PRAYER_LABELS.isha,
@@ -94,13 +94,13 @@ describe('buildPrayerActivityProps', () => {
   // Sunrise stays on the timetable. A countdown must wait for the next obligatory prayer.
   it('targets sunrise only during the last hour of Fajr on iOS', () => {
     const sunrise = ref.sunrise.getTime();
-    const ios = (now: number) => prayerActivityPropsAt(STOCKHOLM, settings(), now, 'Stockholm', liveActivityPayloadAt);
+    const ios = (now: number) => prayerActivityPropsAt(STOCKHOLM, settings(), now, liveActivityPayloadAt(STOCKHOLM, settings(), now));
     expect(ios(sunrise - LIVE_ACTIVITY_WINDOW_MS - 1)).toBeNull();
     expect(ios(sunrise - LIVE_ACTIVITY_WINDOW_MS)).toMatchObject({
       nextKey: 'sunrise', isMarker: true, nextAtMs: sunrise, followingArabic: PRAYER_LABELS.dhuhr,
     });
     expect(ios(sunrise)).toBeNull();
-    expect(prayerActivityPropsAt(STOCKHOLM, settings(), sunrise - 1, 'Stockholm')).toBeNull();
+    expect(prayerActivityPropsAt(STOCKHOLM, settings(), sunrise - 1)).toBeNull();
   });
 
   it('does not start a prayer countdown before sunrise when Ẓuhr is still hours away', () => {

@@ -150,8 +150,7 @@ export function SolarSkiaOverlay({
     return { eotMin, sinDecl: Math.sin(declRad), cosDecl: Math.cos(declRad) };
   }, [dayStart, dayLength]);
 
-  // The real clock keeps gliding at frame rate. Only its drawing sample is bounded:
-  // equal primitive samples suppress downstream path/shader updates at overview zoom.
+  // During a glide, equal drawing samples suppress downstream path/shader updates.
   // The pills read the same sample (MapMarkersOverlay), so they drift with these lines.
   const renderNow = useSolarRenderNow(nowFraction, dayStart, dayLength, camera, preview);
 

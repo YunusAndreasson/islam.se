@@ -9,7 +9,7 @@ import { computePrayerTimes, PRAYER_ORDER } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import { sunAltitudeDeg } from '@/lib/solar/sun';
 import { addZoneDays, startOfZoneDay, zonePrayerDate } from '@/lib/zone-time';
-import { buildPayloadAt, type WidgetPayload, widgetSolarDay } from './payload';
+import { buildPayloadAt, sampleWidgetAt, type WidgetPayload, widgetSolarDay } from './payload';
 
 export type PrayerTimelineEntry = WidgetTimelineEntry<WidgetPayload>;
 
@@ -99,6 +99,7 @@ export function buildTimeline(
 
   const boundaries = new Set<number>([now]);
   const skyUpdates = new Set<number>();
+  const seconds = new Set<number>();
   const horizon = now + SPAN_MS;
 
   // Include both adjacent prayer days. A late Isha can cross into the first
@@ -115,7 +116,7 @@ export function buildTimeline(
       // A single extra entry switches the native timer to seconds. Android
       // controls the format in its provider, independently of this timeline.
       const lastMinute = t - 60_000;
-      if (widgetKit && key !== 'sunrise' && lastMinute > now && lastMinute < horizon) boundaries.add(lastMinute);
+      if (widgetKit && key !== 'sunrise' && lastMinute > now && lastMinute < horizon) seconds.add(lastMinute);
     }
   }
 
@@ -155,6 +156,8 @@ export function buildTimeline(
   }
 
   // Reserve every schedule boundary and expiry before spending slots on artwork.
+  const required = new Set(boundaries);
+  for (const at of seconds) boundaries.add(at);
   for (const at of skyUpdates) {
     if (boundaries.size >= MAX_ENTRIES - 1) break;
     // A nearby later prayer already has the new sky. An earlier one still
@@ -168,13 +171,23 @@ export function buildTimeline(
       boundaries.add(change);
     }
   }
+  const beforePositions = new Set(boundaries);
   if (widgetKit) addSolarPositions(boundaries, coords, now, horizon);
+  let base: WidgetPayload | undefined;
+  let day: ReturnType<typeof widgetSolarDay> | undefined;
   const entries = [...boundaries]
     .sort((a, b) => a - b)
     .slice(0, MAX_ENTRIES - 1)
     .map((at) => {
+      if (widgetKit && base && day && !required.has(at) && at < day.endMs) {
+        const props = sampleWidgetAt(base, coords, at, day);
+        props.sample = seconds.has(at) ? 'seconds' : beforePositions.has(at) ? 'sky' : 'position';
+        return { date: new Date(at), props };
+      }
       const props = buildPayloadAt(coords, settings, at, location, resolveDay, resolveSolar);
       if (widgetKit && props.solar) {
+        base = props;
+        day = resolveSolar(startOfZoneDay(at));
         const { altitude, rising, hourAngle, progress } = props.solar;
         props.solar = { altitude, rising, hourAngle, progress };
       }

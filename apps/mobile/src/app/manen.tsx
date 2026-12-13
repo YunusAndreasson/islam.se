@@ -43,7 +43,7 @@
 // outside the white days — it says so as an observation and offers the offset. Which day the
 // month starts on stays where it belongs, with the reader's mosque.
 import { touchTarget } from '@/theme/touch';
-import { useKeepAwake } from 'expo-keep-awake';
+import { AimKeepAwake } from '@/components/ui/AimKeepAwake';
 import { usePendingBack } from '@/components/nav/usePendingBack';
 import { useReadingColumn } from '@/theme/window-layout';
 import { useIsFocused, useRouter } from 'expo-router';
@@ -221,11 +221,6 @@ function compactHilalText(text: string): string {
 
 export default function Manen() {
   const router = useRouter();
-  // Finding the Moon is done by holding the phone up and standing still, which the
-  // display-sleep timer reads as "nobody is here" — the same betrayal Qibla refuses. It is
-  // held for the whole screen rather than for `sky` alone: the month ring is also a surface
-  // someone stands and reads, and the hook releases on unmount either way.
-  useKeepAwake();
   const { coords } = useLocation();
   const { settings } = useSettings();
   const c = useColors();
@@ -265,6 +260,7 @@ export default function Manen() {
   // pressed: `På himlen`, or the offer the refused state grows below. It is a call and not a
   // flag because Android grants TWO refusals — a boolean would be already-true on the second
   // press, re-run nothing, and leave the reader pressing a dead button.
+  const aiming = focused && mode === 'sky' && !readingAlmanac;
   const {
     status,
     turn,
@@ -276,7 +272,7 @@ export default function Manen() {
     rotation,
     prox,
   } = useAim({
-      active: focused && mode === 'sky',
+      active: aiming,
       request: false,
       bearing: sky.azimuth,
     });
@@ -562,6 +558,7 @@ export default function Manen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
+      {aiming && hasReading && !permissionDenied && !noCompass ? <AimKeepAwake /> : null}
       <View style={styles.background}
         accessibilityElementsHidden={readingAlmanac}
         importantForAccessibility={readingAlmanac ? 'no-hide-descendants' : 'auto'}

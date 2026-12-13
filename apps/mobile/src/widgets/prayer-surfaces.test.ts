@@ -207,6 +207,13 @@ describe('serialized prayer surface layouts', () => {
     },
   );
 
+  it('keeps the absolute time without ticking on the dimmed small widget', () => {
+    const tree = render(PrayerTimesWidget, { ...payload, showSeconds: true },
+      { widgetFamily: 'systemSmall', isLuminanceReduced: true });
+    expect(texts(tree)).toContain(payload.nextTime);
+    expect(nodes(tree).some(node => node.props.countsDown)).toBe(false);
+  });
+
   it('gives the large widget tomorrow’s Fajr and a live countdown', () => {
     const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'systemLarge' });
     expect(texts(tree)).toContain('Fajr i morgon');
@@ -283,8 +290,18 @@ describe('serialized prayer surface layouts', () => {
     expect(texts(tree.banner)).toEqual([activity.arrivedTitle, '19:30']);
     expect(nodes(tree.banner).some(n => 'timerInterval' in n.props)).toBe(false);
   });
-  it.each([false, true])('shows one live countdown and a labelled clock time (dimmed %s)', isLuminanceReduced => {
-    const tree = render(PrayerLiveActivity, activity, { isLuminanceReduced });
+  it.each([{ isLuminanceReduced: true }, { levelOfDetail: 'simplified' }])(
+    'shows only fixed times across Live Activity surfaces in %j', env => {
+      const tree = render(PrayerLiveActivity, activity, env);
+      expect(texts(tree.banner)).toEqual(['ʿIshāʾ', '19:30']);
+      expect(texts(tree.bannerSmall)).toEqual(['ʿIshāʾ', '19:30']);
+      expect(texts(tree.compactTrailing)).toEqual(['19:30']);
+      expect(nodes(tree).some(n => 'timerInterval' in n.props)).toBe(false);
+      const dawn = render(PrayerLiveActivity, { ...activity, isMarker: true, nextTime: '06:20' }, env);
+      expect(texts(dawn.banner)).toEqual(['Fajr slutar', '06:20']);
+    });
+  it('restores a single native countdown and labelled clock time when awake', () => {
+    const tree = render(PrayerLiveActivity, activity, { isLuminanceReduced: false });
     for (const view of [tree.banner, tree.bannerSmall, tree.compactTrailing, tree.expandedBottom]) {
       const timers = nodes(view).filter(n => 'timerInterval' in n.props);
       expect(timers).toHaveLength(1);

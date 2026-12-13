@@ -5,6 +5,7 @@ import { computePrayerTimes, type LatLng, PRAYER_LABELS } from '@/lib/prayer-tim
 import { DEFAULT_SETTINGS, type PrayerSettings } from '@/lib/settings/types';
 import { getDisplayZone, setDisplayZone, startOfZoneDay } from '@/lib/zone-time';
 import { oracleTimes } from '@/test-utils/prayer-oracle';
+import { buildPayloadAt } from './payload';
 import { buildTimeline, MAX_ENTRIES, SPAN_DAYS, SPAN_MS } from './timeline';
 import { at, first, last } from '@/test-utils/at';
 
@@ -38,6 +39,32 @@ describe('buildTimeline', () => {
     const android = buildTimeline(STOCKHOLM, settings(), 'Stockholm', now, false);
     expect(android[0]?.props.solar?.altitudes).toHaveLength(25);
     expect(android.filter(e => e.date.getTime() > morning && e.date.getTime() < ref.dhuhr.getTime())).toHaveLength(0);
+  });
+
+  it('matches full recalculation for every intermediate artwork and timer entry', () => {
+    for (const { date, props } of entries) {
+      if (!props.sample) continue;
+      const full = buildPayloadAt(STOCKHOLM, settings(), date.getTime(), 'Stockholm');
+      const { altitude, rising, hourAngle, progress } = full.solar!;
+      expect(props).toEqual({ ...full, solar: { altitude, rising, hourAngle, progress }, sample: props.sample });
+    }
+  });
+
+  it('lets the circle omit artwork and countdown samples without missing schedule changes', () => {
+    const required = entries.filter(entry => !entry.props.sample);
+    expect(required[0]).toBe(entries[0]);
+    expect(required.at(-1)).toBe(entries.at(-1));
+    expect(required.length).toBeLessThan(entries.length / 2);
+    for (const [index, entry] of entries.entries()) {
+      if (!entry.props.sample) continue;
+      const previous = entries[index - 1]!.props;
+      for (const key of ['nextAtMs', 'previousAtMs', 'prayerDate', 'nextIsTomorrow', 'fajrEndMs'] as const) {
+        expect(entry.props[key]).toBe(previous[key]);
+      }
+    }
+    expect(entries.some(entry => entry.props.sample === 'position')).toBe(true);
+    expect(entries.some(entry => entry.props.sample === 'sky')).toBe(true);
+    expect(entries.some(entry => entry.props.sample === 'seconds')).toBe(true);
   });
 
   it('shares the zone and Fajr end with native views while keeping Ẓuhr next', () => {

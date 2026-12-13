@@ -91,6 +91,9 @@ function PrayerLiveActivityLayout(
   // dim always-on render, not a contrast bug, and the APCA floors that govern
   // theme/tokens.ts deliberately do not reach here.
   const dimmed = environment?.isLuminanceReduced === true;
+  // Always-On and simplified presentations show one fixed deadline. The
+  // environment restores the native timer on wake with no ActivityKit update.
+  const fixedTime = dimmed || environment?.levelOfDetail === 'simplified';
   const C = dimmed
     ? {
         ink: '#b8b2a6', // dimmed cream — primary countdown
@@ -154,7 +157,7 @@ function PrayerLiveActivityLayout(
     // Lock Screen / notification banner — system supplies the material background.
     // Expo's timed ProgressView supplies its own numeric label. Keep just
     // the native Text timer, with the fixed clock time on the quieter row.
-    banner: environment?.levelOfDetail === 'simplified' ? (
+    banner: fixedTime ? (
       <HStack alignment="firstTextBaseline" spacing={12} modifiers={[padding({ all: 16 })]}>
         <Text modifiers={[font({ size: 24, weight: 'bold' }), foregroundStyle(C.highlightText), lineLimit(1), minimumScaleFactor(0.7)]}>
           {stale ? arrived : headline}
@@ -226,7 +229,7 @@ function PrayerLiveActivityLayout(
           {stale ? arrived : headline}
         </Text>
         <Spacer />
-        {stale ? (
+        {stale || fixedTime ? (
           <Text modifiers={[font({ size: 15, weight: 'semibold' }), tabular, foregroundStyle(C.ink)]}>
             {time}
           </Text>
@@ -244,7 +247,7 @@ function PrayerLiveActivityLayout(
       </Text>
     ),
     // Once the prayer has arrived, its clock time: a finished countdown reads 0:00.
-    compactTrailing: stale ? (
+    compactTrailing: stale || fixedTime ? (
       <Text modifiers={[font({ size: 13, weight: 'semibold' }), tabular, foregroundStyle(C.ink)]}>
         {time}
       </Text>
@@ -278,7 +281,7 @@ function PrayerLiveActivityLayout(
         {stale ? time : clock}
       </Text>
     ),
-    expandedBottom: stale ? (
+    expandedBottom: fixedTime ? null : stale ? (
       <HStack spacing={6} alignment="firstTextBaseline">
         {thenLine ? (
           <Text modifiers={[font({ size: 14 }), foregroundStyle(C.inkMuted)]}>{thenLine}</Text>

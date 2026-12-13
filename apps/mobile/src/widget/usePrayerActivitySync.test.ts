@@ -4,6 +4,7 @@ import { AppState, Platform, type AppStateStatus } from 'react-native';
 
 import { DEFAULT_SETTINGS, type PrayerSettings } from '@/lib/settings/types';
 import { oracleTimes } from '@/test-utils/prayer-oracle';
+import { syncAndroidPrayerNotification } from './android-ongoing';
 import { syncPrayerLiveActivity } from './live-activity';
 import { usePrayerActivitySync } from './usePrayerActivitySync';
 
@@ -35,12 +36,12 @@ afterEach(() => {
   jest.restoreAllMocks();
   Object.defineProperty(Platform, 'OS', { configurable: true, value: originalPlatform });
 });
-const mount = () => renderHook(() => usePrayerActivitySync(coords, DEFAULT_SETTINGS, 'Stockholm', true));
+const mount = () => renderHook(() => usePrayerActivitySync(coords, DEFAULT_SETTINGS, true));
 
 describe('foreground Live Activity boundaries', () => {
   it('skips cosmetic changes but reconciles changed prayer calculations', async () => {
     const hook = await renderHook(
-      ({ settings }: { settings: PrayerSettings }) => usePrayerActivitySync(coords, settings, 'Stockholm', true),
+      ({ settings }: { settings: PrayerSettings }) => usePrayerActivitySync(coords, settings, true),
       { initialProps: { settings: DEFAULT_SETTINGS } },
     );
     expect(sync).toHaveBeenCalledTimes(1);
@@ -50,21 +51,30 @@ describe('foreground Live Activity boundaries', () => {
     const changed = { ...cosmetic, madhab: 'hanafi' as const };
     await hook.rerender({ settings: changed });
     expect(sync).toHaveBeenCalledTimes(2);
-    expect(sync).toHaveBeenLastCalledWith(coords, changed, 'Stockholm', expect.any(Number), { canStart: true });
+    expect(sync).toHaveBeenLastCalledWith(coords, changed, expect.any(Number), expect.objectContaining({ canStart: true }));
+    await hook.unmount();
+  });
+  it('clears disabled Android reminders without scheduling more work', async () => {
+    Object.defineProperty(Platform, 'OS', { configurable: true, value: 'android' });
+    const settings = { ...DEFAULT_SETTINGS, notifications: { ...DEFAULT_SETTINGS.notifications, enabled: false } };
+    const hook = await renderHook(() => usePrayerActivitySync(coords, settings, true));
+    expect(syncAndroidPrayerNotification).toHaveBeenCalledTimes(1);
+    await act(async () => { jest.advanceTimersByTime(4 * 3_600_000); });
+    expect(syncAndroidPrayerNotification).toHaveBeenCalledTimes(1);
     await hook.unmount();
   });
   it('reconciles after the prayer without requiring another foreground event', async () => {
     const hook = await mount();
     expect(sync).toHaveBeenCalledTimes(1);
     await act(async () => { jest.advanceTimersByTime(30 * 60_000 + 1000); });
-    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, 'Stockholm', at + 1000, { canStart: true });
+    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, at + 1000, expect.objectContaining({ canStart: true }));
     await hook.unmount();
   });
   it('enters the one-hour window while the app remains open', async () => {
     jest.setSystemTime(at - 90 * 60_000);
     const hook = await mount();
     await act(async () => { jest.advanceTimersByTime(30 * 60_000); });
-    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, 'Stockholm', at - 60 * 60_000, { canStart: true });
+    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, at - 60 * 60_000, expect.objectContaining({ canStart: true }));
     await hook.unmount();
   });
   it('enters the sunrise window while Fajr is active', async () => {
@@ -72,18 +82,20 @@ describe('foreground Live Activity boundaries', () => {
     jest.setSystemTime(start - 60_000);
     const hook = await mount();
     await act(async () => { jest.advanceTimersByTime(60_000); });
-    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, 'Stockholm', start, { canStart: true });
+    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, start, expect.objectContaining({ canStart: true }));
     await hook.unmount();
   });
   it('stops the foreground timer while suspended and refreshes on return', async () => {
     const hook = await mount();
-    await act(async () => { stateListener?.('background'); });
-    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, 'Stockholm', expect.any(Number), { canStart: false });
     const count = sync.mock.calls.length;
+    expect(sync.mock.calls[0]?.[3]?.current?.nextAtMs).toBe(at);
+    await act(async () => { stateListener?.('inactive'); });
+    await act(async () => { stateListener?.('background'); });
     await act(async () => { jest.advanceTimersByTime(35 * 60_000); });
     expect(sync).toHaveBeenCalledTimes(count);
     await act(async () => { stateListener?.('active'); });
-    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, 'Stockholm', expect.any(Number), { canStart: true });
+    expect(sync).toHaveBeenCalledTimes(count + 1);
+    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, expect.any(Number), expect.objectContaining({ canStart: true }));
     await hook.unmount();
   });
 });

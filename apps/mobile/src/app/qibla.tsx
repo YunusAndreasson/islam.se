@@ -29,7 +29,7 @@
 // Moon's `På himlen` dial became the second instrument that needed all of it. What
 // is left in this file is the qibla's own drawing and its own words.
 import { touchTarget } from '@/theme/touch';
-import { useKeepAwake } from 'expo-keep-awake';
+import { AimKeepAwake } from '@/components/ui/AimKeepAwake';
 import { useReadingColumn } from '@/theme/window-layout';
 import { useIsFocused, useRouter } from 'expo-router';
 import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
@@ -119,12 +119,6 @@ function statusLine(
 
 export default function Qibla() {
   const router = useRouter();
-  // Aligning with the qibla is the one thing in this app you do by holding the phone
-  // perfectly still and looking at it — which is exactly what the display-sleep timer reads
-  // as "nobody is here". Being dimmed out mid-turn, on the screen whose entire job is to be
-  // watched while you rotate, is the sort of small betrayal that makes an app feel unfinished.
-  // Scoped to this screen: the hook releases on unmount, and the sheet unmounts on dismiss.
-  useKeepAwake();
   const { coords, label, source, locationIsCached } = useLocation();
   const origin = locationIsCached ? `Senast känd plats · ${label}` : source === 'default' ? label : null;
   const { settings } = useSettings();
@@ -191,8 +185,9 @@ export default function Qibla() {
     });
     return () => { active = false; subscription.remove(); };
   }, [focused, refused]);
-  const { status, turn, noCompass, permissionDenied, rotation, prox } = useAim({
-    active: focused && compassOn,
+  const aiming = focused && compassOn && !refused;
+  const { status, turn, noCompass, permissionDenied, hasReading, rotation, prox } = useAim({
+    active: aiming,
     request: false,
     bearing,
     permissionSource: 'qibla',
@@ -297,6 +292,7 @@ export default function Qibla() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
+      {aiming && hasReading && !permissionDenied && !noCompass ? <AimKeepAwake /> : null}
       {/* This screen is a sheet over the map — a persistent ✕ dismisses back to it. */}
       <ModalBar variant="close" fallback="/bonetider" />
       <ScrollView contentContainerStyle={[styles.content, column]}>

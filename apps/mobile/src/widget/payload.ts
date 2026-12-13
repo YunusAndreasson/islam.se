@@ -89,6 +89,8 @@ export interface WidgetPayload {
   /** Its epoch ms, for the widget's live relative countdown (null if unresolved). */
   nextAtMs: number | null;
   showSeconds?: boolean;
+  /** Optional timeline samples. Never set on a prayer, midnight, initial or expiry entry. */
+  sample?: 'seconds' | 'sky' | 'position';
   /** True when the event occurs on tomorrow's civil date in the display zone. */
   nextIsTomorrow: boolean;
   nextKey?: PrayerKey;
@@ -107,24 +109,30 @@ export interface WidgetPayload {
   theme: ThemePreference;
 }
 
-/**
- * Build the widget payload as of the instant `atMs`, for `coords`/`settings`.
- * The next prayer is the first slot strictly after `atMs`, including occurrences
- * across adjacent prayer dates. The timeline shares one location label.
- */
-export function buildPayloadAt(
-  coords: LatLng,
-  settings: PrayerSettings,
-  atMs: number,
-  location: string,
-  resolveDay?: DayResolver,
-  resolveSolar?: (startMs: number) => WidgetSolarDay,
-  surface: 'widget' | 'liveActivity' = 'widget',
-): WidgetPayload {
-  // Default resolver computes directly; buildTimeline passes a per-day-cached one so a
-  // timeline's many entries on the same calendar day share a single adhan computation.
-  const compute = resolveDay ?? ((d: Date) => computePrayerTimes(coords, d, settings));
-  const date = new Date(atMs);
+function solarSample(coords: LatLng, atMs: number, day: WidgetSolarDay) {
+  const { altDeg: altitude, haDeg: hourAngle } = sunPositionDeg(coords.latitude, coords.longitude, new Date(atMs));
+  const rising = sunAltitudeDeg(coords.latitude, coords.longitude, new Date(atMs + 60_000)) > altitude;
+
+  return { hourAngle, progress: (atMs - day.startMs) / (day.endMs - day.startMs), altitude, rising };
+}
+
+// Between required entries all prayer rows, labels and dates are identical.
+// Only the artwork and the native timer precision can change.
+export function sampleWidgetAt(base: WidgetPayload, coords: LatLng, atMs: number, day: WidgetSolarDay): WidgetPayload {
+  const solar = solarSample(coords, atMs, day);
+  return {
+    ...base,
+    sky: skyAt(solar.altitude, solar.rising),
+    solar,
+    ...(showSeconds(base.nextKey, base.nextAtMs, atMs) ? { showSeconds: true } : {}),
+  };
+}
+
+function showSeconds(key: PrayerKey | undefined, target: number | null, now: number) {
+  return target != null && key !== 'sunrise' && target - now <= 60_000;
+}
+
+function prayerWindow(atMs: number, compute: DayResolver) {
   // The Stockholm calendar day, as a local Date carrying its Y/M/D — the same civil
   // day every other label uses. formatHijri reads local date FIELDS, so passing the
   // raw instant would read the DEVICE's calendar day instead: on a phone outside
@@ -140,7 +148,28 @@ export function buildPayloadAt(
   // At its starting instant a prayer becomes current. The app's general
   // next-prayer query is inclusive, so advance its instant by one millisecond here.
   const fajrEnd = activeFajrEnd(atMs, [previousTimes, times, tomorrowTimes]);
-  const next = (surface === 'liveActivity' ? fajrEnd : null) ?? selectNextPrayer(times, tomorrowTimes, atMs + 1, previousTimes);
+  const next = selectNextPrayer(times, tomorrowTimes, atMs + 1, previousTimes);
+  return { civilDay, times, tomorrow, tomorrowTimes, previousTimes, fajrEnd, next };
+}
+
+/**
+ * Build the widget payload as of the instant `atMs`, for `coords`/`settings`.
+ * The next prayer is the first slot strictly after `atMs`, including occurrences
+ * across adjacent prayer dates. The timeline shares one location label.
+ */
+export function buildPayloadAt(
+  coords: LatLng,
+  settings: PrayerSettings,
+  atMs: number,
+  location: string,
+  resolveDay?: DayResolver,
+  resolveSolar?: (startMs: number) => WidgetSolarDay,
+): WidgetPayload {
+  // Default resolver computes directly; buildTimeline passes a per-day-cached one so a
+  // timeline's many entries on the same calendar day share a single adhan computation.
+  const compute = resolveDay ?? ((d: Date) => computePrayerTimes(coords, d, settings));
+  const date = new Date(atMs);
+  const { civilDay, times, tomorrow, tomorrowTimes, previousTimes, fajrEnd, next } = prayerWindow(atMs, compute);
   let current: { key: PrayerKey; at: number; today: boolean } | undefined;
   for (const [day, today] of [[previousTimes, false], [times, true], [tomorrowTimes, false]] as const) {
     for (const key of PRAYER_ORDER) {
@@ -151,9 +180,7 @@ export function buildPayloadAt(
 
   const dayStart = startOfZoneDay(atMs);
   const solarDay = resolveSolar?.(dayStart) ?? widgetSolarDay(coords, dayStart);
-  const { altDeg: altitude, haDeg: hourAngle } = sunPositionDeg(coords.latitude, coords.longitude, date);
-  const rising = sunAltitudeDeg(coords.latitude, coords.longitude, new Date(atMs + 60_000)) > altitude;
-
+  const solar = solarSample(coords, atMs, solarDay);
   const nextArabic = next ? PRAYER_LABELS[next.key] : '';
   const nextSwedish = next ? PRAYER_SWEDISH_NAMES[next.key] : '';
   const nextTime = next ? formatTime(new Date(next.at)) : '–';
@@ -188,29 +215,38 @@ export function buildPayloadAt(
     rows,
     ...(next ? { nextKey: next.key } : {}),
     ...(current ? { previousAtMs: current.at } : {}),
-    sky: skyAt(altitude, rising),
+    sky: skyAt(solar.altitude, solar.rising),
     nextArabic,
     nextSwedish,
     nextTime,
     nextAtMs,
-    ...(next && next.key !== 'sunrise' && next.at - atMs <= 60_000 ? { showSeconds: true } : {}),
+    ...(showSeconds(next?.key, nextAtMs, atMs) ? { showSeconds: true } : {}),
     nextIsTomorrow,
     tomorrowFajr,
-    solar: {
-      ...solarDay,
-      hourAngle,
-      progress: (atMs - dayStart) / (solarDay.endMs - dayStart),
-      altitude,
-      rising,
-    },
+    solar: { ...solarDay, ...solar },
     ...(next?.nextDay ? { nextDayKey: next.key } : {}),
     ...(next?.previousDay ? { previousDayNextKey: next.key } : {}),
     theme: settings.theme,
   };
 }
 
-// Only iOS Live Activities count down to the end of Fajr. Use the same target
-// for the foreground wake-up and the banner, including at the sunrise boundary.
-export function liveActivityPayloadAt(coords: LatLng, settings: PrayerSettings, now: number, location: string) {
-  return buildPayloadAt(coords, settings, now, location, undefined, undefined, 'liveActivity');
+// The countdown needs just one event. Avoid constructing a widget schedule,
+// Hijri date and a full day of solar samples for each activity reconciliation.
+export type ActivityTarget = Pick<WidgetPayload, 'nextKey' | 'nextArabic' | 'nextSwedish' | 'nextTime' | 'nextAtMs'>;
+
+export function activityTargetAt(coords: LatLng, settings: PrayerSettings, atMs: number, includeFajrEnd = false): ActivityTarget {
+  const window = prayerWindow(atMs, d => computePrayerTimes(coords, d, settings));
+  const next = (includeFajrEnd && window.fajrEnd) || window.next;
+  return {
+    nextKey: next?.key,
+    nextArabic: next ? PRAYER_LABELS[next.key] : '',
+    nextSwedish: next ? PRAYER_SWEDISH_NAMES[next.key] : '',
+    nextTime: next ? formatTime(new Date(next.at)) : '–',
+    nextAtMs: next?.at ?? null,
+  };
+}
+
+// Only iOS Live Activities count down to the end of Fajr.
+export function liveActivityPayloadAt(coords: LatLng, settings: PrayerSettings, now: number) {
+  return activityTargetAt(coords, settings, now, true);
 }

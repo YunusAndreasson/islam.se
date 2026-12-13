@@ -4,9 +4,10 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { useKeepAwake } from 'expo-keep-awake';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
-import type { ReactElement, ReactNode } from 'react';
+import { useEffect, type ReactElement, type ReactNode } from 'react';
 import { BackHandler, useWindowDimensions } from 'react-native';
 
 import Manen from '@/app/manen';
@@ -264,6 +265,28 @@ describe('Månen', () => {
     await fireEvent.press(screen.getByRole('button', { name: /Öppna kalendern/ }));
     expect(router.dismissTo).toHaveBeenCalledWith({ pathname: '/bonetider', params: { calendar: 'open' } });
     expect(screen.queryByRole('button', { name: 'Stäng månaden' })).toBeNull();
+  });
+
+  it('releases the heading sensor and display wake lock when reading lunar details', async () => {
+    const release = jest.fn();
+    const remove = jest.fn();
+    jest.mocked(useKeepAwake).mockImplementation(function useMockKeepAwake() {
+      useEffect(() => () => { release(); }, []);
+    });
+    try {
+      jest.mocked(Location.watchHeadingAsync).mockImplementation(async cb => {
+        cb({ trueHeading: 42, magHeading: 42, accuracy: 3 });
+        return { remove };
+      });
+      await renderSettled(withProviders(<Manen />));
+      await waitFor(() => expect(useKeepAwake).toHaveBeenCalled());
+      expect(release).not.toHaveBeenCalled();
+      await fireEvent.press(screen.getByRole('button', { name: 'Månens detaljer' }));
+      await waitFor(() => expect(release).toHaveBeenCalled());
+      expect(remove).toHaveBeenCalled();
+    } finally {
+      jest.mocked(useKeepAwake).mockReset();
+    }
   });
 
   it('names the side to turn toward, and counts the turn down', async () => {

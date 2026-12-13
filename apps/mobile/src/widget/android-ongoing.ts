@@ -10,6 +10,7 @@ import type { LatLng } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
 import { PRAYER_COUNTDOWN_URL } from './links';
+import type { ActivityTarget } from './payload';
 import { prayerActivityPropsAt } from './live-activity';
 
 const NOTIFICATION_ID = 'prayer-upcoming';
@@ -70,8 +71,8 @@ export function applyOngoingPrayerNotification(
 export async function syncAndroidPrayerNotification(
   coords: LatLng,
   settings: PrayerSettings,
-  location: string,
   now: number = Date.now(),
+  current?: ActivityTarget,
 ): Promise<void> {
   if (Platform.OS !== 'android') return;
   const generation = ++syncGeneration;
@@ -79,7 +80,7 @@ export async function syncAndroidPrayerNotification(
     const { default: api } = await import('../widgets/PrayerOngoingNotification');
     let props: PrayerActivityProps | null = null;
     if (settings.notifications.enabled && await getNotificationPermissionState() === 'granted') {
-      props = prayerActivityPropsAt(coords, settings, now, location);
+      props = prayerActivityPropsAt(coords, settings, now, current);
       if (props && !isAlertEnabled(settings.notifications, props.nextKey)) props = null;
     }
     if (props && !channelCreated) {

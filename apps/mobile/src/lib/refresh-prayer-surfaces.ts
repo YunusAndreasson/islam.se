@@ -30,11 +30,11 @@ export async function refreshPrayerSurfaces(): Promise<boolean> {
   const alertsReady = await syncPrayerNotifications(coords, settings);
 
   if (fix === undefined) {
-    await syncAndroidPrayerNotification(coords, settings, label);
+    await syncAndroidPrayerNotification(coords, settings);
     return false;
   }
   await syncPrayerWidget(coords, settings, label);
-  await syncPrayerLiveActivity(coords, settings, label, Date.now(), { canStart: false });
-  await syncAndroidPrayerNotification(coords, settings, label);
+  await syncPrayerLiveActivity(coords, settings, Date.now(), { canStart: false });
+  await syncAndroidPrayerNotification(coords, settings);
   return alertsReady;
 }

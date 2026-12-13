@@ -230,10 +230,10 @@ function WidgetSync() {
 
 // Owns foreground entry/expiry boundaries for both native prayer surfaces.
 function PrayerActivitySync() {
-  const { coords, label, locationReady } = useLocation();
+  const { coords, locationReady } = useLocation();
   const { settings, settingsReady } = useSettings();
   const cancelling = Platform.OS === 'android' && !settings.notifications.enabled;
-  usePrayerActivitySync(coords, settings, label, settingsReady && (locationReady || cancelling));
+  usePrayerActivitySync(coords, settings, settingsReady && (locationReady || cancelling));
   return null;
 }
 

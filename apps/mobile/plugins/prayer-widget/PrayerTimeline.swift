@@ -53,24 +53,40 @@ extension PrayerTimesWidgetTimelineEntry {
   static func scheduled(_ entries: [Self], family: WidgetFamily, now: Date) -> [Self] {
     guard let first = entries.lastIndex(where: { $0.date <= now }) else { return entries }
     let circle = family == .accessoryCircular
+    // Keep the latest snapshot even when it happens to be a solar sample.
+    // Older stored timelines have no sample tag and retain every boundary.
+    var visible = [entries[first]]
+    for entry in entries.dropFirst(first + 1) {
+      if let sample = entry.props?["sample"] as? String {
+        if circle || family == .accessoryInline || family == .accessoryRectangular { continue }
+        // The small tile's sun travels only a few points per hour. Keep all
+        // changes of sky phase and the exact start of the final minute.
+        if family == .systemSmall, sample == "position", let last = visible.last,
+           entry.date.timeIntervalSince(last.date) < 1500 { continue }
+      }
+      visible.append(entry)
+    }
     var result: [Self] = []
-    for index in first..<entries.count {
-      let entry = entries[index]
+    for (index, entry) in visible.enumerated() {
       result.append(entry)
-      guard index + 1 < entries.count, let next = entry.instant("nextAtMs") else { continue }
-      let end = min(entries[index + 1].date, next)
+      guard index + 1 < visible.count, let next = entry.instant("nextAtMs") else { continue }
+      let end = min(visible[index + 1].date, next)
       var candidates: [Date] = []
       if circle {
-        // More detail today. Retain the full offline horizon even if the
-        // operating system defers its next opportunity to refresh.
-        let step: TimeInterval = entry.date.timeIntervalSince(now) < 86400 ? 600 : 1800
+        // A static stroke needs no per-minute timer. Budget 12 steps per
+        // prayer interval today, six later, including long overnight gaps.
+        guard let start = entry.instant("previousAtMs"), start <= entry.date, next > start else { continue }
+        let today = entry.date.timeIntervalSince(now) < 86400
+        let step = max(today ? 900.0 : 1800.0, next.timeIntervalSince(start) / (today ? 12 : 6))
+        // A reload mid-interval must not enqueue hours of past ring samples.
         var tick = entry.date.addingTimeInterval(step)
         while tick < end {
-          candidates.append(tick)
+          if tick > now { candidates.append(tick) }
           tick = tick.addingTimeInterval(step)
         }
       } else if family == .systemSmall || family == .systemMedium || family == .systemLarge {
-        candidates = [next.addingTimeInterval(-1800), next.addingTimeInterval(-600)]
+        candidates = [next.addingTimeInterval(-600)]
+        if family != .systemSmall { candidates.append(next.addingTimeInterval(-1800)) }
         if let dawn = entry.instant("fajrEndMs") {
           candidates.append(dawn.addingTimeInterval(-600))
         }

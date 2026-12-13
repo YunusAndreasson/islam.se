@@ -184,7 +184,7 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
           {sun}
         </HStack>
         {name ? clock(time, 36) : null}
-        {countdown(14)}
+        {env.isLuminanceReduced ? null : countdown(14)}
         <Spacer minLength={0} />
         {context}
       </VStack>
