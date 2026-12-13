@@ -151,6 +151,7 @@ import { gridForDay } from '@/lib/solar/grid-cache';
 import { polarBoundaryFor } from '@/lib/solar/sun';
 import { LIVE_TICK_MS, useSolarClock } from '@/lib/solar/useSolarClock';
 import { addZoneDays, startOfZoneDay, zoneDayLength, zonePrayerDate } from '@/lib/zone-time';
+import { activeFajrEnd, cityComparison } from '@/lib/prayer-summary';
 import { adjacentPrayer, widgetPrayer, type PrayerSelection } from '@/lib/prayer-preview';
 import { PRAYER_COUNTDOWN_URL } from '@/widget/links';
 import { motion, radius, space, type } from '@/theme/tokens';
@@ -1241,6 +1242,26 @@ export default function Bonetider() {
     ? selectNextPrayer(preview.times, preview.tomorrow, selectionTime, preview.yesterday)
     : next;
 
+  const fajrEnd = clock.mode === 'live' ? activeFajrEnd(clock.now, [
+    preview?.yesterday ?? previousTimes, dockTimes, preview?.tomorrow ?? tomorrowTimes,
+  ]) : null;
+  const summary = fajrEnd ?? dockNext;
+  let comparison: string | undefined;
+  if (cityPin && cityPin === previewPlace && preview && !locationIsFallback && place && !locationIsCached) {
+    // A selected instant can survive a city switch. Only use it if it belongs
+    // to the displayed city's timetable, including an explicit Shurūq tap.
+    const schedule = selectedPrayer?.scheduleStart ?? clock.dayStart;
+    const displayed = schedule < clock.dayStart ? preview.yesterday
+      : schedule > clock.dayStart ? preview.tomorrow : preview.times;
+    if (selectedPrayer && displayed[selectedPrayer.key].getTime() === selectedPrayer.at) {
+      const home = schedule < clock.dayStart ? previousTimes : schedule > clock.dayStart ? tomorrowTimes : userTimes;
+      comparison = cityComparison(selectedPrayer, home, placeLabel);
+    } else if (summary) {
+      const home = summary.previousDay ? previousTimes : summary.nextDay ? tomorrowTimes : userTimes;
+      comparison = cityComparison(summary, home, placeLabel);
+    }
+  }
+
   const [weatherOpen, setWeatherOpen] = useState(false);
   const forecast = useWeather(settingsReady && settings.showWeather && mapPainted && !mapLessonPending,
     appActive, previewPlace ?? coords);
@@ -1322,7 +1343,7 @@ export default function Bonetider() {
   const [arrival, setArrival] = useState<PrayerArrival | null>(null);
   const localAt = next?.at;
   const localKey = next?.key;
-  const boundary = Math.min(localAt ?? Infinity, dockNext?.at ?? Infinity);
+  const boundary = Math.min(localAt ?? Infinity, dockNext?.at ?? Infinity, fajrEnd?.at ?? Infinity);
   const resetClock = clock.reset;
   useEffect(() => {
     if (!mapActive || clock.mode !== 'live' || !Number.isFinite(boundary)) return;
@@ -2182,6 +2203,7 @@ export default function Bonetider() {
           forecast={localWeather}
           marks={marks}
           next={dockNext}
+          summary={summary}
           locationLabel={previewPlace ? placeTitle(previewPlace) : placeLabel}
           locationIsCached={!previewPlace && locationIsCached}
           onReturnToLive={returnToLive}
@@ -2299,6 +2321,7 @@ export default function Bonetider() {
       {cityPreview.destination && <CityPreviewStatus
         name={placeTitle(cityPreview.destination)}
         arriving={!cityPin}
+        comparison={comparison}
         fajr={Number.isFinite(dockTimes.fajr.getTime()) ? formatTime(dockTimes.fajr) : 'kan inte beräknas'}
         top={hintTop}
         reduceMotion={reduceCityMotion}

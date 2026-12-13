@@ -11,7 +11,7 @@ import {
   LIVE_ACTIVITY_WINDOW_MS,
   prayerActivityPropsAt,
 } from './live-activity';
-import { buildPayloadAt } from './payload';
+import { buildPayloadAt, liveActivityPayloadAt } from './payload';
 
 const STOCKHOLM: LatLng = { latitude: 59.3293, longitude: 18.0686 };
 const KIRUNA: LatLng = { latitude: 67.8558, longitude: 20.2253 };
@@ -92,6 +92,17 @@ describe('buildPrayerActivityProps', () => {
   });
 
   // Sunrise stays on the timetable. A countdown must wait for the next obligatory prayer.
+  it('targets sunrise only during the last hour of Fajr on iOS', () => {
+    const sunrise = ref.sunrise.getTime();
+    const ios = (now: number) => prayerActivityPropsAt(STOCKHOLM, settings(), now, 'Stockholm', liveActivityPayloadAt);
+    expect(ios(sunrise - LIVE_ACTIVITY_WINDOW_MS - 1)).toBeNull();
+    expect(ios(sunrise - LIVE_ACTIVITY_WINDOW_MS)).toMatchObject({
+      nextKey: 'sunrise', isMarker: true, nextAtMs: sunrise, followingArabic: PRAYER_LABELS.dhuhr,
+    });
+    expect(ios(sunrise)).toBeNull();
+    expect(prayerActivityPropsAt(STOCKHOLM, settings(), sunrise - 1, 'Stockholm')).toBeNull();
+  });
+
   it('does not start a prayer countdown before sunrise when Ẓuhr is still hours away', () => {
     const now = ref.sunrise.getTime() - 10 * 60_000;
     const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');

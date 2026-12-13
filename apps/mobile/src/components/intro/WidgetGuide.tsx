@@ -1,3 +1,4 @@
+import { touchTarget } from '@/theme/touch';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -34,6 +35,8 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
   const colors = payload.sky?.[scheme];
   const small = size === 'Liten';
   const large = size === 'Stor';
+  const sunSize = small ? 14 : 24;
+  const altitude = payload.solar?.altitude ?? 0;
   const google = Platform.OS === 'android';
   const [mode, setMode] = useState<'loading' | 'pin' | 'manual'>(google ? 'loading' : 'manual');
   const [busy, setBusy] = useState(false);
@@ -132,8 +135,11 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
                 </View>
                 {colors && <View style={[styles.horizon, { backgroundColor: colors[2] }, small && styles.smallHorizon]}>
                   <View style={[styles.sun, { backgroundColor: colors[2],
-                    transform: [{ translateY: -Math.max(-8, Math.min(20, (payload.solar?.altitude ?? 0) * 0.4)) },
-                      { scale: (payload.solar?.altitude ?? 0) < -12 ? 0.25 : small ? 0.55 : 1 }] }]} />
+                    transform: [
+                      { translateX: sunSize * 0.48 * Math.sin((payload.solar?.hourAngle ?? 0) * Math.PI / 180) },
+                      { translateY: -sunSize * 0.55 * Math.max(-0.65, Math.min(1, altitude / 48)) },
+                      { scale: sunSize / 24 * (altitude < -12 ? 0.2 : 0.68) },
+                    ] }]} />
                 </View>}
               </View>
               {small ? <Text numberOfLines={1} style={[type.caption, ink]}>{label}</Text> : (
@@ -194,7 +200,7 @@ const styles = StyleSheet.create({
   context: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: space.xs },
   hero: { flex: 1, gap: 2 },
   choices: { flexDirection: 'row', borderRadius: radius.lg, padding: 3 },
-  choice: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg },
+  choice: { flex: 1, minHeight: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg },
   horizon: { width: 52, height: 1, alignItems: 'center', justifyContent: 'center' },
   smallHorizon: { position: 'absolute', right: 0, top: 16, width: 26 },
   sun: { width: 24, height: 24, borderRadius: radius.round },

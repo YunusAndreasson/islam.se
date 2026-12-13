@@ -19,6 +19,11 @@ import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { useReturnSetup } from './useReturnSetup';
 import { FIRST_OPEN_KEY, resetAppAnalyticsForTests, useAppAnalytics } from './useAppAnalytics';
 
+jest.mock('../reporting', () => ({
+  reporting: () => ({ usageSince: 1, diagnostics: false }),
+  observeReporting: jest.fn(),
+}));
+
 const SETTINGS_KEY = 'prayerSettings:v1';
 const GPS_CACHE_KEY = 'lastGpsCoords:v1';
 

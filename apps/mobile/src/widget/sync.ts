@@ -37,7 +37,7 @@ export function toPropertyList<T>(value: T): T {
   return out as T;
 }
 
-/** Replenish the five-day horizon at most once per quarter-hour for unchanged inputs. */
+/** Replenish the seven-day horizon at most once per quarter-hour for unchanged inputs. */
 export const WIDGET_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
 
 interface WidgetLoaders {

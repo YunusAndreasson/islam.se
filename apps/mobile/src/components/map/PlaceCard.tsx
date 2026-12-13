@@ -10,6 +10,7 @@
 // distance; a meta line only when the record has facts for one; the directions button; and
 // ONE quiet text link under it. The card keeps one primary action, and the link reads as
 // subordinate to it — a second button would split the card's attention in two.
+import { touchTarget } from '@/theme/touch';
 import { useCardInsets } from '@/theme/window-layout';
 import { useMemo } from 'react';
 import { type LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -179,7 +180,7 @@ function makeStyles(c: Palette) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: space.sm,
-      minHeight: 44,
+      minHeight: touchTarget,
       paddingHorizontal: space.lg,
       borderRadius: radius.round,
       backgroundColor: c.accent,

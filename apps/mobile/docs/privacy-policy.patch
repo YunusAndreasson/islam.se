@@ -1,0 +1,69 @@
+--- a/apps/web/src/pages/integritetspolicy.astro
++++ b/apps/web/src/pages/integritetspolicy.astro
+@@ -3,7 +3,7 @@
+ import SectionOrnament from "../components/SectionOrnament.astro";
+ import { breadcrumbList, webPageJsonLd } from "../lib/jsonld";
+ 
+-const updated = "21 november 2026";
++const updated = "13 december 2026";
+ ---
+ 
+ <ArticlePage
+@@ -33,8 +33,11 @@
+ 				personuppgifter.
+ 			</p>
+ 			<p>
+-				Appen skickar anonym användningsstatistik till Mixpanel. Sentry tar emot
+-				felrapporter och anonym statistik om appens stabilitet.
++				Från och med version 1.3.21 väljer du själv om du vill dela användningsstatistik
++				med Mixpanel och felrapporter med Sentry. Båda valen är avstängda från början,
++				även efter en uppdatering. Du kan ändra dem var för sig när som helst under
++				<strong>Inställningar → Om appen → Integritet</strong>. I äldre versioner som
++				använder de här tjänsterna skickas uppgifterna automatiskt.
+ 			</p>
+ 
+ 			<h2>Webbplatsen</h2>
+@@ -121,7 +124,7 @@
+ 
+ 			<h3>Felrapporter</h3>
+ 			<p>
+-				Om appen kraschar eller stöter på ett oväntat fel skickar den en felrapport till
++				Om du delar felrapporter och appen kraschar eller stöter på ett oväntat fel skickas en rapport till
+ 				Sentry, en tjänst för felövervakning, så att vi kan hitta och rätta felet. Rapporten
+ 				innehåller tekniska uppgifter om felet och enheten, till exempel felmeddelandet, var i
+ 				koden felet uppstod, appens version och enhetens modell och operativsystem.
+@@ -134,7 +137,7 @@
+ 				adresser appen hämtat data från eller var på skärmen du tryckt.
+ 			</p>
+ 			<p>
+-				Varje gång du öppnar appen skickar den dessutom en anonym session till Sentry. Den säger
++				Med felrapportering påslagen får Sentry även en sessionsrapport när du öppnar appen. Den visar
+ 				när appen startade, hur länge den var öppen, om den avslutades av en krasch och vilken
+ 				version det gällde – så att vi kan se hur stor del av användningen som går utan krasch i
+ 				varje version och märka om en uppdatering har gjort något sämre. Sessionen innehåller
+@@ -154,7 +157,7 @@
+ 
+ 			<h3>Användningsstatistik</h3>
+ 			<p>
+-				Appen skickar uppgifter om hur den används till Mixpanel, en tjänst för
++				Om du delar användningsstatistik skickar appen uppgifter om hur den används till Mixpanel, en tjänst för
+ 				användningsstatistik. Vi använder uppgifterna för att se vilka delar av appen som används,
+ 				om nya användare kommer igång och kommer tillbaka, och vad som behöver förbättras.
+ 			</p>
+@@ -186,14 +189,14 @@
+ 			</p>
+ 			<p>
+ 				Mixpanel drivs av det amerikanska företaget Mixpanel, Inc. Uppgifterna lagras inom EU.
+-				Det finns ingen inställning i appen för att stänga av statistiken. Id:t tas bort när du
++				När du stänger av delningen upphör insamlingen av ny statistik. Id:t tas bort när du
+ 				avinstallerar appen.
+ 			</p>
+ 
+ 			<h2>Inga konton, ingen reklam, ingen spårning mellan appar</h2>
+ 			<p>
+ 				Varken webbplatsen eller appen har användarkonton, inloggning eller reklam. Webbplatsen
+-				räknar besök med Cloudflare Web Analytics och appen skickar användningsstatistik till
++				räknar besök med Cloudflare Web Analytics och appen kan skicka användningsstatistik till
+ 				Mixpanel, som beskrivs ovan. Inget av detta används för att följa dig mellan webbplatser
+ 				eller mellan appar. Vi säljer inga personuppgifter och delar inga uppgifter med tredje
+ 				part i marknadsförings- eller spårningssyfte.

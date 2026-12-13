@@ -1,8 +1,9 @@
+/* global __dirname */
 const { expect, it } = require('@jest/globals');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { preserveWidget } = require('./withPrayerWidgetCompatibility');
+const { preserveWidget, addShortcuts } = require('./withPrayerWidgetCompatibility');
 
 it('generates the same widget kind on both sides of the iOS 17 boundary', async () => {
   const generate = require('../node_modules/expo-widgets/plugin/build/ios/withWidgetSourceFiles').default;
@@ -24,6 +25,26 @@ it('generates the same widget kind on both sides of the iOS 17 boundary', async 
     expect(widget).toContain('AppIntentConfiguration(kind: name');
     expect(widget).toContain('entries.last(where: { $0.date <= now })');
     expect(widget).toContain('context.isPreview');
+    expect(bundle).toContain('PrayerControlBundle.main()');
+    expect(bundle).toContain('@available(iOS 18.0, *)\nstruct PrayerControlBundle');
+    expect(bundle).toContain('QiblaControl()');
+    expect(bundle).toContain('PrayerRing(date: entry.date, props: entry.props)');
+    expect(widget).toContain('PrayerRing(date: entry.date, props: entry.props)');
+    expect(widget).toContain('PrayerTimesWidgetTimelineEntry.scheduled(');
+    expect(widget).toContain('var relevance: TimelineEntryRelevance?');
+    expect(widget).toContain('Circle().trim(');
+    expect(widget).not.toContain('ProgressView(');
+    expect(widget).toContain('ControlWidgetButton(action: OpenPrayerScreen(.qibla))');
+    const delegate = addShortcuts('import Expo\nclass AppDelegate {}');
+    const shared = fs.readFileSync(path.join(__dirname, 'prayer-widget/OpenPrayerScreen.swift'), 'utf8');
+    expect(widget).toContain(shared);
+    expect(delegate).toContain(shared);
+    expect(delegate).toContain('struct PrayerShortcuts: AppShortcutsProvider');
+    expect(delegate).toContain('__expo_widgets_PrayerTimesWidget_timeline');
+    expect(delegate).toContain('\\(\\.$target)');
+    expect(delegate).not.toContain('\\\\(');
+    const later = delegate + '// Other plugin';
+    expect(addShortcuts(later)).toEqual(later);
   } finally {
     fs.rmSync(root, { force: true, recursive: true });
   }

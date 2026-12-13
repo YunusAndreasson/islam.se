@@ -9,6 +9,7 @@
 // Asking "which prayers?" before "do you want reminders at all?" is a question about a
 // thing that does not exist yet, and showing five dead toggles under a blocked permission
 // would be worse.
+import { touchTarget } from '@/theme/touch';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -156,7 +157,7 @@ function makeStyles(c: Palette) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: space.sm,
-      minHeight: 44,
+      minHeight: touchTarget,
     },
     linkText: { ...type.bodyStrong, color: c.accent },
     problem: { ...type.body, color: c.inkMuted },

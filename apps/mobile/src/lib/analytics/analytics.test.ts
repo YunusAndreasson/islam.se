@@ -2,6 +2,13 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 // Plain objects and a class rather than jest.fn, so each test reads exactly what the service
 // asked of the SDK, whatever the mock-reset settings are.
+let mockSince: number | null;
+let mockChange: () => void;
+jest.mock('../reporting', () => ({
+  reporting: () => ({ usageSince: mockSince }),
+  observeReporting: (listener: () => void) => { mockChange = listener; },
+}));
+
 const mockSdk = {
   constructed: [] as unknown[][],
   inits: 0,
@@ -28,6 +35,7 @@ jest.mock('mixpanel-react-native', () => ({
         throw new Error('init failed');
       }
     }
+    optOutTracking() { mockSdk.otherCalls.push('optOutTracking'); }
     async hasOptedOutTracking() { return false; }
     async getDistinctId() { return 'anonymous'; }
     track(event: string, properties: unknown) {
@@ -74,6 +82,7 @@ function load(): Module {
 }
 
 beforeEach(() => {
+  mockSince = 1;
   mockToken = 'test-token';
   mockSdk.constructed = [];
   mockSdk.inits = 0;
@@ -83,6 +92,35 @@ beforeEach(() => {
   mockSdk.tracked = [];
   mockSdk.registered = [];
   mockSdk.otherCalls = [];
+});
+
+it('never loads Mixpanel before consent or sends older setup events on opt-in', async () => {
+  mockSince = null;
+  const { analytics, ANALYTICS_EVENTS, enqueueSetupEvent } = load();
+  await analytics.track(ANALYTICS_EVENTS.QIBLA_ALIGNED);
+  analytics.register({ location_source: 'gps' });
+  mockSince = 2000;
+  mockChange();
+  expect(await enqueueSetupEvent([ANALYTICS_EVENTS.FIRST_OPEN, { install_kind: 'new' }], 'old', 1000)).toBe(true);
+  expect(mockSdk.constructed).toEqual([]);
+  await analytics.track(ANALYTICS_EVENTS.QIBLA_ALIGNED);
+  expect(mockSdk.registered).toEqual([]);
+  expect(mockSdk.tracked).toHaveLength(1);
+  mockSince = null;
+  mockChange();
+  await analytics.track(ANALYTICS_EVENTS.QIBLA_ALIGNED);
+  expect(mockSdk.otherCalls).toEqual(['optOutTracking']);
+  expect(mockSdk.tracked).toHaveLength(1);
+});
+
+it('stops an in-flight SDK startup on withdrawal', async () => {
+  const { analytics, ANALYTICS_EVENTS } = load();
+  const pending = analytics.track(ANALYTICS_EVENTS.QIBLA_ALIGNED);
+  mockSince = null;
+  mockChange();
+  await pending;
+  expect(mockSdk.tracked).toEqual([]);
+  expect(mockSdk.otherCalls).toEqual(['optOutTracking']);
 });
 
 describe('analytics.track', () => {

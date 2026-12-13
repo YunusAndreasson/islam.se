@@ -8,7 +8,7 @@
 // row pitch to count in, so both belong to this one behaviour.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { FlatList, useWindowDimensions } from 'react-native';
+import { FlatList, Platform, StyleSheet, useWindowDimensions } from 'react-native';
 
 import * as haptics from '@/lib/haptics';
 import { PlacePicker } from './PlacePicker';
@@ -31,6 +31,28 @@ describe('PlacePicker', () => {
     jest.mocked(useWindowDimensions).mockReturnValue({
       width: 411, height: 914, scale: 2.625, fontScale: 1,
     });
+  });
+
+  it('reserves separate targets for typing and clearing a search', async () => {
+    await render(<PlacePicker selected={null} onPick={jest.fn()} />);
+    const field = screen.getByLabelText('Sök stad');
+    const target = Platform.OS === 'android' ? 48 : 44;
+    expect(StyleSheet.flatten(field.props.style).minHeight).toBeGreaterThanOrEqual(target);
+    await fireEvent.changeText(field, 'Ume');
+    const clear = screen.getByRole('button', { name: 'Rensa sökning' });
+    expect(StyleSheet.flatten(clear.props.style)).toMatchObject({ height: target, width: target });
+    await fireEvent.press(clear);
+    expect(screen.getByLabelText('Sök stad').props.value).toBe('');
+  });
+
+  it.each(['Åre', 'Ås', 'Sala', 'Berg', 'Vik', 'Umeå'])('ranks %s above partial and county matches', async name => {
+    await render(<PlacePicker selected={null} onPick={jest.fn()} />);
+    const input = screen.getByLabelText('Sök stad');
+    await fireEvent.changeText(input, name);
+    const matches = PLACES.filter(p => p.name === name);
+    expect(oneOfType(FlatList, 'place list').props.data.slice(0, matches.length)).toEqual(matches);
+    await fireEvent.changeText(input, name.normalize('NFD').replace(/\p{M}/gu, ''));
+    expect(oneOfType(FlatList, 'place list').props.data[0].name).toBe(name);
   });
 
   it.each([{ width: 320, fontScale: 1 }, { width: 411, fontScale: 2 }])(

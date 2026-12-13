@@ -94,6 +94,30 @@
     "1.3.20": {
       "ios": "763dfea64846e70ce76c29f0f5e6f4097f9ea03f",
       "android": "c30b1f698a237b6b7e4ad17885e1cbae2ab0a870"
+    },
+    "1.3.21": {
+      "ios": "d49c1f7346e440c1e7618129e61b4f1ed6d2bcab",
+      "android": "6d7bd0b1efb0cd6911fe20eef835fb279d63d082"
+    },
+    "1.3.22": {
+      "ios": "f5ddc0e0f43cd16f53228df8122cb6de4ce87d75",
+      "android": "0bb9b13f12c11c9f9aa0eddb92a69148635a27fe"
+    },
+    "1.3.23": {
+      "ios": "a8dc8dbe4af330df80e102c52f873cfd8d2eef71",
+      "android": "578b0813430447276a3f719ce27f1c94d5312f2c"
+    },
+    "1.3.24": {
+      "ios": "46747b122aa0e2106ab3ab6f51bb17c3814f808e",
+      "android": "1b15ada5724a60169c9b6b26b669de2685d41172"
+    },
+    "1.3.25": {
+      "ios": "9c89e54817cdbd41b3d56ac66fde2979eab19562",
+      "android": "18ccc31e31cf5033a0dc93bbb6522fd2726d2de8"
+    },
+    "1.3.26": {
+      "ios": "9032039d288e4a02623974573fdc157335b9af19",
+      "android": "57f360c14a75808ae63787dafbddc040c64a8778"
     }
   }
 }

@@ -8,10 +8,9 @@ import * as ExpoRouter from 'expo-router';
 import { router, useLocalSearchParams } from 'expo-router';
 import { prayerDateKey } from '@/lib/prayer-preview';
 import * as Updates from 'expo-updates';
-import * as StoreReview from 'expo-store-review';
 import * as WebBrowser from 'expo-web-browser';
 import type { ReactElement, ReactNode } from 'react';
-import { AccessibilityInfo, AppState, BackHandler, type AppStateStatus, Linking, Platform, StyleSheet } from 'react-native';
+import { AccessibilityInfo, Dimensions, AppState, BackHandler, type AppStateStatus, Linking, Platform, StyleSheet } from 'react-native';
 
 import Bonetider from '@/app/bonetider';
 import SokPlats from '@/app/sok-plats';
@@ -493,6 +492,34 @@ describe('tab screens', () => {
     await waitFor(() => expect(dock().times).toBe(initial.times), { timeout: 3000 });
   }));
 
+  it('compares a selected prayer with the same home prayer after city arrival', async () => atQuietHour(async () => {
+    const window = Dimensions.get('window');
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({
+      ...DEFAULT_SETTINGS, locationMode: 'manual',
+      manualLocation: { name: 'Stockholm', latitude: 59.3293, longitude: 18.0686 },
+    }));
+    try {
+      Dimensions.set({ window: { ...window, width: 430, fontScale: 1 } });
+      await renderSettled(withProviders(<Bonetider />));
+      const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
+      const home = dock().times.dhuhr.getTime();
+      await openSearch();
+      await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'Göteborg');
+      await fireEvent.press(screen.getByRole('button', { name: /^Göteborg,/ }));
+      await returnFromSearch();
+      await waitFor(() => expect(dock().locationLabel).toBe('Göteborg'), { timeout: 3000 });
+      const at = dock().times.dhuhr.getTime();
+      await act(() => dock().onPrayer({ key: 'dhuhr', at }));
+      const difference = Math.round((at - home) / 60000);
+      expect(screen.getByText(`Ẓuhr ${difference} min senare än i Stockholm`)).toBeTruthy();
+      await act(() => Dimensions.set({ window: { ...window, width: 320, fontScale: 1.5 } }));
+      expect(screen.queryByText(/min senare än i Stockholm/)).toBeNull();
+      expect(screen.getByText('Visar Göteborg')).toBeTruthy();
+    } finally {
+      await act(() => Dimensions.set({ window }));
+    }
+  }));
+
   it('returns from the iOS city sheet without selecting a city', async () => {
     await withPlatform('ios', async () => {
       await renderSettled(withProviders(<Bonetider />));
@@ -647,6 +674,30 @@ describe('tab screens', () => {
       listen.mockRestore();
     }
   }));
+
+  it('switches the live summary at sunrise without treating it as a prayer', async () => {
+    const appState = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
+    Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });
+    jest.useFakeTimers({ now: Date.parse('2026-04-10T07:00:00+02:00') });
+    try {
+      await renderSettled(withProviders(<Bonetider />));
+      const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
+      const sunrise = dock().times.sunrise.getTime();
+      jest.setSystemTime(sunrise - 1000);
+      await act(() => dock().clock.reset());
+      expect(screen.getByText('Fajr slutar')).toBeTruthy();
+      expect(dock().next.key).toBe('dhuhr');
+      expect(dock().summary.at).toBe(sunrise);
+      await act(async () => { jest.advanceTimersByTime(1000); });
+      expect(screen.queryByText('Fajr slutar')).toBeNull();
+      expect(dock().summary.key).toBe('dhuhr');
+      await act(() => dock().clock.previewInstant(sunrise - 1000));
+      expect(screen.queryByText('Fajr slutar')).toBeNull();
+    } finally {
+      Object.defineProperty(AppState, 'currentState', appState);
+      jest.useRealTimers();
+    }
+  });
 
   it('pulses at the user location for an arrival from the previous timetable', async () => {
     const at = Date.parse('2026-06-15T00:36:00+02:00');
@@ -1756,6 +1807,25 @@ describe('tab screens', () => {
     });
   });
 
+  it('compares against the original calculation and clears the feedback after four seconds', async () => {
+    jest.useFakeTimers({ now: PINNED_QUIET });
+    try {
+      await renderSettled(withProviders(<Berakning />));
+      const change = () => screen.queryByLabelText(/ʿAṣr .*minuter senare/);
+      await fireEvent.press(screen.getByRole('radio', { name: /^Hanafi/ }));
+      expect(change()).toBeTruthy();
+      await fireEvent.press(screen.getByRole('radio', { name: /^Shafi/ }));
+      expect(change()).toBeNull();
+      await fireEvent.press(screen.getByRole('radio', { name: /^Hanafi/ }));
+      await act(() => { jest.advanceTimersByTime(3999); });
+      expect(change()).toBeTruthy();
+      await act(() => { jest.advanceTimersByTime(1); });
+      expect(change()).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   // Avrundning followed the other adhan CalculationParameters to Beräkning — it shapes a
   // computed time (and rounding Maghrib the wrong way moves when a fast ends), so it
   // never belonged among theme and map toggles.
@@ -1778,7 +1848,7 @@ describe('tab screens', () => {
     await render(<Om />);
     expect(screen.getByText('islam.se')).toBeTruthy(); // masthead wordmark
     expect(screen.getByText(/En karta över Sveriges bönetider/)).toBeTruthy();
-    expect(screen.getByText(/Din plats lämnar aldrig enheten/)).toBeTruthy();
+    expect(screen.getByText(/Bönetider och qibla beräknas på din enhet/)).toBeTruthy();
     expect(screen.getByText(/Version /)).toBeTruthy();
     // The required map attribution is present, but as fine print — not a prominent card.
     expect(screen.getByText(/Kartdata/)).toBeTruthy();
@@ -1816,16 +1886,36 @@ describe('tab screens', () => {
     );
   });
 
-  // Betyg lives on Om appen as a quiet editorial footer action ("if you like
-  // this, help others find it") — not under Kontakt, which would conflate a
-  // store affordance with a human contact channel.
-  it('Om appen exposes a Betygsätt-appen action that asks for a store review', async () => {
-    jest.clearAllMocks();
+  it('offers independent, optional reporting controls under Integritet', async () => {
     await render(<Om />);
-
-    await fireEvent.press(screen.getByRole('button', { name: 'Betygsätt appen' }));
-    await waitFor(() => expect(StoreReview.requestReview).toHaveBeenCalled());
+    const usage = () => screen.getByRole('switch', { name: /^Dela användningsstatistik/ });
+    const diagnostics = () => screen.getByRole('switch', { name: /^Dela felrapporter/ });
+    expect(usage().props.accessibilityState.checked).toBe(false);
+    expect(diagnostics().props.accessibilityState.checked).toBe(false);
+    await fireEvent.press(usage());
+    expect(usage().props.accessibilityState.checked).toBe(true);
+    expect(diagnostics().props.accessibilityState.checked).toBe(false);
+    await fireEvent.press(usage());
+    expect(usage().props.accessibilityState.checked).toBe(false);
   });
+
+  it('links the privacy policy from Om appen', async () => {
+    await render(<Om />);
+    await fireEvent.press(screen.getByRole('link', { name: 'Integritetspolicy' }));
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith('https://islam.se/integritetspolicy/');
+  });
+
+  it.each([
+    ['ios', 'https://apps.apple.com/app/id6774383118?action=write-review'],
+    ['android', 'https://play.google.com/store/apps/details?id=se.islam.mobile'],
+  ] as const)('opens the %s rating link directly', async (os, url) => withPlatform(os, async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    try {
+      await render(<Om />);
+      await fireEvent.press(screen.getByRole('link', { name: 'Betygsätt appen' }));
+      expect(open).toHaveBeenCalledWith(url);
+    } finally { open.mockRestore(); }
+  }));
 
   // The map attribution links each provider, even though it now sits as quiet fine print
   // rather than a prominent "Bygger på" card. Guards the inline adhan credit (the

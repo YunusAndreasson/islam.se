@@ -9,7 +9,6 @@ import type { AppleAppStoreEnvironment } from 'expo-application';
 import Constants from 'expo-constants';
 import { Linking, Platform } from 'react-native';
 import * as MailComposer from 'expo-mail-composer';
-import * as StoreReview from 'expo-store-review';
 import * as WebBrowser from 'expo-web-browser';
 
 // Reached only through emailSupport() below — the screens never render the address
@@ -19,6 +18,7 @@ const SUPPORT_EMAIL = 'support@islam.se';
 // The project's website — the app is one part of islam.se. Linked from the Om page
 // as the outward "read more about the project" anchor.
 export const ISLAMSE_URL = 'https://islam.se';
+export const PRIVACY_URL = ISLAMSE_URL + '/integritetspolicy/';
 
 // Open-source projects credited on the Om page — linked so each name is plainly
 // a real project, not a stray word.
@@ -110,7 +110,7 @@ export const FAQ: readonly {
   {
     question: 'Använder appen min plats?',
     answer:
-      'Platsen används bara i din enhet för att räkna ut bönetider och qibla. Appen har inga konton och samlar inte in några uppgifter om dig. Du kan också ange en plats för hand under Inställningar.',
+      'Bönetider och qibla beräknas på din enhet. Du kan välja en stad själv under Inställningar. Appen skickar inte dina GPS-koordinater till Mixpanel eller Sentry. Läs mer under Om appen → Integritet.',
   },
   {
     // The permanent home for the map lesson (bonetider's MapLessonCard, shown once after
@@ -139,22 +139,12 @@ export function openUrl(url: string): void {
   void WebBrowser.openBrowserAsync(url).catch(() => {});
 }
 
-/** Ask for a store rating in-place when the platform offers it (the native review
- *  sheet); otherwise fall back to the store listing. Silent on devices/emulators
- *  without either, never throws. */
+// Review prompts are quota-limited and may silently disappear on a button tap.
 export function rateApp(): void {
-  void (async () => {
-    try {
-      if (await StoreReview.hasAction()) {
-        await StoreReview.requestReview();
-        return;
-      }
-      const url = StoreReview.storeUrl();
-      if (url) await Linking.openURL(url);
-    } catch {
-      // Rating is a nicety — a failed prompt must never disrupt the screen.
-    }
-  })();
+  const url = Platform.OS === 'ios'
+    ? 'https://apps.apple.com/app/id6774383118?action=write-review'
+    : 'https://play.google.com/store/apps/details?id=se.islam.mobile';
+  void Linking.openURL(url).catch(() => openUrl(url));
 }
 
 /** Prefer the native mail composer; fall back to a mailto: link on devices

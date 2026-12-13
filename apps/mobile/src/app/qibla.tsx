@@ -28,6 +28,7 @@
 // 10 Hz turn throttle, clearing the lock on blur — moved into lib/useAim when the
 // Moon's `På himlen` dial became the second instrument that needed all of it. What
 // is left in this file is the qibla's own drawing and its own words.
+import { touchTarget } from '@/theme/touch';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useReadingColumn } from '@/theme/window-layout';
 import { useIsFocused, useRouter } from 'expo-router';
@@ -636,7 +637,7 @@ function makeStyles(c: Palette) {
     // The settings link and the map escape — the two controls this screen grows only in the
     // states where it owes the reader a way forward. Both borrow the dock's and the hint
     // cards' existing shapes rather than inventing a third.
-    link: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: 44, paddingHorizontal: space.sm },
+    link: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: touchTarget, paddingHorizontal: space.sm },
     linkText: { ...type.bodyStrong, color: c.accent, flexShrink: 1 },
     pressed: { opacity: 0.6 },
   });

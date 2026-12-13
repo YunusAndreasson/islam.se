@@ -1,3 +1,4 @@
+import { touchTarget } from '@/theme/touch';
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -160,7 +161,7 @@ export function WeatherSheet({ onClose, forecast, place, point, now, live, times
               <HourlyWeather key={place} forecast={forecast} now={now} live={live} days={days} />
               <PrayerWeather key={place + startOfZoneDay(now)} now={now} days={days} next={next} forecast={forecast} />
               <Pressable accessibilityRole="button" accessibilityState={{ expanded: details }}
-                onPress={() => setDetails(!details)} style={styles.source}>
+                onPress={() => setDetails(!details)} style={({ pressed }) => [styles.source, pressed && { opacity: 0.6 }]}>
                 <Text style={[type.caption, { color: c.inkMuted, flexShrink: 1 }]}>
                   SMHI · {formatShortDate(new Date(forecast.created))} {formatTime(new Date(forecast.created))} · CC BY 4.0
                 </Text>
@@ -198,6 +199,6 @@ const styles = StyleSheet.create({
   name: { flex: 1 },
   stacked: { flexDirection: 'column', alignItems: 'flex-start' },
   value: { textAlign: 'right' },
-  source: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xs, minHeight: 44 },
+  source: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xs, minHeight: touchTarget },
   up: { transform: [{ rotate: '180deg' }] },
 });

@@ -40,7 +40,7 @@ afterEach(() => {
 
 describe('prayer widget refresh coalescing', () => {
   // Permission dialogs and overlapping foreground/background callers used to each
-  // rebuild and push the same five-day schedule, consuming native reload budget.
+  // rebuild and push the same seven-day schedule, consuming native reload budget.
   it('builds and pushes once for rapid concurrent and sequential refreshes', async () => {
     const build = jest.spyOn(timeline, 'buildTimeline');
     const { sync, ios, loaders } = setup();

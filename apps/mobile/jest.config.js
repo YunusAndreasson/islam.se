@@ -38,6 +38,7 @@ module.exports = {
     'src/lib/prayer-times.ts',
     'src/lib/prayer-preview.ts',
     'src/lib/prayer-summary.ts',
+    'src/lib/reporting.ts',
     'src/lib/first-run.ts',
     'src/lib/night-times.ts',
     // What every alert says, shared with the Live Activity's stale view.

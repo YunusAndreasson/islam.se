@@ -23,6 +23,32 @@ describe('buildTimeline', () => {
   const now = ref.fajr.getTime() - 60 * 60 * 1000;
   const entries = buildTimeline(STOCKHOLM, settings(), 'Stockholm', now);
 
+  it('tracks the first day of sunlight without adding Android wakeups', () => {
+    const morning = ref.sunrise.getTime();
+    const evening = ref.maghrib.getTime();
+    const day = entries.filter(e => e.date.getTime() >= morning && e.date.getTime() <= evening);
+    expect(day[0]?.props.solar?.hourAngle).toBeLessThan(0);
+    expect(day.at(-1)?.props.solar?.hourAngle).toBeGreaterThan(0);
+    for (let i = 1; i < day.length; i++) {
+      const gap = day[i]!.date.getTime() - day[i - 1]!.date.getTime();
+      expect(gap).toBeLessThanOrEqual(50 * 60_000);
+    }
+    expect(day.filter(e => e.date.getTime() <= morning + 3_600_000).length).toBeGreaterThanOrEqual(4);
+    expect(day.every(e => e.props.solar?.altitudes === undefined)).toBe(true);
+    const android = buildTimeline(STOCKHOLM, settings(), 'Stockholm', now, false);
+    expect(android[0]?.props.solar?.altitudes).toHaveLength(25);
+    expect(android.filter(e => e.date.getTime() > morning && e.date.getTime() < ref.dhuhr.getTime())).toHaveLength(0);
+  });
+
+  it('shares the zone and Fajr end with native views while keeping Ẓuhr next', () => {
+    const dawn = entries.find(entry => entry.date.getTime() === ref.fajr.getTime());
+    expect(dawn?.props).toMatchObject({
+      timeZone: getDisplayZone(), fajrEndMs: ref.sunrise.getTime(), nextKey: 'dhuhr',
+    });
+    const sunrise = entries.find(entry => entry.date.getTime() === ref.sunrise.getTime());
+    expect(sunrise?.props.fajrEndMs).toBeUndefined();
+  });
+
   it('switches to seconds only for the last minute of a prayer countdown', () => {
     const target = ref.fajr.getTime();
     const current = (t: number) => entries.filter(e => e.date.getTime() <= t).at(-1)?.props;
@@ -129,7 +155,7 @@ describe('buildTimeline', () => {
     // fresh one. A short horizon therefore froze the widget on an already-passed prayer
     // after a day and a half away. Assert the last entry really reaches near the span.
     const lastAt = last(entries, 'entries').date.getTime();
-    expect(SPAN_DAYS).toBeGreaterThanOrEqual(3);
+    expect(SPAN_DAYS).toBeGreaterThanOrEqual(7);
     expect(lastAt).toBeGreaterThan(now + SPAN_MS - 24 * 60 * 60 * 1000);
     // Every day in the span contributes its midnight + prayers, and it still fits.
     expect(entries.length).toBeGreaterThanOrEqual(SPAN_DAYS * 6);
@@ -139,10 +165,8 @@ describe('buildTimeline', () => {
   it('stays small enough for the shared store the extension parses', () => {
     // The whole timeline is written to the app group's UserDefaults and re-read by the
     // WidgetKit extension, which runs under a hard ~30 MB memory limit and parses this
-    // on every render. Five days of entries measures ~32 KB, so this ceiling is three
-    // orders of magnitude of headroom — it exists to catch a payload that grows a
-    // per-entry field (a mosque list, a forecast) without anyone noticing the multiplier.
-    expect(JSON.stringify(entries).length).toBeLessThan(256 * 1024);
+    // on every render. Count UTF-8 bytes including Swedish and Arabic diacritics.
+    expect(Buffer.byteLength(JSON.stringify(entries))).toBeLessThan(256 * 1024);
   });
 
   it('expires into a themed placeholder instead of freezing on the final prayer', () => {

@@ -15,7 +15,7 @@ import type { LatLng } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
 import { PRAYER_COUNTDOWN_URL } from './links';
-import { buildPayloadAt, type WidgetPayload } from './payload';
+import { buildPayloadAt, liveActivityPayloadAt, type WidgetPayload } from './payload';
 
 /** Only show the activity when the next prayer is this close. */
 export const LIVE_ACTIVITY_WINDOW_MS = 60 * 60 * 1000;
@@ -78,8 +78,9 @@ export function prayerActivityPropsAt(
   settings: PrayerSettings,
   now: number,
   location: string,
+  resolvePayload = buildPayloadAt,
 ): PrayerActivityProps | null {
-  const payload = buildPayloadAt(coords, settings, now, location);
+  const payload = resolvePayload(coords, settings, now, location);
   if (payload.nextAtMs == null || !isWithinLiveActivityWindow(payload.nextAtMs, now)) return null;
   const following = buildPayloadAt(coords, settings, payload.nextAtMs + 1, location);
   return buildPrayerActivityProps(payload, now, following);
@@ -231,7 +232,7 @@ export async function syncPrayerLiveActivity(
     const { default: PrayerLiveActivity } = await import('../widgets/PrayerLiveActivity');
     await applyPrayerActivity(
       PrayerLiveActivity,
-      prayerActivityPropsAt(coords, settings, now, location),
+      prayerActivityPropsAt(coords, settings, now, location, liveActivityPayloadAt),
       { canStart },
     );
   } catch {

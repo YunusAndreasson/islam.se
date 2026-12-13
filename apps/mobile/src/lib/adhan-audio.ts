@@ -44,10 +44,8 @@
 //     android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
 //     (plus a mediaPlayback foreground service, and NSMicrophoneUsageDescription on iOS)
 //
-// A prayer-times app asking for the MICROPHONE is not a cosmetic problem. The Om page
-// promises »Appen har inga konton och samlar inte in några uppgifter om dig«, and that
-// promise is checkable — the permission list is one tap from the app's own settings page.
-// It also drags in a Play Store data-safety declaration for a capability the app does not
+// Playback needs no microphone access. Requesting it would also add a Play Store
+// data-safety declaration for a capability the app does not
 // have. So app.json pins all four flags off, and MODIFY_AUDIO_SETTINGS — a normal-level
 // permission, no prompt, no disclosure — is the only thing this module adds to the build.
 // Verify with `grep android.permission android/app/src/main/AndroidManifest.xml` after any

@@ -1,6 +1,18 @@
+/* global __dirname */
 const fs = require('node:fs');
 const path = require('node:path');
-const { withFinalizedMod } = require('expo/config-plugins');
+const { withAppDelegate, withFinalizedMod } = require('expo/config-plugins');
+
+const swift = name => fs.readFileSync(path.join(__dirname, 'prayer-widget', name + '.swift'), 'utf8');
+
+function addShortcuts(source) {
+  const marker = '// islam.se prayer shortcuts';
+  const end = '// end islam.se prayer shortcuts';
+  const block = [marker, swift('OpenPrayerScreen'), swift('PrayerShortcuts'), end].join('\n\n');
+  if (!source.includes(marker)) return source.trimEnd() + '\n\n' + block + '\n';
+  if (!source.includes(end)) throw new Error('Missing end of prayer shortcuts in AppDelegate.');
+  return source.slice(0, source.indexOf(marker)) + block + source.slice(source.indexOf(end) + end.length);
+}
 
 // Expo's configured WidgetBundle omits configurable widgets on iOS 16.4.
 // Keep the original kind and layout there, without referencing iOS 17 intents.
@@ -14,18 +26,38 @@ function preserveWidget(directory) {
   if (!bundle.includes('@main\nstruct ExportWidgets0') || !options || !source.includes('// AppIntent')) {
     throw new Error('Review the Expo widget template before generating Bönetider for iOS 16.');
   }
-  fs.writeFileSync(widget, source
+  const timeline = 'let entries = self.parseTimeline(configuration: configuration)';
+  const view = 'PrayerTimesWidgetEntryView(entry: entry)';
+  const activity = '    WidgetLiveActivity()';
+  if (!source.includes(timeline) || !source.includes(view) || !bundle.includes(activity)) {
+    throw new Error('Review the Expo timeline and widget bundle before installing prayer controls.');
+  }
+  const configured = source
+    .replace(timeline, 'let entries = PrayerTimesWidgetTimelineEntry.scheduled(self.parseTimeline(configuration: configuration), family: context.family, now: Date())')
+    .replace(view, view + '.overlay { PrayerRing(date: entry.date, props: entry.props) }')
     .replace('Bönetider Configuration', 'Bönetider')
     .replace(/^(struct PrayerTimesWidget(?:ConfigurationAppIntent|TimelineEntry|TimelineProvider|EntryView):)/gm,
-      '@available(iOS 17.0, *)\n$1'));
+      '@available(iOS 17.0, *)\n$1');
+  fs.writeFileSync(widget, [configured, swift('PrayerTimeline'), swift('OpenPrayerScreen'), swift('QiblaControl')].join('\n\n'));
   fs.writeFileSync(index, bundle.replace('@main\nstruct ExportWidgets0', `@main
 enum PrayerWidgetEntryPoint {
   @MainActor static func main() {
-    if #available(iOS 17.0, *) {
+    if #available(iOS 18.0, *) {
+      PrayerControlBundle.main()
+    } else if #available(iOS 17.0, *) {
       ExportWidgets0.main()
     } else {
       LegacyPrayerBundle.main()
     }
+  }
+}
+
+@available(iOS 18.0, *)
+struct PrayerControlBundle: WidgetBundle {
+  var body: some Widget {
+    PrayerTimesWidget()
+    WidgetLiveActivity()
+    QiblaControl()
   }
 }
 
@@ -59,7 +91,7 @@ struct LegacyPrayerProvider: TimelineProvider {
 struct LegacyPrayerWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "PrayerTimesWidget", provider: LegacyPrayerProvider()) { entry in
-      WidgetsEntryView(entry: entry)
+      WidgetsEntryView(entry: entry).overlay { PrayerRing(date: entry.date, props: entry.props) }
     }
     ${options[0]}
   }
@@ -69,9 +101,15 @@ struct ExportWidgets0`));
 }
 
 module.exports = function withPrayerWidgetCompatibility(config) {
+  config = withAppDelegate(config, result => {
+    if (result.modResults.language !== 'swift') throw new Error('Prayer shortcuts require a Swift AppDelegate.');
+    result.modResults.contents = addShortcuts(result.modResults.contents);
+    return result;
+  });
   return withFinalizedMod(config, ['ios', result => {
     preserveWidget(path.join(result.modRequest.platformProjectRoot, 'ExpoWidgetsTarget'));
     return result;
   }]);
 };
 module.exports.preserveWidget = preserveWidget;
+module.exports.addShortcuts = addShortcuts;

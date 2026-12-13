@@ -16,6 +16,7 @@
 // Visually it is MosqueCard's twin — same glass material, radius, hairline, shadow and
 // filled-accent CTA — just anchored to the top instead of the bottom, so it belongs to
 // the same family as the dock and the nav discs rather than reading as an ad banner.
+import { touchTarget } from '@/theme/touch';
 import { useCardInsets } from '@/theme/window-layout';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -228,7 +229,7 @@ function makeStyles(c: Palette) {
     cta: {
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: 44,
+      minHeight: touchTarget,
       paddingHorizontal: space.lg,
       borderRadius: radius.round,
       backgroundColor: c.accent,
@@ -242,7 +243,7 @@ function makeStyles(c: Palette) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: space.sm,
-      minHeight: 44,
+      minHeight: touchTarget,
     },
     linkPressed: { opacity: 0.6 },
     linkText: { ...type.bodyStrong, color: c.accent },

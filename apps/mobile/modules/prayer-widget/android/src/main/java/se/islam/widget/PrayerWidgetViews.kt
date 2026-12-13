@@ -26,6 +26,7 @@ import org.json.JSONObject
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 internal object PrayerWidgetViews {
   private data class Palette(val paper: Int, val ink: Int, val muted: Int, val brass: Int, val rule: Int)
@@ -363,20 +364,35 @@ internal object PrayerWidgetViews {
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     paint.shader = LinearGradient(0f, 0f, 0f, h.toFloat(), rgb(colors.getString(0)), rgb(colors.getString(1)), Shader.TileMode.CLAMP)
     canvas.drawPaint(paint)
-    val x = w * .855f
+    val center = w * .855f
     val horizon = h * (if (width >= 255 && height >= 280) .26f else .41f)
-    val y = horizon - horizon * .56f * (altitude.toFloat() / 55f).coerceIn(-.45f, 1f)
-    val radius = minOf(w * .068f, h * .105f)
+    val size = minOf(w * .127f, h * .21f)
+    // Advance the stored hour angle with elapsed real time, even on DST days.
+    // Older snapshots lack the angle and keep the disc centered until refreshed.
+    val elapsed = (progress - solar.optDouble("progress", progress)) * duration
+    val angle = solar.optDouble("hourAngle", 0.0) + elapsed / 240_000.0
+    val x = center + size * .48f * sin(Math.toRadians(angle)).toFloat()
+    val y = horizon - size * .55f * (altitude.toFloat() / 48f).coerceIn(-.65f, 1f)
     val disc = rgb(colors.getString(2))
-    paint.shader = RadialGradient(x, y, radius * 2.8f, disc, Color.TRANSPARENT, Shader.TileMode.CLAMP)
-    paint.alpha = 92
-    canvas.drawCircle(x, y, radius * 2.8f, paint)
+    val glow = size * (if (phase == 3) .48f else .76f)
+    paint.shader = RadialGradient(x, y, glow, disc, disc and 0x00ffffff, Shader.TileMode.CLAMP)
+    paint.alpha = 114
+    canvas.drawCircle(x, y, glow, paint)
     paint.shader = null
     paint.color = disc
-    canvas.drawCircle(x, y, if (phase == 3) radius * .32f else radius, paint)
-    paint.alpha = 156
+    canvas.drawCircle(x, y, size * (if (phase == 3) .1f else .34f), paint)
+    val edge = (disc and 0x00ffffff) or 0x20000000
+    paint.shader = LinearGradient(center - size, horizon, center + size, horizon,
+      intArrayOf(edge, disc, edge), null, Shader.TileMode.CLAMP)
     paint.strokeWidth = 1f
-    canvas.drawLine(x - radius * 1.7f, horizon, x + radius * 1.7f, horizon, paint)
+    canvas.drawLine(center - size, horizon, center + size, horizon, paint)
+    if (kotlin.math.abs(altitude) < 6) {
+      paint.shader = null
+      paint.color = rgb(colors.getString(1))
+      val ripple = horizon + size * .23f
+      canvas.drawLine(x - size * .275f, ripple - 1f, x + size * .275f, ripple - 1f, paint)
+      canvas.drawLine(x - size * .16f, ripple + 1f, x + size * .16f, ripple + 1f, paint)
+    }
     return bitmap
   }
 }

@@ -14,8 +14,10 @@
 // actually required now lives as one muted footnote at the very bottom, where map
 // credits belong; everything above it is human-facing.
 import { useMemo } from 'react';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { setReporting, useReporting } from '@/lib/reporting';
+import { Toggle } from '@/components/settings/Toggle';
 import { NavRow } from '@/components/settings/NavRow';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { Icon } from '@/components/ui/Icon';
@@ -30,6 +32,7 @@ import {
   OPENFREEMAP_URL,
   openUrl,
   OSM_URL,
+  PRIVACY_URL,
   rateApp,
 } from '@/lib/about';
 import { TERRAIN_PROVIDER, TILES_PROVIDER } from '@/lib/map/nordicStyle';
@@ -40,6 +43,14 @@ const ICON = require('../../../assets/images/icon.png');
 
 export default function Om() {
   const c = useColors();
+  const consent = useReporting();
+  function change(kind: 'usage' | 'diagnostics', enabled: boolean) {
+    if (!setReporting(kind, enabled)) {
+      Alert.alert('Valet kunde inte sparas', enabled
+        ? 'Delningen är fortfarande avstängd. Försök igen senare.'
+        : 'Delningen är avstängd tills appen startas om. Försök spara igen senare.');
+    }
+  }
   const styles = useMemo(() => makeStyles(c), [c]);
   // The active tile provider is credited explicitly — MapTiler's TOS requires it when
   // their tiles are bundled; OpenFreeMap is credited when it's the fallback. OSM is
@@ -81,26 +92,30 @@ export default function Om() {
               style={styles.integrityIcon}
             />
             <Text style={styles.integrityBody}>
-              Din plats lämnar aldrig enheten. Inga konton, ingen reklam och ingen spårning
-              mellan appar. Appen skickar anonym användningsstatistik och felrapporter.
+              Bönetider och qibla beräknas på din enhet. Du väljer själv om du vill dela
+              statistik och felrapporter. Du kan ändra dina val här när som helst.
             </Text>
           </View>
+          <Toggle divider label="Dela användningsstatistik"
+            description="Hjälp oss förbättra appen. Mixpanel får veta vilka funktioner du använder och kan uppskatta din ort utifrån IP-adressen."
+            value={consent.usageSince !== null} onValueChange={value => change('usage', value)} />
+          <Toggle divider label="Dela felrapporter"
+            description="Hjälp oss hitta fel. Sentry får uppgifter om appsessioner, krascher och vilka skärmar du besökte före ett fel."
+            value={consent.diagnostics} onValueChange={value => change('diagnostics', value)} />
+          <NavRow label="Integritetspolicy" variant="external" role="link" divider onPress={() => openUrl(PRIVACY_URL)} />
         </SettingSection>
 
         {/* Stöd: the two outward actions a reader might want — visit the project's site,
             or rate the app. Rows, not floating links, so they read as one tidy shelf in
             the app's card language. */}
         <SettingSection title="Stöd">
-          {/* The website is the one row in the settings that is genuinely a LINK — it
-              opens a URL. "Betygsätt appen" raises the store's own review sheet, which is
-              an action on this device, so it stays a button. See NavRow's note. */}
           <NavRow
             variant="external"
             role="link"
             label="Besök islam.se"
             onPress={() => openUrl(ISLAMSE_URL)}
           />
-          <NavRow label="Betygsätt appen" variant="action" onPress={rateApp} divider />
+          <NavRow label="Betygsätt appen" variant="external" role="link" onPress={rateApp} divider />
         </SettingSection>
 
         <Text style={styles.colophon}>islam.se · Version {APP_VERSION} · © 2026</Text>

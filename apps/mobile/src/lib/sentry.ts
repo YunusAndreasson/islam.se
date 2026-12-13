@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/react-native';
 import Constants from 'expo-constants';
+import { observeReporting, reporting } from './reporting';
 
 import { allowBreadcrumb, keepAllowedBreadcrumbs } from './sentry-breadcrumbs';
 
@@ -107,4 +108,25 @@ export function sentryOptions(dsn: string | undefined): Sentry.ReactNativeOption
 // empty — an empty DSN builds cleanly and ships with crash reporting silently off. It is
 // public by design (it ships inside every bundle), so there is nothing here to keep secret.
 const dsn: unknown = Constants.expoConfig?.extra?.sentryDsn;
-Sentry.init(sentryOptions(typeof dsn === 'string' && dsn !== '' ? dsn : undefined));
+let running = false;
+let closing: Promise<void> | undefined;
+function syncDiagnostics() {
+  if (closing || running === reporting().diagnostics) return;
+  if (!reporting().diagnostics) {
+    running = false;
+    Sentry.getCurrentScope().clearBreadcrumbs();
+    closing = Sentry.close().finally(() => {
+      closing = undefined;
+      syncDiagnostics();
+    });
+    return;
+  }
+  if (typeof dsn !== 'string' || !dsn || __DEV__) return;
+  Sentry.init({
+    ...sentryOptions(dsn),
+    beforeSend: event => reporting().diagnostics ? keepAllowedBreadcrumbs(event) : null,
+  });
+  running = true;
+}
+observeReporting(syncDiagnostics);
+syncDiagnostics();

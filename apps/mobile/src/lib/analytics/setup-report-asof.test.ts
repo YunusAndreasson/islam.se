@@ -4,6 +4,11 @@ import { enqueueSetupEvent } from './index';
 import { recordSetup } from './return-setup';
 import { report } from '../../../scripts/return-setup-report';
 
+jest.mock('../reporting', () => ({
+  reporting: () => ({ usageSince: 1, diagnostics: false }),
+  observeReporting: jest.fn(),
+}));
+
 jest.mock('./index', () => ({ enqueueSetupEvent: jest.fn() }));
 
 // A later checkpoint used to make the same historical query count an open session as mature.

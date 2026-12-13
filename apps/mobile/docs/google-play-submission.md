@@ -102,7 +102,7 @@ at **Everyone / PEGI 3** — consistent with the iOS 4+ rating.
 Mirror the iOS App Privacy answer. The app reports crashes to Sentry (Sept 2026) and usage
 events to Mixpanel (Nov 2026). Declare, each **collected**, **not shared** (Sentry and Mixpanel
 process the data on our behalf, which Play doesn't count as sharing), **not processed
-ephemerally**, **required** (there is no in-app opt-out), encrypted in transit:
+ephemerally**, **optional** for builds with the two opt-in switches in Inställningar → Om appen → Integritet, encrypted in transit:
 
 - **App info and performance → Crash logs** — purpose **App functionality** (Sentry, kept up
   to 90 days; each report carries the screens visited and the foreground/background moves
@@ -119,7 +119,7 @@ ephemerally**, **required** (there is no in-app opt-out), encrypted in transit:
 - **Location → Approximate location** — purpose **Analytics** (Mixpanel derives city, region
   and country from the request IP; the app never sends the device location or map position).
 
-Nothing else: location is used on-device for prayer times and never transmitted, and there are
+Verify the public policy and the behavior of all active releases before changing the form. Prayer times use location on-device and there are
 no accounts and no ads. (Same reasoning as in `app-store-submission.md`.) If the form still says
 "no data collected" from before Sentry and Mixpanel, update it with the next release.
 
@@ -132,7 +132,7 @@ no accounts and no ads. (Same reasoning as in `app-store-submission.md`.) If the
 
 ## ☐ 7b. Exact-alarm permission declaration (REQUIRED from the build that adds it)
 
-`app.json` declares `USE_EXACT_ALARM` (plus `SCHEDULE_EXACT_ALARM` with the Android 12 fallback).
+`app.json` declares `USE_EXACT_ALARM`. The Expo plugin `withExactAlarmPermissions` limits the `SCHEDULE_EXACT_ALARM` fallback to API 32 and earlier.
 Without one of these, `expo-notifications` falls back to `setAndAllowWhileIdle` on Android 12+ —
 inexact alarms that Doze can batch and delay by minutes. For an app whose one job is "tell you it's
 time to pray", that is a correctness bug, not a nicety.
@@ -142,10 +142,9 @@ must be answered, declaring the app's core function as an alarm/reminder app:
 
 > Appen visar islamiska bönetider, som infaller vid exakta klockslag som ändras varje dag och med
 > platsen. Påminnelserna måste utlösas på minuten – en fördröjd notis om en bönetid har missat sitt
-> syfte. Alla påminnelser schemaläggs lokalt på enheten; ingen data lämnar telefonen.
+> syfte. Alla påminnelser schemaläggs lokalt på enheten.
 
-A prayer-times reminder app fits the stated exemption (alarm/clock/calendar/reminder), but **the
-declaration must be filled in or the release is rejected.**
+Google Play reviews eligibility for this restricted permission. Verify the declaration against the [exact alarm policy](https://support.google.com/googleplay/android-developer/answer/16558241) before release.
 
 From 1.1.0 a reader can also opt in to alarm-clock delivery (Påminnelser → »Schemalägg som alarm«,
 `AlarmManager.setAlarmClock`). It runs on the same exact-alarm permission and is off by default, so

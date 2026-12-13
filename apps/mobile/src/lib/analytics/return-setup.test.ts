@@ -5,6 +5,8 @@ import { acknowledgeReceipts } from '@/widget/placement';
 import { storage } from '../storage';
 import { claimReminderRecovery, recordReminderDenial, markRemindersDisabled } from '../notification-hint';
 
+let mockUsageSince: number | null;
+jest.mock('../reporting', () => ({ reporting: () => ({ usageSince: mockUsageSince }) }));
 jest.mock('./index', () => ({ enqueueSetupEvent: jest.fn() }));
 jest.mock('@/widget/placement', () => ({ acknowledgeReceipts: jest.fn() }));
 const first = Date.parse('2026-11-23T09:00:00Z');
@@ -16,6 +18,7 @@ async function sample(offset: number, overrides: Partial<SetupInput> = {}) {
     widget: { present: false, receipts: [] }, prayer: { auth: 'off', pending: 'none', alerts: [] }, ...overrides });
 }
 beforeEach(async () => {
+  mockUsageSince = 1;
   for (const key of ['returnSetup:v1', 'remindersDeclined:v1', 'remindersRecoveryShown:v1', 'remindersDeliberatelyDisabled:v1']) {
     await storage.removeItem(key);
   }
@@ -136,4 +139,17 @@ it('persists the exit while its earlier foreground observation is waiting for th
     release(true);
     await Promise.all([firstWrite, exitWrite]);
   }
+});
+
+it('keeps reminder recovery local when consent starts after the first visit', async () => {
+  mockUsageSince = null;
+  await sample(0);
+  await sample(60000, { reason: 'background', foreground: false });
+  mockUsageSince = first + day;
+  await sample(day);
+  await sample(7 * day);
+  expect(send).not.toHaveBeenCalled();
+  const ledger = JSON.parse((await storage.getItem('returnSetup:v1'))!);
+  expect(ledger.lastForeground).toBe(first + 7 * day);
+  expect(ledger.outbox).toEqual([]);
 });

@@ -21,7 +21,7 @@ jest.mock('@expo/ui/jetpack-compose/modifiers', () => ({}));
 
 const components = ['ProgressView', 'Link', 'Text', 'VStack', 'HStack', 'Spacer', 'Divider', 'ZStack', 'AccessoryWidgetBackground', 'Column',
   'Circle', 'Rectangle', 'RoundedRectangle'];
-const modifiers = ['progressViewStyle', 'accessibilityLabel', 'background', 'cornerRadius', 'frame', 'offset', 'rotationEffect',
+const modifiers = ['progressViewStyle', 'accessibilityElement', 'accessibilityLabel', 'background', 'cornerRadius', 'frame', 'offset', 'rotationEffect',
   'containerBackground', 'environment', 'font', 'foregroundStyle', 'kerning',
   'lineLimit', 'minimumScaleFactor', 'monospacedDigit', 'multilineTextAlignment', 'padding', 'paddingAll',
   'truncationMode', 'widgetURL'];
@@ -65,9 +65,40 @@ describe('serialized prayer surface layouts', () => {
       expect(nodes(tree).some(node => 'date' in node.props)).toBe(false);
       expect(nodes(tree).some(node => 'timerInterval' in node.props)).toBe(false);
       expect(texts(tree).join(' ')).not.toContain(payload.nextTime);
-      expect(texts(tree)).toContain(widgetFamily === 'accessoryCircular' ? '–' : 'Bönetider');
+      expect(texts(tree).join(' ')).toContain('Öppna appen');
     },
   );
+  it('identifies tomorrow in the inline text and circular spoken time', () => {
+    const next = { ...payload, nextArabic: 'Fajr', nextTime: '04:50', nextIsTomorrow: true };
+    const inline = (nextIsTomorrow: boolean) => texts(render(PrayerTimesWidget,
+      { ...next, nextIsTomorrow }, { widgetFamily: 'accessoryInline' }));
+    expect(inline(true)).toEqual(['Fajr i morgon 04:50']);
+    expect(inline(false)).toEqual(['Fajr 04:50']);
+    const circle = render(PrayerTimesWidget, next, { widgetFamily: 'accessoryCircular' });
+    expect(texts(circle)).toEqual(['Fajr', '04:50']);
+    expect(nodes(circle).find(n => n.type === 'VStack')?.props.modifiers).toContainEqual({
+      modifier: 'accessibilityLabel', args: ['Fajr i morgon klockan 04:50'],
+    });
+  });
+  it.each([{ isLuminanceReduced: true }, { levelOfDetail: 'simplified' }])(
+    'keeps the fixed time without a ticking second line in %o', env => {
+      const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'accessoryRectangular', ...env });
+      expect(texts(tree)).toContain(`${payload.nextArabic}  ${payload.nextTime}`);
+      expect(texts(tree)).not.toContain('om');
+      expect(nodes(tree).some(n => n.props.countsDown)).toBe(false);
+    });
+  it('omits unavailable polar times without prompting a redundant reload', () => {
+    const polar = { ...payload, nextArabic: '', nextTime: '–', nextAtMs: null, tomorrowFajr: '–',
+      rows: payload.rows.map(row => ({ ...row, isNext: false, time: row.isMarker ? '–' : row.time })) };
+    const large = texts(render(PrayerTimesWidget, polar, { widgetFamily: 'systemLarge' })).join(' ');
+    expect(large).not.toContain('Soluppgång');
+    expect(large).not.toContain('Fajr i morgon');
+    for (const widgetFamily of ['accessoryCircular', 'accessoryInline', 'accessoryRectangular']) {
+      const tree = render(PrayerTimesWidget, polar, { widgetFamily });
+      expect(texts(tree).join(' ')).toContain('Ingen tid');
+      expect(nodes(tree).some(n => n.props.countsDown)).toBe(false);
+    }
+  });
   it('renders an iOS first-launch placeholder without app state', () => {
     const tree = render(PrayerTimesWidget, null, { widgetFamily: 'systemSmall' });
     expect(texts(tree)).toContain('Bönetider');
@@ -137,6 +168,19 @@ describe('serialized prayer surface layouts', () => {
       expect(texts(tree).join(' ')).toContain(payload.nextTime);
     },
   );
+  it('shows the Fajr deadline in a promoted widget and keeps Ẓuhr next in the schedule', () => {
+    const dawn = buildPayloadAt({ latitude: 59.3293, longitude: 18.0686 }, DEFAULT_SETTINGS,
+      Date.parse('2026-03-20T04:30:00Z'), 'Stockholm');
+    expect(dawn.nextKey).toBe('dhuhr');
+    expect(dawn.fajrEndMs).toBeDefined();
+    const tree = render(PrayerTimesWidget, dawn, { widgetFamily: 'systemMedium' });
+    expect(texts(tree)).toContain(`Fajr slutar  ${dawn.fajrEndTime}`);
+    expect(texts(tree)).toContain('• Ẓuhr');
+    expect(nodes(tree).find(n => n.props.countsDown)?.props.timerInterval)
+      .toMatchObject({ upper: new Date(dawn.fajrEndMs!) });
+    expect(tree.props.modifiers).toContainEqual({ modifier: 'widgetURL', args: ['islamse:///widget/prayer-times'] });
+  });
+
   it('keeps tomorrow and sunrise explicit with quiet sentence-case headings', () => {
     const tomorrow = render(PrayerTimesWidget, { ...payload, nextIsTomorrow: true }, { widgetFamily: 'systemMedium' });
     expect(texts(tomorrow)).toContain('I morgon');
@@ -153,11 +197,12 @@ describe('serialized prayer surface layouts', () => {
     expect(links({ ...payload, rows: payload.rows.map(row => ({ ...row, time: '–' })) })).toEqual([]);
   });
 
-  it.each(['systemSmall', 'systemMedium', 'systemLarge', 'accessoryRectangular'])(
+  it.each(['systemSmall', 'systemMedium', 'systemLarge'])(
     'uses native minute precision until the final minute in %s', widgetFamily => {
       const timer = (showSeconds?: boolean) => nodes(render(PrayerTimesWidget,
         { ...payload, showSeconds }, { widgetFamily })).find(n => n.props.countsDown)?.props;
       expect(timer()?.minutePrecision).toBe(true);
+      expect(timer()?.modifiers).toContainEqual({ modifier: 'environment', args: ['locale', 'sv_SE'] });
       expect(timer(true)?.minutePrecision).toBe(false);
     },
   );
@@ -186,10 +231,44 @@ describe('serialized prayer surface layouts', () => {
     expect(links).toContain('islamse:///widget/prayer-times?shortcut=calendar');
     expect(links).not.toContain('islamse:///widget/prayer-times?shortcut=manen');
   });
-  it('shows a real interval for the circular ring and suppresses unsupported artwork', () => {
-    const ring = render(PrayerTimesWidget, payload, { widgetFamily: 'accessoryCircular' });
-    expect(nodes(ring).find(node => node.type === 'ProgressView')?.props.timerInterval)
-      .toEqual({ lower: new Date(payload.previousAtMs!), upper: new Date(payload.nextAtMs!) });
+  it.each(['systemSmall', 'systemMedium', 'systemLarge'])(
+    'moves the sun over a fixed horizon and fades to a night dot in %s', widgetFamily => {
+      const artwork = (hourAngle: number, altitude: number) => {
+        const tree = render(PrayerTimesWidget, { ...payload, solar: { hourAngle, altitude } }, { widgetFamily });
+        const disc = nodes(tree).filter(n => n.type === 'Circle')[1]!;
+        const modifiers = disc.props.modifiers as { modifier: string; args: Record<string, number>[] }[];
+        const value = (name: string) => modifiers.find(m => m.modifier === name)!.args[0]!;
+        const lines = nodes(tree).filter(n => n.type === 'Rectangle');
+        return { x: value('offset').x!, y: value('offset').y!, width: value('frame').width!, lines, horizon: lines[0] };
+      };
+      const dawn = artwork(-90, 0), noon = artwork(0, 40), dusk = artwork(90, 0), night = artwork(170, -18);
+      expect(dawn.x).toBeLessThan(noon.x);
+      expect(dusk.x).toBeGreaterThan(noon.x);
+      expect(noon.y).toBeLessThan(0);
+      expect(night.y).toBeGreaterThan(0);
+      expect(night.width).toBeLessThan(noon.width);
+      expect(dawn.horizon).toEqual(noon.horizon);
+      expect(dusk.lines).toHaveLength(3);
+      expect(noon.lines).toHaveLength(1);
+    });
+  it.each([false, true])('keeps only the prayer and clock in the Lock Screen circle (seconds %s)', showSeconds => {
+    const tree = render(PrayerTimesWidget, { ...payload, showSeconds }, { widgetFamily: 'accessoryCircular' });
+    expect(texts(tree)).toEqual([payload.nextArabic, payload.nextTime]);
+    expect(nodes(tree).some(n => n.type === 'ProgressView' || 'timerInterval' in n.props)).toBe(false);
+  });
+  it.each([false, true])('uses Swedish om and one numeric Lock Screen timer (seconds %s)', showSeconds => {
+    const tree = render(PrayerTimesWidget, { ...payload, showSeconds }, { widgetFamily: 'accessoryRectangular' });
+    const timers = nodes(tree).filter(n => 'timerInterval' in n.props);
+    expect(timers).toHaveLength(1);
+    expect(timers[0]).toMatchObject({ type: 'Text', props: {
+      minutePrecision: false, countsDown: true, timerInterval: { upper: new Date(payload.nextAtMs!) },
+    } });
+    expect(texts(tree)).toContain('om');
+    expect(texts(tree)).toContain(`${payload.nextArabic}  ${payload.nextTime}`);
+    expect(texts(render(PrayerTimesWidget, { gallery: true }, { widgetFamily: 'accessoryRectangular' })))
+      .not.toContain('om');
+  });
+  it('suppresses unsupported artwork in accented mode', () => {
     const quiet = render(PrayerTimesWidget, payload, { widgetFamily: 'systemSmall', widgetRenderingMode: 'accented' });
     expect(nodes(quiet).some(node => node.type === 'Circle')).toBe(false);
     expect(texts(quiet)).toContain(payload.nextTime);
@@ -204,9 +283,31 @@ describe('serialized prayer surface layouts', () => {
     expect(texts(tree.banner)).toEqual([activity.arrivedTitle, '19:30']);
     expect(nodes(tree.banner).some(n => 'timerInterval' in n.props)).toBe(false);
   });
-  it('keeps the normal Live Activity countdown system-rendered', () => {
-    const tree = render(PrayerLiveActivity, activity, {});
-    expect(nodes(tree.banner).some(n => 'timerInterval' in n.props)).toBe(true);
+  it.each([false, true])('shows one live countdown and a labelled clock time (dimmed %s)', isLuminanceReduced => {
+    const tree = render(PrayerLiveActivity, activity, { isLuminanceReduced });
+    for (const view of [tree.banner, tree.bannerSmall, tree.compactTrailing, tree.expandedBottom]) {
+      const timers = nodes(view).filter(n => 'timerInterval' in n.props);
+      expect(timers).toHaveLength(1);
+      expect(timers[0]).toMatchObject({ type: 'Text', props: {
+        countsDown: true, timerInterval: { upper: new Date(activity.nextAtMs) },
+      } });
+    }
+    expect(texts(tree.banner).filter(Boolean)).toEqual(['NÄSTA BÖN', 'ʿIshāʾ', 'Nattbönen', 'kl. 19:30']);
+    expect(texts(tree.expandedTrailing)).toEqual(['kl. 19:30']);
+    expect(texts(tree.compactLeading)).toEqual(['ʿIshāʾ']);
+  });
+  it('names the end of Fajr consistently without presenting sunrise as a prayer', () => {
+    const sunrise = { ...activity, nextKey: 'sunrise', nextArabic: 'Shurūq', nextSwedish: 'Soluppgång',
+      isMarker: true, nextTime: '06:20' };
+    const tree = render(PrayerLiveActivity, sunrise, {});
+    expect(texts(tree.banner).filter(Boolean)).toEqual(['Fajr slutar', 'Soluppgång', 'kl. 06:20']);
+    expect(texts(tree.compactLeading)).toEqual(['Fajr slutar']);
+    expect(texts(tree.expandedLeading)).toEqual(['Fajr slutar']);
+  });
+  it('drops all timers when the prayer arrives', () => {
+    const tree = render(PrayerLiveActivity, activity, { isStale: true });
+    expect(nodes(tree).some(n => 'timerInterval' in n.props)).toBe(false);
+    expect(texts(tree.banner)).toEqual([activity.arrivedTitle, '19:30', 'Därefter Fajr', '05:30']);
   });
   it('renders both Android notification sizes with a fixed time, not stale remaining minutes', () => {
     const tree = render(PrayerOngoingNotification, activity, { colorScheme: 'dark' });

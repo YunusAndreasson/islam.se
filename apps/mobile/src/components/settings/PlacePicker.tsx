@@ -29,6 +29,7 @@ import { hapticSelection } from '@/lib/haptics';
 import type { SwedishPlace } from '@/lib/places/data';
 import { getPlaces } from '@/lib/places/nearest';
 import type { NamedLocation } from '@/lib/settings/types';
+import { touchTarget } from '@/theme/touch';
 import { radius, space, type } from '@/theme/tokens';
 
 /** Lower-case + strip combining marks so å/ä/ö match a/a/o for search. */
@@ -37,11 +38,12 @@ function fold(s: string): string {
 }
 
 const NUMBER_FMT = new Intl.NumberFormat('sv-SE');
-let searchIndex: { place: SwedishPlace; searchText: string }[] | undefined;
+let searchIndex: { place: SwedishPlace; name: string; folded: string; county: string; searchText: string }[] | undefined;
 function searchablePlaces() {
   return searchIndex ??= getPlaces().map((place) => ({
     place,
-    searchText: `${fold(place.name)} ${fold(place.county)}`,
+    name: place.name.toLowerCase(), folded: fold(place.name), county: place.county.toLowerCase(),
+    searchText: fold(place.name + ' ' + place.county),
   }));
 }
 
@@ -90,9 +92,20 @@ export function PlacePicker({ selected, onPick, children }: Props) {
   // filter is a linear pass + fold-compare — at this size that's well under
   // a frame even on a low-end device, no virtualised index needed.
   const results = useMemo(() => {
-    const q = fold(query.trim());
+    const raw = query.trim().toLowerCase();
+    const q = fold(raw);
     if (!q) return places;
-    return searchablePlaces().filter((entry) => entry.searchText.includes(q)).map((entry) => entry.place);
+    // Stable buckets preserve population order among equally good matches.
+    const groups = Array.from({ length: 8 }, (): SwedishPlace[] => []);
+    for (const { place, name, folded, county, searchText } of searchablePlaces()) {
+      if (folded === q) groups[name === raw ? 0 : 1]!.push(place);
+      else if (folded.startsWith(q)) groups[name.startsWith(raw) ? 2 : 3]!.push(place);
+      else if (folded.includes(q)) groups[name.includes(raw) ? 4 : 5]!.push(place);
+      else if (searchText.includes(q)) {
+        groups[(name + ' ' + county).includes(raw) ? 6 : 7]!.push(place);
+      }
+    }
+    return groups.flat();
   }, [query, places]);
 
   // Open on the city that is already chosen. The list is population-sorted, so anyone who
@@ -180,9 +193,7 @@ export function PlacePicker({ selected, onPick, children }: Props) {
         {query ? (
           <Pressable
             onPress={() => setQuery('')}
-            // 18 pt of glyph: the slop is the whole target. The role was the one missing
-            // from any Pressable in the app — an icon-only control announced as plain text.
-            hitSlop={14}
+            style={({ pressed }) => [styles.clear, pressed && styles.rowPressed]}
             accessibilityRole="button"
             accessibilityLabel="Rensa sökning"
           >
@@ -229,11 +240,11 @@ function makeStyles(colors: SettingsColors) {
       borderRadius: radius.md,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
-      paddingHorizontal: space.md,
-      paddingVertical: space.sm,
+      paddingStart: space.md,
       marginBottom: space.sm,
     },
-    searchInput: { flex: 1, ...type.body, color: colors.text, padding: 0 },
+    searchInput: { flex: 1, ...type.body, minHeight: touchTarget, color: colors.text, padding: 0, paddingEnd: space.sm },
+    clear: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
     count: { ...type.caption, color: colors.textMuted, marginBottom: space.sm, paddingHorizontal: space.xs },
     listContent: { paddingBottom: space.xxl },
     row: {

@@ -10,6 +10,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ErrorScreen } from '@/components/ui/ErrorScreen';
+import { useReporting } from '@/lib/reporting';
 import { useReturnSetup } from '@/lib/analytics/useReturnSetup';
 import { useAppAnalytics } from '@/lib/analytics/useAppAnalytics';
 import { useScreenViews } from '@/lib/analytics/useScreenViews';
@@ -28,6 +29,7 @@ import type { PrayerSettings } from '@/lib/settings/types';
 // @/lib/splash for what the gate waits for and, more importantly, what it refuses to.
 import { SplashGate } from '@/lib/splash';
 import { useSentryBreadcrumbs } from '@/lib/useSentryBreadcrumbs';
+import { PrayerShortcutRouting } from '@/widget/PrayerShortcutRouting';
 import { usePrayerActivitySync } from '@/widget/usePrayerActivitySync';
 import { reloadPrayerWidget, syncPrayerWidget } from '@/widget/sync';
 import { useActiveScheme, useColors } from '@/theme/useColors';
@@ -182,8 +184,15 @@ function ScreenViews() {
   return null;
 }
 
-// The trail a crash report carries: screen changes and foreground/background, nothing else
-// (see @/lib/sentry-breadcrumbs). Renders nothing.
+// Keep the local reminder recovery bookkeeping independent of optional reporting.
+function OptionalReports() {
+  const { usageSince, diagnostics } = useReporting();
+  return <>
+    {usageSince !== null && <ScreenViews />}
+    {diagnostics && <CrashTrail />}
+  </>;
+}
+
 function CrashTrail() {
   useSentryBreadcrumbs();
   return null;
@@ -199,7 +208,7 @@ function AppAnalytics() {
 }
 
 // Keeps the iOS home-screen widget's prayer timeline in step with the user's settings
-// and location, refreshing on every foreground. WidgetKit advances the five-day
+// and location, refreshing on every foreground. WidgetKit advances the seven-day
 // timeline itself; Android receives a snapshot. Live Activities have their own
 // boundary scheduler below so leaving the app open cannot strand a finished prayer.
 function WidgetSync() {
@@ -249,9 +258,9 @@ export default function RootLayout() {
               <NotificationSync />
               {Platform.OS === 'ios' && <CalendarObserver />}
               <NotificationRouting />
+              {Platform.OS === 'ios' && <PrayerShortcutRouting />}
               <AppAnalytics />
-              <ScreenViews />
-              <CrashTrail />
+              <OptionalReports />
               <WidgetSync />
               <PrayerActivitySync />
               <AppSystemBars />

@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 
 import { acknowledgeReceipts, type WidgetSnapshot } from '@/widget/placement';
 import type { PrayerEvidence } from '../notifications';
+import { reporting } from '../reporting';
 import { storage } from '../storage';
 import { ANALYTICS_EVENTS, type EventPayloads, type Outcome, type SetupWindow, type TrackArguments, type WidgetState } from './events';
 import { FIRST_OPEN_KEY, retryFirstOpenAfterSetupUpload } from './first-open';
@@ -48,6 +49,10 @@ async function load(): Promise<Ledger | null> {
 }
 const save = (ledger: Ledger) => storage.setItem(KEY, JSON.stringify(ledger));
 function emit(ledger: Ledger, at: number, ...args: TrackArguments) {
+  // Checkpoints summarize the entire first visit. A timestamp on a later
+  // checkpoint alone cannot establish consent for the earlier observations.
+  const since = reporting().usageSince;
+  if (!since || ledger.first < since || at < since) return;
   ledger.outbox.push({ at, args, id: ++ledger.sequence });
 }
 function windowAt(ledger: Ledger, at: number): SetupWindow {

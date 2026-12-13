@@ -19,6 +19,7 @@
 //   names. Super properties are typed (SuperProperties in ./events): coarse states only.
 import type { Mixpanel } from 'mixpanel-react-native';
 import { Platform } from 'react-native';
+import { observeReporting, reporting } from '../reporting';
 
 import { MIXPANEL_SERVER_URL, MIXPANEL_TOKEN } from './events';
 import type { SuperProperties, TrackArguments } from './events';
@@ -55,7 +56,24 @@ function hasKeys(record: Record<string, Primitive>): boolean {
   return Object.keys(record).length > 0;
 }
 
-async function start(token: string): Promise<void> {
+const sending = new Set<AbortController>();
+let grantedAt = reporting().usageSince;
+observeReporting(() => {
+  const previous = grantedAt;
+  grantedAt = reporting().usageSince;
+  if (previous === grantedAt) return;
+  afterOpen.clear();
+  if (grantedAt) return;
+  for (const request of sending) request.abort();
+  for (const properties of [registered, registeredOnce]) {
+    for (const key of Object.keys(properties)) delete properties[key];
+  }
+  try { mixpanel?.optOutTracking(); } catch { /* The JS gate stays closed. */ }
+  mixpanel = null;
+  initialization = null;
+});
+
+async function start(token: string, since: number): Promise<void> {
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- Load the native SDK only when an event has a token.
   const { Mixpanel } = require('mixpanel-react-native') as typeof import('mixpanel-react-native');
   const trackAutomaticEvents = false;
@@ -64,6 +82,12 @@ async function start(token: string): Promise<void> {
   // registered so far is applied right after, before the client is published, so the first
   // event already carries it.
   await instance.init(false, {}, MIXPANEL_SERVER_URL);
+  const optedOut = await instance.hasOptedOutTracking();
+  if (grantedAt !== since) {
+    if (!grantedAt) instance.optOutTracking();
+    return;
+  }
+  if (optedOut) instance.optInTracking();
   if (hasKeys(registeredOnce)) instance.registerSuperPropertiesOnce({ ...registeredOnce });
   if (hasKeys(registered)) instance.registerSuperProperties({ ...registered });
   // Published only once init has resolved, so a half-initialised client is never used.
@@ -71,9 +95,10 @@ async function start(token: string): Promise<void> {
 }
 
 function initialize(): Promise<void> {
-  if (!MIXPANEL_TOKEN) return Promise.resolve();
-  initialization ??= start(MIXPANEL_TOKEN).catch(() => {
-    initialization = null;
+  if (!MIXPANEL_TOKEN || !grantedAt) return Promise.resolve();
+  const since = grantedAt;
+  initialization ??= start(MIXPANEL_TOKEN, since).catch(() => {
+    if (since === grantedAt) initialization = null;
   });
   return initialization;
 }
@@ -81,14 +106,18 @@ function initialize(): Promise<void> {
 // The native track bridge returns void. Keep setup rows on disk until the EU
 // ingestion endpoint acknowledges them, including across a lost HTTP response.
 export async function enqueueSetupEvent(args: TrackArguments, insertId: string, at: number): Promise<boolean> {
+  const since = grantedAt;
+  // Drop older outbox entries locally so a later opt-in cannot replay them.
+  if (!since || at < since) return true;
   await initialize();
-  if (!mixpanel) return false;
+  if (!mixpanel || since !== grantedAt) return false;
   const controller = new AbortController();
+  sending.add(controller);
   const timeout = setTimeout(() => controller.abort(), 4000);
   try {
     if (await mixpanel.hasOptedOutTracking()) return false;
     const distinctId = await mixpanel.getDistinctId();
-    if (!distinctId) return false;
+    if (!distinctId || controller.signal.aborted || since !== grantedAt) return false;
     const observed = Math.floor(at / 1000);
     const properties = { ...registeredOnce, ...registered, ...args[1], token: MIXPANEL_TOKEN,
       distinct_id: distinctId, $os: Platform.OS === 'ios' ? 'iOS' : 'Android', $insert_id: insertId,
@@ -102,14 +131,16 @@ export async function enqueueSetupEvent(args: TrackArguments, insertId: string, 
     });
     return response.ok && (await response.json()).status === 1;
   } catch { return false; }
-  finally { clearTimeout(timeout); }
+  finally { sending.delete(controller); clearTimeout(timeout); }
 }
 
 export const analytics = {
   track: async (...[event, properties]: TrackArguments): Promise<void> => {
     try {
+      const since = grantedAt;
+      if (!since) return;
       await initialize();
-      mixpanel?.track(event, properties);
+      if (since === grantedAt) mixpanel?.track(event, properties);
     } catch {
       // Silent by design: see the top of this file.
     }
@@ -117,6 +148,7 @@ export const analytics = {
   /** Set super properties: every later event carries them until they change. */
   register: (properties: Partial<SuperProperties>): void => {
     try {
+      if (!grantedAt) return;
       const next = definedEntries(properties);
       if (!hasKeys(next)) return;
       Object.assign(registered, next);
@@ -128,6 +160,7 @@ export const analytics = {
   /** Set super properties that never change once set (Mixpanel keeps the first value). */
   registerOnce: (properties: Partial<SuperProperties>): void => {
     try {
+      if (!grantedAt) return;
       const next = definedEntries(properties);
       for (const key of Object.keys(next)) {
         if (key in registeredOnce) delete next[key];

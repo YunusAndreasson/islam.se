@@ -34,6 +34,7 @@ export interface PrayerPreviewRow {
   key: PrayerKey | NightKey;
   label: string;
   time: string;
+  deltaMinutes?: number;
   /** Render quieter than an obligatory prayer. True for Shurūq (a marker that closes
    *  Fajr's window) and for the night's two voluntary landmarks — everything in this list
    *  that the reader is not obliged to pray. */
@@ -52,11 +53,20 @@ export function usePrayerPreview(
   label: string,
   settings: PrayerSettings,
   now: Date,
+  baseline?: PrayerSettings,
 ): PrayerPreview {
   return useMemo(() => {
     const prayerDate = zonePrayerDate(now.getTime());
     const pt = computePrayerTimes(coords, prayerDate, settings);
     const night = computeNightTimes(pt);
+    // Compare the same place and date even if the screen stayed open overnight.
+    const before = baseline && computePrayerTimes(coords, prayerDate, baseline);
+    const beforeNight = before && settings.showNightTimes ? computeNightTimes(before) : null;
+    function difference(current: Date | null, original?: Date | null) {
+      if (!current || !original) return;
+      const deltaMinutes = Math.floor(current.getTime() / 60000) - Math.floor(original.getTime() / 60000);
+      return Number.isFinite(deltaMinutes) && deltaMinutes !== 0 ? { deltaMinutes } : undefined;
+    }
     return {
       gregorian: `${formatGregorian(now)} · ${label}`,
       // formatHijri reads local date FIELDS, so it gets the Stockholm-calendar-day
@@ -68,6 +78,7 @@ export function usePrayerPreview(
           key,
           label: PRAYER_LABELS[key],
           time: formatTime(pt[key]),
+          ...difference(pt[key], before?.[key]),
           // Shurūq is a marker, not a prayer — it is when Fajr's window closes.
           muted: key === 'sunrise',
         })),
@@ -81,10 +92,11 @@ export function usePrayerPreview(
               key,
               label: NIGHT_LABELS[key],
               time: formatTime(night[key]),
+              ...difference(night[key], beforeNight?.[key]),
               muted: true,
             }))
           : []),
       ],
     };
-  }, [coords, settings, now, label]);
+  }, [coords, settings, now, label, baseline]);
 }

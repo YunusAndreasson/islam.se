@@ -17,6 +17,7 @@
 // stället". Location is the one permission with a real alternative — picking a city by
 // hand gives correct times without granting anything — so the card offers that door in
 // every state where the primary path has not succeeded, including a refusal.
+import { touchTarget } from '@/theme/touch';
 import { useCardInsets } from '@/theme/window-layout';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -260,7 +261,7 @@ function makeStyles(c: Palette) {
     cta: {
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: 44,
+      minHeight: touchTarget,
       paddingHorizontal: space.lg,
       borderRadius: radius.round,
       backgroundColor: c.accent,
@@ -272,7 +273,7 @@ function makeStyles(c: Palette) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: space.sm,
-      minHeight: 44,
+      minHeight: touchTarget,
     },
     linkPressed: { opacity: 0.6 },
     linkText: { ...type.bodyStrong, color: c.accent },

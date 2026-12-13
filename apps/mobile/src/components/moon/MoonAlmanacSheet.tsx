@@ -20,6 +20,7 @@
 // leaves it, so unfolding four rows in the flow would have shrunk the instrument by a third
 // every time someone opened this — the very jump this pass exists to remove. An overlay
 // reflows nothing at all.
+import { touchTarget } from '@/theme/touch';
 import { useCardInsets } from '@/theme/window-layout';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -180,7 +181,7 @@ function makeStyles(c: Palette) {
     section: { gap: space.xs },
     sectionTitle: { ...type.label, color: c.inkMuted },
     sectionRows: { gap: space.xs },
-    close: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: space.lg, marginTop: space.xs },
+    close: { alignSelf: 'center', minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: space.lg, marginTop: space.xs },
     closeText: { ...type.bodyStrong, color: c.accent },
     pressed: { opacity: 0.6 },
   });

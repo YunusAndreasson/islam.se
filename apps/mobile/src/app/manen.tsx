@@ -42,6 +42,7 @@
 // sky have drifted far enough for a reader to see it for themselves — the full moon landing
 // outside the white days — it says so as an observation and offers the offset. Which day the
 // month starts on stays where it belongs, with the reader's mosque.
+import { touchTarget } from '@/theme/touch';
 import { useKeepAwake } from 'expo-keep-awake';
 import { usePendingBack } from '@/components/nav/usePendingBack';
 import { useReadingColumn } from '@/theme/window-layout';
@@ -823,7 +824,7 @@ function makeStyles(c: Palette) {
     captionSlotQuiet: { minHeight: 8 },
     caption: { ...type.caption, color: c.inkMuted, textAlign: 'center', ...mono },
 
-    dateTap: { minHeight: 44, justifyContent: 'center', alignItems: 'center' },
+    dateTap: { minHeight: touchTarget, justifyContent: 'center', alignItems: 'center' },
     factsBalance: { width: 18 },
     factsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
     dateLine: { ...type.headline, color: c.ink, textAlign: 'center', flexShrink: 1 },
@@ -843,12 +844,12 @@ function makeStyles(c: Palette) {
       flexDirection: 'row',
       alignItems: 'center',
       gap: space.xs,
-      minHeight: 44,
+      minHeight: touchTarget,
       paddingHorizontal: space.sm,
     },
     almanacText: { ...type.callout, fontWeight: '600', color: c.accent },
     // The permission offer. Borrows Qibla's link shape rather than inventing a third.
-    link: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: 44, paddingHorizontal: space.sm },
+    link: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: touchTarget, paddingHorizontal: space.sm },
     linkText: { ...type.bodyStrong, color: c.accent, flexShrink: 1 },
     pressed: { opacity: 0.6 },
   });

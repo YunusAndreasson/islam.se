@@ -67,6 +67,14 @@ describe('foreground Live Activity boundaries', () => {
     expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, 'Stockholm', at - 60 * 60_000, { canStart: true });
     await hook.unmount();
   });
+  it('enters the sunrise window while Fajr is active', async () => {
+    const start = times.sunrise.getTime() - 3_600_000;
+    jest.setSystemTime(start - 60_000);
+    const hook = await mount();
+    await act(async () => { jest.advanceTimersByTime(60_000); });
+    expect(sync).toHaveBeenLastCalledWith(coords, DEFAULT_SETTINGS, 'Stockholm', start, { canStart: true });
+    await hook.unmount();
+  });
   it('stops the foreground timer while suspended and refreshes on return', async () => {
     const hook = await mount();
     await act(async () => { stateListener?.('background'); });

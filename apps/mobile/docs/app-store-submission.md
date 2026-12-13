@@ -72,11 +72,16 @@ tracking**:
 | Identifiers → Device ID | Analytics, App Functionality | Mixpanel's random anonymous id (Analytics); the Sentry SDK's random installation id on sessions and reports (App Functionality) |
 | Location → Coarse Location | Analytics | Mixpanel derives city/region/country from the request IP |
 
-"Data Not Collected" was right for 1.0.2 and stops being right with the first release that
-includes `src/lib/sentry.ts` or `src/lib/analytics`: Apple counts data a third-party SDK sends
-off the device, and none of it is sent by a deliberate user action, so the optional-disclosure
-exemption doesn't apply. There is no in-app opt-out. Update the answer in App Store Connect
-before submitting that release.
+Usage statistics and diagnostics now start off. Readers can enable and withdraw them
+separately under Inställningar → Om appen → Integritet. Keep the data types disclosed
+because reporting continues automatically after opt-in. Before release, check the published
+privacy policy and App Store Connect responses against the SDK settings, including the
+installation identifiers and IP-derived approximate location.
+
+The website change for version 1.3.21 is prepared in [privacy-policy.patch](privacy-policy.patch).
+Apply it from the repository root with `git apply apps/mobile/docs/privacy-policy.patch` and
+verify the live Swedish policy before submitting the build to either store. Keep the distinction
+between older versions and the new defaults while older versions remain in use.
 
 Why nothing else needs declaring:
 

@@ -19,14 +19,43 @@ export type PrayerTimelineEntry = WidgetTimelineEntry<WidgetPayload>;
  *  only the app can produce a fresh one and the app may not have been opened. At the
  *  old 36 h that left the widget frozen on a stale "next prayer" after a day and a
  *  half away, while `.atEnd` re-requested against the (budgeted) background reload
- *  allowance. Five days covers a working week away from the app; additional sky
+ *  allowance. Seven days cover a full week away from the app; additional sky
  *  transitions fit within the shared storage budget. A terminal placeholder
  *  clears the schedule at the horizon, even if the app/background task never runs.
  *  The next foreground re-pushes from `now`. */
-const SPAN_DAYS = 5;
+const SPAN_DAYS = 7;
 const SPAN_MS = SPAN_DAYS * 24 * 60 * 60 * 1000;
 /** Enough for solar phase transitions, prayer boundaries and DST headroom. */
-const MAX_ENTRIES = 112;
+const MAX_ENTRIES = 176;
+const MINUTE = 60_000;
+
+/** Fill the spaces between essential events. Prioritize the next 24 hours,
+ * then give later days the coarser positions first. No additional reloads. */
+function addSolarPositions(boundaries: Set<number>, coords: LatLng, now: number, end: number) {
+  const anchors = [...boundaries, end];
+  const room = (at: number, minutes: number) =>
+    !anchors.some(t => Math.abs(at - t) < minutes * MINUTE);
+  function insert(at: number) {
+    boundaries.add(at);
+    anchors.push(at);
+  }
+  // Start with an hourly pass, then half-hours and the low sun at quarter
+  // hours. Skip the night dot and use nearby prayers as free position updates.
+  const tomorrow = now + 24 * 60 * MINUTE;
+  for (const [start, stop, step] of [
+    [now, tomorrow, 60], [now, tomorrow, 30], [now, tomorrow, 15],
+    [tomorrow, end, 120], [tomorrow, end, 60], [tomorrow, end, 30],
+  ] as const) {
+    const interval = step * MINUTE;
+    for (let at = Math.ceil(start / interval) * interval; at < stop; at += interval) {
+      if (boundaries.size >= MAX_ENTRIES - 1) return;
+      if (!room(at, step * 0.6)) continue;
+      const altitude = sunAltitudeDeg(coords.latitude, coords.longitude, new Date(at));
+      if (altitude < -12 || (step === 15 && Math.abs(altitude) > 6)) continue;
+      insert(at);
+    }
+  }
+}
 
 /**
  * Build the timeline of {@link PrayerTimelineEntry} for `coords`/`settings`, starting
@@ -43,7 +72,7 @@ export function buildTimeline(
 ): PrayerTimelineEntry[] {
   // Memoise prayer-times by Stockholm calendar day (the prayerDate's local y/m/d).
   // The boundary scan below includes adjacent days, and buildPayloadAt re-derives its
-  // own day (+ tomorrow on rollover) for each of the ~36 entries — without this the
+  // own day (+ tomorrow on rollover) for each entry — without this the
   // same day's adhan computation ran once PER ENTRY. Shared across the scan and every
   // entry, so the whole build does one computation per calendar day it touches.
   const byDay = new Map<string, PrayerTimes>();
@@ -107,7 +136,7 @@ export function buildTimeline(
       const step = (nextStart - dayStart) / (altitudes.length - 1);
       for (let i = 1; i < altitudes.length; i++) {
         const a = altitudes[i - 1]!, b = altitudes[i]!;
-        for (const threshold of [-12, -2, 4, 25]) {
+        for (const threshold of [-12, -2, 4]) {
           if ((a < threshold) === (b < threshold)) continue;
           let lo = dayStart + step * (i - 1);
           let hi = lo + step;
@@ -128,12 +157,29 @@ export function buildTimeline(
   // Reserve every schedule boundary and expiry before spending slots on artwork.
   for (const at of skyUpdates) {
     if (boundaries.size >= MAX_ENTRIES - 1) break;
-    if (![...boundaries].some(t => t >= at && t - at < 300_000)) boundaries.add(at);
+    // A nearby later prayer already has the new sky. An earlier one still
+    // has the old sky, so defer the change a few minutes instead of losing it.
+    const spacing = 5 * MINUTE;
+    let change = at;
+    for (const t of boundaries) {
+      if (t <= at && t + spacing > change) change = t + spacing;
+    }
+    if (horizon - change >= spacing && ![...boundaries].some(t => t >= at && t < change + spacing)) {
+      boundaries.add(change);
+    }
   }
+  if (widgetKit) addSolarPositions(boundaries, coords, now, horizon);
   const entries = [...boundaries]
     .sort((a, b) => a - b)
     .slice(0, MAX_ENTRIES - 1)
-    .map((at) => ({ date: new Date(at), props: buildPayloadAt(coords, settings, at, location, resolveDay, resolveSolar) }));
+    .map((at) => {
+      const props = buildPayloadAt(coords, settings, at, location, resolveDay, resolveSolar);
+      if (widgetKit && props.solar) {
+        const { altitude, rising, hourAngle, progress } = props.solar;
+        props.solar = { altitude, rising, hourAngle, progress };
+      }
+      return { date: new Date(at), props };
+    });
   // WidgetKit keeps the final stored entry indefinitely. Do not leave an expired
   // prayer/countdown there: every family already supports an empty-payload state.
   entries.push({

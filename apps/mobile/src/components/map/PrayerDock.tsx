@@ -24,6 +24,7 @@
 // half the day, which left a warm slab floating on a night sky. The tint now comes from
 // theme/skyChrome, one value shared with every other card on the map. Ink, accent and brass
 // are untouched: only the material under them changes temperature.
+import { touchTarget } from '@/theme/touch';
 import { useWidgetPlaced } from '@/widget/useWidgetPlaced';
 import { FirstRunButton } from '@/components/intro/FirstRunButton';
 import { useCardInsets } from '@/theme/window-layout';
@@ -387,7 +388,7 @@ export const DOCK_COLLAPSED_BASE = dockMetrics(1).collapsed;
 // The fallback is only for the frame before the first onLayout: the six rows and the two
 // date lines at the default text size, night group included when it is on (rule 12 + 4,
 // caption 18 + 4, two compact rows of 30 — see listRowCompact).
-const SCHEDULE_FALLBACK = 64 + 6 * 44 + space.sm;
+const SCHEDULE_FALLBACK = 64 + 6 * touchTarget + space.sm;
 const NIGHT_GROUP_FALLBACK = 98;
 /** Stable identity so the `night` memo doesn't hand a fresh object down every render
  *  while the group is off. */
@@ -436,6 +437,7 @@ interface Props {
   times: PrayerTimes;
   marks: DayMark[];
   next: NextPrayer | null;
+  summary?: NextPrayer | null;
   locationLabel: string;
   previewingPlace?: boolean;
   onReturnToLive?: () => void;
@@ -467,6 +469,7 @@ export function PrayerDock({
   times,
   marks,
   next,
+  summary = next,
   locationLabel,
   previewingPlace = false,
   onReturnToLive,
@@ -493,7 +496,7 @@ export function PrayerDock({
   const { fontScale, scale, width: screenWidth, height: screenHeight } = useWindowDimensions();
   const roomyDate = screenWidth < 360 || fontScale > 1.3;
   const stackedSummary = fontScale > 1.3;
-  const nextWeather = next && forecast?.at(next.at);
+  const nextWeather = summary && forecast?.at(summary.at);
   const wrapWeather = screenWidth / fontScale < 295;
   const metrics = dockMetrics(fontScale);
   const { laneTop } = useNavMetrics();
@@ -876,7 +879,7 @@ export function PrayerDock({
     return out;
   }, [times, clock.dayStart, clock.dayLength]);
 
-  const cd = next ? prayerCountdown(next.at - clock.now) : null;
+  const cd = summary ? prayerCountdown(summary.at - clock.now) : null;
 
   // The day being viewed (midday avoids any DST edge), labelled in both calendars.
   // The Hijri line is the point — it honours the user's `hijriOffset` so it can be
@@ -909,7 +912,7 @@ export function PrayerDock({
     [clock.dayStart, clock.todayStart, settings.hijriOffset],
   );
 
-  const nextAt = next?.at;
+  const nextAt = summary?.at;
   const occurrenceDay = useMemo(() => nextAt == null ? null : prayerDayLabel(nextAt, clock.todayStart),
     [nextAt, clock.todayStart]);
   const emptyDayLabel = 'Inga fler böner';
@@ -1168,7 +1171,7 @@ export function PrayerDock({
                 <Animated.View key={cityTransitionKey ?? 'home'} entering={cityEntering} exiting={cityExiting}
                   style={[styles.heroLayer, horizontal.style]} pointerEvents="auto">
                   <View style={[styles.heroTop, stackedSummary && styles.heroTopStacked]}>
-                    {next ? (
+                    {summary ? (
                       <View style={styles.summaryName}>
                         <Text style={styles.heroPrayer} numberOfLines={1}
                           accessibilityActions={[{ name: 'previousPrayer', label: 'Föregående bön' },
@@ -1177,7 +1180,7 @@ export function PrayerDock({
                             if (nativeEvent.actionName === 'previousPrayer') onStepPrayer(-1);
                             if (nativeEvent.actionName === 'nextPrayer') onStepPrayer(1);
                           }}>
-                          {PRAYER_LABELS[next.key]}
+                          {summary.key === 'sunrise' ? 'Fajr slutar' : PRAYER_LABELS[summary.key]}
                         </Text>
                         {nextWeather && stackedSummary && <WeatherMark weather={nextWeather} compact />}
                       </View>
@@ -1194,9 +1197,9 @@ export function PrayerDock({
                     {aside}
                   </View>
 
-                  {next ? (
+                  {summary ? (
                     <View style={styles.heroSub}>
-                      <Text style={styles.subTime}>{formatTime(new Date(next.at))}</Text>
+                      <Text style={styles.subTime}>{formatTime(new Date(summary.at))}</Text>
                       {nextWeather && !stackedSummary && <WeatherMark weather={nextWeather} compact />}
                       <Text style={styles.subSep}>·</Text>
                       {occurrenceDay ? (
@@ -2001,7 +2004,7 @@ function makeStyles(c: Palette, fontScale = 1) {
     dateTapRoomy: { alignSelf: 'stretch', flex: 0 },
     scheduleDivider: { position: 'absolute', bottom: 0, left: 0, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.hairline },
     // Both date lines are the target, so the header's typography is untouched by being tappable.
-    dateTap: { flex: 1, justifyContent: 'center', minHeight: 44 },
+    dateTap: { flex: 1, justifyContent: 'center', minHeight: touchTarget },
     dateTitle: { flexDirection: 'row', alignItems: 'center', gap: 2 },
     // Date crown. 18/700 — a step under the hero's 20 so the two bold lines on the open card
     // don't compete, and a clear step over the 15 pt rows it heads. The Hijri line under it is
@@ -2013,15 +2016,13 @@ function makeStyles(c: Palette, fontScale = 1) {
     // Rows carry a symmetric bleed (padding in, margin out) so a row background can
     // extend past the text column without shifting any text: every row's label/time
     // stay aligned with the date header above, highlighted or not.
-    // 44 is the row PITCH and therefore each row's whole touch target (a tap scrubs the
-    // timeline to that prayer, and the rows sit edge to edge, so slop has nowhere to go). With
-    // the glyph column gone 48 read as air between lines of text; 44 is the floor to keep.
+    // Rows meet edge to edge, so the row itself must cover the platform tap target.
     listRow: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: space.sm,
       paddingVertical: 6,
-      minHeight: 44,
+      minHeight: touchTarget,
       paddingHorizontal: space.sm,
       marginHorizontal: -space.sm,
       borderRadius: radius.md,

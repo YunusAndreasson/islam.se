@@ -1,3 +1,4 @@
+import { touchTarget } from '@/theme/touch';
 import { namedPlace } from '@/lib/places/nearest';
 // Step 2 — where are you?
 //
@@ -228,7 +229,7 @@ function makeStyles(c: Palette) {
     picker: { flex: 1, backgroundColor: c.paper, paddingHorizontal: space.lg },
     pickerHeader: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: space.md },
     pickerTitle: { ...type.title, color: c.ink, flex: 1 },
-    close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+    close: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
     wrap: { gap: space.md },
     cta: {
       flexDirection: 'row',
@@ -249,7 +250,7 @@ function makeStyles(c: Palette) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: space.sm,
-      minHeight: 44,
+      minHeight: touchTarget,
     },
     linkText: { ...type.bodyStrong, color: c.accent },
     problem: { ...type.body, color: c.inkMuted },

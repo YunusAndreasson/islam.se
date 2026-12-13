@@ -1,3 +1,4 @@
+import { touchTarget } from '@/theme/touch';
 import { useWidgetPlaced } from '@/widget/useWidgetPlaced';
 import { getForegroundPermissionsAsync } from 'expo-location';
 import { useRouter } from 'expo-router';
@@ -369,7 +370,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
     closePanel();
     router.push('/berakning');
   }
-  const method = <Pressable accessibilityRole="button" onPress={() => void openMethod()} style={styles.method}>
+  const method = <Pressable accessibilityRole="button" onPress={() => void openMethod()} style={({ pressed }) => [styles.method, pressed && styles.pressed]}>
     <Text style={muted}>Beräkning: {settings.calculationMethod === 'Turkey' ? 'Diyanet' : methodLabel(settings)} · <Text style={{ color: c.accent }}>Ändra</Text></Text></Pressable>;
   const bell = <Icon name="notificationsOff" size={14} color={c.highlightText} />;
   async function dismiss() {
@@ -393,7 +394,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
         contentContainerStyle={{ paddingHorizontal: opening ? space.xl : space.lg }} keyboardShouldPersistTaps="handled">
         {opening ? <>
           <Pressable accessibilityRole="button" accessibilityLabel="Visa bönetiderna" onPress={() => read()} onTouchStart={e => { dragStart.current = e.nativeEvent.pageY; }}
-            onTouchEnd={e => { if (e.nativeEvent.pageY - dragStart.current > 48) read(); }} style={styles.crown}>
+            onTouchEnd={e => { if (e.nativeEvent.pageY - dragStart.current > 48) read(); }} style={({ pressed }) => [styles.crown, pressed && styles.pressed]}>
             <View><Text style={muted}>{formatGregorian(new Date(clock.dayStart))}</Text>
               <Text style={[type.headline, { color: c.ink }]}>{place}<Text style={muted}>{!personal && ' · förvald'}</Text></Text></View>
             <Icon name="chevronDown" color={c.inkMuted} size={16} /></Pressable>
@@ -406,13 +407,13 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
             <FirstRunButton icon="search" label="Sök ort" onPress={() => setPanel('city')} /></View>
           <View style={styles.cities}>{places.map(p => <FirstRunButton key={p.lon} outline label={p.name} onPress={() => void pick(p, true)} />)}</View>
         </> : <>
-          <Pressable accessibilityRole="button" accessibilityLabel="Stäng tidtabellen" onPress={dismiss} style={styles.gripArea}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Stäng tidtabellen" onPress={dismiss} style={({ pressed }) => [styles.gripArea, pressed && styles.pressed]}>
             <View style={[styles.grip, { backgroundColor: c.handle }]} /></Pressable>
           <View style={styles.crown}><View style={{ flexShrink: 1 }}>
             <Text style={[type.bodyStrong, { color: c.ink }]}>{formatGregorian(new Date(clock.dayStart))}</Text>
             <Text style={muted}>{formatHijri(zonePrayerDate(clock.dayStart), settings.hijriOffset)}</Text></View>
             <View style={styles.controls}>{([-1, 1] as const).map(n => <Pressable key={n} accessibilityRole="button"
-              accessibilityLabel={n < 0 ? 'Föregående dag' : 'Nästa dag'} disabled={n * clock.dayOffset >= MAX_DAY_OFFSET} onPress={() => stepDay(n)} style={styles.arrow}>
+              accessibilityLabel={n < 0 ? 'Föregående dag' : 'Nästa dag'} disabled={n * clock.dayOffset >= MAX_DAY_OFFSET} onPress={() => stepDay(n)} style={({ pressed }) => [styles.arrow, pressed && styles.pressed]}>
               <Icon name={n < 0 ? 'chevronLeft' : 'chevronRight'} size={14} color={c.accent} /></Pressable>)}</View></View>
           {PRAYER_ORDER.map(key => {
             const highlighted = next?.at === times[key].getTime() && next.key === key;
@@ -513,11 +514,12 @@ const styles = StyleSheet.create({
   // qibla's bearing: a size used once is a drawing, not a tier.
   hero: { fontSize: 46, fontWeight: '600', letterSpacing: -2 },
   cities: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: space.xs, paddingBottom: space.sm },
-  method: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  pressed: { opacity: 0.6 },
+  method: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
   gripArea: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   grip: { width: 38, height: 5, borderRadius: 3 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  arrow: { width: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  arrow: { width: touchTarget, minHeight: touchTarget, alignItems: 'center', justifyContent: 'center' },
   timeRow: { flexDirection: 'row', justifyContent: 'space-between', borderRadius: radius.sm, paddingVertical: 2, paddingHorizontal: space.sm },
   railTarget: { marginHorizontal: -space.lg, paddingHorizontal: SCRUB_RADIUS, height: 2 * SCRUB_RADIUS, justifyContent: 'center' },
   rail: { height: 2 },

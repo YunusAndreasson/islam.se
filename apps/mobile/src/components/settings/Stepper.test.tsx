@@ -12,6 +12,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
+import { Platform, StyleSheet } from 'react-native';
 
 import { Stepper } from './Stepper';
 
@@ -43,6 +44,17 @@ function Controlled({
 }
 
 describe('Stepper', () => {
+  it('reserves the platform tap target for both buttons and the adjustable value', async () => {
+    await render(<Controlled />);
+    const target = Platform.OS === 'android' ? 48 : 44;
+    for (const button of screen.getAllByRole('button')) {
+      const style = StyleSheet.flatten(button.props.style);
+      expect(style.width).toBeGreaterThanOrEqual(target);
+      expect(style.height).toBeGreaterThanOrEqual(target);
+    }
+    expect(StyleSheet.flatten(screen.getByRole('adjustable').props.style).minHeight).toBeGreaterThanOrEqual(target);
+  });
+
   it('counts every tap in a batch, not just the last one', async () => {
     await render(<Controlled />);
     const plus = screen.getByLabelText('Öka Fajr');

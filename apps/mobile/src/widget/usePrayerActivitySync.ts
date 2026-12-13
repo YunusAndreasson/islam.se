@@ -10,7 +10,7 @@ import { notificationSignature } from '@/lib/settings/compute-signature';
 import type { PrayerSettings } from '@/lib/settings/types';
 import { syncAndroidPrayerNotification } from './android-ongoing';
 import { LIVE_ACTIVITY_WINDOW_MS, syncPrayerLiveActivity } from './live-activity';
-import { buildPayloadAt } from './payload';
+import { buildPayloadAt, liveActivityPayloadAt } from './payload';
 
 export function usePrayerActivitySync(
   coords: LatLng,
@@ -29,7 +29,8 @@ export function usePrayerActivitySync(
     } else {
       void syncAndroidPrayerNotification(coords, settings, location, now);
     }
-    const { nextAtMs } = buildPayloadAt(coords, settings, now, location);
+    const resolvePayload = Platform.OS === 'ios' ? liveActivityPayloadAt : buildPayloadAt;
+    const { nextAtMs } = resolvePayload(coords, settings, now, location);
     // Enter the one-hour window, then clean up just after the prayer. The extra
     // second crosses the selector's at-or-after boundary without a timer spin.
     const boundary = nextAtMs == null ? now + LIVE_ACTIVITY_WINDOW_MS

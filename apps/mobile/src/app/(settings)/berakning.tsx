@@ -24,7 +24,8 @@
 // All settings update through useSettings() — same wiring as before — so
 // changing the method here recomputes everything that depends on it (the dock
 // countdown, the wash, the notifications schedule) without leaving the screen.
-import { useMemo } from 'react';
+import { touchTarget } from '@/theme/touch';
+import { useEffect, useMemo, useState } from 'react';
 import { useIsFocused } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -57,13 +58,26 @@ const ZERO_ADJUSTMENTS = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, is
 
 export default function Berakning() {
   const scrollPreview = useCompactLayout();
-  const { settings, update } = useSettings();
+  const { settings, update: save } = useSettings();
+  const [original, setOriginal] = useState<typeof settings>();
+  const [edit, setEdit] = useState(0);
+  function update(patch: Parameters<typeof save>[0]) {
+    // Capture hydrated settings immediately before the first change.
+    setOriginal(previous => previous ?? settings);
+    save(patch);
+    setEdit(n => n + 1);
+  }
+  useEffect(() => {
+    if (!edit) return;
+    const timeout = setTimeout(() => setEdit(0), 4000);
+    return () => clearTimeout(timeout);
+  }, [edit]);
   const { coords, label } = useLocation();
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const isFocused = useIsFocused();
   const now = useSettingsClock(isFocused);
-  const preview = usePrayerPreview(coords, label, settings, now);
+  const preview = usePrayerPreview(coords, label, settings, now, edit ? original : undefined);
   // "Återställ alla" only appears when something is actually set — keeps the panel
   // quiet on first visit, surfaces an escape hatch once the user has fiddled.
   const hasAdjustments = PRAYER_ORDER.some((k) => settings.adjustments[k] !== 0);
@@ -213,7 +227,7 @@ function makeStyles(colors: SettingsColors) {
       paddingHorizontal: space.lg,
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: 44,
+      minHeight: touchTarget,
     },
     resetPressed: { backgroundColor: colors.accentSoft },
     resetText: { ...type.body, color: colors.accent },

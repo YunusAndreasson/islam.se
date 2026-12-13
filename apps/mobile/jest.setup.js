@@ -128,6 +128,10 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 // see lib/storage.test.ts, which is the only place the fallback is actually exercised.
 jest.mock('expo-sqlite/kv-store', () => {
   const shared = require('@react-native-async-storage/async-storage/jest/async-storage-mock');
+  // The new reporting preference is read synchronously before SDK startup.
+  const sync = new Map();
+  shared.getItemSync = key => sync.get(key) ?? null;
+  shared.setItemSync = (key, value) => sync.set(key, value);
   return { __esModule: true, default: shared, Storage: shared, AsyncStorage: shared };
 });
 
@@ -267,15 +271,6 @@ global.fetch = jest.fn(async () => ({
   ok: true,
   status: 200,
   json: async () => ({ ok: true, id: 1 }),
-}));
-
-// expo-store-review is native (Om's "Betygsätt appen" row). Report an in-place
-// review action available so the requestReview path runs under test.
-jest.mock('expo-store-review', () => ({
-  hasAction: jest.fn(async () => true),
-  requestReview: jest.fn(async () => {}),
-  // storeUrl is synchronous in expo-store-review (returns string | null).
-  storeUrl: jest.fn(() => 'https://play.google.com/store/apps/details?id=se.islam.mobile'),
 }));
 
 // expo-haptics is a native taptic module with no JS-thread implementation under

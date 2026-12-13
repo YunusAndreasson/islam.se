@@ -1,3 +1,4 @@
+import { touchTarget } from '@/theme/touch';
 import { useMemo, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -109,13 +110,13 @@ function makeStyles(colors: SettingsColors) {
     stackedRow: { flexDirection: 'column', alignItems: 'stretch', gap: space.xs },
     stackedLabel: { flex: 0 },
     stackedControl: { alignSelf: 'stretch' },
-    valueBox: { minWidth: 64 },
+    valueBox: { minWidth: 64, minHeight: touchTarget, justifyContent: 'center' },
     stackedValue: { flex: 1, minWidth: 0 },
     label: { ...type.body, color: colors.text, flex: 1 },
     control: { flexDirection: 'row', alignItems: 'center' },
     btn: {
-      width: 44, // 44pt touch target — kept fixed
-      height: 44,
+      width: touchTarget,
+      height: touchTarget,
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: radius.xl,

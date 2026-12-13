@@ -4,6 +4,7 @@
 // City search opens a separate modal; no VirtualizedList is nested in this ScrollView.
 // The location/reminder steps own their primary action, so their footer uses quiet
 // styling. The welcome step alone has a separate skip destination.
+import { touchTarget } from '@/theme/touch';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { ReactNode } from 'react';
@@ -235,10 +236,9 @@ function makeStyles(c: Palette) {
     nextQuiet: { backgroundColor: c.accentSoft, borderWidth: 1, borderColor: c.accent },
     nextLabel: { ...type.bodyStrong, color: c.onAccent },
     nextLabelQuiet: { color: c.onAccentSoft },
-    // A fixed 44 pt whether or not it holds anything, so the primary above it never moves
-    // between steps; when it does hold the skip, 44 pt is that control's own touch minimum.
-    secondary: { height: 44, alignItems: 'center', justifyContent: 'center' },
-    skip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: space.xl },
+    // Reserve room on every step, allowing a larger text preference to expand the row.
+    secondary: { minHeight: touchTarget, alignItems: 'center', justifyContent: 'center' },
+    skip: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: space.xl },
     skipLabel: { ...type.body, color: c.inkMuted },
     pressed: { opacity: 0.85 },
     pressedQuiet: { opacity: 0.6 },

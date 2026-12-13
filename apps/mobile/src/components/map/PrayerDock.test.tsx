@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
-import { Dimensions, ScrollView, StyleSheet } from 'react-native';
+import { Dimensions, Platform, ScrollView, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import { GestureDetector } from 'react-native-gesture-handler';
 
@@ -32,7 +32,7 @@ const STOCKHOLM = { latitude: 59.3293, longitude: 18.0686 };
 // What PrayerDock assumes a schedule block is worth before it has measured a real one (its
 // SCHEDULE_FALLBACK, night group off). Duplicated rather than exported: the constant is an
 // internal guess, and a test that imported it would agree with the component by construction.
-const SCHEDULE_FALLBACK_HEIGHT = 336;
+const SCHEDULE_FALLBACK_HEIGHT = Platform.OS === 'android' ? 360 : 336;
 const NOW = Date.UTC(2026, 7, 1, 12, 0, 0);
 
 function dockProps(revealSchedule: boolean, clockOverrides: Partial<SolarClock> = {}) {
