@@ -6,6 +6,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text } from 'react-native';
 
+import { GestureDetector } from 'react-native-gesture-handler';
+
+import { oneOfType } from '@/test-utils/rendered';
 import * as haptics from '@/lib/haptics';
 import { IntroProvider } from '@/lib/intro-context';
 import { LocationProvider, useLocation } from '@/lib/location/context';
@@ -75,13 +78,35 @@ it('matches dock day, timeline and Nu cues and stays silent at the time limit', 
     <Home opened={false} overrides={{ mode: 'scrub', fraction: 1, stepDay, setFraction }} />
   </LocationProvider></IntroProvider></SettingsProvider>);
   const rail = screen.getByLabelText('Tid på kartan');
+  expect(screen.getByText('Förhandsvisning · 24:00')).toBeTruthy();
   await fireEvent(rail, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
   expect(tick).not.toHaveBeenCalled();
   expect(setFraction).not.toHaveBeenCalled();
   await fireEvent(rail, 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
   expect(tick).toHaveBeenCalledTimes(1);
-  await fireEvent.press(rail, { nativeEvent: { locationX: 0.5 } });
+  await fireEvent(rail, 'layout', { nativeEvent: { layout: { width: 348, height: 48 } } });
+  const [pan, tap] = oneOfType(GestureDetector, 'intro timeline').props.gesture.gestures;
+  expect(pan.config.failOffsetY).toEqual([-6, 6]);
+  expect(tap.config.maxDeltaY).toBe(6);
+  setFraction.mockClear();
+  await act(() => {
+    pan.config.onBegin({ x: 174 });
+    tap.config.onDeactivate({ x: 174, canceled: true });
+    tap.config.onDeactivate({ x: 320, canceled: false });
+  });
+  expect(setFraction).not.toHaveBeenCalled();
+  expect(grab).not.toHaveBeenCalled();
+  await act(() => tap.config.onDeactivate({ x: 174, canceled: false }));
+  expect(setFraction).toHaveBeenLastCalledWith(0.5);
   expect(grab).toHaveBeenCalledTimes(1);
+  // This fixture holds the rendered thumb at 1. Pick it up beyond the rail.
+  await act(() => {
+    pan.config.onBegin({ x: 344 });
+    pan.config.onActivate();
+    pan.config.onUpdate({ x: 314 });
+  });
+  expect(setFraction).toHaveBeenLastCalledWith(0.9);
+  expect(grab).toHaveBeenCalledTimes(2);
   await fireEvent.press(screen.getByLabelText('Nästa dag'));
   expect(stepDay).toHaveBeenCalledWith(1);
   expect(tick).toHaveBeenCalledTimes(2);
@@ -308,6 +333,7 @@ it('restores the granted GPS selection with a fresh fix and no second prompt', a
     enabled: true, prayers: { fajr: true, dhuhr: false, asr: false, maghrib: false, isha: false },
   });
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+  expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(1);
   expect(await storage.getItem('firstReadingDraft:v1')).toBeNull();
 });
 

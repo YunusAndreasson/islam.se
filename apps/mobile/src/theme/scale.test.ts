@@ -69,6 +69,7 @@ describe('the type scale', () => {
     'components/intro/FirstReading.tsx': [46], //    the opening plate's next-prayer time
     'components/intro/FirstMapTitle.tsx': [32], //   the opening title, in Literata
     'components/intro/WidgetGuide.tsx': [22], //     a mock of the home-screen widget's own numeral
+    'components/map/WeatherSheet.tsx': [72], // current temperature, the sheet’s single display numeral
     'components/map/PrayerDock.tsx': [11, 12, 13, 15, 16], // the countdown block and the hour ruler (see its styles)
     'components/map/MapMarkersOverlay.tsx': [10, 14], //       labels drawn ON the map, sized as cartography
     'components/ui/chip.ts': [11], //                the one chip label, bold, under `micro` on purpose
@@ -106,7 +107,6 @@ describe('the spacing scale', () => {
     'components/settings/NavRow.tsx': [6], //               icon-to-label, optical
     'components/map/MapMarkersOverlay.tsx': [6, 7], //      the prayer pill: a map label chip, tight on purpose
     'components/map/PrayerDock.tsx': [6], //                the 44 dp row's own padding
-    'components/intro/FirstReading.tsx': [10], //           the rail's inset: half the thumb, so its ends are reachable
   };
 
   it('is written as tokens wherever a gap or padding lands on a step', () => {

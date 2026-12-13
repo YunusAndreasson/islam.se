@@ -91,6 +91,19 @@ if (!IOS) {
  * annotation below, so a typo is a build error rather than an invisible glyph.
  */
 const ICONS = {
+  precipitation: { ios: 'drop.fill', android: 'water_drop', ink: 0.78 },
+  wind: { ios: 'wind', android: 'air', ink: 0.9 },
+  gust: { ios: 'flag.fill', android: 'flag', ink: 0.82 },
+  sunny: { ios: 'sun.max', android: 'sunny', ink: 0.88 },
+  clearNight: { ios: 'moon.stars', android: 'nightlight', ink: 0.83 },
+  cloudDay: { ios: 'cloud.sun', android: 'partly_cloudy_day', ink: 0.9 },
+  cloudNight: { ios: 'cloud.moon', android: 'partly_cloudy_night', ink: 0.9 },
+  cloudy: { ios: 'cloud', android: 'cloud', ink: 0.9 },
+  fog: { ios: 'cloud.fog', android: 'foggy', ink: 0.9 },
+  storm: { ios: 'cloud.bolt.rain', android: 'thunderstorm', ink: 0.9 },
+  rain: { ios: 'cloud.rain', android: 'rainy', ink: 0.9 },
+  sleet: { ios: 'cloud.sleet', android: 'weather_mix', ink: 0.9 },
+  snow: { ios: 'cloud.snow', android: 'weather_snowy', ink: 0.9 },
   // Navigation and dismissal
   close: { ios: 'xmark', android: 'close', ink: 0.58 },
   back: { ios: 'chevron.backward', android: 'arrow_back', ink: 0.67 },

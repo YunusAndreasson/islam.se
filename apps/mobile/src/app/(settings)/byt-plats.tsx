@@ -10,7 +10,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PlacePicker } from '@/components/settings/PlacePicker';
 import { useSettingsColors, type SettingsColors } from '@/components/settings/theme';
@@ -64,19 +63,19 @@ export default function BytPlats() {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.screen}>
       <ModalBar variant="back" fallback="/(settings)/installningar" />
       <View style={styles.content}>
         <Text accessibilityRole="header" style={styles.header}>Välj stad</Text>
         <PlacePicker selected={selected} onPick={handlePick} />
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
-    safe: { flex: 1, backgroundColor: colors.bg },
+    screen: { flex: 1, backgroundColor: colors.bg },
     content: { flex: 1, paddingHorizontal: space.lg },
     header: { ...type.title, color: colors.text, marginBottom: space.md, marginTop: space.xs },
   });

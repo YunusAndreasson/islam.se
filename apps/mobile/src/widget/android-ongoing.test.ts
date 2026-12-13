@@ -55,6 +55,15 @@ describe('Android ongoing prayer notification reconciliation', () => {
     expect(api.post).not.toHaveBeenCalled();
     expect(api.cancelAll).toHaveBeenCalledTimes(1);
   });
+  it('retires an unchanged countdown that expired during the native lookup', async () => {
+    const api = fakeApi();
+    await applyOngoingPrayerNotification(api, props, () => NOW);
+    let now = NOW;
+    api.get.mockImplementation(async () => { now = props.nextAtMs; return {} as never; });
+    await applyOngoingPrayerNotification(api, props, () => now);
+    expect(api.cancelAll).toHaveBeenCalledTimes(1);
+    expect(api.post).toHaveBeenCalledTimes(1);
+  });
   it('serialises an overlapping post and cancellation', async () => {
     const api = fakeApi();
     const posting = applyOngoingPrayerNotification(api, props, () => NOW);

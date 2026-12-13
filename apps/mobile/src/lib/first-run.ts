@@ -58,9 +58,12 @@ export function saveReminderDraft(place: string, prayers: PrayerMask) {
     await storage.setItem(DRAFT, JSON.stringify({ id: uuid.v4(), place, prayers, savedAt: Date.now(), afterDisable }));
   });
 }
-async function matchingDraft(place: string) {
+async function matchingDraft(input: string | PrayerSettings) {
   const raw = await storage.getItem(DRAFT);
   if (!raw) return null;
+  // Ordinary launches have no pending handoff. Don't block settings on a
+  // second GPS cache read when there is no place to compare.
+  const place = typeof input === 'string' ? input : await persistedReminderPlace(input);
   const draft = JSON.parse(raw);
   if (!samePlace(draft.place, place)) return null;
   // Older saved preferences have only the separate deliberate-disable marker.
@@ -92,7 +95,7 @@ async function persistedReminderPlace(settings: PrayerSettings) {
 
 // Hydration also runs when the intro already completed before a failed preference write.
 export async function recoverReminderGrant(settings: PrayerSettings): Promise<PrayerSettings> {
-  const mask = await readReminderDraft(await persistedReminderPlace(settings));
+  const mask = await ordered(() => matchingDraft(settings)).catch(() => null);
   if (!mask) return settings;
   if (settings.notifications.enabled) {
     await acknowledgeReminderGrant(settings);
@@ -106,7 +109,7 @@ export async function recoverReminderGrant(settings: PrayerSettings): Promise<Pr
 export function acknowledgeReminderGrant(settings: PrayerSettings) {
   return ordered(async () => {
     if (!settings.notifications.enabled) return;
-    const mask = await matchingDraft(await persistedReminderPlace(settings));
+    const mask = await matchingDraft(settings);
     if (mask && NOTIFY_PRAYERS.every(key => mask[key] === settings.notifications.prayers[key])) await storage.removeItem(DRAFT);
   }).catch(() => undefined);
 }

@@ -23,6 +23,7 @@ const exclusions = [
   'location/context.tsx',
   'location/gps-cache.ts',
   'location/permission.ts',
+  'location/place-search.tsx', // React provider for the native place picker
   'location/request.ts',
   'map/camera-bounds.ts',
   'map/dev-hooks.ts',

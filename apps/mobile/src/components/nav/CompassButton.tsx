@@ -108,6 +108,7 @@ export function CompassButton({ active }: { active: boolean }) {
 
   return (
     <GlassRoundButton
+      target="navStart"
       tint={tint}
       tintOpacity={aligned ? undefined : 0.86}
       rim={rim}

@@ -1,0 +1,14 @@
+{
+	"name": "islam-se-weather",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"test": "node check.mjs"
+	},
+	"devDependencies": {
+		"cf": "1.1.0",
+		"wrangler": "4.173.1"
+	}
+}

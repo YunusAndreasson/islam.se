@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { Dimensions, ScrollView, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
+import { GestureDetector } from 'react-native-gesture-handler';
 
 import {
   computeNightTimes,
@@ -16,11 +17,12 @@ import { computePrayerTimes, PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-ti
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
 import { startOfZoneDay, zonePrayerDate } from '@/lib/zone-time';
-import { DOCK_COLLAPSED_BASE, type DayMark, type PrayerDockHandle, PrayerDock, resolveToggle } from './PrayerDock';
+import { DOCK_COLLAPSED_BASE, type DayMark, type PrayerDockHandle, PrayerDock, resolveToggle, schedulePull } from './PrayerDock';
 import { PRAYER_COLORS, PRAYER_TEXT_COLORS } from '@/lib/solar/palette';
 import { crossToJs, nextFrame } from '@/test-utils/animated';
 import { first, last } from '@/test-utils/at';
-import { oneOfType } from '@/test-utils/rendered';
+import { allOfType, oneOfType } from '@/test-utils/rendered';
+import { dockMetrics } from './dock-metrics';
 
 beforeEach(() => {
   Dimensions.set({ window: { width: 411, height: 914, scale: 2.625, fontScale: 1 }, screen: { width: 411, height: 914, scale: 2.625, fontScale: 1 } });
@@ -73,6 +75,40 @@ function dockProps(revealSchedule: boolean, clockOverrides: Partial<SolarClock> 
 // observable proof of the open/closed state — the height itself is a shared value the
 // reanimated test shim doesn't animate.
 describe('PrayerDock schedule reveal', () => {
+  it('reserves a compact grip without shifting the summary or scrubber in preview', async () => {
+    const metrics = dockMetrics(1);
+    expect(metrics.handle).toBe(28);
+    expect(metrics.collapsed).toBe(132);
+    const props = dockProps(false);
+    const view = await render(<PrayerDock {...props} />);
+    for (const mode of ['live', 'scrub'] as const) {
+      await view.rerender(<PrayerDock {...props} clock={{ ...props.clock, mode }} />);
+      const viewport = StyleSheet.flatten(screen.getByTestId('dock-schedule-viewport').props.style);
+      expect(viewport.top).toBe(metrics.handle);
+      expect(viewport.bottom).toBe(metrics.collapsed - metrics.handle);
+      expect(screen.getByTestId('prayer-dock-grip')).toBeTruthy();
+    }
+    expect(screen.getByText('Förhandsvisning')).toBeTruthy();
+    expect(dockMetrics(2).handle).toBeGreaterThan(metrics.handle);
+  });
+
+  it('shows a plain grip and keeps prayer navigation available to screen readers', async () => {
+    const props = dockProps(false);
+    await render(<PrayerDock {...props} />);
+    expect(screen.getByTestId('prayer-dock-grip')).toBeTruthy();
+    expect(screen.queryByText('Alla tider')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Föregående bön' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Nästa bön' })).toBeNull();
+    const prayer = within(screen.getByTestId('dock-summary')).getByText(PRAYER_LABELS.asr);
+    for (const actionName of ['previousPrayer', 'nextPrayer']) {
+      await fireEvent(prayer, 'accessibilityAction', { nativeEvent: { actionName } });
+    }
+    expect(props.onStepPrayer.mock.calls).toEqual([[-1], [1]]);
+    await fireEvent(screen.getByTestId('prayer-dock-toggle'), 'accessibilityTap');
+    expect(screen.getByTestId('prayer-dock-grip')).toBeTruthy();
+    expect(screen.queryByText('Dölj tider')).toBeNull();
+  });
+
   it('keeps the same summary and preview controls when opening and closing', async () => {
     const props = dockProps(false, { mode: 'scrub' });
     const { rerender } = await render(<PrayerDock {...props} />);
@@ -153,10 +189,15 @@ describe('PrayerDock location fallback', () => {
     expect(screen.queryByLabelText(PICK_LABEL)).toBeNull();
   });
 
-  it('offers to pick a place instead of naming the fallback city', async () => {
+  it('qualifies a saved fix until GPS confirms it', async () => {
+    await render(<PrayerDock {...dockProps(false)} locationIsCached />);
+    expect(screen.getByText('Senast känd plats · Stockholm')).toBeTruthy();
+  });
+
+  it('names the default and offers to pick a place', async () => {
     await render(<PrayerDock {...dockProps(false)} locationIsFallback />);
     expect(screen.getByLabelText(PICK_LABEL)).toBeTruthy();
-    // The whole point: the fallback city's name must not be presented as the user's.
+    expect(screen.getByText('Stockholm (standard) · Välj plats')).toBeTruthy();
     expect(screen.queryByText('Stockholm')).toBeNull();
   });
 
@@ -187,6 +228,7 @@ describe('PrayerDock day navigation', () => {
   it('shows the selected time beside return, matching the timeline spoken time', async () => {
     const props = dockProps(false, scrubbed);
     await render(<PrayerDock {...props} />);
+    expect(screen.getByText('Förhandsvisning')).toBeTruthy();
     expect(screen.getByTestId('prayer-preview-time').props.children).toBe('14:00');
     expect(screen.getByRole('adjustable').props.accessibilityValue.text).toBe('14:00');
     await fireEvent.press(screen.getByLabelText('Återgå till nu'));
@@ -400,22 +442,48 @@ describe('PrayerDock day navigation', () => {
     expect(typeof first(first(goToDayCalls, 'goToDay calls'), 'goToDay arg')).toBe('number');
   });
 
-  it('uses the same calendar for an external request and consumes it on selection', async () => {
+  it('reveals the timetable after picking a date from a shortcut', async () => {
     const props = dockProps(false);
     const onCalendarClose = jest.fn();
-    await render(<PrayerDock {...props} calendarRequested onCalendarClose={onCalendarClose} />);
+    const view = await render(<PrayerDock {...props} calendarRequested onCalendarClose={onCalendarClose} />);
     await fireEvent.press(screen.getByRole('button', { name: /^15 / }));
     expect(props.clock.goToDay).toHaveBeenCalledTimes(1);
     expect(onCalendarClose).toHaveBeenCalledTimes(1);
+    await view.rerender(<PrayerDock {...props} calendarRequested={false} onCalendarClose={onCalendarClose} />);
+    expect(screen.getByLabelText('Dölj bönetider')).toBeTruthy();
+    expect(screen.getByTestId('prayer-dock-date')).toBeTruthy();
+  });
+
+  it('keeps the clock running when the reader taps the selected live date', async () => {
+    const props = dockProps(true);
+    await render(<PrayerDock {...props} />);
+    await fireEvent.press(screen.getByTestId('prayer-dock-date'));
+    await fireEvent.press(screen.getByLabelText('1 augusti 2026, i dag'));
+    expect(screen.queryByTestId('calendar-grid')).toBeNull();
+    expect(props.clock.goToDay).not.toHaveBeenCalled();
+    expect(props.clock.reset).not.toHaveBeenCalled();
+  });
+
+  it.each(['I dag', '1 augusti 2026, i dag'])('returns to real time in the viewed city via %s', async label => {
+    const props = dockProps(true, { mode: 'scrub' });
+    const onReturnToLive = jest.fn();
+    await render(<PrayerDock {...props} onReturnToLive={onReturnToLive} />);
+    await fireEvent.press(screen.getByTestId('prayer-dock-date'));
+    await fireEvent.press(screen.getByLabelText(label));
+    expect(props.clock.reset).toHaveBeenCalledTimes(1);
+    expect(onReturnToLive).not.toHaveBeenCalled();
+    expect(props.clock.goToDay).not.toHaveBeenCalled();
   });
 
   it('dismisses an external calendar request without changing the date', async () => {
     const props = dockProps(false);
     const onCalendarClose = jest.fn();
-    await render(<PrayerDock {...props} calendarRequested onCalendarClose={onCalendarClose} />);
+    const view = await render(<PrayerDock {...props} calendarRequested onCalendarClose={onCalendarClose} />);
     await fireEvent.press(screen.getByRole('button', { name: 'Stäng kalendern' }));
     expect(props.clock.goToDay).not.toHaveBeenCalled();
     expect(onCalendarClose).toHaveBeenCalledTimes(1);
+    await view.rerender(<PrayerDock {...props} calendarRequested={false} onCalendarClose={onCalendarClose} />);
+    expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
   });
 });
 
@@ -843,35 +911,68 @@ describe('map dismissal', () => {
   });
 });
 
-// The scrubber's own gesture, driven through the config the RNGH mock hands back. The pan
-// that owns the track is the one reaching down past the card (hitSlop.bottom); the dock's
-// toggle pan has none.
+// The timeline is the only pan that begins without any travel.
 describe('the scrubber gesture', () => {
   afterEach(() => { jest.restoreAllMocks(); jest.useRealTimers(); });
 
   type PanConfig = {
-    hitSlop?: { bottom?: number };
+    minDistance?: number;
     onBegin: (e: { x: number }) => void;
-    onUpdate: (e: { x: number }) => void;
+    onUpdate: (e: { x: number; translationY?: number }) => void;
     onFinalize: (event?: { canceled: boolean }) => void;
   };
 
-  async function scrubber() {
+  async function scrubber(fraction = 0.5) {
     const gh = jest.requireMock<{ usePanGesture: (c: PanConfig) => unknown }>('react-native-gesture-handler');
     let config: PanConfig | null = null;
     const original = gh.usePanGesture;
     jest.spyOn(gh, 'usePanGesture').mockImplementation((c: PanConfig) => {
-      if (c.hitSlop?.bottom != null) config = c;
+      if (c.minDistance === 0) config = c;
       return original(c);
     });
-    const props = dockProps(false);
+    const props = dockProps(false, { fraction });
     await render(<PrayerDock {...props} />);
     await fireEvent(screen.getByRole('adjustable', { name: 'Dagens tidslinje' }), 'layout', {
-      nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 48 } },
+      nativeEvent: { layout: { x: 0, y: 0, width: 348, height: 60 } },
     });
     if (!config) throw new Error('no scrub pan was built');
     return { pan: config as PanConfig, setFraction: props.clock.setFraction as jest.Mock };
   }
+
+  it('keeps time live on a thumb tap, a vertical brush and an interrupted tap', async () => {
+    const { pan, setFraction } = await scrubber(0);
+    pan.onBegin({ x: 24 });
+    pan.onUpdate({ x: 28 });
+    pan.onFinalize();
+    pan.onBegin({ x: 160 });
+    pan.onUpdate({ x: 164, translationY: 15 });
+    pan.onUpdate({ x: 180, translationY: 20 });
+    pan.onFinalize();
+    pan.onBegin({ x: 300 });
+    pan.onFinalize({ canceled: true });
+    await crossToJs();
+    expect(setFraction).not.toHaveBeenCalled();
+  });
+
+  it.each([0, 1])('picks up the thumb from the outside gutter at fraction %i', async (fraction) => {
+    jest.useFakeTimers({ doNotFake: ['queueMicrotask'] });
+    const { pan, setFraction } = await scrubber(fraction);
+    const target = screen.getByRole('adjustable', { name: 'Dagens tidslinje' });
+    expect(StyleSheet.flatten(target.props.style)).toMatchObject({ paddingHorizontal: 24 });
+    const x = fraction === 0 ? 4 : 344;
+    pan.onBegin({ x });
+    await crossToJs();
+    expect(setFraction).not.toHaveBeenCalled();
+    pan.onUpdate({ x: x + 3 });
+    await crossToJs();
+    expect(setFraction).not.toHaveBeenCalled();
+    pan.onUpdate({ x: x + (fraction === 0 ? 12 : -12) });
+    await crossToJs();
+    const { marks, clock } = dockProps(false);
+    const warp = makeTimelineWarp(marks.map(m => m.fraction), clock.dayLength);
+    expect(setFraction).toHaveBeenLastCalledWith(warp.toTime(fraction === 0 ? 12 / 300 : 288 / 300));
+    pan.onFinalize();
+  });
 
   // THE BUG THIS PINS: every scrub step was its own hop to JS, and behind a slow field
   // rebuild they queued, so the lines replayed positions the finger had already left. With
@@ -913,7 +1014,7 @@ describe('the scrubber gesture', () => {
     jest.useFakeTimers({ doNotFake: ['queueMicrotask'] });
     const { pan, setFraction } = await scrubber();
     setFraction.mockClear();
-    pan.onBegin({ x: 300 });
+    pan.onBegin({ x: 324 });
     pan.onFinalize();
     await crossToJs();
     const afterFirst = setFraction.mock.calls.length;
@@ -921,7 +1022,8 @@ describe('the scrubber gesture', () => {
     // JS's acknowledgement reaches the UI thread on the next frame. The second drag starts
     // after it, so what it finds is a mailbox at rest that still remembers the last send.
     await nextFrame();
-    pan.onBegin({ x: 300 });
+    pan.onBegin({ x: 324 });
+    pan.onUpdate({ x: 336 });
     pan.onFinalize();
     await crossToJs();
     expect(setFraction.mock.calls.length).toBeGreaterThan(afterFirst);
@@ -934,7 +1036,7 @@ describe('the scrubber gesture', () => {
     const { pan } = await scrubber();
     const { marks, clock } = dockProps(false);
     const warp = makeTimelineWarp(marks.map(m => m.fraction), clock.dayLength);
-    const x = warp.toTrack(1 / PRAYER_ORDER.length) * 300;
+    const x = 24 + warp.toTrack(1 / PRAYER_ORDER.length) * 300;
     pan.onBegin({ x: x - 10 });
     for (const delta of [1, -1, 1, -1, 2, 8]) pan.onUpdate({ x: x + delta });
     await crossToJs();
@@ -965,28 +1067,93 @@ describe('the scrubber gesture', () => {
 describe('the dock drag', () => {
   afterEach(() => { jest.restoreAllMocks(); });
 
+  it('only hands the remaining pull to the dock once a long schedule reaches the top', () => {
+    expect(schedulePull(-50, 0, 50)).toBe(0);
+    expect(schedulePull(30, 60, 30)).toBe(0);
+    expect(schedulePull(60, 60, 0)).toBe(0);
+    expect(schedulePull(150, 60, 0)).toBe(90);
+    expect(schedulePull(20, 60, 40)).toBe(0);
+  });
+
+  it('lets a downward drag on a prayer row dismiss a schedule that fits', async () => {
+    const props = dockProps(true);
+    await render(<PrayerDock {...props} />);
+    await fireEvent(screen.getByTestId('dock-schedule'), 'layout', { nativeEvent: { layout: { height: 310 } } });
+    const scroll = screen.getByTestId('dock-schedule-scroll');
+    expect(scroll.props.scrollEnabled).toBe(false);
+    expect(scroll.props.bounces).toBe(false);
+    const list = allOfType(GestureDetector).find(d => d.props.gesture.type === 'simultaneous');
+    const pan = list!.props.gesture.gestures.find((g: { type: string }) => g.type === 'pan').config;
+    const drag = async (translationY: number, canceled = false) => {
+      await act(() => {
+        pan.onBegin();
+        pan.onActivate();
+        pan.onUpdate({ translationY });
+        pan.onDeactivate({ canceled, velocityY: 100 });
+        pan.onFinalize();
+      });
+      await crossToJs();
+    };
+    await drag(-100);
+    await drag(110, true);
+    expect(screen.getByLabelText('Dölj bönetider')).toBeTruthy();
+    await drag(110);
+    expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
+    expect(props.onPrayer).not.toHaveBeenCalled();
+  });
+
   // THE BUG THIS PINS: with no activation offsets a sideways swipe across the hero activated
   // the dock's drag, moved almost nothing vertically, and was resolved as a tap — so brushing
   // the dock on the way to the map opened it. Both toggle pans (handle and hero) must need
   // vertical travel to start, and give up on horizontal travel first.
   it('only starts on vertical travel, on the handle and on the hero', async () => {
-    type Pan = { hitSlop?: { bottom?: number }; activeOffsetY?: [number, number]; failOffsetX?: [number, number] };
+    type Pan = {
+      activeOffsetY?: [number, number];
+      failOffsetX?: [number, number];
+      maxPointers?: number;
+      onActivate: () => void;
+      onUpdate: (event: { translationY: number }) => void;
+      onDeactivate: (event: { canceled: boolean; velocityY: number }) => void;
+    };
     const gh = jest.requireMock<{ usePanGesture: (c: Pan) => unknown }>('react-native-gesture-handler');
     const toggles: Pan[] = [];
     const original = gh.usePanGesture;
     jest.spyOn(gh, 'usePanGesture').mockImplementation((c: Pan) => {
-      if (c.hitSlop?.bottom == null) toggles.push(c);
+      if (c.activeOffsetY) toggles.push(c);
       return original(c);
     });
-    await render(<PrayerDock {...dockProps(false)} />);
+    const onExpandedChange = jest.fn();
+    await render(<PrayerDock {...dockProps(false)} onExpandedChange={onExpandedChange} />);
+    onExpandedChange.mockClear();
     expect(toggles.length).toBeGreaterThanOrEqual(2);
     for (const pan of toggles.slice(-2)) {
+      expect(pan.maxPointers).toBe(1);
       const [up, down] = pan.activeOffsetY ?? [];
       const [left, right] = pan.failOffsetX ?? [];
       expect(up).toBeLessThan(0);
       expect(down).toBeGreaterThan(0);
       expect(left).toBeLessThan(0);
       expect(right).toBeGreaterThan(0);
+      pan.onActivate();
+      pan.onUpdate({ translationY: -120 });
+      pan.onDeactivate({ canceled: true, velocityY: -800 });
     }
+    const summary = last(toggles);
+    summary.onActivate();
+    summary.onUpdate({ translationY: -13 });
+    summary.onDeactivate({ canceled: false, velocityY: -90 });
+    await crossToJs();
+    expect(onExpandedChange).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
   });
+});
+
+it('includes weather in the prayer row without changing its timeline action', async () => {
+  const props = dockProps(true);
+  const at = () => ({ temperature: -3, icon: 'snow' as const, condition: 'Snöfall' });
+  await render(<PrayerDock {...props} forecast={{ at, journey: at, created: NOW }} />);
+  const row = screen.getByRole('button', { name: /Fajr .*Snöfall/ });
+  expect(within(screen.getByTestId('dock-summary')).getByText('−3°')).toBeTruthy();
+  await fireEvent.press(row);
+  expect(props.onPrayer).toHaveBeenCalledWith({ key: 'fajr', at: props.times.fajr.getTime() });
 });

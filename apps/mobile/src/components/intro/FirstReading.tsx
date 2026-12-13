@@ -3,6 +3,7 @@ import { getForegroundPermissionsAsync } from 'expo-location';
 import { useRouter } from 'expo-router';
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AppState, I18nManager, type LayoutChangeEvent, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { usePendingBack } from '@/components/nav/usePendingBack';
@@ -12,6 +13,7 @@ import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { notifyScheduleVerified, setReminderOrigin } from '@/lib/analytics/return-setup';
 import { acceptedGpsForResume, clearReminderDraft, firstReadingEventOnce, reminderPlace, reminderSelection, observeReadingVisit, readReminderDraft, saveReminderDraft, type PrayerMask } from '@/lib/first-run';
 import { formatGregorian, formatHijri } from '@/lib/hijri';
+import { zonePrayerDate } from '@/lib/zone-time';
 import { prayerCountdown, prayerDayLabel } from '@/lib/prayer-summary';
 import { useDeviceClockRevision } from '@/lib/device-zone';
 import { useIntro } from '@/lib/intro-context';
@@ -28,6 +30,7 @@ import { methodLabel } from '@/lib/settings/options';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { openNotificationSettings, openExactAlarmSettings, openSystemSettings, openSystemSettingsLabel } from '@/lib/system-settings';
 import { hapticGrab, hapticSelection, hapticSuccess, hapticWarning } from '@/lib/haptics';
+import { SCRUB_RADIUS, SCRUB_SLOP, scrubGrabOffset, scrubTrackX, touchesThumb } from '@/lib/map/scrub-grab';
 import { useDayStepper } from '@/lib/useDayStepper';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
@@ -91,7 +94,36 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
     return () => { current = false; sub.remove(); };
   }, [locationBlocked]);
   const [remindersDeclined, setDeclined] = useState(false);
-  const [railWidth, setRailWidth] = useState(1);
+  const [railWidth, setRailWidth] = useState(0);
+  const grabOffset = useRef(0);
+  const rtl = I18nManager.isRTL;
+  // Let vertical movement scroll the sheet. Until horizontal travel wins,
+  // touching the rail alone should neither move time nor produce feedback.
+  const railPan = usePanGesture({
+    runOnJS: true,
+    enabled: railWidth > 0,
+    activeOffsetX: [-SCRUB_SLOP, SCRUB_SLOP],
+    failOffsetY: [-SCRUB_SLOP, SCRUB_SLOP],
+    maxPointers: 1,
+    onBegin: e => {
+      grabOffset.current = scrubGrabOffset(scrubTrackX(e.x, railWidth, rtl), clock.fraction * railWidth);
+    },
+    onActivate: () => hapticGrab(),
+    onUpdate: e => {
+      const x = scrubTrackX(e.x, railWidth, rtl) + grabOffset.current;
+      clock.setFraction(Math.max(0, Math.min(1, x / railWidth)));
+    },
+  });
+  const railTap = useTapGesture({
+    runOnJS: true,
+    maxDeltaY: SCRUB_SLOP,
+    enabled: railWidth > 0,
+    onDeactivate: e => {
+      const x = scrubTrackX(e.x, railWidth, rtl);
+      if (!e.canceled && !touchesThumb(x, clock.fraction * railWidth)) setTime(x / railWidth, hapticGrab);
+    },
+  });
+  const railGesture = useExclusiveGestures(railPan, railTap);
   const [retry, setRetry] = useState(0);
   const [observedAt, setObservedAt] = useState(() => Date.now());
   const clockRevision = useDeviceClockRevision();
@@ -125,6 +157,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
   const occasion = window === 'session_1' ? 'first_session' : 'later';
   const isLive = clock.mode === 'live' && clock.dayOffset === 0;
   const now = clock.now;
+  const viewedTime = clock.fraction === 1 ? '24:00' : formatTime(new Date(now));
   const gpsIntent = useRef(0);
   const locatingRequest = useRef(false);
   const [requestedFix, setTravelFix] = useState<LatLng | null>(null);
@@ -361,7 +394,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
         {opening ? <>
           <Pressable accessibilityRole="button" accessibilityLabel="Visa bönetiderna" onPress={() => read()} onTouchStart={e => { dragStart.current = e.nativeEvent.pageY; }}
             onTouchEnd={e => { if (e.nativeEvent.pageY - dragStart.current > 48) read(); }} style={styles.crown}>
-            <View><Text style={muted}>{formatGregorian(new Date(now))}</Text>
+            <View><Text style={muted}>{formatGregorian(new Date(clock.dayStart))}</Text>
               <Text style={[type.headline, { color: c.ink }]}>{place}<Text style={muted}>{!personal && ' · förvald'}</Text></Text></View>
             <Icon name="chevronDown" color={c.inkMuted} size={16} /></Pressable>
           <View onLayout={e => measure('reading', e)} style={[styles.reading, { borderColor: c.hairline }]}>
@@ -373,11 +406,11 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
             <FirstRunButton icon="search" label="Sök ort" onPress={() => setPanel('city')} /></View>
           <View style={styles.cities}>{places.map(p => <FirstRunButton key={p.lon} outline label={p.name} onPress={() => void pick(p, true)} />)}</View>
         </> : <>
-          <Pressable accessibilityRole="button" accessibilityLabel="Stäng tidtabellen" hitSlop={8} onPress={dismiss} style={styles.gripArea}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Stäng tidtabellen" onPress={dismiss} style={styles.gripArea}>
             <View style={[styles.grip, { backgroundColor: c.handle }]} /></Pressable>
           <View style={styles.crown}><View style={{ flexShrink: 1 }}>
-            <Text style={[type.bodyStrong, { color: c.ink }]}>{formatGregorian(new Date(now))}</Text>
-            <Text style={muted}>{formatHijri(new Date(now), settings.hijriOffset)}</Text></View>
+            <Text style={[type.bodyStrong, { color: c.ink }]}>{formatGregorian(new Date(clock.dayStart))}</Text>
+            <Text style={muted}>{formatHijri(zonePrayerDate(clock.dayStart), settings.hijriOffset)}</Text></View>
             <View style={styles.controls}>{([-1, 1] as const).map(n => <Pressable key={n} accessibilityRole="button"
               accessibilityLabel={n < 0 ? 'Föregående dag' : 'Nästa dag'} disabled={n * clock.dayOffset >= MAX_DAY_OFFSET} onPress={() => stepDay(n)} style={styles.arrow}>
               <Icon name={n < 0 ? 'chevronLeft' : 'chevronRight'} size={14} color={c.accent} /></Pressable>)}</View></View>
@@ -392,25 +425,32 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
           {method}<View onLayout={e => measure('reading', e)} style={[styles.crown, { borderTopWidth: 1, borderColor: c.hairline }]}>
             <Text style={normal}><Text style={{ fontWeight: '700' }}>{name}</Text> {remaining}</Text>
             <Text style={[muted, { flexShrink: 1 }]}>{place}{!personal && ' · förvald'}</Text></View>
-          <Pressable accessibilityRole="adjustable" accessibilityLabel="Tid på kartan" accessibilityValue={{ text: formatTime(new Date(now)) }}
-            accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-            onAccessibilityAction={({ nativeEvent: { actionName } }) => {
-              if (actionName === 'increment' || actionName === 'decrement') {
-                setTime(clock.fraction + (actionName === 'increment' ? 1 : -1) / 48, hapticSelection);
-              }
-            }}
-            onPress={e => {
-              const x = e.nativeEvent.locationX / railWidth;
-              setTime(I18nManager.isRTL ? 1 - x : x, hapticGrab);
-            }}
-            onLayout={e => setRailWidth(Math.max(1, e.nativeEvent.layout.width))} hitSlop={8} style={{ paddingVertical: space.xs }}>
-          <View pointerEvents="none" style={[styles.rail, { backgroundColor: c.border }]}>{PRAYER_ORDER.map(k => {
-            const fraction = (times[k].getTime() - clock.dayStart) / clock.dayLength;
-            return fraction >= 0 && fraction <= 1 && <View key={k} style={[styles.dot, { start: `${fraction * 100}%`, backgroundColor: c.highlight }]} />;
-          })}<View style={[styles.thumb, { start: `${clock.fraction * 100}%`, backgroundColor: c.highlightText }]} /></View></Pressable>
+          <GestureDetector gesture={railGesture}>
+            <View accessible accessibilityRole="adjustable" accessibilityLabel="Tid på kartan"
+              accessibilityValue={{ text: viewedTime }}
+              accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+              onAccessibilityAction={({ nativeEvent: { actionName } }) => {
+                if (actionName === 'increment' || actionName === 'decrement') {
+                  setTime(clock.fraction + (actionName === 'increment' ? 1 : -1) / 48, hapticSelection);
+                }
+              }}
+              onLayout={e => setRailWidth(Math.max(0, e.nativeEvent.layout.width - 2 * SCRUB_RADIUS))}
+              style={styles.railTarget}>
+              <View pointerEvents="none" style={[styles.rail, { backgroundColor: c.border }]}>
+                {PRAYER_ORDER.map(k => {
+                  const fraction = (times[k].getTime() - clock.dayStart) / clock.dayLength;
+                  return fraction >= 0 && fraction <= 1 && <View key={k} style={[styles.dot, { start: `${fraction * 100}%`, backgroundColor: c.highlight }]} />;
+                })}
+                <View style={[styles.thumb, { start: `${clock.fraction * 100}%`, backgroundColor: c.highlightText }]} />
+              </View>
+            </View>
+          </GestureDetector>
           <View style={styles.tomorrow}><Text style={muted}>{Number.isFinite(tomorrow.getTime()) ? dayWord(tomorrow, clock.todayStart).replace(/^./, ch => ch.toUpperCase()) : 'Nästa dag'} i {place} · </Text>
             {hasBell(tomorrow, 'fajr') && bell}<Text style={[type.label, { color: c.ink }]}>Fajr {formatTime(tomorrow)}</Text></View>
-          {!isLive ? <FirstRunButton label="Nu" onPress={() => { hapticSelection(); onLive(); }} /> : declined && widgetPlaced ? null : declined ? <View onLayout={e => measure('widget', e)} style={[styles.widget, { backgroundColor: c.paperSunken }]}>
+          {!isLive ? <View style={styles.crown}>
+            <Text style={[type.label, { color: c.accent, flexShrink: 1 }]}>Förhandsvisning · {viewedTime}</Text>
+            <FirstRunButton label="Nu" onPress={() => { hapticSelection(); onLive(); }} />
+          </View> : declined && widgetPlaced ? null : declined ? <View onLayout={e => measure('widget', e)} style={[styles.widget, { backgroundColor: c.paperSunken }]}>
             <View style={{ flexShrink: 1 }}><Text style={muted}>Nästa bön</Text><Text style={normal}>{name}</Text><Text style={[type.headline, { color: c.ink }]}>{time}</Text></View>
             <View style={{ flex: 1 }}>
               <FirstRunButton filled label="Lägg till widget" onPress={openWidget} /></View></View>
@@ -474,14 +514,15 @@ const styles = StyleSheet.create({
   hero: { fontSize: 46, fontWeight: '600', letterSpacing: -2 },
   cities: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: space.xs, paddingBottom: space.sm },
   method: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  gripArea: { minHeight: 22, alignItems: 'center', justifyContent: 'center' },
+  gripArea: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   grip: { width: 38, height: 5, borderRadius: 3 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   arrow: { width: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   timeRow: { flexDirection: 'row', justifyContent: 'space-between', borderRadius: radius.sm, paddingVertical: 2, paddingHorizontal: space.sm },
-  rail: { height: 2, marginHorizontal: 10, marginVertical: space.sm },
-  dot: { position: 'absolute', width: 5, height: 5, borderRadius: 3, top: -2 },
-  thumb: { position: 'absolute', width: 8, height: 8, borderRadius: 4, top: -3 },
+  railTarget: { marginHorizontal: -space.lg, paddingHorizontal: SCRUB_RADIUS, height: 2 * SCRUB_RADIUS, justifyContent: 'center' },
+  rail: { height: 2 },
+  dot: { position: 'absolute', width: 5, height: 5, borderRadius: 3, top: -2, marginStart: -2.5 },
+  thumb: { position: 'absolute', width: 8, height: 8, borderRadius: 4, top: -3, marginStart: -4 },
   tomorrow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', marginVertical: space.sm },
   widget: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderRadius: radius.lg, padding: space.md },
 

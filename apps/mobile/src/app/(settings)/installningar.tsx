@@ -49,7 +49,6 @@ import {
   Text,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NavRow } from '@/components/settings/NavRow';
 import { OptionGroup } from '@/components/settings/OptionGroup';
@@ -60,7 +59,7 @@ import { SettingSection } from '@/components/settings/SettingSection';
 import { Stepper } from '@/components/settings/Stepper';
 import { type SettingsColors, useSettingsColors } from '@/components/settings/theme';
 import { Toggle } from '@/components/settings/Toggle';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { ModalBar, ModalTitle } from '@/components/ui/ModalBar';
 import { APP_VERSION, emailSupport, readStoreEnvironmentLabel } from '@/lib/about';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
@@ -68,6 +67,8 @@ import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { useIntro } from '@/lib/intro-context';
 import { useLocation, useLocationStatus } from '@/lib/location/context';
 import { useNotificationPermission } from '@/lib/notifications-permission';
+import { placeTitle } from '@/lib/places/nearest';
+import { useSettingsClock } from '@/lib/settings/useSettingsClock';
 import { useSettings } from '@/lib/settings/context';
 import { usePrayerPreview } from '@/lib/settings/usePrayerPreview';
 import {
@@ -103,7 +104,7 @@ function PendingUpdateNotice({ style }: { style: TextStyle }) {
 export default function Installningar() {
   const router = useRouter();
   const { settings, loaded, update, reset } = useSettings();
-  const { coords, label, source, permissionStatus } = useLocation();
+  const { coords, label, source, permissionStatus, permissionBlocked, locationIsCached } = useLocation();
   const { locating, refresh } = useLocationStatus();
   const { replay } = useIntro();
   const colors = useSettingsColors();
@@ -150,14 +151,7 @@ export default function Installningar() {
   // user who opens the screen at 23:59 and stays past midnight should see today's
   // date roll over and tomorrow's times appear. A minute is plenty for that and
   // the tick is paused off-focus so a backgrounded tab isn't recomputing.
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    if (!isFocused) return;
-    const tick = (): void => setNow(new Date());
-    tick();
-    const id = setInterval(tick, 60_000);
-    return () => clearInterval(id);
-  }, [isFocused]);
+  const now = useSettingsClock(isFocused);
 
   // The permission read, the status wording and the "asks the OS under the finger"
   // toggle all live in the shared hook — the introduction's notification step drives the
@@ -179,7 +173,7 @@ export default function Installningar() {
     const outcome = await refresh('settings');
     if (outcome === 'busy') return;
     if (failureTimer.current) clearTimeout(failureTimer.current);
-    setRefreshFailed(outcome !== 'ok');
+    setRefreshFailed(outcome === 'error');
     if (outcome === 'ok') {
       void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source: 'gps', context: 'settings' });
       feedback(hapticSuccess);
@@ -220,41 +214,36 @@ export default function Installningar() {
   // This screen is the Settings sheet over the map — a persistent ✕ dismisses it back.
   if (!loaded) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
+      <View style={styles.screen}>
         <ModalBar variant="close" fallback="/bonetider" />
         <View style={styles.loading}>
           <ActivityIndicator color={colors.accent} />
         </View>
-      </SafeAreaView>
+      </View>
     );
   }
 
-  const cityValue = settings.manualLocation?.name ?? 'Stockholm';
+  const cityValue = settings.manualLocation ? placeTitle(settings.manualLocation) : 'Stockholm';
+  const locationNote = permissionStatus === 'denied'
+    ? locationDeniedMessage(locationIsCached ? label : undefined)
+    : refreshFailed
+      ? 'Kunde inte hämta din plats. Kontrollera att platstjänster är på.'
+      : locationIsCached
+        ? 'Tiderna gäller din senast kända plats.'
+        : source === 'default' ? 'Ingen plats hämtad ännu – visar Stockholm som standard.' : undefined;
   const notificationsBlocked = notifications.blocked;
   const calcSummary = calculationSummary(settings);
   const notificationFootnote = notifications.footnote;
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.screen}>
       <ModalBar variant="close" fallback="/bonetider" />
       <ScrollView ref={scroller} contentContainerStyle={styles.content}>
-        <Text accessibilityRole="header" style={styles.header}>Inställningar</Text>
+        <ModalTitle>Inställningar</ModalTitle>
 
         <SettingSection
           title="Plats"
-          // Only surface a footnote when GPS mode has something to say (granted/denied);
-          // the manual mode is self-explanatory from the row's state.
-          footnote={
-            settings.locationMode === 'gps'
-              ? refreshFailed
-                ? 'Kunde inte hämta din plats. Kontrollera att platstjänster är på.'
-                : permissionStatus === 'denied'
-                  ? locationDeniedMessage()
-                  : source === 'gps'
-                    ? undefined
-                    : 'Ingen plats hämtad ännu – visar standardplats.'
-              : undefined
-          }
+          footnote={settings.locationMode === 'gps' ? locationNote : undefined}
         >
           <OptionGroup
             options={LOCATION_MODE_OPTIONS}
@@ -263,21 +252,16 @@ export default function Installningar() {
           />
           {settings.locationMode === 'gps' ? (
             <>
-              <NavRow
-                variant="action"
-                divider
-                label={locating ? 'Hämtar plats…' : 'Uppdatera plats'}
-                value={source === 'gps' ? label : '–'}
-                onPress={() => void onRefreshTap()}
-                accessibilityLabel={
-                  locating ? 'Hämtar plats' : 'Uppdatera plats'
-                }
-              />
-              {/* The footnote above names iOS-inställningar as the remedy; without this row
-                  it named it and left the reader there. Meanwhile "Uppdatera plats" is a
-                  button that CANNOT work once permission is denied — it re-asks, the OS
-                  refuses silently, and the tap buys a warning buzz. This is the same row the
-                  Notiser section below already uses for the same problem. */}
+              {!permissionBlocked && (
+                <NavRow
+                  variant="action"
+                  divider
+                  label={locating ? 'Hämtar plats…' : 'Uppdatera plats'}
+                  value={label}
+                  onPress={() => void onRefreshTap()}
+                  accessibilityLabel={locating ? 'Hämtar plats' : 'Uppdatera plats'}
+                />
+              )}
               {permissionStatus === 'denied' ? (
                 <NavRow
                   variant="external"
@@ -423,6 +407,12 @@ export default function Installningar() {
             onValueChange={(showMoon) => update({ showMoon })}
             divider
           />
+          <Toggle
+            label="Visa väder"
+            value={settings.showWeather}
+            onValueChange={(showWeather) => update({ showWeather })}
+            divider
+          />
         </SettingSection>
 
         {/* APPEN — the three preferences that are about the app itself rather than about
@@ -549,22 +539,19 @@ export default function Installningar() {
         <PendingUpdateNotice style={styles.updateNotice} />
         {storeLabel && <Text style={styles.colophonSub}>{storeLabel}</Text>}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
-    safe: { flex: 1, backgroundColor: colors.bg },
+    screen: { flex: 1, backgroundColor: colors.bg },
     loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     // No top padding: the title stands directly under the bar, where the instrument sheets'
     // PlaceHeader and »Välj stad« put theirs. With the 16 it had, every scrolling screen
     // set its title one step lower than its siblings, so the heading jumped as a row pushed
     // from one to the other.
     content: { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.lg },
-
-    // Editorial screen title — same token as Qibla's title so the sibling sheets share rhythm.
-    header: { ...type.title, color: colors.text, marginBottom: space.xl, marginTop: space.xs },
 
     rowPressed: { backgroundColor: colors.accentSoft },
 

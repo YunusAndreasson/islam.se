@@ -21,10 +21,12 @@ function deferredAnswer() {
   return { promise, resolve };
 }
 
-async function mountControl() {
+async function mountControl(readWhileDisabled = false) {
+  let reset!: () => void;
   let control!: NotificationPermissionControl;
   function Control() {
-    control = useNotificationPermission();
+    reset = useSettings().reset;
+    control = useNotificationPermission(true, readWhileDisabled);
     return <Text>{control.permission}</Text>;
   }
   function Preferences() {
@@ -43,6 +45,7 @@ async function mountControl() {
   await act(async () => {});
   return {
     current: () => control,
+    reset: () => reset(),
     leave: () => view.rerender(<Host show={false} />),
     enter: () => view.rerender(<Host />),
   };
@@ -53,6 +56,27 @@ describe('notification permission intent', () => {
     jest.clearAllMocks();
     await AsyncStorage.clear();
     jest.mocked(getNotificationPermissionState).mockResolvedValue('granted');
+  });
+
+  it('keeps reminders off after reset even if an earlier system prompt completes', async () => {
+    const hook = await mountControl();
+    const pending = deferredAnswer();
+    jest.mocked(requestNotificationPermission).mockReturnValueOnce(pending.promise);
+    const enabling = hook.current().setEnabled(true, 'settings');
+    await act(() => hook.reset());
+    await act(async () => { pending.resolve('granted'); await enabling; });
+    expect(await enabling).toBeNull();
+    expect(screen.getByText('disabled')).toBeTruthy();
+  });
+
+  it('keeps a prompt refusal when a pre-prompt permission read finishes later', async () => {
+    const read = deferredAnswer();
+    jest.mocked(getNotificationPermissionState).mockReturnValueOnce(read.promise);
+    const hook = await mountControl(true);
+    jest.mocked(requestNotificationPermission).mockResolvedValueOnce('denied');
+    await act(async () => { await hook.current().setEnabled(true, 'settings'); });
+    await act(async () => { read.resolve('undetermined'); await read.promise; });
+    expect(hook.current().permission).toBe('denied');
   });
 
   it.each(['intro', 'first_reading', 'settings_recovery', 'settings'] as const)(

@@ -11,8 +11,9 @@
 import type { ReactNode, Ref } from 'react';
 import { Platform, Pressable, StyleSheet, type ViewInstance } from 'react-native';
 
-import { shadow } from '@/theme/tokens';
+import { shadow, space } from '@/theme/tokens';
 import { GlassSurface } from '@/components/ui/GlassSurface';
+import { useNavMetrics, NAV_SIDE_INSET, NAV_TOP_GAP } from './metrics';
 
 interface Props {
   onPress: () => void;
@@ -27,8 +28,10 @@ interface Props {
   tintOpacity?: number;
   /** Hairline rim colour around the disc. */
   rim: string;
-  /** Disc diameter in dp. Defaults to 46 (map discs); 38 reads better on a 44-pt modal bar. */
+  /** Visible disc diameter in dp. */
   size?: number;
+  /** Reserve a larger box for the press without scaling the glass or icon. */
+  target: 'modal' | 'card' | 'nav' | 'navStart' | 'navEnd';
   /** Dims the disc and blocks the press — a control that can go stale within its own
    *  card (MapLessonCard's "Föregående exempel" on the first example) rather than one
    *  that opens or closes a screen, which is what every other caller uses this for. */
@@ -48,16 +51,22 @@ export function GlassRoundButton({
   tintOpacity,
   rim,
   size = 46,
+  target,
   disabled,
   ref,
 }: Props) {
   const radius = size / 2;
+  const { gap } = useNavMetrics();
+  const spacing = target === 'navStart' ? { paddingEnd: gap / 2 }
+    : target === 'navEnd' ? { paddingStart: gap / 2 }
+    : target === 'nav' ? { paddingHorizontal: gap / 2 } : undefined;
   // Android builds one content description. Updating a label while removing
   // its value can leave the previous city's timetable in that description.
   const android = Platform.OS === 'android';
   return (
     <Pressable
       ref={ref}
+      style={[styles.target, styles[target], spacing]}
       // No haptic: every disc here is navigation chrome (open Qibla / Settings, modal
       // close ✕ / back ←). Routine transitions don't buzz — the screen change is the
       // feedback, and buzzing them all drains the signal value of the meaningful haptics
@@ -72,7 +81,6 @@ export function GlassRoundButton({
       accessibilityLabel={android && accessibilityValue ? `${accessibilityLabel}, ${accessibilityValue}` : accessibilityLabel}
       accessibilityValue={!android && accessibilityValue ? { text: accessibilityValue } : undefined}
       accessibilityState={disabled ? { disabled: true } : undefined}
-      hitSlop={8}
     >
       {({ pressed }) => (
         <GlassSurface
@@ -99,7 +107,15 @@ export function GlassRoundButton({
   );
 }
 
+// Each neighbour owns half the gap. Outside discs own the full edge inset.
+const nav = { paddingHorizontal: space.xs, paddingTop: NAV_TOP_GAP, paddingBottom: space.sm };
 const styles = StyleSheet.create({
+  nav,
+  navStart: { ...nav, paddingStart: NAV_SIDE_INSET },
+  navEnd: { ...nav, paddingEnd: NAV_SIDE_INSET },
+  target: { alignItems: 'center', justifyContent: 'center' },
+  modal: { height: 56, paddingHorizontal: space.lg },
+  card: { minWidth: 50, minHeight: 50 },
   button: {
     alignItems: 'center',
     justifyContent: 'center',

@@ -64,6 +64,24 @@ export function cityIsInView(from: Camera, city: Pick<CameraTarget, 'lon' | 'lat
   return x >= edge && x <= from.width - edge && y >= top && y <= from.height - bottom;
 }
 
+// Keep the selection ring and a small gap above the actual card. The map
+// and card share a viewport, so a vertical pan can leave zoom and x untouched.
+export function placeCardCameraTarget(
+  from: Camera,
+  place: { lng: number; lat: number },
+  card: { x: number; y: number; width: number; height: number },
+  top: number,
+): Camera | null {
+  const margin = 28;
+  const { x, y } = project(place.lng, place.lat, from);
+  if (x + margin <= card.x || x - margin >= card.x + card.width ||
+      y - margin >= card.y + card.height) return null;
+  const shift = y - Math.max(top, card.y - margin);
+  if (shift <= 0) return null;
+  const centre = unproject(from.width / 2, from.height / 2 + shift, from);
+  return { ...from, lat: centre.lat };
+}
+
 /** The arc has time to show where the reader is going on a country-length trip. */
 export function cityFlightMs(from: CameraTarget, to: CameraTarget): number {
   const km = haversineKm(from.lat, from.lon, to.lat, to.lon);

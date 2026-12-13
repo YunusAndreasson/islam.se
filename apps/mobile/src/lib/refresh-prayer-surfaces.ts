@@ -1,5 +1,5 @@
 import { refreshDisplayZone } from '@/lib/device-zone';
-import { readCachedFix } from '@/lib/location/gps-cache';
+import { readStoredFix } from '@/lib/location/gps-cache';
 import { resolveLocation } from '@/lib/location/resolve';
 import { syncPrayerNotifications } from '@/lib/notifications';
 import { loadSettings } from '@/lib/settings/store';
@@ -14,10 +14,14 @@ export async function refreshPrayerSurfaces(): Promise<boolean> {
   // not a moment to start the GPS. resolveLocation is the same table the app and the
   // widget resolve through, fed from the cached fix, so a background re-schedule lands on
   // the same coordinate and place name the reader last saw on screen.
+  const fix = settings.locationMode === 'gps' ? await readStoredFix().catch(() => undefined) : null;
+  // Never replace a valid schedule with Stockholm on an I/O failure. Disabled
+  // reminders still need cancellation, which does not depend on coordinates.
+  if (fix === undefined && settings.notifications.enabled) return false;
   const { coords, label } = resolveLocation(
     settings.locationMode,
     settings.manualLocation,
-    await readCachedFix(),
+    fix ?? null,
   );
   refreshDisplayZone();
 
@@ -25,6 +29,10 @@ export async function refreshPrayerSurfaces(): Promise<boolean> {
   // as the app backgrounded. It never asks permission or creates alerts in that case.
   const alertsReady = await syncPrayerNotifications(coords, settings);
 
+  if (fix === undefined) {
+    await syncAndroidPrayerNotification(coords, settings, label);
+    return false;
+  }
   await syncPrayerWidget(coords, settings, label);
   await syncPrayerLiveActivity(coords, settings, label, Date.now(), { canStart: false });
   await syncAndroidPrayerNotification(coords, settings, label);

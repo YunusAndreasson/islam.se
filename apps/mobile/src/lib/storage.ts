@@ -77,15 +77,31 @@ function ensureMigrated(): Promise<void> {
   return migration;
 }
 
-/**
- * The pre-migration store's answer for a key kv-store does not hold, written through so the
- * next read is a hit. Split out so a caller that ALREADY knows kv-store missed does not ask
- * it a second time — see multiGet.
- */
-async function fromLegacy(key: string): Promise<string | null> {
-  const legacy = await AsyncStorage.getItem(key);
-  if (legacy !== null) await KV.setItem(key, legacy).catch(() => undefined);
-  return legacy;
+// A lazy migration is itself a write. Serialize it with saves and deletes for
+// that key only, so unrelated settings and splash reads can still run together.
+const pending = new Map<string, Promise<unknown>>();
+
+async function ordered<T>(key: string, operation: () => Promise<T>): Promise<T> {
+  const prior = pending.get(key);
+  const next = prior ? prior.then(operation, operation) : operation();
+  pending.set(key, next);
+  try {
+    return await next;
+  } finally {
+    if (pending.get(key) === next) pending.delete(key);
+  }
+}
+
+function fromLegacy(key: string): Promise<string | null> {
+  return ordered(key, async () => {
+    const legacy = await AsyncStorage.getItem(key);
+    if (legacy === null) return null;
+    // A save may already have completed between the initial miss and our turn.
+    const current = await KV.getItem(key);
+    if (current !== null) return current;
+    await KV.setItem(key, legacy).catch(() => undefined);
+    return legacy;
+  });
 }
 
 /**
@@ -100,26 +116,23 @@ async function getItem(key: string): Promise<string | null> {
 
 async function setItem(key: string, value: string): Promise<void> {
   await ensureMigrated();
-  await KV.setItem(key, value);
+  await ordered(key, () => KV.setItem(key, value));
 }
 
 /** Removes from BOTH stores — see the header on why half a delete is worse than none. */
 async function removeItem(key: string): Promise<void> {
   await ensureMigrated();
-  await KV.removeItem(key);
-  await AsyncStorage.removeItem(key).catch(() => undefined);
+  await ordered(key, async () => {
+    // Deleting the newer record first would reveal the old value on failure.
+    await AsyncStorage.removeItem(key);
+    await KV.removeItem(key);
+  });
 }
 
 /**
  * Reads many keys, and only the misses pay for the legacy lookup.
  *
- * No claim here about round trips: `SQLiteStorage.multiGet` is itself
- * `Promise.all(keys.map(getItemAsync))`, so it is one query per key either way. What this
- * does avoid is asking kv-store TWICE for a key it has already said it does not have —
- * which is the whole reason the miss path calls `fromLegacy` rather than `getItem`. It
- * matters because the first caller is the splash gate: lib/splash holds the native splash
- * until the settings and intro reads land, so every redundant query is time the reader
- * spends looking at a static image.
+ * Only misses with a legacy value need a second check before write-through.
  */
 async function multiGet(keys: readonly string[]): Promise<[string, string | null][]> {
   await ensureMigrated();

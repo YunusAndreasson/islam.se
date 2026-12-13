@@ -494,3 +494,34 @@ it.each(['ios', 'android'] as const)('%s retires a copied request with an unwant
   expect(queue.armed.has(copy)).toBe(false);
   expect(queue.armed.has(alarm.id)).toBe(false);
 });
+
+it.each(['android', 'ios'] as const)('%s keeps both Isha occurrences when successive evenings share a civil date', async os => {
+  Object.defineProperty(Platform, 'OS', { configurable: true, value: os });
+  const start = Date.parse('2026-07-20T00:00:00+02:00');
+  jest.spyOn(Date, 'now').mockReturnValue(start);
+  const queue = await nativeQueue(os);
+  const coords = { latitude: 67.85, longitude: 20.22 };
+  const expected = [start + 5*60_000, start + (24*60 - 1)*60_000];
+  const evidence = await verifyPrayerSchedule(coords, prefs);
+  const alarms = [...queue.armed.values()].filter(a => a.key === 'isha' && civilDate(a.at) === '2026-7-20');
+  expect(alarms.map(a => Math.floor(a.at / 1000) * 1000)).toEqual(expected);
+  expect(evidence.alerts.filter(a => a.key === 'isha').slice(0, 2).map(a => Math.floor(a.at.getTime() / 1000) * 1000)).toEqual(expected);
+  expect(await syncPrayerNotifications(coords, prefs)).toBe(true);
+  expect([...queue.armed.values()].filter(a => a.key === 'isha' && civilDate(a.at) === '2026-7-20')).toEqual(alarms);
+});
+
+it('keeps earlier deliveries when a long Asr lead reverses the order at the iOS limit', async () => {
+  Object.defineProperty(Platform, 'OS', { configurable: true, value: 'ios' });
+  jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-03T11:43:00+01:00'));
+  const queue = await nativeQueue('ios');
+  const prefs = DEFAULT_SETTINGS.notifications;
+  const settings = { ...DEFAULT_SETTINGS, notifications: {
+    ...prefs, enabled: true, lead: { ...prefs.lead, asr: 60 },
+  } };
+  await syncPrayerNotifications({ latitude: 59.33, longitude: 18.07 }, settings);
+  const last = [...queue.armed.values()].sort((a, b) => b.at - a.at)[0];
+  expect(queue.armed.size).toBe(60);
+  // On Dec 15 the Asr reminder fires at 11:43, five minutes before Dhuhr.
+  expect(last?.key).toBe('asr');
+  expect(last?.at).toBe(Date.parse('2026-12-15T11:43:00+01:00'));
+});

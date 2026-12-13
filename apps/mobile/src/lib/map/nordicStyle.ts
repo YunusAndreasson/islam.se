@@ -124,6 +124,8 @@ export interface BasemapPalette {
   ROAD_MAJOR: string;
   /** Minor roads (primary / secondary) — faded one step from major. */
   ROAD_MINOR: string;
+  /** Footprints below the street network at walking scale. */
+  BUILDING: string;
   /** Railway — a hairline, mostly visible only at city zoom. */
   RAIL: string;
   /** Glaciers and permanent ice (Kebnekaise + the small high-mountain glaciers in
@@ -166,23 +168,22 @@ export interface BasemapPalette {
   reliefStops: [number, number, number, number];
 }
 
-// Light basemap — the warm parchment world (the original Nordic Calm). Matches the
-// website's parchment paper, so the basemap LAND and the lightPalette.paper are the
-// same warm tone and the chrome reads as family with the map under it.
+// Warm porcelain and sage. Keep roads and borders behind the solar contours.
 const LIGHT: BasemapPalette = {
-  LAND: '#ece6d8',
-  WATER: '#9fb4c8',
-  FOREST: 'rgba(120,140,104,0.16)',
-  PARK: 'rgba(120,140,104,0.2)',
-  URBAN: 'rgba(176,160,134,0.15)',
-  FAINT_INK: lightPalette.inkFaint,
-  PLACE_INK: lightPalette.inkMuted,
-  WATER_INK: '#7d8a93',
-  HALO: 'rgba(250,247,240,0.92)',
-  BOUNDARY: 'rgba(40,33,22,0.22)',
-  ROAD_MAJOR: 'rgba(40,33,22,0.45)',
-  ROAD_MINOR: 'rgba(40,33,22,0.28)',
-  RAIL: 'rgba(40,33,22,0.30)',
+  LAND: '#f1ede2',
+  WATER: '#aec5d8',
+  FOREST: 'rgba(111,145,116,0.16)',
+  PARK: 'rgba(111,145,116,0.21)',
+  URBAN: 'rgba(162,149,130,0.11)',
+  FAINT_INK: '#706d64',
+  PLACE_INK: '#2e3031',
+  WATER_INK: '#213447',
+  HALO: 'rgba(255,253,248,0.98)',
+  BOUNDARY: 'rgba(72,67,62,0.17)',
+  ROAD_MAJOR: 'rgba(79,72,64,0.36)',
+  ROAD_MINOR: 'rgba(79,72,64,0.21)',
+  BUILDING: '#786b5d',
+  RAIL: 'rgba(68,70,72,0.22)',
   // Glacier: a near-paper pale icy white. Sits on top of the relief raster so the
   // mountain texture still shows through faintly.
   GLACIER: 'rgba(225,233,240,0.78)',
@@ -198,32 +199,26 @@ const LIGHT: BasemapPalette = {
   RELIEF_SHADOW: ['rgba(92,74,50,0.55)', 'rgba(92,74,50,0.26)', 'rgba(92,74,50,0.16)'],
   RELIEF_HIGHLIGHT: ['rgba(255,251,242,0.50)', 'rgba(255,251,242,0.22)', 'rgba(255,251,242,0.13)'],
   RELIEF_ACCENT: 'rgba(120,98,66,0.30)',
-  // Bumped country-zoom shading (z6) from 0.30 → 0.40 so the Scandes range reads
-  // as a real mountain spine rather than a flat strip — the user's main complaint.
-  reliefStops: [0.42, 0.4, 0.3, 0.22],
+  reliefStops: [0.35, 0.33, 0.25, 0.17],
 };
 
-// Dark basemap — Apple Maps-inspired cool deep navy. The hierarchy INVERTS from
-// light mode: water is darker than land (recedes), instead of land-paper / water-
-// figure. Labels carry a DARK halo (opposite of light's warm halo). The forest
-// and park hints go cool spruce so they don't read as warm islands on a cool sea.
-// Note that LAND here matches darkPalette.surface (`#1d2233`) exactly, so a card
-// raised over the basemap is the same hue — a deliberate near-flatness in dark
-// mode (Apple Maps does this too: the dark map is one calm continent).
+// The daylight card and slate land share a ground. Darker water picks out
+// the coastline while cool pine and steel keep the inland layers quiet.
 const DARK: BasemapPalette = {
-  LAND: '#1d2233',
-  WATER: '#0e1424',
-  FOREST: 'rgba(96,124,108,0.18)',
-  PARK: 'rgba(96,124,108,0.22)',
-  URBAN: 'rgba(120,128,160,0.10)',
+  LAND: darkPalette.surface,
+  WATER: '#091326',
+  FOREST: 'rgba(74,123,111,0.17)',
+  PARK: 'rgba(74,123,111,0.21)',
+  URBAN: 'rgba(120,134,160,0.08)',
   FAINT_INK: darkPalette.inkFaint,
-  PLACE_INK: darkPalette.inkMuted,
-  WATER_INK: '#7c8aa0',
-  HALO: 'rgba(18,22,36,0.92)',
-  BOUNDARY: 'rgba(220,228,255,0.14)',
-  ROAD_MAJOR: 'rgba(220,228,255,0.38)',
-  ROAD_MINOR: 'rgba(220,228,255,0.22)',
-  RAIL: 'rgba(220,228,255,0.24)',
+  PLACE_INK: '#dededb',
+  WATER_INK: '#b3c5db',
+  HALO: 'rgba(12,18,32,0.94)',
+  BOUNDARY: 'rgba(205,219,241,0.11)',
+  ROAD_MAJOR: 'rgba(178,199,222,0.31)',
+  ROAD_MINOR: 'rgba(178,199,222,0.18)',
+  BUILDING: '#9eafcb',
+  RAIL: 'rgba(178,199,222,0.19)',
   // Glacier: a soft icy navy — visible enough to mark the high-mountain ice in
   // Lapland without spotlighting against the calm dark map.
   GLACIER: 'rgba(225,232,255,0.16)',
@@ -237,7 +232,7 @@ const DARK: BasemapPalette = {
   RELIEF_SHADOW: ['rgba(6,10,20,0.60)', 'rgba(6,10,20,0.28)', 'rgba(6,10,20,0.17)'],
   RELIEF_HIGHLIGHT: ['rgba(186,202,240,0.32)', 'rgba(186,202,240,0.15)', 'rgba(186,202,240,0.09)'],
   RELIEF_ACCENT: 'rgba(150,170,215,0.22)',
-  reliefStops: [0.26, 0.26, 0.18, 0.12],
+  reliefStops: [0.22, 0.21, 0.15, 0.1],
 };
 
 function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
@@ -377,13 +372,49 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
         paint: { 'fill-color': c.WATER, 'fill-antialias': true },
       },
 
-      // --- Transportation: roads + rail, tinted into the Nordic palette. ----
-      //
-      // Order matters in MapLibre: later layers paint above earlier ones, so rail goes
-      // first (dashed background line), then minor roads, then majors on top — the road
-      // hierarchy reads as ribbons widening with importance, never with the rail
-      // crossing over a major route. All hairline-thin; the chrome (city dots, solar
-      // wash, prayer lines) stays the visual lead at every zoom.
+      // At walking scale keep the footprints underneath the street network,
+      // with the more important routes painted last. Leave regional views alone.
+      {
+        id: 'buildings',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'building',
+        minzoom: 14,
+        paint: {
+          'fill-color': c.BUILDING,
+          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 16, 0.16, 18, 0.21],
+        },
+      },
+      {
+        id: 'paths',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 14,
+        filter: ['all', ['==', ['geometry-type'], 'LineString'],
+          ['in', ['get', 'class'], ['literal', ['path', 'pedestrian', 'footway', 'steps']]]],
+        paint: {
+          'line-color': c.ROAD_MAJOR,
+          'line-dasharray': [2, 2],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.6, 18, 1.3],
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 16, 0.8],
+        },
+      },
+      {
+        id: 'roads_local',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 12,
+        filter: ['all', ['==', ['geometry-type'], 'LineString'],
+          ['in', ['get', 'class'], ['literal', ['minor', 'service', 'residential', 'living_street', 'unclassified']]]],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': c.ROAD_MINOR,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.5, 16, 1.2, 19, 2],
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 14, 0.9],
+        },
+      },
 
       // Railway — a quiet dashed hairline, visible mostly at city zoom and above.
       {
@@ -451,6 +482,34 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
       },
 
       // --- Area and place labels, all from the tiles ---
+
+      // Native line placement keeps names upright and lets place labels and
+      // pins win collisions. Small service ways stay unlabelled.
+      {
+        id: 'street_names',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'transportation_name',
+        minzoom: 14,
+        filter: ['in', ['get', 'class'], ['literal', [
+          'motorway', 'trunk', 'primary', 'secondary', 'tertiary',
+          'minor', 'residential', 'living_street', 'unclassified',
+        ]]],
+        layout: {
+          'symbol-placement': 'line',
+          'symbol-spacing': 320,
+          'text-field': SV_LABEL,
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 14, 10, 17, 12],
+          'text-padding': 4,
+        },
+        paint: {
+          'text-color': c.PLACE_INK,
+          'text-halo-color': c.HALO,
+          'text-halo-width': 1.2,
+          'text-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, 1],
+        },
+      },
 
       // Sea & lake names: cool italic, no Cyrillic.
       {
@@ -641,10 +700,10 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
   };
 }
 
-/** Warm parchment basemap (Nordic Calm, the original look). */
+/** Warm porcelain and blue water. */
 export const NORDIC_LIGHT: StyleSpecification = buildStyle(LIGHT, 'Nordic Calm — Light');
 
-/** Cool deep navy basemap (Apple Maps-inspired dark mode). */
+/** Slate and midnight navy. */
 export const NORDIC_DARK: StyleSpecification = buildStyle(DARK, 'Nordic Calm — Dark');
 
 /** Pick the app-owned basemap for the current OS appearance. There is deliberately no

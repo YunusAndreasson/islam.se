@@ -45,6 +45,7 @@ const COSMETIC_KEYS = [
   // a reading. Hiding it removes a button — it reads no prayer time and changes none, so it
   // must not rebuild the grid.
   'showMoon',
+  'showWeather',
   // Cosmetic for the same reason: the night's midpoint and last third are derived from
   // the day adhan has ALREADY computed for the user's own position (see lib/night-times),
   // never from the country-wide lattice the signature invalidates. Revealing them changes
@@ -88,6 +89,7 @@ const ALT: PrayerSettings = {
   showBurialGrounds: false,
   showQibla: false,
   showMoon: false,
+  showWeather: false,
   showNightTimes: true,
   haptics: false,
 };

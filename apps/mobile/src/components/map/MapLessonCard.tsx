@@ -105,6 +105,7 @@ export function MapLessonCard({
             tint={sky.cardGlass}
             rim={c.hairline}
             size={34}
+            target="card"
           >
             <Icon name="close" size={18} color={c.inkMuted} />
           </GlassRoundButton>
@@ -129,6 +130,7 @@ export function MapLessonCard({
             tint={sky.cardGlass}
             rim={c.hairline}
             size={34}
+            target="card"
           >
             <Icon name="chevronLeft" size={20} color={c.accent} />
           </GlassRoundButton>
@@ -157,6 +159,7 @@ export function MapLessonCard({
             tint={sky.cardGlass}
             rim={c.hairline}
             size={34}
+            target="card"
           >
             <Icon name={atEnd ? 'check' : 'chevronRight'} size={20} color={c.accent} />
           </GlassRoundButton>

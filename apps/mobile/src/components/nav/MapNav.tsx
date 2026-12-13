@@ -1,11 +1,11 @@
 // The map's floating navigation, replacing the old single hamburger. Bönetider is home, so
 // the things you reach for live right on it as glanceable controls: a ROW OF INSTRUMENTS on
 // the left — the live Qibla compass and, beside it, the Moon at tonight's phase — and the
-// settings cog on the RIGHT, pinned just below the safe-area top, with one map action
+// search and settings discs on the RIGHT, pinned just below the safe-area top, with one map action
 // beside it only when there is one to take (see MapAction). Each opens its
 // screen as a sheet you dismiss back to the map (see the root _layout's modal
 // presentation). `box-none` everywhere so the map stays draggable across the whole top
-// edge — only the discs themselves intercept touches.
+// edge — only the button targets intercept touches.
 //
 // Theming: Apple Maps-style, the discs take their light/dark axis from the OS palette
 // (useColors), and that axis never follows the sun — see PrayerDock for why the sun-driven
@@ -13,6 +13,7 @@
 // painted on: theme/skyChrome hands every card on the map one shared ground colour, so a disc
 // belongs to the sky behind it at every hour. Shared, because these four discs sampling their
 // own backdrops is exactly how the left and right ones came to disagree at dawn.
+import { spoken, type Weather } from '@/lib/weather/forecast';
 import { useMapNavigate } from './useMapNavigate';
 import { useEffect, useRef } from 'react';
 import { AccessibilityInfo, StyleSheet, View, type ViewInstance } from 'react-native';
@@ -20,12 +21,12 @@ import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanim
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/lib/settings/context';
-import { motion, space } from '@/theme/tokens';
+import { motion } from '@/theme/tokens';
 import { SKY_TINT } from '@/components/ui/GlassSurface';
 import { useColors } from '@/theme/useColors';
 import { CompassButton } from './CompassButton';
 import { GlassRoundButton } from './GlassRoundButton';
-import { useNavMetrics, NAV_SIDE_INSET, NAV_TOP_GAP } from './metrics';
+import { useNavMetrics } from './metrics';
 import { MoonButton } from './MoonButton';
 import { Icon, type IconName } from '@/components/ui/Icon';
 
@@ -72,11 +73,15 @@ const MAP_ACTION_APPEARANCE = {
 /** `gpuReady` is handed to the Moon disc, the one Skia canvas in the nav — see MoonButton. */
 export function MapNav({
   active,
+  weather,
+  onWeather,
   action,
   onLookup,
   gpuReady,
 }: {
   active: boolean;
+  weather?: Weather;
+  onWeather?: () => void;
   action?: MapAction;
   onLookup?: () => void;
   gpuReady: boolean;
@@ -106,7 +111,7 @@ export function MapNav({
   const { settings } = useSettings();
   const { disc, glyph } = useNavMetrics();
   const appearance = action && MAP_ACTION_APPEARANCE[action.kind];
-  const top = insets.top + NAV_TOP_GAP;
+  const top = insets.top;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
       <View style={[styles.left, { top }]} pointerEvents="box-none">
@@ -115,6 +120,12 @@ export function MapNav({
             wide; nothing else measures from the row's WIDTH, so the lane below and the
             chip in it are unaffected either way. */}
         {settings.showMoon && <MoonButton active={active} gpuReady={gpuReady} />}
+        {weather && onWeather && (
+          <GlassRoundButton target="nav" tint={SKY_TINT} rim={c.hairline} size={disc}
+            accessibilityLabel="Väder" accessibilityValue={spoken(weather)} onPress={onWeather}>
+            <Icon name={weather.icon} size={glyph} color={c.ink} />
+          </GlassRoundButton>
+        )}
       </View>
       <View style={[styles.right, { top }]} pointerEvents="box-none">
         {/* Only when there is an action to take (see MapAction). This disc used to live here
@@ -135,11 +146,15 @@ export function MapNav({
             did, where locate is an ordinary way in. */}
         {onLookup && (
           <GlassRoundButton
+            target="nav"
             tint={SKY_TINT}
             rim={c.hairline}
             size={disc}
             accessibilityLabel="Sök bönetider på annan plats"
-            onPress={onLookup}
+            onPress={() => {
+              onLookup();
+              navigate('/sok-plats');
+            }}
           >
             <Icon name="search" size={glyph} color={c.ink} />
           </GlassRoundButton>
@@ -150,6 +165,7 @@ export function MapNav({
             exiting={reduceMotion ? undefined : FadeOut.duration(motion.fast)}
           >
             <GlassRoundButton
+              target="nav"
               tint={SKY_TINT}
               tintOpacity={0.86}
               rim={c[appearance.rim]}
@@ -170,6 +186,7 @@ export function MapNav({
         )}
         <GlassRoundButton
           ref={cogRef}
+          target="navEnd"
           tint={SKY_TINT}
           tintOpacity={0.86}
           rim={c.hairline}
@@ -186,6 +203,6 @@ export function MapNav({
 }
 
 const styles = StyleSheet.create({
-  left: { position: 'absolute', left: NAV_SIDE_INSET, flexDirection: 'row', gap: space.sm },
-  right: { position: 'absolute', right: NAV_SIDE_INSET, flexDirection: 'row', gap: space.sm },
+  left: { position: 'absolute', start: 0, flexDirection: 'row' },
+  right: { position: 'absolute', end: 0, flexDirection: 'row' },
 });

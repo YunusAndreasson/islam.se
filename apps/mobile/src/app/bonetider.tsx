@@ -7,6 +7,8 @@ import {
   type PressEvent,
   type ViewStateChangeEvent,
 } from '@maplibre/maplibre-react-native';
+import { useWeather } from '@/lib/weather/useWeather';
+import { WeatherSheet } from '@/components/map/WeatherSheet';
 import { WidgetGuide } from '@/components/intro/WidgetGuide';
 import { FirstReading } from '@/components/intro/FirstReading';
 import { FirstRunButton } from '@/components/intro/FirstRunButton';
@@ -28,6 +30,7 @@ import {
   AccessibilityInfo,
   AppState,
   Linking,
+  type LayoutChangeEvent,
   type NativeSyntheticEvent,
   Platform,
   StyleSheet,
@@ -51,10 +54,11 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { PrayerPlaceSearch } from '@/components/map/PrayerPlaceSearch';
 import { CityPreviewStatus } from '@/components/map/CityPreviewStatus';
 import { useCityPreview } from '@/components/map/useCityPreview';
-import { nearestPlace } from '@/lib/places/nearest';
+import { usePlaceSearch } from '@/lib/location/place-search';
+import { placeForLabels } from '@/lib/map/label-place';
+import { namedPlace, nearestPlace, placeTitle } from '@/lib/places/nearest';
 import { MapLineToast } from '@/components/map/MapLineToast';
 import { distanceToLine } from '@/lib/map/line-hit';
 import { greatCirclePoints, KAABA, qiblaDistanceKm } from '@/lib/qibla';
@@ -110,7 +114,7 @@ import {
 } from '@/lib/map/approach';
 import { openingSwedenCamera, CAMERA_MAX_BOUNDS, CAMERA_MIN_ZOOM } from '@/lib/map/camera-bounds';
 import { GLYPH_MIN_ZOOM } from '@/lib/map/dust';
-import { cameraTravelMs, cityCameraTarget, cityIsInView, TRAVEL_MAX_MS } from '@/lib/map/camera-travel';
+import { cameraTravelMs, cityCameraTarget, cityIsInView, placeCardCameraTarget, TRAVEL_MAX_MS } from '@/lib/map/camera-travel';
 import { type Camera as MapCamera, invMercY, mercY, project, unproject } from '@/lib/map/projection';
 import { createTroubleBurst, watchResourceFailures } from '@/lib/map/map-diagnostics';
 import { ensureBasemapCache } from '@/lib/map/offline';
@@ -411,6 +415,7 @@ export default function Bonetider() {
   const mapMoving = useRef(false);
   const settledZoom = useRef(0);
   const tapSequence = useRef(0);
+  const pendingCard = useRef<{ place: Mosque | BurialGround; sequence: number } | null>(null);
   const movingAtTouchStart = useRef(false);
   const isMapMoving = useCallback(() => mapMoving.current, []);
 
@@ -435,8 +440,8 @@ export default function Bonetider() {
     [collapsedDock],
   );
 
-  const { settings, loaded: settingsLoaded, update } = useSettings();
-  const { coords, label, source, place } = useLocation();
+  const { settings, loaded: settingsLoaded, settingsReady, update } = useSettings();
+  const { coords, label: placeLabel, source, place, locationIsCached } = useLocation();
   // Keep the normal Sweden framing, but allow the position control to reach travellers.
   const cameraBounds = useMemo<LngLatBounds>(() => [
     Math.max(-180, Math.min(MAX_BOUNDS[0], coords.longitude - 2)),
@@ -452,15 +457,6 @@ export default function Bonetider() {
   // Hiding a layer dismisses its selection. Re-enabling it starts with all pins unselected.
   if (!settings.showMosques && selectedMosque) setSelectedMosque(null);
   if (!settings.showBurialGrounds && selectedBurialGround) setSelectedBurialGround(null);
-  // The dock glance only needs the place — drop status qualifiers like "(standard)"
-  // or "(GPS)" that matter on the Inställningar screen but are noise here.
-  const placeLabel = label.replace(/\s*\([^)]*\)\s*$/, '');
-  // 'default' means NO location was resolved — no GPS fix and no manual city — so the
-  // times are Stockholm's by fallback, not by the user's choice. Stripping the
-  // "(standard)" qualifier above then made the dock read a bare, confident "Stockholm"
-  // to someone standing in Malmö, with times ~20 min wrong and nothing on the map
-  // saying so (the only hint lived in an Inställningar footnote). Tell the dock, so it
-  // offers "Välj plats" instead of naming a city the user never picked.
   const locationIsFallback = source === 'default';
   // Pause the clock's live tick while another route is on top, so the map's field
   // isn't rebuilt in the background (e.g. every 30 s while the user is on Inställningar).
@@ -1088,7 +1084,7 @@ export default function Bonetider() {
   );
 
   const [lookup, setLookup] = useState<NamedLocation | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [search, setSearch] = usePlaceSearch();
   const cityPreview = useCityPreview({
     camera: cam,
     cameraRef,
@@ -1096,21 +1092,52 @@ export default function Bonetider() {
     bottom: fitPadding.bottom,
     reduceMotion: reduceCityMotion,
   });
+  function previewCity(place: NamedLocation) {
+    if (!cityPreview.select(place)) return false;
+    prayerDockRef.current?.collapse();
+    setSelectedMosque(null);
+    setSelectedBurialGround(null);
+    setLineMessage(null);
+    resetPending.current = false;
+    return true;
+  }
+  // Wait for the map to regain focus before moving the camera. Back, swipe
+  // and accessibility escape return without a result and leave the map alone.
+  const previewSearchResult = useEffectEvent((place: NamedLocation) => {
+    setSearch(null);
+    previewCity(place);
+  });
+  const searchResult = search?.result;
+  useEffect(() => {
+    if (!isFocused || !searchResult || widgetTarget) return;
+    const frame = requestAnimationFrame(() => previewSearchResult(searchResult));
+    return () => cancelAnimationFrame(frame);
+  }, [isFocused, searchResult, widgetTarget]);
+
   const previewPlace = lookup ?? cityPreview.shown;
   const previewActive = !!cityPreview.destination || cityPreview.returning;
   const cityPin = !cityPreview.returning && cityPreview.destination === cityPreview.shown ? cityPreview.shown : null;
   const pin = useSharedValue<{ x: number; y: number } | null>(null);
   const lookupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holding = useRef(false);
+  // A native long press can arrive late. Only accept it while the same
+  // single-finger touch is still down on the map, never on a floating control.
+  const mapTouchActive = useRef(false);
+  // MapLibre delays onPress to rule out double taps. Track a tap on the
+  // exposed map separately so dismissal can start on the finger-up event.
+  const dockTap = useRef<{ x: number; y: number; sequence: number } | null>(null);
+  const dismissedDockTap = useRef(false);
 
   const showPoint = (lon: number, lat: number) => {
     const { place, distanceKm } = nearestPlace(lat, lon);
     let name = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
-    if (distanceKm < 2) name = place.name;
-    else if (distanceKm < 25) name = `Nära ${place.name}`;
+    if (distanceKm < 2) name = placeTitle(place);
+    else if (distanceKm < 25) name = `Nära ${placeTitle(place)}`;
     setLookup({ name, latitude: lat, longitude: lon });
   };
   const finishLookup = useCallback(() => {
+    mapTouchActive.current = false;
+    dockTap.current = null;
     if (!holding.current) return;
     holding.current = false;
     if (lookupTimer.current !== null) clearTimeout(lookupTimer.current);
@@ -1126,16 +1153,19 @@ export default function Bonetider() {
   }, []);
   // The countdown belongs to the saved location and the current day. A warm link
   // can arrive with another town, a different date or the picker still on screen.
-  const onCountdownLink = useEffectEvent(({ url }: { url: string }) => {
-    if (url !== PRAYER_COUNTDOWN_URL) return;
+  function returnToLive() {
+    setSelection(null);
     finishLookup();
-    setSearchOpen(false);
+    setSearch(null);
     cityPreview.close(true);
     setSelectedMosque(null);
     setSelectedBurialGround(null);
     setLineMessage(null);
     prayerDockRef.current?.dismissCalendar();
     clock.reset();
+  }
+  const onCountdownLink = useEffectEvent(({ url }: { url: string }) => {
+    if (url === PRAYER_COUNTDOWN_URL) returnToLive();
   });
   useEffect(() => {
     const subscription = Linking.addEventListener('url', onCountdownLink);
@@ -1211,6 +1241,12 @@ export default function Bonetider() {
     ? selectNextPrayer(preview.times, preview.tomorrow, selectionTime, preview.yesterday)
     : next;
 
+  const [weatherOpen, setWeatherOpen] = useState(false);
+  const forecast = useWeather(settingsReady && settings.showWeather && mapPainted && !mapLessonPending,
+    appActive, previewPlace ?? coords);
+  const localWeather = previewPlace || !locationIsFallback ? forecast : undefined;
+  const conditions = localWeather?.at(clock.now);
+
   function selectPrayer(event: PrayerSelection, fromWidget = false, scheduleStart?: number) {
     if (!Number.isFinite(event.at)) return;
     const point = fromWidget ? coords : previewPlace ?? coords;
@@ -1242,7 +1278,7 @@ export default function Bonetider() {
     const key = widgetPrayer(widgetTarget, now);
     router.setParams({ preview: undefined, calendar: undefined });
     finishLookup();
-    setSearchOpen(false);
+    setSearch(null);
     cityPreview.close(true);
     setSelectedMosque(null);
     setSelectedBurialGround(null);
@@ -1336,7 +1372,7 @@ export default function Bonetider() {
     const home = initialFrame.current;
     const camera = cameraRef.current;
     if (!home || !camera || !cameraReady || moved || resetPending.current) return;
-    if (!mapActive || clock.mode !== 'live' || mapLessonPending || previewPlace || previewActive || searchOpen) return;
+    if (!mapActive || clock.mode !== 'live' || mapLessonPending || previewPlace || previewActive || searchResult) return;
     if (locationIsFallback || offline || mapMoving.current) return;
     if (clock.now < leanSuspendedUntil.current) return;
 
@@ -1591,11 +1627,28 @@ export default function Bonetider() {
     ],
   );
 
+  function revealPlace(event: LayoutChangeEvent) {
+    const pending = pendingCard.current;
+    const card = event.nativeEvent.layout;
+    if (!pending || pending.place !== (selectedMosque ?? selectedBurialGround) ||
+        card.width <= 0 || card.height <= 0) return;
+    // Once per selection. Never pull the map back after a gesture or a relayout.
+    pendingCard.current = null;
+    if (pending.sequence !== tapSequence.current || mapMoving.current || !mapActive || !cameraReady) return;
+    const from = cam.get();
+    const target = placeCardCameraTarget(from, pending.place, card, insets.top + navLaneTop + 48);
+    if (!target) return;
+    cameraRef.current?.easeTo({
+      center: [target.lon, target.lat], zoom: target.zoom,
+      duration: reduceCityMotion ? 0 : cameraTravelMs(from, target),
+    });
+  }
+
   // Tap the map: put a card or the dock away, or name the line under the finger. The
   // handler reads this render's lines and times, so it is rebuilt every render, but <Map>
   // always receives the same function: a fresh onPress on every clock tick and scrub step
   // would void the compiler's memo of the whole <Map> element and re-render every layer.
-  const handleBackgroundPress = (event: PressEvent): void => {
+  const handleBackgroundPress = (event: PressEvent, city?: NamedLocation): void => {
     setSelectedMosque(null);
     setSelectedBurialGround(null);
     // A miss dismisses the dock before showing a line hint.
@@ -1606,7 +1659,9 @@ export default function Bonetider() {
     if (!cameraReady || mapLessonPending) return;
     const [x, y] = event.point;
     const point = { x, y };
-    let distance = 22;
+    // A direct line tap still wins where the wash crosses a label. Avoid
+    // letting the wider tolerance for thin lines swallow nearby city names.
+    let distance = city ? 6 : 22;
     let message: string | null = null;
     if (settings.showQibla) {
       const arc = greatCirclePoints(coords, KAABA, 96).slice(0, 32);
@@ -1638,18 +1693,34 @@ export default function Bonetider() {
     if (message) {
       hapticLight();
       setLineMessage({ text: message, id: Date.now() });
+    } else if (city) {
+      cityPreview.prepareSearch();
+      if (previewCity(city)) hapticSelection();
+      else setLineMessage(null);
     } else setLineMessage(null);
   };
   // Invalidate a deferred tap if its map or visible layers change before native replies.
   useLayoutEffect(() => () => { tapSequence.current += 1; }, [
     mapActive, scheme, mapStyleRevision, settings.showMosques, settings.showBurialGrounds,
+    firstRun, opening, mapLessonPending, gpuReady,
   ]);
   const handleMapPress = (event: PressEvent): void => {
     const sequence = ++tapSequence.current;
+    // The tap that put the schedule away must not also select a map feature.
+    if (dismissedDockTap.current) {
+      dismissedDockTap.current = false;
+      return;
+    }
     // Android confirms a tap after the double-tap interval. The camera can
     // already be at rest when it delivers the tap that stopped a fling.
     if (movingAtTouchStart.current) {
       movingAtTouchStart.current = false;
+      return;
+    }
+    // Some native taps arrive before touch-end. Dismiss before scheduling
+    // the renderer query in that order too.
+    if (dockExpanded) {
+      handleBackgroundPress(event);
       return;
     }
     const map = mapRef.current;
@@ -1658,6 +1729,11 @@ export default function Bonetider() {
     if (gpuReady && settledZoom.current >= GLYPH_MIN_ZOOM) {
       if (settings.showMosques) layers.push('mosque-symbols');
       if (settings.showBurialGrounds) layers.push('burial-ground-symbols');
+    }
+    const radius = layers.length ? 14 : 6;
+    if (gpuReady && cameraReady && !firstRun && !opening && !mapLessonPending) {
+      if (settledZoom.current >= 3) layers.push('label_city');
+      if (settledZoom.current >= 7) layers.push('label_town');
     }
     if (!map || !layers.length) {
       handleBackgroundPress(event);
@@ -1669,26 +1745,30 @@ export default function Bonetider() {
     if (!current()) return;
 
     // A source onPress runs a synchronous renderer query per source inside the
-    // native tap recognizer. Return from input first, then query both visible
-    // glyph layers together. Querying rendered glyphs preserves label and collision hits.
+    // native tap recognizer. Return from input first, then query all visible
+    // symbols together so hidden labels cannot intercept a tap.
     const [x, y] = event.point;
     requestAnimationFrame(() => {
       if (!current()) return;
-      void map.queryRenderedFeatures([[x - 14, y - 14], [x + 14, y + 14]], { layers }).then((hits) => {
+      void map.queryRenderedFeatures([[x - radius, y - radius], [x + radius, y + radius]], { layers }).then((hits) => {
         if (!current()) return;
         // GeoJSON results lack a layer ID. Only the mosque source supplies a
         // numeric symbol-sort-key. Its symbols draw above the burial grounds.
-        const mosqueHits = hits.filter((hit) => typeof hit.properties?.sort === 'number');
+        const markers = hits.filter((hit) => typeof hit.properties?.id === 'string' && !hit.properties.class);
+        const mosqueHits = markers.filter((hit) => typeof hit.properties?.sort === 'number');
         const mosque = mosqueHits.length ? mosqueForPress(mosqueHits, event.lngLat) : undefined;
-        const ground = !mosque && hits.length > mosqueHits.length
-          ? burialGroundForPress(hits.filter((hit) => typeof hit.properties?.sort !== 'number'), event.lngLat)
+        const ground = !mosque && markers.length > mosqueHits.length
+          ? burialGroundForPress(markers.filter((hit) => typeof hit.properties?.sort !== 'number'), event.lngLat)
           : undefined;
-        if (!mosque && !ground) {
-          handleBackgroundPress(event);
+        const selected = mosque ?? ground;
+        if (!selected) {
+          const place = placeForLabels(hits, event.lngLat);
+          handleBackgroundPress(event, place && namedPlace(place));
           return;
         }
         hapticLight();
         setLineMessage(null);
+        pendingCard.current = { place: selected, sequence };
         setSelectedMosque(mosque ?? null);
         setSelectedBurialGround(ground ?? null);
       }, (error: unknown) => {
@@ -1713,6 +1793,7 @@ export default function Bonetider() {
         if (e.nativeEvent.key === 'Escape' || e.nativeEvent.code === 'Escape') closeCityPreview();
       } : undefined}
       onTouchStartCapture={() => {
+        finishLookup();
         movingAtTouchStart.current = mapMoving.current;
         tapSequence.current += 1;
       }}
@@ -1737,6 +1818,11 @@ export default function Bonetider() {
         style={StyleSheet.absoluteFill}
         onTouchMove={(e) => {
           if (firstRun) setMapTakenOver(true);
+          const tap = dockTap.current;
+          if (tap && (e.nativeEvent.touches.length !== 1 ||
+            Math.hypot(e.nativeEvent.pageX - tap.x, e.nativeEvent.pageY - tap.y) > 10)) {
+            dockTap.current = null;
+          }
           if (!holding.current) return;
           const { locationX: x, locationY: y, touches } = e.nativeEvent;
           if (touches.length !== 1) {
@@ -1757,9 +1843,24 @@ export default function Bonetider() {
         }}
         onTouchStart={(e) => {
           if (cityPreview.interrupt()) setMoved(!sameFrame(cam.get(), restFrame.current));
-          if (e.nativeEvent.touches.length > 1) finishLookup();
+          mapTouchActive.current = e.nativeEvent.touches.length === 1;
+          dismissedDockTap.current = false;
+          dockTap.current = dockExpanded && mapTouchActive.current && !movingAtTouchStart.current
+            ? { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, sequence: tapSequence.current }
+            : null;
         }}
-        onTouchEnd={finishLookup}
+        onTouchEnd={(e) => {
+          const tap = dockTap.current;
+          if (tap && tap.sequence === tapSequence.current && !holding.current && !mapMoving.current &&
+            Math.hypot(e.nativeEvent.pageX - tap.x, e.nativeEvent.pageY - tap.y) <= 10 &&
+            prayerDockRef.current?.collapse()) {
+            dismissedDockTap.current = true;
+            setSelectedMosque(null);
+            setSelectedBurialGround(null);
+            setLineMessage(null);
+          }
+          finishLookup();
+        }}
         onTouchCancel={finishLookup}
       >
       <Map
@@ -1768,7 +1869,7 @@ export default function Bonetider() {
         // taps slower in all three emulator runs (2026-11-23) for no measured gain.
         dragPan={!lookup}
         onLongPress={(e) => {
-          if (!mapActive || !cameraReady || mapLessonPending || holding.current) return;
+          if (!mapTouchActive.current || !mapActive || !cameraReady || mapLessonPending || holding.current) return;
           const { point: [x, y], lngLat: [lon, lat] } = e.nativeEvent;
           tapSequence.current += 1;
           holding.current = true;
@@ -2078,9 +2179,12 @@ export default function Bonetider() {
           onPrayer={selectPrayer}
           onStepPrayer={stepPrayer}
           times={dockTimes}
+          forecast={localWeather}
           marks={marks}
           next={dockNext}
-          locationLabel={previewPlace?.name ?? placeLabel}
+          locationLabel={previewPlace ? placeTitle(previewPlace) : placeLabel}
+          locationIsCached={!previewPlace && locationIsCached}
+          onReturnToLive={returnToLive}
           locationIsFallback={!previewPlace && locationIsFallback}
           previewingPlace={!!previewPlace}
           cityTransitionKey={cityPreview.hasPreviewed
@@ -2111,6 +2215,7 @@ export default function Bonetider() {
           // aren't blocked during the lesson), this floats above whichever of the two
           // bottom surfaces is actually showing instead of assuming it's always the dock.
           bottom={dockSlotBottom + DOCK_MARGIN}
+          onLayout={revealPlace}
           onClose={() => setSelectedMosque(null)}
         />
       )}
@@ -2123,6 +2228,7 @@ export default function Bonetider() {
           ground={selectedBurialGround}
           userCoords={coords}
           bottom={dockSlotBottom + DOCK_MARGIN}
+          onLayout={revealPlace}
           onClose={() => setSelectedBurialGround(null)}
         />
       )}
@@ -2134,26 +2240,24 @@ export default function Bonetider() {
       {/* The disc beside the cog: reset while the map is off home; for a reader whose
           position lies outside the Sweden view (abroad), a way to their dot, which home
           cannot show; otherwise nothing. See MapAction. */}
-      {searchOpen && (
-        <PrayerPlaceSearch selected={cityPreview.destination} onClose={() => setSearchOpen(false)} onPick={(place) => {
-          setSearchOpen(false);
-          if (!cityPreview.select({ name: place.name, latitude: place.lat, longitude: place.lon })) return;
-          prayerDockRef.current?.collapse();
-          setSelectedMosque(null);
-          setSelectedBurialGround(null);
-          setLineMessage(null);
-          resetPending.current = false;
-        }} />
+      {weatherOpen && (
+        <WeatherSheet onClose={() => setWeatherOpen(false)} forecast={localWeather}
+          place={previewPlace ? placeTitle(previewPlace) : placeLabel}
+          now={clock.now} live={clock.mode === 'live'} point={previewPlace ?? coords}
+          times={dockTimes} previous={preview?.yesterday ?? previousTimes}
+          tomorrow={preview?.tomorrow ?? tomorrowTimes} next={dockNext} />
       )}
       {!opening && <MapNav
+        weather={conditions}
+        onWeather={() => setWeatherOpen(true)}
         onLookup={mapLessonPending || firstRun ? undefined : () => {
           cityPreview.prepareSearch();
-          setSearchOpen(true);
+          setSearch({ selected: cityPreview.destination, result: null });
         }}
-        active={mapActive && !searchOpen && widgetOpenedAt === null && !firstRunModalOpen}
+        active={mapActive && widgetOpenedAt === null && !firstRunModalOpen}
         gpuReady={gpuReady}
         action={
-          previewActive || searchOpen
+          previewActive
             ? undefined
             : moved
             ? {
@@ -2193,7 +2297,7 @@ export default function Bonetider() {
         }
       />}
       {cityPreview.destination && <CityPreviewStatus
-        name={cityPreview.destination.name}
+        name={placeTitle(cityPreview.destination)}
         arriving={!cityPin}
         fajr={Number.isFinite(dockTimes.fajr.getTime()) ? formatTime(dockTimes.fajr) : 'kan inte beräknas'}
         top={hintTop}

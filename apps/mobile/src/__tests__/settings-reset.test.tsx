@@ -29,6 +29,7 @@ const MUTATION: Partial<PrayerSettings> = {
   showBurialGrounds: false,
   showQibla: false,
   showMoon: false,
+  showWeather: false,
   showNightTimes: true,
   haptics: false,
   locationMode: 'manual',

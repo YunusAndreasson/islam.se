@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { formatGregorian } from '@/lib/hijri';
-import { type LatLng, PRAYER_LABELS } from '@/lib/prayer-times';
+import { computePrayerTimes, type LatLng, PRAYER_LABELS } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS, type PrayerSettings } from '@/lib/settings/types';
 import { getDisplayZone, setDisplayZone, startOfZoneDay } from '@/lib/zone-time';
 import { oracleTimes } from '@/test-utils/prayer-oracle';
@@ -34,6 +34,15 @@ describe('buildTimeline', () => {
 
     expect(firstEntry.props.previousDayNextKey).toBe('maghrib');
     expect(afterMaghrib?.props.previousDayNextKey).toBe('isha');
+  });
+
+  it.each([true, false])('advances at tomorrow’s early Fajr just before expiry (solar updates %s)', solar => {
+    const start = Date.parse('2026-06-07T23:59:30+02:00');
+    const adjusted = settings({ adjustments: { ...DEFAULT_SETTINGS.adjustments, fajr: -60 } });
+    const fajr = computePrayerTimes(KIRUNA, new Date(2026, 5, 13), adjusted).fajr.getTime();
+    expect(fajr).toBeLessThan(start + SPAN_MS);
+    const timeline = buildTimeline(KIRUNA, adjusted, 'Kiruna', start, solar);
+    expect(timeline.some(entry => entry.date.getTime() === fajr)).toBe(true);
   });
 
   it('starts at now and is sorted ascending within the span', () => {

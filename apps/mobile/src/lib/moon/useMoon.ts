@@ -16,6 +16,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
+import { useDeviceClockRevision } from '@/lib/device-zone';
 import type { LatLng } from '@/lib/prayer-times';
 
 import { moonAppearance, type MoonAppearance, moonSky, type MoonSky } from './ephemeris';
@@ -27,6 +28,7 @@ export function useCoarseNow(periodMs: number = DEFAULT_PERIOD_MS, active = true
   // Quantised so the value is stable between ticks even if a re-render lands mid-period —
   // which is what makes the useMemo below actually hold rather than recompute on every
   // parent render that happens to arrive at a new millisecond.
+  const revision = useDeviceClockRevision();
   const [at, setAt] = useState(() => Math.floor(Date.now() / periodMs) * periodMs);
   useEffect(() => {
     if (!active) return;
@@ -55,7 +57,7 @@ export function useCoarseNow(periodMs: number = DEFAULT_PERIOD_MS, active = true
       stop();
       sub.remove();
     };
-  }, [periodMs, active]);
+  }, [periodMs, active, revision]);
   return at;
 }
 

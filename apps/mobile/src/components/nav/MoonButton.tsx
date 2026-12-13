@@ -116,6 +116,7 @@ export function MoonButton({ active, gpuReady }: { active: boolean; gpuReady: bo
   const phase = PHASE_NAMES[phaseKey(sky.phaseAngle)].toLowerCase();
   return (
     <GlassRoundButton
+      target="nav"
       tint={aimed ? c.highlightSoft : SKY_TINT}
       tintOpacity={aimed ? undefined : 0.86}
       rim={aimed ? c.highlightText : c.hairline}

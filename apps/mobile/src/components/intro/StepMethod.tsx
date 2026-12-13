@@ -9,7 +9,8 @@
 //
 // Zero new logic: METHOD_OPTIONS / MADHAB_OPTIONS and OptionGroup are the settings
 // screen's, and the preview is the same usePrayerPreview the settings screen renders.
-import { useMemo, useState } from 'react';
+import { useIsFocused } from 'expo-router';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { OptionGroup } from '@/components/settings/OptionGroup';
@@ -18,6 +19,7 @@ import { useLocation } from '@/lib/location/context';
 import { useSettings } from '@/lib/settings/context';
 import { MADHAB_OPTIONS, METHOD_OPTIONS } from '@/lib/settings/options';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
+import { useSettingsClock } from '@/lib/settings/useSettingsClock';
 import { usePrayerPreview } from '@/lib/settings/usePrayerPreview';
 import { type Palette, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
@@ -28,9 +30,8 @@ export function StepMethod() {
   const { settings, update } = useSettings();
   const { coords, label } = useLocation();
 
-  // The intro is a short-lived flow, so unlike the settings screen it has no reason to
-  // tick — one timestamp, captured on mount, is enough for "i dag".
-  const [now] = useState(() => new Date());
+  const focused = useIsFocused();
+  const now = useSettingsClock(focused);
   const preview = usePrayerPreview(coords, label, settings, now);
   const fajr = preview.times.find((t) => t.key === 'fajr');
   const maghrib = preview.times.find((t) => t.key === 'maghrib');

@@ -93,6 +93,44 @@ describe('the task definition', () => {
 });
 
 describe('a background wake-up', () => {
+  it.each([true, false])('keeps the previous location on a failed GPS read (enabled %s)', async enabled => {
+    await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+      ...DEFAULT_SETTINGS, notifications: { ...DEFAULT_SETTINGS.notifications, enabled },
+    }));
+    const id = 'cached-alarm-' + enabled;
+    await storage.setItem('prayerNotificationIds:v1', JSON.stringify([id]));
+    const read = storage.getItem.bind(storage);
+    const mock = jest.spyOn(storage, 'getItem').mockImplementation(async key => {
+      if (key === 'lastGpsCoords:v1') throw new Error('unavailable');
+      return read(key);
+    });
+    try {
+      expect(await taskExecutor()()).toBe(BackgroundTask.BackgroundTaskResult.Failed);
+      expect(scheduleMock).not.toHaveBeenCalled();
+      expect(widgetSync).not.toHaveBeenCalled();
+      expect(liveActivitySync).not.toHaveBeenCalled();
+      if (enabled) {
+        expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith(id);
+        expect(ongoingSync).not.toHaveBeenCalled();
+      } else {
+        expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith(id);
+        expect(ongoingSync).toHaveBeenCalled();
+      }
+    } finally {
+      mock.mockRestore();
+      await storage.removeItem('prayerNotificationIds:v1');
+    }
+  });
+
+  it('uses the selected city even with a corrupt GPS record', async () => {
+    await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+      ...DEFAULT_SETTINGS, locationMode: 'manual', manualLocation: { name: 'Kiruna', latitude: 67.86, longitude: 20.23 },
+    }));
+    await storage.setItem('lastGpsCoords:v1', '{');
+    expect(await taskExecutor()()).toBe(BackgroundTask.BackgroundTaskResult.Success);
+    expect(widgetSync).toHaveBeenCalledWith({ latitude: 67.86, longitude: 20.23 }, expect.anything(), expect.any(String));
+  });
+
   it('re-seeds the window from the cached fix', async () => {
     await storage.setItem(
       SETTINGS_STORAGE_KEY,

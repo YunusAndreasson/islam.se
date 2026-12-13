@@ -42,7 +42,6 @@ export function applyOngoingPrayerNotification(
     }
     const existing = await api.get(NOTIFICATION_ID);
     const key = JSON.stringify(props);
-    if (existing && key === appliedKey) return;
     // Native lookup can take us across the prayer boundary.
     const remaining = props.nextAtMs - now();
     if (remaining <= 0) {
@@ -50,6 +49,7 @@ export function applyOngoingPrayerNotification(
       appliedKey = null;
       return;
     }
+    if (existing && key === appliedKey) return;
     await api.post(props, {
       id: NOTIFICATION_ID,
       channelId: CHANNEL_ID,

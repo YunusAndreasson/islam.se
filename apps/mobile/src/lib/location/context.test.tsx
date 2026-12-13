@@ -6,7 +6,8 @@ import { AppState, type AppStateStatus, Pressable, Text } from 'react-native';
 
 import { analytics } from '@/lib/analytics';
 import { LocationProvider, useLocation, useLocationStatus } from './context';
-import { SettingsProvider } from '@/lib/settings/context';
+import { storage } from '@/lib/storage';
+import { SettingsProvider, useSettings } from '@/lib/settings/context';
 
 const SETTINGS_KEY = 'prayerSettings:v1';
 
@@ -310,5 +311,126 @@ it('recovers when the last-known lookup stalls without starting its stale curren
     expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
   } finally {
     jest.useRealTimers();
+  }
+});
+
+describe('GPS freshness', () => {
+  const stockholm = { latitude: 59.3293, longitude: 18.0686 };
+  const gothenburg = { latitude: 57.7089, longitude: 11.9746 };
+  const halfHour = 30 * 60_000;
+
+  async function mountLocation() {
+    jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission('granted') as never);
+    const hook = await renderHook(() => useLocation(), {
+      wrapper: ({ children }) => <SettingsProvider><LocationProvider>{children}</LocationProvider></SettingsProvider>,
+    });
+    await act(async () => {});
+    return hook.result;
+  }
+
+  it('keeps disk coordinates marked as cached when the current request returns an old position', async () => {
+    await AsyncStorage.setItem('lastGpsCoords:v1', JSON.stringify(gothenburg));
+    jest.mocked(Location.getCurrentPositionAsync).mockResolvedValueOnce({
+      coords: stockholm, timestamp: Date.now() - halfHour,
+    } as never);
+    const result = await mountLocation();
+    expect(result.current).toMatchObject({ coords: gothenburg, locationIsCached: true });
+    expect(JSON.parse((await AsyncStorage.getItem('lastGpsCoords:v1'))!)).toEqual(gothenburg);
+  });
+
+  it('refreshes after travel, marks a failed fix and avoids background lookups', async () => {
+    const original = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
+    Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });
+    jest.useFakeTimers();
+    try {
+      jest.mocked(Location.getCurrentPositionAsync)
+        .mockResolvedValueOnce({ coords: stockholm } as never)
+        .mockResolvedValueOnce({ coords: gothenburg } as never)
+        .mockRejectedValueOnce(new Error('Offline'));
+      const result = await mountLocation();
+      expect(result.current).toMatchObject({ coords: stockholm, locationIsCached: false });
+      await act(async () => { await jest.advanceTimersByTimeAsync(halfHour); });
+      expect(result.current).toMatchObject({ coords: gothenburg, locationIsCached: false });
+      await act(async () => { await jest.advanceTimersByTimeAsync(halfHour); });
+      expect(result.current).toMatchObject({ coords: gothenburg, locationIsCached: true });
+      Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'background' });
+      await act(async () => { await jest.advanceTimersByTimeAsync(halfHour); });
+      expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(3);
+      expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+    } finally {
+      jest.useRealTimers();
+      Object.defineProperty(AppState, 'currentState', original);
+    }
+  });
+});
+
+it('waits for saved preferences before using automatic GPS when settings storage fails', async () => {
+  const read = storage.getItem;
+  const get = jest.spyOn(storage, 'getItem').mockImplementation(key =>
+    key === SETTINGS_KEY ? Promise.reject(new Error('locked')) : read(key));
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission('granted') as never);
+    const { result } = await renderHook(() => useSettings(), {
+      wrapper: ({ children }) => <SettingsProvider><LocationProvider>{children}</LocationProvider></SettingsProvider>,
+    });
+    await waitFor(() => expect(result.current.loaded).toBe(true));
+    expect(result.current.settingsReady).toBe(false);
+    expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
+  } finally {
+    get.mockRestore();
+    warn.mockRestore();
+  }
+});
+
+it('discards a late automatic GPS result after choosing a city and resumes when GPS is reselected', async () => {
+  jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission('granted') as never);
+  jest.mocked(Location.getLastKnownPositionAsync).mockResolvedValue(null);
+  const old = { latitude: 55.605, longitude: 13.0038 };
+  const current = { latitude: 59.3293, longitude: 18.0686 };
+  let finish!: (fix: Location.LocationObject) => void;
+  jest.mocked(Location.getCurrentPositionAsync)
+    .mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }))
+    .mockResolvedValueOnce({ coords: current } as never);
+  const { result } = await renderHook(() => ({ ...useLocation(), ...useSettings() }), {
+    wrapper: ({ children }) => <SettingsProvider><LocationProvider>{children}</LocationProvider></SettingsProvider>,
+  });
+  await waitFor(() => expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(1));
+  await act(() => result.current.update({ locationMode: 'manual' }));
+  await act(() => result.current.update({ locationMode: 'gps' }));
+  const save = jest.spyOn(storage, 'setItem');
+  try {
+    await act(() => finish({ coords: old } as never));
+    await waitFor(() => expect(result.current.coords).toEqual(current));
+    expect(save).not.toHaveBeenCalledWith('lastGpsCoords:v1', JSON.stringify(old));
+    expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(2);
+  } finally {
+    save.mockRestore();
+  }
+});
+
+it('waits for the saved location before letting a default coordinate reach native schedules', async () => {
+  const fix = { latitude: 57.7, longitude: 11.97 };
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const read = storage.getItem.bind(storage);
+  const mock = jest.spyOn(storage, 'getItem').mockImplementation(async key => {
+    if (key !== 'lastGpsCoords:v1') return read(key);
+    await gate;
+    return JSON.stringify(fix);
+  });
+  jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue({ granted: false, status: 'denied' } as never);
+  try {
+    const { result } = await renderHook(() => ({ ...useLocation(), ...useSettings() }), {
+      wrapper: ({ children }) => <SettingsProvider><LocationProvider>{children}</LocationProvider></SettingsProvider>,
+    });
+    await waitFor(() => expect(result.current.settingsReady).toBe(true));
+    expect(result.current.source).toBe('default');
+    expect(result.current.locationReady).toBe(false);
+    await act(async () => { release(); });
+    expect(result.current).toMatchObject({ locationReady: true, coords: fix });
+  } finally {
+    release();
+    mock.mockRestore();
   }
 });

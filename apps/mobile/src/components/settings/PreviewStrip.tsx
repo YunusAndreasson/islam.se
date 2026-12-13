@@ -16,8 +16,8 @@ import { useCompactLayout } from './useCompactLayout';
 // shafaq, polcirkel) and any single time (manuella justeringar).
 //
 // Deliberately dumb: it takes the computed PrayerPreview rather than calling
-// usePrayerPreview itself, so each caller keeps owning its clock — the settings hub ticks
-// once a minute while focused, Beräkning captures one timestamp on mount. See
+// usePrayerPreview itself, so each caller keeps owning its clock — both settings screens
+// tick once a minute while focused and on foreground return. See
 // lib/settings/usePrayerPreview for why that ownership belongs to the caller.
 //
 // Layout: six obligatory slots in a 3×2 grid, or two columns for compact/large

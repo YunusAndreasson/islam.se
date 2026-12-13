@@ -178,6 +178,7 @@ export interface PrayerSettings {
    *  Purely cosmetic in the ./compute-signature sense: it draws no prayer time and reads
    *  none. See src/components/nav/MapNav.tsx. */
   showMoon: boolean;
+  showWeather: boolean;
   /** Show the night's two voluntary landmarks — its midpoint and the start of its last
    *  third — as a separate group under the six prayer rows. Off by default: they are not
    *  prayer times, and a reader who has not asked for them should not have them appear in
@@ -232,6 +233,7 @@ export const DEFAULT_SETTINGS: PrayerSettings = {
   showBurialGrounds: true,
   showQibla: true,
   showMoon: true,
+  showWeather: true,
   showNightTimes: false,
   haptics: true,
 };

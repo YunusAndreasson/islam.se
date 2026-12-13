@@ -8,10 +8,8 @@
 // setting they cannot judge. One memo, one set of rules about which Date goes into
 // formatHijri, two callers.
 //
-// `now` is passed IN rather than ticked here: the settings screen advances it once a
-// minute only while focused (so a screen left open past midnight rolls over), while the
-// intro is a short-lived flow that has no reason to tick at all. Owning the clock in the
-// caller keeps both behaviours honest.
+// The caller supplies its clock so the preview and the surrounding screen
+// always agree on the date, including on return from the background.
 import { useMemo } from 'react';
 
 import { formatGregorian, formatHijri } from '@/lib/hijri';

@@ -1,12 +1,9 @@
-// Tests for washColorAt — the CPU twin of washShader.ts's twilight() compositing. This is
-// the ONLY automated coverage of the fade's colour logic (the SkSL shader itself can't run
-// under Jest), so these pin the physical contract the shader must honour rather than any
-// hardcoded numbers: they read channel relations and alpha thresholds that a sign-flip,
-// dropped term, or ramp regression would visibly break on the map.
+// Physical and colour invariants for the wash. washShader.test.ts renders
+// the SkSL with CanvasKit to verify the two implementations stay in sync.
 import { describe, expect, it } from '@jest/globals';
 import * as fc from 'fast-check';
 
-import { washStopsLight } from '@/lib/solar/palette';
+import { washStopsFor, washStopsLight } from '@/lib/solar/palette';
 import { washColorAt } from './washColor';
 
 const NIGHT_A = washStopsLight.NIGHT[3];
@@ -27,24 +24,46 @@ describe('washColorAt — the depression-based twilight wash', () => {
     expect(deep[3]).toBeCloseTo(NIGHT_A, 5);
 
     const malmo = washColorAt(-13, 178);
-    // Stated against the veil rather than as an absolute alpha. The depression ramp is
-    // `NIGHT.a · smoothstep(1, 14, d)`, so this point is a fixed FRACTION of NIGHT_A whatever
-    // that alpha happens to be — an absolute floor here was really a second copy of the 0.88
-    // the stop used to carry, and it failed the moment that value was tuned for legibility.
     expect(malmo[3]).toBeGreaterThan(NIGHT_A * 0.9); // all but at the veil
     expect(malmo[3]).toBeLessThan(NIGHT_A); // but never past it
     expect(malmo[2]).toBeGreaterThan(malmo[0]); // indigo, not black/grey: blue leads red
   });
 
-  it('darkens monotonically as the sun sinks (more depression never lightens the veil)', () => {
-    // Beyond the glow band (d ≥ 10) the alpha is purely NIGHT.a·smoothstep(1,14,d), which is
-    // non-decreasing — a regression that inverted the ramp would surface here.
-    let prev = -1;
-    for (let d = 10; d <= 18; d += 0.5) {
-      const a = washColorAt(-d, 175)[3];
-      expect(a).toBeGreaterThanOrEqual(prev - 1e-9);
-      prev = a;
-    }
+  describe.each(['light', 'dark'] as const)('%s twilight', (scheme) => {
+    const at = (alt: number, ha: number) => washColorAt(alt, ha, washStopsFor(scheme));
+
+    it('never lightens the veil as the sun sinks, including the horizon band', () => {
+      for (const ha of [-175, -90, 0, 90, 175]) {
+        let prev = 0;
+        for (let d = 0; d <= 15; d += 0.25) {
+          const alpha = at(-d, ha)[3];
+          expect(alpha).toBeGreaterThanOrEqual(prev - 1e-9);
+          prev = alpha;
+        }
+      }
+    });
+
+    it('separates sunrise gold from sunset copper at the apparent horizon', () => {
+      const morning = at(-0.833, -120);
+      const evening = at(-0.833, 120);
+      const dawn = at(-4, -120);
+      expect(morning[0]).toBeGreaterThan(morning[1]);
+      expect(morning[1]).toBeGreaterThan(evening[1]);
+      expect(dawn[2]).toBeGreaterThan(dawn[0]);
+      // Measure the visible red-blue difference after the fade toward clear.
+      const warmth = ([r, , b, a]: typeof morning) => (r - b) * a;
+      expect(warmth(morning)).toBeGreaterThan(15);
+      expect(warmth(evening)).toBeGreaterThan(15);
+      expect(warmth(at(-3, 120))).toBeGreaterThan(warmth(evening));
+    });
+
+    it('joins the two sides of solar midnight without a colour seam', () => {
+      for (const alt of [-0.833, -3, -7, -13]) {
+        const before = at(alt, 179.99);
+        const after = at(alt, -179.99);
+        before.forEach((value, i) => expect(Math.abs(value - after[i]!)).toBeLessThanOrEqual(i === 3 ? 0.001 : 1));
+      }
+    });
   });
 
   it('is WARM at dusk and COOL at dawn for the same civil-twilight depression', () => {
@@ -55,20 +74,6 @@ describe('washColorAt — the depression-based twilight wash', () => {
     const dawn = washColorAt(-3, -140);
     expect(dusk[0]).toBeGreaterThan(dusk[2]); // warm
     expect(dawn[2]).toBeGreaterThan(dawn[0]); // cool
-  });
-
-  it('blooms a warm golden kiss right at the sunrise horizon, morning-side only', () => {
-    // On the morning side the gold kiss warms the lowest few degrees, so the dawn just above
-    // the horizon reads warmer (higher red−blue) than the dawn deeper in civil twilight.
-    const dawnNear = washColorAt(-1, -150);
-    const dawnMid = washColorAt(-3, -150);
-    expect(dawnNear[0] - dawnNear[2]).toBeGreaterThan(dawnMid[0] - dawnMid[2]);
-
-    // The kiss is morning-gated: the evening at the same low depression is NOT pulled toward
-    // dawn-gold — it warms with depth (rising glow over DUSK_WARM) instead, the opposite trend.
-    const duskNear = washColorAt(-1, 150);
-    const duskMid = washColorAt(-3, 150);
-    expect(duskMid[0] - duskMid[2]).toBeGreaterThan(duskNear[0] - duskNear[2]);
   });
 });
 

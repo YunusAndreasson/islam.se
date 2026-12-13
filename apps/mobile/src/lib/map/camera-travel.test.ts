@@ -7,6 +7,7 @@ import {
   cityCameraTarget,
   cityFlightMs,
   cityIsInView,
+  placeCardCameraTarget,
   MS_PER_SCREEN_WIDTH,
   MS_PER_ZOOM_LEVEL,
   TRAVEL_MAX_MS,
@@ -93,5 +94,29 @@ describe('city preview camera', () => {
     expect(reachedCameraTarget(target, target)).toBe(true);
     expect(reachedCameraTarget({ ...target, zoom: target.zoom - 0.1 }, target)).toBe(false);
     expect(reachedCameraTarget({ ...target, lon: target.lon + 1 }, target)).toBe(false);
+  });
+});
+
+describe('placeCardCameraTarget', () => {
+  const from = { ...HOME, ...STOCKHOLM };
+  const card = { x: 16, y: 460, width: 361, height: 240 };
+  function pin(x: number, y: number) {
+    const { lon, lat } = unproject(x, y, from);
+    return { lng: lon, lat };
+  }
+
+  it('pans only enough to clear the measured card and preserves horizontal position and scale', () => {
+    const place = pin(120, 600);
+    const target = placeCardCameraTarget(from, place, card, 100)!;
+    expect(target.zoom).toBe(from.zoom);
+    expect(target.lon).toBe(from.lon);
+    const point = project(place.lng, place.lat, target);
+    expect(point.x).toBeCloseTo(120);
+    expect(point.y).toBeCloseTo(card.y - 28);
+  });
+
+  it('leaves clear pins alone, including those beside a narrow card', () => {
+    expect(placeCardCameraTarget(from, pin(120, 390), card, 100)).toBeNull();
+    expect(placeCardCameraTarget(from, pin(45, 600), { ...card, x: 100, width: 193 }, 100)).toBeNull();
   });
 });

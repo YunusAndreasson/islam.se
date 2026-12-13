@@ -48,7 +48,6 @@ import {
   Platform,
   I18nManager,
   Pressable,
-  ScrollView,
   useWindowDimensions,
   StyleSheet,
   Text,
@@ -58,7 +57,9 @@ import {
   GestureDetector,
   useExclusiveGestures,
   useCompetingGestures,
+  useNativeGesture,
   usePanGesture,
+  useSimultaneousGestures,
   useTapGesture,
 } from 'react-native-gesture-handler';
 import Animated, {
@@ -68,6 +69,7 @@ import Animated, {
   interpolate,
   type SharedValue,
   useAnimatedReaction,
+  useAnimatedScrollHandler,
   useAnimatedStyle,
   useDerivedValue,
   useSharedValue,
@@ -83,7 +85,7 @@ import {
   hapticSelection,
   hapticToggle,
 } from '@/lib/haptics';
-import { formatGregorian, formatHijri } from '@/lib/hijri';
+import { formatGregorian, formatHijri, formatShortDate } from '@/lib/hijri';
 import {
   computeNightTimes,
   NIGHT_LABELS,
@@ -105,7 +107,12 @@ import type { PrayerSettings } from '@/lib/settings/types';
 import { relativeDayLabel } from '@/lib/relative-day';
 import { zonePrayerDate } from '@/lib/zone-time';
 import { ackScrub, beginScrub, EMPTY_SCRUB_MAILBOX, offerScrub, type ScrubMailbox } from '@/lib/map/scrub-pipeline';
-import { prayerColorFor, prayerTextColorFor } from '@/lib/solar/palette';
+import {
+  DOCK_TINT_OPACITY,
+  FUTURE_MARK_OPACITY,
+  prayerColorFor,
+  prayerTextColorFor,
+} from '@/lib/solar/palette';
 import { useDayStepper } from '@/lib/useDayStepper';
 import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
 import { motion, type Palette, radius, shadow, space, type } from '@/theme/tokens';
@@ -115,10 +122,12 @@ import { DayPicker } from './DayPicker';
 import { Icon } from '@/components/ui/Icon';
 import { chipStyles } from '@/components/ui/chip';
 import { StepperPill } from '@/components/ui/StepperPill';
+import { WeatherMark } from './WeatherSheet';
+import { spoken, type Weather, type Forecast } from '@/lib/weather/forecast';
 import { useNavMetrics } from '@/components/nav/metrics';
-import { DOCK_FOOTER_PAD, DOCK_HANDLE_H, DOCK_HERO_GAP, dockMetrics, TRACK_BAND_H } from './dock-metrics';
+import { DOCK_FOOTER_PAD, DOCK_HERO_GAP, dockMetrics, TRACK_BAND_H } from './dock-metrics';
 import { makeTimelineWarp } from '@/lib/timeline-warp';
-import { scrubGrabOffset } from '@/lib/map/scrub-grab';
+import { SCRUB_RADIUS, SCRUB_SLOP, scrubGrabOffset, scrubTrackX, touchesThumb } from '@/lib/map/scrub-grab';
 
 const DAY_MS = 86_400_000;
 
@@ -156,7 +165,7 @@ const THUMB = 16;
 const THUMB_GRAB_SCALE = 1.16;
 /** The diameter of a prayer's pip on the timeline. The schedule above it carries the same
  *  colours on the prayer NAMES, so the two read as one key without a second dot. */
-const PRAYER_DOT = 7;
+const PRAYER_DOT = 9; // 7dp ink with a 1dp rim to separate it from the track
 
 // How far a finger must travel before a toggle gesture counts as a DRAG rather than a press
 // that wobbled. gesture-handler hands the pan priority over the tap the moment a touch clears
@@ -178,6 +187,13 @@ const TOGGLE_ACTIVE_OFFSET: [number, number] = [-10, 10];
 const TOGGLE_FAIL_OFFSET: [number, number] = [-14, 14];
 /** Past this, a release is a fling and its DIRECTION decides — below it, the card's position does. */
 const FLING_VELOCITY = 350;
+const DISMISS_PULL = 80;
+
+/** Only the part of a downward swipe left after scrolling back to the first row. */
+export function schedulePull(translation: number, startOffset: number, offset: number) {
+  'worklet';
+  return offset > 0 ? 0 : Math.max(0, translation - startOffset);
+}
 
 /**
  * How much of a pull PAST the open height the card actually travels.
@@ -260,23 +276,35 @@ function useTogglePan({
   armSchedule,
   disarmScheduleIfIdle,
   applyExpanded,
-}: TogglePanState) {
+}: TogglePanState, isHandle: boolean, scrollY?: SharedValue<number>) {
+  const initialScroll = useSharedValue(0);
   return usePanGesture({
     // Vertical only. With no offsets a sideways swipe across the hero activated this pan,
     // travelled almost nothing vertically, and resolveToggle read it as a tap — so brushing
     // the dock on the way to the map opened it. Now a horizontal move fails the gesture
     // before it can activate. Presses are unaffected: the handle has its own tap, and the
     // hero is a drag affordance, not a button.
+    maxPointers: 1,
     activeOffsetY: TOGGLE_ACTIVE_OFFSET,
     failOffsetX: TOGGLE_FAIL_OFFSET,
-    onBegin: armSchedule,
+    onBegin: () => {
+      if (scrollY) initialScroll.set(scrollY.get());
+      armSchedule();
+    },
     onActivate: () => {
       startHeight.set(height.get());
       farthest.set(0);
     },
     onUpdate: (e) => {
       const ceiling = expanded.get();
-      const raw = startHeight.get() - e.translationY;
+      // The list consumes the distance back to its first row. Continuing the
+      // same pull moves the sheet, without a second swipe or a bounce.
+      let travel = e.translationY;
+      if (scrollY) {
+        travel = schedulePull(travel, initialScroll.get(), scrollY.get());
+        if (!travel && !farthest.get()) return;
+      }
+      const raw = startHeight.get() - travel;
       // Soft ceiling, hard floor — see OVERDRAG_RESISTANCE.
       height.set(
         raw > ceiling
@@ -286,18 +314,28 @@ function useTogglePan({
       // The FARTHEST the finger ever got, not where it ended: a gesture that goes up and
       // comes back to the origin was a drag the user changed their mind about, and reading
       // only the final translation would call it a tap and toggle the card open.
-      farthest.set(Math.max(farthest.get(), Math.abs(e.translationY)));
+      farthest.set(Math.max(farthest.get(), Math.abs(travel)));
     },
     // Runs for a cancelled drag too (`e.canceled`), deliberately: a card the system took the
     // touch away from still has to come to rest open or shut, not stop wherever it was.
     onDeactivate: (e) => {
       const ceiling = expanded.get();
+      if (scrollY && !farthest.get()) return;
+      // Only a press on the handle may toggle on a wobble. Give a cancelled
+      // drag or a glancing swipe over the summary back to its original target.
+      if (e.canceled || (!isHandle && farthest.get() <= TOGGLE_DRAG_SLOP)) {
+        height.set(withSpring(targetOpen.get() ? ceiling : collapsed, SPRING));
+        return;
+      }
+      const mid = (collapsed + ceiling) / 2;
       const open = resolveToggle({
         travelled: farthest.get(),
         startHeight: startHeight.get(),
         height: height.get(),
         velocityY: e.velocityY,
-        mid: (collapsed + ceiling) / 2,
+        // Long schedules can fill the screen. A deliberate downward pull
+        // should not require dragging half a screen to dismiss them.
+        mid: targetOpen.get() && farthest.get() > TOGGLE_DRAG_SLOP ? Math.max(mid, ceiling - DISMISS_PULL) : mid,
       });
       targetOpen.set(open);
       // Hand the finger's own momentum to the spring. gesture-handler reports velocityY in
@@ -334,8 +372,6 @@ export const DOCK_FLOAT = 6;
 // Card heights (the rendered card itself, excluding the float + inset below it).
 // Collapsed stays tight: a two-tier hero (prayer + countdown, then a quiet
 // time · place line) over the scrubber — so the map keeps most of the screen.
-// Kept as dense as the content allows (trimmed handle clearance + timeline height)
-// so the card's footprint over southern Sweden is minimal.
 export const DOCK_COLLAPSED_BASE = dockMetrics(1).collapsed;
 // Expanded = collapsed + the schedule block that unfolds above the hero (the date crown
 // and the rows), because the content is bottom-pinned: opening the card adds exactly that
@@ -384,6 +420,7 @@ export interface PrayerDockHandle {
 }
 
 interface Props {
+  forecast?: Forecast;
   dockTravel?: SharedValue<number>;
   /** Other entry points open the dock's own calendar instead of a second picker. */
   calendarRequested?: boolean;
@@ -401,13 +438,10 @@ interface Props {
   next: NextPrayer | null;
   locationLabel: string;
   previewingPlace?: boolean;
+  onReturnToLive?: () => void;
   cityTransitionKey?: string;
   reduceCityMotion?: boolean;
-  /** True when `locationLabel` is the Stockholm FALLBACK rather than a place the user
-   *  actually has — no GPS fix and no manual city (LocationSource 'default'). The dock
-   *  then offers "Välj plats" instead of naming a city the user never chose, because a
-   *  confident "Stockholm" on a phone in Malmö is a lie the map has no other way to
-   *  correct. See bonetider's locationIsFallback. */
+  locationIsCached?: boolean;
   locationIsFallback?: boolean;
   settings: PrayerSettings;
   /** Springs the dock open (true) or shut (false) from the host — the map uses it once,
@@ -422,6 +456,7 @@ interface Props {
 }
 
 export function PrayerDock({
+  forecast,
   ref,
   dockTravel,
   calendarRequested = false,
@@ -434,9 +469,11 @@ export function PrayerDock({
   next,
   locationLabel,
   previewingPlace = false,
+  onReturnToLive,
   cityTransitionKey,
   reduceCityMotion = false,
   locationIsFallback = false,
+  locationIsCached = false,
   settings,
   revealSchedule = false,
   onWidget,
@@ -456,6 +493,8 @@ export function PrayerDock({
   const { fontScale, scale, width: screenWidth, height: screenHeight } = useWindowDimensions();
   const roomyDate = screenWidth < 360 || fontScale > 1.3;
   const stackedSummary = fontScale > 1.3;
+  const nextWeather = next && forecast?.at(next.at);
+  const wrapWeather = screenWidth / fontScale < 295;
   const metrics = dockMetrics(fontScale);
   const { laneTop } = useNavMetrics();
   const styles = useMemo(() => makeStyles(c, fontScale), [c, fontScale]);
@@ -550,9 +589,8 @@ export function PrayerDock({
   // a shared value so the worklet never reads React state.
   const mountedSV = useSharedValue(false);
   // Where the card is HEADED — which is not what its height says for the frame right after a
-  // release, because a spring that has just been handed a target has not moved yet. Only the
-  // disarm below reads it, and only to tell "this touch is over and the card is staying shut"
-  // from "this touch just aimed it open".
+  // release, because a spring that has just been handed a target has not moved yet.
+  // A cancelled drag can safely return to this target even mid-animation.
   const targetOpen = useSharedValue(false);
 
   // Mounting the schedule is the most expensive render the dock does, and keying it to the
@@ -640,6 +678,7 @@ export function PrayerDock({
   // No velocity handoff here, and none in the two paths below: a tap, the launch reveal and an
   // assistive-tech activation all start the card from rest, which is what the bare token means.
   const tap = useTapGesture({
+    maxDeltaX: 14,
     onDeactivate: (e) => {
       if (e.canceled) return;
       const ceiling = expandedSV.get();
@@ -656,31 +695,20 @@ export function PrayerDock({
     },
   });
 
-  // The launch schedule reveal: the host flips `revealSchedule` and the dock springs
-  // to match, so the schedule reveals off the SAME `progress` a drag drives — no
-  // second animation to keep in sync with the first. Deliberately silent: hapticToggle is
-  // for a control snapping under the user's own finger (see lib/haptics), and this opens
-  // on its own. The user is still free to grab the dock mid-reveal — the gesture worklets
-  // assign `height` directly, overwriting this spring.
+  // Both the launch reveal and a date picked from a shortcut use the same
+  // spring as a drag. A calendar selection already has its own haptic.
+  function reveal(open: boolean) {
+    targetOpen.set(open);
+    height.set(withSpring(open ? EXPANDED : COLLAPSED, SPRING));
+    settleExpanded(open);
+  }
+
   const revealArmed = useRef(false);
   // Only `revealSchedule` should retrigger the reveal; onExpandedChange is the host's
   // callback, and re-running on ITS identity would reopen the dock on an unrelated parent
   // render. The Effect Event always calls the LATEST onExpandedChange without being a
   // dependency, so the effect below can list just [revealSchedule].
-  // Springs the card to `open`'s height and tells the host, WITHOUT touching React state —
-  // so it can also serve the height re-sync below, where the open/closed flag is already
-  // correct and setting it again would only cascade a render.
-  const springTo = useEffectEvent((open: boolean) => {
-    targetOpen.set(open);
-    height.set(withSpring(open ? EXPANDED : COLLAPSED, SPRING));
-    onExpandedChange?.(open, EXPANDED);
-  });
-  const onReveal = useEffectEvent((open: boolean) => {
-    springTo(open);
-    startTransition(() => {
-      setExpanded(open);
-    });
-  });
+  const onReveal = useEffectEvent(reveal);
   useEffect(() => {
     // Skip the mount pass: `revealSchedule` starts false and the dock is already collapsed,
     // so acting here would only fire a spurious onExpandedChange(false) at startup.
@@ -752,10 +780,24 @@ export function PrayerDock({
   // native gesture on each nested button plus a hero tap that blocks them, which is a lot
   // of arbitration to hang on the dock's two most delicate controls. The handle above
   // remains the toggle.
+  const scrollRoom = Math.max(0, scheduleRoom - headerHeight);
+  const canScroll = expanded && scheduleHeight !== null && scheduleHeight > scrollRoom;
+  const scrollY = useSharedValue(0);
+  useEffect(() => {
+    // Removing the rows can reset native scroll position without a scroll event.
+    if (!canScroll) scrollY.set(0);
+  }, [canScroll, scrollY]);
+  const onScroll = useAnimatedScrollHandler(e => {
+    scrollY.set(Math.max(0, e.contentOffset.y));
+  });
+  const nativeScroll = useNativeGesture({ shouldCancelWhenOutside: false });
+  const listPan = useTogglePan(togglePan, false, scrollY);
+  const listGesture = useSimultaneousGestures(nativeScroll, listPan);
+  const headerPan = useTogglePan(togglePan, false);
   const horizontal = usePageSwipe(onStepPrayer);
-  const handlePan = useTogglePan(togglePan);
+  const handlePan = useTogglePan(togglePan, true);
   const gesture = useExclusiveGestures(handlePan, tap);
-  const vertical = useTogglePan(togglePan);
+  const vertical = useTogglePan(togglePan, false);
   const heroGesture = useCompetingGestures(horizontal.gesture, vertical);
 
   const dragging = useSharedValue(false);
@@ -778,7 +820,9 @@ export function PrayerDock({
   // stronger backing as the prayer rows appear. Only the tint changes opacity;
   // the native glass and its ancestors keep alpha 1, as required by iOS.
   const glassTintStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.get(), [0, 1], [0.86, 0.97], Extrapolation.CLAMP),
+    opacity: interpolate(
+      progress.get(), [0, 1], [DOCK_TINT_OPACITY.collapsed, DOCK_TINT_OPACITY.expanded], Extrapolation.CLAMP,
+    ),
   }));
   // One reversible reveal for the whole schedule. The summary never fades or swaps.
   const scheduleReveal = useAnimatedStyle(() => ({
@@ -787,7 +831,7 @@ export function PrayerDock({
 
   // Returning to "now" is the one action offered in two places (preview badge +
   // expanded Now button); both go through here so both confirm with a tick.
-  const resetClock = clock.reset;
+  const resetClock = onReturnToLive ?? clock.reset;
   const resetToNow = useCallback(() => {
     hapticSelection();
     resetClock();
@@ -849,7 +893,7 @@ export function PrayerDock({
   // "i dag" reads this rather than assuming the viewed day is today.
   const onToday = clock.dayOffset === 0;
 
-  const { hijriLabel, gregorianLabel } = useMemo(
+  const { hijriLabel, gregorianLabel, shortDate } = useMemo(
     () => {
       const midday = new Date(clock.dayStart + DAY_MS / 2);
       // The year appears only when the viewed day is in a different one. On today and its
@@ -859,6 +903,7 @@ export function PrayerDock({
       return {
         hijriLabel: formatHijri(zonePrayerDate(clock.dayStart), settings.hijriOffset),
         gregorianLabel: formatGregorian(midday, { year: !sameYear }),
+        shortDate: formatShortDate(midday) + (sameYear ? '' : ` ${midday.getFullYear()}`),
       };
     },
     [clock.dayStart, clock.todayStart, settings.hijriOffset],
@@ -873,7 +918,11 @@ export function PrayerDock({
   // the countdown; scrubbed → a chip that taps back to now (the only such control,
   // so it's never duplicated or shown dead).
   // Shared with the timeline's spoken value: one formatting pass per clock update.
-  const viewedTime = formatTime(new Date(clock.now));
+  const viewedTime = clock.fraction === 1 ? '24:00' : formatTime(new Date(clock.now));
+  const previewingTime = clock.mode === 'scrub';
+  const handleLabel = previewingTime
+    ? onToday ? 'Förhandsvisning' : `Visar ${shortDate}`
+    : undefined;
   const viewedWhen = onToday ? viewedTime : `${relativeDayLabel(clock.dayOffset)} ${viewedTime}`;
   // A listener stepping between landmarks should hear what they landed on,
   // including sunrise, which is deliberately absent from the next-prayer heading.
@@ -902,39 +951,26 @@ export function PrayerDock({
         </Text>
       ) : null
     ) : (
-      // Scrubbed. The chip is the single way back, and what it PROMISES depends on how
-      // far away the user is: on today it returns the time ("Nu"); on another day the
-      // bigger fact is the date, so it says "I dag". Both land on live-mode now, which is
-      // the same journey — only the name of the thing being restored changes.
-      <View style={styles.previewControls}>
-        {screenWidth >= 360 && fontScale <= 1.15 ? (
-          <Text style={styles.countdownPrefix} accessible={false} importantForAccessibility="no">Visar </Text>
-        ) : null}
-        <Text style={styles.previewTime} testID="prayer-preview-time" numberOfLines={1}
-          accessibilityLabel={`Visad tid ${viewedWhen}`}>
+      <Pressable
+        onPress={resetToNow}
+        style={({ pressed }) => [styles.previewControls, pressed && styles.pressed]}
+        accessibilityRole="button"
+        accessibilityLabel={previewingPlace ? 'Återgå till min plats och aktuell tid'
+          : onToday ? 'Återgå till nu' : 'Återgå till i dag'}
+        accessibilityValue={{ text: viewedWhen }}
+      >
+        <Text style={styles.previewTime} testID="prayer-preview-time" numberOfLines={1}>
           {viewedTime}
         </Text>
-        <Pressable
-          onPress={resetToNow}
-          // This chip is the ONLY way out of scrub mode, and it is an 11 pt label in a hero
-          // whose height is fixed (dockMetrics' `hero`) and must not grow — so the target is bought with
-          // slop, which costs no layout. Same reach as the "Välj plats" offer below.
-          hitSlop={{ top: 12, bottom: 12, left: 10, right: 10 }}
-          style={({ pressed }) => [styles.previewBadge, pressed && styles.pressed]}
-          accessibilityRole="button"
-          accessibilityLabel={onToday ? 'Återgå till nu' : 'Återgå till i dag'}
-        >
-          <Icon name={onToday ? 'restore' : 'today'} size={13} color={c.onAccentSoft} />
-          <Text style={styles.previewBadgeText}>{onToday ? 'Nu' : 'I dag'}</Text>
-        </Pressable>
-      </View>
+        <View style={styles.previewBadge}>
+          <Icon name={onToday || previewingPlace ? 'restore' : 'today'} size={13} color={c.onAccentSoft} />
+          <Text style={styles.previewBadgeText}>{previewingPlace ? 'Här och nu' : onToday ? 'Nu' : 'I dag'}</Text>
+        </View>
+      </Pressable>
     );
 
-  // The place, or — when there is no place, only the Stockholm fallback — an offer to
-  // pick one. Built once and rendered in BOTH hero layers, exactly like `aside` above.
-  // The hero's gesture is a Pan, which needs movement to activate, so a tap here reaches
-  // this Pressable rather than being stolen by the dock toggle (same reason the "Nu"
-  // chip works).
+  // Name the city the times are calculated for, including when it is the default.
+  // Keep the manual picker available without going through GPS permission.
   const place = locationIsFallback ? (
     <Pressable
       // Navigation to byt-plats — no haptic (lib/haptics policy), same as PlaceHeader's link.
@@ -950,15 +986,16 @@ export function PrayerDock({
       style={({ pressed }) => [styles.placePick, pressed && styles.pressed]}
       accessibilityRole="button"
       accessibilityLabel="Ingen plats vald – tryck för att välja stad"
+      accessibilityHint="Tiderna gäller Stockholm som standard"
     >
       <Icon name="place" size={13} color={c.accent} />
       <Text style={styles.placePickText} numberOfLines={1}>
-        Välj plats
+        Stockholm (standard) · Välj plats
       </Text>
     </Pressable>
   ) : (
-    <Text style={styles.subPlace} numberOfLines={1}>
-      {locationLabel}
+    <Text style={[styles.subPlace, locationIsCached && styles.cachedPlace]} numberOfLines={1}>
+      {locationIsCached ? `Senast känd plats · ${locationLabel}` : locationLabel}
     </Text>
   );
 
@@ -990,7 +1027,7 @@ export function PrayerDock({
               flips the alignment or reflows the rows under the finger. */}
           <View
             testID="dock-schedule-viewport"
-            style={[styles.scheduleViewport, { bottom: COLLAPSED - DOCK_HANDLE_H }]}
+            style={[styles.scheduleViewport, { bottom: COLLAPSED - metrics.handle }]}
           >
             <Animated.View
               style={[{ maxHeight: scheduleRoom, flexShrink: 0 }, scheduleReveal]}
@@ -1004,113 +1041,122 @@ export function PrayerDock({
                   from the times' right edge: a card that looked misaligned at both margins.
                   Now the date, the rows, the hero and the sub-line all start on the same
                   edge, and the stepper's pill ends where the time column does. */}
-              <View style={[styles.dateHeader, roomyDate && styles.dateHeaderRoomy]} testID="dock-calendar-header" onLayout={onHeaderLayout}>
-                <Pressable
-                  // Opens the day picker sheet — navigation, so no haptic (lib/haptics policy).
-                  onPress={() => setPickingDay(true)}
-                  testID="prayer-dock-date"
-                  accessibilityRole="button"
-                  // ⚠️ BOTH DATES, in the order they are printed. This label once named only
-                  // the Gregorian one, so a screen reader user heard "Lördag 22 augusti" and
-                  // never once heard "8 Rabīʿ al-awwal 1448". The Hijri date is the second
-                  // line now, but it is still on the card, so it is still in the label.
-                  accessibilityLabel={`${gregorianLabel}, ${hijriLabel}. Välj dag.`}
-                  accessibilityHint="Öppnar en kalender – välj vilken dag du vill se."
-                  style={({ pressed }) => [styles.dateTap, roomyDate && styles.dateTapRoomy, pressed && styles.pressed]}
-                >
-                  {/* Swedish date on top. The stepper beside it and the calendar it opens
-                      both move through CIVIL days, so the date they change is the headline;
-                      the Hijri date is the quiet line under it.
+              <GestureDetector gesture={headerPan}>
+                <View style={[styles.dateHeader, roomyDate && styles.dateHeaderRoomy]} testID="dock-calendar-header" onLayout={onHeaderLayout}>
+                  <Pressable
+                    // Opens the day picker sheet — navigation, so no haptic (lib/haptics policy).
+                    onPress={() => setPickingDay(true)}
+                    testID="prayer-dock-date"
+                    accessibilityRole="button"
+                    // ⚠️ BOTH DATES, in the order they are printed. This label once named only
+                    // the Gregorian one, so a screen reader user heard "Lördag 22 augusti" and
+                    // never once heard "8 Rabīʿ al-awwal 1448". The Hijri date is the second
+                    // line now, but it is still on the card, so it is still in the label.
+                    accessibilityLabel={`${gregorianLabel}, ${hijriLabel}. Välj dag.`}
+                    accessibilityHint="Öppnar en kalender – välj vilken dag du vill se."
+                    style={({ pressed }) => [styles.dateTap, roomyDate && styles.dateTapRoomy, pressed && styles.pressed]}
+                  >
+                    {/* Swedish date on top. The stepper beside it and the calendar it opens
+                        both move through CIVIL days, so the date they change is the headline;
+                        the Hijri date is the quiet line under it.
 
-                      The disclosure chevron rides the title it opens, the way a picker title
-                      does on both platforms. It replaced a calendar glyph at the far end of
-                      the row, which put three accent glyphs side by side once the stepper
-                      moved over there. */}
-                  <View style={styles.dateTitle}>
-                    <Text style={styles.dateGreg} numberOfLines={roomyDate ? undefined : 1}>
-                      {gregorianLabel}
+                        The disclosure chevron rides the title it opens, the way a picker title
+                        does on both platforms. It replaced a calendar glyph at the far end of
+                        the row, which put three accent glyphs side by side once the stepper
+                        moved over there. */}
+                    <View style={styles.dateTitle}>
+                      <Text style={styles.dateGreg} numberOfLines={roomyDate ? undefined : 1}>
+                        {gregorianLabel}
+                      </Text>
+                      <Icon
+                        name="chevronDown"
+                        size={20}
+                        color={c.accent}
+                        accessibilityElementsHidden
+                        importantForAccessibility="no"
+                      />
+                    </View>
+                    <Text style={styles.dateHijri} numberOfLines={roomyDate ? undefined : 2}>
+                      {hijriLabel}
                     </Text>
-                    <Icon
-                      name="chevronDown"
-                      size={20}
-                      color={c.accent}
-                      accessibilityElementsHidden
-                      importantForAccessibility="no"
-                    />
-                  </View>
-                  <Text style={styles.dateHijri} numberOfLines={roomyDate ? undefined : 2}>
-                    {hijriLabel}
-                  </Text>
-                </Pressable>
-                <StepperPill
-                  onStep={stepDay}
-                  canStepBack={clock.dayOffset > -MAX_DAY_OFFSET}
-                  canStepForward={clock.dayOffset < MAX_DAY_OFFSET}
-                  backLabel="Föregående dag"
-                  forwardLabel="Nästa dag"
-                />
-              </View>
-              <ScrollView
-                testID="dock-schedule-scroll"
-                style={{ maxHeight: Math.max(0, scheduleRoom - headerHeight), flexGrow: 0, flexShrink: 1, marginHorizontal: -space.sm }}
-                contentContainerStyle={{ paddingHorizontal: space.sm }}
-                nestedScrollEnabled
-                scrollEnabled={expanded}
-              >
-                <Animated.View key={cityTransitionKey ?? 'home'} entering={cityEntering} exiting={cityExiting}
-                  style={styles.list} testID="dock-schedule" onLayout={onScheduleLayout}>
-                  {showSchedule && PRAYER_ORDER.map((key) => {
-                    const { at, valid, time, side, crosses } = daySides[key];
-                    return (
-                      <Fragment key={key}>
-                        {crosses ? (
-                          <DayBreak
+                  </Pressable>
+                  <StepperPill
+                    onStep={stepDay}
+                    canStepBack={clock.dayOffset > -MAX_DAY_OFFSET}
+                    canStepForward={clock.dayOffset < MAX_DAY_OFFSET}
+                    backLabel="Föregående dag"
+                    forwardLabel="Nästa dag"
+                  />
+                </View>
+              </GestureDetector>
+              <GestureDetector gesture={listGesture}>
+                <Animated.ScrollView
+                  testID="dock-schedule-scroll"
+                  style={{ maxHeight: scrollRoom, flexGrow: 0, flexShrink: 1, marginHorizontal: -space.sm }}
+                  contentContainerStyle={{ paddingHorizontal: space.sm }}
+                  scrollEnabled={canScroll}
+                  bounces={false}
+                  overScrollMode="never"
+                  onScroll={onScroll}
+                  scrollEventThrottle={16}
+                >
+                  <Animated.View key={cityTransitionKey ?? 'home'} entering={cityEntering} exiting={cityExiting}
+                    style={styles.list} testID="dock-schedule" onLayout={onScheduleLayout}>
+                    {showSchedule && PRAYER_ORDER.map((key) => {
+                      const { at, valid, time, side, crosses } = daySides[key];
+                      return (
+                        <Fragment key={key}>
+                          {crosses ? (
+                            <DayBreak
+                              styles={styles}
+                              mounted={showSchedule}
+                            />
+                          ) : null}
+                          <ScheduleRow
                             styles={styles}
+                            weather={forecast?.at(at)}
+                            wrapWeather={wrapWeather}
+                            label={PRAYER_LABELS[key]}
+                            time={time}
+                            // Shurūq closes Fajr's window; nobody prays it. It takes the same
+                            // quieter ink as the night landmarks — the one tier that says "not an
+                            // obligation" now that no glyph is there to say it (a sunrise icon
+                            // used to). Same rule as the settings preview and the widget.
+                            muted={key === 'sunrise'}
+                            nameColor={valid ? prayerTextColorFor(key, scheme) : undefined}
                             mounted={showSchedule}
+                            visible={expanded}
+                            isNext={next?.key === key && !next.nextDay && !next.previousDay}
+                            // The brass row is the answer to "which prayer is next" for a sighted
+                            // reader; without this it was the one thing the label never carried.
+                            // A row past midnight says so in words: the rule above it is silent to
+                            // a screen reader, and "00:36" alone is exactly the ambiguity it exists
+                            // to remove.
+                            accessibilityLabel={`${PRAYER_LABELS[key]} ${valid ? time : 'kan inte beräknas'}${
+                              side === 1 ? ', efter midnatt' : side === -1 ? ', kvällen innan' : ''
+                            }${next?.key === key && !next.nextDay && !next.previousDay ? ', nästa bön' : ''}`}
+                            at={valid ? at : undefined}
+                            onSelect={instant => onPrayer({ key, at: instant })}
                           />
-                        ) : null}
-                        <ScheduleRow
-                          styles={styles}
-                          label={PRAYER_LABELS[key]}
-                          time={time}
-                          // Shurūq closes Fajr's window; nobody prays it. It takes the same
-                          // quieter ink as the night landmarks — the one tier that says "not an
-                          // obligation" now that no glyph is there to say it (a sunrise icon
-                          // used to). Same rule as the settings preview and the widget.
-                          muted={key === 'sunrise'}
-                          nameColor={valid ? prayerTextColorFor(key, scheme) : undefined}
-                          mounted={showSchedule}
-                          visible={expanded}
-                          isNext={next?.key === key && !next.nextDay && !next.previousDay}
-                          // The brass row is the answer to "which prayer is next" for a sighted
-                          // reader; without this it was the one thing the label never carried.
-                          // A row past midnight says so in words: the rule above it is silent to
-                          // a screen reader, and "00:36" alone is exactly the ambiguity it exists
-                          // to remove.
-                          accessibilityLabel={`${PRAYER_LABELS[key]} ${valid ? time : 'kan inte beräknas'}${
-                            side === 1 ? ', efter midnatt' : side === -1 ? ', kvällen innan' : ''
-                          }${next?.key === key && !next.nextDay && !next.previousDay ? ', nästa bön' : ''}`}
-                          at={valid ? at : undefined}
-                          onSelect={instant => onPrayer({ key, at: instant })}
-                        />
-                      </Fragment>
-                    );
-                  })}
+                        </Fragment>
+                      );
+                    })}
 
-                  {/* The night's two voluntary landmarks, when asked for. Set apart by a rule
-                      and a caption rather than merged into the list above: a reader glancing
-                      at this card must be able to see where the obligations stop. */}
-                  {showSchedule && showNight ? (
-                    <NightGroup
-                      styles={styles}
-                      night={night}
-                      mounted={showSchedule}
-                      visible={expanded}
-                    />
-                  ) : null}
-                  {expanded && onWidget && !widgetPlaced && <FirstRunButton label="Lägg till widget ›" onPress={() => onWidget(Date.now())} />}
-                </Animated.View>
-              </ScrollView>
+                    {/* The night's two voluntary landmarks, when asked for. Set apart by a rule
+                        and a caption rather than merged into the list above: a reader glancing
+                        at this card must be able to see where the obligations stop. */}
+                    {showSchedule && showNight ? (
+                      <NightGroup
+                        styles={styles}
+                        night={night}
+                        mounted={showSchedule}
+                        visible={expanded}
+                      />
+                    ) : null}
+                    {expanded && onWidget && !widgetPlaced && <FirstRunButton label="Lägg till widget ›" onPress={() => onWidget(Date.now())} />}
+                  </Animated.View>
+                </Animated.ScrollView>
+              </GestureDetector>
               <View style={styles.scheduleDivider} pointerEvents="none" />
             </Animated.View>
           </View>
@@ -1123,15 +1169,18 @@ export function PrayerDock({
                   style={[styles.heroLayer, horizontal.style]} pointerEvents="auto">
                   <View style={[styles.heroTop, stackedSummary && styles.heroTopStacked]}>
                     {next ? (
-                      <Text style={styles.heroPrayer} numberOfLines={1}
-                        accessibilityActions={[{ name: 'previousPrayer', label: 'Föregående bön' },
-                          { name: 'nextPrayer', label: 'Nästa bön' }]}
-                        onAccessibilityAction={({ nativeEvent }) => {
-                          if (nativeEvent.actionName === 'previousPrayer') onStepPrayer(-1);
-                          if (nativeEvent.actionName === 'nextPrayer') onStepPrayer(1);
-                        }}>
-                        {PRAYER_LABELS[next.key]}
-                      </Text>
+                      <View style={styles.summaryName}>
+                        <Text style={styles.heroPrayer} numberOfLines={1}
+                          accessibilityActions={[{ name: 'previousPrayer', label: 'Föregående bön' },
+                            { name: 'nextPrayer', label: 'Nästa bön' }]}
+                          onAccessibilityAction={({ nativeEvent }) => {
+                            if (nativeEvent.actionName === 'previousPrayer') onStepPrayer(-1);
+                            if (nativeEvent.actionName === 'nextPrayer') onStepPrayer(1);
+                          }}>
+                          {PRAYER_LABELS[next.key]}
+                        </Text>
+                        {nextWeather && stackedSummary && <WeatherMark weather={nextWeather} compact />}
+                      </View>
                     ) : (
                       <Text style={styles.heroNone} numberOfLines={1}>
                         {emptyDayLabel}
@@ -1148,6 +1197,7 @@ export function PrayerDock({
                   {next ? (
                     <View style={styles.heroSub}>
                       <Text style={styles.subTime}>{formatTime(new Date(next.at))}</Text>
+                      {nextWeather && !stackedSummary && <WeatherMark weather={nextWeather} compact />}
                       <Text style={styles.subSep}>·</Text>
                       {occurrenceDay ? (
                         <>
@@ -1157,7 +1207,7 @@ export function PrayerDock({
                       ) : null}
                       {place}
                     </View>
-                  ) : previewingPlace ? place : null}
+                  ) : place}
                 </Animated.View>
 
               </View>
@@ -1176,26 +1226,27 @@ export function PrayerDock({
           </View>
         </View>
 
-        {/* Grab handle — the signifier that the dock opens. Drag or tap to toggle. */}
-        <GestureDetector gesture={gesture}>
-          <Animated.View
-            style={styles.handleHit}
-            accessible
-            testID="prayer-dock-toggle"
-            accessibilityRole="button"
-            accessibilityLabel={expanded ? 'Dölj bönetider' : 'Visa alla bönetider'}
-            accessibilityState={{ expanded }}
-            onAccessibilityTap={toggleFromAccessibility}
-            accessibilityActions={Platform.OS === 'android' ? [{ name: 'activate' }] : undefined}
-            onAccessibilityAction={(event) => {
-              if (event.nativeEvent.actionName === 'activate') toggleFromAccessibility();
-            }}
-          >
-            {/* A single grab handle — the modern bottom-sheet signifier. (The old
-                rotating chevron was a second cue for the same gesture; one is clearer.) */}
-            <View style={styles.handle} />
-          </Animated.View>
-        </GestureDetector>
+        <View style={styles.handleRow}>
+          <GestureDetector gesture={gesture}>
+            <Animated.View
+              style={styles.handleHit}
+              accessible
+              testID="prayer-dock-toggle"
+              accessibilityRole="button"
+              accessibilityLabel={expanded ? 'Dölj bönetider' : 'Visa alla bönetider'}
+              accessibilityState={{ expanded }}
+              accessibilityValue={handleLabel ? { text: handleLabel } : undefined}
+              onAccessibilityTap={toggleFromAccessibility}
+              accessibilityActions={Platform.OS === 'android' ? [{ name: 'activate' }] : undefined}
+              onAccessibilityAction={(event) => {
+                if (event.nativeEvent.actionName === 'activate') toggleFromAccessibility();
+              }}
+            >
+              <View style={styles.grip} testID="prayer-dock-grip" />
+              {handleLabel && <Text numberOfLines={1} style={styles.previewLabel}>{handleLabel}</Text>}
+            </Animated.View>
+          </GestureDetector>
+        </View>
       </View>
 
       {/* Outside `clip`, so the sheet is not cropped by the card's rounded overflow, and
@@ -1209,7 +1260,14 @@ export function PrayerDock({
         todayStart={clock.todayStart}
         hijriOffset={settings.hijriOffset}
         onPick={(instant) => {
-          goToDay(instant);
+          // goToDay always starts a preview, even for the day already in view.
+          // Returning to today should restart the clock and keep the chosen city.
+          if (instant === clock.todayStart) {
+            if (clock.mode !== 'live') clock.reset();
+          } else if (instant !== clock.dayStart) {
+            goToDay(instant);
+          }
+          if (calendarRequested && !targetOpen.get()) reveal(true);
           setPickingDay(false);
           onCalendarClose?.();
         }}
@@ -1226,6 +1284,7 @@ type DockStyles = ReturnType<typeof makeStyles>;
 
 // Rows share the parent schedule reveal, keeping their own layout and hit targets stable.
 const ScheduleRow = memo(function ScheduleRow({
+  weather, wrapWeather,
   styles,
   label,
   time,
@@ -1240,6 +1299,8 @@ const ScheduleRow = memo(function ScheduleRow({
   accessibilityLabel,
 }: {
   styles: DockStyles;
+  weather?: Weather;
+  wrapWeather?: boolean;
   label: string;
   time: string;
   /** Render the row in the muted ink tier: this row is not an obligation. */
@@ -1285,7 +1346,7 @@ const ScheduleRow = memo(function ScheduleRow({
   // (the same brass as the collapsed countdown, and it lands on the TIME, so emphasis never
   // costs a name its identity — the rule the pills settled first); MUTED ink is "not an
   // obligation" and now lives on the time, leaving Shurūq's name its own gold.
-  const content = (
+  const line = (
     <>
       <Text
         testID="dock-row-name"
@@ -1298,11 +1359,20 @@ const ScheduleRow = memo(function ScheduleRow({
       >
         {label}
       </Text>
+      {weather && !wrapWeather && <WeatherMark weather={weather} />}
       <Text style={[styles.listTime, muted && styles.listLabelMuted, isNext && styles.nextEmphasis]}>
         {time}
       </Text>
     </>
   );
+
+  const content = weather && wrapWeather ? (
+    <View style={styles.flex}>
+      <View style={styles.heroTop}>{line}</View>
+      <WeatherMark weather={weather} compact />
+    </View>
+  ) : line;
+  const description = weather ? accessibilityLabel + ', ' + spoken(weather) : accessibilityLabel;
 
   return (
     // Mounted while the card is off its collapsed height — which INCLUDES a drag still under
@@ -1323,7 +1393,7 @@ const ScheduleRow = memo(function ScheduleRow({
             onPress={() => onSelect(at)}
             style={({ pressed }) => [styles.listRow, isNext && styles.listRowNext, pressed && styles.listRowPressed]}
             accessibilityRole="button"
-            accessibilityLabel={accessibilityLabel}
+            accessibilityLabel={description}
             accessibilityHint="Tryck för att flytta tidslinjen till den här bönen."
           >
             {content}
@@ -1341,7 +1411,7 @@ const ScheduleRow = memo(function ScheduleRow({
           // as a half-painted row rather than as the answer to "what's next".
           <View
             accessible
-            accessibilityLabel={accessibilityLabel}
+            accessibilityLabel={description}
             style={[styles.listRow, compact && styles.listRowCompact, isNext && styles.listRowNext]}
           >
             {content}
@@ -1600,6 +1670,8 @@ function SolarTimeline({
   const mutedMark = useSharedValue<number | null>(null);
   const lastSent = useSharedValue(trackFraction);
   const grabOffset = useSharedValue(0);
+  const touchStart = useSharedValue(0);
+  const intent = useSharedValue<'pending' | 'drag' | 'ignore'>('pending');
   /** Where this drag took hold, so letting go without moving is a tap, not a drag. */
   const grabbedAt = useSharedValue(trackFraction);
   /** The thumb's grab swell, started from the gesture's edges rather than re-created by the
@@ -1649,30 +1721,40 @@ function SolarTimeline({
   // every render mid-scrub — and the worklets still always see the current values.
   const pan = usePanGesture({
     minDistance: 0,
-    // Down to the card's bottom edge, so the drag target is band + ruler + this = 48 dp
-    // (see TRACK_BAND_H). Downward only: above the band is the summary, which carries the
-    // dock's own toggle pan.
-    hitSlop: { bottom: DOCK_FOOTER_PAD },
+    maxPointers: 1,
     onBegin: (e) => {
-      // Block map taps for the entire gesture, even before the track is measured.
       dragging.set(true);
+      intent.set(trackW > 0 ? 'pending' : 'ignore');
       if (trackW <= 0) return;
-      mutedMark.set(null);
-      thumbScale.set(withSpring(THUMB_GRAB_SCALE, SPRING));
-      scheduleOnRN(hapticGrab);
-      const x = rtl ? trackW - e.x : e.x;
-      grabOffset.set(scrubGrabOffset(x, follow.get() * trackW));
-      const f = Math.max(0, Math.min(1, (x + grabOffset.get()) / trackW));
-      prog.set(f);
-      grabbedAt.set(f);
-      lastHaptic.set(f);
-      lastSent.set(f);
-      mailbox.set(beginScrub(mailbox.get()));
-      offerScrubStep(f);
+      const x = scrubTrackX(e.x, trackW, rtl);
+      const thumb = follow.get();
+      touchStart.set(x);
+      grabOffset.set(scrubGrabOffset(x, thumb * trackW));
+      grabbedAt.set(thumb);
+      prog.set(thumb);
+      if (touchesThumb(x, thumb * trackW)) thumbScale.set(withSpring(THUMB_GRAB_SCALE, SPRING));
     },
     onUpdate: (e) => {
-      if (trackW <= 0) return;
-      const x = rtl ? trackW - e.x : e.x;
+      if (trackW <= 0 || intent.get() === 'ignore') return;
+      if (intent.get() === 'pending') {
+        const dx = Math.abs(scrubTrackX(e.x, trackW, rtl) - touchStart.get());
+        const dy = Math.abs(e.translationY);
+        if (dy > SCRUB_SLOP && dy > dx) {
+          intent.set('ignore');
+          return;
+        }
+        if (dx <= SCRUB_SLOP) return;
+        intent.set('drag');
+        thumbScale.set(withSpring(THUMB_GRAB_SCALE, SPRING));
+        scheduleOnRN(hapticGrab);
+        const start = Math.max(0, Math.min(1, (touchStart.get() + grabOffset.get()) / trackW));
+        grabbedAt.set(start);
+        mutedMark.set(null);
+        lastHaptic.set(start);
+        lastSent.set(start);
+        mailbox.set(beginScrub(mailbox.get()));
+      }
+      const x = scrubTrackX(e.x, trackW, rtl);
       const f = Math.max(0, Math.min(1, (x + grabOffset.get()) / trackW));
       prog.set(f);
       // Selection tick when the thumb sweeps past one of the day's prayers. Compared in
@@ -1705,15 +1787,23 @@ function SolarTimeline({
     onFinalize: (event) => {
       if (!dragging.get()) return;
       dragging.set(false);
-      if (trackW <= 0) return;
+      thumbScale.set(withSpring(1, SPRING));
+      if (trackW <= 0 || intent.get() === 'ignore') return;
+      // Seek on release so brushing the rail vertically never freezes live time.
+      if (intent.get() === 'pending') {
+        if (event?.canceled || touchesThumb(touchStart.get(), grabbedAt.get() * trackW)) return;
+        scheduleOnRN(hapticGrab);
+        mailbox.set(beginScrub(mailbox.get()));
+        prog.set(Math.max(0, Math.min(1, touchStart.get() / trackW)));
+      }
       const f = prog.get();
       // The thumb stays where the finger left it. Handed back to `follow` as it stood, the
       // thumb jumped to the last COMMITTED time — still behind the finger while JS caught
       // up — and then glided forward again.
       follow.set(f);
-      thumbScale.set(withSpring(1, SPRING));
-      // A tap took hold and let go in place: one tick (the grab), not two.
-      if (!event?.canceled && Math.abs(f - grabbedAt.get()) >= SCRUB_SEND_STEP) scheduleOnRN(hapticRelease);
+      if (intent.get() === 'drag' && !event?.canceled && Math.abs(f - grabbedAt.get()) >= SCRUB_SEND_STEP) {
+        scheduleOnRN(hapticRelease);
+      }
       // Never dropped, only coalesced: the clock always ends on the finger's last position.
       offerScrubStep(f);
     },
@@ -1746,24 +1836,21 @@ function SolarTimeline({
   });
 
   return (
-    <View style={styles.timelineArea}>
-      <View style={styles.timelineRow}>
-      {/* The ruler and track share a width, so every hour stays on its real position. */}
-      <GestureDetector gesture={pan}>
-        <View
-          style={styles.timelineCol}
-          accessible
-          onLayout={(e) => setTrackW(e.nativeEvent.layout.width)}
-          accessibilityRole="adjustable"
-          accessibilityLabel="Dagens tidslinje"
-          accessibilityHint="Justera för att gå mellan bönetider och soluppgång."
-          accessibilityValue={{ text: spokenTime }}
-          accessibilityActions={TIMELINE_ACTIONS}
-          onAccessibilityAction={(e) => {
-            if (e.nativeEvent.actionName === 'increment') stepTime(1);
-            else if (e.nativeEvent.actionName === 'decrement') stepTime(-1);
-          }}
-        >
+    <GestureDetector gesture={pan}>
+      <View
+        style={styles.timelineTarget}
+        accessible
+        onLayout={(e) => setTrackW(Math.max(0, e.nativeEvent.layout.width - 2 * SCRUB_RADIUS))}
+        accessibilityRole="adjustable"
+        accessibilityLabel="Dagens tidslinje"
+        accessibilityHint="Justera för att gå mellan bönetider och soluppgång."
+        accessibilityValue={{ text: spokenTime }}
+        accessibilityActions={TIMELINE_ACTIONS}
+        onAccessibilityAction={(e) => {
+          if (e.nativeEvent.actionName === 'increment') stepTime(1);
+          else if (e.nativeEvent.actionName === 'decrement') stepTime(-1);
+        }}
+      >
         <View style={styles.trackBand}>
           <View style={styles.trackBase} />
           {/* Plain-style transform first so the freshly-mounted fill already spans to the
@@ -1795,11 +1882,11 @@ function SolarTimeline({
                   style={[
                     styles.mark,
                     { transitionProperty: 'opacity', transitionDuration: motion.fast },
-                    isPast && styles.markPast,
                     {
                       position: 'absolute',
                       start: markTracks[i]! * trackW - PRAYER_DOT / 2,
                       backgroundColor: prayerColorFor(m.key, scheme),
+                      opacity: isPast ? 1 : FUTURE_MARK_OPACITY[scheme],
                     },
                   ]}
                 />
@@ -1845,10 +1932,8 @@ function SolarTimeline({
               </Text>
             ))}
         </View>
-        </View>
-      </GestureDetector>
       </View>
-    </View>
+    </GestureDetector>
   );
 }
 
@@ -1899,16 +1984,16 @@ function makeStyles(c: Palette, fontScale = 1) {
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: c.hairline,
     },
-    // Reserve the handle's clearance (DOCK_HANDLE_H) above the content.
+    // Keep the handle clear of the calendar and the summary.
     content: { flex: 1 },
     // Leave room for the rows' 8dp highlight padding inside the clipping boundary.
     scheduleViewport: {
-      position: 'absolute', top: DOCK_HANDLE_H,
+      position: 'absolute', top: metrics.handle,
       left: space.lg - space.sm, right: space.lg - space.sm,
       paddingHorizontal: space.sm,
       overflow: 'hidden', justifyContent: 'flex-end',
     },
-    footer: { position: 'absolute', bottom: DOCK_FOOTER_PAD, left: space.lg, right: space.lg },
+    footer: { position: 'absolute', bottom: 0, left: 0, right: 0 },
 
     dateHeader: { flexDirection: 'row', alignItems: 'center', flexShrink: 0, gap: space.md, paddingBottom: space.md },
     // Large text or a narrow phone: the stepper drops under the date instead of squeezing it.
@@ -1990,8 +2075,9 @@ function makeStyles(c: Palette, fontScale = 1) {
     pressed: { opacity: 0.55 }, // same pressed step as listRowPressed — one dimming voice
 
     // Both hero states reserve the same font-scaled height, keeping the slider stationary.
-    hero: { height: metrics.hero, marginBottom: DOCK_HERO_GAP, justifyContent: 'center' },
+    hero: { height: metrics.hero, marginHorizontal: space.lg, marginBottom: DOCK_HERO_GAP, justifyContent: 'center' },
     heroLayer: { position: 'absolute', left: 0, right: 0 },
+    summaryName: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexShrink: 1 },
     heroTop: { flexDirection: 'row', alignItems: 'center' },
     heroTopStacked: { flexDirection: 'column', alignItems: 'flex-start' },
     // One step under `headline` (20/26): the collapsed card's lead line, sized so the whole
@@ -2010,14 +2096,13 @@ function makeStyles(c: Palette, fontScale = 1) {
     subTime: { ...type.caption, color: c.ink, fontWeight: '600', fontVariant: ['tabular-nums'] },
     subSep: { ...type.caption, color: c.inkMuted },
     // Let long place names yield space to the exact time and date.
+    cachedPlace: { color: c.inkMuted },
     subPlace: { ...type.caption, color: c.inkFaint, flexShrink: 1 },
     // The date of the prayer, when it is not today. flexShrink: 0 on purpose — the place name
     // beside it truncates first, because "Stockho…" still says where you are while
     // "i morg…" says nothing at all. Muted rather than faint: on another day this is the
     // most important word on the line, since every time above it belongs to that day.
     subDay: { ...type.caption, color: c.inkMuted, flexShrink: 0 },
-    // The three touch targets share the track's centreline. The ruler grows with text.
-    timelineRow: { flexDirection: 'row', alignItems: 'flex-start' },
     // The no-location offer that replaces the place name. Accent (the app's "verbs are
     // accent" rule) and semibold, so it reads as the one thing to tap on this line —
     // against subPlace's faint ink, which reads as settled fact. Caption-sized like its
@@ -2026,7 +2111,7 @@ function makeStyles(c: Palette, fontScale = 1) {
     placePickText: { ...type.caption, color: c.accent, fontWeight: '600', flexShrink: 1 },
 
     flex: { flex: 1 },
-    previewControls: { flexDirection: 'row', alignItems: 'center', flexShrink: 0, marginLeft: fontScale > 1.3 ? 0 : space.sm },
+    previewControls: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', flexShrink: 0, marginLeft: fontScale > 1.3 ? 0 : space.sm },
     previewTime: { minWidth: 44, textAlign: 'right', fontSize: 15, fontWeight: '600', color: c.ink, fontVariant: ['tabular-nums'] },
     // The "Nu" / "I dag" badge: the app's one small status chip (components/ui/chip, shared
     // with the settings "Standard" tag), laid out here as an icon-and-label row.
@@ -2039,23 +2124,10 @@ function makeStyles(c: Palette, fontScale = 1) {
     },
     previewBadgeText: chip.text,
 
-    timelineArea: {},
-    // The band the track/thumb/pips are drawn in. Every child is absolutely positioned
-    // against its BOTTOM edge, so the band's height sets where the line sits in the row
-    // and nothing inside it needs to change when that height does.
+    // The full card width accepts gestures, including the space beyond the
+    // painted rail. The ruler and band share its inset content width.
+    timelineTarget: { paddingHorizontal: SCRUB_RADIUS, paddingBottom: DOCK_FOOTER_PAD },
     trackBand: { height: TRACK_BAND_H },
-    // Track + hour ruler, stacked and sharing one width between the two day chevrons.
-    // flex: 1 so it takes the row's whole remaining width once the two chevrons are laid
-    // out — the pan's e.x / trackW maths reads THIS element's onLayout width, and the
-    // gesture covers it end to end (band + ruler) for a 44-dp-class drag target.
-    // zIndex so the track is on top of BOTH chevrons, not just the one it happens to be
-    // rendered after. Without it the fix depends on sibling order — move the forward chevron
-    // above the GestureDetector in the JSX for any unrelated reason and the right-hand end
-    // silently starts stealing touches again, which is precisely how it got there.
-    timelineCol: { flex: 1, zIndex: 1 },
-    // Band geometry (TRACK_BAND_H = 28): everything is centred on a line 16 dp above the
-    // band's bottom edge — the knob spans 8–24, the 4 dp track 14–18, the 7 dp pips 12.5–19.5 —
-    // leaving 4 dp of air over the knob and 8 dp under it before the hour ruler.
     trackBase: {
       position: 'absolute',
       left: 0,
@@ -2100,10 +2172,10 @@ function makeStyles(c: Palette, fontScale = 1) {
       width: PRAYER_DOT,
       height: PRAYER_DOT,
       borderRadius: PRAYER_DOT / 2,
-      bottom: 12.5,
-      opacity: 0.7,
+      borderWidth: 1,
+      borderColor: c.surface,
+      bottom: 16 - PRAYER_DOT / 2,
     },
-    markPast: { opacity: 1 },
     // The knob is the app mark in miniature: brand gold inside a brand blue ring (see
     // the scrubber block in theme/tokens.ts, which also explains why the RING is what
     // carries this control's contrast).
@@ -2123,9 +2195,7 @@ function makeStyles(c: Palette, fontScale = 1) {
       // is never covered when the thumb passes beneath a prayer pip.
       zIndex: 3,
     },
-    // Sits inside timelineCol, so its width IS the track's. Each label is absolutely
-    // placed at its hour's fraction and centred on it, rather than evenly distributed —
-    // even spacing silently assumed 24 equal hours, which is wrong on the two DST days.
+    // Anchor each label to its actual fraction, including on DST days.
     ticks: { height: metrics.ruler, marginTop: 0 },
     minorTick: {
       position: 'absolute',
@@ -2149,27 +2219,20 @@ function makeStyles(c: Palette, fontScale = 1) {
       color: c.inkMuted,
       fontVariant: ['tabular-nums'],
     },
-    // The two ends align INWARD rather than centring on their hour. Centred, "00" and "24"
-    // hung half their width past the track's ends — ~9.5 dp from the card's edge while every
-    // other line in the dock keeps 16, and down in the band where the 22 dp corner radius
-    // curves in, so the digits all but touched the rim (user report, 2026-09-19). Flush with
-    // the track's ends they sit on the same leading and trailing edge as the date crown, the
-    // rows and the hero. They still mark the right place: the track itself starts at 00 and
-    // ends at 24, on every day including the two DST days (both fractions are 0 and 1 by
-    // definition). The inner hours keep centring, since each marks a point along the line.
+    // Align the end labels inward to keep them clear of the rounded corners.
     tickStart: { start: 0, marginStart: 0, width: 'auto' },
     tickEnd: { end: 0, marginStart: 0, width: 'auto' },
 
-    handleHit: {
+    handleRow: {
       position: 'absolute',
       top: 0,
       left: 0,
       right: 0,
-      height: DOCK_HANDLE_H,
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 1,
+      height: metrics.handle,
+      flexDirection: 'row',
     },
-    handle: { width: 38, height: 5, borderRadius: 3, backgroundColor: c.handle },
+    handleHit: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, paddingHorizontal: space.lg },
+    grip: { width: 38, height: 5, borderRadius: radius.round, backgroundColor: c.handle },
+    previewLabel: { ...type.caption, flexShrink: 1, fontWeight: '600', color: c.accent },
   });
 }

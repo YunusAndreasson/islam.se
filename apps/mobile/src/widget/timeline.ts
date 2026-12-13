@@ -42,7 +42,7 @@ export function buildTimeline(
   includeSolarUpdates = true,
 ): PrayerTimelineEntry[] {
   // Memoise prayer-times by Stockholm calendar day (the prayerDate's local y/m/d).
-  // The boundary scan below touches days -1–SPAN_DAYS, and buildPayloadAt re-derives its
+  // The boundary scan below includes adjacent days, and buildPayloadAt re-derives its
   // own day (+ tomorrow on rollover) for each of the ~36 entries — without this the
   // same day's adhan computation ran once PER ENTRY. Shared across the scan and every
   // entry, so the whole build does one computation per calendar day it touches.
@@ -72,11 +72,13 @@ export function buildTimeline(
   const skyUpdates = new Set<number>();
   const horizon = now + SPAN_MS;
 
-  // Include yesterday for prayers that still fall within the span. Day SPAN_DAYS is the last one that can still
-  // contribute (its slots before `now`'s time-of-day fall inside the horizon), and its
-  // post-Isha boundary is the rollover entry that points at the following Fajr.
-  for (let dayOffset = -1; dayOffset <= SPAN_DAYS; dayOffset++) {
-    const times = resolveDay(zonePrayerDate(now, dayOffset));
+  // Include both adjacent prayer days. A late Isha can cross into the first
+  // civil day, and an adjusted Fajr can fall before the last midnight. A DST
+  // transition can also change the number of civil days in our fixed span.
+  const lastDay = zonePrayerDate(horizon - 1, 1);
+  for (let date = zonePrayerDate(now, -1); date <= lastDay;
+    date = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1, 12)) {
+    const times = resolveDay(date);
     for (const key of PRAYER_ORDER) {
       const t = times[key].getTime();
       if (!Number.isFinite(t)) continue; // skip polar-unresolved slots

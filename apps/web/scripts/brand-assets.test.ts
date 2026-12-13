@@ -26,8 +26,6 @@ it("keeps install tiles separate from the transparent tab favicon", () => {
 		{ src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
 		{ src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
 	]);
-	expect(config.ios.icon.light).toBe(config.icon);
-	expect(config.ios.icon.dark).toBe(config.icon);
 	expect(adaptive.backgroundColor).toBe("#2a557f");
 });
 
@@ -54,10 +52,36 @@ it.each([
 	}
 });
 
-it("keeps adaptive, themed and tinted layers transparent outside the mark", async () => {
+it("keeps the Icon Composer disc above a separate appearance-specific background", async () => {
+	expect(config.ios.icon).toMatch(/\.icon$/);
+	const bundle = new URL(`${config.ios.icon}/`, mobile);
+	const doc = JSON.parse(readFileSync(new URL("icon.json", bundle), "utf8"));
+	const layer = doc.groups[0].layers[0];
+	const pixel = await raster(new URL(`Assets/${layer["image-name"]}`, bundle), 1024, true);
+	expect(pixel(0, 0).slice(-2)).toBe("00");
+	expect(pixel(512, 512)).toBe(gold);
+	expect(pixel(786, 512)).toBe(gold);
+	expect(pixel(790, 512).slice(-2)).toBe("00");
+	for (const appearance of [undefined, "dark", "tinted"]) {
+		const fill = (element: typeof doc) =>
+			element["fill-specializations"].find(
+				(entry: { appearance?: string }) => entry.appearance === appearance,
+			)?.value;
+		expect(fill(layer)).toBeDefined();
+		expect(fill(doc)).toBeDefined();
+		expect(fill(layer)).not.toEqual(fill(doc));
+	}
+});
+
+it("exports an opaque RGBA square for Play", async () => {
+	const pixel = await raster(new URL("store/google/play-icon-512.png", mobile), 512, true);
+	expect(pixel(0, 0)).toBe(blue);
+	expect(pixel(256, 256)).toBe(gold);
+});
+
+it("keeps adaptive, themed and notification layers transparent outside the mark", async () => {
 	const foreground = await raster(new URL(adaptive.foregroundImage, mobile), 1024, true);
 	const mono = await raster(new URL(adaptive.monochromeImage, mobile), 1024, true);
-	const tinted = await raster(new URL(config.ios.icon.tinted, mobile), 1024, true);
 	const notification = await raster(
 		new URL(
 			config.plugins.find((plugin: string[]) => plugin[0] === "expo-notifications")[1].icon,
@@ -66,7 +90,7 @@ it("keeps adaptive, themed and tinted layers transparent outside the mark", asyn
 		512,
 		true,
 	);
-	for (const layer of [foreground, mono, tinted, notification]) {
+	for (const layer of [foreground, mono, notification]) {
 		expect(layer(0, 0).slice(-2)).toBe("00");
 	}
 	expect(foreground(512 + 182, 512)).toBe(gold);
@@ -75,6 +99,4 @@ it("keeps adaptive, themed and tinted layers transparent outside the mark", asyn
 	expect(mono(732, 512)).toBe("ffffffff");
 	expect(notification(256, 256).slice(-2)).toBe("00");
 	expect(notification(426, 256)).toBe("ffffffff");
-	expect(tinted(512, 512)).toBe("ebebebff");
-	expect(tinted(842, 512)).toBe("8f8f8fff");
 });

@@ -120,21 +120,31 @@ export function createHintStore(storageKey: string, policy: HintPolicy): HintSto
   // hints count launches independently.
   let launchCounted = false;
 
-  return {
-    loadRecord,
-    noteLaunch: async () => {
+  // A launch, a showing and an OS permission result may arrive together.
+  // Read after the previous write so an older count cannot undo a resolution.
+  let pending = Promise.resolve();
+  function change(edit: (record: HintRecord) => HintRecord) {
+    const result = pending.then(async () => {
       const record = await loadRecord();
+      const next = edit(record);
+      return next === record ? record : save(next);
+    });
+    pending = result.then(() => undefined, () => undefined);
+    return result;
+  }
+
+  return {
+    loadRecord: () => pending.then(loadRecord),
+    noteLaunch: () => change(record => {
       if (launchCounted) return record;
       launchCounted = true;
-      return save({ ...record, launches: record.launches + 1 });
-    },
+      return { ...record, launches: record.launches + 1 };
+    }),
     noteShown: async () => {
-      const record = await loadRecord();
-      await save({ ...record, shown: record.shown + 1 });
+      await change(record => ({ ...record, shown: record.shown + 1 }));
     },
     noteResolved: async () => {
-      const record = await loadRecord();
-      await save({ ...record, resolved: true });
+      await change(record => ({ ...record, resolved: true }));
     },
     shouldShow: (record) => shouldShowHint(record, policy),
     resetLaunchCountForTests: () => {

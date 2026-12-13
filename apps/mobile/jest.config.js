@@ -66,6 +66,12 @@ module.exports = {
     'src/lib/location/resolve.ts',
     'src/lib/settings/store.ts',
     'src/lib/settings/compute-signature.ts',
+    'src/lib/settings/reminder-intent.ts',
+    'src/lib/settings/useSettingsClock.ts',
+    'src/lib/map/label-place.ts',
+    'src/lib/weather/forecast.ts',
+    'src/lib/weather/hourly.ts',
+    'src/lib/weather/useWeather.ts',
     'src/widget/payload.ts',
     'src/widget/timeline.ts',
     // What the Android widget is handed and which entry it shows: the guard against a home

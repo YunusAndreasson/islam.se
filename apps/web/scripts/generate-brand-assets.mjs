@@ -41,12 +41,6 @@ function tile(size, viewport = 1) {
 	<circle cx="${size / 2}" cy="${size / 2}" r="${(size * TILE_CORE * viewport) / 2}" fill="${GOLD}"/>
 </svg>`;
 }
-// Greys for the iOS tinted variant. NOT the mark's true luminance (#525252/#bdbdbd):
-// iOS composites a tinted icon over its own dark background, where a ring that dark
-// disappears. Lifted so both sit clear of that ground, keeping the ring↔core order
-// and separation — iOS maps greyscale through the tint, so relative is what matters.
-const BLUE_GREY = "#8f8f8f";
-const GOLD_GREY = "#ebebeb";
 
 /** Two-tone concentric mark. `scale` is mark diameter ÷ canvas edge. */
 function disc({ size, blue, gold, scale }) {
@@ -138,15 +132,25 @@ for (const [size, name, viewport = 1] of [
 }
 
 // ---------------------------------------------------------------- mobile
-// Both iOS appearances and the fallback use the same opaque artwork.
+// The fallback tile is also used in the mobile UI. Apple applies materials and
+// appearance colours to the separate gold disc in the Icon Composer document.
 await png(tile(1024), join(MOBILE, "icon.png"), { opaque: true });
-note(join(MOBILE, "icon.png"), "1024, light and dark");
-
-await png(
-	disc({ size: 1024, blue: BLUE_GREY, gold: GOLD_GREY, scale: TILE_CORE / RATIO }),
-	join(MOBILE, "ios-tinted.png"),
+note(join(MOBILE, "icon.png"), "1024, Expo fallback");
+const sun = join(MOBILE, "Islam.icon/Assets/Sun.svg");
+mkdirSync(dirname(sun), { recursive: true });
+writeFileSync(
+	sun,
+	`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <circle cx="512" cy="512" r="${512 * TILE_CORE}" fill="${GOLD}"/>
+</svg>
+`,
 );
-note(join(MOBILE, "ios-tinted.png"), "1024, luminance greys, alpha");
+note(sun, "Icon Composer foreground");
+
+// Play takes a 32-bit full square with opaque pixels and supplies its own mask.
+const play = join(MOBILE, "../../store/google/play-icon-512.png");
+await png(tile(512), play);
+note(play, "512, Google Play");
 
 // Keep the blue surround for launcher motion and a matching themed silhouette.
 const adaptiveScale = (TILE_CORE * ANDROID_VIEWPORT) / RATIO;

@@ -225,6 +225,7 @@ function sanitizeSettings(parsed: unknown): PrayerSettings {
     showMosques: booleanValue(raw.showMosques, DEFAULT_SETTINGS.showMosques),
     showBurialGrounds: booleanValue(raw.showBurialGrounds, DEFAULT_SETTINGS.showBurialGrounds),
     showQibla: booleanValue(raw.showQibla, DEFAULT_SETTINGS.showQibla),
+    showWeather: booleanValue(raw.showWeather, DEFAULT_SETTINGS.showWeather),
     showMoon: booleanValue(raw.showMoon, DEFAULT_SETTINGS.showMoon),
     showNightTimes: booleanValue(raw.showNightTimes, DEFAULT_SETTINGS.showNightTimes),
     haptics: booleanValue(raw.haptics, DEFAULT_SETTINGS.haptics),

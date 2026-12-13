@@ -65,6 +65,29 @@ interface Props {
 }
 
 export function MoonDisc({ size, illumination, tilt = 0, lit, dark, rim, staticIcon = false }: Props) {
+  // A calendar can mount 30 canvases at once inside an animated sheet. Some Android
+  // texture surfaces stay blank. Native circles and an ellipse draw the same phase
+  // without separate GPU surfaces; keep the canvas for the larger sky illustrations.
+  if (staticIcon) {
+    const diameter = size - 2 * RIM_WIDTH;
+    const fraction = Math.max(0, Math.min(1, illumination));
+    return (
+      <View style={{ width: size, height: size, transform: [{ rotate: `${tilt}deg` }] }}>
+        <View style={{ position: 'absolute', left: RIM_WIDTH, top: RIM_WIDTH, width: diameter, height: diameter, borderRadius: diameter / 2, overflow: 'hidden', backgroundColor: dark }}>
+          <View style={{ position: 'absolute', width: diameter, height: diameter / 2, backgroundColor: lit }} />
+          <View style={{ ...StyleSheet.absoluteFill, width: diameter, height: diameter, borderRadius: diameter / 2, backgroundColor: fraction >= 0.5 ? lit : dark, transform: [{ scaleY: Math.abs(2 * fraction - 1) }] }} />
+        </View>
+        <View style={{ position: 'absolute', left: RIM_WIDTH / 2, top: RIM_WIDTH / 2, width: size - RIM_WIDTH, height: size - RIM_WIDTH, borderRadius: size / 2, borderWidth: RIM_WIDTH, borderColor: rim }} />
+      </View>
+    );
+  }
+
+  return <CanvasMoon size={size} illumination={illumination} tilt={tilt} lit={lit} dark={dark} rim={rim} />;
+}
+
+// Keep the Skia paths out of the calendar. A month has up to 31 native
+// phase icons and none of them consume these paths.
+function CanvasMoon({ size, illumination, tilt = 0, lit, dark, rim }: Props) {
   const paths = useMemo(() => {
     const centre = size / 2;
     const r = centre - RIM_WIDTH;
@@ -90,23 +113,6 @@ export function MoonDisc({ size, illumination, tilt = 0, lit, dark, rim, staticI
         .build(),
     };
   }, [size, illumination]);
-
-  // A calendar can mount 30 canvases at once inside an animated sheet. Some Android
-  // texture surfaces stay blank. Native circles and an ellipse draw the same phase
-  // without separate GPU surfaces; keep the canvas for the larger sky illustrations.
-  if (staticIcon) {
-    const diameter = size - 2 * RIM_WIDTH;
-    const fraction = Math.max(0, Math.min(1, illumination));
-    return (
-      <View style={{ width: size, height: size, transform: [{ rotate: `${tilt}deg` }] }}>
-        <View style={{ position: 'absolute', left: RIM_WIDTH, top: RIM_WIDTH, width: diameter, height: diameter, borderRadius: diameter / 2, overflow: 'hidden', backgroundColor: dark }}>
-          <View style={{ position: 'absolute', width: diameter, height: diameter / 2, backgroundColor: lit }} />
-          <View style={{ ...StyleSheet.absoluteFill, width: diameter, height: diameter, borderRadius: diameter / 2, backgroundColor: fraction >= 0.5 ? lit : dark, transform: [{ scaleY: Math.abs(2 * fraction - 1) }] }} />
-        </View>
-        <View style={{ position: 'absolute', left: RIM_WIDTH / 2, top: RIM_WIDTH / 2, width: size - RIM_WIDTH, height: size - RIM_WIDTH, borderRadius: size / 2, borderWidth: RIM_WIDTH, borderColor: rim }} />
-      </View>
-    );
-  }
 
   return (
     // Rotated here rather than inside the canvas: the app already turns instruments with

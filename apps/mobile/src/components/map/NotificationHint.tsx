@@ -159,6 +159,7 @@ export function NotificationHint({ top, onEnable, onClose }: Props) {
             tint={sky.cardGlass}
             rim={c.hairline}
             size={34}
+            target="card"
           >
             <Icon name="close" size={18} color={c.inkMuted} />
           </GlassRoundButton>

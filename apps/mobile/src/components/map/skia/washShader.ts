@@ -10,9 +10,7 @@
 // The sun maths mirrors altitudeFrom() in src/lib/solar/sun.ts (NOAA): declination and the
 // equation of time are computed once per date on the CPU and passed in; the per-pixel hour
 // angle → altitude is done here. washShader.test.ts renders this SkSL in CanvasKit and holds
-// every sampled pixel to the TypeScript twin, so an edit that drifts fails there. The colour compositing below (twilight()) is mirrored line
-// for line by washColorAt() in ./washColor.ts — SkSL can't run under Jest, so that TS twin is
-// the tested spec for this shader; keep the two in sync (edit one → mirror it in the other).
+// every sampled pixel to washColorAt() in ./washColor.ts. Keep both in sync.
 //
 // Palette uniforms let the same effect serve both themes.
 import type { RGBA, WashStops } from '@/lib/solar/palette';
@@ -71,35 +69,13 @@ uniform half4 C_NIGHT;
 half4 twilight(float altDeg, float haDeg) {
   if (altDeg >= 0.0) { return C_DAY; }     // sun up → clear basemap (incl. midnight sun)
   float d = -altDeg;                        // depression below the horizon, degrees
-  // Darkness ramps from just under the horizon and is deep by astronomical twilight (~14°):
-  // a high alpha there is needed to DROWN the warm parchment basemap, otherwise the third of
-  // it that bleeds through muddies the night to a pale grey. The latitude gradient still
-  // reads — Kiruna only reaches a few degrees' depression, so it stays light.
-  float dark = smoothstep(1.0, 14.0, d);
-  // A warm sunset / cool dawn glow peaking in civil twilight and tapering out through
-  // nautical (gone by 10°), fading IN from the horizon so there's no hard line at sunset
-  // and clean blue takes over below.
-  // sin(ha) is +through the evening (sun in the west), − through the morning, ~0 at solar
-  // midnight, so the warm→cool handover is smooth, never a seam.
-  float glow = smoothstep(0.0, 2.0, d) * (1.0 - smoothstep(5.0, 10.0, d));
+  // Keep in sync with washColorAt. Only opacity falls away at the horizon.
   float warmth = sin(haDeg * DEG);
-  half4 horizon = mix(C_DAWN, C_DUSK, clamp(warmth * 0.5 + 0.5, 0.0, 1.0));
-  // Golden-hour kiss at SUNRISE. The rising sun is warm at the horizon too (golden hour
-  // is symmetric), so on the MORNING side only (warmth < 0 → sun in the east) we bloom a
-  // gold tint in just the lowest few degrees of depression — peaking right at the horizon
-  // and gone by ~4° — fading UP into the cool-blue dawn above it. This gives Shurūq its
-  // own warm signature without warming the whole dawn band, and it is morning-gated so it
-  // never touches the evening (Maghrib stays the hero). The kiss factor rises from just
-  // below the horizon (no hard line at sunrise) and tapers out before nautical twilight.
-  float morning = clamp(-warmth, 0.0, 1.0);
-  float kiss = morning * smoothstep(0.0, 0.5, d) * (1.0 - smoothstep(0.5, 4.0, d));
-  half4 hz = mix(horizon, C_DAWN_WARM, kiss);
-  // Tint only near the horizon (driven by glow); the deep sky stays a clean indigo rather
-  // than muddying toward the horizon colour.
-  half3 rgb = mix(C_NIGHT.rgb, hz.rgb, glow);
-  // Veil alpha: the deepening night, lifted near the horizon so the warm/cool band still
-  // reads while the sky is only lightly dimmed.
-  float a = max(C_NIGHT.a * dark, hz.a * glow);
+  half4 horizon = mix(C_DAWN, C_DUSK, smoothstep(-0.65, 0.65, warmth));
+  float gold = smoothstep(0.0, 0.6, -warmth) * (1.0 - smoothstep(1.0, 3.8, d));
+  half4 tint = mix(horizon, C_DAWN_WARM, gold);
+  half3 rgb = mix(tint.rgb, C_NIGHT.rgb, smoothstep(4.0, 10.0, d));
+  float a = mix(tint.a * smoothstep(0.0, 1.15, d), C_NIGHT.a, smoothstep(4.0, 14.0, d));
   return half4(rgb, a);
 }
 

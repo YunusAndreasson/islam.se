@@ -22,6 +22,24 @@ describe.each([
   { name: 'light', style: NORDIC_LIGHT },
   { name: 'dark', style: NORDIC_DARK },
 ])('Nordic $name place-label policy', ({ style }) => {
+  it('reveals walking detail in stages below place labels and keeps street names on roads', () => {
+    const ids = style.layers.map(l => l.id);
+    for (const [id, minzoom] of [['roads_local', 12], ['buildings', 14], ['paths', 14], ['street_names', 14]] as const) {
+      expect(layer(style, id)).toMatchObject({ source: 'openmaptiles', minzoom });
+      expect(ids.indexOf(id)).toBeLessThan(ids.indexOf('label_city'));
+    }
+    expect(layer(style, 'street_names')).toMatchObject({
+      'source-layer': 'transportation_name', layout: { 'symbol-placement': 'line', 'text-field': SV_LABEL },
+    });
+    const accepts = (id: string, kind: string) => featureFilter(layer(style, id).filter as never, id).filter(
+      { zoom: 16 }, { type: 'LineString', properties: { class: kind }, geometry: [] },
+      { z: 16, x: 0, y: 0 } as ICanonicalTileID);
+    expect(accepts('roads_local', 'minor')).toBe(true);
+    expect(accepts('paths', 'path')).toBe(true);
+    expect(accepts('street_names', 'minor')).toBe(true);
+    expect(accepts('street_names', 'rail')).toBe(false);
+  });
+
   it('keeps Copenhagen out of the existing city layer and prioritises Swedish cities', () => {
     const cities = layer(style, 'label_city');
 

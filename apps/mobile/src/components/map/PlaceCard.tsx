@@ -12,7 +12,7 @@
 // subordinate to it — a second button would split the card's attention in two.
 import { useCardInsets } from '@/theme/window-layout';
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { type LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown, useReducedMotion } from 'react-native-reanimated';
 
 import { formatMosqueDistance } from '@/lib/mosques';
@@ -39,6 +39,7 @@ interface Props {
   meta: string | null;
   /** Distance in dp from the screen bottom, so the card floats above the dock. */
   bottom: number;
+  onLayout?: (event: LayoutChangeEvent) => void;
   onClose: () => void;
   onDirections: () => void;
   /** The one quiet link under the directions button. */
@@ -53,6 +54,7 @@ export function PlaceCard({
   userCoords,
   meta,
   bottom,
+  onLayout,
   onClose,
   onDirections,
   secondary,
@@ -72,6 +74,7 @@ export function PlaceCard({
       // A quiet slide-up on open / down on dismiss; skipped under Reduce Motion.
       entering={reduceMotion ? undefined : FadeInDown.duration(motion.base)}
       exiting={reduceMotion ? undefined : FadeOutDown.duration(motion.fast)}
+      onLayout={onLayout}
       style={[styles.wrap, cardInsets, { bottom }]}
       pointerEvents="box-none"
     >
@@ -100,6 +103,7 @@ export function PlaceCard({
             tint={sky.cardGlass}
             rim={c.hairline}
             size={34}
+            target="card"
           >
             <Icon name="close" size={18} color={c.inkMuted} />
           </GlassRoundButton>

@@ -11,7 +11,8 @@
 // the Moon dial cannot re-learn them one at a time.
 import { requestPrayerLocation } from '@/lib/location/request';
 import * as Location from 'expo-location';
-import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react';
+import { AppState } from 'react-native';
 import { type SharedValue, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import {
@@ -53,6 +54,7 @@ const listeners = new Set<HeadingListener>();
 let watch: Location.LocationSubscription | null = null;
 let opening: Promise<void> | null = null;
 let watchFailed = false;
+let watchGeneration = 0;
 /** The most recent reading, replayed to whoever joins an already-open watch.
  *
  *  ⚠️ WITHOUT THIS, THE SECOND INSTRUMENT LIES. expo-location emits a heading event only when
@@ -75,7 +77,7 @@ function fanOut(h: Location.LocationHeadingObject): void {
   // direction drawn) covers those first seconds. Only a device with location services off
   // entirely stays magnetic — rare, and still roughly right.
   const raw = h.trueHeading != null && h.trueHeading >= 0 ? h.trueHeading : h.magHeading;
-  if (raw == null || Number.isNaN(raw)) return;
+  if (!Number.isFinite(raw) || raw < 0) return;
   const acc = typeof h.accuracy === 'number' ? h.accuracy : null;
   watchFailed = false;
   lastReading = { heading: raw, accuracy: acc };
@@ -95,17 +97,26 @@ function onWatchError(): void {
 async function addHeadingListener(fn: HeadingListener): Promise<void> {
   listeners.add(fn);
   if (watch && watchFailed) {
+    watchGeneration++;
     watch.remove();
     watch = null;
   }
   if (!watch) {
     if (!opening) {
       watchFailed = false;
-      opening = Location.watchHeadingAsync(fanOut, onWatchError)
+      // Native events already in transit can outlive remove(). Do not send
+      // them to an instrument that joined a later watch.
+      const generation = ++watchGeneration;
+      opening = Location.watchHeadingAsync(
+        heading => { if (generation === watchGeneration && listeners.size) fanOut(heading); },
+        () => { if (generation === watchGeneration) onWatchError(); },
+      )
         .then((s) => {
           // Everyone may have left while we were opening.
-          if (listeners.size === 0) s.remove();
-          else watch = s;
+          if (listeners.size === 0) {
+            watchGeneration++;
+            s.remove();
+          } else watch = s;
         })
         .finally(() => {
           opening = null;
@@ -130,10 +141,12 @@ async function addHeadingListener(fn: HeadingListener): Promise<void> {
 
 function removeHeadingListener(fn: HeadingListener): void {
   listeners.delete(fn);
-  if (listeners.size === 0 && watch) {
+  if (listeners.size) return;
+  lastReading = null;
+  if (watch) {
+    watchGeneration++;
     watch.remove();
     watch = null;
-    lastReading = null;
   }
 }
 
@@ -243,6 +256,15 @@ export async function readLocationPermission(
   return after;
 }
 
+function subscribeToAppState(changed: () => void) {
+  const sub = AppState.addEventListener('change', changed);
+  return () => sub.remove();
+}
+
+// A native permission prompt can briefly make iOS inactive. Keep the pending
+// gesture alive through that transition, but release the watch on background.
+const inForeground = () => AppState.currentState !== 'background';
+
 export function useAim({
   active,
   request,
@@ -254,6 +276,7 @@ export function useAim({
   // that reach React. The raw degree never does: `watchHeadingAsync` fires up to ~60×/s and
   // storing it would reconcile the whole tree on every tick. The turn arrives throttled
   // (TURN_PUSH_MS), rounded and deduped; rotation and warmth ride shared values instead.
+  const foreground = useSyncExternalStore(subscribeToAppState, inForeground);
   const [status, setStatus] = useState<AimStatus>(AIM_COLD);
   const [turn, setTurn] = useState<AimTurn | null>(null);
   const [noCompass, setNoCompass] = useState(false);
@@ -268,8 +291,7 @@ export function useAim({
   const permissionDeniedRef = useRef(false);
   const hasReadingRef = useRef(false);
   // Bumped by `askPermission`; a dep of the subscribe effect, so every press re-runs it. The
-  // ref records that the reader has asked at all, which upgrades this consumer's silent CHECK
-  // into a real prompt from then on.
+  // ref grants one prompt per gesture. Refocusing later is a silent check.
   const [askCount, setAskCount] = useState(0);
   const askedManually = useRef(false);
   const askPermission = useCallback(() => {
@@ -396,7 +418,7 @@ export function useAim({
   }, [bearing, prox, reduceMotion]);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || !foreground) return;
     let cancelled = false;
     let gotEvent = false;
     let listening = false;
@@ -439,6 +461,7 @@ export function useAim({
     // and would skip the whole hook over it. The IIFE starts synchronously, so it is the
     // same moment either way.
     const askForPermission = request || askedManually.current;
+    askedManually.current = false;
     // Errors are handled inside; `void` marks the IIFE as intentionally floating.
     void (async () => {
       try {
@@ -464,11 +487,10 @@ export function useAim({
         timer = setTimeout(() => {
           if (!gotEvent) listener.onError();
         }, NO_EVENT_MS);
+        // Registration is synchronous even when the native watch takes time
+        // to open. Cleanup must remove this listener during that wait too.
+        listening = true;
         await addHeadingListener(listener);
-        // The cleanup may have run while we were awaiting; it could not have removed a
-        // listener that was not added yet, so this branch owns the removal.
-        if (cancelled) removeHeadingListener(listener);
-        else listening = true;
       } catch {
         listener.onError();
       }
@@ -493,7 +515,7 @@ export function useAim({
       // event, flashing a hardware complaint on a phone that plainly has the hardware.
       // `noCompass` and `permissionDenied` survive for the same reason.
     };
-  }, [active, request, askCount, prox, rotation, permissionSource]);
+  }, [active, foreground, request, askCount, prox, rotation, permissionSource]);
 
   return {
     status,

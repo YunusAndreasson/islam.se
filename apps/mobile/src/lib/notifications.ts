@@ -360,8 +360,10 @@ function planPrayerRequest(context: string, date: Date, alert: AlertCandidate, n
     prayerDate, key, at.getTime(), fireAt.getTime(), lead, sound, n.enabled, selected, n.alarmClock,
     Platform.OS === 'android' && exact === 'denied', channel, NOTIFICATION_TEXT_VERSION, trigger, content,
   ]), context);
-  const slot = civilSlot(key, at.getTime());
-  const identifier = [PRAYER_TAG, context, slot, digest].join('/');
+  // Two evenings can both have Isha on one civil day in northern Sweden.
+  // Keep the installed native ID format, but reconcile by the owning timetable.
+  const slot = prayerDate + '/' + key;
+  const identifier = [PRAYER_TAG, context, civilSlot(key, at.getTime()), digest].join('/');
   const data = { key, lead, sound, context, prayerDate, prayerAt: at.getTime(), silent: resolveSound(sound) === 'silent',
     source: PRAYER_TAG, alertIdentity: identifier };
   return { ...alert, slot, prayerDate, context, identifier, channel, request: { identifier, trigger, content: { ...content, data } } };
@@ -451,9 +453,14 @@ export async function readPrayerEvidence(coords: LatLng, settings: PrayerSetting
     if (data?.source !== PRAYER_TAG) continue;
     const at = typeof data.prayerAt === 'number' ? data.prayerAt : legacyOccurrence(request)?.at;
     if (typeof data.key === 'string' && at !== undefined && Number.isFinite(at)) {
-      const slot = civilSlot(data.key, at);
-      if (owners.has(slot) && owners.get(slot) !== request.identifier) duplicates.add(slot);
-      owners.set(slot, request.identifier);
+      // Legacy requests have no timetable date. Cross-check the exact
+      // occurrence too, so a surviving legacy copy cannot earn a second bell.
+      const slots = [at + '/' + data.key];
+      if (typeof data.prayerDate === 'string') slots.push(data.prayerDate + '/' + data.key);
+      for (const slot of slots) {
+        if (owners.has(slot) && owners.get(slot) !== request.identifier) duplicates.add(slot);
+        owners.set(slot, request.identifier);
+      }
     }
     if (!context || data.context !== context || fire == null || fire <= now) continue;
     if (android) {
@@ -481,7 +488,7 @@ export async function readPrayerEvidence(coords: LatLng, settings: PrayerSetting
       if (unreadable.delete(plan.identifier)) uncertain = true;
       const request = pending.get(plan.identifier);
       if (request && matchesPlan(request, plan)) {
-        if (duplicates.size && duplicates.has(civilSlot(alert.key, alert.at.getTime()))) uncertain = true;
+        if (duplicates.has(plan.slot) || duplicates.has(alert.at.getTime() + '/' + alert.key)) uncertain = true;
         else verified.push(alert);
       }
       pending.delete(plan.identifier);
@@ -899,9 +906,8 @@ async function reconcilePrayerNotifications(
   const exact = await getExactAlarmState();
   const budget = Platform.OS === 'ios' ? IOS_PENDING_BUDGET : ANDROID_PENDING_BUDGET;
   // The +1 day reclaims the PARTIAL first day (today's already-past alerts are
-  // skipped); the in-loop budget check below is the hard cap that actually protects
-  // the platform limit.
-  const maxDays = Math.min(MAX_DAYS_AHEAD, horizonDays(perDay, budget) + 1);
+  // skipped). Scan one more day for partial slots and early leads across midnight.
+  const maxDays = Math.min(MAX_DAYS_AHEAD, horizonDays(perDay, budget) + 2);
 
   const now = Date.now();
   // One calendar resolve for the whole horizon: zonePrayerDate(now, d)
@@ -912,18 +918,19 @@ async function reconcilePrayerNotifications(
   const context = await contextToken(scheduleContext(coords, settings, true), true);
   if (!context) throw new Error('Missing reminder context');
   const legacy = await legacyContext(coords, settings, exact);
-  const desired = new Map<string, PlannedAlert>();
-  for (let d = -1; d < maxDays && desired.size < budget; d++) {
+  // Per-prayer leads and northern nights can change delivery order within and
+  // across days. Spend the limited native slots on the earliest deliveries.
+  const candidates: { date: Date; alert: AlertCandidate }[] = [];
+  for (let d = -1; d < maxDays; d++) {
     const date = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + d, 12);
     const times = computePrayerTimes(coords, date, settings);
-    for (const alert of alertsForDay(times, n, now)) {
-      const plan = planPrayerRequest(context, date, alert, n, exact);
-      if (desired.has(plan.slot)) continue;
-      desired.set(plan.slot, plan);
-      if (desired.size === budget) break;
-    }
+    for (const alert of alertsForDay(times, n, now)) candidates.push({ date, alert });
   }
+  const desired = candidates
+    .sort((a, b) => a.alert.fireAt.getTime() - b.alert.fireAt.getTime())
+    .slice(0, budget)
+    .map(({ date, alert }) => planPrayerRequest(context, date, alert, n, exact));
 
   if (generation !== syncGeneration) return;
-  await applyReminderSet([...desired.values()], generation, legacy);
+  await applyReminderSet(desired, generation, legacy);
 }

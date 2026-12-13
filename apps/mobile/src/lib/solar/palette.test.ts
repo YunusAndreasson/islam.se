@@ -84,11 +84,6 @@ describe('washStops — light vs dark', () => {
 });
 
 describe('PRAYER_COLORS — light vs dark', () => {
-  // Every prayer's dark variant must be at least as bright as its light sibling —
-  // otherwise the line vanishes against the navy basemap. Isha is the load-bearing
-  // case: the light-mode Prussian indigo `#33437a` is the EXACT collapse case (its
-  // hue matches the dark basemap's LAND `#1d2333`), and was caught only when the
-  // basemap went dark. This test is the regression guard.
   it.each(PRAYER_ORDER as readonly PrayerKey[])(
     '%s — dark variant is brighter than light variant',
     (prayer) => {
@@ -98,17 +93,10 @@ describe('PRAYER_COLORS — light vs dark', () => {
     },
   );
 
-  it('Isha specifically swaps hue family (indigo → periwinkle) for the dark basemap', () => {
-    // Not just brighter — Isha's light-mode Prussian indigo would collapse against navy
-    // even if brightness were lifted, so the dark variant moves into the periwinkle
-    // family that matches darkPalette.accent. Lock the hue family by an RGB-distance
-    // check rather than a literal hex, so colour tuning is fine but a regression to
-    // "same hue, just brighter" trips the test.
+  it('keeps Isha blue and luminous on the dark basemap', () => {
     const r = parseInt(PRAYER_COLORS.isha.dark.slice(1, 3), 16);
     const g = parseInt(PRAYER_COLORS.isha.dark.slice(3, 5), 16);
     const b = parseInt(PRAYER_COLORS.isha.dark.slice(5, 7), 16);
-    // Periwinkle: blue dominates and the R/G channels are close (lavender), not the
-    // light-mode Prussian where blue dominates and R/G diverge sharply.
     expect(b).toBeGreaterThan(150);
     expect(Math.abs(r - g)).toBeLessThan(40);
   });
@@ -131,18 +119,9 @@ describe('PRAYER_COLORS — light vs dark', () => {
   });
 });
 
-// The map pill's label colours. These are the one place a prayer hue is used as small
-// TEXT rather than as a glowing line, and the two jobs need different values: measured on
-// the light pill surface the raw line colours run 2.05:1 (sunrise) to 3.52:1 (fajr),
-// where text under 18 pt needs 4.5:1. Painting labels with the line colours verbatim
-// would have made five of the six unreadable in daylight.
-//
-// This block is the guard on that. It recomputes WCAG contrast from the hex values rather
-// than trusting the comments beside them, so retuning a prayer hue — a thing that has
-// happened repeatedly to this palette — cannot quietly drop a label below the threshold.
 describe('PRAYER_TEXT_COLORS — legible on the pill, and still the line’s hue', () => {
-  const PILL_LIGHT = '#fffdf8';
-  const PILL_DARK = '#222840';
+  const PILL_LIGHT = lightPalette.pillSurface;
+  const PILL_DARK = darkPalette.pillSurface;
   // One shared oracle (src/test-utils/contrast.ts), not a local copy — this file used to
   // carry its own WCAG implementation, and a WCAG-only check is precisely what let the
   // dark labels sit at Lc 49–55 while reporting a healthy 5.8:1.
@@ -203,52 +182,31 @@ describe('PRAYER_TEXT_COLORS — legible on the pill, and still the line’s hue
     expect(brighter.length).toBeLessThan(PRAYER_ORDER.length);
   });
 
-  // The dark half of the hue-family rule the light labels already obey: moving lightness
-  // is allowed, changing which channel dominates is not — a terracotta maghrib label must
-  // not drift blue just because it was lifted.
-  it('keeps each dark text colour in its line’s hue family', () => {
-    // Spelled out rather than mapped: `.map()` over [1, 3, 5] returns number[], which
-    // loses the fact that a colour has exactly three channels — and a destructure of it
-    // hands the comparisons below possibly-undefined values.
-    const rgb = (h: string): [number, number, number] => [
-      Number.parseInt(h.slice(1, 3), 16),
-      Number.parseInt(h.slice(3, 5), 16),
-      Number.parseInt(h.slice(5, 7), 16),
-    ];
-    const order = ([r, g, b]: [number, number, number]) => [r >= g, g >= b, r >= b].join();
+  const rgb = (h: string): [number, number, number] => [
+    Number.parseInt(h.slice(1, 3), 16),
+    Number.parseInt(h.slice(3, 5), 16),
+    Number.parseInt(h.slice(5, 7), 16),
+  ];
+
+  it.each(['light', 'dark'] as const)('keeps each %s label in its line’s hue family', (scheme) => {
+    const order = ([r, g, b]: [number, number, number]) => [r >= g, g >= b, r >= b];
     for (const prayer of PRAYER_ORDER) {
-      expect(order(rgb(PRAYER_TEXT_COLORS[prayer].dark))).toBe(
-        order(rgb(PRAYER_COLORS[prayer].dark)),
-      );
+      const line = prayerColorFor(prayer, scheme);
+      const text = prayerTextColorFor(prayer, scheme);
+      expect(order(rgb(text))).toEqual(order(rgb(line)));
+      if (scheme === 'light' && text !== line) {
+        expect(relativeLuminance(text)).toBeLessThan(relativeLuminance(line));
+      }
     }
   });
 
-  // The point of deriving in OKLab was to move LIGHTNESS only. A darkened text colour
-  // must stay in its line's hue family, or the pill stops reading as part of the line —
-  // which is the whole reason for the change. Compared as a hue angle in OKLab-ish terms
-  // via the ratio of the colour's RGB spread, which a hue shift would break.
-  it('keeps each light text colour in its line’s hue family', () => {
-    for (const prayer of PRAYER_ORDER) {
-      const line = PRAYER_COLORS[prayer].light;
-      const text = PRAYER_TEXT_COLORS[prayer].light;
-      if (line === text) continue; // isha needed no adjustment
-      // Spelled out rather than mapped: `.map()` over [1, 3, 5] returns number[], which
-    // loses the fact that a colour has exactly three channels — and a destructure of it
-    // hands the comparisons below possibly-undefined values.
-    const rgb = (h: string): [number, number, number] => [
-      Number.parseInt(h.slice(1, 3), 16),
-      Number.parseInt(h.slice(3, 5), 16),
-      Number.parseInt(h.slice(5, 7), 16),
-    ];
-      const [lr, lg, lb] = rgb(line);
-      const [tr, tg, tb] = rgb(text);
-      // Ordering of the channels (which is what "hue family" means at this resolution)
-      // must survive the darkening: a warm terracotta must not come out blue-dominant.
-      const order = (r: number, g: number, b: number) =>
-        [r >= g, g >= b, r >= b].join();
-      expect(order(tr, tg, tb)).toBe(order(lr, lg, lb));
-      // And it must genuinely be DARKER, not merely different.
-      expect(tr + tg + tb).toBeLessThan(lr + lg + lb);
+  it.each(['light', 'dark'] as const)('separates sunrise gold from afternoon amber in %s', (scheme) => {
+    for (const color of [prayerColorFor, prayerTextColorFor]) {
+      const [r, g, b] = rgb(color('sunrise', scheme));
+      const [ar, ag, ab] = rgb(color('asr', scheme));
+      // Sunrise should be yellower. Compare green's position between blue and red
+      // so a brightness change alone cannot make two identical hues pass.
+      expect((g - b) / (r - b) - (ag - ab) / (ar - ab)).toBeGreaterThan(0.1);
     }
   });
 });

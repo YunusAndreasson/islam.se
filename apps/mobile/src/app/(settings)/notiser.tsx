@@ -15,9 +15,8 @@
 //   3. Fajr-fönstret — the one NON-prayer alert (Shurūq closes Fajr's window), kept
 //      visibly apart so it never reads as a sixth prayer.
 import { useIsFocused } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useMemo } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { DisclosureGroup } from '@/components/settings/DisclosureGroup';
 import { OptionGroup } from '@/components/settings/OptionGroup';
@@ -35,6 +34,7 @@ import { alertsPerDay, nextAlertAt, NOTIFY_PRAYERS, type NotifyPrayerKey } from 
 import { useExactAlarmPermission, useNotificationPermission } from '@/lib/notifications-permission';
 import { formatTime, PRAYER_LABELS, PRAYER_SWEDISH_NAMES } from '@/lib/prayer-times';
 import { relativeDayLabel } from '@/lib/relative-day';
+import { useSettingsClock } from '@/lib/settings/useSettingsClock';
 import { useSettings } from '@/lib/settings/context';
 import {
   SOUND_OPTIONS,
@@ -94,14 +94,7 @@ export default function Notiser() {
   // the status line would go on promising a reminder that can never come, which is the
   // exact lie it exists to remove.
   const { blocked } = useNotificationPermission(isFocused, true);
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!isFocused) return;
-    const tick = (): void => setNow(Date.now());
-    tick();
-    const id = setInterval(tick, 60_000);
-    return () => clearInterval(id);
-  }, [isFocused]);
+  const now = useSettingsClock(isFocused).getTime();
   const nextReminder = useMemo(() => {
     // The master switch is a different kind of silence from either an empty selection or
     // an unresolvable polar-day time. nextAlertAt correctly returns null while it is off;
@@ -137,7 +130,7 @@ export default function Notiser() {
   }, [blocked, coords, settings, now]);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.screen}>
       <ModalBar variant="back" fallback="/installningar" />
       <ScrollView contentContainerStyle={styles.content}>
         <Text accessibilityRole="header" style={styles.header}>Påminnelser</Text>
@@ -270,7 +263,7 @@ export default function Notiser() {
           onAlarmClockChange={(alarmClock) => patch({ alarmClock })}
         />
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -474,7 +467,7 @@ function SubGroup({
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
-    safe: { flex: 1, backgroundColor: colors.bg },
+    screen: { flex: 1, backgroundColor: colors.bg },
     // No top padding — see the note on `content` in installningar.tsx: one title line for every sheet.
     content: { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.lg },
     // The title gives up its bottom margin to the status line below it — the two read as

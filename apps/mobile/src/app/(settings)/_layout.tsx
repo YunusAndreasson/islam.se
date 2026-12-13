@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router';
-import { View } from 'react-native';
+import { I18nManager, Platform, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useColors } from '@/theme/useColors';
 import { useReadingColumn } from '@/theme/window-layout';
@@ -16,11 +17,17 @@ export const unstable_settings = { anchor: 'installningar' };
 export default function SettingsLayout() {
   const c = useColors();
   const column = useReadingColumn();
+  // Keep the status bar area outside the moving pages. Clip the transition
+  // to the reading column so neither page paints into the inset or gutters.
+  const background = { backgroundColor: c.paper };
+  const animation = Platform.OS === 'android'
+    ? (I18nManager.isRTL ? 'slide_from_left' : 'slide_from_right')
+    : 'default';
   return (
-    <View style={{ flex: 1, backgroundColor: c.paper }}>
-      <View style={[{ flex: 1 }, column]}>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.paper } }} />
+    <SafeAreaView edges={['top']} style={[{ flex: 1 }, background]}>
+      <View style={[{ flex: 1, overflow: 'hidden' }, column, background]}>
+        <Stack screenOptions={{ headerShown: false, animation, contentStyle: background }} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }

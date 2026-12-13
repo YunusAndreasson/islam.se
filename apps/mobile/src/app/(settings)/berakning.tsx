@@ -24,9 +24,9 @@
 // All settings update through useSettings() — same wiring as before — so
 // changing the method here recomputes everything that depends on it (the dock
 // countdown, the wash, the notifications schedule) without leaving the screen.
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useIsFocused } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { OptionGroup } from '@/components/settings/OptionGroup';
 import { PreviewStrip } from '@/components/settings/PreviewStrip';
@@ -38,6 +38,7 @@ import { ModalBar } from '@/components/ui/ModalBar';
 import { hapticLight } from '@/lib/haptics';
 import { useLocation } from '@/lib/location/context';
 import { PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-times';
+import { useSettingsClock } from '@/lib/settings/useSettingsClock';
 import { useSettings } from '@/lib/settings/context';
 import {
   HIGHLAT_OPTIONS,
@@ -60,17 +61,15 @@ export default function Berakning() {
   const { coords, label } = useLocation();
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
-  // One timestamp, captured on mount — no tick. This is a pushed page the user leaves
-  // within a minute or two, and the date line only has to say "i dag". (The hub owns a
-  // ticking clock because it can be left open across midnight; see usePrayerPreview.)
-  const [now] = useState(() => new Date());
+  const isFocused = useIsFocused();
+  const now = useSettingsClock(isFocused);
   const preview = usePrayerPreview(coords, label, settings, now);
   // "Återställ alla" only appears when something is actually set — keeps the panel
   // quiet on first visit, surfaces an escape hatch once the user has fiddled.
   const hasAdjustments = PRAYER_ORDER.some((k) => settings.adjustments[k] !== 0);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.screen}>
       <ModalBar variant="back" fallback="/installningar" />
       {!scrollPreview && <View style={styles.pinned}>
         <PreviewStrip preview={preview} />
@@ -188,13 +187,13 @@ export default function Berakning() {
           ) : null}
         </SettingSection>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
-    safe: { flex: 1, backgroundColor: colors.bg },
+    screen: { flex: 1, backgroundColor: colors.bg },
     content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
     header: { ...type.title, color: colors.text, marginBottom: space.xl, marginTop: space.xs },
     // The pinned verifier reads as chrome, not as the first card of the list: it sits on

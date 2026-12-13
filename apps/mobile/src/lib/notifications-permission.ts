@@ -29,14 +29,9 @@ import type { NotificationSettings } from '@/lib/settings/types';
 import { useSettings } from '@/lib/settings/context';
 import { notificationsBlockedMessage } from '@/lib/system-settings';
 
-// Reminders are one shared preference, even when the control moves between
-// introduction, map hint and settings. An older screen's pending OS answer must
-// never replace a choice made in a newer screen.
-let notificationPreferenceIntent = 0;
-export function beginNotificationPreferenceIntent(): () => boolean {
-  const intent = ++notificationPreferenceIntent;
-  return () => intent === notificationPreferenceIntent;
-}
+import { beginNotificationPreferenceIntent } from './settings/reminder-intent';
+
+export { beginNotificationPreferenceIntent };
 
 export interface NotificationPermissionControl {
   /** Latest read of the OS state. 'unknown' until the first check lands. */
@@ -70,6 +65,7 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
   const enabled = settings.notifications.enabled;
   const beginFeedback = useHapticFeedback(active);
   const mounted = useRef(false);
+  const permissionRead = useRef(0);
   useEffect(() => {
     mounted.current = true;
     return () => { mounted.current = false; };
@@ -82,10 +78,11 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
     if (!active) return;
     let alive = true;
     const refreshPermission = (): void => {
+      const read = ++permissionRead.current;
       void (async () => {
         if (!readWhileDisabled && !enabled && !(await storage.getItem(REMINDERS_DECLINED_KEY))) return;
         const state = await readPermission();
-        if (alive) setPermission(state);
+        if (alive && read === permissionRead.current) setPermission(state);
       })().catch(() => undefined);
     };
     refreshPermission();
@@ -124,6 +121,9 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
       // without this, switching reminders off in Inställningar would earn a card asking to
       // switch them back on.
       if (state === 'denied' || state === 'granted') void noteNotificationResolved();
+      // A foreground query may have read the permission before the OS
+      // answered the prompt. Never let it overwrite the explicit result.
+      permissionRead.current++;
       if (mounted.current) setPermission(state);
       if (state === 'granted') {
         // A custom confirmation button owns an outcome. The settings switch already
@@ -163,12 +163,14 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
  */
 export function useExactAlarmPermission(active = true): ExactAlarmState {
   const [state, setState] = useState<ExactAlarmState>('unknown');
+  const lastRead = useRef(0);
   useEffect(() => {
     if (!active) return;
     let alive = true;
     const refresh = (): void => {
+      const read = ++lastRead.current;
       void getExactAlarmState().then((next) => {
-        if (alive) setState(next);
+        if (alive && read === lastRead.current) setState(next);
       });
     };
     refresh();

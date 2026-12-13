@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { act, renderHook } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
 
+import { updateDeviceClock } from '@/lib/device-zone';
 import { useSolarClock } from '@/lib/solar/useSolarClock';
 import { useCoarseNow } from './useMoon';
 
@@ -65,6 +66,15 @@ async function changeState(state: AppStateStatus) {
 }
 
 describe('visible clocks', () => {
+  it('realigns a running moon clock immediately on a system clock change', async () => {
+    const { result } = await renderHook(() => useCoarseNow(MINUTE));
+    const later = result.current + 4 * 60 * MINUTE;
+    jest.setSystemTime(later);
+    await act(() => updateDeviceClock(true));
+    expect(result.current).toBe(later);
+    expect(liveClockTimers.size).toBe(1);
+  });
+
   it('rolls over at midnight even when opened one second before it', async () => {
     const midnight = Date.parse('2026-09-15T00:00:00+02:00');
     jest.setSystemTime(midnight - 1000);

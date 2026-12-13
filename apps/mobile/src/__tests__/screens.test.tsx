@@ -4,15 +4,17 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import * as MailComposer from 'expo-mail-composer';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
+import * as ExpoRouter from 'expo-router';
 import { router, useLocalSearchParams } from 'expo-router';
 import { prayerDateKey } from '@/lib/prayer-preview';
 import * as Updates from 'expo-updates';
 import * as StoreReview from 'expo-store-review';
 import * as WebBrowser from 'expo-web-browser';
 import type { ReactElement, ReactNode } from 'react';
-import { AccessibilityInfo, AppState, BackHandler, type AppStateStatus, Linking, Platform } from 'react-native';
+import { AccessibilityInfo, AppState, BackHandler, type AppStateStatus, Linking, Platform, StyleSheet } from 'react-native';
 
 import Bonetider from '@/app/bonetider';
+import SokPlats from '@/app/sok-plats';
 import Berakning from '@/app/(settings)/berakning';
 import BytPlats from '@/app/(settings)/byt-plats';
 import Installningar from '@/app/(settings)/installningar';
@@ -38,7 +40,7 @@ import { SolarSkiaOverlay } from '@/components/map/skia/SolarSkiaOverlay';
 import { MapMarkersOverlay } from '@/components/map/MapMarkersOverlay';
 import { MoonDisc } from '@/components/moon/MoonDisc';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
-import { LogManager, Map as NativeMap, type PixelPointBounds } from '@maplibre/maplibre-react-native';
+import { Camera as NativeCamera, LogManager, Map as NativeMap, type PixelPointBounds } from '@maplibre/maplibre-react-native';
 import { first } from '@/test-utils/at';
 import { allOfType, hostsOfType, oneOfType } from '@/test-utils/rendered';
 import { Canvas } from 'react-native-skia';
@@ -46,7 +48,10 @@ import { GestureDetector } from 'react-native-gesture-handler';
 
 const queryGlyphs = (NativeMap as unknown as {
   queryRenderedFeatures: jest.Mock<
-    (bounds: PixelPointBounds, options: { layers: string[] }) => Promise<{ properties: { id: string; sort?: number } }[]>
+    (bounds: PixelPointBounds, options: { layers: string[] }) => Promise<{
+      properties: { id?: string; sort?: number; class?: string; name?: string };
+      geometry?: { type: 'Point'; coordinates: number[] };
+    }[]>
   >;
 }).queryRenderedFeatures;
 
@@ -239,7 +244,9 @@ describe('tab screens', () => {
       await fireEvent.press(screen.getByRole('button', { name: /^Månen –/ }));
       expect(router.navigate).toHaveBeenCalledWith('/manen');
 
-      await fireEvent.press(screen.getByRole('button', { name: 'Inställningar' }));
+      const cog = screen.getByRole('button', { name: 'Inställningar' });
+      expect(StyleSheet.flatten(cog.props.style)).toMatchObject({ paddingEnd: 12, paddingTop: 10 });
+      await fireEvent.press(cog);
       expect(router.navigate).toHaveBeenCalledWith('/installningar');
     },
     MAP_RENDER_TIMEOUT,
@@ -416,6 +423,22 @@ describe('tab screens', () => {
       const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
       await act(() => dock().clock.setFraction(0.6));
       const initial = dock();
+      // A late map event while the reader is touching Settings must not
+      // switch the dock to coordinates. A fresh hold on the map still works.
+      const down = { nativeEvent: { touches: [{}] } };
+      await fireEvent(map, 'touchStart', down);
+      const remote = { nativeEvent: { point: [340, 42], lngLat: [35, 75] } };
+      await fireEvent(map, 'longPress', remote);
+      expect(dock().locationLabel).toBe('75.00°, 35.00°');
+      await fireEvent(screen.getByLabelText('Inställningar'), 'touchStartCapture', down);
+      await fireEvent(map, 'longPress', remote);
+      expect(dock().locationLabel).toBe(initial.locationLabel);
+      await fireEvent(map, 'touchStart', down);
+      await fireEvent(map, 'touchEnd');
+      await fireEvent(map, 'longPress', remote);
+      expect(dock().locationLabel).toBe(initial.locationLabel);
+      expect(dock().times).toBe(initial.times);
+      await fireEvent(map, 'touchStart', down);
       const point = [180, 380];
       await fireEvent(map, 'longPress', { nativeEvent: { point, lngLat: [15.2134, 59.2741] } });
       expect(dock().locationLabel).toBe('Örebro');
@@ -431,14 +454,39 @@ describe('tab screens', () => {
     }
   });
 
+  // The Jest router records navigation without mounting routes. Keep the map
+  // mounted under the sheet and give focus back only after dismissal.
+  const focus = () => jest.spyOn(ExpoRouter, 'useIsFocused');
+  let mapFocus: ReturnType<typeof focus> | undefined;
+  afterEach(() => {
+    mapFocus?.mockRestore();
+    mapFocus = undefined;
+  });
+
+  async function openSearch() {
+    await fireEvent.press(screen.getByLabelText('Sök bönetider på annan plats'));
+    expect(router.navigate).toHaveBeenLastCalledWith('/sok-plats');
+    mapFocus ??= focus();
+    mapFocus.mockReturnValue(false);
+    await screen.rerender(withProviders(<><Bonetider /><SokPlats /></>));
+  }
+
+  async function returnFromSearch(dismissToMap = true) {
+    if (dismissToMap) expect(router.dismissTo).toHaveBeenLastCalledWith('/bonetider');
+    mapFocus?.mockReturnValue(true);
+    await screen.rerender(withProviders(<Bonetider />));
+  }
+
   it('searches for prayer times without changing the saved location', async () => withPlatform('android', async () => {
     await renderSettled(withProviders(<Bonetider />));
     const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
     const initial = dock();
     const stored = await AsyncStorage.getItem(SETTINGS_KEY);
-    await fireEvent.press(screen.getByLabelText('Sök bönetider på annan plats'));
+    await openSearch();
     await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
     await fireEvent.press(screen.getByRole('button', { name: /^Umeå,/ }));
+    expect(dock().locationLabel).toBe(initial.locationLabel);
+    await returnFromSearch();
     await waitFor(() => expect(dock().locationLabel).toBe('Umeå'), { timeout: 3000 });
     expect(await AsyncStorage.getItem(SETTINGS_KEY)).toBe(stored);
     await fireEvent.press(screen.getByLabelText('Tillbaka till kartan'));
@@ -454,15 +502,18 @@ describe('tab screens', () => {
       expect(button.props.accessibilityLargeContentTitle).toBe(search);
       const moon = screen.getByRole('button', { name: /^Månen –/ });
       expect(moon.props.accessibilityLargeContentTitle).toBe('Månen');
-      await fireEvent.press(button);
-      const sheet = screen.getByTestId('prayer-place-search');
-      expect(sheet).toHaveProp('allowSwipeDismissal', true);
-      await fireEvent(sheet, 'requestClose');
-      expect(screen.queryByText('Bönetider på annan plats')).toBeNull();
+      await openSearch();
+      expect(screen.getByRole('header', { name: 'Sök plats' })).toBeTruthy();
+      const close = screen.getByRole('button', { name: 'Stäng' });
+      expect(StyleSheet.flatten(close.props.style)).toMatchObject({ height: 56, paddingHorizontal: 16 });
+      await fireEvent.press(close);
+      expect(router.back).toHaveBeenCalledTimes(1);
+      await returnFromSearch(false);
 
-      await fireEvent.press(button);
+      await openSearch();
       await fireEvent(screen.getByTestId('prayer-place-search-content'), 'accessibilityEscape');
-      expect(screen.queryByText('Bönetider på annan plats')).toBeNull();
+      await returnFromSearch();
+      expect(screen.queryByTestId('city-preview-status')).toBeNull();
       expect(button).toBeEnabled();
     });
   });
@@ -503,14 +554,41 @@ describe('tab screens', () => {
     }
   }));
 
+  it('returns from a city and day preview in one press without changing the saved location', async () => withPlatform('ios', async () => {
+    await renderSettled(withProviders(<Bonetider />));
+    const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
+    const local = dock().locationLabel;
+    await openSearch();
+    await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
+    await fireEvent.press(screen.getByRole('button', { name: /^Umeå,/ }));
+    expect(dock().locationLabel).toBe(local);
+    await returnFromSearch();
+    await waitFor(() => expect(dock().locationLabel).toBe('Umeå'), { timeout: 3000 });
+    // A native swipe can dismiss a second search without calling a JS close handler.
+    await openSearch();
+    expect(screen.getByRole('button', { name: /^Umeå,/, selected: true })).toBeTruthy();
+    await returnFromSearch(false);
+    expect(dock().locationLabel).toBe('Umeå');
+    await fireEvent(screen.getByLabelText('Visa alla bönetider'), 'accessibilityTap');
+    await fireEvent.press(screen.getByLabelText('Nästa dag'));
+    expect(dock().clock.dayOffset).toBe(1);
+    await fireEvent.press(screen.getByLabelText('Återgå till min plats och aktuell tid'));
+    expect(dock().locationLabel).toBe(local);
+    expect(dock().clock.mode).toBe('live');
+    expect(dock().clock.dayOffset).toBe(0);
+    expect(screen.queryByTestId('city-preview-status')).toBeNull();
+  }), MAP_RENDER_TIMEOUT);
+
   it('restores the live local timetable when a countdown opens over a city and date preview', async () => withPlatform('android', async () => {
     // A live reminder can be tapped while yesterday or another town is still on screen.
     await renderSettled(withProviders(<Bonetider />));
     const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
     const local = dock().locationLabel;
-    await fireEvent.press(screen.getByLabelText('Sök bönetider på annan plats'));
+    await openSearch();
     await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
     await fireEvent.press(screen.getByRole('button', { name: /^Umeå,/ }));
+    expect(dock().locationLabel).toBe(local);
+    await returnFromSearch();
     await waitFor(() => expect(dock().locationLabel).toBe('Umeå'), { timeout: 3000 });
     await fireEvent(screen.getByLabelText('Visa alla bönetider'), 'accessibilityTap');
     await fireEvent.press(screen.getByLabelText('Föregående dag'));
@@ -533,9 +611,10 @@ describe('tab screens', () => {
     await withPlatform('android', async () => {
       await renderSettled(withProviders(<Bonetider />));
       const search = 'Sök bönetider på annan plats';
-      await fireEvent.press(screen.getByRole('button', { name: search }));
+      await openSearch();
       await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'Göteborg');
       await fireEvent.press(screen.getByRole('button', { name: /^Göteborg,/ }));
+      await returnFromSearch();
       await waitFor(() => expect(screen.getByLabelText(/^Visar Göteborg, Fajr /)).toBeTruthy(), { timeout: 3000 });
       expect(screen.getByRole('button', { name: search })).toBeTruthy();
       await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka till kartan' }));
@@ -551,9 +630,10 @@ describe('tab screens', () => {
     try {
       await renderSettled(withProviders(<Bonetider />));
       expect(listen).not.toHaveBeenCalled();
-      await fireEvent.press(screen.getByLabelText('Sök bönetider på annan plats'));
+      await openSearch();
       await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
       await fireEvent.press(screen.getByRole('button', { name: /^Umeå,/ }));
+      await returnFromSearch();
       await waitFor(() => expect(screen.getByTestId('city-preview-status')).toBeTruthy());
       await fireEvent(screen.getByLabelText('Visa alla bönetider'), 'accessibilityTap');
       const back = listen.mock.calls.at(-1)?.[1];
@@ -599,7 +679,7 @@ describe('tab screens', () => {
     }
   });
 
-  it('explains a tapped qibla arc and a prayer contour', async () => {
+  it('explains a tapped qibla arc and a prayer contour', async () => onForegroundMap(async flushFrame => {
     // ⚠️ THIS TEST NEEDS A PRAYER TO BE HAPPENING SOMEWHERE IN SWEDEN. A prayer line is the
     // level-0 contour of (prayerTime − now), so it exists only where that prayer falls at
     // this instant: each one sweeps the country's longitudes in roughly fifty minutes and is
@@ -623,20 +703,22 @@ describe('tab screens', () => {
       const from = { longitude: props.userPoint[0], latitude: props.userPoint[1] };
       const arcPoint = greatCirclePoints(from, KAABA, 96)[5]!;
       const qiblaPoint = project(arcPoint[0], arcPoint[1], props.camera.value);
-      await fireEvent.press(map, { nativeEvent: { point: [qiblaPoint.x, qiblaPoint.y] } });
+      await fireEvent.press(map, { nativeEvent: { point: [qiblaPoint.x, qiblaPoint.y], lngLat: arcPoint } });
+      await flushFrame();
       expect(screen.getByText(/Linjen visar qibla.*km/)).toBeTruthy();
 
       const line = props.lines.find((item: { polylines: number[][][] }) => item.polylines[0]?.length);
       expect(line).toBeDefined();
       const coordinate = line.polylines[0][1];
       const prayerPoint = project(coordinate[0], coordinate[1], props.camera.value);
-      await fireEvent.press(map, { nativeEvent: { point: [prayerPoint.x, prayerPoint.y] } });
+      await fireEvent.press(map, { nativeEvent: { point: [prayerPoint.x, prayerPoint.y], lngLat: coordinate } });
+      await flushFrame();
       expect(screen.getByText(/Linjen visar var.*vid kartans valda tid/)).toBeTruthy();
     } finally {
       jest.useRealTimers();
       __resetGridCache();
     }
-  }, MAP_RENDER_TIMEOUT);
+  }), MAP_RENDER_TIMEOUT);
 
   // THE BUG THIS GUARDS (Sentry ISLAM-SE-J and ISLAM-SE-K, 1.3.3, iPhone SE 2nd gen): the app
   // froze at launch until it was killed. MapLibre compiles its Metal shaders on the iOS main
@@ -704,6 +786,49 @@ describe('tab screens', () => {
     expect(allOfType(SolarSkiaOverlay)).toHaveLength(1);
   }), MAP_RENDER_TIMEOUT);
 
+  it('previews a tapped city label and returns to the local timetable', async () => atQuietHour(() =>
+    onForegroundMap(async flushFrame => {
+      await renderSettled(withProviders(<Bonetider />));
+      const map = screen.getByTestId('sweden-map');
+      await fireEvent(map, 'regionDidChange', { nativeEvent: { zoom: 4.5, bounds: [11, 55, 24, 69] } });
+      await fireEvent(map, 'didFinishRenderingMapFully');
+      const location = () => oneOfType(PrayerDock, 'prayer dock').props.locationLabel;
+      const local = location();
+      queryGlyphs.mockResolvedValueOnce([{
+        properties: { class: 'city', name: 'Umeå' },
+        geometry: { type: 'Point', coordinates: [20.26, 63.83] },
+      }]);
+      await fireEvent.press(map, { nativeEvent: { point: [260, 335], lngLat: [20.5, 63.83] } });
+      await flushFrame();
+      await waitFor(() => expect(location()).toBe('Umeå'), { timeout: 3000 });
+      await fireEvent.press(screen.getByLabelText('Tillbaka till kartan'));
+      await waitFor(() => expect(location()).toBe(local), { timeout: 3000 });
+    })));
+
+  it('nudges a covered mosque above its card once and leaves the zoom alone', async () =>
+    onForegroundMap(async flushFrame => {
+      await renderSettled(withProviders(<Bonetider />));
+      const map = screen.getByTestId('sweden-map');
+      const { lng, lat, id } = first(getMosques(), 'mosque');
+      await fireEvent(map, 'regionDidChange', { nativeEvent: {
+        zoom: 12, bounds: [lng - 0.01, lat - 0.01, lng + 0.01, lat + 0.01],
+      } });
+      await fireEvent(map, 'didFinishRenderingMapFully');
+      const { camera } = oneOfType(SolarSkiaOverlay, 'solar overlay').props;
+      const { x, y } = project(lng, lat, camera.value);
+      queryGlyphs.mockResolvedValueOnce([{ properties: { id, sort: 1 } }]);
+      await fireEvent.press(map, { nativeEvent: { point: [x, y], lngLat: [lng, lat] } });
+      await flushFrame();
+      const { easeTo } = (NativeCamera as unknown as { __last: { easeTo: jest.Mock } }).__last;
+      easeTo.mockClear();
+      const layout = { x: 16, y: y - 40, width: camera.value.width - 32, height: 210 };
+      const measure = () => oneOfType(PlaceCard, 'place card').props.onLayout({ nativeEvent: { layout } });
+      await act(measure);
+      await act(measure);
+      expect(easeTo).toHaveBeenCalledTimes(1);
+      expect(easeTo).toHaveBeenCalledWith(expect.objectContaining({ zoom: 12 }));
+    }));
+
   // ISLAM-SE-D/Q: source handlers make the binding query both sources synchronously
   // inside the native recognizer, even for misses. Keep collision-aware glyph hits.
   it('queries just the drawn glyphs after a settled city tap', async () => onForegroundMap(async (flushFrame) => {
@@ -721,7 +846,8 @@ describe('tab screens', () => {
     await settle(4.5);
     await tap();
     await flushFrame();
-    expect(queryGlyphs).not.toHaveBeenCalled();
+    expect(queryGlyphs).toHaveBeenCalledWith([[74, 94], [86, 106]], { layers: ['label_city'] });
+    queryGlyphs.mockClear();
     await settle(8);
     for (const source of sources()) expect(source.props.onPress).toBeUndefined();
     await tap();
@@ -729,11 +855,11 @@ describe('tab screens', () => {
     await flushFrame();
     expect(queryGlyphs).toHaveBeenCalledTimes(1);
     expect(queryGlyphs).toHaveBeenCalledWith([[66, 86], [94, 114]], {
-      layers: ['mosque-symbols', 'burial-ground-symbols'],
+      layers: ['mosque-symbols', 'burial-ground-symbols', 'label_city', 'label_town'],
     });
 
     const scrubber = allOfType(GestureDetector).map((detector) => detector.props.gesture)
-      .find((gesture) => gesture.config?.hitSlop?.bottom != null).config;
+      .find((gesture) => gesture.config?.minDistance === 0).config;
     await act(() => scrubber.onBegin({ x: 40 }));
     await tap();
     await flushFrame();
@@ -744,8 +870,44 @@ describe('tab screens', () => {
     await fireEvent(map, 'regionWillChange', { nativeEvent: {} });
     await tap();
     await flushFrame();
+    expect(queryGlyphs).toHaveBeenCalledTimes(1);
     await settle(6.9);
     await tap();
+    await flushFrame();
+    expect(queryGlyphs).toHaveBeenCalledTimes(2);
+    expect(queryGlyphs).toHaveBeenLastCalledWith(expect.anything(), { layers: ['label_city'] });
+  }), MAP_RENDER_TIMEOUT);
+
+  it('dismisses the schedule on map touch-up and consumes the delayed native press', async () => onForegroundMap(async flushFrame => {
+    await renderSettled(withProviders(<Bonetider />));
+    const map = screen.getByTestId('sweden-map');
+    await fireEvent(map, 'didFinishRenderingMapFully');
+    await fireEvent(map, 'regionDidChange', { nativeEvent: { zoom: 12, bounds: [17, 59, 18, 60] } });
+    await fireEvent(screen.getByLabelText('Visa alla bönetider'), 'accessibilityTap');
+    const touch = (pageX: number, count = 1) => ({ nativeEvent: { pageX, pageY: 90, touches: Array(count).fill({}) } });
+    const down = async () => {
+      await fireEvent(map, 'touchStartCapture', touch(80));
+      await fireEvent(map, 'touchStart', touch(80));
+    };
+    await down();
+    await fireEvent(map, 'touchMove', touch(125));
+    await fireEvent(map, 'touchEnd', touch(80, 0));
+    await down();
+    await fireEvent(map, 'touchStart', touch(100, 2));
+    await fireEvent(map, 'touchEnd', touch(80, 0));
+    await down();
+    await fireEvent(map, 'touchCancel');
+    expect(screen.getByLabelText('Dölj bönetider')).toBeTruthy();
+    await down();
+    await fireEvent(map, 'touchEnd', touch(82, 0));
+    expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
+    const press = () => fireEvent.press(map, { nativeEvent: { point: [82, 90], lngLat: [18, 59] } });
+    await press();
+    await flushFrame();
+    expect(queryGlyphs).not.toHaveBeenCalled();
+    await down();
+    await fireEvent(map, 'touchEnd', touch(82, 0));
+    await press();
     await flushFrame();
     expect(queryGlyphs).toHaveBeenCalledTimes(1);
   }), MAP_RENDER_TIMEOUT);
@@ -1061,6 +1223,10 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Installningar />));
       // The header appears after the async settings hydration flips `loaded` (settled above).
       await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
+      const close = screen.getByRole('button', { name: 'Stäng' });
+      expect(StyleSheet.flatten(close.props.style)).toMatchObject({ height: 56, paddingHorizontal: 16 });
+      await fireEvent.press(close);
+      expect(router.back).toHaveBeenCalled();
       // The "Förhandsvisning" strip is open — no disclosure to expand. Finding a prayer
       // label with no interaction at all is the claim: the live preview (and thus the
       // calculation module) ran end-to-end inside the screen, and a user sees it without
@@ -1092,6 +1258,17 @@ describe('tab screens', () => {
     }
   });
 
+  it('shows the last known city and only offers system settings when GPS is blocked', async () => {
+    await AsyncStorage.setItem('lastGpsCoords:v1', JSON.stringify({ latitude: 57.7089, longitude: 11.9746 }));
+    jest.mocked(Location.getForegroundPermissionsAsync)
+      .mockResolvedValue({ status: 'denied', granted: false, canAskAgain: false } as never);
+    await renderSettled(withProviders(<Installningar />));
+    expect(screen.getByText(/senast kända plats .Göteborg./)).toBeTruthy();
+    expect(screen.queryByLabelText('Uppdatera plats')).toBeNull();
+    expect(screen.getByLabelText(/Öppna .* för plats/)).toBeTruthy();
+    expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+  });
+
   it('uses platform-aware copy when GPS location permission is denied', async () => {
     // Both halves, stated here rather than inherited: the provider READS the permission on
     // mount (getForegroundPermissionsAsync) and only requests it from an explicit gesture.
@@ -1108,7 +1285,7 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Installningar />));
       await waitFor(() =>
         expect(
-          screen.getByText('Platsåtkomst nekad – visar standardplats. Tillåt i appinställningar.'),
+          screen.getByText('Platsåtkomst nekad – visar Stockholm som standard. Tillåt i appinställningar.'),
         ).toBeTruthy(),
       );
     });

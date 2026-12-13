@@ -41,6 +41,7 @@ const NAV_SCALE_CAP = 1.5;
 export interface NavMetrics {
   /** Disc diameter in dp. */
   disc: number;
+  gap: number;
   /** The mark inside it. */
   glyph: number;
   /** The first full-width lane BELOW the instrument row, measured from the safe-area top.
@@ -53,12 +54,14 @@ export interface NavMetrics {
 export function useNavMetrics(): NavMetrics {
   const { fontScale, width } = useWindowDimensions();
   const scale = Math.min(Math.max(fontScale, 1), NAV_SCALE_CAP);
-  // Two instruments and three actions can share this row after a pan. Reserve
+  // Three instruments and three actions can share this row after a pan. Reserve
   // their gaps up front so showing reset never moves or covers another control.
-  const available = width - 2 * NAV_SIDE_INSET - 4 * space.sm;
-  const disc = Math.min(Math.round(NAV_DISC * scale), Math.max(44, Math.floor(available / 5)));
+  const gap = Math.max(0, Math.min(space.sm, Math.floor((width - 2 * NAV_SIDE_INSET - 6 * 44) / 5)));
+  const available = width - 2 * NAV_SIDE_INSET - 5 * gap;
+  const disc = Math.min(Math.round(NAV_DISC * scale), Math.max(44, Math.floor(available / 6)));
   return {
     disc,
+    gap,
     glyph: Math.round(NAV_GLYPH * disc / NAV_DISC),
     laneTop: NAV_TOP_GAP + disc + space.sm,
   };

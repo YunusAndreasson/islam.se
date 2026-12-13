@@ -21,3 +21,16 @@ it.each([1, -1] as const)('ticks only for accepted steps in a burst toward %s', 
   expect(stepDay).toHaveBeenCalledTimes(3);
   expect(hapticSelection).toHaveBeenCalledTimes(3);
 });
+
+it('accepts a step after returning from the calendar to the penultimate day', async () => {
+  const stepDay = jest.fn();
+  const day = MAX_DAY_OFFSET - 1;
+  const { result, rerender } = await renderHook(
+    (dayOffset: number) => useDayStepper({ dayOffset, stepDay }), { initialProps: day },
+  );
+  result.current(1);
+  await rerender(MAX_DAY_OFFSET);
+  await rerender(day);
+  result.current(1);
+  expect(stepDay).toHaveBeenCalledTimes(2);
+});

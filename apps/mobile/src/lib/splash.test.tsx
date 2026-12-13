@@ -74,16 +74,16 @@ describe('the splash gate', () => {
       // neither read has resolved, so the app does not yet know whether this launch belongs
       // to the introduction or to the map — which is exactly the gap that used to be a blank
       // frame the user could see.
-      expect(SplashScreen.hideAsync).not.toHaveBeenCalled();
+      expect(SplashScreen.hide).not.toHaveBeenCalled();
 
       await act(async () => {
         open();
       });
 
-      expect(SplashScreen.hideAsync).not.toHaveBeenCalled();
+      expect(SplashScreen.hide).not.toHaveBeenCalled();
       await fireEvent(screen.getByTestId('splash-layout'), 'layout');
       await fireEvent(screen.getByTestId('splash-layout'), 'layout');
-      expect(SplashScreen.hideAsync).toHaveBeenCalledTimes(1);
+      expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
     } finally {
       getItem.mockImplementation(realGetItem);
       multiGet.mockImplementation(realMultiGet);
@@ -98,13 +98,13 @@ describe('the splash gate', () => {
     jest.useFakeTimers();
     try {
       await mount();
-      expect(SplashScreen.hideAsync).not.toHaveBeenCalled();
+      expect(SplashScreen.hide).not.toHaveBeenCalled();
 
       await act(async () => {
         jest.advanceTimersByTime(2000);
       });
 
-      expect(SplashScreen.hideAsync).toHaveBeenCalledTimes(1);
+      expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
     } finally {
       jest.useRealTimers();
       jest.mocked(AsyncStorage.multiGet).mockReset();

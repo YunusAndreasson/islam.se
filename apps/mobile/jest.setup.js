@@ -247,12 +247,11 @@ jest.mock('expo-mail-composer', () => ({
 // The native splash screen (src/lib/splash). `preventAutoHideAsync` and `setOptions` fire at
 // module scope on import — the API's own requirement, since a call from inside a component
 // arrives after the splash has already auto-hidden — so they must exist before any tree that
-// reaches SplashGate renders. The gate waits for a route layout before calling `hideAsync`.
+// reaches SplashGate renders. The gate waits for a route layout before calling `hide`.
 jest.mock('expo-splash-screen', () => ({
   preventAutoHideAsync: jest.fn(async () => true),
   setOptions: jest.fn(),
   hide: jest.fn(),
-  hideAsync: jest.fn(async () => undefined),
 }));
 // The mosque correction form (src/app/moske-rattelse) is the app's ONLY outbound request.
 // Default it to a successful submission so screens that merely render the form don't hit

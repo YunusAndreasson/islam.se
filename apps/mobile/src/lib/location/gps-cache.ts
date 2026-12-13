@@ -25,16 +25,18 @@ export async function allowsAutomaticGps() {
   return await storage.getItem(GPS_CACHE_KEY) !== FALLBACK_CHOICE;
 }
 
-/** The cached fix, or null if there is none, it is unreadable, or it is corrupt. */
-export async function readCachedFix(): Promise<LatLng | null> {
-  try {
-    const raw = await storage.getItem(GPS_CACHE_KEY);
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
-    return isValidLatLng(parsed) ? parsed : null;
-  } catch {
-    return null;
-  }
+/** Background work must distinguish a known fallback from a failed read. */
+export async function readStoredFix(): Promise<LatLng | null> {
+  const raw = await storage.getItem(GPS_CACHE_KEY);
+  if (raw === null || raw === FALLBACK_CHOICE) return null;
+  const parsed: unknown = JSON.parse(raw);
+  if (!isValidLatLng(parsed)) throw new Error('Invalid cached GPS coordinates');
+  return parsed;
+}
+
+/** The UI can still show the default while waiting for a fresh fix. */
+export function readCachedFix(): Promise<LatLng | null> {
+  return readStoredFix().catch(() => null);
 }
 
 /** Remember a fix for the next launch and for the background refresh. Never throws. */

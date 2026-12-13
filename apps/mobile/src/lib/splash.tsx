@@ -8,7 +8,7 @@ import { useSettings } from '@/lib/settings/context';
 
 // Pin the native launch surface before Router mounts its first route.
 void SplashScreen.preventAutoHideAsync().catch(() => {});
-SplashScreen.setOptions({ fade: true, duration: 150 });
+SplashScreen.setOptions({ fade: false, duration: 0 });
 
 export function SplashGate() {
   const { loaded } = useSettings();
@@ -19,7 +19,7 @@ export function SplashGate() {
   function hide() {
     if (hidden.current) return;
     hidden.current = true;
-    void SplashScreen.hideAsync();
+    SplashScreen.hide();
   }
 
   useEffect(() => {

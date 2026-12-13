@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/react-native';
 import { useCalendars } from 'expo-localization';
 import { NavigationBar } from 'expo-navigation-bar';
-import { Stack } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
@@ -119,7 +119,7 @@ function AppSystemBars() {
  * so a cosmetic settings change can't trigger a cancel-and-reschedule of 180 notifications,
  * while the Effect Event always sees the latest committed settings and callback.
  */
-function useForegroundSync(key: string, sync: (settings: PrayerSettings, resumed: boolean) => void): void {
+function useForegroundSync(key: string, ready: boolean, sync: (settings: PrayerSettings, resumed: boolean) => void): void {
   const { settings, settingsReady } = useSettings();
   // Folded in for every consumer rather than left to each caller: both the notification
   // window and the widget timeline are cut into DAYS, and which instants those days start
@@ -131,7 +131,7 @@ function useForegroundSync(key: string, sync: (settings: PrayerSettings, resumed
   });
 
   useEffect(() => {
-    if (!settingsReady) return;
+    if (!settingsReady || !ready) return;
     runSync(false);
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') runSync(true);
@@ -140,7 +140,7 @@ function useForegroundSync(key: string, sync: (settings: PrayerSettings, resumed
     // `key` is not read in the body — it IS the dependency, standing in for the
     // settings and coordinates the caller folded into it. Effect Events are deliberately
     // non-reactive and must not be listed as dependencies.
-  }, [settingsReady, key, clockRevision]);
+  }, [settingsReady, ready, key, clockRevision]);
 }
 
 /** A coordinate as a signature fragment. Full precision: any real move should re-sync,
@@ -151,9 +151,9 @@ const coordKey = (c: LatLng): string => `${c.latitude},${c.longitude}`;
 // location, and refreshes them whenever the app returns to the foreground (so the
 // rolling multi-day window keeps advancing). Renders nothing — it just reacts.
 function NotificationSync() {
-  const { coords } = useLocation();
+  const { coords, locationReady } = useLocation();
   const { settings } = useSettings();
-  useForegroundSync(`${notificationSignature(settings)}|${coordKey(coords)}`, (s) => {
+  useForegroundSync(`${notificationSignature(settings)}|${coordKey(coords)}`, locationReady || !settings.notifications.enabled, (s) => {
     void syncPrayerNotifications(coords, s);
   });
   // And once, the standing request for the OS to do the same while the app is closed —
@@ -203,9 +203,9 @@ function AppAnalytics() {
 // timeline itself; Android receives a snapshot. Live Activities have their own
 // boundary scheduler below so leaving the app open cannot strand a finished prayer.
 function WidgetSync() {
-  const { coords, label } = useLocation();
+  const { coords, label, locationReady } = useLocation();
   const { settings } = useSettings();
-  useForegroundSync(`${widgetSignature(settings)}|${coordKey(coords)}|${label}`, (s) => {
+  useForegroundSync(`${widgetSignature(settings)}|${coordKey(coords)}|${label}`, locationReady, (s) => {
     void syncPrayerWidget(coords, s, label);
   });
   // The Android countdown ticks in the launcher. Refresh the solar position once
@@ -221,26 +221,20 @@ function WidgetSync() {
 
 // Owns foreground entry/expiry boundaries for both native prayer surfaces.
 function PrayerActivitySync() {
-  const { coords, label } = useLocation();
+  const { coords, label, locationReady } = useLocation();
   const { settings, settingsReady } = useSettings();
-  usePrayerActivitySync(coords, settings, label, settingsReady);
+  const cancelling = Platform.OS === 'android' && !settings.notifications.enabled;
+  usePrayerActivitySync(coords, settings, label, settingsReady && (locationReady || cancelling));
   return null;
 }
 
-// Root layout: a header-less stack, hub-and-spoke. Bönetider (the map) is home; its two
-// floating controls open Qibla and the Settings sheet (which in turn pushes Om) as
-// MODALS over the map, so dismissing any of them returns to the map. Navigation lives on
+// Bönetider is home. Each floating control presents a native sheet over the map.
+// Settings also has a nested stack for its detail screens. Navigation lives on
 // the map itself now (components/nav/MapNav) — there is no global menu overlay.
 // GestureHandlerRootView is required at the very top for the dock's gestures (expo-router
 // does not provide one). SettingsProvider hydrates persisted prayer settings;
 // LocationProvider (nested, since it reads settings) resolves the coordinate to compute for.
 export default function RootLayout() {
-  // Apple Maps-style ONE OS theme axis: the Stack's anti-flash ground, the map
-  // basemap, the dock and the screens all flip with light/dark. The map screen
-  // fills the viewport, so the contentStyle ground only shows during transitions
-  // into the (also-themed) Settings / Qibla sheets.
-  const c = useColors();
-  const [launchScreenAppeared, setLaunchScreenAppeared] = useState(false);
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
@@ -251,54 +245,7 @@ export default function RootLayout() {
                 for basemap tiles. See @/lib/splash. */}
             <SplashGate />
             <LocationProvider>
-              {/* Opaque paper ground so screen-to-screen transitions never flash the
-                  map through an incoming page. Qibla and the Settings group present as
-                  sheets over the map; everything else keeps the default card transition. */}
-              <Stack
-                screenOptions={{
-                  headerShown: false,
-                  contentStyle: { backgroundColor: c.paper },
-                  // iOS can present a cold-linked modal over the map anchor as the stack mounts.
-                  animation: launchScreenAppeared ? 'default' : 'none',
-                }}
-                screenListeners={launchScreenAppeared ? undefined : ({ navigation }) => ({
-                  transitionEnd: ({ data }) => {
-                    if (!data.closing && navigation.isFocused()) setLaunchScreenAppeared(true);
-                  },
-                })}
-              >
-                {/* Also used when dismissTo() has to replace the current route. */}
-                <Stack.Screen name="bonetider" options={{ animation: 'none' }} />
-                {/* The cold-launch redirect sits above the bonetider anchor and leaves with
-                    dismissTo(), a pop: with the default animation the map slid in from the
-                    left on every launch. A popped screen uses its own animation, so none. */}
-                <Stack.Screen name="index" options={{ animation: 'none' }} />
-                <Stack.Screen name="qibla" options={{ presentation: 'modal' }} />
-                {/* The map's other instrument. Same presentation as Qibla, from the disc
-                    directly under it — the two are a pair and must behave as one. */}
-                <Stack.Screen name="manen" options={{ presentation: 'modal' }} />
-                <Stack.Screen name="(settings)" options={{ presentation: 'modal', headerShown: false }} />
-                {/* Opened from the mosque detail card on the map, so it presents as a sheet
-                    over it and dismissing returns to the map — same as Qibla and Settings. */}
-                <Stack.Screen
-                  name="moske-rattelse"
-                  dangerouslySingular={(_name, params) => typeof params.id === 'string' ? params.id : ''}
-                  options={{ presentation: 'modal' }}
-                />
-                {/* The introduction covers the app rather than sitting beside it: it runs
-                    before the map has ever been seen, so a card transition revealing the
-                    map underneath would give away the thing it is about to explain. No
-                    swipe-back either — "Hoppa över" is the way out, and a half-dismissed
-                    wizard behind the map is a state nothing else in the app can recover. */}
-                <Stack.Screen
-                  name="valkommen"
-                  options={{
-                    presentation: 'fullScreenModal',
-                    gestureEnabled: false,
-                    animation: launchScreenAppeared ? 'fade' : 'none',
-                  }}
-                />
-              </Stack>
+              <AppStack />
               <NotificationSync />
               {Platform.OS === 'ios' && <CalendarObserver />}
               <NotificationRouting />
@@ -313,5 +260,67 @@ export default function RootLayout() {
         </SettingsProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
+  );
+}
+
+// Read the saved appearance inside SettingsProvider. The native container can
+// be visible between screens, including behind the rounded corners of a sheet.
+function AppStack() {
+  const c = useColors();
+  const base = useActiveScheme() === 'dark' ? DarkTheme : DefaultTheme;
+  const theme = {
+    ...base,
+    colors: { ...base.colors, background: c.paper, card: c.paper },
+  };
+  const [launchScreenAppeared, setLaunchScreenAppeared] = useState(false);
+  return (
+    <ThemeProvider value={theme}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: c.paper },
+          // iOS can present a cold-linked modal over the map anchor as the stack mounts.
+          animation: launchScreenAppeared ? 'default' : 'none',
+        }}
+        screenListeners={launchScreenAppeared ? undefined : ({ navigation }) => ({
+          transitionEnd: ({ data }) => {
+            if (!data.closing && navigation.isFocused()) setLaunchScreenAppeared(true);
+          },
+        })}
+      >
+        {/* Also used when dismissTo() has to replace the current route. */}
+        <Stack.Screen name="bonetider" options={{ animation: 'none' }} />
+        {/* The cold-launch redirect sits above the bonetider anchor and leaves with
+            dismissTo(), a pop: with the default animation the map slid in from the
+            left on every launch. A popped screen uses its own animation, so none. */}
+        <Stack.Screen name="index" options={{ animation: 'none' }} />
+        <Stack.Screen name="qibla" options={{ presentation: 'modal' }} />
+        {/* The map's other instrument. Same presentation as Qibla, from the disc
+            directly under it — the two are a pair and must behave as one. */}
+        <Stack.Screen name="manen" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="sok-plats" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="(settings)" options={{ presentation: 'modal' }} />
+        {/* Opened from the mosque detail card on the map, so it presents as a sheet
+            over it and dismissing returns to the map — same as Qibla and Settings. */}
+        <Stack.Screen
+          name="moske-rattelse"
+          dangerouslySingular={(_name, params) => typeof params.id === 'string' ? params.id : ''}
+          options={{ presentation: 'modal' }}
+        />
+        {/* The introduction covers the app rather than sitting beside it: it runs
+            before the map has ever been seen, so a card transition revealing the
+            map underneath would give away the thing it is about to explain. No
+            swipe-back either — "Hoppa över" is the way out, and a half-dismissed
+            wizard behind the map is a state nothing else in the app can recover. */}
+        <Stack.Screen
+          name="valkommen"
+          options={{
+            presentation: 'fullScreenModal',
+            gestureEnabled: false,
+            animation: launchScreenAppeared ? 'fade' : 'none',
+          }}
+        />
+      </Stack>
+    </ThemeProvider>
   );
 }

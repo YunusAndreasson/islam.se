@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 
 import * as haptics from '@/lib/haptics';
@@ -150,13 +150,13 @@ describe('DayPicker', () => {
         if (typeof cell === 'string') throw new Error('calendar cell must be a view');
         return StyleSheet.flatten(cell.props.style).height;
       });
-      expect(new Set(heights)).toEqual(new Set([62]));
+      expect(new Set(heights)).toEqual(new Set([66]));
     },
   );
 
   it.each([
     { width: 411, fontScale: 1, compact: false },
-    { width: 411, fontScale: 1.3, compact: false },
+    { width: 411, fontScale: 1.3, compact: true },
     { width: 320, fontScale: 2, compact: true },
   ])('keeps caption space without clipping enlarged text at %j', async ({ width, fontScale, compact }) => {
     jest.mocked(useWindowDimensions).mockReturnValue({
@@ -165,9 +165,11 @@ describe('DayPicker', () => {
     await renderPicker(day(2026, 11, 10));
     const caption = screen.getByTestId('calendar-hijri-caption');
     expect(caption.props.numberOfLines).toBeUndefined();
-    expect(StyleSheet.flatten(caption.props.style).minHeight).toBe(compact ? undefined : 40 * fontScale);
-    expect(StyleSheet.flatten(screen.getByTestId('calendar-header').props.style).alignItems)
-      .toBe(compact ? 'stretch' : 'flex-end');
+    expect(StyleSheet.flatten(caption.props.style).minHeight).toBe(40 * fontScale);
+    const header = within(screen.getByTestId('calendar-header'));
+    expect(header.getByLabelText('Stäng kalendern')).toBeTruthy();
+    expect(screen.getAllByLabelText('I dag')).toHaveLength(1);
+    expect(!!header.queryByLabelText('I dag')).toBe(!compact);
   });
 
   it('keeps a visible moon phase for every date, including past dates', async () => {
@@ -186,6 +188,67 @@ describe('DayPicker', () => {
   it('opens on the month of the day being viewed', async () => {
     await renderPicker(day(2026, 9, 14));
     expect(screen.getByText('September 2026')).toBeTruthy();
+  });
+
+  it('jumps to a month in another year without selecting a day or losing the next step', async () => {
+    const { onPick, onClose } = await renderPicker(day(2027, 9, 14));
+    await fireEvent.press(screen.getByLabelText('September 2027, välj månad och år'));
+    expect(screen.getByLabelText('September 2027').props.accessibilityState.selected).toBe(true);
+    await fireEvent.press(screen.getByLabelText('Nästa år'));
+    expect(screen.getByLabelText('Nästa år').props.accessibilityState.disabled).toBe(true);
+    expect(screen.getByLabelText('Oktober 2028').props.accessibilityState.disabled).toBe(true);
+    await fireEvent.press(screen.getByLabelText('Februari 2028'));
+    expect(screen.getByLabelText(/^29 februari 2028,/)).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Nästa månad'));
+    expect(screen.getByText('Mars 2028')).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(onPick).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByLabelText(/^1 mars 2028,/));
+    expect(onPick).toHaveBeenCalledWith(day(2028, 3, 1));
+  });
+
+  it('keeps partially available months and honours the lower bound in the overview', async () => {
+    await renderPicker(day(2026, 9, 14));
+    await fireEvent.press(screen.getByLabelText(/välj månad och år/));
+    await fireEvent.press(screen.getByLabelText('Föregående år'));
+    expect(screen.getByLabelText('Föregående år').props.accessibilityState.disabled).toBe(true);
+    expect(screen.getByLabelText('Augusti 2025').props.accessibilityState.disabled).toBe(true);
+    await fireEvent.press(screen.getByLabelText('September 2025'));
+    expect(screen.getByLabelText(/^13 september 2025,/).props.accessibilityState.disabled).toBe(true);
+    expect(screen.getByLabelText(/^14 september 2025,/).props.accessibilityState.disabled).toBe(false);
+  });
+
+  it('Back leaves year browsing before dismissing the calendar', async () => {
+    const { onPick, onClose } = await renderPicker(day(2026, 9, 14));
+    await fireEvent.press(screen.getByLabelText('Nästa månad'));
+    await fireEvent.press(screen.getByLabelText(/välj månad och år/));
+    await fireEvent.press(screen.getByLabelText('Nästa år'));
+    await fireEvent(first(hostsOfType('Modal'), 'modal'), 'requestClose');
+    expect(screen.getByText('Oktober 2026')).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
+    await fireEvent(first(hostsOfType('Modal'), 'modal'), 'requestClose');
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onPick).not.toHaveBeenCalled();
+  });
+
+  it('goes directly to today even while browsing a different year', async () => {
+    const today = day(2026, 9, 14);
+    const { onPick } = await renderPicker(day(2026, 10, 4), today);
+    await fireEvent.press(screen.getByLabelText(/välj månad och år/));
+    await fireEvent.press(screen.getByLabelText('Nästa år'));
+    await fireEvent.press(screen.getByLabelText('I dag'));
+    expect(onPick).toHaveBeenCalledWith(today);
+  });
+
+  it('gives each date its weekday and adjusted Hijri date independently of selection', async () => {
+    const today = day(2026, 8, 1);
+    await render(
+      <DayPicker dayStart={day(2026, 8, 2)} todayStart={today} hijriOffset={1} onPick={jest.fn()} onClose={jest.fn()} />,
+    );
+    const current = screen.getByLabelText('1 augusti 2026, i dag');
+    expect(current.props.accessibilityValue.text).toBe('lördag, 17 Ṣafar 1448');
+    expect(current.props.accessibilityState.selected).toBe(false);
+    expect(screen.getByLabelText('2 augusti 2026, i morgon').props.accessibilityState.selected).toBe(true);
   });
 
   it('rebuilds the open calendar with local midnights after a zone change', async () => {

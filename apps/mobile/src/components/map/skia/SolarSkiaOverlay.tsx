@@ -49,7 +49,7 @@ import { useSolarRenderNow } from '@/lib/map/useSolarRenderNow';
 import { visibleLineRange } from '@/lib/map/visible-line';
 import { canTransformSolarPath } from '@/lib/map/path-precision';
 import type { LonLat } from '@/lib/coordinates';
-import { polarBoundaryColorFor, prayerColorFor, washStopsFor } from '@/lib/solar/palette';
+import { PRAYER_STROKES, polarBoundaryColorFor, prayerColorFor, washStopsFor } from '@/lib/solar/palette';
 import { type PolarBoundary, solarParams } from '@/lib/solar/sun';
 import { useActiveScheme } from '@/theme/useColors';
 import { WASH_SKSL, washPaletteUniforms } from './washShader';
@@ -336,6 +336,7 @@ export function SolarSkiaOverlay({
             selectionAt={prayer === nextKey ? selectionAt : undefined}
             isNext={prayer === nextKey}
             imminent={prayer === imminentKey}
+            scheme={scheme}
             color={prayerColorFor(prayer, scheme)}
           />
         ))}
@@ -365,6 +366,7 @@ export function SolarSkiaOverlay({
           selectionAt={prayer === nextKey ? selectionAt : undefined}
           isNext={prayer === nextKey}
           imminent={prayer === imminentKey}
+          scheme={scheme}
           color={prayerColorFor(prayer, scheme)}
         />
       ))}
@@ -415,7 +417,7 @@ const REOPEN_MS = 220;
  *
  * Both are NATIVE MapLibre layers, so they sit under this canvas, and the wash tinted them
  * with everything else. At noon that is invisible. At Maghrib and ʿIshāʾ the wash is a
- * terracotta or a night blue at alpha 0.5–0.6, and the reader reported they could "hardly
+ * terracotta or a night blue, and the reader reported they could "hardly
  * see" their own position or a mosque. Nothing native can draw above a sibling view, so
  * instead the wash is erased (dstOut) exactly where they sit: they keep their own colour
  * at every hour, and stay native — glued to the basemap, with the mosques' zoom gating
@@ -619,6 +621,7 @@ function PrayerLine({
   isNext,
   selectionAt,
   imminent,
+  scheme,
   color,
 }: {
   polylines: LonLat[][];
@@ -633,6 +636,7 @@ function PrayerLine({
   selectionAt?: number;
   /** The next prayer inside the breathing window: the halo inhales/exhales gently. */
   imminent: boolean;
+  scheme: keyof typeof PRAYER_STROKES;
   color: string;
 }) {
   const active = polylines.length > 0;
@@ -808,7 +812,9 @@ function PrayerLine({
       breath.set(withTiming(0, { duration: 700, easing: Easing.out(Easing.quad) }));
     }
   }, [imminent, breath]);
-  const haloOpacity = useDerivedValue(() => (isNext ? 0.6 : 0.4) + breath.get() * 0.22);
+  const { edge, edgeOpacity, nextGlow, pulse } = PRAYER_STROKES[scheme];
+  const haloOpacity = useDerivedValue(() => nextGlow + breath.get() * pulse);
+  const coreWidth = isNext ? 3.4 : 2;
 
   // The comet tip leading the sweep-in: a short, bright trim window riding just behind
   // the reveal's leading edge, melting into the line as the reveal completes. Pure path
@@ -827,20 +833,32 @@ function PrayerLine({
     // The group fade multiplies the per-path opacities below, so the halo/core balance
     // is preserved all the way through a dissolve.
     <Group opacity={preview ? 1 : fade}>
-      {/* Soft Gaussian halo — a truer glow than MapLibre's line-blur. */}
+      {isNext && (
+        <Path
+          path={path}
+          style="stroke"
+          strokeCap="round"
+          strokeJoin="round"
+          color={color}
+          strokeWidth={17}
+          opacity={haloOpacity}
+          start={preview ? 0 : trimStart}
+          end={preview ? 1 : trimEnd}
+        >
+          <BlurMask blur={9} style="normal" />
+        </Path>
+      )}
       <Path
         path={path}
         style="stroke"
         strokeCap="round"
         strokeJoin="round"
-        color={color}
-        strokeWidth={isNext ? 17 : 11}
-        opacity={haloOpacity}
+        color={edge}
+        strokeWidth={coreWidth + 2}
+        opacity={edgeOpacity}
         start={preview ? 0 : trimStart}
         end={preview ? 1 : trimEnd}
-      >
-        <BlurMask blur={9} style="normal" />
-      </Path>
+      />
       {/* Crisp core. */}
       <Path
         path={path}
@@ -848,8 +866,7 @@ function PrayerLine({
         strokeCap="round"
         strokeJoin="round"
         color={color}
-        strokeWidth={isNext ? 3.4 : 2}
-        opacity={isNext ? 1 : 0.95}
+        strokeWidth={coreWidth}
         start={preview ? 0 : trimStart}
         end={preview ? 1 : trimEnd}
       />

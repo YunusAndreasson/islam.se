@@ -10,6 +10,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState,
@@ -18,15 +19,26 @@ import { AppState } from 'react-native';
 
 import type { PermissionSource } from '@/lib/analytics';
 import { trackPermissionPrompt, trackPermissionResult } from '@/lib/analytics/permission-events';
-import { useFirstRunGpsPolicy } from '@/lib/intro-context';
+import { useFirstRunGpsPolicy, useOptionalIntroStatus } from '@/lib/intro-context';
 import { isValidLatLng } from '@/lib/coordinates';
 import { acceptedGpsForResume, withinGpsHandoff } from '@/lib/first-run';
 import { useSettings } from '@/lib/settings/context';
 import type { LatLng } from '@/lib/prayer-times';
 import type { SwedishPlace } from '@/lib/places/data';
-import { allowsAutomaticGps, keepGpsFallback, readCachedFix, writeCachedFix } from './gps-cache';
+import { allowsAutomaticGps, keepGpsFallback, readStoredFix, writeCachedFix } from './gps-cache';
 import { toLocationPermissionState, type LocationPermissionState } from './permission';
+import { PlaceSearchProvider } from './place-search';
 import { type LocationSource, resolveLocation } from './resolve';
+
+// Disk coordinates have no capture time. Only a fix confirmed this session
+// can be current, and a long foreground session also needs to follow travel.
+const GPS_REFRESH_MS = 30 * 60_000;
+
+type GpsReading = { coords: LatLng; confirmedAt: number | null };
+
+function asCached(reading: GpsReading | null): GpsReading | null {
+  return reading?.confirmedAt == null ? reading : { ...reading, confirmedAt: null };
+}
 
 interface LocationContextValue {
   /** The coordinate to compute prayer times for, given current settings. */
@@ -40,6 +52,10 @@ interface LocationContextValue {
    *  place in manual, the fallback in default). Drives the map marker label. */
   place: SwedishPlace | null;
   permissionStatus: LocationPermissionState;
+  permissionBlocked: boolean;
+  locationIsCached: boolean;
+  /** Safe to replace persistent schedules with this coordinate. */
+  locationReady: boolean;
 }
 
 /** Outcome of a refresh() call, so a caller can give the right feedback: `ok` = a fresh fix
@@ -81,12 +97,16 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   // Memoised by hand (every value and callback below), and uncompilable as written: the
   // three fix paths release their guard in `finally`, which the React Compiler cannot lower.
   'use no memo';
-  const { settings, loaded } = useSettings();
+  const { settings, settingsReady } = useSettings();
   const { locationMode, manualLocation } = settings;
 
   const gpsPolicy = useFirstRunGpsPolicy();
+  const introStatus = useOptionalIntroStatus();
+  const [cacheReady, setCacheReady] = useState(false);
   const [confirmedFix, setConfirmedFix] = useState<LatLng | null>(null);
-  const [gpsCoords, setGpsCoords] = useState<LatLng | null>(null);
+  const [permissionBlocked, setPermissionBlocked] = useState(false);
+  const [reading, setReading] = useState<GpsReading | null>(null);
+  const confirmedAt = reading?.confirmedAt ?? null;
   const [resumedCandidate, setResumedCandidate] = useState<LatLng | null>(null);
   const resumeGeneration = useRef(0);
   const dismissResumedCandidate = useCallback(() => {
@@ -96,23 +116,30 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   const keepFirstRunFallback = useCallback(async () => {
     dismissResumedCandidate();
     await keepGpsFallback();
+    setCacheReady(true);
     setConfirmedFix(null);
-    setGpsCoords(null);
+    setReading(null);
   }, [dismissResumedCandidate]);
   const confirmFirstRunGps = useCallback((fix: LatLng) => {
     dismissResumedCandidate();
     setConfirmedFix(fix);
-    setGpsCoords(fix);
+    setReading({ coords: fix, confirmedAt: Date.now() });
     writeCachedFix(fix);
   }, [dismissResumedCandidate]);
   const [permissionStatus, setPermissionStatus] = useState<LocationPermissionState>('undetermined');
   const [locating, setLocating] = useState(false);
   // Guards against overlapping fixes (e.g. mount effect + a manual refresh).
   const inFlight = useRef(false);
+  const refreshActiveGps = useRef<(() => void) | null>(null);
 
   // The fix itself, once permission is known to be granted. Shared by both entry
   // points below so the prompting and non-prompting paths can never drift.
-  const fetchFix = useCallback(async (mayShowUserSettingsDialog: boolean, onFix?: (coords: LatLng) => void, candidateOnly?: boolean): Promise<GpsOutcome> => {
+  const fetchFix = useCallback(async (
+    mayShowUserSettingsDialog: boolean,
+    onFix?: (coords: LatLng) => void,
+    candidateOnly?: boolean,
+    isCurrent: () => boolean = () => true,
+  ): Promise<GpsOutcome> => {
     setLocating(true);
     let expired = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -129,11 +156,15 @@ export function LocationProvider({ children }: { children: ReactNode }) {
           maxAge: 5 * 60_000,
           requiredAccuracy: 1_000,
         }).catch(() => null);
-        if (expired) return 'error';
+        if (expired || !isCurrent()) return 'error';
         const lastCoords = last
           ? { latitude: last.coords.latitude, longitude: last.coords.longitude }
           : null;
-        if (!candidateOnly && isValidLatLng(lastCoords)) setGpsCoords(lastCoords);
+        if (!candidateOnly && isValidLatLng(lastCoords)) {
+          // On a quick resume the OS preview may predate our own fix. Keep
+          // the confirmed city on screen while the fresh request runs.
+          setReading(prev => prev?.confirmedAt != null ? prev : { coords: lastCoords, confirmedAt: null });
+        }
 
         const current = await Location.getCurrentPositionAsync({
           accuracy: Location.LocationAccuracy.Balanced,
@@ -141,19 +172,24 @@ export function LocationProvider({ children }: { children: ReactNode }) {
         });
         // Native one-shot requests cannot be cancelled. Never let a timed-out
         // request replace coordinates obtained by a later refresh.
-        if (expired) return 'error';
+        if (expired || !isCurrent()) return 'error';
         const next = { latitude: current.coords.latitude, longitude: current.coords.longitude };
         const accuracy = current.coords.accuracy;
         if (!isValidLatLng(next) || (accuracy != null && (!Number.isFinite(accuracy) || accuracy < 0))) return 'error';
+        const captured = current.timestamp ?? Date.now();
+        if (!Number.isFinite(captured) || Date.now() - captured >= GPS_REFRESH_MS) return 'error';
         onFix?.(next);
         if (!candidateOnly) {
-          setGpsCoords(next);
+          setReading({ coords: next, confirmedAt: Math.min(Date.now(), captured) });
           writeCachedFix(next);
         }
         return 'ok';
       };
-      return await Promise.race([acquire(), timeout]);
+      const outcome = await Promise.race([acquire(), timeout]);
+      if (isCurrent() && !candidateOnly && outcome !== 'ok') setReading(asCached);
+      return outcome;
     } catch {
+      if (isCurrent() && !candidateOnly) setReading(asCached);
       return 'error';
     } finally {
       expired = true;
@@ -182,9 +218,14 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       const perm = await requestPrayerLocation();
       trackPermissionResult('location', source, perm.granted, prompted);
       setPermissionStatus(perm.granted ? 'granted' : 'denied');
-      if (!perm.granted) return perm.canAskAgain === false ? 'blocked' : 'denied';
+      setPermissionBlocked(!perm.granted && perm.canAskAgain === false);
+      if (!perm.granted) {
+        setReading(asCached);
+        return perm.canAskAgain === false ? 'blocked' : 'denied';
+      }
       return await fetchFix(true, onFix, candidateOnly);
     } catch {
+      if (!candidateOnly) setReading(asCached);
       return 'error';
     } finally {
       inFlight.current = false;
@@ -205,68 +246,127 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     inFlight.current = true;
     const generation = resumeGeneration.current;
     try {
-      if (!await allowsAutomaticGps()) return;
       const perm = await Location.getForegroundPermissionsAsync();
+      if (!isCurrent()) return;
       // `granted: false` covers BOTH "not asked yet" and "refused", and conflating them
       // would make the map show a denied-state card to someone who was never asked.
       setPermissionStatus(toLocationPermissionState(perm));
-      if (!perm.granted) return;
+      setPermissionBlocked(!perm.granted && perm.canAskAgain === false);
+      if (!perm.granted) {
+        setReading(asCached);
+        return;
+      }
+      if (!await allowsAutomaticGps() || !isCurrent()) return;
       // Returning from Android's accuracy settings also triggers this refresh.
       // Only a reader-initiated lookup may open that system dialog.
       if (gpsPolicy === 'fresh') {
         const accepted = await acceptedGpsForResume();
+        if (!isCurrent()) return;
         await fetchFix(false, fix => {
           if (!isCurrent() || generation !== resumeGeneration.current) return;
           if (withinGpsHandoff(accepted, fix)) confirmFirstRunGps(fix);
           else setResumedCandidate(fix);
-        }, true);
-      } else await fetchFix(false);
+        }, true, isCurrent);
+      } else await fetchFix(false, undefined, false, isCurrent);
     } catch {
-      // An unreadable permission is not worth surfacing: the fallback already applies.
+      if (isCurrent()) setReading(asCached);
     } finally {
       inFlight.current = false;
+      // Switching back to GPS during an obsolete request skipped the new
+      // subscription's first refresh. Let that subscription take over now.
+      if (!isCurrent()) refreshActiveGps.current?.();
     }
   }, [confirmFirstRunGps, fetchFix, gpsPolicy]);
 
   // Seed from the cached fix on mount so GPS mode shows times before a new fix.
   useEffect(() => {
     let active = true;
-    void readCachedFix().then((cached) => {
-      if (active && cached) setGpsCoords((prev) => prev ?? cached);
-    });
+    let retry: ReturnType<typeof AppState.addEventListener> | undefined;
+    async function seed() {
+      try {
+        const cached = await readStoredFix();
+        if (!active) return;
+        if (cached) setReading(prev => prev ?? { coords: cached, confirmedAt: null });
+        setCacheReady(true);
+      } catch {
+        // Preserve the installed schedule if the database is temporarily locked.
+        if (active) retry = AppState.addEventListener('change', state => {
+          if (state !== 'active') return;
+          retry?.remove();
+          void seed();
+        });
+      }
+    }
+    void seed();
     return () => {
       active = false;
+      retry?.remove();
     };
   }, []);
 
-  // Fetch a fix whenever GPS mode is active AND permission is already granted, including
-  // when the app returns from system settings. This is
-  // the allowed "subscribe to an external system" effect — acquireIfPermitted only
-  // setStates inside async callbacks after awaiting the platform APIs, which the rule's
-  // static analysis can't see. It never prompts: see acquireIfPermitted.
+  const previousPolicy = useRef(gpsPolicy);
+  const hasFreshConfirmation = useEffectEvent(() =>
+    confirmedAt !== null && Date.now() - confirmedAt < GPS_REFRESH_MS);
+  // Mount, resume and expiry share one permission check and in-flight guard.
+  // Expiry changes the reading, so the request belongs to this subscription
+  // and must survive cleanup of the timer effect below.
   useEffect(() => {
-    if (!loaded || locationMode !== 'gps' || gpsPolicy === 'explicit') return;
+    const leavingIntro = previousPolicy.current !== 'normal' && gpsPolicy === 'normal';
+    previousPolicy.current = gpsPolicy;
+    if (!settingsReady || locationMode !== 'gps' || gpsPolicy === 'explicit') return;
     let current = true;
     const isCurrent = () => current;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- async GPS fetch, no synchronous setState
-    void acquireIfPermitted(isCurrent);
+    const refresh = () => { void acquireIfPermitted(isCurrent); };
+    refreshActiveGps.current = refresh;
+    // Finishing the intro switches policies. An immediate second GPS fix can
+    // replace the coordinate the reader just confirmed before the grant saves.
+    if (!leavingIntro || !hasFreshConfirmation()) refresh();
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') void acquireIfPermitted(isCurrent);
+      if (state === 'active') refresh();
     });
-    return () => { current = false; sub.remove(); };
-  }, [loaded, locationMode, gpsPolicy, acquireIfPermitted]);
+    return () => {
+      current = false;
+      refreshActiveGps.current = null;
+      sub.remove();
+    };
+  }, [settingsReady, locationMode, gpsPolicy, acquireIfPermitted]);
+
+  useEffect(() => {
+    if (!settingsReady || locationMode !== 'gps' || gpsPolicy !== 'normal' || permissionStatus !== 'granted') return;
+    const refresh = () => {
+      if (AppState.currentState === 'active') refreshActiveGps.current?.();
+    };
+    if (confirmedAt === null) {
+      const retry = setInterval(refresh, GPS_REFRESH_MS);
+      return () => clearInterval(retry);
+    }
+    // Mark an expired fix even if the app went to sleep. The foreground
+    // listener above handles returning from sleep and system settings.
+    const timer = setTimeout(() => {
+      setReading(asCached);
+      refresh();
+    }, Math.max(0, confirmedAt + GPS_REFRESH_MS - Date.now()));
+    return () => clearTimeout(timer);
+  }, [settingsReady, locationMode, gpsPolicy, permissionStatus, confirmedAt]);
 
   // Single source of truth for the manual → GPS → Stockholm resolution, shared with
   // the home-screen widget's timeline builder via ./resolve so the two never drift.
-  const readingCoords = gpsPolicy === 'normal' ? gpsCoords : confirmedFix;
+  const readingCoords = gpsPolicy === 'normal' ? reading?.coords ?? null : confirmedFix;
   const resolved = useMemo(
     () => resolveLocation(locationMode, manualLocation, readingCoords),
     [locationMode, manualLocation, readingCoords],
   );
 
+  // The map can paint a placeholder immediately. Native schedules must wait
+  // until we know the fallback is intentional or a real coordinate is ready.
+  const locationReady = resolved.source !== 'default' ||
+    (cacheReady && !reading && introStatus !== 'unknown');
   const value = useMemo<LocationContextValue>(
-    () => ({ ...resolved, permissionStatus }),
-    [resolved, permissionStatus],
+    () => ({
+      ...resolved, permissionStatus, permissionBlocked, locationReady,
+      locationIsCached: resolved.source === 'gps' && confirmedAt === null,
+    }),
+    [resolved, permissionStatus, permissionBlocked, confirmedAt, locationReady],
   );
 
   const status = useMemo<LocationStatusValue>(
@@ -276,7 +376,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
 
   return (
     <LocationContext value={value}>
-      <LocationStatusContext value={status}>{children}</LocationStatusContext>
+      <LocationStatusContext value={status}>
+        <PlaceSearchProvider>{children}</PlaceSearchProvider>
+      </LocationStatusContext>
     </LocationContext>
   );
 }

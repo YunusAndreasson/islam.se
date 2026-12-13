@@ -12,13 +12,14 @@ import { onScheduleVerified, recordSetup, type SetupInput } from './return-setup
 // the following resume. Each observation captures its own settings and clock.
 export function useReturnSetup() {
   const { settings, settingsReady } = useSettings();
-  const { coords } = useLocation();
+  const { coords, locationReady } = useLocation();
+  const ready = settingsReady && locationReady;
   const pending = useRef(Promise.resolve());
   const started = useRef(false);
   const lifecycle = useRef(0);
   const key = JSON.stringify([notificationSignature(settings), coords, settings.manualLocation]);
   const sample = useEffectEvent((reason: SetupInput['reason'], returned = false) => {
-    if (!settingsReady) return;
+    if (!ready) return;
     const foreground = AppState.currentState === 'active';
     if (!foreground && reason !== 'background') return;
     const edge = Date.now();
@@ -42,7 +43,7 @@ export function useReturnSetup() {
     }).catch(() => undefined);
   });
   useEffect(() => {
-    if (!settingsReady) return;
+    if (!ready) return;
     let seenActive = false;
     function observe(state: string | null | undefined) {
       if (state === 'active') {
@@ -64,6 +65,6 @@ export function useReturnSetup() {
     const sub = AppState.addEventListener('change', s => { if (started.current) observe(s); });
     const timer = setInterval(() => { if (started.current && seenActive) sample('resume'); }, 60_000);
     return () => { cancel(); stopListening(); started.current = false; sub.remove(); clearInterval(timer); };
-  }, [settingsReady]);
+  }, [ready]);
   useEffect(() => { if (started.current) sample('reconcile'); }, [key]);
 }

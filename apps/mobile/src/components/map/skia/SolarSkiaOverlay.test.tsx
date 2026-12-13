@@ -10,6 +10,7 @@ import { Path, Shader, Skia } from 'react-native-skia';
 import { atZoom, DUST_RADIUS_STOPS } from '@/lib/map/dust';
 import * as lineGeometry from '@/lib/map/line-geometry';
 import { type Camera, project } from '@/lib/map/projection';
+import { PRAYER_STROKES, prayerColorFor } from '@/lib/solar/palette';
 import * as theme from '@/theme/useColors';
 import * as renderClock from '@/lib/map/useSolarRenderNow';
 import * as visibility from '@/lib/map/visible-line';
@@ -145,6 +146,20 @@ it('keeps the prayer lines when shader compilation fails', async () => {
 const LINE = [{ prayer: 'dhuhr' as const, polylines: [[[18, 59], [19, 60]]] as [number, number][][] }];
 const strokes = () => allOfType(Path).filter((node) => node.props.path && node.props.strokeJoin === 'round');
 
+it.each(['light', 'dark'] as const)('keeps the %s edge under the ink and reserves glow for the next prayer', async (scheme) => {
+  jest.spyOn(theme, 'useActiveScheme').mockReturnValue(scheme);
+  const props = { lines: LINE, preview: true };
+  const view = await renderOverlay(props);
+  const color = prayerColorFor('dhuhr', scheme);
+  const { edge, edgeOpacity } = PRAYER_STROKES[scheme];
+  const colors = () => strokes().map((node) => node.props.color);
+  expect(colors()).toEqual([edge, color]);
+  expect(strokes()[0]?.props.opacity).toBe(edgeOpacity);
+  await view.rerender(overlay({ ...props, nextKey: 'dhuhr' }));
+  expect(colors()).toEqual([color, edge, color]);
+  expect(strokes()[2]?.props.strokeWidth).toBeGreaterThan(2);
+});
+
 describe('direct scrubbing contours', () => {
   it('only builds geometry for the contour that moves as the reader scrubs', async () => {
     // Each new clock instant used to recreate five empty paths alongside the one
@@ -169,7 +184,7 @@ describe('direct scrubbing contours', () => {
   it('shows the complete new line immediately and removes it when its time passes', async () => {
     const view = await renderOverlay({ preview: true });
     await view.rerender(overlay({ preview: true, lines: LINE }));
-    expect(strokes()).toHaveLength(2); // halo + core, no decorative comet pass
+    expect(strokes()).toHaveLength(2); // edge + core, no decorative comet pass
     for (const node of strokes()) expect(node.props.end).toBe(1);
     await view.rerender(overlay({ preview: true, lines: [] }));
     expect(strokes()).toHaveLength(0);
@@ -275,14 +290,14 @@ describe('upcoming prayer entrance', () => {
   it('scrubbing interrupts a pending entrance and exposes the full current path', async () => {
     const view = await renderOverlay({ lines: LINE, nextKey: 'dhuhr', entranceEnabled: false });
     await view.rerender(overlay({ lines: LINE, nextKey: 'dhuhr', preview: true }));
-    expect(strokes()).toHaveLength(2);
+    expect(strokes()).toHaveLength(3); // glow, edge, core
     for (const node of strokes()) expect(node.props.end).toBe(1);
   });
 
   it('shows the full path immediately when reduced motion is enabled', async () => {
     wrapped.useReducedMotion.mockReturnValue(true);
     await renderOverlay({ lines: LINE, nextKey: 'dhuhr' });
-    expect(strokes()).toHaveLength(2);
+    expect(strokes()).toHaveLength(3); // glow, edge, core
     for (const node of strokes()) expect(node.props.end.value).toBe(1);
   });
 });

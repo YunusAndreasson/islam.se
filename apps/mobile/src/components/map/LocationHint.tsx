@@ -26,7 +26,7 @@ import Animated, { FadeInUp, FadeOutUp, useReducedMotion } from 'react-native-re
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
-import { useLocationStatus } from '@/lib/location/context';
+import { useLocation, useLocationStatus } from '@/lib/location/context';
 import { noteLocationResolved } from '@/lib/location-hint';
 import {
   openSystemSettings,
@@ -58,6 +58,7 @@ export function LocationHint({ top, onClose }: Props) {
   const styles = useMemo(() => makeStyles(c), [c]);
   const reduceMotion = useReducedMotion();
   const { refresh } = useLocationStatus();
+  const { locationIsCached, label } = useLocation();
   const [state, setState] = useState<CardState>('ask');
   // Two taps inside one frame both read the same pre-update state, so the in-flight guard
   // has to be a ref (written synchronously) — `busy` state alone would let a double-tap
@@ -169,6 +170,7 @@ export function LocationHint({ top, onClose }: Props) {
             tint={sky.cardGlass}
             rim={c.hairline}
             size={34}
+            target="card"
           >
             <Icon name="close" size={18} color={c.inkMuted} />
           </GlassRoundButton>
@@ -195,7 +197,7 @@ export function LocationHint({ top, onClose }: Props) {
         {state === 'denied' ? (
           // Same sentence as Inställningar → Plats, so the two surfaces agree word for word.
           <Text style={styles.body}>
-            {locationDeniedMessage()}
+            {locationDeniedMessage(locationIsCached ? label : undefined)}
           </Text>
         ) : null}
 

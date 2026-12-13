@@ -124,7 +124,8 @@ export default function Qibla() {
   // watched while you rotate, is the sort of small betrayal that makes an app feel unfinished.
   // Scoped to this screen: the hook releases on unmount, and the sheet unmounts on dismiss.
   useKeepAwake();
-  const { coords } = useLocation();
+  const { coords, label, source, locationIsCached } = useLocation();
+  const origin = locationIsCached ? `Senast känd plats · ${label}` : source === 'default' ? label : null;
   const { settings } = useSettings();
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -346,9 +347,9 @@ export default function Qibla() {
         <Text
           style={styles.distance}
           numberOfLines={2}
-          accessibilityLabel={`Avstånd till Mecka: ${distance}`}
+          accessibilityLabel={`Avstånd till Mecka: ${distance}${origin ? ', ' + origin : ''}`}
         >
-          {facts}
+          {origin ? `${origin}\n${facts}` : facts}
         </Text>
 
         {/* The note slot. Its height is reserved so the instruction arriving and leaving —

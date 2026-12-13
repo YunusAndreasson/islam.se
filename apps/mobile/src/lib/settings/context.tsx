@@ -18,6 +18,7 @@ import { uuid } from 'expo';
 
 import { recoverReminderGrant, acknowledgeReminderGrant } from '../first-run';
 import { setHapticsEnabled } from '@/lib/haptics';
+import { beginNotificationPreferenceIntent } from './reminder-intent';
 import { loadSettings, saveSettings } from './store';
 import { DEFAULT_SETTINGS, type PrayerSettings } from './types';
 
@@ -129,6 +130,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   // would otherwise mutate the default for the whole app). The persist effect writes
   // the cleared settings back to storage like any other change.
   const reset = useCallback(() => {
+    beginNotificationPreferenceIntent();
     const reminderOptOutId = uuid.v4();
     edit(() => ({
       ...DEFAULT_SETTINGS,

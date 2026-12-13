@@ -101,6 +101,7 @@ const INSTANTS: { name: string; date: Date }[] = [
   { name: 'October dusk', date: new Date(Date.UTC(2026, 9, 17, 15, 40)) },
   { name: 'January night', date: new Date(Date.UTC(2026, 0, 12, 22, 0)) },
   { name: 'April dawn', date: new Date(Date.UTC(2026, 3, 20, 2, 50)) },
+  { name: 'December polar twilight', date: new Date(Date.UTC(2026, 11, 21, 10, 40)) },
   { name: 'midsummer midnight', date: new Date(Date.UTC(2026, 5, 21, 23, 0)) },
 ];
 

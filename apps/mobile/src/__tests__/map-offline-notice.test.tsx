@@ -284,7 +284,7 @@ it('places the city in front of the native map and reserves the measured intro c
   }
   // Both siblings must be in this foreground, with the city above the map and below the title.
   const layers = title.parent!.children;
-  const city = screen.getAllByText('Stockholm', { includeHiddenElements: true })
+  const city = screen.getAllByText('Stockholm (standard)', { includeHiddenElements: true })
     .find(node => node.props.style && !node.props.accessibilityRole && node.parent?.parent?.props.pointerEvents === 'none');
   expect(city).toBeDefined();
   const cityFrame = city!.parent!.parent!;

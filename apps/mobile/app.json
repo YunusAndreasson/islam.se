@@ -2,18 +2,14 @@
   "expo": {
     "name": "islam.se",
     "slug": "islam-se-mobile",
-    "version": "1.3.16",
+    "version": "1.3.18",
     "orientation": "portrait",
     "scheme": "islamse",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/images/icon.png",
     "ios": {
       "supportsTablet": false,
-      "icon": {
-        "light": "./assets/images/icon.png",
-        "dark": "./assets/images/icon.png",
-        "tinted": "./assets/images/ios-tinted.png"
-      },
+      "icon": "./assets/images/Islam.icon",
       "bundleIdentifier": "se.islam.mobile",
       "buildNumber": "31",
       "infoPlist": {
@@ -74,12 +70,13 @@
       [
         "expo-splash-screen",
         {
+          "ios": {
+            "image": "./assets/images/launch-transparent.png",
+            "imageWidth": 1
+          },
           "backgroundColor": "#ece6d8",
           "dark": {
             "backgroundColor": "#1d2233"
-          },
-          "android": {
-            "image": "./assets/images/launch-transparent.png"
           }
         }
       ],

@@ -15,7 +15,6 @@
 // credits belong; everything above it is human-facing.
 import { useMemo } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NavRow } from '@/components/settings/NavRow';
 import { SettingSection } from '@/components/settings/SettingSection';
@@ -56,7 +55,7 @@ export default function Om() {
   const terrain = TERRAIN_PROVIDER === 'aws' ? { name: 'AWS Terrain Tiles', url: AWS_TERRAIN_URL } : null;
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.screen}>
       {/* Pushed in from Settings — back returns to the Settings sheet. */}
       <ModalBar variant="back" fallback="/installningar" />
       <ScrollView contentContainerStyle={styles.content}>
@@ -137,13 +136,13 @@ export default function Om() {
           .
         </Text>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 function makeStyles(c: Palette) {
   return StyleSheet.create({
-    safe: { flex: 1, backgroundColor: c.paper },
+    screen: { flex: 1, backgroundColor: c.paper },
     content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
 
     // --- Masthead -------------------------------------------------------

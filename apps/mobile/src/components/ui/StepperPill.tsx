@@ -15,7 +15,7 @@
 // No haptic here: each caller (the dock's day or DayPicker's month) fires
 // its own hapticSelection, and a second one in the component would double the tick.
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { I18nManager, Pressable, StyleSheet, View } from 'react-native';
 
 import { type Palette, radius } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
@@ -70,7 +70,7 @@ function Half({
       accessibilityState={{ disabled }}
       style={({ pressed }) => [styles.half, disabled && styles.off, pressed && styles.pressed]}
     >
-      <Icon name={direction === 1 ? 'chevronRight' : 'chevronLeft'} size={26} color={c.accent} />
+      <Icon name={(direction === 1) !== I18nManager.isRTL ? 'chevronRight' : 'chevronLeft'} size={26} color={c.accent} />
     </Pressable>
   );
 }

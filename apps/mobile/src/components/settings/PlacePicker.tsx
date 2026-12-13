@@ -14,6 +14,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   type ListRenderItemInfo,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -204,6 +205,8 @@ export function PlacePicker({ selected, onPick, children }: Props) {
         initialScrollIndex={flexibleRows || query ? undefined : initialIndex}
         initialNumToRender={20}
         windowSize={11}
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.listContent}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
