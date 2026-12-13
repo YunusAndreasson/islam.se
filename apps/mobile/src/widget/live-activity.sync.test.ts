@@ -76,6 +76,16 @@ const BEFORE_MAGHRIB = ref.maghrib.getTime() - 30 * 60 * 1000;
 describe('applyPrayerActivity', () => {
   beforeEach(() => resetLiveActivityStateForTests());
 
+  it('hands off to the alarm at wake-up and restores normal dismissal after a skip', async () => {
+    const { api, instances } = fakeApi();
+    const props = propsAt(ref.fajr.getTime() - 1800000);
+    const wakeAt = ref.fajr.getTime() - 600000;
+    await applyPrayerActivity(api, props, { canStart: true, wakeAt });
+    expect(first(instances).dismissAt?.getTime()).toBe(wakeAt);
+    await applyPrayerActivity(api, props);
+    expect(first(instances).dismissAt?.getTime()).toBe(ref.fajr.getTime());
+  });
+
   // Also clean up any legacy active banner encountered after its prayer.
   it('ends the activity once the prayer it counted down to has passed', async () => {
     const { api, instances } = fakeApi();

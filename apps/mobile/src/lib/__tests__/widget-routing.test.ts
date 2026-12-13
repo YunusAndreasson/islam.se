@@ -13,15 +13,15 @@ describe('prayer widget links', () => {
   // Warm widget taps must unwind that stack, while cold taps retain onboarding.
   it('dismisses to the existing prayer screen and consumes warm widget links', () => {
     expect(redirectSystemPath({ path: url, initial: false })).toBeNull();
-    expect(dismissTo).toHaveBeenCalledWith('/bonetider');
+    expect(dismissTo).toHaveBeenCalledWith('/bonetider?shortcut=times');
     expect(router.push).not.toHaveBeenCalled();
   });
 
   it.each(['calendar', 'qibla', 'manen'])('passes %s through the map gate', shortcut => {
     const path = url + '?shortcut=' + shortcut;
-    expect(redirectSystemPath({ path, initial: true })).toBe('/?preview=' + shortcut);
+    expect(redirectSystemPath({ path, initial: true })).toBe('/?shortcut=' + shortcut);
     expect(redirectSystemPath({ path, initial: false })).toBeNull();
-    expect(dismissTo).toHaveBeenCalledWith(`/bonetider?preview=${shortcut}`);
+    expect(dismissTo).toHaveBeenCalledWith(`/bonetider?shortcut=${shortcut}`);
     expect(redirectSystemPath({ path: url + '?shortcut=other', initial: true })).toBe('/');
   });
 
@@ -36,17 +36,17 @@ describe('prayer widget links', () => {
     expect(dismissTo).not.toHaveBeenCalled();
   });
 
-  it('preserves row intent across onboarding and warm dismissal, discarding malformed targets', () => {
-    const path = url + '?preview=2026-10-17/isha';
-    expect(redirectSystemPath({ path, initial: true })).toBe('/?preview=2026-10-17%2Fisha');
-    expect(redirectSystemPath({ path: path.replace('/isha', '%2Fisha'), initial: false })).toBeNull();
-    expect(dismissTo).toHaveBeenCalledWith('/bonetider?preview=2026-10-17%2Fisha');
-    expect(redirectSystemPath({ path: url + '?preview=2026-10-17/sunrise', initial: true })).toBe('/');
-  });
+  it.each(['2026-10-17/isha', '2026-10-17%2Fisha', '2026-10-17/sunrise', 'bad'])(
+    'opens live prayer times even for an installed widget preview link %s', value => {
+      const path = url + '?preview=' + value;
+      expect(redirectSystemPath({ path, initial: true })).toBe('/');
+      expect(redirectSystemPath({ path, initial: false })).toBeNull();
+      expect(dismissTo).toHaveBeenCalledWith('/bonetider?shortcut=times');
+    });
 
   it('falls back to Router handling if navigation is not ready', () => {
     dismissTo.mockImplementationOnce(() => { throw new Error('navigator not ready'); });
-    expect(redirectSystemPath({ path: `${url}?source=widget`, initial: false })).toBe('/bonetider');
+    expect(redirectSystemPath({ path: `${url}?source=widget`, initial: false })).toBe('/bonetider?shortcut=times');
   });
 });
 

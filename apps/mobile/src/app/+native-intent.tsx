@@ -22,17 +22,16 @@ export function redirectSystemPath({ path, initial }: { path: string; initial: b
   } else if (path !== PRAYER_COUNTDOWN_URL) {
     return path;
   }
-  const preview = url.searchParams.get('preview');
-  const shortcut = url.pathname === '/widget/prayer-times' && url.searchParams.get('shortcut');
-  const query = shortcut === 'calendar' || shortcut === 'qibla' || shortcut === 'manen'
-    ? `preview=${shortcut}`
-    : preview && /^\d{4}-\d{2}-\d{2}\/(fajr|dhuhr|asr|maghrib|isha)$/.test(preview)
-    ? `preview=${encodeURIComponent(preview)}` : '';
-  if (initial) return query ? `/?${query}` : '/';
-  // A calendar opened from Månen is controlled by a route parameter. Close it on a countdown tap.
+  // Installed widgets can still send a dated preview on the tile or a row.
+  // Ignore it here so every widget version opens the saved, live timetable.
+  const shortcut = url.searchParams.get('shortcut');
+  const target = shortcut === 'calendar' || shortcut === 'qibla' || shortcut === 'manen'
+    ? shortcut : 'times';
+  if (initial) return target === 'times' ? '/' : `/?shortcut=${target}`;
+  // A warm launch must also clear any city, day or prayer being previewed.
   const destination = path === PRAYER_COUNTDOWN_URL
     ? '/bonetider?calendar=closed'
-    : query ? `/bonetider?${query}` as const : '/bonetider';
+    : `/bonetider?shortcut=${target}` as const;
   try {
     router.dismissTo(destination);
     return null;

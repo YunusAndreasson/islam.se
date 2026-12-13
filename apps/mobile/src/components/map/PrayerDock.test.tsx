@@ -12,6 +12,7 @@ import {
   NIGHT_SWEDISH_NAMES,
 } from '@/lib/night-times';
 import { makeTimelineWarp } from '@/lib/timeline-warp';
+import * as alarms from '@/lib/fajr-alarm';
 import * as prayerTimes from '@/lib/prayer-times';
 import { computePrayerTimes, PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
@@ -354,7 +355,7 @@ describe('PrayerDock day navigation', () => {
     expect(screen.getByLabelText('Återgå till i dag')).toBeTruthy();
   });
 
-  it('names the occurrence day beside the time, omitting today', async () => {
+  it('names the occurrence day beside the prayer, omitting today', async () => {
     await render(<PrayerDock {...dockProps(false)} />);
     expect(screen.queryByText('i dag')).toBeNull(); // today needs no label
 
@@ -363,6 +364,28 @@ describe('PrayerDock day navigation', () => {
     await render(<PrayerDock {...props} next={{ key: 'asr', at: tomorrow + 3_600_000, nextDay: false }} />);
     expect(screen.getByText('i morgon')).toBeTruthy();
   });
+
+  it.each([[390, 1], [320, 1.3], [320, 2]])(
+    'keeps tomorrow beside Fajr and weather outside the heading at width %i and text scale %s',
+    async (width, fontScale) => {
+      const window = { width, height: 640, scale: 2, fontScale };
+      Dimensions.set({ window, screen: window });
+      const props = dockProps(false);
+      const at = () => ({ temperature: -13, icon: 'snow' as const, condition: 'Snöfall' });
+      await render(<PrayerDock {...props} locationLabel="Örnsköldsvik"
+        next={{ key: 'fajr', at: props.clock.dayStart + props.clock.dayLength + 5 * 3_600_000, nextDay: true }}
+        forecast={{ at, journey: at, created: NOW }} />);
+      const summary = within(screen.getByTestId('dock-summary'));
+      const heading = within(summary.getByTestId('dock-prayer-heading'));
+      expect(heading.getByText('Fajr')).toBeTruthy();
+      expect(heading.getByText('i morgon')).toBeTruthy();
+      expect(heading.queryByText('−13°')).toBeNull();
+      expect(summary.getAllByText('i morgon')).toHaveLength(1);
+      expect(summary.getByText('−13°')).toBeTruthy();
+      expect(summary.getByText('Örnsköldsvik')).toBeTruthy();
+      expect(summary.getByText('05:00')).toBeTruthy();
+    },
+  );
 
   it('displays one unambiguous date after Isha on a future day', async () => {
     const evening = NOW + 2 * 86_400_000 + 8 * 3_600_000;
@@ -851,6 +874,20 @@ describe('PrayerDock open height follows the schedule it measured', () => {
     expect(reported).toBe(DOCK_COLLAPSED_BASE + SCHEDULE_FALLBACK_HEIGHT);
   });
 
+  it('keeps map space above a long timetable on a compact phone', async () => {
+    const window = { width: 375, height: 667, scale: 2, fontScale: 1 };
+    Dimensions.set({ window, screen: window });
+    const report = jest.fn<(open: boolean, height: number) => void>();
+    await render(<PrayerDock {...dockProps(true)} onExpandedChange={report} />);
+    await measure(480);
+    const [, height] = last(report.mock.calls, 'expanded height');
+    expect(window.height - height).toBeGreaterThan(200);
+    expect(screen.getByTestId('dock-schedule-scroll').props.scrollEnabled).toBe(true);
+    await measure(240);
+    expect(report).toHaveBeenLastCalledWith(true, DOCK_COLLAPSED_BASE + 240);
+    expect(screen.getByTestId('dock-schedule-scroll').props.scrollEnabled).toBe(false);
+  });
+
   it('re-reports the height when the block changes size while open', async () => {
     const onExpandedChange = jest.fn<(open: boolean, height: number) => void>();
     await render(<PrayerDock {...dockProps(true)} onExpandedChange={onExpandedChange} />);
@@ -1156,4 +1193,23 @@ it('includes weather in the prayer row without changing its timeline action', as
   expect(within(screen.getByTestId('dock-summary')).getByText('−3°')).toBeTruthy();
   await fireEvent.press(row);
   expect(props.onPrayer).toHaveBeenCalledWith({ key: 'fajr', at: props.times.fajr.getTime() });
+});
+
+it('keeps the Fajr wake action separate from prayer selection, hidden for a city preview', async () => {
+  const kit = jest.replaceProperty(alarms, 'alarmKit', { supported: true } as alarms.AlarmBridge);
+  try {
+    const props = dockProps(true);
+    const next = { key: 'fajr' as const, at: NOW + 16 * 3600000, nextDay: true };
+    const view = await render(<PrayerDock {...props} next={next} />);
+    const label = 'Ställ in larm för nästa Fajr';
+    await fireEvent.press(screen.getByLabelText(label));
+    expect(router.push).toHaveBeenCalledWith('/fajr-larm');
+    expect(props.onPrayer).not.toHaveBeenCalled();
+    await view.rerender(<PrayerDock {...props} next={next} previewingPlace />);
+    expect(screen.queryByLabelText(label)).toBeNull();
+    await view.rerender(<PrayerDock {...props} clock={{ ...props.clock, now: props.times.fajr.getTime() - 600000 }} />);
+    expect(screen.getByLabelText(label)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: /^Fajr / }));
+    expect(props.onPrayer).toHaveBeenCalledTimes(1);
+  } finally { kit.restore(); }
 });

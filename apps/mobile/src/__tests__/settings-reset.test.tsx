@@ -35,6 +35,7 @@ const MUTATION: Partial<PrayerSettings> = {
   locationMode: 'manual',
   manualLocation: { name: 'Malmö', latitude: 55.605, longitude: 13.0038 },
   adjustments: { fajr: 5, sunrise: 0, dhuhr: -3, asr: 0, maghrib: 2, isha: 0 },
+  fajrAlarm: { daily: true, lead: 10, exception: { day: '2031-12-14', lead: null } },
   notifications: {
     enabled: true,
     prayers: { fajr: false, dhuhr: true, asr: false, maghrib: true, isha: false },
@@ -69,6 +70,7 @@ function Probe() {
       <Text testID="aliases">
         {JSON.stringify({
           adjustments: settings.adjustments === DEFAULT_SETTINGS.adjustments,
+          fajrAlarm: settings.fajrAlarm === DEFAULT_SETTINGS.fajrAlarm,
           notifications: settings.notifications === DEFAULT_SETTINGS.notifications,
           prayers: settings.notifications.prayers === DEFAULT_SETTINGS.notifications.prayers,
           lead: settings.notifications.lead === DEFAULT_SETTINGS.notifications.lead,
@@ -160,6 +162,7 @@ describe('Inställningar — the "Återställ appens standard" button', () => {
     // live objects — see its comment for why it cannot be measured out here).
     expect(aliases()).toEqual({
       adjustments: false,
+      fajrAlarm: false,
       notifications: false,
       prayers: false,
       lead: false,

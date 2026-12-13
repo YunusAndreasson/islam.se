@@ -4,6 +4,7 @@
 import { useEffect, useEffectEvent } from 'react';
 import { AppState, Platform } from 'react-native';
 
+import { useAlarmStatus } from '@/lib/fajr-alarm';
 import { useDeviceClockRevision } from '@/lib/device-zone';
 import type { LatLng } from '@/lib/prayer-times';
 import { computeSignature, notificationSignature } from '@/lib/settings/compute-signature';
@@ -21,7 +22,8 @@ export function usePrayerActivitySync(
   // These surfaces show no Hijri date and use the native environment's appearance.
   // Cosmetic widget changes must not rebuild their payloads or restart their timers.
   const signature = Platform.OS === 'ios' ? computeSignature(settings) : notificationSignature(settings);
-  const key = `${signature}|${coords.latitude},${coords.longitude}`;
+  const { active, confirmed } = useAlarmStatus();
+  const key = `${active}|${confirmed[0]?.at}|${signature}|${coords.latitude},${coords.longitude}`;
   const reconcile = useEffectEvent((foreground: boolean) => {
     const now = Date.now();
     // Keep cancellation on startup/resume, but disabled Android reminders

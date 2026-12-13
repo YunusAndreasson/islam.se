@@ -157,6 +157,8 @@ const ICONS = {
   rotateLeft: { ios: 'arrow.counterclockwise', android: 'rotate_left', ink: 0.79 },
   turnAround: { ios: 'arrow.uturn.left', android: 'u_turn_left', ink: 0.75 },
   // Alerts
+  alarm: { ios: 'alarm', android: 'alarm', ink: 0.84 },
+  alarmSet: { ios: 'alarm.fill', android: 'alarm_on', ink: 0.84 },
   notificationsOff: { ios: 'bell', android: 'notifications', ink: 0.81 },
   notificationsOn: { ios: 'bell.badge.fill', android: 'notifications_active', ink: 0.83 },
   // The adhan preview in Påminnelser (lib/adhan-audio). No MaterialIcons predecessor to

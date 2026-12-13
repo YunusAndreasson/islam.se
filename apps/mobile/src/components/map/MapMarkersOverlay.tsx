@@ -126,7 +126,7 @@ export function MapMarkersOverlay({
           lines stop here?" gap into a labelled phenomenon. */}
       {polarBoundary != null && (
         <PolarBoundaryLabel boundary={polarBoundary} camera={camera} scheme={scheme}
-          headerBottom={headerBottom} bottomInset={bottomInset} />
+          headerBottom={headerBottom} bottomInset={bottomInset} dockTravel={dockTravel} />
       )}
     </View>
   );
@@ -141,7 +141,9 @@ function PolarBoundaryLabel({
   scheme,
   headerBottom,
   bottomInset,
+  dockTravel,
 }: {
+  dockTravel?: SharedValue<number>;
   bottomInset: number;
   headerBottom: number;
   boundary: PolarBoundary;
@@ -164,7 +166,7 @@ function PolarBoundaryLabel({
     const left = p.x - width / 2;
     const bottom = p.y - 18;
     const top = bottom - height;
-    const fits = width > 0 && height > 0 && top >= headerBottom && bottom <= cam.height - bottomInset
+    const fits = width > 0 && height > 0 && top >= headerBottom && bottom <= cam.height - bottomInset - (dockTravel?.get() ?? 0)
       && left >= 0 && left + width <= cam.width;
     return { opacity: fits ? 1 : 0, transform: [{ translateX: left }, { translateY: top }] };
   });

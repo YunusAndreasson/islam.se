@@ -122,6 +122,18 @@
     "1.3.27": {
       "ios": "b024c83ac4c19d32b31ee2d23e0fb4cfb15be218",
       "android": "b838134648df2f3a53ea94fa1506d7d9762a58d7"
+    },
+    "1.3.28": {
+      "ios": "491beaa528f154f81c7fd262fbf275aa18aa6423",
+      "android": "f9ade9f7132b40f49434edf37d5183e722a3c085"
+    },
+    "1.3.29": {
+      "ios": "57da363119771365962c1f522eedefb70aae4b6c",
+      "android": "7575e62b4cc670d94890d134b2f812f5baae620d"
+    },
+    "1.3.30": {
+      "ios": "3a7a024aad4188f55523a5b9c145a9548ad619fe",
+      "android": "174239bf806b3f52dddaa853951468a880459e6d"
     }
   }
 }

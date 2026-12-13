@@ -4,7 +4,7 @@ import { relativeDayLabel } from './relative-day';
 import { startOfZoneDay } from './zone-time';
 
 // A timetable's Fajr can be this evening, and its Isha can fall after midnight.
-// Keep one date beside the displayed time, independent of the selected timetable.
+// Label the prayer by its actual day, independent of the selected timetable.
 export function prayerDayLabel(at: number, todayStart: number) {
   const offset = Math.round((startOfZoneDay(at) - todayStart) / 86_400_000);
   return offset === 0 ? null : relativeDayLabel(offset);

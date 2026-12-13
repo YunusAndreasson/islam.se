@@ -1,15 +1,11 @@
 import { expect, it } from '@jest/globals';
 import { computePrayerTimes } from './prayer-times';
-import { adjacentPrayer, prayerDateKey, widgetPrayer } from './prayer-preview';
+import { adjacentPrayer, prayerDateKey } from './prayer-preview';
 import { DEFAULT_SETTINGS } from './settings/types';
 
-it('validates the display date at midnight and rejects extra components and sunrise', () => {
+it('resolves the display date at midnight', () => {
   const now = Date.parse('2026-03-28T23:05:00Z');
   expect(prayerDateKey(now)).toBe('2026-03-29');
-  expect(widgetPrayer('2026-03-29/isha', now)).toBe('isha');
-  for (const invalid of [null, '2026-03-28/isha', '2026-03-29/sunrise', '2026-03-29/isha/foo', '2026-03-29/foo']) {
-    expect(widgetPrayer(invalid, now)).toBeUndefined();
-  }
 });
 
 it('steps strictly in time, skipping markers and missing times across overlapping schedules', () => {

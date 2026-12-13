@@ -9,14 +9,6 @@ export function prayerDateKey(ms: number): string {
   return [y, String(mo).padStart(2, '0'), String(d).padStart(2, '0')].join('-');
 }
 
-// An expired widget must never silently open a different day's prayer.
-export function widgetPrayer(value: unknown, now: number): PrayerKey | undefined {
-  if (typeof value !== 'string') return;
-  const [day, key, ...extra] = value.split('/');
-  if (extra.length || day !== prayerDateKey(now)) return;
-  return PRAYER_ORDER.find(k => k !== 'sunrise' && k === key);
-}
-
 // Schedules can overlap at high latitudes. Compare absolute instants across
 // all three dates instead of stepping through array indices.
 export function adjacentPrayer(

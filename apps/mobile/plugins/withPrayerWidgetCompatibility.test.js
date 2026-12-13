@@ -28,9 +28,13 @@ it('generates the same widget kind on both sides of the iOS 17 boundary', async 
     expect(bundle).toContain('PrayerControlBundle.main()');
     expect(bundle).toContain('@available(iOS 18.0, *)\nstruct PrayerControlBundle');
     expect(bundle).toContain('QiblaControl()');
+    expect(bundle).toContain('FajrActivity()');
+    expect(widget).toContain('AlarmAttributes<FajrMetadata>');
+    expect(widget).toContain('struct StopFajr: LiveActivityIntent');
     expect(bundle).toContain('PrayerRing(date: entry.date, props: entry.props)');
     expect(widget).toContain('PrayerRing(date: entry.date, props: entry.props)');
     expect(widget).toContain('PrayerTimesWidgetTimelineEntry.scheduled(');
+    expect(widget).toContain('if family == .accessoryRectangular && sample != "seconds" { continue }');
     expect(widget).toContain('var relevance: TimelineEntryRelevance?');
     expect(widget).toContain('Circle().trim(');
     expect(widget).not.toContain('ProgressView(');

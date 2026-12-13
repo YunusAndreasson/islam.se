@@ -152,7 +152,7 @@ import { polarBoundaryFor } from '@/lib/solar/sun';
 import { LIVE_TICK_MS, useSolarClock } from '@/lib/solar/useSolarClock';
 import { addZoneDays, startOfZoneDay, zoneDayLength, zonePrayerDate } from '@/lib/zone-time';
 import { activeFajrEnd, cityComparison } from '@/lib/prayer-summary';
-import { adjacentPrayer, widgetPrayer, type PrayerSelection } from '@/lib/prayer-preview';
+import { adjacentPrayer, type PrayerSelection } from '@/lib/prayer-preview';
 import { PRAYER_COUNTDOWN_URL } from '@/widget/links';
 import { motion, radius, space, type } from '@/theme/tokens';
 import { skyChromeAt } from '@/lib/solar/sky-chrome';
@@ -369,7 +369,7 @@ async function pickOffer(
 
 export default function Bonetider() {
   const router = useRouter();
-  const { calendar, preview: widgetTarget } = useLocalSearchParams<{ calendar?: string; preview?: string }>();
+  const { calendar, shortcut: widgetTarget } = useLocalSearchParams<{ calendar?: string; shortcut?: string }>();
   const scheme = useActiveScheme();
   const colors = useColors();
   const cameraRef = useRef<CameraRef>(null);
@@ -1263,9 +1263,9 @@ export default function Bonetider() {
   const localWeather = previewPlace || !locationIsFallback ? forecast : undefined;
   const conditions = localWeather?.at(clock.now);
 
-  function selectPrayer(event: PrayerSelection, fromWidget = false, scheduleStart?: number) {
+  function selectPrayer(event: PrayerSelection, scheduleStart?: number) {
     if (!Number.isFinite(event.at)) return;
-    const point = fromWidget ? coords : previewPlace ?? coords;
+    const point = previewPlace ?? coords;
     const from = cam.get();
     const top = insets.top + navLaneTop + 40;
     const bottom = fitPadding.bottom + dockTravel.get() + 24;
@@ -1277,7 +1277,7 @@ export default function Bonetider() {
         duration: reduceMotion ? 0 : cameraTravelMs(from, target),
       });
     }
-    if (!fromWidget && (selectedPrayer?.key !== event.key || selectedPrayer.at !== event.at)) hapticSelection();
+    if (selectedPrayer?.key !== event.key || selectedPrayer.at !== event.at) hapticSelection();
     setSelection({ ...event, scheduleStart: scheduleStart ?? clock.dayStart });
     clock.previewInstant(event.at);
   }
@@ -1286,37 +1286,23 @@ export default function Bonetider() {
     const days: Parameters<typeof adjacentPrayer>[0] = preview ? [preview.yesterday, preview.times, preview.tomorrow]
       : [previousTimes, userTimes, tomorrowTimes];
     const event = adjacentPrayer(days, clock.now, direction);
-    if (event) selectPrayer(event, false, addZoneDays(clock.dayStart, event.scheduleOffset));
+    if (event) selectPrayer(event, addZoneDays(clock.dayStart, event.scheduleOffset));
   }
 
-  const openWidgetPrayer = useEffectEvent(() => {
-    const now = Date.now();
-    const key = widgetPrayer(widgetTarget, now);
-    router.setParams({ preview: undefined, calendar: undefined });
-    finishLookup();
-    setSearch(null);
-    cityPreview.close(true);
-    setSelectedMosque(null);
-    setSelectedBurialGround(null);
-    setLineMessage(null);
-    prayerDockRef.current?.dismissCalendar();
+  const openWidgetShortcut = useEffectEvent(() => {
+    router.setParams({ shortcut: undefined, calendar: undefined });
+    returnToLive();
     if (widgetTarget === 'calendar') {
       router.setParams({ calendar: 'open' });
-      return;
-    }
-    if (widgetTarget === 'manen' || widgetTarget === 'qibla') {
+    } else if (widgetTarget === 'manen' || widgetTarget === 'qibla') {
       router.push(widgetTarget === 'manen' ? '/manen' : '/qibla');
-      return;
     }
-    const at = key && computePrayerTimes(coords, zonePrayerDate(now), settings)[key].getTime();
-    if (key && typeof at === 'number' && Number.isFinite(at)) selectPrayer({ key, at }, true, startOfZoneDay(now));
-    else clock.reset();
   });
   useEffect(() => {
     if (!widgetTarget || !mapActive || !settingsLoaded || firstRun || mapLessonPending) return;
     // Allow the native stack to finish dismissing before targeting the dock.
     // Cancel a pending handoff if a newer link replaces it or focus is lost.
-    const frame = requestAnimationFrame(() => openWidgetPrayer());
+    const frame = requestAnimationFrame(() => openWidgetShortcut());
     return () => cancelAnimationFrame(frame);
   }, [widgetTarget, mapActive, settingsLoaded, firstRun, mapLessonPending]);
 
@@ -2070,7 +2056,7 @@ export default function Bonetider() {
           dockTravel={firstRun || mapLessonPending ? undefined : dockTravel}
           bottomInset={(firstRun ? readingHeight + insets.bottom : collapsedDock) + 24}
           nextKey={appointment?.key ?? nextKey}
-          polarBoundary={introMeasured && !placeCardOpen && !dockExpanded ? polarBoundary : null}
+          polarBoundary={introMeasured && !placeCardOpen ? polarBoundary : null}
         />
       )}
 

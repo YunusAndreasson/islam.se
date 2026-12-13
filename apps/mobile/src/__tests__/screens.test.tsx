@@ -6,7 +6,6 @@ import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as ExpoRouter from 'expo-router';
 import { router, useLocalSearchParams } from 'expo-router';
-import { prayerDateKey } from '@/lib/prayer-preview';
 import * as Updates from 'expo-updates';
 import * as WebBrowser from 'expo-web-browser';
 import type { ReactElement, ReactNode } from 'react';
@@ -547,11 +546,11 @@ describe('tab screens', () => {
 
   it.each(['qibla', 'manen', 'calendar'])('opens the %s widget shortcut from the map', async target => onForegroundMap(async flushFrame => {
     const params = jest.mocked(useLocalSearchParams);
-    params.mockReturnValue({ preview: target });
+    params.mockReturnValue({ shortcut: target });
     try {
       await renderSettled(withProviders(<Bonetider />));
       await flushFrame();
-      expect(router.setParams).toHaveBeenCalledWith({ preview: undefined, calendar: undefined });
+      expect(router.setParams).toHaveBeenCalledWith({ shortcut: undefined, calendar: undefined });
       if (target === 'calendar') expect(router.setParams).toHaveBeenCalledWith({ calendar: 'open' });
       else expect(router.push).toHaveBeenCalledWith(target === 'qibla' ? '/qibla' : '/manen');
     } finally {
@@ -559,23 +558,26 @@ describe('tab screens', () => {
     }
   }));
 
-  it('opens the widget prayer, steps between prayers and releases preview on reset', async () => onForegroundMap(async flushFrame => {
+  it('returns to live time when a widget tap interrupts an in-app prayer preview', async () => onForegroundMap(async flushFrame => {
     const params = jest.mocked(useLocalSearchParams);
-    params.mockReturnValue({ preview: prayerDateKey(Date.now()) + '/dhuhr' });
+    params.mockReturnValue({});
     try {
       await renderSettled(withProviders(<Bonetider />));
       const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
-      await flushFrame();
+      await act(() => dock().onPrayer({ key: 'dhuhr', at: dock().times.dhuhr.getTime() }));
       expect(dock().clock.mode).toBe('scrub');
-      expect(dock().clock.now).toBe(dock().times.dhuhr.getTime());
-      expect(router.setParams).toHaveBeenCalledWith({ preview: undefined, calendar: undefined });
-      params.mockReturnValue({});
       await act(() => dock().onStepPrayer(-1));
       expect(dock().clock.now).toBe(dock().times.fajr.getTime());
       await act(() => dock().onStepPrayer(1));
       expect(dock().clock.now).toBe(dock().times.dhuhr.getTime());
-      await fireEvent.press(screen.getByLabelText('Återgå till nu'));
+
+      params.mockReturnValue({ shortcut: 'times' });
+      await screen.rerender(withProviders(<Bonetider />));
+      await flushFrame();
+      expect(router.setParams).toHaveBeenCalledWith({ shortcut: undefined, calendar: undefined });
       expect(dock().clock.mode).toBe('live');
+      expect(dock().clock.dayOffset).toBe(0);
+      expect(screen.queryByLabelText('Återgå till nu')).toBeNull();
     } finally {
       params.mockReturnValue({});
     }
@@ -855,6 +857,29 @@ describe('tab screens', () => {
       await fireEvent.press(screen.getByLabelText('Tillbaka till kartan'));
       await waitFor(() => expect(location()).toBe(local), { timeout: 3000 });
     })));
+
+  it('preserves the zoomed map when the prayer dock opens, grows and closes', async () =>
+    onForegroundMap(async () => {
+      await renderSettled(withProviders(<Bonetider />));
+      const map = screen.getByTestId('sweden-map');
+      await fireEvent(map, 'regionDidChange', { nativeEvent: {
+        zoom: 12, bounds: [18, 59, 18.02, 59.02], userInteraction: true,
+      } });
+      await fireEvent(map, 'didFinishRenderingMapFully');
+      const camera = () => first(hostsOfType('Camera'), 'camera').props.initialViewState;
+      const initial = camera();
+      const native = NativeCamera as unknown as { __last: Record<string, jest.Mock> };
+      const api = native.__last;
+      for (const move of Object.values(api)) move.mockClear();
+      const toggle = () => fireEvent(screen.getByTestId('prayer-dock-toggle'), 'accessibilityTap');
+      await toggle();
+      await fireEvent(screen.getByTestId('dock-schedule'), 'layout', { nativeEvent: { layout: { height: 720 } } });
+      expect(camera()).toEqual(initial);
+      await toggle();
+      expect(camera()).toEqual(initial);
+      expect(native.__last).toBe(api);
+      for (const move of Object.values(api)) expect(move).not.toHaveBeenCalled();
+    }));
 
   it('nudges a covered mosque above its card once and leaves the zoom alone', async () =>
     onForegroundMap(async flushFrame => {

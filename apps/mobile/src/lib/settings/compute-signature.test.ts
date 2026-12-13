@@ -30,6 +30,7 @@ const TIME_AFFECTING_KEYS = [
 const COSMETIC_KEYS = [
   'hijriOffset',
   'notifications',
+  'fajrAlarm',
   'locationMode',
   'manualLocation',
   'theme',
@@ -65,6 +66,7 @@ const ALT: PrayerSettings = {
   adjustments: { fajr: 7, sunrise: 1, dhuhr: 2, asr: 3, maghrib: 4, isha: 5 },
   rounding: 'up',
   hijriOffset: 1,
+  fajrAlarm: { daily: true, lead: 5, exception: null },
   notifications: {
     enabled: true,
     prayers: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },

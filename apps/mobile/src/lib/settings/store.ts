@@ -161,6 +161,18 @@ function sanitizeNotificationSounds(value: unknown): PerPrayerSlot<NotificationS
   return out;
 }
 
+function sanitizeAlarm(value: unknown): PrayerSettings['fajrAlarm'] {
+  const valid = (n: unknown): n is number => typeof n === 'number' && n >= 0 && n <= 60 && n % 5 === 0;
+  if (!isRecord(value) || !valid(value.lead)) return DEFAULT_SETTINGS.fajrAlarm;
+  const once = value.exception;
+  return {
+    daily: value.daily === true,
+    lead: value.lead,
+    exception: isRecord(once) && typeof once.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(once.day)
+      && (valid(once.lead) || once.lead === null) ? { day: once.day, lead: once.lead } : null,
+  };
+}
+
 function sanitizeSettings(parsed: unknown): PrayerSettings {
   const raw = isRecord(parsed) ? parsed : {};
   const rawNotifications = isRecord(raw.notifications) ? raw.notifications : {};
@@ -182,6 +194,7 @@ function sanitizeSettings(parsed: unknown): PrayerSettings {
       HIJRI_OFFSET_MIN,
       HIJRI_OFFSET_MAX,
     ),
+    fajrAlarm: sanitizeAlarm(raw.fajrAlarm),
     notifications: {
       enabled: booleanValue(rawNotifications.enabled, DEFAULT_SETTINGS.notifications.enabled),
       fajrWindowEnd: booleanValue(

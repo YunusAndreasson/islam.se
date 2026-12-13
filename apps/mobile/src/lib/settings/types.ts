@@ -137,6 +137,13 @@ export interface NotificationSettings {
   alarmClock: boolean;
 }
 
+export interface FajrAlarmSettings {
+  daily: boolean;
+  lead: number;
+  /** Local prayer date, even if the wake-up crosses midnight. null lead skips one day. */
+  exception: { day: string; lead: number | null } | null;
+}
+
 export interface PrayerSettings {
   /** Rotated with a deliberate reminder opt-out. Older permission handoffs cannot replay it. */
   reminderOptOutId?: string;
@@ -149,6 +156,7 @@ export interface PrayerSettings {
   rounding: Rounding;
   /** Day offset applied to the Hijri-date display, to match local moon-sighting. */
   hijriOffset: number;
+  fajrAlarm: FajrAlarmSettings;
   notifications: NotificationSettings;
   locationMode: LocationMode;
   /** Chosen city/coordinate when locationMode is 'manual'. */
@@ -206,6 +214,7 @@ export const DEFAULT_SETTINGS: PrayerSettings = {
   rounding: 'nearest',
   hijriOffset: 0,
   // Off by default: enabling it is what asks the OS for permission.
+  fajrAlarm: { daily: false, lead: 0, exception: null },
   notifications: {
     enabled: false,
     prayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },

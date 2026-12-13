@@ -82,7 +82,7 @@ describe('serialized prayer surface layouts', () => {
   });
   it.each([{ isLuminanceReduced: true }, { levelOfDetail: 'simplified' }])(
     'keeps the fixed time without a ticking second line in %o', env => {
-      const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'accessoryRectangular', ...env });
+      const tree = render(PrayerTimesWidget, { ...payload, showSeconds: true }, { widgetFamily: 'accessoryRectangular', ...env });
       expect(texts(tree)).toContain(`${payload.nextArabic}  ${payload.nextTime}`);
       expect(texts(tree)).not.toContain('om');
       expect(nodes(tree).some(n => n.props.countsDown)).toBe(false);
@@ -263,13 +263,14 @@ describe('serialized prayer surface layouts', () => {
     expect(texts(tree)).toEqual([payload.nextArabic, payload.nextTime]);
     expect(nodes(tree).some(n => n.type === 'ProgressView' || 'timerInterval' in n.props)).toBe(false);
   });
-  it.each([false, true])('uses Swedish om and one numeric Lock Screen timer (seconds %s)', showSeconds => {
+  it.each([undefined, false, true])('uses Swedish om and one Lock Screen timer with final-minute precision (seconds %s)', showSeconds => {
     const tree = render(PrayerTimesWidget, { ...payload, showSeconds }, { widgetFamily: 'accessoryRectangular' });
     const timers = nodes(tree).filter(n => 'timerInterval' in n.props);
     expect(timers).toHaveLength(1);
     expect(timers[0]).toMatchObject({ type: 'Text', props: {
-      minutePrecision: false, countsDown: true, timerInterval: { upper: new Date(payload.nextAtMs!) },
+      minutePrecision: !showSeconds, countsDown: true, timerInterval: { upper: new Date(payload.nextAtMs!) },
     } });
+    expect(timers[0]?.props.modifiers).toContainEqual({ modifier: 'environment', args: ['locale', 'sv_SE'] });
     expect(texts(tree)).toContain('om');
     expect(texts(tree)).toContain(`${payload.nextArabic}  ${payload.nextTime}`);
     expect(texts(render(PrayerTimesWidget, { gallery: true }, { widgetFamily: 'accessoryRectangular' })))

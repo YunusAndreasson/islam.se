@@ -621,9 +621,7 @@ function makeStyles(c: Palette) {
       gap: space.sm,
       marginTop: space.xl,
     },
-    // Bearing readout — bespoke display numerals (a big instrument reading), not on the
-    // type scale; the 54px size is intentional and used nowhere else.
-    bearingNum: { fontSize: 54, fontWeight: '400', color: c.ink, letterSpacing: 0.5, ...mono },
+    bearingNum: { ...type.readout, color: c.ink, letterSpacing: 0.5, ...mono },
     factLabel: { ...type.body, color: c.inkMuted, marginBottom: 13, flexShrink: 1 },
     distance: { ...type.callout, color: c.inkMuted, marginTop: 2, textAlign: 'center', ...mono },
     // Height reserved for the two-line instruction so its arrival and departure don't

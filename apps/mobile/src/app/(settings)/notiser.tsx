@@ -29,6 +29,7 @@ import { ModalBar } from '@/components/ui/ModalBar';
 import { HAS_ADHAN_AUDIO, useAdhanPreview } from '@/lib/adhan-audio';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { notificationSettingChanges } from '@/lib/analytics/properties';
+import { useAlarmStatus } from '@/lib/fajr-alarm';
 import { useLocation } from '@/lib/location/context';
 import { alertsPerDay, nextAlertAt, NOTIFY_PRAYERS, type NotifyPrayerKey } from '@/lib/notifications';
 import { useExactAlarmPermission, useNotificationPermission } from '@/lib/notifications-permission';
@@ -95,6 +96,7 @@ export default function Notiser() {
   // exact lie it exists to remove.
   const { blocked } = useNotificationPermission(isFocused, true);
   const now = useSettingsClock(isFocused).getTime();
+  const { confirmed, remaining, issue } = useAlarmStatus();
   const nextReminder = useMemo(() => {
     // The master switch is a different kind of silence from either an empty selection or
     // an unresolvable polar-day time. nextAlertAt correctly returns null while it is off;
@@ -111,7 +113,11 @@ export default function Notiser() {
     if (alertsPerDay(settings.notifications) === 0) {
       return 'Inga påminnelser valda';
     }
-    const next = nextAlertAt(coords, settings, now);
+    if (n.prayers.fajr && (issue === 'unknown' || remaining?.length)) {
+      return 'Kontrollera Fajr-larmet. Påminnelsen kan inte bekräftas.';
+    }
+    const next = nextAlertAt(coords, settings, now, confirmed);
+    if (!next && confirmed.some(a => a.at > now && n.prayers.fajr && a.at === a.fajr - n.lead.fajr * 60000)) return 'Fajr-larmet ersätter påminnelsen vid samma tid.';
     if (!next) return 'Ingen beräknad tid nästa dygn.';
     const label =
       next.key === 'lastThird'
@@ -127,7 +133,7 @@ export default function Notiser() {
       (startOfZoneDay(next.fireAt.getTime()) - startOfZoneDay(now)) / 86_400_000,
     );
     return `Nästa · ${label} ${formatTime(next.fireAt)} ${relativeDayLabel(days)}`;
-  }, [blocked, coords, settings, now]);
+  }, [blocked, coords, settings, now, confirmed, remaining, issue, n]);
 
   return (
     <View style={styles.screen}>

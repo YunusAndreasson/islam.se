@@ -11,6 +11,7 @@ import type { LiveActivity, LiveActivityFactory } from 'expo-widgets';
 import { Platform } from 'react-native';
 
 import { alertContent } from '@/lib/alert-copy';
+import { getAlarmStatus } from '@/lib/fajr-alarm';
 import type { LatLng } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
@@ -137,6 +138,8 @@ export interface ReconcileOptions {
   /** False from the background task: ActivityKit only lets an app START an activity while
    *  it is in the foreground. Ending is allowed from the background. */
   canStart: boolean;
+  /** Retire the prayer banner before AlarmKit takes over, even while suspended. */
+  wakeAt?: number;
 }
 
 /**
@@ -177,7 +180,7 @@ async function endAll(instances: readonly LiveActivityHandle[]): Promise<void> {
 async function reconcileActivity(
   api: LiveActivityApi,
   props: PrayerActivityProps | null,
-  { canStart }: ReconcileOptions,
+  { canStart, wakeAt }: ReconcileOptions,
 ): Promise<void> {
   const instances = [...api.getInstances()];
 
@@ -193,7 +196,8 @@ async function reconcileActivity(
   // activity it sees churned (see the environment's `isActivityUpdateReduced`). The
   // instance count is part of the test so a duplicate still gets cleaned up rather than
   // being skipped past.
-  const key = activityContentKey(props);
+  const dismissAt = Math.min(props.nextAtMs, wakeAt ?? props.nextAtMs);
+  const key = activityContentKey(props) + '|' + dismissAt;
   if (key === appliedContentKey && instances.length === 1) return;
 
   // Ended banners ignore updates. Replace changed content, clearing old/duplicate
@@ -206,7 +210,7 @@ async function reconcileActivity(
   if (!started) return;
   // The one-hour countdown window is within ActivityKit's four-hour dismissal limit.
   // Final content keeps its system timer; no background JS or end push is needed.
-  await started.end({ after: new Date(props.nextAtMs) }, props);
+  await started.end({ after: new Date(dismissAt) }, props);
   appliedContentKey = key;
 }
 
@@ -230,11 +234,10 @@ export async function syncPrayerLiveActivity(
     // Deferred import so the ActivityKit module is never evaluated on a platform/build
     // without the widget extension.
     const { default: PrayerLiveActivity } = await import('../widgets/PrayerLiveActivity');
-    await applyPrayerActivity(
-      PrayerLiveActivity,
-      prayerActivityPropsAt(coords, settings, now, current ?? liveActivityPayloadAt(coords, settings, now)),
-      { canStart },
-    );
+    const alarm = getAlarmStatus();
+    const props = alarm.active ? null : prayerActivityPropsAt(coords, settings, now, current ?? liveActivityPayloadAt(coords, settings, now));
+    const wakeAt = props?.nextKey === 'fajr' ? alarm.confirmed.find(row => row.fajr === props.nextAtMs)?.at : undefined;
+    await applyPrayerActivity(PrayerLiveActivity, wakeAt && wakeAt <= now ? null : props, { canStart, wakeAt });
   } catch {
     // No widget extension, ActivityKit unavailable, or activities disabled by the
     // user — nothing the app can act on.

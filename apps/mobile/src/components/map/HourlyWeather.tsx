@@ -23,6 +23,7 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
   if (samples.length < 2) return null;
   const active = samples.find(({ at, weather }, i) => weather && (i ? at : 0) === selected);
   const times = samples.map(({ at }) => formatTime(new Date(at)));
+  const dates = samples.map(({ at }) => formatShortDate(new Date(at)));
   const cell = Math.max(54 * fontScale, (Math.min(width, 600) - 2*space.lg) / 6.35);
   const temperatures = samples.flatMap(s => s.weather ? [s.weather.temperature] : []);
   const high = Math.max(...temperatures);
@@ -40,13 +41,21 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
     const center = i * cell;
     return prev ? 'C' + center + ' ' + y(prev.temperature) + ' ' + center + ' ' + y(weather.temperature) + ' ' + end : 'M' + end;
   }).join('');
-  const markers = prayerMarkers(days, now, samples[samples.length-1]!.at);
+  // Share the prayer label lanes with day changes. The first hour of the
+  // new civil day need not be 00:00 when clocks change at midnight.
+  const markers = [
+    ...prayerMarkers(days, now, samples[samples.length-1]!.at).map(({ key, at, index }) => ({
+      label: PRAYER_LABELS[key], at, index, isDate: false,
+    })),
+    ...samples.flatMap(({ at }, i) => i && dates[i] !== dates[i - 1]
+      ? [{ label: dates[i]!, at, index: i - 0.5, isDate: true }] : []),
+  ].sort((a, b) => a.index - b.index);
   const chartWidth = cell*samples.length;
   const chartHeight = graphBottom + (wetHours ? 34 + 20*fontScale : space.md);
   // Separate closely spaced prayer names without moving their time ticks.
   const ends: number[] = [];
   const labels = markers.map(marker => {
-    const labelWidth = Math.max(34, PRAYER_LABELS[marker.key].length * 7 + 4)*fontScale;
+    const labelWidth = Math.max(34, marker.label.length * 7 + 8)*fontScale;
     const left = Math.max(0, Math.min(chartWidth - labelWidth, x(marker.index)-labelWidth/2));
     const free = ends.findIndex(end => end <= left);
     const lane = free < 0 ? ends.length : free;
@@ -66,12 +75,12 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
         <View style={{ width: chartWidth, height: chartHeight + ends.length*20*fontScale }}>
           {active && <View style={[styles.selection, { width: cell, height: chartHeight,
             left: samples.indexOf(active)*cell, backgroundColor: c.accentSoft }]} />}
-          {labels.map(({ at, key, index, left, lane, labelWidth }) => (
-            <View key={key+at} pointerEvents="none" style={StyleSheet.absoluteFill}>
-              <View style={[styles.rule, { left: x(index), top: 0, height: chartHeight, backgroundColor: c.border }]} />
-              <Text accessibilityLabel={PRAYER_LABELS[key] + ' ' + formatTime(new Date(at))}
-                style={[type.micro, styles.prayer, { color: c.accent, left, width: labelWidth, top: chartHeight + lane*20*fontScale }]}>
-                {PRAYER_LABELS[key]}
+          {labels.map(({ at, label, index, left, lane, labelWidth, isDate }) => (
+            <View key={label+at} pointerEvents="none" style={StyleSheet.absoluteFill}>
+              <View style={[styles.rule, { left: x(index), top: 0, height: chartHeight, backgroundColor: isDate ? c.inkMuted : c.border }]} />
+              <Text accessibilityLabel={isDate ? label : label + ' ' + formatTime(new Date(at))}
+                style={[type.micro, styles.prayer, { color: isDate ? c.inkMuted : c.accent, left, width: labelWidth, top: chartHeight + lane*20*fontScale }]}>
+                {label}
               </Text>
             </View>
           ))}
@@ -89,7 +98,7 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
             const barHeight = 22 * (w?.probability ?? 0) / 100;
             return (
               <Pressable key={id} accessibilityRole="button" disabled={!w} accessibilityState={{ selected: chosen, disabled: !w }}
-                accessibilityLabel={[spokenTime, formatShortDate(new Date(at)), w ? description(w) : 'Prognos saknas'].join(', ')}
+                accessibilityLabel={[spokenTime, dates[i], w ? description(w) : 'Prognos saknas'].join(', ')}
                 onPress={() => select(chosen ? null : id)}
                 style={({ pressed }) => [styles.cell, { width: cell, height: chartHeight, left: i*cell },
                   pressed && { opacity: 0.6 }]}>

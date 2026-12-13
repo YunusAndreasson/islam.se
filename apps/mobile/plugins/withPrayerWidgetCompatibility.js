@@ -8,7 +8,7 @@ const swift = name => fs.readFileSync(path.join(__dirname, 'prayer-widget', name
 function addShortcuts(source) {
   const marker = '// islam.se prayer shortcuts';
   const end = '// end islam.se prayer shortcuts';
-  const block = [marker, swift('OpenPrayerScreen'), swift('PrayerShortcuts'), end].join('\n\n');
+  const block = [marker, swift('OpenPrayerScreen'), swift('PrayerShortcuts'), swift('StopFajr'), end].join('\n\n');
   if (!source.includes(marker)) return source.trimEnd() + '\n\n' + block + '\n';
   if (!source.includes(end)) throw new Error('Missing end of prayer shortcuts in AppDelegate.');
   return source.slice(0, source.indexOf(marker)) + block + source.slice(source.indexOf(end) + end.length);
@@ -38,10 +38,18 @@ function preserveWidget(directory) {
     .replace('Bönetider Configuration', 'Bönetider')
     .replace(/^(struct PrayerTimesWidget(?:ConfigurationAppIntent|TimelineEntry|TimelineProvider|EntryView):)/gm,
       '@available(iOS 17.0, *)\n$1');
-  fs.writeFileSync(widget, [configured, swift('PrayerTimeline'), swift('OpenPrayerScreen'), swift('QiblaControl')].join('\n\n'));
+  fs.writeFileSync(widget, [configured, swift('PrayerTimeline'), swift('OpenPrayerScreen'), swift('QiblaControl'),
+    fs.readFileSync(path.join(__dirname, '../modules/prayer-widget/ios/FajrMetadata.swift'), 'utf8'),
+    swift('StopFajr'), swift('FajrActivity')].join('\n\n'));
   fs.writeFileSync(index, bundle.replace('@main\nstruct ExportWidgets0', `@main
 enum PrayerWidgetEntryPoint {
   @MainActor static func main() {
+    #if canImport(AlarmKit)
+    if #available(iOS 26.0, *) {
+      FajrWidgetBundle.main()
+      return
+    }
+    #endif
     if #available(iOS 18.0, *) {
       PrayerControlBundle.main()
     } else if #available(iOS 17.0, *) {
@@ -51,6 +59,18 @@ enum PrayerWidgetEntryPoint {
     }
   }
 }
+
+#if canImport(AlarmKit)
+@available(iOS 26.0, *)
+struct FajrWidgetBundle: WidgetBundle {
+  var body: some Widget {
+    PrayerTimesWidget()
+    WidgetLiveActivity()
+    QiblaControl()
+    FajrActivity()
+  }
+}
+#endif
 
 @available(iOS 18.0, *)
 struct PrayerControlBundle: WidgetBundle {

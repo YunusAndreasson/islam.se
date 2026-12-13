@@ -197,15 +197,15 @@ it.each([
 it('hides the polar caption as either edge crosses the visible map band', async () => {
   jest.useFakeTimers();
   const cam = { ...CITY, lon: 16 };
-  const overlay = (bottom: number) => <MapMarkersOverlay camera={shared(cam)} dayStart={DAY_START}
+  const overlay = (bottom: number, travel = 0) => <MapMarkersOverlay camera={shared(cam)} dayStart={DAY_START}
     dayLength={DAY_MS} nowFraction={shared(0.5)} geometryNow={NOW} labels={[]} lines={[]}
-    headerBottom={160} topInset={150} bottomInset={300} nextKey={null}
+    headerBottom={160} topInset={150} bottomInset={300} dockTravel={shared(travel)} nextKey={null}
     polarBoundary={{ kind: 'polar-night', lat: unproject(195, bottom + 18, cam).lat }} />;
   const view = await render(overlay(260));
   const wrap = () => screen.getByText('Polarnatt', { includeHiddenElements: true }).parent!;
   await fireEvent(wrap(), 'layout', { nativeEvent: { layout: { width: 100, height: 50 } } });
-  for (const [bottom, opacity] of [[180, 0], [260, 1], [481, 0]] as const) {
-    await view.rerender(overlay(bottom));
+  for (const [bottom, travel, opacity] of [[180, 0, 0], [260, 200, 1], [260, 230, 0], [481, 0, 0]] as const) {
+    await view.rerender(overlay(bottom, travel));
     await nextFrame();
     expect(animatedStyle(wrap().parent!).opacity).toBe(opacity);
   }

@@ -267,6 +267,8 @@ export const darkPalette: Palette = {
 // the object can be `as const` (literal weights) and spread straight into styles;
 // tabular figures live in `mono` below.
 export const type = {
+  // Single display numeral on the Qibla and Fajr alarm screens.
+  readout: { fontSize: 54, fontWeight: '400' },
   title: { fontSize: 28, fontWeight: '700', letterSpacing: 0, lineHeight: 34 },
   headline: { fontSize: 20, fontWeight: '700', letterSpacing: 0, lineHeight: 26 },
   // The crown of a card: the line that heads a list without being a screen's title — the

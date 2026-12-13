@@ -68,6 +68,9 @@ import { useIntro } from '@/lib/intro-context';
 import { useLocation, useLocationStatus } from '@/lib/location/context';
 import { useNotificationPermission } from '@/lib/notifications-permission';
 import { placeTitle } from '@/lib/places/nearest';
+import { alarmKit, useAlarmStatus } from '@/lib/fajr-alarm';
+import { formatShortDate } from '@/lib/hijri';
+import { formatTime } from '@/lib/prayer-times';
 import { useSettingsClock } from '@/lib/settings/useSettingsClock';
 import { useSettings } from '@/lib/settings/context';
 import { usePrayerPreview } from '@/lib/settings/usePrayerPreview';
@@ -152,6 +155,11 @@ export default function Installningar() {
   // date roll over and tomorrow's times appear. A minute is plenty for that and
   // the tick is paused off-focus so a backgrounded tab isn't recomputing.
   const now = useSettingsClock(isFocused);
+  const alarm = useAlarmStatus();
+  const wake = alarm.confirmed.find(row => row.at > now.getTime());
+  const alarmValue = alarm.issue === 'failed' || alarm.issue === 'unknown' ? 'Kontrollera'
+    : wake ? formatShortDate(new Date(wake.at)) + ' · ' + formatTime(new Date(wake.at))
+    : settings.fajrAlarm.daily || alarm.issue ? 'Kontrollera' : 'Av';
 
   // The permission read, the status wording and the "asks the OS under the finger"
   // toggle all live in the shared hook — the introduction's notification step drives the
@@ -361,6 +369,8 @@ export default function Installningar() {
             onPress={() => router.push('/(settings)/notiser')}
             accessibilityLabel={`Påminnelser: ${settings.notifications.enabled ? notificationSummary(settings) : 'Avstängda'}. Tryck för att ändra.`}
           />
+          {alarmKit && <NavRow divider label="Väckarklocka för Fajr" value={alarmValue}
+            onPress={() => router.push('/(settings)/fajr')} />}
         </SettingSection>
 
         {/* Karta — the two optional layers. Both toggles' own descriptions already say

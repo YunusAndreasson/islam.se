@@ -17,7 +17,7 @@ export async function refreshPrayerSurfaces(): Promise<boolean> {
   const fix = settings.locationMode === 'gps' ? await readStoredFix().catch(() => undefined) : null;
   // Never replace a valid schedule with Stockholm on an I/O failure. Disabled
   // reminders still need cancellation, which does not depend on coordinates.
-  if (fix === undefined && settings.notifications.enabled) return false;
+  if (fix === undefined && (settings.notifications.enabled || settings.fajrAlarm.daily || settings.fajrAlarm.exception)) return false;
   const { coords, label } = resolveLocation(
     settings.locationMode,
     settings.manualLocation,

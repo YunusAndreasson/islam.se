@@ -65,7 +65,6 @@ describe('the type scale', () => {
   // Each of these is a DRAWING — a numeral or a map annotation set once, for one place —
   // and says so where it is written. A size that is meant to recur belongs in `type`.
   const EXCEPTIONS: Record<string, readonly number[]> = {
-    'app/qibla.tsx': [54], //                        the bearing numeral, the screen's one display figure
     'components/intro/FirstReading.tsx': [46], //    the opening plate's next-prayer time
     'components/intro/FirstMapTitle.tsx': [32], //   the opening title, in Literata
     'components/intro/WidgetGuide.tsx': [22], //     a mock of the home-screen widget's own numeral

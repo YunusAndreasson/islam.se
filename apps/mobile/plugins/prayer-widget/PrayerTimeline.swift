@@ -58,7 +58,9 @@ extension PrayerTimesWidgetTimelineEntry {
     var visible = [entries[first]]
     for entry in entries.dropFirst(first + 1) {
       if let sample = entry.props?["sample"] as? String {
-        if circle || family == .accessoryInline || family == .accessoryRectangular { continue }
+        if circle || family == .accessoryInline { continue }
+        // The rectangle needs the last minute, but none of the sun artwork.
+        if family == .accessoryRectangular && sample != "seconds" { continue }
         // The small tile's sun travels only a few points per hour. Keep all
         // changes of sky phase and the exact start of the final minute.
         if family == .systemSmall, sample == "position", let last = visible.last,

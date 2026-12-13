@@ -106,6 +106,7 @@ import {
 } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import { relativeDayLabel } from '@/lib/relative-day';
+import { alarmKit, useAlarmStatus } from '@/lib/fajr-alarm';
 import { zonePrayerDate } from '@/lib/zone-time';
 import { ackScrub, beginScrub, EMPTY_SCRUB_MAILBOX, offerScrub, type ScrubMailbox } from '@/lib/map/scrub-pipeline';
 import {
@@ -505,7 +506,7 @@ export function PrayerDock({
   // Card heights are the card itself; the float + safe-area inset live in the
   // position (bottom), so the card sits clear above the gesture bar.
   const COLLAPSED = metrics.collapsed;
-  const scheduleRoom = Math.max(96, screenHeight - insets.top - insets.bottom - DOCK_FLOAT - laneTop - 12 - COLLAPSED);
+  const mapRoom = screenHeight - insets.top - insets.bottom - DOCK_FLOAT - laneTop - COLLAPSED;
   // The night group is opt-in, so the open card grows only for the readers who asked for
   // it. Everyone else sees the dock they had.
   const showNight = settings.showNightTimes;
@@ -530,6 +531,12 @@ export function PrayerDock({
   const [measuredHeader, setMeasuredHeader] = useState(64);
   const scheduleHeight = measuredSchedule === null ? null : Math.ceil(measuredSchedule);
   const headerHeight = Math.ceil(measuredHeader);
+  // Keep a third of the usable map above the open dock. On very short screens
+  // prioritise the date controls and two tap targets so the list stays usable.
+  const scheduleRoom = Math.max(96, Math.min(
+    mapRoom - 12,
+    Math.max(Math.floor(mapRoom * 2 / 3), headerHeight + 2 * touchTarget),
+  ));
   const onHeaderLayout = (e: LayoutChangeEvent) => {
     const { height } = e.nativeEvent.layout;
     setMeasuredHeader((previous) => measuredHeight(previous, height, scale));
@@ -740,7 +747,7 @@ export function PrayerDock({
       height.set(withSpring(next, SPRING));
     },
   );
-  // Tell the host too, whose map padding is keyed to the expanded height.
+  // Report the card height independently of the fixed map camera padding.
   const onExpandedHeightChange = useEffectEvent(() => {
     // Publish the new target, and nothing else. Re-aiming the card is the reaction above —
     // this effect cannot do it, because the one case that needs it most is the case it cannot
@@ -895,6 +902,22 @@ export function PrayerDock({
   // Which day is on screen, relative to the real today. Everything below that says
   // "i dag" reads this rather than assuming the viewed day is today.
   const onToday = clock.dayOffset === 0;
+  const alarm = useAlarmStatus();
+  const offerAlarm = alarmKit && !previewingPlace && onToday && clock.mode === 'live';
+  const morning = offerAlarm && times.fajr.getTime() > clock.now;
+  const tomorrow = offerAlarm && next?.key === 'fajr' && next.nextDay && !morning;
+  const target = tomorrow ? next.at : times.fajr.getTime();
+  const wake = alarm.confirmed.find(row => row.fajr === target && row.at > clock.now);
+  const alarmButton = (morning || tomorrow) && expanded ? (
+    <Pressable accessibilityRole="button"
+      accessibilityLabel={wake ? 'Ändra Fajr-larm kl. ' + formatTime(new Date(wake.at)) : 'Ställ in larm för nästa Fajr'}
+      onPress={() => router.push('/fajr-larm')}
+      style={({ pressed }) => [{ minHeight: touchTarget, minWidth: touchTarget, flexDirection: 'row',
+        gap: space.sm, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.55 : 1 }]}>
+      {tomorrow && <Text style={styles.listLabel}>Fajr i morgon · {formatTime(new Date(target))}</Text>}
+      <Icon name={wake ? 'alarmSet' : 'alarm'} size={20} color={wake ? c.accent : c.inkMuted} />
+    </Pressable>
+  ) : null;
 
   const { hijriLabel, gregorianLabel, shortDate } = useMemo(
     () => {
@@ -923,6 +946,8 @@ export function PrayerDock({
   // Shared with the timeline's spoken value: one formatting pass per clock update.
   const viewedTime = clock.fraction === 1 ? '24:00' : formatTime(new Date(clock.now));
   const previewingTime = clock.mode === 'scrub';
+  // The return-to-now control needs the full row at large text sizes.
+  const weatherByCountdown = stackedSummary && !previewingTime;
   const handleLabel = previewingTime
     ? onToday ? 'Förhandsvisning' : `Visar ${shortDate}`
     : undefined;
@@ -1107,7 +1132,7 @@ export function PrayerDock({
                     style={styles.list} testID="dock-schedule" onLayout={onScheduleLayout}>
                     {showSchedule && PRAYER_ORDER.map((key) => {
                       const { at, valid, time, side, crosses } = daySides[key];
-                      return (
+                      const row = (
                         <Fragment key={key}>
                           {crosses ? (
                             <DayBreak
@@ -1118,7 +1143,7 @@ export function PrayerDock({
                           <ScheduleRow
                             styles={styles}
                             weather={forecast?.at(at)}
-                            wrapWeather={wrapWeather}
+                            wrapWeather={wrapWeather || (!!morning && key === 'fajr' && (screenWidth - touchTarget) / fontScale < 295)}
                             label={PRAYER_LABELS[key]}
                             time={time}
                             // Shurūq closes Fajr's window; nobody prays it. It takes the same
@@ -1143,7 +1168,14 @@ export function PrayerDock({
                           />
                         </Fragment>
                       );
+                      return key === 'fajr' && morning && alarmButton ? (
+                        <View key={key} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
+                          <View style={styles.flex}>{row}</View>
+                          {alarmButton}
+                        </View>
+                      ) : row;
                     })}
+                    {tomorrow && alarmButton}
 
                     {/* The night's two voluntary landmarks, when asked for. Set apart by a rule
                         and a caption rather than merged into the list above: a reader glancing
@@ -1172,7 +1204,7 @@ export function PrayerDock({
                   style={[styles.heroLayer, horizontal.style]} pointerEvents="auto">
                   <View style={[styles.heroTop, stackedSummary && styles.heroTopStacked]}>
                     {summary ? (
-                      <View style={styles.summaryName}>
+                      <View style={styles.summaryName} testID="dock-prayer-heading">
                         <Text style={styles.heroPrayer} numberOfLines={1}
                           accessibilityActions={[{ name: 'previousPrayer', label: 'Föregående bön' },
                             { name: 'nextPrayer', label: 'Nästa bön' }]}
@@ -1182,7 +1214,11 @@ export function PrayerDock({
                           }}>
                           {summary.key === 'sunrise' ? 'Fajr slutar' : PRAYER_LABELS[summary.key]}
                         </Text>
-                        {nextWeather && stackedSummary && <WeatherMark weather={nextWeather} compact />}
+                        {occurrenceDay && (
+                          <Text style={styles.prayerDay} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
+                            {occurrenceDay}
+                          </Text>
+                        )}
                       </View>
                     ) : (
                       <Text style={styles.heroNone} numberOfLines={1}>
@@ -1194,20 +1230,19 @@ export function PrayerDock({
                         prayer the collapsed dock previously had NO way back to now — and
                         day navigation makes that routine rather than exotic: one step onto
                         a Kiruna polar-winter day is enough. */}
-                    {aside}
+                    {weatherByCountdown && nextWeather ? (
+                      <View style={styles.stackedAside}>
+                        {aside}
+                        <WeatherMark weather={nextWeather} compact />
+                      </View>
+                    ) : aside}
                   </View>
 
                   {summary ? (
                     <View style={styles.heroSub}>
                       <Text style={styles.subTime}>{formatTime(new Date(summary.at))}</Text>
-                      {nextWeather && !stackedSummary && <WeatherMark weather={nextWeather} compact />}
+                      {nextWeather && !weatherByCountdown && <WeatherMark weather={nextWeather} compact />}
                       <Text style={styles.subSep}>·</Text>
-                      {occurrenceDay ? (
-                        <>
-                          <Text style={styles.subDay} numberOfLines={1}>{occurrenceDay}</Text>
-                          <Text style={styles.subSep}>·</Text>
-                        </>
-                      ) : null}
                       {place}
                     </View>
                   ) : place}
@@ -1362,7 +1397,9 @@ const ScheduleRow = memo(function ScheduleRow({
       >
         {label}
       </Text>
-      {weather && !wrapWeather && <WeatherMark weather={weather} />}
+      {weather && !wrapWeather && (
+        <View style={styles.rowWeather}><WeatherMark weather={weather} /></View>
+      )}
       <Text style={[styles.listTime, muted && styles.listLabelMuted, isNext && styles.nextEmphasis]}>
         {time}
       </Text>
@@ -2044,6 +2081,7 @@ function makeStyles(c: Palette, fontScale = 1) {
     // The default ink is for rows with no prayer hue to wear; the five obligations and
     // Shurūq override the colour per row (see ScheduleRow's nameColor).
     listLabel: { ...type.callout, flex: 1, color: c.ink },
+    rowWeather: { marginRight: space.sm },
     listTime: { ...type.callout, color: c.ink, fontVariant: ['tabular-nums'] },
     // Voluntary rows step down one ink tier. That difference IS the hierarchy: the five
     // obligations keep `ink`, everything the reader is not obliged to pray reads quieter.
@@ -2078,13 +2116,15 @@ function makeStyles(c: Palette, fontScale = 1) {
     // Both hero states reserve the same font-scaled height, keeping the slider stationary.
     hero: { height: metrics.hero, marginHorizontal: space.lg, marginBottom: DOCK_HERO_GAP, justifyContent: 'center' },
     heroLayer: { position: 'absolute', left: 0, right: 0 },
-    summaryName: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexShrink: 1 },
+    summaryName: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexShrink: 1 },
+    prayerDay: { ...type.caption, color: c.inkMuted, flexShrink: 1 },
+    stackedAside: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
     heroTop: { flexDirection: 'row', alignItems: 'center' },
     heroTopStacked: { flexDirection: 'column', alignItems: 'flex-start' },
     // One step under `headline` (20/26): the collapsed card's lead line, sized so the whole
     // summary fits the 42 dp hero with the same proportions it had at 48. The open card's
     // date crown is also 18/700, so the two bold lines on the open card match.
-    heroPrayer: { ...type.subhead, lineHeight: 23, color: c.ink, flexShrink: 1 },
+    heroPrayer: { ...type.subhead, lineHeight: 23, color: c.ink },
     heroNone: { ...type.callout, color: c.inkMuted },
     // Tabular brass digits stay steady as the duration changes.
     countdown: { marginLeft: fontScale > 1.3 ? 0 : space.sm, fontSize: 16, fontWeight: '700', color: c.highlightText, fontVariant: ['tabular-nums'] },
@@ -2096,14 +2136,9 @@ function makeStyles(c: Palette, fontScale = 1) {
     heroSub: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: 1 }, // optical nudge
     subTime: { ...type.caption, color: c.ink, fontWeight: '600', fontVariant: ['tabular-nums'] },
     subSep: { ...type.caption, color: c.inkMuted },
-    // Let long place names yield space to the exact time and date.
+    // Let long place names yield space to the exact time and weather.
     cachedPlace: { color: c.inkMuted },
     subPlace: { ...type.caption, color: c.inkFaint, flexShrink: 1 },
-    // The date of the prayer, when it is not today. flexShrink: 0 on purpose — the place name
-    // beside it truncates first, because "Stockho…" still says where you are while
-    // "i morg…" says nothing at all. Muted rather than faint: on another day this is the
-    // most important word on the line, since every time above it belongs to that day.
-    subDay: { ...type.caption, color: c.inkMuted, flexShrink: 0 },
     // The no-location offer that replaces the place name. Accent (the app's "verbs are
     // accent" rule) and semibold, so it reads as the one thing to tap on this line —
     // against subPlace's faint ink, which reads as settled fact. Caption-sized like its

@@ -7,6 +7,7 @@
 import { markSetupHandoff, recoveryVisit } from './analytics/return-setup';
 import { uuid } from 'expo';
 import * as Notifications from 'expo-notifications';
+import { alarmKit, syncFajrAlarms } from './fajr-alarm';
 import { storage } from './storage';
 import { REMINDERS_DECLINED_KEY } from './notification-hint';
 import { Platform } from 'react-native';
@@ -244,6 +245,7 @@ export function nextAlertAt(
   coords: LatLng,
   settings: PrayerSettings,
   now: number,
+  alarms: readonly { at: number }[] = [],
 ): NextAlert | null {
   const n = settings.notifications;
   if (!n.enabled) return null;
@@ -253,6 +255,7 @@ export function nextAlertAt(
   for (let d = -1; d < 2; d++) {
     const times = computePrayerTimes(coords, zonePrayerDate(now, d), settings);
     for (const { key, at, fireAt } of alertsForDay(times, n, now)) {
+      if (key === 'fajr' && alarms.some(row => row.at === fireAt.getTime())) continue;
       if (best === null || fireAt < best.fireAt) best = { key, at, fireAt };
     }
   }
@@ -773,15 +776,24 @@ function classifyRequests(plans: PlannedAlert[], pending: NativeRequest[], saved
 }
 
 async function applyReminderSet(plans: PlannedAlert[], generation: number,
-  legacy?: Awaited<ReturnType<typeof legacyContext>>) {
+  legacy?: Awaited<ReturnType<typeof legacyContext>>, preserveFajr = false) {
   const [stored, snapshot] = await Promise.allSettled([loadPrayerNotificationIds(), Notifications.getAllScheduledNotificationsAsync()]);
   if (generation !== syncGeneration) return;
   const saved = stored.status === 'fulfilled' ? stored.value : [];
   const pending = snapshot.status === 'fulfilled' ? snapshot.value : [];
   const { slots, obsolete } = classifyRequests(plans, pending, saved, legacy);
+  // An unreadable AlarmKit schedule is not evidence that Fajr is free.
+  // Leave its existing notifications untouched until the next successful read.
+  if (preserveFajr) {
+    for (const request of pending) {
+      if (request.content.data?.key === 'fajr' || request.identifier.includes('/fajr/')) {
+        obsolete.delete(request.identifier);
+      }
+    }
+  }
   if (stored.status === 'rejected' || snapshot.status === 'rejected') {
     // With a known empty set, every identifiable prayer request can be cancelled.
-    if (!plans.length) await cancelByIds([...obsolete]);
+    if (!plans.length && !preserveFajr) await cancelByIds([...obsolete]);
     throw new Error('Could not read the pending reminder set');
   }
   await cancelByIds([...obsolete]);
@@ -876,12 +888,16 @@ export function syncPrayerNotifications(
   settings: PrayerSettings,
   force = false,
 ): Promise<boolean> {
-  const key = JSON.stringify([scheduleContext(coords, settings), notificationSignature(settings)]);
+  const key = JSON.stringify([scheduleContext(coords, settings), notificationSignature(settings), settings.fajrAlarm]);
   if (currentSync?.key === key && (!force || currentSync.force)) return currentSync.result;
   const generation = ++syncGeneration;
   const sync = syncQueue.then(async () => {
     if (generation !== syncGeneration) return false;
-    await reconcilePrayerNotifications(coords, settings, generation);
+    const alarm = alarmKit ? await syncFajrAlarms(coords, settings) : null;
+    if (generation !== syncGeneration) return false;
+    const occupied = [...(alarm?.confirmed ?? []), ...(alarm?.remaining ?? []).map(at => ({ at }))];
+    await reconcilePrayerNotifications(coords, settings, generation, occupied, alarm?.issue === 'unknown');
+    if (alarm?.issue === 'failed' || alarm?.issue === 'limited' || alarm?.issue === 'unknown') return false;
     return generation === syncGeneration;
   });
   syncQueue = sync.then(() => undefined, () => undefined);
@@ -896,6 +912,8 @@ async function reconcilePrayerNotifications(
   coords: LatLng,
   settings: PrayerSettings,
   generation: number,
+  alarms: readonly { at: number }[] = [],
+  unknownAlarms = false,
 ): Promise<void> {
   const n = settings.notifications;
   const perDay = alertsPerDay(n);
@@ -924,7 +942,10 @@ async function reconcilePrayerNotifications(
   for (let d = -1; d < maxDays; d++) {
     const date = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + d, 12);
     const times = computePrayerTimes(coords, date, settings);
-    for (const alert of alertsForDay(times, n, now)) candidates.push({ date, alert });
+    for (const alert of alertsForDay(times, n, now)) {
+      if (alert.key === 'fajr' && (unknownAlarms || alarms.some(row => row.at === alert.fireAt.getTime()))) continue;
+      candidates.push({ date, alert });
+    }
   }
   const desired = candidates
     .sort((a, b) => a.alert.fireAt.getTime() - b.alert.fireAt.getTime())
@@ -932,5 +953,5 @@ async function reconcilePrayerNotifications(
     .map(({ date, alert }) => planPrayerRequest(context, date, alert, n, exact));
 
   if (generation !== syncGeneration) return;
-  await applyReminderSet(desired, generation, legacy);
+  await applyReminderSet(desired, generation, legacy, unknownAlarms && n.prayers.fajr);
 }

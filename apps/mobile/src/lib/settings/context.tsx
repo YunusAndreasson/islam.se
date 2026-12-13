@@ -136,6 +136,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       ...DEFAULT_SETTINGS,
       reminderOptOutId,
       adjustments: { ...DEFAULT_SETTINGS.adjustments },
+      fajrAlarm: { ...DEFAULT_SETTINGS.fajrAlarm },
       notifications: {
         ...DEFAULT_SETTINGS.notifications,
         prayers: { ...DEFAULT_SETTINGS.notifications.prayers },

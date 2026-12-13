@@ -8,7 +8,7 @@ interface ScreenRequests {
   addListener(event: 'onPrayerScreen', listener: () => void): { remove(): void };
 }
 
-// Wait for the launch redirect. The map's existing preview handler then
+// Wait for the launch redirect. The map's existing shortcut handler then
 // observes onboarding, dismisses any open sheet and opens the requested view.
 export function PrayerShortcutRouting() {
   const ready = usePathname() !== '/';
@@ -19,9 +19,9 @@ export function PrayerShortcutRouting() {
     let mounted = true;
     const consume = async () => {
       if (AppState.currentState !== 'active') return;
-      const preview = await native.takePrayerScreen().catch(() => null);
-      if (mounted && (preview === 'qibla' || preview === 'times')) {
-        router.dismissTo({ pathname: '/bonetider', params: { preview } });
+      const shortcut = await native.takePrayerScreen().catch(() => null);
+      if (mounted && (shortcut === 'qibla' || shortcut === 'times')) {
+        router.dismissTo({ pathname: '/bonetider', params: { shortcut } });
       }
     };
     const refresh = () => { void consume(); };

@@ -6,6 +6,7 @@ import { DEFAULT_SETTINGS } from './settings/types';
 import { reminderSelection } from './first-run';
 import { namedPlace, getPlaces, placeTitle } from './places/nearest';
 import { getDisplayZone } from './zone-time';
+import * as alarms from './fajr-alarm';
 import { formatTime } from './prayer-times';
 
 const places = getPlaces().filter(p => p.name === 'Berg');
@@ -238,4 +239,33 @@ it('ordinary cold sync preserves the already armed schedule when registration is
     expect((await verifyPrayerSchedule(city, prefs)).alerts).toHaveLength(149);
     expect(alarms.size).toBe(149);
   } finally { Object.defineProperty(Platform, 'OS', { configurable: true, value: original }); }
+});
+
+it('removes only a verified coincident Fajr notification and restores it after a skip', async () => {
+  const old = Platform.OS;
+  Object.defineProperty(Platform, 'OS', { configurable: true, value: 'ios' });
+  try {
+    const daily = { ...settings, fajrAlarm: { daily: true, lead: 0, exception: null } };
+    const plan = alarms.alarmPlan(alarms.upcomingFajr(coords, daily, Date.now()), daily.fajrAlarm, Date.now());
+    const first = plan.at(0)!;
+    jest.replaceProperty(alarms, 'alarmKit', { supported: true } as alarms.AlarmBridge);
+    const sync = jest.spyOn(alarms, 'syncFajrAlarms');
+    const status = { permission: 'authorized' as const, confirmed: plan.slice(0, 1), active: false, issue: null };
+    sync.mockResolvedValue(status);
+    const scheduled = () => pending.filter(r => r.content.data?.key === 'fajr').map(r => r.content.data?.prayerAt);
+    await syncPrayerNotifications(coords, daily);
+    expect(scheduled()).not.toContain(first.fajr);
+    expect(scheduled()).toContain(plan.at(1)!.fajr);
+    sync.mockResolvedValue({ ...status, confirmed: [], issue: 'unknown' });
+    expect(await syncPrayerNotifications(coords, daily)).toBe(false);
+    expect(scheduled()).not.toContain(first.fajr);
+    expect(scheduled()).toContain(plan.at(1)!.fajr);
+    sync.mockResolvedValue(status);
+    const advance = { ...daily, notifications: { ...daily.notifications, lead: { ...daily.notifications.lead, fajr: 5 } } };
+    await syncPrayerNotifications(coords, advance);
+    expect(scheduled()).toContain(first.fajr);
+    sync.mockResolvedValue({ ...status, confirmed: [] });
+    await syncPrayerNotifications(coords, { ...daily, fajrAlarm: { ...daily.fajrAlarm, exception: { day: first.day, lead: null } } });
+    expect(scheduled()).toContain(first.fajr);
+  } finally { Object.defineProperty(Platform, 'OS', { configurable: true, value: old }); }
 });

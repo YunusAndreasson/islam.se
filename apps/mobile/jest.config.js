@@ -27,6 +27,7 @@ module.exports = {
   // conscious decision to hold it to this bar.
   collectCoverageFrom: [
     'src/lib/coordinates.ts',
+    'src/lib/fajr-alarm.ts',
     'src/lib/intro.ts',
     // What analytics may say, and when an open counts: the place where a coarse state could
     // quietly become a precise one, and where a background launch could become a user.

@@ -15,6 +15,8 @@ import { useReturnSetup } from '@/lib/analytics/useReturnSetup';
 import { useAppAnalytics } from '@/lib/analytics/useAppAnalytics';
 import { useScreenViews } from '@/lib/analytics/useScreenViews';
 import { updateDeviceClock, useDeviceClockRevision } from '@/lib/device-zone';
+import { alarmKit, prayerDay } from '@/lib/fajr-alarm';
+import { zonePrayerDate } from '@/lib/zone-time';
 import { IntroProvider } from '@/lib/intro-context';
 import { useLocation, LocationProvider } from '@/lib/location/context';
 import { subscribeNotificationRouting } from '@/lib/notification-routing';
@@ -154,8 +156,27 @@ const coordKey = (c: LatLng): string => `${c.latitude},${c.longitude}`;
 // rolling multi-day window keeps advancing). Renders nothing — it just reacts.
 function NotificationSync() {
   const { coords, locationReady } = useLocation();
-  const { settings } = useSettings();
-  useForegroundSync(`${notificationSignature(settings)}|${coordKey(coords)}`, locationReady || !settings.notifications.enabled, (s) => {
+  const { settings, settingsReady, update } = useSettings();
+  const alarm = settings.fajrAlarm;
+  const ready = locationReady || (!settings.notifications.enabled && !alarm.daily && !alarm.exception);
+  const refresh = useEffectEvent(() => {
+    if (settingsReady && ready) void syncPrayerNotifications(coords, settings);
+  });
+  useEffect(() => {
+    if (!alarmKit || (!alarm.daily && !alarm.exception)) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const subscription = alarmKit.addListener('onAlarmsChanged', () => {
+      clearTimeout(timer);
+      timer = setTimeout(refresh, 500);
+    });
+    return () => { clearTimeout(timer); subscription.remove(); };
+  }, [alarm]);
+  useForegroundSync(`${notificationSignature(settings)}|${coordKey(coords)}|${JSON.stringify(alarm)}`, ready, (s) => {
+    const once = s.fajrAlarm.exception;
+    if (once && once.day < prayerDay(zonePrayerDate(Date.now(), -1))) {
+      update({ fajrAlarm: { ...s.fajrAlarm, exception: null } });
+      return;
+    }
     void syncPrayerNotifications(coords, s);
   });
   // And once, the standing request for the OS to do the same while the app is closed —
@@ -303,6 +324,9 @@ function AppStack() {
             dismissTo(), a pop: with the default animation the map slid in from the
             left on every launch. A popped screen uses its own animation, so none. */}
         <Stack.Screen name="index" options={{ animation: 'none' }} />
+        <Stack.Screen name="fajr-larm" options={{
+          presentation: 'formSheet', sheetAllowedDetents: [0.65, 1], sheetGrabberVisible: true,
+        }} />
         <Stack.Screen name="qibla" options={{ presentation: 'modal' }} />
         {/* The map's other instrument. Same presentation as Qibla, from the disc
             directly under it — the two are a pair and must behave as one. */}

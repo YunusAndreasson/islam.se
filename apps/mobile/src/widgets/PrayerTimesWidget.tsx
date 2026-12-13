@@ -67,10 +67,9 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
   const clock = (value: string, size: number) => (
     <Text modifiers={[font({ size, weight: 'semibold' }), tabular, foregroundStyle(ink), ...fit]}>{value}</Text>
   );
-  // The minute formatter can fall back to a relative phrase in the phone's
-  // language. Use the numeric system timer with an explicit Swedish prefix
-  // in the narrow Lock Screen rectangle.
-  const minutePrecision = family !== 'accessoryRectangular' && !p.showSeconds;
+  // WidgetKit supplies the final-minute entry. Keep the timer native so
+  // switching precision never requires a JavaScript clock or an app wake-up.
+  const minutePrecision = !p.showSeconds;
   const countdown = (size: number) => target == null ? null : (
     <Text countsDown minutePrecision={minutePrecision} timerInterval={{ lower: new Date(previous != null && previous < target ? previous : target - 172_800_000), upper: new Date(target) }}
       modifiers={[environment('locale', 'sv_SE'), font({ size, weight: 'medium' }), tabular, foregroundStyle(brass), ...fit]} />

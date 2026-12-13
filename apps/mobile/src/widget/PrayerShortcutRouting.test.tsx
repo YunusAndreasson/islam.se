@@ -35,9 +35,9 @@ it('waits for the cold-launch gate, handles warm controls and ignores unknown de
   expect(mockTake).not.toHaveBeenCalled();
   mockPath = '/bonetider';
   await view.rerender(<PrayerShortcutRouting />);
-  expect(router.dismissTo).toHaveBeenCalledWith({ pathname: '/bonetider', params: { preview: 'qibla' } });
+  expect(router.dismissTo).toHaveBeenCalledWith({ pathname: '/bonetider', params: { shortcut: 'qibla' } });
   await act(async () => { mockScreen(); });
-  expect(router.dismissTo).toHaveBeenLastCalledWith({ pathname: '/bonetider', params: { preview: 'times' } });
+  expect(router.dismissTo).toHaveBeenLastCalledWith({ pathname: '/bonetider', params: { shortcut: 'times' } });
   await act(async () => { mockScreen(); });
   expect(router.dismissTo).toHaveBeenCalledTimes(2);
   await view.unmount();
