@@ -146,6 +146,36 @@ if [ "${SKIP_GIT_PULL:-0}" != "1" ]; then
 	fi
 fi
 
+# The live site can be newer than master without master being rewritten: on 2026-12-12 a
+# session moved all work to a new `main` branch and shipped it by hand from there, while this
+# box kept pulling master (14 hours and 18 commits behind) and at 01:33 rebuilt the older tree
+# over the newer live site. So ask Cloudflare which commit is live now; if HEAD does not
+# contain it, deploying would replace newer code with older, so refuse and let the failed
+# unit say so. Once the newer commit is on master the next run passes on its own.
+#   SKIP_LIVE_GUARD=1 scripts/deploy-bonetider-daily.sh   # to overwrite the live site anyway
+if [ "${SKIP_LIVE_GUARD:-0}" != "1" ]; then
+	live_src="$(pnpm --silent --filter @islam-se/web exec wrangler pages deployment list \
+		--project-name islam-se --environment production --json 2>/dev/null |
+		node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const a=JSON.parse(s);process.stdout.write(String(a[0]?.Source??""))}catch{}})' || true)"
+	if [ -z "$live_src" ]; then
+		log "live guard: could not read the live deployment's commit — continuing"
+	else
+		git fetch --quiet origin 2>/dev/null || true
+		live_sha="$(git rev-parse --verify -q "$live_src^{commit}" 2>/dev/null || true)"
+		if [ -z "$live_sha" ]; then
+			log "refusing: the live site was deployed from $live_src, a commit this box has never seen (shipped unpushed, or from another remote)"
+			log "push it to origin/master, or overwrite on purpose with SKIP_LIVE_GUARD=1"
+			exit 1
+		fi
+		if ! git merge-base --is-ancestor "$live_sha" HEAD; then
+			log "refusing: the live site runs $live_src, which master ($(git rev-parse --short HEAD)) does not contain"
+			log "branches holding it: $(git branch -r --contains "$live_sha" 2>/dev/null | tr -s ' \n' ' ')"
+			log "merge it into origin/master, or overwrite on purpose with SKIP_LIVE_GUARD=1"
+			exit 1
+		fi
+	fi
+fi
+
 # An unattended deploy publishes whatever master holds, and master is a working surface:
 # 86e0719 committed a finished /svar/ page with "EJ GRANSKAD, får inte shippas ännu" in its
 # message precisely so it could sit unshipped until a human had reviewed it. Scanning only

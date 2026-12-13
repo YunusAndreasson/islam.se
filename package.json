@@ -30,7 +30,7 @@
 		"pdf": "pnpm books",
 		"rattelser": "pnpm --filter @islam-se/web run rattelser",
 		"ai-barometern": "pnpm --filter @islam-se/web run ai-barometern",
-		"ship": "pnpm build && pnpm books && cd apps/web && node scripts/assert-full-build.mjs && node scripts/assert-page-budgets.mjs && wrangler pages deploy dist --project-name islam-se --branch master --commit-dirty=true && npx tsx scripts/indexnow.ts",
+		"ship": "node scripts/assert-ship-on-master.mjs && pnpm build && pnpm books && cd apps/web && node scripts/assert-full-build.mjs && node scripts/assert-page-budgets.mjs && wrangler pages deploy dist --project-name islam-se --branch master --commit-dirty=true && npx tsx scripts/indexnow.ts",
 		"ship:weather": "cd scripts/weather && pnpm --ignore-workspace install --frozen-lockfile && node check.mjs && pnpm --ignore-workspace exec cf deploy",
 		"ship:mailer": "cd apps/web/workers/rattelse-mailer && wrangler deploy",
 		"deploy": "pnpm ship",
