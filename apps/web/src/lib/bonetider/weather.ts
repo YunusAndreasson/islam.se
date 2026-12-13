@@ -139,7 +139,12 @@ export async function prayerWeather(place: FieldLocation, time: number) {
 		pending = load().catch(() => undefined);
 	}
 	const data = await pending;
-	if (!(data && fresh(data.f, Date.now()))) {
+	if (!data) {
+		// Avoid retrying a failed national download on every timetable refresh.
+		refresh = Math.min(refresh, Date.now() + 5 * 60000);
+		return;
+	}
+	if (!fresh(data.f, Date.now())) {
 		pending = undefined;
 		return;
 	}

@@ -19,8 +19,8 @@ const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Euro
   <PlaceSearch />
   <section class="today" aria-label="Dagens bönetider">
    <PrayerField location={stockholm} variant="full" fixed={false} caption scheduleFirst>
+		<PrayerWeather slot="weather" />
 		<Fragment slot="under">
-		<PrayerWeather />
 		<div class="bh2-android-app" hidden>
 			<p>
 				Få en påminnelse före nästa bön.

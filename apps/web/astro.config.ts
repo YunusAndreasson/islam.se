@@ -862,7 +862,16 @@ export default defineConfig({
 		// dist/ fights the dev server over dist/.prerender). Unwatched, every such build had
 		// the dev server process each of its ~2 500 pages and assets as a source change.
 		// Merged with Vite's own defaults (node_modules, .git), not a replacement for them.
-		server: { watch: { ignored: ["**/dist-check/**"] } },
+		server: {
+			watch: { ignored: ["**/dist-check/**"] },
+			// Production serves these public files from a separate Worker on the same origin.
+			proxy: {
+				"^/api/weather/v1/(sweden|grid-[a-f0-9]{20})$": {
+					target: "https://islam.se",
+					changeOrigin: true,
+				},
+			},
+		},
 		define: {
 			// src/lib/lqip.ts reads the original hero files with sharp at build time to
 			// inline a 20px placeholder behind the homepage spread. It cannot find them

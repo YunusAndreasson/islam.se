@@ -394,8 +394,8 @@ if (hasScb) {
 
 		<section class="bt-stad-section bt-stad-idag" id="bt-stad-idag" aria-labelledby="bt-city-title">
 			<PrayerField location={location} variant="full" fixed={true} cityLayout>
+				<PrayerWeather slot="weather" />
 				<Fragment slot="tools">
-					<PrayerWeather />
 					<CityPrayerPlanning location={location} />
 					<div class="bt-app">
 						<div>

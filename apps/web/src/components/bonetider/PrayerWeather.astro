@@ -1,16 +1,28 @@
-<details class="disclosure" data-prayer-weather hidden>
-	<summary>Väder vid nästa bön</summary>
-	<p role="status"></p>
-	<small hidden>
-		Bearbetad prognos från <a href="https://opendata.smhi.se/metfcst/snow1gv1" rel="noreferrer">SMHI</a>{" "}
-		· <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>
-	</small>
-</details>
+---
+import { CloudSun } from "@lucide/astro";
+---
+
+<div class="weather" data-prayer-weather hidden>
+	<div class="weather-heading">
+		<CloudSun size={20} aria-hidden="true" />
+		<strong></strong>
+		<a href="/integritetspolicy/#vader" aria-label="SMHI, källa och licens">SMHI</a>
+	</div>
+	<p></p>
+</div>
 
 <style>
-	details { color: var(--color-muted); font: var(--step--2)/1.5 var(--font-heading); }
-	summary { display: list-item; cursor: pointer; min-block-size: var(--tap-target); padding-block: .7rem; }
-	details[open] { padding-block-end: .75rem; }
-	p { margin: 0; color: var(--color-text); }
-	small { font-size: var(--step--3); }
+	.weather {
+		grid-area: weather;
+		padding: .7rem .85rem;
+		border-radius: var(--radius-sm);
+		background: var(--surface-1);
+		color: var(--color-text);
+		font: var(--step--2)/1.5 var(--font-heading);
+	}
+	.weather-heading { display: flex; align-items: center; gap: .5rem; }
+	strong { font-size: var(--step--1); font-weight: 500; }
+	.weather-heading :global(svg) { color: var(--color-accent); flex: none; }
+	p { text-wrap: balance; margin: .25rem 0 0; }
+	a { margin-inline-start: auto; color: var(--color-muted); font-size: var(--step--3); }
 </style>

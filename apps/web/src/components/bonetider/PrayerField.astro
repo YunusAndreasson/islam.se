@@ -114,6 +114,7 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 			</li>
 		))}
 	</ul>
+	<slot name="weather" />
 
 	{cityLayout && (
 		<>
@@ -361,6 +362,9 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		grid-template-areas: "caption" "times" "map" "under";
 		gap: var(--space-half);
 	}
+	.bf-schedule-first:has([data-prayer-weather]) {
+		grid-template-areas: "caption" "times" "weather" "map" "under";
+	}
 	.bf-under { grid-area: under; min-inline-size: 0; }
 	.bf-schedule-first .bf-caption {
 		grid-area: caption;
@@ -404,6 +408,10 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 			align-items: start;
 			column-gap: var(--space-unit);
 		}
+		.bf-schedule-first:has([data-prayer-weather]) {
+			grid-template-areas: "caption map" "times map" "weather map" "under map";
+			grid-template-rows: auto auto auto 1fr;
+		}
 		.bf-schedule-first .bf-stage { block-size: 33.75rem; }
 	}
 
@@ -415,7 +423,7 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 
 	.bf-city {
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: "summary" "times" "tools" "toggle" "map";
+		grid-template-areas: "summary" "times" "weather" "tools" "toggle" "map";
 		gap: 0.9rem;
 	}
 	.bf-tools { grid-area: tools; }
@@ -474,7 +482,7 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		.bf-map-toggle { display: none; }
 		.bf-city {
 			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-			grid-template-areas: "summary summary" "map times" "tools tools";
+			grid-template-areas: "summary summary" "map times" "map weather" "tools tools";
 			align-items: start;
 			column-gap: var(--grid-gutter);
 		}
