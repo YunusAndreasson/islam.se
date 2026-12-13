@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDeviceClockRevision } from '@/lib/device-zone';
 import { storage } from '@/lib/storage';
 import type { LatLng } from '@/lib/prayer-times';
-import { type Bundle, forecastExpiry, HOUR, localForecast, validBundle, validWindow } from './forecast';
+import { type Bundle, forecastExpiry, HOUR, localForecast, validBundle, validSnapshot, validWindow } from './forecast';
 
 const endpoint = 'https://islam.se/api/weather/v1/';
 const key = 'weather:sweden:v1';
@@ -17,7 +17,9 @@ export async function refresh(previous: Bundle | undefined, signal: AbortSignal)
   }
   if (!response.ok) return;
   const forecast = await response.json();
-  if (!/^[a-f0-9]{20}$/.test(forecast.id) || (previous && forecast.created < previous.forecast.created)) return;
+  const now = Date.now();
+  if (!validSnapshot(forecast, now) || (previous && validWindow(previous.forecast, now)
+    && forecast.created < previous.forecast.created)) return;
   let grid = previous && previous.forecast.id === forecast.id ? previous.grid : undefined;
   if (!grid) {
     const geometry = await fetch(endpoint + 'grid-' + forecast.id, { signal });
@@ -28,19 +30,19 @@ export async function refresh(previous: Bundle | undefined, signal: AbortSignal)
   return validBundle(next, Date.now()) ? next : undefined;
 }
 
-function subscribeToForecast(setBundle: (value: Bundle) => void) {
+function subscribeToForecast(previous: Bundle | undefined, setBundle: (value: Bundle) => void) {
   let stopped = false;
   let controller: AbortController | undefined;
   let timer: ReturnType<typeof setTimeout>;
-  let previous: Bundle | undefined;
+  let timeout: ReturnType<typeof setTimeout>;
   async function update() {
     controller = new AbortController();
     const request = controller;
-    const timeout = setTimeout(() => request.abort(), 30000);
+    timeout = setTimeout(() => request.abort(), 30000);
     let delay = 10 * 60000;
     try {
       const next = await refresh(previous, request.signal);
-      if (!stopped && next) {
+      if (!stopped && !request.signal.aborted && next) {
         delay = Math.min(HOUR, Math.max(1000, forecastExpiry(next.forecast) - Date.now()));
         if (previous !== next) {
           previous = next;
@@ -55,6 +57,10 @@ function subscribeToForecast(setBundle: (value: Bundle) => void) {
     if (!stopped) timer = setTimeout(() => { void update(); }, delay);
   }
   async function start() {
+    // A previous disk write can have failed. Keep the newer in-memory run
+    // across foreground changes, including its ETag for revalidation.
+    if (previous && validWindow(previous.forecast, Date.now())) return update();
+    previous = undefined;
     try {
       const raw = await storage.getItem(key);
       if (raw && !stopped) {
@@ -68,21 +74,28 @@ function subscribeToForecast(setBundle: (value: Bundle) => void) {
     if (!stopped) void update();
   }
   void start();
-  return () => { stopped = true; clearTimeout(timer); controller?.abort(); };
+  return () => { stopped = true; clearTimeout(timer); clearTimeout(timeout); controller?.abort(); };
 }
 
 export function useWeather(enabled: boolean, active: boolean, { latitude, longitude }: LatLng) {
   const clockRevision = useDeviceClockRevision();
+  const latest = useRef<Bundle | undefined>(undefined);
   const [bundle, setBundle] = useState<Bundle>();
   useEffect(() => {
     if (!enabled || !active) return;
-    return subscribeToForecast(setBundle);
+    return subscribeToForecast(latest.current, next => {
+      latest.current = next;
+      setBundle(next);
+    });
   }, [enabled, active, clockRevision]);
   useEffect(() => {
     if (!bundle) return;
     const now = Date.now();
     const remaining = validWindow(bundle.forecast, now) ? forecastExpiry(bundle.forecast) - now : 0;
-    const timeout = setTimeout(() => setBundle(current => current === bundle ? undefined : current), remaining);
+    const timeout = setTimeout(() => {
+      if (latest.current === bundle) latest.current = undefined;
+      setBundle(current => current === bundle ? undefined : current);
+    }, remaining);
     return () => clearTimeout(timeout);
   }, [bundle, active, clockRevision]);
   return useMemo(() => enabled && bundle ? localForecast(bundle, {latitude, longitude}) : undefined,

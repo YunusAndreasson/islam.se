@@ -83,6 +83,7 @@ export interface WidgetPayload {
   nextTime: string;
   /** Its epoch ms, for the widget's live relative countdown (null if unresolved). */
   nextAtMs: number | null;
+  showSeconds?: boolean;
   /** True when the event occurs on tomorrow's civil date in the display zone. */
   nextIsTomorrow: boolean;
   nextKey?: PrayerKey;
@@ -181,6 +182,7 @@ export function buildPayloadAt(
     nextSwedish,
     nextTime,
     nextAtMs,
+    ...(next && next.key !== 'sunrise' && next.at - atMs <= 60_000 ? { showSeconds: true } : {}),
     nextIsTomorrow,
     tomorrowFajr,
     solar: {

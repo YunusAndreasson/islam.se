@@ -44,6 +44,7 @@ test("national snapshot keeps the same indexes for all fields across midnight", 
 	assert.equal(encode(0, -9), 110);
 	assert.equal(encode(2, -9), 255);
 	assert.equal(encode(1, 28), 255);
+	for (let field = 0; field < 6; field++) assert.equal(encode(field, 9999), 255);
 });
 
 test("rejects mixed runs, truncated grids and non-hourly time steps", async () => {

@@ -20,13 +20,26 @@ export function validWindow(f: Snapshot, now: number) {
     && now >= f.created - 5 * 60000 && f.start <= now && now < forecastExpiry(f);
 }
 
-export function validBundle(bundle: Bundle, now: number) {
-  const { grid, forecast: f } = bundle;
-  const point = (p: Point) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
-  return /^[a-f0-9]{20}$/.test(f.id) && validWindow(f, now)
-    && grid.points.length > 0 && grid.points.every(point) && grid.outline.length > 0 && grid.outline.every(r => r.length >= 3 && r.every(point))
-    && f.blocks.length === 288 && f.blocks.every(b => typeof b === 'string'
-      && b.length === 4 * Math.ceil(grid.points.length / 3) && /^[A-Za-z0-9+/]+={0,2}$/.test(b));
+export function validSnapshot(value: unknown, now: number): value is Snapshot {
+  const f = value as Snapshot | null;
+  return !!f && typeof f.id === 'string' && /^[a-f0-9]{20}$/.test(f.id)
+    && validWindow(f, now) && Array.isArray(f.blocks) && f.blocks.length === 288;
+}
+
+export function validBundle(value: unknown, now: number): value is Bundle {
+  const bundle = value as Bundle | null;
+  if (!bundle || !validSnapshot(bundle.forecast, now)
+    || typeof bundle.etag !== 'string' || /[^ -~]/.test(bundle.etag)) return false;
+  const { grid, forecast } = bundle;
+  const point = (p: Point) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
+    && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
+  if (!Array.isArray(grid?.points) || !grid.points.length || !grid.points.every(point)
+    || !Array.isArray(grid.outline) || !grid.outline.length
+    || !grid.outline.every(r => Array.isArray(r) && r.length >= 3 && r.every(point))) return false;
+  const size = grid.points.length;
+  const padding = (3 - size % 3) % 3;
+  return forecast.blocks.every(b => typeof b === 'string' && b.length === 4 * Math.ceil(size / 3)
+    && b.endsWith('='.repeat(padding)) && /^[A-Za-z0-9+/]+$/.test(b.slice(0, b.length - padding)));
 }
 
 // Read only the chosen cell from each base64 plane. No national array of JS objects.
@@ -62,6 +75,16 @@ export type Weather = {
   probability?: number; wind?: number; gust?: number; amount?: number;
 };
 
+function peak(a?: number, b?: number) {
+  return a === undefined ? b : b === undefined ? a : Math.max(a, b);
+}
+
+function severity(w: Weather) {
+  if (w.icon === 'storm') return 3;
+  if (['rain', 'snow', 'sleet'].includes(w.icon)) return 2;
+  return w.icon === 'fog' ? 1 : 0;
+}
+
 export function localForecast({ grid, forecast }: Bundle, { latitude: y, longitude: x }: LatLng) {
   if (!(x >= 10 && x <= 25 && y >= 55 && y <= 70)) return;
   const inSweden = grid.outline.some(ring => {
@@ -95,22 +118,38 @@ export function localForecast({ grid, forecast }: Bundle, { latitude: y, longitu
     if (temp === undefined || !code || !conditions[code]) return;
     const prev = values[offset-6] ?? temp;
     const temperature = Math.round((temp + (prev-temp)*(Math.ceil(h)-h) - 128)/2);
+    const probability = values[offset+2];
     const wind = values[offset+3], gust = values[offset+4], amount = values[offset+5];
     return {
       icon: symbol(code, sunAltitudeDeg(y,x,new Date(time)) < -0.833),
       condition: conditions[code], temperature,
-      probability: values[offset+2],
+      probability: probability !== undefined && probability <= 100 ? probability : undefined,
       wind: wind === undefined ? undefined : Math.round(wind/2),
       gust: gust === undefined ? undefined : Math.round(gust/2),
       amount: amount === undefined ? undefined : amount/10,
     };
   }
-  function journey(time: number) {
+  function journey(time: number, from = time - HOUR/2) {
     const arrival = at(time);
-    if (!arrival) return;
-    const departure = at(time - HOUR/2 + 1);
-    if ((departure?.probability ?? -1) > (arrival.probability ?? -1)) return departure;
-    return arrival;
+    if (!arrival || from > time) return;
+    // At most two forecast intervals overlap the remaining walk. A period
+    // ending exactly as we leave no longer contributes to the forecast.
+    const start = Math.max(from, time - HOUR/2);
+    const departure = at(Math.min(start + 1, time));
+    if (!departure) return arrival;
+    // Keep the arrival temperature and daylight. Preserve an earlier storm or
+    // precipitation symbol if conditions clear before reaching the prayer.
+    const early = severity(departure);
+    const late = severity(arrival);
+    const heavier = early === late && early >= 2 && (departure.amount ?? 0) > (arrival.amount ?? 0);
+    const condition = early > late || heavier ? departure : arrival;
+    return {
+      ...arrival, condition: condition.condition, icon: condition.icon,
+      probability: peak(departure.probability, arrival.probability),
+      amount: peak(departure.amount, arrival.amount),
+      wind: peak(departure.wind, arrival.wind),
+      gust: peak(departure.gust, arrival.gust),
+    };
   }
   return { at, journey, created: forecast.created };
 }

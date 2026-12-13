@@ -30,45 +30,42 @@ export function description(w: Weather) {
   ].filter(Boolean).join(', ');
 }
 
-export function WeatherReadings({ weather: w }: { weather: Weather }) {
+export function WeatherReadings({ weather: w, mode }: { weather: Weather; mode: 'trip' | 'hour' | 'prayer' }) {
   const c = useColors();
-  const tones = weatherInk[useActiveScheme()];
+  const { wet } = weatherInk[useActiveScheme()];
+  const trip = mode === 'trip';
+  const rain = trip && w.probability !== undefined ? risk(w) : '';
   return (
     <View style={styles.group}>
       <View style={styles.summary}>
-        <WeatherSymbol weather={w} size={34} />
-        <Text style={[type.title, mono, { color: c.ink }]}>{degrees(w)}</Text>
+        {trip && <>
+          <WeatherSymbol weather={w} size={30} />
+          <Text style={[type.title, mono, { color: c.ink }]}>{degrees(w)}</Text>
+        </>}
         <Text style={[type.body, { color: c.ink, flexShrink: 1 }]}>{w.condition}</Text>
       </View>
       <View style={styles.metrics}>
-        {([
-          ['precipitation', 'Nederbörd', w.probability === undefined ? null : risk(w)],
-          ['wind', 'Vind', w.wind === undefined ? null : w.wind + ' m/s'],
-          ['gust', 'Byvind', w.gust === undefined ? null : w.gust + ' m/s'],
-        ] as const).map(([name, label, value]) => {
-          const rain = name === 'precipitation';
-          if (!value && !(rain && amount(w))) return null;
-          const color = rain ? tones.wet : c.ink;
-          return (
-            <View key={name} style={styles.metric}>
-              <Text style={[type.caption, { color: c.inkMuted }]}>{label}</Text>
-              <View style={styles.value}>
-                <Icon name={name} size={18} color={color} />
-                <Text style={[type.bodyStrong, mono, { color }]}>{value ?? amount(w)}</Text>
-              </View>
-              {rain && value && !!amount(w) && <Text style={[type.caption, mono, { color }]}>{amount(w)}</Text>}
-            </View>
-          );
-        })}
+        {!!(rain || amount(w)) && <View style={styles.value}>
+          <Icon name="precipitation" size={18} color={wet} />
+          {!!rain && <Text style={[type.footnote, mono, { color: wet }]}>{rain}</Text>}
+          {!!amount(w) && <Text style={[type.footnote, mono, { color: wet }]}>{amount(w)}</Text>}
+        </View>}
+        {mode !== 'prayer' && w.wind !== undefined && <View style={styles.value}>
+          <Icon name="wind" size={18} color={c.inkMuted} />
+          <Text style={[type.footnote, mono, { color: c.ink }]}>{w.wind} m/s</Text>
+        </View>}
+        {w.gust !== undefined && <View style={styles.value}>
+          <Text style={[type.footnote, { color: c.inkMuted }]}>Byar</Text>
+          <Text style={[type.footnote, mono, { color: c.ink }]}>{w.gust} m/s</Text>
+        </View>}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  group: { gap: space.sm },
+  group: { gap: space.xs },
   summary: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  metrics: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  metric: { flexGrow: 1, gap: space.xs },
-  value: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  metrics: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.md, rowGap: space.xs, justifyContent: 'space-between' },
+  value: { flexDirection: 'row', alignItems: 'center', gap: space.xs, flexWrap: 'wrap' },
 });

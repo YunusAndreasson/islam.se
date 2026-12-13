@@ -21,7 +21,8 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
   const [selected, select] = useState<number | null>(null);
   const samples = hourlyForecast(forecast, now);
   if (samples.length < 2) return null;
-  const active = samples.find(({ at }, i) => (i ? at : 0) === selected);
+  const active = samples.find(({ at, weather }, i) => weather && (i ? at : 0) === selected);
+  const times = samples.map(({ at }) => formatTime(new Date(at)));
   const cell = Math.max(54 * fontScale, (Math.min(width, 600) - 2*space.lg) / 6.35);
   const temperatures = samples.flatMap(s => s.weather ? [s.weather.temperature] : []);
   const high = Math.max(...temperatures);
@@ -29,7 +30,7 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
   const mid = (high + low)/2;
   const graphTop = 42*fontScale + 40;
   const graphBottom = graphTop + 40;
-  const wetHours = samples.some(s => s.weather?.probability !== undefined);
+  const wetHours = samples.some(s => (s.weather?.probability ?? 0) > 0);
   const x = (i: number) => (i + 0.5) * cell;
   const y = (t: number) => graphTop + 20 + (mid-t) * 40/Math.max(4, high-low);
   const curve = samples.map(({ weather }, i) => {
@@ -55,10 +56,10 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
   return (
     <View style={[styles.card, { backgroundColor: c.surface }]}>
       <View style={styles.title}>
-        <Text accessibilityRole="header" style={[type.subhead, { color: c.ink }]}>Timme för timme</Text>
+        <Text accessibilityRole="header" style={[type.subhead, { color: c.ink }]}>Timvis</Text>
         {wetHours && <View style={styles.legend}>
           <Icon name="precipitation" size={16} color={wet} />
-          <Text style={[type.caption, { color: wet }]}>Nederbörd</Text>
+          <Text style={[type.caption, { color: wet }]}>%</Text>
         </View>}
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} directionalLockEnabled>
@@ -79,17 +80,20 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
           </Canvas>
           {samples.map(({ weather: w, at }, i) => {
             const id = i === 0 ? 0 : at;
-            const time = live && !i ? 'Nu' : formatTime(new Date(at));
-            const chosen = selected === id;
+            const time = live && !i ? 'Nu' : times[i]!;
+            const repeated = time === times[i-1] ? 2 : time === times[i+1] ? 1 : 0;
+            const clock = repeated ? time + (repeated === 1 ? '¹' : '²') : time;
+            const spokenTime = repeated ? time + (repeated === 1 ? ' första gången' : ' andra gången') : time;
+            const chosen = !!w && selected === id;
             const top = w ? y(w.temperature) : 0;
             const barHeight = 22 * (w?.probability ?? 0) / 100;
             return (
               <Pressable key={id} accessibilityRole="button" disabled={!w} accessibilityState={{ selected: chosen, disabled: !w }}
-                accessibilityLabel={[time, formatShortDate(new Date(at)), w ? description(w) : 'Prognos saknas'].join(', ')}
+                accessibilityLabel={[spokenTime, formatShortDate(new Date(at)), w ? description(w) : 'Prognos saknas'].join(', ')}
                 onPress={() => select(chosen ? null : id)}
                 style={({ pressed }) => [styles.cell, { width: cell, height: chartHeight, left: i*cell },
                   pressed && { opacity: 0.6 }]}>
-                <Text style={[type.caption, mono, { color: !i || chosen ? c.accent : c.inkMuted }]}>{time}</Text>
+                <Text style={[type.caption, mono, { color: !i || chosen ? c.accent : c.inkMuted }]}>{clock}</Text>
                 {w ? <>
                   <WeatherSymbol weather={w} size={24} />
                   <Text style={[type.bodyStrong, mono, styles.absolute, { top: top-23*fontScale-5, color: c.ink }]}>{degrees(w)}</Text>
@@ -106,7 +110,7 @@ export function HourlyWeather({ forecast, now, live, days }: Props) {
       </ScrollView>
       {active?.weather && <View style={[styles.detail, { borderColor: c.hairline }]}>
         <Text style={[type.label, { color: c.accent }]}>{formatShortDate(new Date(active.at))} · {formatTime(new Date(active.at))}</Text>
-        <WeatherReadings weather={active.weather} />
+        <WeatherReadings mode="hour" weather={active.weather} />
       </View>}
     </View>
   );

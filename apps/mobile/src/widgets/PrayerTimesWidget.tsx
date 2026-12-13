@@ -62,7 +62,7 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, environment: WidgetE
     <Text modifiers={[font({ size, weight: 'semibold' }), tabular, foregroundStyle(ink), ...fit]}>{value}</Text>
   );
   const countdown = (size: number) => target == null ? null : (
-    <Text countsDown timerInterval={{ lower: new Date(previous != null && previous < target ? previous : target - 172_800_000), upper: new Date(target) }}
+    <Text countsDown minutePrecision={!p.showSeconds} timerInterval={{ lower: new Date(previous != null && previous < target ? previous : target - 172_800_000), upper: new Date(target) }}
       modifiers={[font({ size, weight: 'medium' }), tabular, foregroundStyle(brass), ...fit]} />
   );
   if (family === 'accessoryInline') {

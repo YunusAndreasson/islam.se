@@ -35,6 +35,9 @@ internal object PrayerWidgetUpdates {
     val alarms = context.getSystemService(AlarmManager::class.java)
     val boundary = PendingIntent.getBroadcast(context, 0, Intent(BOUNDARY).setComponent(provider(context)),
       PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    val precision = PendingIntent.getBroadcast(context, 1, Intent(BOUNDARY).setComponent(provider(context)),
+      PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    alarms.cancel(precision)
     if (ids.isEmpty()) {
       alarms.cancel(boundary)
       return
@@ -71,7 +74,24 @@ internal object PrayerWidgetUpdates {
       }
     }
 
-    // One pending alarm for every instance. Exact alarms are already authorized
+    // Keep the prayer boundary independent of cosmetic redraws. These alarms
+    // are shared across instances and only the prayer boundary wakes the device.
+    val change = current?.let {
+      WidgetCountdown.at(it.optLong("nextAtMs"), now, it.optString("nextKey") == "sunrise").changeMs
+    }
+    if (status == null && change != null && change > now && change < nextBoundary) {
+      try {
+        if (android.os.Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()) {
+          alarms.setExact(AlarmManager.RTC, change, precision)
+        } else {
+          alarms.set(AlarmManager.RTC, change, precision)
+        }
+      } catch (_: SecurityException) {
+        alarms.set(AlarmManager.RTC, change, precision)
+      }
+    }
+
+    // Exact alarms are already authorized
     // by the app's prayer-reminder setup. Use a best-effort wakeup if unavailable.
     if (status != null || nextBoundary <= now) {
       alarms.cancel(boundary)

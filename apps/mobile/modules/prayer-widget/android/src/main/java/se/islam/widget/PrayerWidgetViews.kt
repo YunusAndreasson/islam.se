@@ -225,7 +225,8 @@ internal object PrayerWidgetViews {
     if (showTimer) {
       hero.setTextColor(R.id.widget_timer, c.brass)
       hero.size(R.id.widget_timer, timerSize)
-      hero.setChronometer(R.id.widget_timer, SystemClock.elapsedRealtime() + nextAt - now, null, true)
+      val timer = WidgetCountdown.at(nextAt, now, marker)
+      hero.setChronometer(R.id.widget_timer, SystemClock.elapsedRealtime() + timer.baseMs - now, timer.format, true)
       hero.setChronometerCountDown(R.id.widget_timer, true)
     }
     prayers.find { it.optBoolean("isNext") && it.optString("time").length == 5 }?.let {

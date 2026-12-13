@@ -39,7 +39,7 @@ export function buildTimeline(
   settings: PrayerSettings,
   location: string,
   now: number = Date.now(),
-  includeSolarUpdates = true,
+  widgetKit = true,
 ): PrayerTimelineEntry[] {
   // Memoise prayer-times by Stockholm calendar day (the prayerDate's local y/m/d).
   // The boundary scan below includes adjacent days, and buildPayloadAt re-derives its
@@ -83,6 +83,10 @@ export function buildTimeline(
       const t = times[key].getTime();
       if (!Number.isFinite(t)) continue; // skip polar-unresolved slots
       if (t > now && t < horizon) boundaries.add(t);
+      // A single extra entry switches the native timer to seconds. Android
+      // controls the format in its provider, independently of this timeline.
+      const lastMinute = t - 60_000;
+      if (widgetKit && key !== 'sunrise' && lastMinute > now && lastMinute < horizon) boundaries.add(lastMinute);
     }
   }
 
@@ -96,7 +100,7 @@ export function buildTimeline(
   while (dayStart < horizon) {
     if (dayStart > now) boundaries.add(dayStart);
     const nextStart = addZoneDays(dayStart, 1);
-    if (includeSolarUpdates) {
+    if (widgetKit) {
       // Bracket crossings with the daily samples, then refine to within a minute.
       // Linear interpolation alone can land on the wrong side of a long twilight.
       const { altitudes } = resolveSolar(dayStart);

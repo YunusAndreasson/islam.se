@@ -59,7 +59,8 @@ async function download(path) {
 // One byte per measurement, field-major for compression. 255 indicates missing data.
 // Half degrees offset by 64°C, symbol, percent, half m/s, half m/s, tenths of mm.
 export function encode(field, n) {
-	if (!Number.isFinite(n)) return 255;
+	// SNOW1g uses 9999 for a missing reading, including wind, gusts and rain.
+	if (!Number.isFinite(n) || n === 9999) return 255;
 	if (field === 0) return n >= -64 && n <= 63 ? Math.round(2 * n) + 128 : 255;
 	if (field === 1) return Number.isInteger(n) && n >= 1 && n <= 27 ? n : 255;
 	if (field === 2) return n >= 0 && n <= 100 ? Math.round(n) : 255;

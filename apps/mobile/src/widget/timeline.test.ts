@@ -23,6 +23,19 @@ describe('buildTimeline', () => {
   const now = ref.fajr.getTime() - 60 * 60 * 1000;
   const entries = buildTimeline(STOCKHOLM, settings(), 'Stockholm', now);
 
+  it('switches to seconds only for the last minute of a prayer countdown', () => {
+    const target = ref.fajr.getTime();
+    const current = (t: number) => entries.filter(e => e.date.getTime() <= t).at(-1)?.props;
+    expect(current(target - 60_001)?.showSeconds).toBeFalsy();
+    expect(current(target - 60_000)?.showSeconds).toBe(true);
+    expect(current(target - 1)?.showSeconds).toBe(true);
+    expect(current(target)?.showSeconds).toBeFalsy();
+    expect(current(ref.sunrise.getTime() - 1)?.showSeconds).toBeFalsy();
+    expect(buildTimeline(STOCKHOLM, settings(), 'Stockholm', target - 10_000)[0]?.props.showSeconds).toBe(true);
+    expect(buildTimeline(STOCKHOLM, settings(), 'Stockholm', now, false)
+      .some(e => e.date.getTime() === target - 60_000)).toBe(false);
+  });
+
   it('advances after a prayer from yesterday’s calculation day', () => {
     const coords = { latitude: 67.86, longitude: 20.23 };
     const afterMidnight = Date.parse('2026-06-02T00:01:00+02:00');

@@ -153,6 +153,15 @@ describe('serialized prayer surface layouts', () => {
     expect(links({ ...payload, rows: payload.rows.map(row => ({ ...row, time: '–' })) })).toEqual([]);
   });
 
+  it.each(['systemSmall', 'systemMedium', 'systemLarge', 'accessoryRectangular'])(
+    'uses native minute precision until the final minute in %s', widgetFamily => {
+      const timer = (showSeconds?: boolean) => nodes(render(PrayerTimesWidget,
+        { ...payload, showSeconds }, { widgetFamily })).find(n => n.props.countsDown)?.props;
+      expect(timer()?.minutePrecision).toBe(true);
+      expect(timer(true)?.minutePrecision).toBe(false);
+    },
+  );
+
   it('gives the large widget tomorrow’s Fajr and a live countdown', () => {
     const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'systemLarge' });
     expect(texts(tree)).toContain('Fajr i morgon');

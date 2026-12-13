@@ -97,6 +97,7 @@ minimumReleaseAgeExclude:
 nodeLinker: hoisted
 
 patchedDependencies:
+  '@expo/ui@58.1.0': patches/@expo__ui@58.1.0.patch
   expo-widgets@58.0.31: patches/expo-widgets@58.0.31.patch
 
 permissions:

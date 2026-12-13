@@ -86,6 +86,14 @@
     "1.3.18": {
       "ios": "6bf32d1d1573aef5ecc34df9a16f2f9cca1f3d41",
       "android": "74b2df1a2db3c21a03b1d40ed08adff54554da64"
+    },
+    "1.3.19": {
+      "ios": "7c67949d5bcb8b0921d586064ea087eb7f312334",
+      "android": "2eefac0ee4ee9eb6e04d0db8273cdfddaac9e831"
+    },
+    "1.3.20": {
+      "ios": "763dfea64846e70ce76c29f0f5e6f4097f9ea03f",
+      "android": "c30b1f698a237b6b7e4ad17885e1cbae2ab0a870"
     }
   }
 }

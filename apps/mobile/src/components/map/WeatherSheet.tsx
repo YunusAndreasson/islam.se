@@ -6,14 +6,15 @@ import type { PrayerTimes } from 'adhan';
 import { Icon } from '@/components/ui/Icon';
 import { ModalBar } from '@/components/ui/ModalBar';
 import { formatShortDate } from '@/lib/hijri';
-import { formatTime, type LatLng, type NextPrayer, type PrayerKey, PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-times';
-import { degrees, spoken, type Forecast, type Weather } from '@/lib/weather/forecast';
+import { formatTime, type LatLng, type NextPrayer, PRAYER_LABELS } from '@/lib/prayer-times';
+import { degrees, HOUR, spoken, type Forecast, type Weather } from '@/lib/weather/forecast';
 import { mono, radius, space, type } from '@/theme/tokens';
 import { useActiveScheme, useColors } from '@/theme/useColors';
 import { useReadingColumn } from '@/theme/window-layout';
 
 import { weatherInk, sky } from '@/theme/weather';
-import { startOfZoneDay } from '@/lib/zone-time';
+import { prayerSlots } from '@/lib/weather/hourly';
+import { addZoneDays, startOfZoneDay } from '@/lib/zone-time';
 import { WeatherSky } from './WeatherSky';
 import { HourlyWeather } from './HourlyWeather';
 import { description, risk, WeatherReadings, WeatherSymbol } from './WeatherReadings';
@@ -45,39 +46,46 @@ type Props = {
   next: NextPrayer | null;
 };
 
-function Journey({ next, now, weather }: { next: NextPrayer; now: number; weather: Weather }) {
+function Journey({ next, now, start, weather }: { next: NextPrayer; now: number; start: number; weather: Weather }) {
   const c = useColors();
-  const day = startOfZoneDay(next.at) !== startOfZoneDay(now) ? formatShortDate(new Date(next.at)) + ' · ' : '';
+  const arrival = new Date(next.at);
+  const from = formatTime(new Date(start));
+  const until = formatTime(arrival);
+  const day = startOfZoneDay(next.at) !== startOfZoneDay(now) ? formatShortDate(arrival) + ' · ' : '';
+  const overnight = startOfZoneDay(start) !== startOfZoneDay(next.at);
+  const range = overnight ? from + '–' + day + until : day + (from === until ? until : from + '–' + until);
   return (
-    <View accessible accessibilityLabel={['Inför ' + PRAYER_LABELS[next.key], day + formatTime(new Date(next.at)),
-      'Halvtimmen före bönen', description(weather)].join(', ')}
+    <View accessible accessibilityLabel={['Inför ' + PRAYER_LABELS[next.key], range, description(weather)].join(', ')}
       style={[styles.card, { backgroundColor: c.surface }]}>
       <View style={styles.heading}>
         <Text style={[type.subhead, { color: c.highlightText }]}>Inför {PRAYER_LABELS[next.key]}</Text>
-        <Text style={[type.bodyStrong, mono, { color: c.highlightText }]}>{day}{formatTime(new Date(next.at))}</Text>
+        <Text style={[type.bodyStrong, mono, { color: c.highlightText }]}>{range}</Text>
       </View>
-      <Text style={[type.caption, { color: c.inkMuted }]}>Halvtimmen före bönen</Text>
-      <WeatherReadings weather={weather} />
+      <WeatherReadings mode="trip" weather={weather} />
     </View>
   );
 }
 
-function PrayerWeather({ times, next, forecast }: Pick<Props, 'times' | 'next'> & { forecast: NonNullable<Forecast> }) {
-  const [expanded, expand] = useState<PrayerKey | null>(null);
+function PrayerWeather({ days, next, forecast, now }: Pick<Props, 'next' | 'now'> & {
+  days: PrayerTimes[]; forecast: NonNullable<Forecast>;
+}) {
+  const [expanded, expand] = useState<string | null>(null);
   const c = useColors();
   const { wet } = weatherInk[useActiveScheme()];
   const { width, fontScale } = useWindowDimensions();
   const stacked = (Math.min(width, 600) - 2*space.lg)/fontScale < 316;
-  const rows = PRAYER_ORDER.flatMap(key => {
-    const at = times[key].getTime();
-    const weather = Number.isFinite(at) && forecast.at(at);
+  // A far-northern sunset can belong to yesterday’s prayer schedule but
+  // occur after midnight today. Group by the date printed in the header.
+  const day = startOfZoneDay(now);
+  const rows = prayerSlots(days, day, addZoneDays(day, 1) - 1).flatMap(({ key, at }) => {
+    const weather = forecast.at(at);
     return weather ? [{ key, at, weather }] : [];
   });
   if (!rows.length) return null;
   return (
     <View style={[styles.table, { backgroundColor: c.surface }]}>
       <View style={[styles.heading, styles.tableTitle]}>
-        <Text accessibilityRole="header" style={[type.subhead, { color: c.ink }]}>Vid bönetiderna</Text>
+        <Text accessibilityRole="header" style={[type.subhead, { color: c.ink }]}>{formatShortDate(new Date(now))}</Text>
         <View style={styles.legend}>
           <Icon name="precipitation" size={16} color={wet} />
           <Text style={[type.caption, { color: wet }]}>%</Text>
@@ -89,12 +97,13 @@ function PrayerWeather({ times, next, forecast }: Pick<Props, 'times' | 'next'> 
         const name = PRAYER_LABELS[key];
         const time = formatTime(new Date(at));
         const active = next?.at === at && next.key === key;
-        const open = expanded === key;
+        const id = key + at;
+        const open = expanded === id;
         const color = active ? c.highlightText : c.ink;
         return (
-          <Pressable key={key} accessibilityRole="button" accessibilityState={{ expanded: open }}
+          <Pressable key={id} accessibilityRole="button" accessibilityState={{ expanded: open }}
             accessibilityLabel={[active ? 'Nästa bön, ' + name : name, time, description(w)].join(', ')}
-            onPress={() => expand(open ? null : key)}
+            onPress={() => expand(open ? null : id)}
             style={({ pressed }) => [styles.row, { borderColor: c.hairline,
               backgroundColor: pressed ? c.paperSunken : active ? c.highlightSoft : c.surface }]}>
             <View style={[styles.line, stacked && styles.stacked]}>
@@ -110,7 +119,7 @@ function PrayerWeather({ times, next, forecast }: Pick<Props, 'times' | 'next'> 
                 <Icon name="chevronDown" size={18} color={c.inkMuted} style={open && styles.up} />
               </View>
             </View>
-            {open && <WeatherReadings weather={w} />}
+            {open && <WeatherReadings mode="prayer" weather={w} />}
           </Pressable>
         );
       })}
@@ -121,15 +130,21 @@ function PrayerWeather({ times, next, forecast }: Pick<Props, 'times' | 'next'> 
 export function WeatherSheet({ onClose, forecast, place, point, now, live, times, previous, tomorrow, next }: Props) {
   const c = useColors();
   const column = useReadingColumn();
+  const days = [previous, times, tomorrow];
   const current = forecast?.at(now);
-  const journey = next && forecast?.journey(next.at);
+  // Selecting a prayer previews the walk leading up to it. In live mode
+  // only include the part of the trip that is still ahead.
+  const start = next && !live && now === next.at ? next.at - HOUR/2 : now;
+  const journey = next && forecast?.journey(next.at, start);
+  const [details, setDetails] = useState(false);
   const date = formatShortDate(new Date(now)) + ' · ' + formatTime(new Date(now));
   return (
     <Modal presentationStyle="pageSheet" animationType="slide" onRequestClose={onClose}>
       <SafeAreaProvider>
         <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}>
           <View style={styles.bar}>
-            <Text accessibilityRole="header" style={[type.headline, styles.name, { color: c.ink }]}>Väder</Text>
+            <Text accessibilityRole="header" accessibilityLabel={'Väder · ' + place}
+              style={[type.headline, styles.name, { color: c.ink }]}>{place}</Text>
             <ModalBar variant="close" fallback="/bonetider" onClose={onClose} />
           </View>
           <ScrollView contentContainerStyle={[column, styles.content]}>
@@ -137,20 +152,25 @@ export function WeatherSheet({ onClose, forecast, place, point, now, live, times
               <View style={[styles.hero, { backgroundColor: sky.shore }]} accessible
                 accessibilityLabel={[place, live ? 'Nu' : 'Vald tid', date, spoken(current)].join(', ')}>
                 <WeatherSky point={point} now={now} icon={current.icon} />
-                <Text style={[type.headline, styles.light]}>{place}</Text>
-                <Text style={[type.footnote, styles.light]}>{live ? 'Nu' : 'Vald tid'} · {date}</Text>
+                {!live && <Text style={[type.footnote, styles.light]}>Vald tid · {date}</Text>}
                 <Text maxFontSizeMultiplier={1.4} style={[styles.temperature, mono, styles.light]}>{degrees(current)}</Text>
                 <Text style={[type.subhead, styles.light]}>{current.condition}</Text>
               </View>
-              {next && journey && <Journey next={next} now={now} weather={journey} />}
-              <HourlyWeather forecast={forecast} now={now} live={live} days={[previous, times, tomorrow]} />
-              <PrayerWeather times={times} next={next} forecast={forecast} />
-              <Text style={[type.caption, { color: c.inkMuted }]}>
-                Prognos från SMHI · {formatShortDate(new Date(forecast.created))} kl. {formatTime(new Date(forecast.created))}{'\n'}
-                CC BY 4.0 · Förenklat rutnät och avrundade värden. Temperaturen uppskattas mellan prognostiderna.
-              </Text>
+              {next && journey && <Journey next={next} now={now} start={Math.max(start, next.at - HOUR/2)} weather={journey} />}
+              <HourlyWeather key={place} forecast={forecast} now={now} live={live} days={days} />
+              <PrayerWeather key={place + startOfZoneDay(now)} now={now} days={days} next={next} forecast={forecast} />
+              <Pressable accessibilityRole="button" accessibilityState={{ expanded: details }}
+                onPress={() => setDetails(!details)} style={styles.source}>
+                <Text style={[type.caption, { color: c.inkMuted, flexShrink: 1 }]}>
+                  SMHI · {formatShortDate(new Date(forecast.created))} {formatTime(new Date(forecast.created))} · CC BY 4.0
+                </Text>
+                <Icon name="chevronDown" size={16} color={c.inkMuted} style={details && styles.up} />
+              </Pressable>
+              {details && <Text style={[type.caption, { color: c.inkMuted }]}>
+                Förenklat rutnät och avrundade värden. Temperaturen uppskattas mellan prognostiderna.
+                Inför bönen visas temperaturen vid ankomst och de högsta värdena för nederbörd och vind under resan.
+              </Text>}
             </> : <>
-              <Text style={[type.title, { color: c.ink }]}>{place}</Text>
               <Text style={[type.body, { color: c.inkMuted }]}>Prognosen är inte tillgänglig just nu.</Text>
             </>}
           </ScrollView>
@@ -163,7 +183,7 @@ export function WeatherSheet({ onClose, forecast, place, point, now, live, times
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', paddingLeft: space.xl },
   content: { paddingHorizontal: space.lg, paddingBottom: space.xxxl, gap: space.md },
-  hero: { minHeight: 220, justifyContent: 'center', padding: space.xl, borderRadius: radius.xl, overflow: 'hidden' },
+  hero: { minHeight: 196, justifyContent: 'center', padding: space.xl, borderRadius: radius.xl, overflow: 'hidden' },
   light: { color: sky.light, textShadowColor: sky.shore, textShadowRadius: 4, maxWidth: '75%' },
   temperature: { fontSize: 72, fontWeight: '400', letterSpacing: -3 },
   mark: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
@@ -178,5 +198,6 @@ const styles = StyleSheet.create({
   name: { flex: 1 },
   stacked: { flexDirection: 'column', alignItems: 'flex-start' },
   value: { textAlign: 'right' },
+  source: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xs, minHeight: 44 },
   up: { transform: [{ rotate: '180deg' }] },
 });

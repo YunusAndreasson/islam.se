@@ -164,3 +164,60 @@ it('replaces the cached forecast and keeps the new one through the old expiry', 
     jest.useRealTimers();
   }
 });
+
+it('keeps arrival temperature, peak gusts and rain only while they overlap the remaining trip', () => {
+  const data = fixture();
+  const plane = (n: number) => Buffer.from([0,n,2]).toString('base64');
+  data.forecast.blocks[9] = plane(16);
+  data.forecast.blocks[10] = plane(36);
+  data.forecast.blocks[11] = plane(0);
+  const f = localForecast(data, here)!;
+  const prayer = start + 1.25*HOUR;
+  expect(f.journey(prayer)).toMatchObject({
+    temperature: -3, icon: 'rain', probability: 70, amount: 0.5, wind: 8, gust: 18,
+  });
+  expect(f.journey(prayer, start + HOUR)).toEqual(f.at(prayer));
+  expect(f.journey(prayer, prayer + 1)).toBeUndefined();
+  data.forecast.blocks[2] = plane(255);
+  expect(localForecast(data, here)?.journey(prayer)).toMatchObject({ icon: 'rain', probability: 10, amount: 0.5 });
+});
+
+it('rejects malformed or truncated forecast data before using it', async () => {
+  const bundle = fixture();
+  expect(validBundle(null, start)).toBe(false);
+  expect(validBundle({ ...bundle, grid: { points: {} } }, start)).toBe(false);
+  expect(validBundle({ ...bundle, etag: 'a\nb' }, start)).toBe(false);
+  bundle.forecast.blocks[2] = 'YQ==';
+  expect(validBundle(bundle, start)).toBe(false);
+  bundle.forecast.blocks[2] = Buffer.from([0,151,1]).toString('base64');
+  expect(localForecast(bundle, here)?.at(start)?.probability).toBeUndefined();
+  const fetch = jest.mocked(global.fetch);
+  fetch.mockClear();
+  fetch.mockResolvedValueOnce(new Response('null'));
+  expect(await refresh(undefined, new AbortController().signal)).toBeUndefined();
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
+
+it('does not revert to an older run after a disk write failure and resume', async () => {
+  const old = fixture();
+  const now = Date.now();
+  old.forecast.start = old.forecast.created = now - HOUR;
+  const read = jest.spyOn(storage, 'getItem').mockResolvedValue(JSON.stringify(old));
+  const save = jest.spyOn(storage, 'setItem').mockRejectedValue(new Error('disk full'));
+  const fetch = jest.mocked(global.fetch);
+  fetch.mockClear();
+  fetch.mockResolvedValueOnce(new Response(JSON.stringify({ ...old.forecast, created: now }), { headers: { ETag: '"fresh"' } }))
+    .mockResolvedValueOnce(new Response(JSON.stringify(old.forecast)));
+  try {
+    const view = await renderHook((active: boolean) => useWeather(true, active, here), { initialProps: true });
+    await waitFor(() => expect(view.result.current?.created).toBe(now));
+    await view.rerender(false);
+    await view.rerender(true);
+    expect(fetch.mock.calls[1]?.[1]?.headers).toEqual({ 'If-None-Match': '"fresh"' });
+    expect(view.result.current?.created).toBe(now);
+    await view.unmount();
+  } finally {
+    read.mockRestore();
+    save.mockRestore();
+  }
+});
