@@ -168,7 +168,8 @@ function PolarBoundaryLabel({
     const top = bottom - height;
     const fits = width > 0 && height > 0 && top >= headerBottom && bottom <= cam.height - bottomInset - (dockTravel?.get() ?? 0)
       && left >= 0 && left + width <= cam.width;
-    return { opacity: fits ? 1 : 0, transform: [{ translateX: left }, { translateY: top }] };
+    // Off screen as well as clear, or a screen reader still reads the hidden caption.
+    return { opacity: fits ? 1 : 0, transform: [{ translateX: left }, { translateY: fits ? top : OFF_SCREEN }] };
   });
   return (
     <Animated.View style={[styles.anchor, posStyle]}>
@@ -251,7 +252,11 @@ function PrayerPill({
   // Hidden while no stretch of the line crosses the label band — otherwise the pill stood on
   // its raw anchor, which can be under the status bar or the dock. Its own opacity, on the
   // chip, so it never fights the arrival/leaving fade on the anchor view.
-  const chipStyle = useAnimatedStyle(() => ({ opacity: placement.get().shown ? 1 : 0 }));
+  const chipStyle = useAnimatedStyle(() => {
+    const { shown } = placement.get();
+    // Off screen too, so a screen reader doesn't read a pill nobody can see.
+    return { opacity: shown ? 1 : 0, transform: [{ translateY: shown ? 0 : OFF_SCREEN }] };
+  });
   return (
     // Arrives and leaves with its line's 300 ms fade (PrayerLine), not as a cut. A scrub
     // shows exact frames, as the lines do; Reduce Motion skips layout animations itself.
@@ -278,6 +283,7 @@ function PrayerPill({
   );
 }
 
+const OFF_SCREEN = -10000;
 const PILL_FADE_IN = FadeIn.duration(300);
 const PILL_FADE_OUT = FadeOut.duration(300);
 

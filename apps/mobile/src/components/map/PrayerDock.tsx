@@ -1273,7 +1273,9 @@ export function PrayerDock({
               accessibilityRole="button"
               accessibilityLabel={expanded ? 'Dölj bönetider' : 'Visa alla bönetider'}
               accessibilityState={{ expanded }}
-              accessibilityValue={handleLabel ? { text: handleLabel } : undefined}
+              // Always an object: going back to `undefined` leaves Android with no
+              // content description at all, so TalkBack loses the handle's name.
+              accessibilityValue={{ text: handleLabel ?? '' }}
               onAccessibilityTap={toggleFromAccessibility}
               accessibilityActions={Platform.OS === 'android' ? [{ name: 'activate' }] : undefined}
               onAccessibilityAction={(event) => {

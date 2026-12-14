@@ -25,6 +25,9 @@ import { moonPhaseAt } from '@/lib/moon/ephemeris';
 
 // Monday first, as in Swedish calendars.
 const WEEKDAYS = ['måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag', 'söndag'];
+// One of seven calendar columns. Not `100 / 7`%: seven of those add up to a hair over 100 in
+// Yoga's float32, and Android then wraps the Sunday cell to the next row.
+const DAY_COLUMN = '14.28%';
 const MOON_PX = 20;
 const DAY_BUBBLE = 32;
 interface Props {
@@ -492,7 +495,7 @@ function makeStyles(c: Palette) {
     },
     // Seven equal columns; each cell is 1/7 of the row so the grid aligns with the header
     // whatever the screen width.
-    weekday: { ...type.caption, fontWeight: type.label.fontWeight, color: c.inkMuted, width: `${100 / 7}%`, textAlign: 'center' },
+    weekday: { ...type.caption, fontWeight: type.label.fontWeight, color: c.inkMuted, width: DAY_COLUMN, textAlign: 'center' },
     grid: { flexDirection: 'row', flexWrap: 'wrap' },
     monthCell: { width: '33.333333%', justifyContent: 'center', paddingHorizontal: space.xs },
     monthBubble: {
@@ -505,7 +508,7 @@ function makeStyles(c: Palette) {
     // Keep the moon close to its date, with more space between calendar rows.
     // Padding alone gives empty cells a 10dp height. Entire blank weeks must take
     // exactly as much room as populated ones, otherwise the pager slides down in February.
-    cell: { width: `${100 / 7}%`, alignItems: 'center', paddingTop: 2, paddingBottom: space.sm, paddingHorizontal: 2 },
+    cell: { width: DAY_COLUMN, alignItems: 'center', paddingTop: 2, paddingBottom: space.sm, paddingHorizontal: 2 },
     dayBubble: {
       maxWidth: '100%',
       borderRadius: radius.round,

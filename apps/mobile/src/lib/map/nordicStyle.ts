@@ -39,7 +39,6 @@
 // the mountains hint but don't muddy.
 import type { StyleSpecification, SymbolLayerSpecification } from '@maplibre/maplibre-react-native';
 import { getPlaces } from '../places/nearest';
-import type { SwedishPlace } from '../places/data';
 import type { ColorSchemeName } from 'react-native';
 
 import { darkPalette, lightPalette } from '@/theme/tokens';
@@ -737,7 +736,7 @@ export function nordicMapStyleJsonFor(scheme: ColorSchemeName): string {
  * Sweden frame that corner is the Norwegian Sea — so the basemap printed »Norska havet«
  * through the middle of the first words a new reader ever sees. The seas that frame the
  * country from the other sides stay: they are in open water, clear of the title. */
-export function firstRunMapStyleJsonFor(scheme: ColorSchemeName, opening: boolean, selected: SwedishPlace | null): string {
+export function firstRunMapStyleJsonFor(scheme: ColorSchemeName, opening: boolean, selected: { name: string } | null): string {
   const base = nordicMapStyleFor(scheme);
   const layers: StyleSpecification['layers'] = [];
   const sources = { ...base.sources };
@@ -764,9 +763,10 @@ export function firstRunMapStyleJsonFor(scheme: ColorSchemeName, opening: boolea
       continue;
     }
     if (selected && layer.type === 'symbol' && (layer.id === 'label_city' || layer.id === 'label_town')) {
-      // Repeated town names elsewhere still belong on the map.
-      layers.push({ ...layer, filter: ['all', layer.id === 'label_city' ? CITY_FILTER : TOWN_FILTER, ['!', ['all', ['==', SV_LABEL, selected.name],
-        ['<', ['distance', { type: 'Point', coordinates: [selected.lon, selected.lat] }], 5000]]]] });
+      // By name alone: MapLibre Native silently ignores `distance` and `within` in a
+      // layer filter, so a same-named place elsewhere loses its label too.
+      layers.push({ ...layer, filter: ['all', layer.id === 'label_city' ? CITY_FILTER : TOWN_FILTER,
+        ['!=', SV_LABEL, selected.name]] });
     } else layers.push(layer);
   }
   return JSON.stringify({ ...base, sources, layers });

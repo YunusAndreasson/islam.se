@@ -37,5 +37,8 @@ export function cityComparison(event: Pick<NextPrayer, 'key' | 'at'>, home: Pray
   const minutes = Math.floor(event.at / 60000) - Math.floor(local / 60000);
   if (!Number.isFinite(minutes) || Math.abs(minutes) < 2) return;
   const name = event.key === 'sunrise' ? 'Soluppgång' : PRAYER_LABELS[event.key];
-  return `${name} ${Math.abs(minutes)} min ${minutes > 0 ? 'senare' : 'tidigare'} än i ${label}`;
+  const h = Math.floor(Math.abs(minutes) / 60);
+  const m = Math.abs(minutes) % 60;
+  const span = [h && `${h} tim`, m && `${m} min`].filter(Boolean).join(' ');
+  return `${name} ${span} ${minutes > 0 ? 'senare' : 'tidigare'} än i ${label}`;
 }

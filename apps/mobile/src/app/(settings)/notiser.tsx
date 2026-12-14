@@ -94,7 +94,7 @@ export default function Notiser() {
   // refused the system prompt, syncPrayerNotifications bails at its permission check — and
   // the status line would go on promising a reminder that can never come, which is the
   // exact lie it exists to remove.
-  const { blocked } = useNotificationPermission(isFocused, true);
+  const { blocked, setEnabled } = useNotificationPermission(isFocused, true);
   const now = useSettingsClock(isFocused).getTime();
   const { confirmed, remaining, issue } = useAlarmStatus();
   const nextReminder = useMemo(() => {
@@ -147,6 +147,13 @@ export default function Notiser() {
         </Text>
 
         {isFocused && settingsReady && <ReminderRecovery now={now} blocked={blocked} />}
+        {/* The switches below keep their choices while reminders are off, so the screen
+            offers the one switch that makes them count. */}
+        {settingsReady && !blocked && !settings.notifications.enabled && <SettingSection>
+          <Toggle label="Påminn om bönetider" value={false}
+            onValueChange={(value) => void setEnabled(value, 'settings')} />
+        </SettingSection>}
+
         {!blocked && <SettingSection title="Gäller alla fem böner">
           <SubGroup styles={styles} title="Påminn i förväg">
             {mixedLead ? (
@@ -214,7 +221,7 @@ export default function Notiser() {
             title="Fajr-fönstret slutar"
             summary={
               n.fajrWindowEnd
-                ? `${sunriseLeadLabel(n.lead.sunrise)} · ${soundLabel(n.sound.sunrise)}`
+                ? `${sunriseLeadLabel(n.lead.sunrise)}\u00a0· ${soundLabel(n.sound.sunrise)}`
                 : ''
             }
             toggle={{
@@ -421,7 +428,7 @@ function PrayerAlertGroup({
       title={PRAYER_LABELS[prayerKey]}
       // Nothing to say when it is off: the switch beside it already says so, and "Av"
       // under a visibly-off switch is the same word twice.
-      summary={on && !blocked ? `${leadLabel(n.lead[prayerKey])} · ${soundLabel(n.sound[prayerKey])}` : ''}
+      summary={on && !blocked ? `${leadLabel(n.lead[prayerKey])}\u00a0· ${soundLabel(n.sound[prayerKey])}` : ''}
       toggle={{
         disabled: blocked, value: !blocked && on,
         label: `Påminnelse för ${PRAYER_LABELS[prayerKey]}. ${PRAYER_SWEDISH_NAMES[prayerKey]}`,

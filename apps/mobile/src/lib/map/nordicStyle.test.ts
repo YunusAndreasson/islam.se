@@ -201,7 +201,7 @@ it.each(['light', 'dark'] as const)('isolates the Swedish opening and selected-c
         geometry: [[{ x: mercX(lon) * 8192, y: mercY(lat) * 8192 }]] }, tile);
     }
     expect(shows('Malmö', malmo.lon, malmo.lat)).toBe(false);
-    expect(shows('Malmö', 18.0, 59.0)).toBe(true);
+    expect(shows('Malmö', 18.0, 59.0)).toBe(false); // by name: see nordicStyle.ts
     expect(shows('Lund', 13.19, 55.7)).toBe(true);
   }
   expect(nordicMapStyleJsonFor(scheme)).toBe(regular);

@@ -202,7 +202,8 @@ function Introduction({ initialStep }: { initialStep: number }) {
             index={1}
             total={TOTAL_STEPS}
             title="Plats"
-            lead="Utan platsval visas tider för Stockholm."
+            // Only true before a choice; a replay with a city already set must not say Stockholm.
+            lead={source === 'default' ? 'Utan platsval visas tider för Stockholm.' : undefined}
             // Om appen's promise, word for word, so the two never read as two policies.
             footnote="Din plats lämnar aldrig enheten."
             nextLabel="Nästa"

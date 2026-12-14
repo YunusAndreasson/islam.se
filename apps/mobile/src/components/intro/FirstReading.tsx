@@ -485,7 +485,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
           {locationBlocked
             ? <><Text accessibilityLiveRegion="polite" style={normal}>Tillåt platsåtkomst i appinställningarna eller välj stad.</Text>
               <FirstRunButton label={openSystemSettingsLabel()} onPress={openSystemSettings} /></>
-            : <FirstRunButton label="Använd min plats" onPress={() => setPanel('location')} />}
+            : !error && <FirstRunButton label="Använd min plats" onPress={() => setPanel('location')} />}
           {!!error && <><Text accessibilityLiveRegion="polite" style={normal}>{error}</Text>
             {!locationBlocked && <FirstRunButton label="Försök igen" disabled={locating} onPress={() => void locate()} />}</>}</PlacePicker>
           : panel === 'travel' && travelFix ? <><Text style={normal}>{nearestPlace(travelFix.latitude, travelFix.longitude).distanceKm > MAX_PLACE_LABEL_DISTANCE_KM

@@ -490,8 +490,6 @@ export default function Bonetider() {
   const opening = firstRun && !openedSchedule && source === 'default';
   const headerBottom = Math.max(insets.top + navLaneTop, opening ? titleBottom + space.sm : 0);
   const introMeasured = (!opening || titleBottom > 0) && (!firstRun || readingHeight > 0);
-  const mapStyle = useMemo(() => firstRun ? firstRunMapStyleJsonFor(scheme, opening, place)
-    : nordicMapStyleJsonFor(scheme), [firstRun, scheme, opening, place]);
 
   // How much bottom clearance a floating UI element (MosqueCard) needs to sit above
   // whichever of the two mutually-exclusive bottom surfaces is actually showing —
@@ -529,6 +527,24 @@ export default function Bonetider() {
   // Skia overlay's projection matches the basemap (on iOS the Stack screen content area
   // can be smaller than the window — see the onLayout for why this matters).
   const cam = useSharedValue<MapCamera>({ lon: 17.4, lat: 62.1, zoom: 4, width: screenW, height: screenH });
+  // Android: coming back from another screen, MapLibre's SurfaceView can stay black until
+  // the camera moves (seen on the emulator). A zoom out-and-back too small to see redraws it
+  // without giving up the SurfaceView (see the <Map> note). Skipped while the map is
+  // already moving, so a returning search flight is never cut short.
+  const leftMap = useRef(false);
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    if (!isFocused) { leftMap.current = true; return; }
+    if (!leftMap.current) return;
+    let back: ReturnType<typeof setTimeout>;
+    const out = setTimeout(() => {
+      if (mapMoving.current) return;
+      const { zoom } = cam.get();
+      cameraRef.current?.zoomTo(zoom + 0.001, { duration: 0 });
+      back = setTimeout(() => cameraRef.current?.zoomTo(zoom, { duration: 0 }), 100);
+    }, 800);
+    return () => { clearTimeout(out); clearTimeout(back); };
+  }, [isFocused, cam]);
   const [viewportSize, setViewportSize] = useState({ width: screenW, height: screenH });
   // Gate the overlay (Skia field + RN markers) until the FIRST settled region event
   // lands — projecting against the seed camera (lat=62.1, zoom=4) puts every city far
@@ -782,6 +798,8 @@ export default function Bonetider() {
     cameraReady &&
     !selectedMosque &&
     !selectedBurialGround &&
+    // A card must not pop up over a schedule or calendar the reader just opened.
+    !dockExpanded &&
     settingsLoaded &&
     // The introduction asks these same two questions with a screen's worth of context in
     // front of them, and it covers this one while it does. Arming here would spend a
@@ -1113,6 +1131,11 @@ export default function Bonetider() {
   const previewPlace = lookup ?? cityPreview.shown;
   const previewActive = !!cityPreview.destination || cityPreview.returning;
   const cityPin = !cityPreview.returning && cityPreview.destination === cityPreview.shown ? cityPreview.shown : null;
+  // Wherever we print a place's name ourselves (FirstCityLabel), the basemap's copy is
+  // filtered out, or the two overprint each other.
+  const labelled = firstRun ? place : cityPin;
+  const mapStyle = useMemo(() => firstRun || labelled ? firstRunMapStyleJsonFor(scheme, opening, labelled)
+    : nordicMapStyleJsonFor(scheme), [firstRun, scheme, opening, labelled]);
   const pin = useSharedValue<{ x: number; y: number } | null>(null);
   const lookupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holding = useRef(false);
@@ -2147,7 +2170,8 @@ export default function Bonetider() {
       {firstRun ? (
         <FirstReading opening={opening} active={mapActive} clock={clock} next={next} times={userTimes} tomorrow={tomorrowTimes.fajr}
           onHeight={setReadingHeight} onModalChange={setFirstRunModalOpen} onLive={() => { setMapTakenOver(true); clock.reset(); }} onRead={() => { setKeepReading(true); setOpenedSchedule(true); setMapTakenOver(false); }}
-          onDismiss={() => { setKeepReading(false); setFinishedReading(true); clock.reset(); }} />
+          // The camera stays on the reader's place; `moved` offers the way back to Sweden.
+          onDismiss={() => { setKeepReading(false); setFinishedReading(true); setMoved(true); clock.reset(); }} />
       ) : mapLessonPending && lesson && lessonCaption ? (
         <MapLessonCard
           fact={lesson.fact}

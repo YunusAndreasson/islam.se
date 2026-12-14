@@ -50,6 +50,8 @@ it('compares the same event, omitting negligible and unavailable differences', (
   const compare = (minutes: number) => cityComparison({ ...event, at: event.at + minutes * 60000 }, home, 'Stockholm');
   expect(compare(14)).toBe('Maghrib 14 min senare än i Stockholm');
   expect(compare(-2)).toBe('Maghrib 2 min tidigare än i Stockholm');
+  expect(compare(157)).toBe('Maghrib 2 tim 37 min senare än i Stockholm');
+  expect(compare(-60)).toBe('Maghrib 1 tim tidigare än i Stockholm');
   expect(compare(1)).toBeUndefined();
   home.maghrib.setTime(NaN);
   expect(compare(7)).toBeUndefined();
