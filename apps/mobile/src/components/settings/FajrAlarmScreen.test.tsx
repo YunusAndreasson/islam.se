@@ -3,7 +3,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { SettingsProvider } from '@/lib/settings/context';
 import { loadSettings, saveSettings } from '@/lib/settings/store';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
-import { alarmKit, useAlarmStatus } from '@/lib/fajr-alarm';
+import { formatTime } from '@/lib/prayer-times';
+import { alarmKit, alarmPlan, upcomingFajr, useAlarmStatus } from '@/lib/fajr-alarm';
 import { FajrAlarmScreen } from './FajrAlarmScreen';
 
 jest.mock('@/lib/location/context', () => ({
@@ -80,4 +81,37 @@ it('warns when cancellation cannot be checked and offers a retry', async () => {
   expect(screen.getByText(/kan fortfarande ringa/)).toBeTruthy();
   expect(screen.getByText('Försök igen')).toBeTruthy();
   expect(screen.queryByText('Inget larm inställt')).toBeNull();
+});
+
+it('distinguishes a one-time preview from the confirmed wake time', async () => {
+  const fajrAlarm = { daily: true, lead: 0, exception: null };
+  const settings = { ...DEFAULT_SETTINGS, fajrAlarm };
+  await saveSettings(settings);
+  const now = Date.parse('2031-12-13T21:00:00Z');
+  const days = upcomingFajr({ latitude: 59.33, longitude: 18.06 }, settings, now);
+  const confirmed = alarmPlan(days, fajrAlarm, now);
+  const wake = confirmed[0]!.at;
+  jest.mocked(useAlarmStatus).mockReturnValue({
+    permission: 'authorized', issue: null, confirmed, active: false, verifiedFor: JSON.stringify(fajrAlarm),
+  });
+  await render(<SettingsProvider><FajrAlarmScreen once /></SettingsProvider>);
+  expect(await screen.findByText('Larm inställt')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Öka Väck mig'));
+  expect(screen.getByText(/^Förhandsvisning · Fajr /)).toBeTruthy();
+  expect(screen.getByText(formatTime(new Date(wake - 5 * 60000)))).toBeTruthy();
+  expect(screen.getByText(/^Nästa larm · /)).toHaveTextContent(new RegExp(formatTime(new Date(wake)) + '$'));
+  expect(screen.queryByText('Larm inställt')).toBeNull();
+  expect((await loadSettings()).fajrAlarm).toEqual(fajrAlarm);
+  await fireEvent.press(screen.getByLabelText('Minska Väck mig'));
+  expect(screen.getByText('Larm inställt')).toBeTruthy();
+  expect(screen.queryByText('Ändra bara denna gång')).toBeNull();
+});
+
+it('makes it clear that saving a lead while daily alarms are off does not enable them', async () => {
+  await render(<SettingsProvider><FajrAlarmScreen /></SettingsProvider>);
+  await fireEvent.press(screen.getByLabelText('Öka Väck mig'));
+  await fireEvent.press(screen.getByRole('button', { name: 'Spara tid utan att aktivera' }));
+  await waitFor(async () => expect((await loadSettings()).fajrAlarm).toEqual({ daily: false, lead: 5, exception: null }));
+  expect(alarmKit?.authorize).not.toHaveBeenCalled();
+  expect(screen.getByText('Inget larm inställt')).toBeTruthy();
 });

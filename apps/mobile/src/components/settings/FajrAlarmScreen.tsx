@@ -2,6 +2,7 @@ import { useIsFocused, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/components/ui/Icon';
 import { ModalBar } from '@/components/ui/ModalBar';
 import { alarmKit, alarmPlan, leadOnDay, upcomingFajr, useAlarmStatus } from '@/lib/fajr-alarm';
 import { formatShortDate } from '@/lib/hijri';
@@ -53,11 +54,12 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
   const failed = status.issue === 'failed' || status.issue === 'unknown';
   const verified = status.verifiedFor === JSON.stringify(alarm) && !failed;
   const oldTime = status.remaining?.[0];
+  const isSet = verified && !blocked && confirmed?.at === wake && !(once && (consumed || skipped));
   const confirmation = failed ? 'Larmet är inte bekräftat'
     : once && consumed ? 'Väckningstiden har passerat'
     : once && skipped && verified ? 'Nästa larm har hoppats över'
     : !verified && (skipped || status.confirmed.length || status.active) ? 'Kontrollerar larmet …'
-    : confirmed && confirmed.at === wake ? 'Larm inställt'
+    : isSet ? 'Larm inställt'
     : confirmed ? 'Nästa larm · ' + date(confirmed.at) + ' kl. ' + time(confirmed.at)
     : planned ? 'Larmet är inte bekräftat' : 'Inget larm inställt';
   const problem = error || (blocked ? 'Tillåt larm för islam.se i Inställningar på din iPhone.'
@@ -94,42 +96,72 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
 
   if (!alarmKit) return <ModalBar variant="close" fallback="/bonetider" />;
   const saveOnce = () => { if (next) save({ exception: { day: next.day, lead } }, true); };
-  const action = once ? (!existing ? 'Väck mig till Fajr' : 'Ändra bara denna gång') : 'Spara tid';
+  const action = once ? (!existing ? 'Väck mig till Fajr' : 'Ändra bara denna gång')
+    : alarm.daily ? 'Spara tid' : 'Spara tid utan att aktivera';
+  const showAction = (changed || (once && !existing && !skipped)) && !blocked && !(once && consumed);
+  const disabled = unavailable || !wake || wake <= now;
+  const regular = !once && alarm.daily && !!exception;
+  const wakeLabel = changed ? 'Förhandsvisning' : regular ? 'Ordinarie tid' : 'Väckning';
+  const prayerTime = preview && date(wake) !== date(preview.fajr)
+    ? date(preview.fajr) + ' kl. ' + time(preview.fajr)
+    : preview && time(preview.fajr);
+
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <ModalBar variant={once ? 'close' : 'back'} fallback={once ? '/bonetider' : '/installningar'} />
       <ScrollView contentContainerStyle={styles.content}>
-        <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>
-          {once ? 'Nästa Fajr' : 'Väckarklocka för Fajr'}
-        </Text>
-        <View style={styles.hero}>
-          <Text style={[type.label, { color: c.textMuted }]}>{!once && alarm.daily && exception ? 'Ordinarie tid · ' : ''}{label}</Text>
-          <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.time, { color: c.accent }]}>
-            {wake ? time(wake) : '–'}
+        <View style={styles.heading}>
+          <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>
+            {once ? 'Nästa Fajr' : 'Väckarklocka för Fajr'}
           </Text>
-          {preview && <Text style={[type.body, { color: c.text }]}>
-            {date(wake)} · {lead ? 'Fajr ' + (date(wake) !== date(preview.fajr) ? date(preview.fajr) + ' ' : '') + time(preview.fajr) : 'Vid Fajr'}
-          </Text>}
-          <Text style={[type.caption, styles.center, { color: c.textMuted }]} accessibilityLiveRegion="polite">
-            {confirmation}
-          </Text>
+          <Text style={[type.body, { color: c.textMuted }]}>{label}{wake ? ' · ' + date(wake) : ''}</Text>
         </View>
-        <SettingSection footnote="Larmet ljuder även i tyst läge och när Fokus är aktiverat. Du kan snooza i 5 minuter.">
-          {!once && <Toggle label="Varje dag" value={alarm.daily} disabled={unavailable || (!alarm.daily && (blocked || !preview))}
-            onValueChange={daily => save({ daily, lead, exception: daily ? alarm.exception : null }, daily)} />}
+
+        <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
+          <View style={styles.hero}>
+            <View style={styles.line}>
+              <Icon name="alarm" size={16} color={c.accent} />
+              <Text style={[type.label, mono, styles.center, { color: c.accent }]}>
+                {wakeLabel}{prayerTime && lead > 0 ? ' · Fajr ' + prayerTime : ''}
+              </Text>
+            </View>
+            <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.time, { color: c.text }]}>
+              {wake ? time(wake) : '–'}
+            </Text>
+            <View style={[styles.line, styles.status, { backgroundColor: isSet ? c.highlightSoft : c.accentSoft }]}>
+              {isSet && <Icon name="checkCircle" size={16} color={c.highlightText} />}
+              <Text style={[type.label, styles.center, { color: isSet ? c.text : c.onAccentSoft }]}
+                accessibilityLiveRegion="polite">
+                {confirmation}
+              </Text>
+            </View>
+          </View>
           <Stepper label="Väck mig" min={0} max={60} step={5} value={lead} format={leadLabel}
-            divider={!once} onChange={value => { setError(''); setDraft(value); }} />
-        </SettingSection>
-        {!!problem && <Text accessibilityRole="alert" style={[type.body, { color: c.text }]}>{problem}</Text>}
+            divider onChange={value => { setError(''); setDraft(value); }} />
+          {!once && <Toggle divider label="Varje dag" value={alarm.daily}
+            disabled={unavailable || (!alarm.daily && (blocked || !preview))}
+            onValueChange={daily => save({ daily, lead, exception: daily ? alarm.exception : null }, daily)} />}
+        </View>
+
+        {!!problem && (
+          <View style={[styles.notice, { backgroundColor: c.highlightSoft }]}>
+            <Icon name="errorOutline" size={20} color={c.highlightText} />
+            <Text accessibilityRole="alert" style={[type.body, { flex: 1, color: c.text }]}>{problem}</Text>
+          </View>
+        )}
         {blocked && <NavRow variant="external" label="Öppna Inställningar" onPress={() => void Linking.openSettings()} />}
         {failed && <NavRow variant="action" label="Försök igen" onPress={() => void syncPrayerNotifications(coords, settings)} />}
-        {(once ? (!existing && !skipped) || changed : changed) && !blocked && !(once && consumed) && (
-          <Pressable accessibilityRole="button" disabled={unavailable || !wake || wake <= now}
+        {showAction && (
+          <Pressable accessibilityRole="button" disabled={disabled}
+            accessibilityState={{ disabled, busy: pending }}
             onPress={once ? saveOnce : () => save({ lead })}
-            style={({ pressed }) => [styles.primary, { backgroundColor: c.accent, opacity: pressed || unavailable || !wake || wake <= now ? 0.5 : 1 }]}>
-            <Text style={[type.bodyStrong, { color: c.onAccent }]}>{action}</Text>
+            style={({ pressed }) => [styles.primary, { backgroundColor: c.accent, opacity: pressed || disabled ? 0.5 : 1 }]}>
+            <Text style={[type.bodyStrong, styles.center, { color: c.onAccent }]}>{action}</Text>
           </Pressable>
         )}
+        <Text style={[type.caption, styles.note, { color: c.textMuted }]}>
+          Larmet ljuder även i tyst läge och när Fokus är aktiverat. Du kan snooza i 5 minuter.
+        </Text>
         {once && status.active && !alarm.daily && alarm.exception && <NavRow variant="action"
           label="Stäng av pågående larm" onPress={() => save({ exception: null })} />}
         {once && <SettingSection>
@@ -153,8 +185,19 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
 
 const styles = StyleSheet.create({
   content: { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.xl, gap: space.md },
-  hero: { alignItems: 'center', paddingVertical: space.sm, gap: space.xs },
+  heading: { gap: space.xs },
+  card: { borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  hero: { alignItems: 'center', padding: space.lg, gap: space.xs },
+  line: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  status: {
+    marginTop: space.xs,
+    borderRadius: radius.lg,
+    paddingHorizontal: space.md,
+    paddingVertical: space.sm,
+  },
+  notice: { flexDirection: 'row', gap: space.sm, padding: space.md, borderRadius: radius.md },
+  note: { marginHorizontal: space.xs, marginBottom: space.sm },
   time: { ...type.readout, ...mono, letterSpacing: -1 },
-  center: { textAlign: 'center' },
+  center: { textAlign: 'center', flexShrink: 1 },
   primary: { alignItems: 'center', justifyContent: 'center', minHeight: 50, borderRadius: radius.lg, padding: space.md },
 });
