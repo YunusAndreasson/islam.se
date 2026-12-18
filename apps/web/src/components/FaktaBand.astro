@@ -10,7 +10,14 @@ import WithHonorifics from "./WithHonorifics.astro";
 /** The homepage's facts: an opening, the five pillars and the six articles of faith
  * as three columns of one box on a wide screen, one under the other on a narrow one.
  * Shared alignments and space carry the hierarchy without adding cards or rules to
- * the editorial canvas. */
+ * the editorial canvas.
+ *
+ * AN INDEX THAT STILL TEACHES (2026-12-18). Each term was a 23px name over a two-line
+ * blurb, eleven of them: 725px at 1440, a full section of definitions on a front page.
+ * A row is now the term at the body's size (the Compact tier) over one line of gloss
+ * (lib/fakta.ts, `kort`), and the whole row opens its answer. The gloss stays because
+ * this page has a reason to teach on its front that a newspaper's does not: »Allmosan ·
+ * az-zakāt« alone keeps the vocabulary and drops what sets zakat apart from charity. */
 
 // No count in the closing link (2026-09-27): none of the publications this site
 // measures itself against (DN, SvD, NE, Bokmässan) puts a number in an onward link.
@@ -65,7 +72,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 							{" "}
 							<span class="grunden-tr" lang="ar-Latn">{item.translit.split(" ").map((ord, n) => <Fragment>{n > 0 && " "}<span class="grunden-tr-ord">{ord}</span></Fragment>)}</span>
 						</p>
-						<p class="grunden-blurb"><WithHonorifics text={item.blurb} /></p>
+						<p class="grunden-blurb"><WithHonorifics text={item.kort} /></p>
 					</li>
 				))}
 			</ol>
@@ -86,7 +93,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 							{" "}
 							<span class="grunden-tr" lang="ar-Latn">{item.translit.split(" ").map((ord, n) => <Fragment>{n > 0 && " "}<span class="grunden-tr-ord">{ord}</span></Fragment>)}</span>
 						</p>
-						<p class="grunden-blurb"><WithHonorifics text={item.blurb} /></p>
+						<p class="grunden-blurb"><WithHonorifics text={item.kort} /></p>
 					</li>
 				))}
 			</ol>
@@ -100,7 +107,8 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 	   three labels on one line. It was the opening over five full-width rows over a grid
 	   of six: 1 324px at 1440, a screen and a half of a wide window for eleven terms of
 	   one line each, the tallest movement on the page ("too high", user review). The
-	   same words now stand in about 790px.
+	   same words then stood in about 790px, and since 2026-12-18 (one line of gloss to
+	   a term, the term at the body's size) the movement stands in about 450.
 
 	   The five full-width rows had replaced five 173px columns that read as "tight"
 	   (2026-09-25). A third of this canvas is 373px, the width the articles of faith
@@ -177,11 +185,15 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 		}
 	}
 
-	/* The one visible heading on the page carrying the head term: a real h2 at the
-	   section-heading rung, in the text cut like every other heading on the page. */
+	/* The one visible heading on the page carrying the head term: a real h2 in the
+	   Secondary tier, the display cut at the ladder's 32.8px, as the rail's second
+	   choice and the essäserie's title are set (FeatureEssay, »Two ranks in the rail«). */
 	.grunden-title {
-		font-size: var(--step-3);
 		margin: 0 0 var(--space-half);
+		font-family: var(--font-headline);
+		font-size: var(--step-3);
+		font-weight: var(--weight-display);
+		letter-spacing: -0.012em;
 	}
 
 	.grunden-title a {
@@ -227,15 +239,23 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: var(--space-group) var(--grid-gutter);
+		gap: var(--space-half) var(--grid-gutter);
 	}
 
-	/* The numeral sits beside the name, with the gloss aligned under the name. */
+	/* The numeral sits beside the name, with the gloss aligned under the name. The row
+	   is the link's target: the name's link is stretched over it. */
 	.grunden-item {
+		position: relative;
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: 0.9rem;
 		align-items: baseline;
+	}
+
+	.grunden-name::after {
+		content: "";
+		position: absolute;
+		inset: 0;
 	}
 
 	.grunden-blurb {
@@ -245,9 +265,9 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 	.grunden-num {
 		/* Match the title's metrics so each ordinal reads as part of its row. */
 		font-family: var(--font-display);
-		font-size: var(--step-1);
+		font-size: var(--step-0);
 		font-weight: 400;
-		line-height: 1.2;
+		line-height: 1.25;
 		color: var(--color-brass-ink);
 		font-variant-numeric: lining-nums tabular-nums;
 	}
@@ -258,20 +278,20 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 	.grunden-term {
 		margin: 0;
 		font-family: var(--font-display);
-		font-size: var(--step-1);
-		line-height: 1.2;
+		font-size: var(--step-0);
+		line-height: 1.25;
 	}
 
 	.grunden-name {
 		font-weight: 600;
 		color: var(--color-text);
 		text-decoration: none;
+	}
 
-		&:hover {
-			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: var(--underline-offset);
-		}
+	.grunden-item:has(.grunden-name:hover) .grunden-name {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: var(--underline-offset);
 	}
 
 	/* No margin before the term: the word space separates the two, and a margin would
@@ -285,9 +305,9 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 	}
 
 	.grunden-blurb {
-		margin: 0.35rem 0 0;
+		margin: 0.1rem 0 0;
 		font-size: var(--step--2);
-		line-height: 1.5;
+		line-height: 1.45;
 		color: var(--text-quiet);
 		text-wrap: pretty;
 	}
@@ -389,7 +409,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 			flex: 1;
 			align-self: stretch;
 			min-block-size: 7rem;
-			max-block-size: 17rem;
+			max-block-size: 12rem;
 			margin-block-start: var(--space-unit);
 		}
 	}

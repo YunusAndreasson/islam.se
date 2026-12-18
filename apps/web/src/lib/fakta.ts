@@ -27,6 +27,11 @@ interface FaktaItem {
 	label: string;
 	/** One calm line under the label. */
 	blurb: string;
+	/** The blurb at a gloss's length, for the front page's lists (FaktaBand): one line
+	 *  in a third of the 76rem canvas, which is 348px at the gloss's size: measure a new
+	 *  one before trusting it. The blurb's own words, cut; the lists' heads already say
+	 *  »pelare« and »tron«, so a gloss does not repeat them. */
+	kort: string;
 	/** The same term transliterated, with the site's academic diacritics. */
 	translit: string;
 	/** Essay slug whose hero photo is borrowed when this card has no bespoke art
@@ -62,6 +67,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Trosbekännelsen",
 				translit: "ash-shahāda",
 				blurb: "Vittnesbördet: ingen gud utom Gud, och Muhammed ﷺ är hans sändebud.",
+				kort: "Vittnesbördet om Gud och hans sändebud.",
 				image: "skapad-ur-ingenting",
 			},
 			{
@@ -69,6 +75,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Bönen",
 				translit: "aṣ-ṣalāt",
 				blurb: "De fem dagliga bönerna, förrättade med ansiktet vänt mot Kaba.",
+				kort: "Fem dagliga böner, med ansiktet mot Kaba.",
 				image: "nattbonens-ansikte",
 			},
 			{
@@ -76,6 +83,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Allmosan",
 				translit: "az-zakāt",
 				blurb: "En årlig andel av förmögenheten som går till de behövande och renar resten.",
+				kort: "En årlig andel av förmögenheten åt behövande.",
 				image: "ater-ni-var-for-sig",
 			},
 			{
@@ -83,6 +91,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Fastan",
 				translit: "aṣ-ṣawm",
 				blurb: "Fastan från gryning till solnedgång under hela ramadan.",
+				kort: "Från gryning till solnedgång hela ramadan.",
 				image: "forlatelsens-pris",
 			},
 			{
@@ -90,6 +99,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Vallfärden",
 				translit: "al-ḥajj",
 				blurb: "Resan till Mecka, en plikt en gång i livet för den som har möjlighet.",
+				kort: "Resan till Mecka, en gång i livet för den som kan.",
 				image: "kompassnalens-moske",
 			},
 		],
@@ -105,6 +115,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Gud",
 				translit: "Allāh",
 				blurb: "Tron på en enda Gud, utan like och utan någon vid sin sida (tawhid).",
+				kort: "En enda Gud, utan like eller någon vid sin sida.",
 				image: "samma-stjarnhimmel",
 			},
 			{
@@ -112,6 +123,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Änglarna",
 				translit: "al-malāʾika",
 				blurb: "Tron på Guds änglar, skapade av ljus och alltid lydiga mot honom.",
+				kort: "Skapade av ljus och alltid lydiga mot Gud.",
 				image: "nar-natten-inte-faller",
 			},
 			{
@@ -119,6 +131,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Skrifterna",
 				translit: "al-kutub",
 				blurb: "Tron på de uppenbarade skrifterna, fullbordade i Koranen.",
+				kort: "Uppenbarade skrifter, fullbordade i Koranen.",
 				image: "bergen-som-vagrade",
 			},
 			{
@@ -126,6 +139,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Sändebuden",
 				translit: "ar-rusul",
 				blurb: "Tron på alla Guds sändebud, med Muhammed ﷺ som det sista.",
+				kort: "Guds sändebud, Muhammed ﷺ som det sista.",
 				image: "rosten-over-taken",
 			},
 			{
@@ -133,6 +147,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Domedagen",
 				translit: "al-yawm al-ākhir",
 				blurb: "Tron på uppståndelsen och räkenskapen inför Gud.",
+				kort: "Uppståndelsen och räkenskapen inför Gud.",
 				image: "tid-till-salu",
 			},
 			{
@@ -140,6 +155,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Förutbestämmelsen",
 				translit: "al-qadar",
 				blurb: "Tron på att ingenting sker utan Guds vetande och vilja.",
+				kort: "Ingenting sker utan Guds vetande och vilja.",
 				image: "guden-som-bokfor",
 			},
 		],
