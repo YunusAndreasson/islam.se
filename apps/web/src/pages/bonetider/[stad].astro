@@ -1,6 +1,8 @@
 ---
 import PrayerWeather from "../../components/bonetider/PrayerWeather.astro";
 import PageHead from "../../components/PageHead.astro";
+import Promo from "../../components/Promo.astro";
+import { RITNINGAR } from "../../lib/ritningar";
 import PodcastBrandIcon from "../../components/PodcastBrandIcon.astro";
 import { APP_CAMPAIGNS, appStoreUrl, playStoreUrl } from "../../lib/app";
 import Directions from "../../components/moskeer/Directions.astro";
@@ -396,67 +398,64 @@ if (hasScb) {
 			<PrayerField location={location} variant="full" fixed={true} cityLayout>
 				<PrayerWeather slot="weather" />
 				<Fragment slot="tools">
-					<CityPrayerPlanning location={location} />
-					<div class="bt-app">
-						<div>
-							<strong>Bönetider i mobilen</strong>
-							<p>Få en påminnelse före varje bön. Appen är gratis och utan reklam.</p>
+					<CityPrayerPlanning location={location}>
+						<ul class="bt-take">
+							<li>
+								<a href={`webcal://islam.se/bonetider/${place.slug}/kalender.ics`}>
+									<span class="bt-take-title">Prenumerera på tiderna</span>
+									<span class="bt-take-gloss">Månadens bönetider i din egen kalender. Uppdateras varje natt.</span>
+								</a>
+							</li>
+							<li>
+								<a href={`/bonetider/${place.slug}/kalender.ics`} type="text/calendar">
+									<span class="bt-take-title">Hämta .ics-filen</span>
+									<span class="bt-take-gloss">Spara tiderna eller skicka dem vidare.</span>
+								</a>
+							</li>
+							{hasPdf && (
+								<li>
+									<a href={`/bonetider/${place.slug}/kalender.pdf`} type="application/pdf">
+										<span class="bt-take-title">Månadens tider som PDF</span>
+										<span class="bt-take-gloss">Ett A4-ark att skriva ut för kylskåpsdörren eller moskéns entré.</span>
+									</a>
+								</li>
+							)}
+						</ul>
+						<p class="bt-stad-note">
+							Standardmetod: Muslim World League. Egna inställningar följer inte med i kalendern{hasPdf ? " eller PDF:en" : ""}.
+						</p>
+						<div class="bt-stad-switch">
+							<a class="pill" href={`/bonetider/skarm/visa/#ort=${place.slug}&ortnamn=${encodeURIComponent(place.name)}&lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}`}>Visa på storbild</a>
+							<a class="pill" href="/bonetider/skarm/">Anpassa moskéskärmen</a>
 						</div>
-						<a class="pill pill--primary bt-ios" href={appStoreUrl(APP_CAMPAIGNS.city)}>
-							<PodcastBrandIcon platform="appstore" size={16} /> Hämta på App Store
-						</a>
-						<a class="pill pill--primary bt-android" href={playStoreUrl(APP_CAMPAIGNS.city)}>
-							<PodcastBrandIcon platform="googleplay" size={16} /> Hämta på Google Play
-						</a>
-					</div>
+					</CityPrayerPlanning>
+					{/* Landed on the wrong town — common, since a bare "bönetider" search can drop a
+					    reader on any of 2 128 pages. The full PlaceSearch inlines every place as JSON
+					    and is hub-only for that reason; this is the cheap half of the same control. */}
+					<p class="bt-stad-switch">
+						<LocationButton class="bf-geo" data-nav="1" aria-describedby="bt-geo-status">Använd min plats</LocationButton>
+						<a class="pill" href="/bonetider/orter/">Alla orter</a>
+					</p>
+					<p id="bt-geo-status" class="bt-geo-status" role="status"></p>
+				</Fragment>
+				<Fragment slot="promo">
+					<Promo id="appen-rubrik" kicker="App" titel="Bönetider i mobilen" href="/app/" ritning={RITNINGAR.appen}>
+						Få en påminnelse före varje bön. Appen är gratis och utan reklam.
+						<Fragment slot="lankar">
+							<a class="pill bt-ios" href={appStoreUrl(APP_CAMPAIGNS.city)}>
+								<PodcastBrandIcon platform="appstore" size={16} /> App Store
+							</a>
+							<a class="pill bt-android" href={playStoreUrl(APP_CAMPAIGNS.city)}>
+								<PodcastBrandIcon platform="googleplay" size={16} /> Google Play
+							</a>
+						</Fragment>
+					</Promo>
 				</Fragment>
 				<Fragment slot="legend">
 					Linjerna visar var Maghrib och ʿIshāʾ går in över landet just nu. {place.name} ligger på {lat1}° nordlig bredd.
 				</Fragment>
 			</PrayerField>
-			<p class="bt-stad-screen">
-				<a href={`/bonetider/skarm/visa/#ort=${place.slug}&ortnamn=${encodeURIComponent(place.name)}&lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}`}>
-					{/* Not "{place.name}s": Västerås, Borås and Kramfors take no genitive s. */}
-					Visa bönetiderna för {place.name} på storbild</a>{" "}
-				eller <a href="/bonetider/skarm/">anpassa skärmen för din moské</a>.
-			</p>
-			{/* Landed on the wrong town — common, since a bare "bönetider" search can drop a
-			    reader on any of 2 128 pages. The full PlaceSearch inlines every place as JSON
-			    and is hub-only for that reason; this is the cheap half of the same control. */}
-			<p class="bt-stad-switch">
-				<LocationButton class="bf-geo" data-nav="1" aria-describedby="bt-geo-status">Använd min plats</LocationButton>
-				<a href="/bonetider/orter/">Alla orter</a>
-			</p>
-			<p id="bt-geo-status" class="bt-geo-status" role="status"></p>
 		</section>
-
-		<TitledSection class="bt-stad-section bt-stad-take" id="bt-stad-ta-med" title="Ta med tiderna">
-			<ul class="bt-take">
-				<li>
-					<a href={`webcal://islam.se/bonetider/${place.slug}/kalender.ics`}>
-						<span class="bt-take-title">Prenumerera på tiderna</span>
-						<span class="bt-take-gloss">Månadens bönetider i din egen kalender. Uppdateras varje natt.</span>
-					</a>
-				</li>
-				<li>
-					<a href={`/bonetider/${place.slug}/kalender.ics`} type="text/calendar">
-						<span class="bt-take-title">Hämta .ics-filen</span>
-						<span class="bt-take-gloss">Spara tiderna eller skicka dem vidare.</span>
-					</a>
-				</li>
-				{hasPdf && (
-					<li>
-						<a href={`/bonetider/${place.slug}/kalender.pdf`} type="application/pdf">
-							<span class="bt-take-title">Månadens tider som PDF</span>
-							<span class="bt-take-gloss">Ett A4-ark att skriva ut för kylskåpsdörren eller moskéns entré.</span>
-						</a>
-					</li>
-				)}
-			</ul>
-			<p class="bt-stad-note">
-				Standardmetod: Muslim World League. Egna inställningar följer inte med i kalendern{hasPdf ? " eller PDF:en" : ""}.
-			</p>
-		</TitledSection>
 
 		<TitledSection class="bt-stad-section" id="bt-stad-month" title={`Bönetider i ${place.name} – ${monthLabel}`}>
 			<PrayerTable location={location} labelledBy="bt-stad-month" />
@@ -637,19 +636,12 @@ if (hasScb) {
 
 	/* Wrong town. Two controls, not the hub's full search: that one inlines all 2 128
 	   places as JSON, which no city page can afford. */
-	.bt-stad-screen {
-		margin: var(--space-control) 0 0;
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
-		color: var(--text-quiet);
-	}
-
 	.bt-stad-switch {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: .75rem 1.25rem;
-		margin: var(--space-unit) 0 0;
+		margin: var(--space-half) 0;
 		font-family: var(--font-heading);
 		font-size: var(--step--2);
 	}
@@ -657,19 +649,6 @@ if (hasScb) {
 	.bt-geo-status { margin: .5rem 0 0; font-size: var(--step--2); color: var(--color-muted); }
 	.bt-geo-status:empty { margin: 0; }
 
-	.bt-app {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: .75rem;
-		padding: 1rem;
-		margin-block-start: .5rem;
-		background: var(--surface-1);
-		border-radius: var(--radius-sm);
-		font-family: var(--font-heading);
-	}
-	.bt-app div { flex: 1 1 20rem; }
-	.bt-app p { margin: .25rem 0 0; font-size: var(--step--1); }
 	:global(html[data-platform="ios"]) .bt-android,
 	:global(html[data-platform="android"]) .bt-ios { display: none; }
 

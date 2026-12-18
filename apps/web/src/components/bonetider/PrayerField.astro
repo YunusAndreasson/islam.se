@@ -124,6 +124,7 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 				<div class="bf-stage"><canvas class="bf-canvas" aria-hidden="true"></canvas></div>
 				<p class="bf-legend"><slot name="legend" /></p>
 			</div>
+			<div class="bf-promo"><slot name="promo" /></div>
 		</>
 	)}
 	{/* What belongs to the schedule and stands under it in its column, beside the map:
@@ -423,10 +424,18 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 
 	.bf-city {
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: "summary" "times" "weather" "tools" "toggle" "map";
+		grid-template-areas: "summary" "times" "tools" "toggle" "map" "weather" "promo";
 		gap: 0.9rem;
 	}
-	.bf-tools { grid-area: tools; }
+	.bf-tools { grid-area: tools; min-inline-size: 0; }
+	.bf-promo { grid-area: promo; }
+	/* Tomorrow's first prayer has no row in today's list. Keep its clock time
+	   in the summary until the highlight returns at midnight. */
+	.bf-city:has(.is-next-today) .bf-next-time:has(+ .bf-countdown:not(:empty)) { display: none; }
+	.bf-city:has(.is-next-today) .bf-countdown {
+		font: 600 var(--step-1) var(--font-heading);
+		font-variant-numeric: tabular-nums;
+	}
 	.bf-city-map { grid-area: map; }
 	.bf-map-toggle {
 		grid-area: toggle;
@@ -481,12 +490,17 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 	@media (width >= 48rem) {
 		.bf-map-toggle { display: none; }
 		.bf-city {
-			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-			grid-template-areas: "summary summary" "map times" "map weather" "tools tools";
+			/* Count seven pitches including their gutters, then return the last
+			   gutter to the grid. The map ends at the last prayer, above its key. */
+			grid-template-columns: calc((100% + var(--grid-gutter)) * 7 / 12 - var(--grid-gutter)) minmax(0, 1fr);
+			grid-template-areas: "summary map" "times map" "tools legend" "tools weather" "tools promo";
+			grid-template-rows: auto auto min-content min-content 1fr;
 			align-items: start;
 			column-gap: var(--grid-gutter);
 		}
-		.bf-city .bf-stage { block-size: 26rem; }
+		.bf-city-map { display: contents; }
+		.bf-city .bf-stage { block-size: auto; align-self: stretch; }
+		.bf-city .bf-legend { grid-area: legend; margin: 0; }
 	}
 
 </style>
