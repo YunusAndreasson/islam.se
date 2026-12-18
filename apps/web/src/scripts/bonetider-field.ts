@@ -387,6 +387,10 @@ function writeReadout(inst: Instance, now: Date, st: PrayerState, location: Fiel
 			key === st.nextKey && st.target === st.today[key].getTime(),
 		);
 	}
+	// »i morgon«, where a sentence names the next prayer and it is tomorrow's Fajr: the
+	// front page's six cells then mark none of today's, and the sentence says why.
+	const day = inst.el.querySelector<HTMLElement>(".bf-next-day");
+	if (day) day.hidden = st.target === st.today[st.nextKey].getTime();
 	if (inst.readout.nextName) inst.readout.nextName.textContent = PRAYER_LABELS[st.nextKey];
 	if (inst.readout.nextSub) inst.readout.nextSub.textContent = PRAYER_SWEDISH_NAMES[st.nextKey];
 	if (inst.readout.nextTime) inst.readout.nextTime.textContent = formatTime(new Date(st.target));

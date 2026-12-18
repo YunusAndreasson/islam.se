@@ -420,27 +420,85 @@ const answer = (cell: ScaleCell) => (cell.state === "split" ? "Splittrade svar" 
 		color: var(--text-body);
 	}
 
+	/* After the base rule, which it lost to while it stood before it: the phone's
+	   tighter pair, so »Instämmer delvis« keeps one line. */
+	@media (width <= 30rem) {
+		.barometer-svar-cell {
+			gap: 0.4rem;
+		}
+	}
+
 	/* Keep abstentions as legible as the answers they are compared with. */
 	.barometer-svar-cell[data-utan] {
 		color: var(--color-muted);
 	}
 
+	/* ON A PHONE: ONE FINDING, AND THE WAY ON UNDER IT (2026-12-18). The three tabs stood
+	   as three rows over the table, after the drawing, the introduction, the exit and
+	   the date: about 560px of a phone before the first answer, the page's one stretch of
+	   application controls (the joint review's first finding on the phone). The first
+	   finding's title is its heading now, the other two are on the barometer's own page,
+	   and the exit stands after the evidence it leads on from. The room is also only as
+	   tall as that one table: three stacked panels kept the tallest one's height. */
 	@media (width < 48rem) {
+		.barometer-rail-ram {
+			row-gap: 0;
+		}
+
+		.barometer-rail-opening {
+			display: contents;
+		}
+
+		.barometer-rail-ritning {
+			order: 1;
+		}
+
+		.barometer-rail-ingress {
+			order: 2;
+		}
+
+		.barometer-rail-fynd {
+			order: 3;
+			margin-block-start: var(--space-group);
+		}
+
+		.barometer-rail-fot {
+			order: 4;
+			margin-block-start: var(--space-group);
+		}
+
+		.barometer-rail-datum {
+			margin-block-end: 0;
+		}
+
 		.barometer-rail-flikar {
-			flex-direction: column;
-			align-items: stretch;
-			padding-block-end: var(--space-control);
+			display: block;
+			padding: 0;
+			border: 0;
 		}
 
 		.barometer-rail-flikar :global(.home-tab) {
-			padding-inline-start: 0.8rem;
-			border-block-end: 0;
-			border-inline-start: 2px solid transparent;
-			font-size: var(--step--1);
+			display: none;
 		}
 
-		.barometer-rail-flikar :global(.home-tab[data-selected="true"]) {
-			border-inline-start-color: var(--color-accent);
+		.barometer-rail-flikar :global(.home-tab:first-child) {
+			display: block;
+			padding: 0;
+			border: 0;
+			font-family: var(--font-display);
+			font-size: var(--step-1);
+			font-weight: 600;
+			line-height: 1.2;
+			color: var(--color-text);
+		}
+
+		.barometer-rail-panel[hidden] {
+			display: none;
+		}
+
+		/* The heading is the table's own: half a step over it, not a group's. */
+		.barometer-rail-paneler {
+			margin-block-start: var(--space-half);
 		}
 	}
 
