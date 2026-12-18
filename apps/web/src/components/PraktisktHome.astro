@@ -2,8 +2,8 @@
 // PRAKTISKT — time and place: the second of the front page's two tinted rooms (DESIGN.md,
 // »The Startpage«). Two lines across two thirds of the canvas and a map in the last:
 //
-//   Bönetider           today as a line (PrayerHorizon): the six times under their ticks,
-//                       daylight drawn heavier, the sun at the current minute
+//   Bönetider           today's six times as figures, the next one in ink under a
+//                       brass rule
 //   Det islamiska året  the coming twelve months as a line (Arslinje): Ramadan drawn
 //                       heavier, the eids and Ashura as marks, the sun on today
 //   Moskéer             where Sweden's mosques and Muslim burial grounds are
@@ -18,6 +18,15 @@
 // the pages", the same evening). So the room now SHOWS what a promotion cannot: the day and
 // the year as they stand at this minute, two lines in one hand. The promotions say where to
 // take the times; this is the times.
+//
+// THE DAY AS SIX FIGURES, not as a line (2026-12-18). The day's line (PrayerHorizon) set
+// each time under its tick in 10px, and where two ticks stood close it dropped a label:
+// in a Stockholm December ʿAṣr and Maghrib are 85 minutes apart, and ʿAṣr was a tick with
+// no name and no time. A reader comes to this room for one thing, the times, and the
+// form that showed five of six in the page's smallest type was the wrong form. They are
+// six cells on one row now, each a name over its time in the Feature rung's figures; the
+// next one is in ink under a brass rule, the mark the city page gives its row. The year
+// keeps its line: a year is read as a distance, a day's six times are read as times.
 //
 // Each line has the head row every movement has, a step down: its destination's name, and
 // on the name's line the way further in. Two of the old four tools were never destinations
@@ -62,7 +71,6 @@ import { dotsPath, KARTA_HEIGHT, KARTA_WIDTH, outlinePath } from "../lib/sverige
 import Arslinje from "./Arslinje.astro";
 import Kicker from "./Kicker.astro";
 import MarkesdagList from "./MarkesdagList.astro";
-import PrayerHorizon from "./PrayerHorizon.astro";
 import SectionLink from "./SectionLink.astro";
 
 const { bonetider, aret, moskeer } = HOME_TOOL_LINKS;
@@ -119,9 +127,6 @@ const gravPunkter = dotsPath(burialGrounds);
 					<span class="bf-next-time">{formatTime(next.at)}</span> i{" "}
 					<span class="bf-place">{DEFAULT_COORDS.name}</span>.
 				</p>
-				<a class="praktiskt-linje" href={bonetider.href} tabindex="-1" aria-hidden="true">
-					<PrayerHorizon />
-				</a>
 				<ol class="praktiskt-tider bonetider-strip" role="list" {...plats}>
 					{
 						PRAYER_ORDER.map((key) => (
@@ -244,43 +249,63 @@ const gravPunkter = dotsPath(burialGrounds);
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* THE DAY'S TIMES AS A LIST, on a phone only. The line there is a third of its
-	   width and names the prayers it has room for; the list gives all six. From 48rem
-	   every tick carries its name and its clock, and the line is the list. The next
-	   prayer in ink and a weight up, the mark the line gives its tick — only while it is
-	   one of today's: after ʿIshāʾ the next is tomorrow's Fajr, and today's 05:19 in bold
-	   beside a sentence saying 05:21 would be two answers to one question. */
+	/* THE DAY'S SIX TIMES. Three by two on a phone, six on one row from 48rem. Each cell
+	   opens under a hairline and the next prayer's under a brass rule, in ink and a
+	   weight up — only while it is one of today's: after ʿIshāʾ the next is tomorrow's
+	   Fajr, and today's 05:19 in bold beside a sentence saying 05:21 would be two
+	   answers to one question. */
 	.praktiskt-tider {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 0.35rem 1rem;
-		margin: var(--space-half) 0 0;
+		gap: var(--space-half) var(--space-group);
+		margin: var(--space-control) 0 0;
 		padding: 0;
+	}
+
+	.praktiskt-tid {
+		display: grid;
+		gap: 0.1rem;
+		padding-block-start: 0.5rem;
+		border-block-start: var(--border-row);
+	}
+
+	.praktiskt-tid-namn {
 		font-family: var(--font-heading);
 		font-size: var(--step--3);
 		color: var(--color-muted);
 	}
 
-	@media (width >= 48rem) {
-		.praktiskt-tider {
-			display: none;
-		}
-	}
-
-	.praktiskt-tid {
-		display: flex;
-		justify-content: space-between;
-		gap: 0.5rem;
-	}
-
 	.praktiskt-tid-klocka {
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		line-height: 1.15;
 		color: var(--text-quiet);
 	}
 
-	.praktiskt-tid.is-next-today,
+	/* A pixel heavier, taken out of the padding, so the name stands on the others' line. */
+	.praktiskt-tid.is-next-today {
+		padding-block-start: calc(0.5rem - 1px);
+		border-block-start: 2px solid var(--color-brass);
+	}
+
+	.praktiskt-tid.is-next-today .praktiskt-tid-namn {
+		color: var(--color-text);
+		font-weight: 600;
+	}
+
 	.praktiskt-tid.is-next-today .praktiskt-tid-klocka {
 		color: var(--color-text);
 		font-weight: 600;
+	}
+
+	@media (width >= 48rem) {
+		.praktiskt-tider {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+
+		.praktiskt-tid-klocka {
+			font-size: var(--step-2);
+		}
 	}
 
 	/* THE MAP beside its words, on the column's right edge: the narrow silhouette keeps
