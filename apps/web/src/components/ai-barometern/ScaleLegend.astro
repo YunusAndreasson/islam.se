@@ -47,6 +47,8 @@ const anyMixed = cells.some((c) => c.state === "position" && !c.consistent);
 				<span class="abm-legend-item">
 					{item.state === "position" ? (
 						<AnswerMeter v={item.v} small />
+					) : item.state === "abstain" ? (
+						<AnswerMeter cell={cells.find((cell) => cell.state === "abstain")} small bare />
 					) : (
 						<span class="abm-meter abm-meter--small">
 							<span class="abm-meter-glyph">{item.glyph}</span>

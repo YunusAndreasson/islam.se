@@ -1,18 +1,13 @@
 @layer reset, base, primitives, layout, components;
 
 @layer components {
-	.abm-report-context {
-		max-inline-size: 65ch;
-		font-size: var(--step--1);
-		color: var(--text-quiet);
+	/* Keep the first five answers together under the mast. */
+	.abm-hub .abm-results {
+		margin-block-start: var(--space-group);
+		padding-block-start: var(--space-half);
 	}
-	.abm-report-nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-control) var(--space-group);
-		margin-block: 1.5rem 3rem;
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
+	.abm-results > h2 {
+		margin-block-end: var(--space-half);
 	}
 	.abm-report-findings {
 		display: grid;
@@ -22,7 +17,7 @@
 		min-inline-size: 0;
 	}
 	.abm-report-finding h3 {
-		margin-block: 0.4rem 0.75rem;
+		margin-block: 0.25rem 0.4rem;
 		font-size: var(--step-1);
 	}
 	.abm-report-finding h3 a {
@@ -30,8 +25,8 @@
 		text-decoration: none;
 	}
 	.abm-finding-takeaway {
-		max-inline-size: 65ch;
-		margin-block: 0 1.5rem;
+		margin-block: 0 0.5rem;
+		font-size: var(--step--1);
 	}
 	.abm-labelled-comparison {
 		margin: 0;
@@ -56,12 +51,48 @@
 	.abm-distribution-table th:first-child {
 		padding-inline-start: 0;
 	}
-	.abm-labelled-comparison thead th {
-		min-inline-size: 9rem;
+	.abm-comparison-table :is(th, td) {
+		padding: 0.42rem 0.5rem;
+		vertical-align: middle;
+	}
+	.abm-comparison-table thead th {
+		vertical-align: bottom;
 		font-weight: 500;
 	}
-	.abm-labelled-comparison tbody th {
-		min-inline-size: 6rem;
+	/* Longer sets scroll as one table. A pair fits even on a phone. */
+	.abm-comparison-table table:has(th:nth-child(4)) th {
+		min-inline-size: 8rem;
+	}
+	.abm-comparison-table table:not(:has(th:nth-child(4))) {
+		table-layout: fixed;
+		overflow-wrap: anywhere;
+	}
+	.abm-comparison-table th:first-child {
+		inline-size: 25%;
+		padding-inline-start: 0;
+	}
+	@media (width >= 48rem) {
+		/* Each start counts the trailing gutter, including the half-column
+		   between the statements. The final track ends at the canvas edge. */
+		.abm-comparison-table table:not(:has(th:nth-child(4))) {
+			& :is(th, td) {
+				padding-inline: 0 var(--space-group);
+			}
+			& th:first-child {
+				inline-size: calc((100% + var(--grid-gutter)) / 4);
+			}
+			& th:nth-child(2):not(:last-child) {
+				inline-size: calc((100% + var(--grid-gutter)) * 0.375);
+			}
+			& .abm-meter {
+				--abm-meter-block: 1.125rem;
+				--abm-meter-gap: 3px;
+			}
+			& .abm-answer-chip-words {
+				font-size: var(--step--2);
+				white-space: normal;
+			}
+		}
 	}
 	.abm-labelled-comparison tbody tr[data-emphasis] {
 		background: var(--surface-2);
@@ -100,7 +131,6 @@
 	.abm-extra-findings[open] > .abm-report-finding {
 		margin-block: 2rem;
 	}
-	.abm-comparison-mobile,
 	.abm-mobile-answers {
 		display: none;
 	}
@@ -153,42 +183,25 @@
 		--focus-offset: 4px;
 	}
 	@media (width < 48rem) {
-		.abm-report-nav {
-			margin-block-end: 2rem;
-		}
 		.abm-report-findings {
 			gap: 2.5rem;
 		}
-		.abm-comparison-desktop {
-			display: none;
+		.abm-comparison-table table {
+			font-size: var(--step--3);
+			line-height: 1.3;
+			hyphens: auto;
 		}
-		.abm-comparison-mobile {
-			display: block;
-			font: var(--step--2) / 1.5 var(--font-heading);
+		.abm-comparison-table :is(th, td) {
+			padding-inline: 0.25rem;
 		}
-		.abm-comparison-mobile > details {
-			border-block-end: var(--border-row);
+		.abm-comparison-table .abm-answer-chip {
+			flex-direction: column;
+			align-items: start;
+			gap: 0.3rem;
 		}
-		.abm-comparison-mobile > details > summary {
-			padding-block: 0.85rem;
-			font-weight: 600;
+		.abm-comparison-table .abm-answer-chip-words {
+			white-space: normal;
 		}
-		.abm-comparison-mobile dl {
-			margin: 0;
-		}
-		.abm-comparison-mobile dl > div {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			gap: 1rem;
-			padding-block: 0.65rem;
-		}
-		.abm-comparison-mobile dd {
-			margin: 0;
-		}
-		.abm-comparison-mobile dt a {
-			color: var(--text-quiet);
-		}
-
 		.abm-mobile-answers {
 			display: block;
 			margin: 0;

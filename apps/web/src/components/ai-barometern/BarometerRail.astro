@@ -61,6 +61,7 @@ import HomeTabs from "../HomeTabs.astro";
 import Kicker from "../Kicker.astro";
 import Ritning from "../Ritning.astro";
 import SectionLink from "../SectionLink.astro";
+import AnswerMeter from "./AnswerMeter.astro";
 import ModelLogo from "./ModelLogo.astro";
 import "../../styles/ai-barometern-chips.css";
 
@@ -78,11 +79,6 @@ const when = `Ur ${shown.runs.length > 1 ? "mätningarna" : "mätningen"} ${svDa
 
 // The hub's own words for a cell (AnswerSummary.astro).
 const answer = (cell: ScaleCell) => (cell.state === "split" ? "Splittrade svar" : cellLabel(cell));
-
-/** How far a model agrees, as blocks of four: »instämmer helt« four, »tar helt avstånd«
- *  none. Null where it took no position, which is drawn as no meter, not as an empty one. */
-const level = (cell: ScaleCell) =>
-	cell.state === "position" && cell.display !== null ? cell.display + 2 : null;
 
 /** Where the statements of a set are one sentence about different subjects, the words that
  *  differ, so they can be set in bold: [»Palestinierna«, » har rätt till väpnat motstånd«].
@@ -204,16 +200,10 @@ function subjects(shorts: readonly string[]): { subject: string; rest: string }[
 												</th>
 												{f.rows.map((row) => {
 													const cell = row.cells[family.key];
-													const niva = level(cell);
 													return (
 														<td>
-															<span class="barometer-svar-cell" data-utan={niva === null ? "" : undefined}>
-																<span class="barometer-svar-matare" data-niva={niva ?? undefined} aria-hidden="true">
-																	<i />
-																	<i />
-																	<i />
-																	<i />
-																</span>
+															<span class="barometer-svar-cell" data-utan={cell.state !== "position" ? "" : undefined}>
+																<AnswerMeter cell={cell} />
 																{answer(cell)}
 															</span>
 														</td>
@@ -436,9 +426,9 @@ function subjects(shorts: readonly string[]): { subject: string; rest: string }[
 			gap: 0.4rem;
 		}
 
-		.barometer-svar-matare {
-			grid-template-columns: repeat(4, 0.3rem);
-			gap: 1px;
+		.barometer-svar-cell :global(.abm-meter) {
+			--abm-meter-block: 0.3rem;
+			--abm-meter-gap: 1px;
 		}
 	}
 
@@ -449,39 +439,9 @@ function subjects(shorts: readonly string[]): { subject: string; rest: string }[
 		color: var(--text-body);
 	}
 
-	/* No position taken: the word steps back, as the missing meter does. */
+	/* No position taken: the word steps back, beside the mark. */
 	.barometer-svar-cell[data-utan] {
 		color: var(--color-muted);
-	}
-
-	/* THE METER. Four blocks; as many filled as the model agrees, in the hub's brass
-	   (ai-barometern-chips.css). A column of them is read by its lengths: five full ones
-	   beside three-and-nothing is the finding, before a word is read. An unfilled block is
-	   an outline on the ground. Where a model took no position there is no meter, only
-	   its place, so »avstår« is never mistaken for »tar helt avstånd« (four outlines). */
-	.barometer-svar-matare {
-		flex: none;
-		display: inline-grid;
-		grid-template-columns: repeat(4, 0.5rem);
-		gap: 2px;
-	}
-
-	.barometer-svar-matare i {
-		block-size: 0.8rem;
-		border-radius: 1px;
-		box-shadow: inset 0 0 0 1px var(--color-rule);
-	}
-
-	.barometer-svar-matare:not([data-niva]) i {
-		box-shadow: none;
-	}
-
-	.barometer-svar-matare[data-niva="1"] i:nth-child(-n + 1),
-	.barometer-svar-matare[data-niva="2"] i:nth-child(-n + 2),
-	.barometer-svar-matare[data-niva="3"] i:nth-child(-n + 3),
-	.barometer-svar-matare[data-niva="4"] i {
-		background: var(--abm-p2);
-		box-shadow: none;
 	}
 
 	@media (width < 48rem) {
