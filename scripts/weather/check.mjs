@@ -85,18 +85,23 @@ test("the outlook covers whole Stockholm days after the run's own", async () => 
 test("the day's symbol and risk describe the waking day, and agree with each other", async () => {
 	// Which outlook day a step falls in, and the Stockholm hour its interval closes.
 	// The outlook begins the day after the run's own, so hours 25–48 are its day 0.
-	const local = (i) => ({ day: Math.floor((offsets[i] - 1) / 24) - 1, hour: ((offsets[i] - 1) % 24) + 1 });
+	const local = (i) => ({
+		day: Math.floor((offsets[i] - 1) / 24) - 1,
+		hour: ((offsets[i] - 1) % 24) + 1,
+	});
 	const wet = ({ day, hour }) =>
 		// Day 0: rain at three in the morning only. Day 1: one afternoon, which past the
 		// hourly window is a single three-hour step of the five.
 		// Day 2: thunder in one six-hour step of a dry day.
-		(day === 0 && hour === 3) || (day === 1 && hour >= 15 && hour <= 18) || (day === 2 && hour === 7);
+		(day === 0 && hour === 3) ||
+		(day === 1 && hour >= 15 && hour <= 18) ||
+		(day === 2 && hour === 7);
 	const varied = (path) => {
 		const reply = sample(path);
 		if (!reply.timeSeries) return reply;
 		const field = path.split("/parameter/")[1].split("/")[0];
 		const at = local(time.indexOf(reply.timeSeries[0].time));
-		const code = !wet(at) ? 6 : at.day === 2 ? 21 : 19;
+		const code = wet(at) ? (at.day === 2 ? 21 : 19) : 6;
 		if (field === "symbol_code") reply.timeSeries[0].data[field] = [7, code, code];
 		if (field === "probability_of_precipitation")
 			reply.timeSeries[0].data[field] = [7, wet(at) ? 72 : 10, wet(at) ? 72 : 10];

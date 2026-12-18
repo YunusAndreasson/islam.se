@@ -115,7 +115,10 @@ describe("leadSentences", () => {
 
 	it("ends a sentence on a lower-case one-letter word", () => {
 		expect(
-			leadSentences("Sverige fick regler om vilken säck de ska läggas i. Över en mantel bad han.", 60),
+			leadSentences(
+				"Sverige fick regler om vilken säck de ska läggas i. Över en mantel bad han.",
+				60,
+			),
 		).toBe("Sverige fick regler om vilken säck de ska läggas i.");
 	});
 

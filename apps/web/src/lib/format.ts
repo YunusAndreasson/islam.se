@@ -112,7 +112,8 @@ export function leadSentences(text: string, max: number): string {
 		// word, and Swedish ends sentences on one: »… vilken säck de ska läggas i.« was
 		// read as an abbreviation, and the front page's lead kept its whole deck on a
 		// phone (2026-12-18).
-		if (m[0][0] === "." && (ABBREVIATIONS.has(raw.toLowerCase()) || /^\p{Lu}$/u.test(raw))) continue;
+		if (m[0][0] === "." && (ABBREVIATIONS.has(raw.toLowerCase()) || /^\p{Lu}$/u.test(raw)))
+			continue;
 		ends.push(m.index + m[0].length);
 	}
 	let cut = ends.find(() => true) ?? source.length;

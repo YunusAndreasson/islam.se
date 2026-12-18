@@ -138,7 +138,12 @@ async function file(name: string) {
 async function load() {
 	const f: Snapshot = await file("sweden");
 	if (
-		!(f.v === 2 && /^[a-f0-9]{20}$/.test(f.id) && fresh(f, Date.now()) && Array.isArray(f.blocks)) ||
+		!(
+			f.v === 2 &&
+			/^[a-f0-9]{20}$/.test(f.id) &&
+			fresh(f, Date.now()) &&
+			Array.isArray(f.blocks)
+		) ||
 		f.blocks.length !== HOURS * PLANES
 	)
 		return;
