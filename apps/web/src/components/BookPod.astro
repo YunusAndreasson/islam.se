@@ -15,12 +15,19 @@ const FORMAT = [
 	{ href: "/samlingsvolym.epub", label: "E-bok", Icon: BookOpen },
 	{ href: "/samlingsvolym.pdf", label: "PDF", Icon: Download },
 ];
+
+/** Inside a section with its own heading (Promo's `nested`). */
+interface Props {
+	nested?: boolean;
+}
+const { nested = false } = Astro.props;
 ---
 
 {/* »e-bok« is held on one line: at the end of a line it broke at its own hyphen,
     »som e-« over »bok för läsplattan«. */}
 <Promo
 	id="bookpod-heading"
+	nested={nested}
 	kicker="E-bok"
 	titel="Samlade essäer"
 	markHref="/samlingsvolym.pdf"

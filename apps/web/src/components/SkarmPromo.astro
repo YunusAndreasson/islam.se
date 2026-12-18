@@ -12,10 +12,17 @@ import Promo from "./Promo.astro";
 
 // ⚠️ The trailing slash is load-bearing: Cloudflare 308s the slash-less form.
 const href = "/bonetider/skarm/";
+
+/** Inside a section with its own heading (Promo's `nested`). */
+interface Props {
+	nested?: boolean;
+}
+const { nested = false } = Astro.props;
 ---
 
 <Promo
 	id="skarm-promo-rubrik"
+	nested={nested}
 	kicker="Moskéskärm"
 	titel="Bönetiderna i moskéns entré"
 	href={href}

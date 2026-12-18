@@ -9,7 +9,7 @@
 // 34px above the mosque screen's beside it, because each drawing was as tall as itself
 // (measured 2026-10-11). Change the grammar here and the four change together.
 //
-// The grid they stand on is the page's (editorial.css, .home-promotions).
+// The grid they stand on is the page's (editorial.css, .home-promotions-grid).
 import type { RitningPar } from "../lib/ritningar";
 import Kicker from "./Kicker.astro";
 import Ritning from "./Ritning.astro";
@@ -118,52 +118,74 @@ const BOX: [number, number] = [7, 10];
 		margin-block-start: var(--space-unit);
 	}
 
-	/* TWO ABREAST, DRAWINGS STILL ABOVE (48–64rem): every drawing gets the whole box and
-	   stands on its foot, so the two kickers of a row meet on one line whichever drawing
-	   is the taller. The book is 122px tall in a 160px box and the mosque screen 156. */
-	@media (48rem <= width < 64rem) {
-		.promo-mark {
-			display: grid;
-			align-items: end;
-			block-size: 10rem;
+	/* ON THE FRONT PAGE THE FOUR STAND IN ONE ROW OF QUARTERS from 60rem (editorial.css,
+	   .home-promotions-grid), two abreast below that, the drawing above the words at
+	   every width. They were two rows of halves with the drawing beside the words: 550px
+	   at 1440 and 1 500 on a phone for four things a reader takes away, the page's
+	   longest stretch after the essays, and it stood last (2026-12-18).
+
+	   The promotions of a row share their rows (subgrid): every drawing stands on one
+	   foot whichever is the taller (the book is 122px in a 160px box, the mosque screen
+	   156), and the four kickers, titles, lines and pill rows each meet on a line. */
+	.promo--illustrated {
+		grid-row: span 5;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+	}
+
+	.promo--illustrated .promo-text {
+		display: contents;
+	}
+
+	.promo--illustrated .promo-mark {
+		display: grid;
+		align-items: end;
+		block-size: 7rem;
+	}
+
+	.promo--illustrated .promo-kicker {
+		margin-block-start: var(--space-half);
+	}
+
+	/* Not balanced: a title that fits the quarter stays on one line, and the four
+	   lines under the titles then start together. */
+	.promo--illustrated .promo-titel {
+		margin-block-start: 0.35rem;
+		font-size: var(--step-0);
+		text-wrap: wrap;
+	}
+
+	.promo--illustrated .promo-rad {
+		font-size: var(--step--2);
+		color: var(--text-quiet);
+	}
+
+	.promo--illustrated .promo-lankar {
+		align-self: start;
+		gap: 0.375rem;
+		margin-block-start: var(--space-control);
+	}
+
+	/* A quarter of the canvas is 268px, and two pills at the pill's own padding are 272
+	   and 276 (»App Store« and »Google Play«, »Apple Podcasts« and »Spotify«): a few
+	   pixels over, so each pair stood as two rows beside a pair that fitted. A pill here
+	   gives up 4px a side and never breaks its own label. */
+	.promo--illustrated .promo-lankar :global(.pill) {
+		padding-inline: 0.875rem;
+		white-space: nowrap;
+	}
+
+	/* Half a phone holds the drawing, the name and the ways in; the line comes back
+	   where a column can carry it. */
+	@media (width < 48rem) {
+		.promo--illustrated .promo-rad {
+			display: none;
 		}
 	}
 
-	/* THE WORDS ON THE HALF'S LEFT EDGE, the drawing to their right, from 64rem. Each half
-	   is six of the page's twelve columns: the words take four and the drawing two, with
-	   the page's gutter between them. So the left-hand promotions' kicker, title and links
-	   stand on the page's left line, where every section's kicker stands, and the
-	   right-hand ones' on its centre line, where the footer's »Praktiskt« stands under
-	   them; the four drawings end on two lines. The drawing stood first, in a 10rem column
-	   behind a gap of its own, and pushed the words 188px in ("the dot for PODD is pushed
-	   to the right compared to PRAKTISKT above so doesn't form a logical vertical line",
-	   user review 2026-10-10). The drawing is first in the markup, so it is placed, not
-	   flowed. */
-	@media (width >= 64rem) {
-		.promo--illustrated {
-			grid-template-columns: minmax(0, 1fr) calc((100% - 2 * var(--grid-gutter)) / 3);
-			column-gap: var(--grid-gutter);
-		}
-
-		.promo-mark {
-			grid-column: 2;
-			grid-row: 1;
-			justify-self: end;
-		}
-
-		/* The links stand on the foot of the half, so the two rows of them meet across the
-		   gutter whichever half's line runs longer. */
-		.promo-text {
-			grid-column: 1;
-			grid-row: 1;
-			display: flex;
-			flex-direction: column;
-			align-self: stretch;
-		}
-
-		.promo-lankar {
-			margin-block-start: auto;
-			padding-block-start: var(--space-unit);
+	@media (width >= 48rem) {
+		.promo--illustrated .promo-mark {
+			block-size: 10rem;
 		}
 	}
 </style>

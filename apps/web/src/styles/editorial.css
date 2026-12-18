@@ -236,31 +236,46 @@
 }
 
 /* THE CLOSE STANDS ON THE PAGE'S GRID: twelve columns, one gutter (DESIGN.md, »One grid«).
-   Four promotions on two halves, a section space between the rows; inside a half the
-   words take four columns and the drawing two (Promo.astro). So the left-hand
-   promotions' kicker, title and links stand on the page's left line (x 107 at 1440),
-   where every section's kicker stands, and the right-hand ones' on its centre line
-   (739), where the footer's »Praktiskt« stands under them. The drawing stood first, in a
-   10rem column behind a gap of 1.75rem, and the words began at 295 and 927: on no line
-   of the page, the second 23px short of »Moskéer« directly over it ("PRAKTISKT and the
-   illustrations don't land perfectly, then the footer … something doesn't feel
-   balanced", user review 2026-10-10). That 1.75rem was also the one column gap on the
-   page that was not the gutter.
-   One grid for the four: the podcast and the app had a grid of their own and the book
-   and the mosque screen a second, written alike in two files.
-   As much air under the last row as over the first: the wrapper's margin and the
-   footer's own (--space-phi) do not collapse, <main> being a container, so the
-   wrapper carries the difference. It had none, and the block stood 15px nearer the
-   footer's rule than the room's edge. */
+   Four promotions in quarters from 60rem, so they begin on the page's left line (107 at
+   1440), its fourth column (423), its centre line (739) and its tenth column (1 055);
+   two abreast below that, on the left and the centre line. Each is the drawing over its
+   words (Promo.astro). They were two rows of halves, the drawing beside the words.
+   An earlier form had the drawing first in a 10rem column behind a gap of 1.75rem, the
+   words at 295 and 927, on no line of the page ("PRAKTISKT and the illustrations don't
+   land perfectly, then the footer … something doesn't feel balanced", user review
+   2026-10-10): whatever the form, the words stand on the grid's own lines.
+   As much air under the row as over it: the wrapper's margin and the footer's own
+   (--space-phi) do not collapse, <main> being a container, so the wrapper carries the
+   difference. */
 .home .home-promotions {
-	display: grid;
-	gap: var(--space-section) var(--grid-gutter);
 	margin-block: var(--space-section) calc(var(--space-section) - var(--space-phi));
 }
 
+.home .home-promotions-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: var(--space-group);
+	margin-block-start: var(--space-group);
+}
+
+/* The space between the two rows is the second row's own margin and not the grid's
+   row gap: a promotion's parts stand on the grid's rows (Promo.astro, subgrid), and a
+   row gap would also open between a promotion's own parts. */
+@media (width < 60rem) {
+	.home .home-promotions-grid > :nth-child(n + 3) {
+		margin-block-start: var(--space-phi);
+	}
+}
+
 @media (width >= 48rem) {
-	.home .home-promotions {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.home .home-promotions-grid {
+		column-gap: var(--grid-gutter);
+	}
+}
+
+@media (width >= 60rem) {
+	.home .home-promotions-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 

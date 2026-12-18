@@ -4,6 +4,7 @@ import BookPod from "../components/BookPod.astro";
 import FaktaBand from "../components/FaktaBand.astro";
 import FeatureEssay from "../components/FeatureEssay.astro";
 import FordjupningHome from "../components/FordjupningHome.astro";
+import Kicker from "../components/Kicker.astro";
 import PoddAppHome from "../components/PoddAppHome.astro";
 import { APP_CAMPAIGNS } from "../lib/app";
 import Nyheter from "../components/Nyheter.astro";
@@ -136,20 +137,22 @@ const heroPreload = feature?.heroImage
 			<FordjupningHome />
 		</div>
 
-		{/* The second room: time and place. The year stands under the day in it, two
-		    lines in one hand; it was a movement of its own under the room until this
-		    round. */}
+		{/* The second room: time and place. The day's six times, the year as a line
+		    under them, and the map. */}
 		<PraktisktHome />
 
-		{/* One common region for ways to take the publication and its tools elsewhere, on
-		    paper under the second room: four promotions in one grammar (Promo.astro) on
-		    one grid of two halves (editorial.css). The podcast and the app, then the book
-		    and the mosque screen. */}
-		<div class="home-promotions">
-			<PoddAppHome campaign={APP_CAMPAIGNS.home} />
-			<BookPod />
-			<SkarmPromo />
-		</div>
+		{/* »Ta med dig«: the four things a reader takes away (the podcast, the app, the
+		    book, the mosque screen), in one grammar (Promo.astro) on one row of quarters
+		    (editorial.css). A section like the others: it opens under the room's foot
+		    rule with a kicker of its own, which the four had lacked. */}
+		<section class="home-promotions" aria-labelledby="ta-med-rubrik">
+			<Kicker form="head" as="h2" id="ta-med-rubrik">Ta med dig</Kicker>
+			<div class="home-promotions-grid">
+				<PoddAppHome campaign={APP_CAMPAIGNS.home} nested />
+				<BookPod nested />
+				<SkarmPromo nested />
+			</div>
+		</section>
 	</div>
 	</main>
 </Base>
