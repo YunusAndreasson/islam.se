@@ -801,20 +801,24 @@
 	   220px too tall at 1440. A tablet had no estimates at all and was 782px too short.
 	   Re-measure when a movement changes shape (every .home-movement's height, less its
 	   padding). */
-	.amnen.home-movement {
-		--civ-h: 634px;
+	/* Re-measured 2026-12-18, when the two tabbed shelves became the series package and
+	   the archive pair, the pillars one line of gloss to a term, and a phone's barometer
+	   one finding. */
+	.serie-paket {
+		/* The photograph and the words in halves. */
+		--civ-h: 475px;
 	}
-	.tradar-home {
-		/* The essays-by-ämne design since 2026-10-10: tabs and three picture cards. */
-		--civ-h: 732px;
+	.ur-arkivet {
+		/* Two essays in halves, their pictures 3:2. */
+		--civ-h: 596px;
 	}
 	.barometer-rail {
-		/* A room. Three findings behind tabs, one table shown. */
-		--civ-h: 395px;
+		/* A room. Three findings behind tabs, one table shown, and the dot's key. */
+		--civ-h: 432px;
 	}
 	.fakta-band {
 		/* Three columns, on paper. */
-		--civ-h: 614px;
+		--civ-h: 407px;
 	}
 	.fordjupning-home {
 		/* A framing line and three picture cards on the thirds. */
@@ -826,17 +830,17 @@
 	}
 
 	@media (width < 60rem) {
-		.amnen.home-movement {
-			--civ-h: 850px;
+		.serie-paket {
+			--civ-h: 962px;
 		}
-		.tradar-home {
-			--civ-h: 747px;
+		.ur-arkivet {
+			--civ-h: 508px;
 		}
 		.barometer-rail {
-			--civ-h: 577px;
+			--civ-h: 614px;
 		}
 		.fakta-band {
-			--civ-h: 1056px;
+			--civ-h: 948px;
 		}
 		.fordjupning-home {
 			--civ-h: 454px;
@@ -847,20 +851,20 @@
 	}
 
 	@media (width < 40rem) {
-		.amnen.home-movement {
-			--civ-h: 1483px;
+		.serie-paket {
+			--civ-h: 729px;
 		}
-		.tradar-home {
-			--civ-h: 764px;
+		.ur-arkivet {
+			--civ-h: 899px;
 		}
 		.tankare-home {
 			--civ-h: 654px;
 		}
 		.barometer-rail {
-			--civ-h: 879px;
+			--civ-h: 701px;
 		}
 		.fakta-band {
-			--civ-h: 1022px;
+			--civ-h: 871px;
 		}
 		.fordjupning-home {
 			--civ-h: 458px;
@@ -1019,7 +1023,7 @@
 	   labels escaped the clip and the front page panned 234px sideways on a phone
 	   (measured 2026-10-17, both engines). */
 	@media (width < 48rem) {
-		:is(.amnen, .tradar-home) .home-tabs {
+		.tradar-home .home-tabs {
 			position: relative;
 			flex-wrap: nowrap;
 			overflow-x: auto;
@@ -1035,11 +1039,11 @@
 				calc(100% - var(--safe-left) - var(--safe-right)) 1px;
 		}
 
-		:is(.amnen, .tradar-home) .home-tabs::-webkit-scrollbar {
+		.tradar-home .home-tabs::-webkit-scrollbar {
 			display: none;
 		}
 
-		:is(.amnen, .tradar-home) .home-tab {
+		.tradar-home .home-tab {
 			flex: none;
 			padding-inline: 0.35rem;
 			margin-inline: -0.35rem;
@@ -1049,7 +1053,7 @@
 		/* Eases the row's scroll to a chosen tab (home-tabs.ts), which passed an explicit
 		   "smooth" and so overrode the reduced-motion kill-switch. */
 		@media (prefers-reduced-motion: no-preference) {
-			:is(.amnen, .tradar-home) .home-tabs {
+			.tradar-home .home-tabs {
 				scroll-behavior: smooth;
 			}
 		}
@@ -1147,44 +1151,6 @@
 		gap: 0.35rem 1rem;
 		margin: var(--space-group) 0 0;
 		font-size: var(--step--2);
-	}
-
-	/* BELOW THE THIRDS a row of three is set by what its three are. The essays by ämne
-	   are a shelf with its newest first: one above the other on a phone, and on a tablet
-	   a lead above a pair (the lead's image at half width, which avoids both an orphan
-	   card and an oversized tablet photograph). The essäserier's parts and the three
-	   fördjupningar are equals in an order, and a lead would rank the first of them
-	   above the others: they keep one row and scroll it sideways (editorial.css, »A row
-	   of cards that scrolls sideways«). */
-	@media (40rem <= width < 60rem) {
-		.amnen .home-cards {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.amnen .home-cards .essay-card:first-child {
-			grid-column: 1 / -1;
-		}
-
-		.amnen .home-cards .essay-card:first-child:has(.essay-card-media) > a {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: auto auto 1fr;
-			column-gap: var(--grid-gutter);
-			align-items: start;
-		}
-
-		.amnen .home-cards .essay-card:first-child .essay-card-media {
-			grid-column: 1;
-			grid-row: 1 / 4;
-			margin: 0;
-		}
-
-		.amnen
-			.home-cards
-			.essay-card:first-child:has(.essay-card-media)
-			:is(.essay-card-title, .essay-card-desc, .archive-meta) {
-			grid-column: 2;
-		}
 	}
 
 	@media (width >= 60rem) {

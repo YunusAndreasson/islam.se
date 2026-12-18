@@ -205,23 +205,17 @@
 	}
 }
 
-/* The essays by ämne: on a phone their tab row runs to the screen edges (layout.css,
-   »On a phone the tabs are one row«), and paint containment would cut it at the canvas
-   edge, as it would the card rows above. */
-@media (width < 48rem) {
-	.front .home .amnen {
-		content-visibility: visible;
-	}
-}
-
-/* One card and the next one's edge on a phone. */
+/* One card and the next one's edge on a phone: its photograph's edge, some 30px of it.
+   At 78% the next card showed 70px, enough of its title and text to read as words cut
+   off by accident (joint review, 2026-12-18). */
 @media (width < 40rem) {
 	:is(
 		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
 		.essay-connections .ec-cards
 	) {
-		grid-auto-columns: 78%;
+		grid-auto-columns: 86%;
+		column-gap: 1rem;
 	}
 }
 

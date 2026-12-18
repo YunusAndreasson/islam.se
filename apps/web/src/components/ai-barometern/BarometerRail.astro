@@ -192,6 +192,18 @@ const answer = (cell: ScaleCell) => (cell.state === "split" ? "Splittrade svar" 
 										))}
 									</tbody>
 								</table>
+								{/* The key to the one mark the table does not spell out, and only where
+								    a finding carries it. */}
+								{f.rows.some((row) =>
+									FAMILIES.some((family) => {
+										const cell = row.cells[family.key];
+										return cell.state === "position" && !cell.consistent;
+									}),
+								) && (
+									<p class="barometer-rail-nyckel">
+										En prick betyder att modellens tre svar skilde sig åt.
+									</p>
+								)}
 							</div>
 						))}
 					</div>
@@ -428,6 +440,13 @@ const answer = (cell: ScaleCell) => (cell.state === "split" ? "Splittrade svar" 
 		}
 	}
 
+	.barometer-rail-nyckel {
+		margin: var(--space-half) 0 0;
+		font-family: var(--font-heading);
+		font-size: var(--step--3);
+		color: var(--color-muted);
+	}
+
 	/* Keep abstentions as legible as the answers they are compared with. */
 	.barometer-svar-cell[data-utan] {
 		color: var(--color-muted);
@@ -496,9 +515,18 @@ const answer = (cell: ScaleCell) => (cell.state === "split" ? "Splittrade svar" 
 			display: none;
 		}
 
-		/* The heading is the table's own: half a step over it, not a group's. */
+		/* The heading is the table's own, one group-space over it: a tab's 44px touch
+		   height and the table's own margin had made that 60. */
+		.barometer-rail-flikar :global(.home-tab:first-child) {
+			min-block-size: 0;
+		}
+
 		.barometer-rail-paneler {
-			margin-block-start: var(--space-half);
+			margin-block-start: var(--space-group);
+		}
+
+		.barometer-svar {
+			margin-block-start: 0;
 		}
 	}
 
