@@ -1,5 +1,4 @@
 ---
-import AmnenHome from "../components/AmnenHome.astro";
 import BarometerRail from "../components/ai-barometern/BarometerRail.astro";
 import BookPod from "../components/BookPod.astro";
 import FaktaBand from "../components/FaktaBand.astro";
@@ -10,8 +9,10 @@ import { APP_CAMPAIGNS } from "../lib/app";
 import Nyheter from "../components/Nyheter.astro";
 import PraktisktHome from "../components/PraktisktHome.astro";
 import SkarmPromo from "../components/SkarmPromo.astro";
-import TradarHome from "../components/TradarHome.astro";
+import SeriePaket from "../components/SeriePaket.astro";
+import UrArkivet from "../components/UrArkivet.astro";
 import { getImage } from "astro:assets";
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { getArticles } from "../lib/articles";
 import { FEATURE_HERO_SIZES, FEATURE_HERO_WIDTHS } from "../lib/hero";
@@ -37,8 +38,15 @@ const feature = withImage[0] ?? articles[0];
 // The next six, pictures or not: the rail beside the lead (FeatureEssay says why six).
 const recent = articles.filter((a) => a.slug !== feature?.slug).slice(0, 6);
 
-// Everything already spent above, so a department cannot show the lead twice.
-const used = new Set([feature?.slug, ...recent.map((a) => a.slug)].filter(Boolean) as string[]);
+// The essäserie the front page carries (SeriePaket), named by hand.
+const SERIE = "folkmordet-i-gaza";
+const serie = (await getCollection("tradar")).find((t) => t.id === SERIE);
+
+// Everything already spent above, so no story stands twice on the page: the lead, the
+// rail, and every part of the series (shown or not: its package leads to all of them).
+const used = new Set(
+	[feature?.slug, ...recent.map((a) => a.slug), ...(serie?.data.essays ?? [])].filter(Boolean) as string[],
+);
 
 // The share card: the lead's photograph cut to the card's own 1200×630, as a JPEG.
 // The raw hero went out before (1672×941 WebP) under og:image:width/height of
@@ -86,7 +94,7 @@ const heroPreload = feature?.heroImage
 		    chapters on paper, each followed by a tinted room, and a close:
 
 		      the opening   the lead and the latest essays, the day's news as one bar
-		      chapter 1     the essays two ways: by ämne and by essäserie
+		      chapter 1     one essäserie as a package, two essays from the archive
 		      room          AI-barometern: what was measured
 		      chapter 2     what Islam is, then the same territory taken all the way down
 		      room          the day and the year as two lines, and the mosques' map
@@ -104,14 +112,16 @@ const heroPreload = feature?.heroImage
 
 		<Nyheter />
 
-		{/* CHAPTER 1. The essays two ways, shelved by ämne and in reading order by
-		    essäserie, in one design: a tab, a framing line, three picture cards. The
-		    third way through them, by tänkare, stands on /essaer/ since 2026-10-10
-		    ("let's move TÄNKARE into a suitable place in the ESSÄER subpage", user
-		    review): it is a way to browse the archive, and that is where the archive is. */}
+		{/* CHAPTER 1. The essays two more ways, and neither behind a tab: one essäserie as
+		    a package (its photograph, its framing, its first parts in reading order), then
+		    two essays from the archive in halves. Until 2026-12-18 both were tabbed shelves
+		    of three picture cards, the same shape twice; browsing by ämne and by essäserie
+		    is the archive's work and stands on /essaer/ and /tradar/, as browsing by tänkare
+		    has since 2026-10-10. The series is picked by hand: »most parts« or »newest
+		    part« can never be trusted to surface the one on something happening now. */}
 		<div class="home-chapter">
-			<AmnenHome exclude={used} />
-			<TradarHome ids={["folkmordet-i-gaza", "maskinen-och-manniskan", "valet-2026"]} />
+			<SeriePaket id={SERIE} />
+			<UrArkivet exclude={used} />
 		</div>
 
 		{/* The first room. The site's own reporting stands with the site's own writing,

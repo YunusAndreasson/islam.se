@@ -133,13 +133,13 @@
    between it and the next one, so an adjacent-sibling selector across two components
    matches nothing, and did not here.
 
-   The essays by ämne, the chapter's first, open the same way, a full section space under
-   the news bar. The bar has one rule, over it, like any section (nyheter.css): the
+   The essäserie, the chapter's first, opens the same way, a full section space under
+   the news bar (the essays by ämne stood first until 2026-12-18). The bar has one rule, over it, like any section (nyheter.css): the
    lower one it had lay between its last headline and this section's label and belonged
    to both ("very tight in connection with news above … hard to see what belongs
    together", user review the same evening). */
 .front .home .home-chapter > .home-movement ~ .home-movement,
-.front .home .amnen {
+.front .home .serie-paket {
 	border-block-start: var(--border-rule);
 	padding-block-start: var(--space-group);
 }

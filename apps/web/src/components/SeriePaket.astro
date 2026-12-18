@@ -1,0 +1,231 @@
+---
+// ONE ESSÄSERIE AS A PACKAGE on the front page: its photograph in one half and, in the
+// other, its title, its framing sentence and its first parts in reading
+// order, each under its number. A series is a sequence, so it is shown from Del 1 (the
+// tabbed shelf this replaced showed the three newest parts as picture cards, the same
+// shelf as the essays by ämne directly above it: two shelvings in one shape, 1 500px of
+// one rhythm, and three tab bars on a front page; 2026-12-18).
+//
+// Level by construction, as the lead is (FeatureEssay): the photograph fills its row and
+// the words decide how tall the row is, never flatter than 3:2; the way on stands at the
+// foot of the words, so the two columns end on one line.
+//
+// HALVES, not 7+5 or 8+4 (blind specimens, 2026-12-18). The words then start on the
+// page's centre line, where the second archive photograph under them starts; at 7+5 the
+// right-hand columns of three modules in a row began at 950, 845 and 739, a staircase.
+// And the photograph is four fifths of the lead's area: at 7+5 it equalled the lead's,
+// at 8+4 it was a quarter larger, and the series outranked the opening.
+import { getCollection } from "astro:content";
+import { leadSentences } from "../lib/format";
+import { PAGE_HERO_WIDTHS } from "../lib/hero";
+import { seriesLength } from "../lib/series";
+import { seriesParts, threadArt } from "../lib/tradar";
+import EssayImage from "./EssayImage.astro";
+import HomeHead from "./HomeHead.astro";
+import SectionLink from "./SectionLink.astro";
+
+interface Props {
+	/** The series, named outright: the front page picks it by hand (index.astro). */
+	id: string;
+}
+
+const { id } = Astro.props;
+/** The parts shown; the rest are counted for the reader's progress and never drawn. */
+const DELAR = 3;
+
+const thread = (await getCollection("tradar")).find((t) => t.id === id);
+if (!thread) throw new Error(`SeriePaket: no essäserie with id "${id}" in tradar.json`);
+
+const parts = await seriesParts(thread);
+const shown = parts.slice(0, DELAR);
+const rest = parts.slice(DELAR);
+const art = threadArt(id);
+const pictured = art ?? parts.find((part) => part.heroImage);
+const href = `/tradar/${id}/`;
+const sizes = "(width >= 79rem) 36.5rem, (width >= 60rem) 47vw, 100vw";
+---
+
+<section class="serie-paket home-movement" aria-labelledby="serie-kicker">
+	<HomeHead label="Essäserie" id="serie-kicker" href="/tradar/" linkLabel="Alla essäserier" />
+	<div class:list={["serie-paket-grid", "trad-route", { "serie-paket-grid--pictured": pictured }]}>
+		{pictured && (
+			<a class="serie-paket-media media-frame" href={href} tabindex="-1" aria-hidden="true">
+				{art
+					? <EssayImage src={art} alt="" widths={PAGE_HERO_WIDTHS} sizes={sizes} />
+					: <EssayImage article={parts.find((part) => part.heroImage)!} alt="" widths={PAGE_HERO_WIDTHS} sizes={sizes} />}
+			</a>
+		)}
+		<div class="serie-paket-words">
+			<h3 class="serie-paket-title"><a href={href}>{thread.data.title}</a></h3>
+			<p class="serie-paket-framing">{leadSentences(thread.data.framing, 150)}</p>
+			<ol class="serie-paket-delar" role="list">
+				{shown.map((part, i) => (
+					<li data-slug={part.slug}>
+						<a href={`/${part.slug}/`}>
+							<span class="part-ordinal">Del {i + 1}</span>
+							<span class="serie-paket-del">{part.title}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+			{/* Counted with the parts above when the reader's progress is, and never shown. */}
+			{rest.map((part) => (
+				<span data-slug={part.slug} hidden />
+			))}
+			<p class="serie-paket-more">
+				<SectionLink href={href}>Hela essäserien</SectionLink>
+				<span class="label article-meta">
+					{seriesLength(parts)}
+					<span class="trad-progress" hidden />
+				</span>
+			</p>
+		</div>
+	</div>
+</section>
+
+<script>
+	import "../scripts/trad-routes";
+</script>
+
+<style>
+	.serie-paket-media {
+		display: block;
+		margin-block-end: var(--card-media-gap);
+	}
+
+	/* The <img> carries EssayImage's scope, hence :global. */
+	.serie-paket-media :global(img) {
+		aspect-ratio: 3 / 2;
+	}
+
+	/* The Secondary tier (FeatureEssay, »Two ranks in the rail«): the display cut at the
+	   ladder's 32.8px, the size the page's second choice is set in. */
+	.serie-paket-title {
+		margin: 0;
+		font-family: var(--font-headline);
+		font-size: var(--step-3);
+		font-weight: var(--weight-display);
+		line-height: 1.12;
+		letter-spacing: -0.012em;
+		text-wrap: balance;
+	}
+
+	:is(.serie-paket-title, .serie-paket-delar) a {
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.serie-paket-title a:hover,
+	.serie-paket-delar a:hover .serie-paket-del {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: var(--underline-offset-title);
+	}
+
+	.serie-paket-framing {
+		margin: var(--space-control) 0 0;
+		font-size: var(--step--1);
+		line-height: 1.5;
+		color: var(--text-body);
+		text-wrap: pretty;
+	}
+
+	.serie-paket-delar {
+		margin: var(--space-group) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.serie-paket-delar > li {
+		padding-block: var(--space-half);
+		border-block-start: var(--border-row);
+	}
+
+	.serie-paket-delar a {
+		display: block;
+	}
+
+	/* The Story tier: a part is an essay, at the size an essay's card title is set in. */
+	.serie-paket-del {
+		display: block;
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		font-weight: 600;
+		line-height: var(--card-title-leading);
+		text-wrap: balance;
+	}
+
+	/* A read part steps back with its title, and its number says why (layout.css,
+	   `.part-ordinal`; scripts/trad-routes.ts sets the attribute). */
+	.serie-paket-delar > li[data-read] .serie-paket-del {
+		color: var(--text-meta);
+	}
+
+	.serie-paket-delar > li[data-read] .part-ordinal {
+		color: var(--color-muted);
+	}
+
+	.serie-paket-delar > li[data-read] .part-ordinal::after {
+		content: " · läst";
+	}
+
+	.serie-paket-more {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: var(--space-control) 1rem;
+		margin: 0;
+		padding-block-start: var(--space-half);
+		border-block-start: var(--border-row);
+	}
+
+	.trad-progress::before {
+		content: " · ";
+	}
+
+	@media (width >= 60rem) {
+		.serie-paket-grid--pictured {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+		}
+
+		/* The photograph fills the row; the strut is its floor (3:2 of its width) and
+		   the image is out of flow, so the words set the height and never the file. */
+		.serie-paket-grid--pictured .serie-paket-media {
+			position: relative;
+			margin-block-end: 0;
+		}
+
+		.serie-paket-grid--pictured .serie-paket-media::before {
+			content: "";
+			display: block;
+			padding-block-start: 66.667%;
+		}
+
+		.serie-paket-grid--pictured .serie-paket-media :global(img) {
+			position: absolute;
+			inset: 0;
+			block-size: 100%;
+			aspect-ratio: auto;
+		}
+
+		.serie-paket-grid--pictured .serie-paket-words {
+			display: flex;
+			flex-direction: column;
+		}
+
+		/* The way on at the foot of the column, on the photograph's last line. */
+		.serie-paket-more {
+			margin-block-start: auto;
+		}
+	}
+
+	@supports (text-box-trim: trim-start) {
+		.serie-paket-title {
+			text-box-trim: trim-start;
+			text-box-edge: cap alphabetic;
+		}
+	}
+</style>

@@ -1,0 +1,115 @@
+---
+// TWO ESSAYS FROM THE ARCHIVE, in halves: the newest illustrated essay the page has not
+// already shown, and the newest from another ämne beside it, so the pair is never two
+// of one kind. Feature heads (27.4px), a step over an ordinary card's title: these two
+// are chosen, where a shelf of three under a tab was inventory.
+//
+// What it replaced (2026-12-18): »Essäer efter ämne«, six tabs over three picture cards.
+// Browsing by ämne is the archive's job and stands on /essaer/, where the way on leads.
+import { type Article, getArticles, inlineMarkdown } from "../lib/articles";
+import { leadSentences } from "../lib/format";
+import { PAGE_HERO_WIDTHS } from "../lib/hero";
+import EssayImage from "./EssayImage.astro";
+import HomeHead from "./HomeHead.astro";
+
+interface Props {
+	/** Essays the page has already shown: no story stands twice on it. */
+	exclude?: Set<string>;
+}
+
+const { exclude } = Astro.props;
+const pool = (await getArticles()).filter((a) => a.heroImage && !exclude?.has(a.slug));
+const first = pool[0];
+const second = pool.find((a) => a !== first && a.category !== first?.category) ?? pool[1];
+const picks = [first, second].filter((a): a is Article => Boolean(a));
+
+const meta = (a: Article) =>
+	[a.category, typeof a.readingTime === "number" ? `lästid ${a.readingTime}\u00a0min` : null]
+		.filter(Boolean)
+		.join(" · ");
+---
+
+{picks.length > 0 && (
+	<section class="ur-arkivet home-movement" aria-labelledby="ur-arkivet-kicker">
+		<HomeHead label="Ur arkivet" id="ur-arkivet-kicker" href="/essaer/#by-amne" linkLabel="Essäer efter ämne" />
+		<ul class="ur-arkivet-par" role="list">
+			{picks.map((a) => (
+				<li>
+					<a href={`/${a.slug}/`} data-astro-prefetch="viewport">
+						<div class="ur-arkivet-media media-frame">
+							<EssayImage article={a} widths={PAGE_HERO_WIDTHS} sizes="(width >= 79rem) 36.5rem, (width >= 48rem) 47vw, 100vw" />
+						</div>
+						<span class="ur-arkivet-title">{a.title}</span>
+						{a.description && (
+							<span class="ur-arkivet-desc" set:html={inlineMarkdown(leadSentences(a.description, 170))} />
+						)}
+						<span class="label article-meta ur-arkivet-meta">{meta(a)}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+)}
+
+<style>
+	.ur-arkivet-par {
+		display: grid;
+		gap: var(--space-section) var(--grid-gutter);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	@media (width >= 48rem) {
+		.ur-arkivet-par {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.ur-arkivet-par a {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.ur-arkivet-par a:hover .ur-arkivet-title {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: var(--underline-offset-title);
+	}
+
+	.ur-arkivet-media {
+		margin-block-end: var(--card-media-gap);
+	}
+
+	/* The <img> carries EssayImage's scope, hence :global. */
+	.ur-arkivet-media :global(img) {
+		aspect-ratio: 3 / 2;
+	}
+
+	/* The Feature tier: a chosen essay, a step over a card's title. */
+	.ur-arkivet-title {
+		display: block;
+		font-family: var(--font-display);
+		font-size: var(--step-2);
+		font-weight: 600;
+		line-height: 1.16;
+		color: var(--color-text);
+		text-wrap: balance;
+	}
+
+	.ur-arkivet-desc {
+		display: block;
+		max-inline-size: 34rem;
+		margin-block-start: var(--card-text-gap);
+		font-size: var(--step--1);
+		line-height: var(--card-text-leading);
+		color: var(--text-body);
+		text-wrap: pretty;
+	}
+
+	.ur-arkivet-meta {
+		display: block;
+		margin-block-start: var(--space-control);
+	}
+</style>
