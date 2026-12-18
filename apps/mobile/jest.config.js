@@ -74,6 +74,16 @@ module.exports = {
     'src/lib/weather/forecast.ts',
     'src/lib/weather/hourly.ts',
     'src/lib/weather/useWeather.ts',
+    // What the weather screen SAYS and what its sky is coloured by. All pure: the sentences
+    // about the hours ahead and the walk to a prayer, the day's occasions, the cloud over a
+    // crescent evening, when a duʿāʾ is offered, and the sky model keyed on the prayer angles.
+    'src/lib/weather/adhkar.ts',
+    'src/lib/weather/derive.ts',
+    'src/lib/weather/hilal-sky.ts',
+    'src/lib/weather/occasions.ts',
+    'src/lib/weather/sky-model.ts',
+    'src/lib/weather/summary.ts',
+    'src/lib/moon/hilal-watch.ts',
     'src/widget/payload.ts',
     'src/widget/timeline.ts',
     // What the Android widget is handed and which entry it shows: the guard against a home

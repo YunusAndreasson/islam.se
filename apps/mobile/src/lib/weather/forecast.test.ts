@@ -3,20 +3,31 @@ import { hourlyForecast } from './hourly';
 import { expect, it, jest } from '@jest/globals';
 import { storage } from '@/lib/storage';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { type Bundle, HOUR, localForecast, symbol, validBundle } from './forecast';
-import { refresh, useWeather } from './useWeather';
+import { type Bundle, HOUR, localForecast, phenomena, severity, symbol, validBundle } from './forecast';
+import { refresh, useWeather, WeatherProvider } from './useWeather';
 
 const start = Date.UTC(2026, 9, 25, 0); // repeated local hour in Stockholm
 const here = { latitude: 59.33, longitude: 18.07 };
-function fixture(): Bundle {
+// One reading for the middle cell at each hour and plane. Temperature, both winds and
+// the sky byte are written as the server writes them: the change from the hour before.
+type Reading = (hour: number, plane: number) => number | undefined;
+const SW_HALF_CLOUD = 10 * 9 + 4;
+function fixture(override: Reading = () => undefined): Bundle {
   const blocks: string[] = [];
+  const last = [0, 0, 0, 0, 0, 0, 0];
   for (let h = 0; h < 48; h++) {
-    for (const n of [h === 0 ? 120 : 128, h === 0 ? 19 : 1, h === 0 ? 70 : 10, 8, 24, 5]) {
-      blocks.push(Buffer.from([0, n, 2]).toString('base64'));
-    }
+    const hour = [h === 0 ? 120 : 128, h === 0 ? 19 : 1, h === 0 ? 70 : 10, 8, 24, 5, SW_HALF_CLOUD];
+    hour.forEach((standard, plane) => {
+      const n = override(h, plane) ?? standard;
+      const coded = [0, 3, 4, 6].includes(plane) && n !== 255 ? (n - last[plane]! + 255) % 255 : n;
+      if (n !== 255) last[plane] = n;
+      blocks.push(Buffer.from([0, coded, 2]).toString('base64'));
+    });
   }
+  const day = (n: number) => Buffer.from([0, n, 2]).toString('base64');
+  const daily = Array.from({ length: 8 }, (_, d) => [118 - d, 132 + d, d === 2 ? 26 : 3, d === 2 ? 80 : 20].map(day)).flat();
   return {
-    forecast: { start, created: start, id: 'a'.repeat(20), blocks },
+    forecast: { v: 2, start, created: start, id: 'a'.repeat(20), blocks, daily: { first: Date.UTC(2026, 9, 25, 23), blocks: daily } },
     grid: { points: [[17,59],[18.07,59.33],[20,66]], outline: [[[10,55],[25,55],[25,70],[10,70]]] },
     etag: '"test"',
   };
@@ -24,7 +35,9 @@ function fixture(): Bundle {
 
 it('matches hourly intervals in UTC and looks back across the hour for the walk', () => {
   const local = localForecast(fixture(), here)!;
-  expect(local.at(start + HOUR)).toMatchObject({ temperature: -4, icon: 'rain', probability: 70, wind: 4, gust: 12, amount: 0.5 });
+  expect(local.at(start + HOUR)).toMatchObject({
+    temperature: -4, icon: 'rain', code: 19, probability: 70, wind: 4, gust: 12, amount: 0.5, direction: 225, cloud: 4,
+  });
   expect(local.at(start + 1.5 * HOUR)).toMatchObject({ temperature: -2, icon: 'clearNight' });
   expect(local.journey(start + 1.25 * HOUR)?.probability).toBe(70);
   expect(local.journey(start + 1.5 * HOUR)?.probability).toBe(10);
@@ -49,10 +62,48 @@ it('handles the simplified coast, missing values, stale forecasts and foreign lo
 
 it('uses a weather glyph for each SMHI code', () => {
   expect(Array.from({ length: 27 }, (_, i) => symbol(i+1, false))).toEqual([
-    'sunny','cloudDay','cloudDay','cloudDay','cloudy','cloudy','fog',
-    'rain','rain','rain','storm','sleet','sleet','sleet','snow','snow','snow',
-    'rain','rain','rain','storm','sleet','sleet','sleet','snow','snow','snow',
+    'sunny','sunny','cloudDay','cloudDay','cloudy','cloudy','fog',
+    'showersDay','showersDay','heavyRain','storm','sleet','sleet','sleet','snow','snow','heavySnow',
+    'drizzle','rain','heavyRain','storm','sleet','sleet','sleet','snow','snow','heavySnow',
   ]);
+  expect([1, 3, 8, 9, 10].map(code => symbol(code, true))).toEqual([
+    'clearNight', 'cloudNight', 'showersNight', 'showersNight', 'heavyRain',
+  ]);
+});
+
+it('reads what is falling, how hard and whether it passes from the SMHI code', () => {
+  expect(phenomena(1)).toEqual({ intensity: 0, showers: false, thunder: false, fog: false });
+  expect(phenomena(7).fog).toBe(true);
+  expect(phenomena(8)).toMatchObject({ falling: 'rain', intensity: 1, showers: true });
+  expect(phenomena(14)).toMatchObject({ falling: 'sleet', intensity: 3, showers: true });
+  expect(phenomena(16)).toMatchObject({ falling: 'snow', intensity: 2, showers: true });
+  expect(phenomena(20)).toMatchObject({ falling: 'rain', intensity: 3, showers: false });
+  expect(phenomena(23)).toMatchObject({ falling: 'sleet', intensity: 2, showers: false });
+  expect(phenomena(27)).toMatchObject({ falling: 'snow', intensity: 3, showers: false });
+  expect(phenomena(11)).toMatchObject({ thunder: true, showers: true });
+  expect(phenomena(21)).toMatchObject({ thunder: true, showers: false });
+  expect([8, 21, 7, 4].map(code => severity({ code }))).toEqual([2, 3, 1, 0]);
+});
+
+it('carries difference-coded readings across an hour that has none', () => {
+  const local = localForecast(fixture((h, plane) => h === 3 && plane !== 1 ? 255 : h === 4 && plane === 3 ? 20 : undefined), here)!;
+  expect(local.at(start + 3.5 * HOUR)).toBeUndefined();
+  expect(local.at(start + 5 * HOUR)).toMatchObject({ temperature: 0, wind: 10, gust: 12, cloud: 4, direction: 225 });
+  expect(local.at(start + 6 * HOUR)?.wind).toBe(4);
+});
+
+it('reads the outlook by Swedish day and skips a day the server left empty', () => {
+  const bundle = fixture();
+  bundle.forecast.daily.blocks[4] = Buffer.from([0, 255, 2]).toString('base64');
+  const { days } = localForecast(bundle, here)!;
+  expect(days).toHaveLength(7);
+  expect(days[0]).toEqual({
+    start: Date.UTC(2026, 9, 25, 23), low: -5, high: 2, icon: 'cloudDay', condition: 'Växlande molnighet', code: 3, probability: 20,
+  });
+  // The second day is the empty one, so the next is two midnights on.
+  expect(days[1]).toMatchObject({ start: Date.UTC(2026, 9, 27, 23), low: -6, high: 3, icon: 'snow', probability: 80 });
+  bundle.forecast.daily.blocks.pop();
+  expect(validBundle(bundle, start)).toBe(false);
 });
 
 it('requests only national data, reuses geometry and sends nothing when disabled', async () => {
@@ -70,7 +121,7 @@ it('requests only national data, reuses geometry and sends nothing when disabled
   const cached = await refresh(undefined,signal);
   expect(cached?.grid).toEqual(grid);
   await refresh(cached,signal);
-  const base = 'https://islam.se/api/weather/v1/';
+  const base = 'https://islam.se/api/weather/v2/';
   expect(fetch.mock.calls).toEqual([
     [base+'sweden',{ signal, headers: {} }],
     [base+'grid-'+forecast.id,{ signal }],
@@ -151,7 +202,7 @@ it('replaces the cached forecast and keeps the new one through the old expiry', 
   try {
     const view = await renderHook(() => useWeather(true, true, here));
     expect(view.result.current?.created).toBe(now);
-    expect(save).toHaveBeenCalledWith('weather:sweden:v1', JSON.stringify({
+    expect(save).toHaveBeenCalledWith('weather:sweden:v2', JSON.stringify({
       forecast: updated, grid: cached.grid, etag: '"new"',
     }));
     await act(async () => { await jest.advanceTimersByTimeAsync(31_000); });
@@ -166,11 +217,8 @@ it('replaces the cached forecast and keeps the new one through the old expiry', 
 });
 
 it('keeps arrival temperature, peak gusts and rain only while they overlap the remaining trip', () => {
-  const data = fixture();
   const plane = (n: number) => Buffer.from([0,n,2]).toString('base64');
-  data.forecast.blocks[9] = plane(16);
-  data.forecast.blocks[10] = plane(36);
-  data.forecast.blocks[11] = plane(0);
+  const data = fixture((h, p) => h === 1 ? [undefined, undefined, undefined, 16, 36, 0][p] : undefined);
   const f = localForecast(data, here)!;
   const prayer = start + 1.25*HOUR;
   expect(f.journey(prayer)).toMatchObject({
@@ -244,5 +292,40 @@ it('does not revert to an older run after a disk write failure and resume', asyn
     read.mockRestore();
     jest.useRealTimers();
     save.mockRestore();
+  }
+});
+
+it('shares one national file between two screens, and stops when neither wants it', async () => {
+  // The map and Väder are mounted together. Each with its own subscription fetched, parsed
+  // and stored two megabytes twice; under the provider there is one.
+  const bundle = fixture();
+  bundle.forecast.start = bundle.forecast.created = Date.now();
+  const cached = jest.spyOn(storage, 'getItem').mockResolvedValue(JSON.stringify(bundle));
+  const fetch = jest.mocked(global.fetch);
+  fetch.mockClear();
+  fetch.mockRejectedValue(new Error('offline'));
+  try {
+    const north = { latitude: 66, longitude: 20 };
+    const view = await renderHook(
+      ({ map, screen }: { map: boolean; screen: boolean }) => [useWeather(map, true, here), useWeather(screen, true, north)],
+      { initialProps: { map: true, screen: true }, wrapper: WeatherProvider },
+    );
+    await waitFor(() => expect(view.result.current[0]?.at(Date.now())?.temperature).toBe(-4));
+    // The same file, matched to each screen's own place.
+    expect(view.result.current[1]?.at(Date.now())?.temperature).toBe(-63);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(cached).toHaveBeenCalledTimes(1);
+    // One screen leaving changes nothing for the other, and asks for nothing new.
+    await view.rerender({ map: true, screen: false });
+    expect(view.result.current[0]?.at(Date.now())?.temperature).toBe(-4);
+    expect(view.result.current[1]).toBeUndefined();
+    expect(fetch).toHaveBeenCalledTimes(1);
+    // With nobody asking, nothing is shown from it.
+    await view.rerender({ map: false, screen: false });
+    expect(view.result.current).toEqual([undefined, undefined]);
+    await view.unmount();
+  } finally {
+    cached.mockRestore();
+    fetch.mockReset();
   }
 });

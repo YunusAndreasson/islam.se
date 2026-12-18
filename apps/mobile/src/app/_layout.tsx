@@ -25,6 +25,7 @@ import { syncPrayerNotifications } from '@/lib/notifications';
 import type { LatLng } from '@/lib/prayer-times';
 import { notificationSignature, widgetSignature } from '@/lib/settings/compute-signature';
 import { SettingsProvider, useSettings } from '@/lib/settings/context';
+import { WeatherProvider } from '@/lib/weather/useWeather';
 import type { PrayerSettings } from '@/lib/settings/types';
 // Imported for its module-scope side effect as well as the component: the splash must be
 // pinned before the first render, so this import has to land before RootLayout runs. See
@@ -275,7 +276,8 @@ export default function RootLayout() {
                 for basemap tiles. See @/lib/splash. */}
             <SplashGate />
             <LocationProvider>
-              <AppStack />
+              {/* One forecast for the map and the Väder screen, which are mounted together. */}
+              <WeatherProvider><AppStack /></WeatherProvider>
               <NotificationSync />
               {Platform.OS === 'ios' && <CalendarObserver />}
               <NotificationRouting />
@@ -331,6 +333,8 @@ function AppStack() {
         {/* The map's other instrument. Same presentation as Qibla, from the disc
             directly under it — the two are a pair and must behave as one. */}
         <Stack.Screen name="manen" options={{ presentation: 'modal' }} />
+        {/* The third disc in that row, and the same presentation as the two above it. */}
+        <Stack.Screen name="vader" options={{ presentation: 'modal' }} />
         <Stack.Screen name="sok-plats" options={{ presentation: 'modal' }} />
         <Stack.Screen name="(settings)" options={{ presentation: 'modal' }} />
         {/* Opened from the mosque detail card on the map, so it presents as a sheet

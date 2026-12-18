@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, createElement, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDeviceClockRevision } from '@/lib/device-zone';
 import { storage } from '@/lib/storage';
 import type { LatLng } from '@/lib/prayer-times';
 import { type Bundle, forecastExpiry, HOUR, localForecast, validBundle, validSnapshot, validWindow } from './forecast';
 
-const endpoint = 'https://islam.se/api/weather/v1/';
-const key = 'weather:sweden:v1';
+// A development build can read a snapshot built on this machine (scripts/weather/build.mjs)
+// before the Worker serves the format. Release builds have one endpoint.
+const override = __DEV__ ? process.env.EXPO_PUBLIC_WEATHER_ENDPOINT : undefined;
+const endpoint = override || 'https://islam.se/api/weather/v2/';
+const key = 'weather:sweden:v2';
+const retired = 'weather:sweden:v1';
 const QUICK_RETURN_MS = 2 * 60_000;
 
 type ForecastCache = { bundle?: Bundle; checkedAt?: number };
@@ -79,6 +83,8 @@ function subscribeToForecast(cache: ForecastCache, setBundle: (value: Bundle) =>
     }
     cache.checkedAt = undefined;
     previous = undefined;
+    // Two megabytes of a format this build cannot read.
+    void storage.removeItem(retired).catch(() => {});
     try {
       const raw = await storage.getItem(key);
       if (raw && !stopped) {
@@ -96,7 +102,7 @@ function subscribeToForecast(cache: ForecastCache, setBundle: (value: Bundle) =>
   return () => { stopped = true; clearTimeout(timer); clearTimeout(timeout); controller?.abort(); };
 }
 
-export function useWeather(enabled: boolean, active: boolean, { latitude, longitude }: LatLng) {
+function useBundle(enabled: boolean, active: boolean) {
   const clockRevision = useDeviceClockRevision();
   const latest = useRef<ForecastCache>({});
   const [bundle, setBundle] = useState<Bundle>();
@@ -114,6 +120,36 @@ export function useWeather(enabled: boolean, active: boolean, { latitude, longit
     }, remaining);
     return () => clearTimeout(timeout);
   }, [bundle, active, clockRevision]);
+  return enabled ? bundle : undefined;
+}
+
+// The map and the Väder screen are two routes that are mounted at once. Each asking for the
+// national file on its own would fetch, parse and store two megabytes twice, so under a
+// provider they share one subscription, which runs while any of them wants it.
+//
+// ⚠️ WITHOUT A PROVIDER EACH CALLER KEEPS ITS OWN. That is not only for tests: a screen
+// opened with nothing above it still gets a forecast.
+type Shared = { bundle?: Bundle; want: (active: boolean) => () => void };
+const SharedForecast = createContext<Shared | null>(null);
+
+export function WeatherProvider({ children }: { children: ReactNode }) {
+  const [wanted, setWanted] = useState({ enabled: 0, active: 0 });
+  const bundle = useBundle(wanted.enabled > 0, wanted.active > 0);
+  const want = useCallback((active: boolean) => {
+    const step = (by: number) => setWanted(w => ({ enabled: w.enabled + by, active: w.active + (active ? by : 0) }));
+    step(1);
+    return () => step(-1);
+  }, []);
+  const value = useMemo(() => ({ bundle, want }), [bundle, want]);
+  return createElement(SharedForecast, { value }, children);
+}
+
+export function useWeather(enabled: boolean, active: boolean, { latitude, longitude }: LatLng) {
+  const shared = useContext(SharedForecast);
+  const want = shared?.want;
+  useEffect(() => (enabled && want ? want(active) : undefined), [enabled, active, want]);
+  const own = useBundle(enabled && !shared, active);
+  const bundle = shared ? shared.bundle : own;
   return useMemo(() => enabled && bundle ? localForecast(bundle, {latitude, longitude}) : undefined,
     [enabled, bundle, latitude, longitude]);
 }

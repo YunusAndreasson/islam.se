@@ -102,6 +102,19 @@ const ICONS = {
   fog: { ios: 'cloud.fog', android: 'foggy', ink: 0.9 },
   storm: { ios: 'cloud.bolt.rain', android: 'thunderstorm', ink: 0.9 },
   rain: { ios: 'cloud.rain', android: 'rainy', ink: 0.9 },
+  // SMHI grades rain and snow in three steps and tells a shower from steady rain. iOS has a
+  // glyph for each. Material does not: its `rainy_light`, `rainy_heavy`, `snowing_heavy` and
+  // `rainy_snow` are bare hatching with NO CLOUD, so a column of them beside `rainy` and
+  // `weather_snowy` reads as two icon sets. Android therefore stays inside the cloud family
+  // and lets the figures beside the glyph carry the intensity. (Checked by rendering the
+  // glyphs from the bundled font, not from their names.)
+  drizzle: { ios: 'cloud.drizzle', android: 'rainy', ink: 0.9 },
+  heavyRain: { ios: 'cloud.heavyrain', android: 'rainy', ink: 0.9 },
+  showersDay: { ios: 'cloud.sun.rain', android: 'rainy', ink: 0.9 },
+  showersNight: { ios: 'cloud.moon.rain', android: 'rainy', ink: 0.9 },
+  heavySnow: { ios: 'cloud.snow', android: 'weather_snowy', ink: 0.9 },
+  // Points UP; the caller turns it to the way the wind blows TOWARDS.
+  windArrow: { ios: 'arrow.up', android: 'arrow_upward', ink: 0.67 },
   sleet: { ios: 'cloud.sleet', android: 'weather_mix', ink: 0.9 },
   snow: { ios: 'cloud.snow', android: 'weather_snowy', ink: 0.9 },
   // Navigation and dismissal

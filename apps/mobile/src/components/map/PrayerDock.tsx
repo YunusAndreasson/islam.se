@@ -124,7 +124,7 @@ import { DayPicker } from './DayPicker';
 import { Icon } from '@/components/ui/Icon';
 import { chipStyles } from '@/components/ui/chip';
 import { StepperPill } from '@/components/ui/StepperPill';
-import { WeatherMark } from './WeatherSheet';
+import { WeatherMark } from '@/components/weather/parts';
 import { spoken, type Weather, type Forecast } from '@/lib/weather/forecast';
 import { useNavMetrics } from '@/components/nav/metrics';
 import { DOCK_FOOTER_PAD, DOCK_HERO_GAP, dockMetrics, TRACK_BAND_H } from './dock-metrics';

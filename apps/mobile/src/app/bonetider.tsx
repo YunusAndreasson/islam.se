@@ -8,7 +8,6 @@ import {
   type ViewStateChangeEvent,
 } from '@maplibre/maplibre-react-native';
 import { useWeather } from '@/lib/weather/useWeather';
-import { WeatherSheet } from '@/components/map/WeatherSheet';
 import { WidgetGuide } from '@/components/intro/WidgetGuide';
 import { FirstReading } from '@/components/intro/FirstReading';
 import { FirstRunButton } from '@/components/intro/FirstRunButton';
@@ -1280,7 +1279,6 @@ export default function Bonetider() {
     }
   }
 
-  const [weatherOpen, setWeatherOpen] = useState(false);
   const forecast = useWeather(settingsReady && settings.showWeather && mapPainted && !mapLessonPending,
     appActive, previewPlace ?? coords);
   const localWeather = previewPlace || !locationIsFallback ? forecast : undefined;
@@ -2265,16 +2263,16 @@ export default function Bonetider() {
       {/* The disc beside the cog: reset while the map is off home; for a reader whose
           position lies outside the Sweden view (abroad), a way to their dot, which home
           cannot show; otherwise nothing. See MapAction. */}
-      {weatherOpen && (
-        <WeatherSheet onClose={() => setWeatherOpen(false)} forecast={localWeather}
-          place={previewPlace ? placeTitle(previewPlace) : placeLabel}
-          now={clock.now} live={clock.mode === 'live'} point={previewPlace ?? coords}
-          times={dockTimes} previous={preview?.yesterday ?? previousTimes}
-          tomorrow={preview?.tomorrow ?? tomorrowTimes} next={dockNext} />
-      )}
       {!opening && <MapNav
         weather={conditions}
-        onWeather={() => setWeatherOpen(true)}
+        // Väder opens on what the map is showing: the looked-up town, and the prayer the
+        // clock is parked on.
+        weatherHref={{ pathname: '/vader', params: {
+          ...(previewPlace && {
+            lat: String(previewPlace.latitude), lon: String(previewPlace.longitude), plats: placeTitle(previewPlace),
+          }),
+          ...(selectedPrayer && { at: String(selectedPrayer.at) }),
+        } }}
         onLookup={mapLessonPending || firstRun ? undefined : () => {
           cityPreview.prepareSearch();
           setSearch({ selected: cityPreview.destination, result: null });

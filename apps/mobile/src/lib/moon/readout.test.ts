@@ -99,6 +99,21 @@ describe('moonNotes — the crescent', () => {
     expect(text).toContain('91 min');
   });
 
+  it('adds the forecast for the sky over that evening, as a forecast of cloud', () => {
+    const text = textOf({ hilal: { ...EVALUATED, when: 'coming' }, hilalSky: 'klar himmel' }).join(' ');
+    expect(text).toMatch(/91 min efter solnedgången\. Klar himmel väntas då\.$/);
+    // The cloud is forecast; the sighting is not. No wording here may promise one.
+    expect(text).not.toMatch(/kommer att synas|syns säkert/);
+  });
+
+  it('says nothing about the sky over an evening with no sunset to look after', () => {
+    const text = textOf({
+      hilal: { day: at('2026-06-20T00:00:00Z'), evening: { kind: 'midnightSun' }, when: 'coming' },
+      hilalSky: 'klar himmel',
+    }).join(' ');
+    expect(text).not.toContain('väntas då');
+  });
+
   it('speaks in the past tense about the crescent that already began this month', () => {
     // Two tenses because they are two different statements. A forecast tells the reader when
     // to go out; a retrospect names the evening the month they are already in could first

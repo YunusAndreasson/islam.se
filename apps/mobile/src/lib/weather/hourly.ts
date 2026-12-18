@@ -19,12 +19,3 @@ export function prayerSlots(days: PrayerTimes[], now: number, last: number) {
     .filter(({ at }) => at >= now && at <= last)
     .sort((a, b) => a.at - b.at);
 }
-
-export function prayerMarkers(days: PrayerTimes[], now: number, last: number) {
-  const firstHour = (Math.floor(now / HOUR) + 1) * HOUR;
-  return prayerSlots(days, now, last).map(({ key, at }) => ({
-    key, at,
-    // The first column is the selected instant, often partway through an hour.
-    index: at < firstHour ? (at - now) / (firstHour - now) : 1 + (at - firstHour) / HOUR,
-  }));
-}

@@ -220,6 +220,8 @@ jest.mock('react-native-skia', () => {
     Circle: none,
     BlurMask: none,
     LinearGradient: none,
+    RadialGradient: none,
+    RoundedRect: none,
     DashPathEffect: none,
     vec: (x, y) => ({ x, y }),
     Skia: {

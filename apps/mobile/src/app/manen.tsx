@@ -77,12 +77,13 @@ import {
   formatGregorian,
   formatShortDate,
   HIJRI_MONTHS,
-  hijriMonthLength,
   toHijri,
 } from '@/lib/hijri';
 import { useLocation } from '@/lib/location/context';
-import { lastNewMoon, moonRiseSet, nextLunarEclipse, nextPhases } from '@/lib/moon/ephemeris';
-import { firstVisibleEvening } from '@/lib/moon/hilal';
+import { moonRiseSet, nextLunarEclipse, nextPhases } from '@/lib/moon/ephemeris';
+import { hilalWatch } from '@/lib/moon/hilal-watch';
+import { hilalSky } from '@/lib/weather/hilal-sky';
+import { useWeather } from '@/lib/weather/useWeather';
 import { dayMark, monthRing } from '@/lib/moon/month';
 import { PHASE_NAMES, phaseKey } from '@/lib/moon/phase';
 import { moonFacts, moonNotes } from '@/lib/moon/readout';
@@ -114,11 +115,6 @@ const ECLIPSE_WINDOW_DAYS = 120;
  *  carried a permanent row about a thing the reader cannot go outside and look at, which is
  *  the definition of noise on a screen whose whole point is that you can. */
 const DISTANT_ECLIPSE_DAYS = 30;
-
-/** When the crescent question is live: the last days of a month, when the next one is about
- *  to begin, and the first days, when it just did. In between, nobody is looking for a
- *  hilāl, and a forecast for a fortnight away is noise. */
-const HILAL_TAIL_DAYS = 3;
 
 /** What the mode switch occupies under the dial: SegmentedChoice's own 44 dp control plus
  *  the `space.sm` it pads above and below. Subtracted from the instrument's box so the dial
@@ -221,7 +217,7 @@ function compactHilalText(text: string): string {
 
 export default function Manen() {
   const router = useRouter();
-  const { coords } = useLocation();
+  const { coords, source } = useLocation();
   const { settings } = useSettings();
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -333,18 +329,6 @@ export default function Manen() {
       ? toHijri(zonePrayerDate(phases.full.getTime()), settings.hijriOffset).day
       : null;
 
-    // The crescent, only when someone would be asking about one — and asking about WHICH.
-    // At the end of a month the next conjunction is this month's boundary, so the line is a
-    // forecast. At the start of one the boundary is behind us, and the useful line is the
-    // evening the crescent already in the sky first became visible from here. Anywhere in
-    // between, nobody is looking for a hilāl and the row is noise.
-    const monthLength = hijriMonthLength(hijri.year, hijri.month);
-    const when: 'coming' | 'past' | null =
-      hijri.day > monthLength - HILAL_TAIL_DAYS ? 'coming' : hijri.day <= HILAL_TAIL_DAYS ? 'past' : null;
-    const conjunction =
-      when === 'coming' ? phases.newMoon : when === 'past' ? lastNewMoon(new Date(dayStart)) : null;
-    const found = conjunction ? firstVisibleEvening(coords, conjunction) : null;
-
     return {
       hijri,
       /** The same instant as `hijri`, in the calendar the reader keeps their own dates in. */
@@ -353,24 +337,31 @@ export default function Manen() {
       nextFull: phases.full,
       nextNew: phases.newMoon,
       fullMoonHijriDay,
-      hilal: found && when ? { ...found, when } : null,
+      // Only when someone would be asking about a crescent — see lib/moon/hilal-watch.
+      hilal: hilalWatch(coords, dayStart, settings.hijriOffset),
       eclipse: relevantEclipse(coords, dayStart),
     };
   }, [dayStart, latitude, longitude, settings.hijriOffset]);
 
   // The sentences themselves are string building over what the almanac already found, so this
   // half is free and may follow the finer clock.
+  // The one thing the ephemeris cannot know about a crescent evening is the cloud over it.
+  // The same national forecast the map and Väder share; nothing is fetched for this.
+  const forecast = useWeather(settings.showWeather && source !== 'default', focused, coords);
+  const crescentSky = hilalSky(forecast, almanac.hilal, now)?.sky;
+
   const notes = useMemo(
     () =>
       moonNotes({
         ...almanac,
+        hilalSky: crescentSky,
         hijriMonth: almanac.hijri.month,
         illumination: sky.illumination,
         waxing: sky.waxing,
         time: formatTime,
         date: formatShortDate,
       }),
-    [almanac, sky.illumination, sky.waxing],
+    [almanac, crescentSky, sky.illumination, sky.waxing],
   );
 
   // Keep the readout calm when several lunar events coincide. A new-moon day can otherwise

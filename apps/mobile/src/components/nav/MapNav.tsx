@@ -13,6 +13,7 @@
 // painted on: theme/skyChrome hands every card on the map one shared ground colour, so a disc
 // belongs to the sky behind it at every hour. Shared, because these four discs sampling their
 // own backdrops is exactly how the left and right ones came to disagree at dawn.
+import type { Href } from 'expo-router';
 import { spoken, type Weather } from '@/lib/weather/forecast';
 import { useMapNavigate } from './useMapNavigate';
 import { useEffect, useRef } from 'react';
@@ -74,14 +75,15 @@ const MAP_ACTION_APPEARANCE = {
 export function MapNav({
   active,
   weather,
-  onWeather,
+  weatherHref,
   action,
   onLookup,
   gpuReady,
 }: {
   active: boolean;
   weather?: Weather;
-  onWeather?: () => void;
+  /** The Väder screen, with the town and the instant the map is showing. */
+  weatherHref?: Href;
   action?: MapAction;
   onLookup?: () => void;
   gpuReady: boolean;
@@ -120,9 +122,9 @@ export function MapNav({
             wide; nothing else measures from the row's WIDTH, so the lane below and the
             chip in it are unaffected either way. */}
         {settings.showMoon && <MoonButton active={active} gpuReady={gpuReady} />}
-        {weather && onWeather && (
+        {weather && weatherHref && (
           <GlassRoundButton target="nav" tint={SKY_TINT} rim={c.hairline} size={disc}
-            accessibilityLabel="Väder" accessibilityValue={spoken(weather)} onPress={onWeather}>
+            accessibilityLabel="Väder" accessibilityValue={spoken(weather)} onPress={() => navigate(weatherHref)}>
             <Icon name={weather.icon} size={glyph} color={c.ink} />
           </GlassRoundButton>
         )}

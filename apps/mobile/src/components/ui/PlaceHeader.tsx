@@ -22,15 +22,18 @@ interface Props {
    *  "tiderna". Reaches the screen reader as "…gäller standardplatsen"; nothing else in the
    *  sentence changes between screens, so nothing else is a prop. */
   what: string;
+  /** A place the screen was opened FOR — a town looked up on the map — in place of the
+   *  reader's own. It is never the fallback, so it never offers "Välj plats". */
+  place?: string;
 }
 
-export function PlaceHeader({ title, what }: Props) {
+export function PlaceHeader({ title, what, place }: Props) {
   const router = useRouter();
   const c = useColors();
   const styles = useMemo(() => makeStyles(c), [c]);
   const { label, source } = useLocation();
-  const isFallback = source === 'default';
-  const placeLabel = label.replace(/\s*\([^)]*\)\s*$/, '');
+  const isFallback = !place && source === 'default';
+  const placeLabel = place ?? label.replace(/\s*\([^)]*\)\s*$/, '');
 
   return (
     <View style={styles.header}>

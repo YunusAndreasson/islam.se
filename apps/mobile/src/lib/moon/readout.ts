@@ -63,6 +63,11 @@ export interface MoonNotesInput {
    *  the thing to hold the mosque's announcement against. Null when neither applies, and null
    *  when no evening in the search window qualified. */
   hilal: { day: Date; evening: DecisiveEvening; when: 'coming' | 'past' } | null;
+  /** What the weather forecast says is overhead at the best time on that evening, lower
+   *  case ("klar himmel"), when the evening is still ahead and the forecast reaches it.
+   *  ⚠️ It is a forecast of CLOUD and is worded as one. It never says the crescent will or
+   *  will not be seen: see lib/weather/hilal-sky. */
+  hilalSky?: string;
   eclipse: EclipseNote | null;
   /** Which day of the arithmetic Hijri month the next full moon falls on. The white days are
    *  13–15, named for that full moon, so this is the one place the calendar and the sky can
@@ -146,7 +151,10 @@ export function moonNotes(input: MoonNotesInput): MoonNote[] {
     // A hilāl is by definition the first crescent of a new month: always waxing.
     // The one row this whole screen exists for, and it only appears within a few days of a
     // month's edge. When it is here it outranks everything else on the surface.
-    notes.push({ moon: 0.02, waxing: true, tier: 'alert', text: hilalText(day, evening, when, date, time) });
+    const text = hilalText(day, evening, when, date, time);
+    const sky = evening.kind === 'evaluated' && input.hilalSky
+      ? ' ' + sentence(input.hilalSky[0]!.toUpperCase() + input.hilalSky.slice(1) + ' väntas då') : '';
+    notes.push({ moon: 0.02, waxing: true, tier: 'alert', text: text + sky });
   }
 
   // ── An eclipse, and the prayer it calls for. ──

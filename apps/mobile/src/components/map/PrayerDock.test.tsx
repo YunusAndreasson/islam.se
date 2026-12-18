@@ -371,10 +371,10 @@ describe('PrayerDock day navigation', () => {
       const window = { width, height: 640, scale: 2, fontScale };
       Dimensions.set({ window, screen: window });
       const props = dockProps(false);
-      const at = () => ({ temperature: -13, icon: 'snow' as const, condition: 'Snöfall' });
+      const at = () => ({ temperature: -13, icon: 'snow' as const, condition: 'Snöfall', code: 26 });
       await render(<PrayerDock {...props} locationLabel="Örnsköldsvik"
         next={{ key: 'fajr', at: props.clock.dayStart + props.clock.dayLength + 5 * 3_600_000, nextDay: true }}
-        forecast={{ at, journey: at, created: NOW }} />);
+        forecast={{ at, journey: at, days: [], created: NOW, start: NOW }} />);
       const summary = within(screen.getByTestId('dock-summary'));
       const heading = within(summary.getByTestId('dock-prayer-heading'));
       expect(heading.getByText('Fajr')).toBeTruthy();
@@ -1187,8 +1187,8 @@ describe('the dock drag', () => {
 
 it('includes weather in the prayer row without changing its timeline action', async () => {
   const props = dockProps(true);
-  const at = () => ({ temperature: -3, icon: 'snow' as const, condition: 'Snöfall' });
-  await render(<PrayerDock {...props} forecast={{ at, journey: at, created: NOW }} />);
+  const at = () => ({ temperature: -3, icon: 'snow' as const, condition: 'Snöfall', code: 26 });
+  await render(<PrayerDock {...props} forecast={{ at, journey: at, days: [], created: NOW, start: NOW }} />);
   const row = screen.getByRole('button', { name: /Fajr .*Snöfall/ });
   expect(within(screen.getByTestId('dock-summary')).getByText('−3°')).toBeTruthy();
   await fireEvent.press(row);
