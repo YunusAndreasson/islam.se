@@ -237,6 +237,11 @@ const description =
 		max-inline-size: 24rem;
 	}
 
+	/* Match the first third of the question grid below. */
+	@media (width >= 60rem) {
+		.svar-search { max-inline-size: calc((100% - 2 * var(--grid-gutter)) / 3); }
+	}
+
 	@media (scripting: none) {
 		.svar-search { display: none; }
 	}
