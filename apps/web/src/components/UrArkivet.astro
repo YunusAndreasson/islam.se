@@ -18,7 +18,13 @@ interface Props {
 }
 
 const { exclude } = Astro.props;
-const pool = (await getArticles()).filter((a) => a.heroImage && !exclude?.has(a.slug));
+// A report on AI-barometern is left to the room directly under this section, which
+// shows the measurement itself: on 2026-12-18 the first pick was October's report, and
+// the page said the same finding twice in two consecutive sections.
+const OM_BAROMETERN = /AI-barometer/i;
+const pool = (await getArticles()).filter(
+	(a) => a.heroImage && !exclude?.has(a.slug) && !OM_BAROMETERN.test(`${a.title} ${a.description ?? ""}`),
+);
 const first = pool[0];
 const second = pool.find((a) => a !== first && a.category !== first?.category) ?? pool[1];
 const picks = [first, second].filter((a): a is Article => Boolean(a));

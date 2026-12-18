@@ -85,10 +85,15 @@
 	.abm-meter[data-abstain] {
 		block-size: var(--abm-meter-height);
 	}
+	/* The stroke is drawn in a box as tall as a block, not as a border on an empty one:
+	   an inline grid's baseline is its first item's foot, and a 1px item put the meter's
+	   baseline at mid-height, so in a baseline-aligned row every other cell stood 6px
+	   higher than in the rows without an abstention (the front page's table, 2026-12-18). */
 	.abm-meter[data-abstain]::before {
 		content: "";
 		grid-column: 1 / -1;
-		border-block-start: 1px solid var(--text-quiet);
+		block-size: var(--abm-meter-height);
+		background: linear-gradient(var(--text-quiet), var(--text-quiet)) no-repeat 0 50% / 100% 1px;
 	}
 	.abm-meter:not([data-niva]) i {
 		box-shadow: none;
