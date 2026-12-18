@@ -39,28 +39,28 @@
 		"check:edge": "wrangler pages functions build functions --outdir node_modules/.cache/pages-check && wrangler deploy --dry-run --config workers/rattelse-mailer/wrangler.jsonc --outdir node_modules/.cache/mailer-check"
 	},
 	"dependencies": {
-		"@astrojs/markdown-remark": "^7.3.10",
+		"@astrojs/markdown-remark": "^7.4.0",
 		"@astrojs/rss": "^4.0.20",
-		"@astrojs/sitemap": "^3.7.7",
-		"@lucide/astro": "^1.88.0",
+		"@astrojs/sitemap": "^3.7.8",
+		"@lucide/astro": "^1.94.0",
 		"adhan": "^4.4.6",
-		"astro": "^7.4.14",
-		"maplibre-gl": "^6.21.0",
+		"astro": "^7.5.2",
+		"maplibre-gl": "^6.22.0",
 		"qrcode-generator": "^2.0.4",
 		"rehype-stringify": "^10.0.1",
 		"remark-rehype": "^11.1.2",
 		"remark-smartypants": "^3.1.0",
-		"satori": "^0.64.3",
+		"satori": "^0.67.0",
 		"sharp": "^0.35.6"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
 		"fontkitten": "1.0.3",
 		"node-html-markdown": "^2.0.0",
-		"playwright": "^1.65.2",
+		"playwright": "^1.66.0",
 		"remark-gfm": "^4.0.1",
 		"remark-parse": "^11.0.0",
-		"tsx": "^4.23.15",
+		"tsx": "^4.23.16",
 		"typescript": "^6.0.3",
 		"unified": "^11.0.5"
 	}
