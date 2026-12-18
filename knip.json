@@ -27,6 +27,7 @@
 				"scripts/**/*.{ts,mjs}",
 				"workers/**/*.{js,ts}"
 			],
+			"ignore": ["src/components/PrayerHorizon.astro"],
 			"ignoreBinaries": ["typst", "ffmpeg", "uvx"]
 		}
 	},
