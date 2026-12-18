@@ -25,8 +25,8 @@ function litFraction(radius: number, g: ReturnType<typeof crescentGeometry>): nu
 }
 
 describe('crescentGeometry — the lit area on screen is the lit area in the sky', () => {
-  it('reproduces the illuminated fraction it was given, at every fraction', () => {
-    fc.assert(
+  it('reproduces the illuminated fraction it was given, at every fraction', async () => {
+    await fc.assert(
       fc.property(
         fc.double({ min: 0, max: 1, noNaN: true }),
         fc.double({ min: 1, max: 200, noNaN: true }),

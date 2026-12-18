@@ -36,8 +36,8 @@ GRIDS.push({
 
 describe('contourAt', () => {
   for (const { name, grid, day } of GRIDS) {
-    it(`returns the full scan's segments, in order, at any instant (${name})`, () => {
-      fc.assert(
+    it(`returns the full scan's segments, in order, at any instant (${name})`, async () => {
+      await fc.assert(
         fc.property(
           // The viewed day and a few hours either side: past midnight both ways.
           fc.double({ min: day - 3 * HOUR, max: day + DAY + 3 * HOUR, noNaN: true }),

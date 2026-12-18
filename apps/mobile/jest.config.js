@@ -11,6 +11,13 @@ module.exports = {
   // mock of the library. See jest.resolver.js and jest.setup-after-env.js.
   resolver: '<rootDir>/jest.resolver.js',
   setupFilesAfterEnv: ['<rootDir>/jest.setup-after-env.js'],
+  // fast-check 5 and its pure-rand 8 ship ESM only, and Jest 30 loads require(esm) only
+  // under --experimental-vm-modules: let Babel compile them like the preset's own list.
+  transformIgnorePatterns: [
+    ...require('jest-expo/jest-preset').transformIgnorePatterns.map((pattern) =>
+      pattern.startsWith('/node_modules/(?!(') ? pattern.replace('/node_modules/(?!(', '/node_modules/(?!(fast-check|pure-rand|') : pattern,
+    ),
+  ],
   // Half the cores, not all but one. The whole-map suites (screens, day-navigation, the soft-ask
   // and lesson tests) each mount the full map and run 15–20 s alone. With a worker per core they
   // compete with each other as well as with whatever else the machine is doing, and run past

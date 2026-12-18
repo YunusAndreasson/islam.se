@@ -22,8 +22,8 @@ const JDN_MAX = gregorianToJDN(2400, 1, 1);
 const jdn = fc.integer({ min: JDN_MIN, max: JDN_MAX });
 
 describe('jdnToIslamic ⇄ islamicToJDN — exact inverses', () => {
-  it('round-trips every JDN in the range', () => {
-    fc.assert(
+  it('round-trips every JDN in the range', async () => {
+    await fc.assert(
       fc.property(jdn, (n) => {
         const h = jdnToIslamic(n);
         expect(islamicToJDN(h.year, h.month, h.day)).toBe(n);
@@ -31,8 +31,8 @@ describe('jdnToIslamic ⇄ islamicToJDN — exact inverses', () => {
     );
   });
 
-  it('always yields a valid month (1–12) and day (1–30)', () => {
-    fc.assert(
+  it('always yields a valid month (1–12) and day (1–30)', async () => {
+    await fc.assert(
       fc.property(jdn, (n) => {
         const h = jdnToIslamic(n);
         expect(h.month).toBeGreaterThanOrEqual(1);
@@ -45,8 +45,8 @@ describe('jdnToIslamic ⇄ islamicToJDN — exact inverses', () => {
 });
 
 describe('day advance — one JDN forward is exactly one Hijri day forward', () => {
-  it('increments the day, wraps the month, or wraps the year — never skips or repeats', () => {
-    fc.assert(
+  it('increments the day, wraps the month, or wraps the year — never skips or repeats', async () => {
+    await fc.assert(
       fc.property(jdn, (n) => {
         const a = jdnToIslamic(n);
         const b = jdnToIslamic(n + 1);
@@ -60,11 +60,11 @@ describe('day advance — one JDN forward is exactly one Hijri day forward', () 
 });
 
 describe('jdnToGregorian ⇄ gregorianToJDN — exact inverses', () => {
-  it('round-trips every JDN in the range', () => {
+  it('round-trips every JDN in the range', async () => {
     // The month sheet is the only surface that walks Hijri → civil, so this inverse is the
     // one direction nothing else in the app exercises. A correlated slip in the two
     // Fliegel–Van Flandern constant sets would be invisible everywhere but here.
-    fc.assert(
+    await fc.assert(
       fc.property(jdn, (n) => {
         const g = jdnToGregorian(n);
         expect(gregorianToJDN(g.year, g.month, g.day)).toBe(n);
@@ -72,8 +72,8 @@ describe('jdnToGregorian ⇄ gregorianToJDN — exact inverses', () => {
     );
   });
 
-  it('always yields a valid month and day', () => {
-    fc.assert(
+  it('always yields a valid month and day', async () => {
+    await fc.assert(
       fc.property(jdn, (n) => {
         const g = jdnToGregorian(n);
         expect(g.month).toBeGreaterThanOrEqual(1);
@@ -86,8 +86,8 @@ describe('jdnToGregorian ⇄ gregorianToJDN — exact inverses', () => {
 });
 
 describe('hijriMonthLength — the ring can only ever have 29 or 30 notches', () => {
-  it('is 29 or 30 for every month of a wide span of years, and sums to the year', () => {
-    fc.assert(
+  it('is 29 or 30 for every month of a wide span of years, and sums to the year', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 1000, max: 1700 }), (year) => {
         let total = 0;
         for (let month = 1; month <= 12; month++) {
@@ -106,8 +106,8 @@ describe('hijriMonthLength — the ring can only ever have 29 or 30 notches', ()
 });
 
 describe('hijriToGregorian ⇄ toHijri — the month sheet lands back on the day the dock labelled', () => {
-  it('round-trips through any offset the setting allows', () => {
-    fc.assert(
+  it('round-trips through any offset the setting allows', async () => {
+    await fc.assert(
       fc.property(jdn, fc.integer({ min: -2, max: 2 }), (n, offset) => {
         // Start from a civil day, label it as the dock does, then ask the sheet for the
         // civil day of that label. The offset must cancel, or a reader who nudged their
@@ -121,10 +121,10 @@ describe('hijriToGregorian ⇄ toHijri — the month sheet lands back on the day
 });
 
 describe('addHijriMonths', () => {
-  it('never lands outside 1–12, at any offset in either direction', () => {
+  it('never lands outside 1–12, at any offset in either direction', async () => {
     // The failure this guards is a month 0 or a month 13 reaching hijriMonthLength or
     // HIJRI_MONTHS, where it is an out-of-bounds read rather than an error.
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1000, max: 1700 }),
         fc.integer({ min: 1, max: 12 }),
@@ -138,8 +138,8 @@ describe('addHijriMonths', () => {
     );
   });
 
-  it('is exactly reversible, and a year of steps is one year', () => {
-    fc.assert(
+  it('is exactly reversible, and a year of steps is one year', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1000, max: 1700 }),
         fc.integer({ min: 1, max: 12 }),

@@ -80,8 +80,8 @@ describe('buildReportPayload', () => {
     expect(payload.current_address).toBe('');
   });
 
-  it('trims and clamps the description to the server limit', () => {
-    fc.assert(
+  it('trims and clamps the description to the server limit', async () => {
+    await fc.assert(
       fc.property(fc.string({ maxLength: 6000 }), (text) => {
         const payload = buildReportPayload(MOSQUE, 'annat', text, '');
         expect(payload.description.length).toBeLessThanOrEqual(MAX_DESCRIPTION);

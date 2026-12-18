@@ -21,8 +21,8 @@ const instant = fc.integer({ min: YEAR_START, max: YEAR_START + YEAR_MS });
 const offset = fc.double({ min: 0, max: 1, noNaN: true, maxExcluded: true });
 
 describe('the entry the Android widget shows', () => {
-  it('never names a prayer that has already passed as the next one', () => {
-    fc.assert(
+  it('never names a prayer that has already passed as the next one', async () => {
+    await fc.assert(
       fc.property(place, instant, offset, (coords: LatLng, now, fraction) => {
         const snapshot = buildAndroidSnapshot(coords, DEFAULT_SETTINGS, 'Ort', now);
         const t = now + Math.floor(fraction * (snapshot.validUntilMs - now));
@@ -38,8 +38,8 @@ describe('the entry the Android widget shows', () => {
   // Differential: whatever the snapshot shows at `t` is what the iOS widget — and the app's
   // dock, through the same buildPayloadAt — would show at `t`. Not a re-derivation: the two
   // paths share no code below buildPayloadAt.
-  it('agrees with the payload the iOS widget would show at that instant', () => {
-    fc.assert(
+  it('agrees with the payload the iOS widget would show at that instant', async () => {
+    await fc.assert(
       fc.property(place, instant, offset, (coords: LatLng, now, fraction) => {
         const snapshot = buildAndroidSnapshot(coords, DEFAULT_SETTINGS, 'Ort', now);
         const t = now + Math.floor(fraction * (snapshot.validUntilMs - now));

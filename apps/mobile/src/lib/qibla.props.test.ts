@@ -14,8 +14,8 @@ describe('qibla bearing & distance — global bounds', () => {
     longitude: fc.double({ min: -180, max: 180, noNaN: true }),
   });
 
-  it('bearing is always a valid compass angle [0, 360)', () => {
-    fc.assert(
+  it('bearing is always a valid compass angle [0, 360)', async () => {
+    await fc.assert(
       fc.property(coord, (c) => {
         const b = qiblaBearing(c);
         expect(Number.isFinite(b)).toBe(true);
@@ -25,11 +25,11 @@ describe('qibla bearing & distance — global bounds', () => {
     );
   });
 
-  it('distance to the Kaaba is finite and never exceeds half the Earth circumference', () => {
+  it('distance to the Kaaba is finite and never exceeds half the Earth circumference', async () => {
     // The antipode of any point is ~20015 km away; nothing on a sphere is farther. A
     // missing asin clamp (asin of >1) would NaN or overshoot this bound.
     const HALF_CIRCUMFERENCE_KM = Math.PI * 6371;
-    fc.assert(
+    await fc.assert(
       fc.property(coord, (c) => {
         const d = qiblaDistanceKm(c);
         expect(Number.isFinite(d)).toBe(true);
@@ -43,12 +43,12 @@ describe('qibla bearing & distance — global bounds', () => {
     expect(qiblaDistanceKm(KAABA)).toBeCloseTo(0, 6);
   });
 
-  it('agrees with the independent haversine implementation in places/nearest', () => {
+  it('agrees with the independent haversine implementation in places/nearest', async () => {
     // qiblaDistanceKm and haversineKm are two separately-written great-circle formulas (only
     // the Earth radius differs: 6371 vs 6371.0088, a 0.0014% gap). They must agree to within
     // that — a mutation in either haversine (a swapped operator, a sign flip in 1−a) moves the
     // result by far more than the tolerance. A genuine cross-implementation oracle.
-    fc.assert(
+    await fc.assert(
       fc.property(coord, (c) => {
         const qd = qiblaDistanceKm(c);
         const hv = haversineKm(c.latitude, c.longitude, KAABA.latitude, KAABA.longitude);
@@ -67,8 +67,8 @@ describe('greatCirclePoints — arc invariants for Swedish origins', () => {
   // world map. Sweden (≈11–24°E) and Mecca (39.8°E) keep every sample inside one narrow
   // band of eastern longitudes — but that is a property of these inputs, not of the
   // function, so it is pinned here rather than assumed in a comment.
-  it('never leaves the longitude band spanned by its endpoints', () => {
-    fc.assert(
+  it('never leaves the longitude band spanned by its endpoints', async () => {
+    await fc.assert(
       fc.property(swedishLat, swedishLon, (latitude, longitude) => {
         const lo = Math.min(longitude, KAABA.longitude);
         const hi = Math.max(longitude, KAABA.longitude);
@@ -82,8 +82,8 @@ describe('greatCirclePoints — arc invariants for Swedish origins', () => {
 
   // Every sample is a real coordinate: a NaN anywhere would poison the Float64Array the
   // arc component projects from, and Skia would silently draw nothing (or garbage).
-  it('produces only finite, in-range coordinates', () => {
-    fc.assert(
+  it('produces only finite, in-range coordinates', async () => {
+    await fc.assert(
       fc.property(swedishLat, swedishLon, (latitude, longitude) => {
         for (const [lon, lat] of greatCirclePoints({ latitude, longitude }, KAABA, 48)) {
           expect(Number.isFinite(lon)).toBe(true);
@@ -98,8 +98,8 @@ describe('greatCirclePoints — arc invariants for Swedish origins', () => {
   // The path only ever approaches Mecca. A monotone run-down is what makes it read as a
   // ray with a destination rather than a curve that doubles back — and it is the cheapest
   // check that the interpolation parameter is used in the right direction.
-  it('closes on the Kaaba monotonically', () => {
-    fc.assert(
+  it('closes on the Kaaba monotonically', async () => {
+    await fc.assert(
       fc.property(swedishLat, swedishLon, (latitude, longitude) => {
         const pts = greatCirclePoints({ latitude, longitude }, KAABA, 32);
         let previous = Number.POSITIVE_INFINITY;
@@ -115,8 +115,8 @@ describe('greatCirclePoints — arc invariants for Swedish origins', () => {
 
   // Even spacing in ANGLE is why 96 samples suffice at every zoom: if the steps bunched
   // up at one end, the sparse end would visibly polygonise when zoomed in.
-  it('spaces its samples evenly along the arc', () => {
-    fc.assert(
+  it('spaces its samples evenly along the arc', async () => {
+    await fc.assert(
       fc.property(swedishLat, swedishLon, (latitude, longitude) => {
         const pts = greatCirclePoints({ latitude, longitude }, KAABA, 33);
         const steps: number[] = [];
