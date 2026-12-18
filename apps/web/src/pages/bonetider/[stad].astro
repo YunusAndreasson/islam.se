@@ -12,7 +12,7 @@ import OmBonen from "../../components/bonetider/OmBonen.astro";
 import CityPrayerPlanning from "../../components/bonetider/CityPrayerPlanning.astro";
 import PrayerField from "../../components/bonetider/PrayerField.astro";
 import PrayerTable from "../../components/bonetider/PrayerTable.astro";
-import LocationButton from "../../components/finder/LocationButton.astro";
+import { Crosshair } from "@lucide/astro";
 import SectionLink from "../../components/SectionLink.astro";
 import TitledSection from "../../components/TitledSection.astro";
 import Base from "../../layouts/Base.astro";
@@ -388,6 +388,7 @@ if (hasScb) {
 				{place.county && <>{place.county}<span aria-hidden="true"> · </span></>}
 				<a class="bt-change" href="/bonetider/#place-query">Byt ort</a>
 				<span class="bt-stad-when">
+					<span class="bt-date-separator" aria-hidden="true"> · </span>
 					<time datetime={todayIso} class="bt-today-date">{todayLabel}</time>
 					<span aria-hidden="true"> · </span><span class="bt-today-hijri">{hijriToday}</span>
 				</span>
@@ -433,12 +434,14 @@ if (hasScb) {
 					    reader on any of 2 128 pages. The full PlaceSearch inlines every place as JSON
 					    and is hub-only for that reason; this is the cheap half of the same control. */}
 					<p class="bt-stad-switch">
-						<LocationButton class="bf-geo" data-nav="1" aria-describedby="bt-geo-status">Använd min plats</LocationButton>
+						<button type="button" class="pill bf-geo" data-nav="1" aria-describedby="bt-geo-status">
+							<Crosshair size={16} aria-hidden="true" /> Använd min plats
+						</button>
 						<a class="pill" href="/bonetider/orter/">Alla orter</a>
 					</p>
 					<p id="bt-geo-status" class="bt-geo-status" role="status"></p>
 				</Fragment>
-				<Fragment slot="promo">
+				<div slot="promo" class="bt-app page-section">
 					<Promo id="appen-rubrik" kicker="App" titel="Bönetider i mobilen" href="/app/" ritning={RITNINGAR.appen}>
 						Få en påminnelse före varje bön. Appen är gratis och utan reklam.
 						<Fragment slot="lankar">
@@ -450,7 +453,7 @@ if (hasScb) {
 							</a>
 						</Fragment>
 					</Promo>
-				</Fragment>
+				</div>
 				<Fragment slot="legend">
 					Linjerna visar var Maghrib och ʿIshāʾ går in över landet just nu. {place.name} ligger på {lat1}° nordlig bredd.
 				</Fragment>
@@ -620,16 +623,11 @@ if (hasScb) {
 
 	/* Which place, which day, which hijri date — one line where three blocks used to
 	   stand between the H1 and the first prayer time (PageHead's meta line). */
-	/* Only the weekday takes a capital. `capitalize` here also hit the month, and
-	   Swedish months are lower case: "Mandag 7 September 2026". */
-	.bt-stad-when time { color: var(--color-text); }
-	.bt-stad-when time::first-letter { text-transform: uppercase; }
-
-	.bt-change { padding-block: .4rem; white-space: nowrap; }
-	.bt-stad-when { margin-inline-start: .75rem; }
+	.bt-change { color: inherit; padding-block: .4rem; white-space: nowrap; }
 	.bt-today-hijri { display: inline-block; }
 	@media (width < 48rem) {
-		.bt-stad-when { display: block; margin-inline-start: 0; }
+		.bt-stad-when { display: block; }
+		.bt-date-separator { display: none; }
 		.bonetider-stad :global(.page-head) { margin-block-end: .75rem; }
 		.bt-stad-idag { margin-block-start: .75rem; }
 	}
@@ -648,6 +646,27 @@ if (hasScb) {
 
 	.bt-geo-status { margin: .5rem 0 0; font-size: var(--step--2); color: var(--color-muted); }
 	.bt-geo-status:empty { margin: 0; }
+
+	.bf-geo[hidden] { display: none; }
+	.bf-geo[aria-busy="true"] { opacity: .65; cursor: progress; }
+
+	/* Let the map key and the planning controls finish independently. The
+	   store links pick up the map’s left edge in the row below both. */
+	.bt-app { margin-block-start: var(--space-half); }
+	@media (width >= 48rem) {
+		.bt-app :global(.promo-text) {
+			display: grid;
+			grid-template-columns: calc((100% + var(--grid-gutter)) * 7 / 12 - var(--grid-gutter)) minmax(0, 1fr);
+			column-gap: var(--grid-gutter);
+		}
+		.bt-app :global(.promo-lankar) {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+			align-self: center;
+			margin-block-start: 0;
+			padding-block-start: 0;
+		}
+	}
 
 	:global(html[data-platform="ios"]) .bt-android,
 	:global(html[data-platform="android"]) .bt-ios { display: none; }

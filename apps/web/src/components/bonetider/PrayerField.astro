@@ -493,8 +493,8 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 			/* Count seven pitches including their gutters, then return the last
 			   gutter to the grid. The map ends at the last prayer, above its key. */
 			grid-template-columns: calc((100% + var(--grid-gutter)) * 7 / 12 - var(--grid-gutter)) minmax(0, 1fr);
-			grid-template-areas: "summary map" "times map" "tools legend" "tools weather" "tools promo";
-			grid-template-rows: auto auto min-content min-content 1fr;
+			grid-template-areas: "summary map" "times map" "tools legend" "tools weather" "promo promo";
+			grid-template-rows: auto auto min-content 1fr auto;
 			align-items: start;
 			column-gap: var(--grid-gutter);
 		}
