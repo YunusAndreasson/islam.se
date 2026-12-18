@@ -171,8 +171,8 @@
 		color: var(--text-body);
 		white-space: nowrap;
 	}
-	/* No position taken: the word steps back, beside the mark. */
-	.abm-answer-chip:has(.abm-meter:not([data-niva])) .abm-answer-chip-words {
+	/* An abstention is often the finding itself. */
+	.abm-answer-chip:has(.abm-meter:not([data-niva], [data-abstain])) .abm-answer-chip-words {
 		color: var(--color-muted);
 	}
 }

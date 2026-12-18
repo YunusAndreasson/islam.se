@@ -137,13 +137,16 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 	}
 
 	{hubFindings.length > 0 && (
-		<TitledSection class="abm-results" id={HUB_SECTIONS.findings} title="Resultat i korthet">
+		<section class="page-section abm-results" aria-labelledby={HUB_SECTIONS.findings}>
+			<Kicker form="head" as="h2" id={HUB_SECTIONS.findings}>Resultat i korthet</Kicker>
 			<div class="abm-report-findings">
-				{hubFindings.slice(0, 3).map((finding) => <ReportFinding finding={finding} />)}
+				{hubFindings.slice(0, 3).map((finding, i) => (
+					<ReportFinding finding={finding} keyFindings={i === 0 ? hubFindings : []} />
+				))}
 			</div>
 			{hubFindings.length > 3 && <details class="abm-extra-findings disclosure"><summary>Fler resultat</summary>{hubFindings.slice(3).map((finding) => <ReportFinding finding={finding} />)}</details>}
 			<p class="abm-findings-note">Samma fråga kan få olika svar. Vi upprepar därför varje fråga i nya samtal. Resultaten säger inget om modellernas övertygelser eller om svaren är korrekta. Resultaten väljs automatiskt ur mätningen och uppdateras när svaren ändras. {source} <a href={METHOD_PATH}>Läs om urval och begränsningar</a>.</p>
-		</TitledSection>
+		</section>
 	)}
 
 	{

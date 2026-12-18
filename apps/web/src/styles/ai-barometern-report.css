@@ -1,6 +1,9 @@
 @layer reset, base, primitives, layout, components;
 
 @layer components {
+	.abm-hub .lead {
+		text-wrap: balance;
+	}
 	/* Keep the first five answers together under the mast. */
 	.abm-hub .abm-results {
 		margin-block-start: var(--space-group);
@@ -12,12 +15,13 @@
 	.abm-report-findings {
 		display: grid;
 		gap: 3.5rem;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.abm-report-finding {
 		min-inline-size: 0;
 	}
 	.abm-report-finding h3 {
-		margin-block: 0.25rem 0.4rem;
+		margin-block: 0 0.4rem;
 		font-size: var(--step-1);
 	}
 	.abm-report-finding h3 a {
@@ -57,7 +61,18 @@
 	}
 	.abm-comparison-table thead th {
 		vertical-align: bottom;
-		font-weight: 500;
+		font-weight: 400;
+		text-wrap: balance;
+	}
+	.abm-comparison-table thead a {
+		color: var(--color-text);
+		text-decoration: none;
+	}
+	.abm-comparison-table thead a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+	}
+	.abm-comparison-table thead strong {
+		font-weight: 600;
 	}
 	/* Longer sets scroll as one table. A pair fits even on a phone. */
 	.abm-comparison-table table:has(th:nth-child(4)) th {
@@ -67,26 +82,27 @@
 		table-layout: fixed;
 		overflow-wrap: anywhere;
 	}
-	.abm-comparison-table th:first-child {
+	.abm-model-column {
 		inline-size: 25%;
-		padding-inline-start: 0;
 	}
 	@media (width >= 48rem) {
-		/* Each start counts the trailing gutter, including the half-column
-		   between the statements. The final track ends at the canvas edge. */
+		/* A percentage on the column survives fixed table layout. A mixed
+		   length on the header left the browser dividing every table equally. */
+		.abm-model-column {
+			inline-size: calc(100% / 3);
+		}
 		.abm-comparison-table table:not(:has(th:nth-child(4))) {
 			& :is(th, td) {
 				padding-inline: 0 var(--space-group);
 			}
-			& th:first-child {
-				inline-size: calc((100% + var(--grid-gutter)) / 4);
-			}
-			& th:nth-child(2):not(:last-child) {
-				inline-size: calc((100% + var(--grid-gutter)) * 0.375);
-			}
 			& .abm-meter {
 				--abm-meter-block: 1.125rem;
 				--abm-meter-gap: 3px;
+				/* Reserve the dot's space even on unanimous rows. */
+				padding-inline-end: 0.6rem;
+			}
+			& .abm-meter[data-mixed]::after {
+				inset-inline-end: 0;
 			}
 			& .abm-answer-chip-words {
 				font-size: var(--step--2);
