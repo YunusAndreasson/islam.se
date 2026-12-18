@@ -15,7 +15,7 @@ export default {
 		});
 		const key = "grid-" + id;
 		if (!(await env.WEATHER.get(key))) await publish(env.WEATHER, key, grid);
-		await publish(env.WEATHER, "sweden", forecast);
+		await publish(env.WEATHER, "v2-sweden", forecast);
 		console.log("Updated SMHI forecast", id);
 	},
 
@@ -24,9 +24,11 @@ export default {
 		if (request.method !== "GET" && request.method !== "HEAD")
 			return new Response(null, { status: 405 });
 		if (url.search) return new Response(null, { status: 400 });
-		const file = /^\/api\/weather\/v1\/(sweden|grid-[a-f0-9]{20})$/.exec(url.pathname)?.[1];
+		const file = /^\/api\/weather\/v2\/(sweden|grid-[a-f0-9]{20})$/.exec(url.pathname)?.[1];
 		if (!file) return new Response(null, { status: 404 });
-		const { value, metadata } = await env.WEATHER.getWithMetadata(file, { type: "stream" });
+		// The grid is the same file under either version. The snapshot is not.
+		const key = file === "sweden" ? "v2-sweden" : file;
+		const { value, metadata } = await env.WEATHER.getWithMetadata(key, { type: "stream" });
 		if (!value) return new Response(null, { status: 404 });
 		const etag = 'W/"' + metadata.etag + '"';
 		const headers = {

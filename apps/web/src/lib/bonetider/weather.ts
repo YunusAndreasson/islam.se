@@ -5,7 +5,10 @@ import type { FieldLocation } from "./render-field";
 const HOUR = 3600000;
 type Point = [number, number];
 type Grid = { points: Point[]; outline: Point[][] };
-type Snapshot = { id: string; created: number; start: number; blocks: string[] };
+type Snapshot = { v: number; id: string; created: number; start: number; blocks: string[] };
+// scripts/weather: seven base64 planes an hour for 48 hours.
+const PLANES = 7;
+const HOURS = 48;
 
 const conditions = [
 	"",
@@ -84,21 +87,33 @@ export function forecastAt(
 	now: number,
 ) {
 	const hours = (time - f.start) / HOUR;
-	if (!(fresh(f, now) && hours >= 0 && hours <= 48) || time < now) return;
+	if (!(fresh(f, now) && hours >= 0 && hours <= HOURS) || time < now) return;
 	const index = cell(grid, place);
 	if (index < 0) return;
-	// scripts/weather: six base64 planes per hour, labelled by interval end.
+	// Each hour is labelled by the end of its interval.
 	function read(i: number) {
 		const block = f.blocks[i];
 		if (!block || block.length !== 4 * Math.ceil(grid.points.length / 3)) return;
 		const value = atob(block).charCodeAt(index);
 		return value < 255 ? value : undefined;
 	}
-	const offset = Math.max(0, Math.ceil(hours) - 1) * 6;
-	const temp = read(offset);
+	// Temperature is stored as the change from the previous present hour, modulo 255.
+	function temperature(hour: number) {
+		let value = 0;
+		let present = false;
+		for (let h = 0; h <= hour; h++) {
+			const change = read(h * PLANES);
+			present = change !== undefined;
+			if (change !== undefined) value = (value + change) % 255;
+		}
+		return present ? value : undefined;
+	}
+	const hour = Math.max(0, Math.ceil(hours) - 1);
+	const offset = hour * PLANES;
+	const temp = temperature(hour);
 	const condition = conditions[read(offset + 1) ?? 0];
 	if (temp === undefined || !condition) return;
-	const prev = read(offset - 6) ?? temp;
+	const prev = (hour ? temperature(hour - 1) : undefined) ?? temp;
 	const degrees = Math.round((temp + (prev - temp) * (Math.ceil(hours) - hours) - 128) / 2);
 	const probability = read(offset + 2);
 	return [
@@ -111,7 +126,7 @@ export function forecastAt(
 }
 
 async function file(name: string) {
-	const response = await fetch(`/api/weather/v1/${name}`, {
+	const response = await fetch(`/api/weather/v2/${name}`, {
 		referrerPolicy: "no-referrer",
 		credentials: "omit",
 		signal: AbortSignal.timeout(12000),
@@ -123,8 +138,8 @@ async function file(name: string) {
 async function load() {
 	const f: Snapshot = await file("sweden");
 	if (
-		!(/^[a-f0-9]{20}$/.test(f.id) && fresh(f, Date.now()) && Array.isArray(f.blocks)) ||
-		f.blocks.length !== 288
+		!(f.v === 2 && /^[a-f0-9]{20}$/.test(f.id) && fresh(f, Date.now()) && Array.isArray(f.blocks)) ||
+		f.blocks.length !== HOURS * PLANES
 	)
 		return;
 	const grid: Grid = await file(`grid-${f.id}`);

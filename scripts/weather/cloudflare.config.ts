@@ -10,7 +10,7 @@ export default defineConfig({
 		compatibilityFlags: ["nodejs_compat"],
 		workersDev: false,
 		triggers: [
-			triggers.fetch({ pattern: "islam.se/api/weather/v1/*", zone: "islam.se" }),
+			triggers.fetch({ pattern: "islam.se/api/weather/v2/*", zone: "islam.se" }),
 			triggers.scheduled({ schedule: "6 * * * *" }),
 		],
 		env: {

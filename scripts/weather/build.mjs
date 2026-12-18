@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { gzipSync } from "node:zlib";
+import { brotliCompressSync, gzipSync } from "node:zlib";
 import { build } from "./smhi.mjs";
 
 if (import.meta.main) {
@@ -16,5 +16,7 @@ if (import.meta.main) {
 		gzipSync(grid).length,
 		"forecast gzip bytes",
 		gzipSync(forecast).length,
+		"Brotli bytes",
+		brotliCompressSync(forecast).length,
 	);
 }

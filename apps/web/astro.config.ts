@@ -866,7 +866,7 @@ export default defineConfig({
 			watch: { ignored: ["**/dist-check/**"] },
 			// Production serves these public files from a separate Worker on the same origin.
 			proxy: {
-				"^/api/weather/v1/(sweden|grid-[a-f0-9]{20})$": {
+				"^/api/weather/v2/(sweden|grid-[a-f0-9]{20})$": {
 					target: "https://islam.se",
 					changeOrigin: true,
 				},
