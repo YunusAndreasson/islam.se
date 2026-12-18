@@ -326,7 +326,7 @@ describe('syncPrayerNotifications lead time', () => {
       identifier: 'old-alarm',
       trigger: null,
       content: {
-        title: null, subtitle: null, body: null, sound: null,
+        title: null, subtitle: null, body: null, sound: null, image: null,
         categoryIdentifier: null, threadIdentifier: null, data: { source: 'prayer-times' },
       },
     };

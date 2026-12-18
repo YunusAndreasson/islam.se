@@ -99,7 +99,7 @@ it.each(table)('$os $path with $outcome registrations', async ({ os, path, outco
       if (typeof key !== 'string' || typeof at !== 'number') throw new Error('Invalid store alarm fixture');
       const id = 'store-' + index;
       queue.armed.set(id, { id, key, at, date: civilDate(at) });
-      queue.records.set(id, { identifier: id, content: { title: null, subtitle: null, body: null, threadIdentifier: null, sound: 'default',
+      queue.records.set(id, { identifier: id, content: { title: null, subtitle: null, body: null, image: null, threadIdentifier: null, sound: 'default',
         categoryIdentifier: 'prayer-reminder', data: { key, source: 'prayer-times', alertIdentity: JSON.stringify(identity) } },
         trigger: os === 'ios' ? { type: 'timeInterval', seconds: (at - now) / 1000, repeats: false } :
           { type: 'date', value: at, channelId: 'prayers-default-v2' } } as Expo.NotificationRequest);

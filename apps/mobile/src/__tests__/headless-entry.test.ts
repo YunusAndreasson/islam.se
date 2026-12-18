@@ -80,7 +80,7 @@ it('handles presentation and retains a notification action before the root mount
         identifier: 'cold-action',
         trigger: null,
         content: {
-          title: 'Fajr', subtitle: null, body: null, sound: null,
+          title: 'Fajr', subtitle: null, body: null, sound: null, image: null,
           categoryIdentifier: 'prayer-reminder', threadIdentifier: 'prayer-times',
           data: { key: 'fajr', silent: true },
         },
