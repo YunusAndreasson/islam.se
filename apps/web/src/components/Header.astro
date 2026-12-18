@@ -1,7 +1,16 @@
 ---
 import { Menu, Moon, Search, Sun } from "@lucide/astro";
 import { liveMountAttrs } from "../lib/bonetider/live-mount";
-import { computePrayerTimes, formatTime, nextPrayer, nextTimeLead, PRAYER_LABELS } from "../lib/bonetider/prayer-times";
+import {
+	computePrayerTimes,
+	formatTime,
+	nextPrayer,
+	nextTimeLead,
+	PRAYER_LABELS,
+	stockholmDateLabel,
+	stockholmIsoDate,
+} from "../lib/bonetider/prayer-times";
+import { hijriAtLabel } from "../lib/markesdagar";
 import Wordmark from "./Wordmark.astro";
 import { DEFAULT_COORDS, DEFAULT_SETTINGS } from "../lib/bonetider/settings";
 import { solarParams, sunPositionAt } from "../lib/bonetider/solar/sun";
@@ -40,6 +49,18 @@ const mastIsDay =
 <header class="site-header">
 	<nav class="site-nav" aria-label="Huvudnavigering">
 		<a class="site-home" href="/" aria-current={isHome ? "page" : undefined}><Wordmark /></a>
+		{/* THE DATELINE, on the front page only: the day in both calendars under the name,
+		    as an edition carries it. The islamic date turns at maghrib (hijriAt), so from
+		    sunset it is already tomorrow's; bonetider-field repaints both with the chip,
+		    for the reader's own now and place. It hangs in the mast's lower padding and
+		    is out of flow: the wordmark keeps the row's centre line and the mast its height. */}
+		{isHome && (
+			<p class="mast-dateline">
+				<time class="mast-dateline-dag" datetime={stockholmIsoDate(mastNow)}>{stockholmDateLabel(mastNow, "full")}</time>
+				<span aria-hidden="true"> · </span>
+				<span class="mast-dateline-hijri">{hijriAtLabel(mastNow, mastTimes.maghrib)}</span>
+			</p>
+		)}
 		{/* One row, two registers. The sections read at full strength; the utilities
 		    follow behind a hairline, a step smaller and a step down the text ramp.
 		    They were on a second row and it read as an afterthought — three centred

@@ -3,7 +3,7 @@ import { amneByName } from "../lib/amnen";
 import type { Article } from "../lib/articles";
 import { inlineMarkdown } from "../lib/articles";
 import { FEATURE_HERO_SIZES, FEATURE_HERO_WIDTHS } from "../lib/hero";
-import { isLongTitle } from "../lib/format";
+import { isLongTitle, leadSentences } from "../lib/format";
 import { heroPlaceholder } from "../lib/lqip";
 import ArticleMeta from "./ArticleMeta.astro";
 import EssayImage from "./EssayImage.astro";
@@ -12,10 +12,11 @@ import Kicker from "./Kicker.astro";
 
 interface Props {
 	article: Article;
-	/** The next essays, as a rail of titles beside the lead: titles and dates only. No
-	 *  pictures (the lead's photograph is the only one on the first screen) and no decks
-	 *  (the lead has one; four more made the top a wall of text). Seven stand in the rail
-	 *  on a wide screen; a phone and a tablet show the first three. */
+	/** The next essays, as a rail beside the lead, in two ranks: the first is the page's
+	 *  second choice (a Secondary head and the opening sentence of its deck), the five
+	 *  after it Compact heads. No pictures (the lead's photograph is the only one on the
+	 *  first screen) and one deck, not four (four made the top a wall of text). A phone
+	 *  and a tablet show the first three. */
 	also?: Article[];
 }
 
@@ -31,6 +32,25 @@ const placeholder = article.heroImage && await heroPlaceholder(article.slug);
 // way further in. Falls back to the old literal for the single essay that carries
 // no category, so the eyebrow is never empty.
 const amne = article.category ? amneByName.get(article.category) : undefined;
+
+// The rail names what an essay is about, not when it came: its ämne and its reading
+// time. Seven dated rows told a reader how often the site publishes before they told
+// what it publishes (the lead keeps its date; an essay's own page carries it).
+const railMeta = (a: Article) =>
+	[a.category, typeof a.readingTime === "number" ? `lästid ${a.readingTime}\u00a0min` : null]
+		.filter(Boolean)
+		.join(" · ");
+
+// The second choice's ingress: the deck's opening sentence or two, whole (never clamped).
+const SECOND_INGRESS = 170;
+
+// A phone shows the lead's first two sentences; the rest of the deck joins from 48rem.
+// Split only where no emphasis spans the cut.
+const deckFull = article.description ?? "";
+const deckHead = leadSentences(deckFull, 170);
+const deckTail = deckFull.slice(deckHead.length).trim();
+const balanced = (text: string) => (text.match(/\*/g)?.length ?? 0) % 2 === 0;
+const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail);
 
 // A headline is set by its length, as on any front page (lib/format.ts, LONG_TITLE): the
 // same rule the essay's own title follows, so the two never disagree.
@@ -49,7 +69,9 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 			<a class="feature-link" href={`/${article.slug}/`} data-astro-prefetch="viewport">{article.title}</a>
 		</h2>
 		{article.description && (
-			<p class="feature-lead home-ingress" set:html={inlineMarkdown(article.description)} />
+			splitDeck
+				? <p class="feature-lead home-ingress"><Fragment set:html={inlineMarkdown(deckHead)} /><span class="feature-lead-rest">{" "}<Fragment set:html={inlineMarkdown(deckTail)} /></span></p>
+				: <p class="feature-lead home-ingress" set:html={inlineMarkdown(article.description)} />
 		)}
 		<div class="feature-meta-row">
 			<ArticleMeta class="label feature-meta" publishedAt={article.publishedAt} readingTime={article.readingTime} />
@@ -69,19 +91,21 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 			/>
 		</div>
 	</a>}
-	<slot />
 	{also.length > 0 && (
 		<section class="feature-also" aria-labelledby="feature-also-rubrik">
 			{/* The way on to every essay stands in the head row, as on the other
 			    movements, not as a line of its own under the list. */}
-			<HomeHead label="Senast publicerat" id="feature-also-rubrik" href="/essaer/" linkLabel="Alla essäer" />
+			<HomeHead label="Fler essäer" id="feature-also-rubrik" href="/essaer/" linkLabel="Alla essäer" />
 			<ol class="feature-also-lista" role="list">
-				{also.map((a) => (
-					<li>
+				{also.map((a, i) => (
+					<li class:list={{ "feature-also-andra": i === 0 }}>
 						<h3 class="feature-also-titel">
 							<a href={`/${a.slug}/`}>{a.title}</a>
 						</h3>
-						<ArticleMeta class="label feature-also-meta" publishedAt={a.publishedAt} readingTime={a.readingTime} />
+						{i === 0 && a.description && (
+							<p class="feature-also-ingress" set:html={inlineMarkdown(leadSentences(a.description, SECOND_INGRESS))} />
+						)}
+						<p class="label article-meta feature-also-meta">{railMeta(a)}</p>
 					</li>
 				))}
 			</ol>
@@ -146,12 +170,34 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 		margin-block-start: var(--space-group);
 	}
 
+	/* TWO RANKS IN THE RAIL (2026-12-18). Seven titles at one size were one rank: the
+	   page went from a 64px lead straight to an archive list, and the ladder's 32.8px
+	   rung was assigned to nothing. The first essay after the lead is the page's second
+	   choice, a Secondary head with one sentence under it; the four after it are Compact
+	   heads at the body's size. Three sizes on the first screen, each a step a reader can
+	   see: 64, 32.8, 19. */
 	.feature-also-titel {
 		margin: 0;
-		font-size: var(--step-1);
+		font-size: var(--step-0);
 		font-weight: 600;
 		line-height: 1.25;
 		text-wrap: balance;
+	}
+
+	.feature-also-andra .feature-also-titel {
+		font-family: var(--font-headline);
+		font-size: var(--step-3);
+		font-weight: var(--weight-display);
+		line-height: 1.12;
+		letter-spacing: -0.012em;
+	}
+
+	.feature-also-ingress {
+		margin: var(--space-control) 0 0;
+		font-size: var(--step--1);
+		line-height: 1.45;
+		color: var(--text-body);
+		text-wrap: pretty;
 	}
 
 	.feature-also-titel a {
@@ -165,8 +211,20 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 		}
 	}
 
-	.feature-also :global(.feature-also-meta) {
+	.feature-also-meta {
 		margin: 0.25rem 0 0;
+	}
+
+	.feature-also-andra .feature-also-meta {
+		margin-block-start: var(--space-control);
+	}
+
+	/* A phone reads the deck's first two sentences; the whole deck stands from 48rem,
+	   where the lead has two thirds of a canvas to set it in. */
+	@media (width < 48rem) {
+		.feature-lead-rest {
+			display: none;
+		}
 	}
 
 	/* The head row brings its own space below; the list already carries the gap. */
@@ -256,7 +314,8 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 	/* THE LEAD AS ONE PACKAGE (product decision, 2026-10-10). From 64rem the opening is
 	   two columns that start and end on the same lines. Two thirds hold the lead: kicker,
 	   headline, deck and date, and directly under them its photograph, at the same width.
-	   The last third, behind a hairline, is a rail of the seven essays before it.
+	   The last third, behind a hairline, is a rail of the six essays before it (two
+	   ranks since 2026-12-18, see `.feature-also-titel`).
 
 	   Level by construction, because two independent columns never stay level on their
 	   own (the rail's titles run one to three lines and change with every essay): the
@@ -378,27 +437,52 @@ const amne = article.category ? amneByName.get(article.category) : undefined;
 			flex: 1;
 			display: flex;
 			flex-direction: column;
-			justify-content: space-between;
 			margin-block-start: var(--space-group);
 		}
 
-		/* A rule between the titles: seven in a column are a list, and the rules are what
-		   keeps the spacing reading as a rhythm when the list spreads.
+		/* A rule between the essays, and the rule stands in the MIDDLE of the paper between
+		   two of them. When the list spreads to the photograph's foot the surplus goes
+		   between the essays, never inside one (a title, its sentence and its meta line
+		   stay together), and it goes evenly either side of each rule: with the list set
+		   `space-between` the whole surplus stood above the rule, so a rule sat close
+		   under it and far from the essay it closed (blind review, 2026-12-18). Each essay
+		   is a column with a spring over it and one under it; the first has none over,
+		   the last none under, and an essay grows by the number of springs it holds, so
+		   every spring is the same height.
 
-		   SEVEN, NOT SIX (2026-11-07). The 2:1 floor made the package taller, and six
-		   titles spread over it stood 66px apart at 1280–1920: more paper between the
-		   titles than the titles themselves (~55px each), a list that read as loose. A
-		   seventh brings it to 46px and still ends with the photograph (879 at 1440×900);
-		   an eighth would leave no slack, so a two-line title would push the photograph
-		   past the fold. */
+		   SIX: one Secondary and five Compact (2026-12-18). Seven equal titles stood here
+		   from 2026-11-07, counted so that the list ended with the 2:1 photograph; the
+		   second choice's sentence takes the room of the one that left. Five in all left
+		   ~125px between short one-line titles; a sixth brings a short edition to ~95px
+		   and a median one still ends with the photograph above a 900px fold. */
+		.feature-also-lista > li {
+			display: flex;
+			flex-direction: column;
+			flex: 2 0 auto;
+		}
+
+		.feature-also-lista > li:is(:first-child, :last-child) {
+			flex-grow: 1;
+		}
+
+		.feature-also-lista > li:not(:first-child)::before,
+		.feature-also-lista > li:not(:last-child)::after {
+			content: "";
+			flex: 1;
+		}
+
 		.feature-also-lista > li + li {
 			margin-block-start: 0;
-			padding-block-start: var(--space-half);
 			border-block-start: var(--border-row);
 		}
 
-		.feature-also-lista > li:not(:last-child) {
-			padding-block-end: var(--space-half);
+		/* The floor either side of a rule, under and over the springs. */
+		.feature-also-lista > li + li > :first-child {
+			margin-block-start: var(--space-half);
+		}
+
+		.feature-also-lista > li:not(:last-child) > :last-child {
+			margin-block-end: var(--space-half);
 		}
 	}
 </style>

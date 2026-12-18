@@ -15,7 +15,6 @@ import { getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import { getArticles } from "../lib/articles";
 import { FEATURE_HERO_SIZES, FEATURE_HERO_WIDTHS } from "../lib/hero";
-import { HOME_DOORWAYS } from "../lib/navigation";
 
 const articles = await getArticles();
 
@@ -26,16 +25,17 @@ const articles = await getArticles();
 //
 //   1. the lead      — the newest essay with art: its words and, under them, its
 //                      photograph, across two thirds of the canvas
-//   2. the second tier — the next seven as a rail of titles beside it (three on a
-//                      phone and a tablet)
+//   2. the second tier — the next six as a rail beside it: one second choice with a
+//                      sentence, five compact titles (three in all on a phone and a
+//                      tablet)
 //   3. the departments — grouped under their ämne and its authored framing line
 //
 // The lead is drawn from the essays that carry art, because it is art-led; falls
 // back to the most recent essay if somehow none carry an image.
 const withImage = articles.filter((a) => a.heroImage);
 const feature = withImage[0] ?? articles[0];
-// The next seven, pictures or not: the rail beside the lead (FeatureEssay says why seven).
-const recent = articles.filter((a) => a.slug !== feature?.slug).slice(0, 7);
+// The next six, pictures or not: the rail beside the lead (FeatureEssay says why six).
+const recent = articles.filter((a) => a.slug !== feature?.slug).slice(0, 6);
 
 // Everything already spent above, so a department cannot show the lead twice.
 const used = new Set([feature?.slug, ...recent.map((a) => a.slug)].filter(Boolean) as string[]);
@@ -99,13 +99,7 @@ const heroPreload = feature?.heroImage
 		    a whole"). Inside a chapter every section opens the same way: a rule, its
 		    kicker, and the way on (editorial.css, »A rule opens a section«). */}
 		{feature && (
-			<FeatureEssay article={feature} also={recent}>
-				<nav class="home-pillars" aria-label="Sajtens huvudingångar">
-					{HOME_DOORWAYS.map((link) => (
-						<a class="home-pillar arrow-link" href={link.href}>{link.label}</a>
-					))}
-				</nav>
-			</FeatureEssay>
+			<FeatureEssay article={feature} also={recent} />
 		)}
 
 		<Nyheter />
@@ -149,36 +143,3 @@ const heroPreload = feature?.heroImage
 	</div>
 	</main>
 </Base>
-
-<style>
-	.home-pillars {
-		display: none;
-	}
-
-	@media (width <= 56.25rem) {
-		.home-pillars {
-			order: 5;
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--space-half);
-			margin-block-start: var(--space-group);
-			border-block-start: var(--border-rule);
-		}
-	}
-
-	.home-pillar {
-		display: flex;
-		align-items: center;
-		min-block-size: var(--tap-target);
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
-		font-weight: 600;
-		color: var(--color-accent);
-		text-decoration: none;
-	}
-
-	.home-pillar:is(:hover, :focus-visible) {
-		text-decoration: underline;
-		text-underline-offset: var(--underline-offset);
-	}
-</style>

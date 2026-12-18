@@ -205,12 +205,6 @@ export function destinations(hrefs: readonly string[]): PaletteNavLink[] {
 	});
 }
 
-export const HOME_DOORWAYS: PaletteNavLink[] = destinations([
-	pages.pillars.href,
-	pages.svar.href,
-	...MAST_UTILITY_LINKS.map((link) => link.href),
-]);
-
 /** The three destinations of the front page's practical room, one to each third: the
  *  day, the year and the country (PraktisktHome). Named here so the room, the mast and
  *  the footer cannot call one destination two things. »Bönetider under året« is a page

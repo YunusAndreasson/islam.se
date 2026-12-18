@@ -37,6 +37,7 @@ import {
 import { LOCATING, locationFailed } from "../lib/geolocation";
 import { nearest } from "../lib/geom";
 import { onPage } from "./page";
+import { hijriAtLabel } from "../lib/markesdagar";
 import { paintHorizon } from "./prayer-horizon";
 import { currentScheme, watchScheme } from "./scheme";
 
@@ -299,6 +300,20 @@ function isDaylight(loc: FieldLocation, now: Date): boolean {
 	return sunPositionAt(loc.latitude, loc.longitude, utcMin, declRad, eotMin).altDeg >= 0;
 }
 
+/** The front page's dateline under the wordmark (Header.astro): the civil day, and the
+ *  islamic date that is running now, which turns at the reader's maghrib. */
+function paintDateline(now: Date, maghrib: Date): void {
+	const line = document.querySelector(".mast-dateline");
+	if (!line) return;
+	const day = line.querySelector(".mast-dateline-dag");
+	if (day) {
+		day.setAttribute("datetime", stockholmIsoDate(now));
+		day.textContent = stockholmDateLabel(now, "full");
+	}
+	const hijri = line.querySelector(".mast-dateline-hijri");
+	if (hijri) hijri.textContent = hijriAtLabel(now, maghrib);
+}
+
 function paint(inst: Instance, now: Date): void {
 	const settings = currentSettings();
 	const location = resolveLocation(inst);
@@ -389,6 +404,7 @@ function writeReadout(inst: Instance, now: Date, st: PrayerState, location: Fiel
 			"aria-label",
 			`${lead}: ${PRAYER_LABELS[st.nextKey]} ${formatTime(new Date(st.target))} ${location.name} – visa bönetider`,
 		);
+		paintDateline(now, st.today.maghrib);
 	}
 	inst.el
 		.querySelector(".bf-times")
