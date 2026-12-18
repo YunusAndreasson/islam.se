@@ -113,6 +113,12 @@ describe("leadSentences", () => {
 		);
 	});
 
+	it("ends a sentence on a lower-case one-letter word", () => {
+		expect(
+			leadSentences("Sverige fick regler om vilken säck de ska läggas i. Över en mantel bad han.", 60),
+		).toBe("Sverige fick regler om vilken säck de ska läggas i.");
+	});
+
 	it("ends a sentence after a closing quote", () => {
 		expect(leadSentences("Han sa »Nej.« Sedan gick han.", 10)).toBe("Han sa »Nej.«");
 	});
