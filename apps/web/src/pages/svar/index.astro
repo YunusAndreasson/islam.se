@@ -99,20 +99,6 @@ const description =
 		)}
 	</Fragment>
 
-	<section class="svar-pelare" aria-labelledby="svar-pelare-rubrik">
-		<HomeHead
-			label="Fördjupningar"
-			id="svar-pelare-rubrik"
-			href="/fordjupning/"
-			linkLabel="Alla fördjupningar"
-		/>
-		<FordjupningCards
-			entries={pelarKort}
-			headingLevel={3}
-			sizes="(width >= 79rem) 24rem, (width >= 60rem) 31vw, (width >= 31rem) 22rem, 76vw"
-		/>
-	</section>
-
 	{groups.length > 0 ? (
 		<>
 			<nav class="svar-nav" aria-label="Kategorier">
@@ -146,6 +132,20 @@ const description =
 	) : (
 		<p>Inga frågor publicerade ännu.</p>
 	)}
+
+	<section class="svar-pelare page-section" aria-labelledby="svar-pelare-rubrik">
+		<HomeHead
+			label="Fördjupningar"
+			id="svar-pelare-rubrik"
+			href="/fordjupning/"
+			linkLabel="Alla fördjupningar"
+		/>
+		<FordjupningCards
+			entries={pelarKort}
+			headingLevel={3}
+			sizes="(width >= 79rem) 24rem, (width >= 60rem) 31vw, (width >= 31rem) 22rem, 76vw"
+		/>
+	</section>
 </CollectionIndexPage>
 
 <script>
@@ -237,33 +237,8 @@ const description =
 		max-inline-size: 24rem;
 	}
 
-	/* The search field shares the opening with the introduction. Keep it
-	   above the articles so filtering never moves the input out of reach. */
-	@media (width >= 60rem) and (scripting: enabled) {
-		:global(.svar-index > .page-head) {
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			column-gap: var(--grid-gutter);
-		}
-
-		:global(.svar-index > .page-head > :is(h1, .lead)) {
-			grid-column: 1 / span 2;
-		}
-
-		:global(.svar-index > .page-head .page-head-efter) {
-			grid-column: 3;
-			grid-row: 2;
-		}
-	}
-
 	@media (scripting: none) {
 		.svar-search { display: none; }
-	}
-
-	.svar-pelare {
-		margin-block-end: var(--space-group);
-		padding-block-end: var(--space-unit);
-		border-block-end: var(--border-rule);
 	}
 
 	.svar-pelare :global(.card-list) {
@@ -279,7 +254,7 @@ const description =
 		aspect-ratio: 16 / 9;
 	}
 
-	/* A single swipeable row leaves room for the questions on phones. */
+	/* A swipeable row keeps each photograph large on phones. */
 	@media (width < 60rem) {
 		.svar-pelare :global(.card-list) {
 			grid-template-columns: none;
@@ -332,10 +307,7 @@ const description =
 		margin: 0 0 var(--space-unit);
 		padding-block: 0.55rem;
 
-		/* No rule at rest — a hairline here sat a few pixels under the one closing
-		   the fördjupning row and read as a double line. This is the mast's own
-		   under-shade instead: it says "content is passing underneath" only while
-		   that is actually true. */
+		/* The mast’s fade separates the pinned row from questions passing under it. */
 		&::after {
 			content: "";
 			position: absolute;
