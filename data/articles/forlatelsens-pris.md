@@ -8,7 +8,7 @@ imageAlt: "Kvinna i svart hijab och abaya sitter i bön på en bönematta i ett 
 imageCaption: "Uppgörelsen med sig själv sker på bönemattan."
 category: "Själen"
 ---
-"För din egen skull."
+Förlåt för din egen skull.
 
 Rådet att förlåta kommer ibland från någon som har stått bredvid och sett hur illa en människa har blivit behandlad. Det är säkert välment. Ändå är det något egendomligt med vem som nu förväntas göra en ansträngning.
 
