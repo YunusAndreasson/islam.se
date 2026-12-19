@@ -1,10 +1,10 @@
 ---
 title: "Soluppgången i Kiruna är lånad"
 publishedAt: "2026-12-19T00:17:17.952Z"
-wordCount: 2306
+wordCount: 2423
 qualityScore: 8.5
-description: "Klockan 11.23 går solen upp i Kirunas bönetabell. Under polarnatten lånar staden tiden söderifrån. Av dagens sex tider bygger bara en på en mätning. För fajr gäller samma regel som i Stockholm, där den avgör tiden varje morgon året runt."
-imageAlt: "Ett upplyst fönster på bottenvåningen i ett flerfamiljshus från 1960-talet en mörkblå vintermiddag. Snön ligger i drivor längs fasaden och på cyklarna i ställningen, och gatlyktan lyser. Inne i rummet, under en taklampa, böjer sig en man framåt i bön."
+description: "Klockan 11.23 går solen upp i Kirunas bönetabell. Under polarnatten lånar staden tiden söderifrån. Av dagens sex tider följer bara en av solens gång över Kiruna. För fajr gäller samma regel som i Stockholm, där den avgör tiden varje morgon året runt."
+imageAlt: "Ett upplyst fönster på bottenvåningen i ett äldre flerfamiljshus en mörkblå vintermiddag. Snön ligger i drivor längs fasaden och på cyklarna i ställningen, och gatlyktan lyser. Inne i rummet, under en taklampa, böjer sig en man framåt i bön."
 imageCaption: "Middag den 21 december. Gatlyktorna lyser, och tiden för ẓuhr har kommit. AI-genererad bild."
 category: "Skapelsen"
 ---
@@ -24,7 +24,7 @@ Jibrīl visade Profeten ﷺ vilka tiderna var genom att själv leda bönen. Ibn 
 
 > Jibrīl ledde mig i bön vid Huset två gånger. Första gången bad han ẓuhr när skuggan var som en sandalrem, sedan ʿaṣr när varje tings skugga var lika lång som det självt, sedan maghrib när solen hade gått ned och den fastande bröt fastan, sedan ʿishāʾ när aftonrodnaden hade försvunnit, sedan fajr när gryningen bröt fram och maten blev förbjuden för den fastande. […] Sedan vände sig Jibrīl till mig och sade: Muḥammad, detta är tiden för profeterna före dig, och tiden ligger mellan dessa två tider.[^3]
 
-![Teckning i fem rutor av samma stav i sanden. Vid ẓuhr står solen högt och skuggan är en smal strimma, vid ʿaṣr är skuggan lika lång som staven, vid maghrib går solen ned, vid ʿishāʾ är himlen mörk med en sista rodnad vid horisonten och vid fajr ljusnar ett band längs horisonten.](../../apps/web/src/assets/images/egna/bonetidernas-tecken.webp "Tecknen i hadithen om Jibrīl. Till varje bön hörde något man kunde se.")
+![Teckning i fem rutor av samma stav i sanden. Vid ẓuhr står solen högt och skuggan är en smal strimma, vid ʿaṣr är skuggan lika lång som staven, vid maghrib har solen gått ned och en rodnad ligger kvar över horisonten, vid ʿishāʾ är himlen mörk ända ned och vid fajr ljusnar ett band längs horisonten.](../../apps/web/src/assets/images/egna/bonetidernas-tecken.webp "Tecknen i hadithen om Jibrīl. Till varje bön hörde något man kunde se.")
 
 För an-Nawawī är hadithen "en grund för tiderna". Till varje bön hörde något man kunde se. Gradtalen kom långt senare: i dagens tabeller räknar man med att solen står 18 grader under horisonten när det gryr och 17 när aftonrodnaden slocknar.
 
@@ -38,7 +38,7 @@ Om den som sitter inspärrad i mörker skriver han att tidens förlopp "har gjor
 
 För en enda av de sex tiderna räcker astronomin till – för ẓuhr. De lärda är eniga om att tiden för ẓuhr börjar när solen har passerat sin högsta punkt.[^6] Som högst står solen när den passerar meridianen, den tänkta linje som går från norr till söder rakt över orten.
 
-När det sker beror bara på längdgraden och datumet. Kiruna ligger 5,2 längdgrader öster om den meridian som svensk tid räknas efter, så middagen infaller nästan 21 minuter före klockan tolv. Vid solståndet drar tidsekvationen av ytterligare ett par minuter. Solen passerar meridianen 11.37.08. Att solskivans mitt i det ögonblicket står 1,29 grader under horisonten ändrar ingenting i beräkningen. Med inställningen för Muslim World League lägger adhan till en minut, och i tabellen står 11.38.[^7]
+När det sker beror bara på längdgraden och datumet. Kiruna ligger 5,2 längdgrader öster om den meridian som svensk tid räknas efter, så middagen infaller nästan 21 minuter före klockan tolv. Jordaxelns lutning och jordens elliptiska bana gör att solens middag förskjuts något under året, och vid solståndet får man dra av ytterligare ett par minuter. Solen passerar meridianen 11.37.08. Att solskivans mitt i det ögonblicket står 1,29 grader under horisonten ändrar ingenting i beräkningen. Med inställningen för Muslim World League lägger adhan till en minut, och i tabellen står 11.38.[^7]
 
 Av al-Shāfiʿīs tre kännetecken återstår här solens läge. Han talar om en sol bakom moln, inte om en sol under horisonten, men hans skola skiljer saken från tecknet. Zawāl är enligt de shāfiʿī-lärda "att solen lutar bort från himlens mitt", och att skuggan växer är bara "dess kännetecken".[^8] Solen kan ha börjat sjunka fast ingenting kastar skugga.
 
@@ -54,11 +54,11 @@ Då söker sig programmet söderut längs samma längdgrad, en halv breddgrad i 
 
 ![Teckning i två rutor av samma vy söderut över snöiga fjäll vid middagstid. Till vänster, i Kiruna, ligger solen som en prickad ring under horisonten. Till höger, 55 kilometer söderut, syns solens övre kant över horisonten.](../../apps/web/src/assets/images/egna/den-lanade-soluppgangen.webp "Den 21 december lånar Kiruna soluppgången och solnedgången från 67,36 grader nordlig bredd, den närmaste breddgrad där de finns. Där står solen en halv grad högre, och dess övre kant syns.")
 
-Lånet svarar mot en befallning. När Profeten ﷺ berättade att en av Dajjāls dagar blir lång som ett år frågade följeslagarna om en dags böner då skulle räcka. Han svarade: "Nej, uppskatta dess mått."[^12] Essän "[Hur ber man maghrib när solen aldrig går ned?](/nar-natten-inte-faller/)" har visat att hadithen kräver att man räknar när tecknen på himlen uteblir. Hos an-Nawawī är det tiden mellan bönerna en vanlig dag som ger måttet.[^13] Programmet hämtar sitt mått från en ort längre söderut. Det går efter al-Shāfiʿīs andra kännetecken, varaktigheten, och mäter dagen där den ännu har en början och ett slut.
+Lånet svarar mot en befallning. När Profeten ﷺ berättade att en av Dajjāls dagar blir lång som ett år frågade följeslagarna om en dags böner då skulle räcka. Han svarade: "Nej, uppskatta dess mått."[^12] Essän "[Hur ber man maghrib när solen aldrig går ned?](/nar-natten-inte-faller/)" har visat att hadithen kräver att man räknar när tecknen på himlen uteblir. Hos an-Nawawī är det tiden mellan bönerna en vanlig dag som ger måttet.[^13] Programmet söker sig i stället till en ort längre söderut, där dagen ännu har en början och ett slut, och hämtar därifrån klockslagen för soluppgången och solnedgången. Av al-Shāfiʿīs tre kännetecken är det varaktigheten som återstår.
 
 ## Stockholms fajr följer inte vinkeln
 
-Fajr 08.01 och ʿishāʾ 15.13 ser också ut att vara lånade söderifrån. Det är de inte. I Kiruna både gryr och skymmer det den 21 december, och på den lånade breddgraden ger vinklarna tiderna 06.15 och 16.48. Ingetdera klockslaget står i tabellen.
+Fajr 08.01 och ʿishāʾ 15.13 kommer också söderifrån, men här är det natten man lånar, och klockslagen får man fram genom att dela den i sju. I Kiruna både gryr och skymmer det den 21 december, och på den lånade breddgraden ger vinklarna tiderna 06.15 och 16.48. Ingetdera klockslaget står i tabellen.
 
 Natten räknas från maghrib till nästa soluppgång: 23 timmar och 31 minuter. Delar man den i sju blir varje del 3 timmar och 21,6 minuter. Fajr får infalla tidigast när nattens sista sjundedel börjar, 08.01, och ʿishāʾ senast när den första tar slut, 15.13. Av de två klockslagen för varje bön väljer programmet det senare för fajr och det tidigare för ʿishāʾ. På islam.se:s metodsida står att sjundedelen gäller "som en gräns, inte bara när vinkeln saknas".[^14]
 
@@ -66,7 +66,7 @@ Natten räknas från maghrib till nästa soluppgång: 23 timmar och 31 minuter. 
 
 Också i Stockholm är det sjundedelen som avgör fajr, morgon efter morgon. Den 21 december ger 18-gradersvinkeln 06.02 och sjundedelen 06.10, och i tabellen står 06.10. Inte en enda dag under 2025 avgjorde vinkeln fajr i Stockholm eller Göteborg. Bara i Malmö gjorde den det, under 106 dagar från den 29 oktober till den 11 februari.[^15] Sjundedelen är ingen nödlösning för polarnatten.
 
-Den lånade dagen ersätter ett tecken som saknas. Sjundedelen går före ett tecken som finns. För fajr ger den ett senare klockslag, som ryms inom bönetiden men inte är avsett att ange när fastan börjar. För ʿishāʾ ger den ett tidigare. Klockan 15.13 återstår enligt vinkeln drygt en och en halv timme innan aftonrodnaden slocknar, och den som börjar be ʿishāʾ medan något av rodnaden finns kvar ska enligt al-Shāfiʿī be bönen på nytt.[^16] Klockslaget 15.13 säger när nattens första sjundedel tar slut, men ingenting om rodnaden.
+Den lånade dagen ersätter ett tecken som saknas. Sjundedelen går före ett tecken som finns. För fajr ger den ett senare klockslag, som ryms inom bönetiden men inte är avsett att ange när fastan börjar. För ʿishāʾ ger den ett tidigare. Klockan 15.13 återstår enligt vinkeln drygt en och en halv timme innan aftonrodnaden slocknar, och den som börjar be ʿishāʾ medan något av rodnaden finns kvar ska enligt al-Shāfiʿī be bönen på nytt.[^16] Klockslaget 15.13 säger när nattens första sjundedel tar slut, men ingenting om rodnaden. Också 16.48 är en beräkning, för den lånade breddgraden. När aftonrodnaden verkligen slocknar över Kiruna säger inget av klockslagen.
 
 Att räkna i delar av natten är ändå äldre än programmen. An-Nawawī nämner uppfattningen att tiden mellan maghrib och ʿishāʾ är "en halv sjättedel av natten" och att den blir längre eller kortare med natten.[^17]
 
@@ -89,25 +89,26 @@ Sedan november 2026 har islam.se därför en egen regel för ʿaṣr. Står midd
 | Fajr 08.01, ʿishāʾ 15.13 | En sjundedel av den lånade natten bakåt från soluppgången och framåt från maghrib | Överenskommelsen om hur tidigt fajr och hur sent ʿishāʾ får infalla |
 | ʿAṣr 11.41 | Lika stor del av eftermiddagen som längre söderut | Uppskattning |
 
-Bara en av de sex tiderna bygger den dagen på en mätning, och den får man räkna sig till. En soluppgång en dag utan sol ser ut som ett påhitt och är ändå svaret på en uttrycklig befallning att uppskatta tidens mått. Fajr 06.10 i Stockholm ser ut som ren astronomi och följer en överenskommelse. Namnet bredvid klockslaget säger vad tiden gäller men ingenting om hur den har bestämts.
+Bara en av de sex tiderna följer den dagen av solens gång över Kiruna själv, och den får man räkna sig till. En soluppgång en dag utan sol ser ut som ett påhitt och är ändå svaret på en uttrycklig befallning att uppskatta tidens mått. Fajr 06.10 i Stockholm ser ut som ren astronomi och följer en överenskommelse. Namnet bredvid klockslaget säger vad tiden gäller men ingenting om hur den har bestämts.
 
 ## Varför ska ett program avgöra?
 
 Den första invändningen kommer från al-Shāfiʿī själv: "Jag drar inte slutsatser om en tid utifrån en annan. De vilar på grunden, och grunden är hadithen om att Jibrīl ledde Profeten ﷺ i bön."[^20] Att låna en breddgrad eller en andel av eftermiddagen ser ut som just en sådan analogi. Längre fram, där han skriver att tiderna inte härleds genom analogi, gör han ett undantag: "utom där det finns ett särskilt belägg från Profeten ﷺ". Hadithen om dagen som varar ett år är ett sådant belägg, och an-Nawawī skrev om den i kapitlet om bönetiderna: "Detta är en fråga som man kommer att behöva."[^21]
 
-Den andra invändningen är att hadithen bara gäller Dajjāls dag. Al-Qāḍī ʿIyāḍ kallar domen "en dom som gäller just den dagen".[^22] Ändå använde de shāfiʿī-lärda samma metod långt före datorernas tid. Hos an-Nawawī finns al-Mutawallīs ord:
+Den andra invändningen är att hadithen bara gäller Dajjāls dag. Al-Qāḍī ʿIyāḍ kallar domen "en dom som gäller just den dagen".[^22] Men redan de shāfiʿī-lärda hämtade måttet för en tid som saknades från en annan ort, långt före datorernas tid. Hos an-Nawawī finns al-Mutawallīs ord:
 
 > I länderna i öster finns trakter där nätterna är så korta att aftonrodnaden inte försvinner hos dem. Där börjar ʿishāʾs tid när det efter solnedgången har gått lika lång tid som aftonrodnaden behöver för att försvinna i det land som ligger närmast dem.[^23]
 
+Al-Mutawallī lånar den tid det tar för aftonrodnaden att försvinna och räknar från solnedgången på den egna orten. Programmet går längre och lånar själva klockslagen.
+
 År 1398 efter hijra svarade Saudiarabiens lärdomsråd på en fråga från de islamiska föreningarna i Malmö. Där solen inte går ned om sommaren eller inte går upp om vintern ska man enligt beslut nr 61 be de fem bönerna under varje dygn, "med stöd i det land som ligger närmast dem, där de obligatoriska bönernas tider går att skilja från varandra".[^24] Rådet ger stöd åt principen för den lånade dagen. Var närmaste land ligger avgör programmet efter sin egen regel, och vid 67,36 grader går tiderna knappt att skilja åt – därför islam.se:s regel för ʿaṣr. Där natt och dag går att skilja åt ska man enligt beslutet be på de kända tiderna. Det ger inget stöd för att låta sjundedelen gå före tecken som finns.
 
-Den tredje invändningen kommer från en del av de ḥanafī-lärda, som fick en fråga från Bulghār vid Volga, där det under årets kortaste nätter gryr innan aftonrodnaden har slocknat. Ett av svaren står i handboken *Nūr al-īḍāḥ*: "Den som inte finner deras tid är inte ålagd dem."[^25] Ska man alls uppskatta en tid som aldrig kommer? Ibn al-Humām invände inom samma skola: "Att tiden saknas är att kännetecknet saknas." De fem bönerna har föreskrivits "som en allmän lag för folket i alla horisonter", och plikten "faller inte bort när de saknas".[^26]
+Den tredje invändningen kommer från en del av de ḥanafī-lärda, som fick en fråga från Bulghār vid Volga, där det under årets kortaste nätter gryr innan aftonrodnaden har slocknat. Ett av svaren står i handboken *Nūr al-īḍāḥ*, som en regel för ʿishāʾ och witr: "Den som inte finner deras tid är inte ålagd dem."[^25] Ska man alls uppskatta en tid som aldrig kommer? Ibn al-Humām invände inom samma skola: "Att tiden saknas är att kännetecknet saknas." De fem bönerna har föreskrivits "som en allmän lag för folket i alla horisonter", och plikten "faller inte bort när de saknas".[^26]
 
 Den fjärde invändningen gäller den som räknar. Enligt shāfiʿī-skolan får den stjärnkunnige själv rätta sig efter den tid han räknat fram, men ingen annan ska följa hans beräkning.[^27] I dag ber många efter en tabell som någon de aldrig har mött har räknat fram. Men på samma sida svarar an-Nawawī att man får rätta sig efter en pålitlig muezzin som känner bönetiderna, och al-Bandanījī tillägger: "Det är kanske muslimernas enighet."[^28] I de stora moskéerna var det ett ämbete att hålla reda på tiderna. På 1300-talet bestämde Ibn ash-Shāṭir bönetiderna vid Umayyadmoskén i Damaskus med hjälp av astronomin, och hans kollega al-Khalīlī räknade fram tabellerna för stadens breddgrad.[^29]
 
-![Teckning av ett astrolabium i mässing som ligger på en lång tryckt tabell. Tabellens bortre ände böjer sig uppåt och blir till en mobilskärm med samma rader.](../../apps/web/src/assets/images/egna/astrolabium-och-bonetabell.webp "Tidmätaren vid de stora moskéerna räknade med astrolabium och tabeller. I dag räknar ett program.")
 
-För att kunna lita på den som räknar behöver man veta vem han är och hur han räknar. Reglerna i adhan har namn och går att pröva, och på metodsidan redovisar islam.se sin egen regel för ʿaṣr. Det gör ingen programmerare till muezzin, och grunden för uppskattningen är fortfarande hadithen. Men när den som räknar redovisar hur, är han inte längre okänd.
+För att kunna lita på den som räknar behöver man veta vem han är och hur han räknar. Reglerna i adhan har namn och går att pröva, och på metodsidan redovisar islam.se sin egen regel för ʿaṣr. Det gör ingen programmerare till muezzin, och grunden för uppskattningen är fortfarande hadithen. Men den som vill pröva beräkningen kan följa den ända fram till den punkt där någon har valt en regel framför en annan, och där kan frågan om valets grund ställas öppet.
 
 Att veta var mätningen slutar och överenskommelsen börjar är inte att tvivla på bönetiderna. Det är att be efter dem med öppna ögon.
 
