@@ -21,7 +21,7 @@ import { Toggle } from '@/components/settings/Toggle';
 import { NavRow } from '@/components/settings/NavRow';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { Icon } from '@/components/ui/Icon';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import {
   ADHAN_URL,
   APP_VERSION,
@@ -68,7 +68,7 @@ export default function Om() {
   return (
     <View style={styles.screen}>
       {/* Pushed in from Settings — back returns to the Settings sheet. */}
-      <ModalBar variant="back" fallback="/installningar" />
+      <SettingsHeader title="Om appen" />
       <ScrollView contentContainerStyle={styles.content}>
         {/* Masthead: the app's mark + name, then the one line that says what it is.
             This is the page's identity and its title in one — no separate "Om appen"

@@ -45,6 +45,7 @@ export function NavRow({
   onPress,
   variant = 'push',
   tone: toneProp,
+  disabled = false,
   divider = false,
   accessibilityLabel,
   role = 'button',
@@ -58,6 +59,7 @@ export function NavRow({
   tone?: 'label' | 'action';
   /** 'link' only for a row that opens a URL. See the note above. */
   role?: 'button' | 'link';
+  disabled?: boolean;
   divider?: boolean;
   /** Spelled out when the row says more than its label — "Stad: Malmö. Tryck för att
    *  byta." The icons are decorative and hidden, so nothing composes it for us. */
@@ -78,6 +80,7 @@ export function NavRow({
 
   return (
     <Pressable
+      disabled={disabled}
       onPress={onPress}
       accessibilityRole={role}
       accessibilityLabel={accessibilityLabel ?? (value ? `${label}: ${value}` : label)}
@@ -97,7 +100,7 @@ export function NavRow({
       </View>
       <View style={[styles.trailing, stacked && styles.stackedTrailing]}>
         {value !== undefined ? (
-          <Text style={[styles.value, stacked && styles.stackedValue]} numberOfLines={2}>
+          <Text style={[styles.value, stacked && styles.stackedValue]} numberOfLines={stacked ? undefined : 2}>
             {value}
           </Text>
         ) : null}

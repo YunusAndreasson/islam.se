@@ -1,19 +1,15 @@
-// "Välj stad" — the manual-location route. Pushed inside the Settings sheet; the back
-// arrow returns. Tapping a place writes settings.manualLocation, flips
-// settings.locationMode to 'manual' (so the user doesn't have to flip it separately on
-// the previous screen), and goes back.
-//
-// The list, search and sorting live in components/settings/PlacePicker — the
-// introduction offers the same picker inline on its location step, and one copy of the
-// 2,100-place list behaviour is the point. This route is the wiring: chrome, the write,
-// and the pop.
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useRef } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { NavRow } from '@/components/settings/NavRow';
+import { useLocation, useLocationStatus } from '@/lib/location/context';
+import { openSystemSettings, openSystemSettingsLabel, openSystemSettingsA11yLabel } from '@/lib/system-settings';
+import { useHapticFeedback } from '@/lib/useHapticFeedback';
+import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { PlacePicker } from '@/components/settings/PlacePicker';
 import { useSettingsColors, type SettingsColors } from '@/components/settings/theme';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import { ANALYTICS_EVENTS, analytics, type LocationContext } from '@/lib/analytics';
 import { namedPlace, nearestPlace } from '@/lib/places/nearest';
 import type { SwedishPlace } from '@/lib/places/data';
@@ -46,9 +42,37 @@ export default function BytPlats() {
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const picked = useRef(false);
-  const selected =
-    settings.manualLocation ??
-    (settings.locationMode === 'manual' ? DEFAULT_PICKER_LOCATION : null);
+  const selected = settings.locationMode === 'manual'
+    ? settings.manualLocation ?? DEFAULT_PICKER_LOCATION : null;
+  const { refresh, locating } = useLocationStatus();
+  const { permissionBlocked } = useLocation();
+  const feedback = useHapticFeedback();
+  const [error, setError] = useState('');
+  const request = useRef(0);
+  useFocusEffect(useCallback(() => () => { request.current++; }, []));
+
+  const finish = (source: 'manual' | 'gps') => {
+    void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source, context: contextFrom(from) });
+    router.dismissTo(contextFrom(from) === 'settings' ? '/(settings)/installningar' : '/bonetider');
+  };
+
+  const chooseGps = async () => {
+    if (locating || picked.current) return;
+    const token = ++request.current;
+    const notify = feedback();
+    setError('');
+    const outcome = await refresh('settings');
+    if (request.current !== token || picked.current || outcome === 'busy') return;
+    if (outcome !== 'ok') {
+      setError(outcome === 'error' ? 'Kunde inte hämta platsen. Försök igen.' : 'Platsåtkomst nekad.');
+      notify(hapticWarning);
+      return;
+    }
+    picked.current = true;
+    update({ locationMode: 'gps' });
+    notify(hapticSuccess);
+    finish('gps');
+  };
 
   const handlePick = (p: SwedishPlace): void => {
     if (picked.current) return;
@@ -57,17 +81,20 @@ export default function BytPlats() {
       locationMode: 'manual',
       manualLocation: namedPlace(p),
     });
-    // How, and from where. Never which place.
-    void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source: 'manual', context: contextFrom(from) });
-    router.dismissTo(contextFrom(from) === 'settings' ? '/(settings)/installningar' : '/bonetider');
+    finish('manual');
   };
 
   return (
     <View style={styles.screen}>
-      <ModalBar variant="back" fallback="/(settings)/installningar" />
+      <SettingsHeader title="Plats" />
       <View style={styles.content}>
-        <Text accessibilityRole="header" style={styles.header}>Välj stad</Text>
-        <PlacePicker selected={selected} onPick={handlePick} />
+        <PlacePicker selected={selected} onPick={handlePick}>
+          <NavRow variant="action" label={locating ? 'Hämtar plats…' : 'Använd min plats'}
+            disabled={locating} onPress={() => void chooseGps()} />
+          {error ? <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text> : null}
+          {permissionBlocked && <NavRow variant="external" label={openSystemSettingsLabel()}
+            accessibilityLabel={openSystemSettingsA11yLabel('plats')} onPress={openSystemSettings} />}
+        </PlacePicker>
       </View>
     </View>
   );
@@ -76,7 +103,7 @@ export default function BytPlats() {
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.bg },
-    content: { flex: 1, paddingHorizontal: space.lg },
-    header: { ...type.title, color: colors.text, marginBottom: space.md, marginTop: space.xs },
+    error: { ...type.caption, color: colors.textMuted, paddingHorizontal: space.lg },
+    content: { flex: 1, paddingTop: space.sm, paddingHorizontal: space.lg },
   });
 }

@@ -1,31 +1,15 @@
-// Påminnelser — the per-alert configuration behind Inställningar → Notiser.
-//
-// Why a pushed screen rather than more rows on Inställningar: the Notiser section was
-// already nine rows (master toggle, permission status, the system-settings recovery
-// link, a lead stepper, five prayer toggles). Per-prayer lead + per-prayer sound + the
-// Fajr-window alert would take it past twenty-five controls — it would dwarf Plats,
-// Beräkning and Utseende combined and push every other configuration surface below the
-// fold, which is exactly what installningar.tsx's own IA comment says not to do. The
-// screen already establishes "one chevron row → one focused screen" for Beräkning and
-// Byt plats; alerts are now in that weight class.
-//
-// Three sections, in the order a user actually thinks:
-//   1. Gäller alla   — set every prayer at once. What most people want, done in one tap.
-//   2. Varje bön     — the per-prayer detail, folded away until asked for.
-//   3. Fajr-fönstret — the one NON-prayer alert (Shurūq closes Fajr's window), kept
-//      visibly apart so it never reads as a sixth prayer.
 import { useIsFocused } from 'expo-router';
 import { useMemo } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { DisclosureGroup } from '@/components/settings/DisclosureGroup';
-import { OptionGroup } from '@/components/settings/OptionGroup';
+import { ChoiceRow } from '@/components/settings/ChoiceRow';
 import { ReminderRecovery } from '@/components/settings/ReminderRecovery';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { Toggle } from '@/components/settings/Toggle';
-import { cardHeaderStyle, type SettingsColors, useSettingsColors } from '@/components/settings/theme';
+import { type SettingsColors, useSettingsColors } from '@/components/settings/theme';
 import { Icon } from '@/components/ui/Icon';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import { HAS_ADHAN_AUDIO, useAdhanPreview } from '@/lib/adhan-audio';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { notificationSettingChanges } from '@/lib/analytics/properties';
@@ -98,13 +82,8 @@ export default function Notiser() {
   const now = useSettingsClock(isFocused).getTime();
   const { confirmed, remaining, issue } = useAlarmStatus();
   const nextReminder = useMemo(() => {
-    // The master switch is a different kind of silence from either an empty selection or
-    // an unresolvable polar-day time. nextAlertAt correctly returns null while it is off;
-    // name that state before interpreting the null as a calculation failure.
     if (blocked) return 'Notiser är avstängda för islam.se.';
-    if (!settings.notifications.enabled) {
-      return 'Påminnelser avstängda';
-    }
+    if (!n.enabled) return null;
     // Two different silences, told apart before they are described. Every slot switched
     // off is a choice the reader made and can see in the toggles below; no COMPUTABLE
     // time (Kiruna in June with polarCircleResolution 'unresolved', where Fajr and ʿIshāʾ
@@ -137,51 +116,25 @@ export default function Notiser() {
 
   return (
     <View style={styles.screen}>
-      <ModalBar variant="back" fallback="/installningar" />
+      <SettingsHeader title="Påminnelser" />
       <ScrollView contentContainerStyle={styles.content}>
-        <Text accessibilityRole="header" style={styles.header}>Påminnelser</Text>
-        {/* Quiet status under the title, not a card: it is the consequence of everything
-            below, so it belongs to the screen rather than to any one section. */}
-        <Text style={styles.status} accessibilityLiveRegion="polite">
-          {nextReminder}
-        </Text>
-
-        {isFocused && settingsReady && <ReminderRecovery now={now} blocked={blocked} />}
-        {/* The switches below keep their choices while reminders are off, so the screen
-            offers the one switch that makes them count. */}
-        {settingsReady && !blocked && !settings.notifications.enabled && <SettingSection>
-          <Toggle label="Påminn om bönetider" value={false}
+        <SettingSection>
+          <Toggle label="Påminn om bönetider" value={n.enabled}
+            disabled={!settingsReady || (blocked && !n.enabled)}
             onValueChange={(value) => void setEnabled(value, 'settings')} />
-        </SettingSection>}
+          {nextReminder && (
+            <Text style={styles.status} accessibilityLiveRegion="polite">{nextReminder}</Text>
+          )}
+          {isFocused && settingsReady && <ReminderRecovery now={now} blocked={blocked} />}
+        </SettingSection>
 
         {!blocked && <SettingSection title="Gäller alla fem böner">
-          <SubGroup styles={styles} title="Påminn i förväg">
-            {mixedLead ? (
-              <Text style={styles.mixed}>Olika tider per bön</Text>
-            ) : null}
-            <OptionGroup
-              options={LEAD_OPTIONS(commonPrayerLead(n))}
-              value={mixedLead ? null : String(commonPrayerLead(n))}
-              onChange={(minutes) =>
-                patch({ lead: setAllPrayerLeads(n.lead, Number(minutes)) })
-              }
-            />
-          </SubGroup>
-          <SubGroup styles={styles} title="Ljud" divider>
-            {sharedSound === null ? (
-              <Text style={styles.mixed}>Olika ljud per bön</Text>
-            ) : null}
-            <OptionGroup
-              options={SOUND_OPTIONS}
-              value={sharedSound}
-              onChange={(sound) => patch({ sound: setAllSounds(n.sound, sound) })}
-            />
-            {/* Gated on the module constant, not inside the row: mounting the row runs
-                useAdhanPreview, which allocates a native player and subscribes to its
-                status. A build with no adhan should pay nothing for a control it cannot
-                draw. Constant, so this is not a conditional hook. */}
-            {HAS_ADHAN_AUDIO ? <AdhanPreviewRow styles={styles} colors={colors} /> : null}
-          </SubGroup>
+          <ChoiceRow label="Tid" options={LEAD_OPTIONS(commonPrayerLead(n))}
+            value={mixedLead ? null : String(commonPrayerLead(n))}
+            onChange={(minutes) => patch({ lead: setAllPrayerLeads(n.lead, Number(minutes)) })} />
+          <ChoiceRow label="Ljud" divider options={SOUND_OPTIONS} value={sharedSound}
+            onChange={(sound) => patch({ sound: setAllSounds(n.sound, sound) })} />
+          {HAS_ADHAN_AUDIO ? <AdhanPreviewRow styles={styles} colors={colors} /> : null}
         </SettingSection>}
 
         <SettingSection title="Varje bön">
@@ -193,29 +146,13 @@ export default function Notiser() {
               prayerKey={key}
               notifications={n}
               onPatch={patch}
-              styles={styles}
             />
           ))}
         </SettingSection>
 
-        {/* ONE section for the two alerts that are not prayers, where there used to be
-            two — and between them TEN strings for two booleans: a section title, a
-            footnote, a disclosure title, a toggle label and a toggle description each.
-            Three of the five on Fajr-fönstret said the same thing, that sunrise ends
-            Fajr's time.
-            
-            Four survive. The title says these are not prayers, the two rows name
-            themselves, and the footnote carries the only two facts no control can show:
-            what Shurūq closes, and that the last third is the voluntary night prayer's
-            hour rather than an obligation — with the one practical consequence of
-            switching it on, since the OS will only hold so many scheduled alerts.
-            
-            Kept visibly apart from the five above so neither can read as a sixth prayer.
-            Note the "Gäller alla" controls deliberately do NOT reach these: they say
-            "alla böner", and neither of these is one. */}
         {!blocked && <SettingSection
-          title="Inte bönetider"
-          footnote="Fajr slutar vid soluppgången (Shurūq). Sista tredjedelen av natten mellan Maghrib och Fajr är en tid för frivillig nattbön. Fler påminnelser kan förkorta schemat."
+          title="Övriga påminnelser"
+          footnote="Fajr slutar vid soluppgången (Shurūq). Fler påminnelser kan förkorta schemat."
         >
           <DisclosureGroup
             title="Fajr-fönstret slutar"
@@ -230,22 +167,18 @@ export default function Notiser() {
               onValueChange: (fajrWindowEnd) => patch({ fajrWindowEnd }),
             }}
           >
-            <SubGroup styles={styles} title="Påminn i förväg">
-              <OptionGroup
-                options={SUNRISE_LEAD_OPTIONS(n.lead.sunrise)}
-                value={String(n.lead.sunrise)}
-                onChange={(minutes) =>
-                  patch({ lead: { ...n.lead, sunrise: Number(minutes) } })
-                }
-              />
-            </SubGroup>
-            <SubGroup styles={styles} title="Ljud" divider>
-              <OptionGroup
-                options={SOUND_OPTIONS}
-                value={n.sound.sunrise}
-                onChange={(sound) => patch({ sound: { ...n.sound, sunrise: sound } })}
-              />
-            </SubGroup>
+            <ChoiceRow label="Tid"
+              options={SUNRISE_LEAD_OPTIONS(n.lead.sunrise)}
+              value={String(n.lead.sunrise)}
+              onChange={(minutes) =>
+                patch({ lead: { ...n.lead, sunrise: Number(minutes) } })
+              }
+            />
+            <ChoiceRow label="Ljud" divider
+              options={SOUND_OPTIONS}
+              value={n.sound.sunrise}
+              onChange={(sound) => patch({ sound: { ...n.sound, sunrise: sound } })}
+            />
           </DisclosureGroup>
           <DisclosureGroup
             divider
@@ -258,13 +191,11 @@ export default function Notiser() {
               onValueChange: (lastThird) => patch({ lastThird }),
             }}
           >
-            <SubGroup styles={styles} title="Ljud">
-              <OptionGroup
-                options={SOUND_OPTIONS}
-                value={n.lastThirdSound}
-                onChange={(lastThirdSound) => patch({ lastThirdSound })}
-              />
-            </SubGroup>
+            <ChoiceRow label="Ljud"
+              options={SOUND_OPTIONS}
+              value={n.lastThirdSound}
+              onChange={(lastThirdSound) => patch({ lastThirdSound })}
+            />
           </DisclosureGroup>
         </SettingSection>}
 
@@ -355,11 +286,11 @@ function DeliveryTroubleshooting({
   const denied = exact === 'denied';
   return (
     <SettingSection
-      title="Om påminnelser inte kommer fram"
+      title="Leverans"
       footnote={
         denied
-          ? 'Appen får inte ställa exakta alarm, så påminnelser kan komma flera minuter sent. Android kan också tysta enskilda ljudkanaler och försätta appar i djup vila.'
-          : 'Android kan tysta enskilda ljudkanaler och försätta appar i djup vila.'
+          ? 'Utan exakta alarm kan påminnelser bli flera minuter sena.'
+          : undefined
       }
     >
       <Pressable
@@ -394,7 +325,7 @@ function DeliveryTroubleshooting({
         // Opt-in because its price lands outside this app: see NotificationSettings.alarmClock.
         <Toggle
           label="Schemalägg som alarm"
-          description="Kommer fram på minuten även i djup vila. Telefonen visar då påminnelsen som nästa alarm, och Stör ej kan sluta vid den."
+          description="Visas som nästa alarm och kan avsluta Stör ej."
           value={alarmClock}
           onValueChange={onAlarmClockChange}
           divider
@@ -414,12 +345,10 @@ function PrayerAlertGroup({
   blocked, divider, prayerKey,
   notifications: n,
   onPatch,
-  styles,
 }: {
   blocked: boolean; divider: boolean; prayerKey: NotifyPrayerKey;
   notifications: NotificationSettings;
   onPatch: (next: Partial<NotificationSettings>) => void;
-  styles: ReturnType<typeof makeStyles>;
 }) {
   const on = n.prayers[prayerKey];
   return (
@@ -435,61 +364,29 @@ function PrayerAlertGroup({
         onValueChange: (value) => onPatch({ prayers: { ...n.prayers, [prayerKey]: value } }),
       }}
     >
-      <SubGroup styles={styles} title="Påminn i förväg">
-        <OptionGroup
-          options={LEAD_OPTIONS(n.lead[prayerKey])}
-          value={String(n.lead[prayerKey])}
-          onChange={(minutes) =>
-            onPatch({ lead: { ...n.lead, [prayerKey]: Number(minutes) } })
-          }
-        />
-      </SubGroup>
-      <SubGroup styles={styles} title="Ljud" divider>
-        <OptionGroup
-          options={SOUND_OPTIONS}
-          value={n.sound[prayerKey]}
-          onChange={(sound: NotificationSoundKey) =>
-            onPatch({ sound: { ...n.sound, [prayerKey]: sound } })
-          }
-        />
-      </SubGroup>
+      <ChoiceRow label="Tid"
+        options={LEAD_OPTIONS(n.lead[prayerKey])}
+        value={String(n.lead[prayerKey])}
+        onChange={(minutes) =>
+          onPatch({ lead: { ...n.lead, [prayerKey]: Number(minutes) } })
+        }
+      />
+      <ChoiceRow label="Ljud" divider
+        options={SOUND_OPTIONS}
+        value={n.sound[prayerKey]}
+        onChange={(sound: NotificationSoundKey) =>
+          onPatch({ sound: { ...n.sound, [prayerKey]: sound } })
+        }
+      />
     </DisclosureGroup>
-  );
-}
-
-// A labelled sub-section inside a card — same shape as Inställningar's own SubGroup, so
-// the two screens read as one family.
-function SubGroup({
-  styles,
-  title,
-  divider,
-  children,
-}: {
-  styles: ReturnType<typeof makeStyles>;
-  title: string;
-  divider?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      <Text style={[styles.subTitle, divider && styles.subDivider]}>{title}</Text>
-      {children}
-    </>
   );
 }
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.bg },
-    // No top padding — see the note on `content` in installningar.tsx: one title line for every sheet.
-    content: { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.lg },
-    // The title gives up its bottom margin to the status line below it — the two read as
-    // one block, and the section cards keep the same distance from the top as before.
-    header: { ...type.title, color: colors.text, marginTop: space.xs },
-    status: { ...type.callout, color: colors.textMuted, marginTop: space.xs, marginBottom: space.xl },
-    mixed: { ...type.callout, color: colors.textMuted, paddingHorizontal: space.lg, paddingBottom: space.sm },
-    subTitle: cardHeaderStyle(colors),
-    subDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
+    content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
+    status: { ...type.callout, color: colors.textMuted, paddingHorizontal: space.lg, paddingBottom: space.md },
     // Same metrics as the action rows on Inställningar — these lead out of the app in
     // exactly the same way, and should not look like a different kind of control.
     row: {

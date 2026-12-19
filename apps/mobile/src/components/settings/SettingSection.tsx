@@ -39,15 +39,14 @@ export function SettingSection({
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
-    wrap: { marginBottom: space.xxl },
+    wrap: { marginBottom: space.lg },
     // The shared card header (settings/theme), with two more dp under it: this one heads a
     // whole card, so it stands a little further off its first row than a sub-group's does.
     title: { ...cardHeaderStyle(colors), paddingBottom: space.xs + 2 },
     card: {
       backgroundColor: colors.card,
       borderRadius: radius.md,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
+      borderCurve: 'continuous',
       overflow: 'hidden',
     },
     footnote: {

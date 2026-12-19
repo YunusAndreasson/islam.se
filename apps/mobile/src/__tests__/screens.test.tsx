@@ -1085,9 +1085,9 @@ describe('tab screens', () => {
   // Hiding the place layer used to hide its card only temporarily. Re-enabling
   // it selected the old feature again and reopened the card without a tap.
   it.each([
-    { source: 'mosques', layer: MosqueLayer, toggle: 'Visa moskéer',
+    { source: 'mosques', layer: MosqueLayer, toggle: 'Moskéer',
       place: () => first(getMosques(), 'mosque') },
-    { source: 'burial-grounds', layer: BurialGroundLayer, toggle: 'Visa gravkvarter',
+    { source: 'burial-grounds', layer: BurialGroundLayer, toggle: 'Gravkvarter',
       place: () => first(getBurialGrounds(), 'burial ground') },
   ])('dismisses the selected place when the $source layer is hidden and restored', async (poi) => onForegroundMap(async (flushFrame) => {
     await renderSettled(withProviders(<><Bonetider /><Installningar /></>));
@@ -1300,7 +1300,7 @@ describe('tab screens', () => {
       // The header appears after the async settings hydration flips `loaded` (settled above).
       await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
       const close = screen.getByRole('button', { name: 'Stäng' });
-      expect(StyleSheet.flatten(close.props.style)).toMatchObject({ height: 56, paddingHorizontal: 16 });
+      expect(StyleSheet.flatten(close.props.style)).toMatchObject({ height: 48, width: 48 });
       await fireEvent.press(close);
       expect(router.back).toHaveBeenCalled();
       // The "Förhandsvisning" strip is open — no disclosure to expand. Finding a prayer
@@ -1314,7 +1314,7 @@ describe('tab screens', () => {
 
   it('exposes settings section headings and shows an update notice only after download', async () => {
     await renderSettled(withProviders(<Installningar />));
-    for (const name of ['Inställningar', 'Plats', 'Notiser']) {
+    for (const name of ['Inställningar', 'Påminnelser', 'Bönetider']) {
       expect(screen.getByRole('header', { name })).toBeTruthy();
     }
     const notice = /En uppdatering är klar/;
@@ -1435,21 +1435,33 @@ describe('tab screens', () => {
 
     await renderSettled(withProviders(<Installningar />));
     const row = await waitFor(() =>
-      screen.getByLabelText(/^Påminnelser: Alla böner · vid bönetid\. Tryck för att ändra\.$/),
+      screen.getByLabelText(/^Tider och ljud: Alla böner · vid bönetid$/),
     );
     await fireEvent.press(row);
     expect(router.push).toHaveBeenCalledWith('/(settings)/notiser');
   });
 
-  it('names the master-off notification state instead of blaming prayer-time calculation', async () => {
+  it('shows the master switch off instead of blaming prayer-time calculation', async () => {
     await renderSettled(withProviders(<Notiser />));
 
     await waitFor(() =>
       expect(
-        screen.getByText('Påminnelser avstängda'),
+        screen.getByRole('switch', { name: 'Påminn om bönetider', checked: false }),
       ).toBeTruthy(),
     );
     expect(screen.queryByText(/Ingen beräknad tid/)).toBeNull();
+  });
+
+  it('keeps the master switch available when reminders are enabled', async () => {
+    const notifications = { ...DEFAULT_SETTINGS.notifications, enabled: true };
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, notifications }));
+    await renderSettled(withProviders(<Notiser />));
+    await fireEvent.press(screen.getByRole('switch', { name: 'Påminn om bönetider', checked: true }));
+    expect(screen.getByRole('switch', { name: 'Påminn om bönetider', checked: false })).toBeTruthy();
+    await waitFor(async () => {
+      const saved = JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY))!);
+      expect(saved.notifications).toEqual({ ...notifications, enabled: false });
+    });
   });
 
   it('shows the OS recovery action and the five disabled prayers after a refusal', async () => {
@@ -1460,7 +1472,7 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Notiser />));
       expect(await screen.findByText('Notiser är avstängda för islam.se.')).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Öppna appinställningar' })).toBeTruthy();
-      expect(screen.getAllByRole('switch', { checked: false, disabled: true })).toHaveLength(5);
+      expect(screen.getAllByRole('switch', { name: /^Påminnelse för/, checked: false, disabled: true })).toHaveLength(5);
       expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
     } finally {
       if (previous) permission.mockImplementation(previous);
@@ -1469,7 +1481,7 @@ describe('tab screens', () => {
 
   it('lets readers configure reminders without enabling delivery first', async () => {
     await renderSettled(withProviders(<Installningar />));
-    await fireEvent.press(screen.getByLabelText('Påminnelser: Avstängda. Tryck för att ändra.'));
+    await fireEvent.press(screen.getByLabelText('Tider och ljud: Av'));
     expect(router.push).toHaveBeenCalledWith('/(settings)/notiser');
     expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
   });
@@ -1486,10 +1498,12 @@ describe('tab screens', () => {
       },
     }));
     await renderSettled(withProviders(<Notiser />));
-    expect(screen.getByText('Olika tider per bön')).toBeTruthy();
-    expect(screen.getByText('Olika ljud per bön')).toBeTruthy();
+    expect(screen.getByLabelText('Tid: Olika per bön')).toBeTruthy();
+    expect(screen.getByLabelText('Ljud: Olika per bön')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Tid: Olika per bön'));
 
     await fireEvent.press(screen.getByRole('radio', { name: /^5\smin innan/ }));
+    await fireEvent.press(screen.getByLabelText('Ljud: Olika per bön'));
     await fireEvent.press(screen.getByRole('radio', { name: /^Systemets standardljud/ }));
 
     await waitFor(async () => {
@@ -1503,9 +1517,8 @@ describe('tab screens', () => {
       expect(saved.notifications.lastThirdSound).toBe('silent');
       expect(saved.notifications.enabled).toBe(false);
     });
-    expect(screen.queryByText(/Olika tider per bön/)).toBeNull();
-    expect(screen.queryByText(/Olika ljud per bön/)).toBeNull();
-    expect(screen.getByRole('radio', { name: /^Systemets standardljud/ }).props.accessibilityState.checked).toBe(true);
+    expect(screen.queryByText('Olika per bön')).toBeNull();
+    expect(screen.getByLabelText('Ljud: Systemets standardljud')).toBeTruthy();
   });
 
   it('announces Swedish prayer names on the alert detail screen', async () => {
@@ -1611,7 +1624,7 @@ describe('tab screens', () => {
           ).toBeTruthy(),
         );
         expect(screen.queryByRole('switch', { name: /^Schemalägg som alarm/ })).toBeNull();
-        expect(screen.getByText(/Appen får inte ställa exakta alarm/)).toBeTruthy();
+        expect(screen.getByText(/Utan exakta alarm/)).toBeTruthy();
       });
     });
 
@@ -1624,14 +1637,26 @@ describe('tab screens', () => {
     });
   });
 
+  it('keeps the chosen city when GPS fails and switches only on a successful retry', async () => {
+    const manualLocation = { name: 'Umeå', latitude: 63.8258, longitude: 20.263 };
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({
+      ...DEFAULT_SETTINGS, locationMode: 'manual', manualLocation,
+    }));
+    jest.mocked(Location.getCurrentPositionAsync).mockRejectedValueOnce(new Error('unavailable'));
+    await renderSettled(withProviders(<BytPlats />));
+    expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByLabelText('Använd min plats'));
+    expect(await screen.findByText(/Kunde inte hämta platsen/)).toBeTruthy();
+    expect(router.dismissTo).not.toHaveBeenCalled();
+    const read = async () => JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY))!);
+    expect(await read()).toMatchObject({ locationMode: 'manual', manualLocation });
+    await fireEvent.press(screen.getByLabelText('Använd min plats'));
+    await waitFor(async () => expect(await read()).toMatchObject({ locationMode: 'gps' }));
+    expect(router.dismissTo).toHaveBeenCalledTimes(1);
+  });
+
   it('searches the city picker diacritic-insensitively', async () => {
-    await renderSettled(
-      <SettingsProvider>
-      <IntroProvider>
-        <BytPlats />
-      </IntroProvider>
-    </SettingsProvider>,
-    );
+    await renderSettled(withProviders(<BytPlats />));
 
     await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
 
@@ -1646,13 +1671,7 @@ describe('tab screens', () => {
       JSON.stringify({ ...DEFAULT_SETTINGS, locationMode: 'manual', manualLocation: null }),
     );
 
-    await renderSettled(
-      <SettingsProvider>
-      <IntroProvider>
-        <BytPlats />
-      </IntroProvider>
-    </SettingsProvider>,
-    );
+    await renderSettled(withProviders(<BytPlats />));
 
     expect(screen.getByRole('button', { name: /^Stockholm,/ }).props.accessibilityState).toEqual({
       selected: true,
@@ -1661,13 +1680,7 @@ describe('tab screens', () => {
 
   it('persists the selected city and returns once on a rapid triple tap', async () => {
     jest.clearAllMocks();
-    await renderSettled(
-      <SettingsProvider>
-      <IntroProvider>
-        <BytPlats />
-      </IntroProvider>
-    </SettingsProvider>,
-    );
+    await renderSettled(withProviders(<BytPlats />));
 
     await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
     const city = screen.getByRole('button', { name: /^Umeå,/ });
@@ -1697,7 +1710,7 @@ describe('tab screens', () => {
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
 
     // On by default — the arc is a feature, not an opt-in.
-    const toggle = screen.getByRole('switch', { name: /Visa qibla-riktning/ });
+    const toggle = screen.getByRole('switch', { name: /Qibla-riktning/ });
     expect(toggle.props.accessibilityState.checked).toBe(true);
 
     await fireEvent.press(toggle);
@@ -1717,7 +1730,7 @@ describe('tab screens', () => {
     await renderSettled(withProviders(<Installningar />));
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
 
-    const toggle = screen.getByRole('switch', { name: /Visa nattens tider/ });
+    const toggle = screen.getByRole('switch', { name: /Nattens tider/ });
     expect(toggle.props.accessibilityState.checked).toBe(false);
 
     await fireEvent.press(toggle);
@@ -1738,17 +1751,17 @@ describe('tab screens', () => {
     await renderSettled(withProviders(<Installningar />));
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
 
-    expect(screen.getByRole('switch', { name: /Visa moskéer/ })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: /Visa qibla-riktning/ })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: /Visa nattens tider/ })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: /Haptisk återkoppling/ })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: /Moskéer/ })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: /Qibla-riktning/ })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: /Nattens tider/ })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: /Haptik/ })).toBeTruthy();
     // The theme picker and the Hijri stepper likewise — both were behind the same fold.
     // All three now share one "Appen" card rather than a titled section each; the pin is
     // that they are on screen, not which heading they sit under. The stepper is
     // "Hijri-dagar" since that merge: its section title used to supply the "Hijri", and a
     // row called "Dagar" among a theme picker and a haptics switch names nothing.
     expect(screen.getByRole('radio', { name: /Följ system/ })).toBeTruthy();
-    expect(screen.getByLabelText('Hijri-dagar')).toBeTruthy();
+    expect(screen.getByLabelText(/^Hijri-datum/)).toBeTruthy();
   });
 
   // THE RULE THIS GUARDS: no line of copy on a screen may say what another line on that
@@ -1763,24 +1776,11 @@ describe('tab screens', () => {
     //
     // The two place layers carried the same sentence with one noun swapped, each naming
     // the switch above it. Both descriptions are gone: the names are now bare.
-    expect(screen.getByRole('switch', { name: 'Visa moskéer' })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: 'Visa gravkvarter' })).toBeTruthy();
-    // The shared fact they were both circling is said once, below the card.
-    expect(
-      screen.getByText('Moskéer och gravkvarter syns först vid inzoomning.'),
-    ).toBeTruthy();
-
-    // The night-times caption opened by naming the two rows it was about to add to the
-    // strip directly above it. Only the derivation survives.
-    expect(
-      screen.getByRole('switch', {
-        name: 'Visa nattens tider. Räknas från Maghrib till nästa Fajr.',
-      }),
-    ).toBeTruthy();
-
-    // Three sections that each held one control are now one card that can state itself.
+    expect(screen.getByRole('switch', { name: 'Moskéer' })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: 'Gravkvarter' })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: 'Nattens tider' })).toBeTruthy();
     expect(screen.getByText('Appen')).toBeTruthy();
-    for (const gone of ['Utseende', 'Haptik', 'Hijri-kalender']) {
+    for (const gone of ['Utseende', 'Förhandsvisning', 'Hijri-kalender']) {
       expect(screen.queryByText(gone)).toBeNull();
     }
   });
@@ -1807,7 +1807,7 @@ describe('tab screens', () => {
     expect(screen.queryByText('Soluppgång – slutet på Fajr-tiden')).toBeNull();
     expect(screen.queryByText('Påminn när sista tredjedelen börjar')).toBeNull();
     expect(screen.queryByText('Notisen kommer exakt när tiden går in.')).toBeNull();
-    expect(screen.getByText('Inte bönetider')).toBeTruthy();
+    expect(screen.getByText('Övriga påminnelser')).toBeTruthy();
   });
 
   // THE BUG THIS GUARDS: Beräkning is where a user changes the method, the madhab, the
@@ -1823,6 +1823,7 @@ describe('tab screens', () => {
     const asrBefore = screen.getByTestId('preview-time-asr').props.children as string;
     expect(asrBefore).toMatch(/^\d{2}:\d{2}$/);
 
+    await fireEvent.press(screen.getByLabelText(/^Asr:/));
     await fireEvent.press(screen.getByRole('radio', { name: /^Hanafi/ }));
 
     await waitFor(() => {
@@ -1837,10 +1838,13 @@ describe('tab screens', () => {
     try {
       await renderSettled(withProviders(<Berakning />));
       const change = () => screen.queryByLabelText(/ʿAṣr .*minuter senare/);
+      await fireEvent.press(screen.getByLabelText(/^Asr:/));
       await fireEvent.press(screen.getByRole('radio', { name: /^Hanafi/ }));
       expect(change()).toBeTruthy();
+      await fireEvent.press(screen.getByLabelText(/^Asr:/));
       await fireEvent.press(screen.getByRole('radio', { name: /^Shafi/ }));
       expect(change()).toBeNull();
+      await fireEvent.press(screen.getByLabelText(/^Asr:/));
       await fireEvent.press(screen.getByRole('radio', { name: /^Hanafi/ }));
       await act(() => { jest.advanceTimersByTime(3999); });
       expect(change()).toBeTruthy();
@@ -1856,12 +1860,12 @@ describe('tab screens', () => {
   // never belonged among theme and map toggles.
   it('offers Avrundning on Beräkning, not on Inställningar', async () => {
     await renderSettled(withProviders(<Berakning />));
-    expect(screen.getByRole('radio', { name: /Närmaste minut/ })).toBeTruthy();
+    expect(screen.getByLabelText(/Avrundning: Närmaste minut/)).toBeTruthy();
 
     await screen.unmount();
     await renderSettled(withProviders(<Installningar />));
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
-    expect(screen.queryByRole('radio', { name: /Närmaste minut/ })).toBeNull();
+    expect(screen.queryByLabelText(/^Avrundning:/)).toBeNull();
   });
 
   it('renders the Om screen as an identity page (masthead + integritet + fine-print credits)', async () => {

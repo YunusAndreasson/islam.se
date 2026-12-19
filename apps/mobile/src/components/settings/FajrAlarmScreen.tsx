@@ -1,3 +1,4 @@
+import { SettingsHeader } from './SettingsHeader';
 import { useIsFocused, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -94,7 +95,12 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
     setDraft(null);
   }
 
-  if (!alarmKit) return <ModalBar variant="close" fallback="/bonetider" />;
+  if (!alarmKit) return (
+    <View style={styles.content}>
+      <SettingsHeader title="Fajr-larm" />
+      <Text style={[type.body, { color: c.textMuted }]}>Fajr-larm är inte tillgängligt på den här enheten.</Text>
+    </View>
+  );
   const saveOnce = () => { if (next) save({ exception: { day: next.day, lead } }, true); };
   const action = once ? (!existing ? 'Väck mig till Fajr' : 'Ändra bara denna gång')
     : alarm.daily ? 'Spara tid' : 'Spara tid utan att aktivera';
@@ -108,12 +114,10 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <ModalBar variant={once ? 'close' : 'back'} fallback={once ? '/bonetider' : '/installningar'} />
+      {once ? <ModalBar variant="close" fallback="/bonetider" /> : <SettingsHeader title="Fajr-larm" />}
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.heading}>
-          <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>
-            {once ? 'Nästa Fajr' : 'Väckarklocka för Fajr'}
-          </Text>
+          {once && <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>Nästa Fajr</Text>}
           <Text style={[type.body, { color: c.textMuted }]}>{label}{wake ? ' · ' + date(wake) : ''}</Text>
         </View>
 

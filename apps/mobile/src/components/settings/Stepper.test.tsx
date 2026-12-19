@@ -9,7 +9,7 @@
 //
 // Anything that steps a number off a prop has this shape, which is why the tests below
 // press repeatedly INSIDE one act() — a press per act() commits in between and hides it.
-import { describe, expect, it, jest } from '@jest/globals';
+import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
 import { Platform, StyleSheet } from 'react-native';
@@ -43,7 +43,11 @@ function Controlled({
   );
 }
 
-describe('Stepper', () => {
+describe('Android Stepper', () => {
+  const original = Platform.OS;
+  beforeAll(() => { Object.defineProperty(Platform, 'OS', { configurable: true, value: 'android' }); });
+  afterAll(() => { Object.defineProperty(Platform, 'OS', { configurable: true, value: original }); });
+
   it('reserves the platform tap target for both buttons and the adjustable value', async () => {
     await render(<Controlled />);
     const target = Platform.OS === 'android' ? 48 : 44;

@@ -171,6 +171,7 @@ describe('changing a setting recomputes the displayed times (the core user flow)
     await renderSettingsWithBerakning();
     const before = snapshot();
 
+    await fireEvent.press(screen.getByLabelText(/^Asr:/));
     await fireEvent.press(screen.getByRole('radio', { name: /Hanafi/ }));
 
     // Hanafi's longer shadow ratio puts Asr later; nothing else depends on the madhab.
@@ -183,11 +184,12 @@ describe('changing a setting recomputes the displayed times (the core user flow)
     }
   });
 
-  it('mode switch GPS → manual without picking keeps the same coords (no corruption)', async () => {
+  it('opening the city picker keeps GPS and prayer times unchanged', async () => {
     await renderSettings();
     const stockholm = snapshot();
-    await fireEvent.press(screen.getByRole('radio', { name: /Välj stad/ }));
-    // The manual default is Stockholm, so prayer times must not move.
+    await fireEvent.press(screen.getByLabelText(/^Plats:/));
+    const saved = JSON.parse((await AsyncStorage.getItem('prayerSettings:v1')) ?? '{}');
+    expect(saved.locationMode ?? 'gps').toBe('gps');
     for (const key of PRAYER_ORDER) expect(shown(key)).toBe(stockholm[key]);
   });
 
@@ -233,7 +235,8 @@ describe('changing a setting recomputes the displayed times (the core user flow)
       await renderSettingsWithBerakning();
       const before = snapshot();
 
-      await fireEvent.press(screen.getByRole('button', { name: `Öka ${PRAYER_LABELS[key]}` }));
+      await fireEvent(screen.getByRole('adjustable', { name: new RegExp('^' + PRAYER_LABELS[key]) }),
+        'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
 
       // % 1440 guards the rare day-wrap (e.g. 23:59 → 00:00) so the delta still reads +1.
       expect(toMin(shown(key))).toBe((toMin(before[key]) + 1) % 1440);
@@ -251,7 +254,7 @@ describe('changing a setting recomputes the displayed times (the core user flow)
 // clock face.
 describe('the night times reach the preview only when asked for', () => {
   async function enableNightTimes(): Promise<void> {
-    await fireEvent.press(screen.getByRole('switch', { name: /Visa nattens tider/ }));
+    await fireEvent.press(screen.getByRole('switch', { name: /Nattens tider/ }));
     await waitFor(() => expect(isShown('lastThird')).toBe(true));
   }
 

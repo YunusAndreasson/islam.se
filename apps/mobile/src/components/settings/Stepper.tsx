@@ -1,6 +1,7 @@
-import { touchTarget } from '@/theme/touch';
+import { Host, Stepper as SwiftStepper } from '@expo/ui/swift-ui';
+import { useActiveScheme } from '@/theme/useColors';
 import { useMemo, useRef } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { hapticSelection } from '@/lib/haptics';
 import { radius, space, type } from '@/theme/tokens';
@@ -9,7 +10,7 @@ import { type SettingsColors, useSettingsColors } from './theme';
 import { useCompactLayout } from './useCompactLayout';
 
 // A labelled −/value/+ stepper row for integer settings (minute adjustments,
-// Hijri day offset). Clamps to [min, max]; buttons are 44pt touch targets.
+// Hijri day offset). SwiftUI owns repeat presses on iOS.
 export function Stepper({
   label,
   value,
@@ -29,6 +30,7 @@ export function Stepper({
   format?: (value: number) => string;
   divider?: boolean;
 }) {
+  const scheme = useActiveScheme();
   const stacked = useCompactLayout();
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -55,6 +57,16 @@ export function Stepper({
     onChange(next);
   };
   const display = format ? format(value) : String(value);
+  if (Platform.OS === 'ios') {
+    return (
+      <View style={[styles.nativeRow, divider && styles.divider]}>
+        <Host colorScheme={scheme} matchContents={{ vertical: true }}>
+          <SwiftStepper label={`${label}  ${display}`} value={value}
+            min={min} max={max} step={step} onValueChange={onChange} />
+        </Host>
+      </View>
+    );
+  }
   return (
     <View style={[styles.row, stacked && styles.stackedRow, divider && styles.divider]}>
       <Text style={[styles.label, stacked && styles.stackedLabel]}>{label}</Text>
@@ -98,6 +110,7 @@ export function Stepper({
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
+    nativeRow: { minHeight: 48, paddingVertical: space.sm, paddingHorizontal: space.lg, justifyContent: 'center' },
     row: {
       minHeight: 48, // comfortable touch target — kept fixed
       paddingVertical: space.sm,
@@ -110,13 +123,13 @@ function makeStyles(colors: SettingsColors) {
     stackedRow: { flexDirection: 'column', alignItems: 'stretch', gap: space.xs },
     stackedLabel: { flex: 0 },
     stackedControl: { alignSelf: 'stretch' },
-    valueBox: { minWidth: 64, minHeight: touchTarget, justifyContent: 'center' },
+    valueBox: { minWidth: 64, minHeight: 48, justifyContent: 'center' },
     stackedValue: { flex: 1, minWidth: 0 },
     label: { ...type.body, color: colors.text, flex: 1 },
     control: { flexDirection: 'row', alignItems: 'center' },
     btn: {
-      width: touchTarget,
-      height: touchTarget,
+      width: 48,
+      height: 48,
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: radius.xl,

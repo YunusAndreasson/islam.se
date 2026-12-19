@@ -21,6 +21,15 @@ jest.mock('react-native-safe-area-context', () => {
 // useLocalSearchParams returns {} by default — the correction screen reads ?id= from it,
 // so its tests override the mock to name a mosque.
 jest.mock('expo-router', () => ({
+  Stack: {
+    Screen: ({ options }) => {
+      const React = require('react');
+      const { Text } = require('react-native');
+      return React.createElement(React.Fragment, null,
+        React.createElement(Text, { accessibilityRole: 'header' }, options.title),
+        options.headerRight?.());
+    },
+  },
   useIsFocused: () => true,
   useCanGoBack: () => jest.requireMock('expo-router').router.canGoBack(),
   usePathname: () => '/bonetider',
@@ -340,10 +349,34 @@ jest.mock('expo-audio', () => {
 // Only the pieces components/settings/SegmentedChoice uses are mocked. Anything else
 // reaching for @expo/ui should fail loudly here rather than silently render nothing —
 // the widgets (src/widgets) are never mounted in a test, they are serialised as JSX.
+jest.mock('@expo/ui/community/menu', () => ({
+  MenuView: ({ actions, children, onPressAction }) => {
+    const React = require('react');
+    const { Pressable, View, Text } = require('react-native');
+    const [open, setOpen] = React.useState(false);
+    return React.createElement(View, null,
+      React.createElement(Pressable, { accessible: false, onPress: () => setOpen(true) }, children),
+      open && actions.map(({ id, title, state }) => React.createElement(Pressable, {
+        key: id, accessibilityRole: 'radio', accessibilityState: { checked: state === 'on' },
+        onPress: () => {
+          onPressAction({ nativeEvent: { event: id } });
+          setOpen(false);
+        },
+      }, React.createElement(Text, null, title))));
+  },
+}));
+
 jest.mock('@expo/ui/swift-ui', () => {
   const React = require('react');
   const { Pressable, Text, View } = require('react-native');
   return {
+    Stepper: ({ label, value, min, max, step, onValueChange }) =>
+      React.createElement(Text, {
+        accessibilityRole: 'adjustable', accessibilityLabel: label,
+        accessibilityValue: { min, max, now: value },
+        onAccessibilityAction: ({ nativeEvent }) => onValueChange(Math.max(min,
+          Math.min(max, value + (nativeEvent.actionName === 'increment' ? step : -step)))),
+      }, label),
     // The Host forwards `colorScheme` as a testID so a test can assert which scheme the
     // native surface was told to paint in. Not decoration: left unset, real SwiftUI and
     // Compose read the PHONE's appearance rather than the app's Utseende override, and the

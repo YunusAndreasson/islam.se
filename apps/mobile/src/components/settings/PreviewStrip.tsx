@@ -27,9 +27,10 @@ import { useCompactLayout } from './useCompactLayout';
 // their names run several times longer than any prayer's, and more importantly the
 // reader must be able to see where the obligations stop (the same rule
 // usePrayerPreview follows when it appends rather than merges them).
-export function PreviewStrip({ preview }: { preview: PrayerPreview }) {
+export function PreviewStrip({ preview, inline = false }: { preview: PrayerPreview; inline?: boolean }) {
   const roomy = useCompactLayout();
   const { width, fontScale } = useWindowDimensions();
+  const singleLine = inline && !roomy && (width - 4 * space.lg) / fontScale >= 336;
   const cellWidth = (width - 2 * space.lg) / 3 / fontScale;
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -65,13 +66,13 @@ export function PreviewStrip({ preview }: { preview: PrayerPreview }) {
   ].join(', ');
 
   return (
-    <View style={styles.wrap} accessible accessibilityLabel={spoken}>
-      <Text style={styles.caption} numberOfLines={roomy ? undefined : 1}>
+    <View style={[styles.wrap, inline && styles.inline]} accessible accessibilityLabel={spoken}>
+      {!inline && <Text style={styles.caption} numberOfLines={roomy ? undefined : 1}>
         {preview.gregorian}
-      </Text>
+      </Text>}
       <View style={styles.grid}>
         {prayers.map((p) => (
-          <View key={p.key} style={[styles.cell, roomy && styles.wideCell]}>
+          <View key={p.key} style={[styles.cell, singleLine && styles.singleCell, roomy && styles.wideCell]}>
             <Text style={[styles.label, p.muted && styles.mutedText]} numberOfLines={roomy ? undefined : 1}>
               {p.label}
             </Text>
@@ -94,6 +95,8 @@ export function PreviewStrip({ preview }: { preview: PrayerPreview }) {
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
     wrap: { paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.sm },
+    inline: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
+    singleCell: { width: '16.666%', alignItems: 'center', paddingBottom: space.xs },
     caption: { ...type.caption, color: colors.textMuted, marginBottom: space.sm },
     grid: { flexDirection: 'row', flexWrap: 'wrap' },
     // A third of the width, so six slots read as two chronological rows of three

@@ -1,41 +1,15 @@
-// Beräkning — the technical knobs for prayer-time math (method, madhab, high
-// latitudes, polar circle, shafaq, avrundning, per-prayer minute offsets). Lifted out of
-// the Inställningar disclosure group into its own pushed screen so it mirrors the
-// Byt plats pattern: one chevron row on Inställningar, one focused screen
-// behind it. Less in-place expansion, more room here for the rule-of-thumb
-// captions each option carries.
-//
-// A PINNED PreviewStrip sits above the scroll, and it is the point of the screen.
-// Every control below moves a number in it: the method and the high-latitude rule move
-// Fajr and ʿIshāʾ, the madhab moves ʿAṣr, shafaq moves ʿIshāʾ, and the steppers at the
-// bottom move whichever time they name. Without it this screen answered nothing — a tap
-// slid a checkmark and that was the entire feedback. The introduction had already
-// learned this (components/intro/StepMethod: "a setting you can watch land is a setting
-// you can judge") and the lesson simply never crossed over. It sits OUTSIDE the
-// ScrollView so it stays on screen while the user scrolls down to the offsets — the one
-// place the numbers move one at a time.
-//
-// "Avrundning" lives here rather than under Utseende: it is an adhan
-// CalculationParameter like every other control on this screen, and it changes the time
-// a reader breaks their fast by. "Manuella justeringar" sits last because it's the most
-// local of the calculation rattar: the global presets above pick the math, the
-// per-prayer offsets at the bottom nudge each result to match the user's mosque.
-//
-// All settings update through useSettings() — same wiring as before — so
-// changing the method here recomputes everything that depends on it (the dock
-// countdown, the wash, the notifications schedule) without leaving the screen.
 import { touchTarget } from '@/theme/touch';
 import { useEffect, useMemo, useState } from 'react';
 import { useIsFocused } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { OptionGroup } from '@/components/settings/OptionGroup';
+import { ChoiceRow } from '@/components/settings/ChoiceRow';
 import { PreviewStrip } from '@/components/settings/PreviewStrip';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { Stepper } from '@/components/settings/Stepper';
 import { useSettingsColors, type SettingsColors } from '@/components/settings/theme';
 import { useCompactLayout } from '@/components/settings/useCompactLayout';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import { hapticLight } from '@/lib/haptics';
 import { useLocation } from '@/lib/location/context';
 import { PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-times';
@@ -84,88 +58,39 @@ export default function Berakning() {
 
   return (
     <View style={styles.screen}>
-      <ModalBar variant="back" fallback="/installningar" />
+      <SettingsHeader title="Beräkning" />
       {!scrollPreview && <View style={styles.pinned}>
         <PreviewStrip preview={preview} />
       </View>}
       <ScrollView contentContainerStyle={styles.content}>
         {scrollPreview && <PreviewStrip preview={preview} />}
-        <Text accessibilityRole="header" style={styles.header}>Beräkning</Text>
 
-        <SettingSection
-          title="Beräkningsmetod"
-          // Not "Diyanet är appens standard" any more: the row's own tag says that.
-          footnote="Välj den metod som din moské eller församling följer."
-        >
-          <OptionGroup
-            options={METHOD_OPTIONS}
-            value={settings.calculationMethod}
-            standard={DEFAULT_SETTINGS.calculationMethod}
-            onChange={(calculationMethod) => update({ calculationMethod })}
-          />
+        <SettingSection>
+          <ChoiceRow label="Metod" showDetail options={METHOD_OPTIONS}
+            value={settings.calculationMethod} standard={DEFAULT_SETTINGS.calculationMethod}
+            onChange={(calculationMethod) => update({ calculationMethod })} />
+          <ChoiceRow divider label="Asr" showDetail options={MADHAB_OPTIONS}
+            value={settings.madhab} standard={DEFAULT_SETTINGS.madhab}
+            onChange={(madhab) => update({ madhab })} />
+          {settings.calculationMethod === 'MoonsightingCommittee' && (
+            <ChoiceRow divider label="Shafaq" showDetail options={SHAFAQ_OPTIONS}
+              value={settings.shafaq} standard={DEFAULT_SETTINGS.shafaq}
+              onChange={(shafaq) => update({ shafaq })} />
+          )}
+          <ChoiceRow divider label="Avrundning" options={ROUNDING_OPTIONS}
+            value={settings.rounding} standard={DEFAULT_SETTINGS.rounding}
+            onChange={(rounding) => update({ rounding })} />
         </SettingSection>
 
-        <SettingSection
-          title="Asr-metod (madhhab)"
-          // Why the options differ, not which is later: the option rows already say that.
-          footnote="Asr börjar när ett föremåls skugga har vuxit lika mycket som föremålet är långt – för Hanafi dubbelt så mycket."
-        >
-          <OptionGroup
-            options={MADHAB_OPTIONS}
-            value={settings.madhab}
-            standard={DEFAULT_SETTINGS.madhab}
-            onChange={(madhab) => update({ madhab })}
-          />
-        </SettingSection>
-
-        <SettingSection
-          title="Höga breddgrader"
-          footnote="Gäller Fajr och Isha när solen inte sjunker tillräckligt långt under horisonten."
-        >
-          <OptionGroup
-            options={HIGHLAT_OPTIONS}
-            value={settings.highLatitudeRule}
-            standard={DEFAULT_SETTINGS.highLatitudeRule}
-            onChange={(highLatitudeRule) => update({ highLatitudeRule })}
-          />
-        </SettingSection>
-
-        <SettingSection
-          title="Polcirkeln"
-          footnote="Vid midnattssol kan Fajr och Isha sakna beräknad tid."
-        >
-          <OptionGroup
-            options={POLAR_OPTIONS}
-            value={settings.polarCircleResolution}
-            standard={DEFAULT_SETTINGS.polarCircleResolution}
-            onChange={(polarCircleResolution) => update({ polarCircleResolution })}
-          />
-        </SettingSection>
-
-        {settings.calculationMethod === 'MoonsightingCommittee' ? (
-          <SettingSection title="Shafaq" footnote="Gäller endast Moonsighting Committee.">
-            <OptionGroup
-              options={SHAFAQ_OPTIONS}
-              value={settings.shafaq}
-              standard={DEFAULT_SETTINGS.shafaq}
-              onChange={(shafaq) => update({ shafaq })}
-            />
-          </SettingSection>
-        ) : null}
-
-        {/* Avrundning shapes the displayed time string, so it belongs with the math that
-            produced it rather than under "Utseende", where it used to sit among theme and
-            map toggles. It is an adhan CalculationParameter exactly like the offsets
-            below — and rounding Maghrib the wrong way changes when a fast ends. */}
-        <SettingSection
-          title="Avrundning"
-        >
-          <OptionGroup
-            options={ROUNDING_OPTIONS}
-            value={settings.rounding}
-            standard={DEFAULT_SETTINGS.rounding}
-            onChange={(rounding) => update({ rounding })}
-          />
+        <SettingSection title="Fajr och Isha"
+          footnote={settings.polarCircleResolution === 'unresolved'
+            ? 'Vid midnattssol kan Fajr och Isha sakna beräknad tid.' : undefined}>
+          <ChoiceRow label="Höga breddgrader" options={HIGHLAT_OPTIONS}
+            value={settings.highLatitudeRule} standard={DEFAULT_SETTINGS.highLatitudeRule}
+            onChange={(highLatitudeRule) => update({ highLatitudeRule })} />
+          <ChoiceRow divider label="Polcirkeln" options={POLAR_OPTIONS}
+            value={settings.polarCircleResolution} standard={DEFAULT_SETTINGS.polarCircleResolution}
+            onChange={(polarCircleResolution) => update({ polarCircleResolution })} />
         </SettingSection>
 
         <SettingSection
@@ -209,7 +134,6 @@ function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.bg },
     content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
-    header: { ...type.title, color: colors.text, marginBottom: space.xl, marginTop: space.xs },
     // The pinned verifier reads as chrome, not as the first card of the list: it sits on
     // the screen ground (no card fill) and a hairline draws the line under it that the
     // scrolling content passes beneath.

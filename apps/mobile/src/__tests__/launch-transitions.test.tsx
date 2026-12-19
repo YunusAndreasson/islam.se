@@ -2,7 +2,7 @@ import { expect, it, jest } from '@jest/globals';
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import { Stack, ThemeProvider } from 'expo-router';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform } from 'react-native';
 
 import RootLayout from '@/app/_layout';
 import SettingsLayout from '@/app/(settings)/_layout';
@@ -99,20 +99,18 @@ it('keeps the native navigation background and root screens on the saved theme',
   }
 });
 
-it.each([
-  ['android', 'slide_from_right'],
-  ['ios', 'default'],
-] as const)('keeps the top inset outside moving Settings pages on %s', async (os, animation) => {
+it.each(['android', 'ios'] as const)('lets the native Settings header own the top inset on %s', async (os) => {
   const descriptor = Object.getOwnPropertyDescriptor(Platform, 'OS')!;
   Object.defineProperty(Platform, 'OS', { configurable: true, value: os });
   try {
     await render(<SettingsLayout />);
-    const inset = screen.container.queryAll(node => node.props.edges?.includes('top'));
-    expect(inset).toHaveLength(1);
-    const { backgroundColor } = StyleSheet.flatten(inset[0]!.props.style);
-    expect(backgroundColor).toBeTruthy();
-    expect(stackProps().screenOptions).toMatchObject({
-      headerShown: false, animation, contentStyle: { backgroundColor },
+    expect(screen.container.queryAll(node => node.props.edges?.includes('top'))).toHaveLength(0);
+    const options = stackProps().screenOptions;
+    if (typeof options === 'function') throw new Error('Expected static settings options');
+    expect(options).toMatchObject({
+      headerShown: true, headerShadowVisible: false,
+      headerStyle: { backgroundColor: expect.anything() },
+      contentStyle: options?.headerStyle,
     });
   } finally {
     Object.defineProperty(Platform, 'OS', descriptor);

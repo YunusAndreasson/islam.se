@@ -34,6 +34,7 @@ it('still offers the first reading after using the timetable settings cog during
   await fireEvent.press(screen.getByLabelText(/^Beräkning:/));
   expect(router.push).toHaveBeenCalledWith('/(settings)/berakning');
   await app.rerender(tree(<Berakning />));
+  await fireEvent.press(screen.getByLabelText(/^Metod:/));
   await fireEvent.press(screen.getByRole('radio', { name: /^Egyptiska myndigheten/ }));
   await app.unmount();
   expect(JSON.parse((await storage.getItem('prayerSettings:v1'))!).calculationMethod).toBe('Egyptian');
