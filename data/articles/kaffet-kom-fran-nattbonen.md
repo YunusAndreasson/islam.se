@@ -1,5 +1,5 @@
 ---
-title: "Kaffet kom från nattbönen"
+title: "425 gram kaffe till Göteborg"
 publishedAt: "2026-10-25T16:07:18.502Z"
 wordCount: 4155
 qualityScore: 8.6

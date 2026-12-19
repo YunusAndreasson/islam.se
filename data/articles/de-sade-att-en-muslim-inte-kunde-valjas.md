@@ -1,5 +1,5 @@
 ---
-title: "De sade att en muslim inte kunde väljas"
+title: "Vad säger El-Sayeds seger om islam?"
 publishedAt: "2026-11-04T22:17:38.064Z"
 wordCount: 3628
 qualityScore: 8.6
