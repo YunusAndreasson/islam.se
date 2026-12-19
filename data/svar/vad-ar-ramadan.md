@@ -69,6 +69,53 @@ Att fasta (*sawm*) betyder att helt avstå från mat, dryck, rökning och sexuel
 
 I Sverige varierar fastedagens längd kraftigt med årstiden. En vinterramadan ger korta fastedagar, medan en högsommarramadan i norr kan närma sig tjugo timmar. Var gränserna går i dag visar [dagens Fajr- och Maghrib-tider för orten](/bonetider/), och [iftar och suhūr ort för ort](/bonetider/ramadan/) ger klockslagen för hela månaden.
 
+```chart
+type: line
+unit: timmar
+caption: Fastedagens längd i Stockholm mitt i ramadan, från fajr till maghrib, för varje ramadan 2026–2060.
+alt: Linjediagram över fastedagens längd i Stockholm den 15 ramadan åren 2026 till 2060. När ramadan infaller i december är fastedagen kortast, 8,7 timmar åren 2031 och 2032. Sedan vandrar månaden bakåt genom året, och i juni 2049 är fastedagen 19,4 timmar. År 2060 är ramadan tillbaka i februari.
+source: islam.se, bönetider för Stockholm, egen beräkning; ramadans datum enligt Umm al-Qura-kalendern
+sourceUrl: https://islam.se/bonetider/ramadan/
+note: Räknat den 15 ramadan. Den som följer månskådningen kan börja månaden en dag tidigare eller senare. Fajr sätts, som i webbplatsens bönetider, med högbreddsregeln sjundedelen av natten.
+data:
+  feb 2026: 12,7
+  feb 2027: 11,9
+  jan 2028: 11,1
+  jan 2029: 10,3
+  jan 2030: 9,6
+  dec 2030: 9,1
+  dec 2031: 8,7
+  dec 2032: 8,7
+  nov 2033: 8,9
+  nov 2034: 9,4
+  nov 2035: 10,0
+  okt 2036: 10,7
+  okt 2037: 11,5
+  sep 2038: 12,3
+  sep 2039: 13,1
+  sep 2040: 13,9
+  aug 2041: 14,7
+  aug 2042: 15,6
+  aug 2043: 16,4
+  jul 2044: 17,1
+  jul 2045: 17,9
+  jul 2046: 18,5
+  jun 2047: 19,0
+  jun 2048: 19,3
+  jun 2049: 19,4
+  maj 2050: 19,1
+  maj 2051: 18,6
+  apr 2052: 18,0
+  apr 2053: 17,3
+  apr 2054: 16,4
+  mar 2055: 15,7
+  mar 2056: 14,8
+  mar 2057: 14,0
+  feb 2058: 13,2
+  feb 2059: 12,4
+  feb 2060: 11,6
+```
+
 Fastan är mer än yttre avhållsamhet. Den kräver en *niyya*, en uppriktig avsikt fattad i förväg, och den fastande ska tygla tunga och temperament. Tidsgränserna anges i Koranen:
 
 > ...ni får äta och dricka till dess den vita strimman av gryningsljuset kan urskiljas mot nattens mörker. Återuppta då fastan och håll den tills natten faller på.

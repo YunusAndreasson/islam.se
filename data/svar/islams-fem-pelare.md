@@ -65,6 +65,8 @@ Uppräkningen kommer från en välkänd hadith som återberättas av profetens f
 
 Hadithen finns i de två mest tillförlitliga samlingarna, *Sahīh al-Bukhārī* (nr 8) och *Sahīh Muslim* (nr 16); hos Muslim nämns fastan före vallfärden, som i listan ovan, i övrigt är innehållet detsamma. Bilden av pelare kommer från hadithen själv, som liknar islam vid en byggnad på fem bärande stöd. Den första pelaren är av ett annat slag än de andra. Den är ett vittnesbörd, en trosakt, och de fyra övriga är handlingar som förutsätter den. Brister en troende i någon av de fyra, av svaghet eller lättja, står huset kvar; faller den första, rasar allt. Bönen är det omstridda undantaget. De lärda är oense om huruvida den som medvetet slutar be därmed lämnar islam, och flera av de främsta menar att han gör det.
 
+![Teckning av ett enkelt tak av palmblad som bärs av fyra stammar av dadelpalm. Stammarna står på en bred, låg grund av fältsten, tecknad i ockra.](../../apps/web/src/assets/images/egna/fem-pelare-pa-en-grund.webp "Hadithen liknar islam vid en byggnad på fem. De fyra handlingarna står på vittnesbördet, och utan grunden står ingenting.")
+
 ## Varför är trosbekännelsen den första pelaren?
 
 Trosbekännelsen, *shahada*, består av två led: att ingen gud finns utom Gud (*Lā ilāha illā Allāh*) och att Muhammed är hans sändebud. Det första ledet uttrycker *tawhīd*, Guds absoluta enhet, och kring det kretsar hela islam: varje annan handling får sitt värde därifrån. En bön, en gåva eller en vallfärd som riktas till någon annan än Gud blir därför *shirk*, att ge någon annan del i den dyrkan som tillkommer Gud ensam.

@@ -98,6 +98,8 @@ Islam föreskriver fem obligatoriska (*fard*) böner per dygn, var och en knuten
 > Bönen är alla troendes plikt, knuten till bestämda tider.
 > — Koranen 4:103
 
+![Teckning i fem rutor av samma stav i sanden. Vid Dhuhr står solen högt och skuggan är en smal strimma, vid Asr är skuggan lika lång som staven, vid Maghrib har solen gått ned och en rodnad ligger kvar över horisonten, vid Isha är himlen mörk ända ned och vid Fajr ljusnar ett band längs horisonten.](../../apps/web/src/assets/images/egna/bonetidernas-tecken-svar.webp "Tecknen för de fem tiderna i hadithen om ängeln Jibrīl, som ledde profeten i bön vid var och en av dem. Till varje bön hörde något man kunde se.")
+
 Det ger sammanlagt sjutton obligatoriska rakaʿāt: Fajr i gryningen (2), Dhuhr efter middagshöjd (4), Asr på eftermiddagen (4), Maghrib strax efter solnedgången (3) och Isha på natten (4). Eftersom tiderna följer solen skiftar de med årstid och ort, och bönetabeller räknas ut lokalt. Den som är på resa får korta bönerna med fyra rakaʿāt till två. Utöver de fem finns frivilliga böner (*nawāfil*), bland dem *witr* som avslutar natten och de regelbundna *sunna*-bönerna före och efter de föreskrivna.
 
 ```chart

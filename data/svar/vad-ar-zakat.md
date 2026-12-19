@@ -92,11 +92,13 @@ Ja. Zakat är en av de fem pelare som hela religionen vilar på. Profeten Muhamm
 
 Hadithen återges också i Sahīh Muslim 16. Plikten upprepas över trettio gånger i Koranen, nästan alltid sida vid sida med bönen: "Förrätta bönen och ge åt de behövande" (2:43). När profeten sände Muʿādh ibn Jabal till Jemen befallde han honom att lära folket "att Gud har gjort en allmosa obligatorisk för dem, tagen från de rika bland dem och given till de fattiga" (Sahīh al-Bukhārī 1395). Efter profetens död förde den förste kalifen Abū Bakr till och med krig mot de stammar som ville behålla bönen men slippa allmosan. Hans motivering är bevarad ordagrant: "Vid Gud, jag skall strida mot den som skiljer bönen från allmosan" (Sahīh al-Bukhārī 1399).
 
+![Fram- och baksidan av ett guldmynt som är helt fyllt med arabisk skrift i raka rader, med en skriftrad längs kanten.](../../apps/web/src/assets/images/inline/gulddinar-abd-al-malik-damaskus.webp "Gulddinar präglad i Damaskus 697–698 under kalifen ʿAbd al-Malik. Tjugo sådana mynt är den klassiska gränsen för zakat.")
+
 ## Hur mycket zakat ska man betala?
 
 Den vanliga satsen är 2,5 procent av det sparade överskottet per år, en fjärdedel av en tiondel. Plikten har två villkor. För det första måste förmögenheten nå *nisāb*, den minsta nivån: i klassisk rätt 20 gulddinarer eller 200 silverdirhamer, i dag omkring 85 gram guld eller 595 gram silver i värde. För det andra måste man ha ägt detta överskott i ett helt månår, en period som kallas *hawl*. Zakat på pengar och förmögenhet kallas *zakāt al-māl*. Hur den räknas på smycken, lön, handelsvaror och skulder behandlas utförligt i den klassiska rättslitteraturen. Den som äger mindre än nisāb, eller nyss kommit över gränsen, är inte skyldig något alls. Först när båda villkoren är uppfyllda förfaller beloppet, och då som en skuld, inte som en gåva.
 
-![Fram- och baksidan av ett guldmynt som är helt fyllt med arabisk skrift i raka rader, med en skriftrad längs kanten.](../../apps/web/src/assets/images/inline/gulddinar-abd-al-malik-damaskus.webp "Gulddinar präglad i Damaskus 697–698 under kalifen ʿAbd al-Malik. Tjugo sådana mynt är den klassiska gränsen för zakat.")
+![Teckning i två delar. Till vänster en stapel med tjugo guldmynt bredvid en mycket större hög med tvåhundra silvermynt; de är lika mycket värda. Till höger fyrtio mynt i fem rader om åtta, där ett mynt har flyttats ut ur raderna och tecknats i ockra.](../../apps/web/src/assets/images/egna/zakat-nisab-och-en-fyrtiondel.webp "Zakat förfaller först när förmögenheten når nisāb, i klassisk rätt 20 dinarer guld eller 200 dirhamer silver. Av det som ägts ett helt månår ges då en fyrtiondel.")
 
 ## Vem får ta emot zakat?
 
