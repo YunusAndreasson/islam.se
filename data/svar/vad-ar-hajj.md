@@ -71,7 +71,7 @@ Av de fem pelarna är hajj den enda som är bunden till en bestämd plats på jo
 
 Hajj är bunden till en enda månad i året, *dhū-l-hijja*, den tolfte i den islamiska månkalendern, och riterna utförs under dagarna den 8–13. Eftersom månåret är kortare än solåret vandrar vallfärden omkring elva dagar bakåt i den gregorianska kalendern för varje år. År 2026 inföll de centrala dagarna 25–30 maj, och år 2027 väntas de infalla 14–19 maj. Pilgrimerna lämnar också den heliga moskén (al-Masjid al-Harām) för en rad platser utanför staden: slätten ʿArafat, dalen Muzdalifa och tältstaden Mina.
 
-![Karta över bergen öster om Mecka. En linje går från den heliga moskén i Mecka genom dalen förbi stenkastningsplatsen och tältstaden Mina, vidare till Muzdalifa och ut på slätten vid ʿArafat, omkring tjugo kilometer.](../../apps/web/src/assets/images/egna/hajj-vagen-till-arafat.webp "Vallfärdens väg ut från Mecka. Dagarna är dagar i månaden dhū-l-hijja; från ʿArafat och Muzdalifa går vägen tillbaka till Mina och Mecka.")
+![Karta över bergen öster om Mecka. En heldragen linje går från den heliga moskén i Mecka genom dalen förbi tältstaden Mina och ut på slätten vid ʿArafat, omkring tjugo kilometer. En streckad linje går samma väg tillbaka, över Muzdalifa.](../../apps/web/src/assets/images/egna/hajj-vagen-till-arafat.webp "Vallfärdens väg från Mecka till ʿArafat, heldragen, och tillbaka över Muzdalifa och Mina, streckad. Dagarna är dagar i månaden dhū-l-hijja.")
 
 Orden till Abraham lyder i Koranen:
 
