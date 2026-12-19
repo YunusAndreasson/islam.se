@@ -121,11 +121,13 @@ describe('the offline notice', () => {
     jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission('undetermined') as never);
     networkState.mockReturnValue({ isConnected: false, isInternetReachable: false });
     await launchMap();
+    expect(screen.getByText('Fajr i Stockholm')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Välj min stad' }));
     expect(screen.getByText('11:39')).toBeTruthy();
     expect(screen.getByText(OFFLINE_COPY)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Malmö' }));
     expect(screen.getByText('11:59')).toBeTruthy();
-    expect(screen.getByText('Påminn mig vid varje bön')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Ställ in widget och påminnelser' })).toBeTruthy();
     expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
     expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
     await storage.removeItem('prayerSettings:v1');
@@ -264,6 +266,7 @@ it('places the city in front of the native map and reserves the measured intro c
   jest.setSystemTime(new Date('2026-11-23T09:41:00+01:00'));
   networkState.mockReturnValue({ isConnected: false, isInternetReachable: false });
   await launchMap();
+  await fireEvent.press(screen.getByRole('button', { name: 'Välj min stad' }));
   const map = screen.getByTestId('sweden-map');
   await fireEvent(map, 'regionDidChange', { nativeEvent: { zoom: 4.5, bounds: [11.15, 55.35, 23.7, 69.0] } });
   const title = screen.getByRole('header', { name: /Bönetider.*i Sverige/s }).parent!;

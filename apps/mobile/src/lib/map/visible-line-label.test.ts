@@ -92,3 +92,10 @@ describe('insideLabelBand', () => {
     expect(insideLabelBand(p, camera, TOP, BOTTOM)).toBe(true);
   });
 });
+
+it('keeps the whole dated Fajr caption on screen while tracking its contour', () => {
+  const p = visibleLineLabel({ x: 362, y: 170 }, [line([280, 252], [380, 152])], camera, TOP, BOTTOM, undefined, 80);
+  expect(p.x).toBeCloseTo(320);
+  expect(p.y).toBeCloseTo(212);
+  expect(insideLabelBand({ x: 362, y: 170 }, camera, TOP, BOTTOM, 80)).toBe(false);
+});

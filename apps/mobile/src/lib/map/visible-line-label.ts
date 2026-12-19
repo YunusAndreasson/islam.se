@@ -10,9 +10,9 @@ const LABEL_SIDE = 32;
  *  the raw anchor when no stretch of the line crosses that band, and the anchor can then be
  *  on screen but under the status bar, the nav discs or the dock — a pill that should not
  *  be drawn at all. */
-export function insideLabelBand(p: ScreenPoint, camera: Camera, top: number, bottom: number): boolean {
+export function insideLabelBand(p: ScreenPoint, camera: Camera, top: number, bottom: number, side = LABEL_SIDE): boolean {
   'worklet';
-  return p.x >= LABEL_SIDE && p.x <= camera.width - LABEL_SIDE && p.y >= top && p.y <= camera.height - bottom;
+  return p.x >= side && p.x <= camera.width - side && p.y >= top && p.y <= camera.height - bottom;
 }
 
 /** Keep a displaced label on its actual line, in the map area clear of controls. */
@@ -23,10 +23,11 @@ export function visibleLineLabel(
   top: number,
   bottom: number,
   bounds?: readonly Float64Array[],
+  side = LABEL_SIDE,
 ): ScreenPoint {
   'worklet';
-  const left = LABEL_SIDE;
-  const right = camera.width - LABEL_SIDE;
+  const left = side;
+  const right = camera.width - side;
   const lower = camera.height - bottom;
   if (right < left || lower < top) return anchor;
   if (anchor.x >= left && anchor.x <= right && anchor.y >= top && anchor.y <= lower) {

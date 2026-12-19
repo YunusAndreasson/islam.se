@@ -221,7 +221,7 @@ export default function Installningar() {
           <NavRow divider label="Visa introduktionen igen" onPress={() => {
             replay();
             if (router.canDismiss()) router.dismissAll();
-            router.navigate('/valkommen');
+            router.dismissTo('/bonetider');
           }} />
         </SettingSection>
 

@@ -1,3 +1,5 @@
+import { PreviewPhoto } from '@/components/intro/PreviewPhoto';
+import { FirstRunButton } from '@/components/intro/FirstRunButton';
 import { SettingsHeader } from './SettingsHeader';
 import { useIsFocused, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -24,7 +26,7 @@ const time = (at: number) => formatTime(new Date(at));
 const date = (at: number) => formatShortDate(new Date(at));
 const leadLabel = (n: number) => n ? n + ' min före' : 'Vid Fajr';
 
-export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
+export function FajrAlarmScreen({ once = false, onContinue }: { once?: boolean; onContinue?: () => void }) {
   const c = useSettingsColors();
   const router = useRouter();
   const { settings, update, settingsReady } = useSettings();
@@ -114,8 +116,15 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      {once ? <ModalBar variant="close" fallback="/bonetider" /> : <SettingsHeader title="Fajr-larm" />}
+      {onContinue ? null : once ? <ModalBar variant="close" fallback="/bonetider" /> : <SettingsHeader title="Fajr-larm" />}
       <ScrollView contentContainerStyle={styles.content}>
+        {onContinue && <>
+          <Text accessibilityRole="header" style={[type.introTitle, { color: c.text }]}>Vakna till Fajr</Text>
+          <View style={{ overflow: 'hidden', borderRadius: radius.lg, aspectRatio: 2 }}>
+            <PreviewPhoto scene="alarm" testID="alarm-preview-photo" />
+          </View>
+          <Text style={[type.body, { color: c.textMuted }]}>Larmet följer tiden för Fajr varje morgon. Du kan också ställa det upp till en timme tidigare.</Text>
+        </>}
         <View style={styles.heading}>
           {once && <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>Nästa Fajr</Text>}
           <Text style={[type.body, { color: c.textMuted }]}>{label}{wake ? ' · ' + date(wake) : ''}</Text>
@@ -142,7 +151,7 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
           </View>
           <Stepper label="Väck mig" min={0} max={60} step={5} value={lead} format={leadLabel}
             divider onChange={value => { setError(''); setDraft(value); }} />
-          {!once && <Toggle divider label="Varje dag" value={alarm.daily}
+          {!onContinue && !once && <Toggle divider label="Varje dag" value={alarm.daily}
             disabled={unavailable || (!alarm.daily && (blocked || !preview))}
             onValueChange={daily => save({ daily, lead, exception: daily ? alarm.exception : null }, daily)} />}
         </View>
@@ -155,7 +164,7 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
         )}
         {blocked && <NavRow variant="external" label="Öppna Inställningar" onPress={() => void Linking.openSettings()} />}
         {failed && <NavRow variant="action" label="Försök igen" onPress={() => void syncPrayerNotifications(coords, settings)} />}
-        {showAction && (
+        {!onContinue && showAction && (
           <Pressable accessibilityRole="button" disabled={disabled}
             accessibilityState={{ disabled, busy: pending }}
             onPress={once ? saveOnce : () => save({ lead })}
@@ -176,13 +185,18 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
           <NavRow label="Dagligt larm" value={alarm.daily ? leadLabel(alarm.lead) : 'Av'}
             divider={alarm.daily || !!exception} onPress={() => router.dismissTo('/(settings)/fajr')} />
         </SettingSection>}
-        {!once && next && <SettingSection>
+        {!onContinue && !once && next && <SettingSection>
           <NavRow label="Nästa Fajr" value={date(next.fajr)} onPress={() => router.push('/fajr-larm')} />
         </SettingSection>}
         {!once && last && alarm.daily && !failed && (
           <Text style={[type.caption, { color: c.textMuted }]}>Larm inställda till och med {date(last.at)}. Öppna appen regelbundet för att fylla på med nya tider.</Text>
         )}
       </ScrollView>
+      {onContinue && <View style={{ paddingHorizontal: space.xl }}>
+        {alarm.daily && !changed ? <FirstRunButton filled label="Visa dagens bönetider" onPress={onContinue} /> :
+          <FirstRunButton filled label={alarm.daily ? 'Spara tid' : 'Aktivera Fajr-larm'}
+            disabled={unavailable || blocked || !preview} onPress={() => save({ daily: true, lead }, true)} />}
+      </View>}
     </View>
   );
 }

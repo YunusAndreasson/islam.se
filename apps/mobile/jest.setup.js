@@ -222,6 +222,8 @@ jest.mock('react-native-skia', () => {
   // add the import, not when the test finally reaches it.
   return {
     Canvas: container,
+    useImage: none,
+    Image: none,
     Group: container,
     Fill: container,
     Shader: container,

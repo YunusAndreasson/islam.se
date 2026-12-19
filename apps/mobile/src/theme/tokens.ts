@@ -269,6 +269,8 @@ export const darkPalette: Palette = {
 export const type = {
   // Single display numeral on the Qibla and Fajr alarm screens.
   readout: { fontSize: 54, fontWeight: '400' },
+  introTitle: { fontFamily: 'Literata', fontSize: 32, fontWeight: '400', lineHeight: 39 },
+  introCompact: { fontFamily: 'Literata', fontSize: 24, fontWeight: '400', lineHeight: 30 },
   title: { fontSize: 28, fontWeight: '700', letterSpacing: 0, lineHeight: 34 },
   headline: { fontSize: 20, fontWeight: '700', letterSpacing: 0, lineHeight: 26 },
   // The crown of a card: the line that heads a list without being a screen's title — the

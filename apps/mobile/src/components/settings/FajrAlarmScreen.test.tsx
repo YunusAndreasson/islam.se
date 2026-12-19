@@ -115,3 +115,17 @@ it('makes it clear that saving a lead while daily alarms are off does not enable
   expect(alarmKit?.authorize).not.toHaveBeenCalled();
   expect(screen.getByText('Inget larm inställt')).toBeTruthy();
 });
+
+it('offers a daily wake-up in setup without requiring reminders or authorizing on mount', async () => {
+  const next = jest.fn();
+  await render(<SettingsProvider><FajrAlarmScreen onContinue={next} /></SettingsProvider>);
+  expect(alarmKit?.authorize).not.toHaveBeenCalled();
+  await fireEvent(screen.getByRole('adjustable', { name: /^Väck mig/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+  await fireEvent.press(screen.getByLabelText('Aktivera Fajr-larm'));
+  await waitFor(async () => expect((await loadSettings()).fajrAlarm).toEqual({ daily: true, lead: 5, exception: null }));
+  expect(alarmKit?.authorize).toHaveBeenCalledTimes(1);
+  expect((await loadSettings()).notifications.enabled).toBe(false);
+  expect(screen.getByText('Larmet är inte bekräftat')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Visa dagens bönetider'));
+  expect(next).toHaveBeenCalledTimes(1);
+});

@@ -28,8 +28,8 @@ export function dayWord(at: Date, now: number) {
   return relativeDayLabel(Math.round((startOfZoneDay(at.getTime()) - startOfZoneDay(now)) / 86400_000));
 }
 
-export function ReminderPreview({ now, initial, placeKey, onClose, onMethod, onAnswer, occasion, source = 'first_reading' }: {
-  now: number; initial: PrayerMask; placeKey: string; onClose: () => void;
+export function ReminderPreview({ embedded, now, initial, placeKey, onClose, onMethod, onAnswer, occasion, source = 'first_reading' }: {
+  embedded?: boolean; now: number; initial: PrayerMask; placeKey: string; onClose: () => void;
   source?: 'first_reading' | 'settings_recovery'; onMethod: () => void; onAnswer: (answer: 'granted' | 'denied' | 'unknown') => void; occasion: 'first_session' | 'later';
 }) {
   const c = useColors();
@@ -99,17 +99,14 @@ export function ReminderPreview({ now, initial, placeKey, onClose, onMethod, onA
   }
   const insets = useSafeAreaInsets();
   const android = Platform.OS === 'android';
-  return <Modal visible onRequestClose={back} statusBarTranslucent={android} navigationBarTranslucent={android}>
-    <SafeAreaView edges={android ? [] : undefined} style={{
-      flex: 1, backgroundColor: c.paper,
-      ...(android && { paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }),
-    }}>
+  const content = (
       <View style={[{ flex: 1, paddingHorizontal: space.xl }, column]} onAccessibilityEscape={back}>
-        <View style={{ alignItems: 'flex-start' }}><FirstRunButton label="Tillbaka" icon="back" onPress={back} /></View>
+        {!embedded && <View style={{ alignItems: 'flex-start' }}><FirstRunButton label="Tillbaka" icon="back" onPress={back} /></View>}
         <ScrollView contentContainerStyle={{ gap: space.md, paddingBottom: space.xl }}>
-          <Text accessibilityRole="header" style={[type.title, { color: c.ink }]}>Påminnelser · {label}</Text>
+          <Text accessibilityRole="header" style={[type.title, { color: c.ink }, embedded && styles.title]}>{embedded ? 'Påminnelser i ' + label : 'Påminnelser · ' + label}</Text>
+          {embedded && <Text style={[type.body, { color: c.inkMuted }]}>Välj vilka böner du vill bli påmind om.</Text>}
           {first && sample && <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.sample}>
-            <PreviewPhoto testID="reminder-preview-photo" />
+            <PreviewPhoto scene="reminders" testID="reminder-preview-photo" />
             <View style={styles.sampleContent}>
               <Text style={[type.caption, styles.white, styles.overPhoto]}>Första påminnelsen · {dayWord(first.fireAt, now)}</Text>
               <View style={styles.banner}><Image source={require('../../../assets/images/icon.png')} style={styles.icon} />
@@ -142,15 +139,24 @@ export function ReminderPreview({ now, initial, placeKey, onClose, onMethod, onA
           {blocked && <FirstRunButton label="Öppna notisinställningar" trailingIcon="externalLink" onPress={openNotificationSettings} />}
         </ScrollView>
         {writeFailed && <Text accessibilityLiveRegion="polite" style={[type.body, { color: c.ink }]}>Det gick inte att spara ditt val. Försök igen.</Text>}
-        <FirstRunButton filled disabled={busy} label={count ? 'Fortsätt' : 'Till bönetiderna'} onPress={() => void submit()} />
+        <FirstRunButton filled disabled={busy} label={embedded ? count ? 'Slå på påminnelser' : 'Fortsätt' : count ? 'Fortsätt' : 'Till bönetiderna'} onPress={() => void submit()} />
       </View>
+  );
+  if (embedded) return content;
+  return <Modal visible onRequestClose={back} statusBarTranslucent={android} navigationBarTranslucent={android}>
+    <SafeAreaView edges={android ? [] : undefined} style={{
+      flex: 1, backgroundColor: c.paper,
+      ...(android && { paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }),
+    }}>
+      {content}
     </SafeAreaView>
   </Modal>;
 }
 
 const styles = StyleSheet.create({
+  title: { fontFamily: 'Literata', fontWeight: '400', lineHeight: 38, marginTop: space.lg },
   sample: { overflow: 'hidden', borderRadius: radius.lg },
-  sampleContent: { minHeight: 129, justifyContent: 'space-between', padding: space.md, gap: space.md },
+  sampleContent: { minHeight: 184, justifyContent: 'space-between', padding: space.md, gap: space.md },
   // The sample is a mock of the SYSTEM's notification over a photograph, so its colours are
   // the lock screen's and deliberately not the palette's: white type, a dark material.
   white: { color: '#fff' },

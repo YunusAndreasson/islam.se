@@ -140,12 +140,13 @@ export interface SuperProperties {
   intro_status: IntroHistory;
 }
 
-type OnboardingStep = 'welcome' | 'location' | 'notifications' | 'method' | 'map' | 'reading' | 'unknown';
+type OnboardingStep = 'june' | 'december' | 'city' | 'personal' | 'widget' | 'reminders' | 'alarm' | 'summary' | 'welcome' | 'location' | 'notifications' | 'method' | 'map' | 'reading' | 'unknown';
 type IntroEndProperties = {
   at_step: OnboardingStep;
   replay: boolean;
   location_source: LocationSource;
   reminders: RemindersState;
+  daily_alarm_confirmed?: boolean;
 };
 type PermissionPromptProperties = { permission: PermissionKind; primed: boolean; source: PermissionSource };
 

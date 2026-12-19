@@ -22,6 +22,7 @@ it('still offers the first reading after using the timetable settings cog during
   const failed = jest.spyOn(storage, 'setItem').mockImplementation((key, value) =>
     key === 'introStep:v1' ? Promise.reject(new Error('disk busy')) : save(key, value));
   try {
+    await fireEvent.press(screen.getByLabelText('Välj min stad'));
     await fireEvent.press(screen.getByLabelText('Visa bönetiderna'));
     expect(screen.getByText('Det gick inte att spara. Försök igen.')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Inställningar'));

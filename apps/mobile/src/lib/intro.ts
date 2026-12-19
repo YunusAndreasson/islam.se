@@ -25,6 +25,7 @@ import { SETTINGS_STORAGE_KEY } from '@/lib/settings/store';
 const STORAGE_KEY = 'introSeen:v1';
 const PROGRESS_KEY = 'introStep:v1';
 export const INTRO_STEPS = ['welcome', 'location', 'notifications', 'method'] as const;
+export const PROGRESS_STEPS = [...INTRO_STEPS, 'city', 'personal', 'widget', 'reminders', 'alarm', 'summary'] as const;
 
 /** 'unknown' is the pre-hydration state the gate renders nothing for — see intro-context. */
 export type IntroStatus = 'unknown' | 'pending' | 'done';
@@ -100,7 +101,7 @@ export async function loadIntro(): Promise<{ status: 'pending' | 'done'; history
     const settingsRaw = pairs[1]?.[1] ?? null;
     // A city or permission choice can create settings halfway through a fresh run.
     // The saved step distinguishes that install from one predating the introduction.
-    const step = INTRO_STEPS.findIndex((name) => name === pairs[2]?.[1]);
+    const step = PROGRESS_STEPS.findIndex((name) => name === pairs[2]?.[1]);
     if (!introRaw && step >= 0) return { status: 'pending', history: null, step };
     return {
       status: decideIntroStatus(introRaw, settingsRaw),
@@ -119,12 +120,12 @@ export async function loadIntroStatus(): Promise<'pending' | 'done'> {
 // Serialize navigation taps so a slow write from an earlier step cannot undo Back.
 let progressWrite = Promise.resolve();
 export function saveIntroStep(step: number, onlyIfMissing = false): Promise<boolean> {
-  const name = INTRO_STEPS[step];
+  const name = PROGRESS_STEPS[step];
   if (!name) return Promise.resolve(false);
   const saved = progressWrite.then(async () => {
     if (onlyIfMissing) {
       const current = await storage.getItem(PROGRESS_KEY);
-      if (INTRO_STEPS.some(stepName => stepName === current)) return;
+      if (PROGRESS_STEPS.some(stepName => stepName === current)) return;
     }
     await storage.setItem(PROGRESS_KEY, name);
   });

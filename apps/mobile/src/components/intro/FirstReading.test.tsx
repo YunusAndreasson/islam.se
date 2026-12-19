@@ -175,12 +175,12 @@ it('replaces the denial offer when reminders are enabled and only offers Retry a
   const pendingRequests = new Promise<Notifications.NotificationRequest[]>(resolve => { finish = resolve; });
   jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockReturnValue(pendingRequests);
   await fireEvent.press(screen.getByText('Aktivera från inställningar'));
-  expect(screen.getByText('Kontrollerar påminnelserna…')).toBeTruthy();
+  expect(screen.getByText('Kontrollerar påminnelserna …')).toBeTruthy();
   expect(screen.queryByText('Försök igen')).toBeNull();
   expect(widgetBackground()).toBe('transparent');
 
   await act(() => finish([]));
-  expect(screen.getByText('Ingen bekräftad påminnelse')).toBeTruthy();
+  expect(screen.getByText('Det gick inte att bekräfta någon påminnelse.')).toBeTruthy();
   expect(screen.getByText('Försök igen')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Ändra påminnelser' })).toBeTruthy();
 });
@@ -207,7 +207,7 @@ it('commits the edited mask on a full grant and withholds success if the OS has 
   });
   jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockResolvedValue([]);
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Ingen bekräftad påminnelse')).toBeTruthy();
+  expect(await screen.findByText('Det gick inte att bekräfta någon påminnelse.')).toBeTruthy();
   expect(screen.queryByText(/^Klart/)).toBeNull();
   expect(JSON.parse((await storage.getItem('prayerSettings:v1'))!).notifications).toMatchObject({
     enabled: true, prayers: { fajr: false, dhuhr: true, asr: true, maghrib: true, isha: true }, lastThird: false, fajrWindowEnd: false,
@@ -304,7 +304,7 @@ it('clears Stockholm alarms and offers retry when Malmö registrations all fail'
   expect(armed.size).toBe(60);
   jest.mocked(Notifications.scheduleNotificationAsync).mockRejectedValue(new Error('Registration refused'));
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Ingen bekräftad påminnelse')).toBeTruthy();
+  expect(await screen.findByText('Det gick inte att bekräfta någon påminnelse.')).toBeTruthy();
   expect(screen.getByText('Försök igen')).toBeTruthy();
   expect(armed.size).toBe(0);
 });
@@ -314,7 +314,7 @@ it('offers retry when only today’s imminent Dhuhr is missing from a rolling sc
   scheduleRequests(true);
   jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue(permission('granted'));
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Alla valda påminnelser kunde inte bekräftas.')).toBeTruthy();
+  expect(await screen.findByText('Det gick inte att bekräfta alla påminnelser.')).toBeTruthy();
   expect(screen.getByText('Försök igen')).toBeTruthy();
 });
 it('labels the next prayer date’s Fajr by its civil occurrence in Treriksröset', async () => {

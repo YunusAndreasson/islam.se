@@ -17,12 +17,13 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import { computeSignature } from '@/lib/settings/compute-signature';
-import { DEFAULT_SETTINGS } from '@/lib/settings/types';
+import { DEFAULT_COORDS, DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { computePrayerTimes, PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-times';
 import {
   __resetDemoCache,
   DEMO_FRAME_COUNT,
   demoDayStart,
+  fajrExample, seasonalGrid,
   demoFrame,
   demoMoment,
   MAP_LESSON_EXAMPLES,
@@ -212,4 +213,20 @@ describe('MAP_LESSON_EXAMPLES', () => {
       expect(Number.isNaN(times[key].getTime())).toBe(true);
     }
   });
+});
+
+it('anchors both seasonal lines at the calculated Stockholm Fajr and leaves the live cache alone', () => {
+  jest.mocked(gridForDay).mockClear();
+  for (const month of [5, 11] as const) {
+    for (const calculationMethod of ['Turkey', 'Egyptian', 'MuslimWorldLeague'] as const) {
+      const settings = { ...DEFAULT_SETTINGS, calculationMethod };
+      const example = fajrExample(2026, month, settings);
+      const expected = computePrayerTimes(DEFAULT_COORDS, new Date(2026, month, 15, 12), settings);
+      expect(example.instant).toBe(expected.fajr.getTime());
+      expect(example.date).toBe(month === 5 ? '15 juni' : '15 december');
+      seasonalGrid(example.dayStart, settings);
+      expect(buildGrid).toHaveBeenLastCalledWith(expect.any(Date), lineGridSettings(settings), expect.any(Object));
+    }
+  }
+  expect(gridForDay).not.toHaveBeenCalled();
 });

@@ -20,7 +20,7 @@ import { FirstRunButton } from './FirstRunButton';
 const android = ['Håll ned på en tom yta på startskärmen och välj Widgetar.', 'Sök efter islam.se. Håll ned Bönetider och dra den till startskärmen.'];
 const ios = ['Gå till hemskärmen. Håll ned på en tom yta.', 'Tryck på Redigera och välj Lägg till widget. På äldre iOS, tryck på +.', 'Sök efter islam.se. Välj Bönetider och tryck på Lägg till widget.'];
 
-export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: () => void; occasion?: 'first_session' | 'later' }) {
+export function WidgetGuide({ now, onClose, occasion, embedded, placed }: { embedded?: boolean; placed?: boolean; now: number; onClose: () => void; occasion?: 'first_session' | 'later' }) {
   const c = useColors();
   const column = useReadingColumn();
   const { coords, label } = useLocation();
@@ -63,10 +63,10 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
   }, [google, occasion]);
   useEffect(() => {
     const subscription = observeWidgetPin(() => {
-      if (awaitingPlacement.current) onClose();
+      if (awaitingPlacement.current && !embedded) onClose();
     });
     return () => subscription?.remove();
-  }, [onClose]);
+  }, [onClose, embedded]);
   function close() { void markSetupHandoff('widget', false); onClose(); }
   async function pin() {
     if (flight.current) return;
@@ -113,19 +113,19 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
     </View>
   );
   const target = google ? 48 : 44;
-  return <Modal visible onRequestClose={close}>
-    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}>
+  const content = (
       <View style={[column, styles.page]} onAccessibilityEscape={close}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Stäng" onPress={close}
+        {!embedded && <Pressable accessibilityRole="button" accessibilityLabel="Stäng" onPress={close}
           style={[styles.close, { width: target, height: target, backgroundColor: c.surface, borderColor: c.hairline }]}>
           <Icon name="close" size={22} color={c.ink} />
-        </Pressable>
+        </Pressable>}
         <ScrollView contentContainerStyle={styles.content}>
-          <Text accessibilityRole="header" style={[type.title, ink]}>Bönetider på{'\n'}{google ? 'startskärmen' : 'hemskärmen'}</Text>
+          <Text accessibilityRole="header" style={[type.title, ink, embedded && styles.title]}>Bönetider på{'\n'}{google ? 'startskärmen' : 'hemskärmen'}</Text>
+          {embedded && <Text style={[type.body, muted]}>Med en widget ser du när nästa bön börjar utan att öppna appen.</Text>}
           {choice(['Liten', 'Mellan', 'Stor'], size, setSize)}
           <View accessible accessibilityLabel={`Bönetider för ${label}, ${nextLabel.toLowerCase()} ${name} ${payload.nextTime}${payload.nextIsTomorrow && !small ? '. Bönetider för i dag.' : ''}`}
-            style={[styles.backdrop, { borderColor: c.hairline }]}>
-            <PreviewPhoto testID="widget-preview-photo" />
+            style={[styles.backdrop, { borderColor: c.hairline }, embedded && { minHeight: 244 }]}>
+            <PreviewPhoto scene="widget" testID="widget-preview-photo" />
             <View style={[styles.widget, { backgroundColor: c.paper, borderColor: c.hairline },
               small && { width: 167, minHeight: 167, justifyContent: 'space-between', alignSelf: 'center' },
               colors && { backgroundImage: [{ type: 'linear-gradient', direction: 'to bottom',
@@ -183,7 +183,7 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
           </View>
           {choice(['Nu', 'Morgon', 'Mitt på dagen', 'Kväll'], moment, setMoment)}
           <Text style={[type.caption, muted]}>
-            {small ? 'Se nästa tid och hur länge det är kvar.' : large ? 'Planera dagen och öppna Qibla eller kalendern direkt.' : 'Se dagens fem böner och tryck på en tid för att utforska den.'}
+            {small ? 'Den lilla widgeten visar hur lång tid det är kvar till nästa bön.' : large ? 'Den stora widgeten har även genvägar till Qibla och kalendern.' : 'Tryck på en bönetid i widgeten för att se den på kartan.'}
           </Text>
           {google && <Text style={[type.caption, muted]}>Håll ned widgeten på startskärmen och dra i kanterna för att ändra storlek.</Text>}
           {mode === 'manual' && (google ? android : ios).map((line, i) =>
@@ -192,12 +192,18 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
               <Text style={[type.body, muted, { flex: 1 }]}>{line}</Text>
             </View>)}
           {!google && <Text style={[type.body, muted]}>
-            På låsskärmen håller du ned, väljer Anpassa och sedan Låsskärm. Tryck på widgetområdet och välj islam.se.
+            Vill du också se bönetiderna på låsskärmen? Håll fingret på låsskärmen. Välj Anpassa och sedan Låsskärm. Tryck på widgetområdet och välj islam.se.
           </Text>}
         </ScrollView>
-        {mode === 'pin' && <FirstRunButton filled label="Lägg till widget" disabled={busy} onPress={() => void pin()} />}
-        {google && mode === 'manual' && <FirstRunButton filled label="Klart" onPress={close} />}
+        {placed && <Text accessibilityLiveRegion="polite" style={[type.callout, { color: c.highlightText, textAlign: 'center', marginBottom: space.md }]}>Widgeten finns på {google ? 'startskärmen' : 'hemskärmen'}.</Text>}
+        {!placed && mode === 'pin' && <FirstRunButton filled label="Lägg till widget" disabled={busy} onPress={() => void pin()} />}
+        {(placed || mode === 'manual' && (google || embedded)) && <FirstRunButton filled label={embedded ? 'Fortsätt' : 'Klart'} onPress={close} />}
       </View>
+  );
+  if (embedded) return content;
+  return <Modal visible onRequestClose={close}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}>
+      {content}
     </SafeAreaView>
   </Modal>;
 }
@@ -205,6 +211,7 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
 const styles = StyleSheet.create({
   // The three first-run panels (this, the reminder preview, the city picker) are one flow and
   // share one gutter. They had three: 20, 22 and 23.
+  title: { fontFamily: 'Literata', fontWeight: '400', lineHeight: 38 },
   page: { flex: 1, paddingHorizontal: space.xl, paddingVertical: space.sm },
   close: { alignSelf: 'flex-end', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: radius.round },
   content: { gap: space.md, paddingTop: space.lg, paddingBottom: space.xl },

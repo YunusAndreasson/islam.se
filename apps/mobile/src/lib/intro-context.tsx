@@ -27,7 +27,7 @@ import {
   useState,
 } from 'react';
 
-import { completeIntro, type IntroHistory, type IntroOutcome, type IntroStatus, loadIntro } from './intro';
+import { PROGRESS_STEPS, completeIntro, type IntroHistory, type IntroOutcome, type IntroStatus, loadIntro } from './intro';
 
 /** Startup routing and the native splash have the same storage deadline. */
 export const STARTUP_STORAGE_TIMEOUT_MS = 2000;
@@ -161,15 +161,15 @@ export function useOptionalIntroStatus(): IntroStatus {
 export function useFirstRunGpsPolicy(): 'normal' | 'explicit' | 'fresh' {
   const intro = useContext(IntroContext);
   if (!intro || intro.status === 'done' || intro.replaying) return 'normal';
-  return intro.status === 'pending' && intro.initialStep === 2 ? 'fresh' : 'explicit';
+  return intro.status === 'pending' && (intro.initialStep === 2 || intro.initialStep >= PROGRESS_STEPS.indexOf('personal')) ? 'fresh' : 'explicit';
 }
 
 /** Non-throwing variant of the map-lesson pair, same reasoning as useOptionalIntroStatus
  *  — a screen mounted without a provider (most of bonetider.tsx's own tests) simply never
  *  has a lesson pending. */
-export function useOptionalMapLesson(): { pending: boolean; replaying: boolean; dismiss: () => void } {
+export function useOptionalMapLesson(): { initialStep: number; pending: boolean; replaying: boolean; dismiss: () => void } {
   const ctx = useContext(IntroContext);
   return ctx
-    ? { pending: ctx.mapLessonPending, replaying: ctx.replaying, dismiss: ctx.dismissMapLesson }
-    : { pending: false, replaying: false, dismiss: () => {} };
+    ? { initialStep: ctx.initialStep, pending: ctx.mapLessonPending, replaying: ctx.replaying, dismiss: ctx.dismissMapLesson }
+    : { initialStep: 0, pending: false, replaying: false, dismiss: () => {} };
 }

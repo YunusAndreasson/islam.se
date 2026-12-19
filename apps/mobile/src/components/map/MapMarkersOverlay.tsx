@@ -235,6 +235,7 @@ function PrayerPill({
   //
   // No dependency arrays on these worklets: Reanimated ignores them on native (and warns),
   // and its Babel plugin already re-creates a worklet when what it captures changes.
+  const halfWidth = useSharedValue(caption ? 76 : 32);
   const placement = useDerivedValue(() => {
     const cam = driftedCamera(camera.get(), solarDrift(renderNow.get(), geometryNow, preview));
     const anchor = project(label.lngLat[0], label.lngLat[1], cam);
@@ -242,8 +243,12 @@ function PrayerPill({
     // Follow the moving edge even during a half-open drag, without a React commit.
     const bottom = bottomInset + (dockTravel?.get() ?? 0);
     const clearance = pin && pin.y - 46 > topInset ? Math.max(bottom, cam.height - pin.y + 46) : bottom;
-    const p = visibleLineLabel(anchor, mercLines, cam, topInset, clearance, bounds);
-    return { x: p.x, y: p.y, shown: insideLabelBand(p, cam, topInset, bottom) };
+    const side = Math.max(caption ? 82 : 32, halfWidth.get());
+    let p = visibleLineLabel(anchor, mercLines, cam, topInset, clearance, bounds, side);
+    if (pin && caption && !insideLabelBand(p, cam, topInset, clearance, side)) {
+      p = visibleLineLabel(anchor, mercLines, cam, Math.max(topInset, pin.y + 46), bottom, bounds, side);
+    }
+    return { x: p.x, y: p.y, shown: insideLabelBand(p, cam, topInset, bottom, side) };
   });
   const posStyle = useAnimatedStyle(() => {
     const p = placement.get();
@@ -254,8 +259,9 @@ function PrayerPill({
   // chip, so it never fights the arrival/leaving fade on the anchor view.
   const chipStyle = useAnimatedStyle(() => {
     const { shown } = placement.get();
-    // Off screen too, so a screen reader doesn't read a pill nobody can see.
-    return { opacity: shown ? 1 : 0, transform: [{ translateY: shown ? 0 : OFF_SCREEN }] };
+    // Keep the percentage transform that centres the chip on the contour.
+    // Only change its layout offset when moving it out of accessibility range.
+    return { opacity: shown ? 1 : 0, top: shown ? 0 : OFF_SCREEN };
   });
   return (
     // Arrives and leaves with its line's 300 ms fade (PrayerLine), not as a cut. A scrub
@@ -266,6 +272,7 @@ function PrayerPill({
       exiting={preview ? undefined : PILL_FADE_OUT}
     >
       <Animated.View
+        onLayout={e => halfWidth.set(Math.max(32, e.nativeEvent.layout.width / 2 + 10))}
         style={[
           styles.pill,
           caption ? { flexDirection: 'column', paddingHorizontal: space.md, paddingVertical: 6 } : null,

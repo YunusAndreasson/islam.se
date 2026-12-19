@@ -219,3 +219,22 @@ export function demoFrame(
 export function __resetDemoCache(): void {
   cache.clear();
 }
+
+export function fajrExample(year: number, month: 5 | 11, settings: PrayerSettings) {
+  const dayStart = demoDayStart(year, month);
+  const date = zonePrayerDate(dayStart);
+  const fajr = computePrayerTimes(DEFAULT_COORDS, date, settings).fajr;
+  const valid = Number.isFinite(fajr.getTime());
+  return {
+    dayStart, month,
+    instant: valid ? fajr.getTime() : null,
+    time: valid ? formatDemoTime(fajr) : '—',
+    date: DATE_FMT.format(new Date(dayStart + 12 * 3600000)),
+  };
+}
+
+export function seasonalGrid(dayStart: number, settings: PrayerSettings) {
+  return buildGrid(zonePrayerDate(dayStart), lineGridSettings(settings), {
+    bounds: DEMO_BOUNDS, latStep: DEMO_LAT_STEP, lonStep: DEMO_LON_STEP,
+  });
+}
