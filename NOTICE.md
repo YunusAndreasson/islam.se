@@ -13,7 +13,7 @@ reserved:
 - The podcast: the narrated essays and their episode art
   (`apps/web/public/audio/*.mp3`, `apps/web/public/audio/*.jpg`,
   `apps/web/public/podcast-cover.jpg`).
-- The pictures made for the site: feature images and the engraved drawings
+- The pictures made for the site: feature images and the drawings
   (`apps/web/src/assets/images/` outside `inline/` and `moskeer/`,
   `apps/web/src/assets/ritningar/`, `apps/web/src/assets/app/`).
 - AI-barometern's questions and recorded answers

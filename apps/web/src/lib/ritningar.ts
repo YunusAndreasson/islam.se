@@ -1,4 +1,4 @@
-// Homepage engravings, in light and dark pairs.
+// The front page's drawings, in light and dark pairs (crayon lithographs, 2026-12-19).
 import appenLjus from "../assets/ritningar/appen.webp";
 import appenMork from "../assets/ritningar/appen-mork.webp";
 import barometernBredLjus from "../assets/ritningar/barometern-bred.webp";
@@ -18,25 +18,27 @@ export interface RitningPar {
 }
 
 export const RITNINGAR = {
-	/** Headphones on an open book on a table's corner, its ribbon in brass — the podcast. */
+	/** A clothbound book standing like a head, wearing a pair of headphones, its ribbon
+	 *  trailing on the ground; the headband comes back in the cast shadow. The cover is
+	 *  brass. The podcast: the essays, read aloud. */
 	podden: { ljus: poddenLjus, mork: poddenMork },
-	/** A phone showing the app: the map of Scandinavia with the day's arc in brass, the prayer
-	 *  list under it, the screen a calm engraved mid-tone (near-black, it outweighed the band). */
+	/** A phone standing where a sundial's gnomon would, throwing its shadow across the
+	 *  hours; on its screen a horizon and the sun's arc. The dial plate is brass. The app:
+	 *  prayer times follow the sun. */
 	appen: { ljus: appenLjus, mork: appenMork },
-	/** The collected essays: one bound volume lying closed on the loose sheets it gathered,
-	 *  one band on its spine in brass — the front page's close (BookPod), in the podcast drawing's
-	 *  10rem column, so the page ends on the kind of object it opened with. */
+	/** Loose sheets falling in one curve into an open binding, its cover brass. The
+	 *  collected essays (BookPod), in the closing band's shared 10rem box. */
 	boken: { ljus: bokenLjus, mork: bokenMork },
-	/** A television on the wall of a Swedish mosque's plain entrance hall, a shoe shelf under
-	 *  it, a winter coat on its hook beside it; the screen dark, its list of the day's prayers
-	 *  suggested by rows, the current row in brass — Moskéskärm, beside the book in the front page's
-	 *  closing band (SkarmPromo), in the same 10rem column. */
+	/** A wall screen with five bars, the current one brass, over the shoes of the people
+	 *  inside: winter boots in a puddle of melted snow, trainers, a child's boot toppled
+	 *  over. Moskéskärm (SkarmPromo), beside the book in the closing band. */
 	skarmen: { ljus: skarmenLjus, mork: skarmenMork },
-	/** An open laptop with a conversation on its screen, a small round barometer standing
-	 *  beside it, the needle alone in brass — AI-barometern: the models' answers, measured.
-	 *  Wide, for the hub's opening and, under its words, the front page's room. Replaced the
-	 *  banjo barometer on a plank wall beside a rainy window (2026-11-21). */
+	/** A speech bubble standing as a dial: four needles agree and the fifth, in brass,
+	 *  points the other way. AI-barometern: five models, measured on one scale. Wide, under
+	 *  the words of the front page's room. */
 	barometernBred: { ljus: barometernBredLjus, mork: barometernBredMork },
-	/** The compact Quran stand used on the homepage. */
+	/** The open Quran on its folding stand, its shadow lying across a patch of sunlight
+	 *  from a lattice window that is not shown; the patch of eight-pointed stars is brass.
+	 *  Grunden, on the front page. */
 	grunden: { ljus: grundenLjus, mork: grundenMork },
 } satisfies Record<string, RitningPar>;

@@ -1,85 +1,100 @@
 # Ritningar
 
-The homepage uses these engravings. Section headers use type alone.
+The front page carries six drawings. Section headers use type alone.
 
-Each is drawn twice: `<name>.webp`, ink on white paper, for the light theme, and
-`<name>-mork.webp`, the same vignette cut as a white-line engraving on black, for the
-dark. On the page each paper is blended away into its ground (white multiplied, black
-screened), so there is no frame in either theme. Never invert one for the other: a
-tonal drawing inverted is a negative (the dark screen turns white).
+They are crayon lithographs in two colours, the type's ink and the site's brass, and each
+is built on one idea: a book wearing headphones (the podcast), a phone standing as a
+sundial's gnomon (the app), loose sheets falling into a binding (the collected essays),
+a screen over a row of winter shoes (Moskéskärm), a speech bubble as a dial where four
+needles agree and one does not (AI-barometern), the Quran on its stand in the light of a
+lattice window (Grunden). `src/lib/ritningar.ts` lists them.
 
-One drawing also goes to print: `aret-tryck.jpg` is `aret.webp` (the telescope turned to
-the new crescent) as a 760 px JPEG for the Ramadan sheet (`lib/bonetider/ramadan-pdf.ts`,
-which sizes it by the opening's height). Typst embeds a JPEG as it is but unpacks a WebP,
-43 kB against 385 kB in each of 272 PDFs. Remake it from the light drawing whenever that
-changes:
-`magick aret.webp -resize 760x -quality 82 -sampling-factor 4:2:0 -strip aret-tryck.jpg`.
+Each is drawn twice: `<name>.webp`, ink and brass on white paper, for the light theme,
+and `<name>-mork.webp`, the same drawing in chalk-white and brass on black, for the dark.
+On the page each paper is blended away into its ground (white multiplied, black
+screened), so there is no frame in either theme. Never invert one for the other: the
+dark one is redrawn, with what was black ink now a lit form and the cast shadow left as
+black paper inside a patch of lit ground.
+
+The other files in this folder (`aret`, `essaer`, `svar`, `bonetider` and the rest) are
+engravings from the series before, kept for the pages that might take a drawing again;
+none is placed. `aret-tryck.jpg` is `aret.webp` as a 760 px JPEG for the Ramadan sheet
+(`lib/bonetider/ramadan-pdf.ts`): Typst embeds a JPEG as it is but unpacks a WebP, 43 kB
+against 385 kB in each of 272 PDFs. It is still the engraving.
 
 ## Making one
 
-1. **Four to a sheet, one call.** Codex's image tool draws a landscape 3:2 sheet with
-   four vignettes in an invisible 2×2 grid (768×512 cells). Four drawn together share
-   one hand; drawn one by one they drift in weight. The reference attached to every call
-   is a sheet of the front page's closing band (podden, appen, boken, skarmen: the
-   drawings the user held up as the model on 2026-11-21), `-i`, so the prompt goes on
-   stdin with `-`. A drawing that is shown large is made alone at 1:1 with the same
-   reference: the Quran stand is about 500px wide on /vad-ar-islam/.
+`.claude/skills/ritning/scripts/rita.sh` carries the chain (`ljus`, `mork`, `spara`).
+What it does and why:
+
+1. **An idea, not an object.** The series before this one was six objects in their
+   default view, and six different media tried over them (2026-12-19) gave six icon sets
+   in six filters. What lifted the drawings was a sentence saying what the picture
+   claims: »prayer times follow the sun: the phone stands where the gnomon would«. The
+   motif file given to `rita.sh ljus` is that sentence, the picture it makes, and the one
+   thing that is brass.
+
+2. **One drawing a call, the series as its reference.** Codex's image tool draws one
+   drawing at 1:1 or 3:2. The four drawings of the closing band, on a sheet built from
+   the files in this folder, go with every call as Image 1, so the hand holds:
 
    ```bash
-   codex exec --skip-git-repo-check -s read-only -C <tmpdir> -i <reference-sheet>.png - < prompt.txt
-   # → ~/.codex/generated_images/<session id>/exec-*.png
+   codex exec --skip-git-repo-check -s read-only -c model_reasoning_effort=high -C <dir> -i <sheet>.png - < brief.txt
+   # → ~/.codex/generated_images/<session id>/*.png, one file per attempt
    ```
 
-2. **The brief.** Every prompt carries this block, then one line per cell naming the
-   object and its one brass thing:
+3. **The brief makes Codex its own art director.** It generates, judges the result
+   against a list of faults, and draws again with a sharper brief, three times at most.
+   Every attempt lands in the session's folder; look at all of them, the last is not
+   always the best.
 
    ```text
-   Create exactly one image with your image generation tool, then stop and reply with one short line.
-   Use case: illustration-story
-   Input images: Image 1 is a SHEET OF THIS SERIES — four engraved object vignettes (headphones on an open book, a phone, a closed book on loose sheets, a television in an entrance hall). Match its hand exactly: the same crisp wood-engraved line of even, deliberate weight, the same fine parallel-line tone, the same clean white lights, the same single flat brass accent — and above all the same way each drawing is ONE clear object (or a small group that reads as one thing) standing alone on the white paper, on a short strip of hatched ground with its soft cast shadow. Do not repeat its subjects.
-   Asset type: more small engraved object vignettes in the same series, for the section openings of a calm Swedish literary website about Islam, set in a warm serif typeface. Each is shown between 110 and 230 pixels tall beside the section's title, so it must read at a glance as the thing it is.
-   Style/medium: wood engraving in the manner of 19th-century book and catalogue xylography. Black ink on pure white paper. Crisp engraved lines of even weight; tone by fine parallel lines and short flicks; the lightest areas left clean white; a clean, bold silhouette that holds when small.
-   The object (important): each vignette shows its object seen whole, in a gentle three-quarter view at eye level, with NO setting: no landscape, no room, no wall, no window, no trees, no grass or flowers, no sky, no horizon. Under it only a short strip of hatched ground or table top with its cast shadow, fading out to the sides, exactly as in Image 1. Nothing else around it.
-   Restraint: engraved tone covers at most about half of the object; large surfaces stay mostly white with a few lines; never a dense hatched field.
-   Accent: exactly ONE flat muted brass-ochre (#b8862f) laid as a flat tint under the engraved lines, like a hand-coloured print, on the one small thing named for each drawing — not metallic, no shine, no highlight, no glow, no light rays, never a solid block — and nowhere else.
-   Everywhere: no people, no figures, hands or faces, no animals, birds or insects. No text, letters, numbers, signature, monogram or logos; anything that would carry writing or numerals is suggested by plain even strokes or plain tick marks only, never imitation letters or script. No paper texture, no paper edge, no border.
-   Composition: ONE landscape 3:2 sheet divided into four equal cells in a 2×2 grid. The grid is invisible: no lines, no borders. Each cell holds one separate vignette centred in it, filling it generously but with clear white margin; nothing crosses the sheet's vertical or horizontal centre line. Compose each object wider than it is tall where the object allows it. All four by the same hand, at the same scale of mark and density: a matched series.
-   Top left: … The <thing> alone is brass.
+   You are the illustrator AND your own art director. … generate … judge it hard against the brief.
+   If it shows ANY of the faults listed under REJECT, write a sharper brief … At most three attempts.
+   COMMISSION. One spot illustration for the front page of a Swedish literary publication about Islam,
+   printed on warm cream paper beside a serif headline … reproduced only 4 to 7 cm wide, so it must
+   read in one second: one strong silhouette, a few big shapes, a decisive light-dark design.
+   Image 1 is a sheet of four illustrations from the SAME series … Match its hand, medium, tool marks,
+   grain, black and ochre, and its degree of simplification … Do not repeat its subjects.
+   THE HAND. Mid-century autolithography: greasy lithographic crayon dragged over a grained plate,
+   solid brushed blacks, scratched-out white lines; flat ochre shapes overprinted as a second plate.
+   THE IDEA. <the motif file>
+   PALETTE. Warm near-black ink and exactly one second colour, a muted brass-ochre (#b8862f) …
+   RULES. Things only: no people, hands, faces, figures, animals or birds. No text, letters, numerals …
+   never imitation letters or imitation Arabic script. Background pure flat white to all four edges …
+   REJECT if: it reads as an icon, clip-art, sticker, logo or stock art; the object sits centred and
+   symmetrical in a default view; the idea is not readable at thumbnail size; …
    ```
 
-3. **The dark sheet** is an edit of the light one, so every line keeps its place. The
-   band's own dark drawings, on a sheet, go with it as the second image:
+4. **The dark drawing** is an edit of the light one, so every contour keeps its place.
+   One of the series' dark drawings goes with it as Image 2. The brief says what a
+   negative would get wrong: black ink becomes a lit chalk-white form, brass stays brass,
+   paper-white parts stay brightest, and the cast shadow is left as black paper inside a
+   soft patch of lit ground.
 
-   ```text
-   Use case: style-transfer
-   Input images: Image 1 is the EDIT TARGET — wood-engraved object vignettes in black ink on white paper. Image 2 is a sheet of the same series already cut as white-line engravings on black — match its translation exactly.
-   Primary request: redraw Image 1 as the same vignettes engraved as WHITE-LINE engravings printed in warm white ink on pure black paper, by the same hand … keep each one standing on its short strip of hatched ground.
-   How to translate: the engraved lines now carry the LIGHT, not the shadow. Lit surfaces are fine white lines laid close; shadows are left as black paper; hollows, undersides and dark screens stay black; open pages and paper are the brightest things … This is NOT a photographic negative. <what stays dark and what is brightest, per vignette>
-   ```
-
-4. **A detail is fixed by editing the cell**, not by drawing again: crop the cell, attach
-   it, name the change and say »keep everything else exactly«. The phone's screen
-   (near-black, the heaviest mark in the band, re-cut as a mid-tone, 2026-11-07) and the
-   sundial (a row of letter-like marks on its plinth removed, and engraved lines laid over
-   its gnomon, a flat brass cut-out that read as a sticker, 2026-11-21) were made this way.
-
-5. **Processing**, per cell: flatten on white (black for the dark),
-   re-ink the engraving in the type's own colour — the grey to `+level-colors
-   '#1a1914',white` after `-level 0%,93%,0.95`, the dark sheet to `black,'#e8e5e0'` after
-   `-level 6%,100%,1.15` — and lay the brass back over it unchanged (the pixels with HSL
-   saturation over 24 %, opened and feathered); `-fuzz 3% -trim`; a 32px border in the
+5. **Processing**: flatten on white (black for the dark); re-ink the grey in the type's
+   own colour (`+level-colors '#1a1914',white` after `-level 0%,96%`; the dark to
+   `black,'#e8e5e0'` after `-level 7%,100%`); lay the brass back over it from the
+   original, shifted to the site's token (`-modulate 101,82,101`, the dark
+   `108,74,101` for `#c89a48`), through a mask of the pixels with HSB saturation over
+   38 % (HSL counts the cream of a page as saturated); `-trim`; a 32px border in the
    paper's colour; WebP q86. The corners must read 255 and 0, or the paper shows as a
-   square on the page. The four drawings of the front page's closing band (podden, appen,
-   boken, skarmen) are then stood on a square of their own paper, on their foot
-   (`-gravity south -extent`), so the four share one box and one foot line.
+   square on the page. The four drawings of the closing band are then stood on a square
+   of their own paper, on their foot, so they share one box and one foot line.
 
-6. **Look before saving**, at the size it is shown: 135px tall multiplied on `#fff6e8`,
-   and screened on `#1d1912`, and then swapped into the real page. Reject a person or
-   animal, letters or pseudo-script (zoom on plinths, labels and page headings: the
-   sundial's plinth carried a row of them), more than one brass thing, brass as a solid
-   block or as metal, scenery around the object, and anything that reads as clip-art.
-   Mean ink belongs inside the series' band (6.6–18.7 % for the light files on
-   2026-11-21).
+6. **Look before saving**, in the page: both themes, 1440 and 390
+   (`.claude/skills/ritning/scripts/kolla.mjs /`). Reject a person or animal, letters or
+   pseudo-script (zoom on pages, screens and dials), brass anywhere it was not named, a
+   six-pointed star in a pattern, and a subject too small to read at 112px.
+
+## Before: the engravings (2026-11-07 – 2026-12-19)
+
+The series was wood-engraved object vignettes after 19th-century catalogue xylography:
+one object alone on a strip of hatched ground, one small brass accent, four to a sheet.
+Held against »would the Financial Times run it?« on 2026-12-19 they were competent and
+anonymous: even grey hatching, the default view of each object, no idea, and at 160px
+the hatching turned to fuzz beside the page's type. The brief and the processing of that
+series are in this file's history (`git log -p`), and so are its files.
 
 ## Before: the scenes (2026-11-07 – 2026-11-21)
 
