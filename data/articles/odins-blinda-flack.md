@@ -4,8 +4,8 @@ publishedAt: "2026-02-26T12:00:00.000Z"
 wordCount: 1953
 qualityScore: 8.9
 description: "Ett öga ligger på botten av Mimers brunn, pantsatt av Odin själv i utbyte mot en klunk av all världens visdom. Snorre Sturlason nedtecknade myten i *Prosaeddan* – men den fråga som sällan ställs är varför den högste guden lämnade brunnen som precis samma gud han var när han kom."
-imageAlt: "En pappa och hans dotter i mörk hijab går längs en stig vid foten av gravhögarna i Gamla Uppsala i skymningen. Flickan pekar upp mot högen, som avtecknar sig mot den sista orange randen på himlen."
-imageCaption: "Gravhögarna i Gamla Uppsala en vinterkväll. Ett barn frågar vad som en gång dyrkades här."
+imageAlt: "Rakt ned i en gammal stensatt brunn med mossa och ormbunkar i fogarna. Två händer i stickade vantar vilar på kanten, och långt nere i det mörka vattnet syns silhuetten av ett barns huvud mot himlen, bruten av ringarna efter en fallande droppe."
+imageCaption: "En gammal gårdsbrunn. Det räcker med en droppe för att spegelbilden ska gå sönder."
 category: "Norden"
 ---
 Ett öga ligger på botten av Mimers brunn. Det har legat där sedan tidernas gryning, pantsatt av den högste guden själv i utbyte mot en klunk av det vatten som bär all visdom och allt förstånd. Episoden tolkas nästan alltid som en historia om kunskapens pris. Odin betalade dyrt och fick vad han sökte.

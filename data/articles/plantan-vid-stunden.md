@@ -6,8 +6,8 @@ qualityScore: 8.5
 description: "Kolonilotterna i Dalen i Enskede hotas av rivning, och i Göteborg ska över tusen lotter bli åretruntboenden. Profeten ﷺ sade att den som håller en planta i handen när Stunden kommer ska plantera den. En trädgård är ett anförtrott gods, inte mark som väntar på något bättre."
 audioFile: "plantan-vid-stunden.mp3"
 audioDuration: 783
-imageAlt: "Utblick genom ett gammalt fönster över en stadsodling i skymning, med ett blommande träd, kolonilotter och hyreshus i bakgrunden."
-imageCaption: "Plantan sätts i jorden trots allt – kolonilotten i kvällsljuset."
+imageAlt: "En äldre man i keps och lappad blå arbetsjacka står på knä på en bräda i sin kolonilott och trycker ned en sättlök i jorden, alldeles intill en mätpinne med orange band. En rad likadana pinnar går tvärs över landet, och bakom stugorna står en grävmaskin framför nybyggda flerfamiljshus."
+imageCaption: "Mätpinnarna står redan i landet. Han sätter löken ändå."
 category: "Skapelsen"
 ---
 Koloniföreningen Dalen i Enskede har odlats utan avbrott sedan tidigt nittonhundratal. Nu hotas den av rivning för bostadsbygge. I Göteborg planerar staden att omvandla över tusen lotter till åretruntboenden. Köerna till de återstående platserna är tio till tjugo år långa. Sju av tio svenskar oroar sig för klimatet. Färre än två procent av oss har tillgång till en jordbit att vårda.[^1]

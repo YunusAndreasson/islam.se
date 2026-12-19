@@ -6,8 +6,8 @@ qualityScore: 8.9
 description: "Silvertärnan väger hundra gram och flyger 70 000 kilometer om året. Sverige har byggt ett samhälle där varje risk ska försäkras bort, och tilliten har krympt i samma takt. Profeten ﷺ pekade på fåglarna, som ger sig av hungriga på morgonen och kommer hem mätta."
 audioFile: "silvertarnans-hijra.mp3"
 audioDuration: 566
-imageAlt: "En silvertärna med upplyfta vingar svävar över isflak och snöklädda berg i ett polart skymningsljus."
-imageCaption: "Silvertärnans hijra – pol till pol, ett öga vänt mot horisonten."
+imageAlt: "En silvertärna med svart hätta och röd näbb hålls stilla i en ringmärkares väderbitna hand, medan den andra handen klämmer åt en liten metallring runt fågelns ben med en tång. I bakgrunden syns grått hav och en anteckningsbok på klippan."
+imageCaption: "Hundra gram, hållna i en halv minut. Sedan fortsätter resan."
 category: "Skapelsen"
 ---
 Hundra gram. En hjärna stor som en ärta. Varje höst lämnar silvertärnan Arktis och flyger till Antarktis – 70 000 kilometer om året, den längsta kända flytten i djurriket.[^1] Under resan sover den troligen med halva hjärnan i taget: ett öga öppet mot horisonten, det andra slutet.[^2] Sedan vänder den och gör allting igen.

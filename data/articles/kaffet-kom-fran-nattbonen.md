@@ -5,8 +5,8 @@ wordCount: 4155
 qualityScore: 8.6
 description: "I Aden vid mitten av 1400-talet drack man kaffe för att orka vaka i nattens bön. Till Sverige kom koppen men inte vakan – och hos Ibn Taymiyya mäts det tillåtna efter vad det tränger undan."
 category: "Samhälle"
-imageAlt: "Ett platt tak i gamla Sanaa i gryningen. Till vänster står en man i vit dräkt och lindad huvudduk i bön på en matta, sedd bakifrån med händerna på bröstet och huvudet sänkt. På den låga muren bredvid honom står en kaffekanna och en liten kopp. Bakom reser sig stadens tornhus av tegel och sten med vita gipsband kring fönstren mot en mörkblå himmel och berg i fjärran; några fönster lyser."
-imageCaption: "Gryningsbön på ett tak i gamla Sanaa, med kaffekannan på muren."
+imageAlt: "Fem män sitter på en grön bönematta i en moskélokal om natten. En äldre man med lindad huvudduk pumpar kaffe ur en termos i en liten kopp som en sömnig ung man håller fram, och en annan har somnat mot väggen. På mattan står en bricka med koppar och en påse dadlar."
+imageCaption: "Sista tredjedelen av natten i en svensk moské. Kaffet kommer ur en pumptermos och gör samma tjänst som i Aden på 1400-talet."
 ---
 Sommaren 1685 kom omkring 425 gram kaffe från Amsterdam till Göteborg. Uppgiften finns i handlingar som förvaras i Landsarkivet i Göteborg, och sändningen räknas som det första belagda kaffet i Sverige.[^1] Mängden var mindre än ett vanligt kaffepaket i dag, och kaffet såldes till en början på apotek.
 

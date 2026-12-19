@@ -91,7 +91,7 @@ related:
   - "de-rattledda-kaliferna"
   - "erovringen-av-mecka"
   - "vad-var-hijra"
-imageAlt: "En man i mörk rock står ensam på en kal klippa ovanför en vid skogsdal i storm, sedd bakifrån och lutad mot vinden. Regnet drar fram över dalen, och under molnen bryter ett band av ljus fram vid horisonten."
+imageAlt: "I en källarlokal med boxningsring står en ung man i svettig t-shirt med pannan lutad mot en sliten sandsäck och handskarna hängande längs sidorna. I bakgrunden rullar en tränare ihop en handlinda."
 essays:
   - "lejonet-i-hjartat"
   - "ormboet-i-hjartat"

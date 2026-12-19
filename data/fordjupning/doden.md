@@ -88,7 +88,7 @@ essays:
   - "skelettet-som-holl"
   - "plantan-vid-stunden"
 heroEssay: "stillheten-fore-slutet"
-imageAlt: "En begravningsbön i snön på en svensk kyrkogård en vintereftermiddag: en obruten rad män i mörka rockar står sedda bakifrån, och framför dem står imamen ensam vid båren, som är täckt med ett mörkgrönt tyg. Runt omkring står björkar och granar, och över trädtopparna ligger ett sista band av ljus."
+imageAlt: "Närbild av män som bär en bår av ljust trä under ett grönt sammetstäcke över en kyrkogård i snöblandat regn. En äldre man med vitt skägg och stickad mössa håller handen mot bårens hörn, och en ung man har just tagit tag bredvid honom."
 ---
 
 **Döden** är i islam den punkt där själen tas tillbaka av Gud, kroppen återlämnas till jorden och den avlidne träder in i ett mellantillstånd som varar fram till uppståndelsen. Koranen säger i tre nästan identiska verser att varje människa skall smaka döden, och knyter det genomgående till en räkenskap bortom graven. Döden framställs som något skapat: Gud har låtit både död och liv bli till för att pröva människorna.

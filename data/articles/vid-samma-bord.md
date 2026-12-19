@@ -6,8 +6,8 @@ qualityScore: 8.6
 description: "Ingen skulle ställa den frågan, men om svensk och muslim ställs den gång på gång, som om tron gick i blodet. Sverige lagstiftade i mer än trehundra år om tro som medborgerlig gemenskap, medan islams grundtexter avskaffade härkomst som grund för rang. Misstanken skapar till sist den grupp den varnar för."
 audioFile: "vid-samma-bord.mp3"
 audioDuration: 1194
-imageAlt: "Två män samtalar över kaffe vid ett köksbord i vinterljus, med ett inramat vinterfotografi på väggen och ett svenskt flerfamiljshus utanför fönstret."
-imageCaption: "Ett kök i vinterljus. Den som redan sitter vid bordet får sällan frågan om han hör hemma där."
+imageAlt: "I omklädningsrummet i en ishall står en skäggig pappa med vit kalott under jackans luva på knä och drar åt snörena på sin sons skridsko med båda händerna. Pojken sitter på bänken i full hockeyutrustning och gäspar stort bakom hjälmgallret, och bredvid honom ångar en pappmugg med kaffe."
+imageCaption: "Klockan sex en lördagsmorgon i ishallen. Skridskorna ska sitta hårt."
 category: "Samhälle"
 ---
 Kan man vara svensk och muslim? Frågan återkommer i svensk offentlighet så regelbundet att den knappt längre behöver något att haka upp sig på. Den ställs i tidningar, i partiprogram, i kommentarsfält, ibland vänligt och ibland inte, men alltid med samma underförstådda premiss: att svaret är osäkert, att det behöver utredas, att någon någonstans måste redovisa bevis.

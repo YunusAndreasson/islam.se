@@ -4,8 +4,8 @@ publishedAt: "2026-03-08T12:00:00.000Z"
 wordCount: 1237
 qualityScore: 8.9
 description: "Völuspá och IPCC beskriver undergångar som liknar varandra. I Ragnarök skiljer elden det ruttna från det som ska leva vidare, men klimatångestens undergång lovar ingenting efteråt. I Koranen slutar världen med att skapelsen återställs."
-imageAlt: "Hopkurad, trasig gestalt sitter på en kullfallen stam vid en halvfrusen flod i ett ödelagt vinterlandskap med döda träd och en blek låg sol."
-imageCaption: "Fimbulvintern – tre vintrar utan sommar, världen före slutet."
+imageAlt: "En glaciolog i röd jacka står på knä på en glaciär och mäter med tumstock längs en smältstav av aluminium. En blå tejpremsa högt upp på staven visar var isytan låg tidigare. Bredvid rinner en smältvattenbäck, och längre bort står fler stavar."
+imageCaption: "Tejpen på staven visar var isen låg i början av sommaren."
 category: "Norden"
 ---
 Tre vintrar utan sommar. Bröder som dödar varandra för småpengar. Solen svartnar, stjärnorna faller, elden slukar allt.

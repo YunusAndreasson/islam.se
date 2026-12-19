@@ -4,8 +4,8 @@ publishedAt: "2026-11-20T21:04:56.184Z"
 wordCount: 3318
 qualityScore: 8.6
 description: "Ibn Taymiyya skrev att ju längre norrut ett land ligger, desto längre är dess natt om vintern, och att det som fattas i sommarnatten läggs till vinternatten. I Stockholm blir då den korta decemberdagen en kort fasta och den långa natten tid att stå i bön."
-imageAlt: "En äldre man i lång mörk rock och pälsmössa går ensam genom nysnö mellan mörka hyreshus en decembermorgon. Snön faller i ljuset från en gatlykta, och framför honom lyser fönstren och den välvda dörren i en liten moské."
-imageCaption: "Klockan sex en decembermorgon, och det är fortfarande natt. Spåren i snön leder till fajr."
+imageAlt: "En lärare i mörk hijab och mönstrad kofta står vid fönstret i ett tomt klassrum med en halvskalad clementin i händerna och ser solen gå ner bakom röda trähus i snön. Stolarna står uppställda på bänkarna, och i fönstret hänger snöflingor av papper."
+imageCaption: "Skoldagen är slut, och solen går ner strax före tre. Clementinen är redan halvskalad."
 category: "Skapelsen"
 ---
 Måndagen den 21 december går solen ned över Stockholm kl. 14.48. Det är maghrib enligt islam.se:s bönetider, och arbetsdagen är inte slut. Gatlyktorna tänds medan kontoren ännu är fulla. ʿIshāʾ infaller kl. 17.21, fajr först kl. 06.10 nästa morgon. Från maghrib till fajr är det drygt femton timmar, årets längsta natt.

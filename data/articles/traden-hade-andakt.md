@@ -6,8 +6,8 @@ qualityScore: 8.7
 description: "I David Ramms arv avundas Dan Andersson träden, som har andakt medan människan bara har oro. Koranen håller med om att allt skapat prisar Gud. Men den ger också människan det Andersson saknade, ett sätt att själv svara."
 audioFile: "traden-hade-andakt.mp3"
 audioDuration: 498
-imageAlt: "En ensam kolare sitter vid en glödande, rykande kolmila i en skogsglänta under stjärnhimlen om natten."
-imageCaption: "Kolvaktaren i natten – och träden runt omkring i andakt."
+imageAlt: "En skogsväg efter ett tungt snöfall. En rad björkar har böjts i höga bågar av snön, med kronorna mot marken, medan granarna bakom står raka. Nere till vänster kommer en äldre man på spark och ser upp mot dem."
+imageCaption: "Efter snöfallet står björkarna böjda med kronorna mot marken."
 category: "Skapelsen"
 ---
 Kolvaktaren sitter ensam i natten och lyssnar. Runt honom arbetar elden sakta under milan; ovanför honom står stjärnorna orörliga på sina banor. Och träden – träden har andakt. Dan Andersson skrev det i *David Ramms arv* med en bitterhet som bara den hör som läser noga:

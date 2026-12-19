@@ -90,7 +90,7 @@ related:
   - "vad-ar-sunna"
   - "vad-sager-islam-om-vidskepelse"
   - "vad-ar-hajj"
-imageAlt: "En far och hans son står vid räcket på en balkong i en förort i skymningen, sedda bakifrån. Fadern pekar mot nymånens tunna skära lågt över taken och björkarna, och bakom dem lyser rummet varmt."
+imageAlt: "På översta planet i ett parkeringshus i skymningen står en grupp män och pojkar och spanar mot den rosa västhimlen över höghusen. En äldre man i vit kalott ser i kikare, en pojke på sin pappas axlar pekar, och en tonåring håller upp mobilen."
 essays:
   - "silvertarnans-hijra"
   - "nar-natten-inte-faller"

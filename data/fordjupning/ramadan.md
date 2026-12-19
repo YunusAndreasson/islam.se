@@ -83,8 +83,8 @@ essays:
   - "nar-natten-inte-faller"
   - "ljusa-bla-natt"
   - "tid-till-salu"
-imageAlt: "Familj som bryter fastan vid ett dukat bord i levande ljus, med blå vinterskymning utanför fönstret"
-imageCaption: "Iftar en vinterkväll. Ramadan infaller i Sverige de närmaste två decennierna i vinterhalvåret, när fastedagen är kortare här än i Mecka."
+imageAlt: "Ett kök där fönstret är täckt med aluminiumfolie. En man lyfter på kanten och får en strimma sol över ögonen, och ljuset faller som en rand över bordet, där en pojke har somnat med huvudet på armarna bredvid en gryta, vattenglas och ett fat dadlar."
+imageCaption: "Nära midnatt en sommar norr om polcirkeln, och solen är fortfarande uppe. De närmaste två decennierna infaller ramadan i Sverige i vinterhalvåret, när fastedagen är kortare här än i Mecka."
 ---
 
 **Ramadan** är den nionde månaden i den islamiska månkalendern, under vilken vuxna muslimer avhåller sig från mat, dryck och sexuellt umgänge från gryningen till solnedgången. Fastan är en av islams fem pelare, föreskriven i Koranens andra sura och bindande för världens omkring två miljarder muslimer.

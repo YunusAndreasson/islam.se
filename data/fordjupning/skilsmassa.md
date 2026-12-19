@@ -91,7 +91,7 @@ related:
   - "islams-syn-pa-kvinnan"
   - "vad-ar-en-kadi"
   - "vad-ar-sunna"
-imageAlt: "En kvinna i svart hijab och lång grå kappa står ensam på den snöiga stentrappan utanför en tingsrätt, med ett vikt papper i den behandskade handen, och ser ut över den tomma gatan."
+imageAlt: "En regnig bensinstation. Ett litet barn i röd regnjacka, med ryggsäck och en tygkanin släpande i handen, går över den blanka asfalten från en bil till en annan. Vid den ena står en man med handen på bildörren, vid den andra en kvinna i grå hijab med armarna i kors. Ingen av dem ser på den andra."
 essays:
   - "domaren-utan-svard"
   - "rattigheterna-utan-grund"

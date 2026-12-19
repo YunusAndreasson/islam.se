@@ -90,7 +90,7 @@ related:
   - "tro-och-handling-i-islam"
   - "vad-ar-ghusl"
   - "aktenskap-i-islam"
-imageAlt: "En ung kvinna i ljus hijab står bredvid en äldre kvinna i svart hijab i en moskés bönerum och lyfter händerna för att börja bönen som hon. Den äldre kvinnan ser på henne och ler, och vinterljus faller in genom fönstret."
+imageAlt: "En ung kvinna med fräknar ser sig i hallspegeln medan hon fäster en grön hijab, med en knappnål mellan läpparna. En äldre kvinna i svart rättar till tyget vid hennes kind. På hyllan under spegeln ligger nycklar, en cykelhjälm och ett par stickade vantar."
 essays:
   - "strindbergs-enda-steg"
   - "det-han-letade-efter"

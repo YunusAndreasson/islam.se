@@ -89,7 +89,7 @@ related:
   - "vad-ar-sunna"
   - "vad-ar-sharia"
   - "vad-ar-koranen"
-imageAlt: "En äldre lärd med vitt skägg och vit kalott sitter på en kudde vid en uppslagen bok på ett bokstöd av trä och pekar på ett ställe i texten, medan tre unga män sitter tätt omkring honom och lyssnar. En lampa lyser över dem, och bakom står bokhyllor."
+imageAlt: "En järnbro med gamla lyktstolpar över en bred, disig flod. På bron går skolpojkar, en man med en kärra apelsiner, en cyklist och äldre män åt båda hållen, och nedanför kastar en fiskare sitt nät från en liten båt. På den bortre stranden skymtar palmer."
 essays:
   - "alis-princip"
   - "ater-ni-var-for-sig"

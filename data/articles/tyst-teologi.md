@@ -4,8 +4,8 @@ publishedAt: "2026-03-04T12:00:00.000Z"
 wordCount: 1234
 qualityScore: 8.7
 description: "Katedralen berättar. Helgon blickar ner från nischerna, glasmålningar upprepar frälsningshistorien scen efter scen, skulpturer gestikulerar i sina arkader. Väggarna talar – de förkunnar, förklarar, övertygar. Moskén tiger. Inga helgon. Ingen berättelse i sten. Ingen avbild av det heliga."
-imageAlt: "En man ber med pannan mot mattan i en källare. Genom fönstret syns benen på en förbipasserande."
-imageCaption: "Genom källarfönstret faller ljuset från gatan."
+imageAlt: "En rad män står axel mot axel i bön i en liten moské, sedda bakifrån, och imamen står ensam framför dem i en tom nisch i den vita väggen. Den låga vintersolen kastar deras skuggor högt upp på väggen, som i övrigt är helt kal."
+imageCaption: "Väggen är tom. De enda gestalterna på den är skuggorna av dem som ber."
 category: "Koranen"
 ---
 Katedralen berättar. Helgon blickar ner från nischerna, glasmålningar upprepar frälsningshistorien scen efter scen, skulpturer gestikulerar i sina arkader. Väggarna talar – de förkunnar, förklarar, övertygar.

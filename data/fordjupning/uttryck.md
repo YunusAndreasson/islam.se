@@ -91,7 +91,7 @@ related:
   - "vad-ar-odet-qadar"
   - "sa-ber-man-steg-for-steg"
   - "vad-ar-sunna"
-imageAlt: "Två tonårspojkar i dunjackor sitter högt upp på en klätterställning på en snöig skolgård i skymningen. Den ena skrattar med handen mot hjärtat, den andra vänder sig mot honom, och bakom dem lyser skolans fönster."
+imageAlt: "På en slaskig skolgård står en flicka i rosa hijab med slutna ögon, hakan i vädret och pekfingret mot himlen, den andra handen i vit vante mot bröstet. Hennes kamrat i mörkblå hijab håller i hennes arm och viker sig av skratt, och bakom dem leker andra barn i snön."
 essays:
   - "tungans-fastning"
   - "det-tungan-inte-nar"

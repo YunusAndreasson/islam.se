@@ -92,7 +92,7 @@ essays:
   - "kompassnalens-moske"
   - "skogen-ar-inte-min-kyrka"
   - "samma-stjarnhimmel"
-imageAlt: "Man sedd bakifrån i skuggan av en pelare blickar mot Kaba på den nästan tomma marmorgården i gryningen"
+imageAlt: "På ett våningsplan av rå betong i ett moskébygge spänner en äldre man i virkad kalott och en byggarbetare i varselväst ett slagsnöre mellan sig, och en rak linje av blått kritdamm ligger över golvet. I förgrunden ligger en kompass och en planritning, och genom fönsteröppningarna syns en småstad."
 ---
 
 **Kaba** är den kubformade stenbyggnaden mitt i al-Masjid al-Haram i Mecka. Världens muslimer vänder sig mot den i den dagliga bönen och vandrar sju varv runt den under vallfärden. Byggnaden är knappt tretton meter lång, elva bred och drygt tretton hög.[^1] Den är täckt av en svart, guldbroderad duk som byts varje år, dörren sitter drygt två meter över marken, och i det östra hörnet är Svarta stenen infattad i silver. Nycklarna förvaltas av släkten Banu Shayba.

@@ -6,8 +6,8 @@ qualityScore: 8.6
 description: "Gunnar på Hlíðarendi vände om fast han visste att det skulle kosta honom livet, och han gjorde det utan ångest. Nornorna hade redan avgjort hans öde. Islam ger den troende samma ro, men den som har avgjort utgången är den Barmhärtige."
 audioFile: "vikingarna-hade-inte-angest.mp3"
 audioDuration: 411
-imageAlt: "Närbild på en ärrad vikingakrigare med flätat hår och pälsmantel, med långskepp och en dimmig fjord i bakgrunden."
-imageCaption: "Lugnet kom inte av okunskap – krigaren som visste var han stod."
+imageAlt: "En gråskäggig skeppare i isländsk ylletröja står vid ratten i en sliten styrhytt med en emaljmugg i handen, medan en våg slår över hela rutan framför honom."
+imageCaption: "En våg slår över hela rutan. Skepparen har ratten i ena handen och muggen i den andra."
 category: "Norden"
 ---
 Gunnar på Hlíðarendi, dömd till landsflykt, vänder sig i sadeln och ser ut över sin gård. Ängarna lyser klarare än någonsin. Han stiger av hästen och stannar – väl medveten om att beslutet kostar honom livet.

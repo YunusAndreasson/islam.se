@@ -86,7 +86,7 @@ related:
   - "vad-ar-domedagen"
   - "vad-ar-sharia"
   - "vad-ar-en-moske"
-imageAlt: "En höstmorgon på en kyrkogård sänker män på knä ned en kropp svept i vitt tyg i graven med remmar, utan kista. Bakom dem står tre män med händerna lyfta i bön, och mellan björkarna syns raderna av enkla gravstenar."
+imageAlt: "Vid en nygrävd grav en vinterdag släpper en pojke i mörk rock och stickad mössa en näve jord ur sin öppna hand. Två män bredvid honom håller var sin näve jord beredd, en spade står i jordhögen, och snön ligger i fläckar på marken."
 essays:
   - "somnens-lilla-dod"
   - "stillheten-fore-slutet"

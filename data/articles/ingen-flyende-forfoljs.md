@@ -5,8 +5,8 @@ wordCount: 2584
 qualityScore: 8.7
 description: "År 1678 gav Karl XI order om att Örkeneds socken skulle brännas och dess vapenföra män avrättas. Snapphanarna räknades som rövare, och med det ordet var straffet redan bestämt. Islamisk rätt skilde noga mellan stråtrövare och upprorsmän – den som flydde från ett uppror fick inte förföljas."
 seoDescription: "Snapphane eller friskytt? Muslimska rättslärde byggde ett prov som avgör saken utan att fråga vem som har rätt – och Karl XI:s Skåne saknade det."
-imageAlt: "Tre beväpnade män i trasiga kläder i en dimmig granskog; den främste sitter på huk bakom ett mossbevuxet stenblock med musköten i handen."
-imageCaption: "Beväpnade män i Göingeskogen. Vad de skulle kallas avgjordes någon annanstans."
+imageAlt: "På en parkering står en man klädd som en snapphane från 1600-talet, i slokhatt, grå vadmalsrock och höga stövlar och med en musköt på ryggen, vid bakluckan på sin kombi. Han äter en kanelbulle ur en papperspåse och läser på mobilen genom läsglasögon. Längre bort går två andra män i tidsdräkt."
+imageCaption: "Paus i ett historiskt spel om snapphanarna. Musköten hänger kvar på ryggen."
 category: "Rättvisa"
 audioFile: "ingen-flyende-forfoljs.mp3"
 audioDuration: 965

@@ -6,8 +6,8 @@ qualityScore: 8.9
 description: "Swedenborg kartlade hjärnan hundra år före sin tid men hittade aldrig punkten där kött blir medvetande. Koranen skiljer i en halv vers mellan skapelsen och befallningen, och själen hör till befallningen. Att forskningen inte finner den är ingen brist hos forskningen."
 audioFile: "det-han-letade-efter.mp3"
 audioDuration: 452
-imageAlt: "Medelålders man med halsduk sitter ensam vid ett regnigt kaféfönster om kvällen och blickar ut, kaffekoppen i händerna."
-imageCaption: "Vid kaféfönstret, med kaffet framför sig och tankarna någon annanstans."
+imageAlt: "Den åttkantiga anatomiska teatern sedd uppifrån. Branta läktare av trä med svarvade räcken sluter sig i ringar ned mot ett litet dissektionsbord, där en pojke i röd jacka står med händerna mot bordsskivan och ser rakt upp."
+imageCaption: "Anatomiska teatern i Gustavianum i Uppsala, byggd på 1660-talet för offentliga dissektioner. AI-genererad illustration."
 category: "Livsfrågor"
 ---
 Snitten var felfria. Emanuel Swedenborg böjde sig över öppnade skallar på 1740-talet med en kartografs tålamod och en ingenjörs blick. Han betraktade hjärnan som hans samtida betraktade urverk – varje del hade en uppgift, och uppgiften kunde avläsas ur formen. Med den principen lokaliserade han motoriska centra hundra år före sin tid, tillskrev cerebrospinalvätskan en roll ingen annan anade, skilde hjärnbarkens regioner från bestämda förmågor med en precision som inte skulle överträffas förrän långt in på 1800-talet.[^1]

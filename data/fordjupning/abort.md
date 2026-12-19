@@ -100,7 +100,7 @@ essays:
   - "skapad-ur-ingenting"
   - "plantan-vid-stunden"
   - "lagen-ingen-skrev"
-imageAlt: "Kvinna i sjal vid ett köksbord med en obruten anteckningsbok och en kall kopp, framför ett fönster mot kala vinterträd"
+imageAlt: "Ett väntrum med tomma stolar och en krukväxt i fönstret. En kvinna i svart kappa och grå sjal och en man i mörk jacka sitter bredvid varandra, utan att ansiktena syns. Hon håller en nummerlapp i ena handen, och hans hand ligger sluten över hennes andra på armstödet."
 ---
 
 **Abort** är ett avsiktligt avbrytande av en graviditet, till skillnad från missfall, som inträffar utan ingrepp. I den islamiska rättstraditionen behandlas frågan under termerna *ijhād* och *isqāt*, och den har aldrig besvarats med ett enkelt ja eller nej. Svaret beror på hur långt graviditeten har gått. De klassiska juristerna delade fosterutvecklingen i stadier och band den avgörande rättsverkan till en enda tidpunkt: den stund då själen blåses in i fostret, *nafkh al-rūh*.

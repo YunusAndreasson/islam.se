@@ -106,8 +106,8 @@ related:
   - "vad-ar-sharia"
   - "vad-ar-jihad"
   - "vad-ar-sunna"
-imageAlt: "Tom trästol ensam på stengolvet i en kal sal, i ett svagt ljus från ett högt fönster"
-imageCaption: "Ämbetet räknas från valet av Abū Bakr år 632 och avskaffades av Turkiets stora nationalförsamling den 3 mars 1924."
+imageAlt: "En väldig palatssal med förgyllda kolonner, kristallkrona och höga fönster, sedd uppifrån. Längst ned till höger moppar en ensam städare i blå rock parketten, och den fuktiga randen efter moppen löper i en båge över golvet."
+imageCaption: "Ämbetet räknas från valet av Abū Bakr år 632 och avskaffades av Turkiets stora nationalförsamling den 3 mars 1924. AI-genererad illustration av en tänkt osmansk palatssal."
 essays:
   - "alis-princip"
   - "domaren-utan-svard"
