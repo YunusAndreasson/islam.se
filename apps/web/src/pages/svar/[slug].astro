@@ -1,6 +1,7 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import { getImage } from "astro:assets";
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { getCollection, render } from "astro:content";
 import ArticleBody from "../../components/ArticleBody.astro";
 import ArticleMeta from "../../components/ArticleMeta.astro";
 import ArticleSection from "../../components/ArticleSection.astro";
@@ -12,7 +13,7 @@ import Kicker from "../../components/Kicker.astro";
 import Rattelse from "../../components/Rattelse.astro";
 import SectionLink from "../../components/SectionLink.astro";
 import Base from "../../layouts/Base.astro";
-import { type Article, getArticles } from "../../lib/articles";
+import { getArticles } from "../../lib/articles";
 import { requireBySlug } from "../../lib/content-refs";
 import { FAKTA_ART, FAKTA_IMAGE_BY_SVAR, FAKTA_SLUGS } from "../../lib/fakta";
 import { readingMinutes } from "../../lib/format";
@@ -63,13 +64,7 @@ export async function getStaticPaths() {
 	}));
 }
 
-type SvarEntry = CollectionEntry<"svar">;
-interface Props {
-	entry: SvarEntry;
-	related: SvarEntry[];
-	essays: Article[];
-	pillar: { slug: string; term: string } | null;
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { entry, related, essays, pillar } = Astro.props;
 const { data } = entry;

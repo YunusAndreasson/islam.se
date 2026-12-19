@@ -1,7 +1,7 @@
 ---
 title: "Skrev Muhammed Koranen själv? Vad islam säger"
 question: "Skrev Muhammed Koranen själv?"
-description: "Nej, och en enda koranvers avväpnar hela invändningen. Så förklarar klassisk islam vem som är Koranens verklige upphovsman – och varför profeten var olärd."
+description: "Enligt islam är Koranen Guds ord. Under 23 år tog profeten Muhammed emot uppenbarelserna genom ängeln Jibril, Gabriel."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-10-30T00:00:00Z"
 keywords:
@@ -58,7 +58,7 @@ essays:
   - "poesins-kapitulation"
 ---
 
-**Nej, profeten Muhammed skrev inte Koranen.** Enligt islam är Koranen Guds eget tal (*kalām Allāh*), ordagrant uppenbarat för Muhammed genom ängeln Jibril (Gabriel) under tjugotre år. Profeten var mottagaren och förmedlaren av budskapet – aldrig dess författare.
+**Nej, profeten Muhammed skrev inte Koranen.** Enligt islam är Koranen Guds eget tal (*kalām Allāh*), ordagrant uppenbarat för Muhammed genom ängeln Jibril (Gabriel) under tjugotre år.
 
 ## Vem är då Koranens upphovsman enligt islam?
 

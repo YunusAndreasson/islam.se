@@ -1,7 +1,7 @@
 ---
 title: "Vad är sufism? Islams mystik och dess gränser"
 question: "Vad är sufism?"
-description: "Sufism kallas ofta islams mystik – men ordet saknas i Koranen. Så skiljer klassisk islam själens rening från det som korsar gränsen till bidʿa och shirk."
+description: "Sufism är ett samlingsnamn för mystiska traditioner inom islam. Muslimska lärda är oense om vilka sufiska sedvänjor som har stöd i Koranen och sunna."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

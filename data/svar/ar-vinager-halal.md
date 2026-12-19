@@ -1,7 +1,7 @@
 ---
 title: "Är vinäger halal i islam? Ja, med ett förbehåll"
 question: "Är vinäger halal i islam?"
-description: "Ren ättika är halal och profeten Muhammed prisade den – men vin som blir vinäger följer en egen regel. Så skiljer islam på tillåten och otillåten vinäger."
+description: "Äppelcidervinäger är halal. När vin blir till vinäger gör flera rättsskolor skillnad mellan vin som surnar av sig självt och vin som någon avsiktligt gör vinäger av."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -40,7 +40,7 @@ related:
   - "vad-ar-sunna"
 ---
 
-**Vinäger är halal i islam.** Ren ättika och vinäger av äpplen eller korn är tillåtna enligt samtliga klassiska rättsskolor, och profeten Muhammed prisade uttryckligen ättikan som sovel. Det enda som kräver eftertanke är *vinäger* gjord på *vin*, eftersom vin (*khamr*) i sig är förbjudet.
+**Vinäger är halal i islam.** Ren ättika och vinäger av äpplen eller korn är tillåtna enligt samtliga klassiska rättsskolor, och profeten Muhammed prisade uttryckligen ättikan som sovel. Rättsskolorna är däremot oense om man får göra vinäger av vin, eftersom vin (*khamr*) är förbjudet.
 
 ## Är vinäger halal i islam?
 

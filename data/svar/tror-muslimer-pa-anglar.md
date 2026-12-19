@@ -1,7 +1,7 @@
 ---
 title: "Tror muslimer på änglar? Tron på al-malāʾika"
 question: "Tror muslimer på änglar?"
-description: "Ja – änglarna hör till islams sex trosartiklar, alltså till trons grund. Om vad de är skapade av, varför Iblīs räknas till jinnerna och vilka som nedtecknar människans ord."
+description: "Tron på änglarna är en av islams sex trosartiklar. Enligt Koranen har änglarna olika uppgifter. Några av dem skriver ner vad människor säger."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

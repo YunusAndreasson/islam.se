@@ -216,7 +216,7 @@ Avvecklingen av den konfessionella rättsordningen tog lång tid. Religionsfrihe
 
 Den svenska ordningen var en statskyrka: en och samma statsmakt stiftade lagen om tron, tillsatte prästerskapet och avvecklade till sist det den själv hade infört. *Fiqh* växte fram hos enskilda lärda vid sidan av statsapparaten och har aldrig haft ett organ med den befogenheten. Frågan om vad de islamiska källorna kräver avgörs därför på andra grunder.
 
-## Invändningarna mot sharia
+## Ryms flera rättssystem i samma stat?
 
 Den vanligaste invändningen är att sharia i sig utesluter pluralism. Europadomstolen formulerade den i Refah-domen 2003: sharia, som troget speglar de dogmer och gudomliga regler religionen fastställt, är stabil och oföränderlig, och principer som politisk pluralism eller den ständiga utvecklingen av offentliga friheter har ingen plats i den.[^39] Domen prövade ett parti som ville införa rättslig pluralism i Turkiet, och slutsatsen om partiet var rimlig. Premissen om sharia var det inte. Ibn Khaldun, al-Qurtubi och al-Māwardī beskriver alla en tradition som förutsätter oenighet, kräver vägning och belönar den domare som anstränger sig och ändå dömer fel. Europadomstolen tog de moderna staternas kodifierade strafflagar och kallade dem traditionen.
 

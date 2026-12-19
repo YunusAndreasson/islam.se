@@ -1,7 +1,7 @@
 ---
 title: "Hur blir man muslim? Shahada steg för steg"
 question: "Hur blir man muslim?"
-description: "Trosbekännelsen uttalad med uppriktig mening är allt som krävs: ingen ceremoni, inget vittne, inget intyg. Här står orden, avsikten bakom dem och de steg som följer efteråt."
+description: "Du blir muslim när du uttalar trosbekännelsen och menar det du säger. Du kan göra det på egen hand utan vittnen."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

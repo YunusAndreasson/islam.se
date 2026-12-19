@@ -1,7 +1,7 @@
 ---
 title: "Halal och haram: vad som är tillåtet – och vem som avgör det"
 term: "Halal och haram"
-description: "Koranen förbjuder fem ting och tillåter allt annat. Ur den korta listan har det vuxit fram ett världsomspännande system av certifikat och kontroller, och i Sverige en återkommande strid om bedövning vid slakt, om skolmaten och om vad som får importeras."
+description: "På köttförpackningen står det halal. Vad märkningen säger om bedövning före slakt beror på vem som har utfärdat intyget. Muslimska organisationer ställer olika krav."
 seoDescription: "Halal betyder tillåtet. Vad Koranen faktiskt förbjuder, hur rättsskolorna skiljer sig åt, och vad svensk lag säger om halalslakt, skolmat och import."
 blurb: "Hur fem förbud i Koranen blev ett system av certifikat, kontroller och märkningar"
 publishedAt: "2026-08-02T00:00:00Z"
@@ -181,7 +181,7 @@ Att svenska muslimer är oeniga i frågan är belagt, men underlaget är över e
 
 Riksdagsdebatten har varit påfallande stabil. Sverigedemokraterna har återkommit med i stort sett samma motion om förbud mot halal- och koscherslakt under en följd av riksdagsår. Motionen för riksmötet 2024/25 yrkade bland annat på varningsmärkning av kött från obedövad slakt och på ett förbud inom EU. Samtliga yrkanden avslogs.[^32] Motionen riktar sig i stora delar mot en slaktform som redan är förbjuden i Sverige.
 
-## Halal i svensk idéhistoria
+## Den svenska djurskyddsrörelsen och slakten
 
 Sverige har en egen, i huvudsak sekulär historia av regler för hur djur får dödas, och den är äldre än den moderna invandringen. Husbehovsslakten på gården var långt in på 1900-talet en vardaglig och blodig hantering som bönderna skötte själva, och den hade sina egna normer för skicklighet och snabbhet. Ester Blenda Nordström, som 1914 tog anställning som piga för att kunna skildra lantarbetet inifrån, noterar i *En piga bland pigor* motviljan inför att leda ett djur man skött till slakt. Iakttagelsen är inte teologisk; den beskriver det moraliska obehag som uppstår när samma händer föder upp och dödar.
 
@@ -191,11 +191,13 @@ Sverige har också en historia av religiöst motiverade matförbud som kyrka och
 
 Den svenska lagstiftaren vande sig alltså tidigt vid att väga djurskydd mot religionsutövning, och 1937 års proposition gjorde avvägningen uttrycklig. Avvägningen är inhemsk och äldre än den muslimska närvaron i landet. Att svensk historia har egna religiöst grundade matregler säger däremot ingenting om huruvida de islamiska är riktiga.
 
-## Invändningar mot halalslakt: bedövning och djurvälfärd
+## Oenigheten om bedövning vid halalslakt
 
-Den starkaste invändningen mot halalslakt är veterinärmedicinsk och gäller obedövad slakt. EFSA:s panel för djurhälsa och djurvälfärd angav 2004 att tiden från snitt till medvetslöshet utan bedövning kan uppgå till omkring två minuter hos nötkreatur, med kortare intervall hos får och gris.[^33] Siffran är den mest citerade i hela den europeiska debatten, men den är över tjugo år gammal: senare EFSA-yttranden och systematiska översikter har diskuterat hur långa tiderna faktiskt är, och forskningsläget är inte avgjort. Invändningen förutsätter dessutom att regeln är likgiltig för djurets lidande, och det stämmer inte med texterna: Shaddād b. Aws hadith gör *ihsān* till en plikt just i slaktögonblicket, kniven ska vara vässad utom synhåll för djuret, och al-Marghīnānī kallar motsatsen förkastlig. Kravet att minska lidandet är alltså inte något som tillförs utifrån, utan det som texten redan ålägger den som slaktar. Invändningen har ändå varit skälet till att sex europeiska länder (Sverige, Norge, Danmark, Island, Schweiz och Slovenien) kräver bedövning även vid religiös slakt. Danmark avskaffade den sista undantagsmöjligheten 2014 och fick en debatt vars huvuddrag liknar den svenska. Sveriges hållning är alltså regional snarare än unik.
+Hur länge är djuret vid medvetande efter snittet? EFSA:s panel för djurhälsa och djurvälfärd angav 2004 att tiden från snitt till medvetslöshet utan bedövning kan uppgå till omkring två minuter hos nötkreatur, med kortare intervall hos får och gris.[^33] Senare yttranden från EFSA och systematiska översikter ger inget entydigt svar om tidsförloppet.
 
-Invändningen träffar dock inte halal i sig. EU-domstolen slog i december 2020 fast att en medlemsstat får kräva reversibel bedövning vid rituell slakt utan att kränka rättighetsstadgan, och konstaterade samtidigt att sådan lagstiftning utgör ett ingrepp i religionsfriheten enligt artikel 10.[^34] Domstolen förnekade alltså inte att religionsfriheten inskränks; den fann inskränkningen rättfärdigad. Generaladvokaten hade förordat motsatt utgång.
+Hur ska den som slaktar begränsa djurets lidande? Shaddād b. Aws hadith gör *ihsān* till en plikt just i slaktögonblicket, kniven ska vara vässad utom synhåll för djuret, och al-Marghīnānī kallar motsatsen förkastlig. Av hänsyn till djurens välfärd har sex europeiska länder (Sverige, Norge, Danmark, Island, Schweiz och Slovenien) infört krav på bedövning även vid religiös slakt. Danmark avskaffade den sista undantagsmöjligheten 2014 och fick en debatt vars huvuddrag liknar den svenska. Sveriges hållning är alltså regional snarare än unik.
+
+Även kött från ett bedövat djur kan vara halal. EU-domstolen slog i december 2020 fast att en medlemsstat får kräva reversibel bedövning vid rituell slakt utan att kränka rättighetsstadgan, och konstaterade samtidigt att sådan lagstiftning utgör ett ingrepp i religionsfriheten enligt artikel 10.[^34] Domstolen förnekade alltså inte att religionsfriheten inskränks; den fann inskränkningen rättfärdigad. Generaladvokaten hade förordat motsatt utgång.
 
 Muslimer är inte heller eniga i motståndet mot bedövning. Den brittiska Halal Monitoring Committee avvisar bedövning i varje form och anför två skäl: osäkerheten om djuret verkligen levde vid snittet, och risken att felaktig strömstyrka orsakar hjärtstillestånd så att blodet stannar kvar i kroppen.[^35] Den senare risken, vid vattenbadsbedövning av fjäderfä, diskuteras även i den vetenskapliga litteraturen. Andra organ bedömer saken annorlunda: brittiska Halal Food Authority godtar reversibel elbedövning, och en betydande del av den globala halalslakten sker med bedövning.
 

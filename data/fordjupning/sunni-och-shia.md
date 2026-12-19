@@ -1,7 +1,7 @@
 ---
 title: "Sunni och shia: skillnaderna, källorna och läget i Sverige"
 term: "Sunni och shia"
-description: "Delningen dateras ofta till år 632, men det mesta av det som i dag kallas konflikten mellan sunni och shia är yngre än så. Här skiljs lärotvisten om imamatet och källkanon från 1900-talets politik, och båda prövas mot hur frågan faktiskt ser ut i Sverige."
+description: "Vem skulle leda muslimerna efter Muhammeds död år 632? Oenigheten om efterträdaren fick med tiden följder också för vilka berättelser om profeten som sunniter och shiiter litar på."
 seoDescription: "Vad skiljer sunni från shia? Imamatet, hadithkanon och rättsreglerna, och hur frågan hanteras i svensk rätt och i svenska trossamfund."
 blurb: "Imamatet, de fyra hadithböckerna mot de sex, och en svensk stat som tvingats döma"
 publishedAt: "2026-08-18T00:00:00Z"
@@ -199,7 +199,7 @@ Hjalmar Söderberg iakttog i Jesus Barabbas (1928) hur en rörelses utgång avg�
 
 Söderbergs iakttagelse är sociologisk och säger ingenting om vilken lära som är sann. Den svenska erfarenheten avgör ingenting i den islamiska tvisten. Den visar däremot att den fråga som Sverige nu ställs inför, hur en stat ska förhålla sig till en lärotvist inom en religion, har prövats här förr och att svaren har förändrats över tid.
 
-## Vanliga invändningar mot uppdelningen i sunni och shia
+## Religionens roll i konflikten mellan sunni och shia
 
 **"Shiamuslimer har en annan Koran."** Anklagelsen om *tahrīf*, textförvanskning, förekommer i ahl as-sunnas polemik och är inte grundlös, eftersom den bygger på enskilda traditioner i tidiga imamitiska samlingar. Men de imamitiska huvudauktoriteterna har själva förkastat dessa traditioner: al-Sharif al-Murtada (död 1044), at-Tūsi (död 1067) i inledningen till tafsirverket al-Tibyan, al-Fadl at-Tabrisi (död 1153) i inledningen till Majmaʿ al-bayān, al-Hilli och i modern tid Abu l-Qasim al-Khuʾi.[^39] Någon avvikande mushaf existerar inte. För *ahl as-sunna* är saken avgjord av Koranen själv, som Gud har lovat att bevara (15:9), och de lärda är eniga om att den som påstår att texten är förvanskad eller ofullständig står utanför islam.
 

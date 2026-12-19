@@ -3,7 +3,7 @@ title: "Eld mot en röst"
 publishedAt: "2026-01-09T12:00:00.000Z"
 wordCount: 1905
 qualityScore: 8.7
-description: "Sommaren 2023 brann böcker på svenska gator, ambassader stormades och Sveriges Natoväg komplicerades. Debatten pendlade mellan yttrandefrihet och muslimsk vrede, men båda sidorna delade en outtalad förutsättning – att det som brann var en bok."
+description: "När ett exemplar av Koranen brändes i Stockholm sommaren 2023 handlade debatten till stor del om yttrandefrihet. För den som lärt sig Koranen utantill har ordet bok en särskild innebörd."
 imageAlt: "En äldre mans mun och en pojkes öra i närbild. Pojken bär en vit virkad mössa."
 imageCaption: "Från den enes mun till den andres öra."
 category: "Koranen"

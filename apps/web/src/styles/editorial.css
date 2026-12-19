@@ -419,85 +419,6 @@
 /* The end-matter sections' spacing lives on `.article-section` (layout.css) since
    2026-10-16, for all of them: this list gave four of the seven the section rhythm and
    left the FAQ and »Läs vidare« on the old φ. */
-.site-footer .site-footer-nav {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: var(--space-group);
-	text-align: start;
-	text-transform: none;
-	letter-spacing: 0;
-}
-/* The larger reading group gets two columns, preserving a short footer. */
-.footer-group:first-child {
-	grid-column: span 2;
-}
-.footer-group:first-child ul {
-	columns: 2;
-	column-gap: var(--space-group);
-}
-/* ON THE PAGE'S ONE GUTTER from 60rem, so the four columns are the canvas's quarters:
-   Läs in the left half, its second column on the first quarter line, Praktiskt on the
-   centre line and Om islam.se on the third quarter line (107, 423, 739 and 1055 at
-   1440). With a gutter of its own (1.5rem) they fell on 417, 727 and 1037: twelve pixels
-   off the centre line every halved section above the footer turns on. */
-@media (width >= 60rem) {
-	.site-footer .site-footer-nav {
-		column-gap: var(--grid-gutter);
-	}
-	.footer-group:first-child ul {
-		column-gap: var(--grid-gutter);
-	}
-}
-/* WHERE THE PROMOTIONS OVER IT STAND IN HALVES BUT THE QUARTERS DO NOT YET FIT (48–60rem),
-   the page's gutter cannot stand between all four columns: at 768 they would be 143px
-   wide and »Redaktionella principer« (152px) breaks over two lines. So it stands where
-   the page turns, between the footer's halves. Läs is the left half, its two columns a
-   group-space apart; Praktiskt begins the right half, on the centre line the
-   promotions turn on directly above it (403 at 768, where it stood on 391), and Om
-   islam.se a group-space beyond. Four link columns of one width, as before, 6px
-   narrower. Not under 48rem: there the promotions are one column, there is no centre
-   line over the footer to meet, and at an iPad mini's 744px the narrower columns
-   would break that link. */
-@media (48rem <= width < 60rem) {
-	.site-footer .site-footer-nav {
-		grid-template-columns:
-			calc((100% + var(--grid-gutter)) / 2 - var(--space-group))
-			minmax(0, 1fr)
-			minmax(0, 1fr);
-	}
-	.footer-group:first-child {
-		grid-column: auto;
-		padding-inline-end: calc(var(--grid-gutter) - var(--space-group));
-	}
-}
-.footer-group li {
-	break-inside: avoid;
-}
-.footer-group h2 {
-	margin: 0 0 var(--space-control);
-}
-.footer-group ul {
-	margin: 0;
-	padding: 0;
-}
-.site-footer .footer-group a {
-	min-block-size: var(--tap-target);
-	padding: 0;
-	font-size: var(--step--2);
-}
-.site-footer .footer-group a:is(:hover, :focus-visible),
-.site-footer .footer-group a[aria-current] {
-	text-decoration: underline;
-	text-underline-offset: 0.25em;
-}
-
-/* The page you are on, told from a hovered link: it was drawn exactly as the hover. The
-   current page takes the ink as well as the rule (DESIGN.md: weight or a rule, never
-   colour alone). */
-.site-footer .footer-group a[aria-current] {
-	color: var(--color-text);
-}
-
 /* The search palette's styles live in SearchOverlay.astro, all of them. Its sheet,
    sticky bars and sizes stood here until 2026-10-17 as two-class overrides of the
    component's own rules, so half of the component's CSS never applied. */
@@ -513,15 +434,6 @@
 		font-size: var(--step--3);
 	}
 }
-@media (width <= 37.5rem) {
-	.site-footer .site-footer-nav {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	.footer-group:last-child {
-		grid-column: auto;
-	}
-}
-
 @media (width >= 90rem) {
 	/* THE RAIL STANDS ON THE MAST'S LINE, the left edge every block of the site's
 	   canvas starts on. It hung a fixed 13rem left of the text column, and the column

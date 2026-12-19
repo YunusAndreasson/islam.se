@@ -88,19 +88,9 @@ export function formatShare(part: number, total: number): string {
 }
 
 /**
- * Joins a list the way Swedish prose does — "a, b och c" — for the generated alt text.
- * A chart's aria-label is read aloud as a sentence, so it needs the conjunction; a comma
- * before the last item would be an English habit the house style pass would strip anyway.
- */
-export function joinSwedish(parts: string[]): string {
-	if (parts.length === 0) return "";
-	if (parts.length === 1) return parts[0] ?? "";
-	return `${parts.slice(0, -1).join(", ")} och ${parts.at(-1)}`;
-}
-
-/**
  * House punctuation moved to src/lib/figure/caption.ts when the ```table fence started
  * needing it too. Re-exported here because render.ts and the tests reach for it through
  * ./format, and the move should not be visible to them.
  */
 export { housePunctuation } from "../figure/caption";
+export { joinSwedish } from "../format";

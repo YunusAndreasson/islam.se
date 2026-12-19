@@ -25,7 +25,7 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 	[
 		"islams-fem-pelare",
 		{
-			title: "Islams fem pelare – vilka är de?",
+			title: "Vilka är islams fem pelare?",
 			description:
 				"Islam är byggd på fem pelare. Faller den första rasar allt, och en av de andra kan enligt flera lärda inte överges utan att man lämnar islam. Här är alla fem.",
 		},
@@ -45,7 +45,7 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 	[
 		"far-muslimska-man-ha-flera-fruar",
 		{
-			title: "Hur många fruar får en muslim ha? Fyra – på ett villkor",
+			title: "Hur många fruar får en muslimsk man ha?",
 			description:
 				"Islam tillåter en man upp till fyra fruar – men bara på ett villkor som de flesta glömmer, och det avgör om äktenskapet är tillåtet eller en synd inför Gud.",
 		},
@@ -55,7 +55,7 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 	[
 		"far-muslimer-dricka-alkohol",
 		{
-			title: "Får muslimer dricka alkohol? Därför är det förbjudet",
+			title: "Får muslimer dricka alkohol?",
 			description:
 				"Koranen förbjöd rusdrycker i tre steg: först en varning, sedan förbud mot att be berusad, till sist budet att hålla sig borta. Det som skyddas är människans förnuft.",
 		},
@@ -66,7 +66,7 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 	[
 		"vad-ar-halalslakt",
 		{
-			title: "Vad är halalslakt? Så går slakten till",
+			title: "Vad är halalslakt?",
 			description:
 				"Halalslakt är laglig i Sverige – men bara på ett villkor, och där går de lärda isär. Så går slakten till, vad Guds namn över djuret kräver och när köttet ändå blir haram.",
 		},

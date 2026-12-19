@@ -1,7 +1,7 @@
 ---
 title: "Vad är sunna? Profeten Muhammeds vägledande exempel"
 question: Vad är sunna?
-description: Sunna är profetens ord, handlingar och tysta godkännanden – islams andra rättskälla efter Koranen. Men ordet har även en andra, helt annan betydelse.
+description: "Till sunna hör det som profeten Muhammed sade och gjorde, men också det han såg andra göra utan att invända. Ordet används även om rekommenderade handlingar."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:

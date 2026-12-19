@@ -125,7 +125,7 @@ function textCard({ kicker, title, framing }: OgInput) {
 			fontFamily: "Source Sans 3",
 		},
 		[
-			el("div", { display: "flex", flexDirection: "column" }, [
+			el("div", { display: "flex", flexDirection: "column", width: 1024 }, [
 				el(
 					"div",
 					{ fontSize: 26, fontWeight: 600, letterSpacing: 4, color: MUTED, marginBottom: 28 },
@@ -134,7 +134,8 @@ function textCard({ kicker, title, framing }: OgInput) {
 				el(
 					"div",
 					{
-						fontSize: titleSize(title),
+						fontSize: title.length > 40 ? 62 : titleSize(title),
+						maxWidth: 1024,
 						fontWeight: 600,
 						letterSpacing: -2,
 						lineHeight: 1.05,
@@ -152,11 +153,14 @@ function textCard({ kicker, title, framing }: OgInput) {
 						color: ACCENT,
 						marginTop: 34,
 						maxWidth: 880,
+						lineClamp: 3,
 					},
 					framing,
 				),
 			]),
-			wordmark(28, MUTED),
+			el("div", { position: "absolute", bottom: 60, left: 88, display: "flex" }, [
+				wordmark(28, MUTED),
+			]),
 		],
 	);
 }

@@ -76,8 +76,9 @@ export const buildPaletteIndex = memoize(async (): Promise<PaletteEntry[]> => {
 	// an essay that happens to mention it, while /bonetider/malmo/ stayed invisible.
 	// The largest PLACE_ENTRIES localities keep the fetched index compact. The
 	// remaining places are reachable from the /bonetider/ hub.
-	const orter: PaletteEntry[] = [...INDEXED_PLACES]
-		.sort((a, b) => officialPopulation(b) - officialPopulation(a))
+	const orter: PaletteEntry[] = INDEXED_PLACES.toSorted(
+		(a, b) => officialPopulation(b) - officialPopulation(a),
+	)
 		.slice(0, PLACE_ENTRIES)
 		.map((p) => ({
 			type: "Ort" as const,

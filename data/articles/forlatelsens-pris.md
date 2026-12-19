@@ -1,24 +1,24 @@
 ---
 title: "Förlåtelsens pris"
 publishedAt: "2026-01-27T12:00:00.000Z"
-wordCount: 1398
+wordCount: 1304
 qualityScore: 8.6
-description: "»Bara förlåt.« Orden ekar genom terapirum och självhjälpsböcker. Någon har gjort dig illa, och rådet är alltid detsamma: släpp det, gå vidare. »För din egen skull.« Förlåtelsen framställs som gratis, en känsla man bara behöver framkalla, lika enkel som att vända blad."
+description: "Det kostar på att be om förlåtelse. Vad det kostar att ge den märks först när den som blivit illa behandlad får höra att det är dags att gå vidare."
 imageAlt: "Kvinna i svart hijab och abaya sitter i bön på en bönematta i ett dämpat upplyst sovrum."
 imageCaption: "Uppgörelsen med sig själv sker på bönemattan."
 category: "Själen"
 ---
-Bara förlåt.
+»För din egen skull.«
 
-Orden ekar genom terapirum och självhjälpsböcker. Någon har gjort dig illa, och rådet är alltid detsamma: släpp det, gå vidare. "För din egen skull." Förlåtelsen framställs som gratis, en känsla man bara behöver framkalla, lika enkel som att vända blad.
+Rådet att förlåta kommer ibland från någon som har stått bredvid och sett hur illa en människa har blivit behandlad. Det är säkert välment. Ändå är det något egendomligt med vem som nu förväntas göra en ansträngning.
 
-Den som hört orden mitt i sin smärta vet ändå att något skaver. Viljan brister inte. Men receptet gör förlåtelsen billig, som om offrets förlust gick att rycka på axlarna åt.
+Ännu underligare blir det när den som har gjort skadan själv vill bestämma villkoren för förlåtelsen.
 
-Hjalmar Söderberg vägrade spela med:
+I Hjalmar Söderbergs *Den allvarsamma leken* har Arvid Stjärnblom berättat för sin hustru att han älskar en annan. När hon talar om att förlåta honom invänder han:
 
 > Förlåtelse förutsätter ånger och bättring. Och jag kan varken lova det ena eller det andra.[^1]
 
-Så långt är det ärligt. Men Söderberg stannar vid vägran. Han kan varken förlåta eller förklara varför det är så svårt. Att förstå förlåtelsens natur, och inte bara dess smärta, kräver ett annat språk.
+Arvid vet vad han själv är beredd att lova. Men hur kan han så säkert veta vad hans hustru är beredd att ge?
 
 ## Billig nåd
 

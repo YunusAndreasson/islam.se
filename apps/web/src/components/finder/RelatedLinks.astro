@@ -1,7 +1,7 @@
 ---
 // THE WAYS FURTHER IN from a tool page (/bonetider/, /moskeer/), opened like every
 // section on the site: a rule, the heading as a kicker one group-space under it (until
-// 2026-10-16 the name was only an aria-label), and the links on the page's thirds, each
+// 2026-10-16 the name was only an aria-label), and the links in equal columns, each
 // a row with its arrow beside its words. The rows ran the full 76rem canvas with the
 // arrow at the far edge, 1 200px from the label it belonged to.
 import { slugify } from "../../lib/bonetider/slug";
@@ -32,16 +32,10 @@ const id = `finder-links-${slugify(label)}`;
 <style>
 	ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 		column-gap: var(--grid-gutter);
 		margin: 0;
 		padding: 0;
-	}
-
-	@media (width >= 60rem) {
-		ul {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
 	}
 
 	a {

@@ -1,7 +1,7 @@
 ---
 title: "Konvertering till islam: vad som krävs och vad som följer"
 term: "Konvertering till islam"
-description: "En mening räcker för att träda in, och ingen myndighet i Sverige registrerar att det skett. Sidan följer inträdet från de klassiska juristernas gräl om vad som duger, via äktenskap, ghusl och namn, till Migrationsverkets prövning av om en tro är genuin – och till frågan om utgången."
+description: "För den som vill bli muslim räcker det att uppriktigt uttala trosbekännelsen. Den som åberopar sin nya tro i ett asylärende kan behöva förklara för Migrationsverket hur övertygelsen växte fram."
 seoDescription: "Vad krävs för att bli muslim? Shahadan, rättsskolornas villkor, svensk rätt och praxis, och den svåra frågan om rätten att lämna islam."
 blurb: "Shahadan, rättsskolornas villkor, uppriktighetsprövningen och avfallsfrågan"
 publishedAt: "2026-08-18T00:00:00Z"
@@ -226,7 +226,7 @@ Hon drog slutsatsen att en rätt ledd undervisning skulle odla religionskänslan
 
 Att Sverige landsförvisade konvertiter 1858 säger ingenting om islamisk rätt; det placerar bara frågan i tid.
 
-## Vanliga invändningar mot konvertering till islam
+## Rätten att byta religion och striden om avfall från islam
 
 **Att ingången är fri men utgången stängd.** Humanists International räknade 2017 tolv stater där avfall från religionen kunde bestraffas med döden, samtliga med islam som statsreligion, och flera av dem samtidigt medlemmar i FN:s råd för mänskliga rättigheter. Centralrådet för ex-muslimer i Skandinavien uppger 23 länder där avfall är straffbart, varav 13 med dödsstraff, och rapporterar att ex-muslimska aktivister i Sverige lever med hot.[^42] Skillnaden mellan siffrorna beror på hur lagstiftning och rättspraxis räknas. Invändningens slutsats är att en religionsfrihet som bara gäller i en riktning inte är religionsfrihet.
 

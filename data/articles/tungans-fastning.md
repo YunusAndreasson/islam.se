@@ -1,20 +1,20 @@
 ---
 title: "Du ansvarar också för det du inte säger"
 publishedAt: "2025-08-12T12:00:00.000Z"
-wordCount: 1350
+wordCount: 1034
 qualityScore: 8.9
-description: "Bryt tystnaden – tre stavelser som blivit vår tids moraliska grundackord. Men övertygelsen har en blind fläck: den frågar aldrig om det som sägs förtjänar att höras. Ibn Qayyim avslöjade den dubbla faran redan på 1300-talet: tungan kan erövras genom lögn, men lika säkert genom tystnad."
+description: "Den som sprider ett falskt rykte gör skada. Den som vet hur det ligger till och låter ryktet gå vidare kan också ha något att svara för. Ibn Qayyim låter djävulen själv förklara sambandet."
 category: "Själen"
 ---
-Bryt tystnaden. Tre stavelser som blivit vår tids moraliska grundackord – vittnesmål, upprop, poddar som lovar att "äntligen säga det ingen vågat." Det finns en hel industri byggd på övertygelsen att det outtalade alltid döljer en orättvisa, att varje tystad röst bär en sanning, att talet i sig befriar.
+En kollega får skulden för något som gick snett. Du satt med på mötet där beslutet fattades och vet att det var en annan som drev igenom det.
 
-Ofta stämmer det. Men övertygelsen har en blind fläck stor nog att genomsyra en hel kultur. Den frågar aldrig om det som *sägs* förtjänar att höras – bara om det var *tystat*. Vi har lärt oss frukta censuren utan att frukta det ohämmade ordet. Vi har ett helt moraliskt språk för att bryta tystnad, men inget för att veta när den borde hållas.
+Det skulle räcka med några ord för att reda ut saken. Ändå är det frestande att vänta tills någon annan säger dem.
 
-Det är halva sanningen. Och en halv sanning kan vara farligare än en hel lögn.
+När mötet är slut har du hållit dig till sanningen i allt du sagt. Vad var då felet?
 
 ## Krigsrådet
 
-Ibn Qayyim al-Jawziyyah iscensätter i *al-Dāʾ wa-l-Dawāʾ* en scen som avslöjar mer om den mänskliga tungan än de flesta psykologiska avhandlingar. Satan samlar sina trupper och pekar ut målet – tungans gränsfästning, den största av alla fästningar, belägen mitt emot kungens port. Sedan röjer han taktiken:
+I *al-Dāʾ wa-l-Dawāʾ* låter Ibn Qayyim al-Jawziyyah Satan hålla krigsråd. Mitt emot kungens port ligger den största av alla fästningar. Det är tungan. Trupperna får följande order:
 
 > Ställ er vid tungans gränsfästning. I denna fästning erbjuds er två stora segrar – det gör detsamma vilken ni vinner: den första är att han talar falskt, ty den som talar falskt är en av era bröder och bland era största soldater. Den andra är att han tiger om sanningen, ty den som tiger om sanningen är en stum broder till er.[^1]
 

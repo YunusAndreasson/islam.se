@@ -1,4 +1,4 @@
-import { closeEnough, fold, foldedWords } from "./search-text";
+import { closeEnough, fold, searchWords } from "./search-text";
 import { TRADITIONS } from "./traditions";
 
 type PaletteType = "Sida" | "Svar" | "Ort" | "Ämne" | "Essäserie" | "Tänkare" | "Essä";
@@ -32,7 +32,7 @@ export interface PaletteEntry {
 const SECTIONS: readonly {
 	heading: string;
 	type: PaletteType;
-	group?: PaletteEntry["group"];
+	group?: NonNullable<PaletteEntry["group"]>;
 	limit?: number;
 }[] = [
 	{ heading: "Sidor", type: "Sida" },
@@ -44,6 +44,36 @@ const SECTIONS: readonly {
 	{ heading: TRADITIONS.western.label, type: "Tänkare", group: "western" },
 	{ heading: "Essäer", type: "Essä", limit: 8 },
 ];
+
+const entryTypes = new Set<string>(SECTIONS.map(({ type }) => type));
+
+function sectionKey({ type, group }: Pick<PaletteEntry, "type" | "group">) {
+	return type === "Tänkare" ? group : type;
+}
+
+/** The search index is fetched independently of the page and may be stale. */
+export function isPaletteIndex(value: unknown): value is PaletteEntry[] {
+	return (
+		Array.isArray(value) &&
+		value.every((item: unknown) => {
+			if (!item || typeof item !== "object") return false;
+			return (
+				"label" in item &&
+				typeof item.label === "string" &&
+				"sub" in item &&
+				typeof item.sub === "string" &&
+				"href" in item &&
+				typeof item.href === "string" &&
+				"type" in item &&
+				typeof item.type === "string" &&
+				entryTypes.has(item.type) &&
+				(!("alt" in item) || typeof item.alt === "string") &&
+				(!("core" in item) || item.core === true) &&
+				(!("group" in item) || item.group === "sunni" || item.group === "western")
+			);
+		})
+	);
+}
 
 interface PreparedEntry {
 	entry: PaletteEntry;
@@ -78,22 +108,19 @@ function score(prepared: PreparedEntry, q: string): number {
 
 /** Prepare immutable index text once, rather than normalize every field on each keystroke. */
 export function createPaletteSearch(entries: readonly PaletteEntry[]) {
-	const prepared: PreparedEntry[] = entries.map((entry) => ({
-		entry,
-		label: fold(entry.label),
-		sub: fold(entry.sub),
-		alt: fold(entry.alt ?? ""),
-		text: fold(`${entry.label} ${entry.sub} ${entry.alt ?? ""}`),
-		words: foldedWords(`${entry.label} ${entry.sub} ${entry.alt ?? ""}`),
-	}));
-	// Partition once too: results are ordered by section, so cross-section sorting
-	// and type score bonuses cannot affect the displayed ranking.
+	const prepared: PreparedEntry[] = entries.map((entry) => {
+		const label = fold(entry.label);
+		const sub = fold(entry.sub);
+		const alt = fold(entry.alt ?? "");
+		const text = `${label} ${sub} ${alt}`;
+		// One-letter queries can match exactly. They never qualify for fuzzy matching.
+		const words = searchWords(text).filter((word) => word.length > 1);
+		return { entry, label, sub, alt, text, words };
+	});
+	const bySection = Map.groupBy(prepared, ({ entry }) => sectionKey(entry));
 	const sections = SECTIONS.map((section) => ({
 		...section,
-		prepared: prepared.filter(
-			({ entry }) =>
-				entry.type === section.type && (!section.group || entry.group === section.group),
-		),
+		prepared: bySection.get(sectionKey(section)) ?? [],
 	}));
 	return (
 		query: string,
@@ -101,9 +128,7 @@ export function createPaletteSearch(entries: readonly PaletteEntry[]) {
 	): { heading: string; entries: PaletteEntry[]; total: number; loose: boolean }[] => {
 		const q = fold(query.trim());
 		if (!q) return [];
-		const tokens = fold(query)
-			.split(/[^\p{L}\p{N}]+/u)
-			.filter(Boolean);
+		const tokens = searchWords(q);
 		if (!tokens.length) return [];
 		const exact = (e: PreparedEntry) => tokens.every((token) => e.text.includes(token));
 		const loose = !prepared.some(exact);
@@ -118,7 +143,6 @@ export function createPaletteSearch(entries: readonly PaletteEntry[]) {
 						: exact(e),
 				)
 				.map((e) => ({ e: e.entry, s: score(e, q) || 50 }))
-				.filter((h) => h.s > 0)
 				.sort((a, b) => b.s - a.s)
 				.map((h) => h.e);
 			return list.length

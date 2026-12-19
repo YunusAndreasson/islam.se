@@ -1,4 +1,5 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import AnswerChip from "../../../components/ai-barometern/AnswerChip.astro";
 import Kicker from "../../../components/Kicker.astro";
 import ModelLogo from "../../../components/ai-barometern/ModelLogo.astro";
@@ -30,7 +31,6 @@ import {
 } from "../../../lib/ai-barometern/site";
 import { countWord } from "../../../lib/ai-barometern/summary";
 import { TWIN_SETS } from "../../../lib/ai-barometern/twins";
-import type { Family } from "../../../lib/ai-barometern/types";
 import { breadcrumbList } from "../../../lib/jsonld";
 import "../../../styles/ai-barometern-chips.css";
 import "../../../styles/ai-barometern.css";
@@ -47,9 +47,7 @@ export function getStaticPaths() {
 	return FAMILIES.map((family) => ({ params: { familj: family.key }, props: { family } }));
 }
 
-interface Props {
-	family: Family;
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { family } = Astro.props;
 const current = roster().find((r) => r.family.key === family.key)?.current ?? null;

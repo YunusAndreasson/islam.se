@@ -1,18 +1,18 @@
 ---
 title: "Guden som bokför"
 publishedAt: "2026-02-02T12:00:00.000Z"
-wordCount: 1869
+wordCount: 1127
 qualityScore: 8.7
-description: "Under sina sista årtionden förde Carl von Linné hemliga anteckningar – inte om naturens systematik utan om människor som gjort ont och straffet som drabbat dem. Med en botanikers metodik försökte han bevisa att Guds rättvisa verkar med naturlags exakthet, en övertygelse som aldrig fick lämna hans skrivbord."
+description: "En ämbetsman stjäl från de fattiga och dör själv utfattig. Sådana historier samlade Carl von Linné i hemlighet. Han sökte belägg för att Gud straffar människor redan under deras livstid."
 imageAlt: "En ung kvinna i svart hijab och vita bomullshandskar vänder ett blad i en gammal handskriven bok i en biblioteksläsesal. En grön bordslampa lyser upp sidan, och genom de höga fönstren syns vinterskymning."
 imageCaption: "Läsesalen i skymningen. Det han aldrig vågade säga högt ligger nu öppet på bordet."
 category: "Livsfrågor"
 ---
-Någon gång under sina sista årtionden började Carl von Linné föra hemliga anteckningar. Inte om naturens systematik, det arbete som gett honom världsrykte, utan om vad som händer med människor som gör ont.
+Bland Carl von Linnés efterlämnade papper finns en samling berättelser om människor som råkat illa ut. För att förstå varför Linné antecknade dem får man se efter vad som hände före olyckan.
 
-Fall efter fall noterade han med klinisk noggrannhet. En ämbetsman som stulit från fattiga och själv dött utblottad. En adelsman som förtryckt sina underlydande och sett sitt eget hus rasa. En bedragare vars barn drabbades av samma svek han själv begått. Linné samlade dessa historier som han samlat sina exemplar: metodiskt, tålmodigt, med blicken fäst vid det mönster han var säker på att materialet bar.
+Ämbetsmannen som dog utfattig hade stulit från de fattiga. Adelsmannen som fick se sitt hus rasa hade förtryckt sina underlydande. Ibland dröjde straffet en generation. Då var det bedragarens barn som råkade ut för samma svek som fadern gjort sig skyldig till.
 
-Mönstret hade ett namn: *Nemesis Divina*. Gudomlig vedergällning.
+Linné kallade samlingen *Nemesis Divina*, gudomlig vedergällning.
 
 > Innocue vivito, numen adest! Du ser alt gå confust, som ingen såget, hördet. Men här bor en rättwis Gud, som giör hwario rätt.[^1]
 

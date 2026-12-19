@@ -655,12 +655,9 @@ const here = (href: string) => href === currentHref;
 
 <script>
 	import { navigate } from "astro:transitions/client";
-	// The same fold the build-side index used (lib/search-text) — imported rather
-	// than re-declared so the two can never drift apart.
-	import { fold } from "../lib/search-text";
 	import { escapeXml } from "../lib/xml";
 	import { leadSentences } from "../lib/format";
-	import { createPaletteSearch, type PaletteEntry } from "../lib/palette-search";
+	import { createPaletteSearch, isPaletteIndex, type PaletteEntry } from "../lib/palette-search";
 
 	function initPalette() {
 		// The dialog persists across view transitions (transition:persist), so
@@ -687,17 +684,21 @@ const here = (href: string) => href === currentHref;
 		let search = createPaletteSearch([]);
 		let indexReady = false;
 		let indexPromise: Promise<void> | null = null;
+		async function fetchIndex(): Promise<void> {
+			try {
+				const response = await fetch("/search-index.json", { signal: AbortSignal.timeout(10_000) });
+				if (!response.ok) throw new Error("Search index unavailable");
+				const data: unknown = await response.json();
+				if (!isPaletteIndex(data)) throw new Error("Invalid search index");
+				search = createPaletteSearch(data);
+				indexReady = true;
+			} catch {
+				indexFailed = true;
+			}
+		}
+
 		function loadIndex(): Promise<void> {
-			// A stalled request fails like any other, so »Söker …« gives way to the retry.
-			indexPromise ??= fetch("/search-index.json", { signal: AbortSignal.timeout(10_000) })
-				.then((r) => { if (!r.ok) throw new Error("Search index unavailable"); return r.json(); })
-				.then((d: unknown) => {
-					if (!Array.isArray(d) || !d.every((e) => e && typeof e.label === "string" && typeof e.sub === "string" && typeof e.href === "string" && typeof e.type === "string" && (e.alt === undefined || typeof e.alt === "string"))) throw new Error("Invalid search index");
-					search = createPaletteSearch(d as PaletteEntry[]);
-					indexReady = true;
-				})
-				.catch(() => { indexFailed = true; });
-			return indexPromise;
+			return indexPromise ??= fetchIndex();
 		}
 
 		let opts: HTMLAnchorElement[] = [];
@@ -752,13 +753,12 @@ const here = (href: string) => href === currentHref;
 		// Both share the same results once the reader types.
 		function render() {
 			const raw = input.value.trim();
-			const q = fold(raw);
 			clearBtn.hidden = !input.value;
 			moreBtn.hidden = true;
 			retryBtn.hidden = true;
 			start.hidden = true;
 			browse.hidden = true;
-			if (!q) {
+			if (!raw) {
 				results.innerHTML = "";
 				results.hidden = true;
 				hint.textContent = "";
@@ -784,11 +784,11 @@ const here = (href: string) => href === currentHref;
 			// Normally warmed by the tap that opened the palette, so this is a rare path.
 			if (!indexReady) {
 				hint.textContent = "Söker …";
-				void loadIndex().then(() => { if (fold(input.value.trim()) === q) render(); });
+				void loadIndex().then(() => { if (input.value.trim() === raw) render(); });
 				return;
 			}
 			n = 0;
-			const { html, count, total, loose } = renderSearch(q);
+			const { html, count, total, loose } = renderSearch(raw);
 			moreBtn.hidden = count >= total;
 			results.innerHTML = html || `<p class="palette-empty">Inga träffar för »${escapeXml(raw)}«. Kontrollera stavningen eller prova ett annat sökord.</p>`;
 			// Shortcuts offer a way onward without replacing a miss with a full sitemap.

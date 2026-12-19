@@ -1,7 +1,7 @@
 ---
 title: "Moskén i islam och i Sverige: källor, lag och böneutrop"
 term: "Moskén"
-description: "Islams källor ställer nästan inga krav på en moskébyggnad; hela jorden är böneplats. Ändå är moskén den enda byggnadstyp i Sverige vars ljud kräver polistillstånd. Sidan följer spänningen från Medina till Karlstad, med källtexterna, rättsskolornas oenighet och de svenska avgörandena."
+description: "En källarlokal i Rosengård kan tjäna som moské. De islamiska källorna säger mycket lite om hur själva byggnaden ska se ut."
 seoDescription: "Vad en moské är enligt Koranen och rättsskolorna, minaretens historia, och vad svensk lag säger om böneutrop, bygglov och moskéns ställning."
 blurb: "Lermuren i Medina, källarlokalen i Rosengård och de tre böneutropstillstånden"
 publishedAt: "2026-08-15T00:00:00Z"
@@ -230,7 +230,7 @@ data:
 
 Imamutbildningsutredningen avstyrkte 2009 en statlig imamutbildning med motiveringen att en statlig auktorisation av vissa religiösa ledare skulle innebära inblandning i inre församlingsangelägenheter, trots att 84 procent av de tillfrågade imamerna ville ha vidareutbildning, främst i svenska, juridik och samhällskunskap.[^53] [Bönetiderna](/fordjupning/bonen/) är i Sverige en fiqh-fråga av eget slag, eftersom solen sommartid aldrig sjunker tillräckligt långt under horisonten för att gryningsbönen och nattbönen ska kunna bestämmas på vanligt sätt. Sveriges imamråd behandlade frågan 2013 och publicerade 2014 en fatwa som från Boden och norrut hänvisar till Malmös tider, med stöd i regeln att svårighet medför lättnad.[^54] Olika svenska moskéer följer olika beräkningar, vilket innebär att inte ens böneutropets klockslag är enhetligt.
 
-## Innan moskén: bönehus och synagoga i svensk idéhistoria
+## Bönehus och synagogor före de första moskéerna
 
 Frågan om var i Sverige man får hålla gudstjänst är äldre än den första moskén. Genom konventikelplakatet, i kraft från 1726 till 1858, förbjöd svenska staten bönemöten i andra lokaler än kyrkan, med undantag för husandakt. Syftet var att bevara den religiösa enheten, som ansågs nödvändig för kronans kontroll över undersåtarna. Plakatet användes under 1800-talet mot väckelserörelserna, och när det slutligen upphävdes ersattes det av en mildare förordning som fortfarande begränsade sammankomster under gudstjänsttid. En ytterligare lättnad kom 1868, och full religionsfrihet infördes först genom 1951 års religionsfrihetslag.[^55]
 
@@ -238,7 +238,7 @@ Judiska församlingar hade sedan grundandet av Stockholmsförsamlingen 1775 fåt
 
 Jämförelsen med moskédebatten ska inte drivas för långt. Väckelsefolket var lutheraner som tvistade med sin egen statskyrka om nattvardsbord och predikorätt, inte bärare av en annan religion; judarnas frigörelse skedde när de var några tusen personer i landet och frågan saknade invandringspolitisk laddning. Frågan om vem som får bygga ett gudshus i Sverige, var det får ligga och hur det får se ut har varit ett svenskt lagstiftningsämne i tre hundra år, och den har varje gång avgjorts av majoriteten.
 
-## Vanliga invändningar mot moskéer och böneutrop
+## Böneutrop och utländska bidrag till moskébyggen
 
 Invändningen mot böneutrop har i Sverige också formulerats av en katolsk präst. Jesuitpatern Thomas Idergard argumenterade 2018 i Signum för att kyrkklockor och böneutrop är kategoriskt olika: klockorna kallar till gudstjänst i en avgränsad lokal för dem som vill ta sig dit, medan böneutropet i sig är en bön, alltså en gudstjänsthandling som återkommande läggs över omgivningen och som enbart kan undvikas genom fysisk förflyttning. Han tillade att religionsfriheten för honom som katolsk präst inte betyder att hans predikningar i S:ta Eugenia kyrka ska ljuda i högtalare över Kungsträdgården varje torsdag.[^57]
 

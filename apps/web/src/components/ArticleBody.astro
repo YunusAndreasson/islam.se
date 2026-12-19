@@ -37,9 +37,9 @@ const { headings, class: className } = Astro.props;
 	import { onPage } from "../scripts/page";
 	import { initQuranPlayers } from "../scripts/quran-player";
 
-	onPage(() => {
+	onPage((signal) => {
 		if (!document.querySelector(".reading-section")) return;
-		initFootnotePopovers();
 		initQuranPlayers();
+		return initFootnotePopovers(signal);
 	});
 </script>

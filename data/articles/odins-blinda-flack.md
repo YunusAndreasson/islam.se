@@ -3,7 +3,7 @@ title: "Odins blinda fläck"
 publishedAt: "2026-02-26T12:00:00.000Z"
 wordCount: 1953
 qualityScore: 8.9
-description: "Ett öga ligger på botten av Mimers brunn, pantsatt av Odin själv i utbyte mot en klunk av all världens visdom. Snorre Sturlason nedtecknade myten i *Prosaeddan* – men den fråga som sällan ställs är varför den högste guden lämnade brunnen som precis samma gud han var när han kom."
+description: "Odin ger ett öga för att få dricka ur Mimers brunn. I samma dikttradition finns en varning till den som vill veta för mycket. Den visaste har sällan ett glatt hjärta."
 imageAlt: "Rakt ned i en gammal stensatt brunn med mossa och ormbunkar i fogarna. Två händer i stickade vantar vilar på kanten, och långt nere i det mörka vattnet syns silhuetten av ett barns huvud mot himlen, bruten av ringarna efter en fallande droppe."
 imageCaption: "En gammal gårdsbrunn. Det räcker med en droppe för att spegelbilden ska gå sönder."
 category: "Norden"

@@ -251,7 +251,7 @@ function showMapError(el: HTMLElement): void {
 	if (status) status.textContent = "Kartan kunde inte laddas. Du kan fortfarande använda listan.";
 }
 
-async function mount() {
+async function mount(sig: AbortSignal) {
 	const el = document.getElementById("moskeer-map");
 	const dataEl = document.getElementById("moskeer-data");
 	if (!(el && dataEl)) return;
@@ -281,7 +281,7 @@ async function mount() {
 	// Must precede the first Map: the worker pool is built on construction.
 	maplibre.setWorkerUrl(maplibreWorkerUrl);
 	// A View-Transitions navigation during the fetch leaves a detached container.
-	if (!el.isConnected) {
+	if (sig.aborted || !el.isConnected) {
 		delete el.dataset.mkMounted;
 		return;
 	}
@@ -374,6 +374,29 @@ async function mount() {
 		console.warn("[moskeer] kartan kunde inte skapas (saknad WebGL-kontext?):", err);
 		return;
 	}
+	// Desktop-only hover tooltip: one reusable popup showing the mosque name. Gated to
+	// fine-pointer devices so it never appears on touch, and aria-hidden so it doesn't
+	// double-announce alongside the aria-live callout.
+	const hoverPopup = window.matchMedia("(hover: hover)").matches
+		? new maplibre.Popup({
+				closeButton: false,
+				closeOnClick: false,
+				offset: 12,
+				className: "mk-hover",
+			})
+		: null;
+
+	// Tie the map to the same Astro page as the observer, even if later setup fails.
+	sig.addEventListener(
+		"abort",
+		() => {
+			hoverPopup?.remove();
+			map.remove();
+			delete el.dataset.mkMounted;
+			delete el.dataset.interactive;
+		},
+		{ once: true },
+	);
 	// Without this, a failure at tiles.openfreemap.org just means `load` never fires:
 	// an empty rectangle, nothing logged. The list beside the map still works.
 	let mapFailed = false;
@@ -798,20 +821,6 @@ async function mount() {
 	}
 
 	// ── Wire events ──────────────────────────────────────────────────────────────────
-	const ac = new AbortController();
-	const sig = ac.signal;
-
-	// Desktop-only hover tooltip: one reusable popup showing the mosque name. Gated to
-	// fine-pointer devices so it never appears on touch, and aria-hidden so it doesn't
-	// double-announce alongside the aria-live callout.
-	const hoverPopup = window.matchMedia("(hover: hover)").matches
-		? new maplibre.Popup({
-				closeButton: false,
-				closeOnClick: false,
-				offset: 12,
-				className: "mk-hover",
-			})
-		: null;
 
 	/** Pointer cursor + name chip for whatever is under the mouse — a mosque dot or a grave. */
 	function showHoverName(f: MapGeoJSONFeature | undefined) {
@@ -1121,18 +1130,6 @@ async function mount() {
 		setActiveRing(activeId);
 		setGravesVisible(gravesToggle?.checked ?? true);
 	});
-
-	// Teardown on View-Transitions navigation away.
-	document.addEventListener(
-		"astro:before-swap",
-		() => {
-			ac.abort();
-			hoverPopup?.remove();
-			map.remove();
-			delete el.dataset.mkMounted;
-		},
-		{ once: true },
-	);
 }
 
 // Load the map when the stage comes within a screenful, not on parse. The stage is
@@ -1175,7 +1172,7 @@ function afterFirstPaint(job: () => void): void {
 
 // The search/län filter binds inside mount(), as it always has: it drives the map source
 // and the list together.
-function observe(): (() => void) | undefined {
+function observe(signal: AbortSignal): (() => void) | undefined {
 	const stage = document.querySelector<HTMLElement>(".mk-stage");
 	if (!stage) return;
 	const io = new IntersectionObserver(
@@ -1192,8 +1189,8 @@ function observe(): (() => void) | undefined {
 			// of it. The 1500 ms timeout is the cap — on a busy main thread the map
 			// must still come, and come soon.
 			afterFirstPaint(() => {
-				if (!stage.isConnected) return; // navigated away while we waited
-				mount().catch(() => {
+				if (signal.aborted || !stage.isConnected) return; // navigated away while we waited
+				mount(signal).catch(() => {
 					/* mount() already surfaces its own failure on the stage */
 				});
 			});

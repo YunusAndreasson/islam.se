@@ -1,7 +1,7 @@
 ---
 title: "Bönen i islam: fem tider, rättsskolorna och svensk sommarnatt"
 term: "Bönen"
-description: "Hur Koranen och sunnan fastställer de fem tiderna, var rättsskolorna drar gränsen mellan eftermiddag och natt, vad klassisk rätt säger om den som slutar be och hur bönetiderna räknas ut i ett land där solen norr om polcirkeln en del av året aldrig går ned."
+description: "Solen visar när det är dags att be. Men rättsskolorna läser skuggornas längd på olika sätt, och i norra Sverige kan det gå veckor mellan två solnedgångar."
 seoDescription: "Bönen (salat) i islam: Koranens verser, de fem tiderna, rättsskolornas oenighet, bön på arbetstid i svensk rätt och bönetider vid höga breddgrader."
 blurb: "Fem tider, fyra rättsskolor och den svenska sommarnatt då kvällsrodnaden aldrig slocknar"
 publishedAt: "2026-11-06T00:00:00Z"
@@ -288,13 +288,13 @@ I april 2006 skrev Mahmoud Aldebe, då ordförande i Sveriges muslimska förbund
 
 Böneutrop via högtalare prövas av polisen. När Sorgenfrei skrev 2018 hade moskéerna i Fittja, Karlskrona och Växjö fått tillstånd, den i Fittja för ett utrop i veckan på högst tre minuter under 60 decibel.[^71] Tillståndsprövningen, debatten och motionerna om ett förbud behandlas i fördjupningen om [moskén](/fordjupning/moske/).
 
-## Tidebön och islamisk bön i svensk idéhistoria
+## Så fick den muslimska bönen ett svenskt namn
 
 Ordet tidebön kommer från den kristna tidegärden. Under medeltiden bads den vid åtta tider på dygnet: matutin, laudes, prim, ters, sext, non, vesper och completorium. I Sverige levde den efter reformationen kvar i domkyrkorna och vid prästutbildningen, men mot slutet av 1600-talet föll den ur bruk och ersattes av predikogudstjänster.[^72] Likheten med salat stannar vid ordet. Tidegärden är i första hand klostrens och prästernas bön, och Svenska kyrkans prästerskap är inte ålagt regelbunden bön. Salat är en plikt för varje vuxen muslim, och dess tider är fastställda i Koranen och sunnan.
 
 När muslimer i Sverige började skriva om sin bön tog de över det svenska ordet. Tidskriften Salaam, som gavs ut i Stockholm från 1986, skrev nästan alltid "bön", ibland med det arabiska *salāt* bredvid men aldrig tvärtom, medan ord som *daʿwa* och *jihād* fick stå kvar på arabiska.[^73] Tidskriften publicerade artiklar som lärde ut hur bönen går till, och Islamiska informationsföreningen, som ägde den från 1989, gav ut handboken *Hur man utför bönen i islam*, skriven av Monjia Sonnius och Khadijah Norell för nyblivna muslimer.[^74]
 
-## Vanliga invändningar mot den islamiska bönen
+## Fem böner om dagen i ett svenskt arbetsliv
 
 **Femtalet saknas i Koranen.** Ingen vers räknar upp fem tider. I ett föredrag i Paris år 1900 läste Ignaz Goldziher "den bön som har en central plats" i 2:238 som belägg för att en tredje bön hade lagts till mellan morgonens och kvällens, i likhet med judendomens tre dagliga böner, och femtalet som format efter persernas fem bönetider.[^75] Den moderna rörelse vars anhängare kallar sig koranister godtar bara Koranen som källa och finner där högst tre böner.
 

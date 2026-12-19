@@ -1,7 +1,7 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import { getCollection } from "astro:content";
 import EssayCollectionPage from "../../components/EssayCollectionPage.astro";
-import type { Article } from "../../lib/articles";
 import { breadcrumbList, collectionPageJsonLd } from "../../lib/jsonld";
 import { seriesLength } from "../../lib/series";
 import { seriesParts, threadArt } from "../../lib/tradar";
@@ -22,12 +22,7 @@ export async function getStaticPaths() {
 	);
 }
 
-interface Props {
-	title: string;
-	framing: string;
-	imageAlt: string;
-	essays: Article[];
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { title, framing, imageAlt, essays } = Astro.props;
 const slug = Astro.params.slug;

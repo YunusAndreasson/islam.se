@@ -1,7 +1,7 @@
 ---
 title: "Ramadan: fastan, källorna och de svenska dygnen"
 term: "Ramadan"
-description: "Koranen mäter fastedygnet med ögat: man äter och dricker tills den vita strimman kan skiljas från den svarta. Anvisningen fungerar överallt där solen går ned. Norr om polcirkeln gör solen inte det om somrarna, och då finns ingen gryning att räkna från."
+description: "Under ramadan börjar fastan i gryningen och bryts vid solnedgången. När fastemånaden infaller på sommaren kan den som bor i Gällivare få vänta i flera veckor på att solen ska gå ned."
 seoDescription: "Vad Koranen och hadith säger om ramadan, hur rättsskolorna skiljer sig, och hur svenska moskéer, domstolar och vård hanterar fastan."
 blurb: "Vad som händer med en fasta mätt i gryningar när gryningen uteblir"
 publishedAt: "2026-07-31T00:00:00Z"
@@ -203,7 +203,7 @@ Vården har kommit längst i konkret vägledning. Wathik Alsalim vid Skånes uni
 
 Två saker saknas i den svenska vägledningen. Den ena är den bredare forskningen om periodisk fasta, där resultaten om metabola och kardiovaskulära effekter är blandade och inte entydigt varnande, vilket gör att riskstratifieringen ensam ger en snedvriden bild av vad forskningsläget säger. Den andra är ätstörningar.
 
-## Ramadan i svensk idéhistoria
+## När svenska kungar utlyste fastedagar
 
 Sverige har en egen fastehistoria, och den skiljer sig från den islamiska på nästan varje väsentlig punkt. Den redovisas här för vad den är, inte som stöd för någon islamisk hållning.
 
@@ -213,9 +213,9 @@ Reformationen avvisade tanken att fastan är en förtjänstfull gärning inför 
 
 Svensk litteratur har däremot återkommit till hungern som en fråga om kunskap och värde. Ellen Key skriver i *Lifslinjer* att först när hungern är någorlunda stillad vaknar törsten efter sanning och skönhet, ett resonemang som går rakt emot den asketiska traditionens.[^30] Karin Boye vänder på det i *Astarte*, där den yttersta makten, den att ge värde åt tingen, sägs vara hungerns makt.[^31] Ingen av dem skriver om religiös fasta.
 
-## Invändningar: fastan, barnen och skolan
+## Barnens fasta och frågan om frivillighet
 
-En första invändning gäller barnen. Rashid Farivar och Sara Gille har i Bulletin hävdat att fastan skadar barns hälsa och skolresultat, att elever svimmat under skoldagen och att flickor drabbas hårdare eftersom fastan blir obligatorisk vid nio års ålder för dem mot femton för pojkar.[^32] Invändningen är befogad i den mån den beskriver socialt tryck på barn som inte nått puberteten. Det förekommer, och den svenska skolan har ingen vägledning att luta sig mot. Men artikeln hänvisar till "många muslimska teologer" och "olika forskningsrapporter" utan en enda källhänvisning. Åldersuppgiften är inte påhittad, men den kommer från tolvshiitisk rätt, där plikten inträder vid nio fullbordade månår för flickor och femton för pojkar. Rättsskolorna knyter plikten till puberteten, *bulūgh*, med hadithen om att pennan är lyft från tre som klassisk grund.[^33] Eftersom flickor i genomsnitt når puberteten tidigare än pojkar uppstår även då en könsskillnad i praktiken, men den följer av biologin och inte av en åldersgräns i almanackan. Felet i invändningen är att en shiitisk regel presenteras som islams.
+Rashid Farivar och Sara Gille har i Bulletin hävdat att fastan skadar barns hälsa och skolresultat, att elever svimmat under skoldagen och att flickor drabbas hårdare eftersom fastan blir obligatorisk vid nio års ålder för dem mot femton för pojkar.[^32] Invändningen är befogad i den mån den beskriver socialt tryck på barn som inte nått puberteten. Det förekommer, och den svenska skolan har ingen vägledning att luta sig mot. Men artikeln hänvisar till "många muslimska teologer" och "olika forskningsrapporter" utan en enda källhänvisning. Åldersuppgiften är inte påhittad, men den kommer från tolvshiitisk rätt, där plikten inträder vid nio fullbordade månår för flickor och femton för pojkar. Rättsskolorna knyter plikten till puberteten, *bulūgh*, med hadithen om att pennan är lyft från tre som klassisk grund.[^33] Eftersom flickor i genomsnitt når puberteten tidigare än pojkar uppstår även då en könsskillnad i praktiken, men den följer av biologin och inte av en åldersgräns i almanackan. Felet i invändningen är att en shiitisk regel presenteras som islams.
 
 Invändningen om olycksrisk har bättre empiriskt stöd. En systematisk översikt i Heliyon 2024 med sjutton studier och närmare en miljon personer fann att sex av nio studier om trafikolyckor rapporterade högre incidens under ramadan, och att både trafikolyckor och arbetsplatsskador anhopas kring solnedgången, alltså kring fastebrytandet.[^34] Författarna anger själva hög risk för bias och låg evidensnivå, och studierna är nästan uteslutande gjorda utanför Europa. Resultatet pekar ändå på att den riskabla tidpunkten är den strax före iftār, inte fastedagen som helhet.
 
@@ -223,7 +223,7 @@ En invändning som sällan förs fram i den svenska debatten gäller ätstörnin
 
 Den ekonomiska invändningen är den mest citerade, men underlaget är inte entydigt. Filipe Campante och David Yanagizawa-Drott utnyttjade i Quarterly Journal of Economics 2015 att den roterande kalendern ger olika fastelängd på olika breddgrader och fann att längre fasta sänker produktionstillväxten i muslimska länder och samtidigt höjer det subjektiva välbefinnandet bland muslimer.[^35] Mekanismen är enligt författarna inte främst att fastan sänker produktiviteten direkt, utan att människor prioriterar om mellan arbete och religion på ett sätt som verkar även utanför månaden.
 
-Den tyngsta invändningen är att fastan inte alltid är frivillig. Malaysiska delstater bötfäller muslimer som äter offentligt under fastetid med upp till 1 000 ringgit, och Malacka registrerade nära hundra gripanden 2023 mot 41 året innan.[^36] Marockos artikel 222 stadgar fängelse.[^37] Den klassiska rätten känner däremot inget *hadd*-straff för att bryta fastan: den föreskrivna påföljden är *qadāʾ* och i grova fall *kaffāra*, båda handlingar den enskilde utför inför Gud. Offentligt fastebrytande kunde visserligen beivras genom *taʿzīr*, och dagens paragrafer går därför inte att helt frikoppla från traditionen. Men *taʿzīr* var skönsmässig och lokal, medan de moderna paragraferna är generella, nationella och försedda med fasta straffskalor.
+I vissa länder kan den som bryter fastan offentligt straffas. Malaysiska delstater bötfäller muslimer som äter offentligt under fastetid med upp till 1 000 ringgit, och Malacka registrerade nära hundra gripanden 2023 mot 41 året innan.[^36] Marockos artikel 222 stadgar fängelse.[^37] Den klassiska rätten känner däremot inget *hadd*-straff för att bryta fastan: den föreskrivna påföljden är *qadāʾ* och i grova fall *kaffāra*, båda handlingar den enskilde utför inför Gud. Offentligt fastebrytande kunde visserligen beivras genom *taʿzīr*, och dagens paragrafer går därför inte att helt frikoppla från traditionen. Men *taʿzīr* var skönsmässig och lokal, medan de moderna paragraferna är generella, nationella och försedda med fasta straffskalor.
 
 Två sakfel om fastan är vanliga. Det första är att fastan skulle innebära svält. Den som fastar äter i regel två måltider per dygn, och den fysiologiska frågan gäller vätska och sömn mer än kalorier. Det andra är att ramadan skulle vara en fast period i västerländsk kalender. Den lunära kalendern förskjuter månaden elva dagar per år, och därför hinner en svensk muslim under en livstid fasta både decemberdagar på sex timmar och junidagar då natten aldrig blir mörk.
 

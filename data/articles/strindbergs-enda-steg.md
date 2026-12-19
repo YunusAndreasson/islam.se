@@ -3,7 +3,7 @@ title: "Strindbergs enda steg"
 publishedAt: "2026-03-05T12:00:00.000Z"
 wordCount: 1160
 qualityScore: 8.9
-description: "Han kunde inte sluta vara tacksam. Ockultismen och nervsammanbrotten hör till berättelsen om sommaren 1896, men Strindbergs verkliga kris var en tacksamhet som envist vägrade lyda hans förnuft."
+description: "Sommaren 1896 grubblar August Strindberg över de makter som han tycker har övergett världen. Märkligt nog kostar det honom en ansträngning att vara otacksam."
 imageAlt: "Man med rakat huvud sitter i en dunkel vardagsrumssoffa och läser en uppslagen bok, med böcker och en mugg på soffbordet."
 imageCaption: "Han läser i stillheten, före det enda steget."
 category: "Livsfrågor"

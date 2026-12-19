@@ -1,13 +1,14 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import DefinitionList from "../../../components/DefinitionList.astro";
 import MosqueList from "../../../components/moskeer/MosqueList.astro";
 import PageHead from "../../../components/PageHead.astro";
 import TitledSection from "../../../components/TitledSection.astro";
 import Base from "../../../layouts/Base.astro";
 import { formatDate } from "../../../lib/articles";
+import { joinSwedish } from "../../../lib/format";
 import { ORG_ID, breadcrumbList, faqPageJsonLd, webPageJsonLd } from "../../../lib/jsonld";
 import {
-	type Mosque,
 	lanSlug,
 	mosqueItemList,
 	mosquesByCity,
@@ -25,11 +26,7 @@ export function getStaticPaths() {
 	}));
 }
 
-interface Props {
-	lan: string;
-	lanLabel: string;
-	mosques: Mosque[];
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { lan, lanLabel, mosques } = Astro.props;
 const total = mosques.length;
 
@@ -42,11 +39,7 @@ const oldest = oldestMosque(mosques);
 
 const updated = formatDate(MOSKEER_DATA_DATE);
 
-const cityNames = cityGroups.map((g) => g.city);
-const cityList =
-	cityNames.length <= 1
-		? cityNames.join("")
-		: `${cityNames.slice(0, -1).join(", ")} och ${cityNames.at(-1)}`;
+const cityList = joinSwedish(cityGroups.map((g) => g.city));
 
 const lead = `I ${lanLabel} finns ${pluralMoske(total, true, true)} i ${pluralOrt(cityCount, true)}. Moskéerna är ordnade efter ort, med adress, vägbeskrivning och öppningsår där det är känt.`;
 

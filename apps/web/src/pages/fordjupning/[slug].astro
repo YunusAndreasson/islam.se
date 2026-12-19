@@ -1,6 +1,7 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import { getImage } from "astro:assets";
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { getCollection, render } from "astro:content";
 import ArticleBody from "../../components/ArticleBody.astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
 import ArticleMeta from "../../components/ArticleMeta.astro";
@@ -45,12 +46,7 @@ export async function getStaticPaths() {
 	}));
 }
 
-type FordjupningEntry = CollectionEntry<"fordjupning">;
-interface Props {
-	entry: FordjupningEntry;
-	related: { slug: string; title: string; question: string }[];
-	essays: { slug: string; title: string }[];
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { entry, related, essays } = Astro.props;
 const { data } = entry;
@@ -119,7 +115,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	title={`${data.title}`}
 	description={data.seoDescription ?? data.description}
 	ogImage={`/fordjupning/${entry.id}/og.png`}
-	ogImageAlt={data.term}
+	ogImageAlt={data.title}
 	ogArticle={{
 		publishedAt: data.publishedAt,
 		...(data.updatedAt === undefined ? {} : { updatedAt: data.updatedAt }),
@@ -140,14 +136,9 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	    checks that they do. */}
 	<main id="main" class="fordjupning-page reading reading--notes">
 		<article>
-			{/* The essay's header (ArticleHeader): what kind of page this is as the kicker
-			    and the way up, the term, the deck as the standfirst, then the date and how
-			    long the page takes, the longest form on the site. Until 2026-10-16 a
-			    breadcrumb repeated the h1 under itself (»Hem › Fördjupning › Jihad« over
-			    »Jihad«), the date stood above the deck, and the deck was a step smaller
-			    than an essay's. The BreadcrumbList stays in the structured data. */}
+			{/* Keep the short term for navigation and use the headline on the page. */}
 			<ArticleHeader
-				title={data.term}
+				title={data.title}
 				kicker="Fördjupning"
 				kickerHref="/fordjupning/"
 				kickerClass="article-kicker"

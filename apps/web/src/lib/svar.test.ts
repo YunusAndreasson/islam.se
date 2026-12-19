@@ -34,10 +34,10 @@ describe("svar search metadata", () => {
 	const fallback = { title: "Editorial title", description: "Editorial description" };
 
 	it.each([
-		["islams-fem-pelare", "Islams fem pelare – vilka är de?"],
+		["islams-fem-pelare", "Vilka är islams fem pelare?"],
 		["vad-ar-hajj", "Hajj – islams vallfärd till Mecka"],
-		["far-muslimska-man-ha-flera-fruar", "Hur många fruar får en muslim ha? Fyra – på ett villkor"],
-		["far-muslimer-dricka-alkohol", "Får muslimer dricka alkohol? Därför är det förbjudet"],
+		["far-muslimska-man-ha-flera-fruar", "Hur många fruar får en muslimsk man ha?"],
+		["far-muslimer-dricka-alkohol", "Får muslimer dricka alkohol?"],
 	])("gives %s its GSC-backed search title", (slug, title) => {
 		expect(svarSeoMetadata(slug, fallback).title).toBe(title);
 	});

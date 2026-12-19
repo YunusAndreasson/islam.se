@@ -1,7 +1,7 @@
 ---
 title: "Muslimsk begravning: riter, rättsskolor och svensk lag"
 term: "Muslimsk begravning"
-description: "Ghusl, kafan och janāza-bönen är reglerade in i detaljen, men i Sverige möter riten en begravningsordning byggd kring kista, kremering och gravrätt på tid. Här är källtexterna, rättsskolornas faktiska skillnader och den svenska tvisten om vem som ska betala."
+description: "Före begravningsbönen tvättas den döda kroppen och sveps i tyg. I Sverige har en av de stora tvisterna om muslimska begravningar gällt vem som ska betala för särskilda gravplatser."
 seoDescription: "Vad muslimsk begravning kräver, hur rättsskolorna skiljer sig åt och hur riten möter svensk begravningslag, kremering och gravrätt."
 blurb: "Tvagningen, svepningen, gravens riktning och krocken med kista och kremering"
 publishedAt: "2026-09-02T00:00:00Z"
@@ -181,7 +181,7 @@ Obduktionen är den punkt där konflikten prövats rättsligt. Vårdhandboken sl
 
 Mest akut är ändå kapacitetsbristen. När den muslimska gravplatsen på Östra kyrkogården i Malmö hade fyllts spred sig frågan till mindre orter, och vid Börringe kyrka i Svedala kommun lämnades en namninsamling till kyrkorådet mot ett muslimskt gravkvarter intill den kristna kyrkogården. I Helsingborg har det gått längre. Enligt Ola Möllers interpellation från december 2024 stoppades långt gångna planer på en ny gravplats, med följden att "man nu begraver familjemedlemmar ovanpå varandra i djupare grävda gravar. Det är väldigt ovärdigt"; bland invändningarna mot ersättningsplatsen anfördes att de begravda skulle ha för mycket amalgam i tänderna. Socialminister Jakob Forssmed försvarade i sitt svar den gällande ordningen.[^41] Bristen är inte begränsad till muslimska kvarter: Helena Nordh, professor i landskapsarkitektur vid Sveriges lantbruksuniversitet, konstaterar att gravrätten går att förlänga men att en återlämnad grav får återanvändas, och att det inom kanske tio år blir brist på gravplatser, särskilt kistgravplatser.[^42] Att bristen är störst just där träffar muslimska församlingar hårdare än andra, eftersom urngrav och minneslund inte är något alternativ för dem. Besluten fattas i praktiken av huvudmannens kyrkogårdsförvaltning, som avgör om ett kvarter ska utvidgas, hur snabbt en grav kan öppnas och om undantag kan medges.
 
-## Jordfästning och likbränning i svensk idéhistoria
+## Orden vid graven i svensk begravningstradition
 
 Den svenska jordfästningsformeln säger nästan detsamma som Koranen 20:55. "Av jord är du kommen, jord skall du åter varda" går tillbaka på Första Mosebok 3:19 och har lästs över svenska gravar i århundraden; August Strindberg låter den ljuda i Hemsöborna.[^43] Likheten i formulering är ett drag i svenskt språkbruk kring graven och inget belägg i någon riktning.
 
@@ -195,7 +195,7 @@ Hos Hjalmar Bergman är begravningen i stället en social markör. I Vi Bookar, 
 
 Det svenska gravskicket har dessutom bytt form på ett par generationer, och skiftet var omstritt. Svenska likbränningsföreningen bildades i Stockholm den 31 maj 1882, den första kremeringen i landet utfördes i en provisorisk anläggning i Hagalund den 15 oktober 1887, och kremering blev laglig 1888. Genombrottet dröjde ändå över femtio år. De tidigaste krematorierna byggdes inte av kyrkan utan av kremationsföreningar och genom enskilda initiativ; först 1930 uppfördes det första krematoriet med kyrkliga medel, i Luleå, varefter allmänhetens intresse successivt växte. Ytterligare några decennier gick innan kremeringen blev den vanliga formen.
 
-## Vanliga invändningar mot muslimsk begravning
+## Tvisten om kostnaden för särskilda gravkvarter
 
 Den äldsta och mest principiella invändningen gäller jämlikheten. Lars Ahlmark skrev i en motion 1991 att "inom vissa andra religioner krävs att gravar inte återanvänds" och såg framför sig ett läge där icke-kristna skulle få bättre gravskydd än kristna; samtidigt påpekade han att omkring 800 000 avtal om evig gravrätt redan ingåtts i landet, och föreslog att kommunerna skulle hålla allmän begravningsplats i kyrkans ställe.[^45] Invändningen är inte fientlig. Svaret på den är att 7 kap. 5 § tillåter upplåtelse för alltid åt vem som helst: den ojämlikhet Ahlmark fruktade ligger i huvudmannens val, inte i lagens ordalydelse. Det egentliga problemet är kapacitet, och det gäller alla gravskick lika, vilket Nordhs studie visar.
 

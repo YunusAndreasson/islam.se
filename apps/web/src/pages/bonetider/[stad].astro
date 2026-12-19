@@ -1,4 +1,5 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import PrayerWeather from "../../components/bonetider/PrayerWeather.astro";
 import PageHead from "../../components/PageHead.astro";
 import Promo from "../../components/Promo.astro";
@@ -20,7 +21,7 @@ import { ORG_ID, breadcrumbList, cityPlace, faqPageJsonLd, webPageJsonLd } from 
 import { genitive, nf0, nf1, talord } from "../../lib/format";
 import { SCB_POP_YEAR, SCB_REF, SCB_SOURCE } from "../../lib/bonetider/meta";
 import { placeFacts } from "../../lib/bonetider/place-facts";
-import { type IndexedPlace, INDEXED_PLACES, nearbyPlaces, officialPopulation, OG_POPULATION, searchTitlePlace } from "../../lib/bonetider/places-index";
+import { INDEXED_PLACES, nearbyPlaces, officialPopulation, OG_POPULATION, searchTitlePlace } from "../../lib/bonetider/places-index";
 import { computePrayerTimes, formatTime, stockholmMonthLabel, stockholmIsoDate, stockholmDateLabel } from "../../lib/bonetider/prayer-times";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
 import { cityBySlug, directionsLinks, lanDisplay, locationLabel, mosqueUrl, nearestMosques } from "../../lib/moskeer";
@@ -50,9 +51,7 @@ export function getStaticPaths() {
 	}));
 }
 
-interface Props {
-	place: IndexedPlace;
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { place } = Astro.props;
 const location = { name: place.name, latitude: place.lat, longitude: place.lon };
 

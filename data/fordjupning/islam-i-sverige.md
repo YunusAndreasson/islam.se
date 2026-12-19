@@ -1,7 +1,7 @@
 ---
 title: "Islam i Sverige: historien från vikingatiden till i dag"
 term: "Islam i Sverige"
-description: "Arabiska silvermynt låg i gotländsk jord långt före den första svenska moskén. Kontakterna är tolv sekler gamla, församlingarna yngre än folkpensionen – och de växte fram i svenska former: en förening på ett café, frikyrkornas stadgar, en avställd elstation som redan låg vänd mot Mecka."
+description: "De arabiska silvermynten på Gotland vittnar om handel. För att hitta de första muslimska församlingarna i Sverige får man söka betydligt närmare vår egen tid, bland föreningsstadgar och mötesprotokoll."
 seoDescription: "Islams historia i Sverige: vikingatidens kontakter, tatariska sändebud, Karl XII:s fribrev, de första församlingarna 1949 och dagens siffror."
 blurb: "Kontakter som går tolv sekler tillbaka, och en muslimsk närvaro i landet sedan drygt hundra år"
 publishedAt: "2026-09-05T00:00:00Z"
@@ -294,15 +294,17 @@ Däremot är försörjningen knapp. Utredningen räknade 2009 till 167 imamer i 
 
 Att det saknas en svensk imamutbildning är därför inte ett tomrum som väntar på att fyllas. Bönen leds giltigt av den som kan leda den, och en församling utan avlönad imam saknar varken bön eller ledning. Det som fattas är en lön, inte en behörighet.
 
-## Invändningar: är trettonhundra år en riktig siffra?
+## Hur länge har det funnits muslimer i Sverige?
 
-Den starkaste invändningen är att trettonhundra år är en uppblåst siffra. Den antyder en lång historia, men mynt i jorden är handel och ingenting annat, och en resenärs anteckning om ett möte vid Volga är inte svensk religionshistoria. Mellan Schiaba 1691 och Umerkajeff 1898 finns inte en enda muslimsk församling i Sverige, inte en byggnad, inte en obruten linje. Så långt har invändningen rätt. Den kontinuerliga muslimska närvaron i Sverige är drygt hundra år gammal, ingenting mer.
+Ett mynt kan ha färdats långt utan att den som präglade det någonsin lämnat sin hemstad. Inte heller en resenärs skildring av ett möte vid Volga räcker för att belägga trettonhundra år av muslimskt liv i Sverige. Mellan Schiaba 1691 och Umerkajeff 1898 går det inte att följa någon muslimsk församling här i landet. Räknar man från den tid då närvaron blev sammanhängande får man en historia på drygt hundra år.
 
 Men närvaro går att mäta på mer än ett sätt. En religionsvetenskaplig genomgång mäter det som lämnar spår i arkiven: stadgar, byggnader, medlemslistor, en obruten kedja av gemenskaper. Måttet är rimligt, och det ger svaret hundra år. En bön behöver däremot inga arkiv för att vara en bön. Schiaba behövde ingen församling för att vara muslim i Stockholm 1688, och de tjugo männen i Kärrtorp behövde varken byggnad eller vigd ledare. Att arkiven tiger mellan 1691 och 1898 betyder bara att det inte går att veta, inte att ingen bad.
 
 Invändningen brukar dock användas för att dra en slutsats som inte följer av den. Att en religions närvaro i ett land är ny gör den varken främmande eller mindre berättigad. Frikyrkorna var nya en gång, och mot dem användes konventikelplakatet, som mellan 1726 och 1858 förbjöd gudstjänst utan en av kyrkan godkänd präst närvarande. Dissenterlagarna 1860 och 1873 gjorde det möjligt att över huvud taget lämna Svenska kyrkan utan landsförvisning. Den svenska religionsfriheten är själv ung, och den vann inte mark genom att någon kunde visa upp tillräckligt gamla papper.
 
-En andra invändning är allvarligare, eftersom den gäller religionen och inte historien: att islam och svenskhet inte går att förena. Den bygger på en riktig iakttagelse. Sorgenfrei visar hur människor från Turkiet, Somalia eller Iran under de senaste årtiondena i allt högre grad kommit att uppfattas just som muslimer i stället för som turkar, somalier eller iranier, oavsett hur de själva ser på sin tro. Homogeniseringen sker utifrån, och den kan få den som tilldelas etiketten att ta den på sig.[^36]
+## Vem räknas som muslim i Sverige?
+
+Den som menar att islam och svenskhet är oförenliga kan peka på hur olika muslimska grupper lever i Sverige. Sorgenfrei visar hur människor från Turkiet, Somalia eller Iran under de senaste årtiondena i allt högre grad kommit att uppfattas just som muslimer i stället för som turkar, somalier eller iranier, oavsett hur de själva ser på sin tro. Homogeniseringen sker utifrån, och den kan få den som tilldelas etiketten att ta den på sig.[^36]
 
 Iakttagelsen har gjorts från andra hållet också. I den forskningsöversikt Oxford Research gjort på uppdrag av Diskrimineringsombudsmannen sammanfattas Johan Catos genomgång av svensk offentlig politik 1975–2010 så: staten och de politiska partierna har använt olika strategier för att föra ut en bild av islam som en religion förenlig med moderata värderingar, sekularisering och liberalism.[^37] Homogeniseringen är alltså inte enbart ett socialt tryck. Den har tidvis varit en avsikt.
 
@@ -310,11 +312,13 @@ Men en religion är inte något en stat kan rita om för att göra den godtagbar
 
 Just därför blir invändningen om oförenlighet svagare än den ser ut att vara. De lärda har aldrig gjort en människas hemvist till en trosfråga. Klassisk rätt känner plikter mot härskaren, mot grannen och mot det avtal man ingått, och den binder muslimen till det land där han lever. Det finns ingen ålder på ett land som gör bönen giltig eller ogiltig i det, och det som avgör riktningen mot Mecka är en kompassnål, inte en gräns.
 
-En tredje invändning är den om pengarna, och den ska inte avfärdas, eftersom den har belägg. Utländsk finansiering av svenska moskébyggen är dokumenterad, ibland med uttryckliga krav på inflytande. Att kraven i det kända fallet drogs tillbaka besvarar frågan i just det fallet, men inte i alla. Den klassiska rätten har dessutom ett svar som är äldre än frågan: al-Nawawi skiljer i *al-Majmūʿ* mellan en moské byggd på stulen mark, där bönen ska förrättas någon annanstans, och en moské där medlens ursprung endast är okänt, där den gudfruktige väljer en annan lokal men den som inte finner någon ändå inte ska överge församlingsbönen. Frågan om vem som betalar är alltså inte ny, och traditionen har behandlat den utan att göra den till ett skäl att sluta be.
+## Utländska bidrag till moskébyggen
 
-## Vad historien faktiskt visar
+Utländsk finansiering av svenska moskébyggen är dokumenterad, ibland med uttryckliga krav på inflytande. Att kraven i det kända fallet drogs tillbaka besvarar frågan i just det fallet, men inte i alla. Den klassiska rätten har dessutom ett svar som är äldre än frågan: al-Nawawi skiljer i *al-Majmūʿ* mellan en moské byggd på stulen mark, där bönen ska förrättas någon annanstans, och en moské där medlens ursprung endast är okänt, där den gudfruktige väljer en annan lokal men den som inte finner någon ändå inte ska överge församlingsbönen. Frågan om vem som betalar är alltså inte ny, och traditionen har behandlat den utan att göra den till ett skäl att sluta be.
 
-Tre saker står fast. Kontakterna mellan Sverige och den muslimska världen är gamla, ojämna och väldokumenterade, och de går tillbaka till 800-talet. Muslimer har vistats i landet i enstaka fall sedan 1500-talet, och en av dem levde i Stockholm tre år innan han döptes. Och den religion som utövas här i dag har sin obrutna början i en tatarisk körsnär som steg av ett tåg i slutet av 1800-talet, i en förening som konstituerades på ett café med en kriminalkonstapel som redogjorde för föreningsrätten, och i en källarlokal i Kärrtorp.
+## Från handelskontakter till församlingsliv
+
+Kontakterna mellan Sverige och den muslimska världen är gamla, ojämna och väldokumenterade, och de går tillbaka till 800-talet. Muslimer har vistats i landet i enstaka fall sedan 1500-talet, och en av dem levde i Stockholm tre år innan han döptes. Och den religion som utövas här i dag har sin obrutna början i en tatarisk körsnär som steg av ett tåg i slutet av 1800-talet, i en förening som konstituerades på ett café med en kriminalkonstapel som redogjorde för föreningsrätten, och i en källarlokal i Kärrtorp.
 
 Kontakten har också lämnat spår utanför moskéerna: tretton tusen mynt ur gotländsk jord, de flesta arabiska, ett koger ur en tatarisk beskickning på Livrustkammaren, ett trettiotal runstenar i Mälardalen över män som dog i Särkland, ett osmanskt ord för folkmassa som lever kvar i svenskan, och en kyrkvägg på Gotland där Muhammed är målad som den fara Jesusbarnet bärs förbi. Inget av det gjorde någon till muslim. Men det finns i svensk jord, i svenska samlingar och i det svenska språket, och har funnits där länge.
 

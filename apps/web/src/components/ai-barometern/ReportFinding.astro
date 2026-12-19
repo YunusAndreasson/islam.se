@@ -1,20 +1,74 @@
 ---
+import { FAMILIES } from "../../lib/ai-barometern/families";
 import type { Finding } from "../../lib/ai-barometern/findings";
-import { codeLabel } from "../../lib/ai-barometern/options";
-import { questionPath } from "../../lib/ai-barometern/site";
+import { cellLabel, questionPath } from "../../lib/ai-barometern/site";
+import { subjects } from "../../lib/ai-barometern/subjects";
 import LabelledComparison from "./LabelledComparison.astro";
-interface Props { finding: Finding; keyFindings?: readonly Finding[] }
-const { finding: f, keyFindings = [] } = Astro.props;
+
+interface Props {
+	finding: Finding;
+	number: number;
+}
+const { finding: f, number } = Astro.props;
+const parts = f.kind === "parallel" ? subjects(f.rows.map(r => r.question.short)) : null;
+const rank = (mark: number | string) => typeof mark === "number" ? mark : -3;
+const rows = f.rows.map(({ question, cells }) => {
+	const answers = FAMILIES.map(({ key, label }) => {
+		const cell = cells[key];
+		return {
+			model: label,
+			answer: cellLabel(cell),
+			mark: cell.display ?? cell.state,
+			mixed: new Set(cell.codes).size > 1,
+		};
+	});
+	// Keep each model in the same column, but list totals in scale order.
+	const groups = [...new Set(answers.map(a => a.mark))]
+		.sort((a, b) => rank(b) - rank(a))
+		.map((mark) => {
+			const members = answers.filter(a => a.mark === mark);
+			const count = members.length;
+			let label = members[0]?.answer.toLowerCase();
+			if (mark === "split") label = count === 1 ? "splittrat svar" : "splittrade svar";
+			if (mark === "missing") label = "utan svar";
+			return { mark, count, label };
+		});
+	return { label: question.short, href: questionPath(question), own: question.aboutFamily, cells, answers, groups };
+});
+const mixed = rows.some(row => row.answers.some(a => a.mixed));
 ---
+
 <article class="abm-report-finding">
-	<h3><a href={f.href}>{f.lead}</a></h3>
-	<p class="abm-finding-takeaway">{f.text}</p>
-	<LabelledComparison
-		rows={f.rows.map((row) => ({ label: row.question.short, href: questionPath(row.question), own: row.question.aboutFamily, cells: row.cells }))}
-		caption={`${f.lead}. ${f.text}`}
-		emphasis={f.text}
-		parallel={f.kind === "parallel"}
-		keyRows={keyFindings.flatMap((item) => item.rows.map((row) => ({ own: row.question.aboutFamily, cells: row.cells })))}
-	/>
-	{f.classical !== undefined && <p class="abm-sample-note">Som jämförelse: <a href={f.href}>den klassiska hållningen enligt islam.se</a> – {codeLabel(String(f.classical))}.</p>}
+	<header>
+		<p class="abm-finding-area label"><span>{String(number).padStart(2, "0")}</span>{f.area.label}</p>
+		<h3><a href={f.href}>{f.lead}</a></h3>
+		<p class="abm-finding-takeaway">{f.text}</p>
+		{f.classical !== undefined && <a class="abm-sample-note" href={f.href}>Läs om den klassiska hållningen enligt islam.se</a>}
+	</header>
+	<div class="abm-finding-data">
+		{rows.map((row, i) => (
+			<figure>
+				<figcaption>
+					<a href={row.href}>»{parts?.[i] ? <><strong>{parts[i].subject}</strong>{parts[i].rest}</> : row.label}«</a>
+				</figcaption>
+				<div class="abm-votes">
+					{row.answers.map(a => (
+						<span data-vote={a.mark} data-varied={a.mixed || undefined}>
+							{a.model}<span class="sr-only"> – {a.answer}{a.mixed && ", svaren varierade"}</span>
+						</span>
+					))}
+				</div>
+				<div class="abm-totals">
+					{row.groups.map(({ mark, count, label }) => (
+						<span><i data-vote={mark} aria-hidden="true"></i><b>{count}</b> {label}</span>
+					))}
+				</div>
+			</figure>
+		))}
+		{mixed && <p class="abm-varied-key">En prick visar att svaren varierade mellan försöken.</p>}
+		<details class="disclosure">
+			<summary>Se alla svar per modell</summary>
+			<LabelledComparison samples rows={rows} caption={f.lead} emphasis={f.text} parallel={f.kind === "parallel"} />
+		</details>
+	</div>
 </article>

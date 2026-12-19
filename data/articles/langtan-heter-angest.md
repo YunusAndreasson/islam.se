@@ -1,26 +1,26 @@
 ---
 title: "Längtan heter ångest"
 publishedAt: "2025-09-11T12:00:00.000Z"
-wordCount: 1533
+wordCount: 1081
 qualityScore: 8.6
-description: "Under 1300-talets första hälft ägnade sig Ibn Qayyim al-Jawziyyah i Damaskus åt att kartlägga hjärtats sjukdomar. I *al-Dāʾ wa-l-Dawāʾ* beskrev han hur synden försvagar hjärtat – inte som en katastrof utan som en tilltagande bedövning där den sjuke till slut inte ens märker att han är sjuk."
+description: "Hur vet man att hjärtat har blivit sjukt om det har slutat göra ont? I Damaskus på 1300-talet beskrev Ibn Qayyim hur människan gradvis kan förlora förmågan att känna vad synden gör med henne."
 imageAlt: "Blick rakt ner i en stenlagd spiraltrappa som vindlar nedåt i allt mindre cirklar, med ett fönster högst upp."
 imageCaption: "Trappan smalnar av nedåt, varv efter varv."
 category: "Själen"
 ---
-Handen sträcker sig efter telefonen innan ångesten ens fått ord. Tabletten, podden – vad som helst som tystar. Medicinera, meditera, söka distraktion. Modern psykologi skiljer visserligen mellan patologisk och vardaglig oro – KBT och ACT behandlar inte all oro som sjukdom. Men den kulturella reflexen pekar åt samma håll: ångest är ett fel i maskineriet, en störning att undanröja.
+Det går att sätta på en podd i samma ögonblick som oron kommer. Ibland hinner man knappt uppfatta vad det var för tanke man så gärna ville slippa.
 
-Tänk om reflexen pekar fel.
+Just den flyktiga tanken skulle ha intresserat Ibn Qayyim.
 
 ## Hjärtats diagnos
 
-Ibn Qayyim al-Jawziyyah, verksam i Damaskus under 1300-talets första hälft, ägnade sitt livsverk åt vad han kallade hjärtesot – *amrāḍ al-qulūb*. Hjärtat (*qalb*) var för honom ett organ för andlig varseblivning, sårbart som kroppen och lika beroende av att sjukdomen ställs rätt. I *al-Dāʾ wa-l-Dawāʾ* avtäcker han syndens verkningssätt:
+I Damaskus under första hälften av 1300-talet skrev Ibn Qayyim al-Jawziyyah om hjärtats sjukdomar, *amrāḍ al-qulūb*. Med hjärtat, *qalb*, uppfattar människan enligt honom det som rör hennes förhållande till Gud. I *al-Dāʾ wa-l-Dawāʾ* beskriver han vad som händer med den förmågan när hon syndar:
 
 > Synderna försvagar hjärtats vandring mot Gud och det tillkommande – de hindrar det, stoppar det och avskär dess färd, så att det inte tar ett enda steg mot Gud. Om de inte vänder det bakåt.[^1]
 
-Hjärtat vandrar; det har en riktning. Synden slår inte till som en katastrof. Den försvagar gradvis – stigen över hedmarken som växer igen när ingen går den. Sjukdomen klär sig inte alltid som smärta. Ibland smyger den sig in som bedövning.
+En stig över en hed kan synas långt efter det att människor slutat gå där. Den växer igen så långsamt att den som ser den varje dag knappt märker förändringen.
 
-Men hur vet man att hjärtat fortfarande känner? Att det inte redan stelnat? Här blir *waswās*, de inre viskningarna, det avgörande tecknet. Koranen beskriver dem i sura *al-Nās*:
+Hos Ibn Qayyim kan själva obehaget vara ett tecken på att hjärtat ännu reagerar. Det gäller till exempel *waswās*, de inre viskningar som Koranen beskriver i sura *al-Nās*:
 
 > Mot ondskan hos den viskande smitaren, Satan, som viskar till en när man är ovarsam men smiter undan när man minns Allah ﷻ och nämner Hans namn.[^2]
 

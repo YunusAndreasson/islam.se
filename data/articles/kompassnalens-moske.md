@@ -1,14 +1,14 @@
 ---
 title: "Kompassnålens moské"
 publishedAt: "2026-03-08T12:00:00.000Z"
-wordCount: 1665
+wordCount: 1504
 qualityScore: 8.9
-description: "Landsvägen stiger i två kilometer. Från höjden breder sig en rund dal, och mitt i tratten ligger byn med sin kyrka. Bilden är Strindbergs, men mönstret är äldre."
+description: "I Strindbergs skildring av socknen går vägen till kyrkan. En muslim på resa kan stanna vid vägkanten när det är dags att be. Där gäller det att hitta riktningen mot Mecka."
 imageAlt: "En man i mörk jacka står och ber på en liten matta vid vägkanten bredvid sin bil med öppen dörr, högt ovanför en rund dal i skymningen. Nere i dalen ligger byn med en vit kyrka i mitten."
 imageCaption: "Kyrkan i dalens mitt, som Strindberg såg den. Bönen vänder sig åt ett annat håll."
 category: "Samhälle"
 ---
-Landsvägen stiger i två kilometer. Från höjden breder sig en rund dal, och mitt i tratten ligger byn med sin kyrka.[^1] Bilden är Strindbergs, men mönstret är äldre. Sockenkyrkan låg alltid mitt i bebyggelsen – landskapets tyngdpunkt, den fasta punkt efter vilken allt annat ordnades. Kyrkan definierar landskapet, landskapet binder gemenskapen, gemenskapen formar den enskilda människan. Dit bars barnet till dop. Dit gick bonden med tionde. Därifrån styrde prästen bygdens angelägenheter.
+Landsvägen stiger i två kilometer. Från höjden ser man en rund dal, och mitt i tratten ligger byn med sin kyrka.[^1] Så tecknar Strindberg ett landskap som också säger något om hur livet i socknen var ordnat. Till kyrkan bars barnet för att döpas. Dit gick bonden med sitt tionde.
 
 Man föds i socknen, döps i kyrkan, växer upp i dess skugga. Konfirmeras. Gifter sig vid altaret. Begraver sina föräldrar i kyrkogårdens jord – och begravs slutligen själv, i samma jord. Hela livet löper kring byggnaden, och utanför socknen breder sig den stora ödemarken. Den som inte hörde till en kyrka hörde ingenstans till. Sockensystemet bar det svenska samhället från medeltiden till 1800-talet – en av de mest varaktiga sociala ordningarna i europeisk historia.
 

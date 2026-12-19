@@ -23,6 +23,8 @@ import remarkParse from "remark-parse";
 import remarkSmartypants from "remark-smartypants";
 import { unified } from "unified";
 
+import { headlines } from "../../src/lib/headlines";
+
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(HERE, "../../../..");
 const ARTICLES_DIR = join(REPO_ROOT, "data/articles");
@@ -111,6 +113,7 @@ export function loadArticles(): Article[] {
 		.map((file) => {
 			const raw = readFileSync(join(ARTICLES_DIR, file), "utf-8");
 			const { meta, body } = parseFrontmatter(raw);
+			meta.title = headlines.get(meta.title) ?? meta.title;
 			const tree = processor.parse(body);
 			return {
 				slug: file.replace(".md", ""),

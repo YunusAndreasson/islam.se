@@ -40,6 +40,20 @@ describe("onPage", () => {
 		expect(signals[1]?.aborted).toBe(false);
 	});
 
+	it("removes page listeners before running cleanup and runs it only once", () => {
+		const listener = vi.fn();
+		const cleanup = vi.fn(() => fire("detail"));
+		onPage((signal) => {
+			doc.addEventListener("detail", listener, { signal });
+			return cleanup;
+		});
+		fire("detail");
+		fire("astro:before-swap");
+		fire("astro:before-swap");
+		expect(listener).toHaveBeenCalledOnce();
+		expect(cleanup).toHaveBeenCalledOnce();
+	});
+
 	it("never leaves two bindings alive, even if a swap event goes missing", () => {
 		const signals: AbortSignal[] = [];
 		onPage((signal) => {

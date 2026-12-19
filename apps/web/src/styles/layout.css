@@ -1318,12 +1318,12 @@
 		/* Its own transition group; see the page-transition rules above. */
 		view-transition-name: mast;
 
-		&.header-hidden:not(:has(:focus-visible)) {
+		:root.mast-hidden &:not(:has(:focus-visible)) {
 			translate: 0 -100%;
 		}
 
 		/* Under-mast fade — communicates "content passing underneath", so it only
-	   appears once the page is actually scrolled (.is-scrolled from Header.astro).
+	   appears once the page is actually scrolled (.page-scrolled from Header.astro).
 	   At rest it used to wash out faint borders on flush-to-top content. */
 		&::after {
 			content: "";
@@ -1336,7 +1336,7 @@
 			transition: opacity var(--dur-fast) var(--ease-standard);
 		}
 
-		&.is-scrolled::after {
+		:root.page-scrolled &::after {
 			opacity: 1;
 		}
 	}
@@ -1596,12 +1596,11 @@
 		padding: 0;
 	}
 
-	/* Quieter on three axes, none of them colour: one type step down, one weight
-	   down, one rank down the text ramp — plus the site's own structural device, a
-	   hairline, standing between the two groups. */
-	.site-links--util {
+	/* Keep the divider close to the height of the type, centred in the link row. */
+	.site-links--util::before {
+		content: "";
+		block-size: 1.125rem;
 		border-inline-start: var(--border-row);
-		padding-inline-start: var(--mast-gap);
 	}
 
 	/* nowrap: a label that breaks inside its link stands on two lines in a one-line
@@ -1799,6 +1798,11 @@
 	/* 901–980 px: the pill keeps its magnifier and lets the word go. The word is the
 	   button's accessible name (see Header.astro), so it is clipped, never display: none. */
 	@media (56.25rem < width <= 61.25rem) {
+		button.search-trigger {
+			inline-size: var(--tap-target);
+			justify-content: center;
+		}
+
 		.search-trigger-label--search {
 			position: absolute;
 			inline-size: 1px;
@@ -1823,145 +1827,6 @@
 			max-inline-size: 100%;
 			flex-wrap: wrap;
 			justify-content: flex-end;
-		}
-	}
-
-	/* ============================================================
-   Site footer — global, site-wide chrome (rendered from Base on every page).
-   A quiet navigation row then the colophon. ONE row of links is the design —
-   if the list outgrows a line, cut it rather than let it wrap.
-   ============================================================ */
-	.site-footer {
-		position: relative;
-		max-inline-size: var(--canvas-width);
-		margin: var(--space-phi) auto 0;
-		padding-block: var(--space-unit) var(--space-phi);
-		padding-inline: var(--safe-left) var(--safe-right);
-		text-align: center;
-	}
-
-	/* The rule over the footer spans the CONTENT, the mast's wordmark to its search
-	   button. As a border it ran across the padding too, 24px past both content edges
-	   on a wide window — the one line on every page wider than everything above it. */
-	.site-footer::before {
-		content: "";
-		position: absolute;
-		inset-block-start: 0;
-		inset-inline: var(--safe-left) var(--safe-right);
-		border-block-start: var(--border-rule);
-	}
-
-	.site-footer-nav {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		/* WCAG 2.5.8: on mobile the 8 links wrap to several rows. axe measures the
-	   safe-clickable space between neighbouring links in BOTH axes, so both the row and
-	   column gap clear 24px (≥24px between adjacent link boxes). The links' own padding
-	   keeps each box well past 24×24. */
-		gap: var(--space-group);
-		font-family: var(--font-heading);
-		/* Quiet secondary chrome: smaller than the mast links (0.875rem) and muted, so
-	   the footer never out-shouts the top menu — it's the crawlable sitemap, not a
-	   second headline nav. */
-		font-size: var(--step--3);
-		font-weight: 500;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		font-feature-settings: "case";
-	}
-
-	.footer-group {
-		min-inline-size: 0;
-		max-inline-size: 100%;
-		overflow-wrap: anywhere;
-	}
-
-	.site-footer-nav a {
-		color: var(--color-muted);
-		text-decoration: none;
-		transition: color var(--dur-fast) var(--ease-standard);
-		/* WCAG 2.5.8 (target size ≥24px): short labels — "AI" was 14px wide, "Om" 23px —
-	   fell under 24px. Pad each link past 24×24; the trimmed nav gap above keeps the
-	   footer's spacing visually identical. */
-		display: inline-flex;
-		align-items: center;
-		padding: 0.2rem 0.5rem;
-	}
-
-	/* min-height rather than padding: the box grows to a thumb target while the
-   centred label stays where it sits, so the footer's rhythm is unchanged. */
-	@media (hover: none), (pointer: coarse) {
-		.site-footer-nav {
-			row-gap: 0.5rem;
-		}
-
-		.site-footer-nav a {
-			min-block-size: var(--tap-target);
-		}
-	}
-
-	.site-footer-nav a:hover,
-	.site-footer-nav a[aria-current] {
-		color: var(--color-accent);
-	}
-
-	/* Deliberately smaller than the footer's top padding — unequal spacing groups. */
-	.site-footer-colophon {
-		margin-block-start: var(--space-unit);
-	}
-
-	/* Sentence case: a place, an address and a feed are not section names, and an
-	   e-mail address in capitals is not one a reader can type. */
-	.site-footer-meta {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: center;
-		gap: 0.5rem;
-		margin: 0;
-		text-transform: none;
-		letter-spacing: 0.01em;
-	}
-
-	/* On a phone the row wrapped one item short, leaving a dot hanging after the e-mail
-	   address and RSS alone underneath. Break it on purpose instead: place and year on
-	   their own line, the three links together below, no separator at either end. */
-	@media (width <= 30rem) {
-		.site-footer-place {
-			flex-basis: 100%;
-			text-align: center;
-		}
-
-		.site-footer-place-dot {
-			display: none;
-		}
-	}
-
-	.site-footer-colophon a {
-		color: var(--color-muted);
-		text-decoration: none;
-		transition: color var(--dur-fast) var(--ease-standard);
-		/* WCAG 2.5.8: these meta links sit at ~22px tall. Pad the hit area past 24px; the
-	   negative margin keeps the baseline-aligned colophon line at its original height. */
-		display: inline-block;
-		min-inline-size: 1.5rem;
-		text-align: center;
-		padding-block: 0.3rem;
-		margin-block: -0.3rem;
-	}
-
-	.site-footer-colophon a:hover {
-		color: var(--color-accent);
-	}
-
-	/* On touch, 24px is the legal floor but not a thumb. Grow the hit area to 2.75rem
-	   the same way — padding out, margin back — so the line itself does not move. The
-	   links share one row at every width, so the taller boxes overlap nothing tappable. */
-	@media (hover: none), (pointer: coarse) {
-		.site-footer-colophon a {
-			padding-block: 0.7rem;
-			margin-block: -0.7rem;
 		}
 	}
 

@@ -1,7 +1,7 @@
 ---
 title: "Kaba – Guds hus i Mecka: källor, rätt och svensk praxis"
 term: "Kaba"
-description: "Den mest konkreta byggnaden i en religion som förbjuder att något skapat tillbeds. Den paradoxen är gammal, och den blir praktisk så snart en moské i Sverige ska byggas eller en grav vändas rätt."
+description: "När en moské byggs i Sverige behöver arkitekten veta åt vilket håll Mecka ligger. Samma fråga uppstår när en muslim ska begravas. I båda fallen är Kaba riktmärket."
 seoDescription: "Kaba är den kubformade byggnaden i Mecka som muslimer vänder sig mot i bön. Källorna, rättsskolornas oenighet, byggnadshistorien och den svenska kontexten."
 blurb: "Tretton meter lång, elva bred och riktmärket för varje bön på jorden"
 publishedAt: "2026-08-03T00:00:00Z"
@@ -189,7 +189,7 @@ Vallfärden är den andra beröringspunkten. Folkhälsomyndigheten uppskattar at
 
 Svenska muslimers egna berättelser om resan samlades först 2017, i *Röster om hajj*, redigerad av Klas Grinell och Göran Larsson i ett samarbete mellan Göteborgs universitet, Institutet för språk och folkminnen och Världskulturmuseet.[^38] Hur många det gäller går inte att veta exakt. Pew Research Center uppskattade andelen muslimer i Sveriges befolkning till omkring 8 procent 2016 och räknade i sitt mellanscenario med drygt 20 procent 2050. Båda talen är projektioner byggda på migrationsantaganden, och någon officiell uppgift att jämföra dem med finns inte, eftersom svensk statistik inte registrerar religiös tillhörighet.[^39]
 
-## Kaba i svensk idéhistoria
+## Medeltidens kyrkor vändes mot öster
 
 Medeltidens svenska kyrkor byggdes med koret mot öster, och de döda lades i öst-västlig riktning med ansiktet mot soluppgången, i väntan på uppståndelsen. Orienteringen var en teologisk utsaga inbyggd i murverket och i markarbetet. Också resan till den heliga platsen ingick i svensk fromhet. Birgitta Birgersdotter vallfärdade till Santiago de Compostela på 1340-talet och till Jerusalem 1372, och Vadstena blev under senmedeltiden Nordens främsta pilgrimsmål vid sidan av Nidaros.
 
@@ -203,7 +203,7 @@ I svenskt språkbruk blev bilden av huset kvar, men utan någon bestämd plats. 
 
 Kunskapen om Kaba nådde Sverige på lärd väg. Michael Eneman (1676–1714) reste på Karl XII:s uppdrag i Orienten 1711 och 1712. Enligt en uppgift som återkommer i svenska uppslagsverk, men som inte går att belägga i den vetenskapliga litteraturen, förde han hem en karta över Mecka och dess tempel som ska ha legat till grund för Adriaan Relands Meckakarta, utgiven i Utrecht. Enemans egna reseanteckningar trycktes i fullare form först 1889, till orientalistkongressen i Stockholm.[^41] Den förste svenskspråkige som beskrev rundvandringen som ögonvittne var den finlandssvenske orientalisten Georg August Wallin, som 1845 nådde Mecka under namnet Abd al-Wali och genomförde vallfärden. Termerna kom in i svenskan genom koranöversättarna: Fredrik Crusenstolpe 1843, C. J. Tornberg på 1870-talet, K. V. Zetterstéen 1917, Åke Ohlmarks parafras 1961 och Mohammed Knut Bernströms *Koranens budskap* 1998, den första gjord av en muslim.
 
-## Invändningar: tillber muslimer en byggnad och en sten?
+## Tillber muslimer Kaba?
 
 Den vanligaste invändningen är att muslimer i praktiken dyrkar en byggnad och en sten. Handlingen ser ut som just det islam förbjuder i andra sammanhang: pilgrimen kysser stenen, stryker över det jemenitiska hörnet och pekar mot den vid varje varv, och traditionen har själv måst bevaka gränsen. Men bönen riktas mot Kaba och aldrig till den, ingen bön ställs till stenen, och i traditionens egna texter finns inget tydligare avståndstagande från tanken att stenen har egen makt än Umars ord vid Svarta stenen. Ibn Qayyims uppräkning drar samma gräns, eftersom den räknar kyssandet av varje annan sten som avguderi.
 

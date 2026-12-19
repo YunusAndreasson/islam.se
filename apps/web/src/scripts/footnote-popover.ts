@@ -10,12 +10,11 @@ const HONORIFIC_TITLES: Record<string, string> = {
 	saw: "sallallahu alayhi wa sallam – Guds frid och välsignelser vare över honom",
 };
 
-export function initFootnotePopovers(): void {
+export function initFootnotePopovers(signal: AbortSignal): (() => void) | undefined {
 	// Once per page: a second call finds the popover and leaves. Two routes each wired
 	// this until 2026-10, and a fördjupning reached from an essay got two popovers with
 	// one id (found 2026-10-16).
 	if (document.getElementById("fn-popover")) return;
-	const ctrl = new AbortController();
 	const popover = document.createElement("div");
 	popover.className = "fn-popover";
 	popover.id = "fn-popover";
@@ -126,7 +125,7 @@ export function initFootnotePopovers(): void {
 		(e) => {
 			if ((e.target as HTMLElement).closest("a[data-footnote-ref]")) e.preventDefault();
 		},
-		{ capture: true, signal: ctrl.signal },
+		{ capture: true, signal },
 	);
 
 	// Hover: show on mouseenter, hide on mouseleave (with grace period)
@@ -145,7 +144,7 @@ export function initFootnotePopovers(): void {
 			const hon = target.closest?.<HTMLElement>(".honorific");
 			if (hon) showHonorificPopover(hon);
 		},
-		{ capture: true, signal: ctrl.signal },
+		{ capture: true, signal },
 	);
 
 	document.addEventListener(
@@ -156,7 +155,7 @@ export function initFootnotePopovers(): void {
 			if (target.closest?.("a[data-footnote-ref]") || target.closest?.(".honorific"))
 				scheduleDismiss();
 		},
-		{ capture: true, signal: ctrl.signal },
+		{ capture: true, signal },
 	);
 
 	// Keep popover visible while hovering over it
@@ -177,14 +176,14 @@ export function initFootnotePopovers(): void {
 			const ref = (e.target as HTMLElement).closest?.<HTMLAnchorElement>("a[data-footnote-ref]");
 			if (ref?.matches(":focus-visible")) showPopover(ref);
 		},
-		{ signal: ctrl.signal },
+		{ signal },
 	);
 	document.addEventListener(
 		"focusout",
 		(e) => {
 			if ((e.target as HTMLElement).closest?.("a[data-footnote-ref]")) scheduleDismiss();
 		},
-		{ signal: ctrl.signal },
+		{ signal },
 	);
 
 	// Click: prevent default jump; on touch and keyboard (detail === 0) toggle
@@ -225,7 +224,7 @@ export function initFootnotePopovers(): void {
 				dismissPopover();
 			}
 		},
-		{ signal: ctrl.signal },
+		{ signal },
 	);
 
 	document.addEventListener(
@@ -236,17 +235,12 @@ export function initFootnotePopovers(): void {
 				dismissPopover();
 			}
 		},
-		{ capture: true, signal: ctrl.signal },
+		{ capture: true, signal },
 	);
 
-	document.addEventListener(
-		"astro:before-swap",
-		() => {
-			ctrl.abort();
-			if (hideTimer) clearTimeout(hideTimer);
-			dismissPopover();
-			popover.remove();
-		},
-		{ once: true },
-	);
+	return () => {
+		if (hideTimer) clearTimeout(hideTimer);
+		dismissPopover();
+		popover.remove();
+	};
 }

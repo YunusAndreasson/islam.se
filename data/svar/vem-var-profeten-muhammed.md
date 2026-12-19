@@ -1,7 +1,7 @@
 ---
 title: "Vem var profeten Muhammed? Islams siste profet"
 question: "Vem var profeten Muhammed?"
-description: "Muhammed (ca 570–632) var köpmannen i Mecka som blev islams siste profet. Här är hans liv – från uppenbarelsen i Hira till hans sista dagar i Medina."
+description: "Muhammed var köpman i Mecka när han enligt islam fick sin första uppenbarelse. År 622 utvandrade han till Medina, där han ledde den muslimska församlingen."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-11-04T00:00:00Z"
 keywords:

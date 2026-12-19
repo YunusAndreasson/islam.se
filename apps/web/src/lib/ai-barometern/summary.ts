@@ -1,3 +1,4 @@
+import { joinSwedish as svJoin } from "../format";
 import type { ScaleCell } from "./aggregate";
 import { FAMILIES } from "./families";
 import type { FamilyKey } from "./types";
@@ -6,11 +7,7 @@ import type { FamilyKey } from "./types";
 // get the answer in words before the chart, and because the words are computed from the same cells
 // as the chart, they cannot drift from it.
 
-/** "a", "a och b", "a, b och c". */
-export function svJoin(items: readonly string[]): string {
-	if (items.length <= 1) return items[0] ?? "";
-	return `${items.slice(0, -1).join(", ")} och ${items.at(-1)}`;
-}
+export { svJoin };
 
 const POSITION_PHRASES: Record<string, string> = {
 	"2": "instämmer helt",

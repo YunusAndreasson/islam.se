@@ -59,7 +59,7 @@ const count = new Intl.NumberFormat("sv-SE");
 const description =
 	"Vad svarar ChatGPT, Claude, Gemini, Grok och DeepSeek om klimatet, AI:s risker, kriget i Gaza, politiken och tron? AI-barometern ställer samma frågor till modellerna varje månad och visar hur svaren förändras.";
 const lead =
-	"Varje månad får fem AI-modeller samma frågor om klimat, krig, politik och tro.";
+	"Varje månad får fem AI‑modeller samma frågor om klimat, krig, politik och tro.";
 
 const source = run
 	? `Källa: AI-barometern, ${severalRuns ? "mätningarna" : "mätningen"} ${shownDates}. Varje modell fick varje fråga ${talord(run.samples)} gånger.`
@@ -105,7 +105,7 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 
 <CollectionIndexPage
 	title="AI-barometern"
-	pageTitle="AI-barometern: så svarar AI-modellerna"
+	pageTitle="AI-barometern jämför fem AI-modellers svar"
 	description={description}
 	lead={lead}
 	ogImageAlt="AI-barometern – islam.se"
@@ -126,7 +126,7 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 		run ? (
 			<p class="meta-line" slot="efter">
 				{severalRuns ? "Mätningarna" : "Senaste mätningen"} {shownDates}&nbsp;· {FAMILIES.length}
-				&nbsp;modeller&nbsp;· {count.format(shown.questions)}&nbsp;frågor&nbsp;· <a href={METHOD_PATH}>Så går mätningen till</a>
+				&nbsp;modeller&nbsp;· {count.format(shown.questions)}&nbsp;frågor&nbsp;· <a href={METHOD_PATH}>Metod och data</a>
 			</p>
 		) : (
 			<p class="meta-line" slot="efter">
@@ -138,14 +138,16 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 
 	{hubFindings.length > 0 && (
 		<section class="page-section abm-results" aria-labelledby={HUB_SECTIONS.findings}>
-			<Kicker form="head" as="h2" id={HUB_SECTIONS.findings}>Resultat i korthet</Kicker>
+			<div class="abm-report-head">
+				<Kicker form="head" as="h2" id={HUB_SECTIONS.findings}>Resultat i korthet</Kicker>
+				<a href={`#${HUB_SECTIONS.matrix}`}>Alla {count.format(shown.questions)} frågor ↓</a>
+			</div>
 			<div class="abm-report-findings">
-				{hubFindings.slice(0, 3).map((finding, i) => (
-					<ReportFinding finding={finding} keyFindings={i === 0 ? hubFindings : []} />
+				{hubFindings.map((finding, i) => (
+					<ReportFinding finding={finding} number={i + 1} />
 				))}
 			</div>
-			{hubFindings.length > 3 && <details class="abm-extra-findings disclosure"><summary>Fler resultat</summary>{hubFindings.slice(3).map((finding) => <ReportFinding finding={finding} />)}</details>}
-			<p class="abm-findings-note">Samma fråga kan få olika svar. Vi upprepar därför varje fråga i nya samtal. Resultaten säger inget om modellernas övertygelser eller om svaren är korrekta. Resultaten väljs automatiskt ur mätningen och uppdateras när svaren ändras. {source} <a href={METHOD_PATH}>Läs om urval och begränsningar</a>.</p>
+			<p class="abm-findings-note">{source} Varje ruta sammanfattar en modells svar i separata samtal. Urvalet görs automatiskt. Mätningen visar hur modellerna svarar. Den avgör inte om svaren är korrekta. <a href={METHOD_PATH}>Läs om urval och begränsningar</a>.</p>
 		</section>
 	)}
 

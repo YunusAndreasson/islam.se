@@ -1,27 +1,27 @@
 ---
 title: "Vintergatan vi släckte"
 publishedAt: "2025-07-27T12:00:00.000Z"
-wordCount: 1236
+wordCount: 1116
 qualityScore: 8.9
-description: "En tredjedel av mänskligheten har aldrig sett Vintergatan. Siffran är ny – den kommer ur en internationell kartläggning av konstgjort nattljus publicerad i *Science Advances* 2016. I Europa lever nittio procent under himlar så genomlysta att stjärnhimlen krympt till ett fåtal punkter."
+description: "Det går att bo under en stjärnklar himmel och ändå aldrig se Vintergatan hemifrån. Vad händer med vår läsning av Koranens bilder av ljus och mörker när vi får allt svårare att hitta en riktigt mörk plats?"
 category: "Skapelsen"
 ---
-En tredjedel av mänskligheten har aldrig sett Vintergatan. Siffran är ny – den kommer ur en internationell kartläggning av konstgjort nattljus publicerad i *Science Advances* 2016.[^1] I Europa lever nittio procent under himlar så genomlysta att stjärnhimlen krympt till ett fåtal punkter. Sverige, Norge och norra Skottland tillhör de sista europeiska regioner där Vintergatan överhuvudtaget kan urskiljas.
+När forskare 2016 kartlade hur konstgjort ljus lyser upp natthimlen fann de att mer än en tredjedel av jordens befolkning bodde på platser där Vintergatan inte syntes. I Europa gällde det sex av tio invånare.[^1]
 
 ```chart
 type: bars
 unit: procent
 source: Falchi et al., "The New World Atlas of Artificial Night Sky Brightness", Science Advances 2:6, 2016
-note: Andelen som lever under en himmel där Vintergatan inte längre går att urskilja.
+note: Uppskattad andel av befolkningen som inte kan se Vintergatan där den bor. Siffrorna är avrundade.
 emphasis: Europa
 data:
-  Europa: 90
-  Världen: 33
+  Europa: 60
+  Nordamerika: 80
 ```
 
-Under nästan hela den mänskliga historien såg varje människa Vintergatan varje klar natt. Nomaden styrde efter den, bonden sådde efter den, diktaren och teologen tydde den. Att vi gjort den osynlig är det tystaste av alla civilisationsexperiment. Inget beslut fattades. Inget larm ljöd. Vi tände en gatlampa i taget, och en natt var himlen tom.
+En gatlykta räcker för att man ska hitta hem. Ljuset från en hel stad kan följa med långt ut på landet. Man ser det som ett blekt sken över horisonten långt efter att de sista husen försvunnit ur sikte.
 
-Frågan är inte estetisk. Vintergatan var aldrig bara vacker – den var en erfarenhet, en kroppslig påminnelse om att det synliga har en gräns. Det vi förlorade var vad mörkret möjliggjorde.
+För att se vad det skenet döljer får man ibland resa ännu längre. Det är en egendomlig omväg för att få syn på något som hela tiden funnits rakt ovanför en.
 
 ## Mörkerversen
 

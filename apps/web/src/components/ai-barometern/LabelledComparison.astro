@@ -3,6 +3,7 @@ import type { ScaleCell } from "../../lib/ai-barometern/aggregate";
 import { FAMILIES, familiesSingledOut } from "../../lib/ai-barometern/families";
 import type { FamilyKey } from "../../lib/ai-barometern/types";
 import { subjects } from "../../lib/ai-barometern/subjects";
+import AnswerSummary from "./AnswerSummary.astro";
 import AnswerChip from "./AnswerChip.astro";
 
 interface Props {
@@ -16,14 +17,13 @@ interface Props {
 	/** Family names explicitly mentioned by the finding. */
 	emphasis?: string;
 	parallel?: boolean;
-	/** On the hub the first key explains marks across all findings. */
-	keyRows?: readonly Pick<Props["rows"][number], "own" | "cells">[];
+	samples?: boolean;
 }
-const { rows, caption, emphasis = "", parallel = false, keyRows = rows } = Astro.props;
+const { rows, caption, emphasis = "", parallel = false, samples = false } = Astro.props;
 const parts = parallel ? subjects(rows.map((row) => row.label)) : null;
 const named = familiesSingledOut(emphasis);
-const hasOwn = keyRows.some((row) => row.own);
-const hasMixed = keyRows.some((row) => Object.values(row.cells).some((c) => c.state === "position" && !c.consistent));
+const hasOwn = rows.some((row) => row.own);
+const hasMixed = rows.some((row) => Object.values(row.cells).some((c) => c.state === "position" && !c.consistent));
 ---
 
 <figure class="abm-labelled-comparison">
@@ -44,12 +44,16 @@ const hasMixed = keyRows.some((row) => Object.values(row.cells).some((c) => c.st
 			<tbody>{FAMILIES.map((family) => (
 				<tr data-emphasis={named.includes(family) ? "" : undefined}>
 					<th scope="row">{family.label}</th>
-					{rows.map((row) => <td><AnswerChip cell={row.cells[family.key]} own={row.own === family.key} label="inline" /></td>)}
+					{rows.map((row) => <td>
+						{samples
+							? <AnswerSummary cell={row.cells[family.key]} own={row.own === family.key} />
+							: <AnswerChip cell={row.cells[family.key]} own={row.own === family.key} label="inline" />}
+					</td>)}
 				</tr>
 			))}</tbody>
 		</table>
 	</div>
-	{keyRows.length > 0 && (
+	{!samples && (
 		<figcaption class="chart-cap">
 			<span>Tre svar per modell och påstående.{hasMixed && " En prick betyder att svaren skilde sig åt."}{hasOwn && " En ring markerar modellens eget företag."}</span>
 		</figcaption>

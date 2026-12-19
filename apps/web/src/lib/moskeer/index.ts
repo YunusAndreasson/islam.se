@@ -84,7 +84,7 @@ export function mosquesByLan(): LanGroup[] {
 		.map(([lan, mosques]) => ({
 			lan,
 			lanLabel: lanDisplay(lan),
-			mosques: mosques.slice().sort((a, b) => a.name.localeCompare(b.name, "sv")),
+			mosques: mosques.toSorted((a, b) => a.name.localeCompare(b.name, "sv")),
 		}))
 		.sort((a, b) => a.lanLabel.localeCompare(b.lanLabel, "sv"));
 }
@@ -118,7 +118,7 @@ export function mosquesByCity(): MosqueCityGroup[] {
 				kommun: first.kommun,
 				lan: first.lan,
 				lanLabel: lanDisplay(first.lan),
-				mosques: mosques.slice().sort((a, b) => a.name.localeCompare(b.name, "sv")),
+				mosques: mosques.toSorted((a, b) => a.name.localeCompare(b.name, "sv")),
 			};
 		})
 		.sort((a, b) => a.city.localeCompare(b.city, "sv"));

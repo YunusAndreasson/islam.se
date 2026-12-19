@@ -1,7 +1,7 @@
 ---
 title: "Äktenskapet i islam: kontraktet, rätten och svensk praxis"
 term: "Äktenskapet"
-description: "Ett par kan vara gift inför Gud och ogift inför staten, eller frånskilt i tingsrätten och ändå bundet religiöst. Båda lägena uppstår ur samma sak: svensk rätt och islamisk rätt räknar med olika sorters band, och de upphör inte samtidigt."
+description: "Ett par kan ha gift sig i en moské utan att vigseln gäller i Sverige. Det omvända problemet uppstår när tingsrätten har dömt till skilsmässa men makarna fortfarande räknas som gifta enligt islamisk rätt."
 seoDescription: "Vad äktenskapet är i islam: koranverserna, rättsskolornas oenighet om målsman och villkor, mahr i svensk domstol och lagarna 2019–2026."
 blurb: "Nikah är ett avtal som ingås inför vittnen och mot en brudgåva till hustrun själv"
 publishedAt: "2026-07-30T00:00:00Z"
@@ -184,7 +184,7 @@ Uppdrag granskning intervjuade 2022 tio kvinnor som var skilda enligt svensk lag
 
 Bilden av kvinnan som fångad part täcker samtidigt inte allt. Hanna Cinthios forskning om äktenskapspraktiker bland muslimer i Sverige visar att par kan välja nikāh utan civil registrering fullt medvetet, för att skjuta upp det rättsliga steget, för att markera för familjen att förbindelsen är ordnad, eller av skäl som rör bidrag och boende.[^39] Att formen också kan användas som ett val förändrar ingenting för dem som fastnar i den, men det gör kategorin mindre enhetlig än den brukar framställas i debatten.
 
-## Äktenskapet i svensk idéhistoria
+## Ellen Key och striden om äktenskapet
 
 Sverige har haft en egen lång strid om vad ett äktenskap är. Fram till 1734 års lag var giftermålet i praktiken en uppgörelse mellan släkter, förmedlad av flickans giftoman, och morgongåvan var en ekonomisk säkerhet för hustrun. Ogifta kvinnor var omyndiga. Från 1858 kunde de ansöka om myndighet, och först 1863 blev de myndiga automatiskt. Gifta kvinnor fick full rättskapacitet 1921, samma år som en ny giftermålsbalk avskaffade mannens målsmanskap över hustrun. Obligatoriskt civiläktenskap infördes aldrig. Sverige valde i stället en modell där samfund kan ges vigselrätt, och det är den konstruktionen som i dag avgör om ett nikāh får rättsverkan.
 
@@ -196,9 +196,9 @@ Ellen Key drev frågan längst. Hon menade att kvinnans beroende endast kunde up
 
 Det är en radikalt annan utgångspunkt än den islamiska rättstraditionens. Key flyttar avgörandet till individen, medan fiqh fördelar det mellan parterna, deras familjer och en domare. Att båda traditionerna har genomlevt en strid om giftomannens makt gör dem inte till varandras spegelbilder. I Sverige slutade striden med att institutet avskaffades helt, men den svenska historien säger ingenting om hur den islamiska frågan bör avgöras.
 
-## Invändningar mot den islamiska äktenskapsrätten: Kecia Ali och ägandets språk
+## Varför jämförde juristerna vigseln med ett köp?
 
-Den starkaste invändningen är Kecia Alis. Hennes tes är inte att Koranen jämställer hustrun med en slav, utan att de jurister som byggde upp äktenskapsrätten under 700- och 800-talen hämtade sina begrepp från ägandet: de talade om *milk al-nikāh* i analogi med *milk al-yamīn*, liknade vigseln vid köp och skilsmässan vid frigivning, och lät mahr fungera som motprestation för exklusiv sexuell tillgång.[^42] Invändningen gäller alltså juristernas ordval och inte uppenbarelsen, men den blandas lätt ihop med en kritik av själva normen. Normen sätts av Koranen och sunnan, inte av de analogier juristerna grep efter när de skulle systematisera dem.
+Kecia Ali har undersökt vilka ord juristerna på 700- och 800-talen använde när de utformade äktenskapsrätten. Hon visar hur de lånade begrepp från äganderätten. De talade om *milk al-nikāh* i analogi med *milk al-yamīn*, liknade vigseln vid köp och skilsmässan vid frigivning, och lät mahr fungera som motprestation för exklusiv sexuell tillgång.[^42] Invändningen gäller alltså juristernas ordval och inte uppenbarelsen, men den blandas lätt ihop med en kritik av själva normen. Normen sätts av Koranen och sunnan, inte av de analogier juristerna grep efter när de skulle systematisera dem.
 
 Mohammad Fadel har visat varför slutsatsen inte följer av analogin. *Milk* betecknar i juristernas fackspråk ett nyttjanderättsligt anspråk av samma slag som de använde för hyra och andra bytesavtal, alltså något helt annat än ägande av en person, och äktenskapets natur följer därför inte av terminologin.[^43] Att en rättslig kategori lånar struktur från en annan är en fråga om juridisk teknik och avslöjar föga om juristernas människosyn. Det avgörande är vad texterna faktiskt ålägger: 4:19 förbjuder att kvinnor ärvs som egendom, och brudgåvan tillfaller henne och ingen annan. Profeten sade också: "den bäste bland er är den som är bäst mot sin familj, och jag är den bäste mot min".[^46]
 

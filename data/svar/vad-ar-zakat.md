@@ -1,7 +1,7 @@
 ---
 title: "Vad är zakat? Islams obligatoriska allmosa"
 question: "Vad är zakat, den obligatoriska allmosan?"
-description: "Zakat är islams tredje pelare: en obligatorisk allmosa på 2,5 procent. Men plikten gäller först över gränsen nisāb – och bara åtta grupper får ta emot den."
+description: "Den vars sparande når upp till ett visst belopp, nisāb, ska i regel ge 2,5 procent om året i zakat. Koranen anger åtta grupper som får ta emot pengarna."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:

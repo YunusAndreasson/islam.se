@@ -1,7 +1,7 @@
 ---
 title: "Vad var det muslimska Spanien (al-Andalus)?"
 question: "Vad var det muslimska Spanien (al-Andalus)?"
-description: "Al-Andalus var muslimskt Spanien i nära 800 år – från landstigningen 711 till Granadas fall 1492. Så reste sig kalifatet i Córdoba, och så gick allt förlorat."
+description: "Al-Andalus var namnet på de delar av dagens Spanien och Portugal som styrdes av muslimer. Gränserna ändrades många gånger mellan 711 och 1492."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:
@@ -44,7 +44,7 @@ related:
   - "vad-ar-koranen"
 ---
 
-**Det muslimska Spanien, på arabiska *al-Andalus*, var det muslimskt styrda området på Iberiska halvön mellan åren 711 och 1492.** Under nära 800 år omfattade det som mest större delen av dagens Spanien och Portugal, och det var dess härskare som det medeltida Europa kallade *morer*. Här växte en av medeltidens mest lysande civilisationer fram: medan stora delar av kontinenten ännu levde i fattigdom hade Córdoba på 900-talet gatubelysning, offentliga bad, bevattnade trädgårdar och ett av Europas största bibliotek. Men berättelsen om al-Andalus är lika mycket en berättelse om erövring och förlust som om storhet.
+**Det muslimska Spanien, på arabiska *al-Andalus*, var det muslimskt styrda området på Iberiska halvön mellan åren 711 och 1492.** Under nära 800 år omfattade det som mest större delen av dagens Spanien och Portugal, och det var dess härskare som det medeltida Europa kallade *morer*. På 900-talet hade Córdoba offentliga bad, bevattnade trädgårdar och ett av Europas största bibliotek.
 
 ## Hur erövrade muslimerna Spanien?
 

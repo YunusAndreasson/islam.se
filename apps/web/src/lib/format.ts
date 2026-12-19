@@ -9,6 +9,13 @@ export const nf0 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 });
 /** One decimal (areas, solar-depression degrees). */
 export const nf1 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 1 });
 
+const conjunction = new Intl.ListFormat("sv-SE");
+const disjunction = new Intl.ListFormat("sv-SE", { type: "disjunction" });
+
+export function joinSwedish(items: readonly string[], word: "och" | "eller" = "och"): string {
+	return (word === "och" ? conjunction : disjunction).format(items);
+}
+
 const TALORD = [
 	"noll",
 	"en",

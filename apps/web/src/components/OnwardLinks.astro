@@ -14,10 +14,9 @@ interface Props {
 }
 
 const { items } = Astro.props;
-const columns = Math.min(Math.max(items.length, 2), 4);
 ---
 
-<ul class:list={["onward-links", `onward-links--${columns}`]}>
+<ul class="onward-links">
 	{items.map((item) => (
 		<li>
 			<a href={item.href}>
@@ -31,22 +30,19 @@ const columns = Math.min(Math.max(items.length, 2), 4);
 <style>
 	.onward-links {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 		gap: var(--space-group) var(--grid-gutter);
 		margin: 0;
 		padding: 0;
 	}
 
+	/* Four links stay in pairs until all four fit across the page. */
+	.onward-links:has(> :nth-child(4)) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(14rem, 40%)), 1fr));
+	}
+
 	@media (width >= 60rem) {
-		.onward-links--2 {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.onward-links--3 {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-
-		.onward-links--4 {
+		.onward-links:has(> :nth-child(4)) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}

@@ -18,11 +18,6 @@ const here = (href: string) => href === currentHref;
 ---
 
 <footer class="site-footer">
-	{/* THE COLOPHON OPENS ON THE NAME (2026-11-07): the wordmark, a size over the mast's,
-	    and the one sentence that says what the site is (/om/'s, the front page's
-	    orientation line until 2026-09-28). The footer was a sitemap that tapered to a
-	    lone sun dot; a publication signs its pages, as DN's and the Guardian's feet do.
-	    The wordmark is the link home, so the colophon line no longer repeats it. */}
 	<div class="site-footer-masthead">
 		<a class="site-footer-home" href="/" aria-current={path === "/" ? "page" : undefined}><Wordmark /></a>
 		<p class="site-footer-about">
@@ -41,28 +36,30 @@ const here = (href: string) => href === currentHref;
 	</nav>
 
 	<div class="site-footer-utilities">
+		<p class="site-footer-meta">
+			<span>Sverige, {year}</span>
+			<a href="mailto:support@islam.se">support@islam.se</a>
+			<a href="/rss.xml">RSS</a>
+		</p>
 		<ThemePicker />
-
-		<div class="site-footer-colophon">
-			<p class="label site-footer-meta">
-				<span class="site-footer-place">Sverige, {year}</span>
-				<span class="nav-dot site-footer-place-dot" aria-hidden="true">&middot;</span>
-				<a href="mailto:support@islam.se">support@islam.se</a>
-				<span class="nav-dot" aria-hidden="true">&middot;</span>
-				<a href="/rss.xml">RSS</a>
-			</p>
-		</div>
-
 	</div>
 </footer>
 
 <style>
-	/* The name and its sentence, on the footer's left line, a section over the links. The
-	   wordmark is the mast's (Wordmark.astro, its dot set in layout.css) a size larger:
-	   the page ends on the name it began with. */
-	.site-footer-masthead {
-		margin-block-end: var(--space-phi);
-		text-align: start;
+	.site-footer {
+		display: grid;
+		max-inline-size: var(--canvas-width);
+		margin: var(--space-phi) auto 0;
+		padding-inline: var(--safe-left) var(--safe-right);
+		/* Keep the last control clear of the fixed share and back-to-top buttons. */
+		padding-block-end: calc(var(--safe-bottom) + var(--tap-target) + var(--space-control));
+		row-gap: var(--space-unit);
+	}
+
+	.site-footer::before {
+		content: "";
+		grid-column: 1 / -1;
+		border-block-start: var(--border-rule);
 	}
 
 	.site-footer-home {
@@ -81,35 +78,97 @@ const here = (href: string) => href === currentHref;
 	}
 
 	.site-footer-about {
-		max-inline-size: 30rem;
+		max-inline-size: 34rem;
 		margin: var(--space-half) 0 0;
 		font-family: var(--font-body);
-		font-size: var(--step-0);
+		font-size: var(--step--1);
 		line-height: 1.5;
 		color: var(--text-body);
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
-	/* Preferences and contact details form one utility area below navigation. */
+	.site-footer-nav {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-group) var(--space-half);
+		font-family: var(--font-heading);
+		font-size: var(--step--2);
+		overflow-wrap: anywhere;
+	}
+
+	.footer-group h2 {
+		margin: 0 0 var(--space-control);
+		color: var(--color-text);
+	}
+
+	.footer-group ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.site-footer-nav a,
+	.site-footer-meta a {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--tap-target);
+		line-height: 1.35;
+		color: var(--text-body);
+		text-decoration: none;
+	}
+
+	.site-footer a:is(:hover, :focus-visible) {
+		color: var(--color-accent);
+	}
+
+	.site-footer-nav a:is(:hover, :focus-visible, [aria-current]),
+	.site-footer-meta a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+
 	.site-footer-utilities {
+		grid-column: 1 / -1;
+		border-block-start: var(--border-row);
+		padding-block-start: var(--space-group);
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
-		align-items: flex-end;
-		gap: var(--space-group) var(--space-unit);
-		margin-block-start: var(--space-unit);
-		text-align: start;
+		gap: var(--space-half) var(--space-group);
 	}
 
-	.site-footer-colophon {
-		margin: 0;
+	.site-footer-meta span {
+		padding-inline-end: var(--space-control);
+		border-inline-end: var(--border-rule);
 	}
 
 	.site-footer-meta {
-		justify-content: flex-start;
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		column-gap: var(--space-control);
+		margin: 0;
+		color: var(--color-muted);
+		font: 500 var(--step--3)/1.4 var(--font-heading);
 	}
 
-	.site-footer-place {
-		text-align: start;
+	@media (width >= 46rem) {
+		.site-footer-nav {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			column-gap: var(--space-group);
+		}
+	}
+
+	@media (width >= 64rem) {
+		.site-footer {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+			row-gap: var(--space-phi);
+		}
+
+		.site-footer-nav {
+			grid-column: span 3;
+		}
 	}
 </style>

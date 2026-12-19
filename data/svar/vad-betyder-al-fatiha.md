@@ -1,7 +1,7 @@
 ---
 title: "Vad betyder al-Fatiha? Koranens första sura"
 question: "Vad betyder al-Fatiha, Koranens första sura?"
-description: "Al-Fatiha öppnar Koranen med sju verser – men varför kallas den \"Koranens moder\" och varför är bönen ogiltig utan den? Här förklaras innebörd, text och hadith."
+description: "Al-Fatiha betyder »Öppningen«. I Koranens första sura ber den troende Gud om vägledning till den raka vägen."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:

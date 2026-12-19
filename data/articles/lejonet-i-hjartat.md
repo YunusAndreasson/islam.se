@@ -1,20 +1,20 @@
 ---
 title: "Lejonet i hjärtat"
 publishedAt: "2025-08-18T12:00:00.000Z"
-wordCount: 1176
+wordCount: 919
 qualityScore: 8.9
-description: "Något i dig vet. Före orden, före bedömningen – en människa träder in i rummet och du genomskådar henne med en skärpa som förvånar dig själv. Du vet att personen ljuger, att det som sägs inte stämmer med det som menas."
+description: "Ibn Qayyim gav den som ville bli bättre på att genomskåda andra ett besvärligt råd. Börja med att granska hur du själv lever."
 category: "Själen"
 ---
-Något i dig vet. Före orden, före bedömningen – en människa träder in i rummet och du genomskådar henne med en skärpa som förvånar dig själv. Du vet att personen ljuger, att det som sägs inte stämmer med det som menas. Inte en slutsats, inte ens en tanke – snarare ett anfall av klarhet, plötsligt och obetvingligt, över innan du hunnit tvivla.
+Ibland räcker det med några ord för att man ska börja tvivla på en berättelse. Frågar någon vad som var osant i den kan det vara svårt att svara.
 
-Det händer oftare än vi medger. Man läser av ett rum och vet vem som talar sanning. Man känner att ett beslut är felaktigt sekunder innan man kan peka på varför. Man anar en fara som inga yttre tecken stöder – och får rätt. Efteråt, när förnuftet hunnit ikapp, finner man skälen, ibland exakt de skäl ingivelsen redan bar. Men ingivelsen kom först.
+Först efteråt, när man vet hur det gick, blir det lätt att peka ut den där detaljen som borde ha väckt ens misstankar. Då är det också lätt att glömma alla gånger man misstog sig.
 
-Varifrån?
+Vad krävs för att ett första intryck ska vara värt att lita på?
 
-Kognitionsvetenskapen svarar med ett namn. Kahneman kallade det System 1: den snabba, intuitiva bedömningen som fälls innan förnuftet vaknat.[^1] Forskningen kartlade hastigheten, katalogiserade snedvridningarna, drog sin slutsats: lita inte på den första impulsen. Den är snabb men opålitlig – full av förankringseffekter och bekräftelsefällor. Låt det långsamma tänkandet övervaka det snabba. Så blev den ordnade misstron mot den egna impulsen standardsvaret.
+Daniel Kahneman använder beteckningen System 1 för det snabba och intuitiva tänkandet.[^1] Det hjälper oss att bilda oss en uppfattning om en situation långt innan vi skulle hinna väga skälen för och emot.
 
-Men en fråga ställdes aldrig. Hastigheten är konstant, snedvridningarna finns hos alla – varför är ingivelsen då *skarpare* hos vissa? Varför genomskådar en människa en lögn på ett ögonblick medan en annan sväljer den utan att blinka? Kahneman beskrev maskineriet. Han frågade aldrig vad som avgör dess *träffsäkerhet*.
+Den som dömer snabbt kan ta miste. En svårare fråga är vilken roll det spelar vad man innerst inne önskar att få se.
 
 ## Lejonet
 
@@ -30,7 +30,7 @@ Lejonet tvekar inte. Det beräknar inte. Det slår ned med hela sin kraft i ett 
 
 > Firāsah är i enlighet med trons styrka; den med starkast tro har skarpast firāsah.[^4]
 
-Här skiljer sig traditionen från Kahneman i grunden. Modern kognitionsvetenskap förklarar intuitionens fel som *kognitiva* – snedvridningar i hjärnans genvägar – och föreskriver övervakning: låt System 2, det analytiska tänkandet, granska varje impuls. Ibn Qayyim ställer en annan diagnos. Felet är moraliskt: ingivelsen slår fel för att betraktarens hjärta är grumligt, och grumlighet botas med rening, inte med tillsyn. Skillnaden i människosyn är grundläggande: Kahneman ser en maskin med inbyggda fel, Ibn Qayyim ett instrument skapat för klarhet, fördunklat av hur dess ägare lever.
+Det är här Ibn Qayyim för in ett moraliskt villkor i resonemanget om omdömet. Om jag gärna vill tro illa om någon kan det jag tar för klarsyn vara mitt eget begär. Hur övar man sig i att känna igen den skillnaden?
 
 Profeten Muḥammad ﷺ sammanfattade grundsatsen: "Akta er för den troendes firāsah, ty han ser med Guds ljus."[^5]
 

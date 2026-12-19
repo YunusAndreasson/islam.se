@@ -1,14 +1,14 @@
 ---
 title: "Det enögda begäret"
 publishedAt: "2025-12-04T12:00:00.000Z"
-wordCount: 1686
+wordCount: 712
 qualityScore: 8.6
-description: "I sitt verk *Rawḍat al-Muḥibbīn* bygger den damascenske 1300-talslärde Ibn Qayyim en hel perceptionsteori kring en enkel åtskillnad: den första blicken händer dig, den andra gör du. Ögat är inte en ingång utan en spegel – det speglar hjärtats eget tillstånd."
+description: "Två människor ser samma sak. Bara den ena dröjer kvar med blicken. För Ibn Qayyim säger den lilla skillnaden något om vad var och en redan längtar efter."
 category: "Själen"
 ---
-Ett ögonblick före begäret. Ett kort, omärkligt mellanrum – en bråkdels sekund mellan att se och att vilja se. Det mesta av det vi kallar frihet avgörs där.
+Den som får syn på något i ögonvrån hinner sällan bestämma sig för att titta. Ändå går det att ange ett ögonblick då viljan kommer in i bilden. Man vänder sig om för att se en gång till.
 
-Profeten Muḥammad ﷺ sammanfattade det i en formel som verkar alltför enkel:
+Profeten Muḥammad ﷺ skilde mellan tre blickar:
 
 > Den första blicken är ett misstag, den andra är avsiktlig, den tredje förstör.[^1]
 
@@ -16,7 +16,7 @@ Profeten Muḥammad ﷺ sammanfattade det i en formel som verkar alltför enkel:
 
 I *Rawḍat al-Muḥibbīn* gör Ibn Qayyim (1292–1350) denna åtskillnad till grund för sin lära om seendet. Gud har gjort ögat till hjärtats spegel; när tjänaren sänker sin blick, sänker hjärtat sitt begär.[^2]
 
-Ögat återkastar hjärtats eget tillstånd. Blicken som fästs vid ett föremål tillför inte begär utifrån utan väcker det som redan vilar i betraktaren. Två personer ser samma sak. Bara en av dem fastnar.
+Det är en ovanlig uppgift för en spegel. När jag ser mig i den brukar jag vilja veta hur jag ser ut. Här är det vad jag själv väljer att se på som röjer något om mig.
 
 Profeten ﷺ sade till ʿAlī:
 

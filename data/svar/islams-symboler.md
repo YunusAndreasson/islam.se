@@ -1,7 +1,7 @@
 ---
 title: "Vad betyder islams symboler som halvmånen?"
 question: "Vad betyder islams symboler som halvmånen?"
-description: "Halvmånen och stjärnan kallas islams symboler – men de saknar grund i Koranen och i profetens tid. Här är vad de egentligen betyder och varifrån de kom."
+description: "Halvmånen och stjärnan fanns på den osmanska flaggan. Koranen föreskriver ingen särskild symbol för islam."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:
@@ -44,7 +44,7 @@ related:
   - "vad-ar-sunna"
 ---
 
-**Halvmånen och stjärnan är inte islams religiösa symboler utan politiska kännetecken med osmanskt ursprung – islam i sig föreskriver ingen symbol alls.** Det som många i dag uppfattar som trons emblem är i själva verket ett tecken som osmanerna gjorde till sitt, långt efter profeten Muhammeds tid. Tron består av ord och handling och behöver ingen bild.
+**Att halvmånen och stjärnan förknippas med islam beror till stor del på att osmanerna använde dem som politiska kännetecken.** Det skedde långt efter profeten Muhammeds tid.
 
 ## Har islam någon officiell symbol?
 

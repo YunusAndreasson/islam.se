@@ -1,7 +1,7 @@
 ---
 title: "Vad är Kaba? Vem byggde den och vad finns inuti?"
 question: "Vad är Kaba och varför är den viktig för muslimer?"
-description: "Ett kubformat gudshus mitt i Mecka som varje bön på jorden riktas mot. Vem som reste det, vad som finns bakom dörren – och varför muslimer ändå inte dyrkar det."
+description: "Mitt på den stora moskéns gård i Mecka står Kaba, klädd i svart tyg med guldbroderier. Dit vänder sig muslimer när de ber."
 publishedAt: "2026-06-19T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:

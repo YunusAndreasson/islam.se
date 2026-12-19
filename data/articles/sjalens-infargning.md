@@ -1,16 +1,16 @@
 ---
 title: "Själens infärgning"
 publishedAt: "2025-09-23T12:00:00.000Z"
-wordCount: 1491
+wordCount: 1286
 qualityScore: 8.9
-description: "Barnet sitter böjt över boken och läser samma sida för tionde gången. Läpparna rör sig. Fingret följer raden, stannar, börjar om. Föräldern oroar sig – korvstoppning? Läraren undrar – borde barnet göra något friare, mer skapande?"
+description: "Ibn Khaldūn liknade den som lär sig ett språk vid ett tyg som doppas i färg. För varje dopp fäster färgen lite bättre. Bilden säger något om varför det kan vara mödan värt att läsa samma sida för tionde gången."
 category: "Själen"
 ---
-Barnet sitter böjt över boken och läser samma sida för tionde gången. Läpparna rör sig. Fingret följer raden, stannar, börjar om. Föräldern oroar sig – korvstoppning? Läraren undrar – borde barnet göra något friare, mer skapande?
+Barnet sitter böjt över boken. Läpparna rör sig och pekfingret följer raden. Vid ett ord stannar fingret. Så börjar barnet om från början.
 
-Den ena sidan kräver fler multiplikationstabeller, den andra mer projekt och lek. I hundra år har den svenska skoldebatten pendlat mellan dessa poler utan att röra sig ur fläcken. Pendeln slår. Axeln sitter fast. Båda sidor delar samma grundantagande: att det som memoreras är dött och det som förstås är levande, att ett barn antingen fylls eller frigörs. Antagandet är så inbäddat i den svenska skoldebatten att det sällan ens uttalas.
+Hur mycket av det lästa har barnet förstått? Det är en rimlig fråga att ställa efter den första genomläsningen. Efter den tionde går det också att fråga vilka av orden barnet nu kan använda på egen hand.
 
-Hela uppdelningen är falsk. Ett begrepp formulerat i Tunis år 1377 visar varför.
+För den som lär sig ett språk kan det dröja mellan att förstå vad ett uttryck betyder och att själv komma på det mitt i ett samtal.
 
 ## Tyget och färgen
 

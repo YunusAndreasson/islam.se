@@ -1,7 +1,7 @@
 ---
 title: "Muslimska uttryck och fraser: bismillah, inshallah, mashallah"
 term: "Muslimska uttryck och fraser"
-description: "Formlerna som ramar in en muslims dygn är på samma gång gudstjänst, rättshandling och social kod. Om basmalans omtvistade plats i bönen, ederna som binder den som svär, och vad som händer när wallah blir svensk skolgårdsslang."
+description: "Ett inshallah kan avsluta ett samtal. Med wallah svär den som talar en ed vid Gud. Hur mycket av den innebörden finns kvar på en svensk skolgård?"
 seoDescription: "Bismillah, alhamdulillah, inshallah, mashallah och wallah: betydelse, källorna i Koranen och hadith, rättsskolornas syn och bruket i Sverige."
 blurb: "Bismillah, inshallah och wallah: från edslära till förortsslang"
 publishedAt: "2026-08-15T00:00:00Z"
@@ -205,13 +205,13 @@ Vid samma tid tecknades araben i svenska texter som den kulturellt oöversättli
 
 Parallellen begränsas av två skillnader. De svenska formlerna har tappat sitt teologiska innehåll och lever kvar som ren pragmatik: den som säger gudskelov åkallar ingen. De arabiska formlerna regleras alltjämt av jurister och fatwaorgan, som strider om deras ordalydelse och tillämpning. Att svenskan haft fromma vändningar säger därför ingenting om huruvida de islamiska hållningarna är riktiga. Parallellen är av språkhistoriskt slag, och den visar hur kort vägen från åkallan till interjektion kan vara.
 
-## Vanliga invändningar mot muslimska uttryck
+## När inshallah avslutar samtalet
 
 Den äldsta invändningen är fatalismtesen. Den riktar sig i grunden mot en lärosats och inte mot en enskild fras: om allt som sker sker med Guds vilja, och den troende påminns om det flera gånger om dagen, kan förväntningarna på det egna handlandet sänkas. Max Weber förknippade islam med en religiositet som enligt honom inte kunde alstra den inomvärldsliga askes protestantismen frambringade. Bryan S. Turner har visat att Webers behandling av islam var osystematisk och påfallande värderande, och att tesen mest fungerat som en förklaring i efterhand till uteblivet kapitalistiskt genombrott.[^44] Kritiken träffar Weber men avgör inte den empiriska frågan om hur en daglig påminnelse om Guds vilja faktiskt påverkar planering, och något entydigt svar på den finns inte.
 
 Traditionen själv besvarar invändningen på två andra nivåer, den rättsliga och den praktiska. Ibn Qudāma bestämmer förbehållet som välsignelse och överlåtelse, inte som ett villkor som gör löftet tomt, och pekar på att Gud använder det om sådant han vet kommer att inträffa.[^45] Ibn Qayyim al-Jawziyya beskriver hawqala som ett arbetsredskap: formeln har en märklig verkan när man tar sig an svåra uppgifter och uthärdar strapatser.[^46] Den hadith som oftast anförs träffar grubblandet i efterhand, medan förberedelsen lämnas orörd: säg inte "om jag bara hade gjort si", utan "Gud har bestämt".[^47]
 
-Den tyngsta invändningen har formulerats inom språkvetenskapen. Rebecca Clift och Fadi Helani analyserade inspelade samtal på levantinsk arabiska och fann att inshallah och besläktade åkallanden används för att avsluta en sekvens eller ett samtalsämne, ofta genom att framkalla ett ömsesidigt åkallande varefter båda parter lämnar ämnet.[^48] Fyndet stöder den vanliga erfarenheten att ett inshallah kan vara ett artigt sätt att sätta punkt för en diskussion. Det bevisar däremot inte att frasen betyder nej. En formel kan ha en samtalsfunktion och en semantisk innebörd samtidigt, precis som svenskans "vi får väl se".
+Språkforskarna Rebecca Clift och Fadi Helani analyserade inspelade samtal på levantinsk arabiska och fann att inshallah och besläktade åkallanden används för att avsluta en sekvens eller ett samtalsämne, ofta genom att framkalla ett ömsesidigt åkallande varefter båda parter lämnar ämnet.[^48] Fyndet stöder den vanliga erfarenheten att ett inshallah kan vara ett artigt sätt att sätta punkt för en diskussion. Det bevisar däremot inte att frasen betyder nej. En formel kan ha en samtalsfunktion och en semantisk innebörd samtidigt, precis som svenskans "vi får väl se".
 
 Invändningen mot religiösa formler i arbetsliv och skola är av annan art och gäller neutralitet. Här har svensk rätt svarat med en gränsdragning: kravet på ett bestämt hälsningssätt är oproportionerligt, medan kravet att inte göra åtskillnad mellan kollegor är befogat. Att gränsen dras vid behandlingen av människor och inte vid orden är dock ingen självklarhet, vilket den skiljaktiga meningen i Arbetsdomstolen visar.
 

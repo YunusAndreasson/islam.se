@@ -1,14 +1,14 @@
 ---
 title: "Det tungan inte når"
 publishedAt: "2026-02-08T12:00:00.000Z"
-wordCount: 1159
+wordCount: 1068
 qualityScore: 8.7
-description: "En far förlorar sin son. Inte till döden utan till försvinnandet, vilket är värre, för hoppet överlever och med det smärtan. Han vänder sig bort från dem som bär budet. Hans ögon vitnar av gråt."
+description: "I Koranens berättelse om Josef gråter Jakob sig blind av saknad. För muslimska lärda har hans sorg väckt en fråga om tålamod. Får den som förtröstar på Gud klaga?"
 category: "Själen"
 ---
-En far förlorar sin son. Inte till döden utan till försvinnandet, vilket är värre, för hoppet överlever och med det smärtan. Han vänder sig bort från dem som bär budet. Hans ögon vitnar av gråt.
+Jakob vet inte om Josef lever. När sönerna kommer med ännu ett svårt besked vänder han sig bort från dem. Den han då nämner vid namn är sonen som sedan länge är försvunnen.
 
-Koranen berättar det med en sparsamhet som slår hårdare än alla utläggningar:
+Så skildras ögonblicket i Koranen.
 
 > Han vände sig sedan ifrån dem och sade: "Ack, vad jag är bedrövad över Josef!" och hans ögon vitnade av sorg, fylld av förtvivlan som han var.[^1]
 

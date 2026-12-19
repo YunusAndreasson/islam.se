@@ -1,22 +1,22 @@
 ---
 title: "Tyst teologi"
 publishedAt: "2026-03-04T12:00:00.000Z"
-wordCount: 1234
+wordCount: 1071
 qualityScore: 8.7
-description: "Katedralen berättar. Helgon blickar ner från nischerna, glasmålningar upprepar frälsningshistorien scen efter scen, skulpturer gestikulerar i sina arkader. Väggarna talar – de förkunnar, förklarar, övertygar. Moskén tiger. Inga helgon. Ingen berättelse i sten. Ingen avbild av det heliga."
+description: "I ett persiskt bokmåleri kan man möta ett helt hov av människor. I moskéns bönerum söker sig blicken till en tom nisch i väggen. Den visar åt vilket håll man ska be."
 imageAlt: "En rad män står axel mot axel i bön i en liten moské, sedda bakifrån, och imamen står ensam framför dem i en tom nisch i den vita väggen. Den låga vintersolen kastar deras skuggor högt upp på väggen, som i övrigt är helt kal."
 imageCaption: "Väggen är tom. De enda gestalterna på den är skuggorna av dem som ber."
 category: "Koranen"
 ---
-Katedralen berättar. Helgon blickar ner från nischerna, glasmålningar upprepar frälsningshistorien scen efter scen, skulpturer gestikulerar i sina arkader. Väggarna talar – de förkunnar, förklarar, övertygar.
+I en katedral kan besökaren följa en berättelse från det ena fönstret till det andra. En gestalt som nyss syntes i en glasmålning återkommer kanske som skulptur i en nisch.
 
-Moskén tiger.
+I moskén söker sig blicken också till nischen. Den är tom.
 
-Inga helgon. Ingen berättelse i sten. Ingen avbild av det heliga. Bara ljus, geometri och en tystnad som fyller rummet tätare än någon bild.
+Det vore lätt att dra slutsatsen att den muslimske konstnären aldrig fick avbilda en människa.
 
-Den västerländska betraktaren tolkar lätt detta som en brist: en förbudskultur som tvingar konstnären att tystna. Men läsningen hänger i luften. Islamisk civilisation framställde under sekler figurativ konst i palats, i bokilluminationer, i persiska och mogulska miniatyrer av utsökt skönhet.[^1] Hantverkarna *kunde* avbilda. I moskén *valde* de att inte göra det.
+Den som bläddrat i en bok med persiska eller mogulska miniatyrer vet hur mycket omsorg konstnärerna kunde ägna en enskild gestalt. Figurativa motiv förekom också i palatsen.[^1]
 
-Det valet är teologin.
+Vad är det då med just bönerummet som gör att bilden får ge vika?
 
 ## Ljusets nisch
 

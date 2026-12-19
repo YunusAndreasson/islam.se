@@ -252,18 +252,12 @@ export const PALETTE_MINOR_LINKS: NavLink[] = [
 
 export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
 	{
-		heading: "Läs",
-		links: [
-			pages.pillars,
-			pages.svar,
-			pages.essaer,
-			pages.fordjupning,
-			pages.tradar,
-			pages.tankare,
-			pages.podcast,
-			pages.nyheter,
-			pages.aiBarometern,
-		],
+		heading: "Artiklar",
+		links: [pages.pillars, pages.svar, pages.fordjupning, pages.nyheter, pages.aiBarometern],
+	},
+	{
+		heading: "Essäer och podd",
+		links: [pages.essaer, pages.tradar, pages.tankare, pages.podcast],
 	},
 	{
 		heading: "Praktiskt",

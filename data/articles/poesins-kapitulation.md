@@ -1,18 +1,18 @@
 ---
 title: "Poesins kapitulation"
 publishedAt: "2025-09-05T12:00:00.000Z"
-wordCount: 1159
+wordCount: 1102
 qualityScore: 8.9
-description: "Han hade levt ett halvt sekel bland ord. Walīd ibn al-Mughīra hade dömt dikttävlingar vid Ukaz marknad, bedömt qasidor sedan ungdomen, vägde varje stavelse med en säkerhet som Quraysh-stammens övriga hövdingar saknade och därför litade på. I frågor om poetisk rang var hans omdöme slutgiltigt."
+description: "Enligt de tidiga profetbiografierna bad ledarna i Mecka Walīd ibn al-Mughīra om hjälp med att avfärda Koranen. De hade valt en man som visste hur en dikt skulle låta."
 imageAlt: "Några män sitter på mattor kring en liten eld en stjärnklar natt bland mörka klippor. Till höger håller en äldre man i röd- och vitrutig huvudduk en liten kaffekopp mot munnen och lyssnar."
 imageCaption: "Natt i bergen kring Taif. Kaffet kallnar medan han lyssnar."
 category: "Koranen"
 ---
-Han hade levt ett halvt sekel bland ord. Walīd ibn al-Mughīra hade dömt dikttävlingar vid Ukaz marknad, bedömt qasidor sedan ungdomen, vägde varje stavelse med en säkerhet som Quraysh-stammens övriga hövdingar saknade och därför litade på. I frågor om poetisk rang var hans omdöme slutgiltigt.
+På marknaden i Ukaz bedömde Walīd ibn al-Mughīra de dikter som framfördes inför honom. När hövdingarna i Quraysh ville veta vad en dikt var värd litade de på hans omdöme.
 
-Det var till honom stammens ledare vände sig när de behövde ett fördömande av det Muhammad ﷺ reciterade. Lyssna, sade de. Ge oss ett ord att avfärda det med.
+Nu ville de att han skulle lyssna på det som profeten Muhammed ﷺ reciterade. Den här gången hade de redan bestämt vilket omdöme de önskade sig.
 
-Han lyssnade. Han kom tillbaka utan ett.
+Det var svårare för Walīd att ge dem det än de hade räknat med.
 
 ## Ordets folk
 
@@ -36,7 +36,7 @@ Teologen al-Khaṭṭābī, som tre sekler senare samlade de tidiga vittnesmåle
 
 Koranen tvingade inte araberna att byta smak. Den tvingade dem att överge sina invanda indelningar – och lämnade dem utan nya.
 
-Häri döljer sig essäns hårdaste insikt. Walīd var inte en tillfällig åhörare som lät sig svepas med av vacker klang. Han var mästaren – den som hört fler qasidor, vägt fler stavelser, dömt fler dikter än kanske någon annan levande. Just hans mästerskap var det som gjorde honom sårbar. En novis kan vifta bort det han inte begriper. En mästare kan inte låtsas att avståndet inte finns – mellan allt han behärskar och det som överstiger behärskandet.
+Just de kunskaper som gjorde Walīd användbar för hövdingarna ställde till det för dem. Skulle han kalla det han hört för poesi måste han också kunna säga vilket slags dikt det var.
 
 ## Ordning, inte ordval
 

@@ -1,7 +1,8 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import EssayCollectionPage from "../../components/EssayCollectionPage.astro";
-import { AMNEN, type Amne, essaysInAmne } from "../../lib/amnen";
-import { type Article, essayCount, getArticles } from "../../lib/articles";
+import { AMNEN, essaysInAmne } from "../../lib/amnen";
+import { essayCount, getArticles } from "../../lib/articles";
 import { breadcrumbList, collectionPageJsonLd } from "../../lib/jsonld";
 
 export async function getStaticPaths() {
@@ -12,10 +13,7 @@ export async function getStaticPaths() {
 	}));
 }
 
-interface Props {
-	amne: Amne;
-	essays: Article[];
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { amne, essays } = Astro.props;
 const count = essays.length;

@@ -1,7 +1,7 @@
 ---
 title: "Griskött i islam – förbudet, källorna och svensk praktik"
 term: "Griskött"
-description: "Svinet är det enda djur som Koranen förbjuder vid namn, och förbudet har aldrig varit omtvistat. Striden står någon annanstans: om gelatinet i vitaminkapseln, om hjärtklaffen från gris, om vad nöden upphäver – och om vem som ska betala när 249 elever i en kommun behöver annan mat än fläsk."
+description: "Koranen förbjuder griskött. Bland muslimska rättslärda går meningarna isär om vad som händer när råvaran bearbetas till gelatin, till exempel i en vitaminkapsel."
 seoDescription: "Koranens fyra verser om svinkött, rättsskolornas gränsdragningar kring gelatin, nöd och orenhet, och den svenska striden om skolmaten."
 blurb: "Gelatinet i vitaminkapseln, hjärtklaffen från gris och 249 portioner specialkost"
 publishedAt: "2026-08-03T00:00:00Z"
@@ -216,7 +216,7 @@ Vid sidan av matsalarna finns förtroendefrågan. När Livsmedelsverket 2013 ana
 
 Vården löser frågan tyst. Gelatin i tabletter kommer oftast från gris, och i vaccinet M-M-RVAXPRO används hydrolyserat gelatin som stabilisator; regionala riktlinjer anger att ett helt gelatinfritt alternativ, Priorix, kan erbjudas om en familj önskar det.[^38] Den enda punkt där svensk lag verkligen kolliderar med muslimsk kostpraxis gäller inte grisen alls. Slakt utan bedövning förbjöds genom lagen 1937:313, efter att ett förslag från 1925 med undantag för judisk slakt fallit i en oenig riksdag. Koscherkött måste därför importeras, medan halalslakt med bedövning är tillåten och enligt Fazlhashemi accepteras av de flesta praktiserande muslimer.[^39]
 
-## Griskött i svensk idéhistoria
+## I Sverige förbjöd kyrkan hästkött
 
 Fläsket har varit den svenska hushållsekonomins säkraste kött. Det gick att salta, röka och smälta, och det är fortfarande grunden i husmanskosten. Att en växande minoritet inte äter just detta livsmedel förklarar en del av frågans laddning i matsalarna.
 
@@ -230,7 +230,7 @@ Avhållsamhet som villkor för medlemskap finns dessutom i nykterhetsrörelsen. 
 
 Staten har i regel hanterat religiös matpraxis genom att reglera näringen, och tydligast syns det i slaktlagstiftningen.
 
-## Invändningar och missförstånd: trikinförklaringen och dess svaghet
+## Kan risken för trikiner förklara förbudet?
 
 Den vanligaste förklaringen i svensk offentlighet är hygienisk: grisen bär trikiner, klimatet var varmt, förbudet var en förnuftig sanitär åtgärd. Den förklaringen har svagt stöd i källorna. Ingen av de fyra verserna anger något skäl, och de klassiska kommentarerna argumenterar inte medicinskt. Också i den moderna fatwalitteraturen kommer hälsoargumenten efter domslutet: IslamQA:s svar på frågan varför fläsk är förbjudet slår först fast att en muslim inte får avvisa en föreskrift därför att skälet är oklart, och nämner smittämnen därefter.[^43] Om grunden vore hygien borde kylkedja och veterinärkontroll ha ändrat bedömningen. Det har inte skett.
 

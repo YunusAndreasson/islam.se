@@ -1,4 +1,5 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import { getCollection } from "astro:content";
 import Kicker from "../../components/Kicker.astro";
 import PartyGrid from "../../components/ai-barometern/PartyGrid.astro";
@@ -39,7 +40,6 @@ import {
 } from "../../lib/ai-barometern/site";
 import { describeRow } from "../../lib/ai-barometern/summary";
 import { twinSetsOf } from "../../lib/ai-barometern/twins";
-import type { Question } from "../../lib/ai-barometern/types";
 import { getArticles } from "../../lib/articles";
 import { requireBySlug } from "../../lib/content-refs";
 import { talord } from "../../lib/format";
@@ -83,10 +83,7 @@ export async function getStaticPaths() {
 	});
 }
 
-interface Props {
-	question: Question;
-	readMore: { label: string; href: string }[];
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { question, readMore } = Astro.props;
 // The question's own latest measurement, which is not always the newest run: a run may ask
