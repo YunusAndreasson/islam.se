@@ -72,11 +72,11 @@ I cellen ger Sven Elversson fången en betydligt kortare tid att råda över. Ti
 
 ---
 
-[^1]: Selma Lagerlöf, *Bannlyst* (1918), första delen, »Sämre än den sämste«.
+[^1]: Selma Lagerlöf, *Bannlyst* (1918), första delen, "Sämre än den sämste".
 [^2]: Jfr Augsburgska bekännelsen, art. IV–V, om trons rättfärdiggörelse genom nåden allena.
 [^3]: Hjalmar Söderberg, *Den allvarsamma leken* (1912).
 [^4]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid* (Nyttorna).
 [^5]: Koranen, al-Māʾidah 5:39.
-[^6]: Selma Lagerlöf, *Bannlyst* (1918), tredje delen, »Talet om livets helighet«.
+[^6]: Selma Lagerlöf, *Bannlyst* (1918), tredje delen, "Talet om livets helighet".
 [^7]: Koranen, al-Furqān 25:70.
 [^8]: Koranen, al-Furqān 25:71.

@@ -190,7 +190,7 @@ Europadomstolen låter gränsen gå vid uppviglingen, inte vid ordet. I Z.B. mot
 
 Hur laddad frågan är inom svensk forskning visade förstudien Muslimska Brödraskapet i Sverige, som Magnus Norell gav ut 2017 för Myndigheten för samhällsskydd och beredskap tillsammans med Aje Carlbom och Pierre Durrani. Ett upprop initierat av Emin Poljarevic och undertecknat av ett tjugotal forskare, bland dem Mattias Gardell och Mohammad Fazlhashemi, kritiserade rapporten för bristande empiri, otillräckliga källhänvisningar och konspiratorisk språkdräkt. MSB beslutade i juni 2017 att inte gå vidare med den och avslutade samarbetet med Norell.[^41] De forskare som uttalade sig i frågan var få. Den mest anlitade uttolkaren av begreppet under samma decennier var Jan Hjärpe, professor emeritus i islamologi vid Lunds universitet och länge innehavare av landets enda professur i ämnet.[^42]
 
-## Uttrycket »heligt krig« i svensk historia
+## Uttrycket "heligt krig" i svensk historia
 
 Att jihad på svenska ofta återges som heligt krig är ett arv från europeisk begreppshistoria, inte från islamisk. Den historien ger inget stöd åt någon islamisk hållning.
 
