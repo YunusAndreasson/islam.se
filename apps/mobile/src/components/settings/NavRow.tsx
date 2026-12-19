@@ -41,6 +41,7 @@ export type NavRowVariant = 'push' | 'external' | 'action';
 
 export function NavRow({
   label,
+  description,
   value,
   onPress,
   variant = 'push',
@@ -52,6 +53,7 @@ export function NavRow({
   trailing,
 }: {
   label: string;
+  description?: string;
   /** The current setting, shown muted on the right. */
   value?: string;
   onPress: () => void;
@@ -76,14 +78,15 @@ export function NavRow({
   // Label over value when the screen is short of room, so a long place name or a
   // five-segment calculation summary gets the full card width instead of fighting the
   // label for one line.
-  const stacked = compact && value !== undefined;
+  const stacked = !!description || (compact && value !== undefined);
+  const name = value ? `${label}: ${value}` : label;
 
   return (
     <Pressable
       disabled={disabled}
       onPress={onPress}
       accessibilityRole={role}
-      accessibilityLabel={accessibilityLabel ?? (value ? `${label}: ${value}` : label)}
+      accessibilityLabel={accessibilityLabel ?? (description ? `${name}. ${description}` : name)}
       style={({ pressed }) => [
         styles.row,
         stacked && styles.stackedRow,
@@ -115,6 +118,7 @@ export function NavRow({
             />
           ))}
       </View>
+      {description && <Text style={styles.description}>{description}</Text>}
     </Pressable>
   );
 }
@@ -137,6 +141,7 @@ function makeStyles(colors: SettingsColors) {
     // Otherwise long labels can push that icon beyond the card at large text sizes.
     labelOnlyLeading: { flex: 1 },
     label: { ...type.body, color: colors.text, flexShrink: 1 },
+    description: { ...type.caption, color: colors.textMuted },
     action: { ...type.body, color: colors.accent, flexShrink: 1 },
     // The value yields before the label, and `row.gap` keeps them from joining into
     // "Uppdatera platsDin plats" when both are long.

@@ -98,7 +98,7 @@ const TOWN_FILTER = ['in', ['get', 'class'], ['literal', ['town', 'village']]] s
 // Sea and lake names are the POINT features of their source layer (the lines are rivers).
 const WATER_NAME_FILTER = ['==', ['geometry-type'], 'Point'] satisfies NonNullable<SymbolLayerSpecification['filter']>;
 
-export interface BasemapPalette {
+interface BasemapPalette {
   /** Land fill (background). */
   LAND: string;
   /** Water fill — Sweden's coastline + the great lakes. */

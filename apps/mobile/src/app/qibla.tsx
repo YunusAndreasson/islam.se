@@ -14,15 +14,6 @@
 // glow, the needle and the index — so you feel yourself closing in *before* the
 // hard ≤4° lock, not just a binary on/off.
 //
-// THE READOUT SAYS WHAT THE DIAL SHOWS. The big numeral used to be the qibla
-// bearing from north — a constant. It is the loudest thing on a screen whose whole
-// job is to respond while you turn, and it never moved: the reader watching it got
-// no feedback at all, and anyone arriving from Apple Compass (where that slot is
-// live) read it as their own heading and thought it was stuck. It now counts down
-// the turn you still have to make, and the status line names the side to turn
-// toward. When there is no heading we can trust, both fall back to the old static
-// reading — because that is genuinely all the screen can say.
-//
 // THE SENSOR HALF IS NOT WRITTEN HERE ANY MORE. Every awkward detail this screen
 // paid for — the permission branch, the no-event timeout, the calibration gate, the
 // 10 Hz turn throttle, clearing the lock on blur — moved into lib/useAim when the
@@ -46,16 +37,16 @@ import {
 } from 'react-native';
 import Animated, {
   type SharedValue,
-  useAnimatedStyle,
   useReducedMotion,
 } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DialSight } from '@/components/ui/DialSight';
 import { ModalBar } from '@/components/ui/ModalBar';
-import { Icon, type IconName } from '@/components/ui/Icon';
+import { Icon } from '@/components/ui/Icon';
 import { PlaceHeader } from '@/components/ui/PlaceHeader';
-import { StatusPill, type PillTone } from '@/components/ui/StatusPill';
+import { StatusPill } from '@/components/ui/StatusPill';
+import { TurnArc, TurnReadout } from '@/components/ui/TurnGuide';
 import { TURN_CUES } from '@/components/ui/turnCues';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { hapticSuccess } from '@/lib/haptics';
@@ -65,57 +56,15 @@ import {
   openSystemSettings,
   openSystemSettingsA11yLabel,
   openSystemSettingsLabel,
-  systemSettingsName,
 } from '@/lib/system-settings';
-import type { AimStatus, AimTurn } from '@/lib/aim';
+import type { TurnDir } from '@/lib/aim';
 import { formatKm, qiblaBearing, qiblaDistanceKm } from '@/lib/qibla';
 import { readLocationPermission, useAim } from '@/lib/useAim';
+import { CompassMarkings, useRoseRotation } from '@/components/ui/CompassMarkings';
 import { DIAL_MAX, makeDialStyles, rotate as rot, useBrassStyles } from '@/theme/dial';
 import { hexToRgba } from '@/theme/rgba';
 import { mono, type Palette, shadow, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
-
-// Cardinal points, Swedish (Nord/Ost/Syd/Väst — "O" for east per the Swedish
-// cartographic/meteorological convention, as used by SMHI and in seafaring).
-const CARDINALS: readonly { deg: number; label: string }[] = [
-  { deg: 0, label: 'N' },
-  { deg: 90, label: 'O' },
-  { deg: 180, label: 'S' },
-  { deg: 270, label: 'V' },
-];
-const TICKS = Array.from({ length: 24 }, (_, i) => i * 15);
-
-/** The status line: one icon and one sentence for whichever state the compass is in.
-    Pure and banded — it must NEVER carry the live degree count, because the pill it
-    renders into is an `accessibilityLiveRegion`, and a value changing ten times a second
-    would have TalkBack announcing continuously. Magnitude belongs in the numeral below,
-    which is read on demand rather than announced. */
-function statusLine(
-  status: AimStatus,
-  turn: AimTurn | null,
-  noCompass: boolean,
-  permissionDenied: boolean,
-): { icon: IconName; text: string; tone: PillTone } {
-  // The two "we cannot read a direction" states come FIRST. A lock is only reachable from a
-  // trusted heading, which clears both flags, so in practice they are exclusive — but if a
-  // stale `aligned` ever did survive alongside one of these, the screen must not go on
-  // claiming you are facing Mecca over a dial that is merely pointing north.
-  // `quiet`, not `neutral`: StatusPill reserves the accent border for a state the reader can
-  // act on, and this is a bare statement of fact. Månen's twin of this line says the same
-  // thing in the same tone — the two instruments must not wear different chrome for one
-  // state, which is the whole reason the pill was extracted.
-  if (noCompass || permissionDenied) {
-    return { icon: 'compassRose', text: 'Qibla räknad från norr', tone: 'quiet' };
-  }
-  if (status.aligned) return { icon: 'checkCircle', text: 'Du är vänd mot Mecka', tone: 'on' };
-  if (status.calibrating) {
-    return { icon: 'compassCalibration', text: 'Kalibrera – rör telefonen i en åtta', tone: 'neutral' };
-  }
-  // Live, trusted, but no reading folded in yet — the first frames after focus. The 2.5 s
-  // no-event timeout replaces this with the honest no-compass line if none ever arrives.
-  if (!turn) return { icon: 'navigationArrow', text: 'Söker riktning…', tone: 'neutral' };
-  return { ...TURN_CUES[turn.dir], tone: status.near ? 'near' : 'neutral' };
-}
 
 export default function Qibla() {
   const router = useRouter();
@@ -127,7 +76,6 @@ export default function Qibla() {
   const styles = useMemo(() => makeStyles(c), [c]);
   const column = useReadingColumn();
   const focused = useIsFocused();
-  const settingsName = systemSettingsName();
 
   // The rose is sized from the box it actually gets, not from the window. A width-only
   // clamp overflowed a short screen the moment the readout grew — large Dynamic Type, or
@@ -205,13 +153,13 @@ export default function Qibla() {
   const wasCalibrating = useRef(false);
   const reduceMotion = useReducedMotion();
 
-  // The coarse status drives the pill and which overlays draw. `calibrating` means we have a
+  // The coarse status drives the readout and which overlays draw. `calibrating` means we have a
   // live-but-untrusted heading: while it holds we don't claim alignment / "on your way" (both
   // would point at a possibly-wrong bearing) — we ask the user to figure-8 the phone instead.
   const { aligned, near, calibrating } = status;
 
   // A single confirming tap the moment you line up (not on every frame while held).
-  // The pill below is a `accessibilityLiveRegion="polite"` node, which React Native only
+  // The direction cue is a `accessibilityLiveRegion="polite"` node, which React Native only
   // honours on Android — so on iOS the one moment this screen exists for went unannounced,
   // and the dial itself is hidden from assistive tech. Announce it explicitly here, in the
   // effect that already owns this exact edge.
@@ -250,27 +198,16 @@ export default function Qibla() {
     return () => clearTimeout(t);
   }, [calibrating]);
 
-  const line = !compassOn && !refused
-    ? { icon: 'compassRose' as const, text: 'Startar kompassen', tone: 'quiet' as const }
-    : statusLine(status, turn, noCompass, permissionDenied || refused);
-  const bearingDeg = Math.round(bearing);
-  // The hero numeral: the live remaining turn when we have a heading worth trusting, the
-  // static qibla bearing when we don't. The caption underneath always names which, so the
-  // number can never be misread as the other one.
-  const heroValue = turn ? turn.deg : bearingDeg;
-  // The caption stops giving an INSTRUCTION once the lock holds. `aimAligned` keeps a lock
-  // through AIM_ALIGN_RELEASE (7°), so at 6° off the pill rightly says you are facing Mecca
-  // while the numeral rightly says 6 — "6° kvar att vrida" under "Du är vänd mot Mecka" is the
-  // screen contradicting itself in two adjacent lines. "från qibla" turns the same number from
-  // an instruction into a measurement, which is what it is once you have arrived.
-  const heroLabel = turn ? (aligned ? 'från qibla' : 'kvar att vrida') : 'från norr';
+  const unavailable = noCompass || permissionDenied || refused;
+  const liveTurn = aiming && !unavailable && !calibrating ? turn : null;
+  const bearingDeg = Math.round(bearing) % 360;
   // The bearing keeps a home in the quiet line while the hero is live — some readers
   // cross-check it against a real compass — but never twice on the same screen.
-  const facts = `Mecka · ${distance}${turn ? ` · qibla ${bearingDeg}°` : ''}`;
-  const factsA11y = turn
+  const facts = `Mecka · ${distance}${liveTurn ? ` · qibla ${bearingDeg}°` : ''}`;
+  const factsA11y = liveTurn
     ? aligned
-      ? `${turn.deg} grader från qibla. Qibla ${bearingDeg} grader från norr`
-      : `${turn.deg} grader kvar, ${TURN_CUES[turn.dir].spoken}. Qibla ${bearingDeg} grader från norr`
+      ? `${liveTurn.deg} grader från qibla. Qibla ${bearingDeg} grader från norr`
+      : `${liveTurn.deg} grader kvar, ${TURN_CUES[liveTurn.dir].spoken}. Qibla ${bearingDeg} grader från norr`
     : `Qibla ${bearingDeg} grader från norr`;
   // The way forward out of the two dead-end states: the map already draws the great-circle
   // qibla arc from the reader's own dot, and it needs no magnetometer at all. Only offered
@@ -298,97 +235,94 @@ export default function Qibla() {
       <ScrollView contentContainerStyle={[styles.content, column]}>
       <PlaceHeader title="Qibla" what="riktningen" />
 
-      {/* The dial is a purely visual instrument — its rotating letters (N/O/S/V) and ticks
-          convey nothing to a screen-reader user and would just clutter the swipe order, so
-          hide it from accessibility. The status pill + bearing readout below carry the state. */}
-      <View
-        style={styles.compassArea}
-        onLayout={onAreaLayout}
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-      >
-        <Dial
-          size={dial}
-          bearing={bearing}
-          calibrating={calibrating}
-          c={c}
-          styles={styles}
-          rotation={rotation}
-          prox={prox}
-          reduceMotion={reduceMotion}
-        />
-      </View>
-
-      {/* Status + readout. */}
-      <View style={[styles.readout, { paddingBottom: Math.max(space.xxxl, space.lg + insets.bottom) }]}>
-        <StatusPill icon={line.icon} text={line.text} tone={line.tone} c={c} />
-
-        {/* One accessible node so a screen reader speaks the whole instruction — "34 grader
-            kvar, vrid åt höger" — instead of the split visual pieces ("34", "°", "kvar att
-            vrida"). Read on demand rather than announced, so a label that moves with the
-            reading is free here in a way it would not be inside the live region above. */}
-        <View style={styles.factsRow} accessible accessibilityRole="text" accessibilityLabel={factsA11y}>
-          {/* The value as ONE run of text: the typeface places the ° where a degree sign
-              belongs (small, top-right, at cap height) and it shares the numerals' ink —
-              a unit mark is part of the number, not an accent. (It used to be a separate
-              30px accent-coloured glyph bottom-nudged to the numerals' mid-height.)
-              `maxFontSizeMultiplier` is a deliberate local exception to the app's
-              everything-scales default: this is a bespoke display numeral, not reading
-              text, and uncapped it takes the readout off the screen — while the label
-              above carries the same value in full for anyone who needs it spoken. */}
-          <Text style={styles.bearingNum} maxFontSizeMultiplier={1.6}>
-            {heroValue}°
-          </Text>
-          <Text style={styles.factLabel}>{heroLabel}</Text>
-        </View>
-        <Text
-          style={styles.distance}
-          numberOfLines={2}
-          accessibilityLabel={`Avstånd till Mecka: ${distance}${origin ? ', ' + origin : ''}`}
+      <View style={styles.instrument}>
+        {/* The dial is a purely visual instrument — its rotating letters (N/O/S/V) and ticks
+            convey nothing to a screen-reader user and would just clutter the swipe order, so
+            hide it from accessibility. The direction and bearing readout below carry the state. */}
+        <View
+          style={styles.compassArea}
+          onLayout={onAreaLayout}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
         >
-          {origin ? `${origin}\n${facts}` : facts}
-        </Text>
+          <Dial
+            size={dial}
+            bearing={bearing}
+            calibrating={calibrating}
+            live={!!liveTurn}
+            direction={aligned ? undefined : liveTurn?.dir}
+            c={c}
+            styles={styles}
+            rotation={rotation}
+            prox={prox}
+            reduceMotion={reduceMotion}
+          />
+        </View>
 
-        {/* The note slot. Its height is reserved so the instruction arriving and leaving —
-            it goes once you are closing in, having done its job — doesn't shift the
-            readout under the reader's eye. */}
-        <View style={styles.noteSlot}>
-          {!compassOn && !refused ? null : permissionDenied || refused ? (
+        {/* Status + readout. */}
+        <View style={[styles.readout, { paddingBottom: Math.max(space.xxxl, space.lg + insets.bottom) }]}>
+          {liveTurn ? (
+            <TurnReadout turn={liveTurn} aligned={aligned} near={near} lockLabel="Du är vänd mot Mecka"
+              reading={factsA11y} c={c} />
+          ) : (
             <>
-              <Text style={styles.note}>
-                Platsåtkomst nekad. Tillåt i {settingsName} för att använda kompassen.
-              </Text>
-              {/* The remedy the sentence above names, made reachable. Nothing is added to the
-                  healthy screen: this exists only in the state that needs it. */}
-              <Pressable
-                onPress={openSystemSettings}
-                accessibilityRole="button"
-                accessibilityLabel={openSystemSettingsA11yLabel('plats')}
-                style={({ pressed }) => [styles.link, pressed && styles.pressed]}
-              >
-                <Text style={styles.linkText}>{openSystemSettingsLabel()}</Text>
-                <Icon name="externalLink" size={18} color={c.accent} />
-              </Pressable>
-              {mapEscape}
+              {!unavailable && <StatusPill
+                icon={calibrating ? 'compassCalibration' : 'navigationArrow'}
+                text={calibrating ? 'Rör telefonen i en åtta' : 'Söker riktning…'}
+                tone="neutral" c={c} />}
+              <View style={styles.factsRow} accessible accessibilityRole="text" accessibilityLabel={factsA11y}>
+                <Text style={styles.bearingNum} maxFontSizeMultiplier={1.6}>{bearingDeg}°</Text>
+                <Text style={styles.factLabel}>från norr</Text>
+              </View>
             </>
-          ) : noCompass ? (
-            <>
+          )}
+          <Text
+            style={styles.distance}
+            numberOfLines={2}
+            accessibilityLabel={`Avstånd till Mecka: ${distance}${origin ? ', ' + origin : ''}`}
+          >
+            {origin ? `${origin}\n${facts}` : facts}
+          </Text>
+
+          {/* The note slot. Its height is reserved so the instruction arriving and leaving —
+              it goes once you are closing in, having done its job — doesn't shift the
+              readout under the reader's eye. */}
+          <View style={styles.noteSlot}>
+            {!compassOn && !refused ? null : permissionDenied || refused ? (
+              <>
+                <Text style={styles.note}>
+                  Kompassen behöver platsåtkomst.
+                </Text>
+                <Pressable
+                  onPress={openSystemSettings}
+                  accessibilityRole="button"
+                  accessibilityLabel={openSystemSettingsA11yLabel('plats')}
+                  style={({ pressed }) => [styles.link, pressed && styles.pressed]}
+                >
+                  <Text style={styles.linkText}>{openSystemSettingsLabel()}</Text>
+                  <Icon name="externalLink" size={18} color={c.accent} />
+                </Pressable>
+                {mapEscape}
+              </>
+            ) : noCompass ? (
+              <>
+                <Text style={styles.note}>
+                  Kompassen är inte tillgänglig på den här enheten.
+                </Text>
+                {mapEscape}
+              </>
+            ) : calibrating ? (
               <Text style={styles.note}>
-                Kompassen är inte tillgänglig på den här enheten.
+                Undvik metall och magnetiska fodral.
               </Text>
-              {mapEscape}
-            </>
-          ) : calibrating ? (
-            <Text style={styles.note}>
-              Undvik metall och magnetiska fodral.
-            </Text>
-          ) : !near && !aligned ? (
-            // The one thing every other qibla app says and this one never did. A tilted
-            // phone is the commonest cause of a confidently wrong reading, and the compass
-            // has no way to detect it — so it has to be said. It leaves once you are
-            // closing in, because by then the reader is plainly doing it right.
-            <Text style={styles.note}>Håll telefonen plant.</Text>
-          ) : null}
+            ) : !near && !aligned ? (
+              // The one thing every other qibla app says and this one never did. A tilted
+              // phone is the commonest cause of a confidently wrong reading, and the compass
+              // has no way to detect it — so it has to be said. It leaves once you are
+              // closing in, because by then the reader is plainly doing it right.
+              <Text style={styles.note}>Håll telefonen plant.</Text>
+            ) : null}
+          </View>
         </View>
       </View>
       </ScrollView>
@@ -400,6 +334,8 @@ interface DialProps {
   size: number;
   bearing: number;
   calibrating: boolean;
+  live: boolean;
+  direction?: TurnDir;
   c: Palette;
   styles: ReturnType<typeof makeStyles>;
   /** Unwrapped live heading (deg), written from lib/useAim's callback on the JS thread.
@@ -417,11 +353,11 @@ interface DialProps {
 // moves. Never for the 10 Hz turn count in the readout below, which is the whole reason that
 // count is affordable at all. The animated styles are built HERE rather than passed in, so
 // the parent holds nothing but the shared values.
-const Dial = memo(function Dial({ size, bearing, calibrating, c, styles, rotation, prox, reduceMotion }: DialProps) {
+const Dial = memo(function Dial({ size, bearing, calibrating, live, direction, c, styles, rotation, prox, reduceMotion }: DialProps) {
   const r = size / 2;
   const coneTop = r - 40; // beam apex at the hub, base 40px shy of the rim
 
-  const roseStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${-rotation.get()}deg` }] }));
+  const { roseStyle, counterRoseStyle } = useRoseRotation(rotation, live);
   // The brass layer (beam / cube fill / shaft / index / hub) and the Kaaba's halo. Both come
   // from theme/dial so the Moon's dial cannot warm on different numbers — see useBrassStyles.
   const { brass: brassStyle, glow: glowStyle } = useBrassStyles(prox, reduceMotion);
@@ -434,7 +370,9 @@ const Dial = memo(function Dial({ size, bearing, calibrating, c, styles, rotatio
       <View style={[styles.innerRing, { width: size * 0.66, height: size * 0.66, borderRadius: size * 0.33 }]} pointerEvents="none" />
       {/* Fixed sight line from the aim index down to the hub — shows the axis the
           Kaaba must travel up to meet (the conceptual model, made visible). */}
-      <DialSight radius={r} c={c} />
+      {live && <DialSight radius={r} c={c} />}
+      {direction && direction !== 'around' &&
+        <TurnArc size={size} bearing={bearing} rotation={rotation} side={direction} color={c.accent} />}
 
       {/* The rotating rose: beam, ticks, cardinals, and the qibla needle. */}
       <Animated.View style={[StyleSheet.absoluteFill, roseStyle]}>
@@ -462,27 +400,7 @@ const Dial = memo(function Dial({ size, bearing, calibrating, c, styles, rotatio
           </>
         )}
 
-        {TICKS.map((deg) => {
-          const major = deg % 90 === 0;
-          return (
-            <View key={`t${deg}`} style={[StyleSheet.absoluteFill, rot(deg)]} pointerEvents="none">
-              <View style={styles.tickSlot}>
-                <View style={major ? styles.tickMajor : styles.tickMinor} />
-              </View>
-            </View>
-          );
-        })}
-
-        {CARDINALS.map((card) => (
-          <View key={card.label} style={[StyleSheet.absoluteFill, rot(card.deg)]} pointerEvents="none">
-            <View style={styles.cardinalSlot}>
-              {/* counter-rotate so each letter is upright when the rose faces north */}
-              <Text style={[styles.cardinal, card.label === 'N' && styles.cardinalN, rot(-card.deg)]}>
-                {card.label}
-              </Text>
-            </View>
-          </View>
-        ))}
+        <CompassMarkings styles={styles} counterRoseStyle={counterRoseStyle} />
 
         {!calibrating && (
           <>
@@ -521,8 +439,10 @@ const Dial = memo(function Dial({ size, bearing, calibrating, c, styles, rotatio
       </Animated.View>
 
       {/* Fixed bits that do NOT rotate: the top index you aim at, and the hub. */}
-      <View style={styles.index} pointerEvents="none" />
-      <Animated.View style={[styles.index, styles.indexBrass, brassStyle]} pointerEvents="none" />
+      {live && <>
+        <View style={styles.index} pointerEvents="none" />
+        <Animated.View style={[styles.index, styles.indexBrass, brassStyle]} pointerEvents="none" />
+      </>}
       <View style={styles.hubWrap} pointerEvents="none">
         <View style={[StyleSheet.absoluteFill, styles.hub]} />
         <Animated.View style={[StyleSheet.absoluteFill, styles.hub, styles.hubBrass, brassStyle]} />
@@ -540,7 +460,8 @@ function makeStyles(c: Palette) {
     safe: { flex: 1, backgroundColor: c.paper },
 
     content: { flexGrow: 1 },
-    compassArea: { flex: 1, minHeight: 280, alignItems: 'center', justifyContent: 'center' },
+    instrument: { flexGrow: 1, justifyContent: 'center' },
+    compassArea: { flex: 1, minHeight: 280, maxHeight: DIAL_MAX + space.xxxl * 3, alignItems: 'center', justifyContent: 'center' },
     dialWrap: { alignItems: 'center', justifyContent: 'center' },
 
     // ── Dial instrument geometry below is deliberately bespoke (it's an instrument
@@ -611,8 +532,6 @@ function makeStyles(c: Palette) {
     // under the home indicator on every device that has one.
     readout: { alignItems: 'center', paddingHorizontal: space.lg },
 
-    // Wraps rather than overflows once Dynamic Type pushes "kvar att vrida" past the
-    // numeral's shoulder.
     factsRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',

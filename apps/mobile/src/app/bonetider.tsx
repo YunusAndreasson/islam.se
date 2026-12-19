@@ -481,6 +481,9 @@ export default function Bonetider() {
   const [keepReading, setKeepReading] = useState(introStatus === 'pending');
   const [widgetOpenedAt, setWidgetOpenedAt] = useState<number | null>(null);
   const [firstRunModalOpen, setFirstRunModalOpen] = useState(false);
+  // Native modals cover the map without changing route focus. Keep prayer
+  // deadlines live, but suspend the drawing clock and instruments underneath.
+  const mapVisible = mapActive && widgetOpenedAt === null && !firstRunModalOpen;
   const [openedSchedule, setOpenedSchedule] = useState(false);
   const [titleBottom, setTitleBottom] = useState(0);
   const [readingHeight, setReadingHeight] = useState(0);
@@ -1034,7 +1037,7 @@ export default function Bonetider() {
 
   // The map lesson and the first-run preview have separate clocks. Suspend
   // wall-time sampling until the live overlays actually consume it.
-  const drawingLiveMap = mapActive && !!solar && !appointment;
+  const drawingLiveMap = mapVisible && !!solar && !appointment;
   // The single owner of nowFraction. Keeping every nowFraction write in ONE effect is
   // deliberate — the React Compiler forbids mutating a shared value across multiple
   // effects. (It used to share the job with the daybreak intro; see the note at the top.)
@@ -2042,7 +2045,7 @@ export default function Bonetider() {
           // Do not keep the repeating halo animation running behind another screen or
           // while the app is backgrounded. It resumes when the map is visible again.
           selectionAt={selectedPrayer && fieldNow === selectedPrayer.at ? selectedPrayer.at : undefined}
-          imminentKey={mapActive && !reduceMotion && !selectedPrayer ? imminentKey : null}
+          imminentKey={mapVisible && !reduceMotion && !selectedPrayer ? imminentKey : null}
           userPoint={userPoint}
           arrival={arrival}
           polarBoundary={polarBoundary}
@@ -2159,7 +2162,7 @@ export default function Bonetider() {
       {opening && <FirstMapTitle top={insets.top + 8} onBottom={setTitleBottom} />}
       {opening && appointment && animatePass && <View style={{ position: 'absolute', right: space.lg,
         bottom: readingHeight + 6, backgroundColor: colors.cardGlass, paddingHorizontal: space.sm, borderRadius: radius.round }}>
-        <FirstRunButton label="Spela upp igen ↻" onPress={() => setPlayback(n => n + 1)} /></View>}
+        <FirstRunButton label="Spela upp igen" icon="replay" onPress={() => setPlayback(n => n + 1)} /></View>}
 
       {/* The one bottom surface: normally next prayer + day scrubber, expandable to the
           full schedule — but for the one landing right after onboarding, the map lesson
@@ -2277,7 +2280,7 @@ export default function Bonetider() {
           cityPreview.prepareSearch();
           setSearch({ selected: cityPreview.destination, result: null });
         }}
-        active={mapActive && widgetOpenedAt === null && !firstRunModalOpen}
+        active={mapVisible}
         gpuReady={gpuReady}
         action={
           previewActive
@@ -2382,7 +2385,7 @@ export default function Bonetider() {
               palette's `cardGlass` is the noon card, and an outage can happen at dusk. */}
           <GlassSurface style={styles.mapErrorNotice} borderRadius={radius.lg} tint={skyChrome.cardGlass}>
             <Icon
-              name={trouble === 'style' ? 'cloudOff' : 'wifiOff'}
+              name={trouble === 'offline' ? 'offline' : 'errorOutline'}
               size={16}
               color={colors.inkMuted}
             />

@@ -5,7 +5,7 @@ import * as Notifications from 'expo-notifications';
 import { Linking, Platform } from 'react-native';
 
 /** User-facing name for the OS-owned settings surface. */
-export const systemSettingsName = (): string =>
+const systemSettingsName = (): string =>
   Platform.OS === 'ios' ? 'iOS-inställningar' : 'appinställningar';
 
 // Seven places in the app hand the reader over to the OS: the Plats and Notiser sections

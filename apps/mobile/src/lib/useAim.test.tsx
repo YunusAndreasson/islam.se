@@ -15,8 +15,14 @@ import * as Location from 'expo-location';
 import { PermissionStatus } from 'expo-modules-core';
 import { AppState, type AppStateStatus, Text } from 'react-native';
 
+import { withTiming } from 'react-native-reanimated';
 import { analytics } from '@/lib/analytics';
 import { useAim } from '@/lib/useAim';
+
+jest.mock('react-native-reanimated', () => {
+  const actual = jest.requireActual<typeof import('react-native-reanimated')>('react-native-reanimated');
+  return { ...actual, __esModule: true, default: actual.default, withTiming: jest.fn(actual.withTiming) };
+});
 
 /** A minimal consumer: mounts the hook and renders whatever the band says. */
 function Instrument({ bearing, active = true }: { bearing: number; active?: boolean }) {
@@ -70,6 +76,22 @@ describe('useAim — one sensor, many instruments', () => {
     });
     expect(view.getByText('aimed')).toBeTruthy();
     expect(view.getByText('searching')).toBeTruthy();
+  });
+
+  it('animates only the visible compass arrow for two home instruments', async () => {
+    const view = await renderHook(() => ({
+      compass: useAim({ active: true, request: false, bearing: 60, output: 'arrow' }),
+      moon: useAim({ active: true, request: false, bearing: 90, output: 'status' }),
+    }));
+    jest.mocked(withTiming).mockClear();
+    await act(async () => {
+      for (let degree = 1; degree <= 60; degree++) {
+        emit?.({ trueHeading: degree, magHeading: degree, accuracy: 3 });
+      }
+    });
+    expect(view.result.current.compass.status.aligned).toBe(true);
+    expect(view.result.current.moon.status.aligned).toBe(false);
+    expect(withTiming).toHaveBeenCalledTimes(60);
   });
 
   it('updates the lock when the target moves while the phone is still', async () => {

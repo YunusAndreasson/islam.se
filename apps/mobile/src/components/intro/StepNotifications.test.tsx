@@ -22,7 +22,7 @@ describe('introduction notification answer', () => {
     const answer = new Promise<NotificationPermissionState>((resolve) => { finish = resolve; });
     const setEnabled = jest.fn<() => Promise<NotificationPermissionState>>().mockReturnValue(answer);
     jest.mocked(useNotificationPermission).mockReturnValue({
-      permission: 'unknown', blocked: false, footnote: undefined, setEnabled,
+      permission: 'unknown', blocked: false, setEnabled,
     });
     await render(<SettingsProvider><StepNotifications /></SettingsProvider>);
     await act(async () => {});
@@ -38,7 +38,7 @@ describe('introduction notification answer', () => {
   it('keeps a superseded enable unanswered and permits a fresh gesture', async () => {
     const setEnabled = jest.fn<() => Promise<NotificationPermissionState | null>>().mockResolvedValue(null);
     jest.mocked(useNotificationPermission).mockReturnValue({
-      permission: 'unknown', blocked: false, footnote: undefined, setEnabled,
+      permission: 'unknown', blocked: false, setEnabled,
     });
     await render(<SettingsProvider><StepNotifications /></SettingsProvider>);
     await act(async () => {});

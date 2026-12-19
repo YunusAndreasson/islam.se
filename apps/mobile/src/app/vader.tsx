@@ -10,7 +10,7 @@
 // `at`).
 import { Coordinates } from 'adhan';
 import { useIsFocused, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -168,17 +168,32 @@ export default function Vader() {
     return then ? formatTime(new Date(dhuhr)) + ' ' + degrees(then) : undefined;
   };
 
+  // The forecast stays mounted while reading the outlook. Track the measured
+  // edge (including the place header and scaled text), not every scroll in state.
+  const sceneBounds = useRef({ contentTop: 0, bottom: Infinity, scroll: 0, visible: true });
+  const [sceneVisible, setSceneVisible] = useState(true);
+  function updateScene(bounds: { contentTop?: number; bottom?: number; scroll?: number }) {
+    const current = Object.assign(sceneBounds.current, bounds);
+    const visible = current.scroll < current.contentTop + current.bottom;
+    if (visible !== current.visible) {
+      current.visible = visible;
+      setSceneVisible(visible);
+    }
+  }
+
   const sceneHeight = Math.round(Math.min(320, Math.max(220, height * 0.32)));
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: c.paper }]} edges={['top']}>
       <ModalBar variant="close" fallback="/bonetider" />
-      <ScrollView contentContainerStyle={[column, { paddingBottom: insets.bottom + space.xxxl }]}>
+      <ScrollView scrollEventThrottle={100} onScroll={event => updateScene({ scroll: event.nativeEvent.contentOffset.y })}
+        contentContainerStyle={[column, { paddingBottom: insets.bottom + space.xxxl }]}>
         <PlaceHeader title="Väder" what="prognosen" place={lookedUp ? params.plats || undefined : undefined} />
-        <View style={styles.content}>
+        <View style={styles.content} onLayout={event => updateScene({ contentTop: event.nativeEvent.layout.y })}>
           {forecast && weather ? <>
-            <View style={[styles.scene, { minHeight: sceneHeight, backgroundColor: sky.shore }]}>
-              <WeatherScene point={point} at={at} forecast={forecast} animate={active} {...angles} />
+            <View onLayout={({ nativeEvent: { layout } }) => updateScene({ bottom: layout.y + layout.height })}
+              style={[styles.scene, { minHeight: sceneHeight, backgroundColor: sky.shore }]}>
+              <WeatherScene point={point} at={at} forecast={forecast} animate={active && sceneVisible} {...angles} />
               <View style={styles.reading} accessible accessibilityLiveRegion="polite" accessibilityLabel={[
                 label, describe(weather), feels !== undefined && 'känns som ' + signed(feels), sentence,
               ].filter(Boolean).join(', ')}>

@@ -427,8 +427,9 @@ export async function readPrayerEvidence(coords: LatLng, settings: PrayerSetting
   const registered = android ? await loadPrayerNotificationIds().catch(() => null) : [];
   const context = settings.notifications.enabled ? await contextToken(scheduleContext(coords, settings, true), false).catch(() => undefined) : null;
   const channels = new Map<string, Awaited<ReturnType<typeof channelDelivery>>>();
+  const acknowledged = new Set(registered ?? []);
   if (android && requests && registered) {
-    const ids = new Set(requests.filter(r => r.content?.data?.context === context && registered.includes(r.identifier))
+    const ids = new Set(requests.filter(r => r.content?.data?.context === context && acknowledged.has(r.identifier))
       .map(r => r.trigger && 'channelId' in r.trigger ? r.trigger.channelId : null));
     await Promise.all([...ids].map(async id => { if (typeof id === 'string') channels.set(id, await channelDelivery(id)); }));
   }
@@ -440,7 +441,6 @@ export async function readPrayerEvidence(coords: LatLng, settings: PrayerSetting
     : fullyAuthorized(grant) ? 'full' : limited ? 'limited' : 'off';
   if (generation !== syncGeneration || !requests || !registered || context === undefined) return { auth, pending: 'unknown', alerts: [] };
   const now = Date.now();
-  const acknowledged = new Set(registered);
   let channelBlocked = false;
   let uncertain = false;
   const pending = new Map<string, NativeRequest>();
@@ -482,8 +482,10 @@ export async function readPrayerEvidence(coords: LatLng, settings: PrayerSetting
     pending.set(request.identifier, request);
   }
   const verified: NextAlert[] = [];
-  for (let offset = -1; context && (pending.size || unreadable.size) && offset < MAX_DAYS_AHEAD; offset++) {
-    const date = zonePrayerDate(now, offset);
+  // As in reconciliation, resolve the display zone once for the whole calendar.
+  const day0 = context && (pending.size || unreadable.size) ? zonePrayerDate(now) : null;
+  for (let offset = -1; context && day0 && (pending.size || unreadable.size) && offset < MAX_DAYS_AHEAD; offset++) {
+    const date = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + offset, 12);
     const times = computePrayerTimes(coords, date, settings);
     for (const alert of alertsForDay(times, settings.notifications, now)) {
       if (alert.key === 'sunrise' || alert.key === 'lastThird') continue;

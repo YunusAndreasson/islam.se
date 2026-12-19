@@ -138,8 +138,8 @@ export function ReminderPreview({ now, initial, placeKey, onClose, onMethod, onA
               </Pressable>;
             })}
           </View>
-          {showCalculation && <FirstRunButton label={'Beräkning vid hög latitud · ' + methodLabel(settings) + ' ›'} onPress={onMethod} />}
-          {blocked && <FirstRunButton label="Öppna notisinställningar" onPress={openNotificationSettings} />}
+          {showCalculation && <FirstRunButton label={'Beräkning vid hög latitud · ' + methodLabel(settings)} trailingIcon="chevronRight" onPress={onMethod} />}
+          {blocked && <FirstRunButton label="Öppna notisinställningar" trailingIcon="externalLink" onPress={openNotificationSettings} />}
         </ScrollView>
         {writeFailed && <Text accessibilityLiveRegion="polite" style={[type.body, { color: c.ink }]}>Det gick inte att spara ditt val. Försök igen.</Text>}
         <FirstRunButton filled disabled={busy} label={count ? 'Fortsätt' : 'Till bönetiderna'} onPress={() => void submit()} />

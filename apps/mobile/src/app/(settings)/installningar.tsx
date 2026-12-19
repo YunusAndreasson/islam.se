@@ -48,7 +48,6 @@ import {
   openSystemSettings,
   openSystemSettingsA11yLabel,
   openSystemSettingsLabel,
-  locationDeniedMessage,
 } from '@/lib/system-settings';
 import { radius, space, type } from '@/theme/tokens';
 
@@ -144,15 +143,16 @@ export default function Installningar() {
   const place = source === 'default' ? 'Stockholm · standard'
     : source === 'manual' ? label : locationIsCached ? `${label} · senast känd` : `${label} · GPS`;
   const denied = gps && permissionStatus === 'denied';
-  const reminderValue = notifications.blocked ? 'Blockerade'
-    : settings.notifications.enabled ? notificationSummary(settings) : 'Av';
+  const reminderValue = settings.notifications.enabled && !notifications.blocked
+    ? notificationSummary(settings) : undefined;
 
   return (
     <View style={styles.screen}>
       <SettingsHeader title="Inställningar" root />
       <ScrollView ref={scroller} contentContainerStyle={styles.content}>
-        <SettingSection title="Påminnelser" footnote={notifications.footnote}>
-          <Toggle label="Bönetider" value={settings.notifications.enabled}
+        <SettingSection title="Påminnelser">
+          <Toggle label="Notiser" description={notifications.blocked ? 'Blockerade av systemet' : undefined}
+            value={settings.notifications.enabled}
             disabled={notifications.blocked && !settings.notifications.enabled}
             onValueChange={onNotificationsToggle} />
           {notifications.blocked && (
@@ -161,14 +161,16 @@ export default function Installningar() {
               accessibilityLabel={openSystemSettingsA11yLabel('notiser')} />
           )}
           <NavRow divider label="Tider och ljud" value={reminderValue}
+            accessibilityLabel={reminderValue ? undefined : notifications.blocked
+              ? 'Tider och ljud: Notiser blockerade' : 'Tider och ljud: Av'}
             onPress={() => router.push('/(settings)/notiser')} />
           {alarmKit && <NavRow divider label="Fajr-larm" value={alarmValue}
             onPress={() => router.push('/(settings)/fajr')} />}
         </SettingSection>
 
-        <SettingSection title="Bönetider"
-          footnote={denied ? locationDeniedMessage(locationIsCached ? label : undefined) : undefined}>
+        <SettingSection title="Bönetider">
           <NavRow label="Plats" value={place}
+            description={denied ? 'Platsåtkomst nekad' : undefined}
             onPress={() => router.push('/(settings)/byt-plats')} />
           {denied && permissionBlocked && (
             <NavRow divider variant="external" label={openSystemSettingsLabel()}
@@ -187,12 +189,12 @@ export default function Installningar() {
           focused.current = true;
           scroller.current.scrollTo({ y: Math.max(0, nativeEvent.layout.y - space.lg), animated: true });
         }}>
-          <SettingSection title="Appen" footnote={preview.hijri}>
+          <SettingSection title="Appen">
             <SegmentedChoice label="Tema" options={THEME_OPTIONS} value={settings.theme}
               onChange={(theme) => update({ theme })} />
             <Toggle divider label="Haptik" value={settings.haptics}
               onValueChange={(haptics) => update({ haptics })} />
-            <Stepper divider label="Hijri-datum" value={settings.hijriOffset}
+            <Stepper divider label="Hijri-datum" detail={preview.hijri} value={settings.hijriOffset}
               min={HIJRI_OFFSET_MIN} max={HIJRI_OFFSET_MAX}
               format={(v) => `${v > 0 ? '+' : ''}${v} d`}
               onChange={(hijriOffset) => update({ hijriOffset })} />

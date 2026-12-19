@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 
 import type { AndroidWidgetSnapshot } from './android-snapshot';
 
-export interface WidgetReceipt { seq: number; at: number; present: boolean; added: boolean; pin: boolean }
+interface WidgetReceipt { seq: number; at: number; present: boolean; added: boolean; pin: boolean }
 export interface WidgetSnapshot { present: boolean | null; receipts: WidgetReceipt[] }
 export type PinResult = 'accepted' | 'unsupported' | 'failed';
 interface PlacementModule {

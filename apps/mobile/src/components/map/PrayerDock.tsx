@@ -1188,7 +1188,7 @@ export function PrayerDock({
                         visible={expanded}
                       />
                     ) : null}
-                    {expanded && onWidget && !widgetPlaced && <FirstRunButton label="Lägg till widget ›" onPress={() => onWidget(Date.now())} />}
+                    {expanded && onWidget && !widgetPlaced && <FirstRunButton label="Lägg till widget" trailingIcon="chevronRight" onPress={() => onWidget(Date.now())} />}
                   </Animated.View>
                 </Animated.ScrollView>
               </GestureDetector>

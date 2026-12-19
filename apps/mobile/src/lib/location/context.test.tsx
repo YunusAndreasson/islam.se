@@ -363,6 +363,49 @@ describe('GPS freshness', () => {
     }
   });
 
+  it('uses the cached city for a background launch and requests GPS on foreground', async () => {
+    const original = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
+    try {
+      Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'background' });
+      await AsyncStorage.setItem('lastGpsCoords:v1', JSON.stringify(gothenburg));
+      jest.mocked(Location.getCurrentPositionAsync).mockResolvedValueOnce({ coords: stockholm } as never);
+      const result = await mountLocation();
+      expect(result.current.coords).toEqual(gothenburg);
+      expect(Location.getLastKnownPositionAsync).not.toHaveBeenCalled();
+      expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
+      const change = jest.mocked(AppState).addEventListener.mock.calls.at(-1)?.[1];
+      Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });
+      await act(async () => change?.('active'));
+      expect(result.current.coords).toEqual(stockholm);
+      expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(1);
+    } finally {
+      Object.defineProperty(AppState, 'currentState', original);
+    }
+  });
+
+  it('waits for foreground before starting a passive fix after a slow cache lookup', async () => {
+    const original = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
+    const state = (value: AppStateStatus) => Object.defineProperty(AppState, 'currentState', { configurable: true, value });
+    const listeners = jest.spyOn(AppState, 'addEventListener');
+    try {
+      state('active');
+      let finish!: (value: null) => void;
+      jest.mocked(Location.getLastKnownPositionAsync).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+      jest.mocked(Location.getCurrentPositionAsync).mockResolvedValueOnce({ coords: stockholm } as never);
+      const result = await mountLocation();
+      const change = listeners.mock.calls.at(-1)?.[1];
+      state('background');
+      await act(async () => { change?.('background'); finish(null); });
+      expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
+      state('active');
+      await act(async () => change?.('active'));
+      expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(1);
+      expect(result.current.coords).toEqual(stockholm);
+    } finally {
+      Object.defineProperty(AppState, 'currentState', original);
+    }
+  });
+
   it('refreshes after travel, marks a failed fix and avoids background lookups', async () => {
     const original = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
     Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });

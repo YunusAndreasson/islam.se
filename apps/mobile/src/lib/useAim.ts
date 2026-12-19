@@ -173,16 +173,9 @@ export interface AimOptions {
   /** Where the instrument is aimed, degrees clockwise from true north. May move at any time
    *  (a fresh GPS fix, the Moon climbing) — the last reading is re-folded when it does. */
   bearing: number;
-  /** Whether this consumer needs the live remaining-turn count. Default true.
-   *
-   *  Pass FALSE for a consumer that only reads `status` — the two map nav discs, which say
-   *  "you are on it" and nothing else. The count is the one thing here that re-enters React
-   *  on a timer (10 Hz while the phone moves), and a consumer that never destructures `turn`
-   *  still re-renders for every push of it. On the home screen that is the Moon disc
-   *  recomputing its Hijri date and redrawing its phase ten times a second to answer a
-   *  question it did not ask. With it off, those discs reconcile only when the BAND moves —
-   *  a handful of times per sweep. `turn` is then always null. */
-  countTurn?: boolean;
+  /** Home buttons need the lock and optionally the rotating arrow. Only the
+   * full instruments display the proximity animation and remaining turn. */
+  output?: 'status' | 'arrow' | 'full';
   /** Report this consumer's prompts as Permission Prompt Shown / Permission Result from
    *  this surface. Only Qibla passes it: it is the one `request: true` caller, asking the
    *  moment it opens with no soft ask in front. (Månen's sky mode asks through
@@ -269,7 +262,7 @@ export function useAim({
   active,
   request,
   bearing,
-  countTurn = true,
+  output = 'full',
   permissionSource,
 }: AimOptions): Aim {
   // The coarse status and the rounded remaining turn are the ONLY heading-derived things
@@ -339,8 +332,8 @@ export function useAim({
         setStatus(next);
       }
       // Lock-only consumers stop here: the band is all they read, so the throttle, the
-      // rounding and the state push below are pure cost for them. See `countTurn`.
-      if (!countTurn) return;
+      // rounding and the state push below are pure cost for them.
+      if (output !== 'full') return;
       // An untrusted reading has no turn to report: the same gate that hides the needle must
       // hide the number, or the readout would count down toward a bearing the dial is
       // refusing to draw.
@@ -370,21 +363,19 @@ export function useAim({
       const held = holdCalibration(calibration.current, rawAcc, performance.now());
       calibration.current = held.gate;
       const acc = held.accuracy;
-      // Accumulate the SHORT signed turn so the rose unwraps (eases across the 0/360 seam)
-      // rather than spinning the long way; the running total drives the UI-thread rotation.
-      unwrapped.current += shortestTurn(lastRaw.current, norm);
-      lastRaw.current = norm;
       headingRef.current = norm;
       accRef.current = acc;
-      const p = aimProximity(norm, acc, bearing);
-      // Drive the shared values from JS, through set() — the form the React Compiler can see
-      // is a deliberate write. Under Reduce Motion we jump instead of easing, the way
-      // DisclosureGroup and FaqItem do — what goes is the added easing on top of the sensor,
-      // never the rotation itself, which IS the instrument.
-      rotation.set(
-        reduceMotion ? unwrapped.current : withTiming(unwrapped.current, { duration: motion.quick }),
-      );
-      prox.set(reduceMotion ? p : withTiming(p, { duration: motion.quick }));
+      // Each set schedules UI work even when nothing reads that shared value.
+      if (output !== 'status') {
+        // Unwrap across north so the arrow eases through the short turn.
+        unwrapped.current += shortestTurn(lastRaw.current, norm);
+        lastRaw.current = norm;
+        rotation.set(reduceMotion ? unwrapped.current : withTiming(unwrapped.current, { duration: motion.quick }));
+      }
+      if (output === 'full') {
+        const p = aimProximity(norm, acc, bearing);
+        prox.set(reduceMotion ? p : withTiming(p, { duration: motion.quick }));
+      }
       applyReading(norm, acc, false);
       if (!hasReadingRef.current) {
         hasReadingRef.current = true;
@@ -413,9 +404,10 @@ export function useAim({
   useEffect(() => {
     if (!reading.current || headingRef.current == null) return;
     applyReading(headingRef.current, accRef.current, true);
+    if (output !== 'full') return;
     const p = aimProximity(headingRef.current, accRef.current, bearing);
     prox.set(reduceMotion ? p : withTiming(p, { duration: motion.quick }));
-  }, [bearing, prox, reduceMotion]);
+  }, [bearing, output, prox, reduceMotion]);
 
   useEffect(() => {
     if (!active || !foreground) return;

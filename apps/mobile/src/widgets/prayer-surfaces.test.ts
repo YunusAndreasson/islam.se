@@ -141,7 +141,7 @@ describe('serialized prayer surface layouts', () => {
     });
     const shapes = nodes(chart?.props.children);
     expect(shapes.some(node => node.type === 'RoundedRectangle')).toBe(false);
-    expect(shapes.filter(node => node.type === 'Circle')).toHaveLength(2);
+    expect(shapes.filter(node => node.type === 'Circle')).toHaveLength(widgetFamily === 'systemSmall' && label === 'Natt' ? 7 : 2);
     expect(tree.props.modifiers).toContainEqual({
       modifier: 'containerBackground', args: [expect.objectContaining({
         type: 'linearGradient', colors: (colorScheme === 'dark' ? sky.dark : sky.light).slice(0, 2),
@@ -181,6 +181,12 @@ describe('serialized prayer surface layouts', () => {
     expect(tree.props.modifiers).toContainEqual({ modifier: 'widgetURL', args: ['islamse:///widget/prayer-times'] });
   });
 
+  it('keeps the small heading for day changes only during normal prayer times', () => {
+    const small = { widgetFamily: 'systemSmall' };
+    const today = { ...payload, nextIsTomorrow: false };
+    expect(texts(render(PrayerTimesWidget, today, small))).not.toContain('Nästa bön');
+    expect(texts(render(PrayerTimesWidget, { ...today, nextIsTomorrow: true }, small))).toContain('I morgon');
+  });
   it('keeps tomorrow and sunrise explicit with quiet sentence-case headings', () => {
     const tomorrow = render(PrayerTimesWidget, { ...payload, nextIsTomorrow: true }, { widgetFamily: 'systemMedium' });
     expect(texts(tomorrow)).toContain('I morgon');

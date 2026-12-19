@@ -4,7 +4,8 @@
 // inline control or (later) a sub-screen can share one source of truth.
 import type { Option } from '@/components/settings/OptionGroup';
 
-import { HAS_ADHAN_SOUND, NOTIFY_PRAYERS } from '@/lib/notifications';
+import { PRAYER_LABELS } from '@/lib/prayer-times';
+import { alertsPerDay, HAS_ADHAN_SOUND, NOTIFY_PRAYERS } from '@/lib/notifications';
 import type {
   CalculationMethodKey,
   HighLatitudeRuleKey,
@@ -216,10 +217,18 @@ export const commonSound = (n: NotificationSettings): NotificationSoundKey | nul
  *  prayers, and how early — the two facts a user checks at a glance. */
 export const notificationSummary = (s: PrayerSettings): string => {
   const n = s.notifications;
-  const on = NOTIFY_PRAYERS.filter((k) => n.prayers[k]).length;
-  const prayers = on === 5 ? 'Alla böner' : on === 0 ? 'Inga böner' : `${on} av 5 böner`;
-  if (on === 0) return prayers;
-  const lead = mixedPrayerLead(n) ? 'blandade tider' : leadLabel(commonPrayerLead(n)).toLowerCase();
+  const active = NOTIFY_PRAYERS.filter((k) => n.prayers[k]);
+  if (n.fajrWindowEnd || n.lastThird) {
+    const count = alertsPerDay(n);
+    if (count === 1) return n.lastThird ? 'Nattens sista tredjedel' : 'Fajr-fönstrets slut';
+    return `${count} påminnelser`;
+  }
+  const first = active[0];
+  if (!first) return 'Inga valda';
+  const prayers = active.length === 1 ? PRAYER_LABELS[first]
+    : active.length === NOTIFY_PRAYERS.length ? 'Alla böner' : `${active.length} av ${NOTIFY_PRAYERS.length} böner`;
+  const lead = active.every((k) => n.lead[k] === n.lead[first])
+    ? leadLabel(n.lead[first]).toLowerCase() : 'blandade tider';
   return `${prayers} · ${lead}`;
 };
 

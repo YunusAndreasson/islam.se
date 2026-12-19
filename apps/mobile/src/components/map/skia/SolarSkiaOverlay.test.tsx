@@ -146,6 +146,15 @@ it('keeps the prayer lines when shader compilation fails', async () => {
 const LINE = [{ prayer: 'dhuhr' as const, polylines: [[[18, 59], [19, 60]]] as [number, number][][] }];
 const strokes = () => allOfType(Path).filter((node) => node.props.path && node.props.strokeJoin === 'round');
 
+it('only starts a repeating halo when the imminent line has geometry', async () => {
+  const props = { nextKey: 'dhuhr', imminentKey: 'dhuhr' } as const;
+  const pulses = () => wrapped.withTiming.mock.calls.filter(([, config]) => config?.duration === 2100);
+  const view = await renderOverlay(props);
+  expect(pulses()).toHaveLength(0);
+  await view.rerender(overlay({ ...props, lines: LINE }));
+  expect(pulses()).toHaveLength(2);
+});
+
 it.each(['light', 'dark'] as const)('keeps the %s edge under the ink and reserves glow for the next prayer', async (scheme) => {
   jest.spyOn(theme, 'useActiveScheme').mockReturnValue(scheme);
   const props = { lines: LINE, preview: true };

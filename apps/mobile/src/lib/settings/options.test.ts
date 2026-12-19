@@ -19,6 +19,7 @@ import {
   calculationSummary,
   madhabLabel,
   methodLabel,
+  notificationSummary,
   signedMinutes,
 } from './options';
 import {
@@ -249,3 +250,25 @@ describe('label helpers', () => {
 // (src/lib/places/data.ts — ~2,100 tätorter from GeoNames SE), and the
 // invariants live in src/lib/places/nearest.test.ts: every place round-trips
 // to itself, no two share coords, and Markaryd-class small places work.
+
+describe('notificationSummary', () => {
+  const prayers = { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false };
+  const n = { ...DEFAULT_SETTINGS.notifications, enabled: true, prayers };
+  const summary = (patch: Partial<typeof n>) =>
+    notificationSummary({ ...DEFAULT_SETTINGS, notifications: { ...n, ...patch } });
+
+  it('distinguishes no selections, individual markers and combined alerts', () => {
+    expect(summary({})).toBe('Inga valda');
+    expect(summary({ lastThird: true })).toBe('Nattens sista tredjedel');
+    expect(summary({ fajrWindowEnd: true })).toBe('Fajr-fönstrets slut');
+    expect(summary({ fajrWindowEnd: true, lastThird: true })).toBe('2 påminnelser');
+    expect(summary({ prayers: { ...prayers, fajr: true }, lastThird: true })).toBe('2 påminnelser');
+  });
+
+  it('only compares lead times for selected prayers', () => {
+    const lead = { ...n.lead, dhuhr: 10 };
+    expect(summary({ prayers: { ...prayers, fajr: true }, lead })).toBe('Fajr · vid bönetid');
+    expect(summary({ prayers: { ...prayers, fajr: true, dhuhr: true }, lead }))
+      .toBe('2 av 5 böner · blandade tider');
+  });
+});

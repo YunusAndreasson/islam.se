@@ -35,7 +35,7 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
   const colors = payload.sky?.[scheme];
   const small = size === 'Liten';
   const large = size === 'Stor';
-  const sunSize = small ? 14 : 24;
+  const sunSize = small ? 17 : 24;
   const altitude = payload.solar?.altitude ?? 0;
   const google = Platform.OS === 'android';
   const [mode, setMode] = useState<'loading' | 'pin' | 'manual'>(google ? 'loading' : 'manual');
@@ -89,6 +89,18 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
   const marker = payload.nextKey === 'sunrise';
   const nextLabel = payload.nextIsTomorrow ? 'Nästa bön i morgon' : marker ? 'Soluppgång' : 'Nästa bön';
   const name = marker ? 'Fajr slutar' : payload.nextArabic;
+  const horizon = colors && <View style={[styles.horizon, { backgroundColor: colors[2] }, small && styles.smallHorizon]}>
+    {small && altitude < -12 && [[5, 6, 1.3, .59], [13, 11, 2, .94], [20, 7, 1.1, .67], [31, 13, 1.3, .59], [37, 8, 1.7, .86]].map(
+      ([left, y, d, opacity]) => <View key={left} style={{ position: 'absolute', left, bottom: y, width: d, height: d,
+        borderRadius: radius.round, backgroundColor: colors[2], opacity }} />,
+    )}
+    <View style={[styles.sun, { backgroundColor: colors[2],
+      transform: [
+        { translateX: sunSize * 0.48 * Math.sin((payload.solar?.hourAngle ?? 0) * Math.PI / 180) },
+        { translateY: -sunSize * 0.55 * Math.max(-0.65, Math.min(1, altitude / 48)) },
+        { scale: sunSize / 24 * (altitude < -12 ? 0.2 : 0.68) },
+      ] }]} />
+  </View>;
   const sunrise = payload.rows.find(row => row.isMarker);
   const choice = (values: string[], selected: string, select: (value: string) => void) => (
     <View style={[styles.choices, { backgroundColor: c.paperSunken }]}>
@@ -115,7 +127,7 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
             style={[styles.backdrop, { borderColor: c.hairline }]}>
             <PreviewPhoto testID="widget-preview-photo" />
             <View style={[styles.widget, { backgroundColor: c.paper, borderColor: c.hairline },
-              small && { width: 167, alignSelf: 'center' },
+              small && { width: 167, minHeight: 167, justifyContent: 'space-between', alignSelf: 'center' },
               colors && { backgroundImage: [{ type: 'linear-gradient', direction: 'to bottom',
                 colorStops: [{ color: colors[0] }, { color: colors[1] }] }] }]}>
               {!small && <View style={styles.context}>
@@ -124,23 +136,24 @@ export function WidgetGuide({ now, onClose, occasion }: { now: number; onClose: 
               </View>}
               <View style={styles.context}>
                 <View style={styles.hero}>
-                  <Text style={[type.caption, ink]}>{nextLabel}</Text>
-                  <Text adjustsFontSizeToFit numberOfLines={small ? 2 : 1}
-                    style={[type.headline, mono, styles.time, ink, small && type.title]}>
-                    {name + (small ? '\n' : '  ') + payload.nextTime}
-                  </Text>
+                  {small ? <>
+                    {(marker || payload.nextIsTomorrow) && <Text style={[type.caption, ink]}>{marker ? 'Soluppgång' : 'I morgon'}</Text>}
+                    <View style={styles.nameRow}>
+                      <Text adjustsFontSizeToFit numberOfLines={1} style={[type.headline, ink, { flex: 1 }]}>{name}</Text>
+                      {horizon}
+                    </View>
+                    <Text adjustsFontSizeToFit numberOfLines={1} style={[type.title, mono, ink, styles.smallTime]}>{payload.nextTime}</Text>
+                  </> : <>
+                    <Text style={[type.caption, ink]}>{nextLabel}</Text>
+                    <Text adjustsFontSizeToFit numberOfLines={1} style={[type.headline, mono, styles.time, ink]}>
+                      {name + '  ' + payload.nextTime}
+                    </Text>
+                  </>}
                   {payload.nextAtMs != null && <Text style={[type.caption, mono, ink]}>
                     om {minutes >= 60 ? Math.floor(minutes / 60) + ' tim ' : ''}{minutes % 60} min
                   </Text>}
                 </View>
-                {colors && <View style={[styles.horizon, { backgroundColor: colors[2] }, small && styles.smallHorizon]}>
-                  <View style={[styles.sun, { backgroundColor: colors[2],
-                    transform: [
-                      { translateX: sunSize * 0.48 * Math.sin((payload.solar?.hourAngle ?? 0) * Math.PI / 180) },
-                      { translateY: -sunSize * 0.55 * Math.max(-0.65, Math.min(1, altitude / 48)) },
-                      { scale: sunSize / 24 * (altitude < -12 ? 0.2 : 0.68) },
-                    ] }]} />
-                </View>}
+                {!small && horizon}
               </View>
               {small ? <Text numberOfLines={1} style={[type.caption, ink]}>{label}</Text> : (
                 <View style={[styles.table, { borderColor: c.hairline }]}>
@@ -202,7 +215,9 @@ const styles = StyleSheet.create({
   choices: { flexDirection: 'row', borderRadius: radius.lg, padding: 3 },
   choice: { flex: 1, minHeight: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg },
   horizon: { width: 52, height: 1, alignItems: 'center', justifyContent: 'center' },
-  smallHorizon: { position: 'absolute', right: 0, top: 16, width: 26 },
+  smallHorizon: { width: 44 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', minHeight: 28, gap: space.xs },
+  smallTime: { fontSize: 38, lineHeight: 44 },
   sun: { width: 24, height: 24, borderRadius: radius.round },
   row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: space.xs },
   // The widget's own numeral, drawn the way the real widget draws it — a mock of another

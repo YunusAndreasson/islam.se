@@ -6,13 +6,13 @@ import { addZoneDays, startOfZoneDay } from '@/lib/zone-time';
 
 export const HOUR = 3600000;
 // scripts/weather: 48 hours of seven planes, then eight days of four.
-export const HOURS = 48;
-export const PLANES = 7;
-export const DAYS = 8;
+const HOURS = 48;
+const PLANES = 7;
+const DAYS = 8;
 // Stored as the change from the previous present hour, modulo 255.
 const DELTA = [0, 3, 4, 6];
 type Point = [number, number];
-export type Grid = { points: Point[]; outline: Point[][] };
+type Grid = { points: Point[]; outline: Point[][] };
 export type Snapshot = {
   v: 2; id: string; created: number; start: number; blocks: string[];
   daily: { first: number; blocks: string[] };
@@ -73,7 +73,7 @@ const conditions = [
   'Lätt snöfall', 'Snöfall', 'Kraftigt snöfall',
 ];
 
-export type Falling = 'rain' | 'sleet' | 'snow';
+type Falling = 'rain' | 'sleet' | 'snow';
 /** What an SMHI symbol says is in the air, apart from cloud. */
 export type Phenomena = {
   falling?: Falling;

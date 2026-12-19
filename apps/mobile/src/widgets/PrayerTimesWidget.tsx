@@ -147,23 +147,32 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
   const altitude = p.solar?.altitude ?? 0;
   // The hour angle moves the disc from morning left to evening right.
   // Project onto a fixed miniature horizon and keep the halo inside the tile.
-  const size = small ? 14 : large ? 34 : 24;
+  const size = small ? 17 : large ? 34 : 24;
+  const horizonWidth = small ? 44 : size * 2;
   const night = altitude < -12;
   const x = size * 0.48 * Math.sin((p.solar?.hourAngle ?? (gallery ? 90 : 0)) * Math.PI / 180);
   const y = -size * 0.55 * Math.max(-0.65, Math.min(1, altitude / 48));
   const diameter = size * (night ? 0.2 : 0.68);
   const glow = size * (night ? 0.48 : 0.76);
+  const star = (dx: number, dy: number, d: number, alpha: string) => (
+    <Circle modifiers={[frame({ width: d, height: d }), foregroundStyle((colors?.[2] ?? ink) + alpha), offset({ x: dx, y: dy })]} />
+  );
   const sun = quiet || !colors ? null : (
-    <ZStack modifiers={[frame({ width: size * 2, height: size * 1.65 }), accessibilityLabel(`Solens läge, ${p.sky?.label}`)]}>
+    <ZStack modifiers={[frame({ width: horizonWidth, height: size * 1.65 }), accessibilityLabel(`Solens läge, ${p.sky?.label}`)]}>
       <Circle modifiers={[frame({ width: glow * 2, height: glow * 2 }), foregroundStyle({
         type: 'radialGradient', colors: [colors[2] + '72', colors[2] + '00'],
         center: { x: 0.5, y: 0.5 }, startRadius: 0, endRadius: glow,
       }), offset({ x, y })]} />
       <Circle modifiers={[frame({ width: diameter, height: diameter }), foregroundStyle(colors[2]), offset({ x, y })]} />
-      <Rectangle modifiers={[frame({ width: size * 2, height: 1 }), foregroundStyle({
+      <Rectangle modifiers={[frame({ width: horizonWidth, height: 1 }), foregroundStyle({
         type: 'linearGradient', colors: [colors[2] + '20', colors[2], colors[2] + '20'],
         startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 0 },
       })]} />
+      {small && night ? star(-17, -6, 1.3, '96') : null}
+      {small && night ? star(-9, -11, 2, 'f0') : null}
+      {small && night ? star(-2, -7, 1.1, 'aa') : null}
+      {small && night ? star(9, -13, 1.3, '96') : null}
+      {small && night ? star(15, -8, 1.7, 'dc') : null}
       {Math.abs(altitude) < 6 ? (
         <VStack spacing={small ? 1 : 2} modifiers={[offset({ x, y: size * 0.23 })]}>
           <Rectangle modifiers={[frame({ width: size * 0.55, height: 1 }), foregroundStyle(colors[1])]} />
@@ -175,14 +184,14 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
   if (small) {
     return (
       <VStack alignment="leading" spacing={1} modifiers={root}>
-        {caption(nextLabel)}
+        {marker || p.nextIsTomorrow ? caption(nextLabel) : null}
         <Spacer minLength={0} />
         <HStack spacing={2}>
           {clock(name || 'Ingen tid', 19)}
           <Spacer minLength={0} />
           {sun}
         </HStack>
-        {name ? clock(time, 36) : null}
+        {name ? clock(time, 38) : null}
         {env.isLuminanceReduced ? null : countdown(14)}
         <Spacer minLength={0} />
         {context}

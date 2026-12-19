@@ -30,7 +30,7 @@ export const MAX_DAY_OFFSET = 365;
  * 'day' mode makes ambiguous. Every `mode === 'live'` check in the app (the arrival bloom,
  * the nowFraction glide, the intro gate, the countdown) keeps its exact meaning this way.
  */
-export type ClockMode = 'live' | 'scrub';
+type ClockMode = 'live' | 'scrub';
 
 export interface SolarClock {
   /** The instant being visualised (ms epoch). */

@@ -51,14 +51,14 @@ export interface MapAction {
 const MAP_ACTION_APPEARANCE = {
   reset: {
     label: 'Återställ kartan – visa hela Sverige',
-    icon: 'settingsRestore',
+    icon: 'mapOverview',
     rim: 'accent',
     ink: 'accent',
     handoffFocus: true,
   },
   locate: {
     label: 'Visa min position',
-    icon: 'place',
+    icon: 'myLocation',
     rim: 'hairline',
     ink: 'ink',
     handoffFocus: false,

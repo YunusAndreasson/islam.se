@@ -13,7 +13,7 @@ import { type DecisiveEvening, firstVisibleEvening } from './hilal';
 /** How close to a month's edge the crescent stops being a curiosity and becomes the
  *  question. Three days either side: the 29th is when a sighting is attempted, the 1st–3rd
  *  is when someone checks whether the month really began when the calendar said. */
-export const HILAL_TAIL_DAYS = 3;
+const HILAL_TAIL_DAYS = 3;
 
 export type HilalWatch = { day: Date; evening: DecisiveEvening; when: 'coming' | 'past' };
 

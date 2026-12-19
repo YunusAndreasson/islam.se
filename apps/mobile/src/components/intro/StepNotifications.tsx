@@ -88,7 +88,7 @@ export function StepNotifications() {
           accessibilityState={{ disabled: busy }}
           style={({ pressed }) => [styles.cta, pressed && styles.pressed]}
         >
-          <Icon name="notificationsOff" size={18} color={c.onAccent} />
+          <Icon name="notifications" size={18} color={c.onAccent} />
           <Text style={styles.ctaText}>Slå på påminnelser</Text>
         </Pressable>
       </View>

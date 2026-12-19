@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
@@ -139,11 +139,21 @@ it('updates the real notification sample, then returns to the reading when all f
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });
 
+// The filled offer and the quiet link share the same spoken name.
+function widgetBackground() {
+  const button = screen.getByRole('button', { name: 'Lägg till widget' });
+  return StyleSheet.flatten(button.props.style).backgroundColor;
+}
+
+async function waitForWidgetOffer() {
+  await waitFor(() => expect(widgetBackground()).not.toBe('transparent'));
+}
+
 it('keeps Malmö after a refusal and opens the widget guide only when the reader taps', async () => {
   jest.mocked(Notifications.requestPermissionsAsync).mockResolvedValue(permission('denied'));
   await openPreview();
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Lägg till widget')).toBeTruthy();
+  await waitForWidgetOffer();
   const preferences = JSON.parse((await storage.getItem('prayerSettings:v1'))!);
   expect(preferences.manualLocation).toMatchObject({ name: 'Malmö', county: 'Skåne', latitude: 55.60587, longitude: 13.00073 });
   expect(preferences.notifications.enabled).toBe(false);
@@ -158,7 +168,7 @@ it('replaces the denial offer when reminders are enabled and only offers Retry a
   await fireEvent.press(screen.getByText('Malmö'));
   await fireEvent.press(screen.getByText('Påminn mig vid varje bön'));
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Lägg till widget')).toBeTruthy();
+  await waitForWidgetOffer();
 
   let finish!: (requests: Notifications.NotificationRequest[]) => void;
   jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue(permission('granted'));
@@ -167,12 +177,12 @@ it('replaces the denial offer when reminders are enabled and only offers Retry a
   await fireEvent.press(screen.getByText('Aktivera från inställningar'));
   expect(screen.getByText('Kontrollerar påminnelserna…')).toBeTruthy();
   expect(screen.queryByText('Försök igen')).toBeNull();
-  expect(screen.queryByText('Lägg till widget')).toBeNull();
+  expect(widgetBackground()).toBe('transparent');
 
   await act(() => finish([]));
   expect(screen.getByText('Ingen bekräftad påminnelse')).toBeTruthy();
   expect(screen.getByText('Försök igen')).toBeTruthy();
-  expect(screen.getByText('Ändra påminnelser ›')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Ändra påminnelser' })).toBeTruthy();
 });
 
 it('offers app settings after location permission can no longer prompt', async () => {
@@ -211,9 +221,8 @@ it('confirms the first dated OS request and leaves the widget as a quiet link', 
   jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue(permission('granted'));
   await fireEvent.press(screen.getByText('Fortsätt'));
   expect(await screen.findByText('Nästa påminnelse · i dag 11:59')).toBeTruthy();
-  expect(screen.getByText('Ändra påminnelser ›')).toBeTruthy();
-  expect(screen.getByText('Lägg till widget ›')).toBeTruthy();
-  expect(screen.queryByText('Lägg till widget')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Ändra påminnelser' })).toBeTruthy();
+  expect(widgetBackground()).toBe('transparent');
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });
 
@@ -355,7 +364,7 @@ it('keeps the preview retryable when its draft write fails', async () => {
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
   jest.mocked(Notifications.requestPermissionsAsync).mockResolvedValueOnce(permission('denied'));
   await fireEvent.press(screen.getByText('Fortsätt'));
-  expect(await screen.findByText('Lägg till widget')).toBeTruthy();
+  await waitForWidgetOffer();
 });
 
 it('leaves the widget cache and reading at the default when the Berlin confirmation is closed', async () => {

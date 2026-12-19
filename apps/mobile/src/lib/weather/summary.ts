@@ -12,7 +12,7 @@ const wet = (w?: Weather) => !!w && severity(w) >= 2;
 const clock = (at: number) => formatTime(new Date(at));
 
 /** The noun for what is falling, as a sentence opens with it. */
-export function fallingName(w: Weather) {
+function fallingName(w: Weather) {
   const p = phenomena(w.code);
   if (p.thunder) return 'Åska';
   return p.falling === 'snow' ? 'Snöfall' : p.falling === 'sleet' ? 'Snöblandat regn' : 'Regn';

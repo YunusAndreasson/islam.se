@@ -1,7 +1,7 @@
 {
   "name": "mobile",
   "main": "index.ts",
-  "version": "1.3.31",
+  "version": "1.3.32",
   "private": true,
   "scripts": {
     "start": "expo start",
@@ -108,7 +108,10 @@
   "expo": {
     "autolinking": {
       "apple": {
-        "buildFromSource": ["@expo/ui", "expo-widgets"]
+        "buildFromSource": [
+          "@expo/ui",
+          "expo-widgets"
+        ]
       }
     },
     "install": {

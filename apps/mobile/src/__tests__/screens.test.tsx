@@ -19,6 +19,8 @@ import Installningar from '@/app/(settings)/installningar';
 import Notiser from '@/app/(settings)/notiser';
 import Om from '@/app/(settings)/om';
 import VanligaFragor from '@/app/(settings)/vanliga-fragor';
+import { TurnArc } from '@/components/ui/TurnGuide';
+import { Icon } from '@/components/ui/Icon';
 import Qibla from '@/app/qibla';
 import { IntroProvider } from '@/lib/intro-context';
 import { LocationProvider } from '@/lib/location/context';
@@ -1233,9 +1235,12 @@ describe('tab screens', () => {
     // Facing 40° anticlockwise of the qibla: the short way back is clockwise — your right.
     await emit(TEST_QIBLA - 40);
 
-    expect(screen.getByText('Vrid åt höger')).toBeTruthy();
+    expect(screen.queryByText('Vrid åt höger')).toBeNull();
+    expect(screen.getByLabelText('Vrid åt höger').props.accessibilityLiveRegion).toBe('polite');
+    expect(oneOfType(TurnArc, 'turn arc').props.side).toBe('right');
+    expect(allOfType(Icon).some(icon => icon.props.name === 'rotateRight')).toBe(true);
     expect(screen.getByText('40°')).toBeTruthy();
-    expect(screen.getByText('kvar att vrida')).toBeTruthy();
+    expect(screen.queryByText('kvar att vrida')).toBeNull();
     // The static bearing gives up the hero slot and keeps a quiet home on the facts line,
     // so it appears exactly once on the screen rather than twice.
     expect(screen.queryByText('från norr')).toBeNull();
@@ -1250,8 +1255,19 @@ describe('tab screens', () => {
     await renderSettled(withProviders(<Qibla />));
     await emit(TEST_QIBLA + 40);
 
-    expect(screen.getByText('Vrid åt vänster')).toBeTruthy();
+    expect(screen.getByLabelText('Vrid åt vänster')).toBeTruthy();
+    expect(oneOfType(TurnArc, 'turn arc').props.side).toBe('left');
     expect(screen.getByText('40°')).toBeTruthy();
+  });
+
+  it('offers either turn when facing away from Mecca', async () => {
+    const emit = headingEmitter();
+    await renderSettled(withProviders(<Qibla />));
+    await emit(TEST_QIBLA + 180);
+    expect(screen.getByLabelText('Vänd dig om')).toBeTruthy();
+    expect(screen.getByText('180°')).toBeTruthy();
+    expect(allOfType(TurnArc)).toHaveLength(0);
+    expect(allOfType(Icon).map(icon => icon.props.name)).toEqual(expect.arrayContaining(['rotateLeft', 'rotateRight']));
   });
 
   it('confirms the lock rather than counting, once you are facing Mecca', async () => {
@@ -1259,7 +1275,9 @@ describe('tab screens', () => {
     await renderSettled(withProviders(<Qibla />));
     await emit(TEST_QIBLA);
 
-    expect(screen.getByText('Du är vänd mot Mecka')).toBeTruthy();
+    expect(screen.getByLabelText('Du är vänd mot Mecka')).toBeTruthy();
+    expect(allOfType(TurnArc)).toHaveLength(0);
+    expect(allOfType(Icon).some(icon => icon.props.name === 'checkCircle')).toBe(true);
     expect(screen.getByText('0°')).toBeTruthy();
   });
 
@@ -1272,8 +1290,8 @@ describe('tab screens', () => {
     // itself, and would talk a reader into facing the wrong way with full confidence.
     await emit(TEST_QIBLA, 0);
 
-    expect(screen.getByText('Kalibrera – rör telefonen i en åtta')).toBeTruthy();
-    expect(screen.queryByText('kvar att vrida')).toBeNull();
+    expect(screen.getByText('Rör telefonen i en åtta')).toBeTruthy();
+    expect(allOfType(TurnArc)).toHaveLength(0);
     expect(screen.getByText('från norr')).toBeTruthy();
     // The note says what actually fixes it, not just what to wave.
     expect(screen.getByText(/metall och magnetiska fodral/)).toBeTruthy();
@@ -1285,7 +1303,7 @@ describe('tab screens', () => {
       .mockResolvedValueOnce({ status: 'denied', granted: false } as never);
     await renderSettled(withProviders(<Qibla />));
 
-    await waitFor(() => expect(screen.getByText(/Platsåtkomst nekad/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Kompassen behöver platsåtkomst.')).toBeTruthy());
     // Two ways forward, not a dead end: fix the permission, or read the direction off the
     // map's great-circle arc, which needs no magnetometer at all.
     expect(screen.getByRole('button', { name: /^Öppna/ })).toBeTruthy();
@@ -1339,13 +1357,13 @@ describe('tab screens', () => {
     jest.mocked(Location.getForegroundPermissionsAsync)
       .mockResolvedValue({ status: 'denied', granted: false, canAskAgain: false } as never);
     await renderSettled(withProviders(<Installningar />));
-    expect(screen.getByText(/senast kända plats .Göteborg./)).toBeTruthy();
+    expect(screen.getByLabelText('Plats: Göteborg · senast känd. Platsåtkomst nekad')).toBeTruthy();
     expect(screen.queryByLabelText('Uppdatera plats')).toBeNull();
     expect(screen.getByLabelText(/Öppna .* för plats/)).toBeTruthy();
     expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
   });
 
-  it('uses platform-aware copy when GPS location permission is denied', async () => {
+  it('keeps the GPS denial with the fallback place when permission can be requested again', async () => {
     // Both halves, stated here rather than inherited: the provider READS the permission on
     // mount (getForegroundPermissionsAsync) and only requests it from an explicit gesture.
     // This used to mock the request alone and passed only because the map test above leaks a
@@ -1361,13 +1379,13 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Installningar />));
       await waitFor(() =>
         expect(
-          screen.getByText('Platsåtkomst nekad – visar Stockholm som standard. Tillåt i appinställningar.'),
+          screen.getByLabelText('Plats: Stockholm · standard. Platsåtkomst nekad'),
         ).toBeTruthy(),
       );
     });
   });
 
-  it('uses platform-aware copy when notification permission is denied', async () => {
+  it('pairs blocked notifications with their platform settings action', async () => {
     await AsyncStorage.setItem(
       SETTINGS_KEY,
       JSON.stringify({
@@ -1383,9 +1401,7 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Installningar />));
       await waitFor(() =>
         expect(
-          screen.getByText(
-            'Notiser är blockerade – inga påminnelser kommer fram. Tillåt dem i iOS-inställningar.',
-          ),
+          screen.getByRole('switch', { name: 'Notiser. Blockerade av systemet' }),
         ).toBeTruthy(),
       );
       expect(screen.getByRole('button', { name: 'Öppna iOS-inställningar för notiser' })).toBeTruthy();
@@ -1411,14 +1427,14 @@ describe('tab screens', () => {
       .mockResolvedValue({ granted: true, canAskAgain: true, status: 'granted' } as never);
 
     await renderSettled(withProviders(<Installningar />));
-    await waitFor(() => expect(screen.getByText(/Notiser är blockerade/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByLabelText(/Blockerade av systemet/)).toBeTruthy());
 
     await act(async () => {
       for (const listener of appStateListeners) listener('active');
     });
 
     await waitFor(() =>
-      expect(screen.queryByText(/Notiser är blockerade/)).toBeNull(),
+      expect(screen.queryByLabelText(/Blockerade av systemet/)).toBeNull(),
     );
   });
 
@@ -1481,6 +1497,7 @@ describe('tab screens', () => {
 
   it('lets readers configure reminders without enabling delivery first', async () => {
     await renderSettled(withProviders(<Installningar />));
+    expect(screen.getByRole('switch', { name: 'Notiser', checked: false })).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Tider och ljud: Av'));
     expect(router.push).toHaveBeenCalledWith('/(settings)/notiser');
     expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
@@ -1762,6 +1779,19 @@ describe('tab screens', () => {
     // row called "Dagar" among a theme picker and a haptics switch names nothing.
     expect(screen.getByRole('radio', { name: /Följ system/ })).toBeTruthy();
     expect(screen.getByLabelText(/^Hijri-datum/)).toBeTruthy();
+  });
+
+  it('updates the Hijri date with the day offset in the same adjustable control', async () => {
+    await withPlatform('android', async () => {
+      await renderSettled(withProviders(<Installningar />));
+      const readValue = () =>
+        screen.getByRole('adjustable', { name: 'Hijri-datum' }).props.accessibilityValue.text;
+      const before = readValue();
+      expect(before).toMatch(/^0 d, .+/);
+      await fireEvent.press(screen.getByLabelText('Öka Hijri-datum'));
+      await waitFor(() => expect(readValue()).toMatch(/^[+]1 d, .+/));
+      expect(readValue().split(', ')[1]).not.toBe(before.split(', ')[1]);
+    });
   });
 
   // THE RULE THIS GUARDS: no line of copy on a screen may say what another line on that

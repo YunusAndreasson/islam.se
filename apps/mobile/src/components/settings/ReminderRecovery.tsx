@@ -51,7 +51,7 @@ export function ReminderRecovery({ blocked, now }: { blocked: boolean; now: numb
     <View style={{ backgroundColor: c.surface, borderRadius: radius.md, padding: space.lg, gap: space.sm, alignItems: 'flex-start' }}>
       {offer && !blocked && !askable && <Text style={[type.body, { color: c.inkMuted }]}>Tillåt notiser i Inställningar.</Text>}
       {offer && askable && <FirstRunButton label="Välj påminnelser" onPress={() => setPreview(true)} />}
-      {(blocked || (offer && !askable)) && <FirstRunButton label="Öppna appinställningar" onPress={openNotificationSettings} />}
+      {(blocked || (offer && !askable)) && <FirstRunButton label="Öppna appinställningar" trailingIcon="externalLink" onPress={openNotificationSettings} />}
     </View>
     {preview && <ReminderPreview source="settings_recovery" initial={settings.notifications.prayers} placeKey="" now={now}
       occasion="later" onClose={() => setPreview(false)} onMethod={() => { setPreview(false); router.push('/berakning'); }}

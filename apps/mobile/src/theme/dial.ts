@@ -1,17 +1,5 @@
-// The shared parts of a dial face.
-//
-// The app now draws TWO instruments on the same face — the qibla compass and the Moon — and
-// the whole point of the second one is that it reads as the first one's twin. That only
-// survives if there is one set of numbers: a face whose border went from 1.5 to 1 on one
-// screen and not the other, or ticks that ended up 13 dp here and 12 there, would turn a
-// pair of instruments into two things that look nearly alike, which is worse than either.
-//
-// So the geometry lives here and the JSX stays with each screen. What is shared is
-// deliberately only the parts that are the same instrument: the face, the ring inside it,
-// the tick marks and cardinal letters of a compass rose, the aim index at twelve o'clock and
-// the hub at the centre. What is NOT shared is everything that carries a screen's own
-// meaning — the qibla's beam, needle and Kaaba, the Moon's notched month ring — because
-// those are the drawings, not the instrument.
+// Shared geometry and motion for Qibla and the Moon. CompassMarkings draws the
+// rotating scale. Each screen supplies its own needle and overlays.
 import { StyleSheet } from 'react-native';
 import { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 

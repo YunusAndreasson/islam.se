@@ -1,5 +1,5 @@
 // The one icon primitive. Every glyph in the app's chrome comes through here, named for
-// what it MEANS ('chevronRight', 'notificationsOn') rather than for a glyph in some
+// what it MEANS ('chevronRight', 'notifications') rather than for a glyph in some
 // vendor's set — because the glyph is now different per platform and the call site has no
 // business knowing which one it got.
 //
@@ -60,7 +60,7 @@
 import { loadAsync } from 'expo-font';
 import { SymbolView, type AndroidSymbol } from 'expo-symbols';
 import materialSymbolsRegular from 'expo-symbols/androidWeights/regular';
-import type { SFSymbol } from 'sf-symbols-typescript';
+import type { SFSymbols4_2 } from 'sf-symbols-typescript';
 import {
   Platform,
   StyleSheet,
@@ -87,13 +87,12 @@ if (!IOS) {
 
 /**
  * Semantic name → the platform pair. Every entry is validated against both vendor sets
- * (sf-symbols-typescript's union and expo-symbols' android/symbols.json) by the type
- * annotation below, so a typo is a build error rather than an invisible glyph.
+ * SF Symbols 4.2 is the ceiling for unguarded names on our iOS 16.4 minimum.
+ * Android names must exist in the Material Symbols catalog shipped with Expo.
  */
 const ICONS = {
   precipitation: { ios: 'drop.fill', android: 'water_drop', ink: 0.78 },
   wind: { ios: 'wind', android: 'air', ink: 0.9 },
-  gust: { ios: 'flag.fill', android: 'flag', ink: 0.82 },
   sunny: { ios: 'sun.max', android: 'sunny', ink: 0.88 },
   clearNight: { ios: 'moon.stars', android: 'nightlight', ink: 0.83 },
   cloudDay: { ios: 'cloud.sun', android: 'partly_cloudy_day', ink: 0.9 },
@@ -132,26 +131,22 @@ const ICONS = {
   search: { ios: 'magnifyingglass', android: 'search', ink: 0.73 },
   externalLink: { ios: 'arrow.up.forward.square', android: 'open_in_new', ink: 0.75 },
   settings: { ios: 'gearshape', android: 'settings', ink: 0.83 },
+  replay: { ios: 'gobackward', android: 'replay', ink: 0.79 },
   settingsRestore: { ios: 'arrow.counterclockwise', android: 'settings_backup_restore', ink: 0.88 },
-  zoomOut: { ios: 'minus.magnifyingglass', android: 'zoom_out', ink: 0.85 },
-  recenter: { ios: 'scope', android: 'center_focus_strong', ink: 0.75 },
-  errorOutline: { ios: 'exclamationmark.circle', android: 'error_outline', ink: 0.83 },
+  errorOutline: { ios: 'exclamationmark.circle', android: 'error', ink: 0.83 },
   lock: { ios: 'lock', android: 'lock', ink: 0.88 },
   shieldCheck: { ios: 'checkmark.shield', android: 'verified_user', ink: 0.92 },
   // Dates
-  calendar: { ios: 'calendar', android: 'event', ink: 0.83 },
+  calendar: { ios: 'calendar', android: 'calendar_month', ink: 0.83 },
   today: { ios: 'calendar.badge.clock', android: 'today', ink: 0.83 },
   restore: { ios: 'clock.arrow.circlepath', android: 'restore', ink: 0.88 },
   // Place and direction
   map: { ios: 'map', android: 'map', ink: 0.75 },
-  place: { ios: 'mappin.and.ellipse', android: 'place', ink: 0.83 },
+  mapOverview: { ios: 'arrow.up.left.and.down.right.and.arrow.up.right.and.down.left', android: 'zoom_out_map', ink: 0.79 },
+  place: { ios: 'mappin.and.ellipse', android: 'location_on', ink: 0.83 },
   directions: { ios: 'arrow.triangle.turn.up.right.diamond.fill', android: 'directions', ink: 0.83 },
-  locationOn: { ios: 'location.fill', android: 'location_on', ink: 0.83 },
   locationOff: { ios: 'location.slash', android: 'location_off', ink: 0.83 },
-  myLocation: { ios: 'location.circle', android: 'my_location', ink: 0.92 },
-  // The two Plats modes in Inställningar (lib/settings/options).
-  gps: { ios: 'location.circle.fill', android: 'gps_fixed', ink: 0.92 },
-  city: { ios: 'building.2.fill', android: 'location_city', ink: 0.79 },
+  myLocation: { ios: 'location.viewfinder', android: 'my_location', ink: 0.92 },
   // The qibla compass. `compassRose` is the no-heading state — a rose claims no direction,
   // which an arrow always would; see components/nav/CompassButton for why that matters.
   compassRose: { ios: 'safari', android: 'explore', ink: 0.83 },
@@ -160,29 +155,26 @@ const ICONS = {
   // Which way to turn to reach the qibla — or, on Månen's sky dial, the Moon. A ROTATION
   // glyph, not a chevron: a chevron
   // says "go that way" (translate), and what the reader has to do is pivot in place.
-  // `turnAround` is deliberately side-less — it belongs to the state past
-  // AIM_TURN_AROUND, where left and right are the same journey, so a handed glyph
-  // would silently name a side the words refuse to.
-  // ink measured per note 2 (BoundsPen over MaterialIcons.ttf): rotate-right/left 0.789,
-  // u-turn-left 0.750. The method reproduces the existing entries exactly (explore 0.832,
-  // navigation 0.791, map 0.750), so these are on the same footing, not eyeballed.
   rotateRight: { ios: 'arrow.clockwise', android: 'rotate_right', ink: 0.79 },
   rotateLeft: { ios: 'arrow.counterclockwise', android: 'rotate_left', ink: 0.79 },
-  turnAround: { ios: 'arrow.uturn.left', android: 'u_turn_left', ink: 0.75 },
   // Alerts
   alarm: { ios: 'alarm', android: 'alarm', ink: 0.84 },
   alarmSet: { ios: 'alarm.fill', android: 'alarm_on', ink: 0.84 },
-  notificationsOff: { ios: 'bell', android: 'notifications', ink: 0.81 },
-  notificationsOn: { ios: 'bell.badge.fill', android: 'notifications_active', ink: 0.83 },
+  notifications: { ios: 'bell', android: 'notifications', ink: 0.81 },
+  notificationsOff: { ios: 'bell.slash', android: 'notifications_off', ink: 0.88 },
   // The adhan preview in Påminnelser (lib/adhan-audio). No MaterialIcons predecessor to
   // inherit from, so `ink` was MEASURED off the glyphs these would have replaced —
   // play-arrow 0.58, stop 0.50, by the BoundsPen recipe in note 2 above. Do not guess these.
   play: { ios: 'play.fill', android: 'play_arrow', ink: 0.58 },
   stop: { ios: 'stop.fill', android: 'stop', ink: 0.5 },
-  // Degraded-network notices on the map
-  wifiOff: { ios: 'wifi.slash', android: 'wifi_off', ink: 0.92 },
-  cloudOff: { ios: 'icloud.slash', android: 'cloud_off', ink: 1.0 },
-} as const satisfies Record<string, { ios: SFSymbol; android: AndroidSymbol; ink: number }>;
+  offline: { ios: 'wifi.slash', android: 'public_off', ink: 0.92 },
+} as const satisfies Record<string, { ios: SFSymbols4_2; android: AndroidSymbol; ink: number }>;
+
+// iOS 17 added a connection symbol independent of the transport. Keep the
+// fallback in the checked catalog so older devices always have a drawable name.
+const offline = IOS && Number.parseInt(String(Platform.Version), 10) >= 17
+  ? { ...ICONS.offline, ios: 'network.slash' as const }
+  : ICONS.offline;
 
 export type IconName = keyof typeof ICONS;
 
@@ -220,7 +212,7 @@ export function androidGlyphSize(size: number, fontScale: number): number {
  * the symbol is a native view with no text for a screen reader to stumble into.
  */
 export function Icon({ name, size = 24, color, style, ...rest }: IconProps) {
-  const icon = ICONS[name];
+  const icon = name === 'offline' ? offline : ICONS[name];
   // Read reactively, not as a snapshot via PixelRatio.getFontScale(): nav/metrics.ts learns the
   // same number from the same hook, and two mechanisms on one screen disagreeing about when
   // they notice a change is how the pre-divide below silently goes stale. Android currently

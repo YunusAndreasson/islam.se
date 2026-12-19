@@ -68,7 +68,7 @@ describe('the type scale', () => {
     'app/vader.tsx': [72], //                        the temperature over the scene, the screen's one display numeral
     'components/intro/FirstReading.tsx': [46], //    the opening plate's next-prayer time
     'components/intro/FirstMapTitle.tsx': [32], //   the opening title, in Literata
-    'components/intro/WidgetGuide.tsx': [22], //     a mock of the home-screen widget's own numeral
+    'components/intro/WidgetGuide.tsx': [22, 38], //     a mock of the home-screen widget's own numeral
     'components/map/PrayerDock.tsx': [11, 12, 13, 15, 16], // the countdown block and the hour ruler (see its styles)
     'components/map/MapMarkersOverlay.tsx': [10, 14], //       labels drawn ON the map, sized as cartography
     'components/ui/chip.ts': [11], //                the one chip label, bold, under `micro` on purpose

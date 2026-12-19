@@ -164,7 +164,7 @@ function Scene({ point, at, weather, fajrAngle, ishaAngle, animate }: SceneProps
   const drift = useSharedValue(0);
   const drop = useSharedValue(0);
   const flash = useSharedValue(0);
-  const clouded = tone.cover > 0.05;
+  const clouded = tone.cover >= 0.06;
   const falling = air.falling;
   const snowing = falling === 'snow';
   useEffect(() => {
@@ -249,7 +249,7 @@ function Scene({ point, at, weather, fajrAngle, ishaAngle, animate }: SceneProps
   const litCloud = mix(sky.light, tone.horizon, low * 0.35);
   const cloudTop = mix(cover > 0.7 ? sky.cloud : litCloud, tone.zenith, dusk * 0.55 + (cover > 0.7 ? 0.15 : 0));
   const cloudBase = mix(cover > 0.7 ? sky.shadow : sky.cloud, tone.zenith, dusk * 0.6 + (air.thunder ? 0.3 : 0));
-  const clouds = cover < 0.06 ? 0 : Math.min(CLOUD_SLOTS.length, Math.round(1 + cover * 5.2));
+  const clouds = !clouded ? 0 : Math.min(CLOUD_SLOTS.length, Math.round(1 + cover * 5.2));
 
   return (
     // The sky's own colour under the canvas: what shows for the frame before Skia's first.

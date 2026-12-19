@@ -243,7 +243,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
    *  is the one thing in the app that prompts. Until then the cached fix and the
    *  Stockholm fallback already keep times on screen, so nothing is blank meanwhile. */
   const acquireIfPermitted = useCallback(async (isCurrent: () => boolean, reuseRecent: boolean): Promise<void> => {
-    if (inFlight.current) return;
+    if (inFlight.current || !isCurrent()) return;
     inFlight.current = true;
     const generation = resumeGeneration.current;
     try {
@@ -320,7 +320,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     previousPolicy.current = gpsPolicy;
     if (!settingsReady || locationMode !== 'gps' || gpsPolicy === 'explicit') return;
     let current = true;
-    const isCurrent = () => current;
+    // A background notification refresh can mount the whole tree. Check again
+    // after each await so a slow permission/cache read cannot start GPS on exit.
+    const isCurrent = () => current && AppState.currentState !== 'background';
     const refresh = () => { void acquireIfPermitted(isCurrent, false); };
     refreshActiveGps.current = refresh;
     // Finishing the intro switches policies. An immediate second GPS fix can

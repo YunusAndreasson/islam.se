@@ -7,7 +7,7 @@ import { useColors } from '@/theme/useColors';
 
 const POINTS: readonly { icon: IconName; text: string }[] = [
   { icon: 'map', text: 'Bönestart på kartan' },
-  { icon: 'notificationsOff', text: 'Påminnelser per bön' },
+  { icon: 'notifications', text: 'Påminnelser per bön' },
   { icon: 'lock', text: 'Din plats lämnar aldrig enheten' },
 ];
 

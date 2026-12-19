@@ -166,13 +166,22 @@ internal object PrayerWidgetViews {
     }
     val titleSize = text.size(requestedTitle, if (expanded && roomy) 32f else if (roomy) 25f else 20f)
     val compactTime = text.fit(text.size(if (roomy) 41f else 33f, if (roomy) 46f else 36f), contentWidth, listOf(target))
-    val fullTitle = text.fit(titleSize, contentWidth, listOf(title))
+    val hero = view(if (expanded) R.layout.islam_widget_hero else R.layout.islam_widget_compact)
     val solar = payload.optJSONObject("solar")
+    // Anchor the compact sky to the name row so changes to the city or timer
+    // can't move the horizon behind the clock. Preserve a readable name first.
+    val showSky = !expanded && solar != null && skies != null &&
+      contentWidth >= 48f + text.width(title, 13f)
     if (solar != null && skies != null) {
-      root.setImageViewBitmap(R.id.widget_paper, sky(solar, now, darkMode, skies, width, height))
+      root.setImageViewBitmap(R.id.widget_paper, sky(solar, now, darkMode, skies, width, height, hero, showSky))
     }
-    val fittedTitle = if (expanded) text.fit(titleSize, contentWidth * .78f, listOf(title)) else fullTitle
-    var heroHeight = text.line(fittedTitle) + if (expanded) 2 else 3
+    val titleWidth = when {
+      expanded -> contentWidth * .78f
+      showSky -> contentWidth - 48f
+      else -> contentWidth
+    }
+    val fittedTitle = text.fit(titleSize, titleWidth, listOf(title))
+    var heroHeight = maxOf(text.line(fittedTitle), if (showSky) 26f else 0f) + if (expanded) 2 else 3
     if (!expanded && hasNext) heroHeight += text.line(compactTime)
     remaining -= heroHeight
 
@@ -184,7 +193,7 @@ internal object PrayerWidgetViews {
       contentWidth, listOf("00:00:00"))
     val tomorrowLabel = hasNext && payload.optBoolean("nextIsTomorrow") && reserve(text.line(labelSize))
     val showTimer = hasNext && reserve(text.line(timerSize) + 2)
-    val showLabel = tomorrowLabel || (hasNext && roomy && !marker && reserve(text.line(labelSize)))
+    val showLabel = tomorrowLabel || (expanded && hasNext && roomy && !marker && reserve(text.line(labelSize)))
     val showCity = detail != "times" && reserve(maxOf(text.line(citySize), text.line(hijriSize)) + gapUnit)
     val actions = large && reserve(40f)
     val footerLabel = text.size(12f, 15f)
@@ -210,7 +219,6 @@ internal object PrayerWidgetViews {
       add(contextLine)
       gap(gapUnit + extraGap)
     }
-    val hero = view(if (expanded) R.layout.islam_widget_hero else R.layout.islam_widget_compact)
     val nextLabel = if (payload.optBoolean("nextIsTomorrow")) "I morgon" else "Nästa bön"
     hero.label(R.id.widget_next_label, nextLabel, c.muted)
     hero.size(R.id.widget_next_label, labelSize)
@@ -335,7 +343,8 @@ internal object PrayerWidgetViews {
     setPixel(0, 6, color)
   }
 
-  private fun sky(solar: JSONObject, now: Long, dark: Boolean, skies: JSONArray, width: Float, height: Float): Bitmap {
+  private fun sky(solar: JSONObject, now: Long, dark: Boolean, skies: JSONArray, width: Float, height: Float,
+    hero: RemoteViews, showSky: Boolean): Bitmap {
     val start = solar.optLong("startMs")
     val end = solar.optLong("endMs")
     val samples = solar.optJSONArray("altitudes")
@@ -364,9 +373,37 @@ internal object PrayerWidgetViews {
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     paint.shader = LinearGradient(0f, 0f, 0f, h.toFloat(), rgb(colors.getString(0)), rgb(colors.getString(1)), Shader.TileMode.CLAMP)
     canvas.drawPaint(paint)
-    val center = w * .855f
-    val horizon = h * (if (width >= 255 && height >= 280) .26f else .41f)
-    val size = minOf(w * .127f, h * .21f)
+    val disc = rgb(colors.getString(2))
+    if (showSky) {
+      val art = Bitmap.createBitmap(132, 78, Bitmap.Config.ARGB_8888)
+      val scene = Canvas(art)
+      scene.scale(3f, 3f)
+      if (phase == 3) {
+        paint.shader = null
+        paint.color = disc
+        fun star(x: Float, y: Float, radius: Float, alpha: Int) {
+          paint.alpha = alpha
+          scene.drawCircle(x, y, radius, paint)
+        }
+        star(5f, 10f, .65f, 150)
+        star(13f, 5f, 1f, 240)
+        star(20f, 9f, .55f, 170)
+        star(31f, 3f, .65f, 150)
+        star(37f, 8f, .85f, 220)
+      }
+      drawSun(scene, paint, solar, progress, duration, altitude, phase, colors, 22f, 16f, 17f, 22f)
+      hero.setImageViewBitmap(R.id.widget_horizon, art)
+      hero.setViewVisibility(R.id.widget_horizon, View.VISIBLE)
+    } else if (width >= 255 && height >= 121) {
+      val size = minOf(w * .127f, h * .21f)
+      drawSun(canvas, paint, solar, progress, duration, altitude, phase, colors,
+        w * .855f, h * (if (height >= 280) .26f else .41f), size, size)
+    }
+    return bitmap
+  }
+
+  private fun drawSun(canvas: Canvas, paint: Paint, solar: JSONObject, progress: Double, duration: Long,
+    altitude: Double, phase: Int, colors: JSONArray, center: Float, horizon: Float, size: Float, span: Float) {
     // Advance the stored hour angle with elapsed real time, even on DST days.
     // Older snapshots lack the angle and keep the disc centered until refreshed.
     val elapsed = (progress - solar.optDouble("progress", progress)) * duration
@@ -382,10 +419,10 @@ internal object PrayerWidgetViews {
     paint.color = disc
     canvas.drawCircle(x, y, size * (if (phase == 3) .1f else .34f), paint)
     val edge = (disc and 0x00ffffff) or 0x20000000
-    paint.shader = LinearGradient(center - size, horizon, center + size, horizon,
+    paint.shader = LinearGradient(center - span, horizon, center + span, horizon,
       intArrayOf(edge, disc, edge), null, Shader.TileMode.CLAMP)
     paint.strokeWidth = 1f
-    canvas.drawLine(center - size, horizon, center + size, horizon, paint)
+    canvas.drawLine(center - span, horizon, center + span, horizon, paint)
     if (kotlin.math.abs(altitude) < 6) {
       paint.shader = null
       paint.color = rgb(colors.getString(1))
@@ -393,6 +430,5 @@ internal object PrayerWidgetViews {
       canvas.drawLine(x - size * .275f, ripple - 1f, x + size * .275f, ripple - 1f, paint)
       canvas.drawLine(x - size * .16f, ripple + 1f, x + size * .16f, ripple + 1f, paint)
     }
-    return bitmap
   }
 }

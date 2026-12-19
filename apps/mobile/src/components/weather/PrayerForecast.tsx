@@ -24,7 +24,7 @@ import { describe, risk, type Slot, speed, WeatherSymbol, useLargeText } from '.
 const FRESH_WIND = 8;
 
 /** The one reading a row gives besides the temperature, or null. */
-export function whatMatters(w: Weather): { kind: 'wet' | 'wind'; text: string } | null {
+function whatMatters(w: Weather): { kind: 'wet' | 'wind'; text: string } | null {
   if ((w.probability ?? 0) >= 20) return { kind: 'wet', text: risk(w) };
   if ((w.wind ?? 0) >= FRESH_WIND) return { kind: 'wind', text: speed(w.wind!) };
   return null;

@@ -6,7 +6,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { type ReactElement, type ReactNode } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { WeatherScene } from '@/components/weather/WeatherScene';
+import { allOfType, hostsOfType } from '@/test-utils/rendered';
+import { AppState, useWindowDimensions } from 'react-native';
 
 import Vader from '@/app/vader';
 import { hapticSelection } from '@/lib/haptics';
@@ -102,6 +104,28 @@ describe('Väder', () => {
   afterEach(() => {
     jest.useRealTimers();
     jest.mocked(useLocalSearchParams).mockReturnValue({});
+  });
+
+  it('pauses the sky only when fully scrolled away and resumes on return', async () => {
+    const original = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
+    Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });
+    try {
+      await open(stub());
+      const scene = () => allOfType(WeatherScene)[0]!.props.animate;
+      const frame = screen.getByLabelText(/^Just nu,/).parent!;
+      const scroll = hostsOfType('RCTScrollView')[0]!;
+      await fireEvent(frame.parent!, 'layout', { nativeEvent: { layout: { y: 80 } } });
+      await fireEvent(frame, 'layout', { nativeEvent: { layout: { y: 16, height: 300 } } });
+      const move = (y: number) => fireEvent.scroll(scroll, { nativeEvent: { contentOffset: { x: 0, y } } });
+      await move(395);
+      expect(scene()).toBe(true);
+      await move(396);
+      expect(scene()).toBe(false);
+      await move(0);
+      expect(scene()).toBe(true);
+    } finally {
+      Object.defineProperty(AppState, 'currentState', original);
+    }
   });
 
   it('opens on the present, at the place the map was showing', async () => {

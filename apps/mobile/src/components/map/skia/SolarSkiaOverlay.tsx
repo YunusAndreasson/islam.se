@@ -268,6 +268,23 @@ export function SolarSkiaOverlay({
   );
   const dissolveActive = shownBoundary != null;
 
+  const renderPrayerLine = (prayer: PrayerKey) => (
+    <PrayerLine
+      key={prayer}
+      polylines={byPrayer.get(prayer) ?? EMPTY}
+      camera={camera}
+      renderNow={renderNow}
+      geometryNow={byPrayer.has(prayer) ? geometryNow : 0}
+      preview={preview}
+      entranceEnabled={entranceEnabled}
+      selectionAt={prayer === nextKey ? selectionAt : undefined}
+      isNext={prayer === nextKey}
+      imminent={prayer === imminentKey}
+      scheme={scheme}
+      color={prayerColorFor(prayer, scheme)}
+    />
+  );
+
   return (
     // `highBitDepth` renders into a surface with more than 8 bits per channel (16-bit
     // float on iOS, 10-bit on Android) — aimed straight at the twilight wash, whose
@@ -323,22 +340,7 @@ export function SolarSkiaOverlay({
           state across season edges. The dashed boundary line itself sits OUTSIDE the
           layer and is never erased. */}
       <Group layer={dissolveActive}>
-        {BOUNDARY_PRAYERS.map((prayer) => (
-          <PrayerLine
-            key={prayer}
-            polylines={byPrayer.get(prayer) ?? EMPTY}
-            camera={camera}
-            renderNow={renderNow}
-            geometryNow={byPrayer.has(prayer) ? geometryNow : 0}
-            preview={preview}
-            entranceEnabled={entranceEnabled}
-            selectionAt={prayer === nextKey ? selectionAt : undefined}
-            isNext={prayer === nextKey}
-            imminent={prayer === imminentKey}
-            scheme={scheme}
-            color={prayerColorFor(prayer, scheme)}
-          />
-        ))}
+        {BOUNDARY_PRAYERS.map(renderPrayerLine)}
         {dissolveActive && (
           <Fill blendMode="dstOut" opacity={boundaryFade}>
             {/* black→transparent: same rgb either side, so only alpha interpolates. */}
@@ -353,22 +355,7 @@ export function SolarSkiaOverlay({
 
       {/* Dhuhr and ʿAsr exist at every latitude (the sun always transits), so they cross
           the boundary undimmed — outside the dissolve layer. */}
-      {CROSSING_PRAYERS.map((prayer) => (
-        <PrayerLine
-          key={prayer}
-          polylines={byPrayer.get(prayer) ?? EMPTY}
-          camera={camera}
-          renderNow={renderNow}
-          geometryNow={byPrayer.has(prayer) ? geometryNow : 0}
-          preview={preview}
-          entranceEnabled={entranceEnabled}
-          selectionAt={prayer === nextKey ? selectionAt : undefined}
-          isNext={prayer === nextKey}
-          imminent={prayer === imminentKey}
-          scheme={scheme}
-          color={prayerColorFor(prayer, scheme)}
-        />
-      ))}
+      {CROSSING_PRAYERS.map(renderPrayerLine)}
 
       {/* The arrival bloom — the sweep's payoff. The moment a prayer's line reaches the
           user's city (its time arrives, live mode), a soft prayer-hued ring radiates
@@ -798,7 +785,9 @@ function PrayerLine({
   // of cutting it.
   const breath = useSharedValue(0);
   useEffect(() => {
-    if (imminent) {
+    if (!visible || !isNext) {
+      breath.set(0);
+    } else if (imminent) {
       breath.set(withRepeat(
         withSequence(
           withTiming(1, { duration: 2100, easing: Easing.inOut(Easing.sin) }),
@@ -810,7 +799,7 @@ function PrayerLine({
     } else {
       breath.set(withTiming(0, { duration: 700, easing: Easing.out(Easing.quad) }));
     }
-  }, [imminent, breath]);
+  }, [visible, isNext, imminent, breath]);
   const { edge, edgeOpacity, nextGlow, pulse } = PRAYER_STROKES[scheme];
   const haloOpacity = useDerivedValue(() => nextGlow + breath.get() * pulse);
   const coreWidth = isNext ? 3.4 : 2;

@@ -18,7 +18,7 @@ const SUNLIT: readonly IconName[] = ['sunny', 'cloudDay', 'showersDay'];
 const WET: readonly IconName[] = ['rain', 'drizzle', 'heavyRain', 'showersNight', 'storm', 'snow', 'heavySnow', 'sleet'];
 
 /** The colour a weather glyph is drawn in: the Sun's, the water's, or a cloud's. */
-export function useGlyphTone(icon: IconName) {
+function useGlyphTone(icon: IconName) {
   const tones = weatherInk[useActiveScheme()];
   return SUNLIT.includes(icon) ? tones.sun : WET.includes(icon) ? tones.wet : tones.cloud;
 }

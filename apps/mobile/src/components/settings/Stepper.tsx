@@ -13,6 +13,7 @@ import { useCompactLayout } from './useCompactLayout';
 // Hijri day offset). SwiftUI owns repeat presses on iOS.
 export function Stepper({
   label,
+  detail,
   value,
   onChange,
   min = -120,
@@ -22,6 +23,7 @@ export function Stepper({
   divider = false,
 }: {
   label: string;
+  detail?: string;
   value: number;
   onChange: (value: number) => void;
   min?: number;
@@ -64,12 +66,16 @@ export function Stepper({
           <SwiftStepper label={`${label}  ${display}`} value={value}
             min={min} max={max} step={step} onValueChange={onChange} />
         </Host>
+        {detail && <Text style={styles.detail}>{detail}</Text>}
       </View>
     );
   }
   return (
     <View style={[styles.row, stacked && styles.stackedRow, divider && styles.divider]}>
-      <Text style={[styles.label, stacked && styles.stackedLabel]}>{label}</Text>
+      <View style={!stacked && styles.heading} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Text style={styles.label}>{label}</Text>
+        {detail && <Text style={styles.detail}>{detail}</Text>}
+      </View>
       <View style={[styles.control, stacked && styles.stackedControl]}>
         <Pressable
           onPress={() => stepBy(-step)}
@@ -85,7 +91,7 @@ export function Stepper({
           accessible
           accessibilityRole="adjustable"
           accessibilityLabel={label}
-          accessibilityValue={{ min, max, now: value, text: display }}
+          accessibilityValue={{ min, max, now: value, text: detail ? `${display}, ${detail}` : display }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={({ nativeEvent }) => {
             if (nativeEvent.actionName === 'increment') stepBy(step);
@@ -121,11 +127,12 @@ function makeStyles(colors: SettingsColors) {
     },
     divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
     stackedRow: { flexDirection: 'column', alignItems: 'stretch', gap: space.xs },
-    stackedLabel: { flex: 0 },
+    heading: { flex: 1 },
     stackedControl: { alignSelf: 'stretch' },
     valueBox: { minWidth: 64, minHeight: 48, justifyContent: 'center' },
     stackedValue: { flex: 1, minWidth: 0 },
-    label: { ...type.body, color: colors.text, flex: 1 },
+    label: { ...type.body, color: colors.text },
+    detail: { ...type.caption, color: colors.textMuted, marginTop: space.xs },
     control: { flexDirection: 'row', alignItems: 'center' },
     btn: {
       width: 48,

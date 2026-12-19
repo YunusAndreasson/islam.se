@@ -29,7 +29,7 @@ import { HILAL_BAND_TEXT, HILAL_BAND_TEXT_PAST } from './visibility';
  * The screen shows `tonight` and `alert`; everything else waits in the almanac sheet, which
  * shows the whole list in order. Nothing is deleted — only deferred.
  */
-export type MoonNoteTier = 'tonight' | 'alert' | 'almanac';
+type MoonNoteTier = 'tonight' | 'alert' | 'almanac';
 
 /** One line of the readout: a small Moon at the phase the line is ABOUT, and the sentence.
  *  Every row leads with a moon rather than an icon — a column of little moons down the

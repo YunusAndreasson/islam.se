@@ -68,7 +68,7 @@ export function isoDay(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-export type NotificationSettingName =
+type NotificationSettingName =
   | 'prayer'
   | 'lead'
   | 'sound'

@@ -45,8 +45,11 @@ export function useReturnSetup() {
   useEffect(() => {
     if (!ready) return;
     let seenActive = false;
+    let timer: ReturnType<typeof setInterval> | undefined;
     function observe(state: string | null | undefined) {
+      clearInterval(timer);
       if (state === 'active') {
+        timer = setInterval(() => sample('resume'), 60_000);
         lifecycle.current++;
         seenActive = true;
         sample('resume', true);
@@ -63,7 +66,6 @@ export function useReturnSetup() {
     });
     const stopListening = onScheduleVerified(() => { if (started.current) sample('reconcile'); });
     const sub = AppState.addEventListener('change', s => { if (started.current) observe(s); });
-    const timer = setInterval(() => { if (started.current && seenActive) sample('resume'); }, 60_000);
     return () => { cancel(); stopListening(); started.current = false; sub.remove(); clearInterval(timer); };
   }, [ready]);
   useEffect(() => { if (started.current) sample('reconcile'); }, [key]);

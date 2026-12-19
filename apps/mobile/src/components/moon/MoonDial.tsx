@@ -47,30 +47,22 @@ import Animated, {
   FadeIn,
   FadeOut,
   type SharedValue,
-  useAnimatedStyle,
   useReducedMotion,
 } from 'react-native-reanimated';
 
 import { MoonDisc } from '@/components/moon/MoonDisc';
 import { useMoonInk } from '@/components/moon/moonInk';
+import { TurnArc } from '@/components/ui/TurnGuide';
+import type { TurnDir } from '@/lib/aim';
 import { DialSight } from '@/components/ui/DialSight';
 import type { RingDay } from '@/lib/moon/month';
 import { skyReach } from '@/lib/moon/shape';
+import { CompassMarkings, useRoseRotation } from '@/components/ui/CompassMarkings';
 import { makeDialStyles, rotate as rot, useBrassStyles } from '@/theme/dial';
 import { hexToRgba } from '@/theme/rgba';
 import { mono, motion, type Palette, space, type } from '@/theme/tokens';
 
 export type MoonDialMode = 'month' | 'sky';
-
-/** Cardinal points, Swedish — "O" for east, the convention SMHI and Swedish charts use.
- *  The same four letters the qibla rose carries, deliberately. */
-const CARDINALS: readonly { deg: number; label: string }[] = [
-  { deg: 0, label: 'N' },
-  { deg: 90, label: 'O' },
-  { deg: 180, label: 'S' },
-  { deg: 270, label: 'V' },
-];
-const TICKS = Array.from({ length: 24 }, (_, i) => i * 15);
 
 /** Which day numbers get a printed label besides today's own. Just the last one — the answer
  *  to whether this month runs 29 days or 30, which is the only thing the rim is asked beyond
@@ -102,6 +94,7 @@ interface Props {
   /** Sky mode: false when there is no trustworthy heading — the rose then stays north-up and
    *  the screen says so, rather than turning to a direction it does not have. */
   live: boolean;
+  direction?: TurnDir;
   c: Palette;
 }
 
@@ -121,6 +114,7 @@ export const MoonDial = memo(function MoonDial({
   rotation,
   prox,
   live,
+  direction,
   c,
 }: Props) {
   const styles = useMemo(() => makeStyles(c), [c]);
@@ -144,20 +138,7 @@ export const MoonDial = memo(function MoonDial({
   const brass = ring.find((d) => d.day === today)?.mark?.kind === 'white';
   const ink = useMoonInk(brass);
   const r = size / 2;
-  // ⚠️ BOTH OF THESE ARE GATED ON `live`, and they have to move together. When there is no
-  // trustworthy heading the rose does not turn — but `rotation` keeps tracking the phone
-  // regardless, so a counter-rotation still applied would spin the Moon's own drawing inside
-  // a rose standing still, which is the crescent visibly leaning the wrong way while the
-  // screen says the direction cannot be trusted.
-  const roseStyle = useAnimatedStyle(
-    () => ({ transform: [{ rotate: `${live ? -rotation.get() : 0}deg` }] }),
-  );
-  // Undoes the rose's own turn for whatever it wraps. It has to be an ANIMATED style, not a
-  // static one: `rotation` lives on the UI thread and a `rot(-something)` computed in render
-  // cannot cancel a value that moves between renders. See the Moon on the needle below.
-  const counterRoseStyle = useAnimatedStyle(
-    () => ({ transform: [{ rotate: `${live ? rotation.get() : 0}deg` }] }),
-  );
+  const { roseStyle, counterRoseStyle } = useRoseRotation(rotation, live);
   // The brass twin every "you are on it" overlay shares — needle, index and hub warm as one
   // thing rather than three — and the halo behind the Moon. Both from theme/dial, so this and
   // the qibla dial cannot drift on a swell constant. See useBrassStyles.
@@ -254,7 +235,9 @@ export const MoonDial = memo(function MoonDial({
               reaches the top". BEFORE the rose, exactly as on Qibla: painted after it, this
               2 dp hairline runs straight over the Moon and its halo, and does so most visibly
               at the moment of alignment, when the needle sits under the sight at full brass. */}
-          <DialSight radius={r} c={c} />
+          {live && <DialSight radius={r} c={c} />}
+          {live && direction && direction !== 'around' &&
+            <TurnArc size={size} bearing={azimuth} rotation={rotation} side={direction} color={c.accent} />}
 
           {/* The rose. It turns against the phone when there is a heading to turn against,
               and stays north-up when there is not — the honest fallback Qibla uses, and the
@@ -262,22 +245,7 @@ export const MoonDial = memo(function MoonDial({
               gate is inside `roseStyle`, not here: a style swapped in and out of the array
               leaves the last frame's transform standing on the UI thread. */}
           <Animated.View style={[StyleSheet.absoluteFill, roseStyle]}>
-            {TICKS.map((deg) => (
-              <View key={`t${deg}`} style={[StyleSheet.absoluteFill, rot(deg)]} pointerEvents="none">
-                <View style={styles.tickSlot}>
-                  <View style={deg % 90 === 0 ? styles.tickMajor : styles.tickMinor} />
-                </View>
-              </View>
-            ))}
-            {CARDINALS.map((card) => (
-              <View key={card.label} style={[StyleSheet.absoluteFill, rot(card.deg)]} pointerEvents="none">
-                <View style={styles.cardinalSlot}>
-                  <Text style={[styles.cardinal, card.label === 'N' && styles.cardinalN, rot(-card.deg)]}>
-                    {card.label}
-                  </Text>
-                </View>
-              </View>
-            ))}
+            <CompassMarkings styles={styles} counterRoseStyle={counterRoseStyle} />
 
             {/* The Moon on its needle, pinned at its azimuth inside the rose — so the rose's
                 −heading rotation lands it on the real Moon. Dimmed when it is under the
@@ -331,8 +299,10 @@ export const MoonDial = memo(function MoonDial({
               in month mode there is nothing to aim and nothing to pivot. See the note at the
               top of this file. Inside the layer they also fade with the drawing they belong
               to rather than blinking on their own. */}
-          <View style={styles.index} pointerEvents="none" />
-          <Animated.View style={[styles.index, styles.indexBrass, brassStyle]} pointerEvents="none" />
+          {live && <>
+            <View style={styles.index} pointerEvents="none" />
+            <Animated.View style={[styles.index, styles.indexBrass, brassStyle]} pointerEvents="none" />
+          </>}
           <View style={styles.hubWrap} pointerEvents="none">
             <View style={[StyleSheet.absoluteFill, styles.hub]} />
             <Animated.View style={[StyleSheet.absoluteFill, styles.hub, styles.hubBrass, brassStyle]} />

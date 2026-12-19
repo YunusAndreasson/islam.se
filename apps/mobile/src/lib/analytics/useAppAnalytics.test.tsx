@@ -228,6 +228,25 @@ describe('super properties', () => {
   });
 });
 
+it('runs the setup heartbeat only while the assigned visit is active', async () => {
+  const start = jest.spyOn(global, 'setInterval');
+  const stop = jest.spyOn(global, 'clearInterval');
+  const heartbeats = () => start.mock.calls.flatMap(([, delay], i) => {
+    const result = start.mock.results[i];
+    return delay === 60_000 && result?.type === 'return' ? [result.value] : [];
+  });
+  const view = await launch('background', true);
+  expect(heartbeats()).toHaveLength(0);
+  await emit('active');
+  expect(heartbeats()).toHaveLength(1);
+  await emit('background');
+  expect(stop).toHaveBeenCalledWith(heartbeats()[0]);
+  await emit('active');
+  expect(heartbeats()).toHaveLength(2);
+  await view.unmount();
+  expect(stop).toHaveBeenCalledWith(heartbeats()[1]);
+});
+
 it('retries a fresh denominator event on cold start with its original timestamp and insert ID', async () => {
   const enqueue = jest.mocked(analyticsModule.enqueueSetupEvent);
   enqueue.mockResolvedValueOnce(false);

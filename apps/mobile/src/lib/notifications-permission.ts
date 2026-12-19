@@ -27,7 +27,6 @@ import {
 } from '@/lib/notifications';
 import type { NotificationSettings } from '@/lib/settings/types';
 import { useSettings } from '@/lib/settings/context';
-import { notificationsBlockedMessage } from '@/lib/system-settings';
 
 import { beginNotificationPreferenceIntent } from './settings/reminder-intent';
 
@@ -38,9 +37,6 @@ export interface NotificationPermissionControl {
   permission: NotificationPermissionState;
   /** Reminders are ON but the OS will not deliver them — the recovery state. */
   blocked: boolean;
-  /** The section footnote that matches the current state, or undefined when reminders
-   *  are off (there is nothing to explain yet). */
-  footnote: string | undefined;
   /** Flip the master switch. Turning it ON fires the OS prompt under the finger and
    *  resolves before the setting is written. Returns the OS's answer so a caller that
    *  wants to react (the intro reveals its per-prayer list on a grant) can.
@@ -149,9 +145,8 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
   // Older installs may lack the Android prompt marker. While the switch is on,
   // either non-granted state needs the recovery link.
   const blocked = permission === 'denied' || (enabled && permission === 'undetermined');
-  const footnote = blocked ? notificationsBlockedMessage() : undefined;
 
-  return { permission, blocked, footnote, setEnabled };
+  return { permission, blocked, setEnabled };
 }
 
 /**

@@ -10,6 +10,8 @@ import { router } from 'expo-router';
 import { useEffect, type ReactElement, type ReactNode } from 'react';
 import { BackHandler, useWindowDimensions } from 'react-native';
 
+import { TurnArc, TurnReadout } from '@/components/ui/TurnGuide';
+import { allOfType, oneOfType } from '@/test-utils/rendered';
 import Manen from '@/app/manen';
 import { hapticSuccess } from '@/lib/haptics';
 import { IntroProvider } from '@/lib/intro-context';
@@ -290,25 +292,16 @@ describe('Månen', () => {
   });
 
   it('names the side to turn toward, and counts the turn down', async () => {
-    // The half of this mode that makes it usable in the dark. The dial says the direction;
-    // these two say it in words — the same instruction, in the same words, as the qibla
-    // compass, because a reader who has found Mecca once should not have to learn a second
-    // vocabulary for the same gesture.
     const emit = headingEmitter();
     await renderSettled(withProviders(<Manen />));
     // Facing 40° anticlockwise of the Moon: the short way back is clockwise — your right.
     await emit(MOON.azimuth - 40);
 
-    await waitFor(() => expect(screen.getByText('Vrid åt höger')).toBeTruthy());
-    // The pill speaks its own text and NOTHING else. Left to compose its label from its
-    // children, the leading glyph contributes an empty description and TalkBack reads
-    // ", Vrid åt höger" — a comma before every instruction. Only a device showed that; a
-    // query by text sails straight past it.
-    expect(screen.getByLabelText('Vrid åt höger')).toBeTruthy();
-    // The live count lives in the caption, NEVER in the pill: the pill is a polite live
-    // region and a value moving ten times a second would have TalkBack announcing over the
-    // reader continuously.
-    expect(screen.getByText(/40° kvar$/)).toBeTruthy();
+    await waitFor(() => expect(screen.getByText('40°')).toBeTruthy());
+    expect(screen.queryByText('Vrid åt höger')).toBeNull();
+    expect(screen.getByLabelText('Vrid åt höger').props.accessibilityLiveRegion).toBe('polite');
+    expect(oneOfType(TurnArc, 'turn arc').props.side).toBe('right');
+    expect(screen.getByText(/° upp$/)).toBeTruthy();
     expect(screen.getByLabelText(/40 grader kvar, vrid åt höger$/)).toBeTruthy();
   });
 
@@ -317,26 +310,38 @@ describe('Månen', () => {
     await renderSettled(withProviders(<Manen />));
     await emit(MOON.azimuth + 40);
 
-    await waitFor(() => expect(screen.getByText('Vrid åt vänster')).toBeTruthy());
+    await waitFor(() => expect(screen.getByLabelText('Vrid åt vänster')).toBeTruthy());
+    expect(oneOfType(TurnArc, 'turn arc').props.side).toBe('left');
   });
 
   it('fires once when the phone comes onto the Moon', async () => {
-    // The moment the whole mode exists for. One confirming tap (not a buzz per frame while it
-    // is held), and the pill stops instructing and starts confirming — while the caption turns
-    // the same number from an instruction into a measurement, because the lock holds out to 7°
-    // and "5° kvar" printed under "Du ser mot månen" is the screen arguing with itself.
     const emit = headingEmitter();
     await renderSettled(withProviders(<Manen />));
     await emit(MOON.azimuth);
 
-    await waitFor(() => expect(screen.getByText('Du ser mot månen')).toBeTruthy());
-    expect(screen.getByText(/0° från månen$/)).toBeTruthy();
+    await waitFor(() => expect(screen.getByLabelText('Du ser mot månen')).toBeTruthy());
+    expect(screen.getByText('0°')).toBeTruthy();
+    expect(screen.getByLabelText('0 grader från månen')).toBeTruthy();
+    expect(allOfType(TurnArc)).toHaveLength(0);
     expect(jest.mocked(hapticSuccess)).toHaveBeenCalledTimes(1);
 
     // Still on it, a degree over — inside the hysteresis band, so the lock holds and does NOT
     // re-fire. A tap on every frame while the phone is held is the failure this guards.
     await emit(MOON.azimuth + 1);
     expect(jest.mocked(hapticSuccess)).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the horizon warning on screen even when the bearing is aligned', async () => {
+    const night = Date.UTC(2026, 1, 18, 22);
+    jest.setSystemTime(night);
+    const moon = moonSky(HERE, new Date(night));
+    expect(moon.altitude).toBeLessThan(0);
+    const emit = headingEmitter();
+    await renderSettled(withProviders(<Manen />));
+    await emit(moon.azimuth);
+    expect(screen.getByText(/^Under horisonten/)).toBeTruthy();
+    expect(screen.getByLabelText('Månen är hitåt, men under horisonten')).toBeTruthy();
+    expect(screen.queryByLabelText('Du ser mot månen')).toBeNull();
   });
 
   it('withholds the direction while the compass is still calibrating', async () => {
@@ -349,7 +354,8 @@ describe('Månen', () => {
     await emit(MOON.azimuth, 0);
 
     await waitFor(() => expect(screen.getByText('Rör telefonen i en åtta')).toBeTruthy());
-    expect(screen.queryByText(/kvar$/)).toBeNull();
+    expect(allOfType(TurnReadout)).toHaveLength(0);
+    expect(allOfType(TurnArc)).toHaveLength(0);
     expect(jest.mocked(hapticSuccess)).not.toHaveBeenCalled();
   });
 
@@ -358,10 +364,6 @@ describe('Månen', () => {
     // and every tablet without a magnetometer lands in. The screen must not answer it with an
     // apology: where the Moon stands is a fact about the sky over this place, and the heading
     // only decides whether the DIAL can be turned the right way round.
-    //
-    // The two halves of that now sit in two places, which is the whole point of the split: the
-    // PILL says what the instrument can do (nothing but point north), the CAPTION says where
-    // the Moon is. Before, one line carried both and had to apologise mid-sentence.
     //
     // It is the CHECK that has to be denied, not the request: landing on this screen never
     // prompts (see the note on useAim in manen.tsx), so a test that only refuses the prompt
@@ -377,7 +379,7 @@ describe('Månen', () => {
 
     await renderSettled(withProviders(<Manen />));
 
-    await waitFor(() => expect(screen.getByText('Riktningen räknad från norr')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(`${Math.round(MOON.azimuth)}° från norr`)).toBeTruthy());
     // One line, asserted whole: the direction is still stated ("I sydost · 19° upp" /
     // "Under horisonten, i sydost"). Anchored at both ends, because the leading "I " half also
     // catches the date block's own "I dag · onsdag …" — the two start alike now that neither

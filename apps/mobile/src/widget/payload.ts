@@ -30,7 +30,7 @@ export type DayResolver = (prayerDate: Date) => PrayerTimes;
 
 /** One row in the widget's day schedule. `sunrise` is a marker (end of Fajr's
  *  window), not a prayer — flagged so the UI can render it quietly. */
-export interface WidgetPrayerRow {
+interface WidgetPrayerRow {
   key: PrayerKey;
   /** Transliterated prayer/time-marker name, e.g. "Ẓuhr". */
   arabic: string;

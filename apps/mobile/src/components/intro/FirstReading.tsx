@@ -372,7 +372,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
   }
   const method = <Pressable accessibilityRole="button" onPress={() => void openMethod()} style={({ pressed }) => [styles.method, pressed && styles.pressed]}>
     <Text style={muted}>Beräkning: {settings.calculationMethod === 'Turkey' ? 'Diyanet' : methodLabel(settings)} · <Text style={{ color: c.accent }}>Ändra</Text></Text></Pressable>;
-  const bell = <Icon name="notificationsOff" size={14} color={c.highlightText} />;
+  const bell = <Icon name="notifications" size={14} color={c.highlightText} />;
   async function dismiss() {
     const intent = ++gpsIntent.current;
     if (!personal && status === 'pending') {
@@ -460,14 +460,14 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
                 <Text accessibilityLiveRegion="polite" style={[type.bodyStrong, { color: first ? c.highlightText : c.inkMuted }]}>
                   {first ? `Nästa påminnelse · ${dayWord(first.fireAt, now)} ${formatTime(first.fireAt)}` : proof ? 'Ingen bekräftad påminnelse' : 'Kontrollerar påminnelserna…'}</Text>
                 {first && Platform.OS === 'android' && proof?.exact === 'unknown' && <FirstRunButton label="Kontrollera alarmåtkomst" onPress={() => setRetry(v => v + 1)} />}
-                {proof?.channelBlocked && <FirstRunButton label="Öppna notisinställningar" onPress={openNotificationSettings} />}
+                {proof?.channelBlocked && <FirstRunButton label="Öppna notisinställningar" trailingIcon="externalLink" onPress={openNotificationSettings} />}
                 {first && missing && <Text style={muted}>Alla valda påminnelser kunde inte bekräftas.</Text>}
                 {proof && (!first || missing) && <FirstRunButton label="Försök igen" onPress={() => { setProof(null); setRetry(v => v + 1); }} />}
-                {first && Platform.OS === 'android' && proof?.exact === 'denied' && <><Text style={muted}>Påminnelser kan komma senare.</Text><FirstRunButton label="Alarm och påminnelser ›" onPress={openExactAlarmSettings} /></>}
-                <FirstRunButton label="Ändra påminnelser ›" onPress={() => router.push('/notiser')} /></>
+                {first && Platform.OS === 'android' && proof?.exact === 'denied' && <><Text style={muted}>Påminnelser kan komma senare.</Text><FirstRunButton label="Alarm och påminnelser" trailingIcon="externalLink" onPress={openExactAlarmSettings} /></>}
+                <FirstRunButton label="Ändra påminnelser" trailingIcon="chevronRight" onPress={() => router.push('/notiser')} /></>
                 : <FirstRunButton filled onLayout={e => measure('reminder', e)} disabled={!settingsReady} label={personal ? 'Påminn mig vid varje bön' : 'Välj stad för påminnelser'}
                   onPress={() => { setError(''); setPanel(personal ? 'preview' : 'city'); }} />}
-              {!widgetPlaced && <FirstRunButton onLayout={e => measure('widget', e)} label="Lägg till widget ›" onPress={openWidget} />}
+              {!widgetPlaced && <FirstRunButton onLayout={e => measure('widget', e)} label="Lägg till widget" trailingIcon="chevronRight" onPress={openWidget} />}
             </>}
         </>}
         {!!error && !panel && <Text accessibilityLiveRegion="polite" style={muted}>{error}</Text>}
@@ -484,7 +484,7 @@ export function FirstReading({ opening, active, clock, next, times, tomorrow, on
         {panel === 'city' ? <PlacePicker selected={settings.manualLocation} onPick={p => void pick(p)}>
           {locationBlocked
             ? <><Text accessibilityLiveRegion="polite" style={normal}>Tillåt platsåtkomst i appinställningarna eller välj stad.</Text>
-              <FirstRunButton label={openSystemSettingsLabel()} onPress={openSystemSettings} /></>
+              <FirstRunButton label={openSystemSettingsLabel()} trailingIcon="externalLink" onPress={openSystemSettings} /></>
             : !error && <FirstRunButton label="Använd min plats" onPress={() => setPanel('location')} />}
           {!!error && <><Text accessibilityLiveRegion="polite" style={normal}>{error}</Text>
             {!locationBlocked && <FirstRunButton label="Försök igen" disabled={locating} onPress={() => void locate()} />}</>}</PlacePicker>

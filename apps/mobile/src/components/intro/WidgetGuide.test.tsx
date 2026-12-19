@@ -105,3 +105,11 @@ it('previews different sizes and moments without requesting placement', async ()
   expect(screen.queryByText('Qibla', { includeHiddenElements: true })).toBeNull();
   expect(requestWidgetPin).not.toHaveBeenCalled();
 });
+
+it('omits the generic heading in the small preview and keeps the overnight date cue', async () => {
+  await show(Date.parse('2026-11-23T23:00:00+01:00'));
+  await fireEvent.press(screen.getByText('Liten'));
+  expect(screen.getByText('I morgon', { includeHiddenElements: true })).toBeTruthy();
+  await fireEvent.press(screen.getByText('Mitt på dagen'));
+  expect(screen.queryByText(/Nästa bön|I morgon/, { includeHiddenElements: true })).toBeNull();
+});
