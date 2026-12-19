@@ -21,7 +21,6 @@ import {
 	type PrayerKey,
 } from "../../lib/bonetider/prayer-times";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
-import { PRAYER_COLORS } from "../../lib/bonetider/solar/palette";
 import {
 	altAt,
 	ASTRONOMICAL_NIGHT_DEG,
@@ -120,7 +119,7 @@ function draw(cut: Cut) {
 			cx: x(minute),
 			cy: y(altAt(curve, minute)),
 			spot: LABEL_SPOT[key],
-			color: `light-dark(${PRAYER_COLORS[key].light}, ${PRAYER_COLORS[key].dark})`,
+			color: `var(--prayer-${key})`,
 		};
 	}).filter((d): d is NonNullable<typeof d> => d !== null);
 
@@ -242,7 +241,7 @@ const ariaLabel = `Diagram. ${lead} ${reach} De sex bönetiderna är utsatta dä
 			<li>
 				<span
 					class="sdc-chip"
-					style={`background:light-dark(${PRAYER_COLORS[key].light}, ${PRAYER_COLORS[key].dark})`}
+					style={`background:var(--prayer-${key})`}
 					aria-hidden="true"></span>
 				<span class="sdc-chip-name">{PRAYER_LABELS[key]}</span>
 				<span class="sdc-chip-time">{formatTime(times[key])}</span>

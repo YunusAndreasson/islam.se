@@ -225,6 +225,7 @@ describe.each(schemes)("$scheme scheme — text on the ground", ({ scheme, bg, o
 		["--color-muted", 4.5, "labels and captions are the site's smallest text, AA"],
 		["--color-accent", 4.5, "links are text, AA"],
 		["--color-brass-ink", 4.5, "brass that sets words (table and timeline emphasis), AA"],
+		["--color-gold-ink", 4.5, "pillar list numerals, AA"],
 	];
 
 	it.each(floors)("%s ≥ %s:1 (%s)", (token, floor) => {
@@ -266,6 +267,15 @@ describe.each(schemes)("$scheme scheme — text on the ground", ({ scheme, bg, o
 // ---------------------------------------------------------------------------
 
 describe.each(schemes)("$scheme scheme — marks, washes and surfaces", ({ scheme, bg, on }) => {
+	it("keeps the prayer curves and map symbols distinct from their grounds", () => {
+		for (const key of ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"]) {
+			expect(ratio(on(`--prayer-${key}`), bg), key).toBeGreaterThanOrEqual(3);
+		}
+		for (const mark of ["--dot-gold", "--color-muted"]) {
+			expect(ratio(on(mark), on("--shape-land")), mark).toBeGreaterThanOrEqual(3);
+		}
+	});
+
 	it("--color-warm and --color-brass clear the 3:1 non-text floor", () => {
 		for (const t of ["--color-warm", "--color-brass"]) {
 			const r = ratio(on(t), bg);
@@ -471,8 +481,10 @@ describe("literal mirrors of the light palette", () => {
 
 	it("the WebGL map, the brand mark and the browser chrome carry the tokens they cannot read", () => {
 		const map = read("src/scripts/moskeer-map.ts");
-		expect(map).toContain(`brass: "${hex("--color-brass")}"`);
-		expect(map).toContain(`brass: "${dhex("--color-brass")}"`);
+		for (const value of [hex, dhex]) {
+			expect(map).toContain(`mosque: "${value("--dot-gold")}"`);
+			expect(map).toContain(`burial: "${value("--color-muted")}"`);
+		}
 		expect(map, "label halo is the page ground").toContain(`halo: "${hex("--color-bg")}"`);
 		expect(map).toContain(`halo: "${dhex("--color-bg")}"`);
 

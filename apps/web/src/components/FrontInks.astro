@@ -1,0 +1,37 @@
+{/* Reprint the six lithographs in blue and gold. In sRGB, R − B separates the
+    brass plate from the nearly neutral crayon. Tint the crayon by the amount
+    of ink (1 − G on white, G on black), then correct the brass by R − B.
+    This leaves pure white and pure black paper unchanged in their respective
+    files, so multiply and screen still drop the paper on either page ground. */}
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+	<defs>
+		<filter id="front-light" color-interpolation-filters="sRGB">
+			<feColorMatrix values="
+				1.22  -.02   -.22  0  .02
+				.206   .81   -.206 0  .19
+				.096  -.39    .904 0  .39
+				0      0      0    1  0" />
+		</filter>
+		<filter id="front-dark" color-interpolation-filters="sRGB">
+			<feColorMatrix values="
+				1.56  -.27   -.56  0  0
+				.44    .897  -.44 0  0
+				.32    .057   .68 0  0
+				0      0      0    1  0" />
+		</filter>
+	</defs>
+</svg>
+
+<style is:global>
+	.front .ritning-ljus {
+		filter: url(#front-light);
+	}
+
+	.front .ritning-mork {
+		filter: url(#front-dark);
+	}
+
+	.front .home-kicker::before {
+		background: var(--dot-gold);
+	}
+</style>

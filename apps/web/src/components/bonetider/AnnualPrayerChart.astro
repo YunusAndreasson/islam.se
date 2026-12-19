@@ -16,7 +16,6 @@ import {
 	type PrayerKey,
 	TIME_ZONE,
 } from "../../lib/bonetider/prayer-times";
-import { PRAYER_COLORS } from "../../lib/bonetider/solar/palette";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
 
 interface Props {
@@ -127,9 +126,7 @@ function draw(cut: Cut) {
 }
 const cuts = CUTS.map(draw);
 
-// Stroke colour per prayer, themed via CSS light-dark() to match the map palette.
-const stroke = (key: PrayerKey): string =>
-	`light-dark(${PRAYER_COLORS[key].light}, ${PRAYER_COLORS[key].dark})`;
+const stroke = (key: PrayerKey): string => `var(--prayer-${key})`;
 ---
 
 <figure class="apc">
@@ -316,6 +313,11 @@ const stroke = (key: PrayerKey): string =>
 	}
 
 	@media (width <= 30rem) {
+		.apc-legend {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+		}
+
 		.apc-chip-sv {
 			display: none;
 		}

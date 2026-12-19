@@ -89,9 +89,10 @@ const PALETTE = {
 		border: "#b9a687", // country/admin line — the strongest mark on the base
 		label: "#6f6555",
 		halo: "#fff6e8",
-		brass: "#b8862f",
-		brassOn: "#fffaf0",
-		clusterText: "#fffaf0",
+		mosque: "#9e7710",
+		burial: "#6c6357",
+		markerEdge: "#fffaf0",
+		clusterText: "#100e08",
 	},
 	dark: {
 		land: "#24221c",
@@ -101,8 +102,9 @@ const PALETTE = {
 		border: "#45403a",
 		label: "#a09890",
 		halo: "#1d1912",
-		brass: "#c89a48",
-		brassOn: "#1d1912",
+		mosque: "#e1b761",
+		burial: "#bdb6aa",
+		markerEdge: "#1d1912",
 		clusterText: "#1d1912",
 	},
 } as const;
@@ -129,9 +131,9 @@ const GRAVE_IMAGE = "mk-grave";
 const GRAVE_PX = 22;
 
 /** The shared burial glyph (lib/begravningsplatser/glyph) rasterised for MapLibre in the
- *  marker palette: a brass grave inside a ring of the page ground — the pairing the mosque
- *  dots already wear (brass fill, brassOn stroke), so the two kinds of place read as one
- *  family and only the shape tells them apart. Drawn with Path2D from the path string rather
+ *  same muted ink as the rings on the homepage. Gold mosque dots share the pale or
+ *  dark outline that separates both symbols from roads and water.
+ *  Drawn with Path2D from the path string rather
  *  than loaded as an image: no request, nothing for a CSP to block, no decode to wait on. */
 function burialGlyph(p: (typeof PALETTE)[Scheme]): ImageData | null {
 	const ratio = 2;
@@ -145,9 +147,9 @@ function burialGlyph(p: (typeof PALETTE)[Scheme]): ImageData | null {
 	const path = new Path2D(BURIAL_GLYPH_PATH);
 	ctx.lineJoin = "round";
 	ctx.lineWidth = 2.4;
-	ctx.strokeStyle = p.brassOn;
+	ctx.strokeStyle = p.markerEdge;
 	ctx.stroke(path);
-	ctx.fillStyle = p.brass;
+	ctx.fillStyle = p.burial;
 	ctx.fill(path);
 	return ctx.getImageData(0, 0, size, size);
 }
@@ -848,10 +850,10 @@ async function mount() {
 			source: "burials",
 			paint: {
 				"circle-radius": 14,
-				"circle-color": themeColor("brass"),
+				"circle-color": themeColor("burial"),
 				"circle-opacity": selectedOpacity(0.16),
 				"circle-stroke-width": 2,
-				"circle-stroke-color": themeColor("brass"),
+				"circle-stroke-color": themeColor("burial"),
 				"circle-stroke-opacity": selectedOpacity(0.9),
 			},
 		});
@@ -897,9 +899,8 @@ async function mount() {
 			source: "mosques",
 			filter: ["has", "point_count"],
 			paint: {
-				"circle-color": themeColor("brass"),
-				"circle-opacity": 0.9,
-				"circle-stroke-color": themeColor("brassOn"),
+				"circle-color": themeColor("mosque"),
+				"circle-stroke-color": themeColor("markerEdge"),
 				"circle-stroke-width": 1.5,
 				"circle-radius": ["step", ["get", "point_count"], 10, 10, 13, 30, 16],
 			},
@@ -916,7 +917,7 @@ async function mount() {
 			},
 			paint: { "text-color": themeColor("clusterText") },
 		});
-		// Selected-marker highlight: a soft brass halo + ring drawn UNDER the dot, painted
+		// Selected-marker highlight: a soft gold halo + ring drawn UNDER the dot, painted
 		// through feature state; set in selectMosque, cleared on callout close.
 		// If the selected mosque is filtered out of the source, the ring finds no feature
 		// and disappears on its own.
@@ -927,10 +928,10 @@ async function mount() {
 			filter: ["!", ["has", "point_count"]],
 			paint: {
 				"circle-radius": 13,
-				"circle-color": themeColor("brass"),
+				"circle-color": themeColor("mosque"),
 				"circle-opacity": selectedOpacity(0.16),
 				"circle-stroke-width": 2,
-				"circle-stroke-color": themeColor("brass"),
+				"circle-stroke-color": themeColor("mosque"),
 				"circle-stroke-opacity": selectedOpacity(0.9),
 			},
 		});
@@ -940,12 +941,12 @@ async function mount() {
 			source: "mosques",
 			filter: ["!", ["has", "point_count"]],
 			paint: {
-				"circle-color": themeColor("brass"),
+				"circle-color": themeColor("mosque"),
 				// Grows gently with zoom: small enough to not crowd when Sweden is framed,
 				// comfortable to aim at once a region fills the view.
 				"circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 4, 8, 5.5, 12, 7],
 				"circle-stroke-width": 2,
-				"circle-stroke-color": themeColor("brassOn"),
+				"circle-stroke-color": themeColor("markerEdge"),
 			},
 		});
 		// A list item can be selected while the external style is still loading. In that

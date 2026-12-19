@@ -2,6 +2,12 @@
 
 The front page carries six drawings. Section headers use type alone.
 
+The source files use ink and brass. On the homepage, `FrontInks.astro` maps
+those two colours to the wordmark's blue and gold, with a pale chalk blue
+on dark paper. Keep the source palette below when adding a drawing so the
+same treatment works across the series. Judge the final colours in the page
+after the paper blends into the background.
+
 They are crayon lithographs in two colours, the type's ink and the site's brass, and each
 is built on one idea: a book wearing headphones (the podcast), a phone standing as a
 sundial's gnomon (the app), loose sheets falling into a binding (the collected essays),

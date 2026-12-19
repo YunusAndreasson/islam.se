@@ -98,7 +98,7 @@
 	   manifest.webmanifest, lib/og.ts (share cards), public/favicon.svg. Dark: the
 	   dark theme-color meta and the same switch constant, the PrayerField stage
 	   scrim, the _moskeer panel scrims, and scripts/moskeer-map.ts (label halo,
-	   brass-on, cluster text). */
+	   marker edge, cluster text). */
 	/* The dark ground carries the SAME tint. It used to sit at OKLCh chroma 0.0042
 	   against the light ground's 0.0208 — a fifth — so the warm axis this palette is
 	   built on simply vanished when you switched scheme, and the page rendered
@@ -131,10 +131,8 @@
 	/* The mark that says »quoted«: the blockquote's border and the pull quote's rule.
 	   Warm alone is under the 3:1 non-text floor; darkened toward text it clears it. */
 	--color-quote-mark: color-mix(in srgb, var(--color-warm) 80%, var(--color-text));
-	/* Brass — the only accent used for data marks: mosque markers and clusters on the
-	   /moskeer map, and the growth, timeline and län bars beneath it. Mirrored as
-	   PALETTE.light.brass / PALETTE.dark.brass in scripts/moskeer-map.ts, which needs
-	   literals because WebGL paint properties cannot read a custom property. */
+	/* Brass for time marks, meters and bars. MapLibre mirrors the gold and
+	   muted markers in scripts/moskeer-map.ts because WebGL needs literals. */
 	--color-brass: light-dark(#b8862f, #c89a48);
 	/* Brass as INK. The mark above measures 3.02:1 on the light ground — the
 	   non-text floor, not the text one — so it may fill a bar or a marker but must not
@@ -168,6 +166,11 @@
 	   ground. Inner radius is R/√2, which is the khatam's own incircle. */
 	--mark-blue: light-dark(#2a557f, #4b739d);
 	--mark-gold: light-dark(#e1b761, #fad486);
+	/* Small solid dots need a deeper gold on cream and on the map's land.
+	   On dark grounds the original gold has enough contrast on its own. */
+	--dot-gold: light-dark(#9e7710, #e1b761);
+	/* A deeper shade of the same gold for small numerals on cream. */
+	--color-gold-ink: light-dark(#896709, var(--dot-gold));
 
 	--color-divider: light-dark(
 		color-mix(in srgb, var(--color-muted), transparent 80%),
@@ -274,7 +277,7 @@
 	   ΔL* 2.2: "the color of sweden for moskeer almost has the same color as the
 	   background" (user review, 2026-10-10). At 16 % it is ΔL* 6.1 off the room in the
 	   light scheme and 7.3 in the dark: a silhouette, and still the quietest thing in
-	   the room, under the brass marks drawn on it. Not a panel: nothing with text on it
+	   the room, under the markers. Not a panel: nothing with text on it
 	   takes this (muted text would fall under AA), so it is outside the wash and surface
 	   ranks tokens.test.ts holds. */
 	--shape-land: color-mix(in oklab, var(--color-muted) 16%, var(--color-bg));
@@ -284,8 +287,7 @@
 	   (DESIGN.md, »One pair of margins — the mast's — and two rooms«). */
 	--ground-tint: var(--surface-1);
 
-	/* MAPS AND THE DAY'S CHARTS. The only cool colours on the site, and only where the
-	   thing drawn is cool: water, and the night.
+	/* MAPS AND THE DAY'S CHARTS.
 	   --map-water is the sea of both maps (mirrored as literals in scripts/moskeer-map.ts
 	   and lib/bonetider/render-field.ts, whose WebGL and canvas paint cannot read a
 	   custom property). --data-night is ʿIshāʾ's line (PRAYER_COLORS.isha,
@@ -293,6 +295,15 @@
 	   year's chart, filled at a low alpha so the grid reads through. */
 	--map-water: light-dark(#bcd0de, #15171a);
 	--data-night: light-dark(#33437a, #94a2dd);
+
+	/* The annual and daily curves share six colours. Thin strokes on paper
+	   need deeper tones than the luminous lines on the solar map. */
+	--prayer-fajr: light-dark(#756ba6, #c0ace8);
+	--prayer-sunrise: light-dark(#ad7c19, var(--mark-gold));
+	--prayer-dhuhr: var(--color-muted);
+	--prayer-asr: light-dark(#99603a, #dfa87c);
+	--prayer-maghrib: light-dark(#ac4941, #ee8b81);
+	--prayer-isha: var(--data-night);
 
 	/* ELEVATION. Only what stands above the page casts a shadow (DESIGN.md, Principle 4),
 	   and it casts one of three, all in one warm near-black: pure black on warm paper
