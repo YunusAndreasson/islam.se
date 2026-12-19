@@ -134,6 +134,10 @@
     "1.3.30": {
       "ios": "3a7a024aad4188f55523a5b9c145a9548ad619fe",
       "android": "174239bf806b3f52dddaa853951468a880459e6d"
+    },
+    "1.3.31": {
+      "ios": "e95cfcbb9f44d5c4e98e97f65f9b2475eea1530b",
+      "android": "a3957c99d985a038e289c6e16e70b9dc496d9b0b"
     }
   }
 }

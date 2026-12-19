@@ -32,8 +32,8 @@ const breadcrumb: fc.Arbitrary<Breadcrumb> = fc.record(
 );
 
 describe('allowBreadcrumb — properties', () => {
-  it('lets through only the two categories, with only their own data keys', () => {
-    fc.assert(
+  it('lets through only the two categories, with only their own data keys', async () => {
+    await fc.assert(
       fc.property(breadcrumb, (crumb) => {
         const kept = allowBreadcrumb(crumb);
         if (kept === null) return;
@@ -47,10 +47,10 @@ describe('allowBreadcrumb — properties', () => {
     );
   });
 
-  it('never lets a digit, a URL or a query through in what it keeps', () => {
+  it('never lets a digit, a URL or a query through in what it keeps', async () => {
     // Every coordinate has digits, and every URL or query string a colon, dot, ? or =. The
     // timestamp is the SDK's own and is the one number a kept breadcrumb may hold.
-    fc.assert(
+    await fc.assert(
       fc.property(breadcrumb, (crumb) => {
         const kept = allowBreadcrumb(crumb);
         if (kept === null) return;

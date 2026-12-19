@@ -36,8 +36,8 @@ import {
 } from "../lib/bonetider/storage";
 import { LOCATING, locationFailed } from "../lib/geolocation";
 import { nearest } from "../lib/geom";
-import { onPage } from "./page";
 import { hijriAtLabel } from "../lib/markesdagar";
+import { onPage } from "./page";
 import { paintHorizon } from "./prayer-horizon";
 import { currentScheme, watchScheme } from "./scheme";
 

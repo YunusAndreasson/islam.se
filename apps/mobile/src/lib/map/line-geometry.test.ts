@@ -94,11 +94,11 @@ describe('appendProjected', () => {
     expect(runs[0]).toHaveLength(2);
   });
 
-  it('culls nothing that could be seen: every drawn point set covers the visible stretch', () => {
+  it('culls nothing that could be seen: every drawn point set covers the visible stretch', async () => {
     // Property: for random lines and cameras, every segment that touches the viewport in
     // the full projection is also present in the culled one.
     const coord = fc.tuple(fc.double({ min: 5, max: 30, noNaN: true }), fc.double({ min: 54, max: 70, noNaN: true }));
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.array(coord, { minLength: 2, maxLength: 40 }),
         fc.double({ min: 3, max: 13, noNaN: true }),
@@ -132,8 +132,8 @@ describe('driftedCamera', () => {
   // THE BUG THIS PINS: only the Skia path applied the drift, so between live rebuilds the
   // pill and a tap's hit-test used the undrifted line. At z11, 45 s of drift is ~550 px, so
   // the pill sat off-screen from the line it named and a tap on the drawn line missed.
-  it('projects undrifted geometry exactly onto the drifted path', () => {
-    fc.assert(
+  it('projects undrifted geometry exactly onto the drifted path', async () => {
+    await fc.assert(
       fc.property(
         fc.double({ min: 5, max: 30, noNaN: true }),
         fc.double({ min: 54, max: 69, noNaN: true }),

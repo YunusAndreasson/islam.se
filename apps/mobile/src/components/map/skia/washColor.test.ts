@@ -81,8 +81,8 @@ describe('washColorAt — bounded and finite (property)', () => {
   const alt = fc.double({ min: -40, max: 40, noNaN: true });
   const ha = fc.double({ min: -180, max: 180, noNaN: true });
 
-  it('returns finite rgb in [0,255] and alpha in [0,1] for any sun position', () => {
-    fc.assert(
+  it('returns finite rgb in [0,255] and alpha in [0,1] for any sun position', async () => {
+    await fc.assert(
       fc.property(alt, ha, (a, h) => {
         const c = washColorAt(a, h);
         for (const ch of [c[0], c[1], c[2]]) {
@@ -96,8 +96,8 @@ describe('washColorAt — bounded and finite (property)', () => {
     );
   });
 
-  it('is clear (alpha 0) for any hour angle whenever the sun is at or above the horizon', () => {
-    fc.assert(
+  it('is clear (alpha 0) for any hour angle whenever the sun is at or above the horizon', async () => {
+    await fc.assert(
       fc.property(fc.double({ min: 0, max: 40, noNaN: true }), ha, (a, h) => {
         expect(washColorAt(a, h)[3]).toBe(0);
       }),

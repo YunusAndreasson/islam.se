@@ -56,7 +56,7 @@ async function restoreStoreSchedule() {
     const id = 'store-' + (index + 1);
     armed.set(id, Number(fireAt));
     records.set(id, { identifier: id, content: {
-      title: null, subtitle: null, body: null, threadIdentifier: null, sound: 'default', categoryIdentifier: 'prayer-reminder', data: {
+      title: null, subtitle: null, body: null, image: null, threadIdentifier: null, sound: 'default', categoryIdentifier: 'prayer-reminder', data: {
       source: 'prayer-times', key, silent: false, alertIdentity: JSON.stringify(identity),
     } }, trigger: { type: 'date', value: Number(fireAt), channelId: 'prayers-default-v2' } } as Expo.NotificationRequest);
   }

@@ -25,16 +25,16 @@ import { at } from '@/test-utils/at';
 const bearing = fc.double({ min: 0, max: 360, noNaN: true, maxExcluded: true });
 
 describe('angleDelta — modular wrap invariants', () => {
-  it('is symmetric: angleDelta(a,b) === angleDelta(b,a)', () => {
-    fc.assert(
+  it('is symmetric: angleDelta(a,b) === angleDelta(b,a)', async () => {
+    await fc.assert(
       fc.property(bearing, bearing, (a, b) => {
         expect(angleDelta(a, b)).toBeCloseTo(angleDelta(b, a), 9);
       }),
     );
   });
 
-  it('always lands in [0, 180]', () => {
-    fc.assert(
+  it('always lands in [0, 180]', async () => {
+    await fc.assert(
       fc.property(bearing, bearing, (a, b) => {
         const d = angleDelta(a, b);
         expect(d).toBeGreaterThanOrEqual(0);
@@ -43,20 +43,20 @@ describe('angleDelta — modular wrap invariants', () => {
     );
   });
 
-  it('is zero for identical bearings', () => {
-    fc.assert(
+  it('is zero for identical bearings', async () => {
+    await fc.assert(
       fc.property(bearing, (a) => {
         expect(angleDelta(a, a)).toBe(0);
       }),
     );
   });
 
-  it('matches the independent minimal circular-distance formula', () => {
+  it('matches the independent minimal circular-distance formula', async () => {
     // An oracle written a completely different way: the shortest arc between two bearings
     // is min(|a−b|, 360−|a−b|). angleDelta's +540/−180 wrap must agree with it for every
     // pair in the real [0,360) domain — this is what actually pins the modular arithmetic
     // (the symmetry/range/identity checks alone would pass several wrong formulas).
-    fc.assert(
+    await fc.assert(
       fc.property(bearing, bearing, (a, b) => {
         const raw = Math.abs(a - b);
         const expected = Math.min(raw, 360 - raw);
@@ -74,8 +74,8 @@ describe('normalizeHeading — into [0, 360)', () => {
     expect(normalizeHeading(720)).toBe(0);
   });
 
-  it('always returns a value in [0, 360) for any real input', () => {
-    fc.assert(
+  it('always returns a value in [0, 360) for any real input', async () => {
+    await fc.assert(
       fc.property(fc.double({ min: -10000, max: 10000, noNaN: true }), (x) => {
         const n = normalizeHeading(x);
         expect(n).toBeGreaterThanOrEqual(0);
@@ -91,8 +91,8 @@ describe('shortestTurn — the dial-unwrap step', () => {
   // sign flip breaks one of them, and that exact bug is what would make the needle whip the
   // LONG way around the 0/360 seam — a regression no geometry test in qibla.test.ts would catch
   // (they only check the magnitude, never the sign or the winding).
-  it('lands exactly on the target heading (≡ to, mod 360)', () => {
-    fc.assert(
+  it('lands exactly on the target heading (≡ to, mod 360)', async () => {
+    await fc.assert(
       fc.property(bearing, bearing, (from, to) => {
         // Wrap-aware: the landed heading must sit at zero circular distance from `to` (a plain
         // numeric compare would spuriously fail at the seam, where 359.999 ≡ 0.001).
@@ -101,16 +101,16 @@ describe('shortestTurn — the dial-unwrap step', () => {
     );
   });
 
-  it('never turns more than 180° — always the short way', () => {
-    fc.assert(
+  it('never turns more than 180° — always the short way', async () => {
+    await fc.assert(
       fc.property(bearing, bearing, (from, to) => {
         expect(Math.abs(shortestTurn(from, to))).toBeLessThanOrEqual(180 + 1e-9);
       }),
     );
   });
 
-  it('its magnitude equals the independent min-arc oracle (and angleDelta)', () => {
-    fc.assert(
+  it('its magnitude equals the independent min-arc oracle (and angleDelta)', async () => {
+    await fc.assert(
       fc.property(bearing, bearing, (a, b) => {
         const raw = Math.abs(a - b);
         const minArc = Math.min(raw, 360 - raw);
@@ -141,8 +141,8 @@ describe('shortestTurn — the dial-unwrap step', () => {
 describe('aimProximity — the "getting warmer" ramp', () => {
   const accuracy = fc.option(fc.integer({ min: 0, max: 3 }), { nil: null });
 
-  it('always lands in [0, 1]', () => {
-    fc.assert(
+  it('always lands in [0, 1]', async () => {
+    await fc.assert(
       fc.property(bearing, bearing, accuracy, (h, b, a) => {
         const p = aimProximity(h, a, b);
         expect(p).toBeGreaterThanOrEqual(0);
@@ -151,10 +151,10 @@ describe('aimProximity — the "getting warmer" ramp', () => {
     );
   });
 
-  it('is pinned to 0 for any untrusted reading — even one pointing dead-on', () => {
+  it('is pinned to 0 for any untrusted reading — even one pointing dead-on', async () => {
     // The safety property: a not-yet-calibrated compass must never warm the dial toward a
     // bearing it can't vouch for, no matter how aligned it happens to look during warm-up.
-    fc.assert(
+    await fc.assert(
       fc.property(bearing, bearing, (h, b) => {
         expect(aimProximity(h, 0, b)).toBe(0);
         expect(aimProximity(h, 1, b)).toBe(0);
@@ -170,9 +170,9 @@ describe('aimProximity — the "getting warmer" ramp', () => {
     expect(aimProximity(100 + AIM_PROX_RANGE + 10, 3, 100)).toBe(0); // clamped, never negative
   });
 
-  it('never warms as you turn away — monotonic in angle when trusted', () => {
+  it('never warms as you turn away — monotonic in angle when trusted', async () => {
     const off = fc.double({ min: 0, max: 90, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(bearing, off, off, (b, d1, d2) => {
         const [near, far] = d1 <= d2 ? [d1, d2] : [d2, d1];
         expect(aimProximity(b + near, 3, b)).toBeGreaterThanOrEqual(aimProximity(b + far, 3, b) - 1e-9);
@@ -182,17 +182,17 @@ describe('aimProximity — the "getting warmer" ramp', () => {
 });
 
 describe('aimTurn — how far, and which way', () => {
-  it('reports exactly the magnitude angleDelta already agrees on', () => {
+  it('reports exactly the magnitude angleDelta already agrees on', async () => {
     // Two independent formulas for the same quantity: if one drifts, the other objects.
-    fc.assert(
+    await fc.assert(
       fc.property(bearing, bearing, (h, b) => {
         expect(aimTurn(h, b).deg).toBeCloseTo(angleDelta(h, b), 9);
       }),
     );
   });
 
-  it('never reports more than half a turn', () => {
-    fc.assert(
+  it('never reports more than half a turn', async () => {
+    await fc.assert(
       fc.property(bearing, bearing, (h, b) => {
         expect(aimTurn(h, b).deg).toBeGreaterThanOrEqual(0);
         expect(aimTurn(h, b).deg).toBeLessThanOrEqual(180);
@@ -200,7 +200,7 @@ describe('aimTurn — how far, and which way', () => {
     );
   });
 
-  it('lands on the bearing when you actually make the turn it asks for', () => {
+  it('lands on the bearing when you actually make the turn it asks for', async () => {
     // The end-to-end contract, in the reader's terms: turn by `deg` toward `dir` and you are
     // facing the qibla. (Clockwise is positive on a compass, which on the ground is your right.)
     //
@@ -210,7 +210,7 @@ describe('aimTurn — how far, and which way', () => {
     // This one catches the same inversion strictly harder — flip the sign inside aimTurn
     // and `turned` lands 2·deg away from the bearing — while saying something a reader
     // could check with their own feet.
-    fc.assert(
+    await fc.assert(
       fc.property(bearing, bearing, (h, b) => {
         const t = aimTurn(h, b);
         if (t.dir === 'around') return;
@@ -220,11 +220,11 @@ describe('aimTurn — how far, and which way', () => {
     );
   });
 
-  it('only stops naming a side when the two sides really are the same journey', () => {
+  it('only stops naming a side when the two sides really are the same journey', async () => {
     // The behavioural half of the `around` band: whenever it declines to pick a side, going
     // the other way costs at most 2·(180 − AIM_TURN_AROUND)° more — i.e. the choice was
     // genuinely not worth making. (The exact boundary is pinned by example in qibla.test.ts.)
-    fc.assert(
+    await fc.assert(
       fc.property(bearing, bearing, (h, b) => {
         const t = aimTurn(h, b);
         if (t.dir !== 'around') return;
@@ -233,10 +233,10 @@ describe('aimTurn — how far, and which way', () => {
     );
   });
 
-  it('is unmoved by a heading that arrives outside [0, 360)', () => {
+  it('is unmoved by a heading that arrives outside [0, 360)', async () => {
     // shortestTurn alone is only in range for normalized inputs; aimTurn normalizes so a
     // sensor that hands over 725° or -30° can't produce a 250° turn to the wrong side.
-    fc.assert(
+    await fc.assert(
       fc.property(bearing, bearing, fc.integer({ min: -3, max: 3 }), (h, b, laps) => {
         // Magnitude compared with a tolerance, not exactly: adding whole laps to a double
         // and taking it back mod 360 costs a few ulps, which is float noise, not a wrap bug.
@@ -252,8 +252,8 @@ describe('aimTurn — how far, and which way', () => {
 describe('deriveAimStatus — the band machine stays self-consistent', () => {
   const accuracy = fc.option(fc.integer({ min: 0, max: 3 }), { nil: null });
 
-  it('keeps the three bands mutually consistent for every reading', () => {
-    fc.assert(
+  it('keeps the three bands mutually consistent for every reading', async () => {
+    await fc.assert(
       fc.property(bearing, bearing, accuracy, fc.boolean(), (heading, brg, acc, wasAligned) => {
         const s = deriveAimStatus(heading, acc, brg, wasAligned);
         const reliable = headingReliable(acc);
@@ -304,8 +304,8 @@ function fold(run: { level: number; gap: number }[]) {
 }
 
 describe('holdCalibration', () => {
-  it('never trusts a low reading before any reading was trusted (the warm-up gate)', () => {
-    fc.assert(
+  it('never trusts a low reading before any reading was trusted (the warm-up gate)', async () => {
+    await fc.assert(
       fc.property(readings, (run) => {
         let seenTrusted = false;
         for (const r of fold(run)) {
@@ -316,8 +316,8 @@ describe('holdCalibration', () => {
     );
   });
 
-  it('trusts every MEDIUM-or-better reading, and never a level-0 one', () => {
-    fc.assert(
+  it('trusts every MEDIUM-or-better reading, and never a level-0 one', async () => {
+    await fc.assert(
       fc.property(readings, (run) => {
         for (const r of fold(run)) {
           if (r.level >= HEADING_ACCURACY_MIN) expect(r.trusted).toBe(true);
@@ -327,8 +327,8 @@ describe('holdCalibration', () => {
     );
   });
 
-  it('withdraws trust once a run of low readings outlasts the hold', () => {
-    fc.assert(
+  it('withdraws trust once a run of low readings outlasts the hold', async () => {
+    await fc.assert(
       fc.property(readings, (run) => {
         let lowSince: number | null = null;
         for (const r of fold(run)) {
