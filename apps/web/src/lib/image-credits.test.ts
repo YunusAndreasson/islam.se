@@ -37,7 +37,10 @@ const CREDITED_IN_THE_NOTES_ONLY = new Set([
 
 describe("image credits", () => {
 	it("records a credit for every photograph set inside a text", () => {
+		// `egna/` holds figures the site made itself (charts drawn for one essay). They are
+		// © islam.se like the feature images (NOTICE.md), so there is no licence to record.
 		const missing = placedFigures()
+			.filter(({ key }) => !key.startsWith("egna/"))
 			.filter(({ key }) => !(IMAGE_CREDITS[key] || CREDITED_IN_THE_NOTES_ONLY.has(key)))
 			.map(({ key, file }) => `${key} (${file})`);
 		expect(

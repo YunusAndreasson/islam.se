@@ -60,7 +60,6 @@ const now = new Date();
 
 const lat1 = place.lat.toFixed(2).replace(".", ",");
 const lon1 = place.lon.toFixed(2).replace(".", ",");
-const highNorth = place.lat >= 62;
 const nearby = nearbyPlaces(place, 8);
 const nearbyLinks = nearby.map((p) => ({ href: `/bonetider/${p.slug}/`, label: p.name }));
 // Mosques within ~20 km of the place — surfaced so a reader checking prayer times can
@@ -193,7 +192,7 @@ function sizeRank(n: number): string {
 // Per-place daylight prose – what actually makes each page different by latitude.
 const daylightPara =
 	facts.midnightSun || facts.polarNight
-		? `Så här långt norrut råder midnattssol kring midsommar – solen går inte ner alls – och polarnatt kring midvinter. Då går Fajr och ʿIshāʾ inte att beräkna med den vanliga vinkelmetoden, så regeln närmaste lämpliga plats (Aqrab al-Balad) används i stället.`
+		? `Så här långt norrut råder midnattssol kring midsommar – solen går inte ner alls – och polarnatt kring midvinter. Då finns ingen soluppgång eller solnedgång att räkna, så de hämtas från närmaste breddgrad där de går att beräkna (Aqrab al-Balad). Fajr och ʿIshāʾ räknas sedan med regeln om nattens sjundedel, som gäller i hela Sverige.`
 		: `I ${place.name} är den ljusaste sommardagen omkring ${facts.summerDayText} och den mörkaste vinterdagen ${facts.winterDayText}. Vid sommarsolståndet sjunker solen som mest ${depText}° under horisonten – mindre än de 18° som krävs för astronomisk natt. Därför ligger Fajr och ʿIshāʾ nära varandra i juni och beräknas med regeln för höga latituder.`;
 
 // Meta description: front-load the prayer keywords, then close with either the mosque
@@ -290,8 +289,8 @@ const faq = [
 	{
 		q: `Varför ligger Fajr och ʿIshāʾ nära varandra på sommaren i ${place.name}?`,
 		a: facts.midnightSun
-			? `Kring midsommar går solen i ${place.name} inte ner alls (midnattssol), och då går Fajr och ʿIshāʾ inte att beräkna med den vanliga vinkelmetoden. I stället används regeln närmaste lämpliga plats (Aqrab al-Balad) så att tider ändå kan visas. ${place.name} ligger på ${lat1}° N.`
-			: `Vid sommarsolståndet sjunker solen i ${place.name} som mest ${depText}° under horisonten – mindre än de 18° som krävs för astronomisk natt. Natten blir därför aldrig riktigt mörk, så Fajr och ʿIshāʾ ligger nära varandra i juni och beräknas med regeln för höga latituder${highNorth ? " (närmaste lämpliga plats, Aqrab al-Balad)" : ""}.`,
+			? `Kring midsommar går solen i ${place.name} inte ner alls (midnattssol). Då hämtas solnedgång och soluppgång från närmaste breddgrad där de går att beräkna (Aqrab al-Balad), och Fajr och ʿIshāʾ räknas med regeln om nattens sjundedel. ${place.name} ligger på ${lat1}° N.`
+			: `Vid sommarsolståndet sjunker solen i ${place.name} som mest ${depText}° under horisonten – mindre än de 18° som krävs för astronomisk natt. Natten blir därför aldrig riktigt mörk, så Fajr och ʿIshāʾ ligger nära varandra i juni och sätts av regeln om nattens sjundedel.`,
 	},
 	// Same position, a fraction of the clicks: 90 days to 2026-10-26, "bönetider" took 1,65 %
 	// at position 6,4, "salat" 0,27 % (15 000 impressions), "vaktija" 0,20 % (7 400) and
