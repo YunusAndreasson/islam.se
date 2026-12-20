@@ -142,6 +142,10 @@
     "1.3.32": {
       "ios": "1d1938a6472016bdb54a30c714a4ca3dcf2c1f08",
       "android": "8a9cbe4095c36f7b7823d6d159cb7de1fb0b69b1"
+    },
+    "1.3.33": {
+      "ios": "1d1938a6472016bdb54a30c714a4ca3dcf2c1f08",
+      "android": "8a9cbe4095c36f7b7823d6d159cb7de1fb0b69b1"
     }
   }
 }
