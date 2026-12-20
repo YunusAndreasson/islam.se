@@ -110,7 +110,7 @@ function isClockTime(value: string): boolean {
 
 /** Normalises "9:05" to "09:05" so the screen's tabular figures line up. */
 export function normalizeClockTime(value: string): string {
-	const m = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
+	const m = /^(\d{1,2}):(\d{2})$/.exec(value.trim().replace(".", ":"));
 	if (!m) return "";
 	const h = Number(m[1]);
 	const min = Number(m[2]);
@@ -278,7 +278,7 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 	});
 
 	const coords = coordPair(p.get(P.lat), p.get(P.lon));
-	if (coords === null && (p.get(P.lat) !== null || p.get(P.lon) !== null))
+	if (coords === null && (p.has(P.lat) || p.has(P.lon) || (p.has(P.ort) && p.get(P.ort)!==d.ort) || (p.has(P.ortName) && p.get(P.ortName)!==d.ortName)))
 		issues.push({
 			key: "lat/lon",
 			reason: "out-of-range",
@@ -324,7 +324,23 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 			},
 		}),
 	};
-	return { config, issues };
+	// Do not let a partial or corrupt link silently replace a working wall.
+ const canonical=new URLSearchParams(encodeScreenConfig(config));
+ const invalid = (key:string)=> {
+ if(key===P.now) return false;
+ if(key==="vy")return !["karta","tider","stor"].includes(p.get(key)??"");
+ if(!Object.values<string>(P).includes(key)||p.getAll(key).length>1)return true;
+ if(key===P.iqama)return iqamaTokens.length!==IQAMA_KEYS.length||iqamaTokens.some(t=>t.startsWith("@")?!normalizeClockTime(t.slice(1)):!/^\d+$/.test(t)||Number(t)>180);
+ if(key===P.jumua)return !config.jumua;
+ if(key===P.quiet)return String(config.quietMinutes)!==p.get(key);
+ if(key===P.adjust)return adjustTokens.length!==6||adjustTokens.some((v,i)=>String(adjustAt(i))!==v);
+ const settings:Record<string,string|number>={[P.method]:config.settings.calculationMethod,[P.madhab]:config.settings.madhab,[P.highLat]:config.settings.highLatitudeRule,[P.polar]:config.settings.polarCircleResolution,[P.shafaq]:config.settings.shafaq,[P.rounding]:config.settings.rounding,[P.hijri]:config.settings.hijriOffset};
+ if(key in settings)return String(settings[key])!==p.get(key);
+ if(key===P.name||key===P.place||key===P.ortName)return (p.get(key)?.length??0)>(key===P.ortName?60:80);
+ return key===P.ort && canonical.get(key)!==p.get(key);
+ };
+ if([...p.keys()].some(invalid))issues.push({key:"config",reason:"malformed",message:"Kontrollera inställningarna i skärmlänken."});
+ return { config, issues };
 }
 
 /** The debug clock offset, in milliseconds, or 0. `#nu=2026-09-12T15:40` makes the
@@ -411,4 +427,9 @@ export function pinnedDriftMinutes(rule: IqamaRule, adhan: Date, timeZone: strin
 	const pinned = resolveIqama(rule, adhan, timeZone);
 	if (pinned === null || Number.isNaN(adhan.getTime())) return null;
 	return Math.round((pinned.getTime() - adhan.getTime()) / 60_000);
+}
+
+export function screenView(hash:string) {
+ const view=new URLSearchParams(hash.replace(/^#/,"")).get("vy");
+ return view==="tider"||view==="stor"?view:"karta";
 }
