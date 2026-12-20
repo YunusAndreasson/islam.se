@@ -910,12 +910,13 @@ export function PrayerDock({
   const wake = alarm.confirmed.find(row => row.fajr === target && row.at > clock.now);
   const alarmButton = (morning || tomorrow) && expanded ? (
     <Pressable accessibilityRole="button"
-      accessibilityLabel={wake ? 'Ändra Fajr-larm kl. ' + formatTime(new Date(wake.at)) : 'Ställ in larm för nästa Fajr'}
+      accessibilityLabel={wake ? 'Ändra fajr-larm kl. ' + formatTime(new Date(wake.at)) : 'Ställ in larm för nästa fajr'}
       onPress={() => router.push('/fajr-larm')}
-      style={({ pressed }) => [{ minHeight: touchTarget, minWidth: touchTarget, flexDirection: 'row',
-        gap: space.sm, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.55 : 1 }]}>
-      {tomorrow && <Text style={styles.listLabel}>Fajr i morgon · {formatTime(new Date(target))}</Text>}
+      testID="dock-fajr-alarm"
+      style={({ pressed }) => [styles.alarmAction, pressed && styles.pressed]}>
       <Icon name={wake ? 'alarmSet' : 'alarm'} size={20} color={wake ? c.accent : c.inkMuted} />
+      <Text style={styles.listLabel}>{wake ? 'Fajr-larm' : 'Ställ in fajr-larm'}{tomorrow ? ' i morgon' : ''}</Text>
+      <Text style={styles.alarmTime}>{formatTime(new Date(wake?.at ?? target))}</Text>
     </Pressable>
   ) : null;
 
@@ -1132,7 +1133,7 @@ export function PrayerDock({
                     style={styles.list} testID="dock-schedule" onLayout={onScheduleLayout}>
                     {showSchedule && PRAYER_ORDER.map((key) => {
                       const { at, valid, time, side, crosses } = daySides[key];
-                      const row = (
+                      return (
                         <Fragment key={key}>
                           {crosses ? (
                             <DayBreak
@@ -1143,7 +1144,7 @@ export function PrayerDock({
                           <ScheduleRow
                             styles={styles}
                             weather={forecast?.at(at)}
-                            wrapWeather={wrapWeather || (!!morning && key === 'fajr' && (screenWidth - touchTarget) / fontScale < 295)}
+                            wrapWeather={wrapWeather}
                             label={PRAYER_LABELS[key]}
                             time={time}
                             // Shurūq closes Fajr's window; nobody prays it. It takes the same
@@ -1168,14 +1169,7 @@ export function PrayerDock({
                           />
                         </Fragment>
                       );
-                      return key === 'fajr' && morning && alarmButton ? (
-                        <View key={key} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-                          <View style={styles.flex}>{row}</View>
-                          {alarmButton}
-                        </View>
-                      ) : row;
                     })}
-                    {tomorrow && alarmButton}
 
                     {/* The night's two voluntary landmarks, when asked for. Set apart by a rule
                         and a caption rather than merged into the list above: a reader glancing
@@ -1188,6 +1182,7 @@ export function PrayerDock({
                         visible={expanded}
                       />
                     ) : null}
+                    {alarmButton}
                     {expanded && onWidget && !widgetPlaced && <FirstRunButton label="Lägg till widget" trailingIcon="chevronRight" onPress={() => onWidget(Date.now())} />}
                   </Animated.View>
                 </Animated.ScrollView>
@@ -2051,6 +2046,9 @@ function makeStyles(c: Palette, fontScale = 1) {
     dateGreg: { ...type.subhead, color: c.ink, flexShrink: 1 },
     dateHijri: { ...type.footnote, color: c.inkMuted, marginTop: 1 }, // optical nudge
 
+    alarmAction: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: touchTarget,
+      borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.hairline, marginTop: space.sm },
+    alarmTime: { ...type.callout, color: c.accent, fontVariant: ['tabular-nums'] },
     list: { paddingBottom: space.sm },
     // Rows carry a symmetric bleed (padding in, margin out) so a row background can
     // extend past the text column without shifting any text: every row's label/time

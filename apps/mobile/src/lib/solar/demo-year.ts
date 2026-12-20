@@ -220,7 +220,7 @@ export function __resetDemoCache(): void {
   cache.clear();
 }
 
-export function fajrExample(year: number, month: 5 | 11, settings: PrayerSettings) {
+export function fajrExample(year: number, month: 2 | 5 | 11, settings: PrayerSettings) {
   const dayStart = demoDayStart(year, month);
   const date = zonePrayerDate(dayStart);
   const fajr = computePrayerTimes(DEFAULT_COORDS, date, settings).fajr;

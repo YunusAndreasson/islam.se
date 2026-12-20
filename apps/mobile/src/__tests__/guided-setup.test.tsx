@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import Bonetider from '@/app/bonetider';
-import { loadIntro, PROGRESS_STEPS } from '@/lib/intro';
+import { loadIntro } from '@/lib/intro';
 import { IntroProvider } from '@/lib/intro-context';
 import { LocationProvider } from '@/lib/location/context';
 import { SettingsProvider } from '@/lib/settings/context';
@@ -24,36 +24,35 @@ function open() {
 
 const tap = (label: string) => fireEvent.press(screen.getByLabelText(label));
 
-it('compares two dates, personalizes, resumes after a widget handoff and skips permissions', async () => {
+it('lets the reader go back, then finishes on the ordinary dock after choosing a city', async () => {
   const app = await open();
+  await tap('Välj min stad');
+  await tap('Tillbaka');
   expect(screen.getByText('Fajr i Stockholm')).toBeTruthy();
-  await fireEvent.press(screen.getByLabelText(/^15 december, Fajr/));
-  expect(screen.getByRole('button', { name: /^15 december, Fajr/, selected: true })).toBeTruthy();
   await tap('Välj min stad');
   await tap('Malmö');
-  await tap('Ställ in widget och påminnelser');
-  expect(screen.getByTestId('widget-preview-photo')).toBeTruthy();
-  expect(await storage.getItem('introStep:v1')).toBe('widget');
+  expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
+  expect(screen.queryByLabelText('Stäng tidtabellen')).toBeNull();
+  expect((await loadIntro()).history).toBe('completed');
   await app.unmount();
   await open();
-  expect(screen.getByTestId('widget-preview-photo')).toBeTruthy();
-  await tap('Inte nu');
-  expect(screen.getByTestId('reminder-preview-photo', { includeHiddenElements: true })).toBeTruthy();
-  expect((await loadIntro()).step).toBe(PROGRESS_STEPS.indexOf('reminders'));
-  await tap('Tillbaka');
-  expect(screen.getByTestId('widget-preview-photo')).toBeTruthy();
-  await tap('Inte nu');
-  await tap('Inte nu');
-  expect((await loadIntro()).status).toBe('done');
-  expect(screen.getByLabelText('Tid på kartan')).toBeTruthy();
+  expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
   expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });
 
-it('opens today directly from the seasonal story', async () => {
+it('opens Stockholm directly without a setup sheet or permission prompt', async () => {
   await open();
-  await tap('Visa dagens bönetider');
-  expect(screen.getByLabelText('Tid på kartan')).toBeTruthy();
+  await tap('Visa tider för Stockholm');
+  expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
   expect((await loadIntro()).history).toBe('skipped');
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+});
+
+it('lets a reader stranded in the old widget step leave without another setup', async () => {
+  await storage.setItem('introStep:v1', 'widget');
+  await open();
+  expect(screen.queryByTestId('widget-preview-photo')).toBeNull();
+  await tap('Visa tider för Stockholm');
+  expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
 });

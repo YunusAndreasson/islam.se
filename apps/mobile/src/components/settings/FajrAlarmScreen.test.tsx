@@ -27,7 +27,7 @@ beforeEach(async () => {
 
 it('requests alarm permission only on activation and retains a five minute lead', async () => {
   await render(<SettingsProvider><FajrAlarmScreen /></SettingsProvider>);
-  await fireEvent(screen.getByRole('adjustable', { name: /^Väck mig/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+  await fireEvent(screen.getByRole('adjustable', { name: /^Väckning/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
   expect(alarmKit?.authorize).not.toHaveBeenCalled();
   await fireEvent.press(screen.getByRole('switch', { name: 'Varje dag' }));
   expect(alarmKit?.authorize).toHaveBeenCalledTimes(1);
@@ -38,7 +38,7 @@ it('requests alarm permission only on activation and retains a five minute lead'
 
 it('sets and removes only tomorrow’s alarm from the dock', async () => {
   await render(<SettingsProvider><FajrAlarmScreen once /></SettingsProvider>);
-  await fireEvent.press(screen.getByText('Väck mig till Fajr'));
+  await fireEvent.press(screen.getByText('Ställ in larm'));
   await waitFor(async () => expect((await loadSettings()).fajrAlarm.exception).toEqual({ day: '2031-12-14', lead: 0 }));
   await fireEvent.press(screen.getByText('Ta bort larm'));
   await waitFor(async () => expect((await loadSettings()).fajrAlarm).toEqual(DEFAULT_SETTINGS.fajrAlarm));
@@ -48,8 +48,8 @@ it('changes, skips and restores one morning while retaining the daily lead', asy
   const fajrAlarm = { daily: true, lead: 10, exception: null };
   await saveSettings({ ...DEFAULT_SETTINGS, fajrAlarm });
   await render(<SettingsProvider><FajrAlarmScreen once /></SettingsProvider>);
-  await fireEvent(screen.getByRole('adjustable', { name: /^Väck mig/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
-  await fireEvent.press(screen.getByText('Ändra bara denna gång'));
+  await fireEvent(screen.getByRole('adjustable', { name: /^Väckning/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+  await fireEvent.press(screen.getByText('Spara för denna gång'));
   await waitFor(async () => expect((await loadSettings()).fajrAlarm.exception?.lead).toBe(15));
   await fireEvent.press(screen.getByText('Hoppa över nästa larm'));
   await waitFor(async () => expect((await loadSettings()).fajrAlarm.exception?.lead).toBeNull());
@@ -96,36 +96,22 @@ it('distinguishes a one-time preview from the confirmed wake time', async () => 
   });
   await render(<SettingsProvider><FajrAlarmScreen once /></SettingsProvider>);
   expect(await screen.findByText('Larm inställt')).toBeTruthy();
-  await fireEvent(screen.getByRole('adjustable', { name: /^Väck mig/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
-  expect(screen.getByText(/^Förhandsvisning · Fajr /)).toBeTruthy();
+  await fireEvent(screen.getByRole('adjustable', { name: /^Väckning/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+  expect(screen.getByText(/^Förhandsvisning · fajr /)).toBeTruthy();
   expect(screen.getByText(formatTime(new Date(wake - 5 * 60000)))).toBeTruthy();
   expect(screen.getByText(/^Nästa larm · /)).toHaveTextContent(new RegExp(formatTime(new Date(wake)) + '$'));
   expect(screen.queryByText('Larm inställt')).toBeNull();
   expect((await loadSettings()).fajrAlarm).toEqual(fajrAlarm);
-  await fireEvent(screen.getByRole('adjustable', { name: /^Väck mig/ }), 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
+  await fireEvent(screen.getByRole('adjustable', { name: /^Väckning/ }), 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
   expect(screen.getByText('Larm inställt')).toBeTruthy();
-  expect(screen.queryByText('Ändra bara denna gång')).toBeNull();
+  expect(screen.queryByText('Spara för denna gång')).toBeNull();
 });
 
 it('makes it clear that saving a lead while daily alarms are off does not enable them', async () => {
   await render(<SettingsProvider><FajrAlarmScreen /></SettingsProvider>);
-  await fireEvent(screen.getByRole('adjustable', { name: /^Väck mig/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+  await fireEvent(screen.getByRole('adjustable', { name: /^Väckning/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
   await fireEvent.press(screen.getByRole('button', { name: 'Spara tid utan att aktivera' }));
   await waitFor(async () => expect((await loadSettings()).fajrAlarm).toEqual({ daily: false, lead: 5, exception: null }));
   expect(alarmKit?.authorize).not.toHaveBeenCalled();
   expect(screen.getByText('Inget larm inställt')).toBeTruthy();
-});
-
-it('offers a daily wake-up in setup without requiring reminders or authorizing on mount', async () => {
-  const next = jest.fn();
-  await render(<SettingsProvider><FajrAlarmScreen onContinue={next} /></SettingsProvider>);
-  expect(alarmKit?.authorize).not.toHaveBeenCalled();
-  await fireEvent(screen.getByRole('adjustable', { name: /^Väck mig/ }), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
-  await fireEvent.press(screen.getByLabelText('Aktivera Fajr-larm'));
-  await waitFor(async () => expect((await loadSettings()).fajrAlarm).toEqual({ daily: true, lead: 5, exception: null }));
-  expect(alarmKit?.authorize).toHaveBeenCalledTimes(1);
-  expect((await loadSettings()).notifications.enabled).toBe(false);
-  expect(screen.getByText('Larmet är inte bekräftat')).toBeTruthy();
-  await fireEvent.press(screen.getByLabelText('Visa dagens bönetider'));
-  expect(next).toHaveBeenCalledTimes(1);
 });

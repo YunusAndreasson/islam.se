@@ -1201,14 +1201,17 @@ it('keeps the Fajr wake action separate from prayer selection, hidden for a city
     const props = dockProps(true);
     const next = { key: 'fajr' as const, at: NOW + 16 * 3600000, nextDay: true };
     const view = await render(<PrayerDock {...props} next={next} />);
-    const label = 'Ställ in larm för nästa Fajr';
+    const label = 'Ställ in larm för nästa fajr';
     await fireEvent.press(screen.getByLabelText(label));
     expect(router.push).toHaveBeenCalledWith('/fajr-larm');
     expect(props.onPrayer).not.toHaveBeenCalled();
     await view.rerender(<PrayerDock {...props} next={next} previewingPlace />);
     expect(screen.queryByLabelText(label)).toBeNull();
     await view.rerender(<PrayerDock {...props} clock={{ ...props.clock, now: props.times.fajr.getTime() - 600000 }} />);
-    expect(screen.getByLabelText(label)).toBeTruthy();
+    const schedule = screen.getByTestId('dock-schedule');
+    const action = screen.getByTestId('dock-fajr-alarm');
+    expect(action.parent).toBe(schedule);
+    expect(schedule.children.indexOf(action)).toBeGreaterThanOrEqual(6);
     await fireEvent.press(screen.getByRole('button', { name: /^Fajr / }));
     expect(props.onPrayer).toHaveBeenCalledTimes(1);
   } finally { kit.restore(); }

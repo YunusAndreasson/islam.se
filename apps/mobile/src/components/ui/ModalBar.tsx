@@ -47,7 +47,7 @@ export function ModalBar({ variant, fallback, onClose }: Props) {
         accessibilityLabel={isClose ? 'Stäng' : 'Tillbaka'}
         onPress={onClose ?? (() => (router.canGoBack() ? router.back() : router.replace(fallback)))}
       >
-        <Icon name={isClose ? 'close' : 'back'} size={24} color={c.inkMuted} />
+        <Icon name={isClose ? 'close' : 'back'} size={24} color={isClose ? c.ink : c.inkMuted} />
       </GlassRoundButton>
     </View>
   );

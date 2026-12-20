@@ -117,7 +117,7 @@ const ICONS = {
   sleet: { ios: 'cloud.sleet', android: 'weather_mix', ink: 0.9 },
   snow: { ios: 'cloud.snow', android: 'weather_snowy', ink: 0.9 },
   // Navigation and dismissal
-  close: { ios: 'xmark', android: 'close', ink: 0.58 },
+  close: { ios: 'xmark', android: 'close', ink: 0.76 },
   back: { ios: 'chevron.backward', android: 'arrow_back', ink: 0.67 },
   chevronRight: { ios: 'chevron.right', android: 'chevron_right', ink: 0.5 },
   chevronLeft: { ios: 'chevron.left', android: 'chevron_left', ink: 0.5 },

@@ -10,8 +10,7 @@ import {
 import { useWeather } from '@/lib/weather/useWeather';
 import { WidgetGuide } from '@/components/intro/WidgetGuide';
 import { FirstReading } from '@/components/intro/FirstReading';
-import { FirstRunButton } from '@/components/intro/FirstRunButton';
-import { Dawn } from '@/components/intro/SeasonStory';
+import { Dawn, useDawnPlayback } from '@/components/intro/SeasonStory';
 import { DEFAULT_COORDS } from '@/lib/settings/types';
 import { FirstMapTitle } from '@/components/intro/FirstMapTitle';
 import { useNetworkState } from 'expo-network';
@@ -98,6 +97,7 @@ import {
   GlassSurface,
 } from '@/components/ui/GlassSurface';
 import { ANALYTICS_EVENTS, analytics, type PermissionKind } from '@/lib/analytics';
+import { PROGRESS_STEPS } from '@/lib/intro';
 import { useOptionalIntroStatus, useOptionalMapLesson } from '@/lib/intro-context';
 import { useLocation } from '@/lib/location/context';
 import { getLocationPermissionState } from '@/lib/location/permission';
@@ -480,33 +480,28 @@ export default function Bonetider() {
   const introStatus = useOptionalIntroStatus();
   const { pending: mapLessonPending, initialStep, replaying, dismiss: dismissMapLesson } = useOptionalMapLesson();
   const [finishedReading, setFinishedReading] = useState(false);
-  const [keepReading, setKeepReading] = useState(introStatus === 'pending');
   const [widgetOpenedAt, setWidgetOpenedAt] = useState<number | null>(null);
   const [firstRunModalOpen, setFirstRunModalOpen] = useState(false);
   // Native modals cover the map without changing route focus. Keep prayer
   // deadlines live, but suspend the drawing clock and instruments underneath.
   const mapVisible = mapActive && widgetOpenedAt === null && !firstRunModalOpen;
-  const [openedSchedule, setOpenedSchedule] = useState(false);
   const [titleBottom, setTitleBottom] = useState(0);
   const [readingHeight, setReadingHeight] = useState(0);
   const [mapTakenOver, setMapTakenOver] = useState(false);
-  const [month, setMonth] = useState<5 | 11>(5);
-  const [storyClosed, setStoryClosed] = useState(false);
+  const [choosingCity, setChoosingCity] = useState<boolean | null>(null);
   const [wasReplaying, setWasReplaying] = useState(replaying);
   if (wasReplaying !== replaying) {
     setWasReplaying(replaying);
     if (replaying) {
-      setStoryClosed(false);
-      setMonth(5);
-      setOpenedSchedule(false);
+      setChoosingCity(false);
       setFinishedReading(false);
       setMapTakenOver(false);
     }
   }
-  if (introStatus === 'pending' && !keepReading && !finishedReading) setKeepReading(true);
-  const firstRun = !finishedReading && (introStatus === 'pending' || keepReading);
-  const seasonal = firstRun && !storyClosed && !openedSchedule && initialStep === 0;
-  const opening = seasonal || (firstRun && !openedSchedule && source === 'default');
+  const firstRun = !finishedReading && introStatus === 'pending';
+  // Older releases persisted widget and alarm steps. Only restore the city picker.
+  const dawnDemo = firstRun && (source !== 'default' || !(choosingCity ?? PROGRESS_STEPS[initialStep] === 'city'));
+  const opening = firstRun;
   const headerBottom = Math.max(insets.top + navLaneTop, opening ? titleBottom + space.sm : 0);
   const introMeasured = (!opening || titleBottom > 0) && (!firstRun || readingHeight > 0);
 
@@ -950,11 +945,11 @@ export default function Bonetider() {
   const selectedPrayer = clock.mode === 'scrub' && selection?.at === clock.now ? selection : null;
   if (selection && !selectedPrayer) setSelection(null);
   const [settledCamera, setSettledCamera] = useState<MapCamera | null>(null);
-  const examples = useMemo(() => seasonal ? ([5, 11] as const).map(m =>
-    fajrExample(zonePrayerDate(lessonToday).getFullYear(), m, settings)) : [], [seasonal, lessonToday, settings]);
-  const example = examples.find(item => item.month === month);
-  const mapPoint = useMemo(() => seasonal ? lonLatOf(DEFAULT_COORDS) : userPoint, [seasonal, userPoint]);
-  const offerPreview = !seasonal && firstRun && !mapTakenOver && clock.mode === 'live' && clock.dayOffset === 0;
+  const example = useMemo(() => dawnDemo
+    ? fajrExample(zonePrayerDate(lessonToday).getFullYear(), 2, settings) : undefined,
+    [dawnDemo, lessonToday, settings]);
+  const mapPoint = useMemo(() => dawnDemo ? lonLatOf(DEFAULT_COORDS) : userPoint, [dawnDemo, userPoint]);
+  const offerPreview = !dawnDemo && firstRun && !mapTakenOver && clock.mode === 'live' && clock.dayOffset === 0;
   const liveInView = useMemo(() => {
     if (!offerPreview || !next || !settledCamera || !cameraReady || !gpuReady) return false;
     const live = buildLines(gridForDay(clock.dayStart, settings), clock.now, userPoint, [next.key]);
@@ -968,21 +963,11 @@ export default function Bonetider() {
     insets.top, insets.bottom, navLaneTop, readingHeight]);
   const appointment = example?.instant ? { key: 'fajr' as const, at: example.instant } : offerPreview && !liveInView ? next : null;
   const appointmentAt = appointment?.at;
-  const [playback, setPlayback] = useState(0);
-  const [frameTime, setFrameTime] = useState<{ target: number; instant: number } | null>(null);
-  const animatePass = opening && mapActive && mapPainted && gpuReady && cameraReady && !reduceMotion && !trouble;
-  useEffect(() => {
-    if (!animatePass || !appointmentAt) return;
-    const started = performance.now();
-    const timer = setInterval(() => {
-      const fraction = Math.min(1, (performance.now() - started) / 2300);
-      setFrameTime({ target: appointmentAt, instant: appointmentAt - (1 - fraction) * 8 * 60_000 });
-      if (fraction === 1) clearInterval(timer);
-    }, 80);
-    return () => clearInterval(timer);
-  }, [animatePass, appointmentAt, playback]);
-  const mapNow = (animatePass && frameTime?.target === appointmentAt ? frameTime?.instant : undefined)
-    ?? appointmentAt ?? clock.now;
+  const ready = !!example?.instant && mapVisible && mapPainted && gpuReady && cameraReady && !trouble;
+  const playback = useDawnPlayback(dawnDemo, ready, reduceMotion);
+  const mapNow = example?.instant
+    ? example.instant - (1 - playback.progress) * 20 * 60_000
+    : appointmentAt ?? clock.now;
   const mapDayStart = appointment ? startOfZoneDay(mapNow) : clock.dayStart;
   const mapDayLength = appointment ? zoneDayLength(mapDayStart) : clock.dayLength;
   const appointmentFraction = useSharedValue(0);
@@ -1000,7 +985,7 @@ export default function Bonetider() {
   // instant it is already showing, until its own day arrives. On a scrub (same day) the
   // two are always equal and this is exactly today's behaviour.
   const fieldNow =
-    seasonal ? mapNow : fieldDayStart + (mapNow - gridDay);
+    dawnDemo ? mapNow : fieldDayStart + (mapNow - gridDay);
   // What the cards floating on this map are painted with. Derived from the sky at the
   // reader's OWN location for the instant being viewed, so the dock and the nav discs belong
   // to the ground under them at every hour instead of only at noon — see lib/solar/sky-chrome.
@@ -1049,7 +1034,7 @@ export default function Bonetider() {
   // `avoid` keeps each line's pill clear of the user's dot (see buildLines): when a
   // prayer's line sweeps through the user's city the pill would otherwise sit right
   // on the brass dot + city name.
-  const focusPrayer = seasonal ? 'fajr' : offerPreview ? next?.key : undefined;
+  const focusPrayer = dawnDemo ? 'fajr' : offerPreview ? next?.key : undefined;
   const solar = useMemo(() => grid && buildLines(grid, fieldNow, mapPoint, focusPrayer ? [focusPrayer] : undefined),
     [grid, fieldNow, mapPoint, focusPrayer]);
   const prayerLines = useMemo<PrayerLineData[]>(
@@ -1161,7 +1146,7 @@ export default function Bonetider() {
   const cityPin = !cityPreview.returning && cityPreview.destination === cityPreview.shown ? cityPreview.shown : null;
   // Wherever we print a place's name ourselves (FirstCityLabel), the basemap's copy is
   // filtered out, or the two overprint each other.
-  const labelled = seasonal ? DEFAULT_COORDS : firstRun ? place : cityPin;
+  const labelled = dawnDemo ? DEFAULT_COORDS : firstRun ? place : cityPin;
   const mapStyle = useMemo(() => firstRun || labelled ? firstRunMapStyleJsonFor(scheme, opening, labelled)
     : nordicMapStyleJsonFor(scheme), [firstRun, scheme, opening, labelled]);
   const pin = useSharedValue<{ x: number; y: number } | null>(null);
@@ -1871,7 +1856,7 @@ export default function Bonetider() {
         collapsable={false}
         style={StyleSheet.absoluteFill}
         onTouchMove={(e) => {
-          if (firstRun && !seasonal) setMapTakenOver(true);
+          if (firstRun && !dawnDemo) setMapTakenOver(true);
           const tap = dockTap.current;
           if (tap && (e.nativeEvent.touches.length !== 1 ||
             Math.hypot(e.nativeEvent.pageX - tap.x, e.nativeEvent.pageY - tap.y) > 10)) {
@@ -2020,7 +2005,7 @@ export default function Bonetider() {
             selectedId={selectedMosque?.id ?? null}
           />
         )}
-        <LocationLayer point={mapPoint} showQibla={!seasonal && settings.showQibla && !mapLessonPending} />
+        <LocationLayer point={mapPoint} showQibla={!dawnDemo && settings.showQibla && !mapLessonPending} />
       </Map>
       </View>
 
@@ -2102,7 +2087,7 @@ export default function Bonetider() {
           labels={appointment ? solar.labels.filter(l => l.prayer === appointment.key) : solar.labels}
           lines={prayerLines}
           headerBottom={headerBottom}
-          topInset={seasonal ? titleBottom + 10 : insets.top + navLaneTop + 64}
+          topInset={dawnDemo ? titleBottom + 10 : insets.top + navLaneTop + 64}
           dockTravel={firstRun || mapLessonPending ? undefined : dockTravel}
           bottomInset={(firstRun ? readingHeight + insets.bottom : collapsedDock) + 24}
           nextKey={appointment?.key ?? nextKey}
@@ -2144,7 +2129,7 @@ export default function Bonetider() {
             labels={lessonFrame.labels}
             lines={lessonFrame.lines}
             headerBottom={headerBottom}
-            topInset={seasonal ? titleBottom + 10 : insets.top + navLaneTop + 64}
+            topInset={dawnDemo ? titleBottom + 10 : insets.top + navLaneTop + 64}
             bottomInset={dockSlotBottom + 24}
             nextKey={null}
             polarBoundary={lessonFrame.polarBoundary}
@@ -2184,24 +2169,23 @@ export default function Bonetider() {
         </Animated.View>
       )}
       </GlassBackdropTarget>
-      {firstRun && cameraReady && <FirstCityLabel camera={cam} point={mapPoint} name={seasonal ? 'Stockholm' : placeLabel} />}
-      {seasonal ? <Dawn winter={month === 11} reduced={reduceMotion} top={insets.top} onBottom={setTitleBottom} /> : opening && <FirstMapTitle top={insets.top + 8} onBottom={setTitleBottom} />}
-      {opening && appointment && animatePass && <View style={{ position: 'absolute', right: space.lg,
-        bottom: readingHeight + 6, backgroundColor: colors.cardGlass, paddingHorizontal: space.sm, borderRadius: radius.round }}>
-        <FirstRunButton label="Spela upp igen" icon="replay" onPress={() => setPlayback(n => n + 1)} /></View>}
+      {firstRun && cameraReady && <FirstCityLabel camera={cam} point={mapPoint} name={dawnDemo ? 'Stockholm' : placeLabel} />}
+      {dawnDemo ? <Dawn top={insets.top} onBottom={setTitleBottom} /> : opening && <FirstMapTitle top={insets.top + 8} onBottom={setTitleBottom} />}
 
       {/* The one bottom surface: normally next prayer + day scrubber, expandable to the
           full schedule — but for the one landing right after onboarding, the map lesson
           takes this slot instead. Mutually exclusive, so there is never a moment where
           both compete for the same strip of screen. */}
       {firstRun ? (
-        <FirstReading key={replaying ? "replay" : "first"} guided story={seasonal ? {
-            month, examples, place: source === 'default' ? undefined : placeLabel, line: prayerLines.length > 0 && !trouble && mapPainted,
-            select: value => { if (month !== value) { hapticSelection(); setMonth(value); } },
-          } : undefined} onStoryEnd={() => setStoryClosed(true)} opening={opening} active={mapActive} clock={clock} next={next} times={userTimes} tomorrow={tomorrowTimes.fajr}
-          onHeight={setReadingHeight} onModalChange={setFirstRunModalOpen} onLive={() => { setMapTakenOver(true); clock.reset(); }} onRead={() => { setKeepReading(true); setOpenedSchedule(true); setMapTakenOver(false); }}
-          // The camera stays on the reader's place; `moved` offers the way back to Sweden.
-          onDismiss={() => { setKeepReading(false); setFinishedReading(true); setMoved(true); clock.reset(); }} />
+        <FirstReading key={replaying ? "replay" : "first"} direct story={dawnDemo ? {
+            ...playback, date: example?.date ?? '', arrival: example?.time ?? '—', reduced: reduceMotion, ready, time: example?.instant ? formatTime(new Date(mapNow)) : '—',
+            place: source === 'default' ? undefined : placeLabel,
+          } : undefined} onStoryEnd={() => setChoosingCity(true)} opening={opening} active={mapActive} clock={clock} next={next} times={userTimes} tomorrow={tomorrowTimes.fajr}
+          onHeight={setReadingHeight} onModalChange={setFirstRunModalOpen} onLive={() => { setMapTakenOver(true); clock.reset(); }} onRead={() => { setChoosingCity(false); setMapTakenOver(false); }}
+          // Restore the normal framing when the opening sheet leaves.
+          onDismiss={() => { setFinishedReading(true); clock.reset();
+            resetPending.current = true;
+            cameraRef.current?.fitBounds(SWEDEN_BOUNDS, { padding: fitPadding, duration: reduceMotion ? 0 : 350 }); }} />
       ) : mapLessonPending && lesson && lessonCaption ? (
         <MapLessonCard
           fact={lesson.fact}

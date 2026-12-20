@@ -127,7 +127,7 @@ describe('the offline notice', () => {
     expect(screen.getByText(OFFLINE_COPY)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Malmö' }));
     expect(screen.getByText('11:59')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Ställ in widget och påminnelser' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Visa alla bönetider' })).toBeTruthy();
     expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
     expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
     await storage.removeItem('prayerSettings:v1');

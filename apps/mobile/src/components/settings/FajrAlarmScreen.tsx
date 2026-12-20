@@ -1,5 +1,3 @@
-import { PreviewPhoto } from '@/components/intro/PreviewPhoto';
-import { FirstRunButton } from '@/components/intro/FirstRunButton';
 import { SettingsHeader } from './SettingsHeader';
 import { useIsFocused, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -24,9 +22,9 @@ import { Toggle } from './Toggle';
 
 const time = (at: number) => formatTime(new Date(at));
 const date = (at: number) => formatShortDate(new Date(at));
-const leadLabel = (n: number) => n ? n + ' min före' : 'Vid Fajr';
+const leadLabel = (n: number) => n ? n + ' min före' : 'Vid fajr';
 
-export function FajrAlarmScreen({ once = false, onContinue }: { once?: boolean; onContinue?: () => void }) {
+export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
   const c = useSettingsColors();
   const router = useRouter();
   const { settings, update, settingsReady } = useSettings();
@@ -64,12 +62,12 @@ export function FajrAlarmScreen({ once = false, onContinue }: { once?: boolean; 
     : !verified && (skipped || status.confirmed.length || status.active) ? 'Kontrollerar larmet …'
     : isSet ? 'Larm inställt'
     : confirmed ? 'Nästa larm · ' + date(confirmed.at) + ' kl. ' + time(confirmed.at)
-    : planned ? 'Larmet är inte bekräftat' : 'Inget larm inställt';
+    : planned ? 'Larmet är inte bekräftat' : once ? null : 'Inget larm inställt';
   const problem = error || (blocked ? 'Tillåt larm för islam.se i Inställningar på din iPhone.'
     : oldTime ? 'Det tidigare larmet kan fortfarande ringa ' + date(oldTime) + ' kl. ' + time(oldTime) + '.'
     : failed && (skipped || !alarm.daily && !alarm.exception) ? 'Larmet kan fortfarande ringa. Kontrollera igen.'
     : failed ? 'Larmet kunde inte bekräftas. Försök igen.'
-    : !preview || status.issue === 'missing' ? 'Ingen beräknad Fajr-tid de närmaste 30 dagarna.'
+    : !preview || status.issue === 'missing' ? 'Ingen beräknad tid för fajr de närmaste 30 dagarna.'
     : once && consumed ? ''
     : wake <= now ? 'Den tiden har passerat. Välj en senare tid.'
     : status.issue === 'limited' ? 'Bara en del av larmen kunde ställas in.' : '');
@@ -104,54 +102,43 @@ export function FajrAlarmScreen({ once = false, onContinue }: { once?: boolean; 
     </View>
   );
   const saveOnce = () => { if (next) save({ exception: { day: next.day, lead } }, true); };
-  const action = once ? (!existing ? 'Väck mig till Fajr' : 'Ändra bara denna gång')
+  const action = once ? (!existing ? 'Ställ in larm' : 'Spara för denna gång')
     : alarm.daily ? 'Spara tid' : 'Spara tid utan att aktivera';
   const showAction = (changed || (once && !existing && !skipped)) && !blocked && !(once && consumed);
   const disabled = unavailable || !wake || wake <= now;
   const regular = !once && alarm.daily && !!exception;
-  const wakeLabel = changed ? 'Förhandsvisning' : regular ? 'Ordinarie tid' : 'Väckning';
+  const wakeLabel = changed ? 'Förhandsvisning' : regular ? 'Ordinarie tid' : '';
   const prayerTime = preview && date(wake) !== date(preview.fajr)
     ? date(preview.fajr) + ' kl. ' + time(preview.fajr)
     : preview && time(preview.fajr);
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      {onContinue ? null : once ? <ModalBar variant="close" fallback="/bonetider" /> : <SettingsHeader title="Fajr-larm" />}
+      {once ? <ModalBar variant="close" fallback="/bonetider" /> : <SettingsHeader title="Fajr-larm" />}
       <ScrollView contentContainerStyle={styles.content}>
-        {onContinue && <>
-          <Text accessibilityRole="header" style={[type.introTitle, { color: c.text }]}>Vakna till Fajr</Text>
-          <View style={{ overflow: 'hidden', borderRadius: radius.lg, aspectRatio: 2 }}>
-            <PreviewPhoto scene="alarm" testID="alarm-preview-photo" />
-          </View>
-          <Text style={[type.body, { color: c.textMuted }]}>Larmet följer tiden för Fajr varje morgon. Du kan också ställa det upp till en timme tidigare.</Text>
-        </>}
         <View style={styles.heading}>
-          {once && <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>Nästa Fajr</Text>}
+          {once && <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>Nästa fajr</Text>}
           <Text style={[type.body, { color: c.textMuted }]}>{label}{wake ? ' · ' + date(wake) : ''}</Text>
         </View>
 
         <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
           <View style={styles.hero}>
-            <View style={styles.line}>
-              <Icon name="alarm" size={16} color={c.accent} />
-              <Text style={[type.label, mono, styles.center, { color: c.accent }]}>
-                {wakeLabel}{prayerTime && lead > 0 ? ' · Fajr ' + prayerTime : ''}
+            {(wakeLabel || (prayerTime && lead > 0)) && (
+              <Text style={[type.label, styles.center, { color: c.textMuted }]}>
+                {[wakeLabel, prayerTime && lead > 0 ? (wakeLabel ? 'fajr ' : 'Fajr ') + prayerTime : ''].filter(Boolean).join(' · ')}
               </Text>
-            </View>
+            )}
             <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.time, { color: c.text }]}>
               {wake ? time(wake) : '–'}
             </Text>
-            <View style={[styles.line, styles.status, { backgroundColor: isSet ? c.highlightSoft : c.accentSoft }]}>
-              {isSet && <Icon name="checkCircle" size={16} color={c.highlightText} />}
-              <Text style={[type.label, styles.center, { color: isSet ? c.text : c.onAccentSoft }]}
-                accessibilityLiveRegion="polite">
-                {confirmation}
-              </Text>
-            </View>
+            {!problem && !!confirmation && (
+              <Text style={[type.label, styles.center, { color: isSet ? c.accent : c.textMuted }]}
+                accessibilityLiveRegion="polite">{confirmation}</Text>
+            )}
           </View>
-          <Stepper label="Väck mig" min={0} max={60} step={5} value={lead} format={leadLabel}
+          <Stepper label="Väckning" min={0} max={60} step={5} value={lead} format={leadLabel}
             divider onChange={value => { setError(''); setDraft(value); }} />
-          {!onContinue && !once && <Toggle divider label="Varje dag" value={alarm.daily}
+          {!once && <Toggle divider label="Varje dag" value={alarm.daily}
             disabled={unavailable || (!alarm.daily && (blocked || !preview))}
             onValueChange={daily => save({ daily, lead, exception: daily ? alarm.exception : null }, daily)} />}
         </View>
@@ -164,7 +151,7 @@ export function FajrAlarmScreen({ once = false, onContinue }: { once?: boolean; 
         )}
         {blocked && <NavRow variant="external" label="Öppna Inställningar" onPress={() => void Linking.openSettings()} />}
         {failed && <NavRow variant="action" label="Försök igen" onPress={() => void syncPrayerNotifications(coords, settings)} />}
-        {!onContinue && showAction && (
+        {showAction && (
           <Pressable accessibilityRole="button" disabled={disabled}
             accessibilityState={{ disabled, busy: pending }}
             onPress={once ? saveOnce : () => save({ lead })}
@@ -172,9 +159,9 @@ export function FajrAlarmScreen({ once = false, onContinue }: { once?: boolean; 
             <Text style={[type.bodyStrong, styles.center, { color: c.onAccent }]}>{action}</Text>
           </Pressable>
         )}
-        <Text style={[type.caption, styles.note, { color: c.textMuted }]}>
+        {!once && <Text style={[type.caption, styles.note, { color: c.textMuted }]}>
           Larmet ljuder även i tyst läge och när Fokus är aktiverat. Du kan snooza i 5 minuter.
-        </Text>
+        </Text>}
         {once && status.active && !alarm.daily && alarm.exception && <NavRow variant="action"
           label="Stäng av pågående larm" onPress={() => save({ exception: null })} />}
         {once && <SettingSection>
@@ -185,18 +172,13 @@ export function FajrAlarmScreen({ once = false, onContinue }: { once?: boolean; 
           <NavRow label="Dagligt larm" value={alarm.daily ? leadLabel(alarm.lead) : 'Av'}
             divider={alarm.daily || !!exception} onPress={() => router.dismissTo('/(settings)/fajr')} />
         </SettingSection>}
-        {!onContinue && !once && next && <SettingSection>
-          <NavRow label="Nästa Fajr" value={date(next.fajr)} onPress={() => router.push('/fajr-larm')} />
+        {!once && next && <SettingSection>
+          <NavRow label="Nästa fajr" value={date(next.fajr)} onPress={() => router.push('/fajr-larm')} />
         </SettingSection>}
         {!once && last && alarm.daily && !failed && (
           <Text style={[type.caption, { color: c.textMuted }]}>Larm inställda till och med {date(last.at)}. Öppna appen regelbundet för att fylla på med nya tider.</Text>
         )}
       </ScrollView>
-      {onContinue && <View style={{ paddingHorizontal: space.xl }}>
-        {alarm.daily && !changed ? <FirstRunButton filled label="Visa dagens bönetider" onPress={onContinue} /> :
-          <FirstRunButton filled label={alarm.daily ? 'Spara tid' : 'Aktivera Fajr-larm'}
-            disabled={unavailable || blocked || !preview} onPress={() => save({ daily: true, lead }, true)} />}
-      </View>}
     </View>
   );
 }
@@ -206,13 +188,6 @@ const styles = StyleSheet.create({
   heading: { gap: space.xs },
   card: { borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
   hero: { alignItems: 'center', padding: space.lg, gap: space.xs },
-  line: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  status: {
-    marginTop: space.xs,
-    borderRadius: radius.lg,
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm,
-  },
   notice: { flexDirection: 'row', gap: space.sm, padding: space.md, borderRadius: radius.md },
   note: { marginHorizontal: space.xs, marginBottom: space.sm },
   time: { ...type.readout, ...mono, letterSpacing: -1 },
