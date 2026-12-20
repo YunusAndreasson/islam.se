@@ -499,9 +499,6 @@
 	text-transform: none;
 	letter-spacing: 0.01em;
 }
-.front .nyhet--rail {
-	border-block-start: 0;
-}
 /* The smallest phones (under 360px) cannot carry wordmark + »Maghrib 18:33« + Meny on
    one row: they needed 312px of 270 and the mast broke onto two lines, 130px tall,
    at 320 and 340px (measured 2026-09-27; it predates the larger wordmark). There the

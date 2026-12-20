@@ -212,7 +212,7 @@ describe("raden", () => {
 	it("gives /nyheter/ a clock column ahead of the notice", () => {
 		const html = radHtml(nyhet(), { variant: "full", now: NU });
 		expect(html).toContain(
-			'<div class="nyhet-tid"><time class="nyhet-klocka" datetime="2026-08-22T13:00:00.000Z">15:00</time><span class="nyhet-kategori">Politik</span></div>',
+			'<div class="nyhet-tid"><time class="nyhet-klocka" datetime="2026-08-22T13:00:00.000Z">15:00</time><span class="nyhet-kategori">Politik</span>',
 		);
 		expect(html.indexOf("nyhet-tid")).toBeLessThan(html.indexOf("nyhet-titel"));
 	});
@@ -249,6 +249,55 @@ describe("raden", () => {
 		const html = radHtml(nyhet({ kalla: null }), { variant: "full", now: NU });
 		expect(html).toContain("nyhet-titel");
 		expect(html).toContain("Dela");
+	});
+
+	it("gives only the lead an escaped opening excerpt", () => {
+		const lead = nyhet({ stycken: [`[Iran](country:IR) <b>nytt</b> ${"ord ".repeat(80)}`] });
+		const html = listaHtml([lead, nyhet({ stycken: ["Andra texten"] })], { now: NU });
+		expect(html.match(/nyhet-ingress/g)).toHaveLength(1);
+		expect(html).toContain("Iran &lt;b&gt;nytt&lt;/b&gt;");
+		expect(html).toContain("ord…</p>");
+		expect(html).not.toContain("Andra texten");
+		expect(listaHtml([nyhet({ stycken: [] })])).not.toContain("nyhet-ingress");
+	});
+
+	it("gives each located report its own globe across the day boundary", () => {
+		const rows = [
+			nyhet({ lat: 0, lng: 0 }),
+			nyhet({ slug: "igar", datum: "2026-08-21T19:56:00Z" }),
+		];
+		const html = listaHtml(rows, { variant: "full", now: NU });
+		expect(html.match(/nyhet-glob/g)).toHaveLength(2);
+		expect(html).toContain('data-lat="35.6892" data-lng="51.389"');
+		expect(html).toContain('data-lat="0" data-lng="0"');
+		expect(listaHtml(rows, { variant: "rail", now: NU })).not.toContain("nyhet-glob");
+	});
+
+	it("omits a locator without a named, valid position", () => {
+		for (const missing of [
+			{ plats: null },
+			{ lat: null },
+			{ lng: null },
+			{ lat: -91 },
+			{ lng: 181 },
+		]) {
+			expect(listaHtml([nyhet(missing)], { variant: "full", now: NU })).not.toContain("nyhet-glob");
+		}
+	});
+
+	it("indexes up to ten headlines and keeps all reports in the feed", () => {
+		const rows = Array.from({ length: 12 }, (_, i) =>
+			nyhet({ slug: `test-${i}`, titel: "[Iran](country:IR) <test>" }),
+		);
+		const opts = { variant: "full", now: NU } as const;
+		expect(listaHtml(rows.slice(0, 3), opts)).not.toContain("<nav");
+		expect(listaHtml(rows.slice(0, 4), opts)).toContain("<nav");
+		const html = listaHtml(rows, opts);
+		const index = html.slice(0, html.indexOf("</nav>"));
+		expect(index.match(/href="#nyhet-/g)).toHaveLength(10);
+		expect(index).toContain('href="#nyhet-test-9"');
+		expect(index).toContain("Iran &lt;test&gt;");
+		expect(html.match(/class="nyhet nyhet--full"/g)).toHaveLength(12);
 	});
 
 	it("renders a list of rows", () => {

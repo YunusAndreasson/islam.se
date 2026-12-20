@@ -104,22 +104,6 @@ export const FEED_URL = "https://zuhd.news/api/sv/feed.json";
  *  evening still resolves this morning; the list only ever shows a day. */
 export const FONSTER_H = 24;
 
-/** How many the front page's bar shows.
- *
- *  Six, two to each third of the canvas (product decision, 2026-10-11). It was twelve,
- *  measured to fill a rail beside Ämnen to the last pixel — which made twelve bold
- *  world-politics headlines the loudest thing beside the essays, on a page whose
- *  subject is not the news — then five in a column (2026-09-25), then three in one row
- *  (2026-10-10). Three looked right and counted wrong: "i have never seen a site with
- *  that few items … either more or only one with a link to the news feed" (user
- *  review). A »senaste nytt« block is five or six rows wherever a Swedish reader has
- *  met one (DN, SvD, SVT), so three read as a list that had been cut off rather than as
- *  a selection. Six keeps the bar's shape, one line a headline on the page's thirds,
- *  and is the count that says »a day's news«. »Alla nyheter →« in its head row carries
- *  the ~55 a day zuhd publishes.
- *
- *  On a thin day the window holds fewer and the bar shows fewer — which is honest,
- *  and is why the count is a ceiling rather than a target. */
 export const RAIL_ANTAL = 6;
 
 /** @type {Record<string, string>} */
@@ -287,24 +271,11 @@ function forstaStycket(stycke, plats, text) {
 }
 
 /**
- * One row.
- *
- * `variant: "rail"` is the bar on the front page: a headline and, under it, when.
- * No summary, no source, no body. It is a *list of what has happened*, six
- * notices on the page's thirds, and each headline links inward to /nyheter/
- * where the notice can be read. (The category is in the markup and the bar does
- * not show it: six rows in time order need no second sort key.)
- *
- * `variant: "full"` is that reading surface, where the whole article is four
- * short paragraphs and there is nothing to click through to; the row *is* the
- * article. This is what "nyheten displays på islam.se" means in practice — the
- * reader never has to leave to read the news.
- *
  * @param {Nyhet} a
- * @param {{variant?: "rail"|"full", now?: number}} [opts]
+ * @param {{variant?: "rail"|"full", lead?: boolean, now?: number}} [opts]
  * @returns {string}
  */
-export function radHtml(a, { variant = "rail", now = Date.now() } = {}) {
+export function radHtml(a, { variant = "rail", lead = false, now = Date.now() } = {}) {
 	const t = tidsetiketter(a, now);
 	const kategori = KATEGORI_SV[a.kategori ?? ""] ?? null;
 	/** @param {unknown} s */
@@ -315,16 +286,6 @@ export function radHtml(a, { variant = "rail", now = Date.now() } = {}) {
 	const titel = text(a.titel ?? "");
 
 	if (variant === "rail") {
-		// The front page's bar: a headline and when. Nothing else, and deliberately —
-		// it is a glance at the day, not a summary. The headline links INWARD, to the
-		// notice on /nyheter/, because the news is read here.
-		// No relative time either: a bare HH:MM is what a Swedish reader expects of
-		// a "senaste nytt" column, and it needs no re-labelling as it ages.
-		//
-		// Except across midnight. The column is a day long, so its last rows are
-		// yesterday's, and a bare clock runs 00:03 then 21:56 — the same backwards
-		// sequence the day headings fix on /nyheter/. Here there is no room for a
-		// heading, so the day rides on the stamp itself: »I går 21:56«.
 		const dag = dagnyckel(tid(a)) === dagnyckel(now) ? "" : `${dagetikett(tid(a), now)} `;
 		const meta = [
 			`<time class="nyhet-klocka" datetime="${esc(t.datetime)}">${esc(dag)}${esc(t.klocka)}</time>`,
@@ -332,13 +293,13 @@ export function radHtml(a, { variant = "rail", now = Date.now() } = {}) {
 		]
 			.filter(Boolean)
 			.join(' <span class="nyhet-skiljetecken" aria-hidden="true">·</span> ');
-		// The headline, then its stamp under it: the order every item on the front page
-		// has (a title and a meta line), and the one that gives the headline the whole
-		// width of its column. With the clock in front of it a third of the canvas left
-		// a headline 305px and one in ten ended in an ellipsis (nyheter.css).
+		const ingress = lead ? plattaLandslankar(a.stycken[0]).trim() : "";
+		const kort =
+			ingress.length > 180 ? `${ingress.slice(0, 180).replace(/\s+\S*$/, "")}…` : ingress;
 		return (
 			'<li class="nyhet nyhet--rail">' +
 			`<h3 class="nyhet-titel"><a href="/nyheter/#nyhet-${esc(a.slug)}">${titel}</a></h3>` +
+			(kort ? `<p class="nyhet-ingress">${esc(kort)}</p>` : "") +
 			`<p class="label nyhet-meta">${meta}</p>` +
 			"</li>"
 		);
@@ -360,10 +321,17 @@ export function radHtml(a, { variant = "rail", now = Date.now() } = {}) {
 	// timmar sedan" tells the reader nothing they cannot see, and it was the widest
 	// and loudest thing on the line. Freshness is stated once, at the top of the
 	// page, by `statusHtml`.
+	const { lat, lng } = a;
+	const glob =
+		a.plats && lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+			? `<svg class="nyhet-glob" aria-hidden="true" viewBox="0 0 100 100" data-lat="${esc(lat)}" data-lng="${esc(lng)}">` +
+				'<circle cx="50" cy="50" r="49"/><path/><circle cx="50" cy="50" r="4.5"/></svg>'
+			: "";
 	const tidkolumn =
 		'<div class="nyhet-tid">' +
 		`<time class="nyhet-klocka" datetime="${esc(t.datetime)}">${esc(t.klocka)}</time>` +
 		(kategori ? `<span class="nyhet-kategori">${esc(kategori)}</span>` : "") +
+		glob +
 		"</div>";
 
 	const brodtext = (a.stycken ?? [])
@@ -392,7 +360,7 @@ export function radHtml(a, { variant = "rail", now = Date.now() } = {}) {
 		`<li class="nyhet nyhet--full" id="nyhet-${esc(a.slug)}">` +
 		tidkolumn +
 		'<div class="nyhet-kropp">' +
-		`<h3 class="nyhet-titel">${titel}</h3>` +
+		`<h4 class="nyhet-titel">${titel}</h4>` +
 		brodtext +
 		fot +
 		"</div>" +
@@ -449,6 +417,23 @@ export function statusHtml(artiklar, now = Date.now()) {
 	);
 }
 
+/** @param {Nyhet[]} artiklar @param {number} now */
+function rubrikerHtml(artiklar, now) {
+	if (artiklar.length < 4) return "";
+	const links = artiklar.slice(0, 10).map((a) => {
+		const t = tidsetiketter(a, now);
+		const dag =
+			dagnyckel(tid(a)) === dagnyckel(now) ? "" : `<small>${esc(dagetikett(tid(a), now))}</small>`;
+		return `<li><a data-astro-reload href="#nyhet-${esc(a.slug)}"><time datetime="${esc(t.datetime)}">${dag}${esc(t.klocka)}</time><span>${esc(plattaLandslankar(a.titel))}</span></a></li>`;
+	});
+	return (
+		'<nav class="nyheter-indexlista" aria-label="Senaste nytt">' +
+		"<h3>Senaste nytt</h3>" +
+		'<button type="button" aria-expanded="false" aria-controls="nyheter-rubriker" hidden>Visa rubriker</button>' +
+		`<ol id="nyheter-rubriker">${links.join("")}</ol></nav>`
+	);
+}
+
 /**
  * The whole list.
  *
@@ -465,7 +450,8 @@ export function statusHtml(artiklar, now = Date.now()) {
  */
 export function listaHtml(artiklar, opts = {}) {
 	const { variant = "rail", now = Date.now() } = opts;
-	if (variant !== "full") return artiklar.map((a) => radHtml(a, opts)).join("");
+	if (variant !== "full")
+		return artiklar.map((a, i) => radHtml(a, { ...opts, lead: i === 0 })).join("");
 
 	/** @type {{nyckel: string, ms: number, rader: Nyhet[]}[]} */
 	const dagar = [];
@@ -480,7 +466,7 @@ export function listaHtml(artiklar, opts = {}) {
 		else dagar.push({ nyckel, ms, rader: [a] });
 	}
 
-	return dagar
+	const flode = dagar
 		.map(
 			(d) =>
 				'<section class="nyheter-dag">' +
@@ -494,4 +480,5 @@ export function listaHtml(artiklar, opts = {}) {
 				"</section>",
 		)
 		.join("");
+	return `${rubrikerHtml(artiklar, now)}<div class="nyheter-flode">${flode}</div>`;
 }

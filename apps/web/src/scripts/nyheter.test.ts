@@ -104,25 +104,51 @@ describe("news navigation lifecycle", () => {
 		expect(page.fetch).not.toHaveBeenCalled();
 	});
 
-	it("removes the departed news page's highlight listeners", async () => {
+	it("disconnects globe observation and highlight listeners when leaving the news page", async () => {
 		vi.resetModules();
 		const item = {
 			scrollIntoView: vi.fn(),
 			classList: { add: vi.fn(), remove: vi.fn() },
 		};
-		const full = Object.assign(new EventTarget(), { dataset: { nyheterKalla: "edge" } });
+		const button = Object.assign(new EventTarget(), {
+			hidden: true,
+			getAttribute: () => "false",
+			setAttribute: vi.fn(),
+		});
+		const globe = {};
+		const observe = vi.fn();
+		const disconnect = vi.fn();
+		class Observer {
+			observe = observe;
+			disconnect = disconnect;
+		}
+		vi.stubGlobal("IntersectionObserver", Observer);
+		const full = Object.assign(new EventTarget(), {
+			dataset: { nyheterKalla: "edge" },
+			querySelectorAll: () => [globe],
+			querySelector: (selector: string) => (selector.includes("button") ? button : null),
+		});
 		const document = Object.assign(new EventTarget(), {
 			querySelector: (selector: string) => (selector.includes('"full"') ? full : null),
 			querySelectorAll: () => [],
 			getElementById: () => item,
 		});
-		const window = new EventTarget();
+		const window = Object.assign(new EventTarget(), { IntersectionObserver: Observer });
 		vi.stubGlobal("document", document);
 		vi.stubGlobal("window", window);
 		vi.stubGlobal("location", { hash: "#nyhet-test-news" });
 		await import("./nyheter");
 		expect(item.classList.add).toHaveBeenCalledWith("nyhet--utpekad");
+		expect(observe).toHaveBeenCalledWith(globe);
+		expect(button.hidden).toBe(false);
+		button.dispatchEvent(new Event("click"));
+		expect(button.setAttribute).toHaveBeenCalledWith("aria-expanded", "true");
+		window.dispatchEvent(new Event("hashchange"));
+		expect(item.scrollIntoView).toHaveBeenCalledTimes(2);
 		document.dispatchEvent(new Event("astro:before-swap"));
+		expect(disconnect).toHaveBeenCalledOnce();
+		window.dispatchEvent(new Event("hashchange"));
+		expect(item.scrollIntoView).toHaveBeenCalledTimes(2);
 		for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
 			window.dispatchEvent(new Event(type));
 		}

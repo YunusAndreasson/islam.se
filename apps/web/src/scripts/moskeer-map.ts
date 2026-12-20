@@ -822,13 +822,20 @@ async function mount(sig: AbortSignal) {
 
 	// ── Wire events ──────────────────────────────────────────────────────────────────
 
+	function pointCoordinates(feature: MapGeoJSONFeature): [number, number] | null {
+		if (feature.geometry.type !== "Point") return null;
+		const [lng, lat] = feature.geometry.coordinates;
+		return lng === undefined || lat === undefined ? null : [lng, lat];
+	}
+
 	/** Pointer cursor + name chip for whatever is under the mouse — a mosque dot or a grave. */
 	function showHoverName(f: MapGeoJSONFeature | undefined) {
 		map.getCanvas().style.cursor = "pointer";
 		if (!(hoverPopup && f)) return;
 		const name = f.properties?.name as string | undefined;
 		if (!name) return;
-		const coords = (f.geometry as { coordinates: [number, number] }).coordinates;
+		const coords = pointCoordinates(f);
+		if (!coords) return;
 		hoverPopup
 			.setLngLat(coords)
 			.setHTML(`<span class="mk-hover-name">${escapeXml(name)}</span>`)
@@ -980,7 +987,9 @@ async function mount(sig: AbortSignal) {
 		// Cluster click → zoom to expand.
 		map.on("click", "mk-clusters", async (e) => {
 			const f = e.features?.[0];
-			if (f?.geometry.type !== "Point") return;
+			if (!f) return;
+			const coords = pointCoordinates(f);
+			if (!coords) return;
 			const clusterId = f?.properties?.cluster_id;
 			if (clusterId == null) return;
 			const src = map.getSource("mosques") as GeoJSONSource;
@@ -988,7 +997,6 @@ async function mount(sig: AbortSignal) {
 			try {
 				const zoom = await src.getClusterExpansionZoom(clusterId);
 				if (sig.aborted || revision !== sourceRevision) return;
-				const coords: [number, number] = [f.geometry.coordinates[0], f.geometry.coordinates[1]];
 				map.easeTo({ center: coords, zoom, duration: reduceMotion ? 0 : 350 });
 			} catch {
 				/* ignore */

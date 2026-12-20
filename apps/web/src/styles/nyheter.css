@@ -1,239 +1,81 @@
-/* The news vocabulary.
-   ============================================================================
-   Global rather than component-scoped, because these rows are built in
-   JavaScript — in the browser for the front-page sidolinje, in a Worker for
-   /nyheter/ — and Astro's scoped styles key on a build-time attribute that a
-   `document.createElement` row will never carry.
-
-   Imported from the two surfaces that use it rather than from Base.astro:
-   `inlineStylesheets: "always"` puts every global stylesheet into every one of
-   the ~2 100 built pages, and a news column that appears on two of them has no
-   business in the bytes of the other 2 098.
-
-   ── The one load-bearing decision ─────────────────────────────────────────
-   The whole block is set in `--font-heading` (Source Sans 3), not the Literata
-   the site writes its own essays in. That is the register signal, and it is
-   doing the work a disclaimer would otherwise have to do: the reader should
-   know at a glance, without being told, that this material is reported
-   elsewhere and is not islam.se speaking. It also happens to be the face
-   zuhd.news sets its entire site in, so the column quotes its source visually. */
-
-.nyheter-lista {
-	font-family: var(--font-heading);
+/* Shared news typography. Keep the clocks at a fixed width in both lists. */
+.nyheter-lista,
+.nyheter-indexlista ol {
+	list-style: none;
 	margin: 0;
 	padding: 0;
 }
 
-.nyhet {
-	padding-block: var(--space-unit);
-	border-block-start: var(--border-row);
+.nyhet,
+.nyheter-indexlista,
+.nyheter-huvud,
+.nyhetsremsa-huvud {
+	font-family: var(--font-heading);
 }
 
-.nyhet:first-child {
-	border-block-start: 0;
-	padding-block-start: 0;
+.nyhet,
+.nyhet-kropp,
+.nyheter-indexlista a {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
 }
 
-/* Meta line — clock and category, on the sidolinje only.
-   ============================================================================
-   /nyheter/ no longer emits one: its clock moved into a column of its own (see
-   the news-day index below), which is a promotion this rung could not give it.
-   ============================================================================
-   These are three different kinds of fact and they are set as three, because
-   the first draft set them as one: `.label` put all of them in tracked
-   uppercase at the same size and ink, so a ten-row column carried twenty
-   equally-loud small-caps tokens and the reader had to read the whole line to
-   find the one they wanted.
-
-     clock      data      — tabular, untracked, the darkest of the three. It is
-                            the spine of a news-day index, and letterspacing
-                            digits makes numbers harder to read, not easier.
-     freshness  prose     — sentence case. "för 1 timme sedan" is a sentence,
-                            and setting it in caps makes it shout a detail.
-     category   label     — the only one that is genuinely a label, so it is the
-                            only one that keeps caps and tracking. Smallest and
-                            lightest: it is the least useful field when scanning
-                            a column that is already sorted by time. */
-.nyhet-meta {
-	margin: 0 0 0.35rem;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4ch;
-	align-items: baseline;
-	/* Override `.label`: the line is a composition of three registers now, and
-	   the class only supplies the family and the base size. */
-	text-transform: none;
-	letter-spacing: 0;
-}
-
-.nyhet-klocka {
+.nyhet time,
+.nyheter-indexlista time,
+.nyheter-status {
 	font-variant-numeric: tabular-nums lining-nums;
-	color: var(--text-meta);
-}
-
-.nyhet-relativ {
-	color: var(--color-muted);
-}
-
-/* A notice's category in sentence case, on /nyheter/ as on the front page (editorial.css):
-   capitals name a section or a kind, and a feed's tag is neither (2026-11-20). */
-.nyhet-kategori {
-	letter-spacing: 0.01em;
-	/* A step, not an em fraction of the clock: an off-scale literal is how the
-	   smallest type drifts off the ladder. --step--4 is the text floor (tokens.css);
-	   this stood at --step--5, 10.5px, the smallest words on the front page. */
-	font-size: var(--step--4);
-	color: var(--color-muted);
-}
-
-.nyhet-skiljetecken {
-	color: var(--color-muted);
 }
 
 .nyhet-titel {
-	/* The sans ladder is cap-matched to the serif one (×1.0606), so this is the
-	   sans equivalent of --step-1 — the same rank as an archive title, which is
-	   what a news headline is here. Never the essay rank above it. */
-	font-family: var(--font-heading);
-	font-size: var(--step-1-sans);
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--step-1);
 	font-weight: 600;
-	line-height: 1.2;
-	/* No negative tracking. --tracking-display is declared for --step-3 and
-	   above; a headline at 24px that tightens is off-system, and at the rail's
-	   17px it costs legibility for nothing. */
-	margin: 0 0 0.4rem;
+	line-height: 1.24;
 	color: var(--text-strong);
 	text-wrap: balance;
 }
 
-.nyhet p:not(.nyhet-meta):not(.nyhet-fot) {
-	font-family: var(--font-heading);
-	/* --step--2 is the token's own "dense prose: descriptions, table cells" rung,
-	   and it was wrong here: /nyheter/ is a reading surface, not a caption. The
-	   body sits one rung up, which also puts the headline-to-body ratio at 1.43
-	   (24.2 → 16.9) instead of 1.6 — close enough to read as one block of text
-	   rather than a title with a footnote under it. The rail keeps the smaller
-	   rungs; it is an index and shows no body at all. */
-	font-size: var(--step--1);
-	line-height: 1.55;
-	color: var(--text-body);
-	margin: 0 0 0.6rem;
-	max-inline-size: var(--content-width);
-}
-
-/* The foot carries a fact and a control, and they used to be typeset as the
-   same thing — »DEUTSCHE WELLE · DELA«, one rung, one ink, one register — so the
-   reader had to click one to learn which was which. The source is now plain
-   prose with no signifier on it at all; "Dela" keeps the underline, because an
-   underline in running text is the one signifier every reader already knows. */
-.nyhet-fot {
-	margin: var(--space-half) 0 0;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5ch;
-	align-items: baseline;
-	font-family: var(--font-heading);
-	font-size: var(--step--3);
-	color: var(--color-muted);
-}
-
-.nyhet-kalla {
-	font-style: normal;
-	color: var(--text-quiet);
-}
-
-/* The dateline. Swedish news sets the place in bold followed by a full stop —
-   »Kryvyj Rih.« — where the English wire uses »Kryvyj Rih — «. Weight and ink
-   only: it is the same sentence, and a size change would make it a heading. */
-.nyhet-plats {
-	/* Weight only — the ink is the paragraph's own.
-	   At --text-strong it was bold AND darker, two levers at once, directly under
-	   a 24.2px semibold headline: two full-strength semibolds stacked four lines
-	   apart, and the dateline read as a sub-headline rather than as the first
-	   words of the sentence it belongs to. A dateline is set inside the paragraph,
-	   not above it. */
-	font-weight: 600;
+.nyhet-titel a,
+.nyheter-indexlista a {
 	color: inherit;
+	text-decoration: none;
 }
 
-/* Share. An anchor to the notice's own fragment, upgraded by script to a native
-   share or a clipboard copy — so it works, quietly, either way. */
-.nyhet-dela {
-	/* The same ink as the source beside it. It had been a rung lighter, which put
-	   the page's only per-notice control below its provenance note in the visual
-	   order — the underline is what separates them, not a difference in ink. */
-	color: var(--text-quiet);
+.nyhet-titel a:is(:hover, :focus-visible),
+.nyheter-indexlista a:is(:hover, :focus-visible) span {
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
-	text-underline-offset: var(--underline-offset);
-	transition: color var(--dur-fast) var(--ease-standard);
-	/* WCAG 2.5.8: the label sits at --step--3 and would otherwise be a ~17px
-	   target. The negative margin gives the padding back to the baseline. */
-	display: inline-flex;
-	align-items: center;
-	padding-block: 0.35rem;
-	margin-block: -0.35rem;
+	text-underline-offset: var(--underline-offset-title);
 }
 
-/* Hover takes the accent, as every other interactive text on the site does. It
-   used to take the brass, which is the map's data mark: 3.02:1 on the light ground
-   (under AA for this 13px label) and the only hover on the site in a fifth colour. */
-.nyhet-dela:hover,
-.nyhet-dela:focus-visible {
-	color: var(--color-accent);
+.nyhet-meta,
+.nyhet-fot,
+.nyhet-tid {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.6ch;
+	margin: 0;
+	color: var(--text-meta);
+	font-size: var(--step--3);
+	letter-spacing: normal;
+	text-transform: none;
 }
 
-/* ── The front page's news bar ─────────────────────────────────────────────
-   Six notices, a headline and its stamp under it, two to each of the page's thirds,
-   under a hairline at the foot of the lead (Nyheter.astro says why there, and why six).
+.nyhet-klocka {
+	font-weight: 600;
+	color: var(--text-body);
+}
 
-   ITS HEIGHT IS KNOWN BEFORE THE NEWS IS. The rows come from a fetch, and a bar that
-   appeared when the fetch landed would push the essays down under the reader's eyes
-   on any screen that shows them beside the lead. So the bar holds its place from the
-   first paint and is only made visible when it has rows: in columns each headline is
-   exactly one line, so the place it holds is the place it takes. In one column a long
-   headline takes a second line instead (see »One column« below for why it may). Three
-   states, on `data-lage`:
-
-     vantar  — in the layout, not shown. Nothing is announced and nothing is drawn:
-               an empty, headed frame reads as a broken page.
-     klar    — shown.
-     tom     — gone. The fetch failed (a content blocker stopping a cross-origin
-               request to a `.news` domain is enough) or the day is quiet. This is
-               the one case that moves the page, once, for the reader it applies to.
-
-   A reader without scripts never has the place held at all: Base.astro stamps
-   `data-js` on the root before paint, and without it the bar is not in the layout. */
-.nyhetsremsa {
-	/* A notice is a headline's line and a stamp's line, and the air to the next is
-	   less than the two together and more than the step between them, so a stamp
-	   belongs to the headline over it. */
-	--remsa-titel: 1.25rem;
-	--remsa-stampel: 1.125rem;
-	--remsa-gap: 0.875rem;
-	/* How many rows the six notices take: six in one column, three on halves, two on
-	   thirds. The place the bar holds before the news arrives is counted from it. */
-	--remsa-rader: 6;
-	margin-block: var(--space-unit) 0;
-	/* One rule, over it: the grammar every section on the page's paper opens with (rule,
-	   kicker row, content; editorial.css, »A rule opens a section«). It stood between two
-	   until 2026-10-10. The lower one then lay between the last headline and the next
-	   section's label, and belonged to both: with the label drawn up under it the bar and
-	   the essays read as one block, and with the label a section space below it the page
-	   had one section that opened without a rule of its own. Now what stands under a
-	   rule belongs to that rule's label, down to the next rule, everywhere. */
-	padding-block: var(--space-half) 0;
+/* Front page */
+.nyhetsremsa,
+.nyheter-sektion {
 	border-block-start: var(--border-rule);
-	font-family: var(--font-heading);
 }
 
-/* Where the mast's links are folded away the six doorways follow the bar directly, under
-   a rule of their own: the last notice needs the air over that rule that the first
-   has under the bar's. */
-@media (width <= 56.25rem) {
-	.nyhetsremsa {
-		padding-block-end: var(--space-half);
-	}
+.nyhetsremsa {
+	margin-block-start: var(--space-unit);
 }
 
 :root:not([data-js]) .nyhetsremsa,
@@ -243,364 +85,240 @@
 
 .nyhetsremsa[data-lage="vantar"] {
 	visibility: hidden;
+	min-block-size: 40rem;
 }
 
-/* The head row: the name, where it comes from, and the way on — the row every
-   movement on the page opens with. */
-.nyhetsremsa-huvud {
+.nyhetsremsa-huvud,
+.nyheter-huvud {
 	display: flex;
 	align-items: baseline;
-	gap: var(--space-control);
+	flex-wrap: wrap;
+	gap: 0.25rem var(--space-half);
+	padding-block: 0.7rem;
 }
 
-.nyhetsremsa-huvud .home-kicker {
+/* Use the text baseline for the row, keeping the decorative dot centered. */
+:is(.nyhetsremsa-huvud, .nyheter-huvud) .home-kicker {
+	align-items: baseline;
+}
+
+:is(.nyhetsremsa-huvud, .nyheter-huvud) .home-kicker::before {
+	align-self: center;
+}
+
+.nyhetsremsa-huvud .home-kicker,
+.nyheter-huvud .home-kicker,
+.nyheter-indexlista h3 {
 	margin: 0;
+	font: 600 var(--step-0) / 1.2 var(--font-display);
+	letter-spacing: normal;
+	text-transform: none;
+	color: var(--text-strong);
 }
 
-/* A provenance note, not a label: sentence case at the meta size, beside the name
-   it qualifies (»Nyheter från zuhd.news« read as one phrase). */
 .nyhetsremsa .nyheter-avsandare {
 	margin: 0;
 	font-size: var(--step--3);
-	color: var(--color-muted);
+	color: var(--text-meta);
 }
 
-.nyhetsremsa .home-head-all {
+.nyhetsremsa .home-head-all,
+.nyheter-huvud .nyheter-status {
+	margin: 0;
 	margin-inline-start: auto;
 }
 
-/* The head row is one line at every width. At 320px its three parts need 283px of
-   270 and the credit broke in two under the name (»från / zuhd.news«); there the
-   preposition goes and the name of the source stands beside »Nyheter« on its own. */
-.nyhetsremsa .nyheter-avsandare {
-	white-space: nowrap;
-}
-
-@media (width < 22.5rem) {
-	.nyhetsremsa .nyheter-fran {
+@media (width < 24rem) {
+	.nyheter-fran {
 		display: none;
 	}
 }
 
-.nyhetsremsa .nyheter-lista {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: var(--remsa-gap) var(--grid-gutter);
-	margin-block-start: 0.5rem;
-	/* The rows, held before they arrive. */
-	min-block-size: calc(
-		var(--remsa-rader) *
-		(var(--remsa-titel) + var(--remsa-stampel)) +
-		(var(--remsa-rader) - 1) *
-		var(--remsa-gap)
-	);
+.nyhet--rail {
+	padding-block: 0.85rem;
+	border-block-start: var(--border-row);
 }
 
-/* Shown: the rows are what they are. On a thin day there are fewer than six, and the
-   bar is then as short as its rows. */
-.nyhetsremsa[data-lage="klar"] .nyheter-lista {
-	min-block-size: 0;
+.nyhet--rail .nyhet-titel {
+	font: 600 var(--step-0) / 1.2 var(--font-heading);
+	text-wrap: pretty;
 }
 
-/* A notice: the headline, and its stamp under it.
-
-   It was the clock and then the headline on one line, a wire's row, and the clock took
-   the headline's room: on a third of the canvas a stamp with its day on it (»I går
-   21:56«) left the headline 305px, and one headline in ten of the feed's ended in an
-   ellipsis; with six on the page that was every other visit (measured against 95
-   headlines, 2026-10-11; the longest is 357px). Under each other the headline has its
-   whole column, 373px, and none is cut. It is also the order every other item on the
-   page has, a title and a meta line under it, and it puts the headlines on the page's
-   three column lines, where the rail's titles over them and the cards' under them
-   stand.
-
-   ONE COLUMN. Under 48rem the notices stand under each other and a long headline
-   takes a second line: a phone 360px wide gives it 320px. The bar's height is then not
-   known to the line before the news is, and it need not be: where a headline can wrap
-   the bar stands a screen and more below the first one (y 1 095 at 390 × 844), so the
-   line a long headline adds arrives where nobody is looking. */
-.nyhetsremsa .nyhet {
-	min-inline-size: 0;
-	padding: 0;
-	border: 0;
+.nyhet--rail:first-child .nyhet-titel {
+	font: 600 var(--step-2) / 1.18 var(--font-display);
+	text-wrap: balance;
 }
 
-.nyhetsremsa .nyhet-titel {
-	margin: 0;
-	font-size: var(--step--2);
-	/* 500, not 600: quoted material from another desk, set a weight below the site's
-	   own headlines so the bar does not outshout the essays around it. */
-	font-weight: 500;
-	line-height: var(--remsa-titel);
+.nyhet-ingress {
+	margin: 0.55rem 0 0;
+	font-size: var(--step--1);
+	line-height: 1.4;
+	color: var(--text-body);
+	max-inline-size: 53ch;
 }
 
-.nyhetsremsa .nyhet-titel a {
-	color: var(--text-strong);
-	text-decoration: none;
-	transition: color var(--dur-fast) var(--ease-standard);
+.nyhet--rail .nyhet-meta {
+	margin-block-start: 0.35rem;
 }
 
-.nyhetsremsa .nyhet-titel a:hover,
-.nyhetsremsa .nyhet-titel a:focus-visible {
-	color: var(--color-accent);
-	/* A line as well: ink to accent alone is ΔL* 5.9 in the dark theme. */
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: var(--underline-offset-title);
-}
-
-.nyhetsremsa .nyhet-meta {
-	margin: 0;
-	font-size: var(--step--3);
-	line-height: var(--remsa-stampel);
-}
-
-/* The category goes: six rows sorted by the clock need no second sort key. */
-.nyhetsremsa :is(.nyhet-kategori, .nyhet-skiljetecken) {
-	display: none;
-}
-
-/* IN COLUMNS WHERE A COLUMN HOLDS A HEADLINE. In columns a headline is one line, so a
-   column has to be as wide as the headlines are, and the longest of the feed's is
-   357px:
-
-     under 48rem   one column, six notices
-     from 48rem    halves, three rows (335px a column at 768px)
-     from 72rem    the page's thirds, two rows (332px at 1 152px, 373px on the full canvas)
-
-   The thirds stood from 60rem, with the essays' cards under the bar, and there a third
-   is 269px: with the clock in front of it four headlines in five ended in an ellipsis
-   at 960px, and under each other one in three still would. A card can wrap its title
-   and a headline that holds a place cannot, so the bar asks for its thirds later than
-   the cards do: at 72rem, where the site's other lists go from two columns to three
-   (DESIGN.md, »Breakpoints«). The ellipsis stays as the guard for a headline longer
-   than any yet seen. */
 @media (width >= 48rem) {
-	.nyhetsremsa {
-		--remsa-rader: 3;
+	.nyhetsremsa[data-lage="vantar"] {
+		min-block-size: 28rem;
 	}
 
 	.nyhetsremsa .nyheter-lista {
+		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--grid-gutter);
 	}
 
-	.nyhetsremsa .nyhet-titel {
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-}
-
-@media (width >= 72rem) {
-	.nyhetsremsa {
-		--remsa-rader: 2;
-	}
-
-	.nyhetsremsa .nyheter-lista {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+	.nyhet--rail:first-child {
+		grid-column: 1 / -1;
 	}
 }
 
-/* ── /nyheter/ ──────────────────────────────────────────────────────────────
-   The news-day index.
+/* With six notices, distribute the supporting stories 2 + 3 across equal-height columns. */
+@media (width >= 62rem) {
+	.nyhetsremsa[data-lage="vantar"] {
+		min-block-size: 19rem;
+	}
 
-   What was here before was a stack: nine identical slabs, each a hairline, a
-   line of three grey meta tokens, a headline and four paragraphs, repeated. It
-   read as one undifferentiated column, and DESIGN.md's own test — blur the page
-   and you should still see the structure — returned nothing but grey. At the
-   volume this page is actually built for (~55 notices a day, some 20 000px of
-   scroll) that is not a taste problem, it is a page with no landmarks in it.
+	.nyhetsremsa .nyheter-lista:has(:nth-child(4)) {
+		grid-template-columns: 1.25fr 1fr 1fr;
+		grid-auto-flow: column;
+		grid-template-rows: repeat(6, auto);
+	}
 
-   Three moves, in order of how much they carry:
+	.nyhetsremsa .nyheter-lista:has(:nth-child(4)) > li {
+		grid-row: span 3;
+	}
 
-     1. The clock becomes the spine. It moves out of the meta line into its own
-        column at the left edge of the page, aligned with the lead and the day
-        headings above it, so the hours run straight down the margin and the
-        page can be scanned without reading a word of it. This is Nyhetsdygnet's
-        model, and Jakob's Law says to use it rather than invent one.
-     2. The day heading becomes the landmark, and fixes a real defect: a 24-hour
-        window crosses midnight, so the clock column runs 05:19, 00:03, 21:56
-        and the numbers appear to go backwards.
-     3. The hairline between notices goes. It was separating items that
-        whitespace separates perfectly well, which is what Principle 4 means by
-        "no borders unless encoding meaning" — and once every notice carried one,
-        the day rule had nothing left to distinguish it. Now the only rules on
-        the page are the day boundaries, which is exactly the structure.        */
+	.nyhetsremsa .nyheter-lista:has(:nth-child(4)) > li:first-child {
+		grid-column: 1;
+		grid-row: 1 / -1;
+	}
 
-.nyheter-index {
-	/* The clock column. Wide enough for "VETENSKAP" at --step--4 under a
-	   tabular HH:MM, which is the widest thing it ever has to hold. */
-	--nyhet-tid-kolumn: 5rem;
-	/* The measure, and it is NOT --content-width.
-	   42rem of Literata at 19px is the ~68 characters DESIGN.md calls for. The
-	   same 42rem of Source Sans at 16.9px is nearer 88 — well past the band the
-	   house style calls non-negotiable — because the news is set in the sans and
-	   the sans is narrower. This column is the sans equivalent of the site's
-	   measure, not a different decision about measure. */
-	--nyhet-matt: 34rem;
-	--nyhet-block: calc(var(--nyhet-tid-kolumn) + var(--space-unit) + var(--nyhet-matt));
+	.nyhet--rail:first-child .nyhet-titel {
+		font-size: var(--step-3);
+		letter-spacing: var(--tracking-display);
+	}
+
+	.nyhetsremsa .nyheter-lista:has(:nth-child(6)) > li:nth-child(n + 4) {
+		grid-row: span 2;
+	}
+
+	.nyhet--rail:nth-child(2) .nyhet-titel,
+	.nyhet--rail:nth-child(3) .nyhet-titel {
+		font-size: var(--step-1-sans);
+	}
 }
 
-/* The masthead: area on the left, count and freshness on the right.
-   Deliberately the same shape as `.home-head` on the front page — kicker left,
-   "Alla X →" right — so the page opens in a pattern the reader has already met
-   twice before arriving here. */
-.nyheter-huvud {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0.4rem var(--space-unit);
-	margin-block-end: var(--space-phi);
-	max-inline-size: var(--nyhet-block);
+/* News page */
+.nyheter-sektion {
+	margin-block-end: var(--space-phi2);
 }
 
-/* The area heading — "Världen" now, "Sverige" beside it later. The site's kicker
-   (Kicker.astro, head form: it heads the list under it), behind the brass point. It
-   kept the 1.6rem warm dash the front page's kickers gave up for the point
-   (layout.css, »The wordmark's sun, not a rule«) and drew it in its own copy of the
-   kicker's face; this file is unlayered, so only the placement stays here. */
-.nyheter-omrade {
-	margin: 0;
-}
-
-/* Sentence case, not a label. It is a statement of fact — "9 notiser · senast
-   för 4 minuter sedan" — and in tracked caps beside the area kicker the two
-   would have read as a pair of headings rather than as a heading and its
-   caption. */
-.nyheter-status {
-	margin: 0;
+.nyheter-huvud .nyheter-status {
+	color: var(--text-meta);
 	text-transform: none;
-	letter-spacing: 0;
-	color: var(--color-muted);
+	letter-spacing: normal;
 }
 
 .nyheter-antal {
-	font-variant-numeric: tabular-nums lining-nums;
+	font-weight: 600;
+}
+
+.nyheter-dagar[aria-busy="true"]::before {
+	content: "Hämtar nyheter…";
+	display: block;
+	min-block-size: 40vh;
+	font-family: var(--font-heading);
 	color: var(--text-meta);
 }
 
-.nyheter-sektion {
-	margin-block: var(--space-phi);
+.nyheter-flode,
+.nyheter-vidare,
+.nyheter-kolofon {
+	max-inline-size: 46rem;
 }
 
-/* ── The day ──────────────────────────────────────────────────────────────── */
-
-.nyheter-dag + .nyheter-dag {
-	margin-block-start: var(--space-phi2);
-}
-
-/* The only rule on the page, and the only place caps and weight are spent. It spans the
-   whole block, clock column included, and it OPENS the day, as a rule opens every
-   section on the site, the day's name one group-space under it. Under the name (until
-   2026-10-16) it closed the heading instead, and the day's notices began below a line
-   that read as the end of something. */
 .nyheter-dagrubrik {
 	display: flex;
 	align-items: baseline;
-	gap: 0.7rem;
-	margin: 0 0 var(--space-unit);
-	padding-block-start: var(--space-group);
+	gap: 0.75rem;
 	border-block-start: var(--border-rule);
-	max-inline-size: var(--nyhet-block);
-	font-family: var(--font-heading);
-	font-size: var(--step--2);
-	font-weight: 600;
+	margin: 0;
+	padding-block: 0.8rem;
+	font: 600 var(--step--2) / 1.3 var(--font-heading);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	color: var(--text-strong);
 }
 
-/* The date is the same fact stated precisely, so it is set as an aside to the
-   word rather than beside it at equal weight: "IDAG" is what the reader
-   navigates by, "22 augusti" is what they check. */
 .nyheter-dagdatum {
-	margin-inline-start: auto;
-	font-weight: 400;
-	font-size: var(--step--3);
 	text-transform: none;
-	letter-spacing: 0;
-	color: var(--color-muted);
+	letter-spacing: normal;
+	font-weight: 400;
+	color: var(--text-meta);
 }
 
-/* ── The notice ───────────────────────────────────────────────────────────── */
-
-.nyheter-index .nyhet {
-	display: grid;
-	grid-template-columns: var(--nyhet-tid-kolumn) minmax(0, var(--nyhet-matt));
-	gap: var(--space-unit);
-	/* No rule and no padding: the gap between notices is what separates them,
-	   and it is φ — larger than the space inside a notice by enough that the
-	   grouping is unambiguous without a line to help. */
-	padding-block: 0;
-	border-block-start: 0;
+.nyhet--full {
+	padding-block: var(--space-unit);
+	border-block-start: var(--border-row);
 }
 
-.nyheter-index .nyhet + .nyhet {
-	margin-block-start: var(--space-phi);
+.nyhet--full:first-child {
+	padding-block-start: 0.45rem;
+	border: 0;
+}
+
+.nyheter-dag:first-child .nyhet:first-child .nyhet-titel {
+	font-size: var(--step-2);
 }
 
 .nyhet-tid {
-	display: flex;
-	flex-direction: column;
-	gap: 0.2rem;
-	/* Measured, not guessed: the clock and the headline are different sizes with
-	   different line-heights, so their boxes starting on the same grid line put
-	   their baselines 6px apart. This lands the time ON the headline's first
-	   baseline, which is what makes the column read as a stamp beside the words
-	   rather than as a label floating above them. */
-	padding-block-start: 0.575rem;
+	margin-block-end: 0.4rem;
 }
 
-.nyheter-index .nyhet-klocka {
-	font-family: var(--font-heading);
-	/* Promoted two rungs, from --step--4 to --step--1, and out of --text-meta
-	   into the ink the body carries. It is the page's index now, and it was
-	   measurably LIGHTER than the prose beside it — an index the eye has to hunt
-	   for is not one. The 500 is what keeps it from reading as prose in turn:
-	   Source Sans 3 is variable 300–700, so the rung between regular and semibold
-	   is real rather than synthesised. Tabular so the colons line up down the
-	   column, which is the whole reason the spine scans. */
-	font-size: var(--step--1);
-	font-weight: 500;
-	line-height: 1.2;
+.nyhet-tid time {
+	font-size: var(--step--2);
+}
+
+.nyhet-kropp p:not(.nyhet-fot) {
+	font: 400 var(--step--1) / 1.5 var(--font-heading);
+	margin: 0.6rem 0 0;
 	color: var(--text-body);
 }
 
-.nyheter-index .nyhet-kategori {
-	font-size: var(--step--4);
-	line-height: 1.2;
+.nyhet-plats {
+	font-weight: 650;
 }
 
-.nyhet-kropp {
-	min-inline-size: 0;
+.nyhet-fot {
+	margin-block-start: 0.65rem;
 }
 
-/* Body copy takes its measure from the grid column, so the old per-paragraph
-   max-inline-size is gone — it was capping at --content-width, 8rem wider than
-   the column it now sits in, and therefore doing nothing at all. */
-.nyheter-index .nyhet p:not(.nyhet-fot) {
-	max-inline-size: none;
+.nyhet-dela {
+	display: inline-flex;
+	padding-block: 0.7rem;
+	margin-block: -0.7rem;
+	color: inherit;
+	text-underline-offset: var(--underline-offset);
 }
 
-.nyheter-index .nyhet-titel {
-	margin-block-end: var(--space-half);
+.nyhet--utpekad {
+	background: var(--wash-selected);
+	box-shadow: 0 0 0 0.6rem var(--wash-selected);
 }
 
-/* ── Provenance and the way onward ────────────────────────────────────────── */
-
-/* The way onward is a `.page-section` with OnwardLinks in it; it keeps the news
-   block's measure. */
-.nyheter-vidare {
-	max-inline-size: var(--nyhet-block);
+.nyheter-kolofon {
+	margin-block-start: var(--space-phi);
 }
 
+.nyheter-kolofon p,
 .nyheter-tom,
 .nyheter-passerad {
-	font-family: var(--font-heading);
-	font-size: var(--step--2);
-	color: var(--text-quiet);
-	max-inline-size: var(--nyhet-matt);
+	font: 400 var(--step--2) / 1.5 var(--font-heading);
+	color: var(--text-meta);
 }
 
 .nyheter-passerad {
@@ -608,54 +326,145 @@
 	padding-inline-start: var(--space-half);
 }
 
-/* A deep-linked notice, marked so the reader's eye lands where the link
-   promised. Warm tint rather than a border, so the row does not change size
-   when it is picked out — and the script takes the class off again on the
-   reader's first move, so it never becomes a permanent band nobody can explain.
-   The transition is on the way OUT only: it is dismissal feedback rather than an
-   entrance, which is the distinction DESIGN.md's "no animations on content" is
-   drawing. */
-.nyhet--utpekad {
-	transition:
-		background-color 0.4s ease,
-		box-shadow 0.4s ease;
-	background: var(--wash-selected);
-	box-shadow: 0 0 0 0.6rem var(--wash-selected);
-	border-radius: var(--radius-xs);
+.nyhet-glob {
+	display: none;
 }
 
-.nyheter-kolofon {
-	margin-block-start: var(--space-phi);
-	max-inline-size: var(--nyhet-block);
-}
+@media (width >= 46rem) {
+	/* Reserve space before drawing so later reports keep their scroll positions. */
+	.nyhet-glob {
+		display: block;
+		inline-size: 4rem;
+		margin-block-start: 0.9rem;
+		fill: var(--color-bg);
+		stroke: var(--color-rule);
+	}
 
-.nyheter-kolofon p {
-	margin: 0;
-	font-family: var(--font-heading);
-	font-size: var(--step--3);
-	color: var(--text-quiet);
-}
+	.nyhet-glob:not(:has(path[d])) {
+		visibility: hidden;
+	}
 
-/* ── Narrow ───────────────────────────────────────────────────────────────
-   The clock column cannot survive a phone: 5rem of a 20rem canvas is a quarter
-   of the measure spent on four characters. It folds back onto one line above
-   the headline — but the clock keeps its promoted rung and its ink, so the
-   spine is still the first thing on every notice, just horizontal. */
-@media (width < 46rem) {
-	.nyheter-index .nyhet {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0;
+	.nyheter-dag:first-child .nyhet:first-child .nyhet-glob {
+		inline-size: 100%;
+	}
+
+	.nyhet-glob path {
+		fill: var(--color-warm);
+		opacity: 0.62;
+		stroke: none;
+	}
+
+	.nyhet-glob circle:last-child {
+		fill: var(--color-brass-ink);
+		stroke: var(--color-bg);
+		stroke-width: 2;
+	}
+
+	.nyhet--full {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		gap: var(--space-unit);
 	}
 
 	.nyhet-tid {
-		flex-direction: row;
-		align-items: baseline;
-		gap: 0.7ch;
-		padding-block-start: 0;
-		margin-block-end: 0.35rem;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding-block-start: 0.3rem;
 	}
 
-	.nyheter-dagdatum {
-		margin-inline-start: 0;
+	.nyhet-tid time {
+		font-size: var(--step-0);
+	}
+
+	.nyheter-dag:first-child .nyhet:first-child .nyhet-titel {
+		font-size: var(--step-3);
+		letter-spacing: var(--tracking-display);
+	}
+
+	.nyheter-dag:first-child .nyhet:first-child .nyhet-tid {
+		padding-block-start: 0.8rem;
+	}
+}
+
+/* The index remains a plain list of fragment links without scripting. */
+.nyheter-indexlista {
+	border-block-start: var(--border-rule);
+}
+
+.nyheter-indexlista h3 {
+	padding-block: 0.8rem;
+}
+
+.nyheter-indexlista button {
+	font: 600 var(--step--2) / 1.3 var(--font-heading);
+	padding: 0;
+	background: none;
+	border: 0;
+	color: var(--text-strong);
+	cursor: pointer;
+	inline-size: 100%;
+	min-block-size: var(--tap-target);
+}
+
+.nyheter-indexlista button::after {
+	content: "+";
+}
+
+.nyheter-indexlista button[aria-expanded="true"]::after {
+	content: "−";
+}
+
+.nyheter-indexlista a {
+	display: grid;
+	grid-template-columns: 3rem 1fr;
+	gap: 0.4rem;
+	padding-block: 0.75rem;
+	font-size: var(--step--2);
+	font-weight: 600;
+	line-height: 1.25;
+	border-block-start: var(--border-row);
+}
+
+.nyheter-indexlista time {
+	color: var(--text-meta);
+	font-weight: 400;
+}
+
+.nyheter-indexlista small {
+	display: block;
+	font-size: var(--step--4);
+}
+
+@media (width < 64rem) {
+	.nyheter-indexlista button:not([hidden]) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.nyheter-indexlista:has(button:not([hidden])) h3,
+	.nyheter-indexlista button:not([hidden])[aria-expanded="false"] + ol {
+		display: none;
+	}
+}
+
+@media (width >= 64rem) {
+	.nyheter-dagar:has(.nyheter-indexlista) {
+		display: grid;
+		grid-template-columns: minmax(0, 46rem) minmax(16rem, 1fr);
+		gap: var(--grid-gutter);
+		align-items: start;
+	}
+
+	.nyheter-indexlista {
+		grid-area: 1 / 2;
+		position: sticky;
+		inset-block-start: calc(var(--mast-height) + 1rem);
+		max-block-size: calc(100dvh - var(--mast-height) - 2rem);
+		overflow-y: auto;
+	}
+
+	.nyheter-indexlista button {
+		display: none;
 	}
 }
