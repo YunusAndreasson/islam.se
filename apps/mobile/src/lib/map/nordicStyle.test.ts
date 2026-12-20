@@ -174,6 +174,29 @@ it('hands the map the same style, serialised once', () => {
 
 // Country-zoom tiles labelled Oslo and Helsinki and drew Stockholm under our pin.
 // The intro has its own scoped style, including Kiruna below its tile zoom.
+// The capital had no name on the opening map for anyone whose pin stood elsewhere: it was
+// left to the pin, which only a new reader's Stockholm default puts there.
+describe('the landmarks of the opening map', () => {
+  const named = (pin: { name: string; lon: number; lat: number }) =>
+    (JSON.parse(firstRunMapStyleJsonFor('light', true, pin)).sources['opening-places'].data.features as { properties: { name: string } }[])
+      .map(f => f.properties.name).sort();
+  const at = (name: string) => { const p = getPlaces().find(q => q.name === name)!; return { name: p.name, lon: p.lon, lat: p.lat }; };
+
+  it('names the capital for a reader elsewhere in the country', () => {
+    expect(named(at('Umeå'))).toEqual(['Göteborg', 'Kiruna', 'Luleå', 'Malmö', 'Stockholm']);
+  });
+
+  it('leaves Stockholm to the pin of a reader who has not chosen yet', () => {
+    expect(named({ name: 'Stockholm', lon: 18.0686, lat: 59.3293 })).toEqual(['Göteborg', 'Kiruna', 'Luleå', 'Malmö']);
+  });
+
+  it('drops a landmark whose name would run into the pin\'s', () => {
+    expect(named(at('Lund'))).toEqual(['Göteborg', 'Kiruna', 'Luleå', 'Stockholm']);
+    expect(named(at('Uppsala'))).toEqual(['Göteborg', 'Kiruna', 'Luleå', 'Malmö']);
+    expect(named({ name: 'Din plats', lon: 12.0, lat: 57.65 })).toEqual(['Kiruna', 'Luleå', 'Malmö', 'Stockholm']);
+  });
+});
+
 it.each(['light', 'dark'] as const)('isolates the Swedish opening and selected-city labels in %s', scheme => {
   const malmo = getPlaces().find(p => p.name === 'Malmö')!;
   const regular = nordicMapStyleJsonFor(scheme);
@@ -181,7 +204,7 @@ it.each(['light', 'dark'] as const)('isolates the Swedish opening and selected-c
   expect(validateStyleMin(overview).map(e => e.message)).toEqual([]);
   expect(overview.layers.filter((l: { 'source-layer'?: string }) => l['source-layer'] === 'place')).toHaveLength(0);
   expect(overview.sources['opening-places'].data.features.map((f: { properties: { name: string } }) => f.properties.name).sort())
-    .toEqual(['Göteborg', 'Kiruna', 'Luleå']);
+    .toEqual(['Göteborg', 'Kiruna', 'Luleå', 'Stockholm']);
   // The opening title is set straight on the map's top-left corner, which at the Sweden
   // frame is the Norwegian Sea: its name used to print through the title's own words. The
   // other seas are clear of it and stay; after the opening every sea is back.

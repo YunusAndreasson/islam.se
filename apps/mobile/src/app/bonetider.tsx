@@ -1127,7 +1127,12 @@ export default function Bonetider() {
   const cityPin = !cityPreview.returning && cityPreview.destination === cityPreview.shown ? cityPreview.shown : null;
   // Wherever we print a place's name ourselves (FirstCityLabel), the basemap's copy is
   // filtered out, or the two overprint each other.
-  const labelled = firstRun ? place : cityPin;
+  // In the first run that is the pin's name, whatever it says: a town, »Din plats«, or
+  // Stockholm for a reader who has not chosen yet. The opening map leaves out a landmark
+  // that would stand under it, and names the capital for everyone else.
+  const pinName = place?.name ?? placeLabel.replace(/ \(standard\)$/, '');
+  const labelled = useMemo(() => firstRun ? { name: pinName, lon: userLon, lat: userLat } : cityPin,
+    [firstRun, pinName, userLon, userLat, cityPin]);
   const mapStyle = useMemo(() => firstRun || labelled ? firstRunMapStyleJsonFor(scheme, opening, labelled)
     : nordicMapStyleJsonFor(scheme), [firstRun, scheme, opening, labelled]);
   const pin = useSharedValue<{ x: number; y: number } | null>(null);
@@ -2106,7 +2111,7 @@ export default function Bonetider() {
       {/* The first run's town: its name without the default's »(standard)« (the sheet says what
           is chosen), and its dot drawn again ABOVE the lines, so the line is seen to reach it. */}
       {firstRun && cameraReady && mapPainted && (
-        <FirstCityLabel marker camera={cam} point={userPoint} name={place?.name ?? placeLabel.replace(/ \(standard\)$/, '')} />
+        <FirstCityLabel marker camera={cam} point={userPoint} name={pinName} />
       )}
       {/* The map steps back while a painted plate has the floor (reminders, the widget). */}
       {firstRun && plateBeat && (

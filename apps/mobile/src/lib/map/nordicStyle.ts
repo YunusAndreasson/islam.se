@@ -727,16 +727,36 @@ export function nordicMapStyleJsonFor(scheme: ColorSchemeName): string {
   return scheme === 'dark' ? NORDIC_DARK_JSON : NORDIC_LIGHT_JSON;
 }
 
-/** The opening plates show four Swedish landmarks beside the reader's own pin.
- * Kiruna is absent from country-zoom tiles. Use the bundled places for those
- * marks, and keep the normal atlas layers intact for the map after onboarding.
+const OPENING_LANDMARKS = ['Stockholm', 'Kiruna', 'Luleå', 'Göteborg', 'Malmö'];
+// At the Sweden frame a phone shows some six kilometres to the point. Two names set to the
+// right of their dots then meet when the dots are within a line's height north to south
+// (about 14 pt) and a name's length east to west (about 50 pt).
+const NAME_HEIGHT_KM = 90;
+const NAME_LENGTH_KM = 330;
+function namesCollide(a: { lon: number; lat: number }, b: { lon: number; lat: number }): boolean {
+  const north = Math.abs(a.lat - b.lat) * 111;
+  const east = Math.abs(a.lon - b.lon) * 111 * Math.cos(((a.lat + b.lat) / 2) * Math.PI / 180);
+  return north < NAME_HEIGHT_KM && east < NAME_LENGTH_KM;
+}
+
+/** The opening plates show five Swedish landmarks beside the reader's own pin: the capital
+ * and four towns that span the country. Kiruna is absent from country-zoom tiles. Use the
+ * bundled places for those marks, and keep the normal atlas layers intact for the map after
+ * onboarding.
+ *
+ * A landmark gives way to the pin: the pin's own name is set by the app over the map, where
+ * the map's label collision cannot see it. So the landmark the reader stands on is left out
+ * (Stockholm for a new reader, whose pin is the Stockholm default), and so is one whose name
+ * would run into the pin's (Malmö for a reader in Lund).
  *
  * The opening plate also drops ONE sea name. Its title (FirstMapTitle, »Bönetider i
  * Sverige«) is set straight on the map's top-left corner with nothing behind it, and at the
  * Sweden frame that corner is the Norwegian Sea — so the basemap printed »Norska havet«
  * through the middle of the first words a new reader ever sees. The seas that frame the
  * country from the other sides stay: they are in open water, clear of the title. */
-export function firstRunMapStyleJsonFor(scheme: ColorSchemeName, opening: boolean, selected: { name: string } | null): string {
+export function firstRunMapStyleJsonFor(
+  scheme: ColorSchemeName, opening: boolean, selected: { name: string; lon?: number; lat?: number } | null,
+): string {
   const base = nordicMapStyleFor(scheme);
   const layers: StyleSpecification['layers'] = [];
   const sources = { ...base.sources };
@@ -747,8 +767,8 @@ export function firstRunMapStyleJsonFor(scheme: ColorSchemeName, opening: boolea
     }
     if (opening && layer.type === 'symbol' && layer['source-layer'] === 'place') {
       if (layer.id === 'label_city') {
-        const names = ['Kiruna', 'Luleå', 'Göteborg', 'Malmö'];
-        const landmarks = getPlaces().filter(p => names.includes(p.name) && p.name !== selected?.name);
+        const landmarks = getPlaces().filter(p => OPENING_LANDMARKS.includes(p.name) && p.name !== selected?.name
+          && !(selected?.lon != null && selected.lat != null && namesCollide(p, { lon: selected.lon, lat: selected.lat })));
         sources['opening-places'] = { type: 'geojson', data: { type: 'FeatureCollection',
           features: landmarks.map(p => ({ type: 'Feature', properties: { name: p.name },
             geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } };
