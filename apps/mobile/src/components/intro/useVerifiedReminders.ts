@@ -9,6 +9,7 @@ import { AppState } from 'react-native';
 
 import { notifyScheduleVerified } from '@/lib/analytics/return-setup';
 import { useDeviceClockRevision } from '@/lib/device-zone';
+import { useAlarmStatus } from '@/lib/fajr-alarm';
 import { useLocation } from '@/lib/location/context';
 import { getExactAlarmState, type NextAlert, upcomingPrayerAlerts, verifyPrayerSchedule } from '@/lib/notifications';
 import { useSettings } from '@/lib/settings/context';
@@ -25,6 +26,7 @@ export function useVerifiedReminders(active: boolean, now: number, live: boolean
   const { coords, source } = useLocation();
   const { settings, settingsReady } = useSettings();
   const clockRevision = useDeviceClockRevision();
+  const alarm = useAlarmStatus();
   const enabled = settings.notifications.enabled;
   const personal = source !== 'default';
   const context = JSON.stringify([coords, settings, clockRevision]);
@@ -72,10 +74,18 @@ export function useVerifiedReminders(active: boolean, now: number, live: boolean
     if (!proof || !enabled) return false;
     const choices = upcomingPrayerAlerts(coords, settings, Math.max(now, observedAt));
     return Object.entries(settings.notifications.prayers).some(([key, selected]) => {
+      if (!selected) return false;
       const expected = choices.find(a => a.key === key);
-      return selected && (!expected || !proof.alerts.some(a => a.key === key && a.fireAt.getTime() === expected.fireAt.getTime()));
+      if (!expected) return true;
+      const fire = expected.fireAt.getTime();
+      // A Fajr alarm set for the same minute takes the notification's place (the scheduler
+      // leaves it out, so the phone does not sound twice). Fajr is then covered by an alarm
+      // the system has confirmed, not missing. This used to tell every reader with a Fajr
+      // alarm that their reminders could not all be confirmed.
+      if (key === 'fajr' && alarm.confirmed.some(row => row.at === fire)) return false;
+      return !proof.alerts.some(a => a.key === key && a.fireAt.getTime() === fire);
     });
-  }, [proof, enabled, coords, settings, now, observedAt]);
+  }, [proof, enabled, coords, settings, now, observedAt, alarm.confirmed]);
 
   return {
     /** The read has not come back yet. */
