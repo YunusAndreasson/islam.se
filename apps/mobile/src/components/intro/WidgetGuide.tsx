@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Icon } from '@/components/ui/Icon';
+import { CloseButton } from '@/components/ui/CloseButton';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { markSetupHandoff, widgetOfferOccasion } from '@/lib/analytics/return-setup';
 import { useLocation } from '@/lib/location/context';
@@ -112,13 +112,9 @@ export function WidgetGuide({ simple, now, onClose, occasion, embedded, placed }
       ))}
     </View>
   );
-  const target = google ? 48 : 44;
   const content = (
       <View style={[column, styles.page]} onAccessibilityEscape={close}>
-        {!embedded && <Pressable accessibilityRole="button" accessibilityLabel="Stäng" onPress={close}
-          style={[styles.close, { width: target, height: target, backgroundColor: c.surface, borderColor: c.hairline }]}>
-          <Icon name="close" size={22} color={c.ink} />
-        </Pressable>}
+        {!embedded && <View style={styles.close}><CloseButton onPress={close} /></View>}
         <ScrollView contentContainerStyle={styles.content}>
           <Text accessibilityRole="header" style={[type.title, ink, embedded && styles.title]}>Bönetider på{'\n'}{google ? 'startskärmen' : 'hemskärmen'}</Text>
           {embedded && <Text style={[type.body, muted]}>Med en widget ser du när nästa bön börjar utan att öppna appen.</Text>}
@@ -213,7 +209,7 @@ const styles = StyleSheet.create({
   // share one gutter. They had three: 20, 22 and 23.
   title: { fontFamily: 'Literata', fontWeight: '400', lineHeight: 38 },
   page: { flex: 1, paddingHorizontal: space.xl, paddingVertical: space.sm },
-  close: { alignSelf: 'flex-end', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: radius.round },
+  close: { alignSelf: 'flex-end' },
   content: { gap: space.md, paddingTop: space.lg, paddingBottom: space.xl },
   backdrop: { overflow: 'hidden', borderWidth: 1, borderRadius: radius.xl, minHeight: 192, justifyContent: 'center', marginVertical: space.sm },
   widget: { margin: space.lg, gap: space.sm, borderRadius: radius.lg, borderWidth: 1, padding: space.lg },

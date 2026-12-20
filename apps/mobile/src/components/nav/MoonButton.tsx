@@ -31,7 +31,7 @@ const AIM_TICK_MS = 60_000;
 export function MoonButton({ active, gpuReady }: { active: boolean; gpuReady: boolean }) {
   const navigate = useMapNavigate();
   const c = useColors();
-  const { disc, glyph } = useNavMetrics();
+  const metrics = useNavMetrics();
   const { coords } = useLocation();
   const { settings } = useSettings();
   // The ten-minute drawing clock is too coarse for the 4° aim tolerance.
@@ -61,16 +61,16 @@ export function MoonButton({ active, gpuReady }: { active: boolean; gpuReady: bo
   const phase = PHASE_NAMES[phaseKey(sky.phaseAngle)].toLowerCase();
   return (
     <GlassRoundButton
+      metrics={metrics}
       target="nav"
       {...glass}
       largeContentTitle="Månen"
       accessibilityLabel={`Månen – ${aimed ? 'du ser mot månen, ' : ''}${phase}, ${formatHijri(today, settings.hijriOffset)}`}
-      size={disc}
       onPress={() => navigate('/manen')}
     >
       <Animated.View style={lockStyle}>
         <MoonDisc
-          size={glyph}
+          size={metrics.glyph}
           illumination={sky.illumination}
           tilt={sky.limbAngle}
           staticIcon={!gpuReady}

@@ -11,11 +11,10 @@
 import { Coordinates } from 'adhan';
 import { useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ModalBar } from '@/components/ui/ModalBar';
-import { PlaceHeader } from '@/components/ui/PlaceHeader';
+import { InstrumentSheet } from '@/components/ui/InstrumentSheet';
 import { HilalSkyRow, Readings, WalkCard, WeatherDua } from '@/components/weather/cards';
 import { DayStrip } from '@/components/weather/DayStrip';
 import { Outlook } from '@/components/weather/Outlook';
@@ -44,7 +43,6 @@ import { mono, radius, space, type } from '@/theme/tokens';
 import { touchTarget } from '@/theme/touch';
 import { useColors } from '@/theme/useColors';
 import { sky } from '@/theme/weather';
-import { useReadingColumn } from '@/theme/window-layout';
 
 const DAY = 24 * HOUR;
 /** How long an absent forecast is still "on its way" before the screen says it is not coming. */
@@ -64,7 +62,6 @@ export default function Vader() {
   const { settings } = useSettings();
   const c = useColors();
   const insets = useSafeAreaInsets();
-  const column = useReadingColumn();
   const focused = useIsFocused();
   const active = useAppActive() && focused;
   const { height, fontScale } = useWindowDimensions();
@@ -185,10 +182,14 @@ export default function Vader() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: c.paper }]} edges={['top']}>
-      <ModalBar variant="close" fallback="/bonetider" />
-      <ScrollView scrollEventThrottle={100} onScroll={event => updateScene({ scroll: event.nativeEvent.contentOffset.y })}
-        contentContainerStyle={[column, { paddingBottom: insets.bottom + space.xxxl }]}>
-        <PlaceHeader title="Väder" what="prognosen" place={lookedUp ? params.plats || undefined : undefined} />
+      <InstrumentSheet
+        title="Väder"
+        what="prognosen"
+        place={lookedUp ? params.plats || undefined : undefined}
+        scrollEventThrottle={100}
+        onScroll={event => updateScene({ scroll: event.nativeEvent.contentOffset.y })}
+        contentContainerStyle={{ paddingBottom: insets.bottom + space.xxxl }}
+      >
         <View style={styles.content} onLayout={event => updateScene({ contentTop: event.nativeEvent.layout.y })}>
           {forecast && weather ? <>
             <View onLayout={({ nativeEvent: { layout } }) => updateScene({ bottom: layout.y + layout.height })}
@@ -238,7 +239,7 @@ export default function Vader() {
               accessible accessibilityLabel="Hämtar prognosen" />
           )}
         </View>
-      </ScrollView>
+      </InstrumentSheet>
     </SafeAreaView>
   );
 }

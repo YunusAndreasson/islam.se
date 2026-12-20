@@ -16,6 +16,7 @@ import { motion, type Palette, radius, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
 import { useColors } from '@/theme/useColors';
 import { GlassSurface } from '@/components/ui/GlassSurface';
+import { CloseButton } from '@/components/ui/CloseButton';
 import { Icon } from '@/components/ui/Icon';
 import { StepperPill } from '@/components/ui/StepperPill';
 import { almanacTilt, MoonDisc } from '@/components/moon/MoonDisc';
@@ -323,16 +324,7 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
               <Icon name="chevronDown" size={22} color={c.accent} style={year !== null && styles.up} />
             </Pressable>
             {!compact && todayButton}
-            <Pressable
-              onPress={onClose}
-              accessibilityRole="button"
-              accessibilityLabel="Stäng kalendern"
-              style={({ pressed }) => [styles.closeTarget, pressed && styles.pressed]}
-            >
-              <View style={styles.close}>
-                <Icon name="close" size={20} color={c.inkMuted} />
-              </View>
-            </Pressable>
+            <CloseButton accessibilityLabel="Stäng kalendern" onPress={onClose} />
           </View>
           <ScrollView key={year === null ? 'days' : 'months'} contentContainerStyle={styles.sheetContent} bounces={false}>
             {compact && caption}
@@ -480,15 +472,6 @@ function makeStyles(c: Palette) {
     },
     hijri: { ...type.footnote, color: c.inkMuted, flexShrink: 1 },
     hijriStacked: { marginHorizontal: space.sm },
-    closeTarget: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-    close: {
-      width: 36,
-      height: 36,
-      borderRadius: radius.round,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: c.paperSunken,
-    },
     weekRow: {
       flexDirection: 'row', paddingBottom: space.sm, marginBottom: space.sm,
       borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.hairline,

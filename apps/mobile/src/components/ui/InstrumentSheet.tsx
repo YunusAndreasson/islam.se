@@ -1,16 +1,11 @@
-// The two instrument sheets open the same way: a title, and under it the place every number
-// below is computed for — or, when there is no place of the reader's own, the offer to pick
-// one instead of a confident reading for a city they may be nowhere near.
-//
-// That refusal is the part worth sharing. A resolved place carries its own qualifier
-// ("Stockholm (standard)") when it is the fallback rather than a real fix, and a screen that
-// quietly stripped the qualifier would print a precise bearing, or a moonrise, under a city
-// name it has no right to. The dock already refuses to tell that lie (PrayerDock's "Välj
-// plats"); this is the same refusal, in the same words, with the same route out.
+// Qibla, Moon and Weather keep the close button fixed while the location
+// and readings scroll together in the same column.
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, type ScrollViewProps, StyleSheet, Text, View } from 'react-native';
 
+import { useReadingColumn } from '@/theme/window-layout';
+import { ModalBar } from './ModalBar';
 import { Icon } from './Icon';
 import { useLocation } from '@/lib/location/context';
 import { type Palette, space, type } from '@/theme/tokens';
@@ -27,7 +22,22 @@ interface Props {
   place?: string;
 }
 
-export function PlaceHeader({ title, what, place }: Props) {
+type SheetProps = Props & Pick<ScrollViewProps, 'children' | 'onScroll' | 'scrollEventThrottle' | 'contentContainerStyle'>;
+
+export function InstrumentSheet({ title, what, place, children, contentContainerStyle, ...scroll }: SheetProps) {
+  const column = useReadingColumn();
+  return (
+    <>
+      <ModalBar />
+      <ScrollView {...scroll} contentContainerStyle={[{ flexGrow: 1 }, column, contentContainerStyle]}>
+        <PlaceHeader title={title} what={what} place={place} />
+        {children}
+      </ScrollView>
+    </>
+  );
+}
+
+function PlaceHeader({ title, what, place }: Props) {
   const router = useRouter();
   const c = useColors();
   const styles = useMemo(() => makeStyles(c), [c]);
@@ -37,7 +47,7 @@ export function PlaceHeader({ title, what, place }: Props) {
 
   return (
     <View style={styles.header}>
-      <Text style={styles.title}>{title}</Text>
+      <Text accessibilityRole="header" style={styles.title}>{title}</Text>
       {isFallback ? (
         <Pressable
           // Navigation to byt-plats — no haptic (lib/haptics policy).

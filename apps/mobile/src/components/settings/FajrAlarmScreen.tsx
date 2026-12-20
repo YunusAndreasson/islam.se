@@ -114,7 +114,7 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      {once ? <ModalBar variant="close" fallback="/bonetider" /> : <SettingsHeader title="Fajr-larm" />}
+      {once ? <ModalBar /> : <SettingsHeader title="Fajr-larm" />}
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.heading}>
           {once && <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>Nästa fajr</Text>}

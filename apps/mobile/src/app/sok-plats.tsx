@@ -35,7 +35,7 @@ export default function SokPlats() {
         style={[styles.sheet, column]}
         onAccessibilityEscape={() => router.dismissTo('/bonetider')}
       >
-        <ModalBar variant="close" fallback="/bonetider" />
+        <ModalBar />
         <View style={styles.content}>
           <ModalTitle>Sök plats</ModalTitle>
           <PlacePicker selected={selected} onPick={pick} />

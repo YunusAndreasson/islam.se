@@ -43,6 +43,7 @@ import {
 } from 'react';
 import {
   AccessibilityInfo,
+  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -55,7 +56,7 @@ import {
 // is active (isLiquidGlassAvailable). The API check matters because some iOS 26 beta builds
 // ship without the underlying API and *crash* if a GlassView is mounted anyway (expo/expo
 // #40911); Expo documents checking it before using GlassView.
-const LIQUID_GLASS = isGlassEffectAPIAvailable() && isLiquidGlassAvailable();
+export const LIQUID_GLASS = isGlassEffectAPIAvailable() && isLiquidGlassAvailable();
 
 // Android blur needs to know WHAT to blur: expo-blur's Dimezis path samples a
 // BlurTargetView's render node rather than "whatever is behind the view" (the
@@ -98,14 +99,11 @@ export function GlassBackdropTarget({
   );
 }
 
-// Per-mount because the user can toggle Reduce Transparency at runtime (iOS Settings →
-// Accessibility → Display). When on, a translucent blur is exactly what the setting asks
-// us to drop, so we render a solid surface instead. The initial read works cross-platform
-// (Android resolves false); the `reduceTransparencyChanged` event is iOS-only and simply
-// never fires elsewhere. Everything is optional-chained so a thin RN mock can't throw.
+// iOS can toggle Reduce Transparency while the app is open.
 function useReduceTransparency(): boolean {
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
+    if (Platform.OS !== 'ios') return;
     let mounted = true;
     // Guard on the function reference (not the returned Promise) so the boolean
     // conditional stays Promise-free; the .catch keeps it a handled, non-floating promise.

@@ -1,31 +1,28 @@
-import { Stack, useRouter } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Stack } from 'expo-router';
 
-import { Icon } from '@/components/ui/Icon';
-import { useColors } from '@/theme/useColors';
-
-function CloseSettings() {
-  const router = useRouter();
-  const colors = useColors();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Stäng"
-      onPress={() => router.canGoBack() ? router.back() : router.replace('/bonetider')}
-      style={({ pressed }) => ({
-        width: 48, height: 48, alignItems: 'center', justifyContent: 'center',
-        opacity: pressed ? 0.55 : 1,
-      })}
-    >
-      <Icon name="close" size={24} color={colors.ink} />
-    </Pressable>
-  );
-}
-
-const closeButton = () => <CloseSettings />;
+import { useCloseRoute } from '@/components/nav/useCloseRoute';
+import { CLOSE_LABEL, CloseButton } from '@/components/ui/CloseButton';
+import { LIQUID_GLASS } from '@/components/ui/GlassSurface';
+import { CLOSE_SYMBOL } from '@/components/ui/Icon';
 
 export function SettingsHeader({ title, root = false }: { title: string; root?: boolean }) {
-  return <Stack.Screen options={root
-    ? { title, headerBackVisible: false, headerRight: closeButton }
-    : { title }} />;
+  const close = useCloseRoute();
+  if (!root) return <Stack.Screen options={{ title }} />;
+
+  // UIKit supplies the glass, touch feedback and accessibility for toolbar items.
+  return <Stack.Screen options={{
+    title,
+    headerBackVisible: false,
+    ...(LIQUID_GLASS ? {
+      unstable_headerRightItems: () => [{
+        type: 'button',
+        label: CLOSE_LABEL,
+        accessibilityLabel: CLOSE_LABEL,
+        icon: { type: 'sfSymbol', name: CLOSE_SYMBOL },
+        onPress: close,
+      }],
+    } : {
+      headerRight: () => <CloseButton onPress={close} />,
+    }),
+  }} />;
 }

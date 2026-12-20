@@ -9,9 +9,7 @@ import { useWindowDimensions } from 'react-native';
 
 import { space } from '@/theme/tokens';
 
-/** Disc diameter at the default text size — GlassRoundButton's own default, restated here
- *  because the map measures its floating cards against this stack and must not have to
- *  guess at it. */
+/** Map disc diameter at the default text size. */
 const NAV_DISC = 46;
 export const NAV_SIDE_INSET = 12;
 
@@ -39,7 +37,7 @@ export const NAV_TOP_GAP = 10;
 const NAV_SCALE_CAP = 1.5;
 
 export interface NavMetrics {
-  /** Disc diameter in dp. */
+  /** Disc diameter after scaling and fitting the available width. */
   disc: number;
   gap: number;
   /** The mark inside it. */

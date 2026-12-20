@@ -21,7 +21,6 @@
 // is left in this file is the qibla's own drawing and its own words.
 import { touchTarget } from '@/theme/touch';
 import { AimKeepAwake } from '@/components/ui/AimKeepAwake';
-import { useReadingColumn } from '@/theme/window-layout';
 import { useIsFocused, useRouter } from 'expo-router';
 import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import {
@@ -29,7 +28,6 @@ import {
   AppState,
   type LayoutChangeEvent,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -42,9 +40,8 @@ import Animated, {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DialSight } from '@/components/ui/DialSight';
-import { ModalBar } from '@/components/ui/ModalBar';
 import { Icon } from '@/components/ui/Icon';
-import { PlaceHeader } from '@/components/ui/PlaceHeader';
+import { InstrumentSheet } from '@/components/ui/InstrumentSheet';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { TurnArc, TurnReadout } from '@/components/ui/TurnGuide';
 import { TURN_CUES } from '@/components/ui/turnCues';
@@ -74,7 +71,6 @@ export default function Qibla() {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(c), [c]);
-  const column = useReadingColumn();
   const focused = useIsFocused();
 
   // The rose is sized from the box it actually gets, not from the window. A width-only
@@ -230,10 +226,7 @@ export default function Qibla() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       {aiming && hasReading && !permissionDenied && !noCompass ? <AimKeepAwake /> : null}
-      {/* This screen is a sheet over the map — a persistent ✕ dismisses back to it. */}
-      <ModalBar variant="close" fallback="/bonetider" />
-      <ScrollView contentContainerStyle={[styles.content, column]}>
-      <PlaceHeader title="Qibla" what="riktningen" />
+      <InstrumentSheet title="Qibla" what="riktningen">
 
       <View style={styles.instrument}>
         {/* The dial is a purely visual instrument — its rotating letters (N/O/S/V) and ticks
@@ -325,7 +318,7 @@ export default function Qibla() {
           </View>
         </View>
       </View>
-      </ScrollView>
+      </InstrumentSheet>
     </SafeAreaView>
   );
 }
@@ -459,7 +452,6 @@ function makeStyles(c: Palette) {
     ...makeDialStyles(c),
     safe: { flex: 1, backgroundColor: c.paper },
 
-    content: { flexGrow: 1 },
     instrument: { flexGrow: 1, justifyContent: 'center' },
     compassArea: { flex: 1, minHeight: 280, maxHeight: DIAL_MAX + space.xxxl * 3, alignItems: 'center', justifyContent: 'center' },
     dialWrap: { alignItems: 'center', justifyContent: 'center' },

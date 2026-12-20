@@ -1191,7 +1191,7 @@ describe('tab screens', () => {
   it('renders the Qibla sheet content', async () => {
     await renderSettled(withProviders(<Qibla />));
 
-    expect(screen.getByText('Qibla')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Qibla' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Stäng' })).toBeTruthy();
     expect(screen.getByText('från norr')).toBeTruthy();
     expect(screen.getByText(/Mecka ·/)).toBeTruthy();
@@ -1842,8 +1842,8 @@ describe('tab screens', () => {
 
   // THE BUG THIS GUARDS: Beräkning is where a user changes the method, the madhab, the
   // high-latitude rule and six per-prayer offsets — and it used to show no times at all,
-  // so every tap moved a checkmark and nothing else. The introduction had already fixed
-  // exactly this for itself (components/intro/StepMethod: "a setting you can watch land
+  // so every tap moved a checkmark and nothing else. The introduction of the time had
+  // already fixed exactly this for its own method step ("a setting you can watch land
   // is a setting you can judge") and the lesson never crossed over. The pinned
   // PreviewStrip is that fix; this asserts the loop is actually closed, by picking the
   // one option whose consequence is unambiguous — Hanafi computes a LATER ʿAṣr.

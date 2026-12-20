@@ -41,14 +41,12 @@
 import { touchTarget } from '@/theme/touch';
 import { AimKeepAwake } from '@/components/ui/AimKeepAwake';
 import { usePendingBack } from '@/components/nav/usePendingBack';
-import { useReadingColumn } from '@/theme/window-layout';
 import { useIsFocused, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -63,8 +61,7 @@ import { useMoonInk } from '@/components/moon/moonInk';
 import { MoonNoteRow } from '@/components/moon/MoonNoteRow';
 import { SegmentedChoice } from '@/components/settings/SegmentedChoice';
 import { Icon } from '@/components/ui/Icon';
-import { ModalBar } from '@/components/ui/ModalBar';
-import { PlaceHeader } from '@/components/ui/PlaceHeader';
+import { InstrumentSheet } from '@/components/ui/InstrumentSheet';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { TurnReadout } from '@/components/ui/TurnGuide';
 import { TURN_CUES } from '@/components/ui/turnCues';
@@ -173,7 +170,6 @@ export default function Manen() {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(c), [c]);
-  const column = useReadingColumn();
   const focused = useIsFocused();
 
   const [mode, setMode] = useState<MoonDialMode>(INITIAL_MODE);
@@ -461,9 +457,7 @@ export default function Manen() {
         accessibilityElementsHidden={readingAlmanac}
         importantForAccessibility={readingAlmanac ? 'no-hide-descendants' : 'auto'}
         pointerEvents={readingAlmanac ? 'none' : 'auto'}>
-      <ModalBar variant="close" fallback="/bonetider" />
-      <ScrollView contentContainerStyle={[styles.content, column]}>
-      <PlaceHeader title="Månen" what="tiderna" />
+      <InstrumentSheet title="Månen" what="tiderna">
 
       {/* THE INSTRUMENT, and the switch that says what it is pointed at, as one block. The
           switch used to head the readout, which left it floating forty points under the dial
@@ -612,7 +606,7 @@ export default function Manen() {
         </View>
       </View>
 
-      </ScrollView>
+      </InstrumentSheet>
       </View>
       {readingAlmanac ? (
         <MoonAlmanacSheet
@@ -639,7 +633,6 @@ function makeStyles(c: Palette) {
     // draws none of them. (qibla.tsx does spread them, because its dial is written inline.)
     safe: { flex: 1, backgroundColor: c.paper },
     background: { flex: 1 },
-    content: { flexGrow: 1 },
 
     // The dial is capped at DIAL_MAX so that it and Qibla's are the same instrument, which
     // on a tall phone leaves a hundred points of slack in this band whatever is done with

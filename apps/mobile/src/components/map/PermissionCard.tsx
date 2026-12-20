@@ -16,8 +16,8 @@ import {
 import { motion, type Palette, radius, shadow, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
 import { useColors } from '@/theme/useColors';
-import { GlassRoundButton } from '@/components/nav/GlassRoundButton';
 import { GlassSurface } from '@/components/ui/GlassSurface';
+import { CloseButton } from '@/components/ui/CloseButton';
 import { Icon } from '@/components/ui/Icon';
 
 export interface HintProps {
@@ -113,16 +113,7 @@ export function PermissionCard(props: Props) {
           <Text style={styles.title} numberOfLines={2}>
             {state === 'error' ? 'Platsen kunde inte hämtas' : title}
           </Text>
-          <GlassRoundButton
-            onPress={close}
-            accessibilityLabel="Stäng"
-            tint={sky.cardGlass}
-            rim={c.hairline}
-            size={34}
-            target="card"
-          >
-            <Icon name="close" size={18} color={c.inkMuted} />
-          </GlassRoundButton>
+          <CloseButton onPress={close} tint={sky.cardGlass} />
         </View>
 
         {message && <Text style={styles.body}>{message}</Text>}

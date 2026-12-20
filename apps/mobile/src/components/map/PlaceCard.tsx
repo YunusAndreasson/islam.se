@@ -22,8 +22,8 @@ import type { LatLng } from '@/lib/prayer-times';
 import { motion, mono, type Palette, radius, shadow, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
 import { useColors } from '@/theme/useColors';
-import { GlassRoundButton } from '@/components/nav/GlassRoundButton';
 import { GlassSurface } from '@/components/ui/GlassSurface';
+import { CloseButton } from '@/components/ui/CloseButton';
 import { Icon } from '@/components/ui/Icon';
 
 interface Props {
@@ -98,16 +98,7 @@ export function PlaceCard({
               <Text style={styles.distance}>{`   ${distance}`}</Text>
             </Text>
           </View>
-          <GlassRoundButton
-            onPress={onClose}
-            accessibilityLabel="Stäng"
-            tint={sky.cardGlass}
-            rim={c.hairline}
-            size={34}
-            target="card"
-          >
-            <Icon name="close" size={18} color={c.inkMuted} />
-          </GlassRoundButton>
+          <CloseButton onPress={onClose} tint={sky.cardGlass} />
         </View>
 
         {meta != null && (

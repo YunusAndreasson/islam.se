@@ -111,7 +111,7 @@ export function MapNav({
   const c = useColors();
   // Discs take their ground from the sky, like the dock below them (theme/skyChrome).
   const { settings } = useSettings();
-  const { disc, glyph } = useNavMetrics();
+  const metrics = useNavMetrics();
   const appearance = action && MAP_ACTION_APPEARANCE[action.kind];
   const top = insets.top;
   return (
@@ -123,9 +123,9 @@ export function MapNav({
             chip in it are unaffected either way. */}
         {settings.showMoon && <MoonButton active={active} gpuReady={gpuReady} />}
         {weather && weatherHref && (
-          <GlassRoundButton target="nav" tint={SKY_TINT} rim={c.hairline} size={disc}
+          <GlassRoundButton metrics={metrics} target="nav" tint={SKY_TINT} rim={c.hairline}
             accessibilityLabel="Väder" accessibilityValue={spoken(weather)} onPress={() => navigate(weatherHref)}>
-            <Icon name={weather.icon} size={glyph} color={c.ink} />
+            <Icon name={weather.icon} size={metrics.glyph} color={c.ink} />
           </GlassRoundButton>
         )}
       </View>
@@ -148,17 +148,17 @@ export function MapNav({
             did, where locate is an ordinary way in. */}
         {onLookup && (
           <GlassRoundButton
+            metrics={metrics}
             target="nav"
             tint={SKY_TINT}
             rim={c.hairline}
-            size={disc}
             accessibilityLabel="Sök bönetider på annan plats"
             onPress={() => {
               onLookup();
               navigate('/sok-plats');
             }}
           >
-            <Icon name="search" size={glyph} color={c.ink} />
+            <Icon name="search" size={metrics.glyph} color={c.ink} />
           </GlassRoundButton>
         )}
         {action && appearance && (
@@ -167,11 +167,11 @@ export function MapNav({
             exiting={reduceMotion ? undefined : FadeOut.duration(motion.fast)}
           >
             <GlassRoundButton
+              metrics={metrics}
               target="nav"
               tint={SKY_TINT}
               tintOpacity={0.86}
               rim={c[appearance.rim]}
-              size={disc}
               accessibilityLabel={appearance.label}
               onPress={() => {
                 resetPressed.current = appearance.handoffFocus;
@@ -180,7 +180,7 @@ export function MapNav({
             >
               <Icon
                 name={appearance.icon}
-                size={glyph}
+                size={metrics.glyph}
                 color={c[appearance.ink]}
               />
             </GlassRoundButton>
@@ -188,16 +188,16 @@ export function MapNav({
         )}
         <GlassRoundButton
           ref={cogRef}
+          metrics={metrics}
           target="navEnd"
           tint={SKY_TINT}
           tintOpacity={0.86}
           rim={c.hairline}
-          size={disc}
           accessibilityLabel="Inställningar"
           onPress={() => navigate('/installningar')}
         >
           {/* Same disc and same mark as the compass opposite, at every text size. */}
-          <Icon name="settings" size={glyph} color={c.ink} />
+          <Icon name="settings" size={metrics.glyph} color={c.ink} />
         </GlassRoundButton>
       </View>
     </View>

@@ -24,7 +24,7 @@
 //                     visible in-flight state and a real success screen.
 //
 // Failure never loses work: an error keeps everything typed and offers the button again.
-import { useCanGoBack, useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
+import { useCanGoBack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -42,7 +42,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { OptionGroup } from '@/components/settings/OptionGroup';
 import { Icon } from '@/components/ui/Icon';
 import { SettingSection } from '@/components/settings/SettingSection';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { useCloseRoute } from '@/components/nav/useCloseRoute';
+import { ModalBar, ModalTitle } from '@/components/ui/ModalBar';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
@@ -76,11 +77,17 @@ type Phase = { state: 'editing'; error?: string } | { state: 'sending' } | { sta
 export default function MoskeRattelse() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const mosque = typeof id === 'string' ? mosqueById(id) : undefined;
-  return <MosqueReport key={mosque?.id} mosque={mosque} />;
+  const c = useColors();
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['top']}>
+      <ModalBar />
+      <MosqueReport key={mosque?.id} mosque={mosque} />
+    </SafeAreaView>
+  );
 }
 
 function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
-  const router = useRouter();
+  const close = useCloseRoute();
   const column = useReadingColumn();
   const c = useColors();
   const styles = useMemo(() => makeStyles(c), [c]);
@@ -102,7 +109,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   // A cold deep link can have no route underneath it. Replacing it goes
   // through the same discard confirmation as the close button.
   const canGoBack = useCanGoBack();
-  usePendingBack(unsaved && !canGoBack, () => router.replace('/bonetider'));
+  usePendingBack(unsaved && !canGoBack, close);
   usePreventRemove(unsaved, ({ repeat }) => {
     Alert.alert('Släng rättelsen?', undefined, [
       { text: 'Fortsätt skriva', style: 'cancel' },
@@ -121,12 +128,9 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   // dead end beats a crash, and the bar still gets the user out.
   if (!mosque) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
-        <ModalBar variant="close" fallback="/bonetider" />
-        <View style={styles.missing}>
-          <Text style={styles.missingText}>Moskén kunde inte hittas.</Text>
-        </View>
-      </SafeAreaView>
+      <View style={styles.missing}>
+        <Text style={styles.missingText}>Moskén kunde inte hittas.</Text>
+      </View>
     );
   }
 
@@ -163,189 +167,181 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
 
   if (phase.state === 'sent') {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
-        <ModalBar variant="close" fallback="/bonetider" />
-        <View style={styles.done}>
-          <View style={styles.doneMark}>
-            <Icon name="check" size={30} color={c.onAccent} />
-          </View>
-          <Text style={styles.doneTitle}>Tack</Text>
-          {/* Honest about what happens next: a person reads it, and the map does not
-              change today. Promising an instant fix would be a lie the user could check. */}
-          <Text style={styles.doneBody}>
-            Vi läser varje rättelse och uppdaterar kartan när uppgiften är bekräftad.
-          </Text>
-          <Pressable
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/bonetider'))}
-            accessibilityRole="button"
-            accessibilityLabel="Stäng"
-            style={({ pressed }) => [styles.submit, pressed && styles.submitPressed]}
-          >
-            <Text style={styles.submitText}>Stäng</Text>
-          </Pressable>
+      <View style={styles.done}>
+        <View style={styles.doneMark}>
+          <Icon name="check" size={30} color={c.onAccent} />
         </View>
-      </SafeAreaView>
+        <Text style={styles.doneTitle}>Tack</Text>
+        {/* Honest about what happens next: a person reads it, and the map does not
+            change today. Promising an instant fix would be a lie the user could check. */}
+        <Text style={styles.doneBody}>
+          Vi läser varje rättelse och uppdaterar kartan när uppgiften är bekräftad.
+        </Text>
+        <Pressable
+          onPress={close}
+          accessibilityRole="button"
+          accessibilityLabel="Stäng"
+          style={({ pressed }) => [styles.submit, pressed && styles.submitPressed]}
+        >
+          <Text style={styles.submitText}>Stäng</Text>
+        </Pressable>
+      </View>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      <ModalBar variant="close" fallback="/bonetider" />
-      <KeyboardAvoidingView
-        style={[styles.flex, column]}
-        // Edge-to-edge Android does not resize this sheet above the IME. Reserve
-        // keyboard space on both platforms so multiline edits remain visible.
-        behavior="padding"
+    <KeyboardAvoidingView
+      style={[styles.flex, column]}
+      // Edge-to-edge Android does not resize this sheet above the IME. Reserve
+      // keyboard space on both platforms so multiline edits remain visible.
+      behavior="padding"
+    >
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
       >
-        <ScrollView
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="on-drag"
-        >
-          <Text style={styles.header}>Rapportera fel</Text>
+        <ModalTitle>Rapportera fel</ModalTitle>
 
-          {/* What is being corrected. Read-only — this screen fixes the dataset, it does
-              not let anyone rewrite a record in place. */}
-          <SettingSection title="Moskén">
-            <View style={styles.subject}>
-              <Text style={styles.subjectName}>{mosque.name}</Text>
-              <Text style={styles.subjectMeta}>{locationLabel(mosque)}</Text>
-              {mosque.address ? <Text style={styles.subjectMeta}>{mosque.address}</Text> : null}
-            </View>
-          </SettingSection>
+        {/* What is being corrected. Read-only — this screen fixes the dataset, it does
+            not let anyone rewrite a record in place. */}
+        <SettingSection title="Moskén">
+          <View style={styles.subject}>
+            <Text style={styles.subjectName}>{mosque.name}</Text>
+            <Text style={styles.subjectMeta}>{locationLabel(mosque)}</Text>
+            {mosque.address ? <Text style={styles.subjectMeta}>{mosque.address}</Text> : null}
+          </View>
+        </SettingSection>
 
-          <SettingSection title="Vad stämmer inte?">
-            <OptionGroup
-              options={REASONS.map((r) => ({ value: r.value, label: r.label }))}
-              value={reason}
-              onChange={(next) => {
-                setReason(next);
-                // Clear a stale validation message: it was about the previous reason's
-                // requirements, which no longer apply.
-                if (phase.state === 'editing' && phase.error) setPhase({ state: 'editing' });
-              }}
-            />
-          </SettingSection>
+        <SettingSection title="Vad stämmer inte?">
+          <OptionGroup
+            options={REASONS.map((r) => ({ value: r.value, label: r.label }))}
+            value={reason}
+            onChange={(next) => {
+              setReason(next);
+              // Clear a stale validation message: it was about the previous reason's
+              // requirements, which no longer apply.
+              if (phase.state === 'editing' && phase.error) setPhase({ state: 'editing' });
+            }}
+          />
+        </SettingSection>
 
-          {/* The text field appears only once a reason is chosen — until then there is no
-              honest question to put above it. */}
-          {spec ? (
-            <SettingSection
-              title={spec.prompt}
-              footnote={
-                spec.requiresText
-                  ? pendingField === 'description'
-                    ? 'Behövs för att vi ska kunna rätta uppgiften.'
-                    : undefined
-                  : 'Frivilligt.'
-              }
-            >
-              <TextInput
-                testID="mosque-report-description"
-                style={styles.textArea}
-                value={description}
-                onChangeText={setDescription}
-                placeholder={spec.placeholder}
-                placeholderTextColor={c.inkFaint}
-                multiline
-                textAlignVertical="top"
-                maxLength={MAX_DESCRIPTION}
-                editable={!sending}
-                accessibilityLabel={spec.prompt}
-              />
-              {description.length > COUNTER_FROM ? (
-                <Text style={styles.counter}>
-                  {description.length} / {MAX_DESCRIPTION}
-                </Text>
-              ) : null}
-            </SettingSection>
-          ) : null}
-
+        {/* The text field appears only once a reason is chosen — until then there is no
+            honest question to put above it. */}
+        {spec ? (
           <SettingSection
-            title="Din e-post"
-            // The correction JOINS the disclosure, it does not replace it. Swapping it out
-            // removed the promise about what happens to the address for every keystroke of
-            // a half-typed one — that is, for exactly as long as the reader is still
-            // deciding whether to hand it over.
+            title={spec.prompt}
             footnote={
-              check?.ok === false && check.field === 'email'
-                ? `${check.message} ${EMAIL_DISCLOSURE}`
-                : EMAIL_DISCLOSURE
+              spec.requiresText
+                ? pendingField === 'description'
+                  ? 'Behövs för att vi ska kunna rätta uppgiften.'
+                  : undefined
+                : 'Frivilligt.'
             }
           >
             <TextInput
-              testID="mosque-report-email"
-              style={styles.input}
-              value={email}
-              onChangeText={setEmail}
-              placeholder="namn@exempel.se"
+              testID="mosque-report-description"
+              style={styles.textArea}
+              value={description}
+              onChangeText={setDescription}
+              placeholder={spec.placeholder}
               placeholderTextColor={c.inkFaint}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoCorrect={false}
-              inputMode="email"
+              multiline
+              textAlignVertical="top"
+              maxLength={MAX_DESCRIPTION}
               editable={!sending}
-              accessibilityLabel="Din e-postadress, frivillig"
+              accessibilityLabel={spec.prompt}
             />
-          </SettingSection>
-
-          {/* The transparency beat. The app's whole promise is that it keeps to itself, so
-              the one screen that sends anything says exactly what — including what it does
-              NOT send, which is the part a user cannot otherwise verify. */}
-          <SettingSection title="Det här skickas">
-            <View style={styles.disclosure}>
-              <Text style={styles.disclosureBody}>
-                Moskéns namn och id, kommun och län, adressen som visas i appen, vad du valt
-                ovan, din text{email.trim() ? ', din e-postadress' : ''} och appens version.
+            {description.length > COUNTER_FROM ? (
+              <Text style={styles.counter}>
+                {description.length} / {MAX_DESCRIPTION}
               </Text>
-              <Text style={styles.disclosureBody}>
-                Din plats skickas inte. Rättelsen går till islam.se och används bara för att
-                rätta kartan.
-              </Text>
-            </View>
+            ) : null}
           </SettingSection>
+        ) : null}
 
-          {phase.state === 'editing' && phase.error ? (
-            <View style={styles.error} accessibilityLiveRegion="polite">
-              <Icon name="errorOutline" size={18} color={c.highlightText} />
-              <Text style={styles.errorText}>{phase.error}</Text>
-            </View>
-          ) : null}
+        <SettingSection
+          title="Din e-post"
+          // The correction JOINS the disclosure, it does not replace it. Swapping it out
+          // removed the promise about what happens to the address for every keystroke of
+          // a half-typed one — that is, for exactly as long as the reader is still
+          // deciding whether to hand it over.
+          footnote={
+            check?.ok === false && check.field === 'email'
+              ? `${check.message} ${EMAIL_DISCLOSURE}`
+              : EMAIL_DISCLOSURE
+          }
+        >
+          <TextInput
+            testID="mosque-report-email"
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="namn@exempel.se"
+            placeholderTextColor={c.inkFaint}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            inputMode="email"
+            editable={!sending}
+            accessibilityLabel="Din e-postadress, frivillig"
+          />
+        </SettingSection>
 
-          <Pressable
-            onPress={() => void submit()}
-            disabled={!valid || sending}
-            accessibilityRole="button"
-            accessibilityLabel="Skicka rättelse"
-            accessibilityState={{ disabled: !valid || sending, busy: sending }}
-            style={({ pressed }) => [
-              styles.submit,
-              (!valid || sending) && styles.submitDisabled,
-              pressed && styles.submitPressed,
-            ]}
-          >
-            {sending ? (
-              <>
-                <ActivityIndicator size="small" color={c.onAccent} />
-                <Text style={styles.submitText}>Skickar…</Text>
-              </>
-            ) : (
-              <Text style={styles.submitText}>Skicka rättelse</Text>
-            )}
-          </Pressable>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        {/* The transparency beat. The app's whole promise is that it keeps to itself, so
+            the one screen that sends anything says exactly what — including what it does
+            NOT send, which is the part a user cannot otherwise verify. */}
+        <SettingSection title="Det här skickas">
+          <View style={styles.disclosure}>
+            <Text style={styles.disclosureBody}>
+              Moskéns namn och id, kommun och län, adressen som visas i appen, vad du valt
+              ovan, din text{email.trim() ? ', din e-postadress' : ''} och appens version.
+            </Text>
+            <Text style={styles.disclosureBody}>
+              Din plats skickas inte. Rättelsen går till islam.se och används bara för att
+              rätta kartan.
+            </Text>
+          </View>
+        </SettingSection>
+
+        {phase.state === 'editing' && phase.error ? (
+          <View style={styles.error} accessibilityLiveRegion="polite">
+            <Icon name="errorOutline" size={18} color={c.highlightText} />
+            <Text style={styles.errorText}>{phase.error}</Text>
+          </View>
+        ) : null}
+
+        <Pressable
+          onPress={() => void submit()}
+          disabled={!valid || sending}
+          accessibilityRole="button"
+          accessibilityLabel="Skicka rättelse"
+          accessibilityState={{ disabled: !valid || sending, busy: sending }}
+          style={({ pressed }) => [
+            styles.submit,
+            (!valid || sending) && styles.submitDisabled,
+            pressed && styles.submitPressed,
+          ]}
+        >
+          {sending ? (
+            <>
+              <ActivityIndicator size="small" color={c.onAccent} />
+              <Text style={styles.submitText}>Skickar…</Text>
+            </>
+          ) : (
+            <Text style={styles.submitText}>Skicka rättelse</Text>
+          )}
+        </Pressable>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 function makeStyles(c: Palette) {
   return StyleSheet.create({
-    safe: { flex: 1, backgroundColor: c.paper },
     flex: { flex: 1 },
     // No top padding — see the note on `content` in installningar.tsx: one title line for every sheet.
     content: { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.lg },
-    header: { ...type.title, color: c.ink, marginBottom: space.xl, marginTop: space.xs },
 
     missing: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xl },
     missingText: { ...type.body, color: c.inkMuted, textAlign: 'center' },

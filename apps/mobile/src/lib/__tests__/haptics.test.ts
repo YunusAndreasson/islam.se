@@ -278,7 +278,7 @@ describe('the named class-4 helpers', () => {
 
 // --- Policy guard: surfaces the 2026-06 consistency pass deliberately made haptic-free.
 // GlassRoundButton is the shared disc behind ALL navigation chrome (open Qibla / Settings,
-// modal ✕ / back ←), and the two accordions are content reveals. Re-introducing a haptic
+// modal ✕), and the two accordions are content reveals. Re-introducing a haptic
 // helper in any of them would silently resurrect the modal open/close/back + accordion
 // buzzing that was removed (see the policy in src/lib/haptics.ts). This reads the source
 // and fails if the haptics module is imported or a helper is *called* there, so the removal
@@ -291,11 +291,12 @@ const IMPORTS_HAPTICS = /import\s[^;]*from\s+['"][^'"]*\/haptics['"]/;
 const CALLS_HELPER = /haptic(?:Selection|Light|Success|Warning|Toggle|Grab|Release)\s*\(/;
 const SILENCED = [
   'components/nav/GlassRoundButton.tsx',
+  'components/ui/CloseButton.tsx',
   'components/settings/DisclosureGroup.tsx',
   'components/about/FaqItem.tsx',
   // 2026-09 pass: each of these only navigates or dismisses — the byt-plats link, the
   // almanac sheet's close, and directions out to a maps app.
-  'components/ui/PlaceHeader.tsx',
+  'components/ui/InstrumentSheet.tsx',
   'components/moon/MoonAlmanacSheet.tsx',
   'components/map/PlaceCard.tsx',
 ] as const;

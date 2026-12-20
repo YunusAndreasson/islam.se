@@ -14,7 +14,7 @@ import { useNavMetrics } from './metrics';
 export function CompassButton({ active }: { active: boolean }) {
   const navigate = useMapNavigate();
   const c = useColors();
-  const { disc, glyph } = useNavMetrics();
+  const metrics = useNavMetrics();
   const { coords } = useLocation();
   const bearing = useMemo(() => qiblaBearing(coords), [coords]);
   // The map never prompts. Only a calibrated reading can light the disc.
@@ -39,6 +39,7 @@ export function CompassButton({ active }: { active: boolean }) {
 
   return (
     <GlassRoundButton
+      metrics={metrics}
       target="navStart"
       {...glass}
       largeContentTitle="Qibla"
@@ -49,7 +50,6 @@ export function CompassButton({ active }: { active: boolean }) {
             ? 'Qibla – kompassen är inte tillgänglig'
             : 'Qibla'
       }
-      size={disc}
       onPress={() => navigate('/qibla')}
     >
       {!hasReading ? (
@@ -57,10 +57,10 @@ export function CompassButton({ active }: { active: boolean }) {
         // arrow always claims a direction, and an upright one here would claim "Mecca is
         // straight ahead" to anyone who happened to be facing north-ish. The rose says
         // "compass" while pointing nowhere, which is the honest state.
-        <Icon name="compassRose" size={glyph} color={c.inkMuted} />
+        <Icon name="compassRose" size={metrics.glyph} color={c.inkMuted} />
       ) : (
         <Animated.View style={needleStyle}>
-          <Icon name="navigationArrow" size={glyph} color={arrowHue} />
+          <Icon name="navigationArrow" size={metrics.glyph} color={arrowHue} />
         </Animated.View>
       )}
     </GlassRoundButton>

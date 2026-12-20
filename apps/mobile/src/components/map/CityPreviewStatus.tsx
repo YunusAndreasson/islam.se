@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
-import { AccessibilityInfo, Pressable, StyleSheet, Text, useWindowDimensions, View, type ViewInstance } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text, useWindowDimensions, View, type ViewInstance } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { GlassSurface } from '@/components/ui/GlassSurface';
+import { CloseButton } from '@/components/ui/CloseButton';
 import { Icon } from '@/components/ui/Icon';
 import { motion, radius, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
@@ -52,16 +53,12 @@ export function CityPreviewStatus({ name, arriving, fajr, comparison, top, reduc
             <Text style={[type.callout, { color: c.ink }]}>{label}</Text>
             {detail && <Text style={[type.caption, { color: c.inkMuted }]}>{detail}</Text>}
           </View>
-          <Pressable
-            accessibilityRole="button"
+          <CloseButton
             accessibilityLabel="Tillbaka till kartan"
             testID="city-preview-close"
             onPress={onClose}
-            onAccessibilityEscape={onClose}
-            style={({ pressed }) => [styles.close, pressed && { opacity: 0.6 }]}
-          >
-            <Icon name="close" size={20} color={c.ink} />
-          </Pressable>
+            tint={sky.cardGlass}
+          />
         </View>
       </GlassSurface>
     </Animated.View>
@@ -73,5 +70,4 @@ const styles = StyleSheet.create({
   card: { flexShrink: 1 },
   row: { flexDirection: 'row', alignItems: 'center', columnGap: space.sm, paddingStart: space.md },
   label: { flexShrink: 1, paddingVertical: space.sm },
-  close: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
 });
