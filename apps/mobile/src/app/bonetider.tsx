@@ -10,8 +10,6 @@ import {
 import { useWeather } from '@/lib/weather/useWeather';
 import { WidgetGuide } from '@/components/intro/WidgetGuide';
 import { FirstReading } from '@/components/intro/FirstReading';
-import { Dawn, useDawnPlayback } from '@/components/intro/SeasonStory';
-import { DEFAULT_COORDS } from '@/lib/settings/types';
 import { FirstMapTitle } from '@/components/intro/FirstMapTitle';
 import { useNetworkState } from 'expo-network';
 import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
@@ -97,7 +95,6 @@ import {
   GlassSurface,
 } from '@/components/ui/GlassSurface';
 import { ANALYTICS_EVENTS, analytics, type PermissionKind } from '@/lib/analytics';
-import { PROGRESS_STEPS } from '@/lib/intro';
 import { useOptionalIntroStatus, useOptionalMapLesson } from '@/lib/intro-context';
 import { useLocation } from '@/lib/location/context';
 import { getLocationPermissionState } from '@/lib/location/permission';
@@ -119,8 +116,7 @@ import { cameraTravelMs, cityCameraTarget, cityIsInView, placeCardCameraTarget, 
 import { type Camera as MapCamera, invMercY, mercY, project, unproject } from '@/lib/map/projection';
 import { createTroubleBurst, watchResourceFailures } from '@/lib/map/map-diagnostics';
 import { ensureBasemapCache } from '@/lib/map/offline';
-import { insideLabelBand, visibleLineLabel } from '@/lib/map/visible-line-label';
-import { driftedCamera, projectedContour, solarDrift } from '@/lib/map/line-geometry';
+import { driftedCamera, solarDrift } from '@/lib/map/line-geometry';
 import { reportProjectionDrift } from '@/lib/map/projection-guard';
 import { idleSolarInterval, solarRenderInstant } from '@/lib/map/solar-render-clock';
 import { exposeMapDevHooks } from '@/lib/map/dev-hooks';
@@ -147,7 +143,7 @@ import { computeSignature } from '@/lib/settings/compute-signature';
 import { useSettings } from '@/lib/settings/context';
 import type { LocationMode, NamedLocation } from '@/lib/settings/types';
 import { buildLines } from '@/lib/solar/field';
-import { fajrExample, seasonalGrid, demoDayStart, demoFrame, demoMoment, MAP_LESSON_EXAMPLES } from '@/lib/solar/demo-year';
+import { demoDayStart, demoFrame, demoMoment, MAP_LESSON_EXAMPLES } from '@/lib/solar/demo-year';
 import { gridForDay } from '@/lib/solar/grid-cache';
 import { polarBoundaryFor } from '@/lib/solar/sun';
 import { LIVE_TICK_MS, useSolarClock } from '@/lib/solar/useSolarClock';
@@ -185,26 +181,6 @@ const LOCATE_ZOOM = 11;
 // the lattice was the smaller of them and every line ended in mid-sea.
 const MAX_BOUNDS = CAMERA_MAX_BOUNDS;
 const MIN_ZOOM = CAMERA_MIN_ZOOM;
-
-/** Frame the city and the nearest sampled point on its contour. A remote/polar line
- * must never pull the camera away from the selected town. */
-function readingBounds([lon, lat]: LonLat, lines: PrayerLineData['polylines'] = []): LngLatBounds {
-  let nearestLon = lon;
-  let nearestLat = lat;
-  const longitudeScale = Math.cos(lat * Math.PI / 180);
-  let nearestDistance = 1;
-  for (const line of lines) {
-    for (const [x, y] of line) {
-      const distance = ((x - lon) * longitudeScale) ** 2 + (y - lat) ** 2;
-      if (distance >= nearestDistance) continue;
-      nearestDistance = distance;
-      nearestLon = x;
-      nearestLat = y;
-    }
-  }
-  return [Math.min(lon, nearestLon) - 0.27, Math.min(lat, nearestLat) - 0.10,
-    Math.max(lon, nearestLon) + 0.27, Math.max(lat, nearestLat) + 0.10];
-}
 
 const NO_MOSQUE_POINTS: readonly LonLat[] = [];
 
@@ -478,7 +454,7 @@ export default function Bonetider() {
   // 'done' when there is no provider (the screen tests mount this on its own), so the
   // soft-ask queue behaves exactly as it did before the introduction existed.
   const introStatus = useOptionalIntroStatus();
-  const { pending: mapLessonPending, initialStep, replaying, dismiss: dismissMapLesson } = useOptionalMapLesson();
+  const { pending: mapLessonPending, replaying, dismiss: dismissMapLesson } = useOptionalMapLesson();
   const [finishedReading, setFinishedReading] = useState(false);
   const [widgetOpenedAt, setWidgetOpenedAt] = useState<number | null>(null);
   const [firstRunModalOpen, setFirstRunModalOpen] = useState(false);
@@ -487,21 +463,17 @@ export default function Bonetider() {
   const mapVisible = mapActive && widgetOpenedAt === null && !firstRunModalOpen;
   const [titleBottom, setTitleBottom] = useState(0);
   const [readingHeight, setReadingHeight] = useState(0);
-  const [mapTakenOver, setMapTakenOver] = useState(false);
-  const [choosingCity, setChoosingCity] = useState<boolean | null>(null);
+  const [earlierFor, setEarlierFor] = useState<number | null>(null);
   const [wasReplaying, setWasReplaying] = useState(replaying);
   if (wasReplaying !== replaying) {
     setWasReplaying(replaying);
     if (replaying) {
-      setChoosingCity(false);
+      setEarlierFor(null);
       setFinishedReading(false);
-      setMapTakenOver(false);
     }
   }
   const firstRun = !finishedReading && introStatus === 'pending';
-  // Older releases persisted widget and alarm steps. Only restore the city picker.
-  const dawnDemo = firstRun && (source !== 'default' || !(choosingCity ?? PROGRESS_STEPS[initialStep] === 'city'));
-  const opening = firstRun;
+  const opening = firstRun && source === 'default';
   const headerBottom = Math.max(insets.top + navLaneTop, opening ? titleBottom + space.sm : 0);
   const introMeasured = (!opening || titleBottom > 0) && (!firstRun || readingHeight > 0);
 
@@ -944,30 +916,11 @@ export default function Bonetider() {
   const [selection, setSelection] = useState<(PrayerSelection & { scheduleStart: number }) | null>(null);
   const selectedPrayer = clock.mode === 'scrub' && selection?.at === clock.now ? selection : null;
   if (selection && !selectedPrayer) setSelection(null);
-  const [settledCamera, setSettledCamera] = useState<MapCamera | null>(null);
-  const example = useMemo(() => dawnDemo
-    ? fajrExample(zonePrayerDate(lessonToday).getFullYear(), 2, settings) : undefined,
-    [dawnDemo, lessonToday, settings]);
-  const mapPoint = useMemo(() => dawnDemo ? lonLatOf(DEFAULT_COORDS) : userPoint, [dawnDemo, userPoint]);
-  const offerPreview = !dawnDemo && firstRun && !mapTakenOver && clock.mode === 'live' && clock.dayOffset === 0;
-  const liveInView = useMemo(() => {
-    if (!offerPreview || !next || !settledCamera || !cameraReady || !gpuReady) return false;
-    const live = buildLines(gridForDay(clock.dayStart, settings), clock.now, userPoint, [next.key]);
-    const line = live.lines.features[0];
-    if (!line) return false;
-    const top = insets.top + navLaneTop + 36;
-    const bottom = readingHeight + insets.bottom + 36;
-    const point = visibleLineLabel({ x: -100, y: -100 }, projectedContour(line.geometry.coordinates), settledCamera, top, bottom);
-    return insideLabelBand(point, settledCamera, top, bottom);
-  }, [offerPreview, next, settledCamera, cameraReady, gpuReady, clock.dayStart, clock.now, settings, userPoint,
-    insets.top, insets.bottom, navLaneTop, readingHeight]);
-  const appointment = example?.instant ? { key: 'fajr' as const, at: example.instant } : offerPreview && !liveInView ? next : null;
-  const appointmentAt = appointment?.at;
-  const ready = !!example?.instant && mapVisible && mapPainted && gpuReady && cameraReady && !trouble;
-  const playback = useDawnPlayback(dawnDemo, ready, reduceMotion);
-  const mapNow = example?.instant
-    ? example.instant - (1 - playback.progress) * 20 * 60_000
-    : appointmentAt ?? clock.now;
+  // The comparison changes only the drawing. The next prayer, widget and
+  // reminder previews always use the live clock, even across midnight.
+  const appointment = firstRun ? next : null;
+  const earlier = !!appointment && earlierFor === appointment.at;
+  const mapNow = appointment ? appointment.at - (earlier ? 10 * 60_000 : 0) : clock.now;
   const mapDayStart = appointment ? startOfZoneDay(mapNow) : clock.dayStart;
   const mapDayLength = appointment ? zoneDayLength(mapDayStart) : clock.dayLength;
   const appointmentFraction = useSharedValue(0);
@@ -975,9 +928,11 @@ export default function Bonetider() {
     [mapNow, mapDayStart, mapDayLength, appointmentFraction]);
   // A post-midnight prayer needs the originating schedule's grid. The sky
   // and clock still follow the instant's actual civil day.
-  const gridDay = selectedPrayer?.scheduleStart ?? mapDayStart;
+  const gridDay = appointment
+    ? addZoneDays(clock.dayStart, appointment.nextDay ? 1 : appointment.previousDay ? -1 : 0)
+    : selectedPrayer?.scheduleStart ?? mapDayStart;
   const deferredDay = useDeferredValue(gridDay);
-  const fieldDayStart = example?.dayStart ?? deferredDay;
+  const fieldDayStart = appointment ? gridDay : deferredDay;
   // During that one trailing pass `fieldDayStart` is still the previous day while
   // `clock.now` has already moved to the new one — and buildLines contours (prayerTime −
   // now) per cell, so feeding it the two mismatched would paint a frame of nonsense.
@@ -985,7 +940,7 @@ export default function Bonetider() {
   // instant it is already showing, until its own day arrives. On a scrub (same day) the
   // two are always equal and this is exactly today's behaviour.
   const fieldNow =
-    dawnDemo ? mapNow : fieldDayStart + (mapNow - gridDay);
+    appointment ? mapNow : fieldDayStart + (mapNow - gridDay);
   // What the cards floating on this map are painted with. Derived from the sky at the
   // reader's OWN location for the instant being viewed, so the dock and the nav discs belong
   // to the ground under them at every hour instead of only at noon — see lib/solar/sky-chrome.
@@ -1007,13 +962,12 @@ export default function Bonetider() {
   const grid = useMemo(
     () => {
       if (!cameraReady || !gpuReady || mapLessonPending) return null;
-      if (example) return example.instant ? seasonalGrid(example.dayStart, settings) : null;
       return gridForDay(fieldDayStart, settings);
     },
     // A cosmetic settings change re-runs this memo, but gridForDay returns the SAME
     // cached object for an unchanged signature — so `grid`'s identity, and every memo
     // downstream of it, stays stable.
-    [cameraReady, gpuReady, mapLessonPending, fieldDayStart, settings, example],
+    [cameraReady, gpuReady, mapLessonPending, fieldDayStart, settings],
   );
 
   // The user's dot as [lon, lat] — anchors the Skia arrival bloom and keeps each prayer
@@ -1034,9 +988,9 @@ export default function Bonetider() {
   // `avoid` keeps each line's pill clear of the user's dot (see buildLines): when a
   // prayer's line sweeps through the user's city the pill would otherwise sit right
   // on the brass dot + city name.
-  const focusPrayer = dawnDemo ? 'fajr' : offerPreview ? next?.key : undefined;
-  const solar = useMemo(() => grid && buildLines(grid, fieldNow, mapPoint, focusPrayer ? [focusPrayer] : undefined),
-    [grid, fieldNow, mapPoint, focusPrayer]);
+  const focusPrayer = appointment?.key;
+  const solar = useMemo(() => grid && buildLines(grid, fieldNow, userPoint, focusPrayer ? [focusPrayer] : undefined),
+    [grid, fieldNow, userPoint, focusPrayer]);
   const prayerLines = useMemo<PrayerLineData[]>(
     () =>
       solar?.lines.features.map((f) => ({
@@ -1079,25 +1033,12 @@ export default function Bonetider() {
     return () => cancelAnimation(nowFraction);
   }, [clock.fraction, clock.mode, clock.dayStart, clock.dayLength, drawingLiveMap, nowFraction, idleInterval]);
 
-  const openingCamera = useMemo(() => opening && readingHeight
+  const openingCamera = useMemo(() => firstRun && readingHeight
     ? openingSwedenCamera(viewportSize.width, viewportSize.height, readingHeight) : null,
-    [opening, readingHeight, viewportSize]);
-  const framed = useRef('');
+    [firstRun, readingHeight, viewportSize]);
   useEffect(() => {
-    if (!firstRun || !cameraReady || !readingHeight || mapTakenOver) return;
-    const contour = prayerLines.find(line => line.prayer === next?.key);
-    const key = opening ? [viewportSize.width, viewportSize.height, readingHeight].join('/') : userPoint.join(',') + (contour ? ':line' : ':city');
-    if (key === framed.current) return;
-    framed.current = key;
-    if (openingCamera) {
-      cameraRef.current?.jumpTo(openingCamera);
-      return;
-    }
-    const bounds = readingBounds(userPoint, contour?.polylines);
-    cameraRef.current?.fitBounds(bounds, { padding: { top: insets.top + navLaneTop, right: 12,
-      bottom: readingHeight + insets.bottom + 16, left: 12 }, duration: reduceMotion || trouble ? 0 : 450 });
-  }, [firstRun, opening, cameraReady, readingHeight, userPoint, prayerLines, next?.key, insets.top, insets.bottom,
-    navLaneTop, reduceMotion, trouble, mapTakenOver, viewportSize, openingCamera]);
+    if (cameraReady && openingCamera) cameraRef.current?.jumpTo(openingCamera);
+  }, [cameraReady, openingCamera]);
   // The polar daylight boundary for this date: in summer the midnight-sun line (sun never
   // sets), in winter the polar-night line (sun never rises) — the latitude past which
   // sunrise/fajr/maghrib/ishaʾ have no defined time, so their sweeping lines simply stop.
@@ -1146,7 +1087,7 @@ export default function Bonetider() {
   const cityPin = !cityPreview.returning && cityPreview.destination === cityPreview.shown ? cityPreview.shown : null;
   // Wherever we print a place's name ourselves (FirstCityLabel), the basemap's copy is
   // filtered out, or the two overprint each other.
-  const labelled = dawnDemo ? DEFAULT_COORDS : firstRun ? place : cityPin;
+  const labelled = firstRun ? place : cityPin;
   const mapStyle = useMemo(() => firstRun || labelled ? firstRunMapStyleJsonFor(scheme, opening, labelled)
     : nordicMapStyleJsonFor(scheme), [firstRun, scheme, opening, labelled]);
   const pin = useSharedValue<{ x: number; y: number } | null>(null);
@@ -1531,10 +1472,6 @@ export default function Bonetider() {
           height: viewportSize.height,
         };
         publishCamera(next);
-        if (firstRun && !mapTakenOver) {
-          setSettledCamera(previous => previous && sameFrame(previous, next) &&
-            previous.width === next.width && previous.height === next.height ? previous : next);
-        }
         if (!cameraReady) setCameraReady(true);
         // Deliberately not awaited: the handler's job is to move the map's overlays, not to
         // wait on a diagnostic. The sequence check is what keeps the answer honest — a settle
@@ -1654,7 +1591,7 @@ export default function Bonetider() {
       if (drifted !== moved) setMoved(drifted);
     },
     [
-      publishCamera, firstRun, mapTakenOver,
+      publishCamera,
       viewportSize.width,
       viewportSize.height,
       cameraReady,
@@ -1856,7 +1793,6 @@ export default function Bonetider() {
         collapsable={false}
         style={StyleSheet.absoluteFill}
         onTouchMove={(e) => {
-          if (firstRun && !dawnDemo) setMapTakenOver(true);
           const tap = dockTap.current;
           if (tap && (e.nativeEvent.touches.length !== 1 ||
             Math.hypot(e.nativeEvent.pageX - tap.x, e.nativeEvent.pageY - tap.y) > 10)) {
@@ -2005,7 +1941,7 @@ export default function Bonetider() {
             selectedId={selectedMosque?.id ?? null}
           />
         )}
-        <LocationLayer point={mapPoint} showQibla={!dawnDemo && settings.showQibla && !mapLessonPending} />
+        <LocationLayer point={userPoint} showQibla={!firstRun && settings.showQibla && !mapLessonPending} />
       </Map>
       </View>
 
@@ -2057,7 +1993,7 @@ export default function Bonetider() {
           // while the app is backgrounded. It resumes when the map is visible again.
           selectionAt={selectedPrayer && fieldNow === selectedPrayer.at ? selectedPrayer.at : undefined}
           imminentKey={mapVisible && !reduceMotion && !selectedPrayer ? imminentKey : null}
-          userPoint={mapPoint}
+          userPoint={userPoint}
           arrival={arrival}
           polarBoundary={polarBoundary}
           // The opening plate's title is set on the map's top-left corner, and the boundary is
@@ -2082,12 +2018,12 @@ export default function Bonetider() {
           nowFraction={appointment ? appointmentFraction : nowFraction}
           geometryNow={fieldNow}
           preview={!!appointment || clock.mode === 'scrub'}
-          cityPoint={firstRun ? mapPoint : undefined}
-          caption={example ? `${example.date} · ${formatTime(new Date(mapNow))}` : appointment ? `Förhandsvy · ${mapDayStart === clock.todayStart ? 'i dag' : 'i morgon'} ${formatTime(new Date(mapNow))}` : offerPreview ? 'Nu' : undefined}
+          cityPoint={firstRun ? userPoint : undefined}
+          caption={appointment ? `${mapDayStart === clock.todayStart ? 'I dag' : mapDayStart < clock.todayStart ? 'I går' : 'I morgon'} · ${formatTime(new Date(mapNow))}` : undefined}
           labels={appointment ? solar.labels.filter(l => l.prayer === appointment.key) : solar.labels}
           lines={prayerLines}
           headerBottom={headerBottom}
-          topInset={dawnDemo ? titleBottom + 10 : insets.top + navLaneTop + 64}
+          topInset={firstRun ? headerBottom + 10 : insets.top + navLaneTop + 64}
           dockTravel={firstRun || mapLessonPending ? undefined : dockTravel}
           bottomInset={(firstRun ? readingHeight + insets.bottom : collapsedDock) + 24}
           nextKey={appointment?.key ?? nextKey}
@@ -2115,7 +2051,7 @@ export default function Bonetider() {
             lines={lessonFrame.lines}
             nextKey={null}
             imminentKey={null}
-            userPoint={mapPoint}
+            userPoint={userPoint}
             arrival={null}
             polarBoundary={lessonFrame.polarBoundary}
             mosquePoints={mosquePoints}
@@ -2129,7 +2065,7 @@ export default function Bonetider() {
             labels={lessonFrame.labels}
             lines={lessonFrame.lines}
             headerBottom={headerBottom}
-            topInset={dawnDemo ? titleBottom + 10 : insets.top + navLaneTop + 64}
+            topInset={firstRun ? headerBottom + 10 : insets.top + navLaneTop + 64}
             bottomInset={dockSlotBottom + 24}
             nextKey={null}
             polarBoundary={lessonFrame.polarBoundary}
@@ -2169,19 +2105,22 @@ export default function Bonetider() {
         </Animated.View>
       )}
       </GlassBackdropTarget>
-      {firstRun && cameraReady && <FirstCityLabel camera={cam} point={mapPoint} name={dawnDemo ? 'Stockholm' : placeLabel} />}
-      {dawnDemo ? <Dawn top={insets.top} onBottom={setTitleBottom} /> : opening && <FirstMapTitle top={insets.top + 8} onBottom={setTitleBottom} />}
+      {firstRun && cameraReady && <FirstCityLabel camera={cam} point={userPoint} name={placeLabel} />}
+      {opening && <FirstMapTitle top={insets.top + 8} onBottom={setTitleBottom} />}
 
       {/* The one bottom surface: normally next prayer + day scrubber, expandable to the
           full schedule — but for the one landing right after onboarding, the map lesson
           takes this slot instead. Mutually exclusive, so there is never a moment where
           both compete for the same strip of screen. */}
       {firstRun ? (
-        <FirstReading key={replaying ? "replay" : "first"} direct story={dawnDemo ? {
-            ...playback, date: example?.date ?? '', arrival: example?.time ?? '—', reduced: reduceMotion, ready, time: example?.instant ? formatTime(new Date(mapNow)) : '—',
-            place: source === 'default' ? undefined : placeLabel,
-          } : undefined} onStoryEnd={() => setChoosingCity(true)} opening={opening} active={mapActive} clock={clock} next={next} times={userTimes} tomorrow={tomorrowTimes.fajr}
-          onHeight={setReadingHeight} onModalChange={setFirstRunModalOpen} onLive={() => { setMapTakenOver(true); clock.reset(); }} onRead={() => { setChoosingCity(false); setMapTakenOver(false); }}
+        <FirstReading key={replaying ? "replay" : "first"}
+          comparison={{
+            earlier,
+            available: !!appointment && cameraReady && gpuReady && mapPainted && !trouble && !readerAbroad && prayerLines.length > 0,
+            select: value => setEarlierFor(value && appointment ? appointment.at : null),
+          }}
+          opening={opening} active={mapActive} clock={clock} next={next} times={userTimes} tomorrow={tomorrowTimes.fajr}
+          onHeight={setReadingHeight} onModalChange={setFirstRunModalOpen} onLive={clock.reset} onRead={() => setEarlierFor(null)}
           // Restore the normal framing when the opening sheet leaves.
           onDismiss={() => { setFinishedReading(true); clock.reset();
             resetPending.current = true;
@@ -2279,7 +2218,7 @@ export default function Bonetider() {
       {/* The disc beside the cog: reset while the map is off home; for a reader whose
           position lies outside the Sweden view (abroad), a way to their dot, which home
           cannot show; otherwise nothing. See MapAction. */}
-      {!opening && <MapNav
+      {!firstRun && <MapNav
         weather={conditions}
         // Väder opens on what the map is showing: the looked-up town, and the prayer the
         // clock is parked on.

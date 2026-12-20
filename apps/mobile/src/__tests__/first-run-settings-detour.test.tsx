@@ -20,7 +20,6 @@ it('keeps the calculation method detour behind a successful progress write', asy
   const failed = jest.spyOn(storage, 'setItem').mockImplementation((key, value) =>
     key === 'introStep:v1' ? Promise.reject(new Error('disk busy')) : save(key, value));
   try {
-    await fireEvent.press(screen.getByLabelText('Välj min stad'));
     await fireEvent.press(screen.getByText(/^Beräkning:/));
     expect(screen.getByText('Det gick inte att spara. Försök igen.')).toBeTruthy();
     expect(router.push).not.toHaveBeenCalled();

@@ -20,7 +20,7 @@ import { FirstRunButton } from './FirstRunButton';
 const android = ['Håll ned på en tom yta på startskärmen och välj Widgetar.', 'Sök efter islam.se. Håll ned Bönetider och dra den till startskärmen.'];
 const ios = ['Gå till hemskärmen. Håll ned på en tom yta.', 'Tryck på Redigera och välj Lägg till widget. På äldre iOS, tryck på +.', 'Sök efter islam.se. Välj Bönetider och tryck på Lägg till widget.'];
 
-export function WidgetGuide({ now, onClose, occasion, embedded, placed }: { embedded?: boolean; placed?: boolean; now: number; onClose: () => void; occasion?: 'first_session' | 'later' }) {
+export function WidgetGuide({ simple, now, onClose, occasion, embedded, placed }: { simple?: boolean; embedded?: boolean; placed?: boolean; now: number; onClose: () => void; occasion?: 'first_session' | 'later' }) {
   const c = useColors();
   const column = useReadingColumn();
   const { coords, label } = useLocation();
@@ -122,7 +122,7 @@ export function WidgetGuide({ now, onClose, occasion, embedded, placed }: { embe
         <ScrollView contentContainerStyle={styles.content}>
           <Text accessibilityRole="header" style={[type.title, ink, embedded && styles.title]}>Bönetider på{'\n'}{google ? 'startskärmen' : 'hemskärmen'}</Text>
           {embedded && <Text style={[type.body, muted]}>Med en widget ser du när nästa bön börjar utan att öppna appen.</Text>}
-          {choice(['Liten', 'Mellan', 'Stor'], size, setSize)}
+          {!simple && choice(['Liten', 'Mellan', 'Stor'], size, setSize)}
           <View accessible accessibilityLabel={`Bönetider för ${label}, ${nextLabel.toLowerCase()} ${name} ${payload.nextTime}${payload.nextIsTomorrow && !small ? '. Bönetider för i dag.' : ''}`}
             style={[styles.backdrop, { borderColor: c.hairline }, embedded && { minHeight: 244 }]}>
             <PreviewPhoto scene="widget" testID="widget-preview-photo" />
@@ -181,23 +181,23 @@ export function WidgetGuide({ now, onClose, occasion, embedded, placed }: { embe
               )}
             </View>
           </View>
-          {choice(['Nu', 'Morgon', 'Mitt på dagen', 'Kväll'], moment, setMoment)}
-          <Text style={[type.caption, muted]}>
+          {!simple && choice(['Nu', 'Morgon', 'Mitt på dagen', 'Kväll'], moment, setMoment)}
+          {!simple && <Text style={[type.caption, muted]}>
             {small ? 'Den lilla widgeten visar hur lång tid det är kvar till nästa bön.' : large ? 'Den stora widgeten har även genvägar till Qibla och kalendern.' : 'Tryck på en bönetid i widgeten för att se den på kartan.'}
-          </Text>
+          </Text>}
           {google && <Text style={[type.caption, muted]}>Håll ned widgeten på startskärmen och dra i kanterna för att ändra storlek.</Text>}
           {mode === 'manual' && (google ? android : ios).map((line, i) =>
             <View key={line} accessible accessibilityLabel={`${i + 1}. ${line}`} style={styles.step}>
               <Text style={[type.bodyStrong, { color: c.accent }]}>{i + 1}.</Text>
               <Text style={[type.body, muted, { flex: 1 }]}>{line}</Text>
             </View>)}
-          {!google && <Text style={[type.body, muted]}>
+          {!simple && !google && <Text style={[type.body, muted]}>
             Vill du också se bönetiderna på låsskärmen? Håll fingret på låsskärmen. Välj Anpassa och sedan Låsskärm. Tryck på widgetområdet och välj islam.se.
           </Text>}
         </ScrollView>
         {placed && <Text accessibilityLiveRegion="polite" style={[type.callout, { color: c.highlightText, textAlign: 'center', marginBottom: space.md }]}>Widgeten finns på {google ? 'startskärmen' : 'hemskärmen'}.</Text>}
         {!placed && mode === 'pin' && <FirstRunButton filled label="Lägg till widget" disabled={busy} onPress={() => void pin()} />}
-        {(placed || mode === 'manual' && (google || embedded)) && <FirstRunButton filled label={embedded ? 'Fortsätt' : 'Klart'} onPress={close} />}
+        {(placed || mode === 'manual' && (simple || google || embedded)) && <FirstRunButton filled label={embedded ? 'Fortsätt' : 'Klart'} onPress={close} />}
       </View>
   );
   if (embedded) return content;

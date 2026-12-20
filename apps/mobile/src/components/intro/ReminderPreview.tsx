@@ -28,8 +28,8 @@ export function dayWord(at: Date, now: number) {
   return relativeDayLabel(Math.round((startOfZoneDay(at.getTime()) - startOfZoneDay(now)) / 86400_000));
 }
 
-export function ReminderPreview({ embedded, now, initial, placeKey, onClose, onMethod, onAnswer, occasion, source = 'first_reading' }: {
-  embedded?: boolean; now: number; initial: PrayerMask; placeKey: string; onClose: () => void;
+export function ReminderPreview({ setup, embedded, now, initial, placeKey, onClose, onMethod, onAnswer, occasion, source = 'first_reading' }: {
+  setup?: boolean; embedded?: boolean; now: number; initial: PrayerMask; placeKey: string; onClose: () => void;
   source?: 'first_reading' | 'settings_recovery'; onMethod: () => void; onAnswer: (answer: 'granted' | 'denied' | 'unknown') => void; occasion: 'first_session' | 'later';
 }) {
   const c = useColors();
@@ -139,7 +139,7 @@ export function ReminderPreview({ embedded, now, initial, placeKey, onClose, onM
           {blocked && <FirstRunButton label="Öppna notisinställningar" trailingIcon="externalLink" onPress={openNotificationSettings} />}
         </ScrollView>
         {writeFailed && <Text accessibilityLiveRegion="polite" style={[type.body, { color: c.ink }]}>Det gick inte att spara ditt val. Försök igen.</Text>}
-        <FirstRunButton filled disabled={busy} label={embedded ? count ? 'Slå på påminnelser' : 'Fortsätt' : count ? 'Fortsätt' : 'Till bönetiderna'} onPress={() => void submit()} />
+        <FirstRunButton filled disabled={busy} label={count ? embedded || setup ? 'Slå på påminnelser' : 'Fortsätt' : embedded ? 'Fortsätt' : 'Till bönetiderna'} onPress={() => void submit()} />
       </View>
   );
   if (embedded) return content;

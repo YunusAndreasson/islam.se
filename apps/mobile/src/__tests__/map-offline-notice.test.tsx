@@ -121,12 +121,11 @@ describe('the offline notice', () => {
     jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission('undetermined') as never);
     networkState.mockReturnValue({ isConnected: false, isInternetReachable: false });
     await launchMap();
-    expect(screen.getByText('Fajr i Stockholm')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Välj min stad' }));
-    expect(screen.getByText('11:39')).toBeTruthy();
+    expect(screen.getByText('Välj din stad')).toBeTruthy();
     expect(screen.getByText(OFFLINE_COPY)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Malmö' }));
     expect(screen.getByText('11:59')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Klart'));
     expect(screen.getByRole('button', { name: 'Visa alla bönetider' })).toBeTruthy();
     expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
     expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
@@ -266,7 +265,6 @@ it('places the city in front of the native map and reserves the measured intro c
   jest.setSystemTime(new Date('2026-11-23T09:41:00+01:00'));
   networkState.mockReturnValue({ isConnected: false, isInternetReachable: false });
   await launchMap();
-  await fireEvent.press(screen.getByRole('button', { name: 'Välj min stad' }));
   const map = screen.getByTestId('sweden-map');
   await fireEvent(map, 'regionDidChange', { nativeEvent: { zoom: 4.5, bounds: [11.15, 55.35, 23.7, 69.0] } });
   const title = screen.getByRole('header', { name: /Bönetider.*i Sverige/s }).parent!;
@@ -293,4 +291,26 @@ it('places the city in front of the native map and reserves the measured intro c
   const cityFrame = city!.parent!.parent!;
   expect(layers.indexOf(cityFrame)).toBeGreaterThan(layers.indexOf(map.parent!.parent!));
   expect(layers.indexOf(cityFrame)).toBeLessThan(layers.indexOf(title));
+});
+
+it('switches the map ten minutes back and forward without changing the local prayer time', async () => {
+  for (const key of ['introSeen:v1', 'introStep:v1', 'prayerSettings:v1']) await storage.removeItem(key);
+  jest.setSystemTime(new Date('2026-11-23T09:41:00+01:00'));
+  await launchMap();
+  await fireEvent.press(screen.getByLabelText('Malmö'));
+  await fireEvent(screen.getByTestId('sweden-map'), 'regionDidChange', {
+    nativeEvent: { zoom: 4.5, bounds: [11.15, 55.35, 23.7, 69.0] },
+  });
+  await reportFullRender();
+  const drawn = () => allOfType(MapMarkersOverlay)[0]!.props.geometryNow;
+  const arrival = drawn();
+  await fireEvent.press(screen.getByText('10 min före'));
+  expect(drawn()).toBe(arrival - 600000);
+  expect(screen.getByText('11:59')).toBeTruthy();
+  await act(() => { jest.advanceTimersByTime(15000); });
+  expect(drawn()).toBe(arrival - 600000);
+  await fireEvent.press(screen.getByText('Vid bönestart'));
+  expect(drawn()).toBe(arrival);
+  await fireEvent.press(screen.getByLabelText('Klart'));
+  expect(drawn()).toBe(Date.now());
 });

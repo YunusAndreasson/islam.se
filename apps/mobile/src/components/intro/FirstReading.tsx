@@ -18,8 +18,8 @@ import { zonePrayerDate } from '@/lib/zone-time';
 import { prayerCountdown, prayerDayLabel } from '@/lib/prayer-summary';
 import { useDeviceClockRevision } from '@/lib/device-zone';
 import { useIntro } from '@/lib/intro-context';
-import { SeasonStory, type Story } from './SeasonStory';
-import { PROGRESS_STEPS, saveIntroStep } from '@/lib/intro';
+import { alarmKit } from '@/lib/fajr-alarm';
+import { saveIntroStep } from '@/lib/intro';
 import { MAX_PLACE_LABEL_DISTANCE_KM } from '@/lib/location/resolve';
 import { useLocation, useLocationStatus } from '@/lib/location/context';
 import { getExactAlarmState, readReminderAuthorization, type NextAlert, upcomingPrayerAlerts, verifyPrayerSchedule } from '@/lib/notifications';
@@ -47,8 +47,8 @@ type MeasuredRow = 'reading' | 'reminder' | 'widget';
 type RowFrame = { y: number; height: number };
 type Panel = 'city' | 'location' | 'travel' | 'preview' | 'widget' | null;
 
-export function FirstReading({ direct, story, onStoryEnd, opening, active, clock, next, times, tomorrow, onRead, onDismiss, onHeight, onLive, onModalChange }: {
-  direct?: boolean; story?: Story; onStoryEnd?: () => void;
+export function FirstReading({ comparison, opening, active, clock, next, times, tomorrow, onRead, onDismiss, onHeight, onLive, onModalChange }: {
+  comparison?: { earlier: boolean; available: boolean; select: (earlier: boolean) => void };
   opening: boolean; active: boolean; clock: SolarClock; next: NextPrayer | null;
   times: Record<(typeof PRAYER_ORDER)[number], Date>; tomorrow: Date;
   onRead: () => void; onLive: () => void; onDismiss: () => void; onHeight: (height: number) => void;
@@ -66,7 +66,8 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
   const c = useColors();
   const column = useReadingColumn();
   const inset = useSafeAreaInsets();
-  const cardInsets = useCardInsets(opening ? 0 : 12);
+  const sheet = opening || !!comparison;
+  const cardInsets = useCardInsets(sheet ? 0 : 12);
   const { height } = useWindowDimensions();
   const { coords, source, label } = useLocation();
   const { locating, refresh, confirmFirstRunGps, keepFirstRunFallback, resumedCandidate, dismissResumedCandidate } = useLocationStatus();
@@ -179,12 +180,12 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
     const timer = setInterval(heartbeat, 60_000);
     return () => { current = false; clearInterval(timer); };
   }, [active]);
-  function finish(outcome: 'completed' | 'skipped', granted = enabled, locationSource = source) {
+  function finish(outcome: 'completed' | 'skipped', granted = enabled) {
     if (!settled.current && status === 'pending') {
       settled.current = true;
       complete(outcome, false);
       void analytics.track(outcome === 'completed' ? ANALYTICS_EVENTS.INTRO_COMPLETED : ANALYTICS_EVENTS.INTRO_SKIPPED,
-        { at_step: opening ? 'map' : 'reading', replay: !!replaying, location_source: locationSource, reminders: granted ? 'on' : 'off' });
+        { at_step: opening ? 'map' : 'reading', replay: !!replaying, location_source: source, reminders: granted ? 'on' : 'off' });
     }
   }
   const restoreHandoff = useEffectEvent((answer: Awaited<ReturnType<typeof readReminderAuthorization>>, mask: PrayerMask) => {
@@ -199,7 +200,7 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
       }
       void noteNotificationResolved();
       if (answer === 'denied') void clearReminderDraft();
-      finish('completed', answer === 'granted');
+      if (!comparison) finish('completed', answer === 'granted');
     } else {
       setDraft(mask);
       setPanel('preview');
@@ -293,12 +294,7 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
     setError('Det gick inte att spara. Försök igen.');
     return false;
   }
-  function showReading(locationSource = source) {
-    if (direct) {
-      finish('completed', enabled, locationSource);
-      onDismiss();
-      return;
-    }
+  function showReading() {
     setPanel(null);
     setError('');
     onRead();
@@ -322,7 +318,7 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
     }
     update({ locationMode: 'manual', manualLocation: namedPlace(p) });
     void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source: 'manual', context: 'intro' });
-    showReading('manual');
+    showReading();
   }
   function closePanel() {
     gpsIntent.current += 1;
@@ -348,7 +344,7 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
     feedback(hapticSuccess);
     update({ locationMode: 'gps' });
     void analytics.track(ANALYTICS_EVENTS.LOCATION_SET, { source: 'gps', context: 'intro' });
-    showReading('gps');
+    showReading();
   }
   async function locate() {
     if (locatingRequest.current) return;
@@ -373,7 +369,7 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
     }
   }
   async function openMethod() {
-    if (!await persistStep(opening ? direct ? PROGRESS_STEPS.indexOf('city') : 0 : source === 'gps' ? 2 : 1)) return;
+    if (!await persistStep(opening ? 0 : source === 'gps' ? 2 : 1)) return;
     closePanel();
     router.push('/berakning');
   }
@@ -391,13 +387,8 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
     onDismiss();
   }
 
-  function chooseCity() {
-    if (personal) return showReading();
-    onStoryEnd?.();
-    void persistStep(PROGRESS_STEPS.indexOf('city'));
-  }
   const confirmation = <>
-    <Text accessibilityLiveRegion="polite" style={[type.bodyStrong, { color: first ? c.highlightText : c.inkMuted }]}>
+    <Text accessibilityLiveRegion="polite" style={[comparison ? type.callout : type.bodyStrong, { color: first ? c.highlightText : c.inkMuted }]}>
       {first ? `Nästa påminnelse · ${dayWord(first.fireAt, now)} ${formatTime(first.fireAt)}` : proof ? 'Det gick inte att bekräfta någon påminnelse.' : 'Kontrollerar påminnelserna …'}</Text>
     {first && Platform.OS === 'android' && proof?.exact === 'unknown' && <FirstRunButton label="Kontrollera alarmåtkomst" onPress={() => setRetry(v => v + 1)} />}
     {proof?.channelBlocked && <FirstRunButton label="Öppna notisinställningar" trailingIcon="externalLink" onPress={openNotificationSettings} />}
@@ -406,16 +397,68 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
     {first && Platform.OS === 'android' && proof?.exact === 'denied' && <><Text style={muted}>Påminnelserna kan bli försenade.</Text><FirstRunButton label="Alarm och påminnelser" trailingIcon="externalLink" onPress={openExactAlarmSettings} /></>}
     <FirstRunButton label="Ändra påminnelser" trailingIcon="chevronRight" onPress={() => router.push('/notiser')} />
   </>;
-  const exit = direct || !opening ? dismiss : read;
+  const exit = comparison || !opening ? dismiss : read;
   usePendingBack(active && !panel, exit);
   return <>
     <View onAccessibilityEscape={exit} onLayout={e => onHeight(e.nativeEvent.layout.height)}
-      style={[styles.sheet, cardInsets, { maxHeight: height * (opening ? 0.66 : 0.71), bottom: opening ? 0 : inset.bottom + 6,
-        paddingBottom: opening ? Math.max(12, inset.bottom) : 8, backgroundColor: opening ? c.paper : c.surface, borderColor: c.border }]}>
+      style={[styles.sheet, cardInsets, { maxHeight: height * (sheet ? 0.66 : 0.71), bottom: sheet ? 0 : inset.bottom + 6,
+        paddingBottom: sheet ? Math.max(12, inset.bottom) : 8, backgroundColor: sheet ? c.paper : c.surface, borderColor: c.border }]}>
       <ScrollView onLayout={e => setViewport(e.nativeEvent.layout.height)}
         scrollEventThrottle={32} onScroll={e => setScrollY(e.nativeEvent.contentOffset.y)}
-        contentContainerStyle={{ paddingHorizontal: opening ? space.xl : space.lg }} keyboardShouldPersistTaps="handled">
-        {story ? <SeasonStory story={story} choose={chooseCity} skip={() => void dismiss()} /> : opening ? <>
+        contentContainerStyle={{ paddingHorizontal: sheet ? space.xl : space.lg }} keyboardShouldPersistTaps="handled">
+        {comparison ? <>
+          <View style={styles.crown}>
+            <Text accessibilityRole="header" style={[type.headline, { flexShrink: 1, color: c.ink }]}>
+              {opening ? 'Välj din stad' : place}
+            </Text>
+            <FirstRunButton label={opening ? 'Sök ort' : 'Byt stad'} icon={opening ? 'search' : undefined}
+              onPress={() => setPanel('city')} />
+          </View>
+          {opening ? <>
+            <View style={styles.cities}>{places.map(p => <FirstRunButton key={p.lon} outline label={p.name} onPress={() => void pick(p, true)} />)}</View>
+            <FirstRunButton filled icon="myLocation" label="Använd min plats" onPress={() => setPanel('location')} />
+            <View style={styles.crown}>
+              {method}
+              <FirstRunButton label="Hoppa över" onPress={() => void dismiss()} />
+            </View>
+          </> : <>
+            <View onLayout={e => measure('reading', e)} style={[styles.localTime, { borderColor: c.hairline }]}>
+              <View style={{ flexShrink: 1 }}>
+                <Text style={muted}>Nästa bön{occurrenceDay && ' · ' + occurrenceDay}</Text>
+                <Text style={[type.title, { color: c.ink }]}>{name}</Text>
+              </View>
+              <Text style={[styles.hero, mono, { color: c.ink }]}>{time}</Text>
+            </View>
+            {next && (comparison.available || comparison.earlier) && <>
+              <Text style={[type.callout, { color: c.inkMuted }]}>
+                Bönetiderna följer solen. När linjen når din stad börjar bönen.
+              </Text>
+              <View style={[styles.moments, { backgroundColor: c.paperSunken }]}>
+                {[true, false].map(earlier => {
+                  const selected = earlier === comparison.earlier;
+                  const caption = earlier ? '10 min före' : 'Vid bönestart';
+                  const moment = formatTime(new Date(next.at - (earlier ? 600000 : 0)));
+                  return <Pressable key={caption} accessibilityRole="button" accessibilityLabel={caption + ', ' + moment} accessibilityState={{ selected }}
+                    onPress={() => { if (!selected) { hapticSelection(); comparison.select(earlier); } }}
+                    style={[styles.moment, selected && { backgroundColor: c.surface }]}>
+                    <Text style={[type.label, { color: selected ? c.accent : c.inkMuted, textAlign: 'center' }]}>{caption}</Text>
+                  </Pressable>;
+                })}
+              </View>
+            </>}
+            <View style={[styles.actions, { borderColor: c.hairline }]}>
+              {widgetPlaced ? <Text style={muted}>Widgeten finns på {home}.</Text> :
+                <FirstRunButton row icon="add" label="Lägg till widget" trailingIcon="chevronRight"
+                  onLayout={e => measure('widget', e)} onPress={openWidget} />}
+              {enabled ? confirmation : declined ?
+                <FirstRunButton row icon="notificationsOff" label="Öppna notisinställningar" onPress={openNotificationSettings} /> :
+                <FirstRunButton row icon="notifications" label="Välj påminnelser" trailingIcon="chevronRight"
+                  disabled={!settingsReady} onLayout={e => measure('reminder', e)} onPress={() => { setError(''); setPanel('preview'); }} />}
+              {alarmKit && <FirstRunButton row icon="alarm" label="Larm för nästa fajr" trailingIcon="chevronRight"
+                onPress={() => router.push('/fajr-larm')} />}
+            </View>
+          </>}
+        </> : opening ? <>
           <Pressable accessibilityRole="button" accessibilityLabel="Visa bönetiderna" onPress={exit} onTouchStart={e => { dragStart.current = e.nativeEvent.pageY; }}
             onTouchEnd={e => { if (e.nativeEvent.pageY - dragStart.current > 48) void exit(); }} style={({ pressed }) => [styles.crown, pressed && styles.pressed]}>
             <View><Text style={muted}>{formatGregorian(new Date(clock.dayStart))}</Text>
@@ -429,10 +472,6 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
             <Text style={[type.bodyStrong, { color: c.ink }]}>Välj din stad</Text>
             <FirstRunButton icon="search" label="Sök ort" onPress={() => setPanel('city')} /></View>
           <View style={styles.cities}>{places.map(p => <FirstRunButton key={p.lon} outline label={p.name} onPress={() => void pick(p, true)} />)}</View>
-          {direct && <>
-            <FirstRunButton filled label="Använd min plats" onPress={() => setPanel('location')} />
-            <FirstRunButton label="Tillbaka" onPress={() => { onRead(); void persistStep(0); }} />
-          </>}
         </> : <>
           <Pressable accessibilityRole="button" accessibilityLabel="Stäng tidtabellen" onPress={dismiss} style={({ pressed }) => [styles.gripArea, pressed && styles.pressed]}>
             <View style={[styles.grip, { backgroundColor: c.handle }]} /></Pressable>
@@ -491,11 +530,14 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
         </>}
         {!!error && !panel && <Text accessibilityLiveRegion="polite" style={muted}>{error}</Text>}
       </ScrollView>
+      {comparison && !opening && <View style={{ paddingHorizontal: space.xl, paddingTop: space.sm }}>
+        <FirstRunButton filled label="Klart" onPress={() => void dismiss()} />
+      </View>}
     </View>
-    {panel === 'preview' && <ReminderPreview key={placeIdentity} initial={draft} now={now} placeKey={placeKey} occasion={occasion} onClose={closePanel} onMethod={() => void openMethod()}
+    {panel === 'preview' && <ReminderPreview setup={!!comparison} key={placeIdentity} initial={draft} now={now} placeKey={placeKey} occasion={occasion} onClose={closePanel} onMethod={() => void openMethod()}
       onAnswer={answer => { closePanel(); setDeclined(answer === 'denied'); if (answer === 'unknown') setError('Det gick inte att kontrollera notiserna. Försök igen.');
-        else finish('completed', answer === 'granted'); }} />}
-    {panel === 'widget' && <WidgetGuide now={now} onClose={closePanel} occasion={occasion} />}
+        else if (!comparison) finish('completed', answer === 'granted'); }} />}
+    {panel === 'widget' && <WidgetGuide simple={!!comparison} now={now} onClose={closePanel} occasion={occasion} />}
     {panel !== null && panel !== 'widget' && panel !== 'preview' && <Modal visible onRequestClose={closePanel} presentationStyle="pageSheet">
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}><View style={[{ flex: 1, paddingHorizontal: space.xl }, column]}>
         <View style={styles.crown}><Text accessibilityRole="header" style={[type.title, { color: c.ink, flex: 1 }]}>{panel === 'city' ? 'Välj stad' : panel === 'location' || panel === 'travel' ? 'Bönetider där du är' : 'Bönetider på ' + home}</Text>
@@ -526,6 +568,11 @@ export function FirstReading({ direct, story, onStoryEnd, opening, active, clock
 // near-misses of all three — an 18 radius against 22, a 3 dp grip in a text ink against the
 // dock's 5 dp handle — so the card changed shape slightly at the moment it handed over.
 const styles = StyleSheet.create({
+  localTime: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center',
+    borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: space.sm },
+  moments: { flexDirection: 'row', marginVertical: space.sm, borderRadius: radius.md, padding: space.xs },
+  moment: { flex: 1, minHeight: touchTarget, justifyContent: 'center', borderRadius: radius.sm },
+  actions: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: space.xs },
   sheet: { position: 'absolute', borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.xl, overflow: 'hidden' },
   crown: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', paddingVertical: space.xs, gap: space.xs },
   reading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, paddingTop: space.md, marginTop: space.sm },
