@@ -157,7 +157,3 @@ export function useFirstRunGpsPolicy(): 'normal' | 'explicit' | 'fresh' {
 export function useOptionalIntroReplay(): { replaying: boolean } {
   return { replaying: useContext(IntroContext)?.replaying ?? false };
 }
-
-/** @deprecated The old name of useOptionalIntroReplay, kept for its one remaining caller
- *  (components/nav/useMapNavigate.ts) until that file can take the new name. */
-export const useOptionalMapLesson = useOptionalIntroReplay;
