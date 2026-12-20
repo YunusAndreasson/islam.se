@@ -1,4 +1,5 @@
 ---
+import { publication } from "../../lib/editorial";
 import type { InferGetStaticPropsType } from "astro";
 import { getImage } from "astro:assets";
 import { getCollection, render } from "astro:content";
@@ -139,14 +140,14 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 			{/* Keep the short term for navigation and use the headline on the page. */}
 			<ArticleHeader
 				title={data.title}
-				kicker="Fördjupning"
+				kicker={publication.feature}
 				kickerHref="/fordjupning/"
 				kickerClass="article-kicker"
 				lead={data.description}
 				leadClass="article-standfirst"
 				cover
 			>
-				<ArticleMeta
+				<ArticleMeta byline
 					class="label article-meta"
 					publishedAt={data.publishedAt}
 					readingTime={readingMinutes(entry.body ?? "")}

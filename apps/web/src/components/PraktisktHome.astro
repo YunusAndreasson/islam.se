@@ -112,65 +112,68 @@ const moskePunkter = dotsPath(mosques);
 const gravPunkter = dotsPath(burialGrounds);
 ---
 
-<section class="praktiskt-home home-movement" aria-labelledby="praktiskt-home-rubrik">
-	<Kicker as="h2" id="praktiskt-home-rubrik">Praktiskt</Kicker>
-
+<div class="praktiskt-home home-movement">
 	<div class="praktiskt-delar">
-		<div class="praktiskt-linjer">
-			<div class="praktiskt-del">
-				<div class="praktiskt-huvud">
-					<h3 class="praktiskt-namn"><a href={bonetider.href}>{bonetider.label}</a></h3>
-					<SectionLink class="label home-head-all" href="/bonetider/aret/">Bönetider under året</SectionLink>
+		<section class="praktiskt-kalender" aria-labelledby="praktiskt-home-rubrik">
+			<Kicker as="h2" id="praktiskt-home-rubrik">Bönetider och kalender</Kicker>
+			<div class="praktiskt-linjer">
+				<div class="praktiskt-del">
+					<div class="praktiskt-huvud">
+						<h3 class="praktiskt-namn"><a href={bonetider.href}>{bonetider.label}</a></h3>
+						<SectionLink class="label home-head-all" href="/bonetider/aret/">Bönetider under året</SectionLink>
+					</div>
+					<p class="praktiskt-text bonetider-strip" {...plats}>
+						Nästa bön <span class="bf-next-day" hidden={nextToday !== null}>i morgon </span><span class="bf-next-name">{PRAYER_LABELS[next.key]}</span>{" "}
+						<span class="bf-next-time">{formatTime(next.at)}</span> i{" "}
+						<span class="bf-place">{DEFAULT_COORDS.name}</span>.
+					</p>
+					<ol class="praktiskt-tider bonetider-strip" role="list" {...plats}>
+						{
+							PRAYER_ORDER.map((key) => (
+								<li class:list={["praktiskt-tid", key === nextToday && "is-next-today"]} data-prayer={key}>
+									<span class="praktiskt-tid-namn">{PRAYER_LABELS[key]}</span>
+									<span class="praktiskt-tid-klocka bf-t-time">{formatTime(times[key])}</span>
+								</li>
+							))
+						}
+					</ol>
 				</div>
-				<p class="praktiskt-text bonetider-strip" {...plats}>
-					Nästa bön <span class="bf-next-day" hidden={nextToday !== null}>i morgon </span><span class="bf-next-name">{PRAYER_LABELS[next.key]}</span>{" "}
-					<span class="bf-next-time">{formatTime(next.at)}</span> i{" "}
-					<span class="bf-place">{DEFAULT_COORDS.name}</span>.
-				</p>
-				<ol class="praktiskt-tider bonetider-strip" role="list" {...plats}>
-					{
-						PRAYER_ORDER.map((key) => (
-							<li class:list={["praktiskt-tid", key === nextToday && "is-next-today"]} data-prayer={key}>
-								<span class="praktiskt-tid-namn">{PRAYER_LABELS[key]}</span>
-								<span class="praktiskt-tid-klocka bf-t-time">{formatTime(times[key])}</span>
-							</li>
-						))
-					}
-				</ol>
-			</div>
 
-			<div class="praktiskt-del">
-				<div class="praktiskt-huvud">
-					<h3 class="praktiskt-namn"><a href={aret.href}>{aret.label}</a></h3>
-					<SectionLink class="label home-head-all" href={aret.href}>Se hela året</SectionLink>
+				<div class="praktiskt-del">
+					<div class="praktiskt-huvud">
+						<h3 class="praktiskt-namn"><a href={aret.href}>{aret.label}</a></h3>
+						<SectionLink class="label home-head-all" href={aret.href}>Se hela kalendern</SectionLink>
+					</div>
+					<MarkesdagList rows={rows} variant="rail" max={RADER} />
+					<a class="praktiskt-linje" href={aret.href} tabindex="-1" aria-hidden="true">
+						<Arslinje />
+					</a>
 				</div>
-				<MarkesdagList rows={rows} variant="rail" max={RADER} />
-				<a class="praktiskt-linje" href={aret.href} tabindex="-1" aria-hidden="true">
-					<Arslinje />
+			</div>
+		</section>
+
+		<section aria-labelledby="moskekarta-rubrik">
+			<Kicker as="h2" id="moskekarta-rubrik" href={moskeer.href}>{moskeer.label}</Kicker>
+			<div class="praktiskt-del praktiskt-del--karta">
+				<div class="praktiskt-kartord">
+					<p class="praktiskt-text">{mapLine}</p>
+					<p class="karta-nyckel" aria-hidden="true">
+						<span class="karta-nyckel-moske">moské</span>
+						<span class="karta-nyckel-grav">gravkvarter</span>
+					</p>
+				</div>
+				<a class="praktiskt-karta" href={moskeer.href} tabindex="-1" aria-hidden="true">
+					<svg class="karta" viewBox={`0 0 ${KARTA_WIDTH} ${KARTA_HEIGHT}`} focusable="false">
+						<path class="karta-land" d={land} />
+						<path class="karta-grav" d={gravPunkter} />
+						<path class="karta-grav-hal" d={gravPunkter} />
+						<path class="karta-moske" d={moskePunkter} />
+					</svg>
 				</a>
 			</div>
-		</div>
-
-		<div class="praktiskt-del praktiskt-del--karta">
-			<div class="praktiskt-kartord">
-				<h3 class="praktiskt-namn"><a href={moskeer.href}>{moskeer.label}</a></h3>
-				<p class="praktiskt-text">{mapLine}</p>
-				<p class="karta-nyckel" aria-hidden="true">
-					<span class="karta-nyckel-moske">moské</span>
-					<span class="karta-nyckel-grav">gravkvarter</span>
-				</p>
-			</div>
-			<a class="praktiskt-karta" href={moskeer.href} tabindex="-1" aria-hidden="true">
-				<svg class="karta" viewBox={`0 0 ${KARTA_WIDTH} ${KARTA_HEIGHT}`} focusable="false">
-					<path class="karta-land" d={land} />
-					<path class="karta-grav" d={gravPunkter} />
-					<path class="karta-grav-hal" d={gravPunkter} />
-					<path class="karta-moske" d={moskePunkter} />
-				</svg>
-			</a>
-		</div>
+		</section>
 	</div>
-</section>
+</div>
 
 <style>
 	/* One under the other below 60rem; from there the two lines across the first two
@@ -179,6 +182,10 @@ const gravPunkter = dotsPath(burialGrounds);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-phi) var(--grid-gutter);
+	}
+
+	.praktiskt-kalender {
+		min-inline-size: 0;
 	}
 
 	.praktiskt-linjer {
@@ -192,7 +199,7 @@ const gravPunkter = dotsPath(burialGrounds);
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
-		.praktiskt-linjer {
+		.praktiskt-kalender {
 			grid-column: 1 / 3;
 		}
 	}

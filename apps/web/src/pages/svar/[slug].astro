@@ -118,6 +118,9 @@ const ogImage = `/svar/${entry.id}/og.png`;
 // Both taxonomies are editorial and live in lib/, so this is a lookup, not a
 // frontmatter field.
 const kicker = answerSection(entry.id);
+const sharedTopic = kicker && related.every((r) => answerSection(r.id)?.href === kicker.href);
+const topicName = kicker?.name.startsWith("Koranen") ? kicker.name : kicker?.name.toLocaleLowerCase("sv");
+const relatedHeading = sharedTopic ? `Fler frågor om ${topicName}` : "Relaterade frågor";
 
 // Article + FAQPage + breadcrumb. The page answers one primary question, so the
 // Article carries it as mainEntityOfPage and the FAQ block (when present) earns the
@@ -180,7 +183,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 				    and to a crawler weighing freshness. Published always; revised only
 				    when a page genuinely was. Long Swedish form via the same helper the
 				    essays use, not the raw ISO slice this printed before. */}
-				<ArticleMeta
+				<ArticleMeta byline
 					class="meta-line"
 					publishedAt={data.publishedAt}
 					readingTime={readingMinutes(entry.body ?? "")}
@@ -230,13 +233,13 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 			)}
 
 			{related.length > 0 && (
-				<ArticleSection class="svar-related" id="svar-relaterat" title="Relaterade frågor">
+				<ArticleSection class="svar-related" id="svar-relaterat" title={relatedHeading}>
 					<LinkList variant="diamond" items={relatedItems} nav />
 				</ArticleSection>
 			)}
 
 			{essays.length > 0 && (
-				<ArticleSection class="svar-essays" id="svar-essaer" title="Läs vidare">
+				<ArticleSection class="svar-essays" id="svar-essaer" title="Essäer om ämnet">
 					{/* Essays are listed as every list of essays is: the title, the deck's
 					    opening sentence and the meta line (EssayList), not bare titles. */}
 					<EssayList articles={essays} />

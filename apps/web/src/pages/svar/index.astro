@@ -1,4 +1,5 @@
 ---
+import { publication } from "../../lib/editorial";
 import { getCollection } from "astro:content";
 import CollectionIndexPage from "../../components/CollectionIndexPage.astro";
 import FordjupningCards from "../../components/FordjupningCards.astro";
@@ -58,7 +59,7 @@ const description =
 ---
 
 <CollectionIndexPage
-	title="Frågor och svar"
+	title={publication.answer}
 	pageTitle="Frågor och svar om islam"
 	description={description}
 	lead="Vi svarar på frågor om tro, bön och vardagsliv med stöd i Koranen, sunna och de klassiska lärdas verk."
@@ -123,7 +124,7 @@ const description =
 
 	<section class="svar-pelare page-section" aria-labelledby="svar-pelare-rubrik">
 		<HomeHead
-			label="Fördjupningar"
+			label={publication.feature}
 			id="svar-pelare-rubrik"
 			href="/fordjupning/"
 			linkLabel="Alla fördjupningar"

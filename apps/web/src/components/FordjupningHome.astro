@@ -1,4 +1,5 @@
 ---
+import { publication } from "../lib/editorial";
 import { getCollection } from "astro:content";
 import { FORDJUPNING_INGRESS, resolveHero } from "../lib/fordjupning";
 import FordjupningCards from "./FordjupningCards.astro";
@@ -68,7 +69,7 @@ const valda = await Promise.all(
 
 <section class="fordjupning-home home-movement" aria-labelledby="fordjupning-kicker">
 	<HomeHead
-		label="Fördjupning"
+		label={publication.feature}
 		id="fordjupning-kicker"
 		href="/fordjupning/"
 		linkLabel="Alla fördjupningar"

@@ -1,4 +1,5 @@
 ---
+import { essayMeta, latest } from "../lib/editorial";
 import { amneByName } from "../lib/amnen";
 import type { Article } from "../lib/articles";
 import { inlineMarkdown } from "../lib/articles";
@@ -9,6 +10,7 @@ import ArticleMeta from "./ArticleMeta.astro";
 import EssayImage from "./EssayImage.astro";
 import HomeHead from "./HomeHead.astro";
 import Kicker from "./Kicker.astro";
+import SectionLink from "./SectionLink.astro";
 
 interface Props {
 	article: Article;
@@ -26,20 +28,7 @@ const { article, also = [] } = Astro.props;
 // rectangle while the real file lands. ~150 bytes, no extra request.
 const placeholder = article.heroImage && await heroPlaceholder(article.slug);
 
-// The eyebrow names the DEPARTMENT this essay belongs to, not the shelf it was put
-// on. "Senast publicerat" told a reader the one thing the position on the page
-// already told them; the ämne tells them what the piece is about and hands them a
-// way further in. Falls back to the old literal for the single essay that carries
-// no category, so the eyebrow is never empty.
 const amne = article.category ? amneByName.get(article.category) : undefined;
-
-// The rail names what an essay is about, not when it came: its ämne and its reading
-// time. Seven dated rows told a reader how often the site publishes before they told
-// what it publishes (the lead keeps its date; an essay's own page carries it).
-const railMeta = (a: Article) =>
-	[a.category, typeof a.readingTime === "number" ? `lästid ${a.readingTime}\u00a0min` : null]
-		.filter(Boolean)
-		.join(" · ");
 
 // The second choice's ingress: the deck's opening sentence or two, whole (never clamped).
 const SECOND_INGRESS = 170;
@@ -62,9 +51,10 @@ const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail
     paragraph wrapped in a link reads as one long link name. */}
 <section class="feature home-movement" aria-labelledby="feature-title">
 	<div class="feature-text">
-		<Kicker class="feature-kicker" href={amne ? `/amnen/${amne.slug}/` : undefined}>
-			{amne ? amne.name : "Senast publicerat"}
-		</Kicker>
+		<div class="home-head feature-kicker">
+			<Kicker>Senaste essän</Kicker>
+			<SectionLink class="label home-head-all" href={latest.href}>{latest.label}</SectionLink>
+		</div>
 		<h2 id="feature-title" class:list={["feature-title", "cover-title", { "cover-title--long": isLongTitle(article.title) }]}>
 			<a class="feature-link" href={`/${article.slug}/`} data-astro-prefetch="viewport">{article.title}</a>
 		</h2>
@@ -74,7 +64,7 @@ const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail
 				: <p class="feature-lead home-ingress" set:html={inlineMarkdown(article.description)} />
 		)}
 		<div class="feature-meta-row">
-			<ArticleMeta class="label feature-meta" publishedAt={article.publishedAt} readingTime={article.readingTime} />
+			<ArticleMeta topic={amne} class="label feature-meta" publishedAt={article.publishedAt} readingTime={article.readingTime} />
 		</div>
 	</div>
 	{article.heroImage && <a class="feature-media-link" href={`/${article.slug}/`} tabindex="-1" aria-hidden="true">
@@ -105,7 +95,7 @@ const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail
 						{i === 0 && a.description && (
 							<p class="feature-also-ingress" set:html={inlineMarkdown(leadSentences(a.description, SECOND_INGRESS))} />
 						)}
-						<p class="label article-meta feature-also-meta">{railMeta(a)}</p>
+						<p class="label article-meta feature-also-meta">{essayMeta(a)}</p>
 					</li>
 				))}
 			</ol>
@@ -230,16 +220,6 @@ const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail
 	/* The head row brings its own space below; the list already carries the gap. */
 	.feature-also :global(.home-head) {
 		margin-block-end: 0;
-	}
-
-	/* The eyebrow is a link and sits outside the headline link. Its padding, underline and
-	   ring are every kicker link's (layout.css, `.home-kicker a`); what is its own is the
-	   lift over the headline: its link is inline on a 1.04 line, so its box reaches up past
-	   the trimmed cap height and lay over the lower half of this one, where a click opened
-	   the essay instead of the ämne. The link is Kicker's, hence `:global()`. */
-	.feature-kicker :global(a) {
-		position: relative;
-		z-index: 1;
 	}
 
 	/* The display cut (--font-headline, Literata at opsz 72): drawn for this size,

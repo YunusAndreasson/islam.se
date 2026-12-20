@@ -1,4 +1,5 @@
 ---
+import { publication } from "../lib/editorial";
 import type { InferGetStaticPropsType } from "astro";
 import { getImage } from "astro:assets";
 import { render } from "astro:content";
@@ -136,13 +137,14 @@ const figureBlocks = await figureJsonLd(
 			    between the headline and the first paragraph. */}
 			<ArticleHeader
 				title={article.title}
-				{...(amne ? { kicker: amne.name, kickerHref: `/amnen/${amne.slug}/` } : {})}
+				kicker={publication.essay}
+				kickerHref="/essaer/"
 				kickerClass="article-kicker"
 				leadHtml={inlineMarkdown(article.description)}
 				leadClass="article-standfirst"
 				cover
 			>
-				<ArticleMeta
+				<ArticleMeta byline topic={amne}
 					class="label article-meta"
 					publishedAt={article.publishedAt}
 					{...(article.updatedAt === undefined ? {} : { updatedAt: article.updatedAt })}

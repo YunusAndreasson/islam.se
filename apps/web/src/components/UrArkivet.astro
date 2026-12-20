@@ -1,4 +1,5 @@
 ---
+import { essayMeta } from "../lib/editorial";
 // TWO ESSAYS FROM THE ARCHIVE, in halves: the newest illustrated essay the page has not
 // already shown, and the newest from another ämne beside it, so the pair is never two
 // of one kind. Feature heads (27.4px), a step over an ordinary card's title: these two
@@ -29,10 +30,6 @@ const first = pool[0];
 const second = pool.find((a) => a !== first && a.category !== first?.category) ?? pool[1];
 const picks = [first, second].filter((a): a is Article => Boolean(a));
 
-const meta = (a: Article) =>
-	[a.category, typeof a.readingTime === "number" ? `lästid ${a.readingTime}\u00a0min` : null]
-		.filter(Boolean)
-		.join(" · ");
 ---
 
 {picks.length > 0 && (
@@ -49,7 +46,7 @@ const meta = (a: Article) =>
 						{a.description && (
 							<span class="ur-arkivet-desc" set:html={inlineMarkdown(leadSentences(a.description, 170))} />
 						)}
-						<span class="label article-meta ur-arkivet-meta">{meta(a)}</span>
+						<span class="label article-meta ur-arkivet-meta">{essayMeta(a)}</span>
 					</a>
 				</li>
 			))}

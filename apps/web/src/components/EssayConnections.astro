@@ -63,6 +63,9 @@ const nextParts = tradar.flatMap((t) =>
 
 // »Läs vidare« as the front page's picture cards when all three have a photograph
 // (lib/related.ts offers pictured essays first); otherwise rows, never a half-pictured row.
+const relatedHeading = amne && related.every((a) => a.category === amne.name)
+	? `Fler essäer om ${amne.omForm}`
+	: "Fler essäer";
 const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 ---
 
@@ -70,7 +73,7 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 	<aside class="essay-connections" aria-label="Läs vidare och sammanhang">
 		{nextParts.map(({ series, next, article }) => (
 			<div class="ec-next">
-				<Kicker as="h2">Nästa del</Kicker>
+				<Kicker as="h2">Nästa del i serien</Kicker>
 				{article ? (
 					<LeadPackage article={article} label={`Del ${series.part + 1} av ${series.parts} · ${series.title}`} />
 				) : (
@@ -110,7 +113,7 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 			<section class="ec-related" aria-labelledby="ec-related-rubrik">
 				{/* The whole archive is the way on, on the head row as on the front page
 				    (DESIGN.md, »The Essäer Page«: the archive from the end of every essay). */}
-				<HomeHead label="Läs vidare" id="ec-related-rubrik" href="/essaer/" linkLabel="Alla essäer" />
+				<HomeHead label={relatedHeading} id="ec-related-rubrik" href="/essaer/" linkLabel="Alla essäer" />
 				{relatedAsCards ? (
 					<EssayList
 						articles={related}

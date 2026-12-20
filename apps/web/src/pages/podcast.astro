@@ -1,4 +1,5 @@
 ---
+import { podcastHeading } from "../lib/editorial";
 import { leadSentences } from "../lib/format";
 import CollectionIndexPage from "../components/CollectionIndexPage.astro";
 import PodcastSubscribeLinks from "../components/PodcastSubscribeLinks.astro";
@@ -82,8 +83,8 @@ const description =
     the cover tile was removed. */}
 <CollectionIndexPage
 	mainClass="home"
-	title="Essäer, inlästa"
-	pageTitle="Essäer, inlästa – podd från islam.se"
+	title={podcastHeading}
+	pageTitle={`${podcastHeading} – podd från islam.se`}
 	description={description}
 	lead={PODCAST_DESCRIPTION}
 	jsonLd={[
@@ -158,7 +159,7 @@ const description =
 	/>
 
 	<p class="podcast-note">
-		Avsnitten är essäerna inlästa – läs dem i stället på <a href="/essaer/">essäsidan</a>, eller
+		<a href="/essaer/">Läs essäerna</a> eller
 		klistra in <a href={PODCAST_FEED}>RSS-flödet</a> i valfri poddspelare.
 	</p>
 </CollectionIndexPage>

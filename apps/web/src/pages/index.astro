@@ -1,4 +1,5 @@
 ---
+import { moreFromSite } from "../lib/editorial";
 import BarometerRail from "../components/ai-barometern/BarometerRail.astro";
 import BookPod from "../components/BookPod.astro";
 import FaktaBand from "../components/FaktaBand.astro";
@@ -26,19 +27,16 @@ const articles = await getArticles();
 // identical rows, so every piece after the lead carried the same weight and 55
 // essays read as an undifferentiated list. Three ranks now:
 //
-//   1. the lead      — the newest essay with art: its words and, under them, its
+//   1. the lead      — the newest essay: its words and, under them, its
 //                      photograph, across two thirds of the canvas
 //   2. the second tier — the next six as a rail beside it: one second choice with a
 //                      sentence, five compact titles (three in all on a phone and a
 //                      tablet)
 //   3. the departments — grouped under their ämne and its authored framing line
 //
-// The lead is drawn from the essays that carry art, because it is art-led; falls
-// back to the most recent essay if somehow none carry an image.
-const withImage = articles.filter((a) => a.heroImage);
-const feature = withImage[0] ?? articles[0];
-// The next six, pictures or not: the rail beside the lead (FeatureEssay says why six).
-const recent = articles.filter((a) => a.slug !== feature?.slug).slice(0, 6);
+// “Senaste essän” follows publication order even when the newest essay lacks art.
+const [feature, ...older] = articles;
+const recent = older.slice(0, 6);
 
 // The essäserie the front page carries (SeriePaket), named by hand.
 const SERIE = "folkmordet-i-gaza";
@@ -148,7 +146,7 @@ const heroPreload = feature?.heroImage
 		    (editorial.css). A section like the others: it opens under the room's foot
 		    rule with a kicker of its own, which the four had lacked. */}
 		<section class="home-promotions" aria-labelledby="mer-rubrik">
-			<Kicker as="h2" id="mer-rubrik">Mer från islam.se</Kicker>
+			<Kicker as="h2" id="mer-rubrik">{moreFromSite}</Kicker>
 			<div class="home-promotions-grid">
 				<PoddAppHome campaign={APP_CAMPAIGNS.home} nested />
 				<BookPod nested />

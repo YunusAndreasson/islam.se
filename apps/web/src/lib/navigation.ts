@@ -1,3 +1,4 @@
+import { latest, podcastHeading, publication } from "./editorial";
 export interface NavLink {
 	href: string;
 	label: string;
@@ -35,6 +36,7 @@ export function currentNavHref(
 }
 
 const pages = {
+	latest,
 	home: { href: "/", label: "Hem", sub: "Startsidan." },
 	pillars: {
 		href: "/vad-ar-islam/",
@@ -44,14 +46,14 @@ const pages = {
 	},
 	svar: {
 		href: "/svar/",
-		label: "Frågor och svar",
+		label: publication.answer,
 		menuSub: "Källbelagda svar på vanliga frågor.",
 		sub: "Svar på vanliga frågor om islam, med hänvisningar till källorna.",
 	},
 	essaer: { href: "/essaer/", label: "Essäer", sub: "Hela arkivet, ordnat efter ämne." },
 	fordjupning: {
 		href: "/fordjupning/",
-		label: "Fördjupning",
+		label: publication.feature,
 		menuSub: "Längre artiklar om islams lära, historia och vardagsliv.",
 		sub: "Längre artiklar om islams lära, historia och vardagsliv, med källor och exempel från Sverige.",
 	},
@@ -121,7 +123,7 @@ const pages = {
 	podcast: {
 		href: "/podcast/",
 		label: "Podd",
-		menuSub: "Essäerna inlästa.",
+		menuSub: `${podcastHeading}.`,
 		sub: "Lyssna på essäerna i Apple Podcasts, Spotify eller via RSS.",
 	},
 	about: { href: "/om/", label: "Om islam.se", sub: "Varför vi skriver om islam på svenska." },
@@ -217,6 +219,7 @@ export const HOME_TOOL_LINKS = {
 } satisfies Record<string, NavLink>;
 
 export const PALETTE_READ_LINKS: PaletteNavLink[] = [
+	pages.latest,
 	{ href: pages.pillars.href, label: pages.pillars.label, sub: pages.pillars.menuSub },
 	{ href: pages.svar.href, label: pages.svar.label, sub: pages.svar.menuSub },
 	{
@@ -253,7 +256,14 @@ export const PALETTE_MINOR_LINKS: NavLink[] = [
 export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
 	{
 		heading: "Artiklar",
-		links: [pages.pillars, pages.svar, pages.fordjupning, pages.nyheter, pages.aiBarometern],
+		links: [
+			pages.latest,
+			pages.pillars,
+			pages.svar,
+			pages.fordjupning,
+			pages.nyheter,
+			pages.aiBarometern,
+		],
 	},
 	{
 		heading: "Essäer och podd",
@@ -268,6 +278,7 @@ export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
 export const FOOTER_LINKS: NavLink[] = FOOTER_GROUPS.flatMap((group) => group.links);
 
 export const STANDING_PALETTE_PAGES: PalettePageLink[] = [
+	pages.latest,
 	pages.essaer,
 	pages.pillars,
 	pages.svar,

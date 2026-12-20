@@ -1,4 +1,5 @@
 ---
+import { podcastHeading } from "../lib/editorial";
 // PODDEN OCH APPEN — what the site offers besides the page, in the closing promotion region beside the book.
 //
 // The podcast is "a big thing" the front page had missed (user review, 2026-09-25), so it
@@ -57,7 +58,7 @@ const narrated = articles.filter((a) => typeof a.audioFile === "string");
 
 {
 	only !== "appen" && narrated.length > 0 && (
-		<Promo id="podden-rubrik" nested={nested} kicker="Podd" titel="Essäerna, inlästa" href="/podcast/" ritning={RITNINGAR.podden}>
+		<Promo id="podden-rubrik" nested={nested} kicker="Podd" titel={podcastHeading} href="/podcast/" ritning={RITNINGAR.podden}>
 			Lyssna på essäerna i Apple Podcasts, Spotify eller en annan poddspelare.
 			<PodcastSubscribeLinks slot="lankar" actionClass="pill" iconSize={ICON} />
 		</Promo>

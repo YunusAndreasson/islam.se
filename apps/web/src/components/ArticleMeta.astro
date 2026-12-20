@@ -1,8 +1,11 @@
 ---
+import { readingTimeLabel } from "../lib/editorial";
 import type { HTMLAttributes } from "astro/types";
 import { formatDate } from "../lib/articles";
 
 type Props = HTMLAttributes<"p"> & {
+	byline?: boolean;
+	topic?: { name: string; slug: string } | undefined;
 	publishedAt: string;
 	updatedAt?: string | null;
 	readingTime?: number;
@@ -11,6 +14,8 @@ type Props = HTMLAttributes<"p"> & {
 
 const {
 	class: className = "label",
+	byline,
+	topic,
 	publishedAt,
 	updatedAt,
 	readingTime,
@@ -25,8 +30,10 @@ const updated =
 ---
 
 <p {...attrs} class:list={[className, "article-meta"]}>
+	{topic && <><a href={`/amnen/${topic.slug}/`}>{topic.name}</a> &middot; </>}
+	{byline && <><a href="/om/redaktion/" rel="author">islam.se</a> &middot; </>}
 	<time datetime={publishedAt.slice(0, 10)}>{formatDate(publishedAt)}</time>
-	{typeof readingTime === "number" && <> &middot; lästid {readingTime}&nbsp;min</>}
+	{typeof readingTime === "number" && <> &middot; {readingTimeLabel(readingTime)}</>}
 	{updated && (
 		<> &middot; <time datetime={updated.slice(0, 10)}>uppdaterad&nbsp;{formatDate(updated)}</time></>
 	)}

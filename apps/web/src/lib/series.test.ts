@@ -39,12 +39,12 @@ describe("seriesLength", () => {
 		// The front page once printed »Lästid 35 min« alone while the series card and the
 		// series page said »3 delar · lästid 35 min« (DESIGN.md, »The Browse Axes«): one
 		// helper, so the three cannot drift apart again.
-		expect(seriesLength(parts)).toBe("3 delar · lästid 35 min");
+		expect(seriesLength(parts)).toBe("3 delar · lästid 35\u00a0min");
 		expect(seriesMinutes(parts)).toBe(35);
 	});
 
 	it("counts a lone part in the singular", () => {
 		expect(partsLabel(1)).toBe("1 del");
-		expect(seriesLength([{ readingTime: 7 }])).toBe("1 del · lästid 7 min");
+		expect(seriesLength([{ readingTime: 7 }])).toBe("1 del · lästid 7\u00a0min");
 	});
 });
