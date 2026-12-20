@@ -53,7 +53,6 @@ it('suppresses cold entrances and restores in-app animations after the focused s
   expect(animationFor('qibla')).toBe('none');
   expect(animationFor('(settings)')).toBe('none');
   expect(animationFor('sok-plats')).toBe('none');
-  expect(animationFor('valkommen')).toBe('none');
 
   await act(() => {
     transitionEnd(false, false);
@@ -66,7 +65,6 @@ it('suppresses cold entrances and restores in-app animations after the focused s
   expect(animationFor('qibla')).toBe('default');
   expect(animationFor('(settings)')).toBe('default');
   expect(animationFor('sok-plats')).toBe('default');
-  expect(animationFor('valkommen')).toBe('fade');
   expect(animationFor('index')).toBe('none');
   expect(animationFor('bonetider')).toBe('none');
 });

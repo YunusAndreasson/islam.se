@@ -9,12 +9,12 @@ import { type SettingsColors, useSettingsColors } from './theme';
 import { useCompactLayout } from './useCompactLayout';
 
 // The verifier, compact enough to stay on screen WHILE the settings it answers to are
-// being changed. The introduction's method step proved the principle with a one-line
-// "I dag i Malmö: Fajr 03:12 · Maghrib 21:47" (components/intro/StepMethod, which notes
-// that with the line below the fold "tapping a method changed numbers that were
-// off-screen, so the lists answered nothing"). Beräkning needs the same thing widened to
-// every slot, because it also moves ʿAṣr (madhab), Fajr/ʿIshāʾ (höga breddgrader,
-// shafaq, polcirkel) and any single time (manuella justeringar).
+// being changed. An earlier introduction had a method step that proved the principle with
+// a one-line "I dag i Malmö: Fajr 03:12 · Maghrib 21:47": with that line below the fold,
+// tapping a method changed numbers that were off-screen, so the lists answered nothing.
+// Beräkning needs the same thing widened to every slot, because it also moves ʿAṣr
+// (madhab), Fajr/ʿIshāʾ (höga breddgrader, shafaq, polcirkel) and any single time
+// (manuella justeringar).
 //
 // Deliberately dumb: it takes the computed PrayerPreview rather than calling
 // usePrayerPreview itself, so each caller keeps owning its clock — both settings screens

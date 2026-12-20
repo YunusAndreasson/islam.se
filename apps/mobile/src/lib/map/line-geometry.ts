@@ -80,9 +80,15 @@ export function lineGeometry(polylines: Contour, builtAt: number): LineGeometry 
  * Every prayer isoline moves west at one world revolution per mean solar day, so between
  * the 30 s rebuilds a line glides at exactly −1/86 400 000 per ms. Zero in preview, where
  * the geometry is exact for the instant, and never extrapolated past MAX_DRIFT_MS.
+ *
+ * `glide` is the one preview that is not exact: the first run plays the minutes before a
+ * prayer by moving the drawn instant on the UI thread, under a contour traced once for the
+ * prayer itself. The shift then runs both ways and unclamped. It is exact where it ends, at
+ * `builtAt`, and over the few minutes before it the error is far below a pixel.
  */
-export function solarDrift(nowMs: number, builtAt: number, preview: boolean): number {
+export function solarDrift(nowMs: number, builtAt: number, preview: boolean, glide = false): number {
   'worklet';
+  if (glide) return -(nowMs - builtAt) / SOLAR_DAY_MS;
   if (preview) return 0;
   const dt = nowMs - builtAt;
   if (dt <= 0) return 0;
@@ -192,3 +198,35 @@ export function appendProjected(
     }
   }
 }
+
+/**
+ * How far a point is from the nearest stretch of a contour, in kilometres (Infinity for no
+ * contour at all).
+ *
+ * The first run tells a reader that their prayer begins when its line reaches their town,
+ * and plays that arrival. Far north in midwinter and midsummer a contour stops short of the
+ * towns beyond it, so "a line exists" is not "a line reaches this town": this is the
+ * difference, measured. Flat-earth distance on a local scale, which is exact enough at the
+ * tens of kilometres that matter here.
+ */
+export function contourDistanceKm(polylines: readonly (readonly (readonly number[])[])[], point: readonly [number, number]): number {
+  const KM_PER_DEG = 111.2;
+  const kx = Math.cos((point[1] * Math.PI) / 180) * KM_PER_DEG;
+  let nearest = Infinity;
+  for (const line of polylines) {
+    for (let i = 0; i + 1 < line.length || (i === 0 && line.length === 1); i++) {
+      const a = line[i]!;
+      const b = line[i + 1] ?? a;
+      const ax = (a[0]! - point[0]) * kx, ay = (a[1]! - point[1]) * KM_PER_DEG;
+      const bx = (b[0]! - point[0]) * kx, by = (b[1]! - point[1]) * KM_PER_DEG;
+      const dx = bx - ax, dy = by - ay;
+      const span = dx * dx + dy * dy;
+      // The point of the segment nearest the origin (the town).
+      const t = span === 0 ? 0 : Math.max(0, Math.min(1, -(ax * dx + ay * dy) / span));
+      const d = Math.hypot(ax + t * dx, ay + t * dy);
+      if (d < nearest) nearest = d;
+    }
+  }
+  return nearest;
+}
+

@@ -66,9 +66,10 @@ describe('the type scale', () => {
   // and says so where it is written. A size that is meant to recur belongs in `type`.
   const EXCEPTIONS: Record<string, readonly number[]> = {
     'app/vader.tsx': [72], //                        the temperature over the scene, the screen's one display numeral
-    'components/intro/FirstReading.tsx': [46], //    the opening plate's next-prayer time
     'components/intro/FirstMapTitle.tsx': [32], //   the opening title, in Literata
     'components/intro/WidgetGuide.tsx': [22, 38], //     a mock of the home-screen widget's own numeral
+    'components/intro/WidgetSample.tsx': [22], //        the same numeral, on the first run's plate
+    'components/intro/beats/LineBeat.tsx': [44], //      the prayer's time, the line beat's one display numeral
     'components/map/PrayerDock.tsx': [11, 12, 13, 15, 16], // the countdown block and the hour ruler (see its styles)
     'components/map/MapMarkersOverlay.tsx': [10, 14], //       labels drawn ON the map, sized as cartography
     'components/ui/chip.ts': [11], //                the one chip label, bold, under `micro` on purpose
@@ -130,8 +131,8 @@ describe('the corner radii', () => {
   const CIRCLES: Record<string, readonly number[]> = {
     'app/qibla.tsx': [30], //                         the 60 dp glow
     'theme/dial.ts': [8], //                          the 16 dp hub
-    'components/intro/FirstReading.tsx': [4], //      the 8 dp rail thumb
     'components/intro/FirstMapTitle.tsx': [5], //     the app icon's own corner, at 18 dp
+    'components/intro/beats/ReminderBeat.tsx': [9], // the same corner at 36 dp, on the sample notification
   };
 
   it('come from the radius scale, apart from circles', () => {

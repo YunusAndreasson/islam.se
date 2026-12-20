@@ -44,7 +44,7 @@ async function send(saved?: PendingFirstOpen) {
   const pending = saved ?? pendingFirstOpen(JSON.parse(await storage.getItem(FIRST_OPEN_KEY) ?? 'null'));
   if (!pending) return;
   const accepted = await enqueueSetupEvent([ANALYTICS_EVENTS.FIRST_OPEN, {
-    install_kind: 'new', flow_version: 'map_1', development: pending.development,
+    install_kind: 'new', flow_version: 'map_2', development: pending.development,
   }], pending.id, pending.at);
   if (accepted) await storage.setItem(FIRST_OPEN_KEY, JSON.stringify({ install_kind: 'new', setupStartedAt: pending.at }));
 }

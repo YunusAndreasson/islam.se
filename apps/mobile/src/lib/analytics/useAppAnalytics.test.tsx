@@ -131,7 +131,7 @@ describe('App Opened', () => {
     // A fresh install (nothing stored: the introduction is pending) is 'new'. First Open
     // comes first, then the open, and only then what waited for it.
     expect(tracked).toEqual([
-      ['First Open', { install_kind: 'new', flow_version: 'map_1', development: __DEV__ }],
+      ['First Open', { install_kind: 'new', flow_version: 'map_2', development: __DEV__ }],
       ['App Opened', { launch: 'cold' }],
     ]);
     expect(log).toEqual(['First Open', 'App Opened', 'Screen Viewed']);

@@ -80,6 +80,9 @@ interface Props {
   geometryNow: number;
   /** Direct time preview: full current contours, without live drift or entrance/exit effects. */
   preview?: boolean;
+  /** The previewed instant moves on the UI thread under geometry traced once (the first
+   *  run's playback): lines follow it by drift. See solarDrift. */
+  glide?: boolean;
   /** Arm the upcoming line only once the map is painted and foregrounded. */
   entranceEnabled?: boolean;
   /** Map camera (centre/zoom/viewport), updated from MapLibre region events. */
@@ -114,6 +117,7 @@ export function SolarSkiaOverlay({
   nowFraction,
   geometryNow,
   preview = false,
+  glide = false,
   entranceEnabled = true,
   camera,
   lines,
@@ -276,6 +280,7 @@ export function SolarSkiaOverlay({
       renderNow={renderNow}
       geometryNow={byPrayer.has(prayer) ? geometryNow : 0}
       preview={preview}
+      glide={glide}
       entranceEnabled={entranceEnabled}
       selectionAt={prayer === nextKey ? selectionAt : undefined}
       isNext={prayer === nextKey}
@@ -603,6 +608,7 @@ function PrayerLine({
   renderNow,
   geometryNow,
   preview,
+  glide,
   entranceEnabled,
   isNext,
   selectionAt,
@@ -617,6 +623,7 @@ function PrayerLine({
   /** The instant `polylines` was traced for. */
   geometryNow: number;
   preview: boolean;
+  glide: boolean;
   entranceEnabled: boolean;
   isNext: boolean;
   selectionAt?: number;
@@ -682,7 +689,7 @@ function PrayerLine({
     if (merc.length === 0) return nativePath;
     const cam = camera.get();
     const ws = worldSize(cam.zoom);
-    const dx = solarDrift(renderNow.get(), builtAt, preview);
+    const dx = solarDrift(renderNow.get(), builtAt, preview, glide);
     const b = Skia.PathBuilder.Make();
     const tx = cam.width / 2 + (originX + dx - mercX(cam.lon)) * ws;
     const ty = cam.height / 2 + (originY - mercY(cam.lat)) * ws;

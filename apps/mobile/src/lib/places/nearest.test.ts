@@ -5,7 +5,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { PLACES } from './data';
-import { haversineKm, nearestPlace, placeTitle } from './nearest';
+import { countyName, haversineKm, nearestPlace, placeTitle } from './nearest';
 import { first } from '@/test-utils/at';
 
 describe('haversineKm', () => {
@@ -119,3 +119,14 @@ describe('nearestPlace', () => {
     }
   });
 });
+
+describe('countyName', () => {
+  it('writes a county out with its genitive, and leaves the five that take none', () => {
+    expect(countyName('Stockholm')).toBe('Stockholms län');
+    expect(countyName('Västra Götaland')).toBe('Västra Götalands län');
+    expect(countyName('Dalarna')).toBe('Dalarnas län');
+    for (const bare of ['Skåne', 'Kalmar', 'Uppsala', 'Örebro', 'Blekinge']) expect(countyName(bare)).toBe(`${bare} län`);
+    expect(countyName('')).toBe('');
+  });
+});
+

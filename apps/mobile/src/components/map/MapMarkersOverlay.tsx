@@ -31,6 +31,9 @@ interface Props {
   geometryNow: number;
   /** Scrub preview: exact geometry, no drift, no fades — as the lines. */
   preview?: boolean;
+  /** The first run's playback: the pill rides its line's drift, and arrives with a fade
+   *  although this is a preview. See solarDrift. */
+  glide?: boolean;
   /** Pill anchors from buildLines: where each active prayer line wants its label. */
   labels: PrayerLineLabel[];
   caption?: string;
@@ -49,8 +52,13 @@ interface Props {
 
 // The pin is the native LocationLayer dot. Keep its name available even when
 // the basemap's glyph tiles are missing offline.
-export function FirstCityLabel({ camera, point, name }: {
+const CITY_MARK = 28;
+const CITY_DOT = 14;
+export function FirstCityLabel({ camera, point, name, marker }: {
   camera: SharedValue<Camera>; point: readonly [number, number]; name: string;
+  /** Draw the dot here as well, above the prayer lines: the native one lies under them, and
+   *  in the first run the line reaching the dot is the whole point. */
+  marker?: boolean;
 }) {
   const c = useColors();
   const size = useSharedValue({ width: 0, height: 0 });
@@ -64,8 +72,18 @@ export function FirstCityLabel({ camera, point, name }: {
     const visible = width > 0 && height > 0 && p.x >= 0 && p.x <= cam.width && p.y >= 0 && p.y <= cam.height;
     return { opacity: visible ? 1 : 0, transform: [{ translateX: x }, { translateY: y }] };
   });
+  const dot = useAnimatedStyle(() => {
+    const p = project(point[0], point[1], camera.get());
+    return { transform: [{ translateX: p.x - CITY_MARK / 2 }, { translateY: p.y - CITY_MARK / 2 }] };
+  });
   return (
     <View pointerEvents="none" style={styles.projectionFrame}>
+      {marker && (
+        <Animated.View style={[styles.anchor, styles.cityMark, dot]}>
+          <View style={[styles.cityHalo, { backgroundColor: c.highlight }]} />
+          <View style={[styles.cityDot, { backgroundColor: c.highlight, borderColor: c.surface }]} />
+        </Animated.View>
+      )}
       <Animated.View collapsable={false} style={[styles.anchor, styles.cityFrame, placement]}
         onLayout={({ nativeEvent: { layout: { width, height } } }) => size.set({ width, height })}>
         <Text style={[styles.cityName, { color: c.ink, textShadowColor: c.paper }]}>{name}</Text>
@@ -81,6 +99,7 @@ export function MapMarkersOverlay({
   nowFraction,
   geometryNow,
   preview = false,
+  glide = false,
   labels,
   caption,
   cityPoint,
@@ -116,6 +135,7 @@ export function MapMarkersOverlay({
           renderNow={renderNow}
           geometryNow={geometryNow}
           preview={preview}
+          glide={glide}
           colors={c}
           scheme={scheme}
           isNext={l.prayer === nextKey}
@@ -196,6 +216,7 @@ function PrayerPill({
   renderNow,
   geometryNow,
   preview,
+  glide,
   colors,
   scheme,
   isNext,
@@ -211,6 +232,7 @@ function PrayerPill({
   renderNow: SharedValue<number>;
   geometryNow: number;
   preview: boolean;
+  glide: boolean;
   colors: Palette;
   scheme: ReturnType<typeof useActiveScheme>;
   isNext: boolean;
@@ -237,7 +259,7 @@ function PrayerPill({
   // and its Babel plugin already re-creates a worklet when what it captures changes.
   const halfWidth = useSharedValue(caption ? 76 : 32);
   const placement = useDerivedValue(() => {
-    const cam = driftedCamera(camera.get(), solarDrift(renderNow.get(), geometryNow, preview));
+    const cam = driftedCamera(camera.get(), solarDrift(renderNow.get(), geometryNow, preview, glide));
     const anchor = project(label.lngLat[0], label.lngLat[1], cam);
     const pin = cityPoint && project(cityPoint[0], cityPoint[1], cam);
     // Follow the moving edge even during a half-open drag, without a React commit.
@@ -268,8 +290,8 @@ function PrayerPill({
     // shows exact frames, as the lines do; Reduce Motion skips layout animations itself.
     <Animated.View
       style={[styles.anchor, posStyle]}
-      entering={preview ? undefined : PILL_FADE_IN}
-      exiting={preview ? undefined : PILL_FADE_OUT}
+      entering={preview && !glide ? undefined : PILL_FADE_IN}
+      exiting={preview && !glide ? undefined : PILL_FADE_OUT}
     >
       <Animated.View
         onLayout={e => halfWidth.set(Math.max(32, e.nativeEvent.layout.width / 2 + 10))}
@@ -300,6 +322,9 @@ const styles = StyleSheet.create({
   projectionFrame: { ...StyleSheet.absoluteFill, direction: 'ltr' },
   anchor: { position: 'absolute', start: 0, top: 0 },
   cityFrame: { maxWidth: '100%', padding: 2 },
+  cityMark: { width: CITY_MARK, height: CITY_MARK, alignItems: 'center', justifyContent: 'center' },
+  cityHalo: { ...StyleSheet.absoluteFill, borderRadius: CITY_MARK / 2, opacity: 0.22 },
+  cityDot: { width: CITY_DOT, height: CITY_DOT, borderRadius: CITY_DOT / 2, borderWidth: 2 },
   cityName: { fontWeight: '700', fontSize: 14, textShadowOffset: { width: 0, height: 0 },
     textShadowRadius: 2, includeFontPadding: true },
   // A quiet map annotation, not a floating UI chip: compact, medium-weight, with only

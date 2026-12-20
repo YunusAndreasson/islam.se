@@ -2,8 +2,9 @@
 //
 // The app opens on a map covered in twilight and six named curves, and until the
 // introduction existed nothing on that screen said what any of it meant. The intro is
-// therefore a one-time gate in front of the map (src/app/valkommen.tsx), and this module
-// is the single fact that decides whether it runs.
+// therefore a one-time first run on the map itself (components/intro/FirstRun, mounted by
+// src/app/bonetider.tsx while the status here is 'pending'), and this module is the single
+// fact that decides whether it runs.
 //
 // It lives in its OWN storage key rather than as a field on PrayerSettings, for the
 // same reason lib/hints.ts gives: "Återställ appens standard" wipes PrayerSettings
@@ -17,20 +18,28 @@
 // a wizard in front of them on an ordinary update reads as the app forgetting them. A
 // persisted `prayerSettings:v1` blob is the evidence that this is not a fresh install,
 // so it counts as the intro already being done. They reach it deliberately instead, via
-// Inställningar → "Visa introduktionen igen" (which calls replayIntro).
+// Inställningar → "Visa introduktionen igen" (which calls replay() in ./intro-context).
 import { storage } from './storage';
 
 import { SETTINGS_STORAGE_KEY } from '@/lib/settings/store';
 
 const STORAGE_KEY = 'introSeen:v1';
 const PROGRESS_KEY = 'introStep:v1';
-export const INTRO_STEPS = ['welcome', 'location', 'notifications', 'method'] as const;
-export const PROGRESS_STEPS = [...INTRO_STEPS, 'city', 'personal', 'widget', 'reminders', 'alarm', 'summary'] as const;
+// The values `introStep:v1` may hold, by index. The first four are the steps of the wizard
+// this app once opened with, the rest those of the single sheet that followed it. Neither is
+// shown any more, but the names are what installs in the field have on disk, and two of the
+// indices still carry meaning: the first run writes 1 once a town is chosen and 2 once a GPS
+// fix is accepted (components/intro/useFirstRunPlace), and the location provider reads them
+// back (useFirstRunGpsPolicy in ./intro-context). How far the reader has come is a
+// different key: see ./first-run-flow.
+export const PROGRESS_STEPS = [
+  'welcome', 'location', 'notifications', 'method', 'city', 'personal', 'widget', 'reminders', 'alarm', 'summary',
+] as const;
 
 /** 'unknown' is the pre-hydration state the gate renders nothing for — see intro-context. */
 export type IntroStatus = 'unknown' | 'pending' | 'done';
 
-/** How a pass through the introduction ended: its last step, or the welcome step's skip. */
+/** How a pass through the introduction ended: its last beat, or »Hoppa över« on the first. */
 export type IntroOutcome = 'completed' | 'skipped';
 
 /** How this install came past the introduction, for analytics (the `intro_status` super

@@ -27,7 +27,7 @@ import { useSettingsColors, type SettingsColors } from '@/components/settings/th
 import { Icon } from '@/components/ui/Icon';
 import { hapticSelection } from '@/lib/haptics';
 import type { SwedishPlace } from '@/lib/places/data';
-import { getPlaces } from '@/lib/places/nearest';
+import { countyName, getPlaces } from '@/lib/places/nearest';
 import type { NamedLocation } from '@/lib/settings/types';
 import { touchTarget } from '@/theme/touch';
 import { radius, space, type } from '@/theme/tokens';
@@ -65,9 +65,13 @@ interface Props {
   selected: NamedLocation | null;
   /** A place was tapped. The picker owns feedback for a changed selection. */
   onPick: (place: SwedishPlace) => void;
+  /** One continuous list on the ground it is given (the first run's sheet): no card around
+   *  each town, the county alone under the name, no count of the whole register. Same rows,
+   *  same pitch, same search. */
+  plain?: boolean;
 }
 
-export function PlacePicker({ selected, onPick, children }: Props) {
+export function PlacePicker({ selected, onPick, children, plain }: Props) {
   const places = getPlaces();
   const { width, fontScale } = useWindowDimensions();
   const flexibleRows = fontScale > 1 || width < 360;
@@ -153,18 +157,21 @@ export function PlacePicker({ selected, onPick, children }: Props) {
         accessibilityState={{ selected: isSelected }}
         style={({ pressed }) => [
           styles.row,
+          plain && styles.rowPlain,
           flexibleRows && styles.flexibleRow,
-          isSelected && styles.rowSelected,
-          pressed && styles.rowPressed,
+          isSelected && !plain && styles.rowSelected,
+          pressed && (plain ? styles.rowPlainPressed : styles.rowPressed),
         ]}
       >
         <View style={styles.rowText}>
           <Text style={[styles.rowName, isSelected && styles.rowNameSelected]}>{item.name}</Text>
-          <Text style={styles.rowMeta}>
-            {item.county ? `${item.county} · ` : ''}
-            {/* NBSP keeps the count and its unit together on one line. */}
-            {`${NUMBER_FMT.format(item.population)} inv.`}
-          </Text>
+          {plain ? !!item.county && <Text style={styles.rowMeta}>{countyName(item.county)}</Text> : (
+            <Text style={styles.rowMeta}>
+              {item.county ? `${item.county} · ` : ''}
+              {/* NBSP keeps the count and its unit together on one line. */}
+              {`${NUMBER_FMT.format(item.population)} inv.`}
+            </Text>
+          )}
         </View>
         {isSelected ? <Icon name="check" size={20} color={colors.highlightText} /> : null}
       </Pressable>
@@ -177,7 +184,7 @@ export function PlacePicker({ selected, onPick, children }: Props) {
         <Icon name="search" size={18} color={colors.textMuted} />
         <TextInput
           style={styles.searchInput}
-          placeholder="Sök stad eller län"
+          placeholder={plain ? 'Sök ort eller län' : 'Sök stad eller län'}
           placeholderTextColor={colors.textMuted}
           autoCapitalize="none"
           autoCorrect={false}
@@ -202,25 +209,29 @@ export function PlacePicker({ selected, onPick, children }: Props) {
         ) : null}
       </View>
       {children}
-      <Text style={styles.count}>
-        {results.length === places.length
-          ? `${NUMBER_FMT.format(places.length)} platser i Sverige`
-          : `${NUMBER_FMT.format(results.length)} ${results.length === 1 ? 'träff' : 'träffar'}`}
-      </Text>
+      {(!plain || results.length !== places.length) && (
+        <Text style={styles.count}>
+          {results.length === places.length
+            ? `${NUMBER_FMT.format(places.length)} platser i Sverige`
+            : `${NUMBER_FMT.format(results.length)} ${results.length === 1 ? 'träff' : 'träffar'}`}
+        </Text>
+      )}
       <FlatList
         ref={listRef}
         data={data}
         keyExtractor={(p) => `${p.name}|${p.lat}|${p.lon}`}
         renderItem={renderItem}
         getItemLayout={flexibleRows ? undefined : (_, index) => ({ length: ROW_PITCH, offset: ROW_PITCH * index, index })}
-        initialScrollIndex={flexibleRows || query ? undefined : initialIndex}
+        // The first run's list opens at the top: the largest towns are the likeliest answer,
+        // and the town it already has is the one being changed.
+        initialScrollIndex={flexibleRows || query || plain ? undefined : initialIndex}
         initialNumToRender={20}
         windowSize={11}
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.listContent}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={() => <View style={[styles.separator, plain && styles.separatorPlain]} />}
         ListEmptyComponent={() => (
           <Text style={styles.empty}>Ingen träff</Text>
         )}
@@ -259,6 +270,8 @@ function makeStyles(colors: SettingsColors) {
       borderColor: colors.border,
     },
     rowSelected: { backgroundColor: colors.highlightSoft, borderColor: colors.highlightText },
+    rowPlain: { backgroundColor: 'transparent', borderWidth: 0, borderRadius: radius.sm, paddingHorizontal: space.xs },
+    rowPlainPressed: { backgroundColor: colors.accentSoft },
     flexibleRow: { height: 'auto', minHeight: ROW_HEIGHT, paddingVertical: space.md },
     rowPressed: { backgroundColor: colors.accentSoft },
     rowText: { flex: 1 },
@@ -266,6 +279,8 @@ function makeStyles(colors: SettingsColors) {
     rowNameSelected: { color: colors.highlightText, fontWeight: '600' },
     rowMeta: { ...type.caption, color: colors.textMuted, marginTop: 2 }, // optical nudge
     separator: { height: space.xs },
+    // The same pitch as the cards' gap (getItemLayout counts in it), drawn as a rule.
+    separatorPlain: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, marginTop: (space.xs - StyleSheet.hairlineWidth) / 2, height: (space.xs + StyleSheet.hairlineWidth) / 2 },
     empty: { color: colors.textMuted, textAlign: 'center', paddingVertical: space.xl },
   });
 }

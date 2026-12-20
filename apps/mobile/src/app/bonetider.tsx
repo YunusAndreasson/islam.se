@@ -9,8 +9,10 @@ import {
 } from '@maplibre/maplibre-react-native';
 import { useWeather } from '@/lib/weather/useWeather';
 import { WidgetGuide } from '@/components/intro/WidgetGuide';
-import { FirstReading } from '@/components/intro/FirstReading';
 import { FirstMapTitle } from '@/components/intro/FirstMapTitle';
+import { FirstRun } from '@/components/intro/FirstRun';
+import type { Beat } from '@/lib/first-run-flow';
+import { useArrivalRehearsal } from '@/components/intro/useArrivalRehearsal';
 import { useNetworkState } from 'expo-network';
 import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -46,6 +48,7 @@ import Animated, {
   FadeOutUp,
   ReduceMotion,
   type SharedValue,
+  useAnimatedReaction,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -70,7 +73,6 @@ import {
   PrayerDock,
   type PrayerDockHandle,
 } from '@/components/map/PrayerDock';
-import { MapLessonCard } from '@/components/map/MapLessonCard';
 import { Icon } from '@/components/ui/Icon';
 import { dockMetrics } from '@/components/map/dock-metrics';
 import { LocationLayer } from '@/components/map/LocationLayer';
@@ -95,7 +97,7 @@ import {
   GlassSurface,
 } from '@/components/ui/GlassSurface';
 import { ANALYTICS_EVENTS, analytics, type PermissionKind } from '@/lib/analytics';
-import { useOptionalIntroStatus, useOptionalMapLesson } from '@/lib/intro-context';
+import { useOptionalIntroReplay, useOptionalIntroStatus } from '@/lib/intro-context';
 import { useLocation } from '@/lib/location/context';
 import { getLocationPermissionState } from '@/lib/location/permission';
 import {
@@ -116,7 +118,7 @@ import { cameraTravelMs, cityCameraTarget, cityIsInView, placeCardCameraTarget, 
 import { type Camera as MapCamera, invMercY, mercY, project, unproject } from '@/lib/map/projection';
 import { createTroubleBurst, watchResourceFailures } from '@/lib/map/map-diagnostics';
 import { ensureBasemapCache } from '@/lib/map/offline';
-import { driftedCamera, solarDrift } from '@/lib/map/line-geometry';
+import { contourDistanceKm, driftedCamera, solarDrift } from '@/lib/map/line-geometry';
 import { reportProjectionDrift } from '@/lib/map/projection-guard';
 import { idleSolarInterval, solarRenderInstant } from '@/lib/map/solar-render-clock';
 import { exposeMapDevHooks } from '@/lib/map/dev-hooks';
@@ -139,11 +141,9 @@ import {
   PRAYER_SWEDISH_NAMES,
   selectNextPrayer,
 } from '@/lib/prayer-times';
-import { computeSignature } from '@/lib/settings/compute-signature';
 import { useSettings } from '@/lib/settings/context';
 import type { LocationMode, NamedLocation } from '@/lib/settings/types';
 import { buildLines } from '@/lib/solar/field';
-import { demoDayStart, demoFrame, demoMoment, MAP_LESSON_EXAMPLES } from '@/lib/solar/demo-year';
 import { gridForDay } from '@/lib/solar/grid-cache';
 import { polarBoundaryFor } from '@/lib/solar/sun';
 import { LIVE_TICK_MS, useSolarClock } from '@/lib/solar/useSolarClock';
@@ -250,22 +250,19 @@ function sameFrame(a: Frame, b: Frame | undefined): boolean {
 // halo readable above the dock's top edge.
 const DOCK_MARGIN = space.lg;
 
-// MapLessonCard is a taller surface than the collapsed dock it replaces (a caption, a
-// fact sentence and a dot row, against the dock's one countdown line and a scrubber) —
-// measured at roughly 360dp against the dock's ~140dp while it still carried the colour
-// legend (removed 2026-09-19), so 360 is now an upper bound. Only floating cards read it,
-// and a card sitting a little high over the lesson costs nothing. Used for
-// clearing floating UI elements (MosqueCard) above whichever surface is showing — NOT
-// for the camera's own framing (see the note at SWEDEN_BOUNDS's initialViewState): an
-// earlier version fed this into the initial fitBounds' bottom padding too, on the theory
-// that it would keep Malmö clear of the card the same way it keeps MosqueCard clear of
-// it. It did, but fitBounds ties padding to zoom — reserving 360dp instead of the dock's
-// ~140dp forced the WHOLE view to zoom out to keep the bounds fully visible above it,
-// which pulled Norway/Denmark/the Baltic into frame right when a tight Sweden was the
-// point (the map lesson is explaining the country's own prayer lines). Letting the card
-// sit over a bit of the south coast instead of forcing that zoom-out was the trade the
-// product call landed on.
-const LESSON_CARD_HEIGHT = 360;
+// How close the first run frames the reader's town while their next prayer's line arrives.
+// A line crosses about 130 km in the eight minutes the lesson plays back; at this zoom that
+// is roughly half a phone's width, so the line starts in view and is plainly somewhere else.
+const FIRST_RUN_TOWN_ZOOM = 5;
+const NO_LABELS: never[] = [];
+/** A line that passes this near a town reaches it. A line that does reach a town can stand
+ *  up to 17 km from it as drawn: the time is rounded to the minute (a line covers some 14 km
+ *  in one) and the contour is smoothed. Measured over the sixty largest towns for a year, 12
+ *  km turned away 119 real arrivals (ʿIshāʾ in Stockholm in December among them); of 2,193
+ *  lines that stop short of a northern town, 19 come within 20. */
+const LINE_REACH_KM = 20;
+/** How long the line's playback waits for the map to finish drawing the town it flew to. */
+const FRAMING_PATIENCE_MS = 1500;
 
 // How long the reveal cover waits for the map before giving up on it — see `mapPainted`.
 // Long, on purpose: what it is covering is not a wait, it is the map's land without its
@@ -293,8 +290,8 @@ const IMMINENT_WINDOW_MS = 10 * 60_000;
 // a still screen, as the next thing rather than alongside the first paint. There used to be
 // two more beats in front of it — the dock opening on its own to show the day's times,
 // holding 2.5 s, and shutting — and when the dock stopped opening at launch (it now opens
-// once, after the map lesson) those beats stayed behind as 3.2 s of waiting in front of an
-// empty screen.
+// once, when the first run hands over) those beats stayed behind as 3.2 s of waiting in
+// front of an empty screen.
 const HINT_DELAY_MS = 1000;
 /** The Återställ chip's own height, near enough — paddingVertical 8 twice, a 1.5 ring twice
  *  and an 18 dp line. Everything that has to stack under the chip counts in these. */
@@ -410,10 +407,7 @@ export default function Bonetider() {
   const dockTravel = useSharedValue(0);
   const collapsedDock = dockMetrics(fontScale).collapsed + insets.bottom + DOCK_FLOAT;
   // The camera's bottom padding for the Sweden framing — one value for the initial fit, the
-  // reset and the lean, so the three can never frame against different docks. Always the
-  // dock's (shorter) clearance, never dockSlotBottom — see the note at LESSON_CARD_HEIGHT
-  // for why reserving the taller card's height here would zoom the whole view out instead
-  // of just framing Sweden more tightly.
+  // reset and the lean, so the three can never frame against different docks.
   const fitPadding = useMemo(
     () => ({ top: 0, right: 0, bottom: collapsedDock + DOCK_MARGIN, left: 0 }),
     [collapsedDock],
@@ -454,53 +448,34 @@ export default function Bonetider() {
   // 'done' when there is no provider (the screen tests mount this on its own), so the
   // soft-ask queue behaves exactly as it did before the introduction existed.
   const introStatus = useOptionalIntroStatus();
-  const { pending: mapLessonPending, replaying, dismiss: dismissMapLesson } = useOptionalMapLesson();
+  const { replaying } = useOptionalIntroReplay();
   const [finishedReading, setFinishedReading] = useState(false);
+  // One bloom from the reader's dot: when their prayer really begins, and once in the first
+  // run when its line is shown arriving.
+  const [arrival, setArrival] = useState<PrayerArrival | null>(null);
   const [widgetOpenedAt, setWidgetOpenedAt] = useState<number | null>(null);
-  const [firstRunModalOpen, setFirstRunModalOpen] = useState(false);
-  // Native modals cover the map without changing route focus. Keep prayer
-  // deadlines live, but suspend the drawing clock and instruments underneath.
-  const mapVisible = mapActive && widgetOpenedAt === null && !firstRunModalOpen;
+  // The first run's beat (components/intro/FirstRun), which decides what the map under it
+  // shows: the whole country while a place is chosen, the town while its line arrives.
+  const [beat, setBeat] = useState<Beat>('place');
   const [titleBottom, setTitleBottom] = useState(0);
   const [readingHeight, setReadingHeight] = useState(0);
-  const [earlierFor, setEarlierFor] = useState<number | null>(null);
   const [wasReplaying, setWasReplaying] = useState(replaying);
   if (wasReplaying !== replaying) {
     setWasReplaying(replaying);
     if (replaying) {
-      setEarlierFor(null);
+      setBeat('place');
       setFinishedReading(false);
     }
   }
   const firstRun = !finishedReading && introStatus === 'pending';
-  const opening = firstRun && source === 'default';
+  const opening = firstRun && beat === 'place';
+  const plateBeat = beat === 'reminders' || beat === 'widget';
+  // The last two beats cover the map. A native modal does the same without changing route
+  // focus. Keep prayer deadlines live, but suspend the drawing clock and instruments
+  // underneath.
+  const mapVisible = mapActive && widgetOpenedAt === null;
   const headerBottom = Math.max(insets.top + navLaneTop, opening ? titleBottom + space.sm : 0);
   const introMeasured = (!opening || titleBottom > 0) && (!firstRun || readingHeight > 0);
-
-  // How much bottom clearance a floating UI element (MosqueCard) needs to sit above
-  // whichever of the two mutually-exclusive bottom surfaces is actually showing —
-  // MapLessonCard is roughly 360dp against the dock's ~140dp (see LESSON_CARD_HEIGHT).
-  // mapLessonPending is already settled by the time Bonetider first mounts
-  // (valkommen.tsx's finish() arms it before navigating), so there is no race to
-  // resolve here. NOT used for the camera's own fitBounds padding — see the comment
-  // at SWEDEN_BOUNDS's initialViewState below for why that stays fixed to the dock's
-  // (shorter) height regardless of which surface is up.
-  const dockSlotBottom = mapLessonPending
-    ? LESSON_CARD_HEIGHT + insets.bottom + DOCK_FLOAT
-    : collapsedDock;
-
-  // The map lesson's own stepping state — independent of `clock`, `grid` and `solar`
-  // below, which stay wired to the live day throughout. `today` is captured once, in a
-  // lazy initialiser: it only decides which year the examples are sampled from, and
-  // re-reading the clock would rebuild a frame at midnight for no gain (same trick the
-  // old standalone demo used).
-  //
-  // Deliberately no autoplay: an earlier version played through the examples on a timer
-  // before handing over to manual stepping, but that meant the first thing the lesson did
-  // was something the user didn't do — the chevrons are the only way this advances now, so
-  // every example the user sees is one they asked to see.
-  const [lessonIndex, setLessonIndex] = useState(0);
-  const [lessonToday] = useState(() => Date.now());
 
   // The map camera, mirrored from MapLibre's region events. BOTH overlays — the Skia
   // field canvas and the RN marker/pill layer — now read the `cam` shared value and
@@ -605,7 +580,9 @@ export default function Bonetider() {
   // network failure — but only once the failures have stopped: the renderer can report a
   // finished frame while requests are still erroring, and clearing on that would blink the
   // notice off in front of a map that is still empty.
+  const lastFullRender = useRef(0);
   const noteFullRender = useCallback(() => {
+    lastFullRender.current = performance.now();
     revealMap();
     // A SEPARATE latch from `mapPainted`, and the difference is the whole point of it.
     // `mapPainted` is also set by the safety-net timeout below — "stop waiting and show
@@ -700,7 +677,6 @@ export default function Bonetider() {
   const [moved, setMoved] = useState(false);
   const [lineMessage, setLineMessage] = useState<{ text: string; id: number } | null>(null);
   const dismissLineMessage = useCallback(() => setLineMessage(null), []);
-  const [introduceDock, setIntroduceDock] = useState(false);
 
   // Where the top region's two full-width callouts sit. HINT_TOP_OFFSET only ever cleared
   // the nav discs and the Återställ chip's row; it never accounted for the basemap-failure
@@ -787,17 +763,12 @@ export default function Bonetider() {
     // A card must not pop up over a schedule or calendar the reader just opened.
     !dockExpanded &&
     settingsLoaded &&
-    // The introduction asks these same two questions with a screen's worth of context in
-    // front of them, and it covers this one while it does. Arming here would spend a
-    // showing on a card nobody can see — and, worse, could put the OS dialog on screen
-    // behind the wizard. index.tsx already redirects a pending intro away from the map;
-    // this is the guard for any path that doesn't go through it. See lib/intro.
+    // The first run asks these same two questions with a beat's worth of context in front
+    // of them, on this very screen. Arming under it would spend a showing on a card nobody
+    // can see — and, worse, could put the OS dialog on screen behind it. Nor in the session
+    // that just finished it: a reader who passed a question a minute ago gets the card's
+    // later, calmer chance on another launch. See lib/intro.
     introStatus === 'done' && !firstRun && !finishedReading &&
-    // The map lesson gets the screen to itself first — the moment it's dismissed this
-    // flips true (if the rest still holds) and the gate below fires on its own,
-    // so a skipped location/notification step in the wizard still gets its later, calmer
-    // chance right after, exactly as the soft-ask asymmetry intends.
-    !mapLessonPending &&
     clock.dayOffset === 0 &&
     clock.mode === 'live';
   const { locationMode } = settings;
@@ -838,43 +809,6 @@ export default function Bonetider() {
     };
   }, [armOffer, locationMode, notificationsEnabled]);
 
-  const sig = computeSignature(settings);
-
-  // The map lesson's currently-shown frame — built with the SAME sig, but through
-  // demoFrame's own coarse cache (see lib/solar/demo-year), never through gridForDay:
-  // running the lesson's three examples through the live grid cache below would evict
-  // today's grid and hand the map a rebuild stutter the instant the lesson closes.
-  // `avoid` is the user's real coordinates, since their location dot is genuinely on
-  // screen here (LocationLayer draws it in both modes) — unlike the old standalone
-  // demo, which had no dot to keep a pill clear of.
-  // One lookup, shared by the frame here and the card near the bottom of the tree.
-  // Both stepper handlers clamp `lessonIndex`, so it is always in range — but holding
-  // the example as a VALUE rather than re-indexing at each use is what makes it
-  // impossible for the card to describe a different month than the map is drawing.
-  const lesson = MAP_LESSON_EXAMPLES[lessonIndex];
-  const lessonFrame =
-    cameraReady && gpuReady && mapLessonPending && lesson
-    ? demoFrame(
-        lesson.month,
-        lessonToday,
-        settings,
-        sig,
-        lonLatOf(coords),
-      )
-    : null;
-  const lessonCaption = useMemo(() => {
-    if (!lesson || !mapLessonPending) return null;
-    return lessonFrame ?? demoMoment(demoDayStart(new Date(lessonToday).getFullYear(), lesson.month), settings);
-  }, [lesson, mapLessonPending, lessonFrame, lessonToday, settings]);
-  // Own shared value rather than reusing `nowFraction` — that one's effect is the
-  // single owner of the live glide's timing (see its comment), and the lesson's fraction
-  // is a plain snap, not a glide, so keeping them apart means neither has to know the
-  // other exists.
-  const lessonFraction = useSharedValue(lessonCaption?.fraction ?? 0);
-  useEffect(() => {
-    if (lessonCaption) lessonFraction.set(lessonCaption.fraction);
-  }, [lessonCaption, lessonFraction]);
-
   // The whole-country prayer-time lattice is built when its overlay can draw.
   // Its thousands of adhan computations otherwise block the first map frame. Cached per day and
   // per compute-affecting setting in lib/solar/grid-cache, which also owns the
@@ -913,19 +847,39 @@ export default function Bonetider() {
     () => lonLatOf({ latitude: userLat, longitude: userLon }),
     [userLat, userLon],
   );
+  const readerAbroad = userLon < WEST || userLon > EAST || userLat < SOUTH || userLat > NORTH;
+  // The first run's own question is narrower: is there a Swedish town to fly to and name?
+  // Haparanda and eight more towns in the register lie just outside the home view's box, and
+  // were treated as abroad: no flight, no line arriving, the general sentence.
+  const lessonAway = readerAbroad && !place;
   const [selection, setSelection] = useState<(PrayerSelection & { scheduleStart: number }) | null>(null);
   const selectedPrayer = clock.mode === 'scrub' && selection?.at === clock.now ? selection : null;
   if (selection && !selectedPrayer) setSelection(null);
-  // The comparison changes only the drawing. The next prayer, widget and
-  // reminder previews always use the live clock, even across midnight.
+  // The first run draws the map at the reader's next prayer, not at now: that instant is
+  // the one at which its line runs through their town. On the line beat the last minutes
+  // before it are played back once (useArrivalRehearsal) so the line is seen to arrive.
+  // Only the drawing moves. The next prayer, the widget and the reminders always use the
+  // live clock, even across midnight.
   const appointment = firstRun ? next : null;
-  const earlier = !!appointment && earlierFor === appointment.at;
-  const mapNow = appointment ? appointment.at - (earlier ? 10 * 60_000 : 0) : clock.now;
+  const lessonAt = appointment && beat === 'line' ? appointment.at : null;
+  const [townFramed, setTownFramed] = useState<string | null>(null);
+  // Back on the place beat the camera returns to the country, so the town is no longer
+  // framed: the next visit to the line beat flies there again and the playback waits for it.
+  // Without this a second visit (a step back, a replay with the same town) started the
+  // playback at once, over a map still on its way.
+  const showBeat = useCallback((to: Beat) => {
+    setBeat(to);
+    if (to === 'place') setTownFramed(null);
+  }, []);
+  const townKey = `${userLon},${userLat}`;
+  // The map's instant. In the first run that is the prayer itself, and the contour is traced
+  // for it once; the playback before it is a shift of that contour on the UI thread
+  // (`rehearsal.glide`, see solarDrift), so the line's travel never waits for a render here.
+  const mapNow = appointment ? appointment.at : clock.now;
+  const rehearsing = lessonAt != null;
   const mapDayStart = appointment ? startOfZoneDay(mapNow) : clock.dayStart;
   const mapDayLength = appointment ? zoneDayLength(mapDayStart) : clock.dayLength;
   const appointmentFraction = useSharedValue(0);
-  useEffect(() => { appointmentFraction.set((mapNow - mapDayStart) / mapDayLength); },
-    [mapNow, mapDayStart, mapDayLength, appointmentFraction]);
   // A post-midnight prayer needs the originating schedule's grid. The sky
   // and clock still follow the instant's actual civil day.
   const gridDay = appointment
@@ -961,13 +915,13 @@ export default function Bonetider() {
   );
   const grid = useMemo(
     () => {
-      if (!cameraReady || !gpuReady || mapLessonPending) return null;
+      if (!cameraReady || !gpuReady) return null;
       return gridForDay(fieldDayStart, settings);
     },
     // A cosmetic settings change re-runs this memo, but gridForDay returns the SAME
     // cached object for an unchanged signature — so `grid`'s identity, and every memo
     // downstream of it, stays stable.
-    [cameraReady, gpuReady, mapLessonPending, fieldDayStart, settings],
+    [cameraReady, gpuReady, fieldDayStart, settings],
   );
 
   // The user's dot as [lon, lat] — anchors the Skia arrival bloom and keeps each prayer
@@ -980,7 +934,6 @@ export default function Bonetider() {
   // Only a GPS fix can land here — every city in the picker is Swedish, and the no-location
   // fallback is Stockholm. A dot just outside the box (Oslo) may still be in view past the
   // fit's padding; offering the flight there anyway costs nothing.
-  const readerAbroad = userLon < WEST || userLon > EAST || userLat < SOUTH || userLat > NORTH;
   // The sweeping prayer lines for this instant — the level-0 contour of (prayerTime −
   // now) per prayer (appears/sweeps/vanishes on its own). Computed in JS here (cheap
   // arithmetic on the cached grid); the Skia overlay projects them to screen-space paths
@@ -991,17 +944,29 @@ export default function Bonetider() {
   const focusPrayer = appointment?.key;
   const solar = useMemo(() => grid && buildLines(grid, fieldNow, userPoint, focusPrayer ? [focusPrayer] : undefined),
     [grid, fieldNow, userPoint, focusPrayer]);
+  // The first run draws the one line its sentence is about: the branch that passes through
+  // the reader's town. A prayer's contour can have a second branch far out over the Norwegian
+  // Sea (the evening lines double back at high latitudes), and on the opening frame that one
+  // ran straight through the title. Where no branch reaches the town (far north, see
+  // lineAtArrival) everything is drawn as it is.
+  const lessonLine = !!focusPrayer;
   const prayerLines = useMemo<PrayerLineData[]>(
     () =>
-      solar?.lines.features.map((f) => ({
-        prayer: f.properties.prayer,
-        polylines: f.geometry.coordinates,
-      })) ?? [],
-    [solar],
+      solar?.lines.features.map((f) => {
+        const all: PrayerLineData['polylines'] = f.geometry.coordinates;
+        // The branch the label sits on stays as well, or the label could hang in the air.
+        const label = solar.labels.find(l => l.prayer === f.properties.prayer)?.lngLat;
+        const through = lessonLine
+          ? all.filter(line => contourDistanceKm([line], userPoint) <= LINE_REACH_KM
+            || (!!label && contourDistanceKm([line], label) <= LINE_REACH_KM))
+          : all;
+        return { prayer: f.properties.prayer, polylines: through.length > 0 ? through : all };
+      }) ?? [],
+    [solar, lessonLine, userPoint],
   );
 
-  // The map lesson and the first-run preview have separate clocks. Suspend
-  // wall-time sampling until the live overlays actually consume it.
+  // The first run draws at its own instant (see `appointment`). Suspend wall-time
+  // sampling until the live overlays actually consume it.
   const drawingLiveMap = mapVisible && !!solar && !appointment;
   // The single owner of nowFraction. Keeping every nowFraction write in ONE effect is
   // deliberate — the React Compiler forbids mutating a shared value across multiple
@@ -1033,12 +998,87 @@ export default function Bonetider() {
     return () => cancelAnimation(nowFraction);
   }, [clock.fraction, clock.mode, clock.dayStart, clock.dayLength, drawingLiveMap, nowFraction, idleInterval]);
 
-  const openingCamera = useMemo(() => firstRun && readingHeight
+  // Whether this prayer's line reaches the reader's town at all. Far north in midsummer and
+  // midwinter some prayers have no line there: the contour stops short of the town (see
+  // polarBoundary) although the time itself is computed. A line somewhere on the map is not
+  // a line through the town, so this measures it; the lesson otherwise stands still and
+  // speaks in general terms.
+  const lineAtArrival = useMemo(() => !!grid && !!appointment && contourDistanceKm(
+    buildLines(grid, appointment.at, userPoint, [appointment.key]).lines.features.flatMap(f => f.geometry.coordinates),
+    userPoint) <= LINE_REACH_KM,
+    [grid, appointment, userPoint]);
+  const rehearsal = useArrivalRehearsal(
+    lessonAt,
+    cameraReady && gpuReady && mapPainted && !!grid && (lessonAway || townFramed === townKey),
+    !reduceMotion && !trouble && !lessonAway && lineAtArrival,
+    () => {
+      if (!appointment) return;
+      setArrival({ prayer: appointment.key, id: Date.now() });
+      hapticLight();
+    },
+  );
+  const glide = rehearsal.glide;
+  // The one thing that is text: the minute on the line's label, counted on from React state.
+  const labelNow = mapNow - (rehearsing ? rehearsal.lead : 0);
+  // The camera is still on its way to the town: the label waits for it, then fades in.
+  const travelling = rehearsing && !lessonAway && townFramed !== townKey;
+  useAnimatedReaction(
+    () => (mapNow - (rehearsing ? glide.get() : 0) - mapDayStart) / mapDayLength,
+    (fraction) => { appointmentFraction.set(fraction); },
+  );
+
+  // The first run's two framings. While a place is being chosen: the whole country in the
+  // map left above the surface. Once it is: the town, close enough that eight minutes of a
+  // line's travel is a visible distance (FIRST_RUN_TOWN_ZOOM).
+  const openingCamera = useMemo(() => opening && readingHeight
     ? openingSwedenCamera(viewportSize.width, viewportSize.height, readingHeight) : null,
-    [firstRun, readingHeight, viewportSize]);
+    [opening, readingHeight, viewportSize]);
+  const openedOnce = useRef(false);
   useEffect(() => {
-    if (cameraReady && openingCamera) cameraRef.current?.jumpTo(openingCamera);
-  }, [cameraReady, openingCamera]);
+    if (!cameraReady || !openingCamera) return;
+    // The first frame is simply there, and so is a correction when the surface's height
+    // settles; coming BACK to it from a town is a journey. (The jump also zeroes the padding
+    // the initial fit left on the camera, so the ease carries none of its own.)
+    const far = Math.abs(cam.get().zoom - openingCamera.zoom) > 1;
+    if (openedOnce.current && far && !reduceMotion) {
+      cameraRef.current?.easeTo({ center: openingCamera.center, zoom: openingCamera.zoom, duration: TRAVEL_MAX_MS });
+    } else cameraRef.current?.jumpTo(openingCamera);
+    openedOnce.current = true;
+    // `mapPainted` and `gpuReady` are here to issue the jump again: MapLibre applies a new
+    // zoom floor when the style loads, and a jump made before that is held at the old one.
+  }, [cameraReady, openingCamera, reduceMotion, cam, mapPainted, gpuReady]);
+  // Held through the beats that follow: the surface grows, and the town moves up to stay in
+  // the middle of what is left of the map.
+  const framingTown = firstRun && beat !== 'place' && cameraReady && readingHeight > 0 && !lessonAway;
+  useEffect(() => {
+    if (!framingTown) return;
+    const key = `${userLon},${userLat}`;
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const travel = () => {
+      const from = cam.get();
+      const target = cityCameraTarget(from, { lon: userLon, lat: userLat, zoom: FIRST_RUN_TOWN_ZOOM }, insets.top + space.xl, readingHeight);
+      const duration = reduceMotion ? 0 : Math.max(700, cameraTravelMs(from, target));
+      cameraRef.current?.easeTo({ center: [target.lon, target.lat], zoom: target.zoom, duration });
+      // The town is framed when the map says it has drawn it completely after landing, not
+      // when a timer says the flight should be over: the line's arrival is played on a map
+      // that stands still. A map that never says so (offline, a slow renderer) is not waited
+      // on for long.
+      const landed = performance.now() + duration;
+      const frame = () => {
+        const at = performance.now();
+        if (lastFullRender.current >= landed || at > landed + FRAMING_PATIENCE_MS) setTownFramed(key);
+        else settle = setTimeout(frame, 80);
+      };
+      settle = setTimeout(frame, duration + 120);
+    };
+    // One thing moves at a time. The journey from the whole country waits for the surface to
+    // come down off the map it crosses (and for the map to take the town's style, which it
+    // does in the same moment); a correction for a taller surface simply goes with it.
+    const journey = !reduceMotion && Math.abs(cam.get().zoom - FIRST_RUN_TOWN_ZOOM) > 1;
+    const start = journey ? setTimeout(travel, motion.slow) : undefined;
+    if (!journey) travel();
+    return () => { clearTimeout(start); clearTimeout(settle); };
+  }, [framingTown, userLon, userLat, readingHeight, insets.top, reduceMotion, cam]);
   // The polar daylight boundary for this date: in summer the midnight-sun line (sun never
   // sets), in winter the polar-night line (sun never rises) — the latitude past which
   // sunrise/fajr/maghrib/ishaʾ have no defined time, so their sweeping lines simply stop.
@@ -1145,11 +1185,6 @@ export default function Bonetider() {
     return () => subscription.remove();
   }, []);
 
-  const dismissLesson = () => {
-    introOfferDone.current = true;
-    setIntroduceDock(true);
-    dismissMapLesson();
-  };
   const placeCardOpen = !!((settings.showMosques && selectedMosque) ||
     (settings.showBurialGrounds && selectedBurialGround));
   const hintOpen = phase === 'hint-location' || phase === 'hint-notifications';
@@ -1160,7 +1195,7 @@ export default function Bonetider() {
     setLineMessage(null);
     cityPreview.close();
   }
-  usePendingBack(!!lookup || previewActive || placeCardOpen || hintOpen || mapLessonPending ||
+  usePendingBack(!!lookup || previewActive || placeCardOpen || hintOpen ||
     dockExpanded || clock.mode === 'scrub', () => {
     if (previewActive) closeCityPreview();
     else if (lookup) finishLookup();
@@ -1168,10 +1203,7 @@ export default function Bonetider() {
       setSelectedMosque(null);
       setSelectedBurialGround(null);
     } else if (hintOpen) setPhase('done');
-    else if (mapLessonPending) {
-      if (lessonIndex > 0) setLessonIndex(lessonIndex - 1);
-      else dismissLesson();
-    } else if (dockExpanded) prayerDockRef.current?.collapse();
+    else if (dockExpanded) prayerDockRef.current?.collapse();
     else clock.reset();
   });
 
@@ -1234,8 +1266,7 @@ export default function Bonetider() {
     }
   }
 
-  const forecast = useWeather(settingsReady && settings.showWeather && mapPainted && !mapLessonPending,
-    appActive, previewPlace ?? coords);
+  const forecast = useWeather(settingsReady && settings.showWeather && mapPainted, appActive, previewPlace ?? coords);
   const localWeather = previewPlace || !locationIsFallback ? forecast : undefined;
   const conditions = localWeather?.at(clock.now);
 
@@ -1275,12 +1306,12 @@ export default function Bonetider() {
     }
   });
   useEffect(() => {
-    if (!widgetTarget || !mapActive || !settingsLoaded || firstRun || mapLessonPending) return;
+    if (!widgetTarget || !mapActive || !settingsLoaded || firstRun) return;
     // Allow the native stack to finish dismissing before targeting the dock.
     // Cancel a pending handoff if a newer link replaces it or focus is lost.
     const frame = requestAnimationFrame(() => openWidgetShortcut());
     return () => cancelAnimationFrame(frame);
-  }, [widgetTarget, mapActive, settingsLoaded, firstRun, mapLessonPending]);
+  }, [widgetTarget, mapActive, settingsLoaded, firstRun]);
 
   // The user's next prayer drives the emphasised line/pill on the map (only when
   // it's today — tomorrow's Fajr has no line sweeping the country yet).
@@ -1297,7 +1328,6 @@ export default function Bonetider() {
   // The live countdown changes with the arrival bloom, even between 30 s
   // ticks. A city preview can reach its prayer first, but only a real local
   // arrival should radiate from the user's dot.
-  const [arrival, setArrival] = useState<PrayerArrival | null>(null);
   const localAt = next?.at;
   const localKey = next?.key;
   const boundary = Math.min(localAt ?? Infinity, dockNext?.at ?? Infinity, fajrEnd?.at ?? Infinity);
@@ -1310,6 +1340,12 @@ export default function Bonetider() {
     }, Math.max(0, boundary - Date.now()));
     return () => clearTimeout(id);
   }, [boundary, localAt, localKey, clock.mode, mapActive, resetClock]);
+  // The introduction is about the next prayer from NOW. Asked for again from Inställningar,
+  // it can find the map left on another moment (a prayer chosen in the dock, another day),
+  // and would otherwise count down to that one.
+  useEffect(() => {
+    if (replaying) resetClock();
+  }, [replaying, resetClock]);
 
   // Every prayer the lean answers to — the five, never Shurūq (a marker closing Fajr's
   // window, not a prayer) — from yesterday to tomorrow. Yesterday is not decoration: a
@@ -1342,7 +1378,7 @@ export default function Bonetider() {
   //     mid-reset: their hand outranks the clock, always.
   //   • never toward a place the reader did not choose (the Stockholm fallback), never
   //     offline (a lean would ask for tiles the cache may not hold, for a decoration), and
-  //     not during the map lesson, whose tight Sweden framing is the point of it.
+  //     not during the first run, which frames the map itself.
   // Reduce Motion zeroes the lean rather than freezing it: a scale animation is precisely
   // what that setting exists to stop, and a map already leaned in goes home without one.
   const reconcileLean = useEffectEvent(() => {
@@ -1350,7 +1386,7 @@ export default function Bonetider() {
     const home = initialFrame.current;
     const camera = cameraRef.current;
     if (!home || !camera || !cameraReady || moved || resetPending.current) return;
-    if (!mapActive || clock.mode !== 'live' || mapLessonPending || previewPlace || previewActive || searchResult) return;
+    if (!mapActive || clock.mode !== 'live' || previewPlace || previewActive || searchResult) return;
     if (locationIsFallback || offline || mapMoving.current) return;
     if (clock.now < leanSuspendedUntil.current) return;
 
@@ -1394,7 +1430,6 @@ export default function Bonetider() {
     mapActive,
     cameraReady,
     moved,
-    mapLessonPending,
     reduceMotion,
     offline,
     locationIsFallback,
@@ -1632,7 +1667,7 @@ export default function Bonetider() {
       setLineMessage(null);
       return;
     }
-    if (!cameraReady || mapLessonPending) return;
+    if (!cameraReady) return;
     const [x, y] = event.point;
     const point = { x, y };
     // A direct line tap still wins where the wash crosses a label. Avoid
@@ -1678,7 +1713,7 @@ export default function Bonetider() {
   // Invalidate a deferred tap if its map or visible layers change before native replies.
   useLayoutEffect(() => () => { tapSequence.current += 1; }, [
     mapActive, scheme, mapStyleRevision, settings.showMosques, settings.showBurialGrounds,
-    firstRun, opening, mapLessonPending, gpuReady,
+    firstRun, opening, gpuReady,
   ]);
   const handleMapPress = (event: PressEvent): void => {
     const sequence = ++tapSequence.current;
@@ -1707,7 +1742,7 @@ export default function Bonetider() {
       if (settings.showBurialGrounds) layers.push('burial-ground-symbols');
     }
     const radius = layers.length ? 14 : 6;
-    if (gpuReady && cameraReady && !firstRun && !opening && !mapLessonPending) {
+    if (gpuReady && cameraReady && !firstRun && !opening) {
       if (settledZoom.current >= 3) layers.push('label_city');
       if (settledZoom.current >= 7) layers.push('label_town');
     }
@@ -1844,7 +1879,7 @@ export default function Bonetider() {
         // taps slower in all three emulator runs (2026-11-23) for no measured gain.
         dragPan={!lookup}
         onLongPress={(e) => {
-          if (!mapTouchActive.current || !mapActive || !cameraReady || mapLessonPending || holding.current) return;
+          if (!mapTouchActive.current || !mapActive || !cameraReady || holding.current) return;
           const { point: [x, y], lngLat: [lon, lat] } = e.nativeEvent;
           tapSequence.current += 1;
           holding.current = true;
@@ -1941,7 +1976,7 @@ export default function Bonetider() {
             selectedId={selectedMosque?.id ?? null}
           />
         )}
-        <LocationLayer point={userPoint} showQibla={!firstRun && settings.showQibla && !mapLessonPending} />
+        <LocationLayer point={userPoint} showQibla={!firstRun && settings.showQibla} />
       </Map>
       </View>
 
@@ -1975,9 +2010,7 @@ export default function Bonetider() {
           never paints against the stale seed camera (lat 62.1 / zoom 4) — the basemap's
           actual fit on iOS resolves to a different camera, and that mismatch is what
           shoved every city ~50 mil south on first paint. Gated on `gpuReady` too, so Skia
-          starts only once MapLibre has compiled what the first view needs (see there). Also
-          gated off while the map lesson is up — its own overlay pair (below) takes over
-          instead, so the two never paint the same frame at once. */}
+          starts only once MapLibre has compiled what the first view needs (see there). */}
       {cameraReady && solar && (
         <SolarSkiaOverlay
           dayStart={mapDayStart}
@@ -1985,6 +2018,7 @@ export default function Bonetider() {
           nowFraction={appointment ? appointmentFraction : nowFraction}
           geometryNow={fieldNow}
           preview={!!appointment || clock.mode === 'scrub'}
+          glide={rehearsing}
           entranceEnabled={mapPainted && mapActive && !reduceMotion && !trouble}
           camera={cam}
           lines={prayerLines}
@@ -1995,7 +2029,8 @@ export default function Bonetider() {
           imminentKey={mapVisible && !reduceMotion && !selectedPrayer ? imminentKey : null}
           userPoint={userPoint}
           arrival={arrival}
-          polarBoundary={polarBoundary}
+          // Named and drawn in the first run only where it explains something: see the pills.
+          polarBoundary={firstRun && lineAtArrival ? null : polarBoundary}
           // The opening plate's title is set on the map's top-left corner, and the boundary is
           // a line of latitude across the whole width. Its CAPTION already steps aside for
           // the title (MapMarkersOverlay hides it above `headerBottom`); the line did not, so
@@ -2018,60 +2053,23 @@ export default function Bonetider() {
           nowFraction={appointment ? appointmentFraction : nowFraction}
           geometryNow={fieldNow}
           preview={!!appointment || clock.mode === 'scrub'}
+          glide={rehearsing}
           cityPoint={firstRun ? userPoint : undefined}
-          caption={appointment ? `${mapDayStart === clock.todayStart ? 'I dag' : mapDayStart < clock.todayStart ? 'I går' : 'I morgon'} · ${formatTime(new Date(mapNow))}` : undefined}
-          labels={appointment ? solar.labels.filter(l => l.prayer === appointment.key) : solar.labels}
+          // Today's prayer needs no day on it; another day's says which.
+          caption={appointment ? `${mapDayStart === clock.todayStart ? '' : mapDayStart < clock.todayStart ? 'I går · ' : 'I morgon · '}${formatTime(new Date(labelNow))}` : undefined}
+          labels={appointment ? (plateBeat || travelling ? NO_LABELS : solar.labels.filter(l => l.prayer === appointment.key)) : solar.labels}
           lines={prayerLines}
           headerBottom={headerBottom}
           topInset={firstRun ? headerBottom + 10 : insets.top + navLaneTop + 64}
-          dockTravel={firstRun || mapLessonPending ? undefined : dockTravel}
+          dockTravel={firstRun ? undefined : dockTravel}
           bottomInset={(firstRun ? readingHeight + insets.bottom : collapsedDock) + 24}
           nextKey={appointment?.key ?? nextKey}
-          polarBoundary={introMeasured && !placeCardOpen ? polarBoundary : null}
+          // In the first run the boundary is named only where it explains something: a town
+          // its prayer's line never reaches. Otherwise it is one introduction too many.
+          polarBoundary={introMeasured && !placeCardOpen && !(firstRun && lineAtArrival) ? polarBoundary : null}
         />
       )}
 
-      {/* The map lesson's own overlay pair — same components, independent props, driven
-          by demoFrame's curated months instead of the live clock. Deliberately a SEPARATE
-          instance rather than a prop-swap on the live one above: this is the one landing
-          in the app's whole lifetime where the map explains itself, and keeping it from
-          ever touching the live overlay's prop computation is worth the second Skia
-          canvas for the few seconds this is on screen. Same `cameraReady` gate as the
-          live pair above and for the same reason — `cam` still holds the stale seed
-          camera until the first settled region event lands — and the same `gpuReady`. */}
-      {cameraReady && gpuReady && mapLessonPending && lessonFrame && (
-        <>
-          <SolarSkiaOverlay
-            dayStart={lessonFrame.dayStart}
-            dayLength={lessonFrame.dayLength}
-            nowFraction={lessonFraction}
-            geometryNow={lessonFrame.instant}
-            entranceEnabled={false}
-            camera={cam}
-            lines={lessonFrame.lines}
-            nextKey={null}
-            imminentKey={null}
-            userPoint={userPoint}
-            arrival={null}
-            polarBoundary={lessonFrame.polarBoundary}
-            mosquePoints={mosquePoints}
-          />
-          <MapMarkersOverlay
-            camera={cam}
-            dayStart={lessonFrame.dayStart}
-            dayLength={lessonFrame.dayLength}
-            nowFraction={lessonFraction}
-            geometryNow={lessonFrame.instant}
-            labels={lessonFrame.labels}
-            lines={lessonFrame.lines}
-            headerBottom={headerBottom}
-            topInset={firstRun ? headerBottom + 10 : insets.top + navLaneTop + 64}
-            bottomInset={dockSlotBottom + 24}
-            nextKey={null}
-            polarBoundary={lessonFrame.polarBoundary}
-          />
-        </>
-      )}
       <View pointerEvents="none" style={styles.lookupPinFrame}>
         <Animated.View
           accessibilityElementsHidden
@@ -2105,45 +2103,38 @@ export default function Bonetider() {
         </Animated.View>
       )}
       </GlassBackdropTarget>
-      {firstRun && cameraReady && <FirstCityLabel camera={cam} point={userPoint} name={placeLabel} />}
+      {/* The first run's town: its name without the default's »(standard)« (the sheet says what
+          is chosen), and its dot drawn again ABOVE the lines, so the line is seen to reach it. */}
+      {firstRun && cameraReady && mapPainted && (
+        <FirstCityLabel marker camera={cam} point={userPoint} name={place?.name ?? placeLabel.replace(/ \(standard\)$/, '')} />
+      )}
+      {/* The map steps back while a painted plate has the floor (reminders, the widget). */}
+      {firstRun && plateBeat && (
+        <Animated.View
+          pointerEvents="none"
+          entering={reduceMotion ? undefined : FadeIn.duration(motion.slow)}
+          exiting={reduceMotion ? undefined : FadeOut.duration(motion.base)}
+          style={StyleSheet.absoluteFill}
+        >
+          <View style={[StyleSheet.absoluteFill, styles.mapVeil, { backgroundColor: colors.paper }]} />
+        </Animated.View>
+      )}
       {opening && <FirstMapTitle top={insets.top + 8} onBottom={setTitleBottom} />}
 
-      {/* The one bottom surface: normally next prayer + day scrubber, expandable to the
-          full schedule — but for the one landing right after onboarding, the map lesson
-          takes this slot instead. Mutually exclusive, so there is never a moment where
-          both compete for the same strip of screen. */}
+      {/* The one bottom surface: the first run's sheet until it is over, then the dock in
+          the same place. */}
       {firstRun ? (
-        <FirstReading key={replaying ? "replay" : "first"}
-          comparison={{
-            earlier,
-            available: !!appointment && cameraReady && gpuReady && mapPainted && !trouble && !readerAbroad && prayerLines.length > 0,
-            select: value => setEarlierFor(value && appointment ? appointment.at : null),
-          }}
-          opening={opening} active={mapActive} clock={clock} next={next} times={userTimes} tomorrow={tomorrowTimes.fajr}
-          onHeight={setReadingHeight} onModalChange={setFirstRunModalOpen} onLive={clock.reset} onRead={() => setEarlierFor(null)}
-          // Restore the normal framing when the opening sheet leaves.
-          onDismiss={() => { setFinishedReading(true); clock.reset();
+        <FirstRun key={replaying ? 'replay' : 'first'}
+          active={mapActive} now={clock.now} todayStart={clock.todayStart} next={next}
+          rehearsal={rehearsal}
+          drawn={!!appointment && cameraReady && gpuReady && mapPainted && !trouble && !lessonAway && lineAtArrival}
+          onBeat={showBeat} onHeight={setReadingHeight}
+          // The hand-off: the map returns to now and to the whole country, and the dock
+          // comes up closed in the place the sheet just left. Nothing is opened for the
+          // reader: the map they were just shown is the first thing they have to themselves.
+          onDone={() => { setFinishedReading(true); clock.reset();
             resetPending.current = true;
-            cameraRef.current?.fitBounds(SWEDEN_BOUNDS, { padding: fitPadding, duration: reduceMotion ? 0 : 350 }); }} />
-      ) : mapLessonPending && lesson && lessonCaption ? (
-        <MapLessonCard
-          fact={lesson.fact}
-          monthLabel={lessonCaption.monthLabel}
-          timeLabel={lessonCaption.timeLabel}
-          index={lessonIndex}
-          total={MAP_LESSON_EXAMPLES.length}
-          atStart={lessonIndex === 0}
-          atEnd={lessonIndex === MAP_LESSON_EXAMPLES.length - 1}
-          onPrev={() => setLessonIndex((i) => Math.max(0, i - 1))}
-          onNext={() => setLessonIndex((i) => Math.min(MAP_LESSON_EXAMPLES.length - 1, i + 1))}
-          onDismiss={dismissLesson}
-          // THE BUG THIS FIXES: this used to pass collapsedDock + DOCK_MARGIN — the
-          // offset things floating ABOVE the dock use (MosqueCard). MapLessonCard
-          // REPLACES the dock in the same slot instead, so it needs the dock's OWN
-          // anchor (see PrayerDock's shadowWrap style) or it floats with a ~180dp gap
-          // of bare map showing beneath it, for no reason.
-          bottom={insets.bottom + DOCK_FLOAT}
-        />
+            cameraRef.current?.fitBounds(SWEDEN_BOUNDS, { padding: fitPadding, duration: reduceMotion ? 0 : TRAVEL_MAX_MS }); }} />
       ) : (
         <PrayerDock
           onWidget={setWidgetOpenedAt}
@@ -2172,7 +2163,6 @@ export default function Bonetider() {
           settings={settings}
           // Introduce the schedule once after onboarding; let the reader close it.
           // Ordinary launches and permission reminders leave the dock collapsed.
-          revealSchedule={introduceDock}
         />
       )}
 
@@ -2188,11 +2178,7 @@ export default function Bonetider() {
           key={selectedMosque.id}
           mosque={selectedMosque}
           userCoords={coords}
-          // dockSlotBottom, not collapsedDock: on the rare chance a mosque is tapped
-          // while the map lesson is still up (its pins are zoom-gated, but map gestures
-          // aren't blocked during the lesson), this floats above whichever of the two
-          // bottom surfaces is actually showing instead of assuming it's always the dock.
-          bottom={dockSlotBottom + DOCK_MARGIN}
+          bottom={collapsedDock + DOCK_MARGIN}
           onLayout={revealPlace}
           onClose={() => setSelectedMosque(null)}
         />
@@ -2205,7 +2191,7 @@ export default function Bonetider() {
           key={selectedBurialGround.id}
           ground={selectedBurialGround}
           userCoords={coords}
-          bottom={dockSlotBottom + DOCK_MARGIN}
+          bottom={collapsedDock + DOCK_MARGIN}
           onLayout={revealPlace}
           onClose={() => setSelectedBurialGround(null)}
         />
@@ -2228,7 +2214,7 @@ export default function Bonetider() {
           }),
           ...(selectedPrayer && { at: String(selectedPrayer.at) }),
         } }}
-        onLookup={mapLessonPending || firstRun ? undefined : () => {
+        onLookup={firstRun ? undefined : () => {
           cityPreview.prepareSearch();
           setSearch({ selected: cityPreview.destination, result: null });
         }}
@@ -2364,6 +2350,7 @@ export default function Bonetider() {
 }
 
 const styles = StyleSheet.create({
+  mapVeil: { opacity: 0.84 },
   lookupPinFrame: { ...StyleSheet.absoluteFill, direction: 'ltr' },
   lookupPin: { position: 'absolute', top: 0, start: 0 },
   // `backgroundColor` is set inline from the basemap palette so the first frame

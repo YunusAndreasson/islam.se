@@ -1,7 +1,12 @@
 import { describe, expect, it } from '@jest/globals';
 import * as fc from 'fast-check';
 
-import { appendProjected, driftedCamera, lineGeometry, MAX_DRIFT_MS, solarDrift } from './line-geometry';
+import { computePrayerTimes } from '@/lib/prayer-times';
+import { DEFAULT_SETTINGS } from '@/lib/settings/types';
+import { buildLines } from '@/lib/solar/field';
+import { gridForDay } from '@/lib/solar/grid-cache';
+
+import { appendProjected, contourDistanceKm, driftedCamera, lineGeometry, MAX_DRIFT_MS, solarDrift } from './line-geometry';
 import { distanceToLine } from './line-hit';
 import { visibleLineLabel } from './visible-line-label';
 import { type Camera, project, worldSize } from './projection';
@@ -181,3 +186,57 @@ describe('indexed prayer lines', () => {
     }
   });
 });
+
+describe('the glide under a contour traced once', () => {
+  it('shifts the line both ways around the instant it was traced for, unclamped', () => {
+    const at = Date.UTC(2026, 11, 20, 14, 44);
+    // Eight minutes before the prayer the line stands two degrees east of where it will be.
+    expect(solarDrift(at - 8 * 60_000, at, true, true) * 360).toBeCloseTo(2, 6);
+    expect(solarDrift(at, at, true, true)).toBeCloseTo(0, 12);
+    expect(solarDrift(at + 8 * 60_000, at, true, true) * 360).toBeCloseTo(-2, 6);
+  });
+
+  it('leaves an exact preview and the live drift as they were', () => {
+    const at = Date.UTC(2026, 11, 20, 14, 44);
+    expect(solarDrift(at - 60_000, at, true)).toBe(0);
+    expect(solarDrift(at - 60_000, at, false)).toBe(0);
+    expect(solarDrift(at + 10 * MAX_DRIFT_MS, at, false)).toBe(solarDrift(at + MAX_DRIFT_MS, at, false));
+  });
+});
+
+describe('how near a contour passes a town', () => {
+  it('is zero on the line and the perpendicular distance beside it', () => {
+    const line = [[[10, 60], [20, 60]]];
+    expect(contourDistanceKm(line, [15, 60])).toBeCloseTo(0, 6);
+    expect(contourDistanceKm(line, [15, 61])).toBeCloseTo(111.2, 1);
+  });
+
+  it('measures to the end of a line that stops short, not to its extension', () => {
+    // One degree of longitude at 60° N is half a degree of latitude's length.
+    expect(contourDistanceKm([[[10, 60], [20, 60]]], [22, 60])).toBeCloseTo(111.2, 0);
+  });
+
+  it('has no distance to no contour, and takes the nearest of several', () => {
+    expect(contourDistanceKm([], [15, 60])).toBe(Infinity);
+    expect(contourDistanceKm([[[10, 62], [20, 62]], [[10, 60.5], [20, 60.5]]], [15, 60])).toBeCloseTo(55.6, 1);
+    expect(contourDistanceKm([[[15, 60.5]]], [15, 60])).toBeCloseTo(55.6, 1);
+  });
+
+  // The first run says "when the line reaches <town>" only where it does. On the winter
+  // solstice the sun does not rise in Kiruna, and the lines of the prayers timed by it stop
+  // far short of the town; in Stockholm every line passes through.
+  it('tells a town the line reaches from one it stops short of', () => {
+    const day = new Date('2026-12-20T00:00:00+01:00').getTime();
+    const grid = gridForDay(day, DEFAULT_SETTINGS);
+    const reach = (lon: number, lat: number, key: 'maghrib' | 'isha' | 'dhuhr') => {
+      const at = computePrayerTimes({ latitude: lat, longitude: lon }, new Date(day + 12 * 3_600_000), DEFAULT_SETTINGS)[key].getTime();
+      return contourDistanceKm(buildLines(grid, at, [lon, lat], [key]).lines.features.flatMap(f => f.geometry.coordinates), [lon, lat]);
+    };
+    expect(reach(18.07, 59.33, 'maghrib')).toBeLessThan(20);
+    expect(reach(18.07, 59.33, 'isha')).toBeLessThan(20);
+    expect(reach(20.23, 67.86, 'dhuhr')).toBeLessThan(20);
+    expect(reach(20.23, 67.86, 'maghrib')).toBeGreaterThan(20);
+    expect(reach(20.23, 67.86, 'isha')).toBeGreaterThan(20);
+  });
+});
+

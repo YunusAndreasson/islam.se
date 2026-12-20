@@ -113,14 +113,12 @@ export const FAQ: readonly {
       'Bönetider och qibla beräknas på din enhet. Du kan välja en stad själv under Inställningar. Appen skickar inte dina GPS-koordinater till Mixpanel eller Sentry. Läs mer under Om appen → Integritet.',
   },
   {
-    // The permanent home for the map lesson (bonetider's MapLessonCard, shown once after
-    // onboarding finishes). The intro runs once; this is where the answer lives for
+    // The permanent home for what the first run shows once (the next prayer's line arriving
+    // at the reader's town). The intro runs once; this is where the answer lives for
     // everyone who skipped it, installed the app before it existed, or simply wants to
     // read it again.
     // The prose can describe what a line IS; it cannot say which colour is Maghrib. That
-    // key (components/map/PrayerLegend) used to be rendered in exactly ONE place — inside
-    // MapLessonCard, which shows once per install behind an in-memory flag. Dismiss it and
-    // the key to the app's central graphic was gone for good. It belongs here, behind the
+    // key (components/map/PrayerLegend) is rendered here and nowhere else, behind the
     // question a reader opens to ask precisely this.
     legend: true,
     question: 'Vad betyder linjerna på kartan?',

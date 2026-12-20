@@ -344,19 +344,6 @@ function AppStack() {
           dangerouslySingular={(_name, params) => typeof params.id === 'string' ? params.id : ''}
           options={{ presentation: 'modal' }}
         />
-        {/* The introduction covers the app rather than sitting beside it: it runs
-            before the map has ever been seen, so a card transition revealing the
-            map underneath would give away the thing it is about to explain. No
-            swipe-back either — "Hoppa över" is the way out, and a half-dismissed
-            wizard behind the map is a state nothing else in the app can recover. */}
-        <Stack.Screen
-          name="valkommen"
-          options={{
-            presentation: 'fullScreenModal',
-            gestureEnabled: false,
-            animation: launchScreenAppeared ? 'fade' : 'none',
-          }}
-        />
       </Stack>
     </ThemeProvider>
   );

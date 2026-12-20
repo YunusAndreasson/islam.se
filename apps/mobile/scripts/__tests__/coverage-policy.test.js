@@ -50,7 +50,6 @@ const exclusions = [
   'settings/options.ts',
   'settings/types.ts',
   'settings/usePrayerPreview.ts',
-  'solar/demo-year.ts',
   'solar/sky-chrome.ts',
   'splash.tsx',
   'storage.ts',

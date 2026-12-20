@@ -1,18 +1,16 @@
 // App-wide "has the introduction run?" state, hydrated once on mount.
 //
-// Four consumers, and each needs a different thing from it:
-//   • src/app/index.tsx  — the gate. Opens /bonetider once storage resolves.
-//   • src/app/bonetider.tsx — belt-and-braces: the map's soft-ask queue must not spend
-//     one of its two showings while the intro is on top of it. (A deep link could in
-//     principle reach the map without passing through index.) It also reads
-//     mapLessonPending to show the map lesson in place of the dock on the one landing
-//     that earned it.
-//   • src/app/valkommen.tsx — calls complete() when the flow finishes or is skipped, and
-//     reads `replaying` for its analytics.
+// Its consumers, and what each needs from it:
+//   • src/app/index.tsx — the gate. Opens /bonetider once storage resolves.
+//   • src/app/bonetider.tsx — mounts the first run (components/intro/FirstRun) over the map
+//     while `status` is 'pending', and keeps the map's soft-ask queue from spending one of
+//     its two showings underneath it.
+//   • src/components/intro/FirstRun.tsx — calls complete() when the run finishes or is
+//     skipped, and reads `replaying` for its analytics.
+//   • src/lib/location/context.tsx — useFirstRunGpsPolicy: whether a fix may be taken
+//     silently during a first run.
 //   • src/lib/analytics/useAppAnalytics.ts — reads `status` (First Open) and `history`
 //     (the intro_status super property).
-//   • src/components/map/MapLessonCard.tsx (via bonetider.tsx) — calls dismissMapLesson()
-//     once the lesson is stepped through or skipped.
 //
 // Mounted INSIDE SettingsProvider in _layout so the whole tree sees one value, and kept
 // separate from PrayerSettings on purpose — see the header of ./intro.
@@ -33,13 +31,15 @@ import { PROGRESS_STEPS, completeIntro, type IntroHistory, type IntroOutcome, ty
 export const STARTUP_STORAGE_TIMEOUT_MS = 2000;
 
 interface IntroContextValue {
+  /** The `introStep:v1` index a pending first run was left with (./intro's PROGRESS_STEPS),
+   *  0 without one. Read by useFirstRunGpsPolicy below. */
   initialStep: number;
   /** 'unknown' until the storage read lands — the gate renders nothing on it. */
   status: IntroStatus;
   /** The introduction finished or was skipped (`outcome`, 'completed' unless said).
    *  Flips to 'done' immediately and persists behind it, so the map is never held back by
-   *  a storage write. Also arms mapLessonPending — see that field. */
-  complete: (outcome?: IntroOutcome, showLesson?: boolean) => void;
+   *  a storage write. */
+  complete: (outcome?: IntroOutcome) => void;
   /** Show it again (Inställningar → Visa introduktionen igen). In-session only, and see
    *  ./intro for why persisting it would be a no-op dressed up as a feature. */
   replay: () => void;
@@ -49,13 +49,6 @@ interface IntroContextValue {
   /** How this install came past the introduction (see ./intro's IntroHistory), or null
    *  while that is not known: before the storage read, and during a first run. */
   history: IntroHistory | null;
-  /** True for exactly one landing on the map after the wizard finishes — set by
-   *  complete() (a first-run finish and a replay's finish both reach it the same way),
-   *  read by bonetider.tsx to show the "what the lines mean" lesson in place of the dock,
-   *  cleared by dismissMapLesson() once the lesson is stepped through or skipped.
-   *  In-memory only, same as replay — a lesson that has been seen has been seen. */
-  mapLessonPending: boolean;
-  dismissMapLesson: () => void;
 }
 
 const IntroContext = createContext<IntroContextValue | null>(null);
@@ -65,7 +58,6 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   const [initialStep, setInitialStep] = useState(0);
   const [history, setHistory] = useState<IntroHistory | null>(null);
   const [replaying, setReplaying] = useState(false);
-  const [mapLessonPending, setMapLessonPending] = useState(false);
 
   const routeDecided = useRef(false);
   const firstPass = useRef<Promise<IntroHistory | null> | null>(null);
@@ -98,18 +90,17 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   // Optimistic in both directions: the in-memory value is the navigation truth, and the
   // write trails it. loadIntroStatus already treats a failed read as 'done', so the
   // worst case of a failed WRITE is that the intro is offered once more — never a user
-  // stuck behind a wizard because a disk write was slow.
+  // stuck behind it because a disk write was slow.
   //
   // A replay keeps the first pass's outcome: intro_status reports how the install began,
   // and re-reading the introduction (then leaving it through "Hoppa över") is not having
   // skipped it. An install that predates the introduction ('not_shown') gets the outcome
   // of the pass it finally makes.
   const complete = useCallback(
-    (outcome: IntroOutcome = 'completed', showLesson = true) => {
+    (outcome: IntroOutcome = 'completed') => {
       routeDecided.current = true;
       setStatus('done');
       setReplaying(false);
-      setMapLessonPending(showLesson);
       // A replay can finish before the original record arrives. Leave routing
       // immediate and resolve the original outcome before writing to disk.
       const recorded = replaying && firstPass.current
@@ -131,13 +122,9 @@ export function IntroProvider({ children }: { children: ReactNode }) {
     setStatus('pending');
   }, []);
 
-  const dismissMapLesson = useCallback(() => {
-    setMapLessonPending(false);
-  }, []);
-
   const value = useMemo<IntroContextValue>(
-    () => ({ initialStep, status, complete, replay, replaying, history, mapLessonPending, dismissMapLesson }),
-    [initialStep, status, complete, replay, replaying, history, mapLessonPending, dismissMapLesson],
+    () => ({ initialStep, status, complete, replay, replaying, history }),
+    [initialStep, status, complete, replay, replaying, history],
   );
 
   return <IntroContext value={value}>{children}</IntroContext>;
@@ -164,12 +151,13 @@ export function useFirstRunGpsPolicy(): 'normal' | 'explicit' | 'fresh' {
   return intro.status === 'pending' && (intro.initialStep === 2 || intro.initialStep >= PROGRESS_STEPS.indexOf('personal')) ? 'fresh' : 'explicit';
 }
 
-/** Non-throwing variant of the map-lesson pair, same reasoning as useOptionalIntroStatus
- *  — a screen mounted without a provider (most of bonetider.tsx's own tests) simply never
- *  has a lesson pending. */
-export function useOptionalMapLesson(): { initialStep: number; pending: boolean; replaying: boolean; dismiss: () => void } {
-  const ctx = useContext(IntroContext);
-  return ctx
-    ? { initialStep: ctx.initialStep, pending: ctx.mapLessonPending, replaying: ctx.replaying, dismiss: ctx.dismissMapLesson }
-    : { initialStep: 0, pending: false, replaying: false, dismiss: () => {} };
+/** Whether the introduction on screen is a re-read (see `replaying`). Non-throwing, same
+ *  reasoning as useOptionalIntroStatus: a screen mounted without a provider (most of
+ *  bonetider.tsx's own tests) is never replaying anything. */
+export function useOptionalIntroReplay(): { replaying: boolean } {
+  return { replaying: useContext(IntroContext)?.replaying ?? false };
 }
+
+/** @deprecated The old name of useOptionalIntroReplay, kept for its one remaining caller
+ *  (components/nav/useMapNavigate.ts) until that file can take the new name. */
+export const useOptionalMapLesson = useOptionalIntroReplay;

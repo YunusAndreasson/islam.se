@@ -71,3 +71,14 @@ export function nearestPlace(lat: number, lon: number): NearestPlaceMatch {
   }
   return { place: best, distanceKm: bestKm };
 }
+
+// The five counties whose names take no genitive -s before »län«.
+const BARE_COUNTIES = new Set(['Skåne', 'Kalmar', 'Uppsala', 'Örebro', 'Blekinge']);
+
+/** A county as it is written out: »Stockholms län«, »Skåne län«. The gazetteer keeps the bare
+ *  name, which under a town of the same name (Stockholm, Uppsala, Örebro) reads as a repeat. */
+export function countyName(county: string): string {
+  if (!county) return '';
+  return `${BARE_COUNTIES.has(county) ? county : county + 's'} län`;
+}
+

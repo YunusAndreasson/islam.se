@@ -72,7 +72,7 @@ describe('allowBreadcrumb — the only breadcrumbs a report may carry', () => {
   });
 
   it('keeps the first screen of a launch, which has nothing to come from', () => {
-    expect(allowBreadcrumb(screenBreadcrumb(null, 'valkommen'))).toEqual(screenBreadcrumb(null, 'valkommen'));
+    expect(allowBreadcrumb(screenBreadcrumb(null, 'bonetider'))).toEqual(screenBreadcrumb(null, 'bonetider'));
   });
 
   it.each([

@@ -140,7 +140,7 @@ export interface SuperProperties {
   intro_status: IntroHistory;
 }
 
-type OnboardingStep = 'june' | 'december' | 'city' | 'personal' | 'widget' | 'reminders' | 'alarm' | 'summary' | 'welcome' | 'location' | 'notifications' | 'method' | 'map' | 'reading' | 'unknown';
+type OnboardingStep = 'place' | 'line' | 'june' | 'december' | 'city' | 'personal' | 'widget' | 'reminders' | 'alarm' | 'summary' | 'welcome' | 'location' | 'notifications' | 'method' | 'map' | 'reading' | 'unknown';
 type IntroEndProperties = {
   at_step: OnboardingStep;
   replay: boolean;
@@ -172,7 +172,7 @@ export type EventPayloads = {
   [ANALYTICS_EVENTS.RETURN_OFFER_VIEWED]: { kind: 'reminder' | 'widget'; surface: 'dock' | 'notification_preview' | 'widget_guide' | 'settings_recovery'; occasion: 'first_session' | 'later' };
   [ANALYTICS_EVENTS.PRAYER_REMINDER_VERIFIED]: { window: 'session_1' | 'through_day_7' | 'later'; origin: 'first_reading' | 'settings' | 'other'; exact_state: 'allowed' | 'denied' | 'unknown' | 'not_applicable' };
   [ANALYTICS_EVENTS.APP_OPENED]: { launch: LaunchKind };
-  [ANALYTICS_EVENTS.FIRST_OPEN]: { install_kind: SuperProperties['install_kind']; flow_version?: 'map_1'; development?: boolean };
+  [ANALYTICS_EVENTS.FIRST_OPEN]: { install_kind: SuperProperties['install_kind']; flow_version?: 'map_1' | 'map_2'; development?: boolean };
   [ANALYTICS_EVENTS.SCREEN_VIEWED]: { screen: string };
   [ANALYTICS_EVENTS.ONBOARDING_STEP_VIEWED]: { step: OnboardingStep; index: number; replay: boolean };
   [ANALYTICS_EVENTS.INTRO_COMPLETED]: IntroEndProperties;
