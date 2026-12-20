@@ -8,19 +8,24 @@
 // a fold that hides its own state is how a mosque ends up praying by the wrong
 // calculation method with nothing on the page admitting it.
 
+import { PRAYER_LABELS } from "../lib/bonetider/prayer-times";
 import {
 	DEFAULT_SCREEN_CONFIG,
+	decodeScreenConfig,
 	encodeScreenConfig,
 	IQAMA_KEYS,
 	type IqamaKey,
 	type IqamaRule,
 	normalizeClockTime,
 	type ScreenConfig,
+	screenView,
 } from "../lib/bonetider/screen-config";
+import { screenSchedule } from "../lib/bonetider/screen-schedule";
 import type { PrayerSettings } from "../lib/bonetider/settings";
 import { madhabLabel, methodLabel } from "../lib/bonetider/settings-options";
 import { readJsonScript } from "../lib/json-script";
-import { BT_SETTINGS_CHANGE } from "./bonetider-settings-form";
+import { readStored, removeStored, writeStored } from "../lib/web-storage";
+import { BT_SETTINGS_CHANGE, setScreenSettings } from "./bonetider-settings-form";
 import { copyText, flashText } from "./clipboard";
 import { onPage } from "./page";
 
@@ -57,7 +62,7 @@ function fillDatalist(list: HTMLDataListElement, entries: Entry[]): Map<string, 
 function iqamaSummary(config: ScreenConfig): string {
 	const rules = IQAMA_KEYS.map((k) => config.iqama[k]);
 	if (rules.every((r) => !r.at && r.offset === 0)) return "Inga iqāma-tider";
-	const parts = rules.map((r) => r.at ?? String(r.offset));
+	const parts = rules.map((r) => r.at ?? (r.offset ? String(r.offset) : "–"));
 	return rules.some((r) => r.at) ? parts.join(" · ") : `${parts.join(" · ")} min`;
 }
 
@@ -70,7 +75,7 @@ function fredagSummary(config: ScreenConfig): string {
 
 function setText(id: string, text: string): void {
 	const el = document.getElementById(id);
-	if (el) el.textContent = text;
+	if (el && el.textContent !== text) el.textContent = text;
 }
 
 function boot(signal: AbortSignal): (() => void) | undefined {
@@ -89,189 +94,313 @@ function boot(signal: AbortSignal): (() => void) | undefined {
 	const byOrt = ortList ? fillDatalist(ortList, places) : new Map<string, Entry>();
 	const ortBySlug = new Map(places.map((p) => [p.s, p]));
 
-	// Queried from the document, not from a form: this page has no <form> of its own.
-	// PrayerSettings renders one, and a form nested in a form is dropped by the HTML
-	// parser — silently, so the controls appear but never wire up.
-	const el = <T extends HTMLElement>(sel: string): T | null => document.querySelector<T>(sel);
-	const mosqueInput = el<HTMLInputElement>("#sk-mosque");
-	const ortInput = el<HTMLInputElement>("#sk-ort");
-	const nameInput = el<HTMLInputElement>("#sk-name");
-	const placeInput = el<HTMLInputElement>("#sk-place");
-	const jumuaInput = el<HTMLInputElement>("#sk-jumua");
-	const noticeInput = el<HTMLInputElement>("#sk-notice");
-	const quietInput = el<HTMLInputElement>("#sk-quiet");
-	const urlOut = el<HTMLElement>("#sk-url");
-	const openLink = el<HTMLAnchorElement>("#sk-open");
-	const copyBtn = el<HTMLButtonElement>("#sk-copy");
-
+	const container = root;
+	const get = <T extends HTMLElement = HTMLInputElement>(selector: string) => {
+		const found = container.querySelector<T>(selector);
+		if (!found) throw new Error(`Missing screen control ${selector}`);
+		return found;
+	};
+	const mosque = get("#sk-mosque"),
+		ort = get("#sk-ort"),
+		name = get("#sk-name"),
+		place = get("#sk-place");
+	const jumua = get("#sk-jumua"),
+		notice = get("#sk-notice"),
+		quiet = get("#sk-quiet");
+	const view = get<HTMLSelectElement>("#sk-view"),
+		ratio = get<HTMLSelectElement>("#sk-ratio");
+	const open = get<HTMLAnchorElement>("#sk-open"),
+		copy = get<HTMLButtonElement>("#sk-copy");
+	const form = get<HTMLFormElement>(".bt-settings");
+	const draftKey = "bonetider:skarm:draft";
+	const fields = IQAMA_KEYS.map((key) => ({
+		key,
+		mode: get<HTMLSelectElement>(`[data-mode="${key}"]`),
+		input: get(`[data-iqama="${key}"]`),
+	}));
 	let settings: PrayerSettings = DEFAULT_SCREEN_CONFIG.settings;
-
-	// Seed the controls from the defaults so the form never starts blank — a mosque that
-	// sees empty iqāma boxes assumes it has to fill in every one.
-	for (const key of IQAMA_KEYS) {
-		const input = el<HTMLInputElement>(`[data-iqama="${key}"]`);
-		if (input) input.value = String(DEFAULT_SCREEN_CONFIG.iqama[key].offset);
+	let timer: number | undefined;
+	let previous = "";
+	let imported: Entry | undefined;
+	const label = (e: Entry) => (e.c && e.n !== e.c ? `${e.n} – ${e.c}` : e.n);
+	function find(list: Map<string, Entry>, value: string) {
+		const text = value.trim().toLocaleLowerCase("sv");
+		if (!text) return;
+		const direct = list.get(value.trim());
+		if (direct) return direct;
+		const matches = [...list].filter(
+			([key, e]) => key.toLocaleLowerCase("sv") === text || e.n.toLocaleLowerCase("sv") === text,
+		);
+		return matches.length === 1 ? matches[0]?.[1] : undefined;
 	}
-	if (quietInput) quietInput.value = String(DEFAULT_SCREEN_CONFIG.quietMinutes);
-
-	/** "15" is an offset, "21:00" is a pinned clock time. One box, because a mosque
-	 *  thinks in one number either way and a radio pair per prayer would be ten more
-	 *  controls for a distinction most of them never make. */
-	function readIqama(key: IqamaKey): IqamaRule {
-		const raw = el<HTMLInputElement>(`[data-iqama="${key}"]`)?.value.trim() ?? "";
-		const fallback = DEFAULT_SCREEN_CONFIG.iqama[key];
-		if (raw.includes(":")) {
-			const at = normalizeClockTime(raw);
-			return at === "" ? fallback : { offset: fallback.offset, at };
+	function configure(mode: string, input: HTMLInputElement) {
+		input.disabled = mode === "off";
+		input.inputMode = mode === "at" ? "text" : "numeric";
+		input.placeholder = mode === "at" ? "21:00" : mode === "offset" ? "15" : "–";
+	}
+	function restoreTimes(c: ScreenConfig) {
+		for (const { key, input, mode } of fields) {
+			const rule = c.iqama[key];
+			mode.value = rule.at ? "at" : rule.offset ? "offset" : "off";
+			input.value = rule.at ?? (rule.offset ? String(rule.offset) : "");
+			configure(mode.value, input);
 		}
-		const n = Number(raw);
-		return Number.isFinite(n) ? { offset: Math.min(180, Math.max(0, Math.round(n))) } : fallback;
 	}
 
-	function currentConfig(): ScreenConfig {
-		const picked =
-			(mosqueInput?.value ? byMosque.get(mosqueInput.value) : undefined) ??
-			(ortInput?.value ? byOrt.get(ortInput.value) : undefined);
-		const ortEntry = picked
-			? (ortBySlug.get(picked.s) ?? picked)
-			: ortBySlug.get(DEFAULT_SCREEN_CONFIG.ort);
+	function restore(hash: string) {
+		const { config: c, issues } = decodeScreenConfig(hash);
+		if (issues.length || new URLSearchParams(hash).has("nu")) return false;
+		const match = mosques.find((m) => m.lat === c.lat && m.lon === c.lon && m.s === c.ort);
+		const city = ortBySlug.get(c.ort);
+		mosque.value = hash && match ? label(match) : "";
+		ort.value = hash && !match ? (city ? label(city) : c.ortName) : "";
+		imported =
+			hash && !match ? { n: c.ortName, c: "", s: c.ort, lat: c.lat, lon: c.lon } : undefined;
+		name.value = c.name;
+		place.value = c.place;
+		jumua.value = c.jumua;
+		notice.value = c.notice;
+		quiet.value = String(c.quietMinutes);
+		view.value = screenView(hash);
+		settings = c.settings;
+		setScreenSettings(form, settings);
+		restoreTimes(c);
+		if (ort.value) get<HTMLDetailsElement>(".sk-fold--manual").open = true;
+		return true;
+	}
 
+	function preview(hash: string) {
+		clearTimeout(timer);
+		timer = window.setTimeout(() => {
+			if (previous === hash) return;
+			previous = hash;
+			frame.contentWindow?.location.replace(`${VISA}#${hash}`);
+		}, 350);
+	}
+	function readTimes(errors: string[]) {
 		const iqama = {} as Record<IqamaKey, IqamaRule>;
-		for (const key of IQAMA_KEYS) iqama[key] = readIqama(key);
-
+		for (const { key, input, mode } of fields) {
+			const raw = input.value.trim();
+			const at = normalizeClockTime(raw);
+			let error = "";
+			if (mode.value === "off") iqama[key] = { offset: 0 };
+			else if (at) iqama[key] = { at, offset: DEFAULT_SCREEN_CONFIG.iqama[key].offset };
+			else if (
+				mode.value === "offset" &&
+				/^\d+$/.test(raw) &&
+				Number(raw) >= 1 &&
+				Number(raw) <= 180
+			)
+				iqama[key] = { offset: Number(raw) };
+			else {
+				error =
+					PRAYER_LABELS[key] +
+					" behöver " +
+					(mode.value === "at" ? "ett klockslag, t.ex. 21:00." : "1–180 minuter.");
+				errors.push(error);
+				iqama[key] = { offset: 0 };
+			}
+			input.setCustomValidity(error);
+		}
+		return iqama;
+	}
+	function locationStatus(c: ScreenConfig, selected: Entry | undefined, picked: Entry | undefined) {
+		const status = get<HTMLElement>("#sk-mosque-status");
+		const typed = !!(ort.value || mosque.value);
+		status.dataset.state = picked ? "" : typed ? "nomatch" : "empty";
+		const statusText = picked
+			? `Bönetider för ${c.ortName}.`
+			: typed
+				? "Välj en moské eller ort i listan."
+				: "Välj moské eller ange ort. Exemplet visar Stockholm.";
+		if (status.textContent !== statusText) status.textContent = statusText;
+		mosque.setAttribute("aria-invalid", String(!!mosque.value && !selected));
+		ort.setAttribute("aria-invalid", String(!!ort.value && !picked));
+	}
+	function writeResult(c: ScreenConfig, hash: string, ready: boolean, errors: string[]) {
+		const url = `${window.location.origin}${VISA}#${hash}`;
+		copy.disabled = !ready;
+		open.setAttribute("aria-disabled", String(!ready));
+		if (ready) open.setAttribute("href", `${VISA}#${hash}`);
+		else open.removeAttribute("href");
+		setText("sk-url", ready ? url : "");
+		setText("sk-warning", errors.join(" "));
+		setText(
+			"sk-sum-iqama",
+			fields.some(({ input }) => !input.validity.valid) ? "Kontrollera tiderna" : iqamaSummary(c),
+		);
+		setText("sk-sum-fredag", jumua.validity.valid ? fredagSummary(c) : "Kontrollera tiden");
+		setText("sk-sum-calc", `${methodLabel(settings)} · ${madhabLabel(settings)}`);
+		if (ready) {
+			writeStored(draftKey, hash);
+			setText(
+				"sk-draft",
+				readStored(draftKey) === hash
+					? "Senaste giltiga utkastet sparas i den här webbläsaren."
+					: "Utkastet kunde inte sparas. Kopiera länken.",
+			);
+		}
+	}
+	function readConfig(picked: Entry | undefined, errors: string[]): ScreenConfig {
+		const city = picked ? (ortBySlug.get(picked.s) ?? picked) : undefined;
+		const iqama = readTimes(errors);
+		const friday = normalizeClockTime(jumua.value);
+		jumua.setCustomValidity(jumua.value.trim() && !friday ? "Ange khutba som 13:00." : "");
+		if (!jumua.validity.valid) errors.push(jumua.validationMessage);
+		if (!quiet.validity.valid) errors.push("Ange en bönelängd på 0–60 hela minuter.");
+		if (form.querySelector(":invalid")) errors.push("Kontrollera beräkningen.");
 		return {
-			ort: ortEntry?.s ?? DEFAULT_SCREEN_CONFIG.ort,
-			ortName: ortEntry?.n ?? DEFAULT_SCREEN_CONFIG.ortName,
-			name: nameInput?.value.trim() ?? "",
-			place: placeInput?.value.trim() ?? "",
-			// A mosque from the directory carries its own coordinates, so the marker lands
-			// on the building rather than on the town centre.
-			lat: picked?.lat ?? ortEntry?.lat ?? DEFAULT_SCREEN_CONFIG.lat,
-			lon: picked?.lon ?? ortEntry?.lon ?? DEFAULT_SCREEN_CONFIG.lon,
+			...DEFAULT_SCREEN_CONFIG,
+			ort: city?.s ?? DEFAULT_SCREEN_CONFIG.ort,
+			ortName: city?.n ?? DEFAULT_SCREEN_CONFIG.ortName,
+			lat: picked?.lat ?? DEFAULT_SCREEN_CONFIG.lat,
+			lon: picked?.lon ?? DEFAULT_SCREEN_CONFIG.lon,
+			name: name.value.trim(),
+			place: place.value.trim(),
 			iqama,
-			jumua: normalizeClockTime(jumuaInput?.value ?? ""),
-			notice: noticeInput?.value.trim() ?? "",
-			quietMinutes: Number(quietInput?.value ?? DEFAULT_SCREEN_CONFIG.quietMinutes) || 0,
+			jumua: friday,
+			notice: notice.value.trim(),
+			quietMinutes: Number(quiet.value),
 			settings,
 		};
 	}
-
-	const status = el<HTMLElement>("#sk-mosque-status");
-
-	/** The line under the search box. Empty, it says the preview is a stand-in; with text
-	 *  that matches no mosque, it says so — because the config then silently keeps the last
-	 *  place it had, and a preview of the wrong mosque looks perfectly healthy.
-	 *
-	 *  `commit` is a change event (a pick, Enter, leaving the field). A non-match is only
-	 *  announced then: mid-word, every keystroke is one. Once shown it stays until the text
-	 *  matches or is cleared, so it does not flicker away on the next letter. */
-	function writeStatus(commit: boolean): void {
-		if (!(status && mosqueInput)) return;
-		const typed = mosqueInput.value.trim();
-		const manual = (ortInput?.value.trim() ?? "") !== "" || (nameInput?.value.trim() ?? "") !== "";
-		let state = "";
-		let text = "";
-		if (typed === "" && !manual) {
-			state = "empty";
-			text = `Skärmen visar ${DEFAULT_SCREEN_CONFIG.ortName} tills ni väljer en moské.`;
-		} else if (
-			typed !== "" &&
-			!byMosque.has(mosqueInput.value) &&
-			(commit || status.dataset.state === "nomatch")
-		) {
-			state = "nomatch";
-			text =
-				"Ingen moské i listan heter så. Välj ett av förslagen, eller lägg till er moské nedan.";
+	function sync() {
+		const selected = find(byMosque, mosque.value);
+		const picked = selected ?? imported ?? find(byOrt, ort.value);
+		const errors: string[] = [];
+		const c = readConfig(picked, errors);
+		locationStatus(c, selected, picked);
+		const viewParam = view.value === "karta" ? "" : `&vy=${view.value}`;
+		const hash = encodeScreenConfig(c) + viewParam;
+		if (picked && !errors.length) {
+			const conflicts = screenSchedule(c, new Date()).events.filter(
+				(e) => e.day === 0 && e.conflict,
+			);
+			for (const e of conflicts)
+				errors.push(
+					PRAYER_LABELS[e.key] +
+						" har en iqāma utanför dagens bönetid. Ändra tiden eller välj Ingen iqāma.",
+				);
 		}
-		status.dataset.state = state;
-		if (status.textContent !== text) status.textContent = text;
-		if (state === "nomatch") mosqueInput.setAttribute("aria-invalid", "true");
-		else mosqueInput.removeAttribute("aria-invalid");
+		const ready = !!picked && !errors.length;
+		writeResult(c, hash, ready, errors);
+		if (errors.length) clearTimeout(timer);
+		else preview(picked ? hash : encodeScreenConfig(DEFAULT_SCREEN_CONFIG) + viewParam);
 	}
-
-	let settleTimer: number | undefined;
-
-	function sync(): void {
-		const config = currentConfig();
-		const hash = encodeScreenConfig(config);
-		const url = `${window.location.origin}${VISA}#${hash}`;
-
-		if (urlOut) urlOut.textContent = url;
-		if (openLink) openLink.href = `${VISA}#${hash}`;
-
-		// What each fold holds, written whether it is open or shut.
-		setText("sk-sum-iqama", iqamaSummary(config));
-		setText("sk-sum-fredag", fredagSummary(config));
-		setText("sk-sum-calc", `${methodLabel(config.settings)} · ${madhabLabel(config.settings)}`);
-
-		// The preview reloads rather than updating in place, because that is what the
-		// display page does with a hashchange — an operator retyping a live screen's URL
-		// should get a clean re-init, not a half-applied config. So the cost is paid
-		// here instead: the reload waits until typing stops, or the preview would flicker
-		// through a page load on every keystroke.
-		if (settleTimer !== undefined) clearTimeout(settleTimer);
-		settleTimer = window.setTimeout(() => {
-			const frameUrl = `${VISA}#${hash}`;
-			if (frame.getAttribute("src") !== frameUrl) frame.setAttribute("src", frameUrl);
-		}, 400);
-
-		writeStatus(false);
+	mosque.addEventListener("input", () => {
+		imported = undefined;
+		ort.value = "";
+		const m = find(byMosque, mosque.value);
+		name.value = m?.n ?? "";
+		place.value = m?.c ?? "";
+	});
+	ort.addEventListener("input", () => {
+		imported = undefined;
+		if (mosque.value) {
+			mosque.value = "";
+			name.value = "";
+			place.value = "";
+		}
+	});
+	for (const { key, mode, input } of fields) {
+		mode.addEventListener("change", () => {
+			configure(mode.value, input);
+			input.value = mode.value === "offset" ? String(DEFAULT_SCREEN_CONFIG.iqama[key].offset) : "";
+		});
+		input.addEventListener("change", () => {
+			const at = normalizeClockTime(input.value);
+			if (at) {
+				mode.value = "at";
+				configure("at", input);
+				input.value = at;
+			}
+		});
 	}
-
-	let filledName = "";
-	let filledPlace = "";
-
-	/** Picking a mosque fills in the name and the place line, because a mosque that has
-	 *  to retype its own name will assume the picker did nothing. */
-	mosqueInput?.addEventListener("change", () => {
-		// Before the root's own change listener runs sync(), so a non-match is announced on
-		// this event and then merely kept by the sync that follows.
-		writeStatus(true);
-		const picked = byMosque.get(mosqueInput.value);
-		if (!picked) return;
-		// Follow subsequent selections unless the reader has supplied a custom label.
-		if (nameInput && (nameInput.value.trim() === "" || nameInput.value === filledName)) {
-			nameInput.value = picked.n;
-		}
-		if (placeInput && (placeInput.value.trim() === "" || placeInput.value === filledPlace)) {
-			placeInput.value = picked.c;
-		}
-		filledName = picked.n;
-		filledPlace = picked.c;
-		const ort = ortBySlug.get(picked.s);
-		if (ortInput && ort) ortInput.value = ort.c && ort.c !== ort.n ? `${ort.n} – ${ort.c}` : ort.n;
+	jumua.addEventListener("change", () => {
+		jumua.value = normalizeClockTime(jumua.value) || jumua.value;
+	});
+	container.addEventListener("input", sync);
+	container.addEventListener("change", sync);
+	form.addEventListener(BT_SETTINGS_CHANGE, (e) => {
+		settings = (e as CustomEvent<{ settings: PrayerSettings }>).detail.settings;
 		sync();
 	});
-
-	root.addEventListener("input", sync);
-	root.addEventListener("change", sync);
-	// The document survives Astro navigation; the builder's listener and pending
-	// preview update stop as soon as this page leaves (page.ts aborts the signal and
-	// runs the returned cleanup).
+	copy.addEventListener("click", async () => {
+		flashText(copy, (await copyText(open.href)) ? "Kopierad" : "Markera länken nedan");
+	});
+	const source = get("#sk-import");
+	get("#sk-load").addEventListener("click", () => {
+		let ok = false;
+		try {
+			const url = new URL(source.value.trim());
+			const hash = url.hash.slice(1);
+			ok = url.pathname === VISA && !!new URLSearchParams(hash).get("ort") && restore(hash);
+		} catch {
+			/* Not a URL. */
+		}
+		setText(
+			"sk-import-status",
+			ok ? "Länken är inläst." : "Ange en fullständig, giltig skärmlänk.",
+		);
+		if (ok) sync();
+	});
+	get("#sk-reset").addEventListener("click", () => {
+		removeStored(draftKey);
+		source.value = "";
+		restore("");
+		sync();
+		setText("sk-import-status", "Utkastet har rensats.");
+		setText("sk-draft", "");
+	});
+	const wall = get<HTMLElement>(".sk-wall"),
+		box = get<HTMLElement>(".sk-preview");
+	const sizePreview = () => box.style.setProperty("--ratio", ratio.value);
+	ratio.addEventListener("change", sizePreview);
+	window.addEventListener("pageshow", sizePreview, { signal });
+	sizePreview();
+	const expand = get<HTMLButtonElement>("#sk-expand");
+	expand.hidden = !document.fullscreenEnabled;
+	expand.addEventListener("click", async () => {
+		try {
+			if (document.fullscreenElement) await document.exitFullscreen();
+			else await wall.requestFullscreen();
+		} catch {
+			setText("sk-warning", "Webbläsaren nekade helskärm.");
+		}
+	});
 	document.addEventListener(
-		BT_SETTINGS_CHANGE,
-		(e) => {
-			settings = e.detail.settings;
-			sync();
+		"fullscreenchange",
+		() => {
+			expand.textContent = document.fullscreenElement ? "Förminska" : "Förstora";
 		},
 		{ signal },
 	);
-
-	copyBtn?.addEventListener("click", async () => {
-		if (await copyText(urlOut?.textContent ?? "")) {
-			flashText(copyBtn, "Kopierad");
-			return;
-		}
-		// Clipboard blocked (an insecure context, or a browser that wants a permission).
-		// The URL is on screen and selectable, which is the fallback that always works.
-		// It sits under the buttons, so "nedan".
-		copyBtn.textContent = "Markera länken nedan";
+	function checkFit() {
+		const doc = frame.contentDocument;
+		const clipped = [".ms-mosque", ".ms-place", ".ms-notice"].some((sel) => {
+			const el = doc?.querySelector<HTMLElement>(sel);
+			if (!el?.textContent) return false;
+			// Measure actual line boxes. Font ascenders can extend scrollHeight
+			// even on a single unclipped line.
+			const height = el.clientHeight;
+			el.style.display = "block";
+			const expanded = el.clientHeight;
+			el.style.removeProperty("display");
+			return expanded > height + 1;
+		});
+		setText("sk-fit", clipped ? "Texten ryms inte. Korta namn, plats eller anslag." : "");
+	}
+	frame.addEventListener("load", () => {
+		checkFit();
+		frame.contentDocument?.fonts.ready.then(checkFit);
 	});
-
+	const observer = typeof ResizeObserver === "function" ? new ResizeObserver(checkFit) : null;
+	observer?.observe(frame);
+	if (!restore(readStored(draftKey) ?? "")) restore("");
 	sync();
 	return () => {
-		if (settleTimer !== undefined) clearTimeout(settleTimer);
+		clearTimeout(timer);
+		observer?.disconnect();
 	};
 }
-
 onPage(boot);

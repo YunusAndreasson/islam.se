@@ -154,6 +154,15 @@ function encodeIqamaRule(rule: IqamaRule): string {
 	return String(Math.round(rule.offset));
 }
 
+function validIqamaTokens(tokens: string[]): boolean {
+	return (
+		tokens.length === IQAMA_KEYS.length &&
+		tokens.every((t) =>
+			t.startsWith("@") ? !!normalizeClockTime(t.slice(1)) : /^\d+$/.test(t) && Number(t) <= 180,
+		)
+	);
+}
+
 function decodeIqamaRule(token: string, fallback: IqamaRule): IqamaRule {
 	if (token.startsWith("@")) {
 		const at = normalizeClockTime(token.slice(1));
@@ -278,7 +287,13 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 	});
 
 	const coords = coordPair(p.get(P.lat), p.get(P.lon));
-	if (coords === null && (p.has(P.lat) || p.has(P.lon) || (p.has(P.ort) && p.get(P.ort)!==d.ort) || (p.has(P.ortName) && p.get(P.ortName)!==d.ortName)))
+	if (
+		coords === null &&
+		(p.has(P.lat) ||
+			p.has(P.lon) ||
+			(p.has(P.ort) && p.get(P.ort) !== d.ort) ||
+			(p.has(P.ortName) && p.get(P.ortName) !== d.ortName))
+	)
 		issues.push({
 			key: "lat/lon",
 			reason: "out-of-range",
@@ -313,7 +328,7 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 			polarCircleResolution: p.get(P.polar),
 			shafaq: p.get(P.shafaq),
 			rounding: p.get(P.rounding),
-			hijriOffset: p.get(P.hijri),
+			hijriOffset: intOrDefault(p.get(P.hijri), 0, -2, 2),
 			adjustments: {
 				fajr: adjustAt(0),
 				sunrise: adjustAt(1),
@@ -325,22 +340,39 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 		}),
 	};
 	// Do not let a partial or corrupt link silently replace a working wall.
- const canonical=new URLSearchParams(encodeScreenConfig(config));
- const invalid = (key:string)=> {
- if(key===P.now) return false;
- if(key==="vy")return !["karta","tider","stor"].includes(p.get(key)??"");
- if(!Object.values<string>(P).includes(key)||p.getAll(key).length>1)return true;
- if(key===P.iqama)return iqamaTokens.length!==IQAMA_KEYS.length||iqamaTokens.some(t=>t.startsWith("@")?!normalizeClockTime(t.slice(1)):!/^\d+$/.test(t)||Number(t)>180);
- if(key===P.jumua)return !config.jumua;
- if(key===P.quiet)return String(config.quietMinutes)!==p.get(key);
- if(key===P.adjust)return adjustTokens.length!==6||adjustTokens.some((v,i)=>String(adjustAt(i))!==v);
- const settings:Record<string,string|number>={[P.method]:config.settings.calculationMethod,[P.madhab]:config.settings.madhab,[P.highLat]:config.settings.highLatitudeRule,[P.polar]:config.settings.polarCircleResolution,[P.shafaq]:config.settings.shafaq,[P.rounding]:config.settings.rounding,[P.hijri]:config.settings.hijriOffset};
- if(key in settings)return String(settings[key])!==p.get(key);
- if(key===P.name||key===P.place||key===P.ortName)return (p.get(key)?.length??0)>(key===P.ortName?60:80);
- return key===P.ort && canonical.get(key)!==p.get(key);
- };
- if([...p.keys()].some(invalid))issues.push({key:"config",reason:"malformed",message:"Kontrollera inställningarna i skärmlänken."});
- return { config, issues };
+
+	const settings: Record<string, string | number> = {
+		[P.method]: config.settings.calculationMethod,
+		[P.madhab]: config.settings.madhab,
+		[P.highLat]: config.settings.highLatitudeRule,
+		[P.polar]: config.settings.polarCircleResolution,
+		[P.shafaq]: config.settings.shafaq,
+		[P.rounding]: config.settings.rounding,
+		[P.hijri]: config.settings.hijriOffset,
+	};
+	const maxLength: Record<string, number> = { [P.name]: 80, [P.place]: 80, [P.ortName]: 60 };
+	const invalid = (key: string) => {
+		const value = p.get(key) ?? "";
+		if (p.getAll(key).length > 1) return true;
+		if (key === P.now) return false;
+		if (key === "vy") return !["karta", "tider", "stor"].includes(value);
+		if (!Object.values<string>(P).includes(key)) return true;
+		if (key === P.iqama) return !validIqamaTokens(iqamaTokens);
+		if (key === P.jumua) return !config.jumua;
+		if (key === P.quiet) return String(config.quietMinutes) !== p.get(key);
+		if (key === P.adjust)
+			return adjustTokens.length !== 6 || adjustTokens.some((v, i) => String(adjustAt(i)) !== v);
+		if (key in settings) return String(settings[key]) !== p.get(key);
+		if (value.length > (maxLength[key] ?? Infinity)) return true;
+		return key === P.ort && config.ort !== p.get(key);
+	};
+	if ([...p.keys()].some(invalid))
+		issues.push({
+			key: "config",
+			reason: "malformed",
+			message: "Kontrollera inställningarna i skärmlänken.",
+		});
+	return { config, issues };
 }
 
 /** The debug clock offset, in milliseconds, or 0. `#nu=2026-09-12T15:40` makes the
@@ -429,7 +461,7 @@ export function pinnedDriftMinutes(rule: IqamaRule, adhan: Date, timeZone: strin
 	return Math.round((pinned.getTime() - adhan.getTime()) / 60_000);
 }
 
-export function screenView(hash:string) {
- const view=new URLSearchParams(hash.replace(/^#/,"")).get("vy");
- return view==="tider"||view==="stor"?view:"karta";
+export function screenView(hash: string) {
+	const view = new URLSearchParams(hash.replace(/^#/, "")).get("vy");
+	return view === "tider" || view === "stor" ? view : "karta";
 }

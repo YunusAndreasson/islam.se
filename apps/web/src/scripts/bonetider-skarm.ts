@@ -24,8 +24,6 @@ import {
 import {
 	clockStepMs,
 	driftMessage,
-	type HeroMoment,
-	heroAt,
 	isReloadSafe,
 	nextSkewProbeMs,
 	nightlyReloadMinute,
@@ -33,7 +31,6 @@ import {
 	skewAfterStep,
 } from "../lib/bonetider/kiosk";
 import {
-	computePrayerTimes,
 	countdownLabel,
 	dateForStockholmDay,
 	formatTime,
@@ -52,11 +49,17 @@ import type { createFieldRenderer, MapDetail } from "../lib/bonetider/render-fie
 import {
 	decodeClockOffset,
 	decodeScreenConfig,
-	IQAMA_KEYS,
-	type IqamaKey,
-	resolveIqama,
 	type ScreenConfig,
+	screenView,
 } from "../lib/bonetider/screen-config";
+import {
+	type ScreenSchedule as DayState,
+	type ScreenEvent,
+	type ScreenHero,
+	screenHero,
+	screenSchedule,
+} from "../lib/bonetider/screen-schedule";
+import { madhabLabel, methodLabel } from "../lib/bonetider/settings-options";
 import { readJsonScript } from "../lib/json-script";
 import { hijriLabel } from "../lib/markesdagar";
 import { readStored, writeStored } from "../lib/web-storage";
@@ -71,19 +74,6 @@ const LAST_RELOAD_KEY = "bonetider:skarm:lastReload";
 
 type Renderer = ReturnType<typeof createFieldRenderer>;
 
-interface DayState {
-	key: string;
-	times: ReturnType<typeof computePrayerTimes>;
-	/** Congregation times, null where the mosque holds none. */
-	iqama: Map<IqamaKey, Date | null>;
-	/** Tomorrow's Fajr, so the countdown after ʿIshāʾ does not recompute every second. */
-	tomorrowFajr: number;
-	/** …and its iqāma: once the day is spent, the Fajr row shows tomorrow's times. */
-	tomorrowFajrIqama: Date | null;
-	/** Every instant the room cares about — what the reload guard checks against. */
-	moments: number[];
-}
-
 function mount(root: HTMLElement): void {
 	// Framed means the builder's live preview. It is the real display page — that is the
 	// point of previewing it — but it must not take the wake lock, hide the cursor,
@@ -97,20 +87,21 @@ function mount(root: HTMLElement): void {
 
 	// ---- config ----------------------------------------------------------
 	const hash = window.location.hash;
-	const decoded = decodeScreenConfig(hash.length > 1 ? hash : readStoredHash());
-	const config: ScreenConfig = decoded.config;
-	// NOT in the preview. The builder's iframe is a real load of this page on the same
-	// origin, so every debounced keystroke in the form would rewrite the one STORE_KEY that
-	// every screen on this device falls back to — configuring a second wall would quietly
-	// take the first one's offline config with it. Exactly the cross-contamination the
-	// settings form's `detached` mode exists to prevent for prayer settings.
-	if (!preview && hash.length > 1) storeHash(hash.slice(1));
+	const stored = preview ? "" : readStoredHash();
+	const incoming = hash.length > 1 ? hash.slice(1) : stored;
+	const decoded = decodeScreenConfig(incoming);
+	const saved = decodeScreenConfig(stored);
+	const recover = !!stored && !!decoded.issues.length && !saved.issues.length;
+	const config: ScreenConfig = recover ? saved.config : decoded.config;
+	root.dataset.view = screenView(recover ? stored : incoming);
+	const simulated = !recover && new URLSearchParams(hash.slice(1)).has("nu");
+	const valid = !(decoded.issues.length || simulated);
 
 	// ---- clock -----------------------------------------------------------
 	// One seam. Nothing else in this file calls Date.now(): the debug offset that lets a
 	// whole day be stepped through in seconds, and the measured server skew that corrects
 	// a drifting signage clock, both have to apply everywhere or nowhere.
-	const debugOffset = decodeClockOffset(hash, Date.now());
+	const debugOffset = recover ? 0 : decodeClockOffset(hash, Date.now());
 	let skewMs = 0;
 	const now = (): Date => new Date(Date.now() + debugOffset + skewMs);
 	/** Both clocks as the last tick read them, to catch the device clock being set in between
@@ -143,10 +134,18 @@ function mount(root: HTMLElement): void {
 	// two, the decode issue is the one that cannot be discovered any other way: a screen
 	// showing Stockholm's Maghrib in Kiruna looks perfectly healthy, which is the whole
 	// argument for printing it (screen-config.ts).
-	const decodeIssue = decoded.issues.map((i) => i.message).join(" ");
+	const decodeIssue = recover
+		? "Ogiltig länk. Senast sparade skärm visas."
+		: decoded.issues.map((i) => i.message).join(" ");
+	let scheduleIssue = "";
+	let syncStatus = "Väntar på tidskontroll";
+	let wakeStatus = "Stöds inte";
+	const started = new Date().toLocaleString("sv-SE", { timeZone: TIME_ZONE });
 	let driftIssue = "";
 	function writeIssue(): void {
-		const text = [decodeIssue, driftIssue].filter((s) => s !== "").join(" ");
+		const text = [simulated ? "SIMULERAD TID" : "", decodeIssue, driftIssue, scheduleIssue]
+			.filter((s) => s !== "")
+			.join(" ");
 		els.issue.textContent = text;
 		els.issue.hidden = text === "";
 	}
@@ -176,32 +175,12 @@ function mount(root: HTMLElement): void {
 	function ensureDay(at: Date): DayState {
 		const key = stockholmDayKey(at);
 		if (day && day.key === key) return day;
-		const times = computePrayerTimes(location, at, config.settings);
-		const iqama = new Map<IqamaKey, Date | null>();
-		const moments: number[] = [];
-		for (const k of PRAYER_ORDER) {
-			const t = times[k].getTime();
-			if (Number.isFinite(t)) moments.push(t);
-		}
-		for (const k of IQAMA_KEYS) {
-			const resolved = resolveIqama(config.iqama[k], times[k], TIME_ZONE);
-			iqama.set(k, resolved);
-			if (resolved) moments.push(resolved.getTime());
-		}
-		const { year, month, dayOfMonth } = partsOf(at);
-		const tomorrow = computePrayerTimes(
-			location,
-			dateForStockholmDay(year, month, dayOfMonth + 1),
-			config.settings,
-		);
-		day = {
-			key,
-			times,
-			iqama,
-			tomorrowFajr: tomorrow.fajr.getTime(),
-			tomorrowFajrIqama: resolveIqama(config.iqama.fajr, tomorrow.fajr, TIME_ZONE),
-			moments,
-		};
+		day = screenSchedule(config, at);
+		const conflicts = day.events
+			.filter((e) => e.day === 0 && e.conflict)
+			.map((e) => PRAYER_LABELS[e.key]);
+		scheduleIssue = conflicts.length ? `Kontrollera iqāma för ${conflicts.join(", ")}.` : "";
+		writeIssue();
 		return day;
 	}
 
@@ -246,19 +225,6 @@ function mount(root: HTMLElement): void {
 		return schedule;
 	}
 
-	/** Today's moments the camera can aim at, ascending: the congregation where the
-	 *  mosque holds one, otherwise the adhān. Aiming at the adhān when the room actually
-	 *  gathers fifteen minutes later would point the screen at the wrong moment. */
-	function focusMoments(state: DayState): number[] {
-		const out: number[] = [];
-		for (const key of PRAYER_ORDER) {
-			const iq = IQAMA_KEYS.includes(key as IqamaKey) ? state.iqama.get(key as IqamaKey) : null;
-			const t = iq ? iq.getTime() : state.times[key].getTime();
-			if (Number.isFinite(t)) out.push(t);
-		}
-		return out.sort((a, b) => a - b);
-	}
-
 	/**
 	 * Which moment the camera is currently about, and the one after it.
 	 *
@@ -269,7 +235,7 @@ function mount(root: HTMLElement): void {
 	 * moment until that moment's hold has expired, which is what the hold is for.
 	 */
 	function focusPair(state: DayState, nowMs: number): [number | null, number | null] {
-		const moments = focusMoments(state);
+		const moments = state.focus;
 		const tail = DEFAULT_SCHEDULE.holdAfterMs + DEFAULT_SCHEDULE.tweenMs;
 		for (let i = 0; i < moments.length; i++) {
 			const m = moments[i];
@@ -280,60 +246,26 @@ function mount(root: HTMLElement): void {
 	}
 
 	// ---- paint -----------------------------------------------------------
-	/** Today's congregation time for a prayer, or null where the mosque holds none. */
-	function iqamaOf(state: DayState, key: PrayerKey): Date | null {
-		return IQAMA_KEYS.includes(key as IqamaKey) ? (state.iqama.get(key as IqamaKey) ?? null) : null;
+	function writeEvent(row: RowEls, event: ScreenEvent) {
+		const { key, friday, adhan, iqama } = event;
+		setMarked(row.name, friday ? "Jumuʿa" : PRAYER_LABELS[key]);
+		row.sv.textContent =
+			event.day > 0 ? "i morgon" : friday ? "Fredagsbönen" : PRAYER_SWEDISH_NAMES[key];
+		row.adhan.textContent = formatTime(friday ? iqama : adhan);
+		row.iqama.textContent = friday ? "khutba" : iqama ? `iqāma ${formatTime(iqama)}` : "";
 	}
-
-	/** Which prayer holds the large row and what it counts towards (kiosk.ts heroAt). Null
-	 *  once the day is spent, when the large row is tomorrow's Fajr. */
-	function heroFor(state: DayState, nowMs: number): HeroMoment<PrayerKey> | null {
-		return heroAt(
-			nowMs,
-			PRAYER_ORDER,
-			(key) => state.times[key].getTime(),
-			(key) => iqamaOf(state, key)?.getTime() ?? null,
-			config.quietMinutes,
-		);
-	}
-
-	/** One prayer's row. Jumuʿa replaces Ẓuhr on Fridays, exactly as the printed month
-	 *  sheet already does (pdf.ts) — the mosque foyer's paper ancestor.
-	 *
-	 *  `tomorrow` is set on the Fajr row once the day is spent. That row used to keep
-	 *  today's Fajr while its countdown ran to tomorrow's, so after ʿIshāʾ the wall showed
-	 *  one time and counted to another a few minutes away. */
-	function writeRow(
-		row: RowEls,
-		key: PrayerKey,
-		state: DayState,
-		friday: boolean,
-		isNext: boolean,
-		tomorrow: boolean,
-	): void {
-		const isJumua = !tomorrow && friday && key === "dhuhr" && config.jumua !== "";
-		setMarked(row.name, isJumua ? "Jumuʿa" : PRAYER_LABELS[key]);
-		row.sv.textContent = tomorrow
-			? "i morgon"
-			: isJumua
-				? "Fredagsbönen"
-				: PRAYER_SWEDISH_NAMES[key];
-		row.adhan.textContent = formatTime(tomorrow ? new Date(state.tomorrowFajr) : state.times[key]);
-		const iq = tomorrow ? state.tomorrowFajrIqama : iqamaOf(state, key);
-		if (isJumua) row.iqama.textContent = `khutba ${config.jumua}`;
-		else row.iqama.textContent = iq ? `iqāma ${formatTime(iq)}` : "";
-		row.el.dataset.next = isNext ? "1" : "0";
-	}
-
-	function writeTimes(state: DayState, at: Date, hero: HeroMoment<PrayerKey> | null): void {
-		const friday = isFriday(at);
+	function writeRows(state: DayState, hero: ScreenHero | null) {
 		for (const key of PRAYER_ORDER) {
 			const row = els.rows.get(key);
-			if (!row) continue;
-			const isNext = key === (hero?.key ?? "fajr");
-			writeRow(row, key, state, friday, isNext, hero === null && key === "fajr");
+			const active = hero?.key === key;
+			const event = active ? hero.event : state.events.find((e) => e.day === 0 && e.key === key);
+			if (!(row && event)) continue;
+			writeEvent(row, event);
+			row.el.dataset.next = active ? "1" : "0";
 		}
-
+	}
+	function writeTimes(state: DayState, at: Date, hero: ScreenHero | null): void {
+		writeRows(state, hero);
 		els.date.textContent = stockholmDateLabel(at);
 		els.date.setAttribute("datetime", stockholmIsoDate(at));
 		// ⚠️ NOT `at`. hijriLabel reads its argument in UTC, so any instant between
@@ -351,16 +283,19 @@ function mount(root: HTMLElement): void {
 	 *  the congregation it names what it counts to, »iqāma om 9 min«, since the time above
 	 *  it is already past; during the prayer it is »pågår«. data-phase gives the last two
 	 *  the congregation's brass (MosqueScreen.astro). */
-	function writeCountdown(state: DayState, at: Date, hero: HeroMoment<PrayerKey> | null): void {
-		const row = els.rows.get(hero?.key ?? "fajr");
+	function writeCountdown(at: Date, hero: ScreenHero | null): void {
+		if (!hero) return;
+		const row = els.rows.get(hero.key);
 		if (!row) return;
-		const phase = hero?.phase ?? "adhan";
-		const left = (hero ? hero.targetMs : state.tomorrowFajr) - at.getTime();
+		const phase = hero.phase;
+		const left = hero.targetMs - at.getTime();
 		const text =
 			phase === "praying"
 				? "pågår"
 				: phase === "iqama"
-					? `iqāma ${countdownLabel(left)}`
+					? hero.event.friday
+						? countdownLabel(left)
+						: `iqāma ${countdownLabel(left)}`
 					: countdownLabel(left);
 		if (row.count.textContent !== text) row.count.textContent = text;
 		if (row.count.dataset.phase !== phase) row.count.dataset.phase = phase;
@@ -431,7 +366,7 @@ function mount(root: HTMLElement): void {
 	}
 
 	function paintCanvas(state: DayState, at: Date): void {
-		if (!renderer) return;
+		if (!(renderer && canvas.clientWidth)) return;
 		const [focus, after] = focusPair(state, at.getTime());
 		const sched = scheduleFor();
 		const cam = cameraAt(at.getTime(), focus, after, sched);
@@ -473,7 +408,7 @@ function mount(root: HTMLElement): void {
 			if (!preview) watchClockStep();
 			const at = now();
 			const state = ensureDay(at);
-			const hero = heroFor(state, at.getTime());
+			const hero = screenHero(state, at.getTime(), config.quietMinutes);
 			const heroKey = hero?.key ?? "tomorrow";
 			const minute = Math.floor(at.getTime() / 60_000);
 			// A new minute, or the large row changing hands between two minute ticks — which a
@@ -488,7 +423,7 @@ function mount(root: HTMLElement): void {
 				paintCanvas(state, at);
 				if (!preview) driftShift(at);
 			}
-			writeCountdown(state, at, hero);
+			writeCountdown(at, hero);
 			writeClock(at);
 			driveCamera(state);
 			if (!preview) maybeReload(state, at);
@@ -650,7 +585,7 @@ function mount(root: HTMLElement): void {
 			/* the screen is still a working prayer-time board without the canvas */
 		}
 	}
-	loadRenderer();
+	if (root.dataset.view !== "stor") loadRenderer();
 
 	/** A wall clock quietly showing the wrong Maghrib is a religious problem, not a
 	 *  cosmetic one, so the screen corrects itself against the server rather than
@@ -687,6 +622,8 @@ function mount(root: HTMLElement): void {
 				probeSkewIn(0);
 				return;
 			}
+			syncStatus =
+				ms === null ? "Ingen kontakt med tidsservern" : `${Math.round(ms / 1000)} s avvikelse`;
 			if (ms === null) skewFailures += 1;
 			else {
 				skewFailures = 0;
@@ -714,9 +651,17 @@ function mount(root: HTMLElement): void {
 		probeSkewIn(0);
 	}
 
-	if (preview) document.querySelector<HTMLElement>(".ms-fullscreen")?.remove();
+	if (preview) document.querySelector(".ms-tools")?.remove();
 
 	runTick();
+	if (
+		!preview &&
+		hash.length > 1 &&
+		valid &&
+		!scheduleIssue &&
+		new URLSearchParams(incoming).get("ort")
+	)
+		storeHash(incoming);
 	if (!preview) {
 		applySkew();
 		// ...and again every hour (applySkew books its own next run), because a single boot-time
@@ -726,7 +671,31 @@ function mount(root: HTMLElement): void {
 		// is wrong enough never reaches its reload minute at all. Those are precisely the screens
 		// whose clock is drifting. The probe is one GET of this page, past the cache, so its Date
 		// header is the server's time now rather than a stored copy's.
-		keepAwake();
+		keepAwake((status) => {
+			wakeStatus = status;
+		});
+		const button = document.querySelector<HTMLButtonElement>(".ms-info");
+		const dialog = document.querySelector<HTMLDialogElement>(".ms-diagnostics");
+		const showInfo = () => {
+			if (!dialog) return;
+			const details = dialog.querySelector("p");
+			if (details)
+				details.textContent = [
+					`Ort · ${config.ortName}`,
+					`Beräkning · ${methodLabel(config.settings)} / ${madhabLabel(config.settings)}`,
+					`Klocka · ${syncStatus}`,
+					`Nätverk · ${navigator.onLine ? "Ansluten" : "Offline"}`,
+					`Håll skärmen vaken · ${wakeStatus}`,
+					`Helskärm · ${document.fullscreenElement ? "Ja" : "Nej"}`,
+					`Senast laddad · ${started}`,
+				].join("\n");
+			dialog.showModal();
+		};
+		button?.addEventListener("click", showInfo);
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "i" && !e.ctrlKey && !e.metaKey && !e.altKey && !dialog?.open) showInfo();
+		});
+
 		hideCursorWhenIdle();
 		wireFullscreen(root);
 	}
@@ -938,6 +907,7 @@ async function probeSkew(): Promise<number | null> {
 			signal: AbortSignal.timeout(5000),
 		});
 		const t1 = Date.now();
+		if (!res.ok) return null;
 		const header = res.headers.get("date");
 		if (header === null) return null;
 		const server = Date.parse(header);
@@ -948,7 +918,7 @@ async function probeSkew(): Promise<number | null> {
 	}
 }
 
-function keepAwake(): void {
+function keepAwake(report: (status: string) => void): void {
 	if (!("wakeLock" in navigator)) return;
 	let held: WakeLockSentinel | null = null;
 	let pending = false;
@@ -962,13 +932,22 @@ function keepAwake(): void {
 		pending = true;
 		try {
 			held = await navigator.wakeLock.request("screen");
+			report("Aktiv");
 			backoff = 5000;
 			// The lock is dropped automatically whenever the page hides, and nothing
 			// re-takes it for you.
-			held.addEventListener("release", () => window.setTimeout(take, 1000), { once: true });
+			held.addEventListener(
+				"release",
+				() => {
+					report("Pausad");
+					window.setTimeout(take, 1000);
+				},
+				{ once: true },
+			);
 		} catch {
 			// Backed off rather than retried tight: a browser that refuses the lock while
 			// the panel is asleep would otherwise spin for as long as it stays asleep.
+			report("Nekad");
 			backoff = Math.min(backoff * 2, 300_000);
 			window.setTimeout(take, backoff);
 		} finally {
@@ -1023,9 +1002,7 @@ function wireFullscreen(root: HTMLElement): void {
 			// its own navigation bar across the bottom of the wall.
 			else await root.closest("main")?.requestFullscreen({ navigationUI: "hide" });
 		} catch {
-			// A browser may refuse — an iframe without allowfullscreen, or a gesture it
-			// did not trust. The screen is perfectly usable windowed, and the setup page
-			// says so rather than leaving the mosque with a button that does nothing.
+			btn.textContent = "Helskärm nekades. Försök igen";
 		}
 	});
 }

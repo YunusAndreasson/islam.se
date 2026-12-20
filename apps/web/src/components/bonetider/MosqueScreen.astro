@@ -211,7 +211,8 @@ const lights = getMosques().map((m) => [Number(m.lng.toFixed(3)), Number(m.lat.t
 		   in the middle of the screen. The wall now loads its own wide coastline
 		   (map-detail.ts, clipped to lon −26…46), so the stage takes every
 		   remaining pixel and runs to the edges (see .ms-stage). */
-		grid-template-columns: minmax(0, 30cqw) minmax(0, 1fr);
+		--pane: max(32cqw, 56cqh);
+		grid-template-columns: minmax(0, var(--pane)) minmax(0, 1fr);
 		grid-template-rows: auto auto minmax(0, 1fr) auto;
 		grid-template-areas:
 			"id    stage"
@@ -602,7 +603,7 @@ const lights = getMosques().map((m) => [Number(m.lng.toFixed(3)), Number(m.lat.t
 		z-index: 1;
 		inset-block: -24px;
 		inset-inline-start: -24px;
-		inline-size: calc(39cqw + 24px);
+		inline-size: calc(var(--pane) + 9cqw + 24px);
 		background: color-mix(in srgb, var(--screen-bg) 94%, transparent);
 		pointer-events: none;
 	}
@@ -764,5 +765,102 @@ const lights = getMosques().map((m) => [Number(m.lng.toFixed(3)), Number(m.lat.t
 		font-family: var(--font-heading);
 		font-size: var(--ms-micro);
 		color: var(--screen-muted);
+	}
+
+	.ms-mosque, .ms-place {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+		overflow-wrap: anywhere;
+	}
+
+	.ms-place {
+		-webkit-line-clamp: 1;
+	}
+
+	.ms-issue {
+		z-index: 3;
+		background: var(--screen-bg);
+		color: var(--screen-ink);
+		max-inline-size: 92cqw;
+		line-height: 1.1;
+	}
+
+	.ms[data-view="tider"] {
+		--pane: max(46cqw, 60cqh);
+		--ms-lead: 6.6cqh;
+		--ms-display: 10cqh;
+		--ms-meta: 2.8cqh;
+	}
+
+	.ms[data-view="stor"] {
+		--pane: 92cqw;
+	}
+
+	.ms[data-view="stor"] :is(.ms-stage, .ms-pane) {
+		display: none;
+	}
+
+	@media (aspect-ratio >= 6/5) {
+		.ms[data-view="stor"] .ms-rank {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-rows: repeat(2, 1fr);
+			gap: 2cqh 4cqw;
+		}
+
+		.ms[data-view="stor"] .ms-row {
+			display: block;
+			padding-block: 0;
+			align-self: center;
+		}
+
+		.ms[data-view="stor"] .ms-at {
+			text-align: start;
+		}
+
+		.ms[data-view="stor"] .ms-name {
+			font-size: 4.5cqh;
+		}
+
+		.ms[data-view="stor"] .ms-adhan {
+			font-size: 9.5cqh;
+		}
+
+		.ms[data-view="stor"] .ms-iqama {
+			font-size: 3.8cqh;
+		}
+
+		.ms[data-view="stor"] .ms-sv {
+			display: none;
+		}
+
+		.ms[data-view="stor"] .ms-row[data-next="1"] {
+			color: var(--screen-brass);
+		}
+	}
+
+	/* A narrow panel gives its full width to the timetable. */
+	@media (aspect-ratio < 6/5) {
+		.ms[data-view] {
+			--pane: 88cqw;
+			--ms-row: min(4cqh, 6.6cqw);
+			--ms-title: min(4.88cqh, 7.6cqw);
+			--ms-meta: min(2.6cqh, 4.6cqw);
+			--ms-micro: min(2cqh, 3.5cqw);
+			--ms-lead: min(6cqh, 9cqw);
+			--ms-display: min(9cqh, 14cqw);
+			padding-inline: 6cqw;
+		}
+
+		.ms-stage, .ms-pane {
+			display: none;
+		}
+
+		.ms-qr {
+			inline-size: min(8cqh, 14cqw);
+			block-size: auto;
+		}
 	}
 </style>

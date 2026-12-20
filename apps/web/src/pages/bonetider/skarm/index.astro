@@ -88,19 +88,17 @@ const crumbs = [
 					aria-describedby="sk-mosque-status"
 				/>
 				<datalist id="sk-mosques"></datalist>
-				{/* What the preview beside it is showing, and why. Empty it says the wall is a
-				    stand-in; with text that matches nothing it says so, because the builder then
-				    quietly keeps the last place it had and the preview looks perfectly plausible. */}
 				<p class="sk-status" id="sk-mosque-status" aria-live="polite"></p>
 
 				<details class="sk-fold sk-fold--manual disclosure disclosure--smooth">
 					<summary>
-						<span class="sk-fold-label">Saknas er moské i listan?</span>
+						<span class="sk-fold-label">Ange ort eller ändra namn</span>
 					</summary>
 					<div class="sk-fold-body">
+						<p class="sk-hint">Om du anger en ort ersätter den vald moské. Väljer du en ny moské fylls namn och plats i på nytt.</p>
 						<label class="sk-field">
 							<span>Ort</span>
-							<input type="search" id="sk-ort" list="sk-orter" placeholder="t.ex. Göteborg" autocomplete="off" />
+							<input type="search" id="sk-ort" aria-describedby="sk-mosque-status" list="sk-orter" placeholder="t.ex. Göteborg" autocomplete="off" />
 							<datalist id="sk-orter"></datalist>
 						</label>
 						<label class="sk-field">
@@ -118,6 +116,23 @@ const crumbs = [
 			{/* The payoff, kept in view. It is the live display page, not a mock-up of it:
 			    what the mosque is looking at while it configures IS the wall. */}
 			<aside class="sk-wall" aria-label="Förhandsvisning och länk">
+				<div class="sk-controls">
+					<label>Visning
+						<select id="sk-view">
+							<option value="karta">Karta</option>
+							<option value="tider">Bönetider</option>
+							<option value="stor">Stor text</option>
+						</select>
+					</label>
+					<label>Förhandsvisning
+						<select id="sk-ratio">
+							<option value="16/9">16:9</option>
+							<option value="4/3">4:3</option>
+							<option value="9/16">Stående</option>
+						</select>
+					</label>
+					<button type="button" class="pill" id="sk-expand">Förstora</button>
+				</div>
 				<div class="sk-preview">
 					<iframe id="sk-frame" title="Förhandsvisning av skärmen" src="/bonetider/skarm/visa/"></iframe>
 				</div>
@@ -126,13 +141,20 @@ const crumbs = [
 				    ONTO the wall — the link gets there by being pasted on whatever drives the
 				    screen, or by casting this tab. The code that IS worth printing lives on
 				    the screen itself, pointing at the app. */}
+				<p class="sk-hint" id="sk-warning" role="status"></p>
+				<p class="sk-hint" id="sk-fit" role="status"></p>
 				<div class="sk-go">
-					<a class="pill pill--primary sk-primary" id="sk-open" href="/bonetider/skarm/visa/" target="_blank" rel="noopener">
+					<a class="pill pill--primary sk-primary" id="sk-open" aria-disabled="true" target="_blank" rel="noopener">
 						Öppna skärmen
 					</a>
-					<button type="button" class="pill sk-secondary" id="sk-copy">Kopiera länk</button>
+					<button type="button" class="pill sk-secondary" id="sk-copy" disabled>Kopiera länk</button>
 				</div>
 				<p class="sk-url" id="sk-url"></p>
+				<details class="sk-fold disclosure">
+					<summary><span class="sk-fold-label">Visa på tv</span></summary>
+					<p class="sk-hint">Kopiera länken till tv:ns webbläsare eller öppna skärmen på en dator och casta fliken. Välj Helskärm. Spara hela länken som bokmärke eller startsida för automatisk öppning när webbläsaren startar.</p>
+					<p class="sk-hint">Kontrollera tv:ns viloläge. Tryck på i eller välj Status för att kontrollera klocka och anslutning. När ni ändrar tiderna behöver tv:n den nya länken.</p>
+				</details>
 			</aside>
 
 			<section class="sk-tune" aria-labelledby="sk-h-tune">
@@ -144,20 +166,25 @@ const crumbs = [
 						<span class="sk-fold-value" id="sk-sum-iqama"></span>
 					</summary>
 					<div class="sk-fold-body">
-						<p class="sk-hint">Minuter efter böneutropet, eller ett klockslag, till exempel 21:00.</p>
+						<p class="sk-hint">Ange 1–180 minuter efter böneutropet eller ett klockslag, till exempel 21:00. Kontrollera fasta tider när årstiden ändras.</p>
 						<div class="sk-iqama">
 							{
 								IQAMA_KEYS.map((key) => (
-									<label class="sk-iq">
-										<span>{iqamaLabels[key]}</span>
-										<input type="text" inputmode="numeric" data-iqama={key} size="5" />
-									</label>
+									<div class="sk-iq">
+										<label for={`sk-mode-${key}`}>{iqamaLabels[key]}</label>
+										<select id={`sk-mode-${key}`} data-mode={key}>
+											<option value="offset">Minuter efter</option>
+											<option value="at">Klockslag</option>
+											<option value="off">Ingen iqāma</option>
+										</select>
+										<input aria-label={`Iqāma för ${iqamaLabels[key]}`} type="text" inputmode="numeric" data-iqama={key} size="5" />
+									</div>
 								))
 							}
 						</div>
 						<label class="sk-field sk-field--short">
-							<span>Bönens längd i minuter</span>
-							<input type="number" id="sk-quiet" min="0" max="60" step="1" size="4" />
+							<span>Bönens längd i minuter (0–60)</span>
+							<input type="number" id="sk-quiet" required min="0" max="60" step="1" size="4" />
 						</label>
 					</div>
 				</details>
@@ -193,6 +220,16 @@ const crumbs = [
 						<PrayerSettings mode="detached" />
 					</div>
 				</details>
+			<details class="sk-fold disclosure">
+					<summary><span class="sk-fold-label">Redigera befintlig skärm</span></summary>
+					<label class="sk-field"><span>Skärmlänk</span><input id="sk-import" type="url" autocomplete="off" /></label>
+					<div class="sk-controls">
+						<button class="pill" type="button" id="sk-load">Läs in länk</button>
+						<button class="pill" type="button" id="sk-reset">Börja om</button>
+					</div>
+					<p id="sk-import-status" role="status" class="sk-hint"></p>
+				</details>
+				<p class="sk-hint" id="sk-draft"></p>
 			</section>
 		</div>
 
@@ -432,18 +469,67 @@ const crumbs = [
 		color: var(--text-quiet);
 	}
 
-	/* The five on one line, in prayer order — the row the fold's own summary already
-	   prints as »15 · 15 · 15 · 5 · 15 min«. auto-fit broke them three and two, which set
-	   Fajr, Ẓuhr and ʿAṣr apart from the evening as if that grouping meant something. */
-	.sk-iqama {
+	.sk-iq input:invalid, .sk-field input:invalid {
+		border-color: var(--color-text);
+		outline: 1px solid var(--color-text);
+	}
+
+	.sk-controls, .sk-iq {
+		display: flex;
+		flex-flow: row wrap;
+		align-items: center;
+		gap: var(--space-control);
+		margin-block: var(--space-control);
+		font-family: var(--font-heading);
+		font-size: var(--step--1);
+	}
+
+	.sk-controls label {
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 0.5rem;
-		margin-block-start: var(--space-control);
+		gap: 0.25rem;
+	}
+
+	.sk-controls select, .sk-iq select {
+		border: var(--border-row);
+		border-radius: var(--radius-sm);
+		padding: 0.5rem;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font: inherit;
+	}
+
+	.sk-iq label {
+		flex: 1;
 	}
 
 	.sk-iq input {
-		padding-inline: 0.45rem;
+		inline-size: 5rem;
+	}
+
+	.sk-go [aria-disabled="true"], .sk-go button:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+
+	.sk-wall:fullscreen {
+		background: var(--color-bg);
+		overflow: auto;
+		padding: var(--space-control);
+		max-inline-size: none;
+	}
+
+	.sk-wall:fullscreen > :is(.sk-go, .sk-url, details) {
+		display: none;
+	}
+
+	.sk-preview {
+		margin-inline: auto;
+		max-inline-size: calc(76dvh * var(--ratio, 16 / 9));
+		aspect-ratio: var(--ratio, 16 / 9);
+	}
+
+	#sk-warning:empty, #sk-fit:empty, .sk-url:empty {
+		display: none;
 	}
 
 	/* PrayerSettings closes with »Aktiva inställningar: Muslim World League · Standard«,
@@ -481,7 +567,7 @@ const crumbs = [
 
 	/* 16:9, so the preview is the wall and not an approximation of it. */
 	.sk-preview {
-		aspect-ratio: 16 / 9;
+
 		border: var(--border-row);
 		border-radius: var(--radius-md);
 		overflow: hidden;

@@ -114,9 +114,9 @@ export function wireAllSettingsForms(root: ParentNode = document): void {
 	for (const form of root.querySelectorAll<HTMLFormElement>(".bt-settings")) wireSettingsForm(form);
 }
 
-export function setScreenSettings(form:HTMLFormElement, settings:PrayerSettings):void {
- if(modeOf(form)!=="detached")return;
- wireSettingsForm(form,settings);
- drafts.set(form,cloneSettings(settings));
- paintSettingsForm(form,settings);
+export function setScreenSettings(form: HTMLFormElement, settings: PrayerSettings): void {
+	if (modeOf(form) !== "detached") return;
+	wireSettingsForm(form, settings);
+	drafts.set(form, cloneSettings(settings));
+	paintSettingsForm(form, settings);
 }

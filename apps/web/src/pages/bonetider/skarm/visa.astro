@@ -9,7 +9,14 @@ import Screen from "../../../layouts/Screen.astro";
 <Screen title="Moskéskärm">
 	<main class="ms-frame">
 		<MosqueScreen />
-		<button class="ms-fullscreen" type="button">Helskärm</button>
+		<div class="ms-tools">
+			<button class="ms-info" type="button" aria-haspopup="dialog">Status</button>
+			<button class="ms-fullscreen" type="button">Helskärm</button>
+		</div>
+		<dialog class="ms-diagnostics" aria-label="Skärmens status">
+			<p></p>
+			<form method="dialog"><button>Stäng</button></form>
+		</dialog>
 	</main>
 </Screen>
 
@@ -21,14 +28,26 @@ import Screen from "../../../layouts/Screen.astro";
 		overflow: hidden;
 	}
 
-	/* The only control on the screen. It fades out with the cursor, because a wall
-	   display has no pointer and a button hanging in the corner for six months is
-	   furniture — but a browser will only grant fullscreen from a real gesture, so it
-	   cannot simply be asked for on load. */
-	.ms-fullscreen {
+	.ms-tools {
 		position: absolute;
-		inset-block-start: 1rem;
-		inset-inline-end: 1rem;
+		inset-block-start: 1cqh;
+		inset-inline-end: 1cqw;
+		display: flex;
+		gap: 0.4rem;
+		z-index: 3;
+	}
+
+	.ms-diagnostics {
+		margin: auto;
+		background: var(--screen-bg);
+		color: var(--screen-ink);
+		border: 1px solid var(--screen-muted);
+		border-radius: var(--radius-md);
+		padding: 1.5rem;
+		white-space: pre-line;
+	}
+
+	.ms-frame button {
 		padding: 0.55rem 1rem;
 		border: 1px solid color-mix(in srgb, var(--screen-muted, #c1c6d4), transparent 60%);
 		border-radius: var(--radius-pill);
@@ -42,35 +61,17 @@ import Screen from "../../../layouts/Screen.astro";
 		transition: opacity 400ms ease;
 	}
 
-	:global(body[data-idle="1"]) .ms-fullscreen {
+	:global(body[data-idle="1"]) .ms-tools button:not(:focus-visible) {
 		opacity: 0;
 		pointer-events: none;
 	}
 
-	/* In fullscreen the way out is Esc, which the browser owns and announces itself, so
-	   the button goes. `pointer-events: none` with it: opacity alone left an invisible
-	   but still clickable target in the corner of the wall — a control nobody can see
-	   and anybody can hit. */
-	:global(body:fullscreen) .ms-fullscreen,
 	.ms-frame:fullscreen .ms-fullscreen {
-		opacity: 0;
-		pointer-events: none;
+		display: none;
 	}
 
-	/* …except for whoever is actually reaching for it. Every hiding rule above is repeated
-	   here with :focus-visible so this one out-specifies each of them — written out rather
-	   than relying on source order, because Astro adds its scope attribute per compound
-	   selector and a shorter override silently lost to `.ms-frame:fullscreen .ms-fullscreen`.
-	   Measured: focused in fullscreen, the button computed opacity 0.
-	   A control that can be focused and fired with Enter but cannot be seen fails WCAG
-	   2.4.7, and on a remote it is the only way to reach the screen's one control at all. */
-	.ms-fullscreen:focus-visible,
-	:global(body:fullscreen) .ms-fullscreen:focus-visible,
-	.ms-frame:fullscreen .ms-fullscreen:focus-visible,
-	:global(body[data-idle="1"]) .ms-fullscreen:focus-visible {
-		opacity: 1;
-		pointer-events: auto;
-		outline: 2px solid var(--screen-ink, #e8e3d8);
+	.ms-frame button:focus-visible {
+		outline: 2px solid var(--screen-ink);
 		outline-offset: 3px;
 	}
 
