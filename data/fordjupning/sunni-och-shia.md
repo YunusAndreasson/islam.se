@@ -3,7 +3,7 @@ title: "Sunni och shia: skillnaderna, källorna och läget i Sverige"
 term: "Sunni och shia"
 description: "Vem skulle leda muslimerna efter Muhammeds död år 632? Oenigheten om efterträdaren fick med tiden följder också för vilka berättelser om profeten som sunniter och shiiter litar på."
 seoDescription: "Vad skiljer sunni från shia? Imamatet, hadithkanon och rättsreglerna, och hur frågan hanteras i svensk rätt och i svenska trossamfund."
-blurb: "Imamatet, de fyra hadithböckerna mot de sex, och en svensk stat som tvingats döma"
+blurb: "Splittringen började med frågan om vem som skulle leda muslimerna efter Muhammeds död."
 publishedAt: "2026-08-18T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:

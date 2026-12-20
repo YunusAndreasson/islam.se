@@ -3,7 +3,7 @@ title: "Äktenskapet i islam: kontraktet, rätten och svensk praxis"
 term: "Äktenskapet"
 description: "Ett par kan ha gift sig i en moské utan att vigseln gäller i Sverige. Det omvända problemet uppstår när tingsrätten har dömt till skilsmässa men makarna fortfarande räknas som gifta enligt islamisk rätt."
 seoDescription: "Vad äktenskapet är i islam: koranverserna, rättsskolornas oenighet om målsman och villkor, mahr i svensk domstol och lagarna 2019–2026."
-blurb: "Nikah är ett avtal som ingås inför vittnen och mot en brudgåva till hustrun själv"
+blurb: "En vigsel i en moské gäller inte alltid enligt svensk lag."
 publishedAt: "2026-07-30T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

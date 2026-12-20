@@ -3,7 +3,7 @@ title: "Muslimsk begravning: riter, rättsskolor och svensk lag"
 term: "Muslimsk begravning"
 description: "Före begravningsbönen tvättas den döda kroppen och sveps i tyg. I Sverige har en av de stora tvisterna om muslimska begravningar gällt vem som ska betala för särskilda gravplatser."
 seoDescription: "Vad muslimsk begravning kräver, hur rättsskolorna skiljer sig åt och hur riten möter svensk begravningslag, kremering och gravrätt."
-blurb: "Tvagningen, svepningen, gravens riktning och krocken med kista och kremering"
+blurb: "Så går det till när den döde tvättas, sveps i tyg och läggs i graven."
 publishedAt: "2026-09-02T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:

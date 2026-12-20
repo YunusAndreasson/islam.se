@@ -3,7 +3,7 @@ title: "Bönen i islam: fem tider, rättsskolorna och svensk sommarnatt"
 term: "Bönen"
 description: "Solen visar när det är dags att be. Men rättsskolorna läser skuggornas längd på olika sätt, och i norra Sverige kan det gå veckor mellan två solnedgångar."
 seoDescription: "Bönen (salat) i islam: Koranens verser, de fem tiderna, rättsskolornas oenighet, bön på arbetstid i svensk rätt och bönetider vid höga breddgrader."
-blurb: "Fem tider, fyra rättsskolor och den svenska sommarnatt då kvällsrodnaden aldrig slocknar"
+blurb: "Rättsskolorna är oense om hur lång skuggan ska vara när tiden för eftermiddagsbönen börjar."
 publishedAt: "2026-11-06T00:00:00Z"
 keywords:
   - "bön islam"

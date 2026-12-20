@@ -486,7 +486,7 @@ const figureBlocks = await figureJsonLd(
 			// shown as the end matter's kicker. Where the notes stand in the margin
 			// (65rem and up) the whole block is hidden, label and all.
 			const label = footnotes.querySelector("#footnote-label");
-			if (label) label.className = "label home-kicker home-kicker--head";
+			if (label) label.className = "label home-kicker";
 		}
 		// Swipe between articles — guarded so it can't collide with the OS edge
 		// back-gesture, multi-touch, slow drags or text-selection drags.

@@ -97,17 +97,10 @@
 	padding-block: 0.7rem;
 }
 
-/* Use the text baseline for the row, keeping the decorative dot centered. */
 :is(.nyhetsremsa-huvud, .nyheter-huvud) .home-kicker {
-	align-items: baseline;
+	margin: 0;
 }
 
-:is(.nyhetsremsa-huvud, .nyheter-huvud) .home-kicker::before {
-	align-self: center;
-}
-
-.nyhetsremsa-huvud .home-kicker,
-.nyheter-huvud .home-kicker,
 .nyheter-indexlista h3 {
 	margin: 0;
 	font: 600 var(--step-0) / 1.2 var(--font-display);

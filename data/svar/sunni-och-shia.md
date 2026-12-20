@@ -1,7 +1,7 @@
 ---
 title: "Vad är skillnaden mellan sunni och shia?"
 question: "Vad är skillnaden mellan sunni och shia?"
-description: "Sunni och shia läser samma Koran och ber mot samma Kaba – ändå går en skiljelinje sedan år 632: vem hade rätt att leda muslimerna efter profeten, och vad blev tvisten sedan?"
+description: "Sunniter och shiiter har olika syn på vem som hade rätt att efterträda profeten Muhammed. Båda läser samma Koran och ber mot samma Kaba."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

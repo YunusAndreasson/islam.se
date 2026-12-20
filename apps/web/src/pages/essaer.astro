@@ -142,7 +142,7 @@ const lengthFilterItems = [
 	<div id="by-year" hidden>
 		{yearGroups.map(([year, essays]) => (
 			<section class="archive-section page-section" id={`essay-year-${year}`} aria-labelledby={`essay-year-${year}-kicker`}>
-				<Kicker form="head" as="h2" id={`essay-year-${year}-kicker`}>{year}</Kicker>
+				<Kicker as="h2" id={`essay-year-${year}-kicker`}>{year}</Kicker>
 				<EssayList articles={essays} showReadFlag showMinutesAttr />
 			</section>
 		))}

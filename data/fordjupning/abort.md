@@ -3,7 +3,7 @@ title: "Abort i islam: 120-dagarsgränsen och svensk abortlag"
 term: "Abort"
 description: "De 120 dagar som ofta nämns i islamisk rätt och de 18 veckorna i svensk abortlag räknas från olika tidpunkter. Även bland muslimska jurister råder det delade meningar om i vilka fall ett ingrepp är tillåtet före dag 120."
 seoDescription: "Vad Koranen, haditherna och de fyra rättsskolorna säger om abort, och hur det förhåller sig till abortlagen 1974:595 och gränsen vid vecka 18."
-blurb: "Den klassiska gränsen går vid dagen då själen blåses in, den svenska vid vecka 18"
+blurb: "De 120 dagar som ofta nämns i islamisk rätt och svensk lags 18 veckor räknas från olika tidpunkter."
 publishedAt: "2026-08-01T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

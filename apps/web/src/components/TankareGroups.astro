@@ -80,7 +80,7 @@ const STROKE = { 1: 1, 2: 1.75, 3: 2.75 } as const;
 	>
 		{opening ? (
 			<>
-				<Kicker form="head" as="h2" class="tankare-kicker" id="tankare-home-kicker">Tänkare</Kicker>
+				<Kicker as="h2" class="tankare-kicker" id="tankare-home-kicker">Tänkare</Kicker>
 				{/* The Tänkare page's own ingress, and then what the drawing draws: lines
 				    with no caption are ornament, and this is the one place the archive
 				    says what the essays do. */}
@@ -173,9 +173,7 @@ const STROKE = { 1: 1, 2: 1.75, 3: 2.75 } as const;
 			<MarkDot class="tankare-mark" />
 			{groups.map((group) => (
 				<div class="tankare-group">
-					{/* Each tradition's name heads its list, so it is a kicker in the head
-					    form (DESIGN.md, »A kicker has one of two jobs«). */}
-					<Kicker form="head" class="tankare-group-label">{group.label}</Kicker>
+					<Kicker class="tankare-group-label">{group.label}</Kicker>
 					<ul class="tankare-list">
 						{group.items.map((t) => (
 							<li class="tankare-row">

@@ -170,7 +170,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 				    is near-verbatim the body's opening sentence — it would have read
 				    as an immediate repeat.) */}
 				{kicker && (
-					<Kicker form="quiet" href={kicker.href} class="svar-kicker">{kicker.name}</Kicker>
+					<Kicker href={kicker.href} class="svar-kicker">{kicker.name}</Kicker>
 				)}
 				<h1>{data.title}</h1>
 				{/* Answer pages showed no date at all: the line below only rendered when

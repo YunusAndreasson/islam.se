@@ -41,7 +41,7 @@ const description =
 
 	<section id="nyheter-sektion" class="nyheter-sektion" aria-labelledby="nyheter-rubrik" hidden>
 		<div class="nyheter-huvud">
-			<Kicker form="head" as="h2" id="nyheter-rubrik" class="nyheter-omrade">Världen</Kicker>
+			<Kicker as="h2" id="nyheter-rubrik" class="nyheter-omrade">Världen</Kicker>
 			<p id="nyheter-status" class="label nyheter-status" hidden></p>
 		</div>
 		<p id="nyheter-passerad" class="nyheter-passerad" hidden>
@@ -55,7 +55,7 @@ const description =
 	</section>
 
 	<nav class="nyheter-vidare page-section" aria-labelledby="nyheter-vidare-rubrik">
-		<Kicker form="head" as="h2" id="nyheter-vidare-rubrik">Vidare på islam.se</Kicker>
+		<Kicker as="h2" id="nyheter-vidare-rubrik">Vidare på islam.se</Kicker>
 		<OnwardLinks items={destinations(["/svar/", "/fordjupning/"])} />
 	</nav>
 

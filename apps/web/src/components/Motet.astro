@@ -56,7 +56,7 @@ const columns = [
 {
 	columns.length > 0 && (
 		<section class:list={["motet", isEncounter && "motet--axis"]} aria-labelledby="motet-head">
-			<Kicker form="head" as="h2" id="motet-head">
+			<Kicker as="h2" id="motet-head">
 				{isEncounter ? "Mötet" : "Tänkare"}
 			</Kicker>
 
@@ -85,7 +85,7 @@ const columns = [
 		margin-block-end: var(--space-unit);
 	}
 
-	/* The heading is a kicker in the head form, as the end matter's others are
+	/* The heading is a kicker, as the end matter's others are
 	   (»Nästa del«, »Läs vidare«; EssayConnections.astro says why). */
 
 	.motet-cols {

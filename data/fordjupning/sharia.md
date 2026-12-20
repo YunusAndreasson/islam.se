@@ -3,7 +3,7 @@ title: "Sharia: ordets tre betydelser och vad svensk rätt tillåter"
 term: "Sharia"
 description: "Guds uppenbarade väg, juristernas oeniga uttolkning av den, och ett fåtal moderna staters strafflagar från 1979 och framåt – tre olika saker under samma ord. Fyra regler i svensk rätt gör religiösa normer omöjliga att binda någon vid mot dennes vilja."
 seoDescription: "Sharia betyder vägen till vattenkällan. Här reds ordets tre betydelser ut, med källtexterna, rättsskolornas oenighet och svensk rättspraxis."
-blurb: "Ordets tre betydelser, rättsskolornas oenighet och de fyra spärrarna i svensk rätt"
+blurb: "I debatten kan samma ord beteckna både Guds vägledning och en stats strafflag."
 publishedAt: "2026-09-05T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:

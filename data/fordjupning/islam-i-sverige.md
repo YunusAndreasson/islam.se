@@ -3,7 +3,7 @@ title: "Islam i Sverige: historien från vikingatiden till i dag"
 term: "Islam i Sverige"
 description: "De arabiska silvermynten på Gotland vittnar om handel. För att hitta de första muslimska församlingarna i Sverige får man söka betydligt närmare vår egen tid, bland föreningsstadgar och mötesprotokoll."
 seoDescription: "Islams historia i Sverige: vikingatidens kontakter, tatariska sändebud, Karl XII:s fribrev, de första församlingarna 1949 och dagens siffror."
-blurb: "Kontakter som går tolv sekler tillbaka, och en muslimsk närvaro i landet sedan drygt hundra år"
+blurb: "Arabiska silvermynt på Gotland vittnar om handel redan under vikingatiden."
 publishedAt: "2026-09-05T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:
@@ -94,7 +94,7 @@ essays:
   - "fragan-levertin-aldrig-stallde"
 heroEssay: "kompassnalens-moske"
 imageAlt: "En kvinna och ett barn i gul regnoverall går hand i hand förbi en moské mellan två röda bussar."
-imageCaption: "På väg genom staden. AI-genererad illustration av en tänkt svensk gatumiljö."
+imageCaption: "På väg genom staden. Illustration av en svensk gatumiljö."
 ---
 
 **Islam i Sverige** är den religion som i dag utövas av mellan ett par hundra tusen och närmare en miljon människor i landet. Kontakterna med den muslimska världen är äldre än det samlade svenska riket: arabiska silvermynt från 800-talet har grävts upp ur gotländsk jord i tiotusental. Den första lokal som fick heta moské invigdes 1974.

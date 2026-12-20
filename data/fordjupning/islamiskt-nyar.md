@@ -3,7 +3,7 @@ title: "Det islamiska nyåret: 1 muharram, hijrakalendern och ashura"
 term: "Det islamiska nyåret"
 description: "Ingen text i Koranen eller haditherna nämner en nyårsdag. Tideräkningen är kalifen Umars administrativa beslut, och det bruk källorna föreskriver i muharram är fastan på ashura, den tionde."
 seoDescription: "1 muharram inleder hijraåret. Om Umars kalenderbeslut, muharrams helgd, ashura och det islamiska nyårets ställning i svensk rätt."
-blurb: "Umars kalenderbeslut, muharrams helgd och ashurafastan"
+blurb: "Det var kalifen Umar som bestämde från vilket år muslimerna skulle räkna tiden."
 publishedAt: "2026-09-02T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:

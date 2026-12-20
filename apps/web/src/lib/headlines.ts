@@ -20,7 +20,7 @@ export const headlines = new Map<string, string>([
 	["Frågan Levertin aldrig ställde", "Levertin fann gudslängtan hos Lucretius"],
 	["Goliat var också ett barn", "Vad händer med David när han får makten?"],
 	["Guden som bokför", "Linné förde bok över synd och straff"],
-	["Guden som gick sönder", "Vem ska trösta passagerarna när miman dör i Aniara?"],
+	["Guden som gick sönder", "I Aniara blir maskinen en gud"],
 	["Kompassnålens moské", "Kyrkan mitt i byn och moskén vänd mot Mecka"],
 	["Lagen ingen skrev", "Strindbergs misstro mot lagstiftaren"],
 	["Längtan heter ångest", "Ibn Qayyim om faran i att sluta känna ånger"],
@@ -37,6 +37,7 @@ export const headlines = new Map<string, string>([
 	["Kallocain: sanningen under tvång", "I Kallocain blir tankarna statens egendom"],
 	["Sībawayhs brytning", "Sībawayhs språkfel och den arabiska grammatiken"],
 	["Själens infärgning", "Ett försvar för utantilläsningen"],
+	["425 gram kaffe till Göteborg", "År 1685 kom 425 gram kaffe till Göteborg"],
 	["Koranen mellan pergament och minne", "Hur Koranen bevarades i skrift och i minnet"],
 	["Slit den och nöt ut den", "Hur länge ska ett plagg hålla?"],
 	["Du ligger vaken för att du vill ha kontroll", "Sömnen kräver tillit"],
@@ -87,10 +88,7 @@ export const headlines = new Map<string, string>([
 		"Det islamiska nyåret: 1 muharram, hijrakalendern och ashura",
 		"Det islamiska nyåret och fastan i muharram",
 	],
-	[
-		"Jihad: källorna, rättsläran och den svenska debatten",
-		"Jihad i den islamiska rättstraditionen",
-	],
+	["Jihad: källorna, rättsläran och den svenska debatten", "Vad de rättslärda menar med jihad"],
 	[
 		"Kaba – Guds hus i Mecka: källor, rätt och svensk praxis",
 		"Därför vänder sig muslimer mot Kaba i Mecka",
@@ -108,7 +106,10 @@ export const headlines = new Map<string, string>([
 		"Moskén i islam och i Sverige: källor, lag och böneutrop",
 		"Moskén och rätten till böneutrop i Sverige",
 	],
-	["Profeten Muhammed: liv, källor och svensk rättspraxis", "Profeten Muhammeds liv och föredöme"],
+	[
+		"Profeten Muhammed: liv, källor och svensk rättspraxis",
+		"Vilka av profeten Muhammeds handlingar ska muslimer efterlikna?",
+	],
 	["Muslimsk begravning: riter, rättsskolor och svensk lag", "En muslimsk begravning i Sverige"],
 	[
 		"Ramadan: fastan, källorna och de svenska dygnen",
@@ -123,10 +124,13 @@ export const headlines = new Map<string, string>([
 		"Sunni och shia: skillnaderna, källorna och läget i Sverige",
 		"Hur splittringen mellan sunni och shia växte fram",
 	],
-	["Tvagning i islam: wudu, ghusl, tayammum och svensk praxis", "Tvagningen inför bönen"],
+	[
+		"Tvagning i islam: wudu, ghusl, tayammum och svensk praxis",
+		"När behöver man förnya tvagningen inför bönen?",
+	],
 	[
 		"Muslimska uttryck och fraser: bismillah, inshallah, mashallah",
-		"Bismillah och andra uttryck i muslimers vardag",
+		"Vad betyder bismillah, inshallah och wallah?",
 	],
 	// svar
 	[

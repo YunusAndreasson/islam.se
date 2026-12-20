@@ -70,7 +70,7 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 	<aside class="essay-connections" aria-label="Läs vidare och sammanhang">
 		{nextParts.map(({ series, next, article }) => (
 			<div class="ec-next">
-				<Kicker form="head" as="h2">Nästa del</Kicker>
+				<Kicker as="h2">Nästa del</Kicker>
 				{article ? (
 					<LeadPackage article={article} label={`Del ${series.part + 1} av ${series.parts} · ${series.title}`} />
 				) : (
@@ -145,7 +145,7 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 		border-block-start: var(--border-rule);
 	}
 
-	/* THE END MATTER'S HEADINGS are kickers in the head form, behind the brass point, as
+	/* THE END MATTER'S HEADINGS are kickers, behind the brass point, as
 	   an answer's and a fördjupning's are: one grammar for the foot of every reading page
 	   (DESIGN.md, »One grammar off the front page«). The kicker brings its own
 	   group-space. Each block after the first opens a section space under the one

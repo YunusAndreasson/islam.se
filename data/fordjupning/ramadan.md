@@ -3,7 +3,7 @@ title: "Ramadan: fastan, källorna och de svenska dygnen"
 term: "Ramadan"
 description: "Under ramadan börjar fastan i gryningen och bryts vid solnedgången. När fastemånaden infaller på sommaren kan den som bor i Gällivare få vänta i flera veckor på att solen ska gå ned."
 seoDescription: "Vad Koranen och hadith säger om ramadan, hur rättsskolorna skiljer sig, och hur svenska moskéer, domstolar och vård hanterar fastan."
-blurb: "Vad som händer med en fasta mätt i gryningar när gryningen uteblir"
+blurb: "I Gällivare kan det gå veckor mellan två solnedgångar. När bryter man då fastan?"
 publishedAt: "2026-07-31T00:00:00Z"
 updatedAt: "2026-11-07T00:00:00Z"
 keywords:

@@ -1,7 +1,7 @@
 ---
 title: "Vad säger islam om Big Bang? Koranen och skapelsen"
 question: "Vad säger islam om Big Bang?"
-description: "Koranen har kallats en Big Bang-profetia – men klassisk islam drar en mer oväntad slutsats om universums början, och om vem som egentligen tände smällen."
+description: "En muslim kan tro att Gud skapade universum och samtidigt godta Big Bang som en förklaring till hur det uppstod."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

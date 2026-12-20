@@ -1,7 +1,7 @@
 ---
 title: "Vad säger islam om Jesus (Isa)? En av Guds sändebud"
 question: "Vad säger islam om Jesus (Isa)?"
-description: "Islam vördar Jesus som en av sina största profeter – men förnekar både korsfästelsen och att han var Guds son. Vad lär Koranen och sunna egentligen om Isa?"
+description: "Muslimer vördar Jesus som en av Guds främsta profeter. Enligt Koranen är han inte Guds son och blev heller inte korsfäst."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

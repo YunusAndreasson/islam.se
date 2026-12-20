@@ -12,7 +12,7 @@ interface Props {
 	crumbs?: Crumb[];
 	/** For a script or a section that names the page by its title. */
 	titleId?: string;
-	/** The kind of page, over its title (Kicker's quiet form), as an essay's ämne. */
+	/** The kind of page, over its title, as an essay's ämne. */
 	kicker?: string;
 	kickerHref?: string;
 }
@@ -25,7 +25,7 @@ const meta = Astro.slots.has("meta");
 
 <header class:list={["page-head", sectionHeading && "page-head--section"]}>
 	{crumbs && <Breadcrumb items={crumbs} />}
-	{kicker && <Kicker form="quiet" href={kickerHref} class="page-head-kicker">{kicker}</Kicker>}
+	{kicker && <Kicker href={kickerHref} class="page-head-kicker">{kicker}</Kicker>}
 	<h1 class="page-head-title" id={titleId}>{Astro.slots.has("title") ? <slot name="title" /> : title}</h1>
 	{meta && <p class="meta-line page-head-meta"><slot name="meta" /></p>}
 	{ingress && <p class="lead lead--page"><slot /></p>}

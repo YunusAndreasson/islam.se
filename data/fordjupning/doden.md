@@ -3,7 +3,7 @@ title: "Döden i islam: källorna, riten och svensk praxis"
 term: "Döden"
 description: "I haditherna berättas det om två änglar som frågar ut den döde i graven. Bland muslimska teologer har det länge rått delade meningar om hur de koranverser som brukar anföras som stöd för berättelserna ska läsas."
 seoDescription: "Döden i islam: koranverserna, gravens mellantillstånd, rättsskolornas skillnader i begravningsriten och konflikterna med svensk begravnings- och obduktionslag."
-blurb: "Sverige har bland världens längsta väntetider till gravsättning: i snitt tjugofem dagar"
+blurb: "I haditherna berättas det om två änglar som frågar ut den döde i graven."
 publishedAt: "2026-07-30T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

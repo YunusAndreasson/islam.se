@@ -3,7 +3,7 @@ title: "Moskén i islam och i Sverige: källor, lag och böneutrop"
 term: "Moskén"
 description: "En källarlokal i Rosengård kan tjäna som moské. De islamiska källorna säger mycket lite om hur själva byggnaden ska se ut."
 seoDescription: "Vad en moské är enligt Koranen och rättsskolorna, minaretens historia, och vad svensk lag säger om böneutrop, bygglov och moskéns ställning."
-blurb: "Lermuren i Medina, källarlokalen i Rosengård och de tre böneutropstillstånden"
+blurb: "En källarlokal i Rosengård kan vara en moské. Vilka krav ställer islam på byggnaden?"
 publishedAt: "2026-08-15T00:00:00Z"
 updatedAt: "2026-11-07T00:00:00Z"
 keywords:

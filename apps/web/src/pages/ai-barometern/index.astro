@@ -139,7 +139,7 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 	{hubFindings.length > 0 && (
 		<section class="page-section abm-results" aria-labelledby={HUB_SECTIONS.findings}>
 			<div class="abm-report-head">
-				<Kicker form="head" as="h2" id={HUB_SECTIONS.findings}>Resultat i korthet</Kicker>
+				<Kicker as="h2" id={HUB_SECTIONS.findings}>Resultat i korthet</Kicker>
 				<a href={`#${HUB_SECTIONS.matrix}`}>Alla {count.format(shown.questions)} frågor ↓</a>
 			</div>
 			<div class="abm-report-findings">
@@ -177,7 +177,7 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 				/>
 				{changes.length > 0 ? (
 					<>
-						<Kicker form="head" as="h3" class="abm-subhead">Största förändringarna</Kicker>
+						<Kicker as="h3" class="abm-subhead">Största förändringarna</Kicker>
 						<ScaleLegend cells={changes.flatMap((c) => [c.fromCell, c.toCell])} compact />
 						<ul class="abm-changes abm-changes--chips">
 							{changes.map((c) => (

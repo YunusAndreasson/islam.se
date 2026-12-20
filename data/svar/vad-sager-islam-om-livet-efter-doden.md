@@ -1,7 +1,7 @@
 ---
 title: "Vad säger islam om livet efter döden?"
 question: "Vad säger islam om livet efter döden?"
-description: "Döden är ingen återvändsgränd utan en gräns: själen i barzakh, förhöret i graven, uppståndelsen och vågen där varje senapskorns vikt vägs inför Allah."
+description: "Enligt islam lever själen vidare efter döden och på domedagen återuppstår människan för att svara inför Gud för sina handlingar."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

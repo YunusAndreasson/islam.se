@@ -3,7 +3,7 @@ title: "Tvagning i islam: wudu, ghusl, tayammum och svensk praxis"
 term: "Tvagning"
 description: "Den som just har badat kan ändå behöva tvätta sig före bönen. För att avgöra om tvagningen gäller spelar det bland annat roll om man har sovit sedan sist."
 seoDescription: "Wudu, ghusl och tayammum: vad Koranen och haditherna säger, hur rättsskolorna skiljer sig åt, och hur reglerna möter svensk rätt och svensk praxis."
-blurb: "Rituell renhet är något annat än hygien, och därför räcker handfatet på jobbet inte alltid"
+blurb: "Även den som just har badat kan behöva tvätta sig före bönen."
 publishedAt: "2026-08-03T00:00:00Z"
 updatedAt: "2026-11-07T00:00:00Z"
 keywords:

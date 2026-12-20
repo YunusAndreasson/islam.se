@@ -2,10 +2,10 @@
 title: "Artificiell intelligens i islam: fatwor, ansvar och svensk rätt"
 term: "Artificiell intelligens"
 imageAlt: "I en moské efter bönen sträcker en tonårspojke i luvtröja fram sin mobil mot en äldre man med vitt skägg och virkad kalott, som har skjutit upp glasögonen i pannan och höjer ett ögonbryn. Mannen har en bok under handen, och bakom dem går andra mot skohyllan."
-imageCaption: "Maskinens svar visas för imamen efter bönen. Bilden är AI-genererad."
+imageCaption: "Maskinens svar visas för imamen efter bönen. Illustration."
 description: "En chattbot kan återge vad en mufti har skrivit. Vem bär ansvaret när den ger en människa råd om hur hon ska leva?"
 seoDescription: "Vad säger islam om AI? Fatwor om AI-svar och AI-bilder, rättsskolornas ansvarsregler, EU:s AI-förordning och svenska fall."
-blurb: "AI-svar om religion, bildgenerering och ansvaret när tekniken orsakar skada"
+blurb: "Vem ansvarar för de religiösa råd som en chattbot ger?"
 publishedAt: "2026-09-25T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:

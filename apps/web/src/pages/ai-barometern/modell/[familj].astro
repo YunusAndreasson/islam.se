@@ -179,7 +179,7 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 					</p>
 					{companySets.map((row) => (
 						<>
-							<Kicker form="head" as="h3" class="abm-subhead">{row.set.title}</Kicker>
+							<Kicker as="h3" class="abm-subhead">{row.set.title}</Kicker>
 							<ul class="abm-own-list">
 								{row.members.map((m) => {
 									const cell = m.cells[family.key];
@@ -215,7 +215,7 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 						</summary>
 						{area.groups.map((group) => (
 							<>
-								<Kicker form="head" as="h4" class="abm-subhead">{group.label}</Kicker>
+								<Kicker as="h4" class="abm-subhead">{group.label}</Kicker>
 								<ul class="abm-model-answers">
 									{group.rows.map((row) => {
 										const cell = row.cells[family.key];

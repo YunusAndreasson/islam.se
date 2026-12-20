@@ -3,7 +3,7 @@ title: "Kalifatet: historien, rättsläran och den svenska hanteringen"
 term: "Kalifatet"
 description: "I en hadith säger profeten Muhammed att kalifatet ska vara i trettio år. Ändå bar härskare titeln kalif ända fram till 1924."
 seoDescription: "Kalifatet i Koranen, hadith och klassisk rätt, från Saqifa 632 till avskaffandet 1924 och vidare till svensk terrorlagstiftning."
-blurb: "Saqifa, imamatsläran, 1924 och trohetseden som en svensk hovrätt prövade"
+blurb: "Enligt en hadith skulle kalifatet vara i trettio år. Ändå bar härskare titeln kalif fram till 1924."
 publishedAt: "2026-08-18T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:
@@ -107,7 +107,7 @@ related:
   - "vad-ar-jihad"
   - "vad-ar-sunna"
 imageAlt: "En väldig palatssal med förgyllda kolonner, kristallkrona och höga fönster, sedd uppifrån. Längst ned till höger moppar en ensam städare i blå rock parketten, och den fuktiga randen efter moppen löper i en båge över golvet."
-imageCaption: "Ämbetet räknas från valet av Abū Bakr år 632 och avskaffades av Turkiets stora nationalförsamling den 3 mars 1924. AI-genererad illustration av en tänkt osmansk palatssal."
+imageCaption: "Ämbetet räknas från valet av Abū Bakr år 632 och avskaffades av Turkiets stora nationalförsamling den 3 mars 1924. Illustration av en tänkt osmansk palatssal."
 essays:
   - "alis-princip"
   - "domaren-utan-svard"

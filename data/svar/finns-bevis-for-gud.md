@@ -1,7 +1,7 @@
 ---
 title: "Finns det bevis för Guds existens i islam?"
 question: "Finns det bevis för Guds existens i islam?"
-description: "I islam är Guds existens inget olöst mysterium – skapelsen och människans egen natur sägs redan vittna om Honom. Här är argumenten, och var de tar slut."
+description: "Enligt Koranen finns det tecken på Guds existens både i skapelsen och i människans egen natur."
 publishedAt: "2026-06-23T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

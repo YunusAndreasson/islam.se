@@ -5,7 +5,7 @@ wordCount: 2423
 qualityScore: 8.5
 description: "Klockan 11.23 går solen upp i Kirunas bönetabell. Under polarnatten lånar staden tiden söderifrån. Av dagens sex tider följer bara en av solens gång över Kiruna. För fajr gäller samma regel som i Stockholm, där den avgör tiden varje morgon året runt."
 imageAlt: "En far och hans son står i snön uppe på ett fjäll en mulen, mörkblå middag, sedda bakifrån nästan som siluetter. Fadern har vanten på sonens axel, och sonen tittar upp mot honom. Nedanför lyser gatlyktorna i en stad, och lågt i söder syns ett svagt rosa sken där solen passerar under horisonten."
-imageCaption: "Middag den 21 december. Solen går inte upp, men tiden för ẓuhr kommer ändå. AI-genererad bild."
+imageCaption: "Middag den 21 december. Solen går inte upp, men tiden för ẓuhr kommer ändå. Illustration."
 category: "Skapelsen"
 ---
 Den 21 december 2026, vid vintersolståndet, står sex tider i islam.se:s bönetabell för Kiruna – fajr 08.01, soluppgång 11.23, ẓuhr 11.38, ʿaṣr 11.41, maghrib 11.52 och ʿishāʾ 15.13. Fem av raderna anger när man ska be. På den sjätte står vad solen gör, och för att se om det stämmer räcker det att titta ut genom fönstret.

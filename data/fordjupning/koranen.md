@@ -3,7 +3,7 @@ title: "Koranen: bevarandet, läsarterna och svensk rätt"
 term: "Koranen"
 description: "Muslimer tror att varje ord i Koranen kommer från Gud. Redan de första generationerna fick ta ställning till hur orden skulle samlas i en bok och vilka läsarter som kunde godtas."
 seoDescription: "Koranens tillkomst och bevarande, rättsskolornas oenighet om vad en Koran är, och de svenska domarna om koranbränning."
-blurb: "Insamlingen, läsarterna, de upphävda verserna och bokbandet inför svensk domstol"
+blurb: "Hur samlade de första muslimerna Koranens verser i en bok?"
 publishedAt: "2026-08-18T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:

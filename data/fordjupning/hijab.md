@@ -3,7 +3,7 @@ title: "Hijab: vad källorna säger och vad svensk rätt tillåter"
 term: "Hijab"
 description: "Få plagg diskuteras så ofta och beskrivs så sällan i sak. När versen om huvudduken uppenbarades tog kvinnorna sina höftskynken, rev sönder dem i kanterna och svepte tyget om huvudet. Därifrån löper en lång linje fram till svenska domstolar, som dragit gränsen rakt mellan klassrummet och arbetsplatsen."
 seoDescription: "Vad Koranen och hadith säger om hijab, hur rättsskolorna tolkat texterna, svensk rättspraxis efter HFD 2022 och de starkaste invändningarna."
-blurb: "Koranens anvisning om blygsamhet börjar hos männen och deras blickar, en vers före slöjan"
+blurb: "I Koranen kommer uppmaningen till män att sänka blicken en vers före den om huvudduken."
 publishedAt: "2026-07-30T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:

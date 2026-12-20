@@ -1059,30 +1059,17 @@
 		}
 	}
 
-	/* Movement label — the kicker that names a section in the site voice. A small
-   warm accent tick + the uppercase label + the generous whitespace between
-   movements mark each section; that quiet tick (not a full-width rule) is the
-   threshold, so the page reads as distinct chapters without a ladder of lines.
-   (The feature hero overrides the tick off — there the kicker is an eyebrow
-   beneath the image, not a section joint.) */
+	/* Shared by linked topics and section headings, regardless of heading level. */
 	.home-kicker {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		gap: 0.7rem;
-		/* margin-top/font-weight are pinned so a section kicker reads identically whether
-	   it is a <p> or a promoted <h2> (the global h2 rule would otherwise add a φ top
-	   margin and 620 weight). The kicker is the section's real heading. */
 		margin-block: 0 var(--space-group);
 		font-size: var(--step--2);
-		font-weight: 400;
-		/* The body's own leading, pinned for the same reason: a <p> kicker inherited
-		   1.618 and an <h2> one took the headings' 1.2, so two kickers set side by side
-		   (the lead's and the index's under the cover) missed each other by 3px. */
+		font-weight: 600;
 		line-height: 1.618;
 		letter-spacing: 0.09em;
-		/* Navigation labels need more presence than incidental captions. Keep their
-		   scale quiet and use the existing stronger metadata colour in both themes. */
-		color: var(--text-meta);
+		color: var(--color-text);
 	}
 
 	/* WHAT A TAB SHOWS: a framing line, three essays as picture cards on the page's
@@ -1159,24 +1146,6 @@
 		}
 	}
 
-	/* A KICKER HAS ONE OF TWO JOBS, and is set by which (Kicker.astro, `form`).
-	   It HEADS a section or a list (»Senast publicerat«, »Nyheter«, »Essäer efter ämne«,
-	   »Essäserier«, »AI-barometern«, »Fakta om islam«, »Fördjupning«, »Praktiskt«; on
-	   /essaer/ »Essäserier« and »Tänkare«; an essay's end matter): then it is the heading,
-	   the one thing that says where on the page a reader is, in ink and a weight up. At the
-	   meta colour and the regular weight it was quieter than the column labels set on its
-	   own line (Grunden's »Islams fem pelare« is 600), so the heading read as the least of
-	   three labels (2026-10-10). Or it stands OVER A TITLE and names its kind (the lead's
-	   ämne; »Podd«, »App«, »E-bok«, »Moskéskärm«; an essay's ämne): then the title is the
-	   heading and the label keeps the quiet form of `.home-kicker` above.
-	   The form is always named. It was decided by context — a bare kicker was a heading
-	   inside `.home` and quiet outside it, and a list of component classes was quieted
-	   again by name — so a kicker moved between pages changed its rank. */
-	.home-kicker--head {
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
 	/* A kicker that is a link (an essay's ämne, an answer's category): the label's own
 	   ink, the underline on hover, a hit area past its cap height. One rule for what the
 	   essay, the answer and the collection pages each wrote out. */
@@ -1204,6 +1173,7 @@
 	   the gold of the mark measures 1.75:1 on the light ground and would vanish at
 	   this size; brass is the palette's 3:1 non-text fill. */
 	.home-kicker::before {
+		align-self: center;
 		content: "";
 		flex: none;
 		inline-size: 0.45rem;

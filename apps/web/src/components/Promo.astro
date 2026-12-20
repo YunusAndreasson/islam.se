@@ -46,7 +46,7 @@ const BOX: [number, number] = [7, 10];
 		</a>
 	)}
 	<div class="promo-text">
-		<Kicker form="quiet" as={KickerTag} class="promo-kicker" id={id}>{kicker}</Kicker>
+		<Kicker as={KickerTag} class="promo-kicker" id={id}>{kicker}</Kicker>
 		<TitelTag class="promo-titel">{href ? <a href={href}>{titel}</a> : titel}</TitelTag>
 		<p class="promo-rad"><slot /></p>
 		<div class="promo-lankar"><slot name="lankar" /></div>
@@ -75,8 +75,7 @@ const BOX: [number, number] = [7, 10];
 		justify-self: start;
 	}
 
-	/* ---- The words. The kicker names the kind and the title is the heading
-	   (layout.css, »A kicker has one of two jobs«). */
+	/* The kicker names the kind of publication. */
 	.promo-kicker {
 		margin: 0;
 	}

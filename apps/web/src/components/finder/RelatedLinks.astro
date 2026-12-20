@@ -17,7 +17,7 @@ const id = `finder-links-${slugify(label)}`;
 ---
 
 <nav class="finder-links page-section" aria-labelledby={id}>
-	<Kicker form="head" as="h2" id={id}>{label}</Kicker>
+	<Kicker as="h2" id={id}>{label}</Kicker>
 	<ul>
 		{links.map((link) => (
 			<li>

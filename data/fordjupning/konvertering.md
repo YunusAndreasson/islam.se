@@ -3,7 +3,7 @@ title: "Konvertering till islam: vad som krävs och vad som följer"
 term: "Konvertering till islam"
 description: "För den som vill bli muslim räcker det att uppriktigt uttala trosbekännelsen. Den som åberopar sin nya tro i ett asylärende kan behöva förklara för Migrationsverket hur övertygelsen växte fram."
 seoDescription: "Vad krävs för att bli muslim? Shahadan, rättsskolornas villkor, svensk rätt och praxis, och den svåra frågan om rätten att lämna islam."
-blurb: "Shahadan, rättsskolornas villkor, uppriktighetsprövningen och avfallsfrågan"
+blurb: "Vad krävs för att bli muslim och hur prövar Migrationsverket en ny tro?"
 publishedAt: "2026-08-18T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

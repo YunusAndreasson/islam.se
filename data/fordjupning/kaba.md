@@ -3,7 +3,7 @@ title: "Kaba – Guds hus i Mecka: källor, rätt och svensk praxis"
 term: "Kaba"
 description: "När en moské byggs i Sverige behöver arkitekten veta åt vilket håll Mecka ligger. Samma fråga uppstår när en muslim ska begravas. I båda fallen är Kaba riktmärket."
 seoDescription: "Kaba är den kubformade byggnaden i Mecka som muslimer vänder sig mot i bön. Källorna, rättsskolornas oenighet, byggnadshistorien och den svenska kontexten."
-blurb: "Tretton meter lång, elva bred och riktmärket för varje bön på jorden"
+blurb: "Kaba i Mecka anger riktningen både för den som ska be och för den som ska anlägga en muslimsk grav."
 publishedAt: "2026-08-03T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:

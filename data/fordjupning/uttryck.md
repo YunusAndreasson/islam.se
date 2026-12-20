@@ -3,7 +3,7 @@ title: "Muslimska uttryck och fraser: bismillah, inshallah, mashallah"
 term: "Muslimska uttryck och fraser"
 description: "Ett inshallah kan avsluta ett samtal. Med wallah svär den som talar en ed vid Gud. Hur mycket av den innebörden finns kvar på en svensk skolgård?"
 seoDescription: "Bismillah, alhamdulillah, inshallah, mashallah och wallah: betydelse, källorna i Koranen och hadith, rättsskolornas syn och bruket i Sverige."
-blurb: "Bismillah, inshallah och wallah: från edslära till förortsslang"
+blurb: "Den som säger wallah svär en ed vid Gud. Vad betyder ordet på en svensk skolgård?"
 publishedAt: "2026-08-15T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:

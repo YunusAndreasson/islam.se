@@ -143,12 +143,12 @@ const heroPreload = feature?.heroImage
 		    under them, and the map. */}
 		<PraktisktHome />
 
-		{/* »Ta med dig«: the four things a reader takes away (the podcast, the app, the
+		{/* »Mer från islam.se«: the four things a reader takes away (the podcast, the app, the
 		    book, the mosque screen), in one grammar (Promo.astro) on one row of quarters
 		    (editorial.css). A section like the others: it opens under the room's foot
 		    rule with a kicker of its own, which the four had lacked. */}
-		<section class="home-promotions" aria-labelledby="ta-med-rubrik">
-			<Kicker form="head" as="h2" id="ta-med-rubrik">Ta med dig</Kicker>
+		<section class="home-promotions" aria-labelledby="mer-rubrik">
+			<Kicker as="h2" id="mer-rubrik">Mer från islam.se</Kicker>
 			<div class="home-promotions-grid">
 				<PoddAppHome campaign={APP_CAMPAIGNS.home} nested />
 				<BookPod nested />

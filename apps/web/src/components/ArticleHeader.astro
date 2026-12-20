@@ -39,7 +39,7 @@ const {
 
 <header class:list={["article-header", { "article-header--cover": cover }]}>
 	{Boolean(kicker) && (
-		<Kicker form="quiet" href={kickerHref} class={kickerClass}>{kicker}</Kicker>
+		<Kicker href={kickerHref} class={kickerClass}>{kicker}</Kicker>
 	)}
 	<h1 class:list={{ "cover-title": cover, "cover-title--long": cover && isLongTitle(title) }}>{title}</h1>
 	{leadHtml ? (

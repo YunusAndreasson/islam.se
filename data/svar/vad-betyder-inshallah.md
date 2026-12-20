@@ -1,7 +1,7 @@
 ---
 title: "Vad betyder inshallah? Innebörd och rätt bruk"
 question: "Vad betyder inshallah?"
-description: "Inshallah betyder ”om Gud vill” och bygger på Koranen 18:23–24. Men vad hände när profeten Salomo glömde orden, och varför binder inte en ed som slutar med dem?"
+description: "Inshallah betyder ”om Gud vill”. I Koranen uppmanas den som berättar vad han tänker göra nästa dag att lägga till de orden."
 publishedAt: "2026-09-24T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

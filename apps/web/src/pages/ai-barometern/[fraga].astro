@@ -360,7 +360,7 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 		{
 			readMore.length > 0 && (
 				<nav class="page-section abm-siblings abm-readmore" aria-labelledby="las-mer">
-					<Kicker form="head" as="h2" id="las-mer">Läs mer på islam.se</Kicker>
+					<Kicker as="h2" id="las-mer">Läs mer på islam.se</Kicker>
 					<LinkList variant="diamond" items={readMore} nav />
 				</nav>
 			)
@@ -369,7 +369,7 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 		{
 			siblings.length > 0 && (
 				<nav class="page-section abm-siblings" aria-labelledby="fler-fragor">
-					<Kicker form="head" as="h2" id="fler-fragor">
+					<Kicker as="h2" id="fler-fragor">
 						Fler frågor: {THEME_LABELS[question.theme]}
 					</Kicker>
 					<LinkList variant="hairline" items={siblings.map((q) => ({ label: q.short, href: questionPath(q) }))} />

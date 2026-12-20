@@ -62,7 +62,7 @@ const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail
     paragraph wrapped in a link reads as one long link name. */}
 <section class="feature home-movement" aria-labelledby="feature-title">
 	<div class="feature-text">
-		<Kicker form="quiet" class="feature-kicker" href={amne ? `/amnen/${amne.slug}/` : undefined}>
+		<Kicker class="feature-kicker" href={amne ? `/amnen/${amne.slug}/` : undefined}>
 			{amne ? amne.name : "Senast publicerat"}
 		</Kicker>
 		<h2 id="feature-title" class:list={["feature-title", "cover-title", { "cover-title--long": isLongTitle(article.title) }]}>

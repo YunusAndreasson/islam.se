@@ -1,7 +1,7 @@
 ---
 title: "Får muslimska män ha flera fruar? Så säger islam"
 question: "Får muslimska män ha flera fruar?"
-description: "Islam tillåter en man upp till fyra fruar – men bara på ett villkor som de flesta glömmer, och det avgör om äktenskapet är tillåtet eller en synd inför Gud."
+description: "Enligt Koranen får en man ha högst fyra hustrur och måste kunna behandla dem rättvist. Den som befarar att han inte klarar det ska nöja sig med en."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

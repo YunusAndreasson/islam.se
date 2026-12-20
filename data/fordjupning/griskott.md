@@ -3,7 +3,7 @@ title: "Griskött i islam – förbudet, källorna och svensk praktik"
 term: "Griskött"
 description: "Koranen förbjuder griskött. Bland muslimska rättslärda går meningarna isär om vad som händer när råvaran bearbetas till gelatin, till exempel i en vitaminkapsel."
 seoDescription: "Koranens fyra verser om svinkött, rättsskolornas gränsdragningar kring gelatin, nöd och orenhet, och den svenska striden om skolmaten."
-blurb: "Gelatinet i vitaminkapseln, hjärtklaffen från gris och 249 portioner specialkost"
+blurb: "Gäller förbudet också gelatin från gris i en vitaminkapsel?"
 publishedAt: "2026-08-03T00:00:00Z"
 updatedAt: "2026-11-06T00:00:00Z"
 keywords:

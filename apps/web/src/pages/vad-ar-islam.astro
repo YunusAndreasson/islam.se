@@ -112,7 +112,7 @@ const jsonLd = [
 					id={c.slug}
 					aria-labelledby={`fc-${c.slug}`}
 				>
-					<Kicker form="head" as="h2" id={`fc-${c.slug}`} href={c.overview ? `/svar/${c.overview}/` : undefined}>
+					<Kicker as="h2" id={`fc-${c.slug}`} href={c.overview ? `/svar/${c.overview}/` : undefined}>
 						{c.name}
 					</Kicker>
 					<p class="home-tab-framing">{c.intro}</p>
@@ -131,7 +131,7 @@ const jsonLd = [
 			))}
 
 			<section class="page-section" aria-labelledby="pillar-koranen">
-				<Kicker form="head" as="h2" id="pillar-koranen">Tron på en enda Gud</Kicker>
+				<Kicker as="h2" id="pillar-koranen">Tron på en enda Gud</Kicker>
 				<p class="home-tab-framing">
 					Islams fem pelare och trons sex pelare har sin grund i Koranen och i profetens sunna.
 					I sura al-Ikhlās beskrivs tron på en enda Gud.
@@ -152,7 +152,7 @@ const jsonLd = [
 			</section>
 
 			<section class="pillar-more page-section" aria-labelledby="pillar-mer">
-				<Kicker form="head" as="h2" id="pillar-mer">Läs vidare</Kicker>
+				<Kicker as="h2" id="pillar-mer">Läs vidare</Kicker>
 				<OnwardLinks items={furtherLinks} />
 			</section>
 		</article>

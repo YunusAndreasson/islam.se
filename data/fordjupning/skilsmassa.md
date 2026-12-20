@@ -3,7 +3,7 @@ title: "Skilsmässa i islam: talaq, khul och rätten i Sverige"
 term: "Skilsmässa i islam"
 description: "En kvinna kan få skilsmässa i svensk domstol och ändå räknas som gift i sin församling. I den klassiska islamiska rätten kunde hon i vissa fall vända sig till en domare. Vem kan hon vända sig till i Sverige?"
 seoDescription: "Talaq, khul och faskh förklarade: vad Koranen föreskriver, var de fyra rättsskolorna skiljer sig, och varför svensk rätt skapar haltande äktenskap."
-blurb: "Talaq, khul, väntetiden idda och de haltande äktenskapen i Sverige"
+blurb: "En kvinna kan vara skild i tingsrättens ögon och fortfarande räknas som gift i sin församling."
 publishedAt: "2026-09-03T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

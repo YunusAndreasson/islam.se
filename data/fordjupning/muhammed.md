@@ -3,7 +3,7 @@ title: "Profeten Muhammed: liv, källor och svensk rättspraxis"
 term: "Profeten Muhammed"
 description: "Muslimer hämtar vägledning i hur profeten Muhammed levde. För de lärda gäller det att avgöra vilka handlingar han avsåg att andra skulle följa och vilka som hörde till hans egna vanor."
 seoDescription: "Vad källorna säger om Muhammed, hur de lärda avgränsat vad hos honom som binder, och hur svensk rätt har bedömt hans praxis."
-blurb: "Sunnans räckvidd, striden om mawlid och handskakningsdomen i Arbetsdomstolen"
+blurb: "Hur skiljer de lärda profetens personliga vanor från det han ville att andra skulle göra?"
 publishedAt: "2026-09-04T00:00:00Z"
 updatedAt: "2026-10-11T00:00:00Z"
 keywords:
@@ -92,7 +92,7 @@ related:
   - "vad-var-hijra"
   - "de-rattledda-kaliferna"
 imageAlt: "En äldre man i vit virkad mössa står i folkmassan. Ovanför syns den gröna kupolen på Profetens moské i Medina."
-imageCaption: "Bland besökare vid Profetens moské i Medina. AI-genererad illustration."
+imageCaption: "Bland besökare vid Profetens moské i Medina. Illustration."
 essays:
   - "silvertarnans-hijra"
   - "en-handsbredd-over-marken"

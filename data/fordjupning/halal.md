@@ -3,7 +3,7 @@ title: "Halal och haram: vad som är tillåtet – och vem som avgör det"
 term: "Halal och haram"
 description: "På köttförpackningen står det halal. Vad märkningen säger om bedövning före slakt beror på vem som har utfärdat intyget. Muslimska organisationer ställer olika krav."
 seoDescription: "Halal betyder tillåtet. Vad Koranen faktiskt förbjuder, hur rättsskolorna skiljer sig åt, och vad svensk lag säger om halalslakt, skolmat och import."
-blurb: "Hur fem förbud i Koranen blev ett system av certifikat, kontroller och märkningar"
+blurb: "Vad säger halalmärket på köttförpackningen om hur djuret slaktades?"
 publishedAt: "2026-08-02T00:00:00Z"
 updatedAt: "2026-11-06T00:00:00Z"
 keywords:

@@ -1,7 +1,7 @@
 ---
 title: "Tror muslimer på karma? Så ser islam på gärningar"
 question: "Tror muslimer på karma?"
-description: "Nej. Islam känner varken en självgående morallag eller återfödelse. Varje gärning antecknas av änglarna, vägs på domedagen och döms av Gud själv – och ångerns dörr står öppen ända till slutet."
+description: "Islam lär att Gud dömer varje människa för hennes gärningar på domedagen. Någon lära om karma finns inte i islam."
 publishedAt: "2026-06-23T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:

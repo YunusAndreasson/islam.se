@@ -3,7 +3,7 @@ title: "Jihad: källorna, rättsläran och den svenska debatten"
 term: "Jihad"
 description: "Ordet bär två läsningar: den enskildes kamp mot sitt eget begär och den reglerade striden. Båda finns i källorna, båda har använts som slagträ, och sedan den 1 januari 2023 kan svensk grundlag inskränka föreningsfriheten för dem som understödjer terrorism."
 seoDescription: "Jihad i islam: koranverserna, rättsskolornas gränser för vem som får dödas och vem som får utlysa strid, samt svensk terroristlagstiftning."
-blurb: "Den inre kampen, krigsrättens gränser och de svenska terrordomarna"
+blurb: "I de islamiska källorna kan jihad syfta på både kampen mot egna begär och väpnad strid."
 publishedAt: "2026-09-03T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:
