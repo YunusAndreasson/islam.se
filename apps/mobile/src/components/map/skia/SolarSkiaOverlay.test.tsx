@@ -273,27 +273,111 @@ describe('upcoming prayer entrance', () => {
     expect(scans).toBe(1);
   });
 
-  it('plays a visible entrance once across blur and refocus', async () => {
-    const reactions: (() => void)[] = [];
+  /** The overlay's reactions, run by hand: each with what it saw the time before, as the
+   *  library hands it over. `wait` first lets the canvas have its moment to draw. */
+  function reactionsByHand() {
+    const seen = new Map<number, unknown>();
+    let slot = 0;
+    const pending: (() => void)[] = [];
     wrapped.useAnimatedReaction.mockImplementation((prepare, react) => {
-      reactions.push(() => react(prepare(), null));
+      const id = slot++;
+      pending.push(() => {
+        const now = prepare();
+        react(now, (seen.get(id) ?? null) as never);
+        seen.set(id, now);
+      });
     });
-    const timing = wrapped.withTiming;
+    return {
+      async settle(wait = 400) {
+        slot = 0;
+        await act(async () => { jest.advanceTimersByTime(wait); });
+        const current = pending.splice(0);
+        await act(() => { current.forEach((run) => run()); });
+        pending.length = 0;
+      },
+      rendering() { slot = 0; pending.length = 0; },
+    };
+  }
+  const sweeps = (ms: number) => wrapped.withTiming.mock.calls.filter(([to, config]) => to === 1 && config?.duration === ms);
+
+  it('plays a visible entrance once across blur and refocus', async () => {
+    jest.useFakeTimers();
+    const reactions = reactionsByHand();
     const props = { lines: LINE, nextKey: 'dhuhr' as const };
     const view = await renderOverlay(props);
-    const settle = async () => {
-      const current = reactions.splice(0);
-      await act(() => { current.forEach((run) => run()); });
-      reactions.length = 0;
-    };
-    const entrances = () => timing.mock.calls.filter(([, config]) => config?.duration === 950);
-    await settle();
-    expect(entrances()).toHaveLength(1);
+    await reactions.settle();
+    expect(sweeps(950)).toHaveLength(1);
+    reactions.rendering();
     await view.rerender(overlay({ ...props, entranceEnabled: false }));
-    await settle();
+    await reactions.settle();
+    reactions.rendering();
     await view.rerender(overlay(props));
-    await settle();
-    expect(entrances()).toHaveLength(1);
+    await reactions.settle();
+    expect(sweeps(950)).toHaveLength(1);
+  });
+
+  // The canvas mounts after the map has painted and compiles its shader before it draws.
+  // The sweep used to start at mount and was over before the first frame: the line popped in.
+  it('holds the sweep until the canvas has had time to draw', async () => {
+    jest.useFakeTimers();
+    const reactions = reactionsByHand();
+    const props = { lines: LINE, nextKey: 'dhuhr' as const };
+    const view = await renderOverlay(props);
+    await reactions.settle(0);
+    expect(sweeps(950)).toHaveLength(0);
+    const core = strokes().find((node) => node.props.strokeWidth === 3.4);
+    expect(core?.props.end.value).toBe(0);
+    reactions.rendering();
+    await view.rerender(overlay(props));
+    await reactions.settle();
+    expect(sweeps(950)).toHaveLength(1);
+  });
+
+  describe('with the camera leaning in', () => {
+    const lean = (id: number, ms: number, ago = 0) =>
+      ({ id, at: Date.now() - ago, ms, camera: { ...CAMERA, zoom: CAMERA.zoom + 1 } });
+
+    it('takes the time the camera has left when the map opens mid-move', async () => {
+      jest.useFakeTimers();
+      const reactions = reactionsByHand();
+      await renderOverlay({ lines: LINE, nextKey: 'dhuhr', leanSweep: shared(lean(1, 2400, -400)) });
+      // Issued 400 ms from now on the held clock, so 2 400 ms are left once the canvas is up.
+      await reactions.settle();
+      expect(sweeps(950)).toHaveLength(0);
+      expect(sweeps(2400)).toHaveLength(1);
+    });
+
+    it('draws the line in again with a catch-up that starts later, over its length', async () => {
+      jest.useFakeTimers();
+      const reactions = reactionsByHand();
+      let current: ReturnType<typeof lean> | null = null;
+      const leanSweep = { get: () => current, set: () => {} } as never;
+      const view = await renderOverlay({ lines: LINE, nextKey: 'dhuhr', leanSweep });
+      await reactions.settle();
+      expect(sweeps(950)).toHaveLength(1);
+      // The entrance has run out; minutes later the app comes back and the camera catches up.
+      await act(async () => { jest.advanceTimersByTime(5000); });
+      current = lean(1, 2400);
+      reactions.rendering();
+      await view.rerender(overlay({ lines: LINE, nextKey: 'dhuhr', leanSweep }));
+      await reactions.settle(0);
+      expect(sweeps(2400)).toHaveLength(1);
+    });
+
+    it('leaves a line alone that the camera will not end on', async () => {
+      jest.useFakeTimers();
+      const reactions = reactionsByHand();
+      let current: ReturnType<typeof lean> | null = null;
+      const leanSweep = { get: () => current, set: () => {} } as never;
+      const view = await renderOverlay({ lines: LINE, nextKey: 'dhuhr', leanSweep });
+      await reactions.settle();
+      await act(async () => { jest.advanceTimersByTime(5000); });
+      current = { ...lean(1, 2400), camera: { ...CAMERA, lon: -100 } };
+      reactions.rendering();
+      await view.rerender(overlay({ lines: LINE, nextKey: 'dhuhr', leanSweep }));
+      await reactions.settle(0);
+      expect(sweeps(2400)).toHaveLength(0);
+    });
   });
 
   it('scrubbing interrupts a pending entrance and exposes the full current path', async () => {

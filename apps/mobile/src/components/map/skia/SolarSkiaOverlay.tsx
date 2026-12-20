@@ -54,6 +54,17 @@ import { type PolarBoundary, solarParams } from '@/lib/solar/sun';
 import { useActiveScheme } from '@/theme/useColors';
 import { WASH_SKSL, washPaletteUniforms } from './washShader';
 
+/** A camera move the map has just begun toward a prayer (the lean catching up after the app
+ *  was opened or brought back): when it started, how long it takes and where it ends. The
+ *  next prayer's line is drawn in over the same time, across the frame the move ends on. */
+export interface LeanSweep {
+  id: number;
+  /** Epoch ms the move was issued. */
+  at: number;
+  ms: number;
+  camera: Camera;
+}
+
 /** One prayer's contour for this instant: its colour key + the smoothed lon/lat lines. */
 export interface PrayerLineData {
   prayer: PrayerKey;
@@ -85,6 +96,8 @@ interface Props {
   glide?: boolean;
   /** Arm the upcoming line only once the map is painted and foregrounded. */
   entranceEnabled?: boolean;
+  /** The latest catch-up of the lean, if the screen has one: see {@link LeanSweep}. */
+  leanSweep?: SharedValue<LeanSweep | null>;
   /** Map camera (centre/zoom/viewport), updated from MapLibre region events. */
   camera: SharedValue<Camera>;
   /** The active prayer contours at this instant (0–7), from buildLines. */
@@ -119,6 +132,7 @@ export function SolarSkiaOverlay({
   preview = false,
   glide = false,
   entranceEnabled = true,
+  leanSweep,
   camera,
   lines,
   nextKey,
@@ -146,6 +160,21 @@ export function SolarSkiaOverlay({
       Sentry.captureException(new Error('Map twilight shader failed to compile'));
     }
   }, [washEffect]);
+
+  // The canvas is mounted after the map has painted, and compiles its shader before it can
+  // draw. An entrance started at mount ran while there was nothing on screen: the line's
+  // sweep was spent before the first frame, and line and wash arrived together in one frame.
+  // So the wash fades in, and the line waits for it. The wait is counted in frames'
+  // timestamps: a UI thread held up by the first draw holds the wait up with it. The fade is
+  // an opacity INSIDE the canvas, starting at zero: a fade on the view around it starts a
+  // frame or more after the canvas has shown itself in full, which is a flash.
+  const reduceMotion = useReducedMotion();
+  const appear = useSharedValue(reduceMotion ? 1 : 0);
+  const settled = useSharedValue(0);
+  useEffect(() => {
+    appear.set(withTiming(1, { duration: OVERLAY_FADE_MS, easing: Easing.out(Easing.quad) }));
+    settled.set(withDelay(ENTRANCE_SETTLE_MS, withTiming(1, { duration: 1 })));
+  }, [appear, settled]);
 
   // Declination + equation of time for the displayed date (midday avoids a DST edge). They
   // feed the per-pixel sun-altitude calc in the shader and only change when the day changes.
@@ -282,6 +311,8 @@ export function SolarSkiaOverlay({
       preview={preview}
       glide={glide}
       entranceEnabled={entranceEnabled}
+      settled={settled}
+      leanSweep={prayer === nextKey ? leanSweep : undefined}
       selectionAt={prayer === nextKey ? selectionAt : undefined}
       isNext={prayer === nextKey}
       imminent={prayer === imminentKey}
@@ -306,6 +337,7 @@ export function SolarSkiaOverlay({
       pointerEvents="none"
       highBitDepth={Platform.OS === 'ios'}
     >
+      <Group opacity={appear}>
       {washEffect && (
         <Fill>
           {/* Pure per-pixel sun geometry — no image inputs. */}
@@ -374,6 +406,7 @@ export function SolarSkiaOverlay({
           trigger={arrival.id}
         />
       )}
+      </Group>
     </Canvas>
   );
 }
@@ -528,6 +561,12 @@ const DISSOLVE_COLORS = ['black', 'transparent'];
  *  (and to show the comet tip), short enough never to feel like a loading animation. */
 const REVEAL_MS = 950;
 
+/** How long the overlay takes to fade in over the freshly painted map. */
+const OVERLAY_FADE_MS = 320;
+/** How long the next prayer's line waits after the canvas mounts before it sweeps in: most
+ *  of the fade, so the line is drawn onto a wash that is already there. */
+const ENTRANCE_SETTLE_MS = 260;
+
 /** The comet tip's trim window — the fraction of the path lit behind the leading edge. */
 const TIP_SPAN = 0.085;
 
@@ -610,6 +649,8 @@ function PrayerLine({
   preview,
   glide,
   entranceEnabled,
+  settled,
+  leanSweep,
   isNext,
   selectionAt,
   imminent,
@@ -625,6 +666,9 @@ function PrayerLine({
   preview: boolean;
   glide: boolean;
   entranceEnabled: boolean;
+  /** 1 once the canvas has had time to draw: see ENTRANCE_SETTLE_MS. */
+  settled: SharedValue<number>;
+  leanSweep?: SharedValue<LeanSweep | null>;
   isNext: boolean;
   selectionAt?: number;
   /** The next prayer inside the breathing window: the halo inhales/exhales gently. */
@@ -710,9 +754,9 @@ function PrayerLine({
 
   // Only inspect visibility while waiting for the current prayer to enter. Geometry
   // projection/length measurement is not driven by the reveal progress itself.
-  const visibleRange = useDerivedValue(() => {
-    if (!entranceEnabled || !animateEntrance || entered.get() || !active) return null;
-    const cam = camera.get();
+  /** The stretch of this line inside `cam`'s frame, as fractions of its length. */
+  const rangeIn = (cam: Camera) => {
+    'worklet';
     const ws = worldSize(cam.zoom);
     // Sample drift when a camera or geometry update asks for a visibility check.
     // Subscribing this vertex scan to renderNow would repeat it on drawing frames.
@@ -727,11 +771,24 @@ function PrayerLine({
       return points;
     });
     return visibleLineRange(projected, cam.width, cam.height);
+  };
+  const visibleRange = useDerivedValue(() => {
+    if (!entranceEnabled || !animateEntrance || entered.get() || !active) return null;
+    return rangeIn(camera.get());
   });
 
+  // THE SWEEP AND THE CAMERA. Opened or brought back near a prayer, the map leans in toward
+  // the reader over a second or two (bonetider's reconcileLean, a catch-up). The line used to
+  // be simply there while the map moved. Now the two are one movement: the line is drawn in
+  // over the time the camera has left, across the stretch the camera will end on, so the
+  // sweep's leading edge reaches the far side of the frame as the frame comes to rest. A
+  // sweep already running is given the camera's time, never started over.
   useAnimatedReaction(
-    () => ({ ready: entranceEnabled, next: isNext, animate: animateEntrance, preview, range: visibleRange.get() }),
-    ({ ready, next, animate, preview: scrubbing, range }) => {
+    () => ({
+      ready: entranceEnabled && settled.get() === 1, next: isNext, animate: animateEntrance, preview,
+      range: visibleRange.get(), sweep: leanSweep?.get()?.id ?? 0,
+    }),
+    ({ ready, next, animate, preview: scrubbing, range, sweep }, previous) => {
       if (!next && !scrubbing) {
         // A later occurrence of this prayer can have its own entrance.
         entered.set(false);
@@ -743,15 +800,27 @@ function PrayerLine({
         // Direct manipulation cancels a pending or running entrance immediately.
         reveal.set(1);
         if (scrubbing) entered.set(true);
-      } else if (!entered.get() && range) {
-        entryStart.set(range.start);
-        entryEnd.set(range.end);
-        entered.set(true);
-        reveal.set(0);
-        scheduleOnRN(setTipLive, true);
+      } else {
+        const first = !entered.get() && !!range;
+        const again = entered.get() && active && previous != null && sweep !== previous.sweep;
+        if (!first && !again) return;
+        const lean = leanSweep?.get() ?? null;
+        const left = lean ? lean.at + lean.ms - Date.now() : 0;
+        const running = entered.get() && reveal.get() < 1;
+        if (!running) {
+          // Across the frame the camera ends on; the frame it is in now when it is at rest
+          // (or when the line is not going to be in the final frame at all).
+          const across = (lean && left > 0 ? rangeIn(lean.camera) : null) ?? (first ? range : null);
+          if (!across) return;
+          entryStart.set(across.start);
+          entryEnd.set(across.end);
+          entered.set(true);
+          reveal.set(0);
+          scheduleOnRN(setTipLive, true);
+        }
         // Finished or cut short by a scrub, the tip goes with the reveal.
         reveal.set(withTiming(1, {
-          duration: REVEAL_MS,
+          duration: Math.max(running ? 0 : REVEAL_MS, left),
           easing: Easing.inOut(Easing.cubic),
         }, () => {
           'worklet';

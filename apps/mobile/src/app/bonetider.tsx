@@ -84,6 +84,7 @@ import { LocationHint } from '@/components/map/LocationHint';
 import { MosqueLayer } from '@/components/map/MosqueLayer';
 import { NotificationHint } from '@/components/map/NotificationHint';
 import {
+  type LeanSweep,
   type PrayerArrival,
   type PrayerLineData,
   SolarSkiaOverlay,
@@ -107,6 +108,7 @@ import {
 } from '@/lib/location-hint';
 import {
   approachEaseMs,
+  APPROACH_SWEEP_STEP,
   APPROACH_MIN_STEP,
   approachPose,
   approachWindowEnd,
@@ -1386,6 +1388,7 @@ export default function Bonetider() {
   //     not during the first run, which frames the map itself.
   // Reduce Motion zeroes the lean rather than freezing it: a scale animation is precisely
   // what that setting exists to stop, and a map already leaned in goes home without one.
+  const leanSweep = useSharedValue<LeanSweep | null>(null);
   const reconcileLean = useEffectEvent(() => {
     if (firstRun) return;
     const home = initialFrame.current;
@@ -1414,6 +1417,11 @@ export default function Bonetider() {
     // already leaned in — the rule that retired the daybreak intro (REMOVED 2026-08-10, at
     // the top of this file): opening the app shows the present, it does not travel to it.
     const duration = !mapPainted || reduceMotion ? 0 : approachEaseMs(step);
+    // A catch-up the reader watches takes the next prayer's line with it (the overlay draws
+    // it in over the same time, across the frame this move ends on).
+    if (duration > 0 && Math.abs(step) >= APPROACH_SWEEP_STEP) {
+      leanSweep.set({ id: (leanSweep.get()?.id ?? 0) + 1, at: Date.now(), ms: duration, camera: target });
+    }
     appliedLean.current = delta;
     restFrame.current = { lon: target.lon, lat: target.lat, zoom: target.zoom };
     // v11's `center` is the PADDED target, so hand it the point that belongs above the
@@ -2025,6 +2033,7 @@ export default function Bonetider() {
           preview={!!appointment || clock.mode === 'scrub'}
           glide={rehearsing}
           entranceEnabled={mapPainted && mapActive && !reduceMotion && !trouble}
+          leanSweep={leanSweep}
           camera={cam}
           lines={prayerLines}
           nextKey={appointment?.key ?? nextKey}

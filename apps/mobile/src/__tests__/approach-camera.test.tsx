@@ -17,6 +17,7 @@ import type { ReactNode } from 'react';
 import { AppState } from 'react-native';
 
 import Bonetider from '@/app/bonetider';
+import { SolarSkiaOverlay } from '@/components/map/skia/SolarSkiaOverlay';
 import { LocationProvider } from '@/lib/location/context';
 import { resetLocationLaunchCountForTests } from '@/lib/location-hint';
 import { APPROACH_MAX_ZOOM } from '@/lib/map/approach';
@@ -26,6 +27,7 @@ import { SettingsProvider } from '@/lib/settings/context';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { __resetGridCache } from '@/lib/solar/grid-cache';
 import { zonePrayerDate } from '@/lib/zone-time';
+import { allOfType } from '@/test-utils/rendered';
 
 jest.setTimeout(30_000);
 
@@ -132,6 +134,36 @@ describe('the map leaning toward a prayer', () => {
     expect(stop.duration).toBe(0);
     // Framed against the same dock clearance as the initial fit, not the bare viewport.
     expect(stop.padding.bottom).toBeGreaterThan(0);
+  });
+
+  // When the map has painted before the camera can lean (the order an iPhone reports them
+  // in, and any return to the app after minutes away), the lean is a movement the reader
+  // watches. The next prayer's line used to be simply there while the map moved: it is now
+  // handed the move, to be drawn in over the same time across the frame the move ends on.
+  it('takes the next prayer\'s line along when the lean is seen', async () => {
+    pinTo(TEN_BEFORE_MAGHRIB);
+    await openMap();
+    await act(async () => {
+      await fireEvent(screen.getByTestId('sweden-map'), 'didFinishRenderingMapFully');
+    });
+    await settle(HOME_ZOOM, false);
+
+    const stop = camera().easeTo.mock.calls[0]![0];
+    expect(stop.duration).toBe(2400);
+    const [overlay] = allOfType(SolarSkiaOverlay);
+    const sweep = overlay!.props.leanSweep.get();
+    expect(sweep).toMatchObject({ id: 1, ms: 2400, at: TEN_BEFORE_MAGHRIB });
+    expect(sweep.camera.zoom).toBeCloseTo(stop.zoom, 6);
+  });
+
+  it('opens without a sweep of its own when the lean is not seen', async () => {
+    pinTo(TEN_BEFORE_MAGHRIB);
+    await launchMap();
+    await act(async () => {
+      await fireEvent(screen.getByTestId('sweden-map'), 'didFinishRenderingMapFully');
+    });
+    expect(camera().easeTo.mock.calls[0]![0].duration).toBe(0);
+    expect(allOfType(SolarSkiaOverlay)[0]!.props.leanSweep.get()).toBeNull();
   });
 
   it('sends the camera nowhere hours from any prayer', async () => {
