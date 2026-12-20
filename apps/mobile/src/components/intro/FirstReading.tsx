@@ -197,6 +197,20 @@ export function FirstReading({ guided, story, onStoryEnd, opening, active, clock
           reminders: granted ? 'on' : 'off', ...(guided && alarmKit && { daily_alarm_confirmed: verifiedAlarm }) });
     }
   }
+  async function persistStep(step: number) {
+    if (replaying || status !== 'pending' || await saveIntroStep(step)) return true;
+    setPanel(null);
+    setError('Det gick inte att spara. Försök igen.');
+    return false;
+  }
+  function changeStage(target: SetupStage) {
+    if (target === stage) return;
+    if (stage === 'reminders' && !enabled) void clearReminderDraft();
+    setError('');
+    setStage(target);
+    if (target === 'summary') finish('completed');
+    else void persistStep(PROGRESS_STEPS.indexOf(target));
+  }
   const restoreHandoff = useEffectEvent((answer: Awaited<ReturnType<typeof readReminderAuthorization>>, mask: PrayerMask) => {
     if (answer === 'granted' || answer === 'denied') {
       if (answer === 'granted') {
@@ -299,20 +313,6 @@ export function FirstReading({ guided, story, onStoryEnd, opening, active, clock
   const home = Platform.OS === 'android' ? 'startskärmen' : 'hemskärmen';
   const normal = [type.body, { color: c.ink }];
   const muted = [type.caption, { color: c.inkMuted }];
-  async function persistStep(step: number) {
-    if (replaying || status !== 'pending' || await saveIntroStep(step)) return true;
-    setPanel(null);
-    setError('Det gick inte att spara. Försök igen.');
-    return false;
-  }
-  function changeStage(target: SetupStage) {
-    if (target === stage) return;
-    if (stage === 'reminders' && !enabled) void clearReminderDraft();
-    setError('');
-    setStage(target);
-    if (target === 'summary') finish('completed');
-    else void persistStep(PROGRESS_STEPS.indexOf(target));
-  }
   function showReading() {
     setPanel(null);
     setError('');
