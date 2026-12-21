@@ -25,6 +25,7 @@ import { rehypeSidenotes } from "./src/plugins/rehype-sidenotes";
 import { rehypeTable } from "./src/plugins/rehype-table";
 import { rehypeTimeline } from "./src/plugins/rehype-timeline";
 import { remarkAbbr } from "./src/plugins/remark-abbr";
+import { remarkHeadlineLinks } from "./src/plugins/remark-headline-links";
 
 // remark-smartypants resolves its own `unified` version, whose Plugin type does not
 // nominally match Astro's bundled RemarkPlugin (they are identical at runtime). This
@@ -916,6 +917,8 @@ export default defineConfig({
 			// before our guillemet-configured instance below ever sees a straight quote.
 			smartypants: false,
 			remarkPlugins: [
+				// Before smartypants, while the cited title still reads as the manuscript spells it.
+				remarkHeadlineLinks,
 				[
 					remarkSmartypants,
 					{
@@ -1050,6 +1053,8 @@ export default defineConfig({
 			// above a picture (Base.astro, `preloadFonts`). Regenerate with fonttools:
 			//   varLib.instancer Literata[opsz,wght].ttf opsz=72 wght=400:700
 			//   pyftsubset --unicodes=<the core ranges above> --layout-features='*' --flavor=woff2
+			// The italic (28 kB) is Literata-Italic[opsz,wght].ttf v3.103 cut the same way at
+			// wght=400, its ʿ and ʾ tightened first (scripts/tighten-modifier-letters.py).
 			// License: src/assets/fonts/OFL-Literata.txt.
 			provider: fontProviders.local(),
 			name: "Literata Display",

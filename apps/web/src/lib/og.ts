@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { create } from "fontkitten";
 import satori from "satori";
 import sharp from "sharp";
 
@@ -11,6 +12,10 @@ import sharp from "sharp";
 const fontDir = join(process.cwd(), "scripts/fonts");
 const sourceSemibold = readFileSync(join(fontDir, "SourceSans3-SemiBold.ttf"));
 const sourceRegular = readFileSync(join(fontDir, "SourceSans3-Regular.ttf"));
+// Literata's display cut at --weight-display: scripts/fonts/Literata-Display.ttf is
+// src/assets/fonts/literata-display.woff2 instanced to wght 560 (fontTools
+// varLib.instancer), since satori takes no variable font. A card's title is the page's h1.
+const literataDisplay = readFileSync(join(fontDir, "Literata-Display.ttf"));
 const literataItalic = readFileSync(join(fontDir, "Literata-RegularItalic.ttf"));
 
 // Warm palette, matching the site's light surface (tokens.css) — change both together.
@@ -46,7 +51,44 @@ function el(type: string, style: Record<string, unknown>, children: any): any {
 	return { type, props: { style, children } };
 }
 
-const titleSize = (title: string) => (title.length > 22 ? 78 : 96);
+const TITLE_WIDTH = 1024;
+const TITLE_TRACKING = -0.012;
+const titleFace = (() => {
+	const font = create(literataDisplay);
+	if (font.isCollection) throw new Error("Literata-Display.ttf is a font collection.");
+	return font;
+})();
+
+/** How wide a title runs on one line, in ems of its own size: advances and tracking. Kerning
+ *  is left out; it only draws a line in. */
+function titleEms(title: string): number {
+	const glyphs = titleFace.glyphsForString(title);
+	const advance = glyphs.reduce((sum, glyph) => sum + glyph.advanceWidth, 0);
+	return advance / titleFace.unitsPerEm + glyphs.length * TITLE_TRACKING;
+}
+
+/**
+ * A short title is set large. One that holds a single line at 64px or more takes it: a
+ * second line climbs over the photograph's subject (the father and son in »Soluppgången
+ * i Kiruna är lånad«). The rest take two lines at 78, or three at 68.
+ */
+function titleSize(title: string): number {
+	const oneLine = Math.floor((TITLE_WIDTH - 8) / titleEms(title));
+	if (oneLine >= 64) return Math.min(oneLine, 104);
+	return title.length > 40 ? 68 : 78;
+}
+
+/** The title as the site sets an h1: the display cut, tight, its lines balanced. */
+const titleStyle = (title: string) => ({
+	display: "flex",
+	fontFamily: "Literata Display",
+	fontSize: titleSize(title),
+	fontWeight: 600,
+	letterSpacing: titleSize(title) * TITLE_TRACKING,
+	lineHeight: 1.06,
+	maxWidth: TITLE_WIDTH,
+	textWrap: "balance",
+});
 
 // The mark, in the two sets the rest of the brand uses. Blue always sits outermost:
 // gold measures 1.75:1 on the cream card and cannot carry an outer edge.
@@ -131,18 +173,7 @@ function textCard({ kicker, title, framing }: OgInput) {
 					{ fontSize: 26, fontWeight: 600, letterSpacing: 4, color: MUTED, marginBottom: 28 },
 					kicker.toUpperCase(),
 				),
-				el(
-					"div",
-					{
-						fontSize: title.length > 40 ? 62 : titleSize(title),
-						maxWidth: 1024,
-						fontWeight: 600,
-						letterSpacing: -2,
-						lineHeight: 1.05,
-						color: TEXT,
-					},
-					title,
-				),
+				el("div", { ...titleStyle(title), color: TEXT }, title),
 				el(
 					"div",
 					{
@@ -204,7 +235,9 @@ function photoCard({ kicker, title, bgImage }: OgInput) {
 					width: 1200,
 					height: 630,
 					display: "flex",
-					backgroundImage: `linear-gradient(180deg, rgba(${HERO_BLACK},0.15) 0%, rgba(${HERO_BLACK},0.30) 45%, rgba(${HERO_BLACK},0.86) 100%)`,
+					// Dark only where words stand: under the wordmark, and from the kicker down.
+					// It veiled the whole picture by 15–30 %.
+					backgroundImage: `linear-gradient(180deg, rgba(${HERO_BLACK},0.52) 0%, rgba(${HERO_BLACK},0.04) 28%, rgba(${HERO_BLACK},0.12) 40%, rgba(${HERO_BLACK},0.64) 62%, rgba(${HERO_BLACK},0.88) 100%)`,
 				},
 				[],
 			),
@@ -231,18 +264,7 @@ function photoCard({ kicker, title, bgImage }: OgInput) {
 						},
 						kicker.toUpperCase(),
 					),
-					el(
-						"div",
-						{
-							fontSize: titleSize(title),
-							fontWeight: 600,
-							letterSpacing: -2,
-							lineHeight: 1.05,
-							color: `rgb(${HERO_WHITE})`,
-							maxWidth: 1024,
-						},
-						title,
-					),
+					el("div", { ...titleStyle(title), color: `rgb(${HERO_WHITE})` }, title),
 				],
 			),
 			el("div", { position: "absolute", top: 64, right: 88, display: "flex" }, [
@@ -261,6 +283,7 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
 		fonts: [
 			{ name: "Source Sans 3", data: sourceSemibold, weight: 600, style: "normal" },
 			{ name: "Source Sans 3", data: sourceRegular, weight: 400, style: "normal" },
+			{ name: "Literata Display", data: literataDisplay, weight: 600, style: "normal" },
 			{ name: "Literata", data: literataItalic, weight: 400, style: "italic" },
 		],
 	});

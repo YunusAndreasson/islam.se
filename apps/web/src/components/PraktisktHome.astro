@@ -123,7 +123,8 @@ const gravPunkter = dotsPath(burialGrounds);
 						<SectionLink class="label home-head-all" href="/bonetider/aret/">Bönetider under året</SectionLink>
 					</div>
 					<p class="praktiskt-text bonetider-strip" {...plats}>
-						Nästa bön <span class="bf-next-day" hidden={nextToday !== null}>i morgon </span><span class="bf-next-name">{PRAYER_LABELS[next.key]}</span>{" "}
+						Nästa bön: <span class="bf-next-name">{PRAYER_LABELS[next.key]}</span>{" "}
+						<span class="bf-next-day" hidden={nextToday !== null}>i morgon </span>
 						<span class="bf-next-time">{formatTime(next.at)}</span> i{" "}
 						<span class="bf-place">{DEFAULT_COORDS.name}</span>.
 					</p>

@@ -108,7 +108,7 @@ const figureBlocks = await figureJsonLd(
     the picture itself, whose <img> sits 107 kB into the document: it got the shift
     and a 4 s LCP both. Now the picture is preloaded first and the body face after it.
     The sans sets one-line labels that cannot rewrap, so it waits when there is a hero.
-    The display cut sets the h1 only from 48rem (editorial.css). The Arabic face sets
+    The display cut sets the cover title at every width (.cover-title). The Arabic face sets
     verses further down: early, so they do not restyle, but behind everything else. */}
 <Base
 	title={`${article.title}`}
@@ -120,7 +120,7 @@ const figureBlocks = await figureJsonLd(
 	preloadFonts={[
 		"body",
 		...(article.heroImage ? [] : (["sans"] as const)),
-		{ face: "display", media: "(width >= 48rem)" },
+		"display",
 		{ face: "arabic", low: true },
 	]}
 >

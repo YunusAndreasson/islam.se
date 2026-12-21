@@ -110,6 +110,12 @@ const valda = await Promise.all(
 		margin-block-start: 0;
 	}
 
+	/* One line over the three cards it introduces: at the shared 42rem measure its last
+	   two words stood alone on a second. */
+	.home-tab-framing {
+		max-inline-size: none;
+	}
+
 	/* The card's own sizes are CardList's now, the essay card's (tokens.css, »The
 	   picture card's inside«); this section patched them in until 2026-10-16. A blurb
 	   here is one headline-like line that breaks once: broken evenly, not with two

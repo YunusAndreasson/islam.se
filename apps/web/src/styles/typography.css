@@ -351,11 +351,15 @@
 		p {
 			margin: 0;
 			/* The pull quote's own display size (DESIGN.md, »The Scale«: composed for one
-			   place), growing with the room the column gives it. */
-			font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.1rem);
+			   place), growing with the room the column gives it. In the display cut's
+			   italic, drawn for this size; the slant and the weight keep the line from reading
+			   as a section heading. */
+			font-family: var(--font-headline);
+			font-size: clamp(1.6rem, 1.1rem + 1.9vw, 2.5rem);
 			font-style: italic;
-			line-height: 1.3;
-			letter-spacing: -0.01em;
+			font-weight: 400;
+			line-height: 1.16;
+			letter-spacing: -0.012em;
 			text-indent: 0;
 			text-wrap: balance;
 			hyphens: manual;
@@ -393,35 +397,28 @@
 		margin-block: var(--space-phi);
 	}
 
-	/* Footnote references.
-
-   This used to ask for Literata's native `sups` glyphs at font-size: 1em. It
-   never rendered: body sets `font-variant-numeric: oldstyle-nums`, and the
-   high-level font-variant-* properties beat low-level font-feature-settings for
-   the features they both control — so every marker came out as a full-size
-   oldstyle figure sitting on the baseline. "…eller vet det icke.1" read as a
-   typo rather than a citation, on every essay on the site.
-
-   So position the marker explicitly instead of relying on the font: lining
-   figures (oldstyle digits have descenders and wobble at superscript size), a
-   real size reduction, and a real raise. line-height: 0 keeps the raised glyph
-   from opening up the line it sits in. */
+	/* Footnote references, in the faces' own superior figures (`sups`): drawn at this
+	   size, so their stems match the text beside them, where a full-size figure scaled to
+	   68 % came out thinner. Asked for with the high-level property: body sets
+	   `font-variant-numeric`, and high-level font-variant-* properties beat
+	   font-feature-settings. A face without the glyphs gets a synthesised superior.
+	   line-height: 0 keeps the mark from opening the line it sits in. */
 	sup {
 		font-variant-numeric: lining-nums;
+		font-variant-position: super;
 		font-feature-settings: normal;
-		font-size: 0.68em;
+		font-size: 1em;
 		line-height: 0;
 		position: relative;
-		vertical-align: super;
+		vertical-align: baseline;
 		inset-block-start: 0;
 
 		a {
 			color: var(--color-accent);
 			text-decoration: none;
-			font-weight: 500;
-			/* rem, not em: the marker is now 0.68em, so em padding would shrink the
-		   tap target with it and drop it under the 24px floor. Same trick as
-		   .data-footnote-backref below. */
+			font-weight: 400;
+			/* The tap target, over the 24px floor. Same trick as .data-footnote-backref
+		   below. */
 			padding: 0.6rem;
 			margin: -0.6rem;
 
@@ -658,8 +655,14 @@
 		main:not(.svar-page, .fordjupning-page) article .prose > p:first-child::first-letter {
 			-webkit-initial-letter: 3;
 			initial-letter: 3;
+			/* Literata's display cut: an initial stands ~85px tall, and the text cut at that
+			   size is a paragraph's letter enlarged. The h1 has already fetched the file. */
+			font-family: var(--font-headline);
+			font-weight: 500;
 			color: var(--color-accent);
-			margin-inline-end: 0.08em;
+			/* In rem: an em here is the paragraph's 19px and not the initial's height, so
+			   0.08em was 1.5px and a D stood against the words beside it. */
+			margin-inline-end: 0.4rem;
 			/* Å/Ä/Ö ring and dots extend above cap height — negative margin gives room */
 			margin-block-start: -0.08em;
 		}

@@ -84,7 +84,7 @@ const delar = numbered ? " collection-delar" : "";
 	description={description}
 	{...(ogImage === undefined ? {} : { ogImage })}
 	jsonLd={jsonLd}
-	preloadFonts={["body", "sans", { face: "display", media: "(width >= 48rem)" }]}
+	preloadFonts={["body", "sans", "display"]}
 >
 	<main id="main" class="home collection-page">
 		<div class:list={["collection-opening", { "collection-opening--cover": cover }]}>

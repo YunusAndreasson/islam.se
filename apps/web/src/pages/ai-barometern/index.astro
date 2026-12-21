@@ -57,9 +57,9 @@ const severalRuns = shown.runs.length > 1;
 const count = new Intl.NumberFormat("sv-SE");
 
 const description =
-	"Vad svarar ChatGPT, Claude, Gemini, Grok och DeepSeek om klimatet, AI:s risker, kriget i Gaza, politiken och tron? AI-barometern ställer samma frågor till modellerna varje månad och visar hur svaren förändras.";
+	"Vad svarar ChatGPT, Claude, Gemini, Grok och DeepSeek om klimatet, AI:s risker, kriget i Gaza, politiken och tron? AI-barometern ställer samma frågor till modellerna och visar hur svaren förändras.";
 const lead =
-	"Varje månad får fem AI‑modeller samma frågor om klimat, krig, politik och tro.";
+	"Fem AI‑modeller får samma frågor om klimat, krig, politik och tro.";
 
 const source = run
 	? `Källa: AI-barometern, ${severalRuns ? "mätningarna" : "mätningen"} ${shownDates}. Varje modell fick varje fråga ${talord(run.samples)} gånger.`

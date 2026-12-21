@@ -24,6 +24,7 @@ import remarkSmartypants from "remark-smartypants";
 import { unified } from "unified";
 
 import { headlines } from "../../src/lib/headlines";
+import { remarkHeadlineLinks } from "../../src/plugins/remark-headline-links";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(HERE, "../../../..");
@@ -91,6 +92,7 @@ function essayProcessor() {
 	return unified()
 		.use(remarkParse)
 		.use(remarkGfm)
+		.use(remarkHeadlineLinks)
 		.use(remarkSmartypants, {
 			openingQuotes: { double: "»", single: "’" },
 			closingQuotes: { double: "«", single: "’" },

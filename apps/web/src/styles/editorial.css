@@ -359,14 +359,13 @@
    s‿t) come from the h1 rule in typography.css, as on the lead: a page's title carries them
    at every width. It stood on essays, answers and fördjupningar alone, so an essay and its
    ämne, set by one component, drew one role in two cuts at two weights, and the title
-   changed as a reader went in from a hub (2026-10-30). Phones keep the text cut at their
-   smaller size. */
-@media (width >= 48rem) {
-	h1 {
-		font-family: var(--font-headline);
-		font-weight: var(--weight-display);
-		letter-spacing: -0.012em;
-	}
+   changed as a reader went in from a hub (2026-10-30). Phones kept the text cut until
+   2026-12-21, when a hub's title and an essay's cover stood there at the same 40px in
+   two drawings; now one, at every width. */
+h1 {
+	font-family: var(--font-headline);
+	font-weight: var(--weight-display);
+	letter-spacing: -0.012em;
 }
 
 .prose :is(h2, h3),

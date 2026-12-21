@@ -15,7 +15,7 @@ const stockholm = { name: DEFAULT_COORDS.name, latitude: DEFAULT_COORDS.latitude
 const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Europe/Stockholm" }).format(new Date());
 ---
 <Base
-	preloadFonts={["body", "sans", { face: "display", media: "(width >= 48rem)" }]}
+	preloadFonts={["body", "sans", "display"]}
 	title={`Bönetider i Sverige ${year} för din ort`} description="Dagens bönetider för din ort. Sök ort eller använd din plats för Fajr, Ẓuhr, ʿAṣr, Maghrib och ʿIshāʾ." ogImage="/bonetider/og.png" jsonLd={breadcrumbList([{name: "Hem", url: "/"}, {name: "Bönetider", url: "/bonetider/"}])}>
  <main id="main" class="home bonetider-hub">
   <PageHead title="Bönetider" />

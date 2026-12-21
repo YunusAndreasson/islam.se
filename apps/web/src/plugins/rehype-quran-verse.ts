@@ -19,7 +19,7 @@
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { tokenizeArabic } from "../lib/arabic";
+import { verseTokens } from "../lib/verse-setting";
 
 interface EssayVerse {
 	textArabic: string;
@@ -245,11 +245,10 @@ function attributedVerse(block: HastNode): string | null {
 function buildPlayer(ayahKey: string, refName: string): HastElement {
 	const v = VERSES[ayahKey];
 	if (!v) throw new Error(`Missing generated Quran verse data for ${ayahKey}`);
-	const tokens = tokenizeArabic(v.textArabic);
-	const words = tokens.map((t) =>
+	const words = verseTokens(ayahKey, v.textArabic).map((t) =>
 		t.word === null
-			? h("span", { className: ["qv-waqf"] }, [text(`${t.text} `)])
-			: h("span", { className: ["qv-w"], dataW: t.word }, [text(`${t.text} `)]),
+			? h("span", { className: [t.ayahEnd ? "qv-end" : "qv-waqf"] }, [text(t.text + t.after)])
+			: h("span", { className: ["qv-w"], dataW: t.word }, [text(t.text + t.after)]),
 	);
 	const ref = citeRange(ayahKey);
 	const nameLabel = refName ? `${refName} ` : "";

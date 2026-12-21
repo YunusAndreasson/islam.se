@@ -39,7 +39,7 @@ const description = `Karta över ${total} moskéer på ${cityCount} orter i Sver
 ---
 
 <Base
-	preloadFonts={["body", "sans", { face: "display", media: "(width >= 48rem)" }]}
+	preloadFonts={["body", "sans", "display"]}
 	title="Moskéer i Sverige – karta och adresser län för län"
 	description={description}
 	{...(card === undefined ? {} : { ogImage: card.src })}

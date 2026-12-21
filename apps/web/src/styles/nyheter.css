@@ -85,7 +85,7 @@
 
 .nyhetsremsa[data-lage="vantar"] {
 	visibility: hidden;
-	min-block-size: 40rem;
+	min-block-size: 32rem;
 }
 
 .nyhetsremsa-huvud,
@@ -170,14 +170,23 @@
 	}
 }
 
-/* With six notices, distribute the supporting stories 2 + 3 across equal-height columns. */
+/* A phone shows five: six external notices outran the site's own essays above them. */
+@media (width < 48rem) {
+	.nyhet--rail:nth-child(n + 6) {
+		display: none;
+	}
+}
+
+/* On the page's thirds, so the third column stands under the rail's. With six notices the
+   supporting stories go 2 + 3 across equal-height columns. The lead is a step under the
+   page's own second essay, because the news is not ours. */
 @media (width >= 62rem) {
 	.nyhetsremsa[data-lage="vantar"] {
 		min-block-size: 19rem;
 	}
 
 	.nyhetsremsa .nyheter-lista:has(:nth-child(4)) {
-		grid-template-columns: 1.25fr 1fr 1fr;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		grid-auto-flow: column;
 		grid-template-rows: repeat(6, auto);
 	}
@@ -191,15 +200,11 @@
 		grid-row: 1 / -1;
 	}
 
-	.nyhet--rail:first-child .nyhet-titel {
-		font-size: var(--step-3);
-		letter-spacing: var(--tracking-display);
-	}
-
 	.nyhetsremsa .nyheter-lista:has(:nth-child(6)) > li:nth-child(n + 4) {
 		grid-row: span 2;
 	}
 
+	/* Two share the height of three: at the third column's size theirs stood half empty. */
 	.nyhet--rail:nth-child(2) .nyhet-titel,
 	.nyhet--rail:nth-child(3) .nyhet-titel {
 		font-size: var(--step-1-sans);
@@ -370,7 +375,9 @@
 	}
 
 	.nyheter-dag:first-child .nyhet:first-child .nyhet-titel {
+		font-family: var(--font-headline);
 		font-size: var(--step-3);
+		font-weight: var(--weight-display);
 		letter-spacing: var(--tracking-display);
 	}
 

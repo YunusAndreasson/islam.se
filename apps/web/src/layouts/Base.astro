@@ -411,6 +411,11 @@ if (articleMeta) {
 			</button>
 		</div>
 		<script>
+			import { initCoverTransition } from "../scripts/cover-transition";
+
+			initCoverTransition();
+		</script>
+		<script>
 			import { flashText, shareOrCopy } from "../scripts/clipboard";
 			import { onPage } from "../scripts/page";
 			import { proseProgress, recordProgress } from "../scripts/reading-progress";

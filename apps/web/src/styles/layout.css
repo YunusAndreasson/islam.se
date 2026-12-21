@@ -1239,6 +1239,37 @@
 		animation: 180ms cubic-bezier(0.76, 0, 0.24, 1) both mast-fade-in;
 	}
 
+	/* THE PHOTOGRAPH TRAVELS. The picture a reader pressed grows into the essay's cover, and
+	   goes back to its card on the way out: it is the same picture, so it is not drawn
+	   twice. scripts/cover-transition.ts names the two frames, through the CSSOM, which the
+	   CSP allows. A frame with no partner on the other page swaps in place with the rest. */
+	::view-transition-group(cover) {
+		animation-duration: 360ms;
+		animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+	}
+
+	::view-transition-old(cover),
+	::view-transition-new(cover) {
+		block-size: 100%;
+		object-fit: cover;
+		overflow: clip;
+		animation-duration: 240ms;
+	}
+
+	::view-transition-old(cover):only-child {
+		animation: none;
+		opacity: 0;
+	}
+
+	::view-transition-new(cover):only-child {
+		animation: none;
+	}
+
+	/* The photograph passes under the mast, as it does when the page scrolls. */
+	::view-transition-group(mast) {
+		z-index: 1;
+	}
+
 	@keyframes mast-fade-out {
 		from {
 			opacity: 1;

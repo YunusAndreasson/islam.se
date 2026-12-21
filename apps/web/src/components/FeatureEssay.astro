@@ -18,7 +18,7 @@ interface Props {
 	 *  second choice (a Secondary head and the opening sentence of its deck), the five
 	 *  after it Compact heads. No pictures (the lead's photograph is the only one on the
 	 *  first screen) and one deck, not four (four made the top a wall of text). A phone
-	 *  and a tablet show the first three. */
+	 *  shows the first four, a tablet the first three. */
 	also?: Article[];
 }
 
@@ -240,6 +240,11 @@ const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail
 			text-box-edge: cap alphabetic;
 			margin-block-start: 0.12em;
 		}
+
+		.feature-also-andra .feature-also-titel {
+			text-box-trim: trim-start;
+			text-box-edge: cap alphabetic;
+		}
 	}
 
 	.feature-link {
@@ -322,10 +327,17 @@ const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail
 	   and a list of titles.
 
 	   Keep the width in step with FEATURE_HERO_SIZES in lib/hero.ts. */
-	@media (width < 64rem) {
-		/* One condition for the layout and for how much it shows (DESIGN.md, Principle
-		   8): in one column every row is a row to scroll past before the first ämne. */
+	/* In one column every row is a row to scroll past before the first section. A tablet
+	   shows three; a phone four, because the news under them runs to five there and the
+	   site's own essays should not be the shorter list by half (2026-12-21). */
+	@media (48rem <= width < 64rem) {
 		.feature-also-lista > li:nth-child(n + 4) {
+			display: none;
+		}
+	}
+
+	@media (width < 48rem) {
+		.feature-also-lista > li:nth-child(n + 5) {
 			display: none;
 		}
 	}
@@ -346,6 +358,13 @@ const splitDeck = deckTail.length > 0 && balanced(deckHead) && balanced(deckTail
 			display: block;
 			grid-column: 1 / 3;
 			grid-row: 1;
+		}
+
+		/* ONE TOP LINE (2026-12-21): the lead's headline and the rail's second choice both
+		   stand one group-space under their kickers, measured to the capitals (the trim
+		   on each). The lead stood half a step under its own and 15px above the rail's. */
+		.feature-kicker {
+			margin-block-end: var(--space-group);
 		}
 
 		.feature-title {

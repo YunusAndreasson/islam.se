@@ -34,6 +34,14 @@ The sequence, top to bottom: an opening, two chapters on paper each followed by 
 
 Measured after: 5 997 → 5 434px at 1440, 9 701 → 7 976 at 390; first screen at 1440×900 eleven headlines in four ranks (was eight in two). Scores: desktop 4.75, gate met; phone 3.75, not met (reflow and density at 3). Left open on purpose, each against an earlier decision of the owner's: the news bar's full section space under it, Fördjupning's three equal cards and their sideways row on a phone, no hand-written headline over the barometer's table, the footer. The same-day comparison against FT, NYT and Zeit could not be captured (consent and bot walls); density was scored from familiarity, and says so.
 
+**The 2026-12-21 pass: one top line, the news on the thirds, one grammar on a phone.** The structure stands; these are its near-misses.
+
+- *The opening* has one top line: from 64rem the lead's headline and the rail's second choice both stand 24px under their kickers, measured to the capitals (155 and about 170 before). The photograph ends at 875 at 1440, still above a 900px fold.
+- *The news bar* (redesigned 2026-12-20: a lead with an ingress, then two, then three) stands on the page's thirds, 107, 528 and 950 at 1440; its columns were 1.25 + 1 + 1 and began at 586 and 978, 28px off the rail above. Its lead is `--step-2`, a step under the page's own second essay (they were one size). The ingress opens with a Swedish dateline (»**Baku.** …«), as on /nyheter/. A phone shows five notices, and four essays in the rail (six and three before).
+- *Ur arkivet*: the pair shares rows for title, summary and meta, so a title of two lines beside one of one leaves both summaries level.
+- *Grunden on a phone* sets the articles of faith as it sets the pillars, one under the other with their glosses. In pairs they had no gloss, and »Förutbestämmelsen« was broken to fit.
+- *AI-barometern* no longer says »varje månad«: the latest run was ten weeks old. The date over the table says when.
+
 **Tänkare is not on the front page** (product decision, 2026-10-10: "let's move TÄNKARE into a suitable place in the ESSÄER subpage"). It stands on /essaer/, under the essäserier and before the shelves, in the form made for the front page that day: its own words in the first third (kicker, the Tänkare page's ingress, one sentence saying what the lines are, »Alla tänkare«) and the drawing across the other two thirds, the two traditions in facing columns joined by the essays they share. Until then /essaer/ had the same glimpse as a head row over a figure 46rem wide, centred in the 76rem canvas, last of all, 11 000px down. Preserve the drawing and its hover behavior.
 
 **Why this order** (product decisions, 2026-10-10). What the site writes, then what it measures; what Islam is, then what the day and the year are; then the ways to take it all elsewhere.
@@ -337,6 +345,19 @@ The request: make all the CSS and code modern (»we only target modern browsers�
 **Proportion.** A sweep of the left edge of every text block on the 31 templates found one thing off its line: the »Lyssna« row of every essay with a recording stood at the article's edge, 64px left of the line the title, the deck, the caption and the prose share at 1440 and 24px left of it on a tablet. It is on the line at every width.
 
 **What was looked at and left.** Three rule pairs still key on the resolved scheme by hand (the dark body's weight, which drawing shows, the map icons' filter): they change something that is not a colour, which `light-dark()` cannot. The note popover is still placed by script and the line clamp is still WebKit's: anchor positioning and `line-clamp` are not at the floor. The essays' figure fences keep their scroll floor.
+
+## What the fonts already held (2026-12-21)
+
+Asked to make the best use of the libraries and fonts the site already has. Every glyph below but the display italic was in a file the site already served.
+
+- *The Arabic verse is set as a mushaf sets it.* A quoted range ran its ayahs together (al-Fatiha was 29 words with no mark between them). Amiri Quran draws the numbered roundel (U+06DD) around the digits that follow it; each ayah now closes on one, single verses too. The breaks come from the QUL export's word count per ayah, and `verse-setting.test.ts` holds every synced verse to its text. Pause marks stand on their word instead of over the gap after it. The verse went from 24 to 29.6px (22 to 25.6 on a phone).
+- *The drop cap and the pull quote are in the display cut.* The initial stands about 85px tall and was the text cut enlarged. Its margin was 0.08em of the paragraph's 19px, so a D touched the words beside it. The pull quote is in a display italic cut from upstream the same evening (`literata-display-italic.woff2`, opsz 72, weight 400, 28 kB, fetched only by a page with a pull quote); compared at 40px with the opsz-24 italic, the display roman and an opsz-40 italic.
+- *Footnote marks are Literata's own superior figures* (`font-variant-position`), not full-size figures scaled to 68 %.
+- *Share cards carry the site's title face.* They set it in Source Sans, which no title on the site uses. `scripts/fonts/Literata-Display.ttf` is the display cut instanced to 560, because satori takes no variable font. The scrim is dark only behind words; it veiled the whole photograph. Every card stays under 600 kB.
+- *The display cut is preloaded on a phone's essays and fördjupningar.* The cover title has used it at every width since 2026-11-07; the preload still said 48rem and up.
+- *Every h1 is in the display cut on a phone too.* At the same 40px an essay's title was the display cut and »Essäer« the text cut enlarged. It costs a phone about 50 kB on the hubs, answers and prayer pages, preloaded. The first finding on AI-barometern and the first notice on /nyheter/ follow, as the other titles at 32.8px already did.
+- *The photograph travels.* The picture a reader presses grows into the essay's cover, and returns to its card on the way back (`scripts/cover-transition.ts`, 360 ms). This changes the earlier rule that the mast is the only thing seen to move between pages; everything else still swaps in place. A frame off screen, a rail title beside another essay's picture, and reduced motion get the plain swap.
+- *A share card's title takes one line when it fits at 64px or more*, measured in the font: a second line climbed over the picture's subject.
 
 ## Summary of Constraints
 

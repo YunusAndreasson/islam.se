@@ -63,14 +63,28 @@ const picks = [first, second].filter((a): a is Article => Boolean(a));
 		list-style: none;
 	}
 
+	.ur-arkivet-par a {
+		display: block;
+	}
+
 	@media (width >= 48rem) {
 		.ur-arkivet-par {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			/* Picture, title, summary, meta: rows the pair shares, so a title of two lines
+			   beside one of one leaves both summaries on one line. */
+			grid-template-rows: repeat(4, auto);
+			row-gap: 0;
+		}
+
+		.ur-arkivet-par > li,
+		.ur-arkivet-par a {
+			display: grid;
+			grid-row: 1 / -1;
+			grid-template-rows: subgrid;
 		}
 	}
 
 	.ur-arkivet-par a {
-		display: block;
 		color: inherit;
 		text-decoration: none;
 	}
@@ -104,7 +118,7 @@ const picks = [first, second].filter((a): a is Article => Boolean(a));
 	.ur-arkivet-desc {
 		display: block;
 		max-inline-size: 34rem;
-		margin-block-start: var(--card-text-gap);
+		margin-block-start: var(--space-control);
 		font-size: var(--step--1);
 		line-height: var(--card-text-leading);
 		color: var(--text-body);

@@ -127,7 +127,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	preloadFonts={[
 		"body",
 		...(heroSource ? [] : (["sans"] as const)),
-		{ face: "display", media: "(width >= 48rem)" },
+		"display",
 		{ face: "arabic", low: true },
 	]}
 >

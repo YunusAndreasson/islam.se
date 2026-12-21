@@ -16,7 +16,7 @@
  */
 import { Pause, Play } from "@lucide/astro";
 import versesJson from "../data/quran-verses.json";
-import { tokenizeArabic } from "../lib/arabic";
+import { verseTokens } from "../lib/verse-setting";
 import "../styles/quran-verse.css";
 
 interface Props {
@@ -42,7 +42,7 @@ interface MapEntry {
 const { ayah, name } = Astro.props;
 const verse = (versesJson as Record<string, MapEntry>)[ayah];
 
-const tokens = verse ? tokenizeArabic(verse.textArabic) : [];
+const tokens = verse ? verseTokens(ayah, verse.textArabic) : [];
 // "112:1-4" → "112:1–4": the citation is typeset with an en dash, as the prose is.
 const ref = ayah.replace("-", "–");
 const label = name ?? "";
@@ -55,10 +55,10 @@ const cite = `Koranen · ${label ? `${label} ` : ""}${ref}`;
 			<p class="qv-arabic" dir="rtl" lang="ar" data-segments={JSON.stringify(verse.segments)}>
 				{tokens.map((t) =>
 					t.word === null ? (
-						<span class="qv-waqf">{t.text} </span>
+						<span class={t.ayahEnd ? "qv-end" : "qv-waqf"}>{t.text + t.after}</span>
 					) : (
 						<span class="qv-w" data-w={t.word}>
-							{t.text}{" "}
+							{t.text + t.after}
 						</span>
 					),
 				)}

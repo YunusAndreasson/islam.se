@@ -257,17 +257,27 @@ export function tidsetiketter(a, now = Date.now()) {
  * rather than guessed at, because a paragraph that begins with a dash for some
  * other reason must not lose its first clause to a regex.
  *
- * @param {string} stycke
+ * Both surfaces split here: /nyheter/ sets the whole paragraph, the front page's bar a
+ * shortened one.
+ *
+ * @param {string|null|undefined} stycke
  * @param {string|null|undefined} plats
- * @param {(s: string) => string} text  the flatten-and-escape pipeline
+ * @returns {{plats: string|null, resten: string}}
  */
-function forstaStycket(stycke, plats, text) {
+function delaDatumrad(stycke, plats) {
+	const hela = String(stycke ?? "");
 	const prefix = plats ? `${plats} — ` : null;
-	if (!(prefix && String(stycke ?? "").startsWith(prefix))) {
-		return `<p>${text(stycke)}</p>`;
-	}
-	const resten = String(stycke).slice(prefix.length);
-	return `<p><b class="nyhet-plats">${text(plats ?? "")}.</b> ${text(resten)}</p>`;
+	return prefix && hela.startsWith(prefix)
+		? { plats: plats ?? null, resten: hela.slice(prefix.length) }
+		: { plats: null, resten: hela };
+}
+
+/**
+ * @param {string|null} plats
+ * @param {(s: unknown) => string} text  the flatten-and-escape pipeline
+ */
+function platsHtml(plats, text) {
+	return plats ? `<b class="nyhet-plats">${text(plats)}.</b> ` : "";
 }
 
 /**
@@ -293,13 +303,14 @@ export function radHtml(a, { variant = "rail", lead = false, now = Date.now() } 
 		]
 			.filter(Boolean)
 			.join(' <span class="nyhet-skiljetecken" aria-hidden="true">·</span> ');
-		const ingress = lead ? plattaLandslankar(a.stycken[0]).trim() : "";
+		const { plats, resten } = delaDatumrad(lead ? a.stycken[0] : "", a.plats);
+		const ingress = plattaLandslankar(resten).trim();
 		const kort =
 			ingress.length > 180 ? `${ingress.slice(0, 180).replace(/\s+\S*$/, "")}…` : ingress;
 		return (
 			'<li class="nyhet nyhet--rail">' +
 			`<h3 class="nyhet-titel"><a href="/nyheter/#nyhet-${esc(a.slug)}">${titel}</a></h3>` +
-			(kort ? `<p class="nyhet-ingress">${esc(kort)}</p>` : "") +
+			(kort ? `<p class="nyhet-ingress">${platsHtml(plats, text)}${esc(kort)}</p>` : "") +
 			`<p class="label nyhet-meta">${meta}</p>` +
 			"</li>"
 		);
@@ -335,7 +346,10 @@ export function radHtml(a, { variant = "rail", lead = false, now = Date.now() } 
 		"</div>";
 
 	const brodtext = (a.stycken ?? [])
-		.map((stycke, i) => (i === 0 ? forstaStycket(stycke, a.plats, text) : `<p>${text(stycke)}</p>`))
+		.map((stycke, i) => {
+			const { plats, resten } = delaDatumrad(stycke, i === 0 ? a.plats : null);
+			return `<p>${platsHtml(plats, text)}${text(resten)}</p>`;
+		})
 		.join("");
 
 	// The source is named in plain text, not linked. islam.se is where the news is

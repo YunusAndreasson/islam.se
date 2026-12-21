@@ -150,9 +150,9 @@ describe("the type scale is closed", () => {
 		"components/Footer.astro": ["1.75rem"],
 		"styles/editorial.css": ["1.0625rem"],
 		// The Arabic verse: Amiri's naskh runs small on its em.
-		"styles/quran-verse.css": ["1.5rem", "1.375rem"],
+		"styles/quran-verse.css": ["1.85rem", "1.6rem"],
 		// The pull quote; print, which is set in points; and a glyph hidden by size 0.
-		"styles/typography.css": ["clamp(1.45rem, 1.1rem + 1.5vw, 2.1rem)", "11pt", "9pt", "0"],
+		"styles/typography.css": ["clamp(1.6rem, 1.1rem + 1.9vw, 2.5rem)", "11pt", "9pt", "0"],
 		// User units inside a figure's viewBox (the note in SunDayCurve.astro).
 		"components/bonetider/SunDayCurve.astro": ["14px", "12px"],
 		"components/bonetider/AsrShadow.astro": ["10px", "11px", "12px", "13px"],

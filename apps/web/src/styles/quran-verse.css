@@ -18,9 +18,8 @@
 		border-inline-end: 2px solid var(--color-divider);
 	}
 
-	/* The recited line. Amiri Quran reads large for its point size, so a value just
-   above the body step keeps the verse legible with its harakat yet clearly part of
-   the column — not the homepage's commanding clamp. Right-aligned: Arabic is a
+	/* The recited line, at a size where the harakat can be read and the naskh has room to
+   move (it was 24px beside 19px Swedish, and Amiri runs small on its em). Right-aligned: Arabic is a
    right-to-left script, so the verse must begin at the right edge and the play
    control / reference settle beneath it. The `dir="rtl"` on the element already
    sets this; we state `text-align: start`, which is the right edge in a right-to-left
@@ -36,13 +35,20 @@
 		hyphens: none;
 		/* Display type for the verse alone (DESIGN.md, »The Scale«: a deliberate exception):
 		   Amiri's naskh runs small on its em, so it is set a size above the Swedish around it. */
-		font-size: 1.5rem;
-		line-height: 1.95;
+		font-size: 1.85rem;
+		line-height: 2.1;
 		margin: 0;
 		text-indent: 0;
 		text-align: start;
 		text-wrap: pretty;
 		color: var(--color-text);
+	}
+
+	/* The roundel that closes each ayah, with its number, as a mushaf sets it: Amiri Quran
+	   draws it around the digits (lib/verse-setting.ts places it). A step quieter than the
+	   words, so the verse is read through it. */
+	.qv-end {
+		color: var(--color-muted);
 	}
 
 	/* Word spotlight — the same opaque colour-mix dim as the homepage verse (§7.2):
@@ -124,8 +130,8 @@
 		}
 
 		.qv-arabic {
-			font-size: 1.375rem; /* the verse's display size, a step down on a phone */
-			line-height: 1.9;
+			font-size: 1.6rem; /* the verse's display size, a step down on a phone */
+			line-height: 2;
 		}
 	}
 

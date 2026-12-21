@@ -22,11 +22,6 @@ import WithHonorifics from "./WithHonorifics.astro";
 // No count in the closing link (2026-09-27): none of the publications this site
 // measures itself against (DN, SvD, NE, Bokmässan) puts a number in an onward link.
 const [pelare, trosartiklar] = FAKTA_CLUSTERS;
-
-// »Förutbestämmelsen« is a few pixels wider than half a phone, and the site-wide
-// overflow-wrap then broke it as »Förutbestämmelse / n«. A soft hyphen at the compound's
-// joint gives the browser the Swedish break; where the word fits it is invisible.
-const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "Förut­");
 ---
 
 <section class="fakta-band grunden home-movement" aria-labelledby="fakta-band-title">
@@ -70,7 +65,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 						<p class="grunden-term">
 							<a class="grunden-name" href={`/svar/${item.svarSlug}/`}>{item.label}</a>
 							{" "}
-							<span class="grunden-tr" lang="ar-Latn">{item.translit.split(" ").map((ord, n) => <Fragment>{n > 0 && " "}<span class="grunden-tr-ord">{ord}</span></Fragment>)}</span>
+							<span class="grunden-tr" lang="ar-Latn">{item.translit}</span>
 						</p>
 						<p class="grunden-blurb"><WithHonorifics text={item.kort} /></p>
 					</li>
@@ -89,9 +84,9 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 					<li class="grunden-item">
 						<span class="grunden-num" aria-hidden="true">{i + 1}</span>
 						<p class="grunden-term">
-							<a class="grunden-name" href={`/svar/${item.svarSlug}/`}>{avstavad(item.label)}</a>
+							<a class="grunden-name" href={`/svar/${item.svarSlug}/`}>{item.label}</a>
 							{" "}
-							<span class="grunden-tr" lang="ar-Latn">{item.translit.split(" ").map((ord, n) => <Fragment>{n > 0 && " "}<span class="grunden-tr-ord">{ord}</span></Fragment>)}</span>
+							<span class="grunden-tr" lang="ar-Latn">{item.translit}</span>
 						</p>
 						<p class="grunden-blurb"><WithHonorifics text={item.kort} /></p>
 					</li>
@@ -312,46 +307,13 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 		text-wrap: pretty;
 	}
 
-	/* Below the three columns the beliefs stand in pairs. Tablet widths keep their
-	   glosses; phones show the terms. The pairs stand on the page's gutter, so their
-	   second column is on the centre line the news and the promotions turn on (it stood
-	   12px left of it at 768, on a 24px gap of its own); a phone's two-ups share one
-	   group-space, as the doorways' and the footer's do. */
-	@media (width < 60rem) {
+	/* On a tablet the beliefs stand in pairs, on the page's gutter, so their second column
+	   is on the centre line the news and the promotions turn on. A phone sets them as it
+	   sets the pillars, one under the other with their glosses (2026-12-21): in pairs they
+	   had no room for a gloss, and »Förutbestämmelsen« was wider than its column. */
+	@media (48rem <= width < 60rem) {
 		.grunden-tro {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.grunden-tro .grunden-term,
-		.grunden-tro .grunden-num {
-			font-size: var(--step-0);
-		}
-	}
-
-	@media (width < 48rem) {
-		.grunden-tro .grunden-item {
-			column-gap: var(--space-half);
-		}
-
-		/* In a phone's half-width column the term may go to a line of its own, and a term of
-		   two words may part between them, but never inside a word: left to itself the
-		   line broke after the article's hyphen (»al-« over »malāʾika«). */
-		.grunden-tro .grunden-tr {
-			white-space: normal;
-		}
-
-		.grunden-tro .grunden-tr-ord {
-			white-space: nowrap;
-		}
-
-		.grunden-tro .grunden-blurb {
-			display: none;
-		}
-	}
-
-	@media (width < 40rem) {
-		.grunden-tro {
-			column-gap: var(--space-group);
 		}
 	}
 
@@ -415,11 +377,6 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 	}
 
 	@media (width < 23rem) {
-		/* Leave room for the numerals and long Swedish names on narrow phones. */
-		.grunden-tro {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
 		.grunden-head {
 			column-gap: var(--space-half);
 		}

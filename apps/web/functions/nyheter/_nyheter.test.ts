@@ -261,6 +261,13 @@ describe("raden", () => {
 		expect(listaHtml([nyhet({ stycken: [] })])).not.toContain("nyhet-ingress");
 	});
 
+	it("sets the front page lead's dateline as /nyheter/ does", () => {
+		const html = listaHtml([nyhet()], { now: NU });
+		expect(html).toContain(
+			'<p class="nyhet-ingress"><b class="nyhet-plats">Teheran.</b> Insiders pekar ut Bulgarien som mål.</p>',
+		);
+	});
+
 	it("gives each located report its own globe across the day boundary", () => {
 		const rows = [
 			nyhet({ lat: 0, lng: 0 }),

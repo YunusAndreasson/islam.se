@@ -118,19 +118,21 @@ describe("font files and their declared ranges", () => {
 	// 0.5 em, so »al-Baqīʿ och« had a hole on both sides of the mark in every essay. The
 	// parents are corrected by scripts/tighten-modifier-letters.py; a font taken fresh from
 	// upstream brings the hole back unless it is run again.
-	it.each(["literata-roman-core.woff2", "literata-italic-core.woff2", "literata-display.woff2"])(
-		"sets ʿ and ʾ in %s on the width of the mark, not half an em",
-		(file) => {
-			const font = create(readFileSync(new URL(file, FONTS)));
-			if (!("glyphForCodePoint" in font)) throw new Error(`${file} is a collection, not a font`);
-			for (const cp of [0x02be, 0x02bf]) {
-				const advance = font.glyphForCodePoint(cp).advanceWidth;
-				expect(advance, `${hex(cp)} in ${file} has an advance of ${advance}/1000 em.`).toBeLessThan(
-					250,
-				);
-			}
-		},
-	);
+	it.each([
+		"literata-roman-core.woff2",
+		"literata-italic-core.woff2",
+		"literata-display.woff2",
+		"literata-display-italic.woff2",
+	])("sets ʿ and ʾ in %s on the width of the mark, not half an em", (file) => {
+		const font = create(readFileSync(new URL(file, FONTS)));
+		if (!("glyphForCodePoint" in font)) throw new Error(`${file} is a collection, not a font`);
+		for (const cp of [0x02be, 0x02bf]) {
+			const advance = font.glyphForCodePoint(cp).advanceWidth;
+			expect(advance, `${hex(cp)} in ${file} has an advance of ${advance}/1000 em.`).toBeLessThan(
+				250,
+			);
+		}
+	});
 
 	// THE BUG (2026-10-30): one fallback face per family, sized from the variable font's
 	// default master. A web font runs wider as it gets heavier and its fallback does not, so
