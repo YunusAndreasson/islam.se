@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { getBernstromRange, getQuote, resolveSurahNumber } from "@islam-se/quotes";
+import { getBernstromRange, getQuote, type ModelTier, resolveSurahNumber } from "@islam-se/quotes";
 import { type ClaudeRunMeta, ClaudeRunner, type ClaudeRunOptions } from "./claude-runner.js";
 import {
 	anchoredReview,
@@ -87,6 +87,7 @@ import {
 } from "./text-patches.js";
 import {
 	createLogger,
+	fallbackTier,
 	formatDuration,
 	formatSourceDocs,
 	getModelId,
@@ -965,6 +966,7 @@ export class ContentOrchestrator {
 		meta: ClaudeRunMeta | undefined,
 		durationMs?: number,
 		effort?: string,
+		tier: ModelTier = this.options.model,
 	): void {
 		if (!meta) return;
 		this.stageRuns.push({ stage, durationMs, effort, ...meta });
@@ -976,8 +978,8 @@ export class ContentOrchestrator {
 			this.logger.warn(`   ⚠️  ${note}`);
 			this.noteOpenIssue("Avbrutet svar", note);
 		}
-		const requested = getModelId(this.options.model);
-		const fallback = getModelId("sonnet");
+		const requested = getModelId(tier);
+		const fallback = getModelId(fallbackTier(tier));
 		const fellBack =
 			!meta.models.includes(requested) ||
 			(requested !== fallback && meta.models.includes(fallback));
@@ -1068,12 +1070,15 @@ export class ContentOrchestrator {
 		mcpConfig?: string;
 		effort?: ClaudeRunOptions["effort"];
 		timeout?: number;
+		/** Model tier for this stage; defaults to the run's tier (`--model`). */
+		tier?: ModelTier;
 		/** Content appended to the user prompt (article body, pre-fetched material).
 		 *  Keeps article text out of --append-system-prompt so Claude never echoes the prefix. */
 		userContent?: string;
 	}): Promise<StageResult<T>> {
 		const startTime = Date.now();
 		const maxRetries = options.maxRetries ?? 2;
+		const tier = options.tier ?? this.options.model;
 		this.logger.log(`${options.emoji} ${options.name}...`);
 
 		const promptFile = this.options.promptOverrides?.[options.promptFile] ?? options.promptFile;
@@ -1090,7 +1095,7 @@ export class ContentOrchestrator {
 			prompt: promptPath,
 			systemPrompt: options.systemPrompt,
 			userContent: options.userContent,
-			model: getModelId(this.options.model),
+			model: getModelId(tier),
 			allowedTools: options.allowedTools,
 			builtinTools,
 			mcpConfig: options.mcpConfig,
@@ -1099,7 +1104,7 @@ export class ContentOrchestrator {
 			jsonSchema: isMarkdown ? undefined : options.jsonSchema,
 			effort: options.effort,
 			timeout: options.timeout,
-			fallbackModel: getModelId("sonnet"),
+			fallbackModel: getModelId(fallbackTier(tier)),
 			noSessionPersistence: true,
 			skipPermissions: options.skipPermissions ?? true,
 		};
@@ -1147,7 +1152,7 @@ export class ContentOrchestrator {
 				result = await this.runner.runJSON<T>(runOptions, options.schema);
 			}
 
-			this.recordRun(options.name, result.meta, Date.now() - startTime, options.effort);
+			this.recordRun(options.name, result.meta, Date.now() - startTime, options.effort, tier);
 			if (result.success && result.data) {
 				return {
 					success: true,
@@ -1989,6 +1994,10 @@ ${formatted}`;
 			// the ceiling a third time.
 			effort: "max",
 			timeout: 4500000, // 75 min
+			// Fable, the one stage that gets it (2026-12-21): the draft decides the
+			// argument and most of the prose, and every later stage only patches it.
+			// A `--model sonnet` run stays on Sonnet; it asked to economise.
+			tier: this.options.model === "opus" ? "fable" : this.options.model,
 		});
 
 		if (!(result.success && result.data)) {

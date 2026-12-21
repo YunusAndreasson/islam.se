@@ -18,7 +18,10 @@
  * Model IDs are complete as written: never append a date suffix.
  */
 export const MODEL_MAP = {
-	/** Deep reasoning, long-horizon agentic work — the default for authoring. */
+	/** The most capable tier. Only the essay's Authoring stage asks for it: the draft
+	 *  sets the ceiling every later stage can only patch. */
+	fable: "claude-fable-5-2",
+	/** Deep reasoning, long-horizon agentic work — the default for every stage but Authoring. */
 	opus: "claude-opus-5-5",
 	/** Near-Opus quality at lower cost — used to economise on a long run. */
 	sonnet: "claude-sonnet-5-5",

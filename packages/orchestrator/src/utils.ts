@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
-import { type PipelineModelTier, getModelId as resolveModelId } from "@islam-se/quotes";
+import { type ModelTier, getModelId as resolveModelId } from "@islam-se/quotes";
 import type { ClaudeRunOptions } from "./claude-runner.js";
 
 /**
@@ -66,8 +66,17 @@ export function slugify(text: string): string {
  * (`@islam-se/quotes`) so a new Opus or Sonnet release is a one-line change
  * there instead of a hunt through every producer.
  */
-export function getModelId(model: PipelineModelTier): ClaudeRunOptions["model"] {
+export function getModelId(model: ModelTier): ClaudeRunOptions["model"] {
 	return resolveModelId(model);
+}
+
+/**
+ * The tier `--fallback-model` steps down to when the requested one is overloaded:
+ * Fable to Opus, so an overloaded Fable never drops the draft two tiers to Sonnet;
+ * everything else to Sonnet.
+ */
+export function fallbackTier(model: ModelTier): ModelTier {
+	return model === "fable" ? "opus" : "sonnet";
 }
 
 /**
