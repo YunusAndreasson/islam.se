@@ -54,12 +54,12 @@
       "avgScore": 8.6
     },
     "en.wikipedia.org": {
-      "total": 148,
-      "ok": 147,
+      "total": 150,
+      "ok": 149,
       "failed": 1,
-      "lastChecked": "2026-11-04T20:48:58.212Z",
-      "publishedIn": 111,
-      "avgScore": 8.618018018018034,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 112,
+      "avgScore": 8.61785714285716,
       "lastError": "fetch failed"
     },
     "www.academia.edu": {
@@ -1348,12 +1348,12 @@
       "avgScore": 8.7
     },
     "sunnah.com": {
-      "total": 4,
-      "ok": 4,
+      "total": 6,
+      "ok": 6,
       "failed": 0,
-      "lastChecked": "2026-08-23T15:12:52.403Z",
-      "publishedIn": 4,
-      "avgScore": 8.625
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 5,
+      "avgScore": 8.620000000000001
     },
     "tillliv.se": {
       "total": 1,
@@ -3057,11 +3057,11 @@
       "lastChecked": "2026-11-04T20:48:58.212Z"
     },
     "www.pbs.org": {
-      "total": 2,
-      "ok": 2,
+      "total": 4,
+      "ok": 4,
       "failed": 0,
-      "lastChecked": "2026-11-04T20:48:58.212Z",
-      "publishedIn": 1,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 2,
       "avgScore": 8.6
     },
     "www.jns.org": {
@@ -3181,6 +3181,94 @@
       "lastChecked": "2026-12-18T22:34:20.815Z",
       "publishedIn": 1,
       "avgScore": 8.5
+    },
+    "edoras.sdsu.edu": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "ntrs.nasa.gov": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "quoteinvestigator.com": {
+      "total": 4,
+      "ok": 4,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 2,
+      "avgScore": 8.6
+    },
+    "languagelog.ldc.upenn.edu": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "projecteuclid.org": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "nextbigideaclub.com": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "www.michiganpublic.org": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "stanfordmag.org": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "www.edge.org": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "www.penguinrandomhouse.com": {
+      "total": 2,
+      "ok": 2,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
+    },
+    "singularity.com": {
+      "total": 1,
+      "ok": 1,
+      "failed": 0,
+      "lastChecked": "2026-12-21T19:37:17.200Z",
+      "publishedIn": 1,
+      "avgScore": 8.6
     }
   }
 }
