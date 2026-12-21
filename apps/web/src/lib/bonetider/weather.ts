@@ -1,5 +1,4 @@
 import { haversineKm } from "../geom";
-import { PLACES } from "./places";
 import type { FieldLocation } from "./render-field";
 
 const HOUR = 3600000;
@@ -52,7 +51,7 @@ function fresh(f: Snapshot, now: number) {
 }
 
 // Same national files and coastal tolerance as mobile. Never send a town, GPS fix or prayer time.
-function cell(grid: Grid, { latitude: y, longitude: x }: FieldLocation) {
+async function cell(grid: Grid, { latitude: y, longitude: x }: FieldLocation) {
 	const inside = grid.outline.some((ring) => {
 		let odd = false;
 		const last = ring.at(-1);
@@ -65,7 +64,10 @@ function cell(grid: Grid, { latitude: y, longitude: x }: FieldLocation) {
 		}
 		return odd;
 	});
-	if (!(inside || PLACES.some((p) => haversineKm(y, x, p.lat, p.lon) <= 3))) return -1;
+	if (!inside) {
+		const { PLACES } = await import("./places");
+		if (!PLACES.some((p) => haversineKm(y, x, p.lat, p.lon) <= 3)) return -1;
+	}
 	let index = -1;
 	let best = 0.15 ** 2;
 	const scale = Math.cos((y * Math.PI) / 180);
@@ -79,7 +81,7 @@ function cell(grid: Grid, { latitude: y, longitude: x }: FieldLocation) {
 	return index;
 }
 
-export function forecastAt(
+export async function forecastAt(
 	f: Snapshot,
 	grid: Grid,
 	place: FieldLocation,
@@ -88,7 +90,7 @@ export function forecastAt(
 ) {
 	const hours = (time - f.start) / HOUR;
 	if (!(fresh(f, now) && hours >= 0 && hours <= HOURS) || time < now) return;
-	const index = cell(grid, place);
+	const index = await cell(grid, place);
 	if (index < 0) return;
 	// Each hour is labelled by the end of its interval.
 	function read(i: number) {

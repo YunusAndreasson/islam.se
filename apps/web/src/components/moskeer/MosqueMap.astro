@@ -1,0 +1,353 @@
+---
+interface Props { city?: string }
+const { city } = Astro.props;
+---
+<div class="mk-stage" id="mk-stage" data-city={city}>
+	{!city && <button class="mk-overview" type="button" aria-controls="moskeer-map">
+		<span>Utforska kartan</span>
+	</button>}
+	<p class="mk-loading" role="status">Laddar kartan …</p>
+	{/* role="region", inte "application". `application` säger åt skärmläsaren att lämna
+	    över ALLA tangenttryck till widgeten och stänga av sitt eget läsläge — rimligt
+	    för en redigerare, fel för en karta som inte har någon egen tangentmodell. Följden
+	    var att pil- och läskommandon slutade fungera i en 700 px hög ruta utan innehåll
+	    att läsa. `region` ger etiketten och landmärket utan att kapa tangentbordet. */}
+	<div id="moskeer-map" class="mk-map" role="region" aria-label={city ? `Karta över moskéer i ${city}` : "Karta över moskéer och muslimska gravkvarter i Sverige"}></div>
+	<aside id="mk-callout" class="mk-callout" aria-label="Vald moské" aria-live="polite" hidden></aside>
+</div>
+
+<script>
+	import "../../scripts/moskeer-map";
+</script>
+<style>
+	.mk-overview {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		border: 0;
+		border-radius: var(--radius-lg);
+		background: var(--map-water) url("/data/moskeer.svg") center / cover no-repeat;
+		cursor: zoom-in;
+	}
+	.mk-overview span {
+		position: absolute;
+		inset-block-start: 1rem;
+		inset-inline-end: 1rem;
+		font: 500 var(--step--2)/1.4 var(--font-heading);
+		padding: .7rem 1rem;
+		border: var(--border-row);
+		border-radius: var(--radius-sm);
+		background: var(--color-bg);
+		color: var(--color-text);
+	}
+	.mk-stage:has(.mk-overview):not([data-loading]) .mk-loading,
+	.mk-stage:is(:has(.is-ready), :has(.is-error)) .mk-overview { display: none; }
+	.mk-stage[data-loading] .mk-overview { cursor: progress; }
+	.mk-stage[data-loading] .mk-overview span { display: none; }
+	.mk-stage[data-loading] .mk-loading { z-index: 2; }
+	.mk-stage[data-loading]:not(:has(.is-error)) .mk-loading {
+		inline-size: fit-content;
+		background: var(--color-bg);
+		padding: .4rem .75rem;
+		border-radius: var(--radius-sm);
+	}
+	@media (width < 48rem) { .mk-overview { display: none; } }
+
+	/* The map stage — mirrors the Bönetider field's framing. */
+	.mk-stage {
+		position: relative;
+	}
+
+	.mk-map {
+		/* Taller than wide-ish: Sweden is a portrait country, so give it vertical room
+		   (the dimension that bounds the fit) and it fills the frame instead of floating
+		   in sea. */
+		block-size: var(--finder-height);
+		min-block-size: 360px;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		/* Anchors .is-error before maplibre sets it on the container itself. */
+		position: relative;
+		/* Water tone from PALETTE in scripts/moskeer-map.ts — keep in step. */
+		background: var(--map-water);
+		/* Framed by its hairline and laid flat on the page, as the bönetider map is
+		   (PrayerField.astro says why). */
+		border: var(--border-row);
+	}
+
+	/* In fullscreen the stage fills the screen; the map (normally a fixed height) and its
+	   callout must grow to fill it. FullscreenControl targets .mk-stage so the callout +
+	   controls stay inside the fullscreen subtree. */
+	.mk-stage:fullscreen {
+		inline-size: 100%;
+		block-size: 100%;
+		background: var(--color-bg);
+	}
+
+	.mk-stage:fullscreen .mk-map {
+		block-size: 100%;
+		min-block-size: 0;
+		border: 0;
+		border-radius: 0;
+	}
+
+	.mk-callout {
+		position: absolute;
+		/* Bottom-right: clear of the top-right control stack and of Sweden's dense
+		   south-west cluster (the attribution sits bottom-left). */
+		inset-inline-end: 0.75rem;
+		inset-block-end: 2.75rem;
+		inline-size: min(22rem, calc(100% - 1.5rem));
+		padding: 0.85rem 1rem 0.95rem;
+		border-radius: var(--radius-lg);
+		background: var(--glass);
+		backdrop-filter: blur(10px);
+		max-block-size: 60%;
+		overflow-y: auto;
+		border: var(--border-row);
+		box-shadow: var(--shadow-raised);
+		z-index: 2;
+	}
+
+	/* On phones the card becomes a bottom sheet pinned to the foot of the map. */
+	@media (width <= 37.5rem) {
+		.mk-callout {
+			inset-inline: 0;
+			inset-block-end: 2.75rem;
+			inline-size: 100%;
+			border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+			padding-block-end: calc(0.95rem + env(safe-area-inset-bottom, 0px));
+		}
+	}
+
+	.mk-loading { position: absolute; inset-block: 1rem auto; inset-inline: 1rem 3rem; z-index: 1; margin: 0; color: var(--color-muted); font: var(--step--2) var(--font-heading); }
+	.mk-stage:has(.is-ready) .mk-loading { display: none; }
+	/* Third-party basemap: on failure `.is-ready` never arrives, so the status line says
+	   why (moskeer-map.ts writes it), where a screen reader hears it too. It was drawn by
+	   CSS over the map, and the live status that could have said it was hidden. The list
+	   is server-rendered and still works. */
+	.mk-stage:has(.is-error) .mk-loading {
+		inset: 0;
+		display: grid;
+		place-content: center;
+		padding: var(--space-unit);
+		text-align: center;
+		font: var(--step--2) / 1.5 var(--font-body);
+	}
+
+	@media (width < 48rem) { .mk-map { block-size: 26.25rem; } }
+</style>
+<!-- Callout internals are injected by JS (innerHTML), so scoped styles can't reach
+     them — style them globally, scoped by the .mk-callout prefix. -->
+<style is:global>
+	/* A 44px square, the principal touch size (DESIGN.md), with the glyph about where it
+	   stood: on a phone this is the bottom sheet's only way to close, and it was a 22px
+	   target. */
+	.mk-callout-close {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		display: grid;
+		place-items: center;
+		inline-size: var(--btn-size);
+		block-size: var(--btn-size);
+		padding: 0;
+		background: none;
+		border: none;
+		font-size: var(--step-0);
+		line-height: 1;
+		color: var(--color-muted);
+		cursor: pointer;
+	}
+
+	.mk-stage .maplibregl-ctrl-scale { background: var(--color-bg); color: var(--color-text); border-color: var(--color-text); }
+
+	.mk-callout-close:hover {
+		color: var(--color-accent);
+	}
+
+	.mk-callout-name {
+		font-family: var(--font-heading);
+		font-weight: 600;
+		font-size: var(--step--1);
+		color: var(--color-text);
+		/* Clear of the close button: its 2.75rem less the panel's 1rem padding. */
+		margin-block: 0 0.25rem;
+		margin-inline: 0 1.75rem;
+		line-height: 1.25;
+	}
+
+	.mk-callout-meta {
+		font-family: var(--font-body);
+		font-size: var(--step--3);
+		color: var(--color-muted);
+		margin: 0 0 0.4rem;
+	}
+
+	.mk-callout-org {
+		font-family: var(--font-body);
+		font-size: var(--step--3);
+		color: var(--color-text);
+		margin: 0 0 0.5rem;
+	}
+
+	.mk-callout-org .label {
+		display: block;
+		margin-block-end: 0.1rem;
+	}
+
+	.mk-dir {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+		margin-block-end: 0.4rem;
+	}
+
+	/* Keep the OSM/OpenMapTiles credit quiet: a small, muted ⓘ that expands on click.
+	   Weighted a class above MapLibre's own sheet, which is linked at mount, after this one:
+	   at equal weight its white pill and black text won, and the open credit stood white on
+	   the dark map (2026-11-20). */
+	.mk-stage .maplibregl-ctrl.maplibregl-ctrl-attrib {
+		font-size: var(--step--5);
+		background: var(--glass-thin);
+		color: var(--color-muted);
+	}
+
+	.mk-stage .maplibregl-ctrl-attrib a {
+		color: inherit;
+	}
+
+	/* On a phone the open credit spans the map's foot and lay over the scale bar
+	   (measured 2026-11-20: at 360 and 390px, never from 768px). MapLibre opens it on load
+	   and folds it to its ⓘ at the first drag, as OpenStreetMap's attribution asks; the
+	   scale waits for that. */
+	@media (width < 48rem) {
+		.mk-stage .maplibregl-map:has(.maplibregl-compact-show) .maplibregl-ctrl-scale {
+			visibility: hidden;
+		}
+	}
+
+	.maplibregl-ctrl-attrib-button {
+		opacity: 0.6;
+	}
+
+	/* Theme the built-in control group (zoom, reset-view, fullscreen) to the warm palette so
+	   the controls read as designed rather than generic white chips. Scoped to .mk-stage. */
+	.mk-stage .maplibregl-ctrl-group {
+		background: var(--glass);
+		border: var(--border-row);
+		box-shadow: var(--shadow-raised);
+	}
+
+	.mk-stage .maplibregl-ctrl-group button {
+		background: transparent;
+		color: var(--color-accent);
+	}
+
+	.mk-stage .maplibregl-ctrl-group button + button {
+		border-block-start: var(--border-row);
+	}
+
+	.mk-stage .maplibregl-ctrl-group button:hover {
+		background: var(--wash-hover);
+	}
+
+	/* The site's one focus ring (layout.css), not MapLibre's: its own sheet sets
+	   `outline: none` and draws a #0096ff glow, the only blue ring on the site. */
+	.mk-stage .maplibregl-ctrl-group button:focus-visible {
+		box-shadow: none;
+		outline: var(--focus-ring);
+		outline-offset: 2px;
+	}
+
+	/* MapLibre's background-image icons cannot inherit currentColor. Follow the site's
+	   explicit theme first, falling back to the system preference, like our palette. */
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) .mk-stage :is(.maplibregl-ctrl-icon, .maplibregl-ctrl-attrib-button) {
+			filter: invert(1) brightness(1.4);
+		}
+	}
+
+	:root[data-theme="dark"] .mk-stage :is(.maplibregl-ctrl-icon, .maplibregl-ctrl-attrib-button) {
+		filter: invert(1) brightness(1.4);
+	}
+
+	/* One set of icons in the stack. MapLibre's zoom and fullscreen glyphs are filled
+	   black shapes, and beside the start-view button's Lucide line they read as a heavier
+	   second set (2026-11-20). They are drawn as Lucide lines in the button's ink instead,
+	   a mask over currentColor, so they follow the theme without the invert filter above.
+	   The compass keeps MapLibre's needle: its two tones say where north is. Written after
+	   the filter rules, which weigh the same. */
+	.mk-stage
+		.maplibregl-ctrl
+		:is(.maplibregl-ctrl-zoom-in, .maplibregl-ctrl-zoom-out, .maplibregl-ctrl-fullscreen, .maplibregl-ctrl-shrink)
+		.maplibregl-ctrl-icon {
+		background-image: none;
+		background-color: currentColor;
+		mask: var(--mk-icon) center / 20px 20px no-repeat;
+		filter: none;
+	}
+
+	.mk-stage .maplibregl-ctrl-zoom-in {
+		--mk-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+	}
+
+	.mk-stage .maplibregl-ctrl-zoom-out {
+		--mk-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+	}
+
+	.mk-stage .maplibregl-ctrl-fullscreen {
+		--mk-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3'/%3E%3C/svg%3E");
+	}
+
+	.mk-stage .maplibregl-ctrl-shrink {
+		--mk-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E");
+	}
+
+	/* The labelled »Nära mig« button is the visible geolocation trigger; hide
+	   the GeolocateControl's own corner button (we still use the control for the location
+	   dot + accuracy ring, driven via trigger()). */
+	.mk-stage .maplibregl-ctrl-group:has(.maplibregl-ctrl-geolocate) {
+		display: none;
+	}
+
+	/* Desktop hover tooltip — a clean tail-less name chip in the warm palette. */
+	.mk-hover .maplibregl-popup-content {
+		background: var(--glass);
+		border: var(--border-row);
+		border-radius: var(--radius-sm);
+		padding: 0.3rem 0.6rem;
+		box-shadow: var(--shadow-raised);
+	}
+
+	.mk-hover .maplibregl-popup-tip {
+		display: none;
+	}
+
+	.mk-hover-name {
+		font-family: var(--font-heading);
+		font-size: var(--step--3);
+		font-weight: 600;
+		color: var(--color-text);
+		white-space: nowrap;
+	}
+
+	/* Hold the map canvas hidden until the base style is recolored (moskeer-map.ts adds
+	   .is-ready on first render), so the light Positron palette never flashes — most
+	   visible as a white blink when entering the page in dark mode. The .mk-map container
+	   keeps its dark water background underneath during load, so the reveal is a calm fade
+	   from the dark box into the dark map, not a white flash. */
+	#moskeer-map .maplibregl-canvas {
+		opacity: 0;
+		transition: opacity 0.3s ease;
+	}
+
+	#moskeer-map.is-ready .maplibregl-canvas {
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#moskeer-map .maplibregl-canvas { transition: none; }
+	}
+</style>

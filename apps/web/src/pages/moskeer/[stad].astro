@@ -1,7 +1,9 @@
 ---
+import "../../components/finder/finder.css";
 import { getImage } from "astro:assets";
 import DefinitionList from "../../components/DefinitionList.astro";
 import MosqueList from "../../components/moskeer/MosqueList.astro";
+import MosqueMap from "../../components/moskeer/MosqueMap.astro";
 import MosqueHero from "../../components/moskeer/MosqueHero.astro";
 import PageHead from "../../components/PageHead.astro";
 import PrayerField from "../../components/bonetider/PrayerField.astro";
@@ -14,7 +16,7 @@ import { SCB_POP_YEAR } from "../../lib/bonetider/meta";
 import { nearbyPlaces, officialPopulation, placeBySlug } from "../../lib/bonetider/places-index";
 import { computePrayerTimes, formatTime } from "../../lib/bonetider/prayer-times";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
-import { genitive, kommunLabel, nf0 } from "../../lib/format";
+import { genitive, kommunLabel } from "../../lib/format";
 import { ORG_ID, breadcrumbList, cityPlace, faqPageJsonLd, imageObject, webPageJsonLd } from "../../lib/jsonld";
 import {
 	type MosqueCityGroup,
@@ -58,7 +60,6 @@ const county = place.county || lan;
 const hasScb = place.scbPopulation != null;
 const pop = officialPopulation(place);
 
-const popText = nf0.format(pop);
 
 // The town's own prayer times, from the same coordinates and defaults /bonetider/[stad]
 // uses — one calculation, two pages, never two answers. 54 queries pair the two words
@@ -130,7 +131,6 @@ if (photo) {
 }
 
 const whereKommun = kommun && kommun !== city ? `, ${kommunLabel(kommun)}` : "";
-const popClause = hasScb ? ` ${city} har ${popText} invånare.` : "";
 
 // A kommun seat (Stockholm, Göteborg) hands off to its stadsdelar; a stadsdel points
 // back up. Without the hand-off the page answering "moskéer i stockholm" would list 4
@@ -145,7 +145,7 @@ const leadTail =
 	isSeat && siblingTotal > 0
 		? ` Längre ned listar vi ytterligare ${pluralMoske(siblingTotal, false, true)} i stadsdelarna.`
 		: "";
-const lead = `I ${city}${whereKommun} finns ${pluralMoske(n, true, true)}. Vi visar adress och vägbeskrivning samt uppgifter om öppningsår och huvudman där de är kända.${popClause}${leadTail}`;
+const lead = `I ${city}${whereKommun} finns ${pluralMoske(n, true, true)}.${leadTail}`;
 
 // The bönetider side suppresses this parenthetical when the name repeats the county —
 // "Örebro (Örebro län)" in a snippet. ⚠️ Test the SHORT county form: `lanLabel` is
@@ -217,6 +217,7 @@ const crumbs = [
 ---
 
 <Base
+	preloadFonts={["body", "sans", { face: "display", media: "(width >= 48rem)" }]}
 	title={pageTitle}
 	description={description}
 	{...(ogImage === undefined ? {} : { ogImage })}
@@ -264,12 +265,19 @@ const crumbs = [
 	<main id="main" class="home moskeer-stad">
 		<PageHead title={`${n === 1 ? "Moské" : "Moskéer"} i ${city}`} crumbs={crumbs}>
 			<Fragment slot="meta">{`${lanLabel} · ${pluralMoske(n)}`} · Senast uppdaterad <time datetime={MOSKEER_DATA_DATE}>{updated}</time></Fragment>
-			{lead}
 		</PageHead>
-
+		<div class="mk-city-nav">
+			<p>{lead}</p>
+			<a href={`/bonetider/${citySlug}/`}>Bönetider i {city}</a>
+		</div>
+		<noscript><style is:global>.moskeer-stad :is(.mk-city-map, .mk-show-map) { display: none; }</style></noscript>
+		<details class="mk-city-map disclosure">
+			<summary>Karta · {pluralMoske(listedMosques.length)}</summary>
+			<MosqueMap city={city} />
+		</details>
 
 		<div class:list={["mk-stad-top", photo && "mk-stad-top--foto"]}>
-			<MosqueList mosques={mosques} />
+			<MosqueList map mosques={mosques} />
 			{photo && <MosqueHero photo={photo} />}
 		</div>
 
@@ -285,7 +293,7 @@ const crumbs = [
 								<a href={`/moskeer/${g.citySlug}/`}>{g.city}</a>
 								<span class="mk-city-count">{g.mosques.length}</span>
 							</h3>
-							<MosqueList mosques={g.mosques} cityLink={true} />
+							<MosqueList map mosques={g.mosques} cityLink={true} />
 						</section>
 					))}
 				</div>
@@ -341,6 +349,17 @@ const crumbs = [
 </Base>
 
 <style>
+	.mk-city-nav { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-block: 0 var(--space-half); }
+	.mk-city-nav p { max-inline-size: 60ch; margin: 0; font-size: var(--step--1); text-wrap: pretty; }
+	.mk-city-nav a, .mk-city-map summary { font: 500 var(--step--1)/1.4 var(--font-heading); }
+	.mk-city-map { border-block-start: 2px solid var(--color-text); border-block-end: var(--border-row); }
+	.mk-city-map summary { min-block-size: var(--tap-target); cursor: pointer; padding-block: .8rem; }
+	.mk-city-map[open] { padding-block-end: var(--space-half); }
+	.mk-stad-top :global(.mk-list-name) { font: 600 var(--step-1)/1.25 var(--font-body); }
+	.mk-stad-top :global(.mk-list-addr) { font: var(--step--1)/1.5 var(--font-heading); }
+	.mk-stad-top :global(.mk-list-item) { padding-block: var(--space-half) var(--space-unit); }
+	.moskeer-stad :global(.mk-list-item:is(.is-active, .is-preview)) { background: var(--wash-selected); }
+
 	.moskeer-stad {
 		overflow-x: clip;
 	}

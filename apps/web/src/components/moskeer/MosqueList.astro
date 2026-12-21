@@ -27,8 +27,9 @@ interface Props {
 	mosques: readonly Mosque[];
 	/** Link each mosque name to its city page anchor (used on county pages). */
 	cityLink?: boolean;
+	map?: boolean;
 }
-const { mosques, cityLink = false } = Astro.props;
+const { mosques, cityLink = false, map = false } = Astro.props;
 ---
 
 <ul class="mk-list">
@@ -48,6 +49,7 @@ const { mosques, cityLink = false } = Astro.props;
 				{m.organisation && <p class="mk-list-org">Huvudman: {m.organisation}</p>}
 				<p class="mk-list-dir">
 					<Directions apple={dir.apple} google={dir.google} />
+					{map && <button class="mk-show-map" type="button" aria-controls="mk-stage">Visa på karta</button>}
 					<a href={mosqueUrl(m)}>Länk till moskén</a>
 					<a href={screenHref(m)}>Visa på storbild</a>
 				</p>
@@ -136,7 +138,8 @@ const { mosques, cityLink = false } = Astro.props;
 
 	/* No `display` here: these scoped rules are unlayered and would beat the layered one
 	   that shows only the reader's own maps app (layout.css, `.directions--apple`). */
-	.mk-list-dir a {
+	.mk-show-map { background: transparent; padding: 0; border: 0; font: inherit; cursor: pointer; }
+	.mk-list-dir a, .mk-show-map {
 		padding-block: 0.35rem;
 		color: var(--color-muted);
 		text-decoration: underline;
@@ -149,7 +152,7 @@ const { mosques, cityLink = false } = Astro.props;
 		font-weight: 600;
 	}
 
-	.mk-list-dir a:hover {
+	.mk-list-dir a:hover, .mk-show-map:hover {
 		color: var(--color-accent);
 		text-decoration-color: currentColor;
 	}

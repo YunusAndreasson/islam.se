@@ -1,4 +1,5 @@
 ---
+import "../../components/finder/finder.css";
 import type { InferGetStaticPropsType } from "astro";
 import PrayerWeather from "../../components/bonetider/PrayerWeather.astro";
 import PageHead from "../../components/PageHead.astro";
@@ -351,6 +352,7 @@ if (hasScb) {
 ---
 
 <Base
+	preloadFonts={["body", "sans", { face: "display", media: "(width >= 48rem)" }]}
 	mastLocation={location}
 	title={`Bönetider i ${titlePlace} idag · ${year}`}
 	description={description}
@@ -429,8 +431,7 @@ if (hasScb) {
 						</div>
 					</CityPrayerPlanning>
 					{/* Landed on the wrong town — common, since a bare "bönetider" search can drop a
-					    reader on any of 2 128 pages. The full PlaceSearch inlines every place as JSON
-					    and is hub-only for that reason; this is the cheap half of the same control. */}
+					    reader on any of 2 128 pages. Link back to the full place search on the hub. */}
 					<p class="bt-stad-switch">
 						<button type="button" class="pill bf-geo" data-nav="1" aria-describedby="bt-geo-status">
 							<Crosshair size={16} aria-hidden="true" /> Använd min plats

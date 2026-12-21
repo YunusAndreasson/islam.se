@@ -6,18 +6,19 @@ import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
 import { methodLabel, madhabLabel } from "../../lib/bonetider/settings-options";
 
 interface Props {
+	followLocation?: boolean;
 	location: { name: string; latitude: number; longitude: number };
 }
-const { location } = Astro.props;
+const { location, followLocation = false } = Astro.props;
 const plan = cityPlanning(location, new Date(), DEFAULT_SETTINGS);
 const dateLabel = stockholmDateLabel(plan.tomorrow, "short");
 ---
 
-<div class="city-planning" data-lat={location.latitude} data-lon={location.longitude}>
+<div class="city-planning" data-follow={followLocation || undefined} data-lat={location.latitude} data-lon={location.longitude}>
 	<p class="city-ramadan" hidden={!plan.isRamadan}>
 		<strong>Fastan i dag:</strong> Suhūr slutar <span data-fasting="fajr">{formatTime(plan.today.fajr)}</span>
 		· Iftar <span data-fasting="maghrib">{formatTime(plan.today.maghrib)}</span>.
-		{" "}<a href="#bt-stad-ramadan">Om ramadans datum</a>
+		{" "}<a href={followLocation ? "/bonetider/ramadan/" : "#bt-stad-ramadan"}>Om ramadans datum</a>
 	</p>
 	<details class="city-tomorrow disclosure">
 		<summary>Bönetider i morgon · <span data-tomorrow-date>{dateLabel}</span></summary>
@@ -32,10 +33,10 @@ const dateLabel = stockholmDateLabel(plan.tomorrow, "short");
 		<p class="city-method">Metod: <span data-city-method>{methodLabel(DEFAULT_SETTINGS)} · {madhabLabel(DEFAULT_SETTINGS)}</span>. Tiderna gäller svensk lokal tid.</p>
 		<PrayerSettings />
 	</details>
-	<details class="disclosure" id="bt-stad-ta-med">
+	{Astro.slots.has("default") && <details class="disclosure" id="bt-stad-ta-med">
 		<summary>Ta med tiderna</summary>
 		<slot />
-	</details>
+	</details>}
 </div>
 
 <style>
@@ -52,17 +53,21 @@ const dateLabel = stockholmDateLabel(plan.tomorrow, "short");
 	import { cityPlanning } from "../../lib/bonetider/city-planning";
 	import { stockholmDateLabel, formatTime, PRAYER_ORDER, stockholmDayKey } from "../../lib/bonetider/prayer-times";
 	import { methodLabel, madhabLabel } from "../../lib/bonetider/settings-options";
-	import { CHANGE_EVENT, loadSettings, MINUTE_EVENT } from "../../lib/bonetider/storage";
+	import { CHANGE_EVENT, loadLocation, loadSettings, MINUTE_EVENT } from "../../lib/bonetider/storage";
 	import { onPage } from "../../scripts/page";
 
 	function refreshPlanning() {
 		const now = new Date();
 		const settings = loadSettings();
-		const key = `${stockholmDayKey(now)}|${JSON.stringify(settings)}`;
+
 		for (const el of document.querySelectorAll<HTMLElement>(".city-planning")) {
+			const place = (el.hasAttribute("data-follow") && loadLocation()) || {
+				latitude: Number(el.dataset.lat), longitude: Number(el.dataset.lon),
+			};
+			const key = `${stockholmDayKey(now)}|${JSON.stringify(settings)}|${place.latitude}|${place.longitude}`;
 			if (el.dataset.rendered === key) continue;
 			el.dataset.rendered = key;
-			const plan = cityPlanning({ latitude: Number(el.dataset.lat), longitude: Number(el.dataset.lon) }, now, settings);
+			const plan = cityPlanning(place, now, settings);
 			const method = el.querySelector("[data-city-method]");
 			if (method) method.textContent = `${methodLabel(settings)} · ${madhabLabel(settings)}`;
 			const date = el.querySelector("[data-tomorrow-date]");
@@ -79,7 +84,16 @@ const dateLabel = stockholmDateLabel(plan.tomorrow, "short");
 			}
 		}
 	}
-	onPage(refreshPlanning);
+	onPage((signal) => {
+		refreshPlanning();
+		const revealTool = () => {
+			if (!["#bt-stad-ta-med", "#bt-stad-settings"].includes(location.hash)) return;
+			const tool = document.querySelector<HTMLDetailsElement>(location.hash);
+			if (tool) tool.open = true;
+		};
+		revealTool();
+		window.addEventListener("hashchange", revealTool, { signal });
+	});
 	// Calculations are cached by day and settings, so a minute that changes neither costs a
 	// string compare. The field's clock is the minute (MINUTE_EVENT), and it does not tick in
 	// a hidden tab.

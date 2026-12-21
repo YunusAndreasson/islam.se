@@ -424,18 +424,11 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 
 	.bf-city {
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: "summary" "times" "tools" "toggle" "map" "weather" "promo";
+		grid-template-areas: "summary" "times" "toggle" "map" "tools" "weather" "promo";
 		gap: 0.9rem;
 	}
 	.bf-tools { grid-area: tools; min-inline-size: 0; }
 	.bf-promo { grid-area: promo; }
-	/* Tomorrow's first prayer has no row in today's list. Keep its clock time
-	   in the summary until the highlight returns at midnight. */
-	.bf-city:has(.is-next-today) .bf-next-time:has(+ .bf-countdown:not(:empty)) { display: none; }
-	.bf-city:has(.is-next-today) .bf-countdown {
-		font: 600 var(--step-1) var(--font-heading);
-		font-variant-numeric: tabular-nums;
-	}
 	.bf-city-map { grid-area: map; }
 	.bf-map-toggle {
 		grid-area: toggle;
@@ -456,7 +449,7 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		.bf-city .bf-t { padding-block: .25rem; line-height: 1.35; }
 		.bf-city .bf-summary { padding: .5rem .75rem; }
 	}
-	.bf-summary { grid-area: summary; padding: var(--space-control) var(--space-group); border: var(--border-rule); border-radius: var(--radius-sm); background: var(--surface-1); }
+	.bf-summary { grid-area: summary; padding: .75rem .7rem; border-block-start: 2px solid var(--color-text); border-block-end: var(--border-row); background: var(--wash-hover); }
 	.bf-city .bf-summary .bf-next { margin: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; }
 	.bf-city .bf-stage { grid-area: map; aspect-ratio: auto; block-size: 26.25rem; }
 	.bf-city .bf-legend { margin: .5rem 0 0; font-size: var(--step--3); line-height: 1.5; color: var(--color-muted); text-wrap: pretty; }
@@ -471,7 +464,7 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 	.bf-next-when { display: flex; flex-direction: column; align-items: flex-end; gap: 0.05rem; }
 	.bf-city .bf-next-time {
 		font-family: var(--font-heading);
-		font-size: var(--step-1);
+		font-size: var(--step-2);
 		font-weight: 600;
 		font-variant-numeric: tabular-nums lining-nums;
 		color: var(--color-text);
@@ -490,19 +483,40 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 	@media (width >= 48rem) {
 		.bf-map-toggle { display: none; }
 		.bf-city {
-			/* Count seven pitches including their gutters, then return the last
-			   gutter to the grid. The map ends at the last prayer, above its key. */
-			grid-template-columns: calc((100% + var(--grid-gutter)) * 7 / 12 - var(--grid-gutter)) minmax(0, 1fr);
+			grid-template-columns: var(--finder-columns);
 			grid-template-areas: "summary map" "times map" "tools legend" "tools weather" "promo promo";
 			grid-template-rows: auto auto min-content 1fr auto;
 			align-items: start;
-			column-gap: var(--grid-gutter);
+			column-gap: var(--finder-gap);
 		}
 		.bf-city-map { display: contents; }
 		.bf-city .bf-stage { block-size: auto; align-self: stretch; }
 		.bf-city .bf-legend { grid-area: legend; margin: 0; }
 	}
 
+
+	.bf-city .bf-next-name { font: 600 var(--step-1)/1.2 var(--font-body); }
+	.bf-city .bf-next-sub { display: none; }
+	.bf-city .bf-countdown { min-block-size: 1.4em; font-family: var(--font-heading); }
+	.bf-city .bf-next-lead, .bf-city .bf-countdown, .bf-city .bf-legend { font-size: var(--step--2); }
+	.bf-city .bf-caption { grid-area: caption; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; }
+	.bf-city .bf-place { font: 600 var(--step-1)/1.2 var(--font-body); overflow-wrap: anywhere; }
+	.bf-city .bf-times { align-self: stretch; }
+	.bf-city .bf-t-time { align-self: center; font-variant-numeric: tabular-nums; }
+	.bf-city .bf-t[data-prayer="sunrise"]:not(.is-next-today) :is(.bf-t-name, .bf-t-time) { font-weight: 400; color: var(--text-meta); }
+	.bf-city .bf-t-sv { font-size: var(--step--2); }
+	.bf-city .bf-map-toggle { font-size: var(--step--2); }
+	@media (width < 48rem) {
+		.bf-city:has(.bf-caption) { grid-template-areas: "caption" "summary" "times" "toggle" "map" "tools" "weather" "promo"; }
+	}
+	@media (width >= 48rem) {
+		.bf-city:has(.bf-caption) {
+			grid-template-areas: "caption map" "summary map" "times map" "tools legend" "tools weather" "promo promo";
+			grid-template-rows: auto auto auto min-content 1fr auto;
+		}
+		.bf-city .bf-legend { max-inline-size: 62ch; }
+		.bf-city:has(.bf-caption) .bf-stage { block-size: var(--finder-height); }
+	}
 </style>
 
 <script>

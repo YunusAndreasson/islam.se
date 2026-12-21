@@ -452,7 +452,7 @@ const MARKER_TEXT = { light: "rgba(26,23,18,0.92)", dark: "rgba(240,237,232,0.95
  *  rather than the article maps' 11: at 11 × u it was 34 px and bold, the largest place name on the
  *  map, repeating the ort that already heads the type column beside it. */
 const markerLabelSize = (variant: Variant, m: Metrics): number =>
-	(variant === "screen" ? 8.5 : 11) * m.u;
+	(variant === "screen" ? 8.5 : 12) * m.u;
 // Plate behind the isoline labels, in the page's own ground rather than plain white.
 const LABEL_PLATE = { light: "rgba(255,246,232,0.88)", dark: "rgba(20,17,12,0.84)" } as const;
 
@@ -516,7 +516,7 @@ const PAGE_PLACE_INK = {
 	dark: { placeInk: "#a09890", faintInk: "#8a8279", waterInk: "#7c8aa0" },
 } as const;
 const PAGE_PLACE_HALO = { light: "rgba(255,246,232,0.85)", dark: "rgba(29,25,18,0.85)" } as const;
-const PAGE_LABEL_METRICS = { u: 1.5 } as const;
+const PAGE_LABEL_METRICS = { u: 1.65 } as const;
 
 function metricsFor(variant: Variant, w: number, h: number): Metrics {
 	// 360 is the reference short edge the existing literals were tuned at (the full
@@ -1505,7 +1505,7 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 			const x = projX(a.lon, t);
 			const y = projY(a.lat, t);
 			if (Math.hypot(x - mx, y - my) < 14 * m.u) continue;
-			if (inset !== null && !anchorFits(a.name, x, y, m, t, avoid, inset)) continue;
+			if (inset !== null && !anchorFits(a.name, x, y, m, t, [...avoid, ...placed], inset)) continue;
 			ctx.beginPath();
 			ctx.arc(x, y, 1.6 * m.u, 0, Math.PI * 2);
 			ctx.fillStyle = ANCHOR_DOT[scheme];
@@ -1821,7 +1821,7 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 		ctx.fillStyle = scheme === "dark" ? "rgba(200,154,72,0.22)" : "rgba(184,134,47,0.20)";
 		ctx.fill();
 		ctx.beginPath();
-		ctx.arc(x, y, 3.4 * m.u, 0, Math.PI * 2);
+		ctx.arc(x, y, (variant === "full" ? 4.5 : 3.4) * m.u, 0, Math.PI * 2);
 		ctx.fillStyle = BRASS[scheme];
 		ctx.fill();
 		ctx.lineWidth = 1.5 * m.u;
@@ -1886,7 +1886,15 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 			: null;
 		const avoid = qibla ? [...layout.avoid, qibla] : layout.avoid;
 		if (layout.inset === null) {
-			const anchors = drawAnchors(t, cfg.location, ink, cfg.variant, m, avoid, null);
+			const anchors = drawAnchors(
+				t,
+				cfg.location,
+				ink,
+				cfg.variant,
+				m,
+				[...avoid, ...markerBoxes(t, cfg.location, cfg.variant, m)],
+				4,
+			);
 			if (detail && cfg.variant !== "screen")
 				drawPagePlaces(cfg, t, m, detail, [...avoid, ...anchors], ink);
 			return;

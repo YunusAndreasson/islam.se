@@ -59,6 +59,18 @@
 /det-islamiska-aret.ics
   X-Robots-Tag: noindex
 
+/data/orter.json
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
+
+/data/moskeer.svg
+  Cache-Control: public, max-age=600
+  X-Robots-Tag: noindex
+
+/data/moskeer.json
+  Cache-Control: public, max-age=600
+  X-Robots-Tag: noindex
+
 /search-index.json
   X-Robots-Tag: noindex
 

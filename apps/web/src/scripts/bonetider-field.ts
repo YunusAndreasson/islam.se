@@ -286,7 +286,13 @@ async function loadRenderer(
 		inst.resizeObserver.observe(canvas);
 		// The lakes, rivers and names come after the first paint: the coarse outline is
 		// already a whole map, and the detail is a 64 kB chunk every city page shares.
-		if ((await loadPageDetail()) && inst.el.isConnected && inst.visible) paint(inst, new Date());
+		requestAnimationFrame(() =>
+			whenIdle(async () => {
+				if (!inst.el.isConnected) return;
+				if ((await loadPageDetail()) && inst.el.isConnected && inst.visible)
+					paint(inst, new Date());
+			}),
+		);
 	} catch {
 		// Chunk never arrived: the times, countdown and place stay live, and .bf-stage keeps
 		// the flat SEA colour it is painted with pre-JS, so the block reads as intended.

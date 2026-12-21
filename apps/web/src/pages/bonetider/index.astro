@@ -1,9 +1,10 @@
 ---
+import "../../components/finder/finder.css";
 import PrayerWeather from "../../components/bonetider/PrayerWeather.astro";
-import { Settings, X } from "@lucide/astro";
+import { X } from "@lucide/astro";
 import PrayerField from "../../components/bonetider/PrayerField.astro";
 import PlaceSearch from "../../components/bonetider/PlaceSearch.astro";
-import PrayerSettings from "../../components/bonetider/PrayerSettings.astro";
+import CityPrayerPlanning from "../../components/bonetider/CityPrayerPlanning.astro";
 import RelatedLinks from "../../components/finder/RelatedLinks.astro";
 import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
@@ -13,14 +14,24 @@ import { breadcrumbList } from "../../lib/jsonld";
 const stockholm = { name: DEFAULT_COORDS.name, latitude: DEFAULT_COORDS.latitude, longitude: DEFAULT_COORDS.longitude };
 const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Europe/Stockholm" }).format(new Date());
 ---
-<Base title={`Bönetider i Sverige ${year} för din ort`} description="Dagens bönetider för din ort. Sök ort eller använd din plats för Fajr, Ẓuhr, ʿAṣr, Maghrib och ʿIshāʾ." ogImage="/bonetider/og.png" jsonLd={breadcrumbList([{name: "Hem", url: "/"}, {name: "Bönetider", url: "/bonetider/"}])}>
+<Base
+	preloadFonts={["body", "sans", { face: "display", media: "(width >= 48rem)" }]}
+	title={`Bönetider i Sverige ${year} för din ort`} description="Dagens bönetider för din ort. Sök ort eller använd din plats för Fajr, Ẓuhr, ʿAṣr, Maghrib och ʿIshāʾ." ogImage="/bonetider/og.png" jsonLd={breadcrumbList([{name: "Hem", url: "/"}, {name: "Bönetider", url: "/bonetider/"}])}>
  <main id="main" class="home bonetider-hub">
   <PageHead title="Bönetider" />
   <PlaceSearch />
   <section class="today" aria-label="Dagens bönetider">
-   <PrayerField location={stockholm} variant="full" fixed={false} caption scheduleFirst>
+   <PrayerField location={stockholm} variant="full" fixed={false} caption cityLayout>
 		<PrayerWeather slot="weather" />
-		<Fragment slot="under">
+		<Fragment slot="legend">Linjerna visar var bönetiderna infaller just nu. Färgerna följer tiderna i listan.</Fragment>
+		<Fragment slot="tools">
+		<CityPrayerPlanning location={stockholm} followLocation>
+			<p class="bh2-calendar">
+				<a href="/bonetider/stockholm/#bt-stad-ta-med" data-calendar>Kalender för Stockholm</a>
+				<span>Välj en ort för att hämta eller prenumerera på bönetiderna.</span>
+				<a href="/bonetider/orter/">Välj en annan ort</a>
+			</p>
+		</CityPrayerPlanning>
 		<div class="bh2-android-app" hidden>
 			<p>
 				Få en påminnelse före nästa bön.
@@ -28,21 +39,6 @@ const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Euro
 			</p>
 			<button type="button" aria-label="Dölj tipset om appen"><X size={16} aria-hidden="true" /></button>
 		</div>
-		<details class="bh2-settings disclosure">
-			<summary class="bh2-settings-summary">
-				<Settings size={16} aria-hidden="true" />
-				Beräkningsinställningar
-			</summary>
-			<div class="bh2-settings-body">
-				<PrayerSettings />
-			</div>
-		</details>
-
-		{/* Same placement and same reasoning as /bonetider/[stad]/: the reader who wants a
-		    wall display is the one already looking at this map, and that is usually somebody
-		    who helps run a mosque. It points at the builder rather than a prefilled screen
-		    because the hub's field follows whatever place the visitor has chosen, so there
-		    is no one town to bake into a link here. */}
 		<p class="bh2-screen">
 			<a href="/bonetider/skarm/">Visa bönetiderna på en skärm i moskén</a>
 		</p>
@@ -63,6 +59,32 @@ const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Euro
 <script>
 	import { readStored, writeStored } from "../../lib/web-storage";
 	import { onPage } from "../../scripts/page";
+	import { CHANGE_EVENT, loadLocation } from "../../lib/bonetider/storage";
+	import { nearest } from "../../lib/geom";
+
+	onPage((signal) => {
+		const link = document.querySelector<HTMLAnchorElement>("[data-calendar]");
+		const details = link?.closest("details");
+		if (!link || !details) return;
+		const update = async () => {
+			if (!details.open) return;
+			const loc = loadLocation();
+			if (!loc) return;
+			link.hidden = true;
+			// GPS times use the exact fix. A downloadable calendar belongs to
+			// the nearest named locality, so always name it explicitly.
+			const index = await import("../../lib/bonetider/places-index").catch(() => null);
+			if (!index || signal.aborted) return;
+			const place = nearest(index.INDEXED_PLACES, {lat: loc.latitude, lon: loc.longitude}, p => p);
+			if (!place) return;
+			link.href = `/bonetider/${place.slug}/#bt-stad-ta-med`;
+			link.textContent = `Kalender för ${place.name}`;
+			link.hidden = false;
+		};
+		details.addEventListener("toggle", update, {signal});
+		window.addEventListener(CHANGE_EVENT, update, {signal});
+		void update();
+	});
 
 	const dismissKey = "bonetider:android-app-dismissed";
 	let dismissed = false;
@@ -78,7 +100,7 @@ const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Euro
 			dismissed = true;
 			writeStored(dismissKey, "1");
 			strip.hidden = true;
-			document.querySelector<HTMLElement>(".bh2-settings-summary")?.focus();
+			document.querySelector<HTMLElement>(".city-tomorrow summary")?.focus();
 		}, { signal });
 		strip.hidden = false;
 	});
@@ -95,10 +117,8 @@ const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Euro
  /* The count bar's height (min-height: --tap-target), not its own 45px of padding. */
  .bonetider-hub :global(.place-directory) { padding-block: 0; min-block-size: var(--tap-target); display: flex; align-items: center; inline-size: fit-content; }
  /* Knobs only — matches .bt-stad-screen on the city pages so the two read as one idiom. */
+ .bh2-calendar { display: grid; gap: .6rem; font-size: var(--step--1); }
  .bh2-screen { margin: var(--space-half) 0 0; font-family: var(--font-heading); font-size: var(--step--2); color: var(--text-quiet); }
- .bh2-settings-summary { display: flex; align-items: center; gap: .5rem; min-block-size: var(--tap-target); inline-size: fit-content; cursor: pointer; font-family: var(--font-heading); font-size: var(--step--2); color: var(--color-muted); }
- .bh2-settings[open] .bh2-settings-summary { color: var(--color-text); }
- .bh2-settings-body { margin-block: var(--space-half); }
  .bh2-android-app:not([hidden]) {
 	display: flex;
 	align-items: center;
