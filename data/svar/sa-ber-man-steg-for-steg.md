@@ -57,11 +57,11 @@ essays:
   - "nar-natten-inte-faller"
 ---
 
-**Man ber i islam genom att först rena sig, vända sig mot Kaba i Mecka och sedan utföra bönen i en fast följd av ställningar – stående med recitation, bugning (*rukūʿ*), nedfallande (*sujūd*) och sittande – som upprepas i varje bönecykel.** Bönen, på arabiska *salāt*, är islams andra pelare och den handling som mest konkret binder den troende till Gud fem gånger om dygnet. Formen är fastlagd och följer det mönster som profeten Muhammed själv visade.
+**Man ber i islam genom att först rena sig, vända sig mot Kaba i Mecka och sedan utföra bönen i en fast följd av ställningar – stående med recitation, bugning (*rukūʿ*), nedfallande (*sujūd*) och sittande – som upprepas i varje bönecykel.** Bönen, på arabiska *salāt*, är islams andra pelare och förrättas fem gånger om dygnet. Formen är fastlagd och följer det mönster som profeten Muhammed själv visade.
 
 ## Vad måste man göra innan bönen börjar?
 
-Innan det första *Allāhu akbar* ska flera villkor vara uppfyllda. Bönens tid ska ha inträtt. Var och en av de fem bönerna har sin bestämda tid, räknad efter solens läge där man befinner sig (se [bönetider för orten](/bonetider/)). Den bedjande ska ha utfört den rituella tvagningen, *wudūʾ*, ha rena kläder och be på en ren plats. Saknas vatten, eller kan det inte användas, ersätts tvagningen av *tayammum*, en symbolisk rening med ren jord. Kroppen ska vara anständigt täckt. Slutligen vänder man sig mot *qibla*, riktningen mot [Kaba](/fordjupning/kaba/) i Mecka, och fattar avsikten, *niyya*, att be just denna bön. Avsikten hålls i hjärtat och uttalas aldrig högt. I klassisk fiqh kallas de bönens giltighetsvillkor: saknas något av dem är bönen ogiltig, hur noggrant den än utförs.
+Innan bönen börjar ska flera villkor vara uppfyllda. Först och främst ska det vara dags för bönen. Var och en av de fem bönerna har sin bestämda tid, räknad efter solens läge där man befinner sig (se [bönetider för orten](/bonetider/)). Den bedjande ska ha utfört den rituella tvagningen, *wudūʾ*, ha rena kläder och be på en ren plats. Saknas vatten, eller kan det inte användas, ersätts tvagningen av *tayammum*, en symbolisk rening med ren jord. Kroppen ska vara anständigt täckt. Slutligen vänder man sig mot *qibla*, riktningen mot [Kaba](/fordjupning/kaba/) i Mecka, och fattar avsikten, *niyya*, att be just denna bön. Avsikten hålls i hjärtat och uttalas aldrig högt. I klassisk fiqh kallas de bönens giltighetsvillkor: saknas något av dem är bönen ogiltig, hur noggrant den än utförs.
 
 ## Hur går bönen till steg för steg?
 
@@ -77,7 +77,7 @@ Därmed är en rakaʿa fullbordad och nästa börjar. I böner om tre eller fyra
 
 ![Män sitter på knä i långa rader på en röd bönematta mellan vita marmorpelare; framför dem sitter en pojke ensam på knä.](../../apps/web/src/assets/images/inline/fredagsbon-kairo-2023.webp "Fredagsbön i az-Zāhir Baybars moské i Kairo den 9 juni 2023.")
 
-Rörelsen är densamma varje gång: kroppen sänks stegvis från stående ända till marken och reser sig igen. I varje ställning ska kroppen dessutom hinna komma till ro innan nästa börjar. Lugnet kallas *tumaʾnīna* och räknas av flertalet rättsskolor som en nödvändig del av bönen. Kravet går tillbaka på en berömd händelse. En man bad i moskén, och profeten sände tillbaka honom tre gånger med orden "Gå tillbaka och be, för du har inte bett". Först då lärde han honom bönen, moment för moment, och upprepade samma villkor vid varje steg: att buga tills kroppen kommit till ro, resa sig tills ryggen är rak och falla ned tills kroppen åter är stilla (Sahīh al-Bukhārī 757). I *al-Qawāʿid an-nūrāniyya* förklarar Ibn Taymiyya varför:
+I varje ställning ska kroppen hinna komma till ro innan nästa börjar. Lugnet kallas *tumaʾnīna* och räknas av flertalet rättsskolor som en nödvändig del av bönen. Kravet går tillbaka på en berömd händelse. En man bad i moskén, och profeten sände tillbaka honom tre gånger med orden "Gå tillbaka och be, för du har inte bett". Först då lärde han honom bönen, moment för moment, och upprepade samma villkor vid varje steg: att buga tills kroppen kommit till ro, resa sig tills ryggen är rak och falla ned tills kroppen åter är stilla (Sahīh al-Bukhārī 757). I *al-Qawāʿid an-nūrāniyya* förklarar Ibn Taymiyya varför:
 
 > Bönen är hjärtats föda liksom maten är kroppens föda. Och eftersom kroppen inte får någon näring av en smula mat, får hjärtat ingen näring av en bön som hackas fram – det krävs en fullgången bön för att hjärtan ska mättas.
 
@@ -89,7 +89,7 @@ Kärnan i recitationen är al-Fātiha, Koranens öppningskapitel, som inleds "Lo
 
 ![Handskriftsblad med al-Fātihas sju verser i kraftig brun skrift, omgivna av cirklar och rutor målade i blått, rött och gult.](../../apps/web/src/assets/images/inline/al-fatiha-vastafrikansk-handskrift.webp "Al-Fātiha i en västafrikansk koranhandskrift från 1800-talet. Chester Beatty Library, Dublin.")
 
-I bugningen upprepas *subhāna rabbiya al-ʿazīm* ("ära åt min Herre, den Väldige") och i nedfallandet *subhāna rabbiya al-aʿlā* ("ära åt min Herre, den Högste"). I den avslutande sittställningen läses *tashahhud*, som innehåller trosbekännelsen att ingen har rätt att dyrkas utom Gud och att Muhammed är hans sändebud, följd av bönen om välsignelse över profeten och hans familj. Om al-Fātihas ställning lämnade profeten Muhammed inget tvivel: "Den som inte läser Bokens öppning har ingen bön" (Sahīh al-Bukhārī 756).
+I bugningen upprepas *subhāna rabbiya al-ʿazīm* ("ära åt min Herre, den Väldige") och i nedfallandet *subhāna rabbiya al-aʿlā* ("ära åt min Herre, den Högste"). I den avslutande sittställningen läses *tashahhud*, som innehåller trosbekännelsen att ingen har rätt att dyrkas utom Gud och att Muhammed är hans sändebud, följd av bönen om välsignelse över profeten och hans familj. Profeten Muhammed underströk hur viktig al-Fātiha är: "Den som inte läser Bokens öppning har ingen bön" (Sahīh al-Bukhārī 756).
 
 ## Hur många gånger om dagen ber man, och hur många rakaʿāt?
 
@@ -100,7 +100,7 @@ Islam föreskriver fem obligatoriska (*fard*) böner per dygn, var och en knuten
 
 ![Teckning i fem rutor av samma stav i sanden. Vid Dhuhr står solen högt och skuggan är en smal strimma, vid Asr är skuggan lika lång som staven, vid Maghrib har solen gått ned och en rodnad ligger kvar över horisonten, vid Isha är himlen mörk ända ned och vid Fajr ljusnar ett band längs horisonten.](../../apps/web/src/assets/images/egna/bonetidernas-tecken-svar.webp "Tecknen för de fem tiderna i hadithen om ängeln Jibrīl, som ledde profeten i bön vid var och en av dem. Till varje bön hörde något man kunde se.")
 
-Det ger sammanlagt sjutton obligatoriska rakaʿāt: Fajr i gryningen (2), Dhuhr efter middagshöjd (4), Asr på eftermiddagen (4), Maghrib strax efter solnedgången (3) och Isha på natten (4). Eftersom tiderna följer solen skiftar de med årstid och ort, och bönetabeller räknas ut lokalt. Den som är på resa får korta bönerna med fyra rakaʿāt till två. Utöver de fem finns frivilliga böner (*nawāfil*), bland dem *witr* som avslutar natten och de regelbundna *sunna*-bönerna före och efter de föreskrivna.
+Det ger sammanlagt sjutton obligatoriska rakaʿāt: Fajr i gryningen (2), Dhuhr strax efter att solen har passerat sin högsta punkt (4), Asr på eftermiddagen (4), Maghrib strax efter solnedgången (3) och Isha på natten (4). Eftersom tiderna följer solen skiftar de med årstid och ort, och bönetabeller räknas ut lokalt. Den som är på resa får korta bönerna med fyra rakaʿāt till två. Utöver de fem finns frivilliga böner (*nawāfil*), bland dem *witr* som avslutar natten och de regelbundna *sunna*-bönerna före och efter de föreskrivna.
 
 ```chart
 type: line
@@ -131,4 +131,4 @@ Bönens form går tillbaka på profeten Muhammed själv. När han undervisade si
 > Jag är Gud; ingen gudom finns utom Jag. Dyrka Mig därför och förrätta bönen för att minnas Mig!
 > — Koranen 20:14
 
-Bönen är alltså inte i första hand en begäran om något, utan *dhikr*: att minnas Gud och ställa sig inför honom med hela kroppen. Någon präst eller mellanhand finns inte; varje muslim förrättar bönen på samma sätt och står själv inför sin Herre. Formen anpassas efter förmågan: kan man inte stå ber man sittande, och kan man inte sitta ber man liggande.
+Bönen är alltså i första hand *dhikr*, ett sätt att minnas Gud. Någon präst eller mellanhand behövs inte. Formen anpassas efter förmågan: kan man inte stå ber man sittande, och kan man inte sitta ber man liggande.

@@ -48,7 +48,7 @@ related:
   - "tro-och-handling-i-islam"
 ---
 
-**Islams fem pelare är trosbekännelsen (*shahada*), bönen (*salāt*), allmoseskatten (*zakat*), fastan (*sawm*) under ramadan och vallfärden (*hajj*) till Mecka – religionens fem grundläggande plikter.** Tillsammans kallas de *arkan al-islam*. Uppräkningen går tillbaka på profeten Muhammed och har inte ändrats sedan 600-talet. Samma fem plikter gäller muslimer i alla länder och i alla rättsskolor.
+**Islams fem pelare är trosbekännelsen (*shahada*), bönen (*salāt*), allmoseskatten (*zakat*), fastan (*sawm*) under ramadan och vallfärden (*hajj*) till Mecka – religionens fem grundläggande plikter.** Tillsammans kallas de *arkan al-islam*. Uppräkningen går tillbaka på profeten Muhammed, och de fem plikterna är desamma för muslimer i alla länder och i alla rättsskolor.
 
 ## Vilka är islams fem pelare?
 
@@ -63,15 +63,15 @@ Uppräkningen kommer från en välkänd hadith som återberättas av profetens f
 > Islam är byggd på fem [pelare]: vittnesbördet att ingen har rätt att dyrkas utom Gud och att Muhammed är Guds sändebud, att förrätta bönen, att ge allmoseskatten, att vallfärda till Huset och att fasta under ramadan.
 > — Sahīh al-Bukhārī 8
 
-Hadithen finns i de två mest tillförlitliga samlingarna, *Sahīh al-Bukhārī* (nr 8) och *Sahīh Muslim* (nr 16); hos Muslim nämns fastan före vallfärden, som i listan ovan, i övrigt är innehållet detsamma. Bilden av pelare kommer från hadithen själv, som liknar islam vid en byggnad på fem bärande stöd. Den första pelaren är av ett annat slag än de andra. Den är ett vittnesbörd, en trosakt, och de fyra övriga är handlingar som förutsätter den. Brister en troende i någon av de fyra, av svaghet eller lättja, står huset kvar; faller den första, rasar allt. Bönen är det omstridda undantaget. De lärda är oense om huruvida den som medvetet slutar be därmed lämnar islam, och flera av de främsta menar att han gör det.
+Hadithen finns i de två mest tillförlitliga samlingarna, *Sahīh al-Bukhārī* (nr 8) och *Sahīh Muslim* (nr 16); hos Muslim nämns fastan före vallfärden, som i listan ovan, men i övrigt är innehållet detsamma. Bilden av pelare kommer från hadithen, som liknar islam vid en byggnad på fem bärande stöd. Den första pelaren skiljer sig från de andra. Den är ett vittnesbörd, en trosakt, och de fyra övriga är handlingar som förutsätter den. Den som av svaghet eller lättja brister i någon av de fyra är fortfarande muslim, men utan trosbekännelsen faller allt. När det gäller bönen är de lärda oense om huruvida den som medvetet slutar be därmed lämnar islam. Flera av de främsta menar att han gör det.
 
 ![Teckning av ett enkelt tak av palmblad som bärs av fyra stammar av dadelpalm, märkta bönen, zakat, fastan och hajj. Stammarna står på en bred, låg grund av huggen sten i ockra, märkt shahada.](../../apps/web/src/assets/images/egna/fem-pelare-pa-en-grund.webp "Hadithen liknar islam vid en byggnad på fem. De fyra handlingarna står på vittnesbördet, och utan grunden står ingenting.")
 
 ## Varför är trosbekännelsen den första pelaren?
 
-Trosbekännelsen, *shahada*, består av två led: att ingen gud finns utom Gud (*Lā ilāha illā Allāh*) och att Muhammed är hans sändebud. Det första ledet uttrycker *tawhīd*, Guds absoluta enhet, och kring det kretsar hela islam: varje annan handling får sitt värde därifrån. En bön, en gåva eller en vallfärd som riktas till någon annan än Gud blir därför *shirk*, att ge någon annan del i den dyrkan som tillkommer Gud ensam.
+Trosbekännelsen, *shahada*, består av två led: att ingen gud finns utom Gud (*Lā ilāha illā Allāh*) och att Muhammed är hans sändebud. Det första ledet uttrycker *tawhīd*, Guds absoluta enhet, som är kärnan i islam och det som ger alla andra handlingar deras värde. En bön, en gåva eller en vallfärd som riktas till någon annan än Gud blir därför *shirk*, att ge någon annan del i den dyrkan som tillkommer Gud ensam.
 
-Ledet om Muhammed binder muslimen vid profetens exempel: Gud dyrkas på det sätt sändebudet visade. Att uttala *shahada* med övertygelse gör människan till muslim. Den klassiska traditionen (*ahl as-sunna*) räknar uppriktig *tawhīd* som den första plikt som åligger varje människa.
+Ledet om Muhammed innebär att muslimen följer profetens exempel och dyrkar Gud på det sätt som han visade. Den som uttalar *shahada* med övertygelse blir muslim. Den klassiska traditionen (*ahl as-sunna*) räknar uppriktig *tawhīd* som den första plikt som åligger varje människa.
 
 ## Hur ser bön, zakat och fasta ut i praktiken?
 
@@ -94,14 +94,14 @@ Den femte pelaren är vallfärden, *hajj*, till Mecka, förlagd till bestämda d
 > Vallfärden till denna Helgedom är en plikt gentemot Gud för var och en som har möjlighet att genomföra den.
 > — Koranen 3:97
 
-Den som saknar hälsa, medel eller en trygg resväg är alltså inte skyldig att resa. År 2026 samlades omkring 1,7 miljoner pilgrimer i Mecka. Männen bär samma två osydda vita tygstycken, *ihram*, och varje synlig skillnad i rang och rikedom suddas ut. Under vallfärdsdagarna går pilgrimerna sju varv runt Kaba och följer i övrigt de riter som islam för tillbaka på Abraham. Höjdpunkten är vistelsen på ʿArafat-slätten den nionde dhū-l-hijja, då pilgrimerna står i bön till solnedgången. Dagen därpå börjar offerhögtiden Eid al-Adha, som firas av muslimer världen över.
+Den som saknar hälsa, medel eller en trygg resväg är alltså inte skyldig att resa. År 2026 samlades omkring 1,7 miljoner pilgrimer i Mecka. Männen bär samma två osydda vita tygstycken, *ihram*, och skillnader i rang och rikedom syns inte. Under vallfärdsdagarna går pilgrimerna sju varv runt Kaba och följer i övrigt de riter som islam för tillbaka på Abraham. Höjdpunkten är vistelsen på ʿArafat-slätten den nionde dhū-l-hijja, då pilgrimerna står i bön till solnedgången. Dagen därpå börjar offerhögtiden Eid al-Adha, som firas av muslimer världen över.
 
 ## Räcker de fem pelarna för att vara muslim?
 
-En vanlig missuppfattning är att islam inte skulle vara mer än dessa fem handlingar. Pelarna utgör *islam*, den yttre underkastelsen. Vid sidan av dem står *iman*, tron, med sina sex artiklar: tron på Gud, hans änglar, hans skrifter, hans sändebud, Domedagen och ödet (*qadar*). Över båda står *ihsan*, dyrkans fullkomning, som profeten förklarade med orden: "Att du dyrkar Gud som om du såg honom; ty även om du inte ser honom, så ser han dig." Alla tre nivåerna beskrivs i Jibrīl-hadithen (Sahīh Muslim 8), där ängeln Jibrīl (Gabriel) i en människas gestalt frågar ut profeten inför hans följeslagare.
+En vanlig missuppfattning är att islam inte skulle vara mer än dessa fem handlingar. Pelarna utgör *islam*, den yttre underkastelsen. Vid sidan av dem finns *iman*, tron, med sina sex artiklar: tron på Gud, hans änglar, hans skrifter, hans sändebud, Domedagen och ödet (*qadar*). Över båda står *ihsan*, dyrkans fullkomning, som profeten förklarade med orden: "Att du dyrkar Gud som om du såg honom; ty även om du inte ser honom, så ser han dig." Alla tre nivåerna beskrivs i Jibrīl-hadithen (Sahīh Muslim 8), där ängeln Jibrīl (Gabriel) i en människas gestalt frågar ut profeten inför hans följeslagare.
 
 I klassisk troslära går tro och handling inte att skilja åt: *iman* är övertygelse i hjärtat, bekännelse med tungan och handling med lemmarna. Ibn Taymiyya återger traditionens formel i *Kitāb al-Īmān*:
 
 > Tron är ord och handling; den ökar och den minskar – den ökar genom lydnad och minskar genom synd.
 
-Pelare som utförs mekaniskt, utan tro, är därför tomma, och en tro som aldrig tar sig uttryck i handling räknas inte som fullständig.
+Handlingar som utförs mekaniskt, utan tro, är därför tomma, och en tro som aldrig tar sig uttryck i handling räknas inte som fullständig.

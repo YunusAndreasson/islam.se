@@ -51,7 +51,7 @@ related:
   - "vad-ar-koranen"
 ---
 
-**Islams gudssyn är en kompromisslös monoteism: det finns bara en enda Gud (på arabiska *Allah*) som har skapat allt, är fullkomligt olik sin skapelse och ensam har rätt att dyrkas.** Ur denna enda sats följer allt annat i religionen. Att vittna om den, "det finns ingen gud utom Gud", är trosbekännelsens *(shahada)* första hälft och det som gör en människa till muslim. Omkring två miljarder människor, en dryg fjärdedel av jordens befolkning enligt Pew Research Center, vänder sig i dag till denne ende Gud.
+**Islams gudssyn är en kompromisslös monoteism: det finns bara en enda Gud (på arabiska *Allah*) som har skapat allt, är fullkomligt olik sin skapelse och ensam har rätt att dyrkas.** Allt annat i religionen följer av detta. Att vittna om den, "det finns ingen gud utom Gud", är trosbekännelsens *(shahada)* första hälft och det som gör en människa till muslim. Omkring två miljarder människor, en dryg fjärdedel av jordens befolkning enligt Pew Research Center, vänder sig i dag till denne ende Gud.
 
 ## Vad menar islam med att Gud är "en"?
 
@@ -63,13 +63,13 @@ Läran om Guds enhet kallas *tawhīd* och är islams absoluta kärna. De klassis
 > och ingen finns som kan liknas vid Honom."
 > — Koranen 112:1–4
 
-Surans fyra korta rader avvisar i tur och ordning allt som skulle göra Gud till en bland flera: partner, barn, ursprung och like. Den hör till det första ett muslimskt barn lär sig recitera.
+Suran slår fast att Gud varken har medhjälpare, barn, ursprung eller like. Den hör till det första ett muslimskt barn lär sig recitera.
 
 Att en sådan Gud kan anas ur naturen är ingen främmande tanke i Sverige. Carl von Linné, som ägnade sitt liv åt att ordna och namnge det skapade, förde privata anteckningar under namnet *Nemesis Divina*. Den regellista han ställde upp där inleds med orden, här i moderniserad språkdräkt:
 
 > Var övertygad av naturen och erfarenheten om en Gud som har gjort, uppehåller och regerar allt; som ser, hör och vet allt; inför vars ansikte du står.
 
-Formuleringen rör vid den första av tawhīds tre delar, *rubūbiyya*: Gud som ensam skapar, uppehåller och råder. Islam grundar dock inte tron på naturen. Tecknen i skapelsen väcker en kunskap som människan redan bär inom sig, men vad gudstron innehåller får hon veta först genom uppenbarelsen.
+Formuleringen motsvarar den första av tawhīds tre delar, *rubūbiyya*: Gud som ensam skapar, uppehåller och råder. Islam grundar dock inte tron på naturen. Tecknen i skapelsen väcker en kunskap som människan redan bär inom sig, men vad gudstron innehåller får hon veta först genom uppenbarelsen.
 
 ## Vem är Allah – och är det en annan gud?
 
@@ -99,7 +99,7 @@ Hur shirk ser ut i praktiken beskrev Ahmad ibn Fadlan, som såg det med egna ög
 
 > Herre, jag har kommit från ett avlägset land med så och så många trälinnor och så och så många sobelskinn. [...] Jag har med mig den här gåvan till dig, och jag önskar att du sänder mig en köpman med gott om dinarer och dirhemer, som köper allt jag vill sälja utan att pruta.
 
-Gick handeln väl, slaktade mannen boskap och lade köttet framför stolpen. Om natten kom hundarna och åt upp det, och han förklarade att hans herre var nöjd och hade tagit emot gåvan. Bönen är mänsklig nog: en köpman långt hemifrån ber om hjälp med det han rest för. Men den riktas till något som människan själv har täljt och tror sig kunna köpslå med. Det är shirk i sin enklaste form.
+Gick handeln väl, slaktade mannen boskap och lade köttet framför stolpen. Om natten kom hundarna och åt upp det, och han förklarade att hans herre var nöjd och hade tagit emot gåvan. Bönen är lätt att förstå: en köpman långt hemifrån ber om hjälp med det han rest för. Men den riktas till något som människan själv har täljt och tror sig kunna köpslå med, och det är shirk.
 
 ## Hur nära är Gud människan?
 
@@ -108,4 +108,4 @@ Trots att Gud är upphöjd över sin skapelse är han inte fjärran. Koranen bes
 > Vi har skapat människan och Vi vet vad hennes själ viskar till henne; ja, Vi är närmare henne än hennes egen halspulsåder.
 > — Koranen 50:16
 
-Klassisk troslära förstår detta som en närhet i vetande, inte som att Gud blandas med skapelsen. Han förblir upphöjd över allt, och ändå undgår honom ingenting. Därför präglas förhållandet till Gud av både vördnad och förtröstan. Människan dyrkar honom i bön, hoppas på hans nåd och fruktar hans rättvisa, och hon åkallar honom *(duʿā)* utan mellanhänder, i förvissningen att han hör varje ord.
+Klassisk troslära förstår detta som en närhet i vetande, inte som att Gud blandas med skapelsen. Han förblir upphöjd över allt, men ingenting undgår honom. Därför präglas förhållandet till Gud av både vördnad och förtröstan. Människan dyrkar honom i bön, hoppas på hans nåd och fruktar hans rättvisa, och hon åkallar honom *(duʿā)* utan mellanhänder, i förvissningen att han hör varje ord.

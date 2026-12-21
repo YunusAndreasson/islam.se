@@ -59,19 +59,19 @@ essays:
 
 ## Vad betyder domedagen i islam?
 
-Domedagen markerar slutet på den nuvarande världsordningen och inledningen till det eviga livet. Koranen ger dagen flera namn som var för sig fångar en sida av den: *al-qiyāma* (uppståndelsen), *yawm ad-dīn* (domens dag), *as-sāʿa* (Stunden) och *al-qāriʿa* (det dånande slaget). Först förgås allt levande, därefter återuppväcks människorna kroppsligen för att möta sin Skapare.
+Domedagen markerar slutet på den nuvarande världsordningen och inledningen till det eviga livet. I Koranen har dagen flera namn: *al-qiyāma* (uppståndelsen), *yawm ad-dīn* (domens dag), *as-sāʿa* (Stunden) och *al-qāriʿa* (det dånande slaget). Först förgås allt levande, därefter återuppväcks människorna kroppsligen för att möta sin Skapare.
 
-Domedagen hör till det fördolda (*al-ghayb*), det som människan känner enbart genom uppenbarelsen. Den är ingen symbolisk bild av "yttersta tiden" utan en verklig, framtida händelse, och den exakta tidpunkten känner bara Gud. När Jibrīl frågade när Stunden skulle infalla svarade profeten: "Den tillfrågade vet inte mer om saken än den som frågar" (Sahīh Muslim 8).
+Domedagen hör till det fördolda (*al-ghayb*), det som människan känner enbart genom uppenbarelsen. Den är en verklig, framtida händelse och ingen symbolisk bild av "yttersta tiden", och den exakta tidpunkten känner bara Gud. När Jibrīl frågade när Stunden skulle infalla svarade profeten: "Den tillfrågade vet inte mer om saken än den som frågar" (Sahīh Muslim 8).
 
 Att världen en gång ska gå under var ingen främmande tanke i Norden. I *Völuspá*, völvans spådom, tecknas slutet i samma slags bilder som Koranen använder om Stunden (81:1–3):
 
 > Solen svartnar, jorden sjunker i havet, de klara stjärnorna försvinner från himlen. Ånga och eld rasar, och den höga hettan leker mot själva himlavalvet.
 
-Men Ragnarök är gudarnas egen undergång. Oden och Tor går under tillsammans med världen, och ur havet stiger efteråt en ny jord där livet börjar om. I islam är det tvärtom. Gud består när allt annat förgås, och världen börjar inte om i ett nytt varv; skapelsen upphör för att räkenskapen ska ta vid.
+Men i Ragnarök går också gudarna under. Oden och Tor dör tillsammans med världen, och ur havet stiger efteråt en ny jord där livet börjar om. Enligt islam består Gud när allt annat förgås, och efter världens undergång följer räkenskapen.
 
 ## Varför är tron på den yttersta dagen så viktig?
 
-I den berömda hadithen där ängeln Jibrīl frågar profeten Muhammed vad *īmān* (tro) är, räknas den upp bland de sex: att tro på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen och ödet, det goda såväl som det onda (Sahīh Muslim 8). Utan denna tro är *īmān* inte giltig. Domens rättvisa har sin grund i Guds eget ord. I en helig hadith, *hadīth qudsī*, återger profeten att Gud har förbjudit sig själv orättvisan och gjort den förbjuden människor emellan (Sahīh Muslim 2577). På den yttersta dagen skipas rättvisa fullt ut, också mellan förtryckare och förtryckta.
+I den berömda hadithen där ängeln Jibrīl frågar profeten Muhammed vad *īmān* (tro) är, räknas den upp bland de sex: att tro på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen och ödet, det goda såväl som det onda (Sahīh Muslim 8). Utan denna tro är *īmān* inte giltig. Att domen blir rättvis har Gud själv lovat. I en helig hadith, *hadīth qudsī*, återger profeten att Gud har förbjudit sig själv orättvisan och gjort den förbjuden människor emellan (Sahīh Muslim 2577). På den yttersta dagen skipas rättvisa fullt ut, också mellan förtryckare och förtryckta.
 
 ## Vilka är tecknen på att domedagen närmar sig?
 
@@ -95,6 +95,6 @@ På vågen prövas människans gärningar, och Koranen är tydlig med att ingent
 > och den som har gjort så litet som ett stoftkorns vikt av ont skall se det.
 > — Koranen 99:6–8
 
-Men avgörande är inte mängden goda gärningar i sig, utan *tawhīd*. Redan i graven, i mellantillståndet *barzakh*, förhörs den döde av änglarna Munkar och Nakīr om sin tro. Klassiska lärda har skrivit hela verk om det som sker där, bland dem Ibn al-Qayyim i *Kitāb ar-Rūh*. På den yttersta dagen är det samma fråga som avgör slutmålet: det eviga paradiset (*al-janna*) eller elden (*an-nār*). Läran ger också hopp åt den som trott men syndat. Ibn al-Qayyim skriver i *al-Wābil as-sayyib*:
+Det avgörande är ändå *tawhīd*, tron på en enda Gud, och inte mängden goda gärningar i sig. Redan i graven, i mellantillståndet *barzakh*, förhörs den döde av änglarna Munkar och Nakīr om sin tro. Klassiska lärda har skrivit hela verk om det som sker där, bland dem Ibn al-Qayyim i *Kitāb ar-Rūh*. På den yttersta dagen är det samma fråga som avgör slutmålet: det eviga paradiset (*al-janna*) eller elden (*an-nār*). Läran ger också hopp åt den som trott men syndat. Ibn al-Qayyim skriver i *al-Wābil as-sayyib*:
 
 > Ingen av dem som bekänt Guds enhet men syndat blir kvar i helvetet, för när de har straffats i mån av sin skuld förs de ut ur elden och in i paradiset.

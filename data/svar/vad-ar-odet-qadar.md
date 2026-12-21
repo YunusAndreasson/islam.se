@@ -1,7 +1,7 @@
 ---
 title: "Vad är ödet (qadar)? Islams sjätte trosartikel"
 question: "Vad säger islam om ödet (qadar)?"
-description: "Qadar är Guds förutbestämmelse i fyra led: han har vetat, skrivit ner, velat och skapat allt som sker. Hur det går ihop med människans verkliga vilja, och var gränsen mot ren ödestro går."
+description: "Qadar är Guds förutbestämmelse i fyra led: han har vetat, skrivit ner, velat och skapat allt som sker. Hur det går ihop med människans verkliga vilja, och vad som skiljer den från ren ödestro."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -65,12 +65,12 @@ essays:
 
 ## Vad betyder ödet (qadar) i islam?
 
-Ordet *qadar* betyder ett fastställt mått, och tillsammans med *qadāʾ* (Guds beslut) syftar det på att ingenting inträffar utan att Gud på förhand vetat om det, bestämt det och skapat det. När ängeln Jibrīl (Gabriel) frågade profeten Muhammed om tron (*īmān*) räknade profeten upp sex ting: tron på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen "och ödet, dess goda och dess onda" (Sahīh Muslim 8). Imamen an-Nawawī tog in hadithen som nummer två i sin berömda samling av fyrtio. Koranen knyter skapelsen själv till måttet:
+Ordet *qadar* betyder ett fastställt mått, och tillsammans med *qadāʾ* (Guds beslut) syftar det på att ingenting inträffar utan att Gud på förhand vetat om det, bestämt det och skapat det. När ängeln Jibrīl (Gabriel) frågade profeten Muhammed om tron (*īmān*) räknade profeten upp sex ting: tron på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen "och ödet, dess goda och dess onda" (Sahīh Muslim 8). Imamen an-Nawawī tog med hadithen som nummer två i sin berömda samling av fyrtio. Också skapelsen har enligt Koranen sitt bestämda mått:
 
 > ALLT har Vi skapat med rätta mått
 > — Koranen 54:49
 
-Ingenting i tillvaron faller alltså utanför Guds mått, inte heller det människor kallar slump.
+Ingenting i tillvaron sker alltså utan Guds beslut, inte heller det människor kallar slump.
 
 ## Vilka är de fyra nivåerna i tron på ödet?
 
@@ -81,7 +81,7 @@ De lärda, däribland Ibn al-Qayyim i *Shifāʾ al-ʿalīl*, sammanfattar tron p
 
 ## Har människan fri vilja om allt redan är skrivet?
 
-Här går *ahl as-sunna* en medelväg mellan två villoläror. *Qadariyya* förnekade att Gud förutbestämt och skapat människans handlingar, och överdrev därmed den fria viljan. *Jabriyya* förnekade människans vilja helt och gjorde henne till ett viljelöst redskap. Den klassiska läran, så som Ibn Taymiyya formulerade den, håller fast vid båda sanningarna samtidigt: människan har en verklig vilja och förmåga (*qudra*), men både viljan och förmågan är i sin tur skapade av Gud. I Koranen står de sida vid sida, i två verser som följer på varandra: den ena talar om den människa som vill gå den raka vägen (81:28), den andra säger att ingen kan vilja om inte Gud, världarnas Herre, vill (81:29). Viljan är verklig i den första versen och skapad i den andra. Människan väljer och handlar i verklig mening och bär därför fullt ansvar på domens dag, men hennes val sker aldrig utanför det Gud har skapat.
+Här går *ahl as-sunna* en medelväg mellan två villoläror. *Qadariyya* förnekade att Gud förutbestämt och skapat människans handlingar, och överdrev därmed den fria viljan. *Jabriyya* förnekade människans vilja helt och gjorde henne till ett viljelöst redskap. Den klassiska läran, så som Ibn Taymiyya formulerade den, håller fast vid båda sanningarna samtidigt: människan har en verklig vilja och förmåga (*qudra*), men både viljan och förmågan är i sin tur skapade av Gud. I Koranen nämns båda i två verser som följer på varandra: den ena talar om den människa som vill gå den raka vägen (81:28), den andra säger att ingen kan vilja om inte Gud, världarnas Herre, vill (81:29). Människan väljer och handlar i verklig mening och bär därför fullt ansvar på domens dag, men hennes val sker aldrig utanför det Gud har skapat.
 
 ## Får man skylla sina synder på ödet?
 
@@ -89,7 +89,7 @@ Nej. Det som drabbar människan utifrån, som sjukdom, förlust och motgång, b�
 
 > Ödet har vi blivit befallda att finna oss i och att härda under vad det för med sig, i de olyckor som drabbar oss: fattigdom, sjukdom och fruktan.
 
-Att Pennan skrivit allt upphäver inte plikten att handla och ta till de medel (*asbāb*) som står till buds. Just där går gränsen mot ren ödestro. I den fornnordiska ödestron kunde slutsatsen bli att försiktighet saknar mening. I *Njáls saga* avfärdar Gunnar på Hlíðarendi en varning med orden:
+Att Pennan skrivit allt upphäver inte plikten att handla och ta till de medel (*asbāb*) som står till buds. Det är det som skiljer tron på *qadar* från ren ödestro. I den fornnordiska ödestron kunde slutsatsen bli att försiktighet saknar mening. I *Njáls saga* avfärdar Gunnar på Hlíðarendi en varning med orden:
 
 > Döden kommer när den kommer, var jag än är, om det är mitt öde.
 
@@ -97,13 +97,13 @@ Islam delar utgångspunkten att stunden är utsatt, men drar motsatt slutsats om
 
 ## Vad ger tron på ödet den troende?
 
-Tron ger inre vila och förtröstan (*tawakkul*). Den som vet att ingen olycka når honom utom med Guds tillåtelse blir varken krossad av förlust eller högmodig i framgång. Just det syftet anges i versen efter den om nedskrivningen: "för att ni inte skall sörja över det som ni har gått miste om, och inte heller jubla i övermod över det som Han har skänkt er" (Koranen 57:23). Den klassiska trosläran kallar förnöjsamheten (*ridā*) med Guds beslut för hjärtats ro. Ibn al-Jawzi beskriver i *Sayd al-khātir* hur den ron ser ut när den sätts på prov:
+Tron ger inre vila och förtröstan (*tawakkul*). Den som vet att ingen olycka når honom utan Guds tillåtelse blir varken förkrossad av en förlust eller högmodig av framgång. Det syftet anges i versen efter den om nedskrivningen: "för att ni inte skall sörja över det som ni har gått miste om, och inte heller jubla i övermod över det som Han har skänkt er" (Koranen 57:23). Den klassiska trosläran kallar förnöjsamheten (*ridā*) med Guds beslut för hjärtats ro. Ibn al-Jawzi beskriver i *Sayd al-khātir* hur den ron ser ut när den sätts på prov:
 
 > Den vars tro är hel bär inget invändande i hjärtat och låter ingen viskning slå sig ner inför det som sker; ju hårdare prövningen blir, desto mer växer hans tro och desto fastare blir hans överlåtelse. Han kan be utan att se något svar och ändå vara oförändrad i sitt inre, eftersom han vet att han ägs, och att den som äger honom förfogar efter sin vilja.
 
-Koranen lägger orden i de troendes mun:
+I Koranen uppmanas de troende att säga:
 
 > Säg: ”Ingenting kan drabba oss om det inte är förutbestämt för oss av Gud. Han är vår Herre och vår Beskyddare. Till Gud skall de troende lita!”
 > — Koranen 9:51
 
-Tron är utbredd: i 19 av 23 undersökta länder delade minst sju av tio muslimer tron på det förutbestämda, i Tunisien hela 98 procent (Pew Research Center, 2012).
+Tron på det förutbestämda är utbredd. I 19 av 23 undersökta länder delade minst sju av tio muslimer den, i Tunisien hela 98 procent (Pew Research Center, 2012).

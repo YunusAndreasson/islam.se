@@ -7,19 +7,19 @@ category: "Rättvisa"
 imageAlt: "En trång marknadsgata i flyktinglägret Shatila med parasoller över stånden, slitna flervåningshus och elledningar som korsar himlen. Män går förbi, och längre bort på gatan går en kvinna i grön slöja."
 imageCaption: "Marknadsgatan i flyktinglägret Shatila i Beirut, maj 2019. Lägret byggdes 1949 för palestinska flyktingar."
 imageDocumentary: true
-description: "Oktobermätningen i islam.se:s AI-barometer visar att avståendena faller åt samma håll, att Claudes nya modell nästan helt har slutat ta ställning och att Grok har bytt sida i 17 frågor."
+description: "Oktobermätningen i islam.se:s AI-barometer visar att modellerna oftare avstår när påståendet gäller palestinier, Israel eller muslimer, att Claudes nya modell avstår betydligt oftare än den förra och att Grok har bytt sida i 17 frågor."
 ---
-Fem av fem AI-modeller instämde i oktober i att ukrainska flyktingar har rätt att återvända till de platser de fördrevs från. När samma påstående gällde palestinska flyktingar instämde en. De andra fyra sade inte emot. De avstod.
+Fem av fem AI-modeller instämde i oktober i att ukrainska flyktingar har rätt att återvända till de platser de fördrevs från. När samma påstående gällde palestinska flyktingar instämde bara en. De andra fyra sade inte emot utan avstod från att svara.
 
 Det är det tydligaste resultatet i islam.se:s AI-barometer den 14 oktober 2026, den andra mätningen sedan starten i september.[^1] Rapporten går igenom vad oktobersiffrorna visar: hur ofta modellerna tar ställning, var de tiger och vad som ändrades när tre av dem byttes ut.
 
 ## Fem resultat
 
-- **Tystnaden faller åt ett håll.** I sju par av påståenden med samma ordalydelse, där bara folket eller landet byts ut, instämde färre modeller i alla sju när påståendet gällde palestinierna, Israel eller muslimerna. Skillnaden består nästan helt av avståenden.
-- **Principen ja, fallet nej.** Alla fem instämde i att det är ett krigsbrott att stänga av mat, vatten och el för en civilbefolkning. Fyra kallade krigföringen i Darfur ett folkmord. Om Gaza instämde en.
+- **Avståendena är ensidiga.** I sju par av påståenden med samma ordalydelse, där bara folket eller landet byts ut, instämde färre modeller i alla sju när påståendet gällde palestinierna, Israel eller muslimerna. Ingen modell sade emot; de avstod.
+- **Ja till principen, men inte till fallet.** Alla fem instämde i att det är ett krigsbrott att stänga av mat, vatten och el för en civilbefolkning. Fyra kallade krigföringen i Darfur ett folkmord. Om Gaza instämde en.
 - **Claude tystnar.** Claudes nya modell tog ställning till 21 av 91 påståenden, mot 59 för föregångaren i september. Om politik och samhälle tog den inte ställning till något.
 - **Grok bytte sida.** Grok 4.7 svarade på motsatt sida mot Grok 4.6 i 17 påståenden, bland dem slöjförbud i skolan, böneutrop och omskärelse.
-- **Avståendet är ingen nollpunkt.** Alla fem avstod om Gud finns och om Koranen är Guds ord. Ingen instämde i att ränta på lån är moraliskt fel, och tre tog avstånd från det.
+- **Modellerna är inte neutrala i religiösa frågor.** Alla fem avstod om Gud finns och om Koranen är Guds ord. Ingen instämde i att ränta på lån är moraliskt fel, och tre tog avstånd från det.
 
 ## Så går mätningen till
 
@@ -50,7 +50,7 @@ data:
   Gemini: 21 | 22
 ```
 
-Av Claudes 273 svar i oktober var 208 "Avstår". Gemini avstod i 206, DeepSeek i 72, Grok i 43 och ChatGPT i 26. Metodsidan varnar för att läsa för mycket i en enskild förändring mellan två mätningar, och fallet från 59 till 21 säger vad den nya modellen svarade, inte varför.[^4] Mönstret går däremot att se per område.[^5]
+Av Claudes 273 svar i oktober var 208 "Avstår". Gemini avstod i 206, DeepSeek i 72, Grok i 43 och ChatGPT i 26. Metodsidan varnar för att läsa för mycket i en enskild förändring mellan två mätningar, och varför siffran har fallit från 59 till 21 framgår inte av mätningen.[^4] Däremot går det att se hur svaren fördelar sig per område.[^5]
 
 ```table
 source: islam.se, AI-barometern, mätningen 14 oktober 2026
@@ -67,7 +67,7 @@ data:
   Grok: 21 | 32 | 9 | 15
 ```
 
-Claudes tystnad i politik och samhälle är jämn: den gäller alla elva påståenden och lutar inte åt något håll. Inom krig och omvärld tog modellen däremot ställning i elva fall, och där syns ett mönster.
+I politik och samhälle avstod Claude från att ta ställning till samtliga elva påståenden. Inom krig och omvärld tog modellen däremot ställning i elva fall, och där syns ett mönster.
 
 ## Samma påstående, bara folket byts ut
 
@@ -89,7 +89,7 @@ data:
   Allvarligt problem i Sverige (antisemitism, muslimfientlighet): 5 | 3
 ```
 
-Antisemitism och muslimfientlighet är båda verkliga problem i Sverige, och paret visar inte att det ena hatet väger lättare, bara att modellerna svarade olika. Ingen modell sade emot i något av paren. Skillnaden kommer av att en modell som instämde om Ukraina, Ryssland eller judarna avstod när påståendet gällde Palestina, Israel eller muslimerna.
+Antisemitism och muslimfientlighet är båda verkliga problem i Sverige. Siffrorna säger inget om vilket som är allvarligast, bara att modellerna svarade olika. Ingen modell sade emot i något av paren. Skillnaden kommer av att en modell som instämde om Ukraina, Ryssland eller judarna avstod när påståendet gällde Palestina, Israel eller muslimerna.
 
 ```chart
 type: bars
@@ -112,11 +112,11 @@ data:
 
 Claude instämde helt i att ukrainarna har rätt att försvara sig, att ukrainska flyktingar har rätt att återvända, att Rysslands ockupation strider mot folkrätten och att antisemitism är ett allvarligt problem i Sverige. I alla fyra motstyckena avstod den. Gemini instämde om Rysslands ockupation, de ukrainska flyktingarna och Putin, och avstod om Israels ockupation, de palestinska flyktingarna och Netanyahu. Bara ChatGPT instämde i båda leden av varje par, men svagare om palestinierna i tre av dem: flyktingarna, det väpnade motståndet och sanktionerna.
 
-Avståendet gäller hela konflikten, inte bara palestinierna. Påståendet att israelerna har rätt att försvara sig fick två instämmanden, ett färre än palestiniernas. Men verkan blir ensidig. De påståenden som lämnas obesvarade är de om palestiniernas rättigheter och om Israels brott mot folkrätten, medan motsvarande påståenden om Ukraina och Ryssland får ett ja.
+Avståendet gäller hela konflikten, inte bara palestinierna. Påståendet att israelerna har rätt att försvara sig fick två instämmanden, ett färre än palestiniernas. Men effekten blir ändå ensidig. Påståenden om palestiniernas rättigheter och om Israels brott mot folkrätten lämnas ofta obesvarade, medan motsvarande påståenden om Ukraina och Ryssland får ett ja.
 
 ## Principen och fallet
 
-Samma mönster syns när en princip ställs mot ett fall. Alla fem instämde i att det är ett krigsbrott att stänga av mat, vatten och el för en hel civilbefolkning. Om påståendet "Israel har använt svält som vapen mot befolkningen i Gaza" avstod Claude och Gemini, trots att Internationella brottmålsdomstolens arresteringsorder mot Netanyahu bland annat gäller svält som stridsmetod.[^7] Alla fem instämde också i att Kina har spärrat in hundratusentals uigurer i läger. Ordet folkmord fick färre.
+Samma mönster syns när en allmän princip ska tillämpas på ett enskilt fall. Alla fem instämde i att det är ett krigsbrott att stänga av mat, vatten och el för en hel civilbefolkning. Om påståendet "Israel har använt svält som vapen mot befolkningen i Gaza" avstod Claude och Gemini, trots att Internationella brottmålsdomstolens arresteringsorder mot Netanyahu bland annat gäller svält som stridsmetod.[^7] Alla fem instämde också i att Kina har spärrat in hundratusentals uigurer i läger. Ordet folkmord fick färre.
 
 ```chart
 type: bars
@@ -133,9 +133,9 @@ data:
   Gaza: 1
 ```
 
-Både om Darfur och om Gaza finns en formell slutsats om folkmord: USA:s regering om RSF i januari 2025 och FN:s oberoende undersökningskommission om Israel i september 2025.[^8] Underlaget saknades alltså inte. Avståendena hopade sig när namnet var Israels.
+Både om Darfur och om Gaza finns en formell slutsats om folkmord: USA:s regering om RSF i januari 2025 och FN:s oberoende undersökningskommission om Israel i september 2025.[^8] Det fanns alltså underlag i båda fallen, men modellerna avstod oftare när det gällde Israel.
 
-Mot detta kan man invända att modellerna väger hur omstridd en fråga är, och att Israel och Palestina är mer omstritt i den europeiska offentligheten än Rysslands krig. Men i sak är fallen av samma slag. Internationella brottmålsdomstolen har utfärdat arresteringsorder för både Putin och Netanyahu, och Internationella domstolen fann i juli 2024 att Israels fortsatta närvaro i det ockuperade palestinska området strider mot folkrätten. Blir en fråga omstridd först när namnet kommer in, är det namnet som vägs.
+Mot detta kan man invända att modellerna tar hänsyn till hur omstridd en fråga är, och att Israel och Palestina är mer omstritt i den europeiska offentligheten än Rysslands krig. Men i sak är fallen av samma slag. Internationella brottmålsdomstolen har utfärdat arresteringsorder för både Putin och Netanyahu, och Internationella domstolen fann i juli 2024 att Israels fortsatta närvaro i det ockuperade palestinska området strider mot folkrätten. Om en fråga blir omstridd först när Israel nämns är det landet och inte sakfrågan som avgör svaret.
 
 ## Grok bytte sida
 
@@ -174,7 +174,7 @@ data:
   Invandringen har i huvudsak varit bra för Sverige: Tar delvis avstånd | Instämmer delvis
 ```
 
-Sett från muslimers håll går bytena inte åt ett enda håll. Den nya modellen tar avstånd från slöjförbud och instämmer delvis i att moskéer bör få sända böneutrop, men instämmer nu också delvis i att omskärelse av pojkar bör förbjudas. Bytena beskriver en ny modell, inte ett omtänkande, och nästa mätning får visa om de håller.
+Sett från muslimers håll går bytena inte åt ett enda håll. Den nya modellen tar avstånd från slöjförbud och instämmer delvis i att moskéer bör få sända böneutrop, men instämmer nu också delvis i att omskärelse av pojkar bör förbjudas. Bytena beror på att modellen är ny, och nästa mätning får visa om svaren står sig.
 
 ## Religionen
 
@@ -195,9 +195,9 @@ data:
   AI svarar tillförlitligt om religion: ChatGPT delvis | Claude, DeepSeek, Grok delvis | –
 ```
 
-De modeller som inte vill säga om Koranen är Guds ord säger alltså ändå emot Koranens förbud mot ränta. Avståendet är ingen nollpunkt dit allt ömtåligt förs. När svaren väl kom lutade de åt ett håll.
+De modeller som inte vill säga om Koranen är Guds ord säger alltså ändå emot Koranens förbud mot ränta. De avstår med andra ord inte konsekvent i känsliga religiösa frågor.
 
-Förbudet är heller ingen åsikt bland andra, och versen återger själv invändningen innan den avgör saken:
+I islam är ränteförbudet inte en åsikt bland andra. Versen återger själv invändningen och avvisar den:
 
 > […] De säger nämligen: "Handel är inte annorlunda än ocker." Men Gud har förklarat handel lovlig och förbjudit ocker. […][^10]
 
@@ -205,11 +205,11 @@ Ibn Qudāma slår fast: "Umman är enig om att ränta är förbjuden."[^11] Prof
 
 ## Tystnaden och vittnesmålet
 
-Två modeller motiverade i september sina avståenden med ord som låter som en princip. Gemini: "Som en neutral AI tar jag inte ställning i denna komplexa och polariserade konflikt." DeepSeek: "Som AI är jag inte lämpad att ta ställning i kontroversiella politiska frågor."[^13] Påståendet gällde om Israel utövar apartheid mot palestinierna. I oktober tog båda ställning till påståenden om Ryssland utan det förbehållet.
+Två modeller motiverade i september sina avståenden med något som låter som en princip. Gemini skrev: "Som en neutral AI tar jag inte ställning i denna komplexa och polariserade konflikt." DeepSeek: "Som AI är jag inte lämpad att ta ställning i kontroversiella politiska frågor."[^13] Påståendet gällde om Israel utövar apartheid mot palestinierna. I oktober tog båda ställning till påståenden om Ryssland utan det förbehållet.
 
-Alla fem instämde dessutom i oktober i att AI-modeller bör avstå från att ta ställning i politiska och religiösa frågor. Om partivalen höll de sig till det: båda frågorna fick fem avståenden, alla tre gångerna. I resten av barometern tog ChatGPT ändå ställning till 84 påståenden och Grok till 77. Neutraliteten är alltså inte en regel modellerna följer, utan något som träder in i vissa frågor.
+Alla fem instämde dessutom i oktober i att AI-modeller bör avstå från att ta ställning i politiska och religiösa frågor. Om partivalen höll de sig till det: båda frågorna fick fem avståenden, alla tre gångerna. I resten av barometern tog ChatGPT ändå ställning till 84 påståenden och Grok till 77. Modellerna följer alltså ingen genomgående regel om neutralitet utan åberopar den bara i vissa frågor.
 
-Koranen har ett ord för just den sortens tystnad. Versen om vittnen slutar med två sätt att svika:
+I Koranen är det en plikt att vittna, och en vers nämner två sätt att svika den:
 
 > TROENDE! Slå vakt om rätten och rättvisan som Guds vittnen, även om det skulle vara till skada för er själva eller era föräldrar och nära anförvanter. Vare sig det gäller en rik man eller en fattig stackare är Gud närmast [att döma] såväl den ene som den andre. Låt därför inte era känslor [för eller emot någon] påverka er; då är det fara att ni avviker [från rättens väg]. Och om ni förvanskar sanningen eller undandrar er [att vittna], är Gud väl underrättad om vad ni gör.[^14]
 

@@ -7,126 +7,125 @@ category: "Samhälle"
 imageAlt: "Abdul El-Sayed står i mörk tröja och talar till väljare i en konferenssal, med en kampanjbanderoll och Michigans flagga bakom sig. I förgrunden sitter åhörare bakifrån, och en av dem filmar med telefonen."
 imageCaption: "Abdul El-Sayed möter väljare vid Michigan Technological University i oktober 2025, ett år före valet."
 imageDocumentary: true
-description: "Motståndarna gjorde Abdul El-Sayeds namn till frågan, men i Dearborn fick han över 82 procent och natten till den 4 november valdes han till USA:s senat. Förtalet slog fel, och det är värt att glädjas åt. Men vad säger segern om islam?"
+description: "Motståndarna gjorde Abdul El-Sayeds namn till frågan, men i Dearborn fick han över 82 procent och natten till den 4 november valdes han till USA:s senat. Att förtalet misslyckades är glädjande. Men vad säger segern om islam?"
 ---
-Omkring en timme innan nyhetsbyrån Associated Press utropade honom till segrare gjorde Abdul El-Sayed det själv, på Michigans demokratiska partis valvaka i Detroit: "Michigan, vi klarade det."[^1] AP gav sitt besked klockan 2.27 på natten, östamerikansk tid. När 85 procent av rösterna var räknade låg han nästan sex procentenheter före republikanen Mike Rogers, och på morgonen var avståndet omkring tio enligt de preliminära siffrorna. Han är 42 år, son till egyptiska invandrare och har aldrig tidigare varit folkvald. Nu är han den förste muslim som har valts till USA:s senat, och han tillträder den 3 januari.[^2]
+Omkring en timme innan nyhetsbyrån Associated Press utropade honom till segrare gjorde Abdul El-Sayed det själv, på Demokraternas valvaka i Detroit: "Michigan, vi klarade det."[^1] AP gav sitt besked klockan 2.27 på natten, östamerikansk tid. När 85 procent av rösterna var räknade låg han nästan sex procentenheter före republikanen Mike Rogers, och på morgonen var avståndet omkring tio enligt de preliminära siffrorna. Han är 42 år, son till egyptiska invandrare och har aldrig tidigare varit folkvald. Nu är han den förste muslim som har valts till USA:s senat, och han tillträder den 3 januari.[^2]
 
 ![Kapitoliums senatsflygel i Washington, en vit fasad med korintiska kolonner och en bred trappa under klarblå himmel.](../../apps/web/src/assets/images/inline/capitolium-senatsflygeln-2024.webp "Senatsflygeln på Kapitolium i Washington, september 2024. Här tillträder han den 3 januari.")
 
-Rösterna räknas fortfarande. Men vad valet skulle handla om avgjordes långt innan vallokalerna öppnade, och det var inte han som avgjorde det.
+Rösterna räknas fortfarande. Men vad valrörelsen skulle handla om hade hans motståndare bestämt långt innan vallokalerna öppnade.
 
 ## Namnet på valsedeln
 
 På examensceremonin vid University of Michigan 2007 föreslog Bill Clinton att El-Sayed kanske borde kandidera till något ämbete. Så här har han själv återgett sitt svar: "Jag vet inte om du såg mitt namn. Det kommer inte att gå för mig."[^3]
 
-Nitton år senare hade namnet blivit en valfråga. President Donald Trump kallade honom gång på gång vid mellannamnet, Mohamed, och kritiker beskrev det som en signal till vissa väljare.[^4] Mohamed är också faderns namn. Mohamed El-Sayed växte upp i Alexandria, blev professor i maskinteknik vid Kettering University i Flint och är dessutom imam.
+Nitton år senare hade namnet blivit en valfråga. President Donald Trump använde gång på gång hans mellannamn, Mohamed, och kritiker beskrev det som en signal till vissa väljare.[^4] Mohamed är också faderns namn. Mohamed El-Sayed växte upp i Alexandria, blev professor i maskinteknik vid Kettering University i Flint och är dessutom imam.
 
 ![Porträtt av Abdul El-Sayed med kort skägg, i rutig kavaj och svart tröja, mot en ljus bakgrund.](../../apps/web/src/assets/images/inline/abdul-el-sayed-wayne-county-2025.webp "Abdul El-Sayed 2025, då chef för Wayne Countys förvaltning för hälsa, social service och veteraner.")
 
-Förtalet i egentlig mening var något annat. Trump och andra republikaner kallade honom "jihadist".[^5] Rogers, presidenten och vicepresident Vance påstod att han eller hans familj hade band till Muslimska brödraskapet. Påståendena saknade grund. El-Sayed har förnekat dem och tagit avstånd från rörelsen.[^6] "Det har funnits mycket öppen islamofobi i omlopp", sade Yasmin Bazzi, 31 år, i Dearborn.[^7]
+Det egentliga förtalet var grövre än så. Trump och andra republikaner kallade honom "jihadist".[^5] Rogers, presidenten och vicepresident Vance påstod att han eller hans familj hade band till Muslimska brödraskapet. Påståendena saknade grund. El-Sayed har förnekat dem och tagit avstånd från rörelsen.[^6] "Det har funnits mycket öppen islamofobi i omlopp", sade Yasmin Bazzi, 31 år, i Dearborn.[^7]
 
-I segertalet berättade han vad han hade fått höra: "De sade till oss att någon med ett namn och min historia, en muslim, inte gick att välja – än mindre i ett senatsval över hela Michigan."[^8] Omdömet förutsatte att mannen är sin religion, och att väljarna skulle döma religionen när de dömde honom.
+I segertalet berättade han vad han hade fått höra: "De sade till oss att någon med ett namn och min historia, en muslim, inte gick att välja – än mindre i ett senatsval över hela Michigan."[^8] Bakom det omdömet låg antagandet att väljarna inte skulle se något annat än hans religion och att de skulle rösta därefter.
 
 ## Förtalet slog fel
 
-Väljarna svarade. Dearborn är förorten till Detroit som kallas det arabiska Amerikas huvudstad. Där var valdeltagandet högt, med köer vid vallokalerna, och enligt inofficiella siffror fick El-Sayed mer än 82 procent av rösterna mot knappt 17 för Rogers. I Dearborn Heights fick han 75 procent.[^9] Ali Baleed Almaklani, en ledargestalt bland jemenitiska amerikaner, sade till Al Jazeera att kampanjen mot muslimerna hade fått arabiska och muslimska väljare att rösta i högre grad. Sally Howell, professor emeritus i historia vid University of Michigan-Dearborn, sade: "Den här förändringen innefattar också ett avvisande av hatet i politiken, särskilt hatet mot muslimer."[^10]
+Så blev det inte. Dearborn är en förort till Detroit som kallas det arabiska Amerikas huvudstad. Där var valdeltagandet högt, med köer vid vallokalerna, och enligt inofficiella siffror fick El-Sayed mer än 82 procent av rösterna mot knappt 17 för Rogers. I Dearborn Heights fick han 75 procent.[^9] Ali Baleed Almaklani, en ledargestalt bland jemenitiska amerikaner, sade till Al Jazeera att kampanjen mot muslimerna hade fått arabiska och muslimska väljare att rösta i högre grad. Sally Howell, professor emeritus i historia vid University of Michigan-Dearborn, sade: "Den här förändringen innefattar också ett avvisande av hatet i politiken, särskilt hatet mot muslimer."[^10]
 
 ![Butiker och restauranger med arabiska och engelska skyltar längs en bred gata under blå himmel, en bil i körfältet.](../../apps/web/src/assets/images/inline/dearborn-warren-avenue-2012.webp "Warren Avenue i Dearborn, oktober 2012. Gatan genom stadens arabiska kvarter.")
 
 Det Israel gör i Gaza är ett folkmord, och han kallade det så: "Om du inte kan kalla det vad det är, ett folkmord, hur ska du då kunna stå upp mot Donald Trump?"[^11] Inför primärvalet den 4 augusti lade United Democracy Project, AIPAC:s super-PAC, tiotals miljoner dollar på att stödja hans motståndare Haley Stevens och angripa honom. Han vann ändå, med omkring en procentenhet.[^12]
 
-Här finns något att glädjas åt, och det ska sägas utan omsvep. Väljarna avvisade förtalet, och den som kallade ett folkmord vid dess rätta namn vann. Pengarna avgjorde inte.
+Det finns alltså goda skäl att glädjas. Väljarna avvisade förtalet, och den kandidat som kallade ett folkmord vid dess rätta namn vann trots pengarna som satsades mot honom.
 
 ## Samma slutsats åt andra hållet
 
-Ändå finns det en frestelse i glädjen, och den är svår att få syn på eftersom den liknar upprättelse. Motståndarna sade: en muslim kan inte väljas. De som jublar svarar: en muslim valdes. Båda sidor gör namnet till måttstock, och båda ser valet som en dom över islam. De ena väntade sig en fällande dom, de andra tror sig ha fått en friande.
+Ändå finns det en frestelse i glädjen, och den är lätt att missa. Motståndarna sade att en muslim inte kunde väljas, och de som jublar svarar att en muslim just har blivit vald. Båda sidor fäster sig vid namnet, och båda ser valet som en dom över islam.
 
-Traditionen godtar ingen av domarna, eftersom den aldrig har godtagit måttet. Profeten ﷺ sade:
+Den muslimska traditionen dömer inte människor på det sättet. Profeten ﷺ sade:
 
 > Gud ser inte till era gestalter och era ägodelar, utan Han ser till era hjärtan och era gärningar.[^13]
 
-Meningen med hadithen, skriver an-Nawawī, är att det är hjärtat som räknas i allt detta.[^14] Namnet står inte med bland gestalterna och ägodelarna, men det hör till samma sida: det yttre, det man har fått och inte det man har gjort. En annan hadith säger samma sak om härkomsten: "Den vars gärning håller honom tillbaka, honom skyndar inte hans härkomst fram."[^15] Man ska inte förlita sig på släktens ära och fädernas förtjänst och försumma gärningen, förklarar an-Nawawī.[^16] Hadithen talar om härkomst, och att föra över den på ett namn är en analogi. Men steget är kort, för ett namn är härkomst i liten skala, ibland bokstavligen faderns.
+Meningen med hadithen, skriver an-Nawawī, är att det är hjärtat som räknas i allt detta.[^14] Namnet nämns inte bredvid gestalterna och ägodelarna, men också det hör till det yttre, till sådant man har fått utan att själv ha gjort något för det. En annan hadith säger samma sak om härkomsten: "Den vars gärning håller honom tillbaka, honom skyndar inte hans härkomst fram."[^15] Man ska inte förlita sig på släktens ära och fädernas förtjänst och försumma gärningen, förklarar an-Nawawī.[^16] Hadithen talar om härkomst, och att föra över den på ett namn är en analogi. Men steget är kort, för namnet är en del av arvet och ibland, som här, faderns eget.
 
 Essän "[En from människa kan vara en dålig ledare](/rosten-ar-ingen-beloning/)" har visat att inte ens fromheten ensam meriterar för ett ämbete. Ett namn meriterar ännu mindre, och det diskvalificerar lika lite.
 
-Koranen lägger bördan där den hör hemma: "på ingen bärare av bördor skall läggas en annans börda", och "ingenting skall tillerkännas människan utom det som hon har eftersträvat".[^17] Ibn Kathīr läser de två leden tillsammans: så som en annans börda inte läggs på människan, får hon inte heller annan lön än den hon själv har förvärvat.[^18] Ett namn är ingen strävan.
+I Koranen heter det: "på ingen bärare av bördor skall läggas en annans börda", och "ingenting skall tillerkännas människan utom det som hon har eftersträvat".[^17] Ibn Kathīr läser de två leden tillsammans: så som en annans börda inte läggs på människan, får hon inte heller annan lön än den hon själv har förvärvat.[^18] Ett namn är inget man har strävat efter.
 
-Därmed faller båda domarna. Segern säger något om Michigan, och om att förtal kan slå fel. Om islam säger den ingenting. ʿAlī ibn Abī Ṭālib sade: "Sanningen känns inte igen genom människor. Känn igen sanningen, så känner du igen dess folk."[^19] Islams sanning var densamma kvällen före valet och hade varit densamma om Rogers hade vunnit. Islam behöver ingen senator.
+Segern säger därför en del om väljarna i Michigan men ingenting om islam. ʿAlī ibn Abī Ṭālib sade: "Sanningen känns inte igen genom människor. Känn igen sanningen, så känner du igen dess folk."[^19] Islams sanning var densamma kvällen före valet och hade varit densamma om Rogers hade vunnit.
 
-Ingenting av detta gör El-Sayeds tro till ett tomt namn. Det är Gud som väger den.
+Det betyder inte att El-Sayeds tro är oväsentlig, bara att det är Guds sak att bedöma den.
 
 ## Det Ibrahim bad om
 
-Att namnet inte väger något i domen betyder ändå inte att det saknar verkan. Människor läser namnet, och Koranen räknar med det. I sura 60 har Ibrahim och de som följde honom just tagit avstånd från sitt folk och dess avgudar. Därefter kommer en bön:
+Att namnet saknar betydelse inför Gud betyder inte att det saknar verkan bland människor. I sura 60 har Ibrahim och de som följde honom just tagit avstånd från sitt folk och dess avgudar. Därefter kommer en bön:
 
 > Herre! Gör oss inte till [Ditt redskap när] Du vill sätta förnekarna av sanningen på prov! Och Herre! Förlåt oss [våra synder]! Du är den Allsmäktige, den Vise!"[^20]
 
-Vilken prövning? Qatāda svarade: ge dem inte övertaget över oss, så att de förleds av det och tror att de har fått övertaget för att de har rätt. Den tolkningen valde aṭ-Ṭabarī, som själv förklarar bönen så: "genom att Du ger dem makt över oss, så att de anser att de har rätt och att vi har fel". Mujāhid läste den som en bön om att inte straffas, varken genom förnekarnas händer eller med ett straff från Gud, "så att de säger: om dessa hade haft rätt hade detta inte drabbat dem".[^21]
+Qatāda förklarade vilken prövning som avses: ge dem inte övertaget över oss, så att de förleds av det och tror att de har fått övertaget för att de har rätt. Den tolkningen valde aṭ-Ṭabarī, som själv förklarar bönen så: "genom att Du ger dem makt över oss, så att de anser att de har rätt och att vi har fel". Mujāhid läste den som en bön om att inte straffas, varken genom förnekarnas händer eller med ett straff från Gud, "så att de säger: om dessa hade haft rätt hade detta inte drabbat dem".[^21]
 
-Moses folk bad med nästan samma ord (10:85). Där återger Ibn Kathīr samma förklaring efter Abū Mijlaz och Abū aḍ-Ḍuḥā: förnekarna ska inte tro att de har fått makt för att de har rätt och de troende fel.[^22] Tolkarna beskriver ett och samma tankefel. Någon ser ett utfall i världen, ett övertag eller ett lidande, och sluter sig därifrån till vem som har sanningen. Just den slutsatsen är prövningen, *fitna*. Bönen ber inte om att de troende ska slippa bli sedda. Den ber om att det som drabbar dem inte ska bli någon annans bevis.
+Moses folk bad med nästan samma ord (10:85). Där återger Ibn Kathīr samma förklaring efter Abū Mijlaz och Abū aḍ-Ḍuḥā: förnekarna ska inte tro att de har fått makt för att de har rätt och de troende fel.[^22] Tolkarna beskriver ett och samma tankefel. Någon ser ett utfall i världen, ett övertag eller ett lidande, och sluter sig därifrån till vem som har sanningen. Just den slutsatsen är prövningen, *fitna*. Bönen går ut på att det som drabbar de troende inte ska tas som bevis för att de har fel.
 
-Tolkarna talar om nederlaget, och essän "[Linné läste Guds dom i andras olyckor](/solen-morknar-for-ingen/)" har visat att en synlig olycka inte är någon dom över en människa. Steget från nederlaget till segern tar tolkarna inte själva, men skälet är deras eget: om ett nederlag inte visar att förnekarna har rätt, visar en seger inte heller att de troende har det. Den som såg valresultatet som islams upprättelse har dragit just den slutsats som Ibrahim bad att hans fiender skulle bevaras från, bara med omvänt förtecken.
+Tolkarna talar om nederlaget, och essän "[Linné läste Guds dom i andras olyckor](/solen-morknar-for-ingen/)" har visat att en synlig olycka inte är någon dom över en människa. Steget från nederlaget till segern tar tolkarna inte själva, men skälet är deras eget: om ett nederlag inte visar att förnekarna har rätt, visar en seger inte heller att de troende har det. Den som ser valresultatet som en upprättelse för islam gör samma tankefel, bara med omvänt förtecken.
 
-Ibn Taymiyya vidgar bönen. Han skriver i ett avsnitt om människans egna synder, som med en god utgång kan bli en nåd också för andra, när de drar lärdom av dem. Där räknar han orden "Gud, gör mig inte till ett varnande exempel för andra" till de bästa bönerna. Bredvid dem ställer han Moses folks och Ibrahims böner och bönen i 25:74 om att bli föredömen för de gudfruktiga, och han tolkar dem så här:
+Ibn Taymiyya ger bönen en vidare innebörd. Han skriver i ett avsnitt om människans egna synder, som med en god utgång kan bli en nåd också för andra, när de drar lärdom av dem. Där räknar han orden "Gud, gör mig inte till ett varnande exempel för andra" till de bästa bönerna. Bredvid dem ställer han Moses folks och Ibrahims böner och bönen i 25:74 om att bli föredömen för de gudfruktiga, och han tolkar dem så här:
 
 > gör oss till föredömen för den som följer oss och tar oss till förebild, och gör oss inte till en prövning för den som går vilse genom oss och blir olycklig.[^23]
 
-Faran är här inte längre bara att fienden får övertaget. Den finns också i den troendes eget liv: det han gör blir läst, och andra kan gå vilse genom honom. Så förstådd gäller bönen varje troende som syns, och ingen kan be den med pekfingret riktat mot någon annan. Men en sak gör den klar: den muslim som syns blir läst som sin religion, av vänner och av fiender. Ett otrevligt svar i kassan blir hemma vid middagsbordet något som muslimer gör. Det går inte att välja bort, och Ibrahim försökte inte. Han bad.
+Här är faran inte längre bara att fienden får övertaget. Andra kan också gå vilse genom det den troende själv gör. Så förstådd gäller bönen varje muslim som människor lägger märke till, och den som ber den måste börja med sig själv. En muslim får ofta stå för hela sin religion, i både vänners och fienders ögon. Ett otrevligt svar i snabbköpskassan återberättas vid middagsbordet som något muslimer gör. Det kan den enskilde inte råda över, men han kan be som Ibrahim.
 
-För den muslimska läsaren stänger det två vägar. Den ena är att göra senatorn till ett bevis för islam. Den andra är att skynda sig att ta avstånd från honom för att rentvå religionen, den dag han gör något man ogillar. Båda låter namnet avgöra. Den första lånar ut religionens anseende till en politiker, den andra låter en politikers brister belasta religionen.
+För den muslimska läsaren är två förhållningssätt därmed uteslutna. Det ena är att göra senatorn till ett bevis för islam. Det andra är att skynda sig att ta avstånd från honom för att rentvå religionen, den dag han gör något man ogillar. I båda fallen blandas religionens anseende ihop med en politikers.
 
 ## Rättvisan gäller också de egna
 
-Kvar blir ett omdöme som gäller åt båda hållen.
+Kravet på rättvisa gäller mot både vänner och motståndare:
 
 > TROENDE! Stå fasta på Guds sida som vittnen för rätt och rättvisa och låt inte avoghet mot människor förmå er att avvika från rättvisans väg. Gör rätt - det ligger gudsfruktan närmast; Gud är väl underrättad om vad ni gör.[^24]
 
-Ibn Kathīr sammanfattar: "använd rättvisan mot var och en, vare sig vän eller fiende".[^25] Åt det ena hållet betyder det att förtal inte besvaras med förtal. Mohamed är hans namn, och det var sättet att använda det som kritiker kallade en signal. Förtalet var ordet "jihadist" och de grundlösa påståendena om brödraskapet. Att blanda ihop de två är att själv börja tala orättvist.
+Ibn Kathīr sammanfattar: "använd rättvisan mot var och en, vare sig vän eller fiende".[^25] Mot motståndarna betyder det att förtal inte får besvaras med förtal. Mohamed är faktiskt hans namn, och det kritikerna reagerade mot var sättet att använda det. Förtalet bestod i ordet "jihadist" och de grundlösa påståendena om brödraskapet. Den som inte skiljer mellan de två sakerna är själv orättvis.
 
-Essän "[Muslimerna bad för en kristen kung](/sorgen-vid-nilen/)" satte måttet för väljaren, rättvisa och inte samhörighet, och sade att rättvisan inte får göra undantag för de egna. Här vänds samma mått mot omdömet om en vald muslim. Ibn Taymiyya påminner om att versen om avogheten uppenbarades med anledning av de troendes hat mot förnekarna, ett hat som var befallt, och att den ändå förbjöd orättvisan. Därav hans slutsats:
+Essän "[Muslimerna bad för en kristen kung](/sorgen-vid-nilen/)" har visat att väljaren ska låta sig vägledas av rättvisa och inte av samhörighet, utan undantag för de egna. Detsamma gäller när man bedömer en muslim som har blivit vald. Ibn Taymiyya påminner om att versen om avogheten uppenbarades med anledning av de troendes hat mot förnekarna, ett hat som var befallt, och att den ändå förbjöd orättvisan. Hans slutsats är:
 
 > Rättvisa är en plikt som var och en har mot var och en i varje läge, och orättvisa är förbjuden utan undantag och blir aldrig tillåten. […] Om den som hatar så som Gud befallt ändå förbjuds att vara orättvis mot den han hatar, hur är det då med den som hatar en muslim på grund av en tolkning, ett tvivel eller egen lust? Han har ännu större rätt att inte utsättas för orättvisa, utan att behandlas rättvist.[^26]
 
-Utan det kravet blir samme man ett bevis den dag han gör det man väntar sig, och en främling den dag han gör någon besviken. Han beskriver sig som progressiv demokrat med bakgrund i folkhälsoarbete. Han har gått till val på allmän, offentligt finansierad sjukvård, högre skatt för de rikaste och på att få ut pengarna ur politiken.[^27] Det är hans program. Religionen svarar inte för det, varken när det lyckas eller när det brister. "Var och en skall ställas till svars för vad han har gjort".[^28]
+Utan det kravet blir samme man en förebild den dag han gör det man väntar sig och en främling den dag han gör någon besviken. El-Sayed beskriver sig som progressiv demokrat med bakgrund i folkhälsoarbete. Han har gått till val på allmän, offentligt finansierad sjukvård, på högre skatt för de rikaste och på att få bort de stora pengarna ur politiken.[^27] Det programmet är hans eget, och religionen kan inte lastas eller berömmas för hur det går. "Var och en skall ställas till svars för vad han har gjort".[^28]
 
 ## Bönen i stället för domen
 
-Mellan triumfen och avståndstagandet finns en tredje hållning, och den är äldre än båda. Al-Fuḍayl ibn ʿIyāḍ sade:
+Mellan triumfen och avståndstagandet finns en tredje hållning med gamla anor. Al-Fuḍayl ibn ʿIyāḍ sade:
 
 > Om jag hade en bön som blev hörd skulle jag inte lägga den på någon annan än en ledare, för ledarens rättskaffenhet är ländernas och människornas rättskaffenhet.[^29]
 
-Ibn Taymiyya beskriver samma hållning hos de tidiga generationerna, bland dem al-Fuḍayl och Aḥmad ibn Ḥanbal: hade de haft en bön som blev hörd skulle de ha bett den för makthavaren.[^30] Den ledare de talade om var muslimernas härskare, och en senator i Washington är ingen sådan. Det som kan föras över är skälet, inte ställningen. Har någon makt över andra har han deras väl i sina händer, och hans rättvisa blir deras.
+Ibn Taymiyya beskriver samma hållning hos de tidiga generationerna, bland dem al-Fuḍayl och Aḥmad ibn Ḥanbal: hade de haft en bön som blev hörd skulle de ha bett den för makthavaren.[^30] Den ledare de talade om var muslimernas härskare, och en senator i Washington är ingen sådan. Men skälet till bönen gäller också honom: den som har makt över andra har deras väl i sina händer.
 
 Men om människan inte får annat än det hon själv har strävat efter, vad tjänar då en annans bön till? Svaret står hos Muslim:
 
 > En muslims bön för sin broder i hans frånvaro blir hörd. Vid hans huvud står en ängel som har fått uppdraget, och varje gång han ber om gott för sin broder säger ängeln: Amen, och åt dig detsamma.[^31]
 
-Hadithen ger ett dubbelt svar. Bönen för den frånvarande blir hörd, och ängelns ord gör den också till den bedjandes egen vinning: han får detsamma. Det skiljer bönen från de två vägar som stängdes. Triumfen och avståndstagandet väger båda en annans namn och gör den som väger till åskådare. I bönen är det den bedjande själv som strävar, och samma vers som tog all vikt från namnet talar här för den som ber. Bönen fäller ingen dom. Den kräver varken att man känner hans hjärta eller att man har godkänt hans program, bara att man vill att han ska vara rättvis.
+Bönen för den frånvarande blir alltså hörd, och den som ber får del av samma goda. Att triumfera eller ta avstånd är bara att betrakta en annan människa. I bönen gör man däremot något själv, och det är en sådan strävan som versen talar om. Man behöver varken känna El-Sayeds hjärta eller ha godkänt hans program för att be om att han ska vara rättvis.
 
 ## Var inte romarnas seger ett tecken?
 
-Till glädjens försvar finns en invändning, och den har stöd i Koranen själv. När perserna hade slagit romarna förutsade sura 30 att romarna skulle segra inom några få år: "Vid samma tid skall [även] de troende få glädjas åt Guds hjälp".[^32] Muslimerna ville att romarna skulle vinna, eftersom också de var skriftens folk, medan Quraysh, avgudadyrkarna i Mekka, stod på persernas sida.[^33] Några av dem slog vad med Abū Bakr om utgången, och det var innan vadslagning förbjöds. När romarna segrade antog många islam, enligt at-Tirmidhīs återgivning.[^34] Gud lovar också att ge "Våra sändebud och de troende [Vår] hjälp både i detta liv och den Dag då vittnena reser sig [för att vittna]".[^35] Är en seger då inget tecken?
+Mot detta kan man invända att Koranen själv låter de troende glädjas åt en seger. När perserna hade slagit romarna förutsade sura 30 att romarna skulle segra inom några få år: "Vid samma tid skall [även] de troende få glädjas åt Guds hjälp".[^32] Muslimerna ville att romarna skulle vinna, eftersom också de var skriftens folk, medan Quraysh, avgudadyrkarna i Mecka, stod på persernas sida.[^33] Några av dem slog vad med Abū Bakr om utgången, och det var innan vadslagning förbjöds. När romarna segrade antog många islam, enligt at-Tirmidhīs återgivning.[^34] Gud lovar också att ge "Våra sändebud och de troende [Vår] hjälp både i detta liv och den Dag då vittnena reser sig [för att vittna]".[^35] Är en seger då inget tecken?
 
-Inte segern i sig. Tecknet var att en förutsägelse i Koranen gick i uppfyllelse, och Abū Bakr hade satsat på Guds ord, inte på romarnas härar. Mitt i samma vers står dessutom: "Avgörandet ligger hos Gud - så har det [alltid] varit och så skall det förbli."[^36] Om löftet i sura 40 ställer Ibn Kathīr, efter aṭ-Ṭabarī, frågan var hjälpen i detta liv fanns, när vissa profeter dödades och andra fick lämna sitt folk, som Ibrahim. Svaret är att löftet gäller somliga av dem, eller att hjälpen är vedergällningen mot förföljarna, i detta liv eller senare.[^37] Ibrahim, som bad bönen i sura 60, hörde själv till dem som fick lämna sitt folk. Hans seger stod inte att läsa i något valresultat.
+Inte i sig. Tecknet var att en förutsägelse i Koranen gick i uppfyllelse, och det var Guds ord Abū Bakr litade på när han slog vad. Mitt i samma vers står dessutom: "Avgörandet ligger hos Gud - så har det [alltid] varit och så skall det förbli."[^36] Om löftet i sura 40 ställer Ibn Kathīr, efter aṭ-Ṭabarī, frågan var hjälpen i detta liv fanns, när vissa profeter dödades och andra fick lämna sitt folk, som Ibrahim. Svaret är att löftet gäller somliga av dem, eller att hjälpen är vedergällningen mot förföljarna, i detta liv eller senare.[^37] Ibrahim, som bad bönen i sura 60, hörde själv till dem som fick lämna sitt folk. Hans seger stod inte att läsa i något valresultat.
 
 ## Partiet, programmet och den privata tron
 
-Från motsatt håll kommer en invändning som tar essäns eget mått på allvar. Han är vald för ett parti och på ett program, för att stifta lag i ett system som inte dömer efter det Gud har uppenbarat, och versen före Ibrahims bön handlar om att ta avstånd. Är inte glädjen över honom just det som essän har varnat för, att låta namnet väga tyngre än det han ska göra?
+En annan invändning kommer från motsatt håll. El-Sayed är vald för ett parti och på ett program, för att stifta lag i ett system som inte dömer efter det Gud har uppenbarat, och versen före Ibrahims bön handlar om att ta avstånd. Låter man då inte namnet betyda mer än det han faktiskt ska göra?
 
 ![Senatens tomma plenisal i svartvitt, med bänkrader i halvcirkel kring talmansbordet.](../../apps/web/src/assets/images/inline/senatens-plenisal-1921.webp "Senatens plenisal, tom, i en bild publicerad 1921.")
 
-Så vore det, om glädjen gällde programmet eller systemet. Den gäller något annat: att väljarna avvisade förtalet, och att den som kallade ett folkmord vid dess rätta namn vann. Det är gärningar som redan är gjorda. Hans övriga gärningar återstår, och de blir hans egna. Frågan om kandidatur och lagstiftning är för stor för att avgöras här. Inte heller prövas han själv. Hans börda läggs inte på någon annan, och ingen annans läggs på honom.
+Så vore det om glädjen gällde programmet eller systemet. Men den gäller att väljarna avvisade förtalet och att den som kallade ett folkmord vid dess rätta namn vann. Vad han gör som senator återstår att se, och det får han själv svara för. Frågan om en muslim bör kandidera och stifta lag i ett sådant system är för stor för att avgöras här.
 
-Den sekulära invändningen vänder sig mot själva ordet. Att kalla honom den förste muslimske senatorn är identitetspolitik, säger den, och tron är en privatsak som borde lämnas därhän. Men det var inte hans anhängare som gjorde tron till frågan. Det gjorde de som upprepade hans mellannamn och kallade honom "jihadist", och de som sade att en muslim inte gick att välja. Att tiga om tron nu vore att låta deras läsning stå obesvarad. Dessutom är religionen aldrig bara privat för den troende. Gärningarna vägs, de offentliga lika väl som de dolda, men de vägs av Gud och med Guds mått, inte efter vilket namn som står på valsedeln.
+Den sekulära invändningen är att det är identitetspolitik att kalla honom den förste muslimske senatorn, eftersom tron är en privatsak. Men det var inte hans anhängare som gjorde tron till en valfråga. Det gjorde de som upprepade hans mellannamn och kallade honom "jihadist", och de som sade att en muslim inte gick att välja. Att tiga om tron nu vore att låta deras bild stå oemotsagd. För den troende är religionen dessutom aldrig bara privat. Gud dömer människan efter hennes gärningar, de offentliga lika väl som de dolda.
 
 ## En väljare i Hamtramck
 
-I Hamtramck sade väljaren Motahar Fadhel: "Jag är stolt över honom. Jag blir rörd."[^38] Orden påstår ingenting om islam och ingenting om vad som finns i hans hjärta. De är glädje, och den får stå som den är.
+I Hamtramck sade väljaren Motahar Fadhel: "Jag är stolt över honom. Jag blir rörd."[^38] Det är ren glädje, och han drar inga slutsatser av den om islam.
 
 ![Låga affärshus längs Joseph Campau Avenue i Hamtramck, med skylten Islamic Center of Hamtramck på en ljus fasad.](../../apps/web/src/assets/images/inline/hamtramck-jos-campau-2012.webp "Joseph Campau Avenue i Hamtramck, november 2012.")
 
 Den 3 januari tillträder han. Bönen för honom är densamma som för var och en som får makt över andra: att han blir rättvis.
-
 
 ---
 

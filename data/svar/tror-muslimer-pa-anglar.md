@@ -62,16 +62,16 @@ essays:
   - "guden-som-bokfor"
 ---
 
-**Ja – muslimer tror på änglar, och tron på änglarna (*al-malāʾika*) är inte frivillig: den är en av islams sex trosartiklar (*arkān al-īmān*).** Änglarna är varelser av ljus, skapade av Gud utan egen vilja och oförmögna att någonsin trotsa honom.
+**Ja, muslimer tror på änglar. Tron på änglarna (*al-malāʾika*) är obligatorisk och en av islams sex trosartiklar (*arkān al-īmān*).** Änglarna är varelser av ljus, skapade av Gud utan egen vilja och oförmögna att någonsin trotsa honom.
 
 ## Är tron på änglar obligatorisk i islam?
 
-Att tro på änglarna är den andra av de sex trosartiklarna, näst efter tron på Gud. I den berömda *hadithen om Jibrīl* (Sahīh Muslim 8) kommer ängeln Gabriel i en mans gestalt och frågar profeten Muhammed vad tron (*īmān*) är. Svaret räknar upp sex ting: tro på Gud, *hans änglar*, hans uppenbarade skrifter, hans sändebud, den yttersta dagen och förutbestämmelsen (*al-qadar*), dess goda och dess onda. Koranen ställer samma krav:
+Att tro på änglarna är den andra av de sex trosartiklarna, näst efter tron på Gud. I den berömda *hadithen om Jibrīl* (Sahīh Muslim 8) kommer ängeln Gabriel i en mans gestalt och frågar profeten Muhammed vad tron (*īmān*) är. Svaret räknar upp sex ting: tro på Gud, *hans änglar*, hans uppenbarade skrifter, hans sändebud, den yttersta dagen och förutbestämmelsen (*al-qadar*), dess goda och dess onda. Samma krav finns i Koranen:
 
 > Sändebudet tror på vad hans Herre har uppenbarat för honom och de troende med honom. De tror alla på Gud och Hans änglar och Hans uppenbarelser och Hans sändebud …
 > — Koranen 2:285
 
-Över den som förnekar dem är domen sträng: den som förnekar Gud, hans änglar, hans uppenbarelser och sändebud "har drivit synden till dess yttersta gräns" (Koranen 4:136). Utan tron på änglarna finns alltså ingen giltig *īmān*.
+Domen är sträng över den som inte tror på dem: den som förnekar Gud, hans änglar, hans uppenbarelser och sändebud "har drivit synden till dess yttersta gräns" (Koranen 4:136). Utan tron på änglarna finns alltså ingen giltig *īmān*.
 
 ## Vad är änglarna skapade av, och kan de synda?
 
@@ -88,20 +88,20 @@ Framför allt saknar änglarna egen vilja: de gör uteslutande vad Gud befaller 
 
 ## Vilka är de kända änglarna i islam?
 
-Flera änglar nämns vid namn, var och en med sin uppgift. De är bestämda varelser, inga poetiska bilder för naturkrafter eller samvete. **Jibrīl** (Gabriel) är uppenbarelsens ängel, som under tjugotre år förmedlade hela Koranen till profeten Muhammed. Det var han som på Guds befallning förde ned den till profetens hjärta (2:97). **Mikāʾīl** (Mikael) förknippas med regn och försörjning, och **Isrāfīl** ska blåsa i basunen när uppståndelsen inleds. Dödsängeln (*malak al-mawt*) tar själen när livet är slut, och **Mālik** vaktar Helvetet. I graven förhör de två änglarna **Munkar** och **Nakīr** den döde om hans tro (Jāmiʿ at-Tirmidhī 1071). Vid varje människa sitter slutligen två änglar som för bok över henne, en till höger och en till vänster (50:17). Koranen kallar dem *kirāman kātibīn*, "ädla skrivare" (82:11):
+Flera änglar nämns vid namn, var och en med sin uppgift. De är bestämda varelser, inga poetiska bilder för naturkrafter eller samvete. **Jibrīl** (Gabriel) är uppenbarelsens ängel, som under tjugotre år förmedlade hela Koranen till profeten Muhammed. Det var han som på Guds befallning förde ned den till profetens hjärta (2:97). **Mikāʾīl** (Mikael) förknippas med regn och försörjning, och **Isrāfīl** ska blåsa i basunen när uppståndelsen inleds. Dödsängeln (*malak al-mawt*) tar själen när livet är slut, och **Mālik** vaktar Helvetet. I graven förhör de två änglarna **Munkar** och **Nakīr** den döde om hans tro (Jāmiʿ at-Tirmidhī 1071). Varje människa har dessutom två änglar hos sig som för bok över henne, en till höger och en till vänster (50:17). Koranen kallar dem *kirāman kātibīn*, "ädla skrivare" (82:11):
 
 > … kommer inte ett ord över hennes läppar utan att en övervakare är hos henne, färdig [att skriva].
 > — Koranen 50:18
 
 ## Är djävulen (Iblīs) en fallen ängel?
 
-Nej, och här skiljer sig islam tydligt från en utbredd västerländsk föreställning. Iblīs, Satan, är **inte** en fallen ängel, för änglarna trotsar aldrig Gud. Han är en *jinn*, skapad av eld, som vägrade lyda när Gud befallde alla att falla ned inför Adam:
+Nej. Till skillnad från en utbredd västerländsk föreställning är Iblīs, Satan, enligt islam **inte** en fallen ängel, för änglarna trotsar aldrig Gud. Han är en *jinn*, skapad av eld, som vägrade lyda när Gud befallde alla att falla ned inför Adam:
 
 > … alla föll ned utom [Iblīs]; han tillhörde skaran av osynliga väsen och han trotsade sin Herres befallning.
 > — Koranen 18:50
 
-De "osynliga väsen" som versen nämner är just jinnerna, och till skillnad från änglarna har de egen vilja och kan välja olydnad. Islam har därför ingen berättelse om ett uppror bland änglarna; olydnaden kom från en jinn som själv valde den.
+De "osynliga väsen" som versen nämner är just jinnerna, och till skillnad från änglarna har de egen vilja och kan välja olydnad. Islam har därför ingen berättelse om ett uppror bland änglarna.
 
 ## Vad betyder tron på änglarna i praktiken?
 
-Tron på änglarna formar den troendes dagliga liv. Eftersom *kirāman kātibīn* skriver ned varje ord och handling är människan aldrig ensam, och hon står alltid till svars. Änglarna är samtidigt de troendes förespråkare: de som bär Guds tron lovprisar honom och ber om förlåtelse för dem som tror (40:7). Enligt profeten Muhammed avlöser änglar dessutom varandra hos människorna natt och dag och samlas vid gryningens och eftermiddagens böner, där de vittnar inför Gud om de bedjande (Sahīh al-Bukhārī 555).
+Tron på änglarna påverkar den troendes vardag. Eftersom *kirāman kātibīn* skriver ned varje ord och handling är människan aldrig ensam, och hon står alltid till svars. Änglarna är samtidigt de troendes förespråkare: de som bär Guds tron lovprisar honom och ber om förlåtelse för dem som tror (40:7). Enligt profeten Muhammed avlöser änglar dessutom varandra hos människorna natt och dag och samlas vid gryningens och eftermiddagens böner, där de vittnar inför Gud om de bedjande (Sahīh al-Bukhārī 555).
