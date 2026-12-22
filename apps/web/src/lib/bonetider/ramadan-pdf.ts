@@ -60,6 +60,8 @@ export interface RamadanSheetDay {
 	/** Minuter efter midnatt, för stapeln. */
 	fajrMin: number;
 	maghribMin: number;
+	/** Fastans längd i hela minuter. Ortssidans tabell skriver ut den i ord. */
+	fastMin: number;
 	/** "11 h 03" — kort nog för en kolumn, utan att se ut som ett klockslag. */
 	length: string;
 	/** Kvällen då en av de udda nätterna bland de sista tio börjar (natten till dag
@@ -129,6 +131,7 @@ export function ramadanSheetDays(place: PdfPlace, period: RamadanPeriod): Ramada
 			isha: times[5] as string,
 			fajrMin: minutesOf(t.fajr),
 			maghribMin: minutesOf(t.maghrib),
+			fastMin: mins,
 			length: `${Math.floor(mins / 60)} h ${String(mins % 60).padStart(2, "0")}`,
 			// Natten till dag n+1 börjar vid dag n:s Maghrib; de udda nätterna bland de
 			// sista tio är nätterna till 21, 23, 25, 27 och 29.
@@ -165,6 +168,9 @@ export function ramadanDocument(
 	const span0 = dayLabel(period.startISO, { day: "numeric", month: "long" });
 	const span1 = dayLabel(period.endISO, { day: "numeric", month: "long", year: "numeric" });
 	const where = place.county && place.county !== place.name ? `${place.county} · ` : "";
+	// Arket är för många den första sidan de ser: Google länkar rakt till filen. Därför går
+	// både avsändaren överst och adressen i foten att klicka på, till ortens fastetider.
+	const home = q(`https://islam.se/bonetider/${place.slug}/#bt-stad-ramadan`);
 	const coords = `${place.lat.toFixed(2).replace(".", ",")}° N, ${place.lon.toFixed(2).replace(".", ",")}° O`;
 
 	const lastTenFrom = days.findIndex((d) => d.n === 21);
@@ -215,7 +221,7 @@ export function ramadanDocument(
     #set par(leading: 0.42em)
     #grid(columns: (1fr, auto), column-gutter: 1.2cm, align: (left + bottom, right + bottom),
       [Suhūr slutar när Fajr går in, och fastan bryts vid Maghrib. Tiderna är beräknade efter solens läge för ${coords} (Muslim World League, ʿAṣr enligt majoriteten av de lärda) och anges i svensk tid. Datumen följer Umm al-Qura-kalendern; ramadans första dag bekräftas genom att nymånen siktas och kan skilja sig en dag – följ din moské.],
-      text(size: 7.2pt, fill: quiet)[islam.se/bonetider/${place.slug}/],
+      link(${home}, text(size: 7.2pt, fill: quiet)[islam.se/bonetider/${place.slug}/]),
     )
   ],
 )
@@ -264,7 +270,7 @@ export function ramadanDocument(
 }
 #let opening = stack(
   spacing: 0pt,
-  label[islam.se · bönetider],
+  link(${home}, label[islam.se · bönetider]),
   15pt,
   title,
   16pt,

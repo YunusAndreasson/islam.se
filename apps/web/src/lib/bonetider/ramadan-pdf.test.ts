@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { formatHours } from "./place-facts";
+import { INDEXED_PLACES } from "./places-index";
 import { nextRamadan, ramadanTimes } from "./ramadan";
 import { hasRamadanSheet, ramadanDocument, ramadanSheetDays } from "./ramadan-pdf";
 
@@ -47,6 +49,21 @@ describe("ramadanSheetDays", () => {
 		expect(days.at(-1)?.maghrib).toBe(page?.last.iftar);
 	});
 
+	it("gives the city page's table the fast length its FAQ states in words", () => {
+		// The table rows come from here and the FAQ under them from ramadanTimes(); a minute's
+		// difference would put two lengths for the same day on one page.
+		const page = ramadanTimes(GOTEBORG.lat, GOTEBORG.lon, period);
+		expect(formatHours((days[0]?.fastMin ?? 0) / 60)).toBe(page?.first.length);
+		expect(formatHours((days.at(-1)?.fastMin ?? 0) / 60)).toBe(page?.last.length);
+	});
+
+	it("resolves every day in the northernmost places, whose pages would lose the section", () => {
+		const north = [...INDEXED_PLACES].sort((a, b) => b.lat - a.lat).slice(0, 12);
+		expect(north.filter((p) => ramadanSheetDays(p, period) === null).map((p) => p.name)).toEqual(
+			[],
+		);
+	});
+
 	it("marks the evenings on which the odd nights of the last ten begin, and no others", () => {
 		// The night of the 21st begins at Maghrib on the 20th, so the marks sit on days
 		// 20, 22, 24, 26 and 28. Marking 21, 23 … is the off-by-one every printed table
@@ -93,6 +110,12 @@ describe("ramadanDocument", () => {
 		// Umm al-Qura is a computed calendar; a sheet that presents its date as settled
 		// sends a household to fast on a day its mosque may not.
 		expect(doc).toContain("nymånen siktas");
+	});
+
+	it("links back to the town's fasting times, since searches land straight on the file", () => {
+		expect(doc.split('link("https://islam.se/bonetider/goteborg/#bt-stad-ramadan"')).toHaveLength(
+			3,
+		);
 	});
 
 	it("sets the place name as a string literal, never as typst markup", () => {

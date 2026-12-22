@@ -59,7 +59,10 @@ const rows = CITY_NAMES.map((name) => {
 const first = rows[0];
 const last = rows.at(-1);
 
-const description = `Ramadan ${ramadan.year} infaller ${span}. Iftar och suhūr för din ort, dag för dag – och hur lång fastan blir från Malmö till Kiruna, beräknat efter solens läge.`;
+// »tider« is the word the searches use (»ramadan 2027 tider«, »ramadan 2027 bönetider«)
+// and it was nowhere in the title. The date leads /det-islamiska-aret/, not this page.
+const title = `Ramadan ${ramadan.year} – tider för iftar och suhūr på din ort`;
+const description = `Tider för iftar och suhūr under ramadan ${ramadan.year}, dag för dag på din ort, och hur lång fastan blir från Malmö till Kiruna. Månaden infaller ${span}.`;
 
 const crumbs = [
 	{ name: "Hem", url: "/" },
@@ -103,13 +106,13 @@ const definitions = [
 ---
 
 <Base
-	title={`Ramadan ${ramadan.year} – iftar och suhūr för din ort`}
+	title={title}
 	description={description}
 	ogImage="/bonetider/og.png"
 	ogImageAlt={`Ramadan ${ramadan.year} – iftar och suhūr för svenska orter, beräknat efter solens läge`}
 	jsonLd={[
 		webPageJsonLd({
-			name: `Ramadan ${ramadan.year} – iftar och suhūr för din ort`,
+			name: title,
 			description,
 			url: "/bonetider/ramadan/",
 			extra: {
@@ -162,7 +165,7 @@ const definitions = [
 					<tbody>
 						{rows.map((r) => (
 							<tr>
-								<th scope="row"><a href={`/bonetider/${r.slug}/`}>{r.name}</a></th>
+								<th scope="row"><a href={`/bonetider/${r.slug}/#bt-stad-ramadan`}>{r.name}</a></th>
 								<td>{r.first.iftar}</td>
 								<td>{r.first.length}</td>
 								<td>{r.last.iftar}</td>
@@ -173,8 +176,7 @@ const definitions = [
 				</table>
 			</div>
 			<p class="bt-ramadan-note">
-				Suhūr slutar vid Fajr, som står på varje orts egen sida tillsammans med månadens alla
-				tider.
+				Suhūr slutar vid Fajr. Varje orts egen sida har tiderna för alla fastedagar.
 				{" "}<SectionLink href="/bonetider/">Bönetider för din ort</SectionLink>
 			</p>
 		</TitledSection>

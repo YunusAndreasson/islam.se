@@ -181,6 +181,9 @@ function document(place: PdfPlace, year: number, month: number): string {
 	const where = place.county && place.county !== place.name ? `${place.county} · ` : "";
 	const coords = `${place.lat.toFixed(2).replace(".", ",")}° N, ${place.lon.toFixed(2).replace(".", ",")}° O`;
 
+	// Google länkar rakt till filen, så adressen står överst också och går att klicka på.
+	const home = q(`https://islam.se/bonetider/${place.slug}/`);
+
 	// Fredagen sätts fet. Arket hänger i en farstu och skannas på håll, och fredagen är
 	// den dag läsaren letar efter — jumuʿa ersätter Ẓuhr. Ingen annan gråskala: en tonad
 	// rad som ser tydlig ut på skärmen försvinner i en laserutskrift.
@@ -201,7 +204,7 @@ function document(place: PdfPlace, year: number, month: number): string {
     #grid(columns: (1fr, auto),
       align: (left, right),
       [Beräknat efter solens läge (Muslim World League, shafii) i tidszonen Europe/Stockholm.],
-      [islam.se/bonetider/${place.slug}/],
+      link(${home})[islam.se/bonetider/${place.slug}/],
     )
   ],
 )
@@ -211,7 +214,7 @@ function document(place: PdfPlace, year: number, month: number): string {
 #heading(level: 1, outlined: false)[Bönetider i ${place.name}]
 #text(size: 11pt, fill: luma(30%))[${monthName}]
 #linebreak()
-#text(size: 8.5pt, fill: luma(45%))[${where}${coords}]
+#text(size: 8.5pt, fill: luma(45%))[${where}${coords} · #link(${home})[islam.se/bonetider/${place.slug}/]]
 #v(0.5em)
 
 #table(

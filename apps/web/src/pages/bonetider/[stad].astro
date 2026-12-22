@@ -21,14 +21,14 @@ import Base from "../../layouts/Base.astro";
 import { ORG_ID, breadcrumbList, cityPlace, faqPageJsonLd, webPageJsonLd } from "../../lib/jsonld";
 import { genitive, nf0, nf1, talord } from "../../lib/format";
 import { SCB_POP_YEAR, SCB_REF, SCB_SOURCE } from "../../lib/bonetider/meta";
-import { placeFacts } from "../../lib/bonetider/place-facts";
+import { formatHours, placeFacts } from "../../lib/bonetider/place-facts";
 import { INDEXED_PLACES, nearbyPlaces, officialPopulation, OG_POPULATION, searchTitlePlace } from "../../lib/bonetider/places-index";
 import { computePrayerTimes, formatTime, stockholmMonthLabel, stockholmIsoDate, stockholmDateLabel } from "../../lib/bonetider/prayer-times";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
 import { cityBySlug, directionsLinks, lanDisplay, locationLabel, mosqueUrl, nearestMosques } from "../../lib/moskeer";
 import { hijriLabel } from "../../lib/markesdagar";
 import { nextRamadan, ramadanRange, ramadanTimes } from "../../lib/bonetider/ramadan";
-import { hasRamadanSheet } from "../../lib/bonetider/ramadan-pdf";
+import { ramadanSheetDays } from "../../lib/bonetider/ramadan-pdf";
 import { prayerPageCacheKey } from "../../lib/bonetider/build-cache";
 import { SITE_URL } from "../../lib/config";
 
@@ -143,6 +143,10 @@ const hijriToday = hijriLabel(new Date(`${todayIso}T12:00:00Z`));
 const ramadan = nextRamadan(now);
 const ramadanTider = ramadan ? ramadanTimes(place.lat, place.lon, ramadan) : null;
 const ramadanSpan = ramadan ? ramadanRange(ramadan) : "";
+// Every fasting day, the same rows the ramadan.pdf sheet prints. The page used to show
+// the first and last day only, and the searches went past it to the file: 2–20 December
+// 2026 the sheets took 370 clicks at 7,6 % CTR, /bonetider/ramadan/ 133 at 0,8 %.
+const ramadanDays = ramadan ? ramadanSheetDays(place, ramadan) : null;
 
 // One array feeds both the visible trail and the JSON-LD, so they cannot drift apart.
 const crumbs = [
@@ -226,9 +230,9 @@ const ogImage = place.population >= OG_POPULATION ? `/bonetider/${place.slug}/og
 // Länken får inte visas där filen inte byggs: en död länk på 1 855 sidor är värre än
 // ingen länk alls.
 const hasPdf = place.population >= OG_POPULATION;
-// Same test as the ramadan.pdf route, so the link never points at a file the build
-// did not write.
-const hasRamadanPdf = hasPdf && hasRamadanSheet(place, now);
+// Same test as the ramadan.pdf route (hasRamadanSheet), so the link never points at a
+// file the build did not write.
+const hasRamadanPdf = hasPdf && ramadanDays !== null;
 
 // Machine-readable provenance for the WebPage (isBasedOn) – the same sources as
 // the visible footer attribution, so the data origin is legible to crawlers.
@@ -496,7 +500,7 @@ if (hasScb) {
 			</TitledSection>
 		)}
 
-		{ramadan && ramadanTider && (
+		{ramadan && ramadanDays && (
 			<TitledSection
 				class="bt-stad-section bt-stad-ramadan"
 				id="bt-stad-ramadan"
@@ -506,7 +510,7 @@ if (hasScb) {
 				<div class="bt-ramadan-scroll">
 				<table class="data-table bt-ramadan-table">
 					<caption class="sr-only">
-						Suhūr, iftar och fastans längd i {place.name} under ramadan {ramadan.year}
+						Suhūr, iftar och fastans längd i {place.name} för varje dag i ramadan {ramadan.year}
 					</caption>
 					<thead>
 						<tr>
@@ -517,18 +521,14 @@ if (hasScb) {
 						</tr>
 					</thead>
 					<tbody>
-						<tr>
-							<th scope="row">Första dagen</th>
-							<td>{ramadanTider.first.suhur}</td>
-							<td>{ramadanTider.first.iftar}</td>
-							<td>{ramadanTider.first.length}</td>
-						</tr>
-						<tr>
-							<th scope="row">Sista dagen</th>
-							<td>{ramadanTider.last.suhur}</td>
-							<td>{ramadanTider.last.iftar}</td>
-							<td>{ramadanTider.last.length}</td>
-						</tr>
+						{ramadanDays.map((d) => (
+							<tr>
+								<th scope="row"><span class="bt-ramadan-n">{d.n}</span> <time datetime={d.iso}>{d.date}</time></th>
+								<td>{d.fajr}</td>
+								<td>{d.maghrib}</td>
+								<td>{formatHours(d.fastMin / 60)}</td>
+							</tr>
+						))}
 					</tbody>
 				</table>
 				</div>
@@ -543,9 +543,9 @@ if (hasScb) {
 					</ul>
 				)}
 				<p class="bt-stad-note">
-					Suhūr slutar när Fajr går in och fastan bryts vid Maghrib – samma tider som
-					sidans egen tabell, dag för dag. Datumen följer Umm al-Qura; den första dagen
-					bekräftas genom månsiktning och kan skilja sig en dag.
+					Suhūr slutar när Fajr går in och fastan bryts vid Maghrib. Datumen följer
+					Umm al-Qura; den första dagen bekräftas genom månsiktning och kan skilja sig
+					en dag.
 				</p>
 				<p class="bt-faq-more">
 					<SectionLink href="/bonetider/ramadan/">Ramadan {ramadan.year} i hela Sverige</SectionLink>
@@ -716,7 +716,7 @@ if (hasScb) {
 		text-wrap: pretty;
 	}
 
-	/* Ramadan's two boundary days. This shipped as a bare <table>: no rules, no
+	/* Ramadan day by day; until 2026-12-22 only its two boundary days. This shipped as a bare <table>: no rules, no
 	   alignment, headers breaking mid-phrase ("Suhur / slutar", "Forsta / dagen") and
 	   the iftar column colliding with the fast length, while the month table two sections
 	   above had the full treatment. Now it is that table's: the shared one (layout.css,
@@ -734,6 +734,14 @@ if (hasScb) {
 		font-size: var(--step--3);
 	}
 
+	/* The fasting day's number, in a column of its own width so the dates line up. */
+	.bt-ramadan-n {
+		display: inline-block;
+		min-inline-size: 1.5em;
+		font-weight: 400;
+		color: var(--color-muted);
+	}
+
 	/* The one ruled row under the Ramadan table: a rule over it, none under it, as every
 	   list's last row (the next section's rule closes it). */
 	.bt-ramadan-take {
@@ -746,7 +754,7 @@ if (hasScb) {
 	   sat behind a scroll. */
 	@media (width <= 30rem) {
 		.bt-ramadan-table :is(th, td) {
-			padding-inline: 0.3rem;
+			padding-inline: 0.2rem;
 		}
 	}
 
