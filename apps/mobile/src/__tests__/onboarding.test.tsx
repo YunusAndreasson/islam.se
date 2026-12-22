@@ -28,11 +28,12 @@ import { analytics } from '@/lib/analytics';
 import { readBeat } from '@/lib/first-run-flow';
 import { hapticSelection, hapticSuccess } from '@/lib/haptics';
 import { loadIntro } from '@/lib/intro';
-import { IntroProvider } from '@/lib/intro-context';
+import { IntroProvider, useIntro } from '@/lib/intro-context';
 import { LocationProvider } from '@/lib/location/context';
 import { resetLocationLaunchCountForTests } from '@/lib/location-hint';
 import { resetNotificationLaunchCountForTests } from '@/lib/notification-hint';
 import { SettingsProvider } from '@/lib/settings/context';
+import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { storage } from '@/lib/storage';
 import { openSystemSettingsLabel } from '@/lib/system-settings';
 
@@ -490,9 +491,9 @@ describe('the first run', () => {
     const MALMO = { name: 'Malmö', latitude: 55.60587, longitude: 13.00073 };
 
     /** A reader long past the introduction opens Inställningar and asks for it again. */
-    async function replay() {
+    async function replay(notifications?: object) {
       await AsyncStorage.setItem(INTRO_KEY, JSON.stringify({ completed: true, outcome: 'completed' }));
-      await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ locationMode: 'manual', manualLocation: MALMO }));
+      await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ locationMode: 'manual', manualLocation: MALMO, notifications }));
       Object.assign(router, { canDismiss: jest.fn(() => false), dismissAll: jest.fn() });
       const app = await render(tree(<Installningar />));
       await fireEvent.press(await screen.findByText('Visa introduktionen igen'));
@@ -523,6 +524,37 @@ describe('the first run', () => {
       expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
       expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
       track.mockRestore();
+    });
+
+    // The beat used to write the defaults back over everything the reader had set for their
+    // reminders: leads, sounds, the prayers switched off and the two optional alerts.
+    it('switches reminders on again without touching how the reader has set them', async () => {
+      const d = DEFAULT_SETTINGS.notifications;
+      const own = { ...d, enabled: false, prayers: { ...d.prayers, dhuhr: false }, lead: { ...d.lead, maghrib: 15 },
+        sound: { ...d.sound, fajr: 'silent' }, fajrWindowEnd: true, lastThird: true };
+      await replay(own);
+      await tap('Fortsätt med Malmö');
+      await tap('Fortsätt');
+      expect(screen.getByLabelText(/^Fyra av fem böner/)).toBeTruthy();
+      await tap('Slå på påminnelser');
+      expect(await screen.findByLabelText('Fortsätt')).toBeTruthy();
+      await waitFor(async () => expect((await settings()).notifications).toEqual({ ...own, enabled: true }));
+    });
+
+    // The introduction takes the open dock's place without closing it. The map went on
+    // believing in an open dock, and Android's back did nothing for the rest of the visit.
+    it('leaves Android back to the system when it was asked for over an open dock', async () => {
+      await AsyncStorage.setItem(INTRO_KEY, JSON.stringify({ completed: true, outcome: 'completed' }));
+      await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ locationMode: 'manual', manualLocation: MALMO }));
+      let again = () => {};
+      function Replay() { again = useIntro().replay; return null; }
+      await render(tree(<><Replay /><Bonetider /></>));
+      await act(async () => { await fireEvent(screen.getByTestId('prayer-dock-toggle'), 'accessibilityTap'); });
+      expect(screen.getByLabelText('Dölj bönetider')).toBeTruthy();
+      await act(async () => again());
+      await tap('Hoppa över');
+      expect(screen.getByLabelText('Visa alla bönetider')).toBeTruthy();
+      expect(await pressAndroidBack()).toBe(false);
     });
 
     // intro_status says how the install BEGAN. A reader who finished the introduction and

@@ -13,8 +13,16 @@ export type PrayerMask = NotificationSettings['prayers'];
 const DRAFT = 'firstReadingDraft:v1';
 const SESSION_GAP = 30 * 60_000;
 
-export function reminderSelection(prayers: PrayerMask): NotificationSettings {
-  return { ...DEFAULT_SETTINGS.notifications, enabled: true, prayers };
+/** Reminders switched on for `prayers`, with every other choice (lead, sound, the optional
+ *  alerts) left as the reader has it. The introduction can be replayed by someone who set
+ *  those long ago. */
+export function reminderSelection(current: NotificationSettings, prayers: PrayerMask): NotificationSettings {
+  return { ...current, enabled: true, prayers };
+}
+
+/** The prayers to offer before the reader has chosen: their own, or all five when none is on. */
+export function offeredPrayers({ prayers }: NotificationSettings): PrayerMask {
+  return NOTIFY_PRAYERS.some(key => prayers[key]) ? prayers : DEFAULT_SETTINGS.notifications.prayers;
 }
 
 export function reminderPlace(settings: PrayerSettings, coords?: { latitude: number; longitude: number }, label?: string) {
@@ -103,7 +111,7 @@ export async function recoverReminderGrant(settings: PrayerSettings): Promise<Pr
   }
   // A pending first reading resumes its own preview, location and completion flow.
   if ((await loadIntro()).status === 'pending') return settings;
-  return await readReminderAuthorization() === 'granted' ? { ...settings, notifications: reminderSelection(mask) } : settings;
+  return await readReminderAuthorization() === 'granted' ? { ...settings, notifications: reminderSelection(settings.notifications, mask) } : settings;
 }
 
 export function acknowledgeReminderGrant(settings: PrayerSettings) {

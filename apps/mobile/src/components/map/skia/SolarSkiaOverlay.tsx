@@ -96,6 +96,10 @@ interface Props {
   glide?: boolean;
   /** Arm the upcoming line only once the map is painted and foregrounded. */
   entranceEnabled?: boolean;
+  /** Draw every line whole, with no entrance. For a basemap in trouble: the lines are then
+   *  the part of the screen still telling the truth, and an entrance waiting for a painted
+   *  map would hold the next prayer's line at zero length for as long as the trouble lasts. */
+  still?: boolean;
   /** The latest catch-up of the lean, if the screen has one: see {@link LeanSweep}. */
   leanSweep?: SharedValue<LeanSweep | null>;
   /** Map camera (centre/zoom/viewport), updated from MapLibre region events. */
@@ -132,6 +136,7 @@ export function SolarSkiaOverlay({
   preview = false,
   glide = false,
   entranceEnabled = true,
+  still = false,
   leanSweep,
   camera,
   lines,
@@ -311,6 +316,7 @@ export function SolarSkiaOverlay({
       preview={preview}
       glide={glide}
       entranceEnabled={entranceEnabled}
+      still={still}
       settled={settled}
       leanSweep={prayer === nextKey ? leanSweep : undefined}
       selectionAt={prayer === nextKey ? selectionAt : undefined}
@@ -649,6 +655,7 @@ function PrayerLine({
   preview,
   glide,
   entranceEnabled,
+  still,
   settled,
   leanSweep,
   isNext,
@@ -666,6 +673,7 @@ function PrayerLine({
   preview: boolean;
   glide: boolean;
   entranceEnabled: boolean;
+  still: boolean;
   /** 1 once the canvas has had time to draw: see ENTRANCE_SETTLE_MS. */
   settled: SharedValue<number>;
   leanSweep?: SharedValue<LeanSweep | null>;
@@ -698,7 +706,7 @@ function PrayerLine({
   const entryStart = useSharedValue(0);
   const entryEnd = useSharedValue(1);
   const reduceMotion = useReducedMotion();
-  const animateEntrance = isNext && !preview && !reduceMotion;
+  const animateEntrance = isNext && !preview && !reduceMotion && !still;
   // The comet tip is mounted only while a reveal runs: at rest its trim would still be
   // applied to the whole next-prayer path on every redraw, at opacity 0.
   const [tipLive, setTipLive] = useState(false);
@@ -785,14 +793,18 @@ function PrayerLine({
   // sweep already running is given the camera's time, never started over.
   useAnimatedReaction(
     () => ({
-      ready: entranceEnabled && settled.get() === 1, next: isNext, animate: animateEntrance, preview,
+      ready: entranceEnabled && settled.get() === 1, next: isNext, animate: animateEntrance, preview, whole: still,
       range: visibleRange.get(), sweep: leanSweep?.get()?.id ?? 0,
     }),
-    ({ ready, next, animate, preview: scrubbing, range, sweep }, previous) => {
+    ({ ready, next, animate, preview: scrubbing, whole, range, sweep }, previous) => {
       if (!next && !scrubbing) {
         // A later occurrence of this prayer can have its own entrance.
         entered.set(false);
         reveal.set(1);
+      } else if (whole) {
+        // Already on screen in full, so it does not draw itself in again once the map is back.
+        reveal.set(1);
+        entered.set(true);
       } else if (!ready) {
         // Keep a completed entrance across screen blur and backgrounding.
         reveal.set(1);
@@ -934,7 +946,7 @@ function PrayerLine({
         start={preview ? 0 : trimStart}
         end={preview ? 1 : trimEnd}
       />
-      {selectionAt !== undefined && entranceEnabled && !reduceMotion && (
+      {selectionAt !== undefined && entranceEnabled && !still && !reduceMotion && (
         <PreviewTrace key={selectionAt} path={path} color={color} />
       )}
       {/* Comet tip — only luminous while the reveal is running (opacity hits 0 at 1). */}

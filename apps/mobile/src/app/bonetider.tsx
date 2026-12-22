@@ -467,6 +467,9 @@ export default function Bonetider() {
     if (replaying) {
       setBeat('place');
       setFinishedReading(false);
+      // The introduction takes the dock's place, and the dock that comes back is a new,
+      // closed one: an open one left behind here would go on swallowing Back and map taps.
+      setDockExpanded(false);
     }
   }
   const firstRun = !finishedReading && introStatus === 'pending';
@@ -545,14 +548,22 @@ export default function Bonetider() {
   // connection cannot flash a notice, and so a "finished rendering fully" event is only
   // believed as recovery once the failures have actually stopped.
   const troubleBurst = useMemo(() => createTroubleBurst(), []);
+  // A complete render seen while the failures were too fresh to believe it: see noteFullRender.
+  const recovery = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
-    return watchResourceFailures((at) => {
+    const stopWatching = watchResourceFailures((at) => {
+      // Something failed after that render, so it no longer says anything about the map.
+      clearTimeout(recovery.current);
       if (troubleBurst.hit(at)) {
         // 'network' outranks a style failure in the copy: with an inline style, a style
         // error is a bug in our own JSON, while this is the one the reader can act on.
         setMapTrouble('network');
       }
     });
+    return () => {
+      stopWatching();
+      clearTimeout(recovery.current);
+    };
   }, [troubleBurst]);
 
   // THE REVEAL. MapLibre paints its own surface a pale grey until the first tiles
@@ -582,7 +593,18 @@ export default function Bonetider() {
   // network failure — but only once the failures have stopped: the renderer can report a
   // finished frame while requests are still erroring, and clearing on that would blink the
   // notice off in front of a map that is still empty.
+  //
+  // Too soon is not the same as untrue, though. MapLibre says »fully« once, on the way from
+  // incomplete to complete, and a map at rest has nothing more to say: a refusal that was
+  // never looked at again left the notice standing over a whole, working map after a hand-over
+  // between wifi and mobile. So the render is kept, and believed when the silence has lasted.
   const lastFullRender = useRef(0);
+  const endNetworkTrouble = useCallback(() => {
+    // Hand the counter a clean slate along with the notice, or the next outage would be
+    // counting from failures this one already spent.
+    troubleBurst.clear();
+    setMapTrouble((prev) => (prev === 'network' ? null : prev));
+  }, [troubleBurst]);
   const noteFullRender = useCallback(() => {
     lastFullRender.current = performance.now();
     revealMap();
@@ -594,14 +616,11 @@ export default function Bonetider() {
     // have cleared the notice eight seconds into an outage, precisely when the reader is
     // looking at a blank map and most needs to be told why.
     setMapComplete(true);
-    setMapTrouble((prev) => {
-      if (prev !== 'network' || !troubleBurst.quiet(performance.now())) return prev;
-      // Hand the counter a clean slate along with the notice, or the next outage would be
-      // counting from failures this one already spent.
-      troubleBurst.clear();
-      return null;
-    });
-  }, [revealMap, troubleBurst]);
+    clearTimeout(recovery.current);
+    const wait = troubleBurst.msUntilQuiet(performance.now());
+    if (wait === 0) endNetworkTrouble();
+    else recovery.current = setTimeout(endNetworkTrouble, wait);
+  }, [revealMap, troubleBurst, endNetworkTrouble]);
   // The safety net. `…MapFully` means every tile in view arrived, so a phone on a bad
   // train connection could wait on it far longer than anyone should look at a flat
   // ground — and offline it never fires at all. After this the cover goes regardless:
@@ -1286,6 +1305,9 @@ export default function Bonetider() {
     const city = { lon: point.longitude, lat: point.latitude, zoom: from.zoom };
     if (cameraReady && !mapMoving.current && !cityIsInView(from, city, top, bottom)) {
       const target = cityCameraTarget(from, city, top, bottom);
+      // Off home from here on, so the settle that ends this cannot be adopted as home, and
+      // the way back is offered. A city preview keeps its own way back (useCityPreview).
+      if (!previewActive) setMoved(true);
       cameraRef.current?.easeTo({
         center: [target.lon, target.lat], zoom: from.zoom,
         duration: reduceMotion ? 0 : cameraTravelMs(from, target),
@@ -2032,7 +2054,8 @@ export default function Bonetider() {
           geometryNow={fieldNow}
           preview={!!appointment || clock.mode === 'scrub'}
           glide={rehearsing}
-          entranceEnabled={mapPainted && mapActive && !reduceMotion && !trouble}
+          entranceEnabled={mapPainted && mapActive && !reduceMotion}
+          still={trouble != null}
           leanSweep={leanSweep}
           camera={cam}
           lines={prayerLines}

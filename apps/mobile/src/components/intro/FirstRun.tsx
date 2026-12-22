@@ -28,6 +28,7 @@ import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { setReminderOrigin } from '@/lib/analytics/return-setup';
 import {
   clearReminderDraft, firstReadingEventOnce, observeReadingVisit, type PrayerMask, readReminderDraft, reminderPlace,
+  offeredPrayers,
   reminderSelection,
 } from '@/lib/first-run';
 import { type Beat, beatAfter, beatBefore, beatIndex, clearBeat, openingBeat, readBeat, saveBeat } from '@/lib/first-run-flow';
@@ -39,7 +40,6 @@ import { readReminderAuthorization } from '@/lib/notifications';
 import type { NextPrayer } from '@/lib/prayer-times';
 import { useSettings } from '@/lib/settings/context';
 import { methodLabel } from '@/lib/settings/options';
-import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { useWidgetPlaced } from '@/widget/useWidgetPlaced';
 
 import { LineBeat } from './beats/LineBeat';
@@ -104,7 +104,7 @@ export function FirstRun({ active, now, todayStart, next, rehearsal, drawn, onBe
   }, [undecided]);
   const [searching, setSearching] = useState(false);
   const [declined, setDeclined] = useState(false);
-  const [draft, setDraft] = useState<{ mask: PrayerMask; version: number }>({ mask: DEFAULT_SETTINGS.notifications.prayers, version: 0 });
+  const [draft, setDraft] = useState<{ mask: PrayerMask | null; version: number }>({ mask: null, version: 0 });
   const [visit, setVisit] = useState<Awaited<ReturnType<typeof observeReadingVisit>>>(null);
   const settled = useRef(false);
   const occasion = visit === 'session_1' ? 'first_session' : 'later';
@@ -163,7 +163,7 @@ export function FirstRun({ active, now, todayStart, next, rehearsal, drawn, onBe
     if (answer === 'granted' || answer === 'denied') {
       if (answer === 'granted') {
         void setReminderOrigin('first_reading');
-        update({ notifications: reminderSelection(mask) });
+        update(prev => ({ notifications: reminderSelection(prev.notifications, mask) }));
         void analytics.track(ANALYTICS_EVENTS.REMINDERS_TOGGLED, { enabled: true, source: 'first_reading' });
       } else {
         setDeclined(true);
@@ -271,7 +271,7 @@ export function FirstRun({ active, now, todayStart, next, rehearsal, drawn, onBe
         <ReminderBeat
           key={`${reminderPlace(settings)}:${draft.version}`}
           now={now}
-          initial={draft.mask}
+          initial={draft.mask ?? offeredPrayers(settings.notifications)}
           onMask={mask => setDraft(old => ({ ...old, mask }))}
           placeKey={placeKey}
           declined={declined}

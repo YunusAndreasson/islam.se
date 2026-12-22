@@ -58,8 +58,8 @@ export function ReminderPreview({ setup, embedded, now, initial, placeKey, onClo
     return () => { alive.current = false; };
   }, [occasion]);
   const choices = useMemo(() => upcomingPrayerAlerts(coords, {
-    ...settings, notifications: source === 'settings_recovery' ? { ...settings.notifications, enabled: true, prayers: DEFAULT_SETTINGS.notifications.prayers } : reminderSelection(DEFAULT_SETTINGS.notifications.prayers),
-  }, now), [coords, settings, source, now]);
+    ...settings, notifications: reminderSelection(settings.notifications, DEFAULT_SETTINGS.notifications.prayers),
+  }, now), [coords, settings, now]);
   const fajr = choices.find(a => a.key === 'fajr');
   const params = buildParams(settings, coords);
   // At an ordinary angle-based Fajr the sun is at the preset's depression.
@@ -69,7 +69,7 @@ export function ReminderPreview({ setup, embedded, now, initial, placeKey, onClo
     Math.abs(sunAltitudeDeg(coords.latitude, coords.longitude, new Date(fajr.at.getTime() - fajrAdjustment * 60000)) + params.fajrAngle) > 1;
   const count = NOTIFY_PRAYERS.filter(k => mask[k]).length;
   const first = choices.find(a => a.key !== 'sunrise' && a.key !== 'lastThird' && mask[a.key]);
-  const sample = first && first.key !== 'lastThird' ? alertContent(first.key, first.at, source === 'settings_recovery' ? settings.notifications.lead[first.key] : 0) : null;
+  const sample = first && first.key !== 'lastThird' ? alertContent(first.key, first.at, settings.notifications.lead[first.key]) : null;
   function back() {
     beginNotificationPreferenceIntent();
     if (source === 'first_reading') void clearReminderDraft();
@@ -89,7 +89,7 @@ export function ReminderPreview({ setup, embedded, now, initial, placeKey, onClo
       }
     }
     if (!alive.current) return;
-    const answer = await setEnabled(true, source, source === 'settings_recovery' ? { ...settings.notifications, prayers: mask } : reminderSelection(mask), () => alive.current);
+    const answer = await setEnabled(true, source, mask, () => alive.current);
     if (!alive.current) return;
     if (source === 'first_reading' && answer === 'denied') await clearReminderDraft();
     if (!alive.current) return;

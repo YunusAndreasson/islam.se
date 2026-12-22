@@ -105,9 +105,10 @@ export interface TroubleBurst {
    *  TileJSON request, dozens per viewport; a predicate that stayed true would hand every one
    *  of them back to React at the exact moment the map is already struggling. */
   hit: (at: number) => boolean;
-  /** Whether nothing has failed for a whole window as of `at` — i.e. a full render can be
-   *  believed rather than being the renderer finishing a frame that has holes in it. */
-  quiet: (at: number) => boolean;
+  /** How long from `at` until nothing has failed for a whole window, if nothing more does.
+   *  0 when that is already so — i.e. a full render can be believed rather than being the
+   *  renderer finishing a frame that has holes in it. */
+  msUntilQuiet: (at: number) => number;
   /** Forget the window. The caller calls this when it has acted on the burst and cleared its
    *  notice, so the NEXT outage can cross the threshold again from a clean slate. */
   clear: () => void;
@@ -136,7 +137,8 @@ export function createTroubleBurst(
       announced = true;
       return true;
     },
-    quiet: (at) => recent.every((t) => at - t >= windowMs),
+    // Entries are pushed in time order, so the silence is counted from the last one.
+    msUntilQuiet: (at) => Math.max(0, (recent.at(-1) ?? -Infinity) + windowMs - at),
     clear: () => {
       recent.length = 0;
       announced = false;

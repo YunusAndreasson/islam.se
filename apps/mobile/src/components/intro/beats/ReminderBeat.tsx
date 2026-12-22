@@ -84,12 +84,12 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
 
   // Every prayer's next occurrence, for the times beside the switches and for the sample.
   const upcoming = useMemo(() => upcomingPrayerAlerts(coords, {
-    ...settings, notifications: reminderSelection(DEFAULT_SETTINGS.notifications.prayers),
+    ...settings, notifications: reminderSelection(settings.notifications, DEFAULT_SETTINGS.notifications.prayers),
   }, now), [coords, settings, now]);
   const count = NOTIFY_PRAYERS.filter(key => mask[key]).length;
   const chosen = enabled ? settings.notifications.prayers : mask;
   const next = upcoming.find(a => a.key !== 'sunrise' && a.key !== 'lastThird' && chosen[a.key]);
-  const sample = next && next.key !== 'lastThird' ? alertContent(next.key, next.at, 0) : null;
+  const sample = next && next.key !== 'lastThird' ? alertContent(next.key, next.at, settings.notifications.lead[next.key]) : null;
 
   async function submit() {
     if (pending.current || !count) return;
@@ -103,7 +103,7 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
       return;
     }
     if (!alive.current) return;
-    const answer = await setEnabled(true, 'first_reading', reminderSelection(mask), () => alive.current);
+    const answer = await setEnabled(true, 'first_reading', mask, () => alive.current);
     if (!alive.current) return;
     if (answer === 'denied') await clearReminderDraft();
     if (!alive.current) return;

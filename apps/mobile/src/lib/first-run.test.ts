@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { acknowledgeReminderGrant, recoverReminderGrant, reminderPlace, clearReminderDraft, firstReadingEventOnce, observeReadingVisit, readReminderDraft, reminderSelection, saveReminderDraft } from './first-run';
+import { acknowledgeReminderGrant, recoverReminderGrant, reminderPlace, clearReminderDraft, firstReadingEventOnce, observeReadingVisit, readReminderDraft, offeredPrayers, reminderSelection, saveReminderDraft } from './first-run';
 import { DEFAULT_SETTINGS } from './settings/types';
 import { storage } from './storage';
 
@@ -58,9 +58,9 @@ describe('first reading handoff', () => {
     const fix = { latitude: 55.60587, longitude: 13.00073 };
     await storage.setItem('lastGpsCoords:v1', JSON.stringify(fix));
     const place = reminderPlace(DEFAULT_SETTINGS, fix);
-    const committed = { ...DEFAULT_SETTINGS, notifications: reminderSelection(mask) };
+    const committed = { ...DEFAULT_SETTINGS, notifications: reminderSelection(DEFAULT_SETTINGS.notifications, mask) };
     await saveReminderDraft(place, mask);
-    await acknowledgeReminderGrant({ ...committed, notifications: reminderSelection(DEFAULT_SETTINGS.notifications.prayers) });
+    await acknowledgeReminderGrant({ ...committed, notifications: reminderSelection(DEFAULT_SETTINGS.notifications, DEFAULT_SETTINGS.notifications.prayers) });
     expect(await readReminderDraft(place)).toEqual(mask);
     jest.spyOn(storage, 'removeItem').mockRejectedValueOnce(new Error('disk busy'));
     expect(await recoverReminderGrant(committed)).toBe(committed);
@@ -69,8 +69,18 @@ describe('first reading handoff', () => {
     expect(await readReminderDraft(place)).toBeNull();
   });
   it('keeps only the explicitly selected prayers and leaves the optional two off', () => {
-    expect(reminderSelection(mask)).toMatchObject({ prayers: mask, enabled: true, lastThird: false, fajrWindowEnd: false,
+    expect(reminderSelection(DEFAULT_SETTINGS.notifications, mask)).toMatchObject({ prayers: mask, enabled: true, lastThird: false, fajrWindowEnd: false,
       lead: DEFAULT_SETTINGS.notifications.lead, sound: DEFAULT_SETTINGS.notifications.sound });
+  });
+  it('leaves every other reminder choice as the reader has it', () => {
+    const d = DEFAULT_SETTINGS.notifications;
+    const own = { ...d, lead: { ...d.lead, maghrib: 15 }, sound: { ...d.sound, fajr: 'silent' as const }, lastThird: true, fajrWindowEnd: true };
+    expect(reminderSelection(own, mask)).toEqual({ ...own, enabled: true, prayers: mask });
+  });
+  it('offers the reader their own prayers, and all five when none is on', () => {
+    const d = DEFAULT_SETTINGS.notifications;
+    expect(offeredPrayers({ ...d, prayers: mask })).toBe(mask);
+    expect(offeredPrayers({ ...d, prayers: { ...mask, fajr: false } })).toEqual(d.prayers);
   });
   it('deduplicates simultaneous observations and distinguishes a later visit', async () => {
     const send = jest.fn();

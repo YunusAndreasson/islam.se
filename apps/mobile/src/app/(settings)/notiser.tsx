@@ -43,6 +43,8 @@ import {
 } from '@/lib/system-settings';
 import { space, type } from '@/theme/tokens';
 
+type PatchNotifications = (change: (prev: NotificationSettings) => Partial<NotificationSettings>) => void;
+
 export default function Notiser() {
   const { settings, update, settingsReady } = useSettings();
   const colors = useSettingsColors();
@@ -53,12 +55,16 @@ export default function Notiser() {
   // (they are shared with DEFAULT_SETTINGS until a reset clones them). It is also the one
   // place every change here passes, so it is where Notification Settings Changed is sent:
   // which setting, for which prayer, and the new on/off, minutes or sound. Nothing else.
-  const patch = (next: Partial<NotificationSettings>): void => {
-    const updated = { ...n, ...next };
-    for (const change of notificationSettingChanges(n, updated)) {
-      void analytics.track(ANALYTICS_EVENTS.NOTIFICATION_SETTINGS_CHANGED, { ...change });
+  //
+  // A FUNCTION of the record it changes, never a record built from this render's copy: when
+  // the saved settings could not be read at launch, the edit is held and replayed over them
+  // once they can be (lib/settings/context). A whole record would replace them with defaults
+  // and switch the reader's reminders off.
+  const patch: PatchNotifications = (change) => {
+    for (const changed of notificationSettingChanges(n, { ...n, ...change(n) })) {
+      void analytics.track(ANALYTICS_EVENTS.NOTIFICATION_SETTINGS_CHANGED, { ...changed });
     }
-    update({ notifications: updated });
+    update((prev) => ({ notifications: { ...prev.notifications, ...change(prev.notifications) } }));
   };
 
   const mixedLead = mixedPrayerLead(n);
@@ -131,9 +137,9 @@ export default function Notiser() {
         {!blocked && <SettingSection title="Gäller alla fem böner">
           <ChoiceRow label="Tid" options={LEAD_OPTIONS(commonPrayerLead(n))}
             value={mixedLead ? null : String(commonPrayerLead(n))}
-            onChange={(minutes) => patch({ lead: setAllPrayerLeads(n.lead, Number(minutes)) })} />
+            onChange={(minutes) => patch((prev) => ({ lead: setAllPrayerLeads(prev.lead, Number(minutes)) }))} />
           <ChoiceRow label="Ljud" divider options={SOUND_OPTIONS} value={sharedSound}
-            onChange={(sound) => patch({ sound: setAllSounds(n.sound, sound) })} />
+            onChange={(sound) => patch((prev) => ({ sound: setAllSounds(prev.sound, sound) }))} />
           {HAS_ADHAN_AUDIO ? <AdhanPreviewRow styles={styles} colors={colors} /> : null}
         </SettingSection>}
 
@@ -164,20 +170,20 @@ export default function Notiser() {
             toggle={{
               disabled: blocked, value: n.fajrWindowEnd,
               label: 'Påminnelse när Fajr-fönstret slutar. Vid soluppgången',
-              onValueChange: (fajrWindowEnd) => patch({ fajrWindowEnd }),
+              onValueChange: (fajrWindowEnd) => patch(() => ({ fajrWindowEnd })),
             }}
           >
             <ChoiceRow label="Tid"
               options={SUNRISE_LEAD_OPTIONS(n.lead.sunrise)}
               value={String(n.lead.sunrise)}
               onChange={(minutes) =>
-                patch({ lead: { ...n.lead, sunrise: Number(minutes) } })
+                patch((prev) => ({ lead: { ...prev.lead, sunrise: Number(minutes) } }))
               }
             />
             <ChoiceRow label="Ljud" divider
               options={SOUND_OPTIONS}
               value={n.sound.sunrise}
-              onChange={(sound) => patch({ sound: { ...n.sound, sunrise: sound } })}
+              onChange={(sound) => patch((prev) => ({ sound: { ...prev.sound, sunrise: sound } }))}
             />
           </DisclosureGroup>
           <DisclosureGroup
@@ -188,13 +194,13 @@ export default function Notiser() {
             toggle={{
               disabled: blocked, value: n.lastThird,
               label: 'Påminnelse när nattens sista tredjedel börjar',
-              onValueChange: (lastThird) => patch({ lastThird }),
+              onValueChange: (lastThird) => patch(() => ({ lastThird })),
             }}
           >
             <ChoiceRow label="Ljud"
               options={SOUND_OPTIONS}
               value={n.lastThirdSound}
-              onChange={(lastThirdSound) => patch({ lastThirdSound })}
+              onChange={(lastThirdSound) => patch(() => ({ lastThirdSound }))}
             />
           </DisclosureGroup>
         </SettingSection>}
@@ -204,7 +210,7 @@ export default function Notiser() {
           colors={colors}
           active={isFocused}
           alarmClock={n.alarmClock}
-          onAlarmClockChange={(alarmClock) => patch({ alarmClock })}
+          onAlarmClockChange={(alarmClock) => patch(() => ({ alarmClock }))}
         />
       </ScrollView>
     </View>
@@ -348,7 +354,7 @@ function PrayerAlertGroup({
 }: {
   blocked: boolean; divider: boolean; prayerKey: NotifyPrayerKey;
   notifications: NotificationSettings;
-  onPatch: (next: Partial<NotificationSettings>) => void;
+  onPatch: PatchNotifications;
 }) {
   const on = n.prayers[prayerKey];
   return (
@@ -361,21 +367,21 @@ function PrayerAlertGroup({
       toggle={{
         disabled: blocked, value: !blocked && on,
         label: `Påminnelse för ${PRAYER_LABELS[prayerKey]}. ${PRAYER_SWEDISH_NAMES[prayerKey]}`,
-        onValueChange: (value) => onPatch({ prayers: { ...n.prayers, [prayerKey]: value } }),
+        onValueChange: (value) => onPatch((prev) => ({ prayers: { ...prev.prayers, [prayerKey]: value } })),
       }}
     >
       <ChoiceRow label="Tid"
         options={LEAD_OPTIONS(n.lead[prayerKey])}
         value={String(n.lead[prayerKey])}
         onChange={(minutes) =>
-          onPatch({ lead: { ...n.lead, [prayerKey]: Number(minutes) } })
+          onPatch((prev) => ({ lead: { ...prev.lead, [prayerKey]: Number(minutes) } }))
         }
       />
       <ChoiceRow label="Ljud" divider
         options={SOUND_OPTIONS}
         value={n.sound[prayerKey]}
         onChange={(sound: NotificationSoundKey) =>
-          onPatch({ sound: { ...n.sound, [prayerKey]: sound } })
+          onPatch((prev) => ({ sound: { ...prev.sound, [prayerKey]: sound } }))
         }
       />
     </DisclosureGroup>

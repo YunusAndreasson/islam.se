@@ -11,6 +11,7 @@
 // Three behaviours are pinned here, and the third is the one a refactor is most likely to
 // undo, because it looks like a simplification.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { LogManager } from '@maplibre/maplibre-react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import * as Network from 'expo-network';
@@ -233,6 +234,46 @@ describe('the offline notice', () => {
   });
 });
 
+// A hand-over between wifi and mobile: requests fail, the retries land a second later, and the
+// map is whole again. MapLibre says so once. Said inside the silence the notice asks for, it
+// was refused and never asked about again, and the notice stood over a working map.
+describe('the network notice after a short interruption', () => {
+  const NETWORK_COPY = /Ingen anslutning till kartan/;
+  const failRequests = () => act(async () => {
+    for (let i = 0; i < 3; i++) {
+      (LogManager as unknown as { __emit: (log: object) => void }).__emit({
+        level: 'warn', tag: 'Mbgl-HttpRequest', message: 'Request failed due to a connection error: Unable to resolve host',
+      });
+    }
+  });
+  const pass = (ms: number) => act(async () => { jest.advanceTimersByTime(ms); });
+
+  it('withdraws by itself once the map is whole and nothing more has failed', async () => {
+    await launchMap();
+    await reportFullRender();
+    await failRequests();
+    expect(screen.getByText(NETWORK_COPY)).toBeTruthy();
+    await pass(1_500);
+    await reportFullRender();
+    // Not yet: the renderer can finish a frame while requests are still erroring.
+    expect(screen.getByText(NETWORK_COPY)).toBeTruthy();
+    await pass(2_600);
+    expect(screen.queryByText(NETWORK_COPY)).toBeNull();
+  });
+
+  it('stays when requests go on failing after that render', async () => {
+    await launchMap();
+    await reportFullRender();
+    await failRequests();
+    await pass(1_500);
+    await reportFullRender();
+    await pass(1_000);
+    await failRequests();
+    await pass(10_000);
+    expect(screen.getByText(NETWORK_COPY)).toBeTruthy();
+  });
+});
+
 describe('the prayer lines while offline', () => {
   // The map screen holds Skia back until the basemap's first full render (`gpuReady` in
   // app/bonetider — Sentry ISLAM-SE-J/K). Offline that render may never come, and the lines
@@ -250,6 +291,8 @@ describe('the prayer lines while offline', () => {
 
     expect(screen.getByText(OFFLINE_COPY)).toBeTruthy();
     expect(allOfType(SolarSkiaOverlay)).toHaveLength(1);
+    // Whole at once: an entrance would wait for a painted map, and hold the next line at nothing.
+    expect(allOfType(SolarSkiaOverlay)[0]!.props.still).toBe(true);
   });
 
   it('wait for the basemap on a working connection', async () => {

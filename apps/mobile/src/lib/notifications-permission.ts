@@ -41,11 +41,12 @@ export interface NotificationPermissionControl {
    *  resolves before the setting is written. Returns the OS's answer so a caller that
    *  wants to react (the intro reveals its per-prayer list on a grant) can.
    *  Returns null when switched off or superseded by a newer toggle. `source` is the
-   *  surface the switch is on, for analytics. */
+   *  surface the switch is on, for analytics. `prayers` is a choice made along with the
+   *  switch; everything else about the reminders stays as the reader has it. */
   setEnabled: (
     enabled: boolean,
     source: Exclude<PermissionSource, 'qibla'>,
-    selection?: NotificationSettings,
+    prayers?: NotificationSettings['prayers'],
     current?: () => boolean,
   ) => Promise<NotificationPermissionState | null>;
 }
@@ -92,7 +93,7 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
   }, [active, enabled, readWhileDisabled, readPermission]);
 
   const setEnabled = useCallback(
-    async (next: boolean, source: Exclude<PermissionSource, 'qibla'>, selection?: NotificationSettings, current?: () => boolean): Promise<NotificationPermissionState | null> => {
+    async (next: boolean, source: Exclude<PermissionSource, 'qibla'>, prayers?: NotificationSettings['prayers'], current?: () => boolean): Promise<NotificationPermissionState | null> => {
       const isLatestIntent = beginNotificationPreferenceIntent();
       if (!next) {
         void clearReminderDraft();
@@ -126,7 +127,7 @@ export function useNotificationPermission(active = true, readWhileDisabled = fal
         // acknowledged a normal toggle and only needs extra feedback on refusal.
         if (source !== 'settings') feedback(hapticSuccess);
         void setReminderOrigin(source === 'first_reading' ? 'first_reading' : source.startsWith('settings') ? 'settings' : 'other');
-        update((prev) => ({ notifications: { ...(selection ?? prev.notifications), enabled: true } }));
+        update((prev) => ({ notifications: { ...prev.notifications, ...(prayers && { prayers }), enabled: true } }));
         void analytics.track(ANALYTICS_EVENTS.REMINDERS_TOGGLED, { enabled: true, source });
       } else if (state === 'denied') {
         update(prev => ({ notifications: { ...prev.notifications, enabled: false } }));

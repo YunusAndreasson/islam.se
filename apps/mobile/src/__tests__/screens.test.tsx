@@ -25,6 +25,7 @@ import Qibla from '@/app/qibla';
 import { IntroProvider } from '@/lib/intro-context';
 import { LocationProvider } from '@/lib/location/context';
 import { SettingsProvider } from '@/lib/settings/context';
+import { storage } from '@/lib/storage';
 import { qiblaBearing, greatCirclePoints, KAABA } from '@/lib/qibla';
 import { project } from '@/lib/map/projection';
 import * as prayerTimes from '@/lib/prayer-times';
@@ -307,7 +308,7 @@ describe('tab screens', () => {
 
       // And the promise the notice exists to make: the map is broken, the times are not.
       expect(screen.getByText(/Ingen anslutning till kartan. Bönetiderna stämmer ändå./)).toBeTruthy();
-      // Recovery is unit-tested (createTroubleBurst's `quiet`): the notice clears on the
+      // Recovery is unit-tested (createTroubleBurst's `msUntilQuiet`): the notice clears on the
       // next fully-rendered frame, but only once the failures have actually stopped.
     },
     MAP_RENDER_TIMEOUT,
@@ -1536,6 +1537,41 @@ describe('tab screens', () => {
     });
     expect(screen.queryByText('Olika per bön')).toBeNull();
     expect(screen.getByLabelText('Ljud: Systemets standardljud')).toBeTruthy();
+  });
+
+  // The saved settings can be unreadable for a moment at launch. An edit made then is held and
+  // replayed over them: carrying the whole record along, it switched the reader's reminders off.
+  it('changes only what was touched when the saved settings could not be read at first', async () => {
+    const n = DEFAULT_SETTINGS.notifications;
+    const own = { ...n, enabled: true, lead: { ...n.lead, maghrib: 15 } };
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, notifications: own }));
+    const read = storage.getItem.bind(storage);
+    let failing = true;
+    const reading = jest.spyOn(storage, 'getItem').mockImplementation(async (key) => {
+      if (failing && key === SETTINGS_KEY) throw new Error('disk busy');
+      return read(key);
+    });
+    const warned = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const listeners = new Set<(state: AppStateStatus) => void>();
+    const listening = jest.spyOn(AppState, 'addEventListener').mockImplementation((_event, listener) => {
+      listeners.add(listener);
+      return { remove: () => { listeners.delete(listener); } };
+    });
+    try {
+      await renderSettled(withProviders(<Notiser />));
+      await fireEvent(screen.getByRole('switch', { name: 'Påminnelse för Fajr. Gryningsbönen' }), 'valueChange', false);
+      failing = false;
+      await act(async () => { for (const listener of [...listeners]) listener('active'); });
+      await waitFor(async () => {
+        const saved = JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY))!);
+        expect(saved.notifications).toEqual({ ...own, prayers: { ...own.prayers, fajr: false } });
+      });
+    } finally {
+      // Not mockRestore: react-native's own stub is a mock too, and would lose its return value.
+      listening.mockImplementation(() => ({ remove: jest.fn() }));
+      warned.mockRestore();
+      reading.mockRestore();
+    }
   });
 
   it('announces Swedish prayer names on the alert detail screen', async () => {

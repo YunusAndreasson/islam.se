@@ -11,7 +11,7 @@ import { formatTime } from './prayer-times';
 
 const places = getPlaces().filter(p => p.name === 'Berg');
 const coords = namedPlace(places.find(p => p.county === 'Västernorrland')!);
-const settings = { ...DEFAULT_SETTINGS, locationMode: 'manual' as const, manualLocation: coords, notifications: reminderSelection(DEFAULT_SETTINGS.notifications.prayers) };
+const settings = { ...DEFAULT_SETTINGS, locationMode: 'manual' as const, manualLocation: coords, notifications: reminderSelection(DEFAULT_SETTINGS.notifications, DEFAULT_SETTINGS.notifications.prayers) };
 type Request = Notifications.NotificationRequest;
 type Input = Parameters<typeof Notifications.scheduleNotificationAsync>[0];
 let pending: Request[];

@@ -387,6 +387,23 @@ describe('upcoming prayer entrance', () => {
     for (const node of strokes()) expect(node.props.end).toBe(1);
   });
 
+  // Offline the map may never paint, and the entrance waited for it: the one line the reader
+  // most needs was drawn at zero length for as long as the outage lasted.
+  it('draws the next line whole while the basemap is in trouble, and once when it recovers', async () => {
+    jest.useFakeTimers();
+    const reactions = reactionsByHand();
+    const props = { lines: LINE, nextKey: 'dhuhr' as const };
+    const view = await renderOverlay({ ...props, entranceEnabled: false, still: true });
+    await reactions.settle();
+    expect(strokes()).toHaveLength(3); // glow, edge, core
+    for (const node of strokes()) expect(node.props.end.value).toBe(1);
+    reactions.rendering();
+    await view.rerender(overlay(props));
+    await reactions.settle();
+    for (const node of strokes()) expect(node.props.end.value).toBe(1);
+    expect(sweeps(950)).toHaveLength(0);
+  });
+
   it('shows the full path immediately when reduced motion is enabled', async () => {
     wrapped.useReducedMotion.mockReturnValue(true);
     await renderOverlay({ lines: LINE, nextKey: 'dhuhr' });
