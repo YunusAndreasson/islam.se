@@ -1,7 +1,7 @@
 ---
 title: "Vad säger islam om agnosticism?"
 question: "Vad säger islam om agnosticism?"
-description: "Agnosticismen håller gudsfrågan för oavgörbar. Koranen svarar att Skaparen kan kännas med visshet, genom människans medfödda natur (fitra) och tecknen i skapelsen. Om tvivel, visshet och kunskap."
+description: "Varför Koranen inte lämnar frågan om Gud öppen, vad som skiljer ett plötsligt tvivel från otro och hur en muslim bör möta en agnostiker."
 publishedAt: "2026-06-23T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -14,15 +14,15 @@ keywords:
   - "fitra islam"
 faq:
   - q: "Är agnosticism samma sak som ateism?"
-    a: "Nej. Ateisten förnekar att Gud finns, medan agnostikern menar att frågan inte kan avgöras. Islam avvisar båda, eftersom Koranen utgår från att Skaparen kan kännas med visshet."
+    a: "Nej. Ateisten förnekar att Gud finns, medan agnostikern menar att frågan inte kan avgöras. Islam avvisar båda, eftersom Koranen utgår från att människan kan känna sin Skapare med visshet."
   - q: "Får en muslim tvivla på Gud?"
-    a: "Plötsligt, påträngande tvivel (waswasa) är ingen synd; profeten lärde att man då ska söka tillflykt hos Gud och sluta grubbla (Sahīh al-Bukhārī 3276). Det fördömda är att medvetet odla ovissheten till en hållning."
+    a: "Plötsligt, påträngande tvivel (waswasa) är ingen synd; profeten lärde att man då ska söka tillflykt hos Gud och sluta grubbla (Sahīh al-Bukhārī 3276). Det som fördöms är att medvetet göra ovissheten till en hållning."
   - q: "Vad är fitra?"
     a: "Fitra är den medfödda, naturliga läggning som enligt Koranen 30:30 får människan att känna sin Skapare. Profeten sade att varje barn föds i enlighet med fitra (Sahīh al-Bukhārī 1385)."
   - q: "Räknas en agnostiker som otrogen i islam?"
-    a: "Tro (īmān) kräver att man bekräftar Gud och Hans sändebud, så den som efter att budskapet nått honom vägrar tro saknar denna tro. Samtidigt skiljer islam på den uppriktige sökaren och den som avvisar, och den slutliga domen tillhör Gud allena."
+    a: "Tro (īmān) kräver att man bekräftar Gud och hans sändebud, och den som har nåtts av budskapet men vägrar tro saknar den. Samtidigt skiljer islam mellan den uppriktige sökaren och den som avvisar tron, och den slutliga domen tillhör Gud ensam."
   - q: "Vilka bevis för Gud lyfter islam fram?"
-    a: "Främst människans medfödda fitra och tecknen (āyāt) i skapelsen – ordningen i kosmos och i människan själv (Koranen 41:53). De klassiska lärda läste varje sådan ordning som ett bevis för en Skapare."
+    a: "Främst människans medfödda fitra och tecknen (āyāt) i skapelsen – ordningen i kosmos och i människan själv (Koranen 41:53). De klassiska lärda såg all sådan ordning som bevis för en Skapare."
 sources:
   - name: "Koranen 2:2"
     url: "https://quran.com/2/2?translations=48"
@@ -52,39 +52,39 @@ related:
   - "tro-och-handling-i-islam"
 ---
 
-**Agnosticism är uppfattningen att man inte kan veta om Gud finns, och just den hållningen avvisar islam, eftersom Koranen lär att Skaparen kan kännas med visshet (*yaqīn*) genom människans medfödda natur (*fitra*) och tecknen i skapelsen.** Gudsfrågan går därmed att avgöra, och svaret ligger inom räckhåll för var och en som verkligen tänker efter.
+**Islam avvisar agnosticismen, uppfattningen att man inte kan veta om Gud finns, eftersom människan enligt Koranen kan känna sin Skapare med visshet (*yaqīn*) genom sin medfödda natur (*fitra*) och tecknen i skapelsen.** Frågan om Gud går därmed att avgöra för var och en som verkligen tänker efter.
 
 ## Vad är agnosticism, och hur skiljer den sig från ateism?
 
-Ordet *agnostiker* myntades av den brittiske naturvetaren Thomas Henry Huxley 1869 och är bildat av grekiskans *a-* ("utan") och *gnosis* ("kunskap"). Det betecknar den som menar att människan saknar förmåga att nå säker kunskap om Gud. Agnosticismen säger alltså ingenting om huruvida Gud finns, bara om vad vi kan veta om saken. Där skiljer den sig från ateismen, som förnekar att Gud finns, medan agnostikern lämnar frågan öppen. Vissa skiljer dessutom mellan en mjuk agnosticism ("jag vet inte") och en stark ("ingen kan veta"). För islam spelar varianten ingen roll: båda avstår från den visshet om Skaparen som Koranens gudssyn bygger på. I praktiken lever agnostikern ändå som ateisten, som om svaret redan vore nej.
+Ordet *agnostiker* myntades av den brittiske naturvetaren Thomas Henry Huxley 1869 och är bildat av grekiskans *a-* ("utan") och *gnosis* ("kunskap"). En agnostiker menar att människan inte kan nå säker kunskap om Gud. Agnosticismen säger därför ingenting om huruvida Gud finns, bara om vad vi kan veta om saken. Ateisten förnekar att Gud finns, medan agnostikern lämnar frågan öppen. Vissa skiljer dessutom mellan en mjuk agnosticism ("jag vet inte") och en stark ("ingen kan veta"). För islam spelar varianten ingen roll, eftersom båda avstår från den visshet om Skaparen som Koranens gudssyn bygger på. Den som lämnar frågan öppen lever dessutom ofta som om svaret redan vore nej.
 
-## Kan Guds existens verkligen vetas enligt islam?
+## Kan man enligt islam veta att Gud finns?
 
-Ja. I klassisk islam är kunskapen om en Skapare nästan självklar, eftersom den har lagts ned i människans natur. Den medfödda läggningen kallas *fitra* i Koranen:
+Ja. I klassisk islam är kunskapen om en Skapare nästan självklar, eftersom den finns nedlagd i människans natur. Den medfödda läggningen kallas *fitra* i Koranen:
 
 > GE DIG hän med hela din själ, [du som söker sanningen,] åt den rena, ursprungliga tron, den tro som Gud vid skapelsen lade ned som en naturens norm i människan
 > — Koranen 30:30
 
-Profeten Muhammed sade att varje barn föds i enlighet med *fitra* innan omgivningen formar det (Sahīh al-Bukhārī 1385; Sahīh Muslim 2658). Att Gud ensam är Skapare och Herre kallas *tawhīd ar-rubūbiyya*, och till och med de avgudadyrkare som profeten bekämpade bekräftade just denna sanning. Quraysh i Mecka förnekade aldrig att Gud skapat dem. Striden stod om vem som förtjänade dyrkan.
+Profeten Muhammed sade att varje barn föds i enlighet med *fitra* innan omgivningen formar det (Sahīh al-Bukhārī 1385; Sahīh Muslim 2658). Läran att Gud ensam är Skapare och Herre kallas *tawhīd ar-rubūbiyya*, och den bekräftades till och med av de avgudadyrkare som profeten bekämpade. Quraysh i Mecka förnekade aldrig att Gud hade skapat dem. Striden stod om vem som förtjänade dyrkan.
 
 ## Vad säger Koranen om att bygga sin världsbild på antaganden?
 
-Agnostikern framställer ofta sin hållning som intellektuell ödmjukhet, ett löfte att inte påstå mer än man kan belägga. Koranen bedömer den annorlunda. Dess återkommande kritik gäller *zann*, lösa antaganden som tas för kunskap:
+Agnostikern framställer ofta sin hållning som intellektuell ödmjukhet: man påstår inte mer än man kan belägga. Koranen bedömer den annorlunda och kritiserar gång på gång *zann*, lösa antaganden som tas för kunskap:
 
 > De flesta av dem lyssnar bara till antaganden; men antaganden kan aldrig bli en ersättning för sanningen
 > — Koranen 10:36
 
-Samma dom faller över dem som krymper tillvaron till det jordiska: "Det finns inget liv utom livet på jorden ... Men om detta har de ingen kunskap – de rör sig bara med lösa antaganden" (Koranen 45:24). Skriftens egen utgångspunkt är den motsatta: "DENNA Skrift – här råder inget tvivel" (Koranen 2:2). Med Koranens mått är det agnostiska "kanske" därför inte ödmjukhet utan *zann*, en gissning klädd i försiktighet.
+Samma dom får de som begränsar tillvaron till det jordiska: "Det finns inget liv utom livet på jorden ... Men om detta har de ingen kunskap – de rör sig bara med lösa antaganden" (Koranen 45:24). Skriftens egen utgångspunkt är den motsatta: "DENNA Skrift – här råder inget tvivel" (Koranen 2:2). Med Koranens mått är det agnostiska "kanske" därför *zann*, en gissning, och ingen ödmjukhet.
 
 ## Är det synd att tvivla på Gud i islam?
 
-Islam skiljer mellan det plötsliga tvivlet och den valda otron. Att drabbas av en påträngande tanke, en *waswasa* eller viskning, är ingen synd. Profeten beskrev hur Shaytan kommer till människan och frågar "vem skapade det här? vem skapade det där?" ända tills han frågar "vem skapade Gud?" Den som drabbas ska då söka tillflykt hos Gud och sluta grubbla (Sahīh al-Bukhārī 3276; Sahīh Muslim 134). Tvivlet behandlas som en prövning med ett botemedel, inte som ett avfall. I Koranen återkommer dessutom uppmaningen till uppriktigt sökande och eftertanke, och ärliga frågor är välkomna. Det som räknas är vad människan gör med viskningen när den väl kommer.
+Islam skiljer mellan det plötsliga tvivlet och den valda otron. Att drabbas av en påträngande tanke, en *waswasa* eller viskning, är ingen synd. Profeten beskrev hur Shaytan kommer till människan och frågar "vem skapade det här? vem skapade det där?" ända tills han frågar "vem skapade Gud?" Den som drabbas ska då söka tillflykt hos Gud och sluta grubbla (Sahīh al-Bukhārī 3276; Sahīh Muslim 134). Tvivlet behandlas som en prövning som det finns bot för, inte som ett avfall från tron. Koranen uppmanar dessutom ofta till uppriktigt sökande och eftertanke, och ärliga frågor är välkomna. Det som räknas är vad människan gör med viskningen när den kommer.
 
 ## Hur bör en muslim möta en agnostiker?
 
-Den klassiska hållningen skiljer på personen och ståndpunkten: tron kan aldrig tvingas fram, så frågeställaren bemöts med respekt även när själva påståendet prövas hårt. En muslim pekar på det agnostikern själv kan se: ordningen i kosmos, livets finstämda villkor, samvetets röst. Resten får *fitra* sköta. Här åberopar Koranen tecknen (*āyāt*):
+Den klassiska hållningen skiljer mellan personen och ståndpunkten. Tron kan aldrig tvingas fram, och agnostikern ska bemötas med respekt även när påståendet prövas hårt. En muslim hänvisar till det som agnostikern själv kan se: ordningen i kosmos, de fint avstämda villkoren för liv och samvetets röst. Resten får *fitra* sköta. Koranen talar här om tecken (*āyāt*):
 
 > Vi skall visa dem Våra tecken vid horisonten och inom dem själva, ända till dess [uppenbarelsens] sanning står klar för dem
 > — Koranen 41:53
 
-Metoden är att bjuda in snarare än att pressa, och ett ärligt sökande räknas redan som ett steg mot tron. Men allvaret är verkligt: den som har nåtts av sanningen och ändå vägrar att ta ställning har därmed vänt sig bort från den.
+Agnostikern ska bjudas in snarare än pressas, och ett ärligt sökande räknas redan som ett steg mot tron. Men den som har nåtts av sanningen och ändå vägrar att ta ställning har därmed vänt sig bort från den.

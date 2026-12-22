@@ -1,7 +1,7 @@
 ---
 title: "Tror muslimer på änglar? Tron på al-malāʾika"
 question: "Tror muslimer på änglar?"
-description: "Tron på änglarna är en av islams sex trosartiklar. Enligt Koranen har änglarna olika uppgifter. Några av dem skriver ner vad människor säger."
+description: "Tron på änglarna är en av islams sex trosartiklar. Enligt Koranen har änglarna olika uppgifter. Några av dem skriver ned vad människor säger."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -20,7 +20,7 @@ faq:
   - q: "Är djävulen en fallen ängel i islam?"
     a: "Nej. Iblīs är en jinn skapad av eld, inte en ängel (Koranen 18:50). Änglarna har ingen egen vilja och trotsar aldrig Gud."
   - q: "Vilka är de mest kända änglarna?"
-    a: "Jibrīl (Gabriel), Mikāʾīl (Mikael), Isrāfīl, dödsängeln, Mālik som vaktar Helvetet, samt Munkar och Nakīr som förhör i graven."
+    a: "Jibrīl (Gabriel), Mikāʾīl (Mikael), Isrāfīl, dödsängeln, Mālik som vaktar Helvetet, samt Munkar och Nakīr, som förhör den döde i graven."
   - q: "Skriver änglarna ned vad människan gör?"
     a: "Ja. Vid varje människa sitter två änglar, kirāman kātibīn ('ädla skrivare'), som antecknar varje ord och handling (Koranen 50:18)."
 sources:
@@ -62,20 +62,20 @@ essays:
   - "guden-som-bokfor"
 ---
 
-**Ja, muslimer tror på änglar. Tron på änglarna (*al-malāʾika*) är obligatorisk och en av islams sex trosartiklar (*arkān al-īmān*).** Änglarna är varelser av ljus, skapade av Gud utan egen vilja och oförmögna att någonsin trotsa honom.
+**Ja, muslimer tror på änglar. Tron på änglarna (*al-malāʾika*) är obligatorisk och en av islams sex trosartiklar (*arkān al-īmān*).** Änglarna är varelser av ljus, skapade av Gud. De har ingen egen vilja och kan aldrig trotsa honom.
 
 ## Är tron på änglar obligatorisk i islam?
 
-Att tro på änglarna är den andra av de sex trosartiklarna, näst efter tron på Gud. I den berömda *hadithen om Jibrīl* (Sahīh Muslim 8) kommer ängeln Gabriel i en mans gestalt och frågar profeten Muhammed vad tron (*īmān*) är. Svaret räknar upp sex ting: tro på Gud, *hans änglar*, hans uppenbarade skrifter, hans sändebud, den yttersta dagen och förutbestämmelsen (*al-qadar*), dess goda och dess onda. Samma krav finns i Koranen:
+Ja, den är den andra av de sex trosartiklarna, närmast efter tron på Gud. I den berömda *hadithen om Jibrīl* (Sahīh Muslim 8) kommer ängeln Gabriel i en mans gestalt och frågar profeten Muhammed vad tron (*īmān*) är. Profeten räknar i sitt svar upp sex ting: tro på Gud, hans änglar, hans uppenbarade skrifter, hans sändebud, den yttersta dagen och förutbestämmelsen (*al-qadar*), dess goda och dess onda. Samma krav finns i Koranen:
 
 > Sändebudet tror på vad hans Herre har uppenbarat för honom och de troende med honom. De tror alla på Gud och Hans änglar och Hans uppenbarelser och Hans sändebud …
 > — Koranen 2:285
 
-Domen är sträng över den som inte tror på dem: den som förnekar Gud, hans änglar, hans uppenbarelser och sändebud "har drivit synden till dess yttersta gräns" (Koranen 4:136). Utan tron på änglarna finns alltså ingen giltig *īmān*.
+I en annan vers heter det att den som förnekar Gud, hans änglar, hans uppenbarelser och sändebud "har drivit synden till dess yttersta gräns" (Koranen 4:136). Utan tron på änglarna finns alltså ingen giltig *īmān*.
 
 ## Vad är änglarna skapade av, och kan de synda?
 
-Änglarna tillhör det fördolda (*al-ghayb*), det som människan inte kan se men ändå måste tro på. Profeten Muhammed sade att "änglarna skapades av ljus, jinnerna av rökfri eld, och Adam av det som har beskrivits för er" (Sahīh Muslim 2996). De har inget kön, de äter inte, dricker inte och tröttnar aldrig. De kan anta skilda skepnader och har två, tre eller fyra vingpar:
+Änglarna tillhör det fördolda (*al-ghayb*), det som människan inte kan se men ändå måste tro på. Profeten Muhammed sade att "änglarna skapades av ljus, jinnerna av rökfri eld, och Adam av det som har beskrivits för er" (Sahīh Muslim 2996). De har inget kön, de äter inte, dricker inte och tröttnar aldrig. De kan anta olika skepnader och har två, tre eller fyra vingpar:
 
 > Gud ske lov och pris, himlarnas och jordens Skapare, som sänder änglarna som Sina budbärare, försedda med två eller tre eller fyra vingpar.
 > — Koranen 35:1
@@ -84,24 +84,24 @@ Att de kan visa sig i mänsklig gestalt är enligt Ibn Taymiyya inget enstaka un
 
 > I de gudomliga skrifterna och i de profetiska berättelserna har det kommit i obruten överlämning att änglarna antar mänsklig gestalt – och likaså jinnerna – och att de ses i den gestalten: så som Gud på flera ställen i sin bok har berättat om Abrahams gäster, och om Maria, till vilken han sände Anden, det vill säga Jibrīl, som visade sig för henne som en välskapad man.
 
-Framför allt saknar änglarna egen vilja: de gör uteslutande vad Gud befaller – "änglar som aldrig brister i lydnad för Gud, vad Han än befaller dem" (Koranen 66:6). Lydnaden ligger i deras natur, och en ängel kan därför inte falla i synd.
+Framför allt saknar änglarna egen vilja och gör bara vad Gud befaller. Koranen talar om "änglar som aldrig brister i lydnad för Gud, vad Han än befaller dem" (Koranen 66:6). Lydnaden ligger i deras natur, och en ängel kan därför inte falla i synd.
 
 ## Vilka är de kända änglarna i islam?
 
-Flera änglar nämns vid namn, var och en med sin uppgift. De är bestämda varelser, inga poetiska bilder för naturkrafter eller samvete. **Jibrīl** (Gabriel) är uppenbarelsens ängel, som under tjugotre år förmedlade hela Koranen till profeten Muhammed. Det var han som på Guds befallning förde ned den till profetens hjärta (2:97). **Mikāʾīl** (Mikael) förknippas med regn och försörjning, och **Isrāfīl** ska blåsa i basunen när uppståndelsen inleds. Dödsängeln (*malak al-mawt*) tar själen när livet är slut, och **Mālik** vaktar Helvetet. I graven förhör de två änglarna **Munkar** och **Nakīr** den döde om hans tro (Jāmiʿ at-Tirmidhī 1071). Varje människa har dessutom två änglar hos sig som för bok över henne, en till höger och en till vänster (50:17). Koranen kallar dem *kirāman kātibīn*, "ädla skrivare" (82:11):
+Flera änglar nämns vid namn, var och en med sin uppgift. De är verkliga varelser, inga poetiska bilder av naturkrafter eller samvetet. **Jibrīl** (Gabriel) är uppenbarelsens ängel, som under tjugotre år förmedlade hela Koranen till profeten Muhammed. Det var han som på Guds befallning förde ned den till profetens hjärta (2:97). **Mikāʾīl** (Mikael) förknippas med regn och försörjning, och **Isrāfīl** ska blåsa i basunen när uppståndelsen inleds. Dödsängeln (*malak al-mawt*) tar själen när livet är slut, och **Mālik** vaktar Helvetet. I graven förhör de två änglarna **Munkar** och **Nakīr** den döde om hans tro (Jāmiʿ at-Tirmidhī 1071). Varje människa har dessutom två änglar hos sig som för bok över henne, en till höger och en till vänster (50:17). Koranen kallar dem *kirāman kātibīn*, "ädla skrivare" (82:11):
 
 > … kommer inte ett ord över hennes läppar utan att en övervakare är hos henne, färdig [att skriva].
 > — Koranen 50:18
 
 ## Är djävulen (Iblīs) en fallen ängel?
 
-Nej. Till skillnad från en utbredd västerländsk föreställning är Iblīs, Satan, enligt islam **inte** en fallen ängel, för änglarna trotsar aldrig Gud. Han är en *jinn*, skapad av eld, som vägrade lyda när Gud befallde alla att falla ned inför Adam:
+Nej. Att Satan är en fallen ängel är en utbredd föreställning i västvärlden, men enligt islam är han det inte, för änglarna trotsar aldrig Gud. Iblīs, som han kallas, är en *jinn*, skapad av eld, som vägrade lyda när Gud befallde alla att falla ned inför Adam:
 
 > … alla föll ned utom [Iblīs]; han tillhörde skaran av osynliga väsen och han trotsade sin Herres befallning.
 > — Koranen 18:50
 
-De "osynliga väsen" som versen nämner är just jinnerna, och till skillnad från änglarna har de egen vilja och kan välja olydnad. Islam har därför ingen berättelse om ett uppror bland änglarna.
+De "osynliga väsen" som versen nämner är jinnerna, och till skillnad från änglarna har de egen vilja och kan välja olydnad. Islam har därför ingen berättelse om ett uppror bland änglarna.
 
 ## Vad betyder tron på änglarna i praktiken?
 
-Tron på änglarna påverkar den troendes vardag. Eftersom *kirāman kātibīn* skriver ned varje ord och handling är människan aldrig ensam, och hon står alltid till svars. Änglarna är samtidigt de troendes förespråkare: de som bär Guds tron lovprisar honom och ber om förlåtelse för dem som tror (40:7). Enligt profeten Muhammed avlöser änglar dessutom varandra hos människorna natt och dag och samlas vid gryningens och eftermiddagens böner, där de vittnar inför Gud om de bedjande (Sahīh al-Bukhārī 555).
+För den som tror på änglarna är människan aldrig ensam. Eftersom *kirāman kātibīn* skriver ned varje ord och handling står människan alltid till svars för vad hon säger och gör. Änglarna är samtidigt de troendes förespråkare: de som bär Guds tron lovprisar honom och ber om förlåtelse för dem som tror (40:7). Enligt profeten Muhammed avlöser änglar dessutom varandra hos människorna natt och dag och samlas vid gryningens och eftermiddagens böner, där de vittnar inför Gud om de bedjande (Sahīh al-Bukhārī 555).

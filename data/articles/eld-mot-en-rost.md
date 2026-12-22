@@ -3,92 +3,86 @@ title: "Eld mot en röst"
 publishedAt: "2026-01-09T12:00:00.000Z"
 wordCount: 1905
 qualityScore: 8.7
-description: "När ett exemplar av Koranen brändes i Stockholm sommaren 2023 handlade debatten till stor del om yttrandefrihet. För den som lärt sig Koranen utantill har ordet bok en särskild innebörd."
+description: "När ett exemplar av Koranen brändes i Stockholm sommaren 2023 handlade debatten till stor del om yttrandefrihet. För den som har lärt sig Koranen utantill är den i första hand något man hör."
 imageAlt: "En äldre mans mun och en pojkes öra i närbild. Pojken bär en vit virkad mössa."
 imageCaption: "Från den enes mun till den andres öra."
 category: "Koranen"
 ---
-Sommaren 2023 brann böcker på svenska gator. Ambassader stormades, handelsrelationer frystes, Sveriges Natoväg komplicerades.[^1] Den svenska debatten pendlade mellan yttrandefrihetens försvar och förståelsen för muslimers vrede. Men båda sidorna delade en outtalad förutsättning: att det som brann var en *bok*.
+Sommaren 2023 brann böcker på svenska gator. Ambassader stormades, handelsförbindelser frystes och Sveriges väg in i Nato försvårades.[^1] Den svenska debatten pendlade mellan försvar för yttrandefriheten och förståelse för muslimers vrede. Men båda sidor tog för givet att det som brann var en bok.
 
 ## Ordet före skriften
 
-Redan ordet *Qurʾān* bär svaret. Det stammar ur arabiskans *qaraʾa* – att recitera, att läsa högt, att frambära med rösten. Koranen namngav sig själv efter ljudet, inte efter sidan.
+Ordet *Qurʾān* kommer av arabiskans *qaraʾa*, som betyder recitera, läsa högt, frambära med rösten. Koranen har gett sig själv ett namn efter ljudet och inte efter den skrivna sidan.
 
-När ängeln Jibrīl kom till Profeten Muḥammad ﷺ i grottan Hira löd budet *iqraʾ*, recitera – inte skriv. Därpå följde tjugotre år av muntlig uppenbarelse, buren av en röst till ett öra, memorerad innan den nedtecknades. Den skrivna texten, *muṣḥaf*, kom senare – som kärl för något som redan levde fullt ut utan den.
+När ängeln Jibrīl kom till Profeten Muḥammad ﷺ i grottan Hira löd befallningen *iqraʾ*, recitera, och inte skriv. Under de tjugotre år som följde uppenbarades Koranen muntligt, från en röst till ett öra, och den lärdes utantill innan den skrevs ned. Den skrivna texten, *muṣḥaf*, kom senare, när Koranen redan levde fullt ut utan den.
 
-Här öppnar sig en klyfta. Den västerländska traditionen, formad av Gutenbergs press och protestantismens *sola scriptura*, förstår helig text som skrift. Koranen tillhör en annan ordning: den hör hemma i luften mellan mun och öra, i det ögonblick rösten bär fram de gudomliga orden:
+Den västerländska traditionen, som har formats av Gutenbergs tryckpress och protestantismens *sola scriptura*, uppfattar en helig text som skrift. Koranen hör hemma mellan mun och öra, i det ögonblick då rösten bär fram de gudomliga orden:
 
 > När Koranen reciteras skall ni lyssna till den och vara tysta så att ni kan få nåd.[^2]
 
-Den tystnad som krävs är konsertsalens – tystnad inför något som händer *nu*. Ibn Kathīr (ca. 1300–1373) förtydligar att Gud befallde tystnaden som en handling av vördnad, till skillnad från avgudadyrkarna bland Quraysh, som sade: "Lyssna inte på denna Koran och överrösta den, så att ni må segra."
+Det är som tystnaden i en konsertsal, inför något som händer nu. Ibn Kathīr (ca 1300–1373) förklarar att Gud befallde tystnaden som ett uttryck för vördnad. Avgudadyrkarna bland Quraysh gjorde tvärtom och sade: "Lyssna inte på denna Koran och överrösta den, så att ni må segra."
 
 ## Rösten som tillhör Skaparen
 
-Koranen är inte en rapport om Guds vilja, inte en sammanfattning av gudomliga grundsatser. Den är Allahs ﷻ tal – levande, direkt, oskapad.
+Koranen är varken en redogörelse för Guds vilja eller en sammanfattning av gudomliga grundsatser. Den är Allahs ﷻ tal, levande, direkt och oskapat.
 
-Ibn Taymiyyah (1263–1328) uttryckte den normgivande sunnitiska hållningen: Koranen är Allahs ﷻ tal, oskapat, bestående av bokstäver, komposition och betydelse.[^3] Nedskriven i mushafen och reciterad med rösten är den i båda fallen Allahs ﷻ tal. Men recitationen bär en omedelbarhet som den skrivna sidan inte förmår återge. Ibn Taymiyyah förklarar varför:
+Ibn Taymiyyah (1263–1328) uttryckte den normgivande sunnitiska hållningen, att Koranen är Allahs ﷻ tal, oskapat och bestående av bokstäver, komposition och betydelse.[^3] Både nedskriven i mushafen och reciterad med rösten är den Allahs ﷻ tal, men recitationen har en omedelbarhet som den skrivna sidan inte kan återge. Ibn Taymiyyah förklarar:
 
 > Det som den skyddssökande hör är Allahs ﷻ tal – och den skyddssökande hör det genom recitörens röst. Rösten tillhör recitören, men talet tillhör Skaparen. Som Profeten ﷺ sade: 'Pryden Koranen med era röster.'[^4]
 
 ## Hjärtats sinne
 
-I *Madārij al-Sālikīn* gör Ibn Qayyim (1292–1350) en iakttagelse som nutida hörselforskning bekräftar:
+I *Madārij al-Sālikīn* gör Ibn Qayyim (1292–1350) en iakttagelse som bekräftas av nutida hörselforskning:
 
 > Hjärtats koppling till hörseln och dess band till den är starkare än dess koppling till synen. Därför påverkas människan starkare av det hon hör av lustfyllda ting än av det hon ser av sköna ting. Detsamma gäller det obehagliga – att höra det berör djupare än att se det.[^5]
 
-Ögat kan slutas, blicken avvändas, men örat har ingen grind. Ljudet föregriper viljan, och i det försprånget verkar Koranen som recitation: den når hjärtat innan viljans försvar hinner resa sig. Profeten ﷺ själv bad sina följeslagare recitera för honom så att han kunde *lyssna*. Ur den insikten växte *tajwīd*, vetenskapen kring recitationens fonetik, melodi och andning.
+Man kan blunda och man kan vända bort blicken, men öronen går inte att stänga. Ljudet hinner före viljan, och den reciterade Koranen når hjärtat innan viljan har kunnat göra motstånd. Profeten ﷺ bad själv sina följeslagare att recitera för honom så att han kunde lyssna. Så växte *tajwīd* fram, vetenskapen om recitationens fonetik, melodi och andning.
 
-När en grupp djinner hör Koranen reciteras för första gången, är deras reaktion omedelbar:
+När en grupp djinner hör Koranen reciteras för första gången reagerar de genast:
 
 > Vi har sannerligen hört en underbar Koran – den vägleder till det rätta, och vi har trott på den.[^6]
 
-De läste ingenting. De *hörde*.
-Ibn Qayyim tecknar vad som sker när en människa lyssnar med hela sitt väsen:
+De hade inte läst Koranen, bara hört den. Ibn Qayyim beskriver vad som händer när en människa lyssnar helt och fullt:
 
 > När själen har renats och är redo, och hjärtat tagit emot betydelsens ande, och människan med hela sitt väsen vänder sig mot det som hörs – kastar sitt öra med full närvaro – och därtill bistås av recitörens vackra röst: då är hjärtat nära att lämna denna värld och träda in i en annan.[^7]
 
-Generationer av muslimer bär denna erfarenhet. Handen som hejdas, steget som stannar mitt i rörelsen, när verserna träffar.
+Generationer av muslimer känner igen den erfarenheten. Handen hejdar sig, eller steget stannar mitt i rörelsen, när verserna hörs.
 
 ## Att tysta en röst
 
-I detta ljus framträder koranbränningarna annorlunda. Det som förstördes var inte en bok i den mening västerlänningar förstår böcker – en samling idéer bundna i papper, kritiserbar, utbytbar. Det som angreps var en *muṣḥaf*: en jordisk gestaltning av levande gudomligt tal.
+Mot den bakgrunden ser koranbränningarna annorlunda ut. Det som förstördes var inte en bok i västerländsk mening, en samling idéer på papper som kan kritiseras och bytas ut. Det var en *muṣḥaf*, en jordisk gestaltning av levande gudomligt tal.
 
-Walter Ong (1912–2003) satte ord på klyftan mellan dessa världar: i den muntliga kulturen är ordet alltid en *händelse*; skriften förvandlar det till ett *föremål*.[^8]
-Man kan bränna ett exemplar av *Kapitalet* utan att Marx tystnar; idéerna överlever som rena tankar, oberoende av det enskilda exemplaret. Men inom den islamiska förståelsen är varje *muṣḥaf* en plats där Allahs ﷻ tal vilar. Att bränna den är att rikta förakt mot en närvaro, inte mot ett argument.
+Walter Ong (1912–2003) har beskrivit skillnaden mellan en muntlig och en skriftlig värld. I den muntliga kulturen är ordet alltid en händelse, medan skriften gör det till ett föremål.[^8] Man kan bränna ett exemplar av *Kapitalet* utan att Marx tystnar, för idéerna finns kvar oberoende av det enskilda exemplaret. Men enligt den islamiska förståelsen är varje *muṣḥaf* en plats där Allahs ﷻ tal vilar. Den som bränner den visar förakt för en närvaro och bemöter inget argument.
 
-Koranen har ett ord för denna hållning. *Istihzāʾ* – hån, förlöjligande av det heliga. Ibn Taymiyyah är otvetydig: att håna Allahs ﷻ tecken och visa ringaktning mot Hans sändebud är otro av nödvändighet.[^9] Det som avvisas är föraktet mot det som upplevs som Guds direkta närvaro i världen.
+Koranens ord för den hållningen är *istihzāʾ*, hån och förlöjligande av det heliga. Enligt Ibn Taymiyyah är det med nödvändighet otro att håna Allahs ﷻ tecken och visa ringaktning för hans sändebud.[^9] Det som avvisas är föraktet för det som upplevs som Guds direkta närvaro i världen.
 
-## Domen och insikten
+## Domen i Stockholm
 
-Den närmaste invändningen: om Koranens sakralitet skyddas juridiskt, var drar man gränsen? Skiljelinjen går inte mellan det obehagliga och det behagliga utan mellan *kritik* och *förakt*. Den som argumenterar mot Koranens budskap utövar sin rätt. Den som bränner den på gatan riktar sig mot en närvaro – och mot de människor som bär den. I februari 2025 fastslog Stockholms tingsrätt att koranbränningarna utgjorde hets mot folkgrupp. Svea hovrätt stadfäste domen i november samma år med formuleringen att de budskap handlingarna förmedlade "uttrycker missaktning, inte bara mot islam som religion, utan även mot folkgruppen muslimer."[^10] Handlingen överskred "saklig debatt och kritik"; den riktade sig mot människor, inte mot argument.[^11]
+En invändning ligger nära till hands. Om Koranens helighet får rättsligt skydd, var ska gränsen då dras? Obehaget avgör inte saken. Gränsen går mellan kritik och förakt. Den som argumenterar mot Koranens budskap utövar sin rätt. Den som bränner Koranen på gatan riktar sig mot en närvaro och mot de människor som bär den.
 
-Den islamiska förklaringen når djupare. Handlingen angriper det som gruppen uppfattar som Guds levande tal.
+I februari 2025 slog Stockholms tingsrätt fast att koranbränningarna utgjorde hets mot folkgrupp. Svea hovrätt fastställde domen i november samma år och skrev att de budskap som handlingarna förmedlade "uttrycker missaktning, inte bara mot islam som religion, utan även mot folkgruppen muslimer."[^10] Handlingen gick utöver "saklig debatt och kritik" och riktade sig mot människor, inte mot argument.[^11] Den islamiska förklaringen går längre. Enligt den angriper handlingen det som gruppen uppfattar som Guds levande tal.
 
-Koranens väsen stod inte alltid klart. Den muʿtazilitiska skolan hävdade att Koranen *var* skapad, en ståndpunkt som under kalifen al-Maʾmūn på 800-talet upphöjdes till statsdoktrin och försvarades med tvångsmakt. Förföljelsen av dem som vägrade ansluta sig – bland dem imam Aḥmad ibn Ḥanbal – befäste den oskapade Koranens teologi som sunnitisk enighet.[^12][^16] Att frågan avgjordes genom en av islams mest dramatiska lärokonflikter visar hur djupt den skär.
+Om vad Koranen är har det också stått strid. Den muʿtazilitiska skolan hävdade att den var skapad, och under kalifen al-Maʾmūn på 800-talet upphöjdes den ståndpunkten till statsdoktrin och försvarades med tvångsmakt. Förföljelsen av dem som vägrade ansluta sig, bland dem imam Aḥmad ibn Ḥanbal, befäste sunniternas enighet om att Koranen är oskapad.[^12][^16] Det blev en av de mest dramatiska lärokonflikterna i islams historia.
 
 ## Det osynliga ordets makt
 
-Erik Gustaf Geijer (1783–1847) varnade 1817 för vad som händer när föraktet för det heliga normaliseras:
+Erik Gustaf Geijer (1783–1847) varnade 1817 för vad som händer när föraktet för det heliga blir vardag:
 
 > Föraktet för det heliga är döden i samhället och upplöser alla band. Ty samhället är självt en förening på god tro; och ingen tro finnes utan tron på det högsta.[^13]
 
-Geijer talade om kristendomen, men iakttagelsen bär längre. När det heliga är levande tal, inte en tankebyggnad, är föraktet mer än ett brott mot samhällsfördraget: ett försök att tysta en röst som fortfarande talar.
+Geijer talade om kristendomen, men iakttagelsen gäller också här. När det heliga är levande tal och inte en tankebyggnad är föraktet mer än ett brott mot samhällsfördraget. Det är ett försök att tysta en röst som fortfarande talar.
 
-Viktor Rydberg fångar något besläktat i *Singoalla*:
+Något liknande finns i Viktor Rydbergs *Singoalla*:
 
 > Med halvt viskande röst, som ljöd högtidlig och hemlighetsfull i det av lampan matt upplysta valvet, talade han om andens herravälde över det lekamliga, om det osynliga ordets makt över seniga armar och trotsiga sinnen, över furstar och herrar, över alla världens härar.[^14]
 
 ## Regnet och hjärtat
 
-Ibn Qayyim återvänder i *al-Wābil al-Ṣayyib* till den liknelse som bär den islamiska recitationstraditionen:
+I *al-Wābil al-Ṣayyib* använder Ibn Qayyim en liknelse som är grundläggande för den islamiska recitationstraditionen:
 
 > Trons kallelse hade verkligen hörts, om den träffat lyhörda öron, och Koranens förmaningar hade verkligen botat, om de mött tomma hjärtan. Och Koranen är lik regnet som ger liv åt jorden, växterna och djuren – så ger Koranen liv åt hjärtana.[^15]
 
-Koranen reciteras – i moskéer, i hem, i bilar på motorvägen, i telefoner som spelar *Sūrat al-Kahf* på fredagsmorgnar. Den faller som regn.
-
-Det var denna verklighet – ett ständigt regn av gudomligt tal, varken bok eller symbol – som brann på Stockholms gator. De som tände elden trodde sig bränna papper. De som såg visste bättre.
-
-Frågan är inte varför reaktionen blev stark. Frågan är om ett samhälle som inte skiljer en bok från en röst förstår vad det bränner.
+Koranen reciteras i moskéer, i hem, i bilar på motorvägen och ur telefoner som spelar *Sūrat al-Kahf* på fredagsmorgnarna. Det var detta gudomliga tal, varken en bok eller en symbol, som angreps med eld på Stockholms gator. De som tände elden trodde att de brände papper. De som såg på visste bättre. Att reaktionen blev stark är inte svårt att förstå. Mindre säkert är om ett samhälle som inte skiljer en bok från en röst förstår vad det bränner.
 
 ---
 

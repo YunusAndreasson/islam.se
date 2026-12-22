@@ -12,55 +12,51 @@ På marknaden i Ukaz bedömde Walīd ibn al-Mughīra de dikter som framfördes i
 
 Nu ville de att han skulle lyssna på det som profeten Muhammed ﷺ reciterade. Den här gången hade de redan bestämt vilket omdöme de önskade sig.
 
-Det var svårare för Walīd att ge dem det än de hade räknat med.
+Men uppgiften var svårare för Walīd än de hade räknat med.
 
 ## Ordets folk
 
-Före Koranen var poesin det arabiska samhällets grundpelare – dess rättsväsende, dess historieskrivning, dess diplomati och dess krig. Vid marknaderna i Ukaz tävlade stammarna med sina qasidor[^1] som andra folk tävlade med svärd. En stams anseende vilade inte enbart på dess krigare utan på dess diktare; en lysande qasida kunde höja en hel släkt, ett smädekväde kunde förgöra en. Poeten var stammens tunga, dess minne, dess vapen i fredstid.
+Före Koranen var poesin en grundval för det arabiska samhället. Den gjorde tjänst i rättsväsendet och diplomatin, den bevarade historien och den var ett medel i krig. På marknaderna i Ukaz tävlade stammarna med sina qasidor[^1] som andra folk tävlade med svärd. En stams anseende hängde på dess diktare och inte bara på dess krigare. En lysande qasida kunde höja en hel släkt, och ett smädekväde kunde förgöra en annan. Poeten förde stammens talan, var dess minne och dess vapen i fredstid.
 
-Att behärska det arabiska versmåttet var inte skönhetssträvan. Det var makt. Varje barn i Hejaz växte upp med örat skolat för metrisk fullkomlighet. Det arabiska örat skilde mellan god och stor dikt med samma skärpa som ett tränat öga skiljer äkta guld från mässing.
+Den som behärskade de arabiska versmåtten hade makt. Varje barn i Hejaz växte upp med örat skolat för metrisk fullkomlighet och lärde sig skilja god dikt från stor lika säkert som ett tränat öga skiljer guld från mässing.
 
-I denna kultur – ett folk vars främsta vapen var det talade ordet – framträdde en text som trotsade varje känd form. Koranen följde inte qasidans versformer. Den saknade genomgående metrum, band sig inte till kända konventioner. Men den var inte heller vanlig prosa; den bar en klangbyggnad och en inre rörelse som varken poeter eller retoriker förmådde inordna. Och texten lade själv ut sin måttstock:
+I denna kultur, där det talade ordet var det främsta vapnet, framträdde en text som inte passade in i någon känd form. Koranen följde inte qasidans versformer, saknade genomgående metrum och band sig inte till kända konventioner. Men den var inte heller vanlig prosa, för den hade en klang och en inre rörelse som varken poeter eller retoriker kunde inordna någonstans. Texten angav själv hur den skulle prövas:
 
 > Och om ni hyser tvivel om vad Vi har sänt ned till Vår tjänare, åstadkom då en sura av samma slag och tillkalla era vittnen, andra än Allah ﷻ, om ni är sannfärdiga.[^2]
 
-Det var inte en from uppmaning. Det var ett tilltal riktat till ett folk som hade gjort ordet till sin livsform.
+För ett folk som hade gjort ordet till sin livsform var detta en utmaning och ingen from uppmaning.
 
 ## Det som krossade allt under sig
 
-De tidiga profetbiografierna bevarar vad som följde.[^3] Walīds stammfränder trängde sig på: ge oss ditt omdöme. Vad är det – poesi, spådom, trollformel? Ge oss ett ord att avfärda det med. Han sökte efter de fack han behärskat i ett halvt sekel av diktarbedömning och fann inga som rymde det han hört. Det var inte poesi. Inte prosa. Inte spådom. Det föll utanför allt han kände till.
+Vad som sedan hände återges i de tidiga profetbiografierna.[^3] Walīds stamfränder trängde sig på och ville ha hans omdöme. Var det poesi, spådom eller trollformler? De behövde ett ord att avfärda det med. I ett halvt sekel hade han bedömt dikter, men inget av de fack han kände till rymde det han nu hade hört. Det var inte poesi, inte prosa och inte spådom.
 
-Hans svar blev en ofrivillig hyllning. Texten ägde, sade han, en sötma och en skönhet som ingenting annat bar. Den krossade allt under sig. Orden föll inte som ett överlagt omdöme. De föll som en erkännelse – mot bättre vetande, mot den egna viljan.
+Hans svar blev en ofrivillig hyllning. Texten hade, sade han, en sötma och en skönhet som ingenting annat hade, och den krossade allt under sig. Det var ett erkännande mot hans egen vilja snarare än ett överlagt omdöme.
 
-Teologen al-Khaṭṭābī, som tre sekler senare samlade de tidiga vittnesmålen, iakttog samma vanmakt hos hela den generation som hörde Koranen för första gången: "Ibland kallade de den poesi, ibland magi – just för att de fann sig oförmögna inför den."[^4] Ordet de slutligen föll tillbaka på var *siḥr*: trolldom. Inte för att de trodde på trolldom. Utan för att arabiskan – det rikaste poetiska språket i deras värld – saknade en beteckning för det de hört. Att kalla något trolldom är att erkänna att det överstiger ens förståelse.
+Teologen al-Khaṭṭābī, som tre sekler senare samlade de tidiga vittnesmålen, fann samma vanmakt hos hela den generation som först hörde Koranen: "Ibland kallade de den poesi, ibland magi – just för att de fann sig oförmögna inför den."[^4] Det ord de till slut tog till var *siḥr*, trolldom. De gjorde det inte för att de trodde på trolldom utan för att arabiskan, det rikaste poetiska språket i deras värld, saknade en beteckning för det de hade hört. Den som kallar något trolldom erkänner att det övergår hans förstånd.
 
-Koranen tvingade inte araberna att byta smak. Den tvingade dem att överge sina invanda indelningar – och lämnade dem utan nya.
+Araberna behövde inte byta smak, men de tvingades överge sina invanda indelningar och fick inga nya i stället.
 
 Just de kunskaper som gjorde Walīd användbar för hövdingarna ställde till det för dem. Skulle han kalla det han hört för poesi måste han också kunna säga vilket slags dikt det var.
 
-## Ordning, inte ordval
+## Ordens ordning
 
-Varför kunde inte ens den främste poeten i sin generation upprepa det han hört? ʿAbd al-Qāhir al-Jurjānī – tusentalets skarpaste retoriker – ägnade sitt livsverk åt den frågan. Hans teori om *naẓm*, kompositionens ordning, visade att innebörden i en arabisk sats inte bara bärs av orden utan av deras uppställning.[^5] Placeringen av ett subjekt, fördröjningen av ett predikat, valet att framskjuta eller hålla tillbaka en satsdel: allt detta skapar mening som det enskilda ordet aldrig bär ensamt. Ett enda ord bär olika tyngd beroende på var det faller i satsen; platsen styr innebörden lika mycket som ordvalet.
+Varför kunde inte ens generationens främsta poeter åstadkomma något liknande? ʿAbd al-Qāhir al-Jurjānī, 1000-talets främste retoriker, ägnade sitt livsverk åt den frågan. Enligt hans teori om *naẓm*, kompositionens ordning, beror innebörden i en arabisk sats på hur orden är uppställda och inte bara på vilka de är.[^5] Det betyder något var subjektet står, om predikatet får dröja och om en satsdel skjuts fram eller hålls tillbaka. Ordets plats i satsen är lika viktig som ordvalet.
 
-I Koranen var denna ordning utan motstycke. Form och innehåll var oskiljaktiga – att ändra ordningen var att ändra innebörden. Att efterhärma Koranens stil krävde därför inte poetisk begåvning utan uppfinningen av en helt ny satsbyggnad. Och en ny ordning är inte längre en kopia.[^6]
+I Koranen var denna ordning utan motstycke. Form och innehåll gick inte att skilja åt, och den som ändrade ordningen ändrade också innebörden. För att efterhärma Koranen räckte det därför inte med poetisk begåvning. Man hade behövt uppfinna en helt ny satsbyggnad, och en text med en ny ordning är inte längre en kopia.[^6]
 
-Al-Jurjānīs analys ger Walīds erfarenhet ett namn. Det han hörde var inte bättre poesi – inte en finare qasida, inte en skickligare poet. Det var en text som verkade enligt andra lagar. Och hans öra, finare stämt än de flestas, uppfattade det omedelbart.
+Al-Jurjānīs analys kan förklara vad Walīd var med om. Han hade inte hört en finare qasida av en skickligare poet. Det var en text som följde andra lagar, och hans öra, som var finare stämt än de flestas, uppfattade det genast.
 
 ## Priset
 
-Men Walīd fördömde Koranen ändå.
+Ändå fördömde Walīd Koranen. Hans stamfränder krävde det, och för honom stod mer på spel än övertygelsen. Han var en av Quraysh ledare, rik och inflytelserik, och en av dem som bar upp den ordning som det nya budskapet hotade. Hade han stått för vad han hört skulle han ha raserat den ställning som han hade byggt upp under ett helt liv.
 
-Hans stammfränder krävde det, och han ägde mer att förlora än sin övertygelse. Han var en av Quraysh ledare – rik, inflytelserik, bärare av den ordning som det nya budskapet hotade. Att erkänna vad han hört skulle ha rasat den ställning han byggt genom ett helt liv.
+Den man som nyss hade vittnat om en skönhet utan like avfärdade därför texten offentligt, inför stammen. De tidiga källorna återger båda uttalandena sida vid sida, det ofrivilliga erkännandet och det beräknande förnekandet.
 
-Så den man som nyss vittnat om en skönhet utan like valde att avfärda texten – offentligt, inför stammen. De tidiga källorna bevarar båda uttalandena sida vid sida: det ofrivilliga erkännandet och den beräknande förnekelsen. Glappet mellan dem är essäns innersta spänning.
+Tolv sekler senare kom Goethe till en liknande slutsats. I *West-östlicher Divan* medgav han att Koranen först stötte bort honom men sedan tvingade honom till vördnad. Dess stil var, skrev han, "sträng, storlagen, fruktansvärd – stundtals sant sublim".[^7] Goethe hade råd att vara ärlig. Ingen stam väntade på hans dom och hans ställning hängde inte på svaret. Han kunde säga vad han tyckte och gå vidare utan att förlora något.
 
-Tolv sekler senare nådde en annan röst samma slutsats, men från andra sidan frihetens gräns. Goethe erkände i *West-östlicher Divan* att Koranen först stötte bort honom men sedan framtvingade vördnad: dess stil var, skrev han, "sträng, storlagen, fruktansvärd – stundtals sant sublim".[^7] Goethe hade lyxen att vara ärlig. Ingen stam väntade på hans dom. Ingen ställning hängde på hans svar. Han kunde ge texten den vördnad den framtvingade – och gå vidare utan att förlora något.
+Vad som skilde dem åt var friheten, inte begåvningen eller modet. Goethe kunde låta sin dom stå, medan Walīd bytte sanningen mot trygghet.
 
-Skillnaden mellan Walīd och Goethe är varken begåvning eller mod. Det är frihet. Goethe kunde låta sin dom stå. Walīd kunde inte – och bytte sanning mot trygghet.
-
-Poesin kapitulerade inför Koranen – det var oundvikligt. Al-Jurjānī visar att det Walīd hörde inte ens tillhörde poetens domän. Men Walīd kapitulerade inför sin stam, och det var ett val. Av de två nederlagen är det andra det som bränner, för det hade inte behövt ske. En mästare hörde sanningen, mätte den med det skarpaste örat i sin generation, och valde sedan att ljuga.
-
-Det valet behöver ingen bekräftelse. Walīd bar det själv.
+Att poesin kapitulerade inför Koranen var oundvikligt. Enligt al-Jurjānīs analys hörde det som Walīd hade lyssnat till inte ens till poesins område. Att Walīd kapitulerade inför sin stam var däremot ett val, och det hade inte behövt ske. Han hade hört sanningen, bedömt den med det säkraste örat i sin generation och valde sedan att ljuga.
 
 [^1]: *Qasīdah* (pl. *qaṣāʾid*): den förislamiska odens standardform, med fast metrum och genomgående slutrim, ofta sjuttio verser eller fler.
 [^2]: Koranen, al-Baqarah 2:23.

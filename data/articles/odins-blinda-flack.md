@@ -8,113 +8,111 @@ imageAlt: "Rakt ned i en gammal stensatt brunn med mossa och ormbunkar i fogarna
 imageCaption: "En gammal gårdsbrunn. Det räcker med en droppe för att spegelbilden ska gå sönder."
 category: "Norden"
 ---
-Ett öga ligger på botten av Mimers brunn. Det har legat där sedan tidernas gryning, pantsatt av den högste guden själv i utbyte mot en klunk av det vatten som bär all visdom och allt förstånd. Episoden tolkas nästan alltid som en historia om kunskapens pris. Odin betalade dyrt och fick vad han sökte.
+Ett öga ligger på botten av Mimers brunn. Det har legat där sedan tidernas gryning, lämnat i pant av den högste guden i utbyte mot en klunk av det vatten som ger all visdom och allt förstånd. Episoden tolkas nästan alltid som en historia om kunskapens pris. Odin betalade dyrt och fick vad han sökte.
 
-Men frågan som sällan ställs är varför just ett öga, och framför allt vad han *inte* offrade.
+Mer sällan frågar någon varför det var just ett öga, och framför allt vad han inte offrade.
 
 ## Bytet vid brunnen
 
-Snorre Sturlason (1179–1241), som nedtecknade myten i *Prosaeddan*, var noga med detaljerna. Brunnen ligger under Yggdrasils andra rot, i jättarnas värld. Den vaktas av Mimer, vars namn, *Mímir*, är besläktat med fornisländskans *minni*: minne, hågkomst.[^1] Brunnen rymmer *visdom och förstånd*. Odin får dricka ur den först efter att ha lämnat sitt öga som pant.
+Snorre Sturlason (1179–1241), som nedtecknade myten i *Prosaeddan*, var noga med detaljerna. Brunnen ligger under Yggdrasils andra rot, i jättarnas värld. Den vaktas av Mimer, vars namn, *Mímir*, är besläktat med fornisländskans *minni*, minne eller hågkomst.[^1] I brunnen finns visdom och förstånd, och Odin får dricka ur den först sedan han har lämnat sitt öga som pant.
 
-Vad slags köp är det? Viktor Rydberg (1828–1895), som ägnade decennier åt att ordna den nordiska mytologin, tydliggjorde dess tankegång:
+Viktor Rydberg (1828–1895), som ägnade decennier åt att ordna den nordiska mytologin, beskrev köpet så här:
 
 > Odin måste underkasta sig stora lidanden och offer för att dricka ur brunnen, och det är som en gåva eller ett lån han därefter mottar den livgivande och själsinspirerade drycken. Över brunnen och dess territorium utövar Mimer oinskränkt kontroll, en auktoritet som gudarna aldrig tycks ha ifrågasatt.[^2]
 
-Nyckelordet: *lån*. Kunskapen byter ägare genom ett reglerat byte. Odin ger bort ett sinnesorgan och får i gengäld en klarare insikt. Han ser sämre med ögonen men klarare med förståndet.
+Rydberg kallar drycken en gåva eller ett lån, och kunskapen byter ägare på bestämda villkor. Odin ger bort ett sinnesorgan och får klarare insikt i gengäld. Han ser sämre med ögonen men bättre med förståndet.
 
-Här blottläggs den blinda fläcken. Odin förlorar *syn*. Han förlorar aldrig *sig själv*. Den mäktige guden stiger ned till brunnen och stiger upp som samma gud, med ett öga färre och en visdom mer. Mimer, *den som minns*, vaktar den ordning som gör kunskapen till ägande: minnet av vem man är, vad man vill, vad man äger.
+Det han förlorar är syn, aldrig sig själv. Den mäktige guden går ned till brunnen och kommer upp som samma gud, ett öga fattigare och en visdom rikare. Det är den blinda fläcken. Mimer, *den som minns*, vaktar en ordning där kunskapen är något man äger, som minnet av vem man är, vad man vill och vad man har.
 
-Invändningen är given: Odin hängde på Yggdrasil nio nätter, genomborrad av ett spjut, offrad "åt sig själv" – borde inte det innebära en grundligare förvandling? Men det offret gäller *runorna*, inte visheten vid brunnen. Även efter hängningen förblir Odin den han var: härskare, kunskapssökare, den som vill veta *mer*.
+Mot detta går det att invända att Odin hängde på Yggdrasil i nio nätter, genomborrad av ett spjut och offrad "åt sig själv". Borde inte det innebära en grundligare förvandling? Men det offret gällde runorna, inte visheten i brunnen. Också efter hängningen är Odin den han var, en härskare och kunskapssökare som vill veta mer.
 
 ## Dårens natt
 
-Den nordiska traditionen är inte blind för kunskapens risker. Hávamál, den eddadikt som talar med Odins egen röst, avtäcker en spricka. Strof 23 mejslar en varning som bryter med byteslogiken:
+Den nordiska traditionen är inte blind för kunskapens risker. I eddadikten Hávamál, som talar med Odins egen röst, finns en varning som går emot byteslogiken. Strof 23 lyder:
 
 > En dåraktig man ligger vaken hela natten och grubblar över allting; trött är han när morgonen kommer, och allt är en börda som förut.[^3]
 
-Versen beskriver inte kunskapsbrist utan oförmåga att *släppa taget*. Dåren grubblar, minns, samlar: ett medvetande som fylls men aldrig tömmer sig.
+Dåren lider ingen brist på kunskap, men han kan inte släppa taget. Han grubblar, minns och samlar, och hans medvetande fylls utan att någonsin tömmas.
 
-Samma dikt fördjupar iakttagelsen några strofer längre fram:
+Längre fram i dikten heter det:
 
 > En man bör vara måttligt vis, men aldrig alltför vis; ty den visaste mannens hjärta är sällan glatt.[^4]
 
-Kunskapen fyller utan att befria. Den nordiska synen erkänner sin egen gräns: bortom ett visst mått föder vetande bara sorg.
+Kunskapen fyller men befriar inte, och bortom ett visst mått ger den bara sorg. Den gränsen känner dikten till.
 
 ## En annan ekonomi
 
-Ibn Qayyim al-Jawziyyah (1292–1350) ställer frågan annorlunda från början. I *al-Fawāʾid* skriver han:
+Ibn Qayyim al-Jawziyyah (1292–1350) börjar i en annan ände. I *al-Fawāʾid* skriver han:
 
 > Den som betraktar det som finns i honom själv av svagheter och brister, och det som finns hos sin Herre av fullkomlighet och majestät – han vet att hans liv inte kan rättas till och hans hjärta inte kan nå fram utom genom att söka sin tillflykt hos sin Herres dörr, och att han är den mest behövande av alla skapade varelser inför sin Herre.[^5]
 
-Där Odin offrar ett sinnesorgan men behåller sitt jag, kräver Ibn Qayyim att den sökande genomskådar jagets anspråk. Kunskap som leder till Skaparen – *baṣīrah*, den inre syn som Koranen talar om – börjar först när frågan ställs skarpt inåt, på ett sätt som brunnen vid Yggdrasil aldrig kräver. Inte "vad kan jag förvärva?" utan "hur fattig är jag inför min Herre?"
+Odin offrar ett sinnesorgan men behåller sitt jag. Ibn Qayyim kräver att den sökande genomskådar jagets anspråk. Koranen talar om *baṣīrah*, den inre synen, och den kunskap som leder till Skaparen börjar först när frågan "vad kan jag förvärva?" byts mot "hur fattig är jag inför min Herre?" Den frågan behöver ingen ställa sig vid brunnen under Yggdrasil.
 
-Koranen anvisar denna rörelse. Allah ﷻ säger: "Och i era egna själva – ser ni inte?"[^6] Att se in i sig själv är här ingen mystisk resa utan en uppmaning att se det uppenbara som människan ständigt flyr: sin svaghet, sitt beroende, sin dödlighet.
+I Koranen säger Allah ﷻ: "Och i era egna själva – ser ni inte?"[^6] Någon mystisk resa är det inte fråga om. Människan uppmanas att se det uppenbara som hon ständigt flyr: sin svaghet, sitt beroende och sin dödlighet.
 
-Ibn al-Jawzī (d. 1201), Bagdads lärdomsman, skriver i *Ṣayd al-Khāṭir*:
+Ibn al-Jawzī (d. 1201), en av Bagdads lärde, skriver i *Ṣayd al-Khāṭir*:
 
 > Den som begrundar sig själv en dag – med en sanningssökares begrundan – ställer sig till svars innan han ställs till svars, och väger sig själv innan han vägs.[^7]
 
-Kunskapen kräver *muḥāsabah*, självrannsakan: att väga sig själv, pröva sina motiv. Det gör Odin aldrig vid Mimers brunn. Aldrig frågar han om den som dricker förtjänar drycken, eller om själva törsten är en slöja.
+Kunskapen kräver *muḥāsabah*, självrannsakan, att man väger sig själv och prövar sina motiv. Det gör Odin aldrig vid Mimers brunn. Han frågar inte om den som dricker förtjänar drycken, eller om törsten i sig skymmer något för honom.
 
 ## Det glömda jaget
 
-Koranen tecknar relationen mellan kunskap och själv med en ordning utan motsvarighet i den nordiska traditionen. I sura *al-Ḥashr* säger Allah ﷻ:
+I Koranen hänger kunskapen och jaget ihop på ett sätt som saknar motsvarighet i den nordiska traditionen. I sura *al-Ḥashr* säger Allah ﷻ:
 
 > Och var inte som dem som glömde Allah ﷻ, så att Han lät dem glömma sig själva. Dessa är de ogudaktiga.[^8]
 
-Versens byggnad är dess argument. Den som glömmer Gud glömmer sig själv. Men detta är en annan glömska än Hávamáls dåres. Dåren vrider och vänder, hopar och bevarar. Koranens glömska är djupare: den som vänder sig bort från det som överskrider jaget förlorar tillgången till sitt eget inre. Inte sitt minne utan sin verklighet.
+Den som glömmer Gud glömmer sig själv. Dåren i Hávamál har ett annat bekymmer. Han vrider och vänder på allt och släpper ingenting. Koranens glömska går djupare. Den som vänder sig bort från det som är större än jaget förlorar tillgången till sitt eget inre. Minnet har han kvar, men inte sin verklighet.
 
-Harry Martinson grep den glömskan i *Aniara*: "Jag frågade mig själv men glömde svara. / Jag drömde mig ett liv men glömde vara."[^9]
+Harry Martinson skrev i *Aniara*: "Jag frågade mig själv men glömde svara. / Jag drömde mig ett liv men glömde vara."[^9]
 
-Ordningen är inte tillfällig. Om det djupaste i människan är att hon är skapad – beroende, ändlig, given – kan hon bara känna sig själv genom att känna den hon skapades av. Ta bort den referenspunkten och självkännedomen förlorar sin måttstock.
+Ordningen i versen är ingen tillfällighet. Om det djupaste i människan är att hon är skapad, och därmed beroende och ändlig, kan hon bara lära känna sig själv genom att känna den som skapade henne. Utan honom har självkännedomen ingen måttstock.
 
-I den nordiska traditionen är minnet kunskapens bevarare: Mimer vaktar brunnen; det man dricker tillförs det man redan är. I Koranens kunskapslära är en riktad glömska kunskapens *förutsättning*: att glömma sin förträfflighet, sin suveränitet, sin självtillräcklighet. Först den som upphör att fylla rummet med sig själv kan höra något annat.
+I den nordiska traditionen bevarar minnet kunskapen. Mimer vaktar brunnen, och det man dricker läggs till det man redan är. I Koranens kunskapslära finns det tvärtom något som människan måste glömma för att kunna lära sig, nämligen sin förträfflighet, sin suveränitet och sin självtillräcklighet. Så länge hon fyller rummet med sig själv kan hon inte höra något annat.
 
-Ibn Qayyim preciserar:
+Ibn Qayyim beskriver den självkännedomen i tre motsatspar:
 
 > Den som känner sig själv genom svaghet känner sin Herre genom styrka. Den som känner sig själv genom oförmåga känner sin Herre genom makt. Den som känner sig själv genom ringhet känner sin Herre genom ära.[^10]
 
-Kunskapen rör sig här inte uppåt som i Odins klättring. Den rör sig *nedåt*: genom tilltagande insikt om den egna svagheten, tills jaget krymper. I det krympta jaget öppnar sig en kunskap som aldrig hade rymts i ett jag redan mättat av sig självt. Ibn Qayyim kallar detta *ʿubūdiyyah*: tjänarskap. Inte att jaget upphör utan att det finner sin rätta plats, som skapad varelse inför sin Skapare.
+Odin klättrar uppåt. Hos Ibn Qayyim går vägen nedåt. Människan ser sin egen svaghet allt tydligare, tills jaget krymper och det blir plats för en kunskap som inte hade rymts förut. Ibn Qayyim kallar detta *ʿubūdiyyah*, tjänarskap. Jaget upphör inte, men det finner sin rätta plats, som skapad varelse inför sin Skapare.
 
-Al-Māwardī (974–1058), juristen och etikern, skrev i *Adab al-Dunyā wa-l-Dīn*:
+Al-Māwardī (974–1058), jurist och etiker, skrev i *Adab al-Dunyā wa-l-Dīn*:
 
 > Den ödmjuke bland kunskapssökarna besitter mest kunskap, liksom den lågläntaste platsen samlar mest vatten.[^11]
 
-Kunskapen samlas inte hos den som klättrar högst, Odin på Yggdrasils stam, utan i myren nedanför, där marken är mättad och stilla.
+I den bilden finns kunskapen i myren, där marken är mättad och stilla, och inte hos den som har klättrat högst, som Odin på Yggdrasils stam.
 
-Den franska filosofen Simone Weil (1909–1943) kom dit genom en helt annan väg. Hon gav det ett namn: *décréation*, att det skapade töms på sina anspråk, inte för att förintas utan för att kunna ta emot.[^12] Men Weils tömning förblir en viljeakt; jaget *beslutar* att träda åt sidan. Hos Ibn Qayyim upptäcker jaget sin litenhet ställt inför uppenbarelsen; det är skillnaden mellan en generös reträtt och ett obönhörligt erkännande.
+Den franska filosofen Simone Weil (1909–1943) kom till något liknande på en helt annan väg. Hon kallade det *décréation*, att det skapade töms på sina anspråk för att kunna ta emot.[^12] Men hos Weil är tömningen en viljeakt, där jaget beslutar att träda åt sidan. Hos Ibn Qayyim upptäcker jaget hur litet det är när det ställs inför uppenbarelsen. Det ena är en generös reträtt, det andra ett erkännande som inte går att komma undan.
 
-Dag Hammarskjöld trängde samman det i *Vägmärken*: "Jag är kärlet. Guds är drycken. Och Gud den törstande."[^13] Vid Mimers brunn dricker guden; i Hammarskjölds bild är människan kärlet och Gud den som dricker.
+Dag Hammarskjöld skrev i *Vägmärken*: "Jag är kärlet. Guds är drycken. Och Gud den törstande."[^13] Också vid Mimers brunn är det en gud som dricker, men hos Hammarskjöld är människan kärlet.
 
 ## Strindberg vid kunskapens höjder
 
-I den svenska tanketraditionen framträder en annan linje. August Strindberg skildrar i *Inferno* sitt eget val:
+Andra i den svenska tanketraditionen står närmare Odin. August Strindberg skildrar i *Inferno* sitt eget val:
 
 > Ställd i valet mellan kärlek och vetande, hade jag bestämt mig för att söka nå kunskapens höjder, och i det jag brände å båle min tillgivenhet, glömde jag det oskyldiga offret för min ärelystnad eller min kallelse.[^14]
 
-*Nå kunskapens höjder.* Strindberg stiger uppåt, erövrar, offrar mänskliga band på ambitionens bål. Men det offrade är aldrig Strindberg själv. Det oskyldiga offret, kärleken, de andra, är en kostnad i det köp som gör honom till den han vill vara.
+Strindberg vill nå höjderna och offrar banden till andra människor på ambitionens bål. Sig själv offrar han aldrig. Kärleken och de andra är kostnaden i det köp som gör honom till den han vill vara.
 
-Erik Gustaf Geijer (1783–1847) rörde sig i samma spår:
+Erik Gustaf Geijer (1783–1847) tänkte i liknande banor:
 
 > En blott överlämnad, om ock riklig, kunskap är ej därför fruktbärande. Därtill fordras, att den på ett levande sätt skall vara tillägnad, genomlevd, prövad, fostrad av inre och yttre erfarenhet till en frukt för livet.[^15]
 
-Kunskapen ska vara "genomlevd", men Geijer föreskriver tillägnan – Odins modell i civiliserad tappning, utan att kräva ödmjukhet inför det man lär sig.
+Kunskapen ska vara "genomlevd", men det Geijer föreskriver är att man tillägnar sig den. Det är Odins modell i civiliserad tappning, utan krav på ödmjukhet inför det man lär sig.
 
-Men inte alla svenska röster följde samma linje. Zacharias Topelius varnade i *Stjärnornas kungabarn*:
+Men det fanns andra röster. Zacharias Topelius varnade i *Stjärnornas kungabarn*:
 
 > Det är högmod. En half människa är ett oting. Hvarken falk eller dufva, du är en gökunge, lagd i en annans bo, och vill flyga med örnvingar.[^16]
 
-Och August Blanche drog den yttersta slutsatsen: "Den som litar på sig sjelf, hädar Gud!"[^17]
+August Blanche gick ännu längre: "Den som litar på sig sjelf, hädar Gud!"[^17]
 
 ## Två brunnar
 
-Båda traditionerna ställer samma fråga: vad kostar kunskap? Svaren är väsensskilda.
+Båda traditionerna frågar vad kunskap kostar, men de ger helt olika svar. Vid Mimers brunn betalar den sökande med syn. Han förlorar ett sätt att se världen och får ett annat av Mimer, som bevarar minnena. Jaget är orört.
 
-Vid Mimers brunn betalar den sökande med syn. Han förlorar ett sätt att se världen och får ett annat, syn mot insikt, förvaltad av Mimer, den som bevarar minnen. Jaget förblir intakt.
+I den islamiska traditionen betalar han med sina anspråk, med övertygelsen om att han räcker till själv. Den som kände Allah ﷻ, skriver Ibn Qayyim, "såg sig inte annat än med bristens öga", *ʿayn al-nuqṣān*.[^18] Odin lämnar ifrån sig ett öga för att se bättre. Också den som känner Allah ﷻ ser tydligare, men det han ser är sin egen brist.
 
-I den islamiska traditionen betalar den sökande med anspråk, med själva övertygelsen om sin egen tillräcklighet. Det som offras är jagets föreställning om sig självt. Den som kände Allah ﷻ, skriver Ibn Qayyim, "såg sig inte annat än med bristens öga" – *ʿayn al-nuqṣān*.[^18] Formuleringen vänder Odins offer. Odin förlorar ett öga för att se bättre. Den som känner Allah ﷻ ser sig själv *tydligare*; det den ser är brist.
-
-Koranen uttrycker denna skillnad i en enda vers: "Sök hjälp genom tålamod och bön. Och det är sannerligen en svår sak – utom för de ödmjuka."[^19] Kunskapens verkliga svårighet ligger inte i priset man betalar. Den ligger i den ödmjukhet som krävs för att ta emot.
+Svårare än att betala är att ha den ödmjukhet som krävs för att ta emot. Koranen säger: "Sök hjälp genom tålamod och bön. Och det är sannerligen en svår sak – utom för de ödmjuka."[^19]
 
 ---
 

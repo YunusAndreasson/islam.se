@@ -1,7 +1,7 @@
 ---
 title: "Vad är Koranen? Islams heliga skrift förklarad"
 question: "Vad är Koranen?"
-description: "Koranen är islams heliga skrift – men vad gör den unik bland religiösa texter? Om uppenbarelsen i Hira, de 114 surorna och varför ingen kan efterlikna den."
+description: "Om hur Koranen började uppenbaras i grottan Hira år 610, hur den blev en bok med 114 suror och varför muslimer menar att ingen kan efterlikna den."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-10-17T00:00:00Z"
 keywords:
@@ -56,28 +56,28 @@ essays:
 
 **Koranen är islams heliga skrift: Guds eget tal (*kalām Allāh*), uppenbarat på arabiska för profeten Muhammed genom ärkeängeln Jibrīl (Gabriel) under cirka 23 år.** Den består av 114 kapitel (*suror*) och drygt 6 000 verser (*āyāt*), och är för muslimer den slutgiltiga vägledningen från Gud till mänskligheten.
 
-## Vad betyder ordet "Koran" – och vad är den egentligen?
+## Vad betyder ordet Koranen?
 
-Ordet *qurʾān* kommer från det arabiska verbet *qaraʾa*, "att läsa" eller "att recitera". Det allra första ord som uppenbarades var just befallningen att läsa:
+Ordet *qurʾān* kommer från det arabiska verbet *qaraʾa*, "att läsa" eller "att recitera". Det allra första ord som uppenbarades var befallningen att läsa:
 
 > LÄS I din Herres namn, Han som har skapat -
 > — Koranen 96:1
 
-För de klassiska lärda är Koranen inte en bok *om* Gud, utan Guds eget, oskapade tal nedsänt i ord och mening. Den andra suran inleds med ett anspråk som få andra skrifter reser:
+För de klassiska lärda är Koranen Guds eget, oskapade tal, nedsänt till både ordalydelse och innebörd. Den andra suran inleds med ett anspråk som få andra skrifter reser:
 
 > DENNA Skrift - här råder inget tvivel - är en vägledning för dem som fruktar Gud och ständigt har Honom för ögonen
 > — Koranen 2:2
 
 ![Uppslag ur en handskrift med stor svart kufisk skrift på ljust papper, med guldornament i marginalerna och guldfält med rubriker överst på båda sidorna.](../../apps/web/src/assets/images/inline/koranhandskrift-al-fatiha-al-baqara-kufisk.webp "Uppslag ur en koranhandskrift i kufisk skrift från Iran, sent 1000-tal. Till höger al-Fātiha, till vänster början av den andra suran: Denna Skrift – här råder inget tvivel. Khalili Collections.")
 
-## Hur uppenbarades Koranen för Muhammad?
+## Hur uppenbarades Koranen för Muhammed?
 
-Uppenbarelsen började år 610 e.Kr., när Muhammed drog sig undan i grottan Hira utanför Mecka och Jibrīl kom till honom med de första verserna. Till skillnad från en bok som skrivs på en gång sändes Koranen ned steg för steg under omkring 23 år, först i Mecka, sedan i Medina, i takt med de frågor och händelser som det unga samfundet mötte. Nedsändningen knyts särskilt till Ramadan och *Laylat al-Qadr* (Maktens natt):
+Uppenbarelsen började år 610 e.Kr., när Muhammed hade dragit sig undan till grottan Hira utanför Mecka och Jibrīl kom till honom med de första verserna. Koranen sändes sedan ned steg för steg under omkring 23 år, först i Mecka och därefter i Medina, i takt med de frågor och händelser som det unga samfundet ställdes inför. Nedsändningen knyts särskilt till ramadan och *Laylat al-Qadr* (Maktens natt):
 
 > För att ge människorna vägledning [inleddes] i månaden Ramadan uppenbarelsen av Koranen i vilken vägledningen klargörs och en måttstock ges med vilken rätt kan mätas och skiljas från orätt.
 > — Koranen 2:185
 
-Att uppenbarelsen kom i delar var ingen brist. Gud gav människorna vägledning allteftersom situationerna uppstod, i stället för en färdig lagbok på en gång.
+Att uppenbarelsen kom i delar var ingen brist. Människorna fick vägledning av Gud allteftersom situationerna uppstod, i stället för en färdig lagbok på en gång.
 
 ## Hur blev Koranen den bok vi har i dag?
 
@@ -86,20 +86,20 @@ Redan under profetens livstid memorerades varje uppenbarelse av *huffāz* (de so
 > Det är Vi som har uppenbarat denna Koran steg för steg och Vi skall helt visst slå vakt om den!
 > — Koranen 15:9
 
-Den *mushaf* som en muslim öppnar i dag är, ord för ord, samma text som reciterades i Medina.
+Den *mushaf* som en muslim öppnar i dag innehåller ord för ord den text som reciterades i Medina.
 
 ## Vad handlar Koranen om?
 
-Koranens huvudtema är *tawhīd*, Guds absoluta enhet, och kring det ordnas allt annat: berättelser om tidigare profeter som Abraham, Moses, Jesus och Maria, lagar om bön, fasta och rättvisa, skildringar av domedagen och livet efter detta, samt uppmaningar till tålamod och tacksamhet. Koranen kallar sig själv *hudā* (vägledning) och *furqān* (det som skiljer rätt från orätt). Den klassiska traditionen betonar att hela bokens syfte är att kalla människan från att dyrka det skapade till att dyrka enbart Skaparen.
+Koranens huvudtema är *tawhīd*, Guds absoluta enhet, och allt annat knyter an till det: berättelser om Maria och om tidigare profeter som Abraham, Mose och Jesus, lagar om bön, fasta och rättvisa, skildringar av domedagen och livet efter detta, samt uppmaningar till tålamod och tacksamhet. Koranen kallar sig själv *hudā* (vägledning) och *furqān* (det som skiljer rätt från orätt). Den klassiska traditionen betonar att hela bokens syfte är att kalla människan från att dyrka det skapade till att dyrka enbart Skaparen.
 
 ## Varför kallas Koranen ett mirakel som inte kan efterliknas?
 
-Islams centrala bevis för att Koranen kommer från Gud är dess *iʿjāz*, dess oöverträffbarhet. Boken utmanar öppet sina kritiker att framställa något likvärdigt:
+Det främsta beviset för att Koranen kommer från Gud är enligt islam dess *iʿjāz*, dess oöverträffbarhet. Boken utmanar öppet sina kritiker att framställa något likvärdigt:
 
 > Om människor och osynliga väsen i samarbete försökte åstadkomma något som skulle kunna jämföras med denna Koran, skulle de misslyckas, även om de gav varandra all hjälp!
 > — Koranen 17:88
 
-Vid sidan av den språkliga utmaningen står ett inre argument: en skrift som vuxit fram bit för bit under mer än två decennier borde rimligen rymma motsägelser.
+Till den språkliga utmaningen kommer ett argument om innehållet: en skrift som vuxit fram bit för bit under mer än två decennier borde rimligen innehålla motsägelser.
 
 > Ägnar de ingen eftertanke åt det som Koranen [innehåller]? De skulle säkert ha funnit många motsägelser i den, om den inte varit från Gud.
 > — Koranen 4:82
@@ -113,4 +113,4 @@ Koranen reciteras dagligen i bönen, memoreras i sin helhet av *huffāz* och stu
 > De bästa av er är de som lär sig Koranen och lär ut den.
 > — Sahīh al-Bukhārī 5027
 
-Att tro på Koranen innebär att läsa den, förstå den och handla efter den. Recitationen är början på det arbetet.
+Att tro på Koranen innebär att läsa den, förstå den och handla efter den.

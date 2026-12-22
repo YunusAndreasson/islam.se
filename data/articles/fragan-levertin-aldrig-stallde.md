@@ -10,29 +10,29 @@ Oscar Levertin (1862–1906) skrev 1898 en mening som sammanfattar den svenska h
 
 > Verkligheten kan kanske undvara religion, men säkert ej religiositet.[^1]
 
-Levertin visste vad han talade om. Som litteraturhistoriker, och som jude i det protestantiska Sverige, hade han den utomståendes blick. Han studerade Lucretius – den antike materialisten som försökte befria människan från gudsfruktan – och fann att Lucretius själv var genomsyrad av det han ville avskaffa. Levertin konstaterade:
+Levertin hade den utomståendes blick, både som litteraturhistoriker och som jude i det protestantiska Sverige. Han studerade Lucretius, den antike materialisten som försökte befria människan från gudsfruktan, och fann att Lucretius själv var genomsyrad av det han ville avskaffa:
 
 > Det är denna religiositet utan religion, denna svärmiska världskult, som Lucretii metafysiska styrka ligger.[^2]
 
-Iakttagelsen löper som en underjordisk ström genom svensk idéhistoria. Ellen Key ville att skolan skulle "dana religiositet utan att bibringa tron på en absolut religion".[^3] Nathan Söderblom gav den världsomspännande räckvidd:
+Tanken återkommer i svensk idéhistoria. Ellen Key ville att skolan skulle "dana religiositet utan att bibringa tron på en absolut religion".[^3] Nathan Söderblom lät den gälla hela världen:
 
 > I oändlighetskänslan och idealdriften rinner religionens källsprång fram på vår jord – ur tillvarons gudomliga innandöme.[^4]
 
 ## Landskapet efter Gud
 
-Hundratjugo år senare har Levertins åtskillnad blivit svensk normalitet. 2015 intervjuade David Thurfjell ett hundratal svenskar: omkring 80 procent avvisade organiserad religion, medan en majoritet uppgav sig vara öppna för "andlighet" och "tro".[^5] Pew Research bekräftade bilden: 36 procent av svenska vuxna tror på "någon form av gudomlig makt eller andlig kraft".[^6]
+Hundratjugo år senare är Levertins åtskillnad mellan religion och religiositet det normala i Sverige. År 2015 intervjuade David Thurfjell ett hundratal svenskar. Omkring 80 procent avvisade organiserad religion, medan en majoritet uppgav sig vara öppna för "andlighet" och "tro".[^5] Enligt Pew Research tror 36 procent av de vuxna svenskarna på "någon form av gudomlig makt eller andlig kraft".[^6]
 
-Vad är det som överlever? Den svenska traditionen svarar samstämmigt: en oändlighetslängtan, en aning om att verkligheten rymmer ett djup det världsliga inte uttömmer. Söderblom kallade det "oändlighetskänsla" och skilde det från uppenbarelsereligion. Key förlade det djupare ännu: i "människonaturens egna djup".[^7]
+Det som finns kvar beskrivs i den svenska traditionen på ungefär samma sätt, som en längtan efter det oändliga och en aning om att det världsliga inte är allt. Söderblom kallade det "oändlighetskänsla" och skilde det från uppenbarelsereligion. Key sökte det ännu längre in, i "människonaturens egna djup".[^7]
 
-Men Levertin frågar aldrig *varifrån* känslan kommer. Varför skulle en slumpmässig, jordisk varelse bära en medfödd längtan efter det oändliga? Den islamiska traditionen griper tag just där.
+Men Levertin frågar aldrig varifrån känslan kommer. Varför skulle en jordisk varelse som har blivit till av en slump ha en medfödd längtan efter det oändliga? På den frågan har den islamiska traditionen ett svar.
 
 ## Fiṭrah: törsten som bevisar källan
 
-En koranisk vers slår an tonen:
+I Koranen heter det:
 
 > Ägna hela ditt jag åt religionen som en sann *ḥanīf*![^24] Den är Allahs ﷻ naturliga väg som Han ingjutit i människorna. Ingen förändring skall ske i Allahs ﷻ skapelse.[^8]
 
-*Fiṭrah* – här översatt "naturlig väg" – betecknar den medfödda konstitution varje människa bär: en orientering mot sin Skapare som föregår all uppfostran och kultur. Anspråket är antropologiskt, djupare än ett teologiskt antagande. Profeten Muḥammad ﷺ formulerade det i en berömd *ḥadīth*:
+*Fiṭrah*, här översatt med "naturlig väg", är den konstitution som varje människa föds med. Redan före all uppfostran och kultur är hon riktad mot sin Skapare. Det är ett påstående om människans natur och mer än ett teologiskt antagande. Profeten Muḥammad ﷺ sade i en berömd *ḥadīth*:
 
 > Varje barn föds med *fiṭrah*; det är föräldrarna som gör det till jude, kristen eller zoroastrier.[^9]
 
@@ -40,68 +40,65 @@ Ibn Kathīr (ca. 1300–1373) anför en profettradition där Gud själv talar:
 
 > Jag skapade Mina tjänare som rättriktade, men djävlarna förledde dem bort från deras religion.
 
-Modern kognitionsforskning styrker bilden: Justin Barrett fann att barn i alla undersökta kulturer spontant utvecklar gudsbegrepp oberoende av uppfostran.[^10]
+Kognitionsforskaren Justin Barrett fann att barn i alla undersökta kulturer spontant utvecklar gudsbegrepp, oberoende av uppfostran.[^10]
 
-Albert Einstein vittnade om samma erfarenhet:
+Albert Einstein beskrev en liknande erfarenhet:
 
 > Människor, växter eller kosmiskt stoft – vi rör oss alla efter en gåtfull melodi som anslås i fjärran av en osynlig spelman.[^11]
 
-Den osynlige spelmannen – *fiṭrah* utan etikett.
+Han ger den inget namn, men den liknar det som den islamiska traditionen kallar *fiṭrah*.
 
-Ibn Taymiyyah (1263–1328) blottlägger grunden: "*Fiṭrah* är det som hjärtat skapades för – kärleken till Gud."[^12] Han driver tanken till sin spets:
+Ibn Taymiyyah (1263–1328) skriver: "*Fiṭrah* är det som hjärtat skapades för – kärleken till Gud."[^12] I *al-Īmān* går han längre:
 
 > Kunskap om sanningen medför kärlek till den, och kunskap om falskheten medför avsky för den, på grund av det som finns i *fiṭrah* av kärlek till sanningen.[^13]
 
-*Fiṭrah* svarar på sanningen som strängen svarar på tonen.
+Hjärtat svarar på sanningen som strängen svarar på tonen.
 
-## Den fråga ingen ställde
+## Två ljus
 
-Levertin nöjer sig med slutsatsen att religiositet utan religion räcker. Ibn Qayyim (1292–1350) vänder den. Han visar hur uppenbarelse och medfödd insikt samverkar:
+Levertin nöjer sig med slutsatsen att religiositet utan religion räcker. Ibn Qayyim (1292–1350) kommer till den motsatta. Han visar hur uppenbarelsen och det medfödda samverkar:
 
 > Uppenbarelsens ljus förenades med *fiṭrah*s ljus – ljus på ljus – så att hjärtat nära nog talar sanning även utan att ha hört ett ord.[^14]
 
-*Nära nog*: *fiṭrah* allena kommer nära men når inte ända fram.
+Det står *nära nog*. På egen hand kommer *fiṭrah* nära men når inte ända fram.
 
-I *al-Wābil al-Ṣayyib* sätter han ord på vad som inträder utan den andra ljuskällan:
+I *al-Wābil al-Ṣayyib* beskriver han hjärtat utan den andra ljuskällan:
 
 > I hjärtat finns en tomhet och en brist som absolut ingenting kan fylla utom åminnelsen av Gud.[^15]
 
-Pascal beskrev, utan tillgång till Ibn Qayyim, en "oändlig avgrund" i människan som "bara kan fyllas av Gud själv".[^16]
-Den svenska hållningen svarar: inget. Törsten är sitt eget mål.
+Pascal, som inte hade tillgång till Ibn Qayyim, beskrev en "oändlig avgrund" i människan som "bara kan fyllas av Gud själv".[^16] Enligt den svenska hållningen behöver den inte fyllas av något. Där är törsten sitt eget mål.
 
-Men Söderblom själv kunde inte stanna vid känslan. "Vissheten om lefvande Gud vinna vi genom att äga delaktighet i Guds lif..."[^17] Uppenbarelse, skriver han, "säger att människan är mottagande, att Gud meddelar sig själf".[^18] Hans egen trestegsmodell – oändlighetskänsla, idealdrift, uppenbarelsereligion – bildar en kedja där varje steg föder nästa. Att stanna vid det andra är, inom hans egen logik, att bryta den rörelse han själv tecknat.
+Men Söderblom själv kunde inte stanna vid känslan. "Vissheten om lefvande Gud vinna vi genom att äga delaktighet i Guds lif..."[^17] Uppenbarelse, skriver han, "säger att människan är mottagande, att Gud meddelar sig själf".[^18] Hans modell har tre steg, oändlighetskänsla, idealdrift och uppenbarelsereligion, och varje steg leder till nästa. Den som stannar vid det andra avbryter, enligt hans egen logik, den rörelse han har beskrivit.
 
 ## Det steg som inte tas
 
-Strindberg fångar spänningen i en enda mening i *Inferno*:
+Strindberg skriver i *Inferno*:
 
 > Religionen skall sålunda återkomma, men under andra former [...] Från ateism till Swedenborg tycks det bara vara ett steg![^19]
 
-Bara ett steg. Den religiösa driften kan inte utplånas, bara omstyras. Ateism vänder blicken; blicken återvänder. Vad gör man med den drift som vägrar dö?
-
-Till den frågan svarar Koranen:
+Den religiösa driften går inte att utplåna, bara att styra om. Ateisten vänder bort blicken, men den återvänder. Var driften kan komma till ro säger Koranen:
 
 > Visst är det i Allahs ﷻ åminnelse som hjärtan finner ro.[^20]
 
-*Ṭumaʾnīnah* – att finna ro, att komma till vila. Hjärtat stannar. Det slutar söka.
+*Ṭumaʾnīnah* är att finna ro, att komma till vila. Hjärtat slutar söka.
 
-Dan Andersson – kolaren, diktaren – uttryckte det med enkel brådska: "Häda inte! När ni fått nog av Gud då är ni förlorad."[^21] En mening som varken Levertin eller Key kunde ha skrivit: den förutsätter att förlusten är verklig, att det som avvisas inte är en känsla utan en förbindelse. Den svenska hållningen – att erkänna religiositeten men inte ta steget fullt ut – är ärlig; man vägrar bekänna mer än man erfar. Men inom *fiṭrah*s logik pekar religiositeten bortom sig själv, som törst pekar mot vatten. Att stanna vid törsten utan att söka källan är inte oärlighet – det är en ofullbordad resa.
+Dan Andersson, kolare och diktare, skrev: "Häda inte! När ni fått nog av Gud då är ni förlorad."[^21] Det kunde varken Levertin eller Key ha skrivit. Orden förutsätter att förlusten är verklig och att det man avvisar är en förbindelse, inte en känsla. Den svenska hållningen, att erkänna religiositeten men inte ta steget fullt ut, är ärlig, för man vägrar att bekänna mer än man erfar. Men enligt läran om *fiṭrah* visar religiositeten mot något annat än sig själv, som törsten visar att det behövs vatten. Den som stannar vid törsten utan att söka källan är inte oärlig, men han har inte gått hela vägen.
 
 ## Oljan utan veke
 
-Den subtilaste formuleringen finns hos Ibn Qayyim i *al-Fawāʾid*:
+I *al-Fawāʾid* liknar Ibn Qayyim hjärtat vid en lampa:
 
 > Hjärtats rena lampor, i sin ursprungliga *fiṭrah*, lyser redan innan uppenbarelsen: deras olja ger nära nog sken av sig själv.[^22]
 
-"Nära nog." Oljan ger sken men behöver veken. *Fiṭrah* strålar men behöver riktning. Levertins religiositet utan religion är oljan utan veken: riktig, verklig, strålande – men utan den tändpunkt som förvandlar potential till ljus.
+"Nära nog", står det också här. Oljan ger sken men behöver veken, och *fiṭrah* lyser men behöver riktning. Levertins religiositet utan religion är oljan utan veken. Den är verklig och ger sken, men den saknar det som kan tända den.
 
-En koranisk vers bär hela argumentet:
+Koranen säger var tecknen finns:
 
 > Vi skall visa dem Våra tecken vid horisonten och inom dem själva, till dess det står klart för dem att detta är sanningen.[^23]
 
-Tecknen finns på två ställen: *vid horisonten* och *inom dem själva*. Den yttre världen och den inre – vetenskap och *fiṭrah*. Men ett tecken som bara pekar på sig självt har upphört att vara tecken; det har blivit dekoration.
+Tecknen finns både *vid horisonten* och *inom dem själva*, i den yttre värld som vetenskapen undersöker och i den inre, i *fiṭrah*. Men ett tecken som bara pekar på sig självt är inte längre ett tecken utan en dekoration.
 
-Söderblom förstod det. Strindberg anade det. Levertin noterade det – och stannade. Den svenska kulturen har sedan dess levt i den hållning hans formulering stadfäste: medveten om törsten, misstänksam mot källan.
+Söderblom gick vidare till uppenbarelsen. Levertin stannade vid religiositeten, och den svenska kulturen har sedan dess levt i den hållning som hans formulering slog fast, medveten om törsten men misstänksam mot källan.
 
 ---
 

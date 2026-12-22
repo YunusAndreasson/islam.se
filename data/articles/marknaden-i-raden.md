@@ -3,7 +3,7 @@ title: "Ska moskén tala om hur du ska rösta?"
 publishedAt: "2026-09-18T18:42:56.565Z"
 wordCount: 2875
 qualityScore: 8.7
-description: "Veckan efter valet anklagades moskéerna från två håll för att ha styrt väljarna. Traditionen förbjuder inte politik i moskén; Profetens ﷺ moské var styrelsens säte. Den drar gränsen vid marknadernas tumult, och varningen står i samma hadith som befaller raka rader."
+description: "Veckan efter valet anklagades moskéerna från två håll för att ha styrt väljarna. Traditionen förbjuder inte politik i moskén, och Profetens ﷺ moské var styrelsens säte. Gränsen går vid marknadernas tumult, och varningen för det står i samma hadith som befaller raka rader."
 category: "Samhälle"
 imageAlt: "Två män står axel mot axel i böneraden, den ene i gul varseljacka och den andre i mörk kavaj."
 imageCaption: "Före fredagsbönen sluter sig raden."
@@ -14,73 +14,71 @@ Innan bönen började gick Guds sändebud ﷺ genom raderna, från den ena ända
 
 Än i dag brukar imamen vända sig om före bönen och säga *istawū*, stå jämnt. Ordet är så välbekant att knappt någon hör det.
 
-## Två anklagelser, en fredag
+## Anklagelser från två håll
 
-Fredagen den 18 september var valet fem dagar gammalt. Det var avgjort, men landet hade ännu ingen regering. Då sade Jimmie Åkesson inför pressen:
+Fredagen den 18 september, fem dagar efter valet, var utgången avgjord, men landet hade ännu ingen regering. Då sade Jimmie Åkesson inför pressen:
 
 > Mycket tyder på att Vänsterpartiet kanske primärt, men också Socialdemokraterna, har varit väldigt bra på att mobilisera de islamistiska rösterna som tidigare hade andra partier att rösta på men nu har valt att rösta på Vänsterpartiet och möjligen Socialdemokraterna.[^3]
 
-Redan i valrörelsens sista vecka hade han sagt att partierna på andra sidan mobiliserade i moskéer.[^4] Anklagelsen gäller väljarna och deras skäl, men den pekar ut ett rum. Samma rum pekades ut från motsatt håll.
+Redan i valrörelsens sista vecka hade han sagt att partierna på andra sidan mobiliserade i moskéer.[^4] Anklagelsen gäller väljarna och deras skäl, men också moskéerna. De pekades dessutom ut från motsatt håll.
 
 Dagen efter valet påstod Mikail Yüksel, ledare för Partiet Nyans, i 100.se att "moskéer har indirekt uppmanat folk att rösta på Miljöpartiet och Vänsterpartiet". Han beskrev en enkät som rangordnade partierna efter hur muslimvänliga de var, med de två i topp: "Nästan alla moskéer har haft den. Alla moskéer nästan i Malmö och i Göteborg."[^5] Samma fredag som Åkesson talade återgav 100.se ett inlägg av Hassan Khan, som har lämnat Nyans och nu sitter i Visionpartiets styrelse: "Flera muslimska organisationer och moskéer främjade indirekt MP och V som de 'mest muslimvänliga' partierna."[^6]
 
-Det är påståenden, inte belägg. De kommer från konkurrenter till de utpekade partierna, och båda männens partier förlorade valet. Ingen moské namnges. Det framgår inte vem som gjort enkäten, och inget svar från någon moské återges.
+Det är påståenden, inte belägg. De kommer från konkurrenter till de utpekade partierna, och båda männens partier förlorade valet. Ingen moské namnges, det framgår inte vem som har gjort enkäten, och inget svar från någon moské återges.
 
-Påståendena räcker inte till någon dom. Men de räcker till en fråga, och den blir inte mindre verklig av att valets förlorare har ställt den. Om en moské gjorde så, vad hade den då gjort?
+Påståendena räcker inte till någon dom. Men de väcker en fråga, och den är lika befogad även om det är valets förlorare som har ställt den. Om en moské gjorde så, var det då fel?
 
 Det som är belagt ser annorlunda ut. Vid Rosengårdsmoskén i Malmö drev Islamiska förbundet kampanjen "Din röst gör skillnad", med valambassadörer och hjälp på sju språk, och i fredagspredikan uppmanade imamen församlingen att rösta. SVT:s reportage om kampanjen nämner inget parti.[^7] Uppsala moské höll valskola. Göteborgs moské hade valambassadörer i Hammarkullen och gjorde tillsammans med studieförbundet Sensus en egen valkompass, med frågor om bland annat hijab och religiösa friskolor. Enligt SVT betonar kampanjerna att de är partipolitiskt oberoende.[^8]
 
-Reportaget säger inte vad Göteborgskompassen gjorde med svaren, och ingenting knyter den till enkäten som Yüksel beskrev. Men en kompass och en rangordning är olika redskap. En kompass som bara frågar lär ut vilka frågor som väger tyngst: vad anser du om hijab, om religiösa friskolor? Redan urvalet lägger visserligen något i vågskålen. En rangordning ger själv svaret. Den har på förhand bestämt vart vikten ska läggas.
+Reportaget säger inte vad Göteborgskompassen gjorde med svaren, och ingenting knyter den till enkäten som Yüksel beskrev. Men en kompass och en rangordning är olika redskap. En kompass frågar vad man anser om till exempel hijab och religiösa friskolor. Redan urvalet lär visserligen ut vilka frågor som väger tyngst, men svaren ger väljaren själv. En rangordning har på förhand bestämt svaret.
 
 ## Vilka som står i raden
 
-Den fredagen ställde sig de bedjande i rader till *jumuʿa* i landets moskéer. Vilka stod där?
-
-Ingen vet exakt, och de mått som finns mäter olika saker. I augusti frågade Novus på uppdrag av Fokus väljare som själva uppgav att de var muslimer. De var 2,6 procent av de svarande, ett litet underlag, och valforskaren Henrik Ekengren Oscarsson tyckte att talen såg höga ut. En stor majoritet svarade Socialdemokraterna eller Vänsterpartiet. Men omkring var tionde svarade Sverigedemokraterna, och knappt fyra procent Moderaterna, Kristdemokraterna eller Liberalerna.[^9]
+Fredagen efter valet ställde sig de bedjande i rader till *jumuʿa* i landets moskéer. Hur de hade röstat vet ingen exakt, och de mått som finns mäter olika saker. I augusti frågade Novus på uppdrag av Fokus väljare som själva uppgav att de var muslimer. De var 2,6 procent av de svarande, ett litet underlag, och valforskaren Henrik Ekengren Oscarsson tyckte att talen såg höga ut. En stor majoritet svarade Socialdemokraterna eller Vänsterpartiet. Men omkring var tionde svarade Sverigedemokraterna, och knappt fyra procent Moderaterna, Kristdemokraterna eller Liberalerna.[^9]
 
 SVT:s vallokalsundersökning mäter något annat, väljare med utomeuropeisk bakgrund, och det är inte detsamma som muslimer. Bland dem röstade drygt en fjärdedel på Tidöpartierna.[^10] I raden står också de som inte röstade alls.
 
-Mer än så säger siffrorna inte. Men enligt varje mått som finns är raden blandad. En predikstol som pekar ut ett parti talar till en församling där en del röstade annorlunda.
+Mer än så säger siffrorna inte, men enligt alla mått som finns är raden blandad. En imam som från predikstolen pekar ut ett parti talar till en församling där en del röstade på ett annat.
 
 ## Där fanorna knöts
 
-Det svar som ligger närmast till hands är att politik inte hör hemma i moskén. Den som svarar så talar inte traditionens språk. Så här beskriver Ibn Taymiyya Profetens ﷺ moské:
+Det svar som ligger närmast till hands är att politik inte hör hemma i moskén. Men så ser inte traditionen på saken. Ibn Taymiyya beskriver Profetens ﷺ moské så här:
 
 > Imamernas platser och ummans samlingsplatser var moskéerna. Profeten ﷺ grundade sin välsignade moské på gudsfruktan: i den fanns bönen, läsningen, åminnelsen, undervisningen och predikningarna; i den fanns styrelsen, där knöts fanorna och standaren, där utsågs befälhavarna och ombuden, och där samlades muslimerna hos honom för det som angick dem i deras religion och deras värld.[^11]
 
-Ibn Khaldūn räknar ämbetet att leda bönen som det högsta av kalifatets ämbeten, högre än kungadömet självt, och beviset hämtar han hos följeslagarna. Under Profetens ﷺ sista sjukdom hade Abū Bakr lett bönen. När det sedan skulle avgöras vem som skulle styra, drog följeslagarna slutsatsen från bönen: "Guds sändebud ﷺ godtog honom för vår religion – ska vi då inte godta honom för vår värld?"[^12]
+Ibn Khaldūn räknar ämbetet att leda bönen som det högsta av kalifatets ämbeten, högre än kungadömet självt, och beviset hämtar han hos följeslagarna. Under Profetens ﷺ sista sjukdom hade Abū Bakr lett bönen. När det sedan skulle avgöras vem som skulle styra drog följeslagarna sin slutsats av bönen: "Guds sändebud ﷺ godtog honom för vår religion – ska vi då inte godta honom för vår värld?"[^12]
 
-Frågan har också besvarats i vår tid, och då uttryckligen om val. En fatwa från Islamweb, daterad den 22 december 2011, tar upp valpropaganda för ett muslimskt parti i moskéerna och förbjuder den inte i sig. Är propagandan fri från lögn, förtal och annat förbjudet, tjänar den sanningen och muslimernas nytta och väger skadan inte tyngre än nyttan, så finns inget hinder.[^13] Det är en enskild fatwa och inget samtida samförstånd. Men den som vill stänga ute allt tal om val från moskén har den emot sig.
+I vår tid har frågan också ställts uttryckligen om val. En fatwa från Islamweb, daterad den 22 december 2011, tar upp valpropaganda för ett muslimskt parti i moskéerna och förbjuder den inte i sig. Är propagandan fri från lögn, förtal och annat förbjudet, tjänar den sanningen och muslimernas nytta och väger skadan inte tyngre än nyttan, så finns det inget hinder.[^13] Det är en enskild fatwa och inget uttryck för enighet bland samtida lärda. Men den som vill stänga ute allt tal om val från moskén har den emot sig.
 
-Om Profetens ﷺ moské var styrelsens säte, och om en fatwa inte ens förbjuder valpropaganda, varför skulle då en moské inte få peka ut det parti som den tror tjänar muslimerna bäst? Att moskén får tala om det som angår muslimerna i deras värld står fast. Men var i moskén börjar marknaden?
+Om Profetens ﷺ moské var styrelsens säte, och om en fatwa inte ens förbjuder valpropaganda, varför skulle då en moské inte få peka ut det parti som den tror tjänar muslimerna bäst? Att moskén får tala om det som angår muslimerna i deras värld står fast, men det finns en gräns.
 
 ## Marknadernas tumult
 
-Fatwan har nämligen en andra halva. Om valpropagandan åtföljs av "gräl och tvister, med sorl, söndring och oenighet bland de bedjande", så "måste moskéerna skyddas och hållas rena från den".[^14] Som belägg anför fatwan en välkänd hadith i en form som sällan hörs. ʿAbdullāh ibn Masʿūd bevarade samma ord om vilka som ska stå närmast Profeten ﷺ, men i hans version slutar de med en varning:
+Fatwan har nämligen en andra del. Om valpropagandan åtföljs av "gräl och tvister, med sorl, söndring och oenighet bland de bedjande", så "måste moskéerna skyddas och hållas rena från den".[^14] Som belägg anför fatwan en välkänd hadith i en form som sällan hörs. ʿAbdullāh ibn Masʿūd bevarade samma ord om vilka som ska stå närmast Profeten ﷺ, men i hans version slutar de med en varning:
 
 > … och akta er för marknadernas tumult.[^15]
 
 Vad *hayshāt al-aswāq* är förklarar an-Nawawī, så som fatwan återger honom: marknadernas sammanblandning, dispyter och gräl, höjda röster, sorl och söndring. Det är torget där var och en ropar ut sitt eget pris och ingen hör grannen.
 
-Gränsen går inte där den svenska debatten brukar dra den, mellan religion och politik. Den går mellan raden och marknaden, och den står skriven i samma hadith som ligger bakom imamens *istawū*, fast i en annan följeslagares minne.
+Gränsen går alltså inte mellan religion och politik, där den svenska debatten brukar dra den, utan mellan böneraden och marknaden. Den står i samma hadith som ligger bakom imamens *istawū*, fast i en annan följeslagares version.
 
-Hur mycket som räknas till marknaden framgår av *Riyāḍ aṣ-ṣāliḥīn*. Där för an-Nawawī samman flera saker under en rubrik: att tvista i moskén, att höja rösten där, att efterlysa bortsprungna djur och att köpslå. Under rubriken står Profetens ﷺ ord: "Den som hör en man efterlysa ett bortsprunget djur i moskén ska säga: Må Allah ﷻ inte ge det tillbaka åt dig – ty moskéerna byggdes inte för detta."[^16] Mannen som efterlyser sitt djur säljer ingenting. Ändå har han släppt in marknaden, eftersom han ropar ut sitt enskilda intresse i hela församlingens rum.
+Hur mycket som räknas till marknaden framgår av *Riyāḍ aṣ-ṣāliḥīn*. Där samlar an-Nawawī flera saker under en rubrik: att tvista i moskén, att höja rösten där, att efterlysa bortsprungna djur och att köpslå. Under rubriken står Profetens ﷺ ord: "Den som hör en man efterlysa ett bortsprunget djur i moskén ska säga: Må Allah ﷻ inte ge det tillbaka åt dig – ty moskéerna byggdes inte för detta."[^16] Mannen som efterlyser sitt djur säljer ingenting, men han ropar ut ett enskilt ärende i hela församlingens rum och släpper på så sätt in marknaden.
 
-Samma moské som var styrelsens säte vaktade den gränsen. En dag träffades as-Sāʾib ibn Yazīd av en liten sten i moskén. Den kastades av ʿUmar ibn al-Khaṭṭāb, som ville att as-Sāʾib skulle hämta två män. De var från Ṭāʾif. "Hade ni varit från staden hade jag straffat er", sade ʿUmar. "Ni höjer era röster i Guds sändebuds ﷺ moské."[^17] Kalifen hade sin plats i moskén, men höjda röster hörde inte hemma där.
+Den gränsen upprätthölls också i den moské som var styrelsens säte. En dag träffades as-Sāʾib ibn Yazīd av en liten sten där. Det var ʿUmar ibn al-Khaṭṭāb som hade kastat den, eftersom han ville att as-Sāʾib skulle hämta två män. De var från Ṭāʾif. "Hade ni varit från staden hade jag straffat er", sade ʿUmar. "Ni höjer era röster i Guds sändebuds ﷺ moské."[^17] Kalifen hade sin plats i moskén, men höjda röster hörde inte hemma där.
 
 ## Grannen vid axeln
 
-Det som i Ibn Khaldūns episod fördes från raden till styrelsen var en man som hela raden redan hade stått bakom. Moskén i Medina kunde vara styrelsens säte eftersom den tillhörde hela umman; ingen fraktion ägde den. Traditionens ord för skillnaden är *jamāʿa* och *tafarruq*, gemenskap och splittring. Det är skillnaden mellan att stå kvar i raden och att flytta sig ett steg för att slippa stå bredvid någon.
+Abū Bakr, som i Ibn Khaldūns berättelse gick från att leda bönen till att styra, var en man som hela raden redan hade stått bakom. Moskén i Medina kunde vara styrelsens säte eftersom den tillhörde hela umman och inte ägdes av någon fraktion. Traditionen skiljer mellan *jamāʿa* och *tafarruq*, gemenskap och splittring, mellan att stå kvar i raden och att flytta sig ett steg för att slippa stå bredvid någon.
 
-Ibn Taymiyya har en måttstock för när det ena blir det andra. Han formulerade den om sin tids *futuwwa*-brödraskap och deras "partiets huvudman". Ett sådant parti är något annat än ett riksdagsparti, men principen är allmän:
+Var gränsen går anger Ibn Taymiyya i ett svar om sin tids *futuwwa*-brödraskap och deras ledare, "partiets huvudman". Ett sådant parti är något annat än ett riksdagsparti, men principen är allmän:
 
 > Är de samlade kring det Allah ﷻ och Hans sändebud ﷺ befallt, utan tillägg och utan avdrag, är de troende, med de troendes rättigheter och skyldigheter. Men har de lagt till eller dragit ifrån – som att hålla på dem som gått in i deras parti, vare sig de har rätt eller fel, och vända sig bort från dem som inte gått in, vare sig dessa har rätt eller fel – då hör det till den splittring som Allah ﷻ och Hans sändebud ﷺ fördömt. Ty Allah ﷻ och Hans sändebud ﷺ befallde gemenskap och samdräkt och förbjöd splittring och oenighet.[^18]
 
-Att samlas är ingen splittring i sig. Kännetecknen är två: partiskheten, *taʿaṣṣub*, som håller på de sina oavsett rätt och fel, och bortvändandet, *iʿrāḍ*, från dem utanför. Båda är sådana tillägg och avdrag som måttstocken mäter. Allah ﷻ har befallt rättvisa, men inget riksdagsparti. Valet mellan partierna är en vägning av nytta mot skada, så som fatwan själv beskriver den, och två troende kan väga olika utan att någon av dem har lämnat något som befallts. Den predikstol som gör en vägning till församlingens hållning har lagt något till det raden samlas kring.
+Att samlas är alltså ingen splittring i sig. Splittringen har två kännetecken: partiskheten, *taʿaṣṣub*, då man håller på de sina oavsett rätt och fel, och bortvändandet, *iʿrāḍ*, från dem utanför. Båda är sådana tillägg och avdrag som Ibn Taymiyya talar om. Allah ﷻ har befallt rättvisa, men inget riksdagsparti. Valet mellan partierna är en vägning av nytta mot skada, så som fatwan själv beskriver den, och två troende kan väga olika utan att någon av dem har lämnat något som befallts. Den som från predikstolen gör sin vägning till församlingens hållning har lagt något till det raden samlas kring.
 
-Kring ett parti står de som inte har gått med utanför. I moskén står de i samma rad. När predikstolen pekar ut ett parti tar den ställning i en politisk fråga, men den gör också grannen vid axeln till en utomstående. Bortvändandet sker skuldra mot skuldra.
+Ett parti har medlemmar och utomstående, men i moskén står alla i samma rad. Att peka ut ett parti från predikstolen är att ta ställning i en politisk fråga, men det gör också grannen vid axeln till en utomstående.
 
-Gränsen blir därför snävare här än i fatwan, men den dras med fatwans eget villkor. Fatwan förbjuder valpropaganda som skapar oenighet bland de bedjande, och frågan den besvarade gällde ett muslimskt parti i ett samhälle med muslimsk majoritet. I en svensk rad, som enligt varje mått är blandad, går oenigheten att förutse, och då gäller förbudet redan innan någon hunnit väga nytta mot skada.
+Gränsen blir därför snävare här än i fatwan, men den dras med fatwans eget villkor. Fatwan förbjuder valpropaganda som skapar oenighet bland de bedjande, och frågan den besvarade gällde ett muslimskt parti i ett samhälle med muslimsk majoritet. I en svensk moské, där raden enligt alla mått är blandad, går oenigheten att förutse, och då gäller förbudet redan innan någon har hunnit väga nytta mot skada.
 
 ## Förordets börda
 
@@ -88,25 +86,25 @@ Om den som talar för någon annan säger Koranen:
 
 > Den som lägger ett gott förord får en del av det, och den som lägger ett ont förord får bära en del av det.[^19]
 
-Enligt Mujāhid, en av de tidigaste koranuttolkarna, gäller versen människors förord för varandra, deras *shafāʿa*. Ibn Kathīr följer den läsningen: den som verkar för något som leder till gott får del i det, och den som verkar för något som leder till ont bär en börda av det.[^20] Det vet den som gått i god för någon och sedan fått stå till svars för vad den andre gjorde.
+Enligt Mujāhid, en av de tidigaste koranuttolkarna, gäller versen människors förord för varandra, deras *shafāʿa*. Ibn Kathīr följer den läsningen: den som verkar för något som leder till gott får del i det, och den som verkar för något som leder till ont bär en börda av det.[^20] Det vet den som har gått i god för någon och sedan fått stå till svars för vad den andre gjorde.
 
-Versen nämner ingen predikstol, men steget dit är kort. Ett förord för ett parti gäller hela dess program, också de delar som strider mot det Allah ﷻ befallt, och den som förordar bär sin del av det. En privatperson som gör det talar för sig själv. Från predikstolen ges förordet i hela församlingens namn, grannens med.
+Versen nämner ingen predikstol, men steget dit är kort. Ett förord för ett parti gäller hela dess program, också de delar som strider mot det Allah ﷻ befallt, och den som förordar bär sin del av det. En privatperson som gör det talar för sig själv. Från predikstolen ges förordet i hela församlingens namn, också grannens.
 
-## Vågen, inte vikten
+## Vad imamen får säga
 
-Vad får då predikstolen? Mycket. Den får lära ut vågen: vilka frågor som väger tyngst, vad rättvisa kräver och att man svarar för sin röst. Den får uppmana till deltagande. Den får samla församlingen kring det som angår den i dess religion och dess värld. Ett möte där partierna svarar på församlingens frågor ligger närmare bilden av moskén som ummans samlingsplats än en rangordning gör, eftersom församlingen då väger själv. Även ett sådant möte lyder under fatwans villkor: när samtalet blir gräl har marknaden kommit in.
+Mycket är ändå tillåtet från predikstolen. Imamen får lära församlingen att väga: vilka frågor som är viktigast, vad rättvisa kräver och att man svarar för sin röst. Han får uppmana till deltagande och samla församlingen kring det som angår den i dess religion och dess värld. Ett möte där partierna svarar på församlingens frågor ligger närmare bilden av moskén som ummans samlingsplats än en rangordning gör, eftersom församlingen då väger själv. Även ett sådant möte lyder under fatwans villkor, och när samtalet blir gräl har marknaden kommit in.
 
-Det predikstolen inte får göra är att peka ut vart vikten ska läggas. Där börjar marknaden. Ämnet är lika politiskt i båda fallen; det som ändras är raden, som delas upp i dem som fick rätt och dem som inte fick det. Den som röstade annorlunda knyter skorna i hallen efteråt utan att se upp.
+Däremot får han inte peka ut vilket parti som väger tyngst, för där börjar marknaden. Ämnet är lika politiskt i båda fallen, men när ett parti pekas ut delas raden upp i dem som fick rätt och dem som inte fick det. Den som röstade annorlunda knyter skorna i hallen efteråt utan att se upp.
 
 ## En gammal svensk form
 
-Lewi Pethrus, pingströrelsens ledare och grundare av tidningen Dagen, var 1964 en av initiativtagarna till Kristen Demokratisk Samling, ett parti som växte fram ur frikyrkornas värld.[^21] I Svenska kyrkans val ställer flera riksdagspartier upp med egna nomineringsgrupper. Jämförelsen med moskén haltar, för en väckelserörelse som bildar ett eget parti, eller partier som ställer upp i kyrkans val, är något annat än en församling som från predikstolen förordar ett riksdagsparti. Men den flyttar frågan, från vad Sverige tål till vad moskén är till för.
+Lewi Pethrus, pingströrelsens ledare och grundare av tidningen Dagen, var 1964 en av initiativtagarna till Kristen Demokratisk Samling, ett parti som växte fram ur frikyrkornas värld.[^21] I Svenska kyrkans val ställer flera riksdagspartier upp med egna nomineringsgrupper. Jämförelsen med moskén haltar, för en väckelserörelse som bildar ett eget parti, eller partier som ställer upp i kyrkans val, är något annat än en församling som från predikstolen förordar ett riksdagsparti. Men den gäller vad Sverige tål. Här är frågan vad moskén är till för.
 
 ## Raden efter valet
 
-Nästa fredag vänder sig imamen om före bönen och säger *istawū*. Det är moskéns mest vardagliga ord, och svaret finns i det. Profeten ﷺ band det yttre vid det inre: det som skiljer i raden skiljer hjärtana, även när det som skiljer är en valsedel. Grannen som röstade annorlunda står redan vid axeln. Raden ska rätas med grannen i, från den ena ändan till den andra.
+Nästa fredag vänder sig imamen om före bönen och säger *istawū*. Det är ett av moskéns mest vardagliga ord, och svaret finns i det. Profeten ﷺ band det yttre vid det inre: det som skiljer i raden skiljer hjärtana, även när det som skiljer är en valsedel. Grannen som röstade annorlunda står redan vid axeln, och raden ska rätas från den ena ändan till den andra, med honom i den.
 
-Abū Masʿūd hade själv känt handen över sin skuldra, och han levde länge efter Profeten ﷺ. När han återgav orden för dem som kom efter, lade han till en egen mening. Profetens ﷺ ord i raden var befallningar. Tillägget är en iakttagelse, och den kan bli sann eller osann om varje ny rad, också raden efter valet:
+Abū Masʿūd hade själv känt handen över sin skuldra, och han levde länge efter Profeten ﷺ. När han återgav orden för dem som kom efter lade han till en egen mening. Profetens ﷺ ord var befallningar. Tillägget är en iakttagelse, och om den stämmer avgörs i varje ny rad, också i raden efter valet:
 
 > I dag är ni mer oense.[^22]
 

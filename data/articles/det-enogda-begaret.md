@@ -14,21 +14,21 @@ Profeten Muḥammad ﷺ skilde mellan tre blickar:
 
 ## Ögat som spegel
 
-I *Rawḍat al-Muḥibbīn* gör Ibn Qayyim (1292–1350) denna åtskillnad till grund för sin lära om seendet. Gud har gjort ögat till hjärtats spegel; när tjänaren sänker sin blick, sänker hjärtat sitt begär.[^2]
+På den skillnaden bygger Ibn Qayyim (1292–1350) sin lära om seendet. I *Rawḍat al-Muḥibbīn* skriver han att Gud har gjort ögat till hjärtats spegel. När tjänaren sänker sin blick sänker hjärtat sitt begär.[^2]
 
-Det är en ovanlig uppgift för en spegel. När jag ser mig i den brukar jag vilja veta hur jag ser ut. Här är det vad jag själv väljer att se på som röjer något om mig.
+Det är en ovanlig uppgift för en spegel. Man brukar se sig i den för att få veta hur man ser ut. Här röjer man sig i stället genom vad man väljer att se på.
 
 Profeten ﷺ sade till ʿAlī:
 
 > Låt inte den ena blicken följa den andra, för den första tillhör dig men den andra är emot dig.[^3]
 
-*Laka* – "tillhör dig". *ʿAlayka* – "emot dig".
+De arabiska orden är *laka*, "tillhör dig", och *ʿalayka*, "emot dig".
 
 ## Den andra blicken
 
-Traditionen kartlägger blickarnas *ordning*, inte deras *föremål*. Ibn al-Jawzī (d. 1201) skriver i *Dhamm al-Hawā*: begäret (*hawā*) gör blicken enögd.[^4] Inte blind – enögd. Begäret släcker inte synen utan förvränger den. Den som ser enögd ser personen men inte sammanhanget, njutningen men inte morgonen efter.
+Det avgörande är i vilken ordning blickarna kommer, inte vad de faller på. Ibn al-Jawzī (d. 1201) skriver i *Dhamm al-Hawā* att begäret, *hawā*, gör blicken enögd.[^4] Begäret gör inte människan blind, men det förvränger synen. Hon ser personen men inte sammanhanget, njutningen men inte morgonen efter.
 
-I *The Sovereignty of Good* gör Iris Murdoch (1919–1999) uppmärksamheten, inte viljan, till den avgörande sedliga handlingen: "Jag kan bara välja inom den värld jag förmår se, och klart seende är frukten av sedlig ansträngning."[^5] Epiktetos, den frigivne slaven, slog fast att den som inte behärskar sig själv aldrig är fri.[^6] Men varken han eller Murdoch pekar ut *var* ansträngningen ska riktas. Ibn Qayyim gör det: vid tröskeln mellan första och andra blicken.
+I *The Sovereignty of Good* gör Iris Murdoch (1919–1999) uppmärksamheten, och inte viljan, till den avgörande moraliska handlingen: "Jag kan bara välja inom den värld jag förmår se, och klart seende är frukten av sedlig ansträngning."[^5] Epiktetos, den frigivne slaven, menade att den som inte behärskar sig själv aldrig är fri.[^6] Varken han eller Murdoch säger var ansträngningen ska sättas in. Det gör Ibn Qayyim: mellan den första och den andra blicken.
 
 ## Ljuset och mörkret
 
@@ -36,13 +36,13 @@ I *al-Dāʾ wa-l-Dawāʾ* skriver Ibn Qayyim:
 
 > Att sänka blicken ger hjärtat ljus, att släppa den fri klär det i mörker.[^7]
 
-Att släppa blicken fri försvagar hjärtat; att sänka den stärker det.[^8] Om ögat återkastar hjärtats tillstånd innebär den ostyrade blicken att hjärtat ständigt *bygger vidare* på varje synintryck: begär, berättelse, fantasi. Att sänka blicken avbryter byggandet.[^9]
+Hjärtat försvagas när blicken släpps fri och stärks när den sänks.[^8] Om ögat visar hur det står till i hjärtat betyder en ostyrd blick att hjärtat hela tiden bygger vidare på det som ögat har sett, med begär, berättelser och fantasier. Den som sänker blicken avbryter bygget.[^9]
 
-Den som lärt sig stanna vid den första blicken odlar *baṣīrah*, inre syn. Ibn Qayyim i *Madārij al-Sālikīn*:
+Genom att stanna vid den första blicken odlar man *baṣīrah*, en inre syn. I *Madārij al-Sālikīn* beskriver Ibn Qayyim den så här:
 
 > Insikt är ett ljus som Gud kastar i hjärtat, genom vilket det ser de yttersta verkligheterna som om det bevittnade dem direkt.[^10]
 
-Koranen knyter samman:
+Också i Koranen är det hjärtat som ser eller är blint:
 
 > Har de inte färdats på jorden med hjärtan med vilka de förstår och öron med vilka de hör? Det är inte ögonen som är blinda utan hjärtat i bröstet.[^11]
 
@@ -52,32 +52,31 @@ I *Modern* skriver Victoria Benedictsson (1850–1888):
 
 > Det var som om hans ögon med ens slagits upp. Det var som om hans väsen för första gången öppnat sina kronblad, som om lifvets, naturens skönhet för första gången strålat ditin.[^12]
 
-Hennes protagonist har levt utan att se: "egentligen har ni väl aldrig lefvat? – Att vegetera".[^13] Det som bryter igenom är inte mer information utan en helt annan *mottaglighet*.
+I *Den bergtagna* finns repliken "egentligen har ni väl aldrig lefvat? – Att vegetera".[^13] Mannen i *Modern* har inte fått veta mer än förut, men han har blivit mottaglig på ett helt annat sätt.
 
-Ibn Qayyim säger det rakt: den sänkta blicken befriar hjärtat från begärets berusning och likgiltighetens dvala.[^14] Söderberg skrev: "Man ser världen mera syntetiskt då man ser den med halfslutna ögon; alla linier bli renare och enklare."[^15]
+Enligt Ibn Qayyim befriar den sänkta blicken hjärtat från både begärets berusning och likgiltighetens dvala.[^14] Hjalmar Söderberg skrev: "Man ser världen mera syntetiskt då man ser den med halfslutna ögon; alla linier bli renare och enklare."[^15]
 
-## Koranens instruktion
+## Sänk blicken
 
-Koranen instruerar båda könen i två parallella verser:
+Koranen ger männen och kvinnorna samma anvisning i två verser efter varandra:
 
 > Säg till de troende männen att sänka sin blick och skyla sitt kön. Det är renare för dem.[^16]
 
 > Och säg till de troende kvinnorna att sänka sin blick och skyla sitt kön.[^17]
 
-Samma verb – *yaghuḍḍu*, 'sänka', av samma rot som att dämpa rösten. Det ord som följer, *azkā*, 'renare', pekar mot klarhet, inte puritanism.
+Verbet är detsamma i båda verserna, *ghaḍḍa*, 'sänka', och det används också om att dämpa rösten. Ordet *azkā*, 'renare', som följer i den första versen, handlar om klarhet och inte om puritanism.
 
-Koranen rymmer ännu en bild:
+I en annan sura heter det:
 
 > Vänd åter blicken, gång på gång; blicken vänder tillbaka till dig avvisad och alldeles matt.[^18]
 
-I sitt sammanhang avser versen den som betraktar himlarna och söker brister i skapelsen. Men grundsatsen sträcker sig längre. Den upprepade blicken finner ingenting nytt. Den tömmer sig själv.
+Versen gäller den som betraktar himlarna och söker efter brister i skapelsen, men den säger något också om andra blickar. Ögat som återvänder gång på gång finner ingenting nytt och blir bara tröttare.
 
 ## Kedjan
 
-Ibn Qayyim jämför blicken med ett glas vin: betraktelsen berusar. Kärlekens berusning är värre än vinets – den som berusar sig av vin nyktrar till, men den som berusar sig av blicken nyktrar sällan till.[^19]
-Kent Berridges forskning visar varför: upprepad exponering för samma retning stärker begäret utan att njutningen växer. Man åtrår mer utan att njuta mer.[^20]
+Ibn Qayyim jämför blicken med ett glas vin, eftersom också den berusar. Men kärlekens berusning är värre än vinets. Vindrickaren nyktrar till, men den som har berusat sig med blicken gör det sällan.[^19] Kent Berridges forskning visar varför. När man utsätts för samma retning om och om igen växer begäret men inte njutningen.[^20]
 
-Kedjan kan brytas, men bara i sitt första led. Ögonblicket innan begäret är oförfalskat – varseblivning som ännu inte blivit avsikt.
+Kedjan kan brytas, men bara i det första ledet, medan man ännu bara har sett och inte bestämt sig för att se en gång till.
 
 ---
 

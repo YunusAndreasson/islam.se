@@ -3,78 +3,72 @@ title: "När någon annans lycka gör ont"
 publishedAt: "2025-09-17T12:00:00.000Z"
 wordCount: 1235
 qualityScore: 8.9
-description: "Vad vinner den avundsjuke på att någon annan förlorar det han själv längtar efter? Frågan går tillbaka till berättelsen om Iblis och Adam."
+description: "Vad vinner den avundsjuke på att någon annan förlorar det han själv längtar efter? Frågan är lika gammal som berättelsen om Iblis och Adam."
 category: "Själen"
 ---
-Varje last betalar sin värd. Girigheten levererar guld, högmodet skänker glans, vreden ger maktkänsla. Listan kan göras längre – frosseriets mättnad, lättjans vila, lustans rus – men mönstret håller: alltid finns en utdelning, något den lastbare kan peka på och säga *detta fick jag*.
+Nästan alla laster ger något tillbaka. Girigheten ger guld, högmodet glans och vreden en känsla av makt. Frossaren blir mätt, den late får vila sig och den som följer sin lusta får sitt rus. Alltid finns det något som den lastbare kan peka på och säga: detta fick jag. Den avundsjuke får ingenting.
 
-Avunden ger ingenting.
+Ibn Qayyim (1292–1350) skrev att avunden bränner den avundsjuke före den avundade, "så som elden bränner veden".[^1] Den avundsjuke är alltså den förste som kommer till skada. En last som kostar allt och inte ger något borde vara lätt att lämna. Ändå tar traditionen ingen last på större allvar.
 
-Ibn Qayyim (1292–1350) förtätade det till en enda sats: avunden bränner den avundsjuke före den avundade, "så som elden bränner veden".[^1] *Före* – inte vid sidan av, inte som biverkan. Den avundsjuke är sitt eget första offer. Denna fullkomliga meningslöshet gör avunden till något annat än en last bland andra. Det som kostar allt och ger ingenting borde vara lätt att lämna – ändå tar traditionen ingen last allvarligare. Frågan är varför.
+## De två första synderna
 
-## Ursynden, två gånger
-
-Al-Māwardī (974–1058) visade varför:
+En förklaring finns hos al-Māwardī (974–1058):
 
 > Avund var den första synden som begicks mot Allah ﷻ i himlen – det vill säga Iblis' avund mot Adam – och den första synden som begicks mot Allah ﷻ på jorden – det vill säga Adams sons avund mot sin bror, tills han dödade honom.[^2]
 
-Före varje lögn, varje våldsdåd, varje överträdelse – avund. Inte en gång utan två, i himlen och på jorden, som om skapelsen behövde lära sig samma läxa dubbelt.
+Före alla lögner, våldsdåd och andra överträdelser kom avunden. Den kom dessutom två gånger, först i himlen och sedan på jorden, som om skapelsen behövde få läxan en gång till.
 
-I himlen vägrade Iblis falla ned inför Adam: hur kunde en varelse formad av lera föredras framför honom, skapad av eld?[^3] På jorden bar Kain och Abel fram var sitt offer; Abels godtogs, Kains avvisades:
+I himlen vägrade Iblis att falla ned inför Adam. Hur kunde en varelse formad av lera föredras framför honom, som var skapad av eld?[^3] På jorden bar Kain och Abel fram var sitt offer. Abels godtogs och Kains avvisades:
 
 > Men hans inre drev honom mot mordet på sin bror och han dödade honom och blev så en av förlorarna.[^4]
 
-"Hans inre drev honom." Ingen plan, inget beräknat beslut – en kraft inifrån starkare än förnuftet. Och Koranens ordval är kirurgiskt: Kain blev inte bara mördare utan *förlorare*, *min al-khāsirīn*. Mordet kostade mer än det tog – det förstörde mördaren inifrån. Den som tror att avundens pris betalas av den avundade har läst berättelsen bakvänt. I båda fallen, himmel och jord, är det den avundsjuke som förlorar mest.
+Här nämns varken någon plan eller något beräknat beslut. Det som driver Kain kommer inifrån och är starkare än förnuftet. Koranen kallar honom också en av förlorarna, *min al-khāsirīn*. Mordet kostade honom mer än det gav, eftersom det förstörde honom inifrån. I båda berättelserna är det den avundsjuke som förlorar mest.
 
-Mönstret är detsamma. Iblis ville inte *vara* Adam. Kain ville inte *ha* Abels gåva. Avunden begär inte det den andre äger – den begär att den andre *inte ska äga det*. Häri skiljer den sig från allt annat: girigheten vill att något ska finnas, i min hand; högmodet vill att något ska finnas, min överlägsenhet. Avunden vill att något inte ska finnas alls. Den är ren förnekelse – och det förklarar varför den blev den allra första synden: den enda lasten vars innersta rörelse är att utplåna.
+Iblis ville inte vara Adam, och Kain ville inte ha Abels gåva. Den avundsjuke begär inte det som den andre har. Han vill att den andre ska bli av med det. Där skiljer sig avunden från de andra lasterna. Den girige vill att något ska bli hans och den högmodige att han själv ska stå över andra, men den avundsjuke vill att något ska försvinna. Det förklarar varför avunden blev den allra första synden: ingen annan last har utplåningen som mål.
 
 ## Ormboet
 
-Viktor Rydberg gav avunden den bild som bäst fångar dess inre logik:
+Viktor Rydberg skriver om svartsjukan:
 
 > Svartsjukan är en gruvlig plåga, Rakel. Tacka din Gud, att hon icke hemsökt dig. Hon förvandlar hjärtat till ett ormbo, varur tusen giftiga gaddar framsticka och sarga vårt inre.[^5]
 
-Inte en ensam orm som bits en gång utan ett helt bo som myllrar – en källa till gift som oupphörligt alstrar nytt. Och gaddarna sargar *vårt inre*: giftet söker inte en fiende utan förtär sin egen värd.
+Bilden passar lika bra på avunden. En ensam orm biter en gång, men i ett helt bo bildas det ständigt nytt gift. Och det som gaddarna sargar är "vårt inre", den avundsjukes eget hjärta och inte fiendens.
 
-Strindberg ger oss fallet i realtid. I *Inferno*, mitt i sin parisiska exil 1897:
+I *Inferno* (1897) skriver Strindberg om sin tid i Paris:
 
 > Svartsjukt mån om min upptäckt, tar jag inga mått och steg för att utsprida den … ursinnig över denna pina, som jag är hågad tillskriva de okända makter vilka i så många år förföljt mig, undviker och försummar jag människors sällskap, ger återbud till bjudningar, stöter vänner ifrån mig. Tystnad och enslighet breda sig omkring mig.[^6]
 
-Riktningen avslöjar allt. Strindberg misstänker att andra vill stjäla hans upptäckt, men det är han som avskärmas – han stöter bort vännerna, ger återbud, sluter sig. Avunden han kastar utåt slår tillbaka inåt och förtär det den föregav sig skydda. Strindberg *ser* mekanismen – skriver om den med iakttagarens öga – men det hjälper honom inte. Beskrivningen blir en del av sjukdomen. Insikten saknar det enda som kunde göra den verksam: ett val.
+Strindberg misstänker att andra vill stjäla hans upptäckt, men det är han själv som ger återbud, stöter bort vännerna och sluter sig. Avunden som han riktar mot andra går ut över honom själv och över det som den skulle skydda. Han ser hur det går till och beskriver det med iakttagarens öga, men det hjälper honom inte. Beskrivningen blir en del av sjukdomen, eftersom den aldrig leder till att han väljer något annat.
 
 ## Det som avundas
 
-Vad riktar sig avunden egentligen mot? Svaret avslöjar dess sista hemlighet.
-
-Karin Boye, *Kallocain* (1940):
+I Karin Boyes *Kallocain* (1940) upptäcker berättaren vad det är han avundas en annan man:
 
 > Återigen avund. Den mannen där, mindervärdig på många sätt som han var, talade om ett ögonblick av hög salighet, visserligen förgånget och nästan glömt, men ändå ett ögonblick … Hans korta extatiska vandring – ja, den avundades jag honom.[^7]
 
-Inte rikedom, inte befattning, inte makt. Ett *ögonblick av hög salighet* – en upplevelse så flyktig att dess ägare knappt minns den. Boyes berättare lever i en totalitär stat som kontrollerar allt utom detta: den inre upplevelsen. Det är där avunden finner sitt mål.
+Det gäller varken rikedom, befattning eller makt, bara "ett ögonblick av hög salighet", så flyktigt att mannen själv knappt minns det. Den totalitära stat som berättaren lever i kontrollerar allt utom den inre upplevelsen, och det är den han avundas.
 
-Hjalmar Söderberg fick ned det i sju ord i *Doktor Glas*: "Han är lycklig, och honom afundas jag."[^8]
+Hjalmar Söderberg behövde bara sju ord i *Doktor Glas*: "Han är lycklig, och honom afundas jag."[^8] Någon förklaring får läsaren inte. Ingen orättvisa behöver ha begåtts, och den avundsjuke behöver inte ha förlorat något. Det räcker att en annan människa är lycklig när han själv inte är det. Lycka går inte att ta över från någon annan, och därför återstår bara önskan att den ska upphöra och att ljuset i den andres ögon ska slockna.
 
-Söderbergs skärpa ligger i att han inte ens försöker förklara. Ingen orättvisa behöver ha begåtts, ingen förlust ha drabbat den avundsjuke – bara det outhärdliga faktum att en annan människa äger ett tillstånd man själv saknar. Avunden riktar sig inte mot ägandet utan mot *lyckan*. Och eftersom lycka inte kan överföras återstår bara önskan att den ska upphöra – att ljuset i den andres ögon ska slockna.
-
-Här sluts cirkeln till al-Māwardīs ursynd. Iblis avundades inte Adams kropp av lera – han avundades Adams rang inför Gud, att vara sedd och föredragen. Kain avundades inte offret. Han avundades Guds blick mot det. Avunden protesterar mot något annat än tingens fördelning: mot att en annan varelse bär ljus.
+Så var det också med de två första synderna. Det Iblis avundades Adam var hans rang inför Gud, att han var sedd och föredragen. Kroppen av lera ville han inte ha. Kain avundades Abel den blick som Gud hade riktat mot hans offer. Ingen av dem klagade över hur tingen var fördelade. De stod inte ut med att ljuset föll på någon annan.
 
 ## Mellanrummet
 
-Traditionen nöjer sig inte med diagnos. Al-Māwardī skiljer mellan två väsensskilda rörelser:
+Al-Māwardī skiljer mellan avund och tävlan:
 
 > Tävlan är att söka likna de förträffliga utan att tillfoga dem skada, medan avund är riktad mot att skada.[^9]
 
-*Ghibṭah* ser en annans välsignelse och tänker: "Må Allah ﷻ ge mig liknande." *Ḥasad* ser samma välsignelse: "Må den tas ifrån honom." Skillnaden är till art, inte till grad – den ena rymmer skapande, den andra förstörelse. Forskningen bekräftar vad traditionen visste: avunden rymmer verkligen två artskilda rörelser, en som driver framåt, en som söker den andres fall.[^10]
+Den som känner *ghibṭah* ser en annans välsignelse och tänker: "Må Allah ﷻ ge mig liknande." Den som känner *ḥasad* ser samma välsignelse och tänker: "Må den tas ifrån honom." Det är två olika slags känslor och inte två grader av en och samma. Den ena kan skapa något, den andra förstör. Också psykologisk forskning har funnit två slags avund, en som driver människan framåt och en som vill se den andre falla.[^10]
 
-Al-Ḥasan al-Baṣrī (ca. 642–728) erbjöd den avgörande nyansen:
+Ingen går helt fri från avund, enligt al-Ḥasan al-Baṣrī (ca. 642–728):
 
 > Det finns ingen bland Adams barn som inte skapats med avund i sig. Men den som varken följer den i ord eller handling – inget [ont] följer av den.[^11]
 
-Inte: undvik avund. Inte: bekämpa avund. Utan: avunden finns i dig redan – den har alltid funnits, den kommer alltid att finnas. Men den behöver inte nå längre än till bröstet.
+Avunden finns redan i människan och kommer alltid att finnas där, men den behöver inte nå längre än till bröstet.
 
-Mellan impulsen och handlingen ligger ett mellanrum, och i det mellanrummet avgörs allt. Strindberg saknade det. Hans avund drev rakt igenom till handling – han stötte bort vännerna, lät ormboet myllra ostört, blev dess första offer. Han kunde beskriva sjukdomen men inte bryta den. Insikt utan val är bara ett symtom till.
+Mellan impulsen och handlingen finns ett mellanrum, och där avgörs vad avunden får ställa till med. Strindberg hade inget sådant mellanrum. Hans avund gick direkt över i handling. Han stötte bort vännerna, lät ormboet vara i fred och blev själv dess första offer. Sjukdomen kunde han beskriva, men han kunde inte göra något åt den.
 
-Traditionen befaller ingen att sluta känna. Den befaller att inte lyda. Avunden behöver jämförelsen för att andas – den lever av mätningen, min lycka mot din, mitt värde mot ditt. Den som slutar mäta sig mot andra och börjar mäta sig efter sina löften till Gud tar syret från ormboet. Gaddarna myllrar fortfarande. Men de når inte längre ut.
+Traditionen befaller ingen att sluta känna, bara att inte lyda känslan. Avunden lever av jämförelser, den egna lyckan mot grannens och det egna värdet mot hans. Den som slutar mäta sig med andra, och i stället frågar sig om han håller sina löften till Gud, tar ifrån avunden det den lever av. Ormboet är kvar i hjärtat, men gaddarna når inte längre ut.
 
 ---
 

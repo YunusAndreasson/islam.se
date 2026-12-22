@@ -14,7 +14,7 @@ keywords:
   - "skillnad ghusl wudu"
 faq:
   - q: "Räcker det att duscha för att göra ghusl?"
-    a: "Ja. Så länge avsikten (niyya) finns och vattnet når hela kroppen, inklusive hårbotten, är en vanlig dusch tillräcklig som ghusl."
+    a: "Ja. Så länge avsikten (niyya) finns och vattnet når hela kroppen, inklusive hårbotten, räcker en vanlig dusch som ghusl."
   - q: "Måste man göra wudu efter ghusl?"
     a: "Nej. Utförs ghusl på det föreskrivna sättet ingår den lilla tvagningen redan, och man får be direkt utan att förnya wudu."
   - q: "Krävs ghusl efter en våt dröm?"
@@ -44,25 +44,25 @@ related:
   - "vad-ar-sunna"
 ---
 
-**Ghusl är den stora tvagningen – att skölja hela kroppen med rent vatten för att häva ett tillstånd av stor rituell orenhet (*al-janāba*).** Den krävs framför allt efter samlag och sädesutlösning, och när menstruation eller barnsängsblödning tar slut, eftersom ingen bön inför Gud är giltig så länge den större orenheten består.
+**Ghusl är den stora tvagningen, då hela kroppen sköljs med rent vatten för att häva ett tillstånd av stor rituell orenhet (*al-janāba*).** Den krävs framför allt efter samlag och sädesutlösning, och när menstruation eller barnsängsblödning tar slut, eftersom ingen bön är giltig så länge den större orenheten består.
 
 ## Vad betyder ghusl och hur skiljer den sig från wudu?
 
-Ordet *ghusl* betyder ordagrant "tvättning", och i islamisk rätt syftar det på den rituella sköljningen av hela kroppen som häver den större orenheten, *al-hadath al-akbar*. Den som befinner sig i detta tillstånd kallas *junub* och får varken förrätta bönen eller vidröra Koranen förrän kroppen sköljts. Ghusl ska skiljas från [wudu](/svar/tvagning-wudu/), den lilla tvagningen, som häver den mindre orenheten, den som uppstår efter exempelvis toalettbesök, sömn eller när man släpper väder. Wudu förnyas inför bönerna; ghusl behövs bara vid de särskilda tillstånd som lagen pekar ut. Skillnaden gäller alltså inte renlighet i vardaglig mening utan rättslig status inför Gud. Enligt Koranen 4:43 får man inte be i ett tillstånd av stor rituell orenhet, "utan skölj först hela kroppen".
+Ordet *ghusl* betyder ordagrant "tvättning", och i islamisk rätt syftar det på den rituella sköljningen av hela kroppen som häver den större orenheten, *al-hadath al-akbar*. Den som befinner sig i detta tillstånd kallas *junub* och får varken förrätta bönen eller vidröra Koranen förrän kroppen sköljts. Ghusl ska skiljas från [wudu](/svar/tvagning-wudu/), den lilla tvagningen, som häver den mindre orenheten, den som uppstår till exempel efter toalettbesök och sömn eller när man släpper väder. Wudu förnyas inför bönerna, medan ghusl bara behövs vid de särskilda tillstånd som lagen anger. Skillnaden gäller alltså inte renlighet i vardaglig mening utan rättslig status inför Gud. Enligt Koranen 4:43 får man inte be i ett tillstånd av stor rituell orenhet, "utan skölj först hela kroppen".
 
 ## När blir ghusl obligatorisk?
 
-Påbudet är koranskt:
+Påbudet finns i Koranen:
 
 > Och om ni befinner er i ett tillstånd av stor rituell orenhet, skall ni rena er [genom att skölja hela kroppen].
 > — Koranen 5:6
 
-De klassiska lärda räknar med sex orsaker (sammanfattade bland annat av Muhammad Sālih al-Munajjid, fatwa 93027), och de fyra rättsskolorna, *hanafī*, *mālikī*, *shāfiʿī* och *hanbalī*, är eniga om kärnan. Först utlösning av sädesvätska (*manī*) med lust, vare sig man är vaken eller sover; profeten Muhammed sade att "vattnet [tvagningen] kommer av vattnet [sädesvätskan]" (Sahīh Muslim 343). För det andra samlag, även utan utlösning: "när de två omskurna delarna möts". För det tredje och fjärde slutet på menstruation (*hayd*) och barnsängsblödning (*nifās*); profeten befallde Fātima bint Abī Hubaysh att bada och återuppta bönen så snart blödningen var över (al-Bukhārī och Muslim). Så länge blödningen pågår får kvinnan varken be eller fasta, och när den har upphört krävs ghusl innan hon åter får be. Den femte orsaken är döden: den döde muslimen ska tvättas. Malikiter och hanbaliter räknar dessutom den som antar islam, medan shafiiter och hanafiter ser den nyomvändes ghusl som starkt rekommenderad. Profeten lät ändå Thumāma ibn Uthāl bada när han blev muslim.
+De klassiska lärda räknar med sex orsaker (sammanfattade bland annat av Muhammad Sālih al-Munajjid, fatwa 93027), och de fyra rättsskolorna, *hanafī*, *mālikī*, *shāfiʿī* och *hanbalī*, är eniga om kärnan. Den första är utlösning av sädesvätska (*manī*) med lust, vare sig man är vaken eller sover. Profeten Muhammed sade att "vattnet [tvagningen] kommer av vattnet [sädesvätskan]" (Sahīh Muslim 343). Den andra är samlag, även utan utlösning: "när de två omskurna delarna möts". Den tredje och den fjärde är att menstruation (*hayd*) och barnsängsblödning (*nifās*) tar slut. Profeten befallde Fātima bint Abī Hubaysh att bada och återuppta bönen så snart blödningen var över (al-Bukhārī och Muslim). Så länge blödningen pågår får kvinnan varken be eller fasta, och när den har upphört krävs ghusl innan hon åter får be. Den femte orsaken är döden: den döde muslimen ska tvättas. Som den sjätte räknar malikiter och hanbaliter att någon antar islam, medan shafiiter och hanafiter ser den nyomvändes ghusl som starkt rekommenderad. Profeten lät ändå Thumāma ibn Uthāl bada när han blev muslim.
 
 ## Hur utför man ghusl steg för steg?
 
-Profetens *sunna* beskrivs av hans hustru ʿĀʾisha: han tvättade först händerna, sköljde sedan könsdelarna med vänster hand, utförde wudu som inför bön, förde fingrarna genom hårrötterna och hällde till sist vatten tre gånger över huvudet innan han sköljde resten av kroppen (Sahīh al-Bukhārī 248). Minimikravet är enklare än så: en uppriktig avsikt (*niyya*) och att vattnet verkligen når varje del av kroppen, hårbotten inräknad. Hanafiter och hanbaliter räknar även sköljning av mun och näsa till det obligatoriska, medan malikiter och shafiiter räknar det som sunna. Därför räcker i praktiken en helt vanlig dusch. De lärda slår fast att ghusl under en dusch är giltig så länge avsikten finns och vattnet når överallt, även om det är bättre att följa profetens sätt.
+Profetens *sunna* beskrivs av hans hustru ʿĀʾisha: han tvättade först händerna, sköljde sedan könsdelarna med vänster hand, utförde wudu som inför bön, förde fingrarna genom hårrötterna och hällde vatten tre gånger över huvudet innan han till sist sköljde resten av kroppen (Sahīh al-Bukhārī 248). Minimikravet är lägre: en uppriktig avsikt (*niyya*) och att vattnet når varje del av kroppen, hårbotten inräknad. Hanafiter och hanbaliter räknar även sköljning av mun och näsa till det obligatoriska, medan malikiter och shafiiter räknar det som sunna. I praktiken räcker en vanlig dusch. Enligt de lärda är ghusl i duschen giltig så länge avsikten finns och vattnet når överallt, även om det är bättre att följa profetens sätt.
 
 ## Måste man göra wudu efter ghusl – och vad gäller utan vatten?
 
-Nej. Utförs ghusl på det föreskrivna sättet ingår den lilla tvagningen redan i den, och man får be utan att förnya wudu; ʿĀʾisha berättade att profeten inte tog någon ny wudu efter sitt bad. Saknas vatten helt, eller skulle användningen skada en sjuk, öppnar samma vers 5:6 en utväg: *tayammum*, torrtvagning med ren jord eller sten, som tillfälligt ersätter både wudu och ghusl. Det är en lättnad, inte en genväg – så snart vatten åter finns utförs ghusl på vanligt sätt inför nästa bön.
+Nej. Utförs ghusl på det föreskrivna sättet ingår den lilla tvagningen redan i den, och man får be utan att förnya wudu; ʿĀʾisha berättade att profeten inte tog någon ny wudu efter sitt bad. Om vatten saknas helt, eller om en sjuk skulle ta skada av det, ger Koranen 5:6 en utväg: *tayammum*, torrtvagning med ren jord eller sten, som då ersätter både wudu och ghusl. Lättnaden är tillfällig, och så snart vatten åter finns utförs ghusl på vanligt sätt inför nästa bön.

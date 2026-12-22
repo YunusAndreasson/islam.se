@@ -1,7 +1,7 @@
 ---
 title: "Vad säger islam om vidskepelse och det onda ögat?"
 question: "Vad säger islam om vidskepelse, amuletter och det onda ögat?"
-description: "Att tro på onda omen och bära amuletter är shirk i islam, men det onda ögat är verkligt. Så lär profetens sunna oss skilja vidskepelse från verkligt skydd."
+description: "Varför lyckotal och amuletter räknas som shirk medan det onda ögat hör till trosläran, och hur man skyddar sig mot ögat enligt sunna."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-10-30T00:00:00Z"
 keywords:
@@ -17,13 +17,13 @@ faq:
   - q: "Är det onda ögat verkligt enligt islam?"
     a: "Ja. Profeten Muhammed sade att 'det onda ögat är verkligt' (al-Bukhārī 5740, Muslim 2188). Det utgår från avund och kan skada, men skyddet är Koranen och åkallan, inte amuletter."
   - q: "Är det shirk att bära en amulett med koranverser?"
-    a: "De tidiga lärda var oeniga. Den starkare åsikten, som den Permanenta kommittén och Ibn Bāz företräder, är att även sådana amuletter bör undvikas, eftersom hadithernas förbud är allmänt formulerade."
+    a: "De tidiga lärda var oeniga. Den starkare åsikten, som den Permanenta kommittén och Ibn Bāz företräder, är att även sådana amuletter bör undvikas, eftersom hadithernas förbud är allmänt formulerat."
   - q: "Vad är skillnaden mellan ruqya och en amulett?"
     a: "Ruqya är tillåten recitation av Koranen och åkallan till Gud. En amulett (tamīma) är ett föremål man bär för skydd, vilket räknas som shirk."
   - q: "Är det tillåtet att tro på tur och otur i islam?"
     a: "Nej. Att läsa olycka i tecken (tatayyur) är förbjudet och kallas shirk i hadith. Att hoppas på det goda (al-faʾl) är däremot tillåtet."
   - q: "Hur skyddar man sig mot det onda ögat enligt sunna?"
-    a: "Genom att recitera Koranen, särskilt al-Falaq och an-Nās, söka skydd hos Gud genom åkallan och förlita sig på Honom (tawakkul). Vid behov kan den som vållat skadan ombedas tvätta sig."
+    a: "Genom att recitera Koranen, särskilt al-Falaq och an-Nās, söka skydd hos Gud genom åkallan och förlita sig på honom (tawakkul). Vid behov kan man be den som vållat skadan att tvätta sig."
 sources:
   - name: "Koranen 113:1–5"
     url: "https://quran.com/113/1-5?translations=48"
@@ -60,23 +60,23 @@ related:
   - "islams-gudssyn"
 ---
 
-**Islam förbjuder vidskepelse: att tro på onda omen, lyckotal eller skyddande amuletter är att tillskriva makt åt något annat än Gud, vilket räknas som en form av avgudadyrkan (*shirk*).** Det onda ögat (*al-ʿayn*) är däremot verkligt enligt profeten Muhammeds *sunna*, men botemedlet är Koranen, åkallan och tillit till Gud (*tawakkul*), aldrig en talisman.
+**Islam förbjuder vidskepelse: att tro på onda omen, lyckotal eller skyddande amuletter är att tillskriva något annat än Gud makt, och det räknas som en form av avgudadyrkan (*shirk*).** Det onda ögat (*al-ʿayn*) är däremot verkligt enligt profeten Muhammeds *sunna*, men botemedlet är Koranen, åkallan och tillit till Gud (*tawakkul*), aldrig en talisman.
 
 ## Vad räknas som vidskepelse i islam?
 
-Vidskepelse i islamisk mening är *tatayyur* (även *tiyara*): att läsa olycka eller tur i tecken som en korsande katt, talet 13 eller en viss veckodag. Profeten Muhammed slog fast: "Ingen smitta [av sig själv] och inget omen (*tiyara*), men jag tycker om det goda ordet (*al-faʾl*)" (Sahīh al-Bukhārī 5776; Sahīh Muslim 2224). Att hoppas på det goda är alltså tillåtet; att låta inbillad otur styra sina beslut är det inte. I en annan hadith heter det: "*Tiyara* är *shirk*" (at-Tirmidhī 1614; Abū Dāwūd 3910). Skälet är *tawhīd*, läran om Guds enhet: att tro att ett föremål eller ett tecken i sig bär på nytta eller skada flyttar en makt som bara tillhör Gud över till skapelsen. Den som ändrar sina planer på grund av en korsande katt har redan gett en del av den makten åt något annat än Gud.
+Vidskepelse kallas i islam *tatayyur* (även *tiyara*): att se tecken på olycka eller tur i en katt som korsar vägen, i talet 13 eller i en viss veckodag. Profeten Muhammed slog fast: "Ingen smitta [av sig själv] och inget omen (*tiyara*), men jag tycker om det goda ordet (*al-faʾl*)" (Sahīh al-Bukhārī 5776; Sahīh Muslim 2224). Att hoppas på det goda är alltså tillåtet, men inte att låta inbillad otur styra ens beslut. I en annan hadith heter det: "*Tiyara* är *shirk*" (at-Tirmidhī 1614; Abū Dāwūd 3910). Skälet är *tawhīd*, läran om Guds enhet. Att tro att ett föremål eller ett tecken i sig kan hjälpa eller skada är att ge skapelsen en makt som bara tillhör Gud. Den som ändrar sina planer på grund av en katt har redan gett en del av den makten åt något annat än Gud.
 
 ## Är det tillåtet att bära amuletter (*tamāʾim*)?
 
-Nej. Att bära *tamāʾim* (amuletter, talismaner och knutna trådar) för att avvärja ont är förbjudet och räknas som *shirk*. ʿAbdullāh ibn Masʿūd återgav profetens ord: "Besvärjelser, amuletter och kärleksamuletter (*ruqā*, *tamāʾim* och *tiwala*) är *shirk*" (Abū Dāwūd 3883; Ibn Mājah 3530). De *ruqā* som fördöms här är de hedniska besvärjelserna, formler med oklara ord eller åkallan av andra än Gud – inte den tillåtna recitationen av Koranen, som profeten själv utövade. ʿUqba ibn ʿĀmir hörde honom säga: "Den som bär en amulett har begått *shirk*" (Musnad Ahmad 16969). De lärda är eniga om att amuletter med oklara tecken eller åkallan till andra än Gud är otillåtna. Om amuletter som innehåller rena koranverser rådde oenighet bland de tidiga lärda, men den starkare åsikten, som den Permanenta kommittén (*al-Lajna ad-Dāʾima*) och lärda som Ibn Bāz företräder, är att även dessa bör undvikas, eftersom hadithernas ordalydelse är allmän och gränsen mot otillåten praxis lätt suddas ut.
+Nej. Att bära *tamāʾim* (amuletter, talismaner och knutna trådar) för att avvärja ont är förbjudet och räknas som *shirk*. ʿAbdullāh ibn Masʿūd återgav profetens ord: "Besvärjelser, amuletter och kärleksamuletter (*ruqā*, *tamāʾim* och *tiwala*) är *shirk*" (Abū Dāwūd 3883; Ibn Mājah 3530). De *ruqā* som fördöms här är de hedniska besvärjelserna, formler med oklara ord eller åkallan av andra än Gud. Den tillåtna recitationen av Koranen, som profeten själv ägnade sig åt, omfattas inte. ʿUqba ibn ʿĀmir hörde honom säga: "Den som bär en amulett har begått *shirk*" (Musnad Ahmad 16969). De lärda är eniga om att amuletter med oklara tecken eller åkallan av andra än Gud är otillåtna. Om amuletter som bara innehåller koranverser var de tidiga lärda oeniga. Den starkare åsikten, som den Permanenta kommittén (*al-Lajna ad-Dāʾima*) och lärda som Ibn Bāz företräder, är att även dessa bör undvikas, eftersom hadithernas ordalydelse är allmän och gränsen mot otillåten praxis lätt suddas ut.
 
 ## Är det onda ögat verkligt?
 
-Ja. Till skillnad från vidskepelsen är det onda ögat (*al-ʿayn*) en del av trosläran. Profeten sade: "Det onda ögat är verkligt (*al-ʿaynu ḥaqq*)" (Sahīh al-Bukhārī 5740; Sahīh Muslim 2188), och tillade att om något kunde gå före ödet (*qadar*) vore det det onda ögat, och att den som ombeds bada (*ghusl*) för att häva det ska göra så. Ögat utgår från avund (*hasad*), en verklig själslig skada, inte någon övernaturlig strålning. Tron på ögat är urgammal och världsvid: i antikens Grekland kallades den *baskania* och i Rom *fascinatio*, och än i dag hängs blå *nazar*-ögon och *khamsa* ("Fatimas hand") i dörrar och bilrutor (Wikipedia: *Onda ögat*). Islam tar faran på allvar men avvisar sådana föremål som motmedel.
+Ja. Till skillnad från vidskepelsen är det onda ögat (*al-ʿayn*) en del av trosläran. Profeten sade: "Det onda ögat är verkligt (*al-ʿaynu ḥaqq*)" (Sahīh al-Bukhārī 5740; Sahīh Muslim 2188). Han tillade att om något kunde gå före ödet (*qadar*) skulle det vara det onda ögat, och att den som ombeds att bada (*ghusl*) för att häva det ska göra det. Ögat utgår från avund (*hasad*) och inte från någon övernaturlig strålning. Tron på det onda ögat är urgammal och finns över hela världen. I antikens Grekland kallades den *baskania* och i Rom *fascinatio*, och än i dag hänger blå *nazar*-ögon och *khamsa* ("Fatimas hand") i dörrar och bilrutor (Wikipedia: *Onda ögat*). Islam tar faran på allvar men avvisar sådana föremål som skydd.
 
 ## Hur skyddar man sig mot det onda ögat enligt sunna?
 
-Det islamiska skyddet mot det onda ögat består av recitation och åkallan. Profeten reciterade *al-Muʿawwidhatān*, de två sista surorna *al-Falaq* (113) och *an-Nās* (114), som värn mot avund, magi (*sihr*) och allt ont:
+Det islamiska skyddet mot det onda ögat består av recitation och åkallan. Profeten reciterade *al-Muʿawwidhatān*, de två sista surorna *al-Falaq* (113) och *an-Nās* (114), till skydd mot avund, magi (*sihr*) och allt ont:
 
 > Säg: "Jag söker skydd hos gryningens Herre,  
 > mot det onda i det som Han har skapat,  
@@ -85,8 +85,8 @@ Det islamiska skyddet mot det onda ögat består av recitation och åkallan. Pro
 > och mot det onda i avunden från den som avundas."  
 > — Koranen 113:1–5
 
-Detta är *ruqya*: tillåten recitation av Koranen och åkallan, så länge orden är begripliga och den troende vet att verkan kommer från Gud, inte från orden i sig. Med samma vapen mötte profeten även magi och jinn, som islam erkänner som verkliga men maktlösa inför Guds ord. Han anförtrodde sina dottersöner al-Hasan och al-Husayn åt "Guds fullkomliga ord, mot varje djävul och varje skadedjur och mot varje ont öga" (Sahīh al-Bukhārī 3371). Den som vållat skadan kan dessutom ombedas tvätta sig, varpå vattnet hälls över den drabbade. Den som beundrar något ber dessutom om välsignelse, och Ibn al-Qayyim räknar också orden [mashallah](/svar/vad-betyder-mashallah/) till det som avvärjer skadan.
+Detta är *ruqya*, recitation av Koranen och åkallan. Den är tillåten så länge orden är begripliga och den troende vet att verkan kommer från Gud och inte från orden i sig. På samma sätt mötte profeten även magi och jinn, som enligt islam är verkliga men maktlösa inför Guds ord. För sina dottersöner al-Hasan och al-Husayn sökte han skydd i "Guds fullkomliga ord, mot varje djävul och varje skadedjur och mot varje ont öga" (Sahīh al-Bukhārī 3371). Man kan också be den som vållat skadan att tvätta sig och sedan hälla vattnet över den drabbade. När man beundrar något ber man om välsignelse, och Ibn al-Qayyim räknar också orden [mashallah](/svar/vad-betyder-mashallah/) till det som avvärjer skadan.
 
 ## Varför är vidskepelse och amuletter *shirk*?
 
-All vidskepelse strider mot *tawhīd*. Att tillskriva ett tecken, en siffra eller en amulett makt över nytta och skada är att ge Guds ensamrätt åt skapelsen, och det undergräver samtidigt *tawakkul*, den troendes tillit till att allt sker enligt Guds beslut (*qadar*). Koranen påminner om att ingen olycka drabbar någon utan Guds tillåtelse och att ingen utom han kan avvärja den. En muslim får därför söka lagliga orsaker (medicin, försiktighet, *ruqya*) men aldrig fästa sitt hjärta vid orsaken i stället för vid Orsakaren.
+All vidskepelse strider mot *tawhīd*. Att tillskriva ett tecken, en siffra eller en amulett makt att hjälpa eller skada är att ge skapelsen det som bara tillkommer Gud. Samtidigt undergräver det *tawakkul*, den troendes tillit till att allt sker enligt Guds beslut (*qadar*). Koranen påminner om att ingen olycka drabbar någon utan Guds tillåtelse och att ingen utom han kan avvärja den. En muslim får därför använda tillåtna medel (medicin, försiktighet, *ruqya*) men aldrig fästa sitt hjärta vid medlet i stället för vid Gud.

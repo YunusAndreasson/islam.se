@@ -22,77 +22,73 @@ Arvid vet vad han själv är beredd att lova. Men hur kan han så säkert veta v
 
 ## Billig nåd
 
-Teologen Dietrich Bonhoeffer myntade begreppet "billig nåd": nåd utan ånger, utan omvändelse, utan pris.[^2] Hans kritik gällde en kristendom som gjort förlåtelsen till rutin – synda, bekänn, gå vidare. Nåden blev gratis och därmed meningslös. Men Bonhoeffers lösning var att kräva priset av *syndaren* – ånger, omvändelse, ett förändrat liv. Frågan om vad förlåtelsen kostar *den som förlåter* ställde han aldrig.
+Teologen Dietrich Bonhoeffer myntade begreppet "billig nåd", nåd utan ånger, utan omvändelse och utan pris.[^2] Han kritiserade en kristendom som hade gjort förlåtelsen till rutin: man syndar, bekänner och går vidare. Nåden blev gratis och därmed meningslös. Bonhoeffer ville att syndaren skulle betala priset, med ånger, omvändelse och ett förändrat liv. Vad förlåtelsen kostar den som förlåter frågade han aldrig.
 
-Varningen träffar långt utanför kyrkan. Förlåtelsen har blivit terapi: förlåt för att *du* mår bättre av det. Skadan blir ett psykologiskt problem, inte en moralisk verklighet. Förövaren försvinner ur bilden; kvar står den skadade med uppmaningen att "släppa" sin vrede, som om vreden vore sjukdomen och inte ett rimligt svar på orätt.
+Varningen gäller långt utanför kyrkan. Förlåtelsen har blivit terapi, något man ägnar sig åt för att själv må bättre. Skadan blir ett psykologiskt problem i stället för en moralisk verklighet. Förövaren försvinner ur bilden, och kvar står den skadade med uppmaningen att "släppa" sin vrede, som om vreden vore en sjukdom och inte ett rimligt svar på en orätt.
 
-Men om förlåtelse kostar den förlåtande ingenting, vad är den då värd?
+Men om förlåtelsen inte kostar den som förlåter någonting, vad är den då värd?
 
 ## Koranens bokföring
 
-Koranen väljer ett annat språk. Handelns, inte terapins: *qarḍ* (lån), *mīzān* (våg), *ḥisāb* (räkenskap). Krasst, kanske, men det ekonomiska språket bär på en ärlighet som terapin saknar.
+Koranen talar handelns språk och inte terapins: *qarḍ* (lån), *mīzān* (våg), *ḥisāb* (räkenskap). Det kan låta krasst, men där finns en ärlighet som terapin saknar.
 
 > Vedergällningen för ett ont skall vara ett ont av motsvarande slag. Men den som visar överseende och gör det rätta skall få sin belöning av Allah.[^3]
 
-Först bekräftas rätten till vedergällning: ont mot ont, lika mot lika. Skulden är verklig. Du har en fordran. Sedan, i samma vers: den som avstår, den som visar överseende, belönas av Allah.
+Först bekräftas rätten till vedergällning, ont mot ont och lika mot lika. Skulden är verklig, och den som har blivit skadad har en fordran. Sedan säger samma vers att den som avstår och visar överseende belönas av Allah.
 
-Ibn al-Jawzī spetsade till det: "Hämnd är rättvisa; att förlåta är dygd."[^4] Att aldrig ha haft rätt till hämnd gör det omöjligt att visa dygd genom att avstå. Förlåtelse utan rättvisa bakom sig är tom. Som skolgårdens påtvingade 'vi är vänner igen.'
+Ibn al-Jawzī skrev: "Hämnd är rättvisa; att förlåta är dygd."[^4] Den som aldrig har haft rätt till hämnd kan inte visa dygd genom att avstå från den. Utan rättvisa bakom sig är förlåtelsen tom, som skolgårdens påtvingade "vi är vänner igen".
 
-Koranen går längre. I surat al-Hadid ställs en fråga som klär den moraliska ekonomin i en enda bild:
+I surat al-Hadid går det ekonomiska språket ett steg längre:
 
 > Vem vill vara den som ger Allah ett gott lån som Han skall återbetala dubbelt och därtill ge en frikostig belöning?[^5]
 
-*Qarḍ ḥasan*, ett gott lån till Allah. Offret blir långivaren; den som står i skuld är Allah själv. Offret förlorar ingenting. Det investerar.
+*Qarḍ ḥasan* är ett gott lån till Allah. Offret blir långivare, och den som står i skuld är Allah själv. Det som offret avstår från är en investering och ingen förlust.
 
-Samma logik i surat al-Baqarah: om låntagaren har det svårt, ge anstånd – "men att efterskänka skulden som allmosa är bättre för er, om ni bara visste."[^6] Efterskänkandet erkänner skuldens verklighet. Just därför räknas det som *ṣadaqah*: en gärning av högsta rang.
+Enligt surat al-Baqarah ska en låntagare som har det svårt få anstånd, "men att efterskänka skulden som allmosa är bättre för er, om ni bara visste."[^6] Den som efterskänker en skuld erkänner också att den finns. Därför räknas det som *ṣadaqah*, en gärning av högsta rang.
 
 ## Den andligt bankrutte
 
-Koranens ekonomiska metaforer når sin mest skakande slutpunkt i en hadith. Profeten ﷺ frågade sina följeslagare:
+Mest skakande blir det ekonomiska språket i en hadith. Profeten ﷺ frågade sina följeslagare:
 
 > "Vet ni vem den bankrutte är?" De svarade: "Den bland oss som varken har pengar eller ägodelar." Han sade: "Den bankrutte i mitt samfund är den som kommer på Domens dag med bön, fasta och allmosor – men som har förolämpat denne, förtalat denne, tagit dennes egendom, spillt dennes blod. Då ges hans goda gärningar till dem han skadat. Och om hans goda gärningar tar slut innan skulden är betald, tas deras synder och läggs på honom."[^7]
 
-Goda gärningar som valuta – överförbara, mätbara, uttömbara. Ingen fromhet räcker som skydd: bönen, fastan, allmosorna beslagtas till förmån för dem den fromme förorättat. Och när tillgångarna tar slut ärver han sina offers skuldbörda.
+Här är de goda gärningarna en valuta som kan räknas, överföras och ta slut. Ingen fromhet räcker som skydd. Bönen, fastan och allmosorna tas ifrån den fromme och ges till dem han har förorättat, och när tillgångarna är slut får han överta deras synder.
 
-I den islamiska rättsläran har principen ett namn: *ḥuqūq al-ʿibād*, rättigheter mellan människor. Allah förlåter brott mot Sig själv, men brott mot en annan människa kan bara den människan förlåta. Inte terapeuten. Inte samhället. Inte ens Gud. Skulden tillhör offret, och bara offret kan efterskänka den. Det vet den som suttit tyst medan andra förlät i ens ställe. Vissa lärde menar att Allah av Sin barmhärtighet kan ersätta den förorättade ur Sin egen frikostighet, men även i den tolkningen erkänns skulden: den skrivs aldrig av; den betalas.
+I den islamiska rättsläran kallas principen *ḥuqūq al-ʿibād*, rättigheter mellan människor. Allah förlåter brott mot Sig själv, men brott mot en annan människa kan bara den människan förlåta, inte terapeuten, inte samhället och inte ens Gud. Fordran är offrets, och bara offret kan efterskänka den. Det vet den som har suttit tyst medan andra förlåtit i hans ställe. Vissa lärde menar att Allah av sin barmhärtighet kan ersätta den förorättade ur sin egen frikostighet, men även i den tolkningen erkänns skulden. Den skrivs inte av utan betalas.
 
-Även den rabbinska traditionen lär att synder mellan människor inte kan försonas på Yom Kippur – bara den förorättade äger rätten att förlåta.[^8] Dostojevskij ställer frågan genom Ivan Karamazov: kan modern förlåta bödeln som torterade hennes barn?
+Även den rabbinska traditionen lär att synder mellan människor inte kan försonas på Yom Kippur, eftersom bara den förorättade har rätt att förlåta.[^8] Hos Dostojevskij frågar Ivan Karamazov om en mor kan förlåta bödeln som torterade hennes barn:
 
 > Barnets plågor har hon inte rätt att förlåta; hon vågar inte förlåta plågoanden, även om barnet självt förlåte honom![^9]
 
-Ivan drar slutsatsen att somliga skulder är för stora – att förlåta dem kränker rättvisan snarare än fullbordar den. Den islamiska hållningen delar premissen att skulden tillhör offret och ingen annan, men vänder slutsatsen: just därför blir offrets val att ändå förlåta det dyraste uttrycket för rättvisa, inte en kränkning av den. Vad som skiljer är inte moralisk känsla utan kosmisk struktur: i Koranens ekonomi försvinner inte offrets uppoffring – den bokförs.
+Ivan drar slutsatsen att somliga skulder är så stora att det snarast kränker rättvisan att förlåta dem. Den islamiska hållningen har samma utgångspunkt, att fordran är offrets och ingen annans, men kommer till motsatt slutsats. Om offret ändå väljer att förlåta är det rättvisans dyraste uttryck. I Koranens ekonomi går offrets uppoffring inte heller förlorad, för den bokförs.
 
 ## Blodpriset
 
-Det finns en plats där denna princip inte var teologi utan lag. I det medeltida Norden hade varje människa ett fastställt pris: *wergild*, mansbot, blodpris. Att döda en fri man innebar en konkret, mätbar, juridiskt bindande skuld till den dödes familj.
+I det medeltida Norden var principen lag. Varje människa hade ett fastställt pris: *wergild*, mansbot, blodpris. Den som dödade en fri man fick en bestämd och juridiskt bindande skuld till den dödes familj.
 
-I Njals saga – det isländska 1200-talets stora berättelse om lag, hämnd och försoning – inträffar ett ögonblick som ger principen kropp.
-
-Hall vid Sidan har förlorat sin son Ljot i striderna. Vid förlikningsförhandlingen reser han sig:
+Njals saga är det isländska 1200-talets stora berättelse om lag, hämnd och försoning. Hall vid Sidan har i sagan förlorat sin son Ljot i striderna. Vid förlikningsförhandlingen reser han sig:
 
 > Alla vet vilken sorg jag lidit genom förlusten av min son Ljot. Många kommer att tycka att han borde värderas högst av alla som fallit här. Men jag vill göra detta för förlikningens skull: jag sätter inget pris på min son.[^10]
 
-Hela blodpriset efterskänker han – ger upp sin lagliga rätt. Alla närvarande förstår vad gesten kostar, för alla vet vad Ljot var värd.
+Han efterskänker hela blodpriset och ger därmed upp sin lagliga rätt. Alla närvarande förstår vad det kostar honom, för alla vet vad Ljot var värd.
 
-Selma Lagerlöf grep samma logik i *Bannlyst*:
+I Selma Lagerlöfs *Bannlyst* vägs skulden på en våg:
 
 > Det finns skuld på båda sidor, fast skulden på vår sida, på Sigruns och min, är så mycke större, att det måste läggas mycken barmhärtighet och förlåtelse på er vågskål, för att det skall väga jämnt.[^11]
 
-Vågskålen – *mīzān*. Skulden på ena sidan, barmhärtigheten på den andra. Förlåtelsen är inte skuldens försvinnande; den är vikten som läggs på den andra skålen för att vågen ska väga jämnt.
+Det är samma bild som i Koranens *mīzān*, med skulden på ena sidan och barmhärtigheten på den andra. Skulden försvinner inte när någon förlåter. Förlåtelsen är vikten som läggs i den andra skålen för att det ska väga jämnt.
 
 ## Den dyraste gåvan
 
-Men avskräcker inte priset? Förlamar det inte den som redan kämpar med att förlåta?
+Man kan invända att priset avskräcker, att det förlamar den som redan kämpar med att förlåta. Men det är den billiga förlåtelsen som förlamar. Den som säger "bara förlåt" till någon som har blivit djupt skadad säger i praktiken att förlusten var obetydlig. Lyckas man inte "bara förlåta" får man dessutom skämmas för att man misslyckas med det som alla påstår är lätt. Man ligger vaken och skäms över att vreden finns kvar.
 
-Tvärtom. Det är den billiga förlåtelsen som förlamar. Att säga "bara förlåt" till någon som blivit djupt skadad innebär i praktiken: din förlust var obetydlig. Anspråket på att förlåtelse är enkel förnekar smärtans verklighet. Den som inte lyckas "bara förlåta" bär dubbel skam: skammen över att misslyckas med det alla påstår är lätt. Att ligga vaken och skämmas, inte för det som gjordes, utan för att vreden fortfarande finns kvar.
-
-Koranens ekonomiska språk gör det motsatta: ja, du har lidit. Ja, du har en fordran. Din vrede är berättigad, din rätt till upprättelse är verklig. Och om du ändå väljer att förlåta, om du ändå lägger din fordran i den andra vågskålen, har du gett den dyraste gåvan. Inte för att den var billig, utan för att du visste vad den kostade.
+Koranens ekonomiska språk gör det motsatta. Det erkänner att den skadade har lidit och har en fordran, att vreden är berättigad och att rätten till upprättelse är verklig. Den som ändå väljer att förlåta, och lägger sin fordran i den andra vågskålen, har gett den dyraste gåvan, eftersom han visste vad den kostade.
 
 > De bör förlåta och överse. Vill ni inte att Allah skall förlåta er?[^12]
 
-Orden riktas till den som blivit förorättad. Inget tomt "bara förlåt." En påminnelse om ömsesidighet: du själv har skulder. Du själv har behövt, och kommer att behöva, att någon lägger barmhärtighet på din vågskål. Du har själv sagt det du inte kunde ta tillbaka och hoppats att tystnad betydde nåd.
+Orden riktas till den som har blivit förorättad, men de är något annat än ett tomt "bara förlåt". De påminner honom om att han själv har skulder. Han har behövt, och kommer att behöva, att någon lägger barmhärtighet i hans vågskål. Han har själv sagt sådant som han inte kunde ta tillbaka och hoppats att tystnaden betydde nåd.
 
-Det svenska ordet *skuld* bär denna sanning i sig. Skuld och skuld: det moraliska och det ekonomiska hänger samman i grunden. Förlåtelse utan vetskap om priset är en tom gest. Men den som vet precis vad fordran var värd, och ändå efterskänker, ger ett gott lån till Allah.
+Svenskan har samma ord, *skuld*, för det moraliska och det ekonomiska. Att förlåta utan att veta vad det kostar är en tom gest. Men den som vet precis vad fordran var värd, och ändå efterskänker den, ger ett gott lån till Allah.
 
 ---
 

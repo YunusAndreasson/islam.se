@@ -3,70 +3,66 @@ title: "Strindberg blev ateist, ockultist och alkemist"
 publishedAt: "2026-03-20T12:00:00.000Z"
 wordCount: 1188
 qualityScore: 8.9
-description: "Under åren kring Inferno gick Strindberg från ateism till ockultism, alkemi och Swedenborg, och varje hållning föll ihop av sig själv. Tretton sekler tidigare ställde Koranen frågan i tre korta rader: skapades de ur ingenting, eller är de själva skaparna?"
+description: "Strindberg kunde varken förbli ateist eller finna ro hos Swedenborg. Tretton sekler tidigare hade Koranen ställt frågan om ursprunget i tre korta rader: skapades människorna ur ingenting, eller är de själva skaparna?"
 audioFile: "skapad-ur-ingenting.mp3"
 audioDuration: 512
 imageAlt: "En man med glasögon granskar ett guldfärgat korn i en svartnad degel med en pincett."
 imageCaption: "Ett korn som glänser i degeln. En tänkt scen ur alkemins historia."
 category: "Livsfrågor"
 ---
-Först ateismen. Sedan ockultismen, alkemin, spiritismen. Sedan Swedenborg. Under de år som omspänner *Inferno* prövade Strindberg varje hållning han kunde nå – och ingen bar hans vikt.
+Under åren kring *Inferno* gick Strindberg från ateismen till ockultismen, alkemin och spiritismen och därifrån vidare till Swedenborg. Han prövade varje livsåskådning som fanns till hands, men ingen av dem räckte för honom.
 
-"Jag har nämligen blivit ateist under årens lopp, när jag märkt hur de okända makterna lämnat världen åt dess öde utan att giva ett livstecken ifrån sig."[^1] Meningen förtjänar aktning, sann eller ej: den visar vad ateismen kostar den som tar den på allvar. Strindberg ville inte vara ateist. Dit drev honom vad han upplevde som Guds tystnad. Men han kunde inte stanna, för ateismen höll inte ens för hans eget förnuft.
+Om ateismen skriver han: "Jag har nämligen blivit ateist under årens lopp, när jag märkt hur de okända makterna lämnat världen åt dess öde utan att giva ett livstecken ifrån sig."[^1] Meningen förtjänar respekt, vare sig den är sann eller inte, för den visar vad ateismen kostar den som tar den på allvar. Strindberg ville inte vara ateist. Han drevs dit av det han upplevde som Guds tystnad. Men där kunde han inte stanna, eftersom ateismen inte ens höll för hans eget förnuft.
 
-"Det är ju märkvärdigt hur jag nu har från ateismen fallit ner i den fullständigaste vidskepelse."[^2] Det som kom efter – ockultism, alkemi, Swedenborg – bar inte heller. Varje ny hållning brast inifrån, under sin egen tyngd. Strindberg saknade aldrig tro. Krisen låg i att inget han trodde på bestod sin egen prövning.
+I samma bok konstaterar han: "Det är ju märkvärdigt hur jag nu har från ateismen fallit ner i den fullständigaste vidskepelse."[^2] Inte heller ockultismen, alkemin eller Swedenborg gav honom något att stå på. Den ena hållningen efter den andra föll på sina egna motsägelser. Strindberg saknade aldrig tro. Krisen bestod i att inget av det han trodde på klarade hans egen prövning.
 
-Han hade sökt sin Gud alltifrån barndomen, skrev han, och funnit demonen.[^3] Det var inte en omvändelseberättelse. Det var ett trilemma som levdes.
+Han hade sökt sin Gud alltifrån barndomen, skrev han, och funnit demonen.[^3] Det är ingen omvändelseberättelse utan ett trilemma som han levde i.
 
 ## Tre rader
 
-Tretton sekler före Strindberg restes samma fråga, renare:
+Tretton sekler före Strindberg hade Koranen frågat:
 
 > Har de skapats av ingenting, eller är det de själva som är skaparna? Eller har de skapat himlarna och jorden?[^4]
 
-Tre alternativ, tre rader. Antingen uppstod allting ur intet – verkligt *intet*, absolut ingenting, varken kvantfält eller energitillstånd. Eller skapade allting sig självt, vilket förutsätter att det finns innan det finns. Eller finns en Skapare.
+Frågorna lämnar tre möjligheter. Antingen uppstod allting ur intet, och då menas absolut ingenting, varken kvantfält eller energitillstånd. Eller så skapade allting sig självt, vilket förutsätter att det fanns innan det fanns. Eller så finns det en Skapare.
 
-Ibn Kathīr återger hur Jubayr ibn Muṭʿim, vid den tiden polyteist, hade kommit till Profeten ﷺ efter slaget vid Badr för att lösa ut krigsfångar. Under bönen hörde han dessa verser reciteras. "Mitt hjärta höll på att flyga," sade han.[^5] Ingen bevisföring hade föregått ögonblicket. Inga premisser att bedöma, inga mellanled att granska. Bara frågan – och omöjligheten att undvika den. Det hörde, berättar Ibn Kathīr, till det som förde honom till islam.
+Ibn Kathīr återger hur Jubayr ibn Muṭʿim, som då ännu var polyteist, kom till Profeten ﷺ efter slaget vid Badr för att lösa ut krigsfångar. Under bönen hörde han de här verserna reciteras. "Mitt hjärta höll på att flyga", sade han.[^5] Ingen hade lagt fram någon bevisföring för honom, med premisser att bedöma och mellanled att granska. Han hörde bara frågan och kunde inte komma undan den. Enligt Ibn Kathīr hörde det till det som förde honom till islam.
 
-Wittgenstein närmade sig samma punkt tretton sekler senare: "Det mystiska är inte *hur* världen är, utan *att* den är."[^6] Men han stannade vid häpnaden, vid insikten som iakttagelse. Koranen stannar inte. Den ställer kravet: *välj*.
+Tretton sekler senare var Wittgenstein inne på något liknande: "Det mystiska är inte *hur* världen är, utan *att* den är."[^6] Men för honom stannade det vid häpnaden. Koranen kräver att den som hör frågan också väljer ett svar.
 
 ## Vad som brister
 
-Strindbergs vandring var inte unik. Varje hållning utom en faller samman under sin egen logik. Ingen yttre motbevisning behövs; den motsäger sig själv.
+Strindberg var inte ensam om sin vandring. Alla åskådningar utom en motsäger sig själva, och det behövs ingen motbevisning utifrån för att de ska falla.
 
-Panteismen sätter likhetstecken mellan Gud och naturen. En vacker tanke – allt är gudomligt, allt hänger samman. Men om Skaparen *är* skapelsen utplånas skillnaden mellan orsak och verkan. En gud som sammanfaller med universum kan inte förklara universum. Den *är* det som behöver förklaras.
+Panteismen sätter likhetstecken mellan Gud och naturen. Det är en vacker tanke att allt är gudomligt och hänger samman. Men om Skaparen är detsamma som skapelsen försvinner skillnaden mellan orsak och verkan. En gud som sammanfaller med universum kan inte förklara universum, eftersom han själv är det som behöver förklaras.
 
-Deismen erkänner en Skapare men förnekar att denne handlar i världen. Hållningen rymmer en olöslig motsättning: makt nog att frambringa allting, men utan vilja att tala till det skapade. Skapad men aldrig tilltalad – att veta *att* man gjordes men aldrig *varför*. I längden knappast att skilja från att aldrig ha gjorts med avsikt.
+Deismen erkänner en Skapare men förnekar att han handlar i världen. Där finns en motsägelse som inte går att lösa: Skaparen har makt nog att frambringa allting men ingen vilja att tala till det han har skapat. Människan får veta att hon är skapad men aldrig varför, och det går i längden knappast att skilja från att inte vara skapad med någon avsikt alls.
 
-Men det är treenigheten som avslöjar sprickan tydligast – just för att den står närmast monoteismen och gör anspråk på att vara den.
+Tydligast blir svårigheten i treenighetsläran, eftersom den står närmast monoteismen och gör anspråk på att vara monoteism. Emanuel Swedenborg uppfattade som barn Gud som en, utan någon föreställning om en treenighet.[^7] Ett barn som ber behöver inte tre personer för att veta vem det talar med. Som vuxen var han tvungen att förhålla sig till dogmen och byggde då ett helt nytt teologiskt system, där treenigheten är tre sidor av en enda gudomlig person: kärlek, vishet och verksamhet.[^8] Han bröt med hela den kristna ortodoxin för att rädda den enhet som han aldrig hade övergett. Att han behövde uppfinna en ny teologi säger mer om hur svårt problemet var än om hur väl lösningen höll.
 
-Emanuel Swedenborg uppfattade som barn Gud som en, utan treenighetslära.[^7] Insikten var ren. Barnet som ber behöver inte tre personer för att veta vem det talar med. Som vuxen tvingades han förhålla sig till dogmen och byggde ett helt nytt teologiskt system: treenigheten som tre sidor av en enda gudomlig person – kärlek, vishet, verksamhet.[^8] Han bröt med hela den kristna ortodoxin för att rädda den enhet han aldrig övergivit. Att han behövde uppfinna en ny teologi säger mer om problemets djup än om lösningens hållbarhet.
+Det var därför Strindberg drogs till honom. Här fanns en tänkare som brottades med Guds enhet. Men det system som skulle förklara enheten bestod av lager på lager av åtskillnader. Strindberg gick in i det som i en labyrint och hittade aldrig ut.
 
-Strindberg drogs till Swedenborg just för detta – en tänkare som brottades med Guds enhet. Men Swedenborg erbjöd labyrint snarare än utväg. Den systematik som skulle förklara enheten lade till lager på lager av särskiljning, och Strindberg vandrade in utan att finna ut.
+Newton gick en annan väg, i tystnad och ensamhet. I *Principia* beskrev han Gud som "ett väsen, evigt, oändligt, absolut fullkomligt" som "styr allting, inte som världens själ utan som Herre över allt."[^9] Han avvisade treenigheten som en falsk lära, vägrade låta prästviga sig i den anglikanska kyrkan och lade fram sina argument för strikt monoteism i skrifter som han aldrig publicerade.[^10] Historiens kanske mest inflytelserika naturvetare fann treenighetsläran osammanhängande och valde enheten, men höll det hemligt hela livet. Först långt efter hans död blev hans teologiska övertygelse känd för allmänheten.
 
-Newton gick en annan väg – tystare, ensam. I *Principia* beskrev han Gud som "ett väsen, evigt, oändligt, absolut fullkomligt" som "styr allting, inte som världens själ utan som Herre över allt."[^9] Han avvisade treenigheten som falsk doktrin, vägrade prästvigning i den anglikanska kyrkan och lade fram sina skarpaste argument för strikt monoteism i skrifter han aldrig publicerade.[^10] Historiens kanske mest inflytelserika naturvetare fann treenigheten osammanhängande – och valde, i tystnad, enheten. Priset var livslång hemlighet: hans teologiska övertygelse nådde allmänheten först långt efter hans död.
+De som tänkte ärligast kom också längst mot enheten, men utan uppenbarelse saknade de ett språk för att tänka tanken färdigt. Newton teg om sin Gud, Swedenborg begravde sin i ett system och Strindberg gav till slut upp.
 
-Mönstret upprepas: de som tänkte ärligast nådde längst mot enheten. Men utan uppenbarelse saknade de språket att fullborda den. Newton behöll sin Gud hemlig. Swedenborg begravde sin i systematik. Strindberg gav upp i dunkel.
+## Av intet blir intet
 
-## Svaret i bisatsen
+För Strindberg förblev Gud något dunkelt, mer en kraft än en person och mer försyn än nåd. Han avslutade *Inferno* med orden: "Intet tvivel mera! Den Evige har talat!"[^11] Men vem den Evige var och vad han hade sagt kunde Strindberg inte svara på. Han bekände sin underkastelse utan att kunna nämna vid namn den han underkastade sig.
 
-Strindberg nådde aldrig klarhet. Hans Gud förblev dunkel – mer kraft än person, mer försyn än nåd. Han avslutade *Inferno* med orden: "Intet tvivel mera! Den Evige har talat!"[^11] Men vilken Evig? Vad hade Han sagt? Strindberg bekände underkastelse utan att kunna nämna vid namn det han underkastade sig inför.
-
-Ändå, sju år senare, i *Götiska rummen*, formulerade han en mening som bär mer än han avsåg:
+Sju år senare skrev han ändå i *Götiska rummen* en mening som säger mer än han avsåg:
 
 > Av intet blir intet, och allt har en tillräcklig grund.[^12]
 
-*Av intet blir intet* – alltså är det första alternativet omöjligt: ur ingenting kommer ingenting. *Allt har en tillräcklig grund* – alltså räcker varken slumpen, det opersonliga eller det stumma. Strindberg uttalade tawhids logik med egna ord. Han kände inte igen den.
+Om det inte kan bli något av intet är det första alternativet omöjligt. Om allt har en tillräcklig grund räcker varken slumpen eller något opersonligt och stumt som förklaring. Med egna ord uttryckte Strindberg logiken i *tawḥīd*, läran om Guds enhet, men han kände inte igen den.
 
-Ibn Taymiyyah ställde frågan i sin renaste form: det skapade är uppkommet och beroende, till skillnad från Skaparen som är nödvändig i sitt vara – varje tillägg som läggs till för att förklara Hans enhet undergräver den.[^13] Ibn Qayyim sammanfattade det i en sats: Herren ensam skapar, styr och befaller.[^14]
+Ibn Taymiyyah skiljer mellan det skapade, som har uppkommit och är beroende, och Skaparen, som är nödvändig i sitt vara. Varje tillägg som ska förklara Skaparens enhet undergräver den.[^13] Ibn Qayyim sammanfattar det med att Herren ensam skapar, styr och befaller.[^14]
 
-Det är den slutsats förnuftet når när det följer sina egna grunder hela vägen.
+Till den slutsatsen kommer förnuftet när det följer sina egna grunder hela vägen. *Tawḥīd* är att säga att Gud är en och mena det utan fotnoter, och det är den hållning som står sig. Ateismen kan inte svara på vad världen har för grund, panteismen kan inte skilja orsaken från verkan, deismen kan inte säga vad skapelsen har för mening och treenighetsläran saknar inre sammanhang.
 
-*Tawḥīd* – att säga *en* och mena det utan fotnoter. Det är den hållning som inte brister. Ateismen brister vid frågan om grund. Panteismen vid skillnaden mellan orsak och verkan. Deismen vid frågan om mening. Treenigheten vid frågan om inre sammanhang. *Tawḥīd* kvarstår.
+Strindberg såg sina åskådningar falla en efter en: ateismen inför hans eget förnuft, ockultismen inför verkligheten och Swedenborgs lära på sin egen systematik. Han behövde aldrig förkasta dem, eftersom de vederlade sig själva.
 
-Strindberg prövade ateismen: den brast vid hans eget förnuft. Han prövade ockultismen: den brast vid verkligheten. Han prövade Swedenborg: den brast vid sin egen systematik. Varje gång brast hållningen inifrån – inte därför att han förkastade den utan därför att den förkastade sig själv.
-
-I *Inferno* klagade han att de okända makterna lämnat världen utan livstecken. Han letade hela livet. Han letade inte på rätt ställe.
+I *Inferno* klagade han över att de okända makterna hade lämnat världen utan livstecken. Han letade hela livet efter ett, men inte på rätt ställe.
 
 ---
 

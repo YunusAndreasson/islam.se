@@ -3,78 +3,76 @@ title: "Skapelsehymnen som slutar med ett kanske"
 publishedAt: "2026-06-05T22:52:56.907Z"
 wordCount: 1438
 qualityScore: 8.8
-description: "För tretusen år sedan frågade en indisk hymn om världen alls blev skapad och lät frågan stå öppen. Carl Sagan hörde vetenskapens ödmjukhet i den. Koranen ser samma himmel och kallar den ett tecken, men ett tecken för dem som tänker efter."
+description: "En indisk hymn frågar om världen alls blev skapad och låter frågan stå öppen. Carl Sagan hörde vetenskapens ödmjukhet i den. Koranen talar om samma himmel som ett tecken för dem som tänker efter."
 imageAlt: "En kvinna i grå hijab och en man i mörk mössa blickar upp mot stjärnorna från ett färjedäck."
 imageCaption: "Två resenärer under samma stjärnhimmel."
 category: "Skapelsen"
 ---
-Tre tusen år innan någon brydde sig om att räkna åren satt en namnlös siare under den nordindiska natthimlen och försökte säga något sant om världens början. Rigvedas hundratjugonionde hymn i den tionde mandalan – Nasadiya-sukta – är förmodligen den äldsta bevarade dikt som ställer ursprungsfrågan rakt ut, och dess storhet ligger i att den vägrar att låtsas veta.
+För tretusen år sedan satt en namnlös siare under den nordindiska natthimlen och försökte säga något sant om världens början. Den hundratjugonionde hymnen i Rigvedas tionde mandala, Nasadiya-sukta, är förmodligen den äldsta bevarade dikt som uttryckligen frågar efter världens ursprung. Det stora med den är att den inte låtsas veta svaret.
 
 > Hur denna skapelse är för sig gången, om nu den skaptes eller icke skaptes, det vet förvisso han, som den bevakar i högsta himlen, eller vet det icke.[^1]
 
-Inte ens gudarna får sista ordet: de kom, säger hymnen, efter skapelsen och vet kanske lika litet som vi. Filologen Joel Brereton har påpekat att slutraden är metriskt stympad, två stavelser för kort, och läser bristen som ett medvetet grepp – en stamning inför möjligheten att världen kanske inte ens blev skapad.[^2] Tjugonio sekler senare hörde Carl Sagan i samma rader vetenskapens egen dygd, "en tradition av skeptiskt frågande och osjälvmedveten ödmjukhet inför de stora kosmiska mysterierna".[^3] Astronomen och siaren lutar sig, tänkte han, mot samma natthimmel.
-
-Och här börjar det egentliga problemet. För Koranen lutar sig mot precis samma himmel.
+Inte ens gudarna får sista ordet. De kom till efter skapelsen, säger hymnen, och vet kanske lika litet som vi. Filologen Joel Brereton har påpekat att slutraden är metriskt stympad, två stavelser för kort. Han läser det som ett medvetet grepp: dikten stammar till inför möjligheten att världen kanske inte ens blev skapad.[^2] Tjugonio sekler senare hörde Carl Sagan i raderna vetenskapens egen dygd, "en tradition av skeptiskt frågande och osjälvmedveten ödmjukhet inför de stora kosmiska mysterierna".[^3] Astronomen och siaren såg, tänkte han, upp mot samma natthimmel. Men också Koranen hänvisar till den himlen.
 
 ## Samma himmel, ett annat svar
 
 > I himlarnas och jordens skapelse, i växlingen mellan natt och dag, i skeppen som sveper fram på havet ... i det vatten som Allah sänder ned från himlen och återupplivar jorden med sedan den varit död ... finns sannerligen tecken för människor som använder sitt förstånd.[^4]
 
-Där den vediske siaren når svindel når den koraniske läsaren visshet. De ser samma stjärnor och drar olika slutsatser. Det borde oroa varje vän av designargumentet. Vore natthimlen ett tvingande bevis skulle den tvinga var och en som lyfter blicken. Den tvingade inte Rigvedas siare. Alltså avgör tecknet inte ensamt. Något annat fäller utslaget – och frågan är vad.
+Den vediske siaren svindlar inför himlen, medan den som läser Koranen når visshet. De ser samma stjärnor men drar olika slutsatser, och det borde oroa varje vän av designargumentet. Om natthimlen vore ett tvingande bevis skulle den övertyga var och en som lyfter blicken, men den övertygade inte Rigvedas siare. Tecknet avgör alltså inte saken ensamt.
 
-## Grammatiken avslöjar mottagaren
+## Vem verserna vänder sig till
 
-Just detta tycks inskrivet i Koranens egen meningsbyggnad. Teckenverserna slutar aldrig i "tecken för alla som ser". De slutar smalare, i *li-qawmin yatafakkarūn*:
+Det tycks också framgå av hur Koranens verser är byggda. Många av dem som handlar om tecknen slutar med att nämna vem tecknen är till för, som i orden *li-qawmin yatafakkarūn*:
 
 > Han är den som har brett ut jorden och på den gjorde bergmassor och floder ... Han låter natten täcka dagen. I detta finns sannerligen tecken för människor som tänker efter.[^5]
 
-För dem som tänker efter. På andra ställen: för dem som använder sitt förstånd, för dem som har förstånd.[^6] Och rakast av allt, i sura Yunus:
+Den här versen talar till dem som tänker efter, andra till dem som använder sitt förstånd eller till dem som har förstånd.[^6] Tydligast är sura Yunus:
 
 > Säg: "Se vad som finns i himlarna och på jorden!" Varken tecken eller varningar är till nytta för människor som inte tror.[^7]
 
-En advokat som visste att hans bevis var vattentätt skulle aldrig foga en sådan brasklapp till sin plädering. Versen medger att tecknen inte når fram av sig själva. Man kan läsa den strängt – att inget bevis biter på den som redan valt att förneka – eller mildare, att bevisen i sig inte räcker ända fram. Men åt vilket håll man än läser hamnar det avgörande på samma ställe: hos mottagaren, inte i himlen.
+En advokat som visste att hans bevis var vattentätt skulle aldrig lägga till ett sådant förbehåll. Versen medger att tecknen inte når fram av sig själva. Man kan läsa den strängt, så att inget bevis biter på den som redan har valt att förneka, eller mildare, så att bevisen i sig inte räcker ända fram. I båda fallen ligger det avgörande hos mottagaren och inte i himlen.
 
 ## Tecknet tvingar inte
 
-Omkastningen ligger där. Vi väntar oss att skriften ska bruka skapelsens ordning som det bevis som fäller varje tvivlare – överväldigande bevisning, en övertygad jury. I stället medger Koranen vad varje ärlig skeptiker anar: tecknen väljer sina läsare. Rigvedas tvivel var aldrig en brist på stjärnor.
+Av skriften väntar man sig annars att den ska använda skapelsens ordning som ett bevis som fäller varje tvivlare, så som överväldigande bevisning övertygar en jury. I stället medger Koranen vad varje ärlig skeptiker anar, att tecknen bara når vissa läsare. Rigvedas siare tvivlade inte för att det fattades stjärnor.
 
-Och bristen ligger heller aldrig i tecknet. Ibn al-Qayyim:
+Men bristen ligger inte heller i tecknet. Ibn al-Qayyim skriver:
 
 > Hela universum med allt det rymmer är tecken, vittnesbörd och bevis; Gud har inte skapat något av det för att vilseleda, och inte ställt något i det förgäves.[^8]
 
-Är tecknet fullkomligt och når ändå inte fram, måste felet sökas på betraktarens sida. Ibn Taymiyya och Ibn al-Qayyim hävdar att tecknen inte arbetar som syllogismer; de verkar som *tabsira*, en andlig varseblivning. De delas i *āyāt al-āfāq*, tecknen vid horisonten, och *āyāt al-anfus*, tecknen i själen – "de inre föreställningarna i medvetandet", skriver Ibn Taymiyya, "hör till Guds tecken".[^9] Ett tecken tvingar inte fram en slutsats genom en kedja av premisser; det väcker en kunskap som redan ligger nedlagd i *qalb*, hjärtat, *fitras* säte. Som när ett bortglömt namn plötsligt finns där, och man inser att det legat kvar hela tiden.
+Om tecknet är fullkomligt men ändå inte når fram måste felet sökas hos betraktaren. Ibn Taymiyya och Ibn al-Qayyim hävdar att tecknen inte fungerar som syllogismer utan som *tabsira*, en andlig varseblivning. De delas in i *āyāt al-āfāq*, tecknen vid horisonten, och *āyāt al-anfus*, tecknen i själen – "de inre föreställningarna i medvetandet", skriver Ibn Taymiyya, "hör till Guds tecken".[^9] Ett tecken tvingar inte fram en slutsats genom en kedja av premisser. Det väcker en kunskap som redan finns i hjärtat, *qalb*, där *fitra*, den medfödda naturen, har sitt säte. Det är som när man plötsligt kommer på ett bortglömt namn och inser att man har kunnat det hela tiden.
 
 > Gud har format hjärtana med en medfödd benägenhet att ta emot sanningen, böja sig för den och finna ro i den.[^10]
 
-Det finns en invändning som snarare stärker saken. Att tecknen väcker snarare än tvingar är de taymiyyanska lärarnas läsning. Den klassiska kalām-traditionen – ashʿariter, māturīditer, muʿtaziliter – hävdade motsatsen: att *naẓar*, den ordnade begrundan av skapelsen, ger en förnuftsmässigt bindande kunskap, och att vägra sitt bifall är ett fel i själva tänkandet.[^11] Tvisten är gammal och oavgjord. Men även den strängaste rationalist bland dem måste förklara varför det bevis han kallar bindande lämnade den vediske siaren obunden. Det taymiyyanska svaret leder förbi argumentet, mot dess läsare.
+Att tecknen väcker snarare än tvingar är de taymiyyanska lärarnas läsning. Den klassiska kalām-traditionen, med ashʿariter, māturīditer och muʿtaziliter, hävdade motsatsen. Enligt den ger *naẓar*, den ordnade begrundan av skapelsen, en förnuftsmässigt bindande kunskap, och den som vägrar sitt bifall begår ett tankefel.[^11] Tvisten är gammal och oavgjord. Men även den strängaste rationalisten bland dem måste förklara varför det bevis han kallar bindande inte band den vediske siaren. Det taymiyyanska svaret söker förklaringen hos läsaren och inte i argumentet.
 
 ## Spegeln och putsduken
 
-Är hjärtat det organ som läser tecknen, kan det vara klart eller grumlat. Al-Ghazali:
+Om hjärtat är det organ som läser tecknen kan det vara klart eller grumlat. Al-Ghazali skriver:
 
 > Människan har en kropp och ett hjärta; med hjärtat menar jag själens verklighet, vilken är platsen för kunskapen om Gud.[^12]
 
-Hjärtat är skapat för denna kunskap; dess egentligaste njutning, skriver han på annan plats, är att känna sin Skapare, och den njutningen förgås inte med kroppen.[^13] Därför är *tafakkur*, den eftertanke Koranen oupphörligt kallar till, inte ett insamlande av mer bevis. Det är poleringen av spegeln. Ibn al-Qayyim talar om två vida portar: att begrunda Koranens tecken och att begrunda skapelsens. Båda öppnar inåt.[^14] Genom dem rör sig människan ut ur en oro som tvivlet fött – den oro Viktor Rydberg lät en av sina gestalter genomleva:
+Hjärtat är skapat för den kunskapen. Dess egentliga njutning, skriver han på ett annat ställe, är att känna sin Skapare, och den njutningen upphör inte när kroppen dör.[^13] *Tafakkur*, den eftertanke som Koranen ständigt uppmanar till, går därför inte ut på att samla fler bevis. Den putsar hjärtat som man putsar en spegel. Ibn al-Qayyim talar om två vida portar, att begrunda Koranens tecken och att begrunda skapelsens, och båda öppnar sig inåt.[^14] Genom dem tar sig människan ut ur den oro som tvivlet har fött och som Viktor Rydberg lät en av sina gestalter genomleva:
 
 > Tvivlet födde oro, oron en längtan att frigöra sig därifrån.[^15]
 
-Den längtan är poleringen; dess mål är vad de gamla kallade *yaqīn*, vissheten – att kunna se upp mot samma himmel utan att längre leta efter ett svar i den.
+Det är den längtan som får människan att putsa spegeln. Målet är vad de gamla kallade *yaqīn*, visshet: att kunna se upp mot himlen utan att längre leta efter ett svar i den.
 
-Carl von Linné såg bilden klarare än han kanske själv visste:
+Carl von Linné använder en liknande bild:
 
 > Jag conciperar menniskan som waxlius. Solen uplyser kroppen, wishet siählen. Gud uptänder hvar och ens siähl med sin eld.[^16]
 
-Ljuset argumenteras inte fram. Det tänds. Och närmast tröskeln kommer Ellen Key, läsande Rousseau:
+Hos Linné är det alltså Gud som tänder ljuset, och argumenten har ingen del i det. Närmast den tanken kommer Ellen Key när hon läser Rousseau:
 
 > I människonaturens egna djup har religionen liksom sedligheten sitt ursprung: endast känslan kan bevisa den förra.[^17]
 
-Hon placerar tron rätt – i människonaturens djup, i känslan, inte i beviset. Men hon stannar där en sekulär tid måste stanna: känslan bevisar för henne ingenting bortom sig själv, den är en privat värme. Fitra-traditionen tar steget hon inte kan ta. Känslan bevisar inte därför att den är känsla, utan därför att hjärtat är skapat benäget att läsa det sanna – ett organ, stämt efter en verklig signal.
+Key förlägger tron till människonaturens djup och till känslan, inte till beviset. Men för henne bevisar känslan ingenting utöver sig själv. Den är en privat värme. Enligt läran om *fitra* vittnar känslan om mer än så, eftersom hjärtat är skapat med en benägenhet att läsa det sanna. Hjärtat är ett organ som är inställt på något som verkligen finns.
 
 ## Vad siaren inte kunde veta
 
-Man kunde säga att Veda och Koran till sist möts: båda ödmjuka inför mysteriet, båda ovilliga vid advokatens visshet. Men det vore för snabbt. Nasadiya-hymnen betvivlar föremålet – den frågar om ursprunget alls kan vetas, ens av honom som vakar i högsta himlen. I Koranen finns inte det tvivlet. Dess urval faller på betraktaren: tecknen kan läsas – frågan gäller bara om detta hjärta gör det. Siaren, heter det i hymnen, sökte med hjärtats tanke och fann linjen där vetandet tar slut.[^18] Svaret kommer ur samma organ, ur *qalb*, men linjen går varken genom himlen eller vid vetandets gräns; den löper tvärs genom en spegel som lämnats oputsad.
+Man kunde säga att Veda och Koran till sist möts, båda ödmjuka inför mysteriet och främmande för advokatens visshet. Men det vore förhastat. Nasadiya-hymnen betvivlar att ursprunget alls kan vetas, ens av honom som vakar i högsta himlen. I Koranen finns inte det tvivlet. Där kan tecknen läsas, och det osäkra är om den som ser dem gör det. Siaren, heter det i hymnen, sökte med hjärtats tanke och fann linjen där vetandet tar slut.[^18] Också Koranen vänder sig till hjärtat, *qalb*, men där går gränsen inte vid vetandets slut utan vid en spegel som har lämnats oputsad.
 
-Natthimlen har inte ändrat sig på tre tusen år. Det Koranen envisas med är att den som ser upp kan göra det. Därför är den egendomliga adressen, vid närmare påseende, en inbjudan och ingen dom: tecken inte för dem som ser, utan för dem som tänker efter. Och att tänka efter kan vem som helst börja med.
+Natthimlen har inte ändrat sig på tretusen år. Vad Koranen håller fast vid är att den som ser upp mot den kan göra det. Att verserna vänder sig till dem som tänker efter är därför en inbjudan och ingen dom, för eftertanke är något som vem som helst kan börja med.
 
 ---
 

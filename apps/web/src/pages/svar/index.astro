@@ -8,7 +8,7 @@ import HomeHead from "../../components/HomeHead.astro";
 import Kicker from "../../components/Kicker.astro";
 import TextRowList from "../../components/TextRowList.astro";
 import { getSortedFordjupning, resolveHero } from "../../lib/fordjupning";
-import { leadSentences } from "../../lib/format";
+import { leadSentences, swedishQuotes } from "../../lib/format";
 import { breadcrumbList, collectionPageJsonLd } from "../../lib/jsonld";
 import { groupSvar } from "../../lib/svar";
 
@@ -51,7 +51,7 @@ const svarRows = (items: typeof listed) =>
 		title: e.data.title,
 		// The first sentence alone (a max of 0 keeps exactly one): with a second, the
 		// list grew 41 % and most items to four lines.
-		...(e.data.description ? { description: leadSentences(e.data.description, 0) } : {}),
+		...(e.data.description ? { description: swedishQuotes(leadSentences(e.data.description, 0)) } : {}),
 	}));
 
 const description =

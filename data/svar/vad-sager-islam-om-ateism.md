@@ -1,7 +1,7 @@
 ---
 title: "Vad säger islam om ateism? Koranens svar"
 question: "Vad säger islam om ateism?"
-description: "Ateism räknas i islam som otro (kufr), men Koranen kallar gudstron medfödd. Vad säger fitra, dahriyya och de klassiska lärde om förnekandet av den ende Guden?"
+description: "Redan på Profetens tid fanns de som hävdade att bara materien och tiden finns. Så svarar Koranen dem, och så bör en muslim bemöta en ateist i dag."
 publishedAt: "2026-06-23T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -50,7 +50,7 @@ essays:
   - "fragan-levertin-aldrig-stallde"
 ---
 
-**Ateism, förnekandet av att Gud finns, räknas i islam som otro (*kufr*) och beskrivs framför allt som ett avsteg från *fitra*, ett medfött gudsmedvetande som varje människa enligt Koranen föds med.** Islam betraktar därför inte ateismen som en neutral utgångspunkt, utan som ett aktivt avvisande av något själen redan känner igen. Och eftersom *tawhīd*, bekännelsen att Gud är en, är trons allra första sats, blir förnekandet av Gud den allvarligaste avvikelsen av alla.
+**Ateism, förnekandet av att Gud finns, räknas i islam som otro (*kufr*) och beskrivs framför allt som ett avsteg från *fitra*, det gudsmedvetande som varje människa enligt Koranen föds med.** För islam är ateismen därför ingen neutral utgångspunkt utan ett aktivt avvisande av något som själen redan känner igen. Och eftersom tron börjar med *tawhīd*, bekännelsen att Gud är en, är ingen avvikelse allvarligare än att förneka Gud.
 
 ## Vad menar islam med ateism?
 
@@ -59,35 +59,35 @@ I klassiskt islamiskt språkbruk kallas förnekandet av Skaparen *ilhād*, ordag
 > Och de säger: "Det finns inget liv utom livet på jorden. Några [av oss] dör och några lever [vidare] och enbart tiden förintar oss."
 > — Koranen 45:24
 
-Varje förnekande av en skapande Gud faller under *kufr*, otro, och står i rak motsats till *tawhīd*. Att göra tiden till den som "förintar oss" är att sätta en blind, opersonlig kraft på Skaparens plats. Klassiska lärda skrev utförliga vederläggningar av *dahriyya* långt före vår tid.
+Att förneka en skapande Gud är alltid *kufr*, otro, och raka motsatsen till *tawhīd*. Den som säger att det är tiden som "förintar oss" sätter en blind, opersonlig kraft på Skaparens plats. Klassiska lärda skrev utförliga vederläggningar av *dahriyya* långt före vår tid.
 
 ## Varför säger Koranen att tron är medfödd?
 
-Enligt Koranen börjar människan inte som ett oskrivet blad. Hon föds med *fitra*, en naturlig läggning att känna igen sin Skapare:
+Enligt Koranen är människan inget oskrivet blad från början. Hon föds med *fitra*, en naturlig läggning att känna igen sin Skapare:
 
 > GE DIG hän med hela din själ ... åt den rena, ursprungliga tron, den tro som Gud vid skapelsen lade ned som en naturens norm i människan.
 > — Koranen 30:30
 
-Profeten Muhammed uttryckte samma sak: "Inget barn föds annat än i enlighet med *fitra*; det är dess föräldrar som gör det till jude, kristen eller zoroastrier" (Sahīh al-Bukhārī 1385; Sahīh Muslim 2658, berättad av Abū Hurayra). Ibn Taymiyya och Ibn al-Qayyim drog slutsatsen att gudsmedvetandet är nedlagt i själen. Lämnas själen ostörd, söker den sig till sin Herre.
+Profeten Muhammed uttryckte samma sak: "Inget barn föds annat än i enlighet med *fitra*; det är dess föräldrar som gör det till jude, kristen eller zoroastrier" (Sahīh al-Bukhārī 1385; Sahīh Muslim 2658, berättad av Abū Hurayra). Ibn Taymiyya och Ibn al-Qayyim drog slutsatsen att gudsmedvetandet är nedlagt i själen. Om själen lämnas ostörd söker den sig till sin Herre.
 
 ## Hur bemöter Koranen ateismens argument?
 
-Eftersom tron räknas som medfödd argumenterar Koranen sällan utförligt för Guds existens. Där den gör det pekar den på skapelsen och ställer en fråga som lämnas hängande:
+Eftersom tron räknas som medfödd argumenterar Koranen sällan utförligt för Guds existens. Där den gör det pekar den på skapelsen och ställer frågor som lyssnaren själv får besvara:
 
 > Skapades de kanske av en slump? Eller är de själva skaparna? Har de [också] skapat himlarna och jorden? Nej, de är inte säkra på något!
 > — Koranen 52:35–36
 
-Samma tanke återkommer i löftet "Vi skall visa dem Våra tecken vid horisonten och inom dem själva, ända till dess [uppenbarelsens] sanning står klar för dem" (Koranen 41:53). Slutledningen brukar sammanfattas så: konstverket förutsätter en konstnär, ordningen en ordnare. Mot påståendet att allt uppstod ur ingenting ställer Koranen en motfråga och lägger bevisbördan hos den som menar att ordningen ordnade sig själv.
+Samma tanke återkommer i löftet "Vi skall visa dem Våra tecken vid horisonten och inom dem själva, ända till dess [uppenbarelsens] sanning står klar för dem" (Koranen 41:53). Slutledningen brukar sammanfattas så: konstverket förutsätter en konstnär, ordningen en ordnare. Påståendet att allt uppstod ur ingenting bemöter Koranen med en motfråga, och bevisbördan hamnar hos den som menar att ordningen har uppstått av sig själv.
 
 ## Hur ska en muslim bemöta ateister?
 
-Den klassiska hållningen är att möta ateisten med förnuftsskäl och gott uppträdande, inte med tvång: övertygelse kan inte framtvingas. Koranen slår själv an tonen:
+Den klassiska hållningen är att möta ateisten med förnuftsskäl och gott uppträdande, inte med tvång, eftersom en övertygelse inte kan tvingas fram. Koranen anger själv tonen:
 
 > KALLA [människorna, Muhammad] med kloka och goda ord att följa din Herres väg, och lägg fram argumenten på ett måttfullt och försynt sätt.
 > — Koranen 16:125
 
-En muslim inbjuds att vädja till *fitra*: att peka på skapelsens tecken och låta frågan om ursprunget tala för sig själv. Samtidigt skiljer islam mellan övertygelsen och människan. Hadithen om barnet och föräldrarna pekar på att många är ateister av miljö och uppfostran snarare än av prövad slutsats. *Daʿwa* till en ateist börjar därför med tonen och först sedan med argumentet, som inte biter på någon som har blivit illa bemött.
+En muslim kan vädja till *fitra* genom att peka på tecknen i skapelsen och låta frågan om ursprunget tala för sig själv. Samtidigt skiljer islam mellan övertygelsen och människan. Hadithen om barnet och föräldrarna tyder på att många är ateister på grund av miljö och uppfostran snarare än för att de själva har prövat saken. I *daʿwa* till en ateist kommer därför tonen före argumentet, som inte biter på den som har blivit illa bemött.
 
 ## Hur vanligt är ateism i Sverige?
 
-I Sverige är tron på en Gud snarare undantag än norm. I Special Eurobarometer 225 (2005) uppgav bara 23 procent av svenskarna att de tror på en Gud, en av de lägsta andelarna i hela Europa, och i World Values Survey hör Sverige återkommande till världens mest sekulariserade länder. Samtidigt sade 53 procent i samma mätning sig tro på "någon form av ande eller livskraft", vilket ur islamisk synvinkel är just *fitra* som söker ett namn. Att andelen uttalat troende sjunker betyder därför inte att gudsmedvetandet har slocknat.
+I Sverige är tron på en Gud snarare undantag än norm. I Special Eurobarometer 225 (2005) uppgav bara 23 procent av svenskarna att de tror på en Gud, en av de lägsta andelarna i hela Europa, och i World Values Survey hör Sverige återkommande till världens mest sekulariserade länder. Samtidigt sade sig 53 procent i Eurobarometern tro på "någon form av ande eller livskraft". Ur islamisk synvinkel är det *fitra* som söker ett namn. Att andelen uttalat troende sjunker betyder därför inte att gudsmedvetandet har slocknat.

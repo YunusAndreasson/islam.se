@@ -8,13 +8,13 @@ category: "Själen"
 imageAlt: "En äldre mans profil och glasögon syns genom tyget i en blå skjorta som han håller upp mot ljuset."
 imageCaption: "Skjortan har blivit genomskinlig. Vid sömmarna är den ännu blå."
 ---
-I går, torsdagen den 26 november, firades Thanksgiving i USA, den amerikanska tacksägelsedagen. I Sverige var det en torsdag som alla andra. I dag, fredagen den 27 november 2026, är det Black Friday, som till skillnad från tacksägelsedagen har slagit igenom också här.
+I går, torsdagen den 26 november, firades Thanksgiving, den amerikanska tacksägelsedagen. I Sverige var det en torsdag som alla andra. I dag, fredagen den 27 november 2026, är det Black Friday, som till skillnad från tacksägelsedagen har slagit igenom också här.
 
-Namnet kommer inte från handlarna. Det var polisen i Philadelphia som på 1960-talet kallade dagen efter tacksägelsedagen Black Friday, på grund av trängseln och trafikkaoset i stadens centrum, en dag då ingen polis fick ta ledigt. Handlarna ogillade namnet och försökte byta det mot Big Friday, utan framgång. Förklaringen att butikerna den dagen går från rött bläck till svart i sina böcker kom senare; det tidigaste kända belägget är från 1981.[^1]
+Det var polisen i Philadelphia som på 1960-talet kallade dagen efter tacksägelsedagen för Black Friday, på grund av trängseln och trafikkaoset i stadens centrum. Ingen polis fick ta ledigt den dagen. Handlarna ogillade namnet och försökte byta det mot Big Friday, utan framgång. Förklaringen att butikerna den dagen går från rött bläck till svart i sina böcker kom senare; det tidigaste kända belägget är från 1981.[^1]
 
-Till Sverige anses dagen ha kommit 2013.[^2] Sedan dess har den vuxit till en hel vecka. Svensk Handels prognos för Black Week 2025 var omkring 10,2 miljarder kronor,[^3] och enligt SCB:s veckostatistik för de senaste sex åren har hushållen under Black Week i genomsnitt handlat för 7,2 miljarder kronor mer än en vanlig vecka.[^4] Siffrorna mäter olika saker men pekar åt samma håll.
+Till Sverige anses dagen ha kommit 2013.[^2] Sedan dess har den vuxit till en hel vecka. Svensk Handels prognos för Black Week 2025 låg på omkring 10,2 miljarder kronor,[^3] och enligt SCB:s veckostatistik för de senaste sex åren har hushållen under Black Week i genomsnitt handlat för 7,2 miljarder kronor mer än en vanlig vecka.[^4] Siffrorna mäter olika saker men pekar åt samma håll.
 
-Sverige behöver ingen amerikansk tacksägelsedag. Handel är tillåten, och en rea är inget ont i sig. Men under en rea handlar allt om vad saken kostar, och sällan om vad den ska användas till eller hur länge. Det är i användningen som tacksamheten visar sig.
+Sverige behöver ingen amerikansk tacksägelsedag. Handel är tillåten, och en rea är inget ont i sig. Men under en rea talas det mest om vad saken kostar och sällan om vad den ska användas till eller hur länge. Det är i användningen som tacksamheten visar sig.
 
 ## Var kläderna ska läggas
 
@@ -34,7 +34,7 @@ Ordet för otacksamhet, *kafūr*, används om Djävulen och inte om slösarna, m
 
 Att det arabiska ordet för otacksamhet i sin äldsta mening betyder att täcka över gåvan har essän "[Någon att tacka](/nagon-att-tacka/)" visat. Den essän handlade om hjärtats otacksamhet. Versen i al-Isrāʾ gäller en otacksamhet som syns i vad människan gör med det hon har fått.
 
-Profetens ﷺ följeslagare och deras elever förklarade kortfattat vad slöseri är. Enligt Ibn Masʿūd och Ibn ʿAbbās är det att lägga ut egendom på annat än det rätta. Mujāhid ställde det på sin spets: om en människa lade hela sin egendom på det rätta vore hon ingen slösare, men lade hon en enda *mudd* på det orätta vore det slöseri.[^10] Avgörande är alltså i första hand vad pengarna går till och först därefter hur mycket det rör sig om. Slöseriet är dessutom uttryckligen förbjudet. Enligt Ashhab sade Mālik att slöseriet är förbjudet och anförde 17:27 som belägg, och al-Qurṭubī noterar att ash-Shāfiʿīs definition, att lägga egendomen på annat än dess rätt, är flertalets mening.[^11]
+Profetens ﷺ följeslagare och deras elever förklarade kortfattat vad slöseri är. Enligt Ibn Masʿūd och Ibn ʿAbbās är det att lägga ut egendom på annat än det rätta. Mujāhid ställde det på sin spets: om en människa lade hela sin egendom på det rätta vore hon ingen slösare, men lade hon en enda *mudd* på det orätta vore det slöseri.[^10] Avgörande är alltså i första hand vad pengarna går till och först därefter hur mycket det rör sig om. Slöseriet är dessutom uttryckligen förbjudet. Det sade Mālik, enligt Ashhab, med 17:27 som belägg, och al-Qurṭubī noterar att ash-Shāfiʿīs definition av slöseri, att lägga egendomen på annat än dess rätt, är flertalets mening.[^11]
 
 ## Han sydde sina kläder
 
@@ -50,7 +50,7 @@ Sådant läses lätt som berättelser om fattigdom. Men ʿUmar styrde ett rike n
 
 ## Frågan som ställs efteråt
 
-I butiken är priset den fråga som ska avgöras, och den är besvarad när kvittot skrivs ut. På domedagen ställs andra frågor. Abū Barza al-Aslamī återger att Profeten ﷺ sade:
+I butiken gäller frågan priset, och den är besvarad när kvittot skrivs ut. På domedagen ställs andra frågor. Abū Barza al-Aslamī återger att Profeten ﷺ sade:
 
 > En tjänares fötter rör sig inte på domedagen förrän han har tillfrågats om sitt liv, vad han förbrukade det på, om sin kunskap, vad han gjorde med den, om sin egendom, varifrån han förvärvade den och vad han lade den på, och om sin kropp, vad han slet ut den på.[^18]
 
@@ -58,19 +58,17 @@ Människan ska alltså redovisa både varifrån pengarna kom och vad de lades p�
 
 Den sista frågan lyder *fīma ablāhu*: vad han slet ut den på. Att kroppen slits tas för givet. Frågan gäller vad den har använts till.
 
-Samma verb använde Profeten ﷺ i en bön över ett nytt plagg. En gång fick han några kläder, och bland dem låg en liten svart mantel, en *khamīṣa*. "Vem tycker ni att vi ska klä i den?" Ingen svarade. "Hämta Umm Khālid." Hon var så liten att hon fick bäras dit. Han tog manteln, klädde henne i den med egen hand och sade: "*Ablī wa-akhliqī*" – slit den och nöt ut den. Manteln hade ett grönt eller gult mönster, och han sade: "Umm Khālid, det här är vackert."[^19] Al-Bukhārī har satt berättelsen under rubriken "Vad man ber för den som tar på sig ett nytt plagg".
-
-Önskan är alltså att det nya plagget ska hinna bli gammalt och utslitet.
+Samma verb använde Profeten ﷺ i en bön över ett nytt plagg. En gång fick han några kläder, och bland dem låg en liten svart mantel, en *khamīṣa*. "Vem tycker ni att vi ska klä i den?" Ingen svarade. "Hämta Umm Khālid." Hon var så liten att hon fick bäras dit. Han tog manteln, klädde henne i den med egen hand och sade: "*Ablī wa-akhliqī*" – slit den och nöt ut den. Manteln hade ett grönt eller gult mönster, och han sade: "Umm Khālid, det här är vackert."[^19] Al-Bukhārī har satt berättelsen under rubriken "Vad man ber för den som tar på sig ett nytt plagg". Önskan är alltså att det nya plagget ska hinna bli gammalt och utslitet.
 
 Ordet *khamīṣa* står i ännu en hadith hos al-Bukhārī, i en annan ton: "Olycklig är dinarens, dirhamens, filtens och khamīṣans slav. Får han, är han nöjd, och får han inte, är han missnöjd." Ibn Taymiyya anför den strax efter att ha skilt två slags ting åt. Det man behöver använder man "som åsnan man rider på och mattan man sitter på", utan att det förslavar en. Vid det man inte behöver ska man inte fästa sitt hjärta, och den som gör det blir dess slav.[^20] En sådan mantel kan alltså både bäras med välsignelse och göra sin ägare till slav.
 
 ## Utslitet eller bortslösat
 
-Sunnan har ett särskilt uttryck för det som går till spillo. Al-Mughīra ibn Shuʿba skrev till Muʿāwiya att han hade hört Profeten ﷺ säga att Gud "ogillar för er tre saker: prat om vad den ene och den andre sagt, mycket frågande och att ödsla bort egendom" – *iḍāʿat al-māl*. I en annan lydelse hos al-Bukhārī heter det att Profeten ﷺ "brukade förbjuda" detsamma.[^21] An-Nawawī definierar:
+Sunnan har ett särskilt uttryck för det som går till spillo. Al-Mughīra ibn Shuʿba skrev till Muʿāwiya att han hade hört Profeten ﷺ säga att Gud "ogillar för er tre saker: prat om vad den ene och den andre sagt, mycket frågande och att ödsla bort egendom" – *iḍāʿat al-māl*. I en annan lydelse hos al-Bukhārī heter det att Profeten ﷺ "brukade förbjuda" detsamma.[^21] An-Nawawī förklarar:
 
 > Att ödsla bort egendom är att lägga den på annat än dess av lagen erkända ändamål och att utsätta den för förfall. Skälet till förbudet är att det är fördärv, och Gud älskar inte dem som fördärvar, och att den som har ödslat bort sin egendom blir utlämnad åt det som finns i andra människors händer.[^22]
 
-Det finns en skillnad mellan att slita ut något och att låta det förfalla. Det utslitna har kommit till nytta, det förfallna har gått till spillo. I Naturvårdsverkets 7–9 kilo syns inte om en tröja har burits i tio vintrar eller aldrig tagits ur påsen, och det är inte heller statistikens uppgift att visa det. Enligt at-Tirmidhīs hadith är det däremot just användningen som människan ska svara för.
+Det som har slitits ut har kommit till nytta, medan det som har fått förfalla har gått till spillo. I Naturvårdsverkets 7–9 kilo syns inte om en tröja har burits i tio vintrar eller aldrig tagits ur påsen, och det är inte heller statistikens uppgift att visa det. Enligt at-Tirmidhīs hadith är det däremot användningen som människan ska svara för.
 
 An-Nawawīs andra skäl är praktiskt: den som ödslar bort sitt blir beroende av andra. Vid räntebärande avbetalning blir man beroende redan vid köpet och får dessutom, som essän "[Vad köper du när du betalar ränta?](/tid-till-salu/)" har visat, betala för tid som tillhör Gud.
 
@@ -78,7 +76,7 @@ An-Nawawīs andra skäl är praktiskt: den som ödslar bort sitt blir beroende a
 
 Den första invändningen är att detta bara är klimatrörelsens budskap i religiös språkdräkt: samma uppmaning att köpa mindre, med verser i stället för diagram.
 
-Men förbudet är fjorton hundra år äldre än klimatrörelsen och har inte med sinande förråd att göra. Den *mudd* som Mujāhid talar om vore slöseri även om förråden var outtömliga. Detsamma gäller frågan i at-Tirmidhīs hadith, som handlar om vad en människa har anförtrotts och vad hon gjorde med det. Om jorden skonas är det en god följd, men skälet är ett annat. Det står hos Ibn al-Jawzī, i ett svar till dem som ringaktade egendomen: Gud "har gjort egendomens värde stort och befallt att den ska bevaras, eftersom Han har gjort den till uppehälle för människan".[^23]
+Men förbudet är fjortonhundra år äldre än klimatrörelsen och har inte med sinande förråd att göra. Den *mudd* som Mujāhid talar om vore slöseri även om förråden var outtömliga. Detsamma gäller frågan i at-Tirmidhīs hadith, som handlar om vad en människa har anförtrotts och vad hon gjorde med det. Om jorden skonas är det en god följd, men skälet är ett annat. Det står hos Ibn al-Jawzī, i ett svar till dem som ringaktade egendomen: Gud "har gjort egendomens värde stort och befallt att den ska bevaras, eftersom Han har gjort den till uppehälle för människan".[^23]
 
 Den andra invändningen kommer inifrån traditionen. Islam vill att människan ska glädjas åt det goda, och nådens spår ska synas på den som har fått den. Är inte en ny kappa ett sådant spår?
 
@@ -90,9 +88,9 @@ Men för att spåret ska synas måste plagget bäras. Den rike som går i trasor
 
 Han talade om tacksamhet, men bilden stämmer också bokstavligt. En mantel som man bara håller i värmer ingen, och en kappa som hänger i garderoben med prislappen kvar är till lika liten nytta. Ibn ʿAbbās drog gränsen så här: "Ät vad du vill och klä dig i vad du vill, så länge två saker inte drabbar dig: slöseri och högfärd."[^28]
 
-Den tredje invändningen väger tyngst. Att köpa det man ändå behöver till lägre pris är inget slöseri. Att handla på rea är då ren sparsamhet.
+Den tredje invändningen väger tyngst. Att köpa det man ändå behöver till lägre pris är inget slöseri utan ren sparsamhet.
 
-Det stämmer, och ingen av de lärda gör det låga priset till ett problem. Al-Qurṭubī drar gränsen vid något annat: den som lägger sin egendom på det han har lust till, utöver vad han behöver, och därigenom riskerar att den tar slut, är en slösare; den som lägger avkastningen på det han har lust till och bevarar grundkapitalet är det inte.[^29] Ibn ʿAṭiyya läser medelvägen i 25:67 som en anvisning för hur det tillåtna ska brukas: man ska inte gå så långt att en annan rätt eller familjen blir lidande, och medelvägen bestäms av var och ens försörjningsbörda och läge.[^30] Al-Māwardī påpekar att orden kan skiljas åt: *saraf* är att inte känna rättigheternas mått, *tabdhīr* att inte känna deras rätta plats. Båda klandras, det senare mer.[^31]
+Det stämmer, och ingen av de lärda gör det låga priset till ett problem. Al-Qurṭubī drar gränsen vid något annat: den som lägger sin egendom på det han har lust till, utöver vad han behöver, och därigenom riskerar att den tar slut, är en slösare; den som lägger avkastningen på det han har lust till och bevarar grundkapitalet är det inte.[^29] Ibn ʿAṭiyya läser medelvägen i 25:67 som en anvisning för hur det tillåtna ska brukas: man ska inte gå så långt att en annan rätt eller familjen blir lidande, och medelvägen bestäms av var och ens försörjningsbörda och läge.[^30] Al-Māwardī påpekar att de två arabiska orden för slöseri kan skiljas åt: *saraf* är att inte känna rättigheternas mått, *tabdhīr* att inte känna deras rätta plats. Båda klandras, det senare mer.[^31]
 
 Frestelsen under rean är att köpa för prisets skull något man inte behöver och aldrig hade köpt till fullpris. Det är sådana plagg som hamnar längst in i garderoben och blir hängande där. Ibn Taymiyya fick frågan om det ger lön att låta bli dyrbara tyger. Lön får man, svarade han, för att avstå från det överflödiga i det tillåtna. Det är förtjänstfullt men ingen plikt, och han ser faran åt båda hållen:
 
@@ -100,13 +98,13 @@ Frestelsen under rean är att köpa för prisets skull något man inte behöver 
 
 ## I kväll, efter maghrib
 
-På domedagen ska människan svara också för de enklaste gåvorna. Profeten ﷺ, Abū Bakr och ʿUmar gick en gång ut ur sina hem av hunger och kom till en av Medinas hjälpare, som bjöd dem på dadlar och slaktade ett får åt dem. När de hade ätit och druckit sig mätta sade Profeten ﷺ: "Vid Honom som har min själ i Sin hand, ni ska tillfrågas om denna välsignelse på domedagen. Hungern drev er ut ur era hem, och ni återvände inte förrän denna välsignelse hade nått er."[^33] I Koranen riktas samma ord till alla:
+På domedagen ska människan svara också för de enklaste gåvorna. Profeten ﷺ, Abū Bakr och ʿUmar drevs en gång hemifrån av hunger och kom till en av Medinas hjälpare, som bjöd dem på dadlar och slaktade ett får åt dem. När de hade ätit och druckit sig mätta sade Profeten ﷺ: "Vid Honom som har min själ i Sin hand, ni ska tillfrågas om denna välsignelse på domedagen. Hungern drev er ut ur era hem, och ni återvände inte förrän denna välsignelse hade nått er."[^33] I Koranen riktas samma ord till alla:
 
 > och den Dagen skall ni ställas till svars för [vad ni gjorde av] det goda som skänktes er [i livet]![^34]
 
-Hos Ibn Kathīr gäller frågan "tacken för det Gud har välsignat er med".[^35] Al-Qurṭubī ansluter sig till en tolkning som tar fasta på att ordet är allmänt: alla tillfrågas, men för förnekarna, som inte tackade, är frågan en tillrättavisning, och för den troende, som tackade, en ärebetygelse.[^36] Och Ibn Kathīr återger från ʿIkrima att följeslagarna, som åt kornbröd och sällan fick magen mer än halvfull, undrade vilken välsignelse de alls hade – och att sandalerna på deras fötter och det kalla vattnet räknades dit.[^37] Om sandalerna och vattnet räknas spelar priset ingen roll. Det som är billigt är lättare att ringakta, men även det som köptes för halva priset är en nåd som människan ska svara för.
+Hos Ibn Kathīr gäller frågan "tacken för det Gud har välsignat er med".[^35] Al-Qurṭubī ansluter sig till en tolkning som tar fasta på att ordet är allmänt: alla tillfrågas, men för förnekarna, som inte tackade, är frågan en tillrättavisning, och för den troende, som tackade, en ärebetygelse.[^36] Och Ibn Kathīr återger från ʿIkrima att följeslagarna, som åt kornbröd och sällan fick magen mer än halvfull, undrade vilken välsignelse de alls hade. De fick svaret att sandalerna på deras fötter och det kalla vattnet räknades dit.[^37] Om sandalerna och vattnet räknas spelar priset ingen roll. Det som är billigt är lättare att ringakta, men även det som köptes för halva priset är en nåd som människan ska svara för.
 
-Det är fredagen den 27 november 2026, dagen efter den amerikanska tacksägelsedagen. Maghrib infaller tidigt så här års, och efter bönen är kvällen lång. I hallen står kanske en sandal med en rem som har släppt, eller ligger en tröja som var på väg till säcken. Den går att laga i kväll, så som Profeten ﷺ lagade sina sandaler.
+Maghrib infaller tidigt så här års, och efter bönen är kvällen lång. I hallen står kanske en sandal med en rem som har släppt, eller också ligger där en tröja som var på väg till säcken. Båda går att laga i kväll, så som Profeten ﷺ lagade sina sandaler.
 
 ---
 

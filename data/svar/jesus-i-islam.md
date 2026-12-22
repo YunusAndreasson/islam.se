@@ -16,7 +16,7 @@ faq:
   - q: "Tror muslimer på Jesus?"
     a: "Ja. Tron på Jesus (Isa) som profet och sändebud är en del av den islamiska tron, och att förneka honom är att förneka islam."
   - q: "Dog Jesus på korset enligt islam?"
-    a: "Nej. Koranen 4:157 säger att han varken dödades eller korsfästes, utan att Gud upphöjde honom levande till sig."
+    a: "Nej. Koranen 4:157–158 säger att han varken dödades eller korsfästes, utan att Gud upphöjde honom till sig."
   - q: "Är Jesus Guds son i islam?"
     a: "Nej. Islam avvisar bestämt att Gud har en son; Jesus var en skapad människa och profet, inte gudomlig."
   - q: "Kommer Jesus tillbaka enligt islam?"
@@ -44,25 +44,25 @@ related:
   - "vad-sager-islam-om-livet-efter-doden"
 ---
 
-**Jesus, på arabiska *ʿĪsā ibn Maryam*, är i islam en av Guds största profeter och sändebud, men varken Gud eller Guds son.** Muslimer älskar och vördar honom, tror på hans jungfrufödsel och hans under, och väntar på hans återkomst före domedagen, men avvisar bestämt att han korsfästes eller var gudomlig. Att tro på Jesus är ett villkor för att vara muslim; att tillbe honom vore *shirk*, avgudadyrkan.
+**Jesus, på arabiska *ʿĪsā ibn Maryam*, är i islam en av Guds största profeter och sändebud, men varken Gud eller Guds son.** Muslimer älskar och vördar honom, tror på jungfrufödseln och på hans under och väntar på hans återkomst före domedagen, men avvisar bestämt att han korsfästes eller var gudomlig. Att tro på Jesus är ett villkor för att vara muslim; att tillbe honom vore *shirk*, avgudadyrkan.
 
 ## Vem är Jesus (Isa) i islam?
 
-Jesus räknas till de fem mest framstående sändebuden (*ulū al-ʿazm*) vid sidan av Noa, Abraham, Mose och Muhammed. Han sändes till Israels barn (*Banū Isrāʾīl*) med en uppenbarad skrift, *Injīl* (evangeliet), och bär i Koranen hederstiteln *al-Masīh*, Messias. Vid namn omnämns han omkring tjugofem gånger. Hans mor Maria (*Maryam*) är den enda kvinna som nämns vid namn i Koranen och den enda efter vilken en hel sura är uppkallad (sura 19). Jesus föddes utan far, enbart genom Guds befallning, och talade redan som spädbarn i vaggan:
+Jesus räknas till de fem mest framstående sändebuden (*ulū al-ʿazm*) vid sidan av Noa, Abraham, Mose och Muhammed. Han sändes till Israels barn (*Banū Isrāʾīl*) med en uppenbarad skrift, *Injīl* (evangeliet), och bär i Koranen hederstiteln *al-Masīh*, Messias. Hans namn nämns där omkring tjugofem gånger. Hans mor Maria (*Maryam*) är den enda kvinna som nämns vid namn i Koranen och den enda som har gett namn åt en hel sura (sura 19). Jesus föddes utan far, enbart genom Guds befallning, och talade redan som spädbarn i vaggan:
 
 > [Då talade] han [till dem]: "Jag är Guds tjänare. Han har gett mig uppenbarelsen och kallat mig till profet."
 > — Koranen 19:30
 
-Med Guds tillåtelse botade han blinda och väckte döda. Koranen upprepar orden *med Guds tillåtelse* vid vart och ett av undren, och det som för andra blev beviset på hans gudomlighet visar i islam att kraften kom från Gud.
+Med Guds tillåtelse botade han blinda och väckte döda. Koranen upprepar orden *med Guds tillåtelse* vid vart och ett av undren. Det som andra har sett som bevis för hans gudomlighet visar enligt islam att kraften kom från Gud.
 
 ## Är Jesus Guds son enligt islam?
 
-Nej, och här skiljer sig islam från kristendomen i själva gudsbilden. Islams grund är *tawhīd*, Guds absoluta enhet, och tanken att Gud skulle ha en son förkastas som *shirk*, att sätta något vid Guds sida. Till bokens folk (*ahl al-kitāb*) riktar Koranen en direkt uppmaning:
+Nej, och här skiljer sig islams gudsbild från kristendomens. Islams grund är *tawhīd*, Guds absoluta enhet, och tanken att Gud skulle ha en son förkastas som *shirk*, att sätta något vid Guds sida. Koranen vänder sig direkt till bokens folk (*ahl al-kitāb*):
 
 > Kristus, Jesus, Marias son, var Guds Sändebud och Hans ord förkunnat för Maria och ande av Hans [ande] … säg inte: "[Gud är] tre."
 > — Koranen 4:171
 
-Treenigheten och tanken på en gudomlig Jesus avvisas alltså uttryckligen. Jesus tillbad själv Gud och åt jordisk föda: "Ett sändebud, varken mer eller mindre, var Kristus, Marias son … Båda åt [jordisk] föda" (Koranen 5:75). Att upphöja en skapad människa till Gud är i islam just den synd som Jesus sändes för att utplåna.
+Både treenigheten och tanken på en gudomlig Jesus avvisas uttryckligen. Jesus tillbad själv Gud och åt som andra människor: "Ett sändebud, varken mer eller mindre, var Kristus, Marias son … Båda åt [jordisk] föda" (Koranen 5:75). Att upphöja en skapad människa till Gud är enligt islam den synd som Jesus sändes för att utplåna.
 
 ## Korsfästes Jesus enligt islam?
 
@@ -71,12 +71,12 @@ Nej. Enligt Koranen blev Jesus varken dödad eller korsfäst:
 > Men de dödade honom inte och inte heller korsfäste de honom, fastän det för dem tedde sig så.
 > — Koranen 4:157
 
-I stället upphöjde Gud honom levande till sig. Den klassiska tolkningen, hos exegeter som Ibn Kathir, är att en annan människa gjordes lik Jesus och korsfästes i hans ställe, medan Jesus själv räddades undan. Därmed faller hela den kristna frälsningsläran om en försoningsdöd och uppståndelse.
+I stället upphöjde Gud honom levande till sig. Den klassiska tolkningen, hos exegeter som Ibn Kathir, är att en annan människa gjordes lik Jesus och korsfästes i hans ställe, medan Jesus själv räddades undan. Därmed faller också den kristna frälsningsläran, som bygger på försoningsdöden och uppståndelsen.
 
 ## Kommer Jesus tillbaka enligt islam?
 
-Ja. Att Isa återvänder före domedagen tillhör den klassiska islamiska trosläran. Vid tidens ände stiger han ned (*nuzūl ʿĪsā*), dödar den falske Messias *al-Masīh ad-Dajjāl*, bryter korset och styr en tid i rättvisa innan han dör en naturlig död och begravs som vilken människa som helst. Profeten Muhammed sade att Marias son skall stiga ned, "bryta korset och döda svinet" (Sahīh al-Bukhārī 3448). Den permanenta fatwakommittén (*al-Lajna ad-Dāʾima*) räknar nedstigandet bland domedagens stora tecken.
+Ja. Att Isa återvänder före domedagen hör till den klassiska islamiska trosläran. Vid tidens ände stiger han ned (*nuzūl ʿĪsā*), dödar den falske Messias *al-Masīh ad-Dajjāl*, bryter korset och styr en tid i rättvisa innan han dör en naturlig död och begravs som vilken människa som helst. Profeten Muhammed sade att Marias son ska stiga ned, "bryta korset och döda svinet" (Sahīh al-Bukhārī 3448). Den permanenta fatwakommittén (*al-Lajna ad-Dāʾima*) räknar hans nedstigande till domedagens stora tecken.
 
 ## Varför vördar muslimer Jesus?
 
-Därför att alla profeter, från Adam till Muhammed, bar ett och samma budskap: dyrka Gud allena. Jesus förkunnade samma enhet och förebådade enligt Koranen dessutom "ett sändebud skall komma efter mig vars namn skall vara Ahmad" (Koranen 61:6), det vill säga Muhammed. För en muslim är tron på Jesus därför inte valfri: att förneka honom är att förneka islam, och att smäda honom är förbjudet. Muslimen och den kristne kan båda säga att de älskar Jesus. Oenigheten gäller inte om han ska äras, utan om han får tillbes.
+Därför att alla profeter, från Adam till Muhammed, hade ett och samma budskap: dyrka Gud allena. Jesus förkunnade Guds enhet, och enligt Koranen förebådade han dessutom Muhammed med orden "ett sändebud skall komma efter mig vars namn skall vara Ahmad" (Koranen 61:6). Tron på Jesus är därför inte valfri för en muslim: att förneka honom är att förneka islam, och att smäda honom är förbjudet. En muslim och en kristen kan båda säga att de älskar Jesus, men de är oense om huruvida han får tillbes.

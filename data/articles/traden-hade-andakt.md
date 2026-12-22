@@ -10,71 +10,69 @@ imageAlt: "En skogsväg efter ett tungt snöfall. En rad björkar har böjts i h
 imageCaption: "Efter snöfallet står björkarna böjda med kronorna mot marken."
 category: "Skapelsen"
 ---
-Kolvaktaren sitter ensam i natten och lyssnar. Runt honom arbetar elden sakta under milan; ovanför honom står stjärnorna orörliga på sina banor. Och träden – träden har andakt. Dan Andersson skrev det i *David Ramms arv* med en bitterhet som bara den hör som läser noga:
+Kolvaktaren sitter ensam i natten och lyssnar. Elden arbetar långsamt inne i milan, och ovanför honom står stjärnorna i sina banor. Träden har andakt. Så skrev Dan Andersson i *David Ramms arv*, med en bitterhet som man måste läsa noga för att höra:
 
 > Räven och mården var bättre varelser, åtminstone renare i pälsen! Träden hade andakt och människan endast oro, stjärnorna stapplade aldrig på sina vägar, men vi låg jämt i träcken, vi snubblade bland Guds bedjande backrinkor och nyckelblomster![^1]
 
-Det är en bekännelse. En människa har upptäckt att hela skapelsen deltar i något hon själv är utestängd från. Träden ber. Stjärnorna håller sin bana. Backrinkorna böjer sig i bön. Och han – han snubblar bland dem, oförmögen att göra det de gör.
+Han bekänner att hela skapelsen deltar i något som han själv är utestängd från. Träden, stjärnorna och backrinkorna ber, medan han snubblar omkring bland dem och inte kan göra detsamma. Han är som den som hör musiken men inte kan sjunga.
 
-Skillnaden mellan att höra musiken och att inte kunna sjunga.
+## En fromhet utan ord
 
-## En fromhet utan verb
+I *Granskogsfolk* har David Thurfjell visat hur skogen har blivit svenskarnas verkliga religion, en personlig och ordlös naturandlighet som formas av uppväxt och kultur.[^2] Den som söker Gud i Sverige gör det helst ensam och i tysthet, utan förmedling.[^3] Naturen är kyrka och tystnaden liturgi, och för många räcker det.
 
-David Thurfjell har i *Granskogsfolk* visat hur skogen blivit svenskarnas verkliga religion: en naturandlighet formad genom uppväxt och kultur, personlig och ordlös.[^2] Den som söker Gud i Sverige gör det helst ensam, utan förmedling, i det tysta.[^3] Naturen som kyrka; tystnaden som liturgi. Och för många är det nog.
+Men i en gudstjänst utan ord ger människan inget svar. Man kan stå i katedralen och gripas av ljuset genom rosettfönstret utan att delta i mässan.
 
-Men en gudstjänst utan ord är en gudstjänst utan svar. Man kan stå i katedralen och gripas av ljuset genom rosettfönstret utan att delta i mässan.
-
-Ellen Key gav oron dess exaktaste svenska form:
+Ellen Key skrev om samma oro:
 
 > Människans hjärta är skapadt för Gud och är därför oroligt, innan det hvilar i Gud.[^4]
 
-Orden ekar av Augustinus och röjer samma olösta spänning. Key ser att hjärtat söker och vet vad det söker, men stannar vid iakttagelsen. Att hjärtat behöver vila *i* Gud förutsätter en handling – att söka, att vända sig, att minnas. Vilken handling? Det lämnar hon öppet.
+Orden är ett eko av Augustinus. Key ser att hjärtat söker och vet vad det söker, men går inte längre än så. För att få vila i Gud måste hjärtat göra något: söka, vända sig om, minnas. Vilken handling det skulle vara lämnar hon öppet.
 
-Bryggor mellan naturupplevelse och bön saknas inte i historien: franciskansk naturmystik, ortodox hesykasm, samernas joik som förenade landskap och rit.[^5] Men reformationen skar bort det mesta av det förra; koloniseringen undertryckte det senare. I det moderna Sverige blev känslan kvar utan formen.
+Naturupplevelse och bön har förenats förr, i franciskansk naturmystik, i ortodox hesykasm och i samernas jojk, där landskap och rit hörde ihop.[^5] Men reformationen skar bort det mesta av mystiken, och koloniseringen undertryckte jojken. I det moderna Sverige blev känslan kvar utan formen.
 
-Viktor Rydberg såg varför detta glapp är oundvikligt: människan är "en från naturen utskjuten varelse, genom sitt självmedvetande dömd att leva i en helt annan, osynlig värld av andliga konflikter."[^6] Trädet ber utan att veta om det. Räven lever rent utan ansträngning. Människan, utrustad med medvetande, kan inte bara *vara* – hon måste *välja*. Och att välja kräver ett språk, en form, ett verb.
+Enligt Viktor Rydberg går det glappet inte att undvika. Människan är "en från naturen utskjuten varelse, genom sitt självmedvetande dömd att leva i en helt annan, osynlig värld av andliga konflikter."[^6] Trädet ber utan att veta om det, och räven är ren utan att anstränga sig. Människan är medveten och måste välja, och för det behöver hon ett språk och en form, något att göra.
 
-Andersson saknade verbet. Det han hade var fruktan: "Jag är rädd för Den Oändlige."[^7] Och insikten att något gått förlorat: "Hos dem var gudsbegreppet en styrka – hos oss är det hjärtats stora feghet – nervernas uppror."[^8]
+Det saknade Andersson. Vad han hade var fruktan: "Jag är rädd för Den Oändlige."[^7] Han visste också att något hade gått förlorat: "Hos dem var gudsbegreppet en styrka – hos oss är det hjärtats stora feghet – nervernas uppror."[^8]
 
-Andersson var långt ifrån ensam. Det han beskrev var ett kulturellt tillstånd: att ha hört skapelsens bön och inte veta vad man skall göra med det man hört. Att stå kvar i skogsbrynet med händerna tomma.
+Han var långt ifrån ensam om det. Många i hans kultur hörde skapelsens bön utan att veta vad de skulle göra med det de hade hört, och blev stående i skogsbrynet med tomma händer.
 
 ## Allt som finns prisar
 
-Samma kör finns i sura al-Isrā:
+Koranen beskriver samma kör i sura al-Isrā:
 
 > Honom prisar de sju himlarna och jorden och allt som finns i dem. Det finns ingenting som inte prisar Hans lov, men ni förstår inte deras prisande.[^9]
 
-Träden, stjärnorna, backrinkorna – den kör Andersson bevittnade finns i den koraniska världsbilden, och den sjunger utan uppehåll. Men versen slutar med ett förbehåll: *ni förstår inte*. Människan hör kören. Hon har bara glömt hur man lyssnar.
+Träden, stjärnorna och backrinkorna sjunger alla med, utan uppehåll. Men versen slutar med ett förbehåll, *ni förstår inte*. Människan hör kören men har glömt hur man lyssnar.
 
-Men Koranen nöjer sig inte med det – den kräver att människan *väljer* att delta: "Dyrka Mig och förrätta bönen för att åminnas Mig."[^10] Versen kunde ha sagt *upplev* eller *känn*. Den säger *åminns* – *udhkurni*. Åminnelsen, *dhikr*, är handling före känsla, övning före stämning. Tungan formar ett namn innan hjärtat hunnit vakna. Denna omkastning är svaret på det svenska glappet. Naturandligheten börjar med känslan och hoppas att handlingen skall följa. Men känslan kommer och går: den infinner sig när skogen rör sig och försvinner när man lämnar gläntan. Börjar man med handlingen är man inte längre beroende av att bli berörd.
+Koranen kräver dessutom att människan själv väljer att delta: "Dyrka Mig och förrätta bönen för att åminnas Mig."[^10] Versen kunde ha talat om att uppleva eller känna, men den säger *li-dhikrī*, "för att åminnas Mig". I åminnelsen, *dhikr*, kommer handlingen före känslan och övningen före stämningen. Tungan formar ett namn innan hjärtat har hunnit vakna. Naturandligheten börjar i andra änden, med känslan, och hoppas att handlingen ska följa. Men känslan infinner sig när det rör sig i skogen och försvinner när man lämnar gläntan. Börjar man med handlingen är man inte längre beroende av att bli berörd.
 
-Den som låter bli har ett namn i Koranen: "Satan har tagit över dem och fått dem att släppa Allah ur minnet."[^11] Den som hör kören men aldrig svarar väljer fångenskap.
+Om dem som låter bli säger Koranen: "Satan har tagit över dem och fått dem att släppa Allah ur minnet."[^11] Den som hör kören men aldrig svarar väljer fångenskapen.
 
-Andersson kallade sig själv "en sådan orolig, rädd liten stackare, med ett så vekt och dock så stormande hjärta."[^12] Han trodde att ensamheten inför skapelsens bön var mänsklig ringhet. Koranen vänder på det: oron är en rang. Trädet prisar utan val. Stjärnan stapplar inte för att den inte *kan* välja att stappla. Människan – ensam bland alla skapade varelser – kan välja att minnas eller glömma. Hennes oro är priset. Hon är den enda varelse vars bön *betyder* något, just för att den inte är given.
+Andersson kallade sig själv "en sådan orolig, rädd liten stackare, med ett så vekt och dock så stormande hjärta."[^12] Han trodde att ensamheten inför skapelsens bön kom av människans ringhet. I Koranen är oron tvärtom ett tecken på hennes rang. Trädet prisar utan att ha valt det, och stjärnan stapplar inte, eftersom den inte kan välja att stappla. Människan kan däremot välja mellan att minnas och att glömma, och oron är priset för det. Därför betyder det något när hon ber.
 
 ## Hjärtats rost
 
-Ibn Qayyim al-Jawziyyah – teolog, jurist, själsgranskare – kartlade i *al-Wabil al-Sayyib* vad glömskan gör med hjärtat. Han återger sin lärare Ibn Taymiyyah:
+Teologen och juristen Ibn Qayyim al-Jawziyyah beskriver i *al-Wabil al-Sayyib* vad glömskan gör med hjärtat. Han återger sin lärare Ibn Taymiyyah:
 
 > Åminnelsen är för hjärtat vad vattnet är för fisken – hur blir det för fisken när den lämnar vattnet?[^13]
 
-Fisken gör inget fel. Den dör av att vara utanför det enda som kan bära den. Så med hjärtat som glömmer. Det slocknar av frånvaro.
+Fisken har inte gjort något fel. Den dör därför att den har lämnat det enda som kan bära den, och på samma sätt slocknar hjärtat som glömmer.
 
-Åminnelsen, skriver Ibn Qayyim, "polerar hjärtat från dess rost – och hjärtats rost är glömska och begär, och dess polering är åminnelse, ånger och bön om förlåtelse."[^14] Det rostiga hjärtat är inte ont utan *frånvarande*. Det har somnat. Det är den som hör sitt namn ropas och inte vänder sig om.
+Åminnelsen, skriver Ibn Qayyim, "polerar hjärtat från dess rost – och hjärtats rost är glömska och begär, och dess polering är åminnelse, ånger och bön om förlåtelse."[^14] Ett rostigt hjärta är inte ont men frånvarande, som den som hör sitt namn ropas och inte vänder sig om.
 
-Men den vakne bär inte bara sig själv. Ibn Qayyim berättar att bergen och ödemarken jublar över den som nämner Guds namn.[^15] Platserna gläds. Marken lyser. Profeten ﷺ sade: "Den som minns Gud bland de glömska är som ett grönt träd mitt bland torra."[^16]
+Den som minns Gud ger också glädje omkring sig. Ibn Qayyim berättar att bergen och ödemarken jublar över den som nämner Guds namn.[^15] Platserna gläds och marken lyser. Profeten ﷺ sade: "Den som minns Gud bland de glömska är som ett grönt träd mitt bland torra."[^16]
 
-Ett grönt träd bland torra. I Anderssons kolskogar förvandlas träd långsamt till kol. Det torra brinner, förtärs. Det gröna minns.
+I Anderssons kolskogar blir träden långsamt till kol. Det torra förtärs av elden. I liknelsen är det gröna trädet den som minns.
 
 ## Att svara
 
-Andersson skrev: "Tro något måste man, annars går man under."[^17] Han hade rätt. Men tro är inte en känsla – det är ett verb. Det är att resa sig före gryningen och tvätta ansiktet med kallt vatten.
+Andersson skrev: "Tro något måste man, annars går man under."[^17] Det hade han rätt i. Men att tro är något man gör, inte något man känner. Man stiger upp före gryningen och tvättar ansiktet med kallt vatten. I Koranen heter det:
 
 > De som har antagit tron och vars hjärtan finner ro i att prisa Allah. Visst är det i Allahs pris som hjärtan finner ro![^18]
 
-Det oroliga hjärta som Ellen Key beskrev, skapadt för Gud och rastlöst utan Honom, söker ro i solnedgången men finner den i att *nämna* Hans namn.
+Det oroliga hjärta som Ellen Key beskrev, skapat för Gud och rastlöst utan honom, söker ro i solnedgången men finner den när det nämner Guds namn.
 
-Andersson hörde skapelsen be i Finnmarkens kolskogar. Han hörde träden ha andakt och kände sin egen tomhet. Känslan och intrycken hade han redan. Det han saknade var ett svar.
+Andersson hörde skapelsen be i Finnmarkens kolskogar och kände sin egen tomhet. Känslan och intrycken hade han redan. Vad han saknade var ett sätt att svara.
 
 ---
 

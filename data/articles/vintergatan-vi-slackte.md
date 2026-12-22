@@ -25,47 +25,47 @@ För att se vad det skenet döljer får man ibland resa ännu längre. Det är e
 
 ## Mörkerversen
 
-Koranens mest kommenterade vers – ljusversen – gestaltar det gudomliga ljuset i en stegvis förtätad bild: en lykta i en nisch, en lampa inuti glas som skimrar som en stjärna, tänd med olja som nästan lyser av sig själv. *Nūrun ʿalā nūr* – ljus på ljus.[^2]
+I ljusversen, den mest kommenterade versen i Koranen, beskrivs det gudomliga ljuset i en bild som byggs på led för led: en lykta i en nisch, en lampa inuti glas som skimrar som en stjärna, tänd med olja som nästan lyser av sig själv. Där står orden *nūrun ʿalā nūr*, ljus på ljus.[^2]
 
-Fem verser senare, i samma sura, kommer dess tvilling:
+Fem verser senare i samma sura kommer motbilden:
 
 > Eller som mörker i ett bråddjupt hav som täcks av vågor ovanpå vågor med mörka molnmassor ovanför sig – mörker; det ena över det andra. Sträcker han ut sin hand kan han nästan inte se den.[^3]
 
-Ljusversen bygger uppåt: skikt på skikt av ljus, lampa i glas i nisch, och ytterst en olja som nästan lyser av sig själv. Mörkerversen bygger nedåt: skikt på skikt av mörker, vågor under vågor under moln, och ytterst en hand som försvinner. De kan inte skiljas åt. Den ena beskriver hur upplysning byggs; den andra beskriver hur det känns när den helt saknas. Den som bara läser ljusversen missar hälften av teologin. Ljus utan mörker är inte uppenbarelse – det är belysning.
+Båda bilderna är byggda i skikt. I ljusversen läggs ljus till ljus, med lampan i glaset, glaset i nischen och ytterst en olja som nästan lyser av sig själv. I mörkerversen läggs mörker till mörker, med vågor under vågor under moln och ytterst en hand som försvinner. Verserna hör ihop. Den ena beskriver hur ljuset byggs upp, den andra hur det känns när det saknas helt. Utan mörkret vore ljuset bara belysning och ingen uppenbarelse, och den som bara läser ljusversen går miste om halva teologin.
 
-Och mörkerversen ställer ett krav på sin läsare. Den tilltalar människor som *vet* hur det känns – som har stått i mörker så djupt att den egna handen försvinner. Koranen uppenbarades för en ökenbefolkning som kände natten med hela kroppen; versen kräver inte förklaring, den kräver igenkänning. I en värld utan verklig natt riktar sig versen till ett minne vi inte längre äger. Förståndet kan fortfarande tolka den. Kroppen kan inte bekräfta den. Och Koranen talar sällan enbart till förståndet.
+Mörkerversen vänder sig till människor som har stått i ett så djupt mörker att den egna handen försvinner. Koranen uppenbarades för en ökenbefolkning som kände natten med hela kroppen. De som hörde versen då kände igen sig och behövde ingen förklaring. I en värld utan verklig natt talar den om något som vi inte längre minns. Med förståndet kan vi fortfarande tolka den, men kroppen kan inte bekräfta den, och Koranen talar sällan bara till förståndet.
 
-Hjalmar Söderberg lät doktor Glas formulera den kosmiska bakgrunden:
+Vad natten är i kosmisk skala säger Hjalmar Söderbergs doktor Glas:
 
 > Det är den smala koniska skuggan af vår lilla planet. En liten spetsig kägla af mörker midt i ett haf af ljus.[^4]
 
-Ljuset härskar i universum. Mörkret är undantaget – en tunn skuggkägla kastad av en liten planet i ett ofantligt hav av strålning. Allt som natthimlen visar oss visar den oss *inifrån* den smala skuggan. Utanför den finns bara bländning. Tar vi bort undantaget förlorar ljuset sin läsbarhet – precis som ett öga utan ögonlock upphör att se, inte för att det saknar ljus, utan för att det aldrig kan stänga ute det.
+Så sett är ljuset det normala i universum och mörkret undantaget, en tunn skuggkägla bakom en liten planet. Allt som natthimlen visar oss ser vi inifrån den skuggan. Utanför den bländas vi. Utan mörkret skulle vi inte kunna läsa av ljuset. Ett öga utan ögonlock slutar också att se, eftersom det aldrig kan stänga ute ljuset.
 
 ## Seende kräver mörker
 
-Det moderna antagandet löper rakt: mer ljus, mer kunskap, mer frihet. Vi belyser allt vi kan. Men den islamiska traditionen pekar åt ett annat håll: mot ett seende som förutsätter att det yttre ljuset dämpas för att det inre ska vakna.
+I dag tar man gärna för givet att mer ljus ger mer kunskap och mer frihet, och vi belyser allt vi kan. I den islamiska traditionen finns ett seende som tvärtom förutsätter att det yttre ljuset dämpas, så att det inre kan vakna.
 
-Ibn Qayyim (1292–1350) kallar den andliga urskillningsförmågan – *firāsah* – en frukt av hjärtats ljus. Men hjärtats ljus stärks av att *sänka* den yttre blicken. I *Rawḍat al-Muḥibbīn* tydliggör han sambandet: den som matar ögat med ständiga bilder fördunklar det inre seendet; den som drar undan det yttre skärper det inre.[^5] Inte *trots* att det yttre ögat dämpas – *därför att* det dämpas.
+Ibn Qayyim (1292–1350) kallar den andliga urskillningsförmågan, *firāsah*, en frukt av hjärtats ljus. Det ljuset stärks av att man sänker blicken. I *Rawḍat al-Muḥibbīn* förklarar han sambandet: den som matar ögat med ständiga bilder fördunklar det inre seendet, och den som drar sig undan det yttre får det inre att klarna.[^5]
 
-I *Ighāthat al-Lahfān* namnger han hjärtesoten: den som förlorat sin *baṣīrah* – sin inre syn – har gjort det genom att aldrig låta ögat vila.[^6] Det var ljuset som utmattade det. Frågan gäller synens villkor: den yttre och den inre blicken delar en gemensam resurs, och vad den ena förbrukar saknar den andra. I *al-Wābil al-Ṣayyib* visar han hur hjärtats ljus föds ur samverkan mellan uppenbarelse och *fiṭrah* – den medfödda mottaglighet varje människa bär.[^7] Men fiṭrah formas i stillhet, inte i brus. Utan mörker har uppenbarelsens ljus ingenting att fästa vid.
+I *Ighāthat al-Lahfān* beskriver han tillståndet som en sjukdom i hjärtat. Den som har förlorat sin *baṣīrah*, sin inre syn, har gjort det genom att aldrig låta ögat vila.[^6] Det är ljuset som har tröttat ut det. Den yttre och den inre blicken delar på krafterna, och vad den ena förbrukar saknar den andra. I *al-Wābil al-Ṣayyib* skriver han att hjärtats ljus föds när uppenbarelsen verkar tillsammans med *fiṭrah*, den medfödda mottaglighet som varje människa har.[^7] Men *fiṭrah* formas i stillhet och inte i brus, och utan mörker får uppenbarelsens ljus inget fäste.
 
-Ibn al-Jawzī (d. 1201) fångade villkoret i en enda mening: "Själen är alltjämt vaken och hjärtat vet fortfarande – men avbrotten är många."[^8] Avbrotten: ljus som aldrig släcks, bilder som aldrig upphör, ögat som aldrig vilar.
+Ibn al-Jawzī (d. 1201) skrev: "Själen är alltjämt vaken och hjärtat vet fortfarande – men avbrotten är många."[^8] Till avbrotten kan man i dag räkna ljus som aldrig släcks, bilder som aldrig tar slut och ögon som aldrig får vila.
 
-Islam behandlar det fysiska mörkret som heligt villkor – i gudstjänsten, inte enbart i bildspråket. Profeten ﷺ pekade ut nattbönen som den förnämsta frivilliga bönen: "den bästa bönen efter de föreskrivna är nattens bön."[^9] Den hålls i nattens sista tredjedel, mörkrets djupaste timmar. Koranen förlägger sin egen uppenbarelses höjdpunkt i samma mörker: "Ödesbestämmelsens natt är bättre än tusen månader."[^10] Inte prövningens mörker – mottaglighetens. I mörkret upphör sinnenas herravälde. Hjärtat ser klarare ju mindre ögat tävlar.
+I islam hör det fysiska mörkret till gudstjänsten och inte bara till bildspråket. Profeten ﷺ kallade nattbönen den förnämsta av de frivilliga bönerna: "den bästa bönen efter de föreskrivna är nattens bön."[^9] Den hålls i nattens sista tredjedel, när mörkret är som djupast. Till natten förlägger Koranen också höjdpunkten i sin egen uppenbarelse: "Ödesbestämmelsens natt är bättre än tusen månader."[^10] Det mörkret är ingen prövning. Det gör människan mottaglig, för när sinnena inte längre har övertaget ser hjärtat klarare.
 
-Koranen ger natten en tyngd ingen annan företeelse bär:
+Koranen räknar natten till Guds tecken:
 
 > Ett tecken för dem är natten; Vi drar undan dagen ur den och då sveps de i mörker.[^11]
 
-Verbet avslöjar ordningen. Dagen *dras undan*. Natten läggs inte till – den är vad som kvarstår när det yttre skiktet avlägsnats. Dag är överdraget. Natt är underlaget. Den som aldrig upplevt verkligt mörker uppfattar natten som brist, ett tomrum mellan två dagsljus. Koranen vänder rangordningen: natten är det *tecken* som framträder först när störningen upphör.
+Dagen dras undan, och natten är vad som då finns kvar. Dagen är det yttre skiktet och natten det som ligger under. Den som aldrig har upplevt verkligt mörker uppfattar natten som en brist, ett tomrum mellan två dagar. I Koranen är ordningen den omvända, och natten är ett tecken som framträder först när det som stör har tagits bort.
 
-Tecknet försvinner. Natthimlen över Europa är redan hundra till tusen gånger ljusare än för tvåhundra år sedan.[^12] Under ett enda sekel har mörkret gått från livsbetingelse till kuriositet – åttio procent av svenskarna bor numera i städer, och mörkret över tallmon och tjärnen tillhör sommarstugan, inte vardagen. Varje förlorad grad av mörker är en förlorad grad av läsbarhet: inte bara av stjärnor, utan av den erfarenhet som mörkerversen förutsätter. Ljusversen förblir begriplig – den handlar om värme och glans, och vi har gott om båda. Men mörkerversen kräver en kropp som stått i mörker och känt sin hjälplöshet. Den erfarenheten håller vi på att utrota.
+Det tecknet håller på att försvinna. Natthimlen över Europa är redan hundra till tusen gånger ljusare än för tvåhundra år sedan.[^12] På ett enda sekel har mörkret gått från att vara ett livsvillkor till att bli en kuriositet. Åttio procent av svenskarna bor numera i städer, och mörkret över tallmon och tjärnen hör till sommarstugan och inte till vardagen. Med mörkret förlorar vi både stjärnorna och den erfarenhet som mörkerversen förutsätter. Ljusversen är fortfarande begriplig, för den handlar om värme och glans och det har vi gott om. Men för att förstå mörkerversen måste man ha stått i mörker och känt sin hjälplöshet. Den erfarenheten håller vi på att utrota.
 
-Ralph Waldo Emerson ställde 1836 en fråga som då var retorisk: om stjärnorna bara visade sig en enda natt på tusen år – hur skulle inte människor tro och tillbe och i generationer bevara minnet av den gudsstad som uppenbarats för dem?[^13]
+År 1836 föreställde sig Ralph Waldo Emerson att stjärnorna bara visade sig en enda natt på tusen år. Hur skulle människorna då inte tro och tillbe, frågade han, och i generationer bevara minnet av den gudsstad som hade uppenbarats för dem?[^13]
 
-Frågan är inte längre retorisk. Vi har besvarat den med gatulyktor, reklamskyltar, köpcentrens nattliga dagrar. Vintergatan försvann inte. Vi slutade kunna se den.
+Frågan var retorisk. Sedan dess har vi fått gatlyktor, reklamskyltar och köpcentrum som lyser hela natten. Om hjärtat förlorar sin syn när ögat aldrig får vila, som Ibn Qayyim skriver, är mörkret ett villkor för ljuset och inte dess fiende.
 
-Ibn Qayyim visste att hjärtats förblindning föds ur oupphörlig stimulans – ur ljusets ständiga krav på ögat. Mörkret var inte ljusets fiende. Det var dess villkor. Emerson frågade vad som skulle hända om stjärnorna visade sig en enda natt. Vi svarade genom att släcka dem.
+Vintergatan finns kvar där uppe. Det är vi som har släckt den, och sex av tio européer kan inte se den där de bor.
 
 ---
 

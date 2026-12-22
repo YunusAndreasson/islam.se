@@ -10,79 +10,73 @@ imageAlt: "En man ligger vaken med kinden mot en blå kudde och blicken riktad m
 imageCaption: "Telefonen ligger med skärmen nedåt. Han är fortfarande vaken."
 category: "Själen"
 ---
-Klockan tre på natten. Du ligger vaken. Kroppen är trött men tankarna kretsar – sluter aldrig sin bana. Telefonen lyser. Du vet att skärmljuset förvärrar allt. Ändå griper du den – inte för att du behöver veta något, utan för att din hand behöver hålla.
+Klockan är tre på natten och du ligger vaken. Kroppen är trött, men tankarna går runt, runt. Telefonen lyser. Du vet att skärmljuset gör saken värre, och ändå griper du efter den. Det är ingenting du behöver veta, men handen vill ha något att hålla i.
 
-Ordet för det är inte sömnlöshet. Det är kontroll.
+Det brukar kallas sömnlöshet, men det handlar om kontroll.
 
 ## Dödens broder
 
-År 2024 rapporterade Folkhälsomyndigheten att nästan varannan vuxen svensk har sömnbesvär – en siffra som fördubblats på trettio år.[^1] Aldrig har vi vetat mer om sömnens mekanik. Melatonindoser, viktade täcken, appar som kartlägger REM-cykler med sekundprecision. Sömnlösheten tilltar ändå, som om problemet låg bortom vad kunskapen når.
+År 2024 rapporterade Folkhälsomyndigheten att nästan varannan vuxen svensk har sömnbesvär, en andel som har fördubblats på trettio år.[^1] Samtidigt har vi aldrig vetat mer om sömnens mekanik. Det finns melatonin i olika doser, tyngdtäcken och appar som kartlägger REM-sömnen på sekunden. Ändå tilltar sömnlösheten, som om problemet låg utom räckhåll för kunskapen.
 
-Den vanliga förklaringen pekar på villkor: 24-timmarssamhället, skärmljus, stress. Sömnstörningar med påvisbara orsaker – sömnapné, kronisk smärta, nattarbete – hör hemma i kliniken. Den breda trenden svarar inte på medicinens frågor.
+Vanligen förklaras den med yttre villkor: dygnet runt-samhället, skärmljuset, stressen. Sömnstörningar med påvisbara orsaker, som sömnapné, kronisk smärta eller nattarbete, hör hemma i vården. Men den breda ökningen ger medicinen inget svar på. Kroppen kan sova. Det är själen som inte kan släppa taget.
 
-Kroppen förmår sova. Det är själen som inte förmår släppa taget.
-
-Profeten Muḥammad ﷺ kallade sömnen dödens broder – *al-nawm akhū al-mawt*.[^2] Ibn Taymiyyah (1263–1328) vägrade behandla orden som en liknelse. I *al-Radd ʿalā al-Manṭiqiyyīn* läste han dem som ren ontologi:
+Profeten Muḥammad ﷺ kallade sömnen dödens broder, *al-nawm akhū al-mawt*.[^2] Ibn Taymiyyah (1263–1328) vägrade att behandla orden som en liknelse. I *al-Radd ʿalā al-Manṭiqiyyīn* läste han dem som en beskrivning av vad som faktiskt sker:
 
 > Det är känt att den sovandes själ skiljs från kroppen i en form av separation, ty sömnen är dödens broder.[^3]
 
-Själen lämnar. Medvetandet löses upp. Du sjunker in i drömmen och förlorar vetskapen om att du är du. Inte en metafor – en händelse.
+Själen lämnar kroppen och medvetandet löses upp. Den som sjunker in i drömmen vet inte längre vem han är.
 
-Koranen bekräftar det med ett enda verb. *Yatawaffā* – att ta tillbaka – om både döden och sömnen:
+Koranen använder ett och samma verb, *yatawaffā*, att ta tillbaka, om både döden och sömnen:
 
 > Allah ﷻ tar människors själar när deras dödsstund är kommen; och den själ som inte dör tar Han när den sover. Han kvarhåller sedan de själar vars död Han bestämt och sänder tillbaka de andra fram till en utsatt tid.[^4]
 
-Samma verb. Samma gudomliga handling. Skillnaden mellan sömn och död är inte en artskillnad utan en gradskillnad.
+I båda fallen är det Gud som tar själen till sig. Sömnen skiljer sig från döden till graden men inte till arten.
 
-Häri döljer sig den moderna sömnlöshetens djupaste orsak. Under större delen av mänsklighetens historia var döden vardagens granne. Du dog hemma. Din familj tvättade kroppen. Barnen växte upp med kyrkogården som byns mittpunkt. Dödens närhet gjorde nattens överlämnande oförvånande – den som varje dag levde intill sin ändlighet behövde inte kämpa för att släppa taget.
+Här finns också den moderna sömnlöshetens djupaste orsak. Under större delen av mänsklighetens historia hörde döden till vardagen. Människor dog hemma, familjen tvättade kroppen, och barnen växte upp med kyrkogården mitt i byn. För den som varje dag levde så nära döden var det inget märkligt att överlämna sig åt natten, och han behövde inte kämpa för att släppa taget.
 
-Sedan förvisade vi döden ur vardagen. Döendet till sjukhus, begravningen till byråer, sorgen till terapirummet. Vi gömde inte bara döden; vi förlorade muskelminnet för den gest som döden kräver: att lämna ifrån sig. Ett samhälle som avskaffat döden som daglig erfarenhet har avskaffat förmågan att somna.
+Sedan flyttade vi ut döden ur vardagen. Döendet hamnade på sjukhus, begravningen hos byråer och sorgen i terapirummet. Då förlorade vi också vanan vid det som döden kräver, att lämna ifrån sig. Ett samhälle som har avskaffat döden som daglig erfarenhet har avskaffat förmågan att somna.
 
-Erik Gustaf Geijer (1783–1847) anade sanningen utan att nå den: "Det hörer till sorgens väsende att ej vilja släppa sitt föremål."[^5] Sömnlösheten är en sorg som inte vet vad den sörjer – som om öppna ögon kunde hejda tiden, som om vakenheten vore bevis att du fortfarande äger något. Geijer benämnde greppet. Han saknade nyckeln som löser det.
+Erik Gustaf Geijer (1783–1847) skrev: "Det hörer till sorgens väsende att ej vilja släppa sitt föremål."[^5] Sömnlösheten är en sådan sorg, fast den inte vet vad den sörjer. Den vakne håller fast, som om öppna ögon kunde hejda tiden och vakenheten bevisade att han fortfarande äger något. Geijer beskrev greppet men inte vad som får det att lossna.
 
 ## Överlåtelsen
 
-Profeten Muḥammad ﷺ somnade inte. Han överlämnade sig. Varje kväll en liten dödsceremoni – handen mot bröstet, bönen till den som äger hans själ:
+För Profeten Muḥammad ﷺ var insomnandet ett överlämnande. Varje kväll höll han en liten dödsceremoni, med handen under kinden och en bön till den som äger hans själ:
 
 > O Allah ﷻ, Du har skapat min själ och Du tar den tillbaka. Dess död och dess liv tillhör Dig. Om Du kvarhåller den, förbarma Dig över den. Om Du sänder den tillbaka, skydda den med det som Du skyddar Dina rättfärdiga tjänare.[^6]
 
-*Laka mamātuhā wa-maḥyāhā* – dess död och dess liv tillhör Dig. Det är inte en sömnbön. Det är förberedelse för döden. Varje kväll samma beredskap att inte vakna. Och den rakaste av alla formuleringar: "I Ditt namn, o Allah ﷻ, dör jag och lever jag."[^7]
+*Laka mamātuhā wa-maḥyāhā*, dess död och dess liv tillhör Dig. Med de orden förbereder sig den bedjande för döden, varje kväll lika beredd på att inte vakna. En annan av kvällsbönerna säger det ännu rakare: "I Ditt namn, o Allah ﷻ, dör jag och lever jag."[^7]
 
-Varje morgon den omvända bönen: "All lovprisning tillkommer Allah ﷻ som har gett oss liv efter det att Han låtit oss dö – och till Honom är återkomsten."[^8]
+På morgonen kom den omvända bönen: "All lovprisning tillkommer Allah ﷻ som har gett oss liv efter det att Han låtit oss dö – och till Honom är återkomsten."[^8]
 
-Ordet för denna överlåtelse är *tawakkul*. Ibn Qayyim al-Jawziyyah (1292–1350) definierade det som hjärtats förlitan på Allah ﷻ ensam.[^9] Att släppa greppet om utfallet – falla utan fallskärm och lita på den hand som bär.
+Den överlåtelsen kallas *tawakkul*. Ibn Qayyim al-Jawziyyah (1292–1350) definierade den som hjärtats förlitan på Allah ﷻ ensam.[^9] Den som har *tawakkul* släpper greppet om hur det ska gå. Han faller utan fallskärm och litar på den hand som bär.
 
-Vid sömnens gräns blir tawakkul kroppslig: handen mot bröstet, orden riktade till Gud, erkännandet att morgondagen aldrig var din. I det erkännandet lossnar tankens grepp av sig självt.
-
-I ett samhälle byggt kring att aldrig ge sig blir det enklaste – att somna – det svåraste.
+Vid sömnens gräns blir *tawakkul* kroppslig, med handen under kinden och orden riktade till Gud. Man erkänner att morgondagen aldrig har varit ens egen, och då lossnar tankens grepp av sig självt. Men i ett samhälle som bygger på att aldrig ge sig blir det svårt att göra något så enkelt som att somna.
 
 ## Tre ord
 
-Koranen sammanfattar vad sömnen är i en enda vers:
+I en vers sammanfattar Koranen vad sömnen är:
 
 > Det är Han som gör natten till en klädnad för er och sömnen till en avkoppling och gör dagen till en uppståndelse.[^10]
 
-Tre ord, en hel världsbild. *Libās*: klädnad – natten omsluter, skyddar, döljer, som ett tyg draget över kroppen. *Subāt*: avbrott, vila – sömnens avklädning av dagens roller, dess masker, dess grepp. *Nushūr*: uppståndelse – samma ord som Koranen använder om de dödas uppresning på den yttersta dagen.
+I tre av orden finns en hel världsbild. *Libās* är en klädnad: natten omsluter, skyddar och döljer, som ett tyg över kroppen. *Subāt* är avbrott och vila, då sömnen klär av människan dagens roller och masker. *Nushūr*, uppståndelse, är det ord som Koranen också använder om de dödas uppresning på den yttersta dagen.
 
-Varje kväll en liten begravning. Varje morgon en liten domedagsprolog. Den som vaknar har sänts tillbaka – *yursilu*, Koranens eget verb i 39:42. Uppvaknandet är inte automatiskt. Det är en gåva som kan återkallas.
+Varje kväll liknar då en begravning och varje morgon ett förspel till domedagen. Den som vaknar har sänts tillbaka; *yursilu* är Koranens eget verb i 39:42. Uppvaknandet kommer inte av sig självt. Det är en gåva, och den kan tas tillbaka.
 
-Det moderna samhället erbjuder melatonin och sömnhygien. Koranen erbjuder något annat: att varje natt öva sig i det den moderna människan mest fruktar – att lämna ifrån sig. En bön riktad till en Gud du tilltalar med namn. En hand på bröstet. Tre ord:
+Det moderna samhället har melatonin och sömnhygien. Koranen lär människan att varje natt öva sig i det som hon i dag fruktar mest, att lämna ifrån sig. Det sker med handen under kinden och en bön till en Gud som hon tilltalar med namn:
 
 *Bismika Allāhumma amūtu wa-aḥyā.*
 
 I Ditt namn dör jag och lever jag.
 
-Sedan: sömn.
-
 ---
 
 [^1]: Folkhälsomyndigheten, "Varannan vuxen har sömnbesvär" (2024). Statistiken inkluderar alla grader av sömnbesvär; majoriteten beskriver sina problem som lättare.
 [^2]: Ḥadīth återgiven av al-Bazzār i *Musnad al-Bazzār*. Al-Haythamī bedömde dess berättarkedja som tillförlitlig i *Majmaʿ al-Zawāʾid*. Hadithen återfinns inte i de sex kanoniska samlingarna.
-[^3]: Ibn Taymiyyah, *al-Radd ʿalā al-Manṭiqiyyīn*. Min översättning.
+[^3]: Ibn Taymiyyah, *al-Radd ʿalā al-Manṭiqiyyīn*. Översättningen är gjord för den här texten.
 [^4]: Koranen, al-Zumar 39:42.
 [^5]: Erik Gustaf Geijer, *Minnen*.
 [^6]: Ṣaḥīḥ Muslim, *Kitāb al-Dhikr wa-l-Duʿāʾ*.
 [^7]: Ṣaḥīḥ al-Bukhārī, *Kitāb al-Daʿawāt*. "Bismika Allāhumma amūtu wa-aḥyā."
 [^8]: Ṣaḥīḥ al-Bukhārī, *Kitāb al-Daʿawāt*. Profetens ﷺ morgonbön vid uppvaknande.
-[^9]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid*. Min översättning.
+[^9]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid*. Översättningen är gjord för den här texten.
 [^10]: Koranen, al-Furqān 25:47.

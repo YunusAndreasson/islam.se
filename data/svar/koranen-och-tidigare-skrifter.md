@@ -16,11 +16,11 @@ faq:
   - q: "Tror muslimer på Bibeln och Toran?"
     a: "Ja, islam lär att Toran och Evangeliet ursprungligen var äkta uppenbarelser från samma Gud som sände Koranen, och att tro på Guds böcker är en av de sex trosartiklarna. Men muslimer menar att texterna sedan ändrats av människor och att bara Koranen är bevarad i sitt ursprungliga skick."
   - q: "Är Toran samma sak som Gamla testamentet?"
-    a: "Inte riktigt. Med Toran (at-tawrāt) avser islam den uppenbarelse som gavs profeten Mose (Mūsā), vilken ungefär motsvarar Moseböckerna i Gamla testamentet. Den kristna Bibeln rymmer dessutom många andra skrifter som inte räknas till den ursprungliga Toran."
+    a: "Inte riktigt. Med Toran (at-tawrāt) avser islam den uppenbarelse som gavs profeten Mose (Mūsā) och som ungefär motsvarar Moseböckerna i Gamla testamentet. Den kristna Bibeln innehåller dessutom många andra skrifter som inte räknas till den ursprungliga Toran."
   - q: "Vad menas med att de äldre skrifterna förvanskats (tahrif)?"
     a: "Tahrīf betyder förvanskning. Klassiska lärda beskriver fyra former: att ändra orden, utelämna delar, tillskriva Gud sådant han inte sagt och vrida innebörden genom feltolkning. Koranen riktar anklagelsen mot människor, inte mot Gud."
   - q: "Varför anses bara Koranen vara bevarad?"
-    a: "Gud lovar i Koranen 15:9 att själv vaka över den, ett löfte som enligt islam aldrig gavs om Toran eller Evangeliet. Texten fördes dessutom vidare både skriftligt och genom att memoreras ord för ord av följeslagarna och senare generationer."
+    a: "Gud lovar i Koranen 15:9 att själv vaka över den, ett löfte som enligt islam aldrig gavs om Toran eller Evangeliet. Texten fördes dessutom vidare både skriftligt och genom att följeslagarna och senare generationer lärde sig den utantill, ord för ord."
 sources:
   - name: "Koranen 3:3"
     url: "https://quran.com/3/3?translations=48"
@@ -60,7 +60,7 @@ related:
   - "jesus-i-islam"
 ---
 
-**Koranen skiljer sig från Bibeln och Toran på tre punkter: ursprung, bevarande och ställning.** Islam lär att alla tre går tillbaka på samma Gud. Koranen är hans eget ord, uppenbarat för en enda profet och bevarat oförändrat; Toran och Evangeliet är äkta uppenbarelser till sitt ursprung men har förvanskats av människohand. Koranen framställer sig själv som den sista och avgörande uppenbarelsen av ett budskap som getts mänskligheten ända sedan begynnelsen.
+**Koranen skiljer sig från Bibeln och Toran på tre punkter: ursprung, bevarande och ställning.** Islam lär att alla tre går tillbaka på samma Gud. Koranen är hans eget ord, uppenbarat för en enda profet och bevarat oförändrat; Toran och Evangeliet är äkta uppenbarelser till sitt ursprung men har förvanskats av människor. Koranen framställer sig själv som den sista och avgörande uppenbarelsen av ett budskap som getts mänskligheten ända sedan begynnelsen.
 
 ## Vad är Toran och Bibeln enligt islam?
 
@@ -70,7 +70,7 @@ Traditionen räknar fyra namngivna skrifter: Toran till profeten Mose (Mūsā), 
 
 > Gud sände sina sändebud, uppenbarade sina skrifter och skapade himlarna och jorden för att han skulle bli känd, dyrkad och bekänd som en enda.
 
-Den som förnekar att Gud sände Toran eller Evangeliet förnekar därmed en del av sin egen tro.
+En muslim som förnekar att Gud sände Toran eller Evangeliet förnekar därmed en del av sin egen tro.
 
 ## Erkänner Koranen Bibeln och Toran?
 
@@ -79,11 +79,11 @@ Ja. Koranen kallar sig själv *musaddiq*, en bekräftare av de tidigare skrifter
 > [Muhammad!] Vi har uppenbarat Koranen för dig med sanningen, som bekräftar det som består av [äldre tiders] uppenbarade Skrifter och vars uppgift det är att vaka över det
 > — Koranen 5:48
 
-Samma tanke återkommer i 3:3: "det är Han som uppenbarade Tora och Evangeliet", skrifter som getts mänskligheten till vägledning. De äldre skrifterna bedöms därför efter Koranen: det som stämmer med den bekräftas, och det som motsäger den räknas som senare tillägg. Profeten Muhammed lärde följeslagarna en avvägd hållning till Bokens folks skrifter. I en hadith hos al-Bukhārī säger han: "Tro inte Bokens folk och beskyll dem inte heller för lögn, utan säg: Vi tror på Gud och på det som uppenbarats för oss och det som uppenbarats för er" (Sahīh al-Bukhārī 7362).
+Samma tanke finns i 3:3, där det heter att "det är Han som uppenbarade Tora och Evangeliet", skrifter som gavs mänskligheten till vägledning. De äldre skrifterna bedöms därför efter Koranen: det som stämmer med den bekräftas, och det som motsäger den räknas som senare tillägg. Profeten Muhammed lärde följeslagarna en avvägd hållning till Bokens folks skrifter. I en hadith hos al-Bukhārī säger han: "Tro inte Bokens folk och beskyll dem inte heller för lögn, utan säg: Vi tror på Gud och på det som uppenbarats för oss och det som uppenbarats för er" (Sahīh al-Bukhārī 7362).
 
 ## Varför anser muslimer att de äldre skrifterna förvanskats?
 
-Förvanskningen kallas *tahrīf* och är människors verk. Om Israels barn heter det att "de förvränger [uppenbarelsens] ord och bryter ut dem ur deras sammanhang" (Koranen 5:13), och om Bokens folk att de dolde sådant i Skriften som Sändebudet nu "klargör" (Koranen 5:15). Klassiska lärda beskriver fyra slags förvanskning: att ändra orden, att utelämna stycken, att tillskriva Gud sådant han aldrig sagt och att vrida innebörden genom feltolkning. Ett exempel på utelämnande gäller profeten själv. Enligt Koranen 7:157 fanns han omnämnd redan i Toran och Evangeliet. Det uttryckliga omnämnandet saknas i dagens texter, men Ibn Taymiyya och Ibn al-Qayyim pekar på ställen där förutsägelsen fortfarande går att läsa. Muhammad Sālih al-Munajjid sammanfattar majoritetslinjen: de ursprungliga skrifterna ändrades före Muhammeds tid, och Gud åtog sig aldrig att bevara dem så som han bevarat Koranen. Ibn Taymiyya nyanserade bilden i *al-Jawāb as-sahīh*: varje enskild avskrift behöver inte vara förvanskad ord för ord. Budskapets kärna finns kvar, men den ursprungliga ordalydelsen har gått förlorad.
+Förvanskningen kallas *tahrīf* och är människors verk. Om Israels barn heter det att "de förvränger [uppenbarelsens] ord och bryter ut dem ur deras sammanhang" (Koranen 5:13), och om Bokens folk att de dolde sådant i Skriften som Sändebudet nu "klargör" (Koranen 5:15). Klassiska lärda beskriver fyra slags förvanskning: att ändra orden, att utelämna stycken, att tillskriva Gud sådant han aldrig sagt och att vrida innebörden genom feltolkning. Ett exempel på utelämnande gäller profeten själv. Enligt Koranen 7:157 fanns han omnämnd redan i Toran och Evangeliet. Det uttryckliga omnämnandet saknas i dagens texter, men Ibn Taymiyya och Ibn al-Qayyim pekar på ställen där förutsägelsen fortfarande går att läsa. Muhammad Sālih al-Munajjid sammanfattar vad de flesta lärda anser: de ursprungliga skrifterna ändrades före Muhammeds tid, och Gud åtog sig aldrig att bevara dem så som han bevarat Koranen. Men varje enskild avskrift behöver inte vara förvanskad ord för ord, påpekar Ibn Taymiyya i *al-Jawāb as-sahīh*. Budskapets kärna finns kvar, men den ursprungliga ordalydelsen har gått förlorad.
 
 ## Hur kan Koranen vara bevarad när de andra inte är det?
 
@@ -94,7 +94,7 @@ Det beror enligt islam på ett uttryckligt löfte från Gud och på hur texten h
 
 Något sådant löfte gavs aldrig om Toran eller Evangeliet. Skrifterna har också olika tillkomsthistoria. Koranen uppenbarades för en enda man, Muhammed, genom ängeln Jibrīl (Gabriel) under omkring 23 år, på ett enda språk, arabiska, och samlades i 114 suror med drygt 6 200 verser. Bibeln är däremot ett helt bibliotek: 66 skrifter enligt protestantisk räkning, 73 i den katolska kanonen och fler i de ortodoxa kyrkornas, nedtecknade av ett fyrtiotal författare på hebreiska, arameiska och grekiska under närmare 1 500 år. Kyrkorna är inte eniga om omfånget, medan det inte råder någon tvist om Koranens 114 suror. Koranen har dessutom bevarats muntligt. Redan på 600-talet kunde många av följeslagarna hela texten utantill, och i dag kan miljoner *huffāz* den ord för ord.
 
-Standardiseringen skedde tidigt och av ett uttalat skäl. När följeslagaren Hudhayfa märkte att recitationen började skifta mellan trupperna vände han sig till kalifen ʿUthmān med orden: "Rädda detta samfund innan de blir oense om Boken så som judarna och de kristna blev före dem." ʿUthmān lät då Zayd ibn Thābit och tre andra skriva rena avskrifter och sände en till varje provins (Sahīh al-Bukhārī 4987). Jämförelsen med de äldre skrifterna gjordes alltså redan när texten fastställdes.
+Texten standardiserades tidigt och av ett uttalat skäl. När följeslagaren Hudhayfa märkte att recitationen började skifta mellan trupperna vände han sig till kalifen ʿUthmān med orden: "Rädda detta samfund innan de blir oense om Boken så som judarna och de kristna blev före dem." ʿUthmān lät då Zayd ibn Thābit och tre andra skriva rena avskrifter och sände en till varje provins (Sahīh al-Bukhārī 4987). Jämförelsen med de äldre skrifterna gjordes alltså redan när texten fastställdes.
 
 ```timeline
 source: Sahīh al-Bukhārī 3, 4986 och 4987
@@ -108,10 +108,10 @@ data:
   omkring 650: ʿUthmān låter skriva rena avskrifter och sänder en till varje provins.
 ```
 
-Också den sekulära handskriftsforskningen tyder på att texten fastställdes tidigt. Marijn van Putten har visat att fjorton av de äldsta bevarade koranhandskrifterna delar samma ortografiska egenheter: ordet *niʿmat* kan skrivas på två sätt, och växlingen mellan dem sker på precis samma ställen i samtliga fjorton, något som är svårt att förklara utan en gemensam skriven förlaga. Pergamentet i en av de äldsta, Birminghamhandskriften, har kol-14-daterats till åren 568–645 med 95,4 procents säkerhet. I dag reciteras samma arabiska text i Jakarta som i Marocko, och någon motsvarande obruten kedja kan varken Toran eller Evangeliet visa upp. De erkända läsarterna (*qirāʾāt*) är ingen invändning mot detta: de rör uttal och vokalisering inom en och samma konsonanttext och har förts vidare i egna, namngivna överlämningskedjor.
+Också den sekulära handskriftsforskningen tyder på att texten fastställdes tidigt. Marijn van Putten har visat att fjorton av de äldsta bevarade koranhandskrifterna har samma ortografiska egenheter. Ordet *niʿmat* kan skrivas på två sätt, och i samtliga fjorton växlar skrivsättet på precis samma ställen. Det är svårt att förklara utan en gemensam skriven förlaga. Pergamentet i en av de äldsta, Birminghamhandskriften, har kol-14-daterats till åren 568–645 med 95,4 procents säkerhet. I dag reciteras samma arabiska text i Jakarta som i Marocko, och någon motsvarande obruten kedja finns varken för Toran eller för Evangeliet. De erkända läsarterna (*qirāʾāt*) motsäger inte detta: de rör uttal och vokalisering inom en och samma konsonanttext och har förts vidare i egna, namngivna överlämningskedjor.
 
 ![Ett slitet pergamentblad med fransiga kanter och bruna fläckar, täckt av rader med lutande arabisk skrift i brunt bläck.](../../apps/web/src/assets/images/inline/koranblad-tidigt-700-tal.webp "Blad ur en koran skriven troligen i Mecka eller Medina i början av 700-talet. Khalili Collections.")
 
 ## Förkastar islam Bibeln och Toran?
 
-Nej. Islam förkastar varken Bibeln eller Toran som helhet, och muslimer förbjuds i klassisk fiqh att håna dem. Spår av den ursprungliga sanningen anses leva kvar, sammanvävda med senare mänskliga tillägg, och den troende läser därför skrifterna med urskillning och låter Koranen avgöra vad som består. Den viktigaste teologiska skillnaden gäller Guds enhet, *tawhīd*: där Bibeln på sina ställen gör Jesus till Gud, är han i Koranen Guds tjänare och profet. Hur muslimer ska bemöta judar och kristna framgår av 29:46. Muslimer ska inte tvista med Bokens folk annat än på det hövligaste sätt, och de ska framhålla att de tror på det som uppenbarats för båda och att muslimernas och Bokens folks Gud är en och densamme.
+Nej. Islam förkastar varken Bibeln eller Toran som helhet, och klassisk fiqh förbjuder muslimer att håna dem. Spår av den ursprungliga sanningen anses leva kvar, sammanvävda med senare mänskliga tillägg, och den troende läser därför skrifterna med urskillning och låter Koranen avgöra vad som består. Den viktigaste teologiska skillnaden gäller Guds enhet, *tawhīd*: där Bibeln på sina ställen gör Jesus till Gud, är han i Koranen Guds tjänare och profet. Hur muslimer ska bemöta judar och kristna framgår av 29:46. De ska inte tvista med Bokens folk annat än på det hövligaste sätt, och de ska framhålla att de tror på det som uppenbarats för båda och att muslimernas och Bokens folks Gud är en och densamme.

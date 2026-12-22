@@ -50,15 +50,15 @@ related:
   - "vad-ar-koranen"
 ---
 
-**Islam lär att döden inte är ett slut utan en övergång: själen lever vidare, kroppen återuppväcks på Uppståndelsens dag, och varje människa ställs till svars inför Allah för att sedan föras antingen till paradiset eller helvetet.** Livet efter detta kallas på arabiska *al-ākhira*, och tron på det är en av islams sex trosartiklar. Allt en människa gör i detta liv betraktas som ett prov vars resultat redovisas i nästa.
+**Islam lär att döden är en övergång: själen lever vidare, kroppen återuppväcks på Uppståndelsens dag, och varje människa ställs till svars inför Allah för att sedan föras antingen till paradiset eller helvetet.** Livet efter detta kallas på arabiska *al-ākhira*, och tron på det är en av islams sex trosartiklar. Allt en människa gör i detta liv betraktas som ett prov vars resultat redovisas i nästa.
 
 ## Är livet efter döden en av islams trosartiklar?
 
-Ja. I den berömda *Jibrīl*-hadithen, återgiven i Sahīh Muslim 8, räknar profeten Muhammed upp trons sex grundpelare (*arkān al-īmān*): tro på Allah, hans änglar, hans böcker, hans sändebud, den Yttersta dagen och ödet (*qadar*). Tron på *al-ākhira* hör alltså till själva definitionen av att vara troende, och den hänger samman med *tawhīd*: det är Allah ensam som dömer och belönar. Koranen beskriver hela det jordiska livet som ett prov: Allah har "skapat döden och livet" för att pröva "vem av er som i sitt handlande är den bäste" (Koranen 67:2).
+Ja. I den berömda *Jibrīl*-hadithen, återgiven i Sahīh Muslim 8, räknar profeten Muhammed upp trons sex grundpelare (*arkān al-īmān*): tro på Allah, hans änglar, hans böcker, hans sändebud, den Yttersta dagen och ödet (*qadar*). Tron på *al-ākhira* hör alltså till det som gör en människa till troende, och den hänger samman med *tawhīd*: det är Allah ensam som dömer och belönar. Koranen beskriver hela det jordiska livet som ett prov: Allah har "skapat döden och livet" för att pröva "vem av er som i sitt handlande är den bäste" (Koranen 67:2).
 
 ## Vad händer med själen i graven (barzakh)?
 
-När den utsatta tiden är inne tar dödsängeln själen (jfr Koranen 32:11). Därefter inträder *barzakh*, mellantillståndet mellan döden och uppståndelsen; Koranen talar om ett hinder som skiljer de döda från återkomsten till världen ända till uppståndelsen (Koranen 23:100). I graven kommer två änglar, *Munkar* och *Nakīr*, och ställer den döde tre frågor: vem som är hans Herre, vilken som är hans religion och vem som är hans profet. Enligt al-Barāʾ ibn ʿĀzibs hadith (Sunan Abī Dāwūd 4753) svarar den rättfärdige utan att tveka och får ro och ljus i graven, medan förnekaren drabbas av gravens straff, *ʿadhāb al-qabr*. Ibn al-Qayyim ägnade ett helt verk, *Kitāb ar-Rūh*, åt själens tillstånd i detta skede.
+När den utsatta tiden är inne tar dödsängeln själen (jfr Koranen 32:11). Därefter inträder *barzakh*, mellantillståndet mellan döden och uppståndelsen; Koranen talar om ett hinder som gör att de döda inte kan återvända till världen före uppståndelsen (Koranen 23:100). I graven kommer två änglar, *Munkar* och *Nakīr*, och ställer den döde tre frågor: vem som är hans Herre, vilken religion han har och vem som är hans profet. Enligt al-Barāʾ ibn ʿĀzibs hadith (Sunan Abī Dāwūd 4753) svarar den rättfärdige utan att tveka och får ro och ljus i graven, medan förnekaren drabbas av gravens straff, *ʿadhāb al-qabr*. Ibn al-Qayyim ägnade ett helt verk, *Kitāb ar-Rūh*, åt själens tillstånd i detta skede.
 
 ## Vad innebär uppståndelsen och domedagen?
 
@@ -67,12 +67,12 @@ På *Yawm al-Qiyāma*, Uppståndelsens dag, blåses det i basunen, kropparna åt
 > På Uppståndelsens dag skall Vi ställa fram rättvisande vågar och ingen skall då lida den minsta orätt. [Allt,] till och med det som väger så litet som ett senapskorn, skall Vi dra fram i ljuset.
 > — Koranen 21:47
 
-Den som får sin bok i höger hand är räddad, och den som får den i vänster hand går mot straffet. Till sist måste var och en passera bron *as-sirāt*, spänd över själva helvetet. Där hjälper varken börd, rikedom eller mäktiga vänner.
+Den som får sin bok i höger hand är räddad, och den som får den i vänster hand går mot straffet. Till sist måste var och en passera bron *as-sirāt*, som är spänd över helvetet. Där hjälper varken börd, rikedom eller mäktiga vänner.
 
 ## Hur ser paradiset och helvetet ut i islam?
 
-Domen leder till ett av två slutmål: paradiset, *al-Janna*, eller helvetet, *an-Nār* (även kallat Jahannam). Paradiset skildras i Koranen som lustgårdar med porlande floder, bestående glädje och framför allt Allahs välbehag, medan Elden är straffet för förnekelse och orättfärdighet. "Varje själ skall smaka döden", säger Koranen, och full lön ges först på Uppståndelsens dag (Koranen 3:185). Klassiska lärda betonar att Allah är på en gång fullkomligt rättvis och oändligt barmhärtig: en troende som tyngs av synder kan efter en tid föras ut ur Elden genom förbön och Guds nåd, och den som kommer in i paradiset stannar där för evigt.
+Domen leder till ett av två slutmål: paradiset, *al-Janna*, eller helvetet, *an-Nār* (även kallat Jahannam). Paradiset skildras i Koranen som lustgårdar med porlande floder, bestående glädje och framför allt Allahs välbehag, medan Elden är straffet för förnekelse och orättfärdighet. "Varje själ skall smaka döden", säger Koranen, och full lön ges först på Uppståndelsens dag (Koranen 3:185). Klassiska lärda betonar att Allah på en gång är fullkomligt rättvis och oändligt barmhärtig: en troende som tyngs av synder kan efter en tid föras ut ur Elden genom förbön och Guds nåd, och den som kommer in i paradiset stannar där för evigt.
 
 ## Varför är tron på livet efter döden så viktig?
 
-Därför att den ger det jordiska livet både mening och tyngd. Om ingen slutgiltig dom fanns skulle förtryckaren och den förtryckte till sist få samma slut. Tron på *al-ākhira* innebär att ingen orätt lämnas ogottgjord. Den binder samman *tawhīd*, moraliskt ansvar och hopp: människan är skapad för att prövas, hålls ansvarig för sina val och bärs av löftet om Guds barmhärtighet.
+Därför att den ger det jordiska livet både mening och tyngd. Om ingen slutgiltig dom fanns skulle förtryckaren och den förtryckte till sist få samma slut. Tron på *al-ākhira* innebär att ingen orätt lämnas ogottgjord. Den förenar också *tawhīd* och moraliskt ansvar med hopp: människan är skapad för att prövas, får svara för sina val och kan lita till löftet om Guds barmhärtighet.

@@ -8,67 +8,67 @@ imageAlt: "En pojke i gul regnoverall lutar sig bakåt för att se upp mot en v�
 imageCaption: "När granen föll kom det som växt i mörkret upp i ljuset."
 category: "Skapelsen"
 ---
-Det finns en mening som de flesta sekulariserade svenskar kan skriva under på utan att tveka. Religionssociologen David Thurfjell hörde den gång på gång när han intervjuade ett sjuttiotal vandrare i skogsområdena kring Stockholm och Uppsala:
+En och samma tanke återkom när religionssociologen David Thurfjell intervjuade ett sjuttiotal vandrare i skogsområdena kring Stockholm och Uppsala:
 
 > Många sekulariserade svenskar skulle kunna skriva under på att naturen eller skogen är min kyrka.[^1]
 
-Den sägs med värme och med självklarhet. Ändå bär den på ett ord som sällan granskas. En kyrka är inte vilken plats som helst – det är en plats där något tillbeds. Och om skogen är min kyrka kvarstår en fråga som nästan ingen ställer: vad är det egentligen som tillbeds där inne, mellan granstammarna?
+Tanken uttrycks med värme och självklarhet, och få stannar upp vid ordet kyrka. En kyrka är en plats där något tillbeds. Om skogen är en kyrka, vad är det då som tillbeds där inne mellan granstammarna?
 
 ## Det ordlösa rummet
 
-Thurfjell lade märke till något påfallande. Så snart han förde religion på tal började hans sekulariserade landsmän tala om naturen i stället. Det var där de djupaste upplevelserna fanns – känslan av samhörighet med andra arter, med ett oöverskådligt universum. Men orden saknades. Det religiösa språket hade de lämnat bakom sig, och inget hade trätt i dess ställe. Det är vandraren som stannar mellan stammarna, känner något stiga i bröstet och inte har ett enda ord att ge det.
+Thurfjell lade också märke till att hans sekulariserade landsmän började tala om naturen så snart han förde religion på tal. Det var där de hade haft sina djupaste upplevelser, av samhörighet med andra arter och med ett oöverskådligt universum. Men orden saknades. Det religiösa språket hade de lämnat bakom sig, och inget annat hade trätt i dess ställe. Vandraren stannar mellan stammarna, känner något stiga i bröstet och vet inte vad han ska kalla det.
 
 > De saknar det symbolmättade språk som kristendomen erbjuder och lämnas i ett ordlöst inre rum.[^2]
 
-I det rummet bär de ändå på ett arv utan att veta om det. Den romantiska traditionen, påpekar Thurfjell, brukade naturen som en spegel för människans inre: skogen blev dyster eller upphöjd allt efter betraktarens sinnesstämning.[^3] Den som söker Gud bland träden riskerar att till sist möta sin egen spegelbild.
+Ändå bär de på ett arv utan att veta om det. Den romantiska traditionen, påpekar Thurfjell, använde naturen som en spegel för människans inre, så att skogen blev dyster eller upphöjd allt efter betraktarens sinnesstämning.[^3] Den som söker Gud bland träden riskerar då att till sist möta sig själv.
 
 ## När guden löses upp
 
-Tanken att Gud finns i naturen har en logisk ändpunkt, och den svenska litteraturen har redan vandrat dit. Gustaf Frödings religiösa grubbel mynnade ut i panteism – läran att Gud och världen är ett och detsamma. Svenskt biografiskt lexikon sammanfattar att hans spekulation "resulterade i en panteism där motsättningen mellan gott och ont upphävdes och gudsbegreppet upplöses".[^4]
+Tanken att Gud finns i naturen har en logisk slutpunkt, och i den svenska litteraturen har någon redan gått dit. Gustaf Frödings religiösa grubbel mynnade ut i panteism, läran att Gud och världen är ett och detsamma. Svenskt biografiskt lexikon sammanfattar att hans spekulation "resulterade i en panteism där motsättningen mellan gott och ont upphävdes och gudsbegreppet upplöses".[^4]
 
-Priset blir synligt här. Är Gud lika fullt närvarande i giftet som i brödet, i mördaren som i offret, upphör skillnaden mellan heligt och oheligt. När Gud är allt är Gud till sist ingenting bestämt – och då finns ingenting avskilt kvar att tillbe. Jan-Olof Bengtsson har skrivit:
+Om Gud är lika närvarande i giftet som i brödet och i mördaren som i offret upphör skillnaden mellan heligt och oheligt. När Gud är allt är Gud till sist ingenting bestämt, och då finns inget avskilt kvar att tillbe. Jan-Olof Bengtsson har skrivit:
 
 > Utan transcendens – Gud som är fjärran – finns ingen immanens, ingen Gud som är nära; utan immanens ingen transcendens.[^5]
 
-Panteismen köper närheten genom att avskaffa avståndet, och blir därmed av med båda. En essäist drar slutsatsen kärvt: panteismen "förminskar såväl Gud som människan och naturen och tenderar alltid att leda till avgudadyrkan".[^6]
+Panteismen avskaffar avståndet för att komma Gud nära och blir därmed av med både avståndet och närheten. En essäist går så långt som att säga att panteismen "förminskar såväl Gud som människan och naturen och tenderar alltid att leda till avgudadyrkan".[^6]
 
 ## Något bortom bergen
 
-Men något i den svenska skogen vägrar låta sig lösas upp. Dan Andersson, vislyrikern från Finnmarkens skogar, kände det starkare än de flesta:
+Dan Andersson, vislyrikern från Finnmarkens skogar, kände starkare än de flesta att naturen inte är allt:
 
 > Det är något bortom bergen, bortom blommorna och sången, det är något bakom stjärnor, bakom heta hjärtat mitt.[^7]
 
-Längtan stannar inte i landskapet, den sträcker sig förbi det. Inte ens den poet som var mest genomdränkt av berg och hed lät bergen vara vägens slut. Något står bakom stjärnorna. Och själva riktningen bär ett argument: man längtar inte efter det man redan är. Att hjärtat sträcker sig *förbi* skogen röjer att dess mål aldrig var skogen. Vore Gud landskapet, skulle längtan vara en cirkel, Gud som söker Gud genom granen. Men längtan har en pil, och en pil förutsätter ett mål skilt från den som spänner bågen. Hjärtat söker sig förbi tecknet, och just den rörelsen – ut ur spegeln, mot ett Du – är vad panteismen inte kan rymma och vad som står i Koranens centrum.
+Längtan stannar inte i landskapet utan sträcker sig förbi det. Inte ens för en poet som var så förtrogen med berg och hed var bergen vägens slut. Och man längtar inte efter det man redan är. Om hjärtat söker sig förbi skogen kan målet inte vara skogen. Vore Gud landskapet skulle längtan gå i en cirkel, och det vore Gud som sökte Gud genom granen. Men längtan liknar en pil, som förutsätter ett mål skilt från den som spänner bågen. Den rörelsen, ut ur spegeln och mot ett du, har panteismen inte plats för. I Koranen står den i centrum.
 
 ## Tecknet och konstnären
 
-Arabiskan har ett ord för detta. *Aya* (i plural *ayat*) betyder samtidigt två ting: en vers i skriften och en företeelse i naturen.[^8] Solen, regnet, växlingen mellan natt och dag, skillnaderna mellan människors språk och hudfärger – allt är *ayat*, tecken att läsa. Naturen är en text. Koranen upprepar att i skapelsen av himlarna och jorden ligger "tecken för dem som har förstånd".[^9] Verbet är *tafakkur*, eftertanke. Naturen är given att läsas, inte att tillbes. Det är skillnaden mellan att stanna på stigen för att se hur ljuset faller och att falla på knä inför träden.
+Arabiskan har ett ord för det som pekar vidare. *Aya*, i plural *ayat*, betyder både en vers i skriften och en företeelse i naturen.[^8] Solen, regnet, växlingen mellan natt och dag och skillnaderna mellan människors språk och hudfärger är alla *ayat*. Koranen upprepar att det i skapelsen av himlarna och jorden finns "tecken för dem som har förstånd".[^9] Att läsa dem kallas *tafakkur*, eftertanke. Naturen är given för att läsas och inte för att tillbes. Man kan stanna på stigen och se hur ljuset faller utan att falla på knä inför träden.
 
-Och så den vers där hela frågan avgörs:
+En vers säger det uttryckligen:
 
 > Bland Hans tecken är natten och dagen, solen och månen. Fall inte ned i tillbedjan inför solen, inte heller inför månen – fall ned inför Gud som har skapat dem, om det är Honom ni vill dyrka.[^10]
 
-Solen är den mest naturliga gud man kan tänka sig – ljusets, värmens, livets källa. Och just den förbjuder Koranen som föremål för tillbedjan. Solen är ett tecken, och ett tecken pekar mot sin källa. Att stanna vid tecknet är att förväxla konstverket med konstnären. Universum "är ett tecken på Guds allmakt – det är ett konstverk och inte konstnären själv".[^11]
+Ingen gud ligger närmare till hands än solen, som ger ljus, värme och liv, och den förbjuder Koranen människan att tillbe. Solen är ett tecken, och ett tecken pekar mot den som har gjort det. Den som stannar vid tecknet förväxlar konstverket med konstnären. Universum "är ett tecken på Guds allmakt – det är ett konstverk och inte konstnären själv".[^11]
 
-## Avståndet som räddar
+## Nära men åtskild
 
-Här förändras bilden. Vi är vana att ställa upp dem mot varandra: immanensen, Gud i naturen, den varma och generösa tron; transcendensen, Guds avlägsenhet, det kyliga alternativet. Kontrasten tycks tala till skogskyrkans fördel. Men en närmare blick ger en annan bild.
+Man brukar ställa två gudsbilder mot varandra. Immanensen, Gud i naturen, framstår som den varma och generösa tron och transcendensen, Guds avlägsenhet, som det kyliga alternativet. Det tycks tala till skogskyrkans fördel, men så enkelt är det inte.
 
-Den panteistiska immanensen låter tecknet smälta samman med det betecknade tills bara landskapet återstår. Och landskapet, som inte längre har någon Annan över sig, blir, precis som i den romantiska traditionen, en spegel för jaget. Den som tillber Gud i skogen slutar, genom en bakvänd logik, med att tillbe sina egna stämningar kastade tillbaka mot honom. Immanensen, driven till sin spets, är hemligt självupptagen.
+I panteismen smälter tecknet samman med det som det betecknar, tills bara landskapet återstår. Och när landskapet inte längre har någon över sig blir det, precis som i den romantiska traditionen, en spegel för jaget. Den som tillber Gud i skogen slutar då med att tillbe sina egna stämningar. Driven till sin spets är immanensen självupptagen.
 
-Teckenrelationen gör det motsatta. Genom att hålla tecknet skilt från det betecknade – naturen ett tecken på Gud, inte Gud – skänker den naturen en verklig annanhet. Skogen får vara skog, inte en duk för mina känslor, just därför att den inte är gudomlig utan riktad till mig av en Annan. Prepositionen "på" är ingen köld. Den är avståndet som låter skogen förbli skog och Gud förbli Gud.
+Är naturen däremot ett tecken på Gud, och inte Gud, blir den på allvar något annat än människan. Skogen är inte gudomlig utan riktad till henne av någon annan, och därför får den vara skog och inte en duk för hennes känslor. Avståndet i det lilla ordet "på" är ingen köld. Det låter skogen förbli skog och Gud förbli Gud.
 
-Men är Koranens Gud en fjärran Gud, undandragen bakom horisonten? Invändningen är berättigad, och den reser sig inte minst inifrån islam självt. Traditionens mystiker har i sekler brottats med hur nära Gud kan sägas vara, och spänningen mellan att hålla Gud fri från all liknelse (*tanzih*) och att tala om Hans närhet hör till dess äldsta inre tvister. Ty Koranens Gud är inte avlägsen:
+Men är Koranens Gud då en fjärran Gud, undandragen bakom horisonten? Invändningen är berättigad, och den kommer inte minst inifrån islam. Traditionens mystiker har i sekler brottats med hur nära Gud kan sägas vara, och spänningen mellan att hålla Gud fri från all liknelse (*tanzih*) och att tala om hans närhet hör till dess äldsta inre tvister. Avlägsen är Koranens Gud nämligen inte:
 
 > Vi är närmare människan än hennes egen halspulsåder. Vart ni än vänder er, där är Guds ansikte.[^12]
 
-Det är en närhet mer intim än någon panteism mäktar. Och ändå – det är en Skapares närhet till sin skapelse, en Vetandes till det Han vet, inte de tvås sammansmältning. Gud är mig närmare än min egen halspulsåder; men min halspulsåder är inte Gud. Panteismen löser upp gränsen – men när Gud är allt finns det ingen Annan att vändas mot. Tecknet bevarar bägge: en Gud nära nog att vändas till vart jag än ser, åtskild nog att blicken inte slutar i en spegel.
+Så nära kommer ingen panteism. Men det är en Skapares närhet till sin skapelse, den Vetandes till det han vet, och de två smälter inte samman. Gud är närmare människan än hennes egen halspulsåder, men halspulsådern är inte Gud. I panteismen, där gränsen är upplöst och Gud är allt, finns det ingen att vända sig till. Som tecken låter naturen Gud vara så nära att människan kan vända sig till honom vart hon än ser, och så åtskild från henne att blicken inte slutar i en spegel.
 
 Därför pekar Koranen åt två håll på en gång:
 
 > Vi skall visa dem Våra tecken vid horisonten och inom dem själva, till dess det står klart för dem att detta är sanningen.[^13]
 
-Tecknen vid horisonten: skogen, bergen, växlingen mellan natt och dag. Och tecknen inom oss: just den längtan Dan Andersson kände, den som sträcker sig förbi stjärnorna. Bägge är tecken; inget av dem är målet. Skogen är inte min kyrka. Den är något bättre: ett ord riktat till mig, ut ur sig självt – bortom bergen – mot Den som kan tillbes därför att Han inte är skogen, och som låter skogen vara skog därför att Han inte är den.
+Vid horisonten finns skogen, bergen och växlingen mellan natt och dag. Till tecknen inom människan hör den längtan som Dan Andersson kände, den som sträcker sig förbi stjärnorna. Inget av dem är målet. Skogen är då ingen kyrka utan ett ord riktat till människan, och det pekar bortom bergen, mot den som kan tillbes därför att han inte är skogen.
 
 ---
 

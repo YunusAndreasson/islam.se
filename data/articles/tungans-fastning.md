@@ -14,63 +14,53 @@ När mötet är slut har du hållit dig till sanningen i allt du sagt. Vad var d
 
 ## Krigsrådet
 
-I *al-Dāʾ wa-l-Dawāʾ* låter Ibn Qayyim al-Jawziyyah Satan hålla krigsråd. Mitt emot kungens port ligger den största av alla fästningar. Det är tungan. Trupperna får följande order:
+I *al-Dāʾ wa-l-Dawāʾ* låter Ibn Qayyim al-Jawziyyah Satan hålla krigsråd. Den största av alla fästningar, den som ligger mitt emot kungens port, är tungan. Trupperna får följande order:
 
 > Ställ er vid tungans gränsfästning. I denna fästning erbjuds er två stora segrar – det gör detsamma vilken ni vinner: den första är att han talar falskt, ty den som talar falskt är en av era bröder och bland era största soldater. Den andra är att han tiger om sanningen, ty den som tiger om sanningen är en stum broder till er.[^1]
 
-"Det gör detsamma vilken." Formuleringen är kirurgisk. Fienden behöver inte avgöra vilken väg – båda leder till samma fall. Den som talar falskt och den som tiger om sanningen tjänar samma herre, utan att veta om det.
+Fienden behöver inte bry sig om vilken väg det blir, eftersom båda leder till samma fall. Den som talar falskt och den som tiger om sanningen tjänar samma herre utan att veta om det.
 
-Att fästningen ligger mitt emot *kungens port* – hjärtats port – rymmer mer än en metafor. Tungan är passagen mellan det inre och det yttre, den enda kanal genom vilken hjärtats tillstånd blir synligt för världen. En fästning bevakas inte genom att mura igen portarna eller ställa dem på vid gavel. Den bevakas genom urskillning – vad ska släppas ut, vad ska hållas inne, och i vilken stund.
+Kungens port är hjärtats port. Tungan är passagen mellan det inre och det yttre, och bara genom den blir hjärtats tillstånd synligt för omvärlden. En fästning skyddas varken av att portarna muras igen eller av att de står på vid gavel. Någon måste avgöra vad som ska släppas ut, vad som ska hållas inne och när.
 
-Det är denna urskillning vår tid har tappat greppet om. Vi granskar dem som talar med aldrig sinande energi – desinformation, hatretorik, trollfabriker. Algoritmer flaggar, faktakontrollanter verifierar, lagstiftare reglerar. Men den stumme brodern, den som tiger när sanningen behöver höras, undgår all granskning. Han belönas rentav. Att inte lägga sig i. Att hålla sig till sitt. Att respektera andras rätt att ha fel i fred. I den moderna etiketten är den sortens tystnad inte bara godtagen – den är dygd.
+Det omdömet har vår tid tappat. Vi granskar outtröttligt dem som talar och letar efter desinformation, hatretorik och trollfabriker. Algoritmer flaggar, faktagranskare kontrollerar, lagstiftare reglerar. Men den stumme brodern, han som tiger när sanningen behöver höras, undgår all granskning. Han belönas rentav för att han inte lägger sig i, håller sig till sitt och låter andra ha fel i fred. I dag räknas den sortens tystnad som en dygd.
 
-Fästningen faller tyst.
-
-## Ordets tyngdlag
+## Ord som inte kan tas tillbaka
 
 Al-Māwardī beskrev tungans makt i *Adab al-Dunyā wa-l-Dīn*:
 
 > Talet är en tolk som uttrycker det som lagrats i hjärtats kammare och avslöjar samvetets dolda innehåll. Det kan varken återkallas i sina utbrott eller fångas in när det sluppit loss.[^2]
 
-En tolk – inte en skapare, inte en förvrängare. Talet *avslöjar*. Det ger yttre form åt det som redan formats innanför. Det fruktansvärda: det som sluppit ut kan aldrig fångas in. Profeten ﷺ beskrev det i vertikala termer – en människa kan yttra ett ord utan att begrunda det, och det ordet störtar henne djupare i Elden än avståndet mellan öster och väster.[^3]
+En tolk skapar inte det han återger och ska inte heller förvränga det. Talet ger yttre form åt det som redan har formats i det inre, och det som har sluppit ut går aldrig att fånga in igen. Profeten ﷺ sade att en människa kan yttra ett ord utan att tänka sig för, och att det ordet störtar henne djupare i Elden än avståndet mellan öster och väster.[^3] Enligt Koranen bokförs vartenda ord och inte bara de onda: "Hon yttrar inte ett ord utan att vid sig ha en väktare redo."[^4]
 
-Koranen skärper ytterligare: "Hon yttrar inte ett ord utan att vid sig ha en väktare redo."[^4] Inte bara de onda orden. *Varje* ord bokförs.
+Också i hjärnan lämnar orden spår. Unga vuxna som har växt upp med föräldrars verbala aggression har fjorton procent mer grå substans i vänstra tinninglobens övre vindling, den del av hjärnbarken där språkljud blir betydelse, och avvikelsen följer hur hårda orden har varit.[^5] Orden sätter sig i den vävnad som uppfattar ord, så att det som sägs formar det organ som lyssnar. Nio sekler före den första hjärnskannern skrev al-Māwardī att ordet inte kan återkallas. I dag vet vi att det inte heller kan raderas.
 
-Neurovetenskapen har gett den bokföringen en kropp. Unga vuxna som växt upp med föräldrars verbala aggression bär fjorton procent mer grå substans i vänstra tinninglobens övre vindling – den hjärnbark där språkljud blir betydelse – och avvikelsen följer hur hårt orden fallit.[^5] Träffpunkten är ingen slump. Orden avsätter sig i just den vävnad som hör ord; det som sägs formar organet som lyssnar. Nio sekler före den första hjärnskannern visste al-Māwardī att ordet inte kan återkallas. Nu vet vi att det inte heller kan raderas.
-
-Det är den fara vi känner igen. Den vi debatterar. Den vi försöker lagstifta bort.
-
-Men Ibn Qayyim sade: *det gör detsamma vilken.* Och den andra segern är tystare.
+Det skadliga talet är den fara som vi känner igen, debatterar och försöker lagstifta bort. Men hos Ibn Qayyim lovar Satan sina trupper två segrar, och den andra märks mindre.
 
 ## Den stumme brodern
 
-Fästningen kan falla utan att ett ord yttras.
+Fästningen kan falla utan att ett ord yttras. Enligt forskning som publicerades 2024 är tystnad och tal psykologiskt sett inte ens varandras motsatser, för de drivs av skilda system.[^6] Talet hör till beteendeaktiveringssystemet, som är inriktat på närmande och handling, och tystnaden till beteendeinhibitionssystemet, som är inriktat på undvikande och flykt. Den som tiger gör det därför inte nödvändigtvis av klokhet. Han undviker obehag.
 
-Forskning publicerad 2024 visar att tystnad och tal inte ens är psykologiska motsatser – de drivs av separata system.[^6] Tal aktiveras av beteendeaktiveringssystemet, riktat mot närmande och handling. Tystnad av beteendeinhibitionssystemet, riktat mot undvikande och flykt. Skillnaden är avgörande: den som tiger *väljer* inte nödvändigtvis klokskap. Han *undviker* obehag.
+Flykten har ett pris. Tystnad har ett starkare samband med utbrändhet än tal, och den som sväljer sina ord bär dem inom sig tills de fräter. Men mest oroande är vad som händer runt den som tiger, för tystnaden uppmuntrar den som handlar orätt att fortsätta.[^6] Ibn Qayyim beskrev samma mekanism. Den stumme brodern öppnar ingen port för fienden, men han lämnar den obevakad.
 
-Och flykten kostar. Tystnad visar sig ha en starkare koppling till utbrändhet än tal – den som sväljer sina ord bär dem inåt tills de fräter. Men det verkligt oroande fyndet gäller inte den som tiger utan dem runt honom: tystnad uppmuntrar den som handlar orätt att fortsätta.[^6] Exakt den mekanism Ibn Qayyim beskrev. Den stumme brodern lämnar fältet fritt. Han öppnar ingen port för fienden; han lämnar den obevakad.
+För detta är vår tid hemmablind. Talets synder har fått ett finmaskigt ordförråd, med *mansplaining*, *gaslighting* och *hate speech*, men för tystnadens synd saknas ett ord. Den som tiger kallas ansvarsfull, diskret och respektfull. Den islamiska traditionen kallar honom Satans stumme broder.
 
-Här står vår tids hemmablindhet i full storlek. Vi har utvecklat ett finmaskigt ordförråd för talets synder – *mansplaining*, *gaslighting*, *hate speech* – men saknar ett enda ord för tystnadens synd. Den som tiger kallas ansvarsfull. Diskret. Respektfull. Den islamiska traditionen kallar honom Satans stumme broder.
-
-Här ger Koranen ingen enkel utväg – varken "tala alltid" eller "tig alltid":
+Koranens råd är varken "tala alltid" eller "tig alltid":
 
 > Säg till Mina tjänare att de alltid skall säga det som är lämpligast.[^7]
 
-*Det lämpligaste.* Inte det sannaste, inte det behagligaste, inte det mest diplomatiska. Ordet kräver att talaren väger varje yttrande mot dess verkan innan det lämnar munnen – att man ibland talar mot sin bekvämlighet och ibland tiger mot sin lust. Svårare än både tystnaden och talet, för det kräver ständig urskillning utan formler, utan den trygga principen att "allt ska fram" eller den lika trygga att "det angår mig inte."
+Det lämpligaste är något annat än det sannaste, det behagligaste eller det mest diplomatiska. Talaren måste väga varje yttrande mot dess verkan innan det lämnar munnen. Ibland får han tala fast det är obekvämt och ibland tiga fast han har lust att säga något. Det är svårare än både tystnaden och talet, för det finns ingen formel att luta sig mot, varken att "allt ska fram" eller att "det angår mig inte."
 
-Den moderna debatten ställer yttrandefrihet mot censur, som om valet stod mellan att tala och att tystas. Koranen ställer en svårare fråga: inte *om* du ska tala, utan *vad* som förtjänar att yttras.
+Den moderna debatten ställer yttrandefrihet mot censur, som om valet stod mellan att tala och att tystas. Koranen kräver mer av den som får tala, nämligen att han tänker efter vad som bör sägas.
 
 ## Fästningens fred
 
-Den nordiska traditionen anade skillnaden. Hávamál: "En man bör veta när han ska tala och när han ska hålla fred."[^8] Torrt, utan moraliskt överslag. Inte allt ska sägas – men inte allt ska sväljas heller. Att rå på båda är att rå på sig själv.
+I den nordiska traditionen finns skillnaden i *Hávamál*: "En man bör veta när han ska tala och när han ska hålla fred."[^8] Det är torrt sagt och utan moralisk utläggning. Allt ska inte sägas, men allt ska inte heller sväljas, och det krävs självbehärskning för båda delarna.
 
-Men det finns en tystnad bortom urskillningens kalkyl – en som varken flyr sanningen eller undviker konflikten. Den kommer ur fullbordan. Karin Boye:
+Det finns också en tystnad som inte bygger på någon avvägning och som varken flyr sanningen eller undviker konflikten. Den infinner sig när allt är sagt. Karin Boye skriver:
 
 > Gott är att lyss till sin Moders röst – ordlöst bekymmer får ordlös tröst.[^9]
 
-En tystnad som inte saknar ord utan har överskridit dem. Bekymret behöver inga ord. Trösten behöver inga ord. Det som behöver sägas är redan sagt. Närvaron sade det.
-
-Varken den falske broderns tal eller den stumme broderns tystnad. En tredje tystnad: den som uppstår när fästningen är så väl bevakad att portarna varken behöver stängas eller öppnas.
+Här behöver varken bekymret eller trösten några ord, för närvaron har redan sagt det som behövde sägas. Den tystnaden är en annan än den stumme broderns. Den uppstår när fästningen är så väl bevakad att portarna varken behöver stängas eller öppnas.
 
 ---
 

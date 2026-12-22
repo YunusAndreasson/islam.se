@@ -25,7 +25,7 @@ faq:
   - q: "Måste muslimska män också täcka sig?"
     a: "Ja, men mindre av kroppen. Koranen riktar uppmaningen att sänka blicken och lägga band på sin sinnlighet först till männen (24:30). Mannens ʿawra, det som alltid ska vara täckt inför andra, är enligt de flesta lärda området mellan navel och knä. Huvudduken är ett påbud för kvinnor."
   - q: "Står burka i Koranen?"
-    a: "Nej. Ordet burka förekommer inte i Koranen. Koranen talar om khimār, huvudduken (24:31), och jilbāb, ytterdräkten (33:59). Burka är en regional dräkt, och frågan om ansiktet ska täckas avgörs av hur de lärda läser dessa verser, inte av ett plaggnamn."
+    a: "Nej. Ordet burka förekommer inte i Koranen. Koranen talar om khimār, huvudduken (24:31), och jilbāb, ytterdräkten (33:59). Burka är en regional dräkt. Om ansiktet ska täckas beror på hur de lärda tolkar dessa verser."
   - q: "Är slöjan förbjuden i Sverige?"
     a: "Nej. Det finns inget förbud mot hijab, niqab eller burka i Sverige. När Skurup och Staffanstorp förbjöd slöja i förskola och grundskola slog Högsta förvaltningsdomstolen i december 2022 fast att kommunerna saknade lagstöd, eftersom klädsel som uttrycker religiös tillhörighet skyddas av yttrandefriheten. I maj 2026 svarade regeringen på en fråga om förbud mot heltäckande slöja genom att hänvisa till en ny straffbestämmelse som bland annat skyddar mot att tvingas bära religiös klädsel."
 sources:
@@ -57,11 +57,11 @@ related:
   - "sa-ber-man-steg-for-steg"
 ---
 
-**Hijab är det islamiska påbudet att en könsmogen kvinna ska täcka hår, hals och kroppens former inför män utanför sin närmaste familj: i praktiken en huvudduk (*khimār*) och en täckande dräkt.** Islam grundar påbudet på Koranen och profeten Muhammeds *sunna* och ser slöjan som ett uttryck för blygsamhet (*hayāʾ*) och lydnad mot Gud, inte som ett kulturellt tvång.
+**Hijab är det islamiska påbudet att en könsmogen kvinna ska täcka hår, hals och kroppens former inför män utanför sin närmaste familj: i praktiken en huvudduk (*khimār*) och en täckande dräkt.** Påbudet grundar sig på Koranen och profeten Muhammeds *sunna*. Slöjan ses som ett uttryck för blygsamhet (*hayāʾ*) och lydnad mot Gud, inte som ett kulturellt tvång.
 
 ## Vad betyder ordet hijab?
 
-Ordet *hijāb* betyder på arabiska "förhänge", "skärm" eller "barriär", inte "huvudduk". I Koranen används det just så: när följeslagarna skulle be profetens hustrur om något skulle de göra det "från andra sidan av ett förhänge" (Koranen 33:53). Plagget som täcker håret kallas i stället *khimār* (24:31), och den vida ytterdräkten *jilbāb* (33:59). I svenskt och muslimskt språkbruk har "[hijab](/fordjupning/hijab/)" kommit att beteckna hela den anständiga kvinnoklädseln, oftast själva huvudduken, något helt annat än *niqāb* (ansiktsslöja) och *burka*. Blandar man ihop orden är det lätt att missförstå vad påbudet gäller.
+Ordet *hijāb* betyder på arabiska "förhänge", "skärm" eller "barriär", inte "huvudduk". Så används det också i Koranen: när följeslagarna skulle be profetens hustrur om något skulle de göra det "från andra sidan av ett förhänge" (Koranen 33:53). Plagget som täcker håret kallas i stället *khimār* (24:31), och den vida ytterdräkten *jilbāb* (33:59). I svenskt och muslimskt språkbruk har "[hijab](/fordjupning/hijab/)" kommit att stå för hela den anständiga kvinnoklädseln, men oftast menas huvudduken. *Niqāb* (ansiktsslöja) och *burka* är något helt annat. Blandar man ihop orden är det lätt att missförstå vad påbudet gäller.
 
 ## Vad säger Koranen om slöjan?
 
@@ -70,11 +70,11 @@ Den centrala versen står i sura an-Nūr:
 > Och säg till de troende kvinnorna att de bör sänka blicken och lägga band på sin sinnlighet och inte visa mera av sina behag än vad som [anständigtvis] kan vara synligt; låt dem därför fästa slöjan så att den täcker barmen.
 > — Koranen 24:31
 
-Versen föregås av exakt samma uppmaning till männen: att "sänka blicken och lägga band på sin sinnlighet" (24:30). Blygsamheten är alltså ömsesidig, och uppmaningen riktas först till mannen. I sura al-Ahzāb befalls kvinnorna dessutom att "noga svepa om sig sina ytterplagg" (*jilbāb*) när de går ut, "så att de blir igenkända och inte ofredade" (33:59). I Koranen är slöjan därför ett skydd.
+Versen föregås av samma uppmaning till männen, att "sänka blicken och lägga band på sin sinnlighet" (24:30). Kravet på blygsamhet gäller båda könen och riktas först till mannen. I sura al-Ahzāb befalls kvinnorna dessutom att "noga svepa om sig sina ytterplagg" (*jilbāb*) när de går ut, "så att de blir igenkända och inte ofredade" (33:59). Slöjan är här ett skydd.
 
 ## Är hijab obligatoriskt i islam?
 
-Ja. De klassiska rättslärda är eniga (*ijmāʿ*) om att täckandet är ett påbud (*fard*) för den könsmogna kvinnan. Utgångspunkten är begreppet *ʿawra*, det på kroppen som måste döljas: hår, hals, armar, ben och kroppens former hör dit enligt samtliga rättsskolor. Oenigheten gäller enbart ansiktet och händerna. Att påbudet togs på allvar från första stund visar Aisha: när vers 24:31 uppenbarades rev kvinnorna sina höftskynken i kanten och svepte dem om huvudet (Sahīh al-Bukhārī 4759).
+Ja. De klassiska rättslärda är eniga (*ijmāʿ*) om att täckandet är ett påbud (*fard*) för den könsmogna kvinnan. Utgångspunkten är begreppet *ʿawra*, det på kroppen som måste täckas. Hår, hals, armar, ben och kroppens former hör dit enligt samtliga rättsskolor. Oenigheten gäller enbart ansiktet och händerna. Påbudet togs på allvar från första stund. Aisha berättar att kvinnorna, när vers 24:31 uppenbarades, rev sina höftskynken i kanten och svepte dem om huvudet (Sahīh al-Bukhārī 4759).
 
 ## Inför vem måste slöjan bäras?
 
@@ -86,12 +86,12 @@ Koranen anger vad som ska täckas men föreskriver ingen bestämd modell, färg 
 
 ## Vad är skillnaden mellan hijab, niqab och burka?
 
-Skillnaden ligger i hur mycket plagget täcker. *Hijab* i dagligt tal är huvudduken, *khimār*, som täcker hår, hals och barm men lämnar ansiktet fritt. *Jilbāb* är den vida ytterdräkten som dras över kläderna när kvinnan går ut (33:59). *Niqāb* är en ansiktsslöja som bärs tillsammans med huvudduken och lämnar en springa för ögonen. *Burka* är ett helt plagg från hjässan till fötterna, med ett tygnät framför ögonen. Khimar och jilbab har sina namn direkt ur Koranen. Niqab är den form som de lärdas diskussion om ansiktet gäller. Burka är en regional variant av samma täckande och inget eget påbud. Av slöjorna är hijaben den vanligaste.
+Skillnaden ligger i hur mycket plagget täcker. *Hijab* i dagligt tal är huvudduken, *khimār*, som täcker hår, hals och barm men lämnar ansiktet fritt. *Jilbāb* är den vida ytterdräkten som dras över kläderna när kvinnan går ut (33:59). *Niqāb* är en ansiktsslöja som bärs tillsammans med huvudduken och lämnar en springa för ögonen. *Burka* är ett helt plagg från hjässan till fötterna, med ett tygnät framför ögonen. Orden khimar och jilbab finns i Koranen. De lärdas diskussion om ansiktet gäller niqab. Burka är en regional variant av samma täckande och inget eget påbud. Av slöjorna är hijaben den vanligaste.
 
 ## Måste ansiktet täckas med niqab?
 
-Här går de lärda isär, och det är en verklig *ikhtilāf* mellan rättsskolorna. *Hanafī*, *mālikī* och *shāfiʿī* anser att ansiktet inte i sig hör till *ʿawra* och därför får synas, även om många senare lärda inom dessa skolor ändå påbjöd täckandet där det finns risk för frestelse (*fitna*). *Hanbalī*-skolan räknar hela kvinnan, ansiktet inbegripet, som *ʿawra* inför främmande män. Samma linje följer den fatwatradition som denna sida i övrigt lutar sig mot: Ibn Bāz och den permanenta fatwakommittén slår fast att ansiktet är *ʿawra* enligt den starkare av de två åsikterna, och att täckandet därför är påbjudet inför icke-*mahram*. Vad som skiljer hijab från niqāb är var de lärda dragit *ʿawra*-gränsen, vid halsen eller vid ögonen. Det är en fråga om bevis och säger ingenting om hur stark den enskilda kvinnans tro är.
+Om den saken råder verklig oenighet (*ikhtilāf*) mellan rättsskolorna. Enligt *hanafī*, *mālikī* och *shāfiʿī* hör ansiktet inte i sig till *ʿawra* och får därför synas, men många senare lärda inom dessa skolor påbjöd ändå att det täcks där det finns risk för frestelse (*fitna*). *Hanbalī*-skolan räknar hela kvinnan, ansiktet inbegripet, som *ʿawra* inför främmande män. På samma linje är den fatwatradition som den här sidan i övrigt följer. Ibn Bāz och den permanenta fatwakommittén slår fast att ansiktet är *ʿawra* enligt den starkare av de två åsikterna, och att täckandet därför är påbjudet inför icke-*mahram*. Valet mellan hijab och niqāb hänger alltså på om ansiktet räknas till *ʿawra* eller inte. Det är en fråga om bevis och säger ingenting om hur stark den enskilda kvinnans tro är.
 
 ## Varför bär muslimska kvinnor slöja?
 
-Det främsta skälet är lydnad mot Gud, inte tryck från män. Slöjan har sin grund i *tawhīd*, tron på Guds enhet och hans rätt att vägleda människan. Funktionen är blygsamhet: att det privata förblir privat och att kvinnans värde inte mäts i hennes utseende. Den klassiske koranuttolkaren Ibn Kathīr förklarar *khimār* som det plagg som täcker huvudet och dras ned över hals och barm. För många muslimska kvinnor i Sverige i dag är slöjan dessutom en frivillig markör för tro och tillhörighet.
+Det främsta skälet är lydnad mot Gud, inte tryck från män. Slöjan har sin grund i *tawhīd*, tron på Guds enhet och hans rätt att vägleda människan. Syftet är blygsamhet: att det privata förblir privat och att kvinnans värde inte mäts i hennes utseende. Den klassiske koranuttolkaren Ibn Kathīr förklarar *khimār* som det plagg som täcker huvudet och dras ned över hals och barm. För många muslimska kvinnor i Sverige i dag är slöjan dessutom ett sätt att frivilligt visa sin tro och tillhörighet.

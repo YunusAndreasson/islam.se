@@ -3,90 +3,88 @@ title: "Kallocain: sanningen under tvång"
 publishedAt: "2026-02-14T12:00:00.000Z"
 wordCount: 1803
 qualityScore: 8.7
-description: "I november 1940 publicerar Karin Boye *Kallocain*, romanen om ett sanningsserum som avslöjar varje medborgares innersta tankar. Fem månader senare tar hon sitt liv. Den islamiska traditionen utgår från samma förutsättning – att ingenting är dolt – men drar en rakt motsatt slutsats."
+description: "Sanningen förlorar sitt värde när den pressas fram, skrev Karin Boye i Kallocain. Också den islamiska traditionen utgår från att ingenting är dolt, men där är det Gud som ser, och slutsatsen blir en annan."
 category: "Samhälle"
 ---
-Kriget har börjat. Det är 1940 och Karin Boye skriver en roman om ett samhälle där staten tvingar fram sanningen med kemisk precision – varje tanke, varje känsla, varje hemlig längtan avslöjad inför myndigheterna. I Berlin och Moskva förfinar regimerna sina övervakningsapparater. Det europeiska mörkret tätnar. *Kallocain* publiceras i november; Boye tar sitt liv fem månader senare.
+Karin Boye skriver *Kallocain* 1940, när kriget redan har börjat. Romanen handlar om ett samhälle där staten på kemisk väg tvingar fram sanningen, så att varje tanke, känsla och hemlig längtan avslöjas för myndigheterna. I Berlin och Moskva förfinar regimerna samtidigt sina övervakningsapparater. Boken kommer ut i november, och fem månader senare tar Boye sitt liv.
 
-Romanen läses oftast som en dystopi om totalitarism, en föregångare till Orwells *1984*. Men det oroande i *Kallocain* är inte övervakningen. Det är vad som händer när sanningen upphör att vara frivillig.
+Romanen läses oftast som en dystopi om totalitarism, en föregångare till Orwells *1984*. Men det oroande i *Kallocain* är inte övervakningen utan vad som händer när sanningen inte längre är frivillig.
 
 ## Den frampressade sanningen
 
-Leo Kall, biokemisten som uppfinner Kallocainet, tror sig tjäna Världsstaten genom att utveckla det perfekta sanningsserumet. Under förhör blottar medborgarna sina innersta tankar – inte bara brottsliga planer utan drömmar, tvivel, längtan efter något utanför staten. Kalls verkliga katastrof är privat: serumet avslöjar att hans hustru Linda älskar en annan man.
+Leo Kall, biokemisten som uppfinner kallocainet, tror att han tjänar Världsstaten med sitt fulländade sanningsserum. Under förhören blottar medborgarna sina innersta tankar. Där finns brottsliga planer men också drömmar, tvivel och längtan efter något utanför staten. För Kall blir katastrofen också privat. Av svartsjuka ger han serumet till sin hustru Linda och får höra att hon har tänkt döda honom.
 
-Serumet krossar gåvan. Människor kan inte längre välja att vara ärliga – valet har tagits ifrån dem. Utan val ingen tillit.
-
-Boye själv formulerar det:
+Med serumet upphör sanningen att vara en gåva. När människor inte längre kan välja att vara ärliga är inte heller någon tillit möjlig. I romanen heter det:
 
 > Är det inte underligt, att allting mister sitt värde, så fort det upphör att vara gåva – till och med sanningen?[^1]
 
-Den frampressade sanningen är redan sönder, skild från det fria val som ger den mening. Kalls kollega Fellow Soldier 154, i romanen kallad Rissen – den ende som öppet formulerar motståndet – hävdar innan han döms: "Jag vet att vad jag är tar vägen någonstans."[^2] Det jag verkligen *är* kan inte utplånas – det leder vidare, bortom statens räckvidd. Han vägrar låta sin innersta verklighet göras till enbart bevismedel.
+En sanning som pressas fram är redan förstörd, eftersom den har skilts från det fria val som ger den mening. Kalls kollega Rissen, den ende som öppet gör motstånd, säger innan han döms: "Jag vet att vad jag är tar vägen någonstans."[^2] Det han är kan inte utplånas, menar han, utan leder vidare, utom räckhåll för staten. Han vägrar att låta sitt innersta bli enbart bevismaterial.
 
 ## Tanken under övervakning
 
-Foucaults panoptikon – fängelset där fångarna aldrig vet om de iakttas och därför alltid antar att de gör det – är den gängse bilden av övervakningssamhället.[^3] *Kallocain* går längre. Panoptikonen styr beteende; Kallocainet tränger in i tanken.
+Den vanligaste bilden av övervakningssamhället är Foucaults panoptikon, fängelset där fångarna aldrig vet om de iakttas och därför alltid räknar med det.[^3] *Kallocain* går längre. Panoptikon styr beteendet, medan kallocainet tränger in i tanken.
 
-Spiralen – rädslan för avslöjande föder ensamhet, ensamheten djupare rädsla – får Boye att skriva:
+Rädslan för att bli avslöjad gör människor ensamma, och ensamheten gör dem ännu räddare. Boye skriver:
 
 > Av ensamma föds ännu ensammare, av rädda ännu räddare.[^4]
 
-Kall själv erkänner det slutligen: att han varit feg hela sitt liv, att hela hans berättelse kartlägger feghetens former.[^5]
-Men är problemet att medborgarna övervakas, eller att den som övervakar dem är staten?
+Till slut erkänner Kall att han har varit feg hela sitt liv och att hela hans berättelse handlar om feghetens olika former.[^5]
+
+Men är problemet att medborgarna övervakas, eller att det är staten som gör det?
 
 ## Vems öga?
 
-Islamisk teologi utgår från samma grundsats men vänder slutsatsen. Varje tanke, varje impuls, varje hemlig böjelse ligger öppen – inte inför en stat utan inför Allah ﷻ.
+Också den islamiska teologin utgår från att ingenting är dolt, men den drar motsatt slutsats. Varje tanke, impuls och hemlig böjelse ligger öppen inför Allah ﷻ.
 
 > Vare sig ni visar något eller döljer det – har Allah ﷻ sannerligen full vetskap om allt.[^6]
 
-Det arabiska begreppet *iḥsān*, fastslaget i Jibrīl-hadithen, lyder: "att dyrka Gud som om du ser Honom, ty om du inte ser Honom så ser Han dig."[^7] Panoptikonen bygger på *ovisshet*: fången vet inte om han observeras, och ovissheten framtvingar lydnad. *Iḥsān* bygger på *visshet*: den troende vet att Gud ser, och vissheten frigör.
+Det arabiska begreppet *iḥsān* definieras i Jibrīl-hadithen: "att dyrka Gud som om du ser Honom, ty om du inte ser Honom så ser Han dig."[^7] I panoptikon är det ovissheten som verkar. Fången vet inte om han iakttas, och därför lyder han. *Iḥsān* bygger på visshet. Den troende vet att Gud ser, och den vissheten gör honom fri.
 
-Kallocainets allvetande tillhör en stat vars enda syfte är kontroll. Den som vet sig övervakad av en sådan makt krymper.
+I *Kallocain* är det staten som ska veta allt, och dess enda syfte är kontroll. Den som vet sig övervakad av en sådan makt krymper.
 
-Koranens allvetande tillhör *al-Raḥmān*, den Barmhärtige, vars blick genomlyser hjärtat som Skaparens. "Din Herre vet vad deras bröst rymmer såväl som vad de öppet visar," säger Koranen.[^8] Sammanhanget är omsorg: Gud vet *eftersom* Han vårdar det skapade. Ibn Kathīr (ca. 1300–1373) tillägger att Gud "öser sina välsignelser över människorna trots att de förorättar sig själva".
+I Koranen är den allvetande *al-Raḥmān*, den Barmhärtige, som ser in i hjärtat eftersom han har skapat det. "Din Herre vet vad deras bröst rymmer såväl som vad de öppet visar", säger Koranen.[^8] Versen handlar i sitt sammanhang om omsorg. Gud vet, eftersom han vårdar det skapade. Ibn Kathīr (ca. 1300–1373) tillägger att Gud "öser sina välsignelser över människorna trots att de förorättar sig själva".
 
-Ibn Qayyim al-Jawziyyah (1292–1350) skärper sambandet: "Den som vakar över Gud i sina hemliga tankar, honom bevarar Gud i hans lemmars rörelser."[^9] Satsen vänder Kallocainets ordning ut och in. I Boyes roman avslöjar serumet tanken och tillintetgör handlingsfriheten. I Ibn Qayyims värld är insikten att tanken redan är genomlyst det som *bär* handlingens helhet. Den som vet att Gud ser behöver inte dölja. Den som inte döljer behöver inte frukta.
+Hos Ibn Qayyim al-Jawziyyah (1292–1350) får Guds blick följder för hur människan handlar: "Den som vakar över Gud i sina hemliga tankar, honom bevarar Gud i hans lemmars rörelser."[^9] I Boyes roman avslöjar serumet tanken och gör slut på handlingsfriheten. För Ibn Qayyim är det tvärtom vetskapen om att tanken redan är känd som håller ihop handlandet. Den som vet att Gud ser behöver inte dölja något, och den som inte döljer något behöver inte vara rädd.
 
-Ibn al-Jawzī (d. 1201) spetsar till det: "Gudsfruktan hindrar rädslan för människor."[^10] *Taqwā*, den medvetna vördnaden inför Gud, föder tillit; den statliga rädslan föder underkastelse.
+"Gudsfruktan hindrar rädslan för människor", skriver Ibn al-Jawzī (d. 1201).[^10] Ur *taqwā*, den medvetna vördnaden inför Gud, växer tillit, medan rädslan för staten leder till underkastelse.
 
-## Gåvan som inte kan tvångas
+## Gåvan som inte kan tvingas fram
 
-Boyes insikt och Koranen möts i en punkt: sanningens värde vilar på det fria valet. I *Kallocain* förintar tvånget sanningen. I islamisk teologi gäller det motsatta: Gud, som *kan* tvinga, *väljer* att inte göra det.
+På en punkt är Boye och Koranen överens: sanningens värde beror på att den är fritt vald. I *Kallocain* förstör tvånget sanningen. I den islamiska teologin är det Gud som skulle kunna tvinga människan men väljer att inte göra det.
 
-Koranen upprepar det i vers efter vers: "det finns inget tvång i religionen."[^11] Hela *iḥsān*-begreppets byggnad vilar på detta fria val. Att dyrka Gud "som om du ser Honom" kräver ansträngning, val, en medveten blick. Det kan inte frampressas med ett serum. Det är, med Boyes eget ord, en *gåva*.
+Koranen upprepar det i vers efter vers: "det finns inget tvång i religionen."[^11] Också *iḥsān* förutsätter det fria valet. Att dyrka Gud "som om du ser Honom" kräver ansträngning och en medveten blick och kan inte pressas fram med ett serum. Det är, med Boyes eget ord, en gåva.
 
-Sufyān al-Thawrī (d. 778), en av de tidiga rättslärda och asketerna:
+Sufyān al-Thawrī (d. 778), en av de tidiga rättslärda och asketerna, frågade:
 
 > Om det bland er fanns någon som rapporterade era ord till sultanen, skulle ni då tala? Med er finns Den som rapporterar era ord till Gud.[^12]
 
-Sultanen inskränker talet till bevismedel. Guds närvaro förvandlar det: den som vet att Gud hör talar varken för att dölja eller avslöja utan för att *vittna*.
+För sultanen är orden bara bevismaterial. Inför Gud blir de något annat, för den som vet att Gud hör talar varken för att dölja eller för att avslöja utan för att vittna.
 
-## Naturvetarens mellanstation
+## Linnés Gud
 
-Carl von Linné sökte samma sak med andra redskap. I hemlighet skrev han ett manuskript han aldrig publicerade: *Nemesis Divina*, en samling anekdoter om gudomlig vedergällning.
+Också Carl von Linné skrev om en Gud som ser allt. I hemlighet arbetade han på *Nemesis Divina*, en samling anekdoter om gudomlig vedergällning som han aldrig gav ut. Där heter det:
 
 > Gud ser alt och hörer alt.[^13]
 
-Linnés Gud är varken Kallocainets övervakare eller Koranens *al-Raḥmān* utan en kall, lagbunden rättvisa – "moralens ekologi", som Sten Lindroth (1914–1980) kallade den.[^14] "Alla gå hem och slå sig för sitt hröst, märkandes, att Herren ser wåra intriguer," skriver Linné med sin omisskännliga blandning av fromhet och empirism.[^15] Rättvisans urverk gör att den som syndar straffas, inte genom mirakel utan genom orsak och verkan.
+Linnés Gud är varken kallocainets övervakare eller Koranens *al-Raḥmān*. Han står för en kall, lagbunden rättvisa, "moralens ekologi", som Sten Lindroth (1914–1980) kallade den.[^14] "Alla gå hem och slå sig för sitt hröst, märkandes, att Herren ser wåra intriguer", skriver Linné med sin omisskännliga blandning av fromhet och empirism.[^15] Den som syndar straffas, och det sker genom orsak och verkan, inte genom mirakel.
 
-Linné stannar halvvägs mellan Boye och den islamiska traditionen. Han delar grundsatsen – Gud ser allt – men drar slutsatsen vedergällning, inte befrielse. Ett moraliskt maskineri som bokför överträdelsen men inte kan förlåta den som överträder. Förlåtelsen bryter kedjan. Den möjligheten vänder allvetandet från hot till tillit. Guds allvetande är inte främst ett straffhot utan grunden för ett band: möjligheten att stå naken inför Skaparen, inte för att skammen saknas utan för att den som ser också förlåter.
+Linné hamnar någonstans mellan Boye och den islamiska traditionen. Han utgår från att Gud ser allt, men hans slutsats är vedergällning och inte befrielse. Hans moraliska maskineri bokför överträdelsen men kan inte förlåta den som har begått den. Förlåtelsen bryter den kedjan, och då kan allvetandet väcka tillit i stället för skräck. För den troende är det inte främst ett hot om straff utan grunden för ett band. Trots sin skam kan människan stå naken inför Skaparen, eftersom den som ser också förlåter.
 
 ## Frihet genom genomskinlighet
 
-*Kallocain* slutar i mörker. Leo Kall skriver sina memoarer i en fångenskap snarare inre än yttre – fångad av insikten att han förstört det han mest behövde. Linda försvinner ur berättelsen. Rissen avrättas.
+*Kallocain* slutar i mörker. Leo Kall skriver sina memoarer i fångenskap och vet att han har förstört det han mest behövde. Linda försvinner ur berättelsen, och Rissen döms till döden.
 
-Boye lämnar frågan öppen: finns det en genomskinlighet som inte förstör?
-Dag Hammarskjöld vände på frågan i *Vägmärken*:
+Boye lämnar frågan öppen om det finns en genomskinlighet som inte förstör. Dag Hammarskjöld skrev i *Vägmärken*:
 
 > Vi dör den dag livet för oss inte längre har någon inneboende genomskinlighet.[^16]
 
-Inneboende – inte påtvingad. Den genomskinlighet Hammarskjöld sökte bodde i livet självt.
+Den genomskinlighet som Hammarskjöld sökte var inneboende. Den fanns i livet självt och var inte påtvingad.
 
-Den islamiska traditionen svarar: ja. Men bara om den som ser allt också älskar det skapade. Bara om blicken tillhör den som skapat ögat och vet vad det behöver se. Ibn Taymiyyah (1263–1328) sammanfattar: "Gudsmedvetenhet är den hemlighet som söks i alla tjänarens tillstånd."[^17]
+Den islamiska traditionen svarar ja på Boyes fråga, men bara om den som ser allt också älskar det skapade och bara om blicken tillhör den som har skapat ögat och vet vad det behöver se. Ibn Taymiyyah (1263–1328) sammanfattar: "Gudsmedvetenhet är den hemlighet som söks i alla tjänarens tillstånd."[^17]
 
-Hemlighet – *sirr*: allvetandet som borde avskaffa varje hemlighet rymmer självt en. Medvetenheten om Guds blick är det mest förtroliga av tillstånd, det som inte kan visas upp, avtvungas eller sprutas in med ett serum. Foucaults panoptikon avskaffar det privata. *Iḥsān* förvandlar det privata till ett möte.
+Ordet för hemlighet är *sirr*. Allvetandet borde göra slut på alla hemligheter, men här finns en kvar. Att veta att Gud ser är det mest förtroliga av tillstånd, och det kan inte visas upp, avtvingas eller sprutas in med ett serum. Foucaults panoptikon avskaffar det privata, medan *iḥsān* gör det till ett möte.
 
-"Hur kan man göra halt vid en statsgräns," frågar Boye genom Leo Kall, "om man har känt att ens pulsar är drivna av hjärtan i världsalltet?"[^18] Kall menar Världsstaten, det totalitära kollektivet. Men meningen bär en klang som Boye själv kanske anade: det finns en gemenskap bortom staten, en genomskinlighet bortom serumet, en sanning som bara kan ges – aldrig tas.
+"Hur kan man göra halt vid en statsgräns", frågar Boye genom Leo Kall, "om man har känt att ens pulsar är drivna av hjärtan i världsalltet?"[^18] Kall menar Världsstaten, det totalitära kollektivet. Men kanske anade Boye själv något mer i orden: en gemenskap som är större än staten, en genomskinlighet som inte kräver något serum och en sanning som bara kan ges.
 
 ---
 

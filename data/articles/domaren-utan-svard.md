@@ -8,75 +8,73 @@ imageAlt: "En äldre imam med vitt skägg och vit kalott sitter vid ett enkelt b
 imageCaption: "Ett kontor i förorten. Imamen har inget annat än sitt ord."
 category: "Rättvisa"
 ---
-Domaren dömer och staten verkställer. Åklagaren utreder och åtalar i samma rörelse. Vi har vant oss vid att rättvisa och tvångsmakt hör samman, att det ena förutsätter det andra.
+Domaren dömer och staten verkställer. Åklagaren både utreder och åtalar. Vi har vant oss vid att rättvisa och tvångsmakt hör samman och att det ena förutsätter det andra.
 
-Det sambandet är problemet.
-
-Sjuhundra år innan Montesquieu lade fram sin maktdelningslära i *De l'esprit des lois* hade en jurist i Bagdad redan urskilt ett problem Montesquieu aldrig såg. Montesquieu skilde statens funktioner: lagstiftande, verkställande, dömande. Al-Māwardī skilde något farligare: rättvisan från svärdet.
+I det sambandet såg en jurist i Bagdad ett problem, sjuhundra år innan Montesquieu lade fram sin maktdelningslära i *De l'esprit des lois*. Montesquieu delade upp statens funktioner i lagstiftande, verkställande och dömande. Al-Māwardī gjorde en uppdelning som saknas hos Montesquieu: han skilde rättvisan från svärdet.
 
 ## Tre ämbeten, tre gränser
 
-Abū al-Ḥasan al-Māwardī (974–1058) var överdomare i det abbasidiska kalifatet under en tid då den politiska makten redan hade börjat glida ur kalifens händer och in i sultanernas.[^1] Hans *al-Aḥkām al-Sulṭāniyyah* – ett av den islamiska rättens mest inflytelserika verk – kan läsas som ett försök att ordna gränser för makt just när makten var som mest oreglerad.
+Abū al-Ḥasan al-Māwardī (974–1058) var överdomare i det abbasidiska kalifatet under en tid då den politiska makten redan hade börjat glida ur kalifens händer och över till sultanerna.[^1] Hans *al-Aḥkām al-Sulṭāniyyah* är ett av den islamiska rättens mest inflytelserika verk. Det kan läsas som ett försök att sätta gränser för makten när den var som minst reglerad.
 
-Al-Māwardī var jurist, inte politisk filosof; han kartlade gränser som redan fanns inbyggda i ämbetena. Patricia Crone och Wael Hallaq har varnat för att projicera nutida maktdelningsbegrepp på medeltida islamisk rättsteori.[^2] Invändningen är befogad. Ändå är al-Māwardīs kartläggning angelägen – inte för att den liknar Montesquieu utan för att den skiljer sig från honom.
+Al-Māwardī var jurist och inte politisk filosof, och de gränser han kartlade fanns redan inbyggda i ämbetena. Patricia Crone och Wael Hallaq har varnat för att läsa in nutida föreställningar om maktdelning i medeltida islamisk rättsteori.[^2] Invändningen är befogad. Men det som gör al-Māwardīs kartläggning angelägen är just att den skiljer sig från Montesquieus.
 
-Inom rättsväsendet urskilde han tre instanser med skarpt avgränsade befogenheter: *qaḍāʾ*, *ḥisbah* och *maẓālim*.
+Inom rättsväsendet urskilde han tre instanser med tydligt avgränsade befogenheter: *qaḍāʾ*, *ḥisbah* och *maẓālim*.
 
-Det reguljära domstolsväsendet, *qaḍāʾ*, kräver bevis. Profeten ﷺ förbjöd domaren att döma i vrede eller efter gissningar.[^3] "Bevisbördan vilar på den som anklagar, och eden på den som förnekar."[^4]
+Det reguljära domstolsväsendet, *qaḍāʾ*, kräver bevis. Profeten ﷺ förbjöd domaren att döma i vrede eller efter gissningar.[^3] Han sade också: "Bevisbördan vilar på den som anklagar, och eden på den som förnekar."[^4]
 
-Klagomålsdomstolen, *maẓālim*, kräver tvångsmakt. Al-Māwardī beskrev den som den instans som:
+Klagomålsdomstolen, *maẓālim*, kräver tvångsmakt. Al-Māwardī beskrev den som en instans som
 
 > leder de förtryckande till rättvisa genom fruktan och avhåller de tvistande från förnekelse genom sin auktoritet.[^5]
 
-Men även denna makt har gränser: "*Maẓālim* tillåter inte i sina domar det som den heliga lagen har förbjudit."[^6]
+Men också den makten har gränser: "*Maẓālim* tillåter inte i sina domar det som den heliga lagen har förbjudit."[^6]
 
 ## Mitt emellan domstol och polis
 
-Al-Māwardīs tredje ämbete, *ḥisbah*, saknar motsvarighet i västerländsk rättstradition. *Ḥisbah* är "en mellanposition mellan domstolsväsendets avgöranden och klagomålsdomstolens befogenheter".[^7] Köpmannen som fuskar med vikten, ordväxlingen som övergår i slagsmål – det synliga brottet, inte det dolda.
+Det tredje ämbetet, *ḥisbah*, saknar motsvarighet i västerländsk rättstradition. Al-Māwardī kallar det "en mellanposition mellan domstolsväsendets avgöranden och klagomålsdomstolens befogenheter".[^7] Det gäller brott som sker öppet, som när en köpman fuskar med vikten eller en ordväxling övergår i slagsmål. Koranen talar om en sådan uppgift:
 
 > Låt det bland er finnas en grupp som kallar till allt gott och påbjuder det goda och förbjuder det onda. Ja, det är dessa som är de framgångsrika.[^8]
 
-Muhtasiben – den tjänsteman som utövar *ḥisbah* – får inte spionera på det dolda. Al-Māwardī skrev: "Muhtasiben spionerar inte på det fördolda och avslöjar inte det som hålls dolt."[^9] Misstankar räcker aldrig.[^10]
+Den tjänsteman som utövar *ḥisbah* kallas muhtasib. Al-Māwardī skrev: "Muhtasiben spionerar inte på det fördolda och avslöjar inte det som hålls dolt."[^9] Misstankar räcker aldrig.[^10]
 
-Ingripa men inte bestraffa, tillrättavisa men aldrig med brutalitet: "Eftersom *ḥisbah* bygger på vördnad, får inte muhtasibens ingripande ske med despotisk hårdhet."[^11] Han äger befogenhet att påtala det onda. Men han äger inte svärdet.
+Han ska ingripa men inte bestraffa, och han får tillrättavisa men aldrig brutalt: "Eftersom *ḥisbah* bygger på vördnad, får inte muhtasibens ingripande ske med despotisk hårdhet."[^11] Han har befogenhet att påtala det onda, men svärdet har han inte.
 
 ## En plikt utan vapen
 
-Uppdelningen saknas i den moderna rättsstaten. Utredning och åtal smälter samman i åklagarens hand. Selma Lagerlöf gav obehaget röst:
+Den uppdelningen saknas i den moderna rättsstaten, där utredning och åtal ligger i åklagarens hand. Obehaget inför detta finns hos Selma Lagerlöf:
 
 > Med domare och allmänna åklagare förhåller det sig så, att man med dem måste tala en särskild sorts sanning, därför att den verkliga sanningen inte kan nå fram till deras hjärtan.[^12]
 
-Söderberg var kallare:
+Hjalmar Söderberg skrev i kallare ton:
 
 > Domare äro människor och kunna misstaga sig. Det är sannolikt att många blifva oskyldigt dömda.[^13]
 
-Båda pekar på samma sårbarhet: när samma hand utreder, anklagar och dömer, skymmer makten den rättvisa den är satt att tjäna. Al-Māwardīs *ḥisbah* bryter ordningen: en instans som urskiljer det onda men saknar makt att straffa det. Att läsa detta som kritik av det moderna åklagarväsendet vore anakronistiskt, men uppdelningen kastar ljus över en svaghet som består än i dag.
+Båda ser en fara i att samma hand utreder, anklagar och dömer, eftersom makten då skymmer den rättvisa som den är satt att tjäna. Med al-Māwardīs *ḥisbah* finns det i stället en instans som urskiljer det onda men saknar makt att straffa det. Att läsa detta som kritik av det moderna åklagarväsendet vore anakronistiskt. Men den svaghet som uppdelningen skulle avhjälpa finns kvar än i dag.
 
-Ibn Taymiyyah (1263–1328) skärpte grundsatsen: varje ämbetes medel begränsas till det egna området.[^14] Domaren arbetar med vittnen och skriftliga bevis. Svärdet tillhör det militära befälet. Muhtasiben har befogenheter som "inte tillhör vare sig härskarna, domarna eller ämbetsmännen".[^15] Rättvisan hotas inte främst av dem som vill göra ont utan av dem som vill göra gott med för mycket makt.
+Ibn Taymiyyah (1263–1328) gjorde grundsatsen strängare: varje ämbete får bara använda de medel som hör till det egna området.[^14] Domaren arbetar med vittnen och skriftliga bevis, medan svärdet tillhör det militära befälet. Muhtasiben har befogenheter som "inte tillhör vare sig härskarna, domarna eller ämbetsmännen".[^15] Bakom ligger tanken att rättvisan hotas mindre av den som vill göra ont än av den som vill göra gott med för mycket makt.
 
 ## Rädslan för den rättfärdige
 
-Montesquieu skilde statens funktioner för att förhindra tyranni. Al-Māwardī skilde rättvisans funktioner för att skydda rättvisan från dess egna försvarare.[^16] Det som hindrar människor från orättvisa, konstaterade han, är alltid en av fyra saker:
+Montesquieu skilde statens funktioner åt för att förhindra tyranni. Al-Māwardī skilde rättvisans funktioner åt för att skydda den från dess egna försvarare.[^16] Det som hindrar människor från orättvisa är enligt honom alltid en av fyra saker:
 
 > Antingen ett förstånd som avhåller, en tro som hindrar, en härskare som hejdar, eller en oförmåga som stoppar.[^17]
 
-Härskarens tvångsmakt är det kraftfullaste medlet – och det farligaste. C. S. Lewis (1898–1963) nådde samma slutsats niohundra år senare:
+Av de fyra är härskarens tvångsmakt det kraftfullaste medlet men också det farligaste. C. S. Lewis (1898–1963) varnade niohundra år senare för just den makten:
 
 > Av alla former av tyranni är det som uppriktigt utövas till offrens bästa kanske det mest förtryckande. De som plågar oss för vårt eget bästa plågar oss utan ände, ty de gör det med sitt eget samvetes gillande.[^18]
 
-Al-Māwardī tog steget vidare: det räcker inte att veta att den rättfärdige är farlig. Man måste bygga ämbeten som skiljer hans övertygelse från hans befogenhet. Abū Bakr al-Ṣiddīq, den förste kalifen efter Profeten ﷺ, kungjorde grundsatsen redan i sitt tillträdestal:
+För al-Māwardī räcker det inte att veta att den rättfärdige är farlig. Det behövs också ämbeten som skiljer hans övertygelse från hans befogenhet. Abū Bakr al-Ṣiddīq, den förste kalifen efter Profeten ﷺ, uttalade grundsatsen redan i sitt tillträdestal:
 
 > Den starkaste bland er är i mina ögon den svagaste tills jag har tagit hans rätt ifrån honom, och den svagaste bland er är i mina ögon den starkaste tills jag har gett honom hans rätt.[^19]
 
-Ibn Khaldūn (1332–1406) uttryckte det i sin *Muqaddimah*:
+I Ibn Khaldūns (1332–1406) *Muqaddimah* heter det:
 
 > Rättvisa är en balans som upprättas bland människorna. Herren upprättade den och utsåg en övervakare för den, och den övervakaren är härskaren.[^20]
 
-Övervakaren – inte ägaren. Grundsatsen var aldrig oprövad. Under al-Māwardīs egen livstid förföll det abbasidiska kalifatet; muhtasiber överskred sina befogenheter i flera provinser.[^21] Att han skrev mitt i detta förfall gör insikten skarpare. Hans system var ett krav ställt på verkligheten, aldrig en spegling av den:
+Härskaren övervakar rättvisan men äger den inte. Det var en grundsats som ofta sattes på prov. Under al-Māwardīs livstid förföll det abbasidiska kalifatet, och i flera provinser överskred muhtasiber sina befogenheter.[^21] Han skrev mitt under förfallet, och hans system var ett krav på verkligheten, inte en beskrivning av den. Kravet finns i Koranen:
 
 > Allah ﷻ befaller er att återlämna allt ni anförtrotts till dess rättmätiga ägare och att, när ni dömer mellan människor, döma med rättvisa.[^22]
 
-Ibn Kathīr (ca. 1300–1373) anför en profettradition: "Fullgör förtroendet gentemot den som anförtrott dig det, och förråd inte den som förråder dig." Svärdet kan skydda rättvisan. Det kan aldrig vara den.
+Förtroendet ska hållas även mot den som själv har svikit. Ibn Kathīr (ca. 1300–1373) anför en profettradition: "Fullgör förtroendet gentemot den som anförtrott dig det, och förråd inte den som förråder dig."
 
 ---
 

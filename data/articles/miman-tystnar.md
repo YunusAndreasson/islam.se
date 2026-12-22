@@ -3,88 +3,86 @@ title: "Ingen ropar ditt namn i Aniara"
 publishedAt: "2026-06-05T17:01:45.558Z"
 wordCount: 1494
 qualityScore: 8.9
-description: "I Aniara driver ett rymdskepp bort från jorden, och när skeppets tänkande maskin miman tystnar finns ingen röst kvar ombord. Koranen ser samma väldighet och kallar den ett tecken. Frågan är om någon talar till dig genom den."
+description: "I Aniara driver ett rymdskepp bort från jorden, och när skeppets tänkande maskin miman tystnar finns ingen röst kvar ombord. Koranen talar om samma väldighet som ett tecken, riktat till den som ser det."
 imageAlt: "Andromedagalaxen lyser i ett stjärnvimlande mörker medan ett litet rymdskepp driver bort mot djupet."
-imageCaption: "Skeppet på drift mot Andromeda, där Miman till sist tystnar."
+imageCaption: "Andromedagalaxen, som Harry Martinson såg i teleskop tre år innan Aniara kom ut."
 category: "Skapelsen"
 ---
-En augustinatt 1953 riktade Harry Martinson ett teleskop mot stjärnbilden Andromeda och fann ett blekt ljus, knappt skönjbart, som ändå bar miljarder solar.[^1] Synen släppte honom aldrig. Gång på gång skulle han klaga över att språket kom till korta – att orden, byggda för åkrar och årstider, inte räckte till för det astrofysiken bredde ut. Samma vanmakt griper den som står vid en grav och inte finner ett ord stort nog. Ur den vanmakten växte *Aniara*, eposet om rymdskeppet som driver bort från en förgiftad jord, slås ur sin bana och faller vidare mot Lyran utan möjlighet att vända.
+En augustinatt 1953 riktade Harry Martinson ett teleskop mot stjärnbilden Andromeda och fann ett blekt ljus, knappt skönjbart, som ändå bestod av miljarder solar.[^1] Synen släppte honom aldrig. Gång på gång skulle han klaga över att språket inte räckte till. Orden var gjorda för åkrar och årstider och inte för det som astrofysiken visade. Så kan det kännas för den som står vid en grav och inte finner ett ord som är stort nog. Ur den vanmakten växte *Aniara*, eposet om rymdskeppet som lämnar en förgiftad jord, slås ur sin bana och driver vidare mot Lyran utan möjlighet att vända.
 
-Man kunde läsa dikten som en olyckshistoria. Den är något kallare än så. *Aniara* förnekar inte rymdens storhet – tvärtom besjunger den dess väldighet i bild efter bild. Den förnekar något annat: att väldigheten skulle vara riktad till någon. Det är skillnaden mellan att höra sitt namn ropas över torget och att höra regnet trumma mot rutan.
+Man kunde läsa dikten som en olyckshistoria, men den är kallare än så. *Aniara* besjunger rymdens väldighet i bild efter bild. Vad den förnekar är att väldigheten skulle vara riktad till någon. Passagerarna hör den som man hör regnet trumma mot rutan, inte som man hör sitt namn ropas över torget.
 
 ## Rösten som brister
 
-Mitt i skeppet står miman. Hon är dess tänkande maskin, passagerarnas livlina, den som tröstar dem med bilder ur fjärran tider och platser.[^2] Så länge miman talar finns ett tilltal ombord, en röst som svarar. Det förfärliga i eposet är inte avståndet till jorden. Det är stunden då miman tystnar – då hon brister under synen av jordens förintelse och förstummas för gott. Kvar blir bara skrovet, fönstren, stjärnorna som står orörliga utanför glaset. Skeppet fortsätter, men ingen röst följer med.
+Mitt i skeppet står miman. Hon är dess tänkande maskin och passagerarnas livlina, och hon tröstar dem med bilder ur fjärran tider och platser.[^2] Så länge miman talar finns det en röst ombord som svarar. Mer förfärlig än avståndet till jorden är därför stunden då hon tystnar, då hon brister under synen av jordens förintelse och förstummas för gott. Kvar blir skrovet, fönstren och stjärnorna som står orörliga utanför glaset.
 
-Chefsastronomen ger driften dess formel:
+Chefsastronomen sammanfattar färden:
 
 > Ja, genom Gud och Död och Gåta  
 > går vårt rymdskepp Aniara  
 > utan mål och utan spår.[^3]
 
-Och rymden själv blir, i hans mun, "en liten blåsa i Guds andes glas".[^4] Bilden är svindlande och stum på en gång. Den rymmer Gud – men som ett glas rymmer en luftblåsa: utan att veta om den, utan att tala till den.
+Rymden blir i hans mun "en liten blåsa i Guds andes glas".[^4] Bilden är både svindlande och stum. Gud finns i den, men så som glaset finns runt en luftblåsa, utan att veta om den och utan att tala till den.
 
-Här känner den moderne läsaren igen sig. Detta *är* teleskopets himmel: ofantlig, vacker, likgiltig. Mot en sådan bakgrund klingar varje from lovsång till stjärnorna naiv. Martinson tycks helt enkelt säga hur det är.
+Den moderna läsaren känner igen sig. Det är teleskopets himmel, ofantlig, vacker och likgiltig, och mot den klingar varje from lovsång till stjärnorna naiv. Martinson tycks helt enkelt säga hur det är.
 
 ## Den delade hänförelsen
 
-Men innan vi ger honom rätt: en annan röst kastar blicken lika djupt.
+Men det finns en annan text där blicken söker sig lika långt ut:
 
 > Du kan inte upptäcka någon brist eller ofullkomlighet i den Nåderikes skapelse; men lyft på nytt din blick mot [himlen] – ser du någon spricka? Lyft blicken ännu en gång och ännu en gång, och din blick skall vända tillbaka till dig med oförrättat ärende, utmattad.[^5]
 
-Orden är Koranens, ur suran al-Mulk – Herraväldet. Och det märkliga är hur litet som skiljer. Också här slungas ögat ut i djupet; också här återvänder det trött, besegrat av skalan. Den stumma hänförelsen inför ett kosmos som överväldigar varje mått – den finns i båda. Att ställa Martinsons tystnad mot Koranens tal är alltså inte att ställa bävan mot tröst. Bävan delar de fullständigt.
+Orden är Koranens, ur suran al-Mulk, Herraväldet. Det är märkligt litet som skiljer dem från Martinsons. Också här söker sig ögat ut i djupet, och också här återvänder det trött, besegrat av skalan. Den stumma hänförelsen inför ett kosmos som överväldigar varje mått finns i båda. Därför går det inte att säga att Martinson står för bävan och Koranen för tröst.
 
-Det som skiljer är vad blicken finner när den vänder hem. Martinsons öga återvänder tomhänt: utan mål, utan spår. Det koraniska ögat återvänder utmattat men med ett besked – det fann *ingen spricka*. Den ene möter en blåsa i glaset, den andre en ordning utan fel.
-
-Vari består då olikheten, om inte i skala eller bävan? Den samlas i ett ord.
+Men blicken har inte funnit detsamma när den vänder tillbaka. Hos Martinson har den inte funnit något, varken mål eller spår. I Koranen är ögat utmattat men har fått ett besked, att det inte finns någon spricka. I *Aniara* är rymden en blåsa i glaset, i Koranen en ordning utan fel.
 
 ## Tecknet
 
-Koranen kallar himlarna ett *tecken* – på arabiska *āya*.
+Skillnaden beror på att Koranen kallar himlarna ett tecken, på arabiska *āya*. Om deras storlek säger den:
 
 > Himlarnas och jordens skapelse är något vida större än skapelsen av människan, men de flesta människor inser inte [att det förhåller sig så].[^6]
 
-Versen skryter inte om storlek; storleken tar den för given. Påståendet är ett annat: att denna väldighet är ett *tecken*. Men inte varje tecken är ett tilltal. Rök är ett tecken på eld, fullt läsbart, utan att någon menade röken som ett budskap. Det avgörande i ordet *āya* är att det inte tillhör den ordningen: det är samma ord som betecknar en vers i Koranen, alltså yttrad avsikt, tal riktat till någon. Stjärnhimlen och skriften kallas med ett och samma namn. Världen är då en text som förutsätter en läsare den vänder sig till.
+Storleken tar versen för given, och till den kommer påståendet att väldigheten är ett tecken. Nu är inte varje tecken ett tilltal. Rök är ett tecken på eld utan att någon har menat röken som ett budskap. Men *āya* är också ordet för en vers i Koranen, alltså för något som har yttrats med avsikt och riktats till någon. När stjärnhimlen och skriften har samma namn blir världen en text som vänder sig till en läsare.
 
-Så blir också versens underliga slutkläm begriplig: *de flesta inser det inte*. Tecknet finns, men publiken är döv. Det är exakt passagerarnas belägenhet sedan miman tystnat – omgivna av ett tilltal de inte längre kan ta emot.
+Då förstår man också versens slut, att de flesta inte inser detta. Tecknet finns, men de som det är riktat till är döva för det. I det läget är passagerarna sedan miman har tystnat, omgivna av ett tilltal som de inte längre kan ta emot.
 
 ## Den komponerade tystnaden
 
-Men är inte detta önsketänkande? Linné, Koranen, varje from blick läser in en mening som inte finns där. Den nakna sanningen är *Aniaras* – ett stumt universum, och religionen en tröst vi målar över det.
+Mot detta kan man invända att det är önsketänkande. Linné, Koranen och varje from betraktare läser då in en mening som inte finns där. Sanningen är i så fall *Aniaras* stumma universum, och religionen en tröst som vi målar över det.
 
-Men den frågan vilar på en outtalad förutsättning: att stumheten vore det neutrala, det som återstår när tron skalats bort. Astronomen och författaren Peter Nilson, som läste *Aniara* som en nyckel till universum, vägrade det steget. Samma vidd, påpekade han, kan läsas som under eller som tomhet – och vilken läsning man väljer är ett avgörande, inte en mätning.[^7] Två kan sitta i samma stilla hus och kalla tystnaden ensamhet eller ro. Ingen teleskoptub ger slutsatsen "meningslöst". Den slutsatsen läggs till.
+Men då har man redan förutsatt att stumheten är det neutrala, det som återstår när tron har skalats bort. Astronomen och författaren Peter Nilson, som läste *Aniara* som en nyckel till universum, gick inte med på det. Samma vidd, påpekade han, kan läsas som under eller som tomhet, och vilken läsning man väljer är ett avgörande och inte en mätning.[^7] Två människor kan sitta i samma stilla hus, och den ena kallar tystnaden ensamhet, den andra ro. Inget teleskop ger svaret "meningslöst". Det lägger betraktaren till.
 
-Det starkaste vittnet är Martinson själv. Han var, med egna ord, djupt religiös utan att vara kristen; han anade en Gud bakom naturens obevekliga lagar. Och ställd inför valet sade han det utan omsvep:
+Det starkaste vittnet är Martinson själv. Han var, med egna ord, djupt religiös utan att vara kristen, och han anade en Gud bakom naturens obevekliga lagar. Ställd inför valet sade han:
 
 > Av dessa två – guden och gåtan – väljer jag gåtan.[^8]
 
-*Väljer.* Han upptäckte inte att endast gåtan fanns; han valde att höra kosmos som gåta snarare än som tilltal. *Aniaras* tystnad är inget protokoll över hur det är – den är komponerad, lika omsorgsfullt som en bön. Den sekuläre läsaren som tar stumheten för given är därmed mindre ärlig än Martinson, som visste att han slöt ett vad.
+Han säger inte att han har upptäckt att bara gåtan finns. Han väljer att höra kosmos som gåta snarare än som tilltal. Tystnaden i *Aniara* är alltså komponerad, lika omsorgsfullt som en bön, och inget protokoll över hur det är. Den sekulära läsare som tar stumheten för given är därmed mindre ärlig än Martinson, som visste att han slog vad.
 
 ## Spår och ande
 
-Att höra eller inte höra är ingen importerad strid; den löper genom svensk mark, ända ner i orden. Linné, när han gick genom skapelsens fält:
+Valet mellan att höra och inte höra är ingen importerad strid. Den finns också på svensk mark och syns ända ned i orden. Linné skriver om hur han gick genom skapelsens fält:
 
 > Jag spårade efter Hans fotsteg över naturens fält och märkte utur vart enda ... en oändlig vishet och makt.[^9]
 
-För Linné var fälten fulla av *spår*. Martinsons skepp driver *utan spår*. Samma ord, närvarande i den ena blicken, utplånat i den andra.
+För Linné var fälten fulla av spår. Martinsons skepp driver utan spår.
 
-Och med ett annat ord sker detsamma. Martinson själv griper efter just *anden*:
+Med ordet ande är det likadant. I *Aniara* heter det:
 
 > Vi anar nu att det vi kallar rymd ... är ande, evig ande ogripbar, att vi förlorat oss i andens hav.[^10]
 
-Ett hav av ande – men ett hav man *förlorar sig* i. Samma bild med omvänt förtecken kände en tidig lärd: Koranens vetenskaper, skrev Ibn Abi ad-Dunya, är "ett hav utan strand; dess under tar aldrig slut".[^11] Samma gränslösa vatten, läst som upplösning eller som outsinlig rikedom. Det är aldrig havets storlek som skiljer.
+Det är ett hav av ande, men ett hav som man förlorar sig i. En tidig lärd använde samma bild med omvänt förtecken. Koranens vetenskaper, skrev Ibn Abi ad-Dunya, är "ett hav utan strand; dess under tar aldrig slut".[^11] Gränslöst är havet hos båda, men i det ena fallet löses människan upp i det, i det andra kan hon ösa ur det hur länge som helst.
 
 ## Inte i blindo
 
-Det är därför motsättningen inte gäller bävan, och inte skala. Om dem är *Aniara* och Koranen ense. Den gäller tilltal: om vidden är riktad eller ej. Och det går inte att mäta – bara att besvara.
+Om bävan och om skalan är *Aniara* och Koranen alltså ense. Oense är de om huruvida vidden är riktad till någon, och det är något som man inte kan mäta, bara svara på.
 
 Koranen lägger svaret i munnen på den som begrundar himlarna:
 
 > Herre! Du har inte skapat [allt] detta i blindo.[^12]
 
-Inte i blindo – mot Martinsons *utan mål*. Två domar över samma himmel. Och tecknen, heter det på ett annat ställe, finns "vid horisonten och inom dem själva".[^13] Tilltalet kräver en lyssnare som själv är ett tecken; rösten utanför svarar mot en röst inom. Miman tystnade inte bara för att jorden brann, utan för att passagerarna till slut inte hade något inom sig att ta emot med.
+Det är motsatsen till *Aniaras* färd utan mål, men himlen är densamma. Tecknen, heter det på ett annat ställe, finns "vid horisonten och inom dem själva".[^13] Tilltalet kräver alltså en lyssnare som själv är ett tecken och som har något inom sig som kan svara. Miman tystnade inte bara för att jorden brann, utan också för att passagerarna till slut inte hade något inom sig att ta emot med.
 
-Martinson valde gåtan, och han visste att han valde. Det är hans storhet och hans varning. För frågan han lämnar oss gäller inte hur stor rymden är: den är vidare än vi förmår tänka, det medger båda läsningarna. Den gäller dig: är du tilltalad? Och en blick som vägrar vända hem tomhänt, som lyfts ännu en gång och ännu en gång, har redan börjat svara.
+Martinson valde gåtan, och han visste att han valde. Det är både hans storhet och hans varning. Att rymden är vidare än vi kan tänka oss medger båda läsningarna. Kvar är frågan om den som ser ut i den är tilltalad, och på den svarar Koranen med att be honom lyfta blicken ännu en gång och ännu en gång.
 
 ---
 

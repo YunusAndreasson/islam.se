@@ -3,7 +3,7 @@ title: "Lejonet i hjärtat"
 publishedAt: "2025-08-18T12:00:00.000Z"
 wordCount: 919
 qualityScore: 8.9
-description: "Ibn Qayyim gav den som ville bli bättre på att genomskåda andra ett besvärligt råd. Börja med att granska hur du själv lever."
+description: "Ibn Qayyim gav den som ville bli bättre på att genomskåda andra ett besvärligt råd: börja med att granska hur du själv lever."
 category: "Själen"
 ---
 Ibland räcker det med några ord för att man ska börja tvivla på en berättelse. Frågar någon vad som var osant i den kan det vara svårt att svara.
@@ -12,59 +12,53 @@ Först efteråt, när man vet hur det gick, blir det lätt att peka ut den där 
 
 Vad krävs för att ett första intryck ska vara värt att lita på?
 
-Daniel Kahneman använder beteckningen System 1 för det snabba och intuitiva tänkandet.[^1] Det hjälper oss att bilda oss en uppfattning om en situation långt innan vi skulle hinna väga skälen för och emot.
+Daniel Kahneman använder beteckningen System 1 för det snabba och intuitiva tänkandet.[^1] Det hjälper oss att bilda oss en uppfattning om en situation långt innan vi hinner väga skälen för och emot.
 
-Den som dömer snabbt kan ta miste. En svårare fråga är vilken roll det spelar vad man innerst inne önskar att få se.
+Den som dömer snabbt kan ta miste. En svårare fråga är vilken roll det spelar vad man innerst inne vill se.
 
 ## Lejonet
 
-Ibn Qayyim al-Jawziyyah, verksam i 1300-talets Damaskus, ägnade i *Madārij al-Sālikīn* ett kapitel åt begreppet *firāsah* – en klarsyn han höll noga isär från både vardaglig intuition och gudomlig uppenbarelse. Hans ord:
+Ibn Qayyim al-Jawziyyah, verksam i 1300-talets Damaskus, ägnade ett kapitel i *Madārij al-Sālikīn* åt *firāsah*, en klarsyn som han höll noga isär från både vardaglig intuition och gudomlig uppenbarelse. Han skriver:
 
 > Firāsah är ett ljus som Gud kastar i Sin tjänares hjärta, genom vilket han skiljer sanning från lögn.[^2]
 
-Inte en känsla. Inte en magkänsla som kanske stämmer. Ett ljus – och ljusets styrka svarar mot mottagarens tillstånd.
+Det är alltså något annat än en magkänsla som kanske stämmer. Hur starkt ljuset är beror på den som tar emot det.
 
-Och han fann en bild som den moderna psykologin saknar. Firāsah, skriver Ibn Qayyim, kastar sig över hjärtat *som ett lejon slår ned sitt byte* – den första impulsen, före allt tvivel.[^3] Uppstår en andra likadan impuls är det inte längre klarsyn utan hjärtats eftersnack, den inre röst som klär känslan i skäl.
+Firāsah, skriver Ibn Qayyim, kastar sig över hjärtat som ett lejon över sitt byte. Den är den första impulsen, den som kommer före allt tvivel.[^3] Kommer en likadan impuls en gång till är det inte längre klarsyn. Då är det hjärtat som pratar vidare, den inre röst som klär känslan i skäl.
 
-Lejonet tvekar inte. Det beräknar inte. Det slår ned med hela sin kraft i ett enda ögonblick – ett svagt lejon slår osäkert, ett starkt med dödlig precision. Frågan blir: vad avgör lejonets kraft?
+Lejonet varken tvekar eller beräknar. Men ett svagt lejon slår osäkert och ett starkt med dödlig precision, och det som ger styrkan är tron:
 
 > Firāsah är i enlighet med trons styrka; den med starkast tro har skarpast firāsah.[^4]
 
-Det är här Ibn Qayyim för in ett moraliskt villkor i resonemanget om omdömet. Om jag gärna vill tro illa om någon kan det jag tar för klarsyn vara mitt eget begär. Hur övar man sig i att känna igen den skillnaden?
+Därmed får omdömet ett moraliskt villkor. Den som gärna vill tro illa om någon kan ta sitt eget begär för klarsyn.
 
-Profeten Muḥammad ﷺ sammanfattade grundsatsen: "Akta er för den troendes firāsah, ty han ser med Guds ljus."[^5]
+Profeten Muḥammad ﷺ sade: "Akta er för den troendes firāsah, ty han ser med Guds ljus."[^5]
 
-Ibn Qayyim understryker att firāsah – till skillnad från *ilhām*, ren inspiration – inte är en oförklarlig gåva. Den kan förvärvas genom andlig ansträngning.[^6] Är den förvärvbar är den också villkorad. Och den står aldrig ensam: firāsah måste ständigt prövas mot Koranen och profetens levnadsmönster.[^7] Frågan skärps: villkorad av vad?
+Till skillnad från *ilhām*, ren inspiration, är firāsah enligt Ibn Qayyim ingen oförklarlig gåva. Den kan förvärvas genom andlig ansträngning.[^6] Den räcker inte heller på egen hand utan måste ständigt prövas mot Koranen och Profetens levnadsmönster.[^7] Vari består då ansträngningen, och hur lär man sig att skilja klarsynen från det egna begäret?
 
 ## Fyra handlingar
 
-Shāh al-Kirmānī, en tidig asket som Ibn Qayyim ofta anförde som föredöme, angav fyra villkor: att följa Profetens ﷺ sedvänja i sitt yttre, att upprätthålla ständig hågvakt, att sänka blicken från det förbjudna och att äta det tillåtna.[^8]
+Shāh al-Kirmānī, en tidig asket som Ibn Qayyim ofta anförde som föredöme, angav fyra villkor: att följa Profetens ﷺ sedvänja i sitt yttre, att ständigt vaka över sitt inre, att sänka blicken från det förbjudna och att äta det tillåtna.[^8]
 
-Fyra handlingar. Ingen rör förståndet. Ingen ber dig läsa mer, tänka snabbare, granska djupare. Samtliga rör levnadssättet: hur du bär dig, vad du äter, vart du riktar ögonen, huruvida du vakar över ditt eget inre.
+Inget av villkoren gäller förståndet. Al-Kirmānī ber ingen att läsa mer, tänka snabbare eller granska grundligare. Allt handlar om hur man lever: hur man uppträder, vad man äter, vart man riktar ögonen och om man vakar över sitt eget inre.
 
-Här vänds ett modernt grundantagande på huvudet. Vi skiljer kunskap från moral – vad du *vet* har inget med hur du *lever* att göra. En vass analytiker kan vara moraliskt fördärvad; en god människa kan vara trångsynt. Så lyder den outtalade övertygelsen, och hela det västerländska kunskapsidealet vilar på den. En professor kan vara en bedragare utan att hans forskning lider. Eller det är åtminstone vad vi inbillar oss.
+Det strider mot ett modernt grundantagande. Vi skiljer kunskap från moral och menar att det en människa vet inte har något att göra med hur hon lever. En lysande analytiker kan vara moraliskt fördärvad, och en god människa kan vara trångsynt. Den övertygelsen är sällan uttalad, men hela det västerländska kunskapsidealet vilar på den. En professor kan vara en bedragare utan att hans forskning lider, eller så inbillar vi oss åtminstone.
 
-Shāh al-Kirmānī hävdar motsatsen. Ditt levnadssätt avgör mer än vad du gör. Det avgör vad du *förmår se*. Den som äter det förbjudna fördunklar sitt hjärta. Ett fördunklat hjärta ser inte klart. Och den som inte ser klart fattar dåliga beslut och kallar det omdöme. Kedjan är oundviklig – orsak och verkan, ingen belöning för gudsfruktan: ett bestämt sätt att leva formar en bestämd förmåga att se.
+Shāh al-Kirmānī hävdar motsatsen. Hur en människa lever avgör vad hon gör, men framför allt vad hon förmår se. Äter någon det förbjudna fördunklar han sitt hjärta, och med ett fördunklat hjärta ser han inte klart. Han fattar dåliga beslut och kallar det omdöme. Det är en fråga om orsak och verkan. Den klara blicken är ingen belöning för gudsfruktan utan växer fram ur ett bestämt sätt att leva.
 
-Och lägg märke till att inget av villkoren kräver en viss grad av övertygelse. De beskriver handlingar, inte trosbekännelser. Man kan pröva dem som man prövar en levnadsregel: följ dem under en tid och se om skärpan tilltar. Traditionen hävdar att den gör det. Det är ett påstående om verkligheten, inte ett krav på förhandstro.
+Villkoren kräver inte heller någon viss grad av övertygelse, för de beskriver handlingar och inte trosbekännelser. Man kan pröva dem som man prövar en levnadsregel, följa dem en tid och se om blicken klarnar. Traditionen hävdar att den gör det. Det är ett påstående om verkligheten, och ingen måste tro på det i förväg.
 
-Var och en känner igen det villkoren pekar mot. Stunder av klarhet, ögonblick då man ser rakt igenom ett läge med en skärpa som förvånar en själv – och perioder av dimma, då omdömet sviker och man fattar beslut man senare inte begriper. Ibn Qayyim hävdar att skillnaden inte är slumpmässig. Den som lever oredligt blir inte bara moraliskt svag. Han blir hjärteblind. Han *ser* fel – förväxlar fara med trygghet, tillfälligt med beständigt, yta med djup.
+Alla känner igen växlingarna. Ibland förstår man ett läge med en klarhet som förvånar en själv. I andra perioder är det som om dimman har lagt sig, och man fattar beslut som man senare inte begriper. Ibn Qayyim hävdar att skillnaden inte är slumpmässig. Ett oredligt liv gör människan moraliskt svag, men det gör också hennes hjärta blint. Hon ser fel och förväxlar fara med trygghet, det tillfälliga med det beständiga och ytan med djupet.
 
 ## Teckenläsarna
 
-Men om klarsynen skärps genom levnadssättet – vad är det den skarpa blicken ser? Finns det något *att* se?
-
-I sura al-Ḥijr finns en vers som Ibn Qayyim ofta återvände till:
+Om vad den klara blicken ser finns en vers i sura al-Ḥijr som Ibn Qayyim ofta återvände till:
 
 > I detta finns sannerligen tecken för de insiktsfulla.[^9]
 
-Det arabiska ordet är *mutawassimīn* – teckenläsarna, de som äger firāsah. Ibn Kathīr återger att Profeten ﷺ reciterade just denna vers omedelbart efter att ha uttalat orden om den troendes firāsah och Guds ljus.[^10] Verserna hör samman: den ena namnger förmågan, den andra visar att världen svarar mot den.
+De insiktsfulla heter på arabiska *mutawassimīn*, teckenläsarna, de som har firāsah. Ibn Kathīr återger att Profeten ﷺ reciterade just denna vers omedelbart efter att ha uttalat orden om den troendes firāsah och Guds ljus.[^10] De två hör samman. Hadithen ger förmågan ett namn, och versen säger att det finns något för den att läsa.
 
-Tecknen finns. Världen döljer ingenting – den ligger öppen, full av mening som väntar på att bli läst. Frågan har aldrig varit om verkligheten talar.
-
-Frågan är om betraktarens hjärta är tillräckligt stilla för att höra.
-
-Det lejon som i Ibn Qayyims bild slår ned sitt byte jagar ännu – den ingivelse som träffar utan förvarning, den klarhet som skiljer sanning från lögn i ett enda slag. Villkoret är inte begåvning. Villkoret är renhet.
+Världen döljer ingenting. Den ligger öppen och är full av mening, men det krävs ett stilla hjärta för att uppfatta den. Den ingivelse som i Ibn Qayyims bild kommer som ett lejon, utan förvarning, och genast skiljer sanning från lögn förutsätter ingen särskild begåvning, bara ett rent hjärta.
 
 ---
 

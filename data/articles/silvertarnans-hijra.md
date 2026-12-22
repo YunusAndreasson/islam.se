@@ -3,91 +3,85 @@ title: "Silvertärnans hijra"
 publishedAt: "2026-03-17T12:00:00.000Z"
 wordCount: 1335
 qualityScore: 8.9
-description: "Silvertärnan väger hundra gram och flyger 70 000 kilometer om året. Sverige har byggt ett samhälle där varje risk ska försäkras bort, och tilliten har krympt i samma takt. Profeten ﷺ pekade på fåglarna, som ger sig av hungriga på morgonen och kommer hem mätta."
+description: "Sverige har byggt ett samhälle där varje risk ska försäkras bort, och tilliten har krympt i samma takt. Profeten ﷺ pekade på fåglarna, som ger sig av hungriga på morgonen och kommer hem mätta. Om silvertärnans långa resa och om tawakkul, att göra allt man kan och överlåta utgången åt Gud."
 audioFile: "silvertarnans-hijra.mp3"
 audioDuration: 566
 imageAlt: "En silvertärna med svart hätta och röd näbb hålls stilla i en ringmärkares väderbitna hand, medan den andra handen klämmer åt en liten metallring runt fågelns ben med en tång. I bakgrunden syns grått hav och en anteckningsbok på klippan."
-imageCaption: "Hundra gram, hållna i en halv minut. Sedan fortsätter resan."
+imageCaption: "Den väger hundra gram och hålls fast i en halv minut. Sedan fortsätter resan."
 category: "Skapelsen"
 ---
-Hundra gram. En hjärna stor som en ärta. Varje höst lämnar silvertärnan Arktis och flyger till Antarktis – 70 000 kilometer om året, den längsta kända flytten i djurriket.[^1] Under resan sover den troligen med halva hjärnan i taget: ett öga öppet mot horisonten, det andra slutet.[^2] Sedan vänder den och gör allting igen.
-
-Ingen försäkring täcker resan. Ingen garanti utfärdas. Fågeln flyger ändå.
+Silvertärnan väger hundra gram och har en hjärna stor som en ärta. Varje höst lämnar den Arktis och flyger till Antarktis. Det blir 70 000 kilometer om året, den längsta kända flyttningen i djurriket.[^1] Under resan sover den troligen med halva hjärnan i taget, det ena ögat öppet mot horisonten och det andra slutet.[^2] Sedan vänder den och flyger hela vägen tillbaka. Ingen försäkring täcker resan och ingen garanterar att den går väl. Fågeln flyger ändå.
 
 ## Medel utan garanti
 
-Det moderna samhället kan inte tänka sig en sådan resa. Ulrich Beck kallade tillståndet *Risikogesellschaft*: en civilisation som inte ordnar sig kring det goda livets möjligheter utan kring det dåliga livets sannolikheter.[^3] Sverige tog tanken längre än de flesta – sjukdom, arbetslöshet, ålderdom, barns födelse, barns tandvård: allt kan försäkras, allt *ska* försäkras. Det svenska trygghetssystemet vilar på tron att varje risk kan pekas ut, räknas på och fördelas. Ju fler risker vi hanterar, desto fler nya föder vi, och desto mer urgröper vi den tillit som systemet var byggt att skapa.
+För det moderna samhället är en sådan resa otänkbar. Ulrich Beck talade om *Risikogesellschaft*, risksamhället, som ordnar sig efter sannolikheten för ett dåligt liv i stället för efter möjligheterna till ett gott.[^3] Sverige har gått längre än de flesta. Sjukdom, arbetslöshet, ålderdom, barns födelse och barns tandvård kan alla försäkras, och de ska försäkras. Det svenska trygghetssystemet bygger på tron att varje risk kan pekas ut, beräknas och fördelas. Men ju fler risker vi hanterar, desto fler nya ger vi upphov till, och desto mer urholkar vi den tillit som systemet skulle skapa.
 
-Fågeln beräknar ingenting.
+Silvertärnan beräknar inga risker, men den ger sig inte av oförberedd. Den styr efter jordens magnetfält, solens vinkel och stjärnornas mönster, med en precision som forskare vid Lunds universitet fortfarande kartlägger.[^4] Inför avfärden lagrar kroppen fett, fjäderdräkten byts och den biologiska klockan ställs om efter breddgraden. Allt som kan förberedas blir förberett. Medel har fågeln, men ingen försäkring.
 
-Men fågeln är inte dum. Med jordens magnetfält, solens vinkel och stjärnmönster styr silvertärnan sin kurs med en precision som forskare vid Lunds universitet fortfarande kartlägger.[^4] Kroppen lagrar fett inför avfärden. Fjäderdräkten byts. Den biologiska klockan ställs mot rätt breddgrad. Allt som kan förberedas förbereds. Fågeln saknar inte medel – den saknar försäkring.
+Skillnaden kan verka hårfin, men den påverkar allt. Fågeln förbereder sig för sin resa, med medel som tjänar ett bestämt mål. Försäkringssamhället förbereder sig mot det som kan gå fel och vill ha skydd mot alla tänkbara utfall. Den ena förberedelsen för framåt, den andra bakåt, även om den kallas framsteg.
 
-Skillnaden låter hårfin. Men den genomsyrar allt. Fågeln förbereder sig *för* sin resa – med medel riktade mot ett bestämt mål. Försäkringssamhället förbereder sig *mot* det som kan gå fel – med skydd mot alla tänkbara utfall. Den ena förberedelsen rör sig framåt. Den andra vänder sig bakåt och kallar det framsteg.
-
-Vi har likställt förberedelse med garanti, medel med trygghet. Försäkringen var tänkt att befria oss från rädsla, men den band oss vid sig: den som inte kan ge sig i väg förrän försäkringsbrevet är granskat har bytt bort sin rörelseförmåga. Det vi trodde var en vinst visar sig vara en oförmåga att lyfta utan löfte om landning.
+Vi har börjat förväxla förberedelse med garanti och medel med trygghet. Försäkringen skulle befria oss från rädslan men har bundit oss vid sig. Om man inte kan ge sig i väg förrän försäkringsbrevet är granskat har man bytt bort sin rörelsefrihet och kan inte längre lyfta utan löfte om att få landa.
 
 ## Ansträngningens vila
 
-Arabiskan har ett ord för det silvertärnan gör utan att veta det: *tawakkul*. Roten *wakālah* betyder att lägga sin sak i annans hand. *Tawakkul* är ingen känsla – det är en handling: att gå ut genom dörren utan att veta vad som väntar, med vetskapen om *vem* som väntar.
+På arabiska finns ett ord för det som silvertärnan gör utan att veta om det, *tawakkul*. Det är släkt med *wakālah*, som betyder att lägga sin sak i någon annans hand. *Tawakkul* är mer än en känsla, för den visar sig i vad man gör. Man går ut genom dörren utan att veta vad som väntar, men man vet vem som väntar.
 
 Ibn Qayyim (1292–1350) definierar det kort: "Hemligheten med *tawakkul*, dess verkliga natur, är hjärtats förlitan på Gud allena."[^5]
 
-Men i *Madārij al-Sālikīn* blottlägger han den förväxling som ständigt hotar det andliga livet – sammanblandningen av tillit med lättja:
+I *Madārij al-Sālikīn* varnar han för en förväxling som ständigt hotar det andliga livet, den mellan tillit och lättja:
 
 > Ofta förväxlas det berömvärda och fullkomliga med det klandervärda och bristfälliga. Tjänaren slösar bort sin andel i tron att det är *tawakkul*. Men det är slöseri, inte överlämnande. Tecknet på äkta *tawakkul* är att den som förlitar sig anstränger sig till det yttersta i de medel som är föreskrivna – och finner vila just genom den ansträngningen.[^6]
 
-Här vänds vad vi trodde oss veta. Tre hållningar framträder, varav moderniteten bara erkänner två. Den som säger "jag förlitar mig på Gud" och lägger sig ner har inte *tawakkul* – den har lättja i religiös förklädnad. Den som arbetar sig utmattad men inte kan släppa oron har inte heller *tawakkul* – den har ansträngning utan ankare. Moderniteten pendlar mellan dessa två: antingen kontroll eller ångest, antingen försäkring eller förlamning.
+Det finns alltså tre hållningar, och den moderna människan känner bara till två av dem. Den som säger "jag förlitar mig på Gud" och lägger sig ned saknar *tawakkul* och är bara lat i religiös förklädnad. Den som arbetar sig utmattad men inte kan släppa oron saknar det också, för han har inget att förankra sin ansträngning i. Det moderna livet pendlar mellan de två, mellan kontroll och ångest, försäkring och förlamning.
 
-*Tawakkul* är det tredje. Full ansträngning förenad med full vila – inte trots varandra utan genom varandra. Kirurgen som opererar med allt sitt kunnande och sedan går hem och sover. Fågeln som nyttjar varje navigationsredskap den fått och aldrig oroat sig för om den kommer fram.
+Den tredje hållningen är *tawakkul*, där full ansträngning och full vila förutsätter varandra. Så är det för kirurgen som opererar med allt sitt kunnande och sedan går hem och sover, och fågeln som använder allt den har fått för att hitta rätt och som aldrig har oroat sig för om den kommer fram.
 
-Notera vad Ibn Qayyim inte säger. Han säger inte att ansträngningen *förtjänar* vila – att den som arbetat hårt har rätt att slappna av. Han säger att vilan finns *i* ansträngningen, att de är samma rörelse sedd från två håll. Kirurgens händer darrar inte därför att händerna vet vems de är. Det ständiga surret av *tänk om* – oron vi förväxlar med ansvar – är inte omtanke. Det är ett tecken på att förberedelsen tappat sin botten.
+Ibn Qayyim säger inte att vilan är en belöning, att den som har arbetat hårt har rätt att slappna av. Han säger att den finns i ansträngningen. Kirurgens händer är stadiga därför att de vet vems de är. Det ständiga malandet av *tänk om*, som vi förväxlar med ansvar, är ingen omtanke. Det tyder på att förberedelsen har förlorat sin grund.
 
-Ibn al-Jawzī (d. 1201) drar gränsen:
+Ibn al-Jawzī (d. 1201) skriver:
 
 > Den som berövar sig själv det nödvändiga i *tawakkuls* namn har brutit mot profetens ﷺ väg.[^7]
 
-Passivitet är inte tillit. Men moderniteten lider av den spegelvända sjukdomen: rastlös rörelse utan förankring. Fågeln har ingen teologi. Den känner inte ordet *tawakkul*. Men den lever den verklighet ordet beskriver: all förberedelse tillhör den – utgången tillhör en annan.
+Passivitet är alltså inte tillit. Men det moderna samhället lider av den motsatta sjukan, en rastlös rörelse utan förankring. Fågeln har ingen teologi och känner inte ordet *tawakkul*, men den lever som ordet beskriver. Förberedelsen är dess egen sak, men utgången är någon annans.
 
 ## Vem håller dem uppe?
 
-Profeten Muhammad ﷺ tog fågeln i bruk:
+Profeten Muhammad ﷺ tog fåglarna som exempel:
 
 > Om ni förlitade er på Gud med sann förlitan, skulle Han försörja er som Han försörjer fåglarna: de flyger ut hungriga på morgonen och återvänder mätta på kvällen.[^8]
 
-Hadithen jämför oss inte med fåglarna därför att fåglar är fromma. Den jämför oss därför att de gör det vi glömt: de *ger sig i väg*. Varje morgon, med bara hunger och vingar, utan budget, utan lager, utan sparkapital – och de återvänder mätta.
+Det är inte för sin fromhet som fåglarna hålls fram i hadithen, utan för att de ger sig i väg. Det har vi glömt bort att göra. Varje morgon flyger de ut med bara hunger och vingar, utan budget, lager eller sparkapital, och de kommer tillbaka mätta.
 
-Koranen vidgar bilden:
+Också Koranen riktar blicken mot fåglarna:
 
 > Har de inte fäst avseende vid fåglarna ovan dem, hur de sträcker ut vingarna och fäller in dem? Ingen annan än den Nåderike håller dem uppe. Han ser sannerligen allt.[^9]
 
-Fåglarna flyger redan. De faller inte. Frågan riktar sig till betraktaren: *ser du vad som bär den?* Aerodynamiken beskriver lyftkraften. Ornitologin kartlägger flygrutten. Men versen frågar inte *hur* fåglarna flyger – den frågar *vem* som håller dem uppe. Skillnaden är inte retorisk. Den ena frågan ger kunskap. Den andra ger tillit.
+Frågan är ställd till den som ser på. Aerodynamiken beskriver lyftkraften och ornitologin kartlägger flygrutten, men versen frågar vem det är som håller fåglarna uppe. Att veta hur de flyger ger kunskap. Att veta vem som bär dem ger tillit.
 
-Och den sista bisatsen – "Han ser sannerligen allt" – vänder perspektivet helt. Vi ser fåglarna. Men fåglarna *ses*. Vi kan spåra silvertärnans rutt med geolokatorer och mäta dess navigationsförmåga. Men mätning är inte omsorg. Versen pekar mot en blick som bär det den registrerar.
+De sista orden, "Han ser sannerligen allt", vänder på perspektivet. Vi ser fåglarna, men de är också sedda. Vi kan följa silvertärnans rutt med geolokatorer och mäta hur väl den hittar, men att mäta är inte att ha omsorg. Versen talar om en blick som bär det den ser.
 
-Ur denna bild hämtar Ibn Qayyim trons inre rörelse: rädsla och hopp som två vingar.[^10] När de är i jämvikt bär de hjärtat framåt, som fågelns vingar bär kroppen. Hopp utan rädsla föder sorglöshet. Rädsla utan hopp föder förtvivlan. *Tawakkul* är jämvikten – den punkt där hjärtat varken lutar mot övermod eller hopplöshet utan flyger.
+Ibn Qayyim använder fågeln som bild för tron, där rädslan och hoppet är de två vingarna.[^10] När de är i jämvikt bär de hjärtat framåt, som vingarna bär fågelns kropp. Hopp utan rädsla leder till sorglöshet och rädsla utan hopp till förtvivlan. *Tawakkul* är jämvikten, då hjärtat varken lutar åt övermod eller åt hopplöshet.
 
 ## Fågel Jag
 
-Dan Andersson lade frågan i vandraren David Ramms mun:
+Dan Andersson lät vandraren David Ramm fråga:
 
 > Låt oss antaga att jag har en själ... när jag dör flyger det likt en fågel ur kroppen. Vart skall han då ta vägen, den konstiga Fågel Jag?[^11]
 
-Frågan stiger mot samma öppna rymd som silvertärnan – och inget försäkringsbolag tar emot den. Ramm vet att han inte kan försäkra sin själ. Han frågar ändå. Själva frågan är redan en avfärd.
+Det är en fråga som inget försäkringsbolag tar emot. Ramm vet att han inte kan försäkra sin själ, men han frågar ändå, och att fråga är redan att ge sig av.
 
-Hjalmar Söderberg visste det:
+I *Martin Bircks ungdom* skrev Hjalmar Söderberg:
 
 > den som vill stanna här och där på vägen och njuta en smula af lifvet innan han har nått målet, han når det aldrig.[^12]
 
-Silvertärnan stannar inte. Den förbereder sig med allt den har – men aldrig har den slutit ett avtal med tillvaron. Resan är förberedd, aldrig garanterad.[^13]
-
-Och fågeln flyger ändå.
+Silvertärnan stannar inte. Den förbereder sig med allt den har, men något avtal med tillvaron har den aldrig slutit, och ingen har garanterat att den kommer fram.[^13] Ändå ger den sig av varje höst.
 
 [^1]: C. Egevang m.fl., "Tracking of Arctic terns *Sterna paradisaea* reveals longest animal migration", *PNAS* 107/5 (2010), s. 2078–2081.
 [^2]: Unihemisfärisk sömn under flygning är dokumenterad hos flera fågelarter; se N. C. Rattenborg m.fl., "Evidence that birds sleep in mid-flight", *Nature Communications* 7 (2016). Beteendet har inte bekräftats direkt hos silvertärnan men antas förekomma under artens extrema migration.
 [^3]: Ulrich Beck, *Risikogesellschaft: Auf dem Weg in eine andere Moderne* (Suhrkamp, 1986).
 [^4]: S. Åkesson m.fl., "Hypotheses and tracking results about the longest migration: The case of the arctic tern", *Ecology and Evolution* 9/17 (2019), CAnMove, Lunds universitet.
 [^5]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid* (ca. 1340-talet).
-[^6]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn* (ca. 1340-talet), avsnittet om *tawakkul*. Min översättning från arabiska.
+[^6]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn* (ca. 1340-talet), avsnittet om *tawakkul*. Översättningen från arabiska är gjord för den här texten.
 [^7]: Ibn al-Jawzī, *Talbīs Iblīs* (1100-talet).
 [^8]: Hadith, al-Tirmidhī (nr 2344) och Ahmad. Klassificerad som *ḥasan* av al-Tirmidhī, *ṣaḥīḥ* av al-Albānī.
 [^9]: Koranen, al-Mulk 67:19.

@@ -1,7 +1,7 @@
 ---
 title: "Vad är tawhid? Guds enhet, namn och egenskaper"
 question: "Vad är tawhid och vilka är Guds namn och egenskaper?"
-description: "Tawhid är tron på Guds absoluta enhet. Men varför delar klassiska lärda in den i tre slag, och hur kan Gud ha namn och egenskaper utan att likna något skapat?"
+description: "Klassiska lärda delar in tawhid, läran om Guds enhet, i tre slag. Om vad de betyder och hur Gud kan ha namn och egenskaper utan att likna något skapat."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -22,7 +22,7 @@ faq:
   - q: "Vad är motsatsen till tawhid?"
     a: "Shirk – att ge någon eller något del i det som tillkommer Gud ensam. Koranen kallar shirk den enda synd som inte förlåts den som dör utan att ångra den."
   - q: "Får man likna Gud vid något skapat?"
-    a: "Nej. Koranen 42:11 slår fast att ingenting är likt Gud. Hans egenskaper bekräftas som de uppenbarats, utan att liknas vid skapelsens."
+    a: "Nej. Koranen 42:11 slår fast att ingenting är likt Gud. Hans egenskaper bekräftas så som de uppenbarats, utan att liknas vid skapelsens."
 sources:
   - name: "Koranen 112:1–4"
     url: "https://quran.com/112/1-4?translations=48"
@@ -46,7 +46,7 @@ related:
 
 ## Vad betyder tawhid?
 
-Ordet *tawhid* kommer av ett arabiskt verb som betyder "att göra till ett", att förklara att Gud är en och unik. Tawhid innebär mer än att räkna Gud som en: hela livet ska riktas mot honom allena. Den klaraste sammanfattningen ger sura al-Ikhlās, som de lärda kallar Koranens trosbekännelse:
+Ordet *tawhid* kommer av ett arabiskt verb som betyder "att göra till ett", det vill säga att förklara att Gud är en och unik. Tawhid innebär mer än att räkna Gud som en: hela livet ska riktas mot honom allena. Den klaraste sammanfattningen ger sura al-Ikhlās, som de lärda kallar Koranens trosbekännelse:
 
 > Säg: Han är Gud – En. Gud, den Evige, den av skapelsen Oberoende, av vilken alla beror. Han har inte avlat och inte blivit avlad. Och ingen finns som kan liknas vid Honom.
 > — Koranen 112:1–4
@@ -65,7 +65,7 @@ Meckas avgudadyrkare erkände att Gud var skapare men gav andra del i dyrkan. At
 
 ## Vilka är Guds namn och egenskaper?
 
-Gud har gett sig själv de skönaste namnen, *al-asmāʾ al-husnā*, och bjuder människan att vända sig till honom genom dem:
+Gud har gett sig själv de skönaste namnen, *al-asmāʾ al-husnā*, och uppmanar människan att anropa honom med dem:
 
 > Guds är fullkomlighetens sköna namn; anropa Honom alltså med dessa [namn] och håll er på avstånd från dem som missbrukar dem.
 > — Koranen 7:180
@@ -74,12 +74,12 @@ Profeten Muhammed sade: "Gud har nittionio namn, hundra minus ett; den som räkn
 
 ## Hur ska Guds egenskaper förstås?
 
-Här går *ahl as-sunna* (de som följer Koranen och *sunna* så som de tidiga lärda, *salaf*, förstod dem) en medelväg. Egenskaper som att Gud hör, ser, vet och har höjt sig över tronen (*istiwāʾ*) bekräftas precis som de uppenbarats, utan att liknas vid skapelsens egenskaper (*tashbīh*) och utan att tömmas på innebörd (*taʿtīl*). Hållningen fångas i orden *bi-lā kayf*, "utan att fråga hur". Grunden är versen:
+Här går *ahl as-sunna* (de som följer Koranen och *sunna* så som de tidiga lärda, *salaf*, förstod dem) en medelväg. Egenskaper som att Gud hör, ser, vet och har höjt sig över tronen (*istiwāʾ*) bekräftas precis så som de uppenbarats, utan att liknas vid skapelsens egenskaper (*tashbīh*) och utan att tömmas på innebörd (*taʿtīl*). Hållningen sammanfattas i orden *bi-lā kayf*, "utan att fråga hur". Grunden är versen:
 
 > Ingenting är som Han — Han som hör allt, ser allt.
 > — Koranen 42:11
 
-Versens första led avvisar varje liknelse vid skapelsen, och det andra bekräftar att Gud verkligen hör och ser. Att förneka egenskaperna vore att göra Gud till ett intet; att likna dem vid våra vore att dra ned honom till det skapade. Muslimen bekräftar därför att Gud har höjt sig över tronen, men hur det sker vet bara Gud.
+Versens första led avvisar varje liknelse vid skapelsen, och det andra bekräftar att Gud verkligen hör och ser. Att förneka egenskaperna vore att göra Gud till ett intet, och att likna dem vid människans vore att dra ned honom till det skapade. Muslimen bekräftar därför att Gud har höjt sig över tronen, men hur det sker vet bara Gud.
 
 ## Vad är motsatsen till tawhid?
 

@@ -183,7 +183,7 @@ const published = AI_BAROMETERN_DATA_DATE ?? "2026-09-12";
 								<span class="abm-model">
 									{current.canonicalSlug}, används sedan {svDate(current.adoptedAt)}
 									{current.knowledgeCutoff ? `, kunskapsgräns ${svDate(current.knowledgeCutoff)}` : ""}
-									{history.length > 1 ? `, ${history.length - 1} tidigare modeller` : ""}
+									{history.length > 1 ? `, ${history.length - 1} ${history.length === 2 ? "tidigare modell" : "tidigare modeller"}` : ""}
 								</span>
 							)}
 						</li>

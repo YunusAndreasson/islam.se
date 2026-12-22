@@ -6,55 +6,49 @@ qualityScore: 8.7
 description: "Den som ljuger behöver hålla reda på två versioner av samma händelse. Nästa gång någon frågar gäller det att minnas vem som fick höra vilken."
 category: "Själen"
 ---
-Ett andetag. I bråkdelen av en sekund mellan frågan och svaret avgörs om sanningen ska yttras eller vikas undan. Sanningen kostar: en förklaring, ett erkännande, kanske en förlust. Lögnen kostar i stunden ingenting.
-
-Men lögnen skickar ingen räkning omedelbart. Den fakturerar på kredit. Och den tar ränta.
+Mellan frågan och svaret går bråkdelen av en sekund, och då avgörs det om sanningen ska fram eller inte. Sanningen kostar en förklaring, ett erkännande, kanske en förlust. Lögnen kostar i stunden ingenting, men den tas på kredit, och krediten löper med ränta.
 
 ## Dubbel bokföring
 
-Den som ljuger utför ett arbete som den sanningsenlige slipper. Neurovetenskaplig forskning visar att lögn aktiverar fler hjärnregioner samtidigt – prefrontala cortex, främre cingulum, delar av arbetsminnet – därför att lögnaren tvingas föra dubbel bokföring.[^1] Han måste hålla reda på vad som verkligen hände *och* vad han påstod hände, och se till att versionerna aldrig kolliderar. I samma ögonblick måste han konstruera en falsk berättelse, undertrycka den sanna, avläsa lyssnarens reaktioner och justera i stunden.
+Den som ljuger får göra ett arbete som den sanningsenlige slipper. Hjärnforskning visar att fler områden i hjärnan är aktiva samtidigt när man ljuger (prefrontala cortex, främre cingulum, delar av arbetsminnet), eftersom lögnaren tvingas föra dubbel bokföring.[^1] Han måste hålla reda på både vad som verkligen hände och vad han har sagt, och se till att versionerna aldrig krockar. Samtidigt ska han hitta på en falsk berättelse, hålla inne med den sanna, läsa av lyssnarens reaktioner och anpassa sig efter dem.
 
-Svenskt folkminne visste det utan hjärnavbildning. "Den som skall ljuga bör ha gott minne," noterade Lars Rhodin i sin ordspråkssamling – och tillade, som för att spika fast konsekvensen: "Den som ljuger i ett blir misstrodd i allt."[^2]
+Folk visste det utan att ha sett in i hjärnan. "Den som skall ljuga bör ha gott minne," heter det i Lars Rhodins samling av svenska ordspråk, där också följden nämns: "Den som ljuger i ett blir misstrodd i allt."[^2]
 
-Men forskningens mest oroväckande fynd gäller tillvänjningen, inte ansträngningen. Amygdala, hjärnans moraliska larmsystem, avtrubbas vid upprepat ljugande.[^3] Varje lyckad lögn gör nästa lättare att *begå*. Lättare att begå – men aldrig lättare att bära.
+Mest oroväckande är det som forskningen har funnit om tillvänjning. Amygdala, hjärnans moraliska larmsystem, avtrubbas när man ljuger gång på gång.[^3] Varje lyckad lögn gör nästa lättare att begå, men aldrig lättare att bära.
 
-Ibn Khaldūn formulerade svaret på 1300-talet:
+På 1300-talet skrev Ibn Khaldūn:
 
 > Sanningen är endast en form, medan falskheten är många former. Därför är det lätt att begå orättvisa men svårt att uppfylla rättvisa.[^4]
 
-Sanningen motsvarar det som är: den behöver inget stödverk, inget underhåll, inget minne. En sanning kan stå ensam. En lögn kan det aldrig. Varje lögn föder stödlögner: först en lögn, sedan en förklaring till lögnen, sedan ett alibi till förklaringen – och snart har en enda osanning alstrat ett helt förgrenat system av beroenden. Lögnaren blir inte bara bedragare utan *bokförare*: förvaltare av ett ständigt växande skuldregister som aldrig går ihop.
-
-Lögnen kan övertyga förståndet. Den kan inte tysta kroppen.
+Sanningen stämmer med det som är och behöver varken stöd, underhåll eller minne. En sanning kan stå ensam, men det kan aldrig en lögn. Den föder stödlögner, först en förklaring till lögnen och sedan ett alibi till förklaringen, och snart har en enda osanning vuxit till ett helt system av beroenden. Lögnaren har blivit bokförare och förvaltar ett skuldregister som hela tiden växer och aldrig går ihop.
 
 ## Brottningen i hjärtat
 
-Profeten ﷺ sade: "Sanningen är ro och lögnen är rastlöshet."[^5] Två arabiska begrepp bär hela utsagans tyngd: *ṭuma'nīnah*, den djupa ron, själens fasta mark, och *rībah*, det gnagande tvivlet, oron som aldrig finner fäste. *Ṭuma'nīnah* kräver ingenting av den som talar sant. *Rībah* kräver alltid mer: mer vaksamhet, mer konstruktion, mer energi att hålla stödverket uppe. Det är tre på natten och en replik som går i repris bakom ögonlocken.
+Lögnen kan övertyga förståndet, men den kan inte tysta kroppen. Profeten ﷺ sade: "Sanningen är ro och lögnen är rastlöshet."[^5] Ordet för ro är *ṭuma'nīnah*, den djupa ron då själen har fast mark under sig. Ordet för rastlöshet är *rībah*, det gnagande tvivlet, oron som aldrig lägger sig. Ron kräver ingenting av den som talar sant. Den som ljuger måste däremot vara ständigt vaksam, hitta på mer och lägga allt mer kraft på att hålla lögnen uppe. Klockan tre på natten går en replik i repris bakom ögonlocken.
 
-Malik ibn Dinar gick längre: "Sanningen och lögnen brottas i hjärtat tills den ena driver ut den andra."[^6] Det finns inget varaktigt stillestånd. Hjärtat, *qalb*, rymmer inte båda. Vänjer man sig vid lögn förlorar man, steg för steg, förmågan till sanning – av ren nödvändighet. Varje lögn kräver att sanningen undertrycks i samma ögonblick; lögnaren övar sig i att *inte* se det som finns. Den förmågan stängs inte av efter levererad lögn – den som dagligen tränar sig att ignorera det verkliga mister till sist blicken för det, även när han vill. Han öppnar munnen för att tala sant och upptäcker att han inte vet var han ska börja.
+Malik ibn Dinar gick ett steg längre: "Sanningen och lögnen brottas i hjärtat tills den ena driver ut den andra."[^6] Något varaktigt stillestånd blir det inte, för hjärtat, *qalb*, rymmer inte båda. Den som vänjer sig vid att ljuga förlorar därför steg för steg förmågan att tala sant. Varje lögn kräver att sanningen trängs undan i samma ögonblick, och lögnaren övar sig i att inte se det som finns. Den vanan går inte att stänga av när lögnen väl är sagd. Genom att dagligen träna sig i att bortse från verkligheten förlorar han till sist blicken för den, också när han vill se. Han öppnar munnen för att tala sant och upptäcker att han inte vet var han ska börja.
 
-När lögnen slutar vara handling och blir karaktär har den ett namn: *nifāq*. Profeten ﷺ beskrev dess tecken: "Hycklarens kännemärken är tre: när han talar ljuger han, när han lovar bryter han sitt löfte, och när han anförtros något förråder han."[^7] Tecknen bildar ett mönster – en personlighet byggd kring förfalskning. Ibn Taymiyyah var obarmhärtigt tydlig: "Lögnens grundval är den på vilken hyckleriet vilar."[^8]
+När lögnen har gått från handling till karaktär kallas den *nifāq*, hyckleri. Profeten ﷺ beskrev dess tecken: "Hycklarens kännemärken är tre: när han talar ljuger han, när han lovar bryter han sitt löfte, och när han anförtros något förråder han."[^7] Tillsammans visar de en personlighet som är byggd på förfalskning. Ibn Taymiyyah skriver: "Lögnens grundval är den på vilken hyckleriet vilar."[^8]
 
-al-Ghazālī tecknade slutstationen: hycklaren som, genom att uttala trosbekännelsen, åtnjuter de troendes alla förmåner – men vid döden skärs av och störtar handlöst i fördärvet.[^9] Koranen skärper diagnosen: "Hycklarna tror sig bedra Allah, men Han bedrar dem. När de reser sig för att be reser de sig lata. De vill bli sedda av människor, men minns inte Allah annat än lite."[^10] Hycklaren har ljugit så länge att han inte längre kan skilja sin mask från sitt ansikte.
+Al-Ghazālī beskriver hur det slutar. Hycklaren har uttalat trosbekännelsen och får del av de troendes alla förmåner, men vid döden skärs han av från dem och störtar handlöst i fördärvet.[^9] Koranen säger: "Hycklarna tror sig bedra Allah, men Han bedrar dem. När de reser sig för att be reser de sig lata. De vill bli sedda av människor, men minns inte Allah annat än lite."[^10] Hycklaren har ljugit så länge att han inte längre kan skilja sin mask från sitt ansikte.
 
-Karin Boye fann orden:
+I Karin Boyes *Merit vaknar* heter det:
 
 > Där får alla krypa ner i Sanningens brunn, och var och en blir svart i ansiktet alltefter de lögner han har på sitt samvete.[^11]
 
-Hjalmar Bergman rörde vid samma skuld, klädd i luthersk ångest:
+Hos Hjalmar Bergman är det en luthersk ångest som talar:
 
 > Samvetet, kära mor, är en säck för goda gärningar såväl som onda. Vad man än stoppar i den, så tynger den till jorden och kommer oss att längta efter långa vilan.[^12]
 
-Bergmans gestalt finner ingen utväg; han längtar efter döden som befrielse. Den islamiska traditionen öppnar en annan väg: *tawbah*, vändningen, möjligheten att lägga ner skulden utan att lägga ner livet. Möjligheten vilar på ett bestämt antagande: att sanningsenlighet är människans grundtillstånd, inte en prestation. Lögnen är ett avsteg från något som redan finns – och den som avvikit kan återvända, därför att det han återvänder till aldrig förstördes. Det är stunden då han hör sin egen röst säga det som verkligen hände och inte längre behöver minnas vad han påstod.
+Bergmans gestalt finner ingen utväg utan längtar efter döden som en befrielse. I den islamiska traditionen finns *tawbah*, vändningen, som gör det möjligt att lägga ifrån sig skulden och leva vidare. Den förutsätter att sanningsenligheten är människans grundtillstånd och inte en prestation. Lögnen är ett avsteg från något som redan finns, och den som har avvikit kan återvända, eftersom det han återvänder till aldrig förstördes. Då hör han sin egen röst säga det som verkligen hände och behöver inte längre minnas vad han har påstått.
 
 ## Tre slag av osanning
 
-Den islamiska etiken behandlar dock inte all osanning lika. Traditionen skiljer tre former: *kadhib*, den avsiktliga lögnen; *tawriyah*, det tvetydiga tal som låter lyssnaren dra en felaktig slutsats utan att talaren ljuger; och *kitman*, att tiga om det sanna utan att uttala det falska. Varje form bär en annan vikt: *kitman* belastas av tystnad, *tawriyah* kräver sinnrikhet, men bara *kadhib* fordrar den fulla dubbla bokföringen. Profeten ﷺ tillät dessutom osanning i tre fall: för att försona stridande, i krig, och mellan makar för att bevara samförstånd.[^13] Dessa undantag undergräver inte principen – de belyser den. Sanningskravet viker aldrig; tillämpningen nyanseras.
+Den islamiska etiken behandlar inte all osanning lika. Traditionen skiljer mellan *kadhib*, den avsiktliga lögnen, *tawriyah*, det tvetydiga tal som låter lyssnaren dra en felaktig slutsats utan att talaren ljuger, och *kitman*, att tiga om det sanna utan att säga något falskt. De är olika tunga att bära. *Kitman* tynger genom tystnaden och *tawriyah* kräver sinnrikhet, men bara *kadhib* fordrar den dubbla bokföringen fullt ut. Profeten ﷺ tillät dessutom osanning i tre fall: för att försona stridande, i krig och mellan makar för att bevara samförståndet.[^13] Undantagen undergräver inte principen utan förtydligar den. Kravet på sanning viker aldrig, men det tillämpas med urskillning.
 
-Koranen sammanfattar lögnens tyngdlag med en enda bild: "De skall dock bära sina egna bördor och andra bördor i tillägg till sina egna bördor."[^14] Lögnarens börda är sammansatt: hans egna lögner, och den vikt han lägger på dem han vilselett. Den som sett sitt barn upprepa hans lögn som sanning vet vad den vikten väger.
+Om lögnens tyngd säger Koranen: "De skall dock bära sina egna bördor och andra bördor i tillägg till sina egna bördor."[^14] Lögnaren bär både sina egna lögner och den vikt som han lägger på dem han har vilselett. Den som har hört sitt barn upprepa lögnen som en sanning vet vad den väger.
 
-Skillnaden mellan sanning och lögn är i grunden inte moralisk utan, om ordet tillåts, *fysikalisk*. Sanningen är lätt därför att den motsvarar det som redan finns. Lögnen är tung därför att den måste bära hela sin egen konstruktion: varje stödlögn, varje dold motsägelse, varje ögonblick av vaksamhet. *Ṣidq*, sanningsenlighet, beskriver hur människan fungerar när hon fungerar rätt – en naturlag, inget påbud. Det är barnet som svarar utan att först räkna på vad svaret kostar.
-
-Att tala sant är att sluta bära en vikt man aldrig behövde lyfta.
+I grunden är skillnaden mellan sanning och lögn inte moralisk utan fysikalisk, om uttrycket tillåts. Sanningen är lätt eftersom den motsvarar det som redan finns. Lögnen är tung eftersom den måste bära upp hela sin egen konstruktion, med varje stödlögn, varje dold motsägelse och varje ögonblick av vaksamhet. *Ṣidq*, sanningsenlighet, beskriver hur människan är när hon fungerar rätt, och är i den meningen en naturlag och inget påbud. Så svarar barnet som inte först räknar på vad svaret kostar.
 
 ---
 

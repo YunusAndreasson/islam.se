@@ -15,11 +15,11 @@ keywords:
   - "de två vittnesmålen"
 faq:
   - q: "Vad betyder ordet shahada?"
-    a: "Shahada kommer av arabiskans ord för 'att vittna'. Det betecknar det vittnesmål den troende avlägger om Guds enhet och om Muhammeds budskap."
+    a: "Shahada kommer av arabiskans ord för 'att vittna'. Med ordet menas det vittnesmål som den troende avlägger om Guds enhet och om Muhammeds budskap."
   - q: "Måste man säga shahada på arabiska?"
-    a: "Det avgörande är tron och innebörden, inte språket. Den som ännu inte behärskar arabiska kan bekänna den på sitt eget språk och är då muslim, men uppmuntras att lära sig orden på arabiska, eftersom de ingår i den dagliga bönen."
+    a: "Det avgörande är tron och innebörden, inte språket. Den som ännu inte behärskar arabiska kan avlägga den på sitt eget språk och är då muslim, men uppmuntras att lära sig orden på arabiska, eftersom de ingår i den dagliga bönen."
   - q: "Säger man shahada inför vittnen?"
-    a: "Nej, det krävs inte. Bekännelsen gäller inför Gud utan vittnen. Att avlägga den inför församlingen i en moské är utbredd praxis som markerar gemenskapen, men det är inget villkor för giltigheten."
+    a: "Nej, det krävs inte. Bekännelsen gäller inför Gud utan vittnen. Många avlägger den inför församlingen i en moské, som ett tecken på gemenskapen, men det är inget villkor för att den ska vara giltig."
   - q: "Vad är shirk?"
     a: "Shirk är motsatsen till shahadans första led: att ge något skapat den dyrkan som endast tillkommer Gud. Koranen beskriver shirk som den synd Gud inte förlåter den som dör i den (Koranen 4:48)."
 sources:
@@ -59,17 +59,17 @@ related:
   - "vem-var-profeten-muhammed"
 ---
 
-**Trosbekännelsen, på arabiska *shahada*, är islams första pelare: vittnesmålet att det inte finns någon gud utom Gud och att Muhammed är Guds sändebud.** Den lyder på arabiska *Lā ilāha illā Allāh, Muhammadun rasūl Allāh* och består av två led: vittnesmålet om Guds enhet och vittnesmålet om hans sändebud. Den som uttalar den med uppriktig övertygelse blir muslim, och de fyra övriga pelarna förutsätter den.
+**Trosbekännelsen, på arabiska *shahada*, är islams första pelare: vittnesmålet att det inte finns någon gud utom Gud och att Muhammed är Guds sändebud.** Den lyder *Lā ilāha illā Allāh, Muhammadun rasūl Allāh* och består av två led: vittnesmålet om Guds enhet och vittnesmålet om hans sändebud. Den som uttalar den med uppriktig övertygelse blir muslim, och de fyra övriga pelarna förutsätter den.
 
 ## Vad betyder shahada och hur lyder den?
 
-*Shahada* kommer av ett arabiskt verb för "att vittna": den troende avlägger ett vittnesmål om vad som är sant. Samma ord används om ett vittnesmål inför domstol. Formeln består av två vittnesmål, på arabiska *ash-shahadatayn*: "Jag vittnar att det inte finns någon gud utom Gud" (*ashhadu an lā ilāha illā Allāh*) och "Jag vittnar att Muhammed är Guds sändebud" (*ashhadu anna Muhammadan rasūl Allāh*). Den som bekänner den kallas *muslim*, "en som underkastar sig".
+*Shahada* kommer av ett arabiskt verb för "att vittna": den troende avlägger ett vittnesmål om vad som är sant. Samma ord används om ett vittnesmål inför domstol. Formeln består av två vittnesmål, på arabiska *ash-shahadatayn*: "Jag vittnar att det inte finns någon gud utom Gud" (*ashhadu an lā ilāha illā Allāh*) och "Jag vittnar att Muhammed är Guds sändebud" (*ashhadu anna Muhammadan rasūl Allāh*). Den som avlägger bekännelsen kallas *muslim*, "en som underkastar sig".
 
 Som sammanhängande formel står trosbekännelsen inte i Koranen, men båda leden har direkt stöd där, det första bland annat i sura 47:19 och det andra i 48:29. Tillsammans anger de vem som ensam ska dyrkas och genom vem vägledningen har kommit.
 
 ## Vad innebär "ingen gud utom Gud"?
 
-Det första ledet har två moment. Först kommer en förnekelse (*nafy*), där allt som dyrkas vid sidan av Gud avvisas som falskt, och sedan en bekräftelse (*ithbāt*) av att dyrkan tillkommer Gud ensam. Detta är kärnan i *tawhīd*, läran om Guds enhet, och närmare bestämt enheten i dyrkan (*tawhīd al-ulūhiyya*), den av tawhīds tre delar som avgudadyrkan strider mot. Dess raka motsats är *shirk*: att ge åt något skapat den dyrkan som tillkommer Skaparen ensam.
+Det första ledet har två moment. Först kommer en förnekelse (*nafy*), där allt som dyrkas vid sidan av Gud avvisas som falskt, och sedan en bekräftelse (*ithbāt*) av att dyrkan tillkommer Gud ensam. Detta är kärnan i *tawhīd*, läran om Guds enhet, och närmare bestämt enheten i dyrkan (*tawhīd al-ulūhiyya*), den av tawhīds tre delar som avgudadyrkan strider mot. Motsatsen är *shirk*: att ge åt något skapat den dyrkan som tillkommer Skaparen ensam.
 
 > GUD [SJÄLV] vittnar – och [så gör] änglarna och de som har kunskap – att det inte finns en annan gud än Han, Upprätthållaren av rättvisa och jämvikt; ingen annan gud finns än Han, den Allsmäktige, den Vise.
 > — Koranen 3:18
@@ -80,11 +80,11 @@ Den lärde Muhammad bin Sālih al-ʿUthaymīn förklarar att de "gudar" som dyrk
 
 ## Vad innebär "Muhammed är Guds sändebud"?
 
-Det andra vittnesmålet innebär att den troende ska följa profeten Muhammed. Enligt al-ʿUthaymīn ingår fyra saker: att tro på allt han berättade, att lyda det han befallde, att hålla sig borta från det han förbjöd och att dyrka Gud endast på det sätt han föreskrev, det vill säga genom hans *sunna*. Därav kommer också namnet *ahl as-sunna*, sunnas folk. Koranen kallar Muhammed profeternas sigill (33:40): han är den siste i raden av sändebud, och hans föredöme förblir därför måttstocken för hur Gud ska dyrkas. Han är ändå en tjänare (*ʿabd*) och ett sändebud, aldrig föremål för dyrkan, och i Koranen framställs han genomgående som en budbärare utan egen makt att skada eller vägleda.
+Det andra vittnesmålet innebär att den troende ska följa profeten Muhammed. Enligt al-ʿUthaymīn ingår fyra saker: att tro på allt han berättade, att lyda det han befallde, att hålla sig borta från det han förbjöd och att dyrka Gud endast på det sätt han föreskrev, det vill säga genom hans *sunna*. Därifrån kommer också namnet *ahl as-sunna*, sunnas folk. Koranen kallar Muhammed profeternas sigill (33:40): han är den siste i raden av sändebud, och hans föredöme förblir därför måttstocken för hur Gud ska dyrkas. Själv får han aldrig dyrkas. Han är en tjänare (*ʿabd*) och ett sändebud, och i Koranen framställs han genomgående som en budbärare utan egen makt att skada eller vägleda.
 
 ## Hur blir man muslim genom shahada?
 
-Man blir muslim genom att uttala trosbekännelsen och vara övertygad om att den är sann. Senare lärda har ställt samman sju villkor för att vittnesmålet ska vara giltigt (jämför kommentaren till *at-Tahāwiyya* av Ibn Abī al-ʿIzz). Man ska veta vad orden betyder, vara viss utan tvivel, mena dem uppriktigt och tala sanning, ta emot dem, underkasta sig dem och älska dem. Att bara säga orden utan att tro på dem räcker inte. Däremot krävs varken ceremoni eller mellanhand: den som uppriktigt säger orden blir muslim i samma stund. I praktiken sker inträdet ofta i en moské, där den nye muslimen säger orden högt och får hjälp med uttalet, men moskén är inget villkor.
+Man blir muslim genom att uttala trosbekännelsen och vara övertygad om att den är sann. Senare lärda har ställt samman sju villkor för att vittnesmålet ska vara giltigt (jämför kommentaren till *at-Tahāwiyya* av Ibn Abī al-ʿIzz). Man ska veta vad orden betyder, vara viss och inte tvivla, mena dem uppriktigt och tala sanning, godta dem, underkasta sig dem och älska dem. Att bara säga orden utan att tro på dem räcker inte. Däremot krävs varken ceremoni eller mellanhand: den som uppriktigt säger orden blir muslim i samma stund. I praktiken sker det ofta i en moské, där den nye muslimen säger orden högt och får hjälp med uttalet, men moskén är inget villkor.
 
 ## Varför är trosbekännelsen islams första pelare?
 
@@ -97,10 +97,10 @@ I *ad-Dāʾ wa-d-dawāʾ* beskriver Ibn al-Qayyim vilken betydelse orden *lā il
 
 > Det är ordet som jorden och himlarna står på, det som Gud har skapat allt levande i enlighet med, det som trosgemenskapen har grundats på och som böneriktningen har rests för.
 
-Muslimen möter trosbekännelsen genom hela livet. Den ropas ut i böneutropet (*adhān*), upprepas i *tashahhud* i varje föreskriven bön och är helst det sista en muslim säger före döden.
+Muslimen möter trosbekännelsen genom hela livet. Den ropas ut i böneutropet (*adhān*), upprepas i *tashahhud* i varje föreskriven bön och ska helst vara det sista en muslim säger före döden.
 
-I Klippdomen, som står inom al-Aqsa i Jerusalem, löper formeln i gyllene kufiska bokstäver längs arkaderna, i en inskrift som själv anger året 72 efter hijra, alltså 691–692. Trosbekännelsen har också hittats i svensk jord: arabiska dirhemer, präglade med trosbekännelsen i kufisk skrift, är den vanligaste mynttypen i svenska vikingatida skattfynd, och i Spillingsskatten på Gotland utgör de merparten av omkring 14 300 mynt.
+I Klippdomen, som står inom al-Aqsa i Jerusalem, löper formeln i gyllene kufiska bokstäver längs arkaderna, i en inskrift som själv anger året 72 efter hijra, alltså 691–692. Trosbekännelsen har också hittats i svensk jord. Arabiska dirhemer, präglade med trosbekännelsen i kufisk skrift, är den vanligaste mynttypen i svenska vikingatida skattfynd, och i Spillingsskatten på Gotland står de för merparten av omkring 14 300 mynt.
 
 ![Rader av arabiska silvermynt med kufisk skrift mot blå botten, vart och ett med en liten skylt som anger präglingsåret.](../../apps/web/src/assets/images/inline/spillingsskatten-arabiska-silvermynt.webp "Arabiska silvermynt ur Spillingsskatten på Gotland, präglade mellan 738 och 861. Gotlands museum, Visby.")
 
-Samma ord läses i dag i *tashahhud* i svenska moskéer, och de förenar världens omkring två miljarder muslimer oavsett språk och rättsskola.
+Samma ord läses i dag i *tashahhud* i svenska moskéer, och de är gemensamma för världens omkring två miljarder muslimer, oavsett språk och rättsskola.

@@ -1,7 +1,7 @@
 ---
 title: "Vad är islams syn på kvinnan? Jämlike inför Gud"
 question: "Vad är islams syn på kvinnan?"
-description: "Islam kallar kvinnan mannens jämlike inför Gud – ändå skiljer sig rollerna. Vad Koranen faktiskt ger henne i arv, egendom, kunskap och äktenskap, och varför."
+description: "Vad Koranen och profeten säger om kvinnans arv, egendom, kunskap och äktenskap, och varför mannen och kvinnan har olika ansvar i familjen."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -16,13 +16,13 @@ faq:
   - q: "Är kvinnan jämlik mannen i islam?"
     a: "Ja, i värde och inför Gud är de fullt jämlika. Koranen säger att man och kvinna skapats ur en och samma själ och får samma belöning för samma goda gärningar. Däremot tilldelas de delvis olika roller och ansvar i familjen."
   - q: "Ärver kvinnan bara hälften av mannen i islam?"
-    a: "Nej, inte generellt. Kvinnan har alltid en egen, lagstadgad arvsandel. I vissa fall är den hälften av en manlig motsvarighets – eftersom mannen är ekonomiskt försörjningsskyldig och hon inte är det – men i andra fall ärver hon lika mycket eller mer."
+    a: "Nej, inte generellt. Kvinnan har alltid en egen, lagstadgad arvsandel. I vissa fall är den hälften av en manlig arvinges, eftersom mannen är försörjningsskyldig och hon inte är det, men i andra fall ärver hon lika mycket eller mer."
   - q: "Måste en muslimsk kvinna lyda sin man?"
-    a: "Klassisk rätt ålägger hustrun lydnad (tāʿa) i det som är tillåtet. Den gäller aldrig synd – ingen lyds i olydnad mot Gud – och den upphäver inte hennes egendom, hennes rättigheter eller hennes eget omdöme. Mannen är i sin tur ålagd att försörja, skydda och behandla henne väl; plikten går åt båda hållen."
+    a: "Klassisk rätt ålägger hustrun lydnad (tāʿa) i det som är tillåtet. Den gäller aldrig synd, eftersom ingen får lydas i olydnad mot Gud, och den upphäver varken hennes äganderätt, hennes övriga rättigheter eller hennes eget omdöme. Mannen är i sin tur skyldig att försörja och skydda henne och att behandla henne väl. Båda har plikter mot varandra."
   - q: "Får kvinnor söka kunskap och undervisa i islam?"
     a: "Ja. Att söka kunskap beskrivs som en plikt för varje muslim, man som kvinna. Profetens hustru Aisha blev en av islams främsta lärda och källa till fler än 2 000 hadither."
   - q: "Är hijab obligatorisk för kvinnan?"
-    a: "Ja. De klassiska rättslärda är eniga om att täckande klädsel inför icke-mahram är ett påbud (fard), medan de är oense om ansiktet och händerna. Påbudet riktar sig till kvinnan själv inför Gud och säger ingenting om hennes värde. Läs mer på sidan om hijab."
+    a: "Ja. De klassiska rättslärda är eniga om att täckande klädsel inför icke-mahram är ett påbud (fard), medan de är oense om ansiktet och händerna. Påbudet är kvinnans eget ansvar inför Gud och säger ingenting om hennes värde. Läs mer på sidan om hijab."
 sources:
   - name: "Världsbanken, World Development Indicators – läskunnighet bland kvinnor"
     url: "https://data.worldbank.org/indicator/SE.ADT.LITR.FE.ZS"
@@ -52,20 +52,37 @@ related:
   - "vad-ar-tawhid"
 ---
 
-**Islams syn på kvinnan är att hon är mannens fullvärdiga andliga jämlike inför Gud, med egna och okränkbara rättigheter till liv, egendom, utbildning, arv och giftermål – samtidigt som man och kvinna tilldelas delvis olika roller i familjen.** Utgångspunkten är *tawhīd*, att Gud ensam tillbeds: inför honom står de båda könen på exakt samma grund. Båda mäts med samma måttstock, *taqwā* eller gudsmedvetenhet, men bär olika ansvar.
+**Enligt islam är kvinnan mannens fullvärdiga andliga jämlike inför Gud, med egna och okränkbara rättigheter till liv, egendom, utbildning, arv och giftermål, samtidigt som man och kvinna har delvis olika roller i familjen.** Utgångspunkten är *tawhīd*, att Gud ensam tillbeds. Inför honom står båda könen på samma grund. De bedöms efter samma måttstock, *taqwā* eller gudsmedvetenhet, men har olika ansvar.
 
 ## Är kvinnan jämlik mannen i islam?
 
-I sin religiösa och mänskliga värdighet är kvinnan mannens jämlike. Koranen lär att hela mänskligheten skapats ur en enda själ: "Människor! Frukta er Herre som har skapat er av en enda varelse och av denna har skapat dess make" (Koranen 4:1). Kvinnan har alltså samma ursprung som mannen. Samma princip gäller belöningen:
+I sin religiösa och mänskliga värdighet är kvinnan mannens jämlike. Koranen lär att hela mänskligheten skapats ur en enda själ: "Människor! Frukta er Herre som har skapat er av en enda varelse och av denna har skapat dess make" (Koranen 4:1). Kvinnan har samma ursprung som mannen, och hon får del av samma belöning:
 
 > [För] de män och de kvinnor som har underkastat sig Guds vilja … har Gud i beredskap förlåtelse för deras synder och en rik belöning.
 > — Koranen 33:35
 
-Den som gör gott, "man eller kvinna", utlovas "ett gott liv" (Koranen 16:97), och de troende av båda könen kallas "varandras [sanna] vänner och fasta stöd" (Koranen 9:71). De lärda drar samma slutsats: man och kvinna skiljer sig inte i värde inför Gud, bara i de uppgifter de anförtros.
+Den som gör gott, "man eller kvinna", utlovas "ett gott liv" (Koranen 16:97), och de troende av båda könen kallas "varandras [sanna] vänner och fasta stöd" (Koranen 9:71). De lärda drar slutsatsen att man och kvinna har samma värde inför Gud men anförtros olika uppgifter.
 
 ## Vilka rättigheter ger islam kvinnan?
 
-Kvinnan i islam har en helt självständig rättslig ställning. Hon äger själv sin egendom före, under och efter ett äktenskap, och varken make eller far får förfoga över den. Hon har en garanterad arvsandel:
+Kvinnan har i islam en helt självständig rättslig ställning. Hon äger själv sin egendom före, under och efter ett äktenskap, och varken make eller far får förfoga över den. Hon har en garanterad arvsandel:
+
+> MÄN HAR rätt till en andel av vad föräldrar och nära anhöriga efterlämnar och kvinnor har rätt till en andel av vad föräldrar och nära anhöriga efterlämnar, vare sig det är litet eller mycket – en andel föreskriven [av Gud].
+> — Koranen 4:7
+
+Vid giftermål tillfaller brudgåvan, *mahr*, henne personligen, och inget äktenskap är giltigt utan hennes eget samtycke. Hon har rätt att söka kunskap och att arbeta. Kvinnans rätt till egendom, arv och samtycke var fastslagen i den klassiska rättstraditionen århundraden innan flera europeiska rättssystem gav gifta kvinnor motsvarande egendomsrätt.
+
+## Vad säger islam om modern och hustrun?
+
+Få människor ges högre rang än modern. När en man frågade profeten Muhammed vem som mest förtjänar hans goda sällskap, svarade profeten "din mor" tre gånger innan han nämnde fadern (Sahīh al-Bukhārī 5971). Det berömda uttrycket att paradiset ligger vid mödrarnas fötter återges i versioner med svag kedja, men de lärda bekräftar innebörden. Om hur hustrun ska bemötas är profeten lika tydlig: "De bästa av er är de som är bäst mot sina hustrur" (Sunan at-Tirmidhī 3895). Koranen befaller mannen att leva med sin hustru "i vänskap och samförstånd" (Koranen 4:19) och beskriver makarna som en källa till ro och ömhet för varandra.
+
+## Betyder olika roller att kvinnan är underordnad?
+
+Koranen ger mannen *qiwāma*, uppdraget att "ha ansvar för och omsorg om kvinnorna … i egenskap av [kvinnornas] försörjare" (Koranen 4:34). Den klassiska traditionen ser det som en börda som lagts på mannen: han är skyldig att försörja och skydda henne även när hon har en egen förmögenhet. Olika roller speglar olika ansvar, inte olika människovärde. Ibn al-Qayyim betonar att hela förhållandet bygger på barmhärtighet och rättvisa, och att den som missbrukar sin ställning syndar.
+
+## Hade kvinnor inflytande och kunskap i islam?
+
+Kvinnor har en framträdande plats i den tidiga islams historia. Profetens första hustru Khadija, en självständig affärskvinna, var den första som trodde på budskapet. Hans hustru Aisha blev en av islams främsta auktoriteter och källa till fler än 2 000 hadither; manliga följeslagare och lärda ur nästa generation sökte sig till henne med frågor om juridik och Koranens tolkning. Att söka kunskap räknas som en plikt för varje muslim, kvinna som man, och kvinnor undervisade i moskéer och studiekretsar genom hela den klassiska epoken. Den historien går inte ihop med föreställningen att islam dömer kvinnan till tystnad och okunnighet.
 
 ```chart
 type: bars
@@ -73,7 +90,7 @@ unit: procent
 caption: Läskunnighet bland kvinnor från 15 år, i muslimska majoritetsländer.
 source: Världsbanken, World Development Indicators, SE.ADT.LITR.FE.ZS, hämtad 2026
 sourceUrl: https://api.worldbank.org/v2/country/all/indicator/SE.ADT.LITR.FE.ZS?format=json&date=2024
-note: Senast tillgängliga år för varje land, mellan 2020 och 2024, så talen är inte helt jämförbara. Spännvidden på sjuttio enheter mellan länder med samma lära visar att utfallet följer skolsystem och lag och inte trosläran – vilket också syns på att listan toppas av Saudiarabien.
+note: Senast tillgängliga år för varje land, mellan 2020 och 2024, så talen är inte helt jämförbara. Spännvidden på sjuttio enheter mellan länderna visar att utfallet följer skolsystem och lag och inte trosläran – vilket också syns på att listan toppas av Saudiarabien.
 data:
   Saudiarabien: 96,7
   Turkiet: 95,3
@@ -86,20 +103,3 @@ data:
   Pakistan: 48,5
   Afghanistan: 26,6
 ```
-
-> MÄN HAR rätt till en andel av vad föräldrar och nära anhöriga efterlämnar och kvinnor har rätt till en andel av vad föräldrar och nära anhöriga efterlämnar, vare sig det är litet eller mycket – en andel föreskriven [av Gud].
-> — Koranen 4:7
-
-Vid giftermål tillfaller brudgåvan, *mahr*, henne personligen, och inget äktenskap är giltigt utan hennes eget samtycke. Hon har rätt att söka kunskap och att arbeta. Kvinnans rätt till egendom, arv och samtycke var fastslagen i den klassiska rättstraditionen sekler innan flera europeiska rättssystem gav gifta kvinnor motsvarande egendomsrätt.
-
-## Vad säger islam om modern och hustrun?
-
-Få relationer ges högre rang än moderns. När en man frågade profeten Muhammed vem som mest förtjänar hans goda sällskap, svarade profeten "din mor" tre gånger innan han nämnde fadern (Sahīh al-Bukhārī 5971). Det berömda uttrycket att paradiset ligger vid mödrarnas fötter återges i versioner med svag kedja, men de lärda bekräftar innebörden. Om hur hustrun ska bemötas är profeten lika tydlig: "De bästa av er är de som är bäst mot sina hustrur" (Sunan at-Tirmidhī 3895). Koranen befaller mannen att leva med sin hustru "i vänskap och samförstånd" (Koranen 4:19) och beskriver makarna som en källa till ro och ömhet för varandra.
-
-## Betyder olika roller att kvinnan är underordnad?
-
-Koranen ger mannen *qiwāma*, uppdraget att "ha ansvar för och omsorg om kvinnorna … i egenskap av [kvinnornas] försörjare" (Koranen 4:34). Den klassiska traditionen läser detta som en börda lagd på mannen: han är skyldig att försörja och skydda henne oavsett hennes egen förmögenhet. Olika roller speglar olika ansvar, inte olika människovärde. Ibn al-Qayyim betonar att hela förhållandet bygger på barmhärtighet och rättvisa, och att den som missbrukar sin ställning syndar.
-
-## Hade kvinnor inflytande och kunskap i islam?
-
-Kvinnor har en framträdande plats i den tidiga islams historia. Profetens första hustru Khadija, en självständig affärskvinna, var den första som trodde på budskapet. Hans hustru Aisha blev en av islams främsta auktoriteter och källa till fler än 2 000 hadither; manliga följeslagare och lärda ur nästa generation sökte sig till henne med frågor om juridik och Koranens tolkning. Att söka kunskap räknas som en plikt för varje muslim, kvinna som man, och kvinnor undervisade i moskéer och studiekretsar genom hela den klassiska epoken. Föreställningen att islam dömer kvinnan till tystnad och okunnighet faller på religionens egen historia.

@@ -16,87 +16,83 @@ Linné kallade samlingen *Nemesis Divina*, gudomlig vedergällning.
 
 > Innocue vivito, numen adest! Du ser alt gå confust, som ingen såget, hördet. Men här bor en rättwis Gud, som giör hwario rätt.[^1]
 
-En teologisk slutsats byggd på iakttagelse. Hans uttolkare har kallat det *theologia experimentalis*.[^2]
-Men om han var så övertygad – varför höll han den hemlig?
+Det är en teologisk slutsats byggd på iakttagelser. Hans uttolkare har kallat den *theologia experimentalis*.[^2] Men om han var så övertygad, varför höll han den hemlig?
 
 ## En bokföring som inte stämmer med nåden
 
-Den lutherska kyrkans grundsats är enkel och radikal: människan frälses genom tro allena. *Sola fide. Sola gratia.* Nåden är till sitt väsen omåttlig; den ges till den som inte förtjänar den.
+Den lutherska kyrkans grundsats är enkel och radikal. Människan frälses genom tro allena, *sola fide*, och av nåd allena, *sola gratia*. Nåden är omåttlig och ges till den som inte förtjänar den.
 
-Linnés *Nemesis Divina* tecknar raka motsatsen. Varje handling bär sin bestämda följd, lika ofrånkomligt som att en viss jordmån ger en viss växt. Th. M. Fries, som redigerade manuskriptet efter Linnés död, sammanfattade övertygelsen:
+I *Nemesis Divina* är det tvärtom. Där får varje handling sin bestämda följd, lika säkert som att en viss jordmån ger en viss växt. Th. M. Fries, som redigerade manuskriptet efter Linnés död, sammanfattade övertygelsen:
 
 > En ständig vexelverkan, en sträng lagbundenhet, en orubblig verldsordning genomströmmar det hela; att slumpen, det blinda ödets tyranni, ingenstädes herskar.[^3]
 
-Linné talar inte om en Gud som förlåter utan om en Gud som *bokför*. Varje synd har sitt straff, och det inträffar med naturlags nödvändighet, ofta redan i detta liv.[^4] Kant nådde samma slutsats på filosofisk väg – att förlitan på nåd allena undergräver det sedliga allvaret – och censurerades av den preussiska staten för det.[^5]
+Linné skriver om en Gud som bokför, inte om en Gud som förlåter. Varje synd har sitt straff, och det inträffar med en naturlags nödvändighet, ofta redan i detta liv.[^4] Också Kant menade, på filosofiska grunder, att förlitan på nåd allena undergräver det sedliga allvaret, och han censurerades för det av den preussiska staten.[^5]
 
-Linné visste att hans gudsuppfattning inte fick publiceras. Hans instruktioner till sonen var otvetydiga:
+Linné visste att hans gudsuppfattning inte fick publiceras. Till sonen skrev han:
 
 > Förwar dessa anteckningar som ditt innersta hjärta och samvetes hemlighet.[^6]
 
-Manuskriptet namnger verkliga personer och deras brott. Fries menade att Linné ville skydda de omnämnda från skandal. Men det förklarar inte varför han lät manuskriptet överleva. Han kunde ha förstört det. Han lämnade det vidare.
+I manuskriptet nämns verkliga personer vid namn, tillsammans med sina brott. Fries menade att Linné ville skydda dem från skandal. Men det förklarar inte varför han lät manuskriptet överleva. Han kunde ha förstört det men lämnade det vidare.
 
 ## Naturalisten som såg igenom ägandet
 
-De mest gripande passagerna rör inte vedergällningen utan Guds suveränitet, uttryckt med en skärpa som det lutherska 1700-talssverige inte hade plats för.
+De mest gripande ställena handlar mindre om vedergällningen än om Guds suveränitet, som Linné uttrycker på ett sätt som det inte fanns plats för i 1700-talets lutherska Sverige:
 
 > Du säger: det är min gård; jag kan giöra och låta. Jag säger: dit är intet; Gud lånt dig alt.[^7]
 
-Och ännu tydligare:
+På ett annat ställe är han ännu tydligare:
 
 > Alt det wij hafve är ett lån af Gud. Wi hafve intet hit med oss; intet bortföra wij.[^8]
 
-Den som beter sig som ägare – av sin gård, sin makt, sin hälsa – har förväxlat lån med äganderätt. Men Linné nöjde sig inte med att slå fast suveräniteten. Han sökte dess verkningssätt – den ordning som gör att låntagaren drabbas.
+Den som beter sig som om han ägde sin gård, sin makt eller sin hälsa har förväxlat ett lån med äganderätt. Men det räckte inte för Linné att slå fast vem som är ägaren. Han ville också förstå den ordning som gör att låntagaren drabbas.
 
 ## Den ordning han inte fick namnge
 
-I Koranens nittionionde sura, en av de kortaste med sina åtta verser, sammanfattas den ordning Linné sökte:
+Koranens nittionionde sura är en av de kortaste, med sina åtta verser. I de två sista sammanfattas den ordning Linné sökte:
 
 > Den som gör den minsta myras vikt av gott skall se det. Och den som gör den minsta myras vikt av ont skall se det.[^9]
 
-*Mithqāla dharratin.* En atoms vikt – ingen handling undgår räkenskapen. Ibn Kathīr (ca. 1300–1373) anför en profettradition: en äldre man kom till Profeten ﷺ och bad om en enda sura som sammanfattade allt. Profeten ﷺ lärde honom just denna, och när mannen svurit att aldrig lägga till något utöver den sade Profeten ﷺ: "Den lille mannen har lyckats! Den lille mannen har lyckats!"
+*Mithqāla dharratin* betyder en atoms vikt. Ingen handling undgår räkenskapen. Ibn Kathīr (ca. 1300–1373) återger en profettradition om en äldre man som kom till Profeten ﷺ och bad att få lära sig en enda sura som sammanfattade allt. Profeten ﷺ lärde honom just denna, och när mannen svor att aldrig lägga till något utöver den sade Profeten ﷺ: "Den lille mannen har lyckats! Den lille mannen har lyckats!"
 
-Linné sökte bevisa genom hundratals fallstudier vad Koranen kungör som axiom.[^10] Men den koraniska tankegången går i motsatt riktning. Linné nådde insikten om Guds suveränitet från andra hållet: den som betedde sig som ägare gick under, alltså var Gud den verklige ägaren. *Tawḥīd* börjar i andra änden – Gud *är* suverän, därför bär varje handling följd. Men Koranen stannar inte vid räkenskapen. Samma Gud som väger varje handling är *al-Tawwāb*, den som tar emot den ångerfulles ånger: "Er Herre har föreskrivit Sig barmhärtighet: den av er som i oförstånd gör ont och sedan ångrar sig och gör bot – Han är ständigt förlåtande, barmhärtig."[^11] Linnés *Nemesis Divina* rymmer räkenskap utan nåd; lutherdomen nåd utan räkenskap. Koranen förenar båda.
+Linné samlade hundratals fall för att bevisa det som Koranen kungör som given sanning.[^10] Han gick från iakttagelsen till Gud. Den som betedde sig som ägare gick under, och därför måste Gud vara den verklige ägaren. *Tawḥīd* börjar i andra änden: Gud är suverän, och därför får varje handling sin följd. Men Koranen stannar inte vid räkenskapen. Den Gud som väger varje handling är också *al-Tawwāb*, den som tar emot den ångerfulles ånger: "Er Herre har föreskrivit Sig barmhärtighet: den av er som i oförstånd gör ont och sedan ångrar sig och gör bot – Han är ständigt förlåtande, barmhärtig."[^11] I *Nemesis Divina* finns räkenskap utan nåd, i lutherdomen nåd utan räkenskap. Koranen förenar dem.
 
-Den troende förväntas ändå hålla den egna räkenskapen:
+Den troende förväntas ändå hålla räkning med sig själv. ʿUmar ibn al-Khaṭṭāb sade:
 
 > Ställ er själva till räkenskap innan ni ställs till räkenskap, och väg era handlingar innan de vägs åt er.[^12]
 
-Ibn Qayyim al-Jawziyyah (1292–1350) räknade denna *muḥāsabah*, självrannsakan inför Gud, bland de bärande stationerna för den som söker Allahs ﷻ väg.[^13]
+Ibn Qayyim al-Jawziyyah (1292–1350) räknade denna *muḥāsabah*, självrannsakan inför Gud, till de grundläggande stationerna för den som söker Allahs ﷻ väg.[^13]
 
-## Två som inte kunde tiga
+## Swedenborg och Strindberg
 
-Linné valde tystnaden. Emanuel Swedenborg, hans samtide, gick rakt motsatt väg. Swedenborg gav ut sin avvikande teologi öppet – visioner om himmel och helvete, en enträgen betoning av att gärningarna väger tungt. Priset drabbade hans anhängare i Sverige. 1768 inleddes rättegångar mot kyrkoherden Gabriel Beyer (1721–1779) och lektorn Johan Rosén (1726–1773) i Göteborg. Swedenborgs skrifter bannlystes.[^14]
+Linné valde att tiga. Hans samtida Emanuel Swedenborg gjorde tvärtom och gav ut sin avvikande teologi öppet, med visioner av himmel och helvete och en enträgen betoning av att gärningarna väger tungt. Priset fick hans anhängare i Sverige betala. År 1768 inleddes rättegångar i Göteborg mot kyrkoherden Gabriel Beyer (1721–1779) och lektorn Johan Rosén (1726–1773), och Swedenborgs skrifter bannlystes.[^14]
 
 I sina dagböcker skrev Swedenborg:
 
 > En tro vtan gierningar är ingen rett tro: moste werckeligen försaka sig sielf.[^15]
 
-Men i samma anteckningsbok:
+Men i samma anteckningsbok står det:
 
 > Summa summarum: det är intet annat än nåd hvarigenom wi blifwa saliga.[^16]
 
-Swedenborg pendlar mellan gärning och nåd. Linné pendlar inte. I *Nemesis Divina* saknas den *sola gratia* som skulle återföra tanken till renlärigheten; där råder bara orsak och verkan, handling och följd. En renare linje – och farligare.
+Swedenborg pendlar mellan gärning och nåd, men det gör inte Linné. I *Nemesis Divina* saknas den *sola gratia* som skulle föra tanken tillbaka till renlärigheten. Där råder bara orsak och verkan, handling och följd, och det gör Linnés linje både renare och farligare.
 
-Samma grundövertygelse, motsatta vägar. Ingen av dem fann en syntes som förenade gärning och nåd. Ett sekel senare genomlevde August Strindberg sin egen version av krisen. Under Infernoåren i Paris avläste han allt som hände honom – sjukdom, ensamhet, kemiska misslyckanden – som gudomliga straff. Hans vägvisare genom kaoset blev Swedenborg:
+De två utgick från samma övertygelse men gick skilda vägar, och ingen av dem lyckades förena gärning och nåd. Ett sekel senare genomlevde August Strindberg sin egen version av krisen. Under Infernoåren i Paris tolkade han allt som hände honom, sjukdom, ensamhet och misslyckade kemiska experiment, som gudomliga straff. Hans vägvisare genom kaoset blev Swedenborg:
 
 > Swedenborg uppenbarade sig i mitt liv, där han har spelat en ofantlig roll som tuktande.[^17]
 
-Linné avläste mönstret i andras öden. Strindberg genomlevde det i sitt eget, och utan begrepp för nåd och omvändelse förvandlades räkenskapen till dom utan nåd.
+Linné såg mönstret i andras öden, Strindberg i sitt eget. Och eftersom Strindberg saknade begrepp för nåd och omvändelse blev räkenskapen för honom bara en dom.
 
-## Varför hemligheten säger mer än bekännelsen
+## Det som inte kunde predikas
 
-Sveriges mest berömde vetenskapsman – mannen som ordnade naturen, namngav tiotusentals arter – vågade inte säga högt vad han trodde om den moral som är inristad i samma natur.
+Sveriges mest berömde vetenskapsman, som ordnade naturen och namngav tusentals arter, vågade inte säga högt vad han trodde om den moral som är inskriven i samma natur.
 
-I det lutherska Sverige kunde man predika nåd, till och med moral, så länge predikan mynnade ut i nåden. Men man kunde inte predika att Gud *bokför*. Det låg för nära en annan Gud – en som kräver räkenskap, inte bara tro.
+I det lutherska Sverige gick det att predika nåd, och till och med moral, så länge predikan mynnade ut i nåden. Men att Gud bokför kunde man inte predika. Det låg för nära en annan Gud, en som kräver räkenskap och inte bara tro.
 
-Linné förstod detta. Hans eget vittnesbörd, det mest personliga i hela manuskriptet, bär spår av hur han själv funnit denna visshet:
+Linné förstod detta. På det mest personliga stället i hela manuskriptet berättar han hur han själv blev viss:
 
 > Det war en tid, jag twiflade, om Gud brydde sig om mig; Många åhr hafve lärt mig, det jag lämnar dig.[^18]
 
-Det han för vidare – åt sin son, i hemlighet – är ingen lära utan en erfarenhet: att verkligheten bär en sedlig ordning, att ingenting undgår räkenskapen.
-I den islamiska traditionen hade denna erfarenhet aldrig behövt vara hemlig – *adhān* ropar fem gånger om dagen ut det Linné dolde.
-
-Linné fick inte tala. Men tystnaden talar.
+Det han i hemlighet lämnar till sonen är en erfarenhet snarare än en lära. Åren har lärt honom att verkligheten har en sedlig ordning och att ingenting undgår räkenskapen. I den islamiska traditionen hade den erfarenheten aldrig behövt hållas hemlig. Där ropar *adhān* ut det som Linné dolde, fem gånger om dagen. I hans manuskript står det:
 
 > Gud ser alt och hörer alt.[^19]
 

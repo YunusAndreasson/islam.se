@@ -14,7 +14,7 @@ keywords:
   - "är goda gärningar en del av tron"
 faq:
   - q: "Är goda gärningar en del av tron eller en följd av den?"
-    a: "Enligt den klassiska läran (ahl as-sunna) är handlingarna en del av tron själv, inte bara dess frukt. Profeten beskrev tron som grenar där den lägsta är att flytta ett hinder från vägen."
+    a: "Enligt den klassiska läran (ahl as-sunna) är handlingarna en del av tron och inte bara en följd av den. Profeten sade att tron har många grenar och att den lägsta är att flytta ett hinder från vägen."
   - q: "Kan tron öka och minska?"
     a: "Ja. Tron växer med lydnad och goda handlingar och försvagas av synd. Koranen 8:2 säger att de troende 'känner sig stärkta i tron' när Guds budskap läses upp."
   - q: "Räcker det att tro i hjärtat utan att handla?"
@@ -40,27 +40,27 @@ related:
   - "hur-blir-man-muslim"
 ---
 
-**I islam är tro och handling oskiljaktiga: tron (*imān*) definieras klassiskt som övertygelse i hjärtat, bekännelse med tungan och handling med kroppen – tre delar som står och faller tillsammans.** Att skilja den inre tron från det yttre livet är därför främmande för islams källor. Koranen nämner gång på gång "de som tror och lever ett rättskaffens liv" i ett och samma andetag, och profeten Muhammed beskrev tron som ett träd med många grenar, där handlingen är en av grenarna – inte bara den frukt trädet bär.
+**I islam är tro och handling oskiljaktiga: tron (*imān*) definieras klassiskt som övertygelse i hjärtat, bekännelse med tungan och handling med kroppen – tre delar som står och faller med varandra.** Islams källor skiljer inte den inre tron från det yttre livet. Koranen talar gång på gång om "de som tror och lever ett rättskaffens liv", och profeten Muhammed beskrev tron som ett träd med många grenar, där handlingen är en av grenarna och inte bara frukten.
 
 ## Vad menas med tro (imān) och handling i islam?
 
-Den klassiska definitionen av *imān* har tre delar: övertygelse i hjärtat, ord på tungan och handling med kroppen. Hjärtats del är *tawhīd*: att erkänna att ingen förtjänar dyrkan utom Gud. Tungans del är trosbekännelsen, *shahāda*. Kroppens del är handlingarna: bönen, allmosan, fastan och all annan lydnad som tron kräver. De lärda inom *ahl as-sunna*, traditionens folk, sammanfattar det i formeln "övertygelse, ord och handling" (*iʿtiqād, qawl wa ʿamal*). Till dem hör Ibn Taymiyya och Ibn al-Qayyim. Tron är ingen känsla man håller dold i bröstet: ett hjärta som verkligen tror sätter lemmarna i rörelse.
+Den klassiska definitionen av *imān* har tre delar: övertygelse i hjärtat, ord på tungan och handling med kroppen. Hjärtats del är *tawhīd*: att erkänna att ingen förtjänar dyrkan utom Gud. Tungans del är trosbekännelsen, *shahāda*. Kroppens del är handlingarna: bönen, allmosan, fastan och all annan lydnad som tron kräver. De lärda inom *ahl as-sunna*, traditionens folk, bland dem Ibn Taymiyya och Ibn al-Qayyim, sammanfattar det i formeln "övertygelse, ord och handling" (*iʿtiqād, qawl wa ʿamal*). Tron är ingen känsla som man bär dold i bröstet, för ett hjärta som verkligen tror sätter lemmarna i rörelse.
 
 ## Hör de goda handlingarna till tron eller följer de av den?
 
-Enligt *ahl as-sunna* är handlingarna en *del* av tron, inte bara dess frukt. Profeten Muhammed sade:
+Enligt *ahl as-sunna* är handlingarna en del av tron och inte bara en följd av den. Profeten Muhammed sade:
 
 > Tron har sextio- eller sjuttiotal grenar; den förnämsta är orden "ingen gud finns utom Gud", och den ringaste att avlägsna något skadligt från vägen. Och blygsamheten (*al-ḥayāʾ*) är en gren av tron.
 > — Sahīh Muslim 35; Sahīh al-Bukhārī 9
 
-I en och samma mening rymmer hadithen ett ord (trosbekännelsen), en kroppslig gärning (att röja vägen) och ett hjärtats tillstånd (blygsamheten), och alla tre kallas grenar av *tron*. Koranen binder samman dem lika hårt:
+Hadithen nämner ett ord (trosbekännelsen), en kroppslig gärning (att röja vägen) och ett tillstånd i hjärtat (blygsamheten), och alla tre kallas grenar av tron. Koranen knyter tro och handling lika nära till varandra:
 
 > VID DEN flyende tiden! Människan förbereder helt visst sin egen undergång, utom de som tror och lever ett rättskaffens liv och råder varandra [att hålla fast vid] sanningen och råder varandra [att bära motgång med] tålamod.
 > — Koranen 103:1–3
 
 ## Varför kallas detta en medelväg mellan tro och handling?
 
-Uttrycket "en medelväg mellan tro och handling" syftar på traditionens folk och deras plats mellan två ytterligheter. *Murjiʾa* skilde handlingen helt från tron och menade att synder inte skadar tron så länge hjärtat tror; därmed riskerade de att göra lydnaden likgiltig. *Khawārij* gjorde tvärtom: de räknade varje stor synd som otro och förklarade syndaren för icke-muslim. *Ahl as-sunna* avvisar bådadera. Handlingen hör till tron, så synd försvagar den verkligen, men den som faller i synd lämnar inte därmed islam.
+Uttrycket "en medelväg mellan tro och handling" syftar på traditionens folk och deras plats mellan två ytterligheter. *Murjiʾa* skilde handlingen helt från tron och menade att synder inte skadar tron så länge hjärtat tror; därmed riskerade de att göra lydnaden oviktig. *Khawārij* gjorde tvärtom: de räknade varje stor synd som otro och förklarade syndaren för icke-muslim. *Ahl as-sunna* avvisar båda synsätten. Handlingen hör till tron, och därför försvagas tron verkligen av synd, men den som syndar lämnar inte därmed islam.
 
 ## Kan tron öka och minska?
 
@@ -73,4 +73,4 @@ Därför talar de lärda om att "förnya sin tro": bön, åminnelse av Gud (*dhi
 
 ## Räcker tron i hjärtat utan handlingar?
 
-Nej – en tro utan något spår i livet är enligt islams källor ingen giltig tro. Det betyder inte att syndaren förlorar islam. En muslim som brister i sina gärningar förblir muslim, om än med försvagad tro, och vägen tillbaka är ånger (*tawba*). Det är skillnaden mellan att tron *minskar* och att den *upphör*. Att medvetet förkasta trosbekännelsen, eller förneka något som otvetydigt hör till religionen, får däremot tron att upphöra.
+Nej, en tro som inte sätter några spår i livet är enligt islams källor ingen giltig tro. Men en muslim som brister i sina gärningar är fortfarande muslim, om än med försvagad tro, och vägen tillbaka är ånger (*tawba*). Tron har då minskat, inte upphört. Den upphör däremot när någon medvetet förkastar trosbekännelsen eller förnekar något som otvetydigt hör till religionen.

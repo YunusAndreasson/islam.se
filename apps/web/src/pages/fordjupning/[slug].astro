@@ -16,7 +16,7 @@ import Base from "../../layouts/Base.astro";
 import { getArticles } from "../../lib/articles";
 import { requireBySlug } from "../../lib/content-refs";
 import { resolveHero } from "../../lib/fordjupning";
-import { readingMinutes } from "../../lib/format";
+import { readingMinutes, swedishQuotes } from "../../lib/format";
 import { figureJsonLd } from "../../lib/inline-images";
 import { articleJsonLd, breadcrumbList, faqPageJsonLd, imageObject } from "../../lib/jsonld";
 import { PAGE_HERO_SIZES, PAGE_HERO_WIDTHS } from "../../lib/hero";
@@ -107,7 +107,9 @@ const jsonLd: Record<string, unknown>[] = [
 	}),
 	breadcrumbList(crumbs),
 ];
-if (data.faq.length > 0) jsonLd.push(faqPageJsonLd(data.faq));
+// Frontmatter never passes through smartypants; see swedishQuotes.
+const faq = data.faq.map(({ q, a }) => ({ q: swedishQuotes(q), a: swedishQuotes(a) }));
+if (faq.length > 0) jsonLd.push(faqPageJsonLd(faq));
 // The photographs set inside the text, each with its licence and credit.
 jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 ---
@@ -176,9 +178,9 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 				<Content />
 			</ArticleBody>
 
-			{data.faq.length > 0 && (
+			{faq.length > 0 && (
 				<ArticleSection class="fordjupning-section" id="fordjupning-faq" title="Vanliga frågor">
-					<DefinitionList items={data.faq} />
+					<DefinitionList items={faq} />
 				</ArticleSection>
 			)}
 

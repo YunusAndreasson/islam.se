@@ -1,7 +1,7 @@
 ---
 title: "Vad säger islam om månggudadyrkan (shirk)?"
 question: "Vad säger islam om månggudadyrkan?"
-description: "Månggudadyrkan kallas shirk och är islams enda oförlåtliga synd – men bara för den som dör utan ånger. Så ser tawhīd på hinduismens gudar och treenigheten."
+description: "När kan shirk förlåtas, vad skiljer stor från liten shirk, och hur ser islam på hinduismens gudar och den kristna treenigheten?"
 publishedAt: "2026-06-23T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -14,13 +14,13 @@ keywords:
   - "islams syn på hinduismens gudar"
 faq:
   - q: "Är shirk en oförlåtlig synd i islam?"
-    a: "Den som dör utan att ha ångrat sin shirk får inte förlåtelse (Koranen 4:48). Men den som överger månggudadyrkan och vänder om till tawhīd förlåts. Porten står öppen så länge livet varar."
+    a: "Den som dör utan att ha ångrat sin shirk får inte förlåtelse (Koranen 4:48). Men den som överger månggudadyrkan och vänder om till tawhīd förlåts. Den möjligheten finns så länge livet varar."
   - q: "Vad är skillnaden mellan stor och liten shirk?"
     a: "Större shirk, att dyrka någon vid sidan av Gud, ställer en människa utanför islam. Mindre shirk, som skrymteri (riyāʾ), upphäver inte tron men räknas som en svår synd."
   - q: "Räknas kristendomens treenighet som shirk?"
     a: "Klassisk islam betraktar tron på att Jesus är gudomlig som en form av shirk, eftersom den ger en skapad varelse del i Guds gudomlighet. Jesus vördas däremot som en av de största profeterna."
   - q: "Trodde araberna före islam på Gud?"
-    a: "Ja. Meckas månggudadyrkare erkände Allāh som skapare men tillbad samtidigt idoler vid sidan av honom, och just den uppdelningen av dyrkan kallar islam shirk."
+    a: "Ja. Meckas månggudadyrkare erkände Allāh som skapare men tillbad samtidigt idoler vid sidan av honom, och den uppdelningen av dyrkan kallar islam shirk."
   - q: "Hur skyddar man sig mot shirk?"
     a: "Genom trosbekännelsen, shahāda, som förnekar alla andra gudar och bekräftar en enda, och genom att rikta all dyrkan uppriktigt till Gud ensam."
 sources:
@@ -47,11 +47,11 @@ essays:
   - "odins-blinda-flack"
 ---
 
-**Månggudadyrkan, på arabiska *shirk*, är att ge någon eller något del i det som tillhör Gud ensam – och i islam är det den enda synd som aldrig förlåts den som dör utan att ha ångrat sig.** *Shirk* är den raka motsatsen till *tawhīd*, tron på Guds absoluta enhet, och därmed religionens allvarligaste överträdelse: den angriper grunden för allt annat i islam.
+**Månggudadyrkan, på arabiska *shirk*, är att ge någon eller något del i det som tillhör Gud ensam, och i islam är det den enda synd som aldrig förlåts den som dör utan att ha ångrat sig.** *Shirk* är raka motsatsen till *tawhīd*, tron på Guds absoluta enhet. Det är religionens allvarligaste överträdelse, eftersom den angriper grunden för allt annat i islam.
 
 ## Vad är shirk och vad är dess motsats?
 
-*Shirk* betyder ordagrant att "göra någon till delägare": att ge en skapad varelse, en avgud, ett helgon eller en idé del i Guds gudomlighet. I klassisk teologi, så som Ibn Taymiyya och Ibn al-Qayyim formulerar den, delas motsatsen, *tawhīd*, in i tre slag: *rubūbiyya* (Gud ensam är skapare och upprätthållare), *ulūhiyya* (Gud ensam ska dyrkas) och *al-asmāʾ wa-s-sifāt* (Guds namn och egenskaper bekräftas utan förvanskning). Att ge någon annan del i någon av dessa är *shirk*. Trosbekännelsen, *shahāda*, uttrycker detta i sitt första led: *lā ilāha illā-llāh*, "ingen gud utom Gud", förnekar först varje gudom och bekräftar sedan en enda. I Koranen förmanar den vise Luqmān sin son:
+*Shirk* betyder ordagrant att "göra någon till delägare", det vill säga att ge en skapad varelse, en avgud, ett helgon eller en idé del i Guds gudomlighet. I klassisk teologi, så som Ibn Taymiyya och Ibn al-Qayyim formulerar den, delas motsatsen, *tawhīd*, in i tre slag: *rubūbiyya* (Gud ensam är skapare och upprätthållare), *ulūhiyya* (Gud ensam ska dyrkas) och *al-asmāʾ wa-s-sifāt* (Guds namn och egenskaper bekräftas utan förvanskning). Att ge någon annan del i något av detta är *shirk*. Första ledet i trosbekännelsen, *shahāda*, lyder *lā ilāha illā-llāh*, "ingen gud utom Gud". Orden förnekar först varje gudom och bekräftar sedan en enda. I Koranen förmanar den vise Luqmān sin son:
 
 > Sätt inte medhjälpare vid Guds sida; att sätta medhjälpare vid Hans sida är att begå en svår orätt!
 > — Koranen 31:13
@@ -63,15 +63,15 @@ Koranen gör *shirk* till en synd i särklass. I sura an-Nisāʾ heter det:
 > GUD förlåter inte dem som sätter medhjälpare vid Hans sida, men Han förlåter den Han vill hans mindre synder; den som sätter medhjälpare vid Guds sida har sannerligen gjort sig skyldig till en oerhörd synd.
 > — Koranen 4:48 (Bernströms översättning)
 
-När en följeslagare frågade profeten Muhammed vilken synd som är störst svarade han: "Att du sätter upp en like vid Guds sida, fastän Han har skapat dig" (Sahīh al-Bukhārī 4477). Det oförlåtliga gäller dock den som dör i sin *shirk*. Den som överger sin *shirk* och omvänder sig före döden får förlåtelse.
+När en följeslagare frågade profeten Muhammed vilken synd som är störst svarade han: "Att du sätter upp en like vid Guds sida, fastän Han har skapat dig" (Sahīh al-Bukhārī 4477). Men synden är oförlåtlig bara för den som dör i den. Den som överger sin *shirk* och omvänder sig före döden får förlåtelse.
 
 ## Vad skiljer stor från liten shirk?
 
-Klassiska lärda delar in *shirk* i två grader. Större *shirk* (*ash-shirk al-akbar*) är att rikta dyrkan (bön, offer, åkallan, tillit) till någon annan än Gud, och den ställer en människa utanför islam. Mindre *shirk* (*ash-shirk al-asghar*) upphäver inte tron men räknas som en svår synd. Det främsta exemplet är *riyāʾ*: att utföra fromma handlingar för människors skull i stället för Guds. Hit hör också att svära vid något annat än Gud. Farligast är den dolda *shirk*: *riyāʾ* hos den som ber, fastar och ger allmosa för att andra ska se det.
+Klassiska lärda delar in *shirk* i två grader. Större *shirk* (*ash-shirk al-akbar*) är att rikta dyrkan (bön, offer, åkallan, tillit) till någon annan än Gud, och det ställer en människa utanför islam. Mindre *shirk* (*ash-shirk al-asghar*) upphäver inte tron men räknas som en svår synd. Dit hör framför allt *riyāʾ*, att utföra fromma handlingar för människors skull i stället för Guds, men också att svära vid något annat än Gud. Farligast är den dolda *shirk*, *riyāʾ* hos den som ber, fastar och ger allmosa för att andra ska se det.
 
 ## Vad säger islam om hinduismens och antikens många gudar?
 
-Islam betraktar all dyrkan av flera gudar som *shirk*, vare sig det rör antikens gudavärld, hinduismens många gudomar eller de förislamiska arabernas idoler, eftersom dyrkan rätteligen tillkommer Skaparen ensam. Ett återkommande argument i Koranen är att månggudadyrkarna, *mushrikūn*, själva erkände en högste skapare men ändå tillbad andra vid sidan av honom. Felet låg inte i att de förnekade Gud utan i att de delade upp dyrkan. Koranen pekar på ordningen i skapelsen som tecken på en enda vilja:
+Islam betraktar all dyrkan av flera gudar som *shirk*, oavsett om det gäller antikens gudavärld, hinduismens många gudomar eller de förislamiska arabernas idoler. Dyrkan tillkommer Skaparen ensam. Koranen påpekar gång på gång att månggudadyrkarna, *mushrikūn*, själva erkände en högste skapare men ändå tillbad andra vid sidan av honom. Deras fel var att de delade upp dyrkan, inte att de förnekade Gud. Ordningen i skapelsen är för Koranen ett tecken på en enda vilja:
 
 > Men om det i himlen eller på jorden hade funnits gudar vid sidan av Gud skulle världsalltets ordning ha brutit samman!
 > — Koranen 21:22

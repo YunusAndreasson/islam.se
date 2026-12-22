@@ -14,11 +14,11 @@ keywords:
   - "vad säger koranen om alkohol"
 faq:
   - q: "Är all alkohol haram eller bara stora mängder?"
-    a: "All alkohol är ḥarām. Profeten Muhammed sa att det som berusar i stora mängder också är förbjudet i små mängder – även en enda klunk khamr är otillåten."
+    a: "All alkohol är ḥarām. Profeten Muhammed sade att det som berusar i stora mängder också är förbjudet i små mängder. Även en enda klunk khamr är otillåten."
   - q: "Får muslimer dricka alkoholfri öl?"
     a: "Ja, om drycken saknar berusande verkan och inte räknas som khamr är den i regel tillåten. Det är den berusande egenskapen, inte namnet på drycken, som förbjuds."
   - q: "Varför förbjöd Koranen alkohol i flera steg?"
-    a: "Förbudet kom i tre uppenbarelser (2:219, 4:43 och 5:90–91) så att de troende gradvis kunde överge en djupt rotad vana – en pedagogisk visdom som kallas tadrīj."
+    a: "Förbudet kom i tre uppenbarelser (2:219, 4:43 och 5:90–91) så att de troende kunde överge en djupt rotad vana steg för steg. Ett sådant gradvis införande kallas tadrīj."
   - q: "Är det synd att sälja eller servera alkohol?"
     a: "Ja. Profeten förbannade inte bara den som dricker khamr utan även den som säljer, transporterar, serverar och lever på dess pris."
   - q: "Vad är den egentliga anledningen till förbudet?"
@@ -46,7 +46,7 @@ related:
   - "vad-ar-sharia"
 ---
 
-**Muslimer dricker inte alkohol därför att Koranen uttryckligen förbjuder rusdrycker och kallar dem "Djävulens skamliga påfund" (Koranen 5:90), och profeten Muhammed slog fast att varje berusningsmedel är förbjudet ([*harām*](/svar/vad-betyder-halal/)).** Det är ingen kostvana eller kulturell sed utan en religiös plikt, grundad på Koranen, profetens *sunna* och de lärdas samstämmighet (*ijmāʿ*). Avsikten bakom förbudet är att skydda människans förnuft – det som gör henne ansvarig inför Gud.
+**Muslimer dricker inte alkohol därför att Koranen uttryckligen förbjuder rusdrycker och kallar dem "Djävulens skamliga påfund" (Koranen 5:90), och profeten Muhammed slog fast att varje berusningsmedel är förbjudet ([*harām*](/svar/vad-betyder-halal/)).** Det är ingen kostvana eller kulturell sed utan en religiös plikt, grundad på Koranen, profetens *sunna* och de lärdas samstämmighet (*ijmāʿ*). Avsikten bakom förbudet är att skydda människans förnuft, det som gör henne ansvarig inför Gud.
 
 ## Vad säger Koranen om alkohol?
 
@@ -56,7 +56,7 @@ Koranens förbud kom i steg (*tadrīj*), eftersom drickandet var djupt rotat i d
 >
 > — Koranen 5:90
 
-Med den versen var saken avgjord. Följeslagaren *ʿUmar ibn al-Khattāb* lär ha utbrustit: "Vi upphör, vi upphör!" Orden "håll er borta" lämnar inget utrymme för måttligt drickande.
+Med den versen var saken avgjord. Följeslagaren ʿUmar ibn al-Khattāb lär ha utbrustit: "Vi upphör, vi upphör!" Orden "håll er borta" lämnar inget utrymme för måttligt drickande.
 
 ## Vad betyder khamr – gäller förbudet all alkohol?
 
@@ -66,11 +66,11 @@ Det arabiska ordet *khamr* kommer av en rot som betyder att "skyla" eller "täck
 >
 > — Sahīh Muslim 2003
 
-Förbudet gäller dessutom oavsett mängd. I en annan välkänd hadith fastslog profeten att "det som berusar i stor mängd är förbjudet även i liten mängd" (Jāmiʿ at-Tirmidhī 1865). Därför finns ingen "liten klunk" som går fri.
+Förbudet gäller dessutom oavsett mängd. I en annan välkänd hadith fastslog profeten att "det som berusar i stor mängd är förbjudet även i liten mängd" (Jāmiʿ at-Tirmidhī 1865). Därför är inte ens en liten klunk tillåten.
 
 ## Varför är alkohol förbjudet – vad är den egentliga anledningen?
 
-De hälsoskador alkoholen orsakar är verkliga nog, men de är inte huvudskälet. De lärda räknar förnuftet (*ʿaql*) till de fem nödvändigheter (*darūriyyāt*) som hela [sharia](/fordjupning/sharia/) finns till för att bevara: tron, livet, förnuftet, släkten och egendomen. Indelningen formulerades av *al-Ghazālī* och senare av *ash-Shātibī*. Alkohol angriper just förnuftet, och Koranen pekar själv ut vart angreppet leder: Djävulen vill "med hjälp av rusdrycker och spel om pengar framkalla fiendskap och hat mellan er och få er att glömma Gud och plikten att förrätta bönen" (Koranen 5:91). Den värsta skadan är andlig: ett grumlat sinne glömmer sin Herre och lämnar bönen.
+De hälsoskador alkoholen orsakar är verkliga nog, men de är inte huvudskälet. De lärda räknar förnuftet (*ʿaql*) till de fem nödvändigheter (*darūriyyāt*) som hela [sharia](/fordjupning/sharia/) finns till för att bevara: tron, livet, förnuftet, släkten och egendomen. Indelningen formulerades av al-Ghazālī och senare av ash-Shātibī. Alkohol angriper förnuftet, och Koranen säger vart det leder: Djävulen vill "med hjälp av rusdrycker och spel om pengar framkalla fiendskap och hat mellan er och få er att glömma Gud och plikten att förrätta bönen" (Koranen 5:91). Den värsta skadan är andlig: den berusade glömmer sin Herre och försummar bönen.
 
 ```chart
 type: bars
@@ -94,8 +94,8 @@ data:
 
 ## Är det bara att dricka som är förbjudet, eller även att sälja och servera?
 
-Förbudet träffar hela kedjan, inte bara den som lyfter glaset. Enligt en hadith hos Ibn Mājah förbannade profeten tio personer i samband med khamr: den som pressar den, den åt vilken den pressas, den som dricker den, den som bär den, den till vilken den bärs, den som serverar den, den som säljer den, den som lever på dess pris, den som köper den och den åt vilken den köps (Sunan Ibn Mājah 3380). Av detta drar de klassiska rättsskolorna slutsatsen att en muslim varken får tillverka, transportera, sälja eller servera alkohol.
+Förbudet gäller hela kedjan, inte bara den som dricker. Enligt en hadith hos Ibn Mājah förbannade profeten tio personer i samband med khamr: den som pressar den, den åt vilken den pressas, den som dricker den, den som bär den, den till vilken den bärs, den som serverar den, den som säljer den, den som lever på dess pris, den som köper den och den åt vilken den köps (Sunan Ibn Mājah 3380). Av detta drar de klassiska rättsskolorna slutsatsen att en muslim varken får tillverka, transportera, sälja eller servera alkohol.
 
 ## Får muslimer dricka alkoholfri öl eller använda alkohol i parfym?
 
-Eftersom det är den berusande egenskapen som förbjuds, faller produkter utan sådan verkan utanför förbudet. Alkoholfri öl och läsk som inte kan berusa räknas i regel inte som khamr och är tillåtna. Vin som av sig självt har surnat till ättika blir likaså rent och tillåtet. Och alkohol som används utvärtes – i parfym, rengöringsmedel eller handsprit – är enligt majoriteten av nutida lärda tillåten, eftersom den varken dricks eller berusar.
+Eftersom det är den berusande egenskapen som är förbjuden omfattar förbudet inte produkter utan sådan verkan. Alkoholfri öl och läsk som inte kan berusa räknas i regel inte som khamr och är tillåtna. Vin som av sig självt har surnat till ättika är också rent och tillåtet. Alkohol som används utvärtes, i parfym, rengöringsmedel eller handsprit, är enligt de flesta nutida lärda tillåten, eftersom den varken dricks eller berusar.

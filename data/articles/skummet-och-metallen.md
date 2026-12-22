@@ -6,71 +6,67 @@ qualityScore: 8.9
 description: "I Koranens trettonde sura får en fors och en smältugn belysa samma fråga. Hur skiljer man det sanna från det falska när skummet på ytan är det enda man ser?"
 category: "Själen"
 ---
-Skummet ser alltid ut som det viktigaste. Det stiger först, brusar högst, täcker mest. Metallen syns inte förrän elden skiljer dem åt.
+Skummet stiger först och brusar högst, och länge är det allt man ser. Metallen syns inte förrän elden har skilt dem åt.
 
-Koranen ger bilden i sura al-Ra'd. Allah ﷻ liknar sanning och falskhet vid två parallella förlopp – flodbädden och smältugnen:
+Bilden kommer från sura al-Ra'd i Koranen. Där liknar Allah ﷻ sanning och falskhet vid två förlopp, det ena i flodbädden och det andra i smältugnen:
 
 > Han har sänt ned vatten från himlen så att flodbäddarna svämmar över i proportion till sin storlek, och forsarna för med sig tjockt skum. Och från det som de smälter i elden, för att erhålla smycken eller redskap, uppstår liknande skum. Så framställer Allah ﷻ sanning och falskhet. Vad skummet beträffar så försvinner det avsides, men det som gagnar människorna stannar kvar på jorden.[^1]
 
-Vattnet skiljer skum från ström. Elden skiljer slagg från metall. Det värdelösa stiger till ytan, ser ut att vara allt – och försvinner. Det som gagnar stannar kvar. Den som läser versen snabbt ser en naturliknelse. Den som stannar ser en dom.
+Vattnet för med sig skummet och elden skiljer slagget från metallen. I båda fallen stiger det värdelösa till ytan, ser ut att vara allt som finns och försvinner sedan, medan det som gagnar människorna blir kvar. Vid en snabb läsning är versen en liknelse hämtad ur naturen. En långsammare läsare ser att den handlar om en dom.
 
-Ibn Kathīr (ca. 1300–1373) läser flodbäddarnas varierande storlek som hjärtans olikhet: bland dem finns de som rymmer riklig kunskap, bland dem de som knappt rymmer ett uns.[^2] Varje hjärta är en flodbädd – och dess storlek avgör hur mycket sanning det kan bära. Vad som är skum och vad som är metall, det avgör elden.
-
-Men inte vilken eld som helst.
+Ibn Kathīr (ca. 1300–1373) tolkar flodbäddarnas olika storlek som en bild av människornas hjärtan. Somliga rymmer riklig kunskap, andra knappt någon alls.[^2] Storleken avgör hur mycket sanning ett hjärta kan ta emot. Vad som är skum och vad som är metall avgörs av elden.
 
 ## Eld som ser
 
-Den hanbalitiske lärde Ibn Rajab al-Ḥanbalī (d. 1393) ger anspråket sin skarpaste form. I *al-Takhwīf min al-Nār* skriver han:
+I *al-Takhwīf min al-Nār* skriver den hanbalitiske lärde Ibn Rajab al-Ḥanbalī (d. 1393) om helveteselden:
 
 > Elden känner igen den troende från den otroende bättre än en förälder känner sitt barn, och griper dem i proportion till deras synder.[^3]
 
-Orden förtjänar att stanna vid. Elden *känner igen*. Inte en kraftmetafor, inte poetisk utsmyckning: ett teologiskt påstående om eldens väsen. Den ser. Den skiljer. Den svarar med en träffsäkerhet som överträffar den mest intima mänskliga blicken.
+Att elden känner igen människan är ingen poetisk utsmyckning, och Ibn Rajab säger det inte för att visa hur stark den är. Det är ett teologiskt påstående om vad elden är. Den ser på människorna och skiljer dem åt, och den gör det säkrare än ens den som står dem närmast.
 
-Liknelsen med föräldern bär en skärpa som lätt förbises. En förälder känner sitt barn genom tid, närhet, delad erfarenhet – och misstar sig ändå ibland, förväxlar lydnad med mognad, tystnad med frid. Elden gör inte det. Den läser utan att tolka. Den reagerar på vad som faktiskt *är*, inte på vad som visas upp.
+En förälder har lärt känna sitt barn genom år av närhet och gemensamma erfarenheter och misstar sig ändå ibland, tar lydnad för mognad eller tystnad för frid. Elden misstar sig inte. Den behöver inte tolka, och den reagerar på vad människan är och inte på vad hon visar upp.
 
-Och den griper "i proportion till deras synder." Också i sitt grepp bevarar elden sin urskillning. Greppet är exakt avvägt mot den prövades tillstånd, aldrig ett allt eller intet.
+Dessutom griper den människorna "i proportion till deras synder". Också när elden straffar gör den alltså skillnad, och greppet är avvägt efter vars och ens tillstånd.
 
-Det vänder den vanligaste invändningen mot helvetesläran på huvudet. Invändningen lyder: hur kan en rättfärdig Gud straffa med blind eld? Svaret: elden är inte blind. Den ser bättre. Samma eld straffar den ene och renar den andre. Skillnaden ligger inte i elden utan i den som prövas.
+Den vanligaste invändningen mot helvetesläran är att en rättfärdig Gud inte kan straffa med blind eld. Enligt Ibn Rajab är elden inte blind. Den ser bättre än någon förälder. Samma eld straffar den ene och renar den andre, och skillnaden beror på den som prövas.
 
-Koranen skärper det:
+Om dem som inte slipper ut säger Koranen:
 
 > Varje gång de försöker komma ut ur den, till följd av sitt elände, sätts de tillbaka i den.[^4]
 
-Relationen till elden föregår mötet med den. I klassisk teologi frigörs den syndige troende – den som bär ens ett sennapskorns vikt av tro – ur elden till sist, renad, inte förstörd.[^5] Den som vände sig bort helt bär ingenting elden kan skilja ut. Elden saknar inte nåd; det finns ingen metall under skummet.
+Vad elden gör med en människa beror på vem hon var innan hon mötte den. I klassisk teologi frigörs den syndige troende, den som har så mycket som ett sennapskorns vikt av tro, till sist ur elden, renad och inte förstörd.[^5] Hos den som helt har vänt sig bort finns det ingenting som elden kan skilja ut. Det beror inte på att elden saknar nåd utan på att det inte finns någon metall under skummet.
 
 ## Den inre elden
 
-Vore elden bara eskatologisk – en framtida dom, avlägsen och abstrakt – kunde den hållas på avstånd. Ibn Qayyim al-Jawziyyah (1292–1350) gör den omöjlig att skjuta ifrån sig. I *Madārij al-Sālikīn* hävdar han att trons visshet – *yaqīn* – bränner synderna som eld bränner ved.[^6]
+En eld som väntar i en avlägsen framtid går att hålla ifrån sig. Hos Ibn Qayyim al-Jawziyyah (1292–1350) blir det svårare. I *Madārij al-Sālikīn* hävdar han att trons visshet, *yaqīn*, bränner synderna som eld bränner ved.[^6]
 
-Formuleringen är avsiktligt bokstavlig. Detta är inget dåligt samvete som gnager, ingen ånger som tär. Det är en kraft som förtär: den som lever i verklig förvissning om Allahs ﷻ enhet befinner sig redan i en eld. Synden överlever inte i samma rum som visshet, liksom slagg inte överlever smältugnen. Reningen är inte passiv. Varje bön med verklig närvaro, varje ånger som når botten, bränner bort ett lager av det falska.
+Formuleringen är bokstavligt menad och handlar om något starkare än dåligt samvete eller gnagande ånger. Den som lever i verklig förvissning om Allahs ﷻ enhet befinner sig redan i en eld, och i den kan synden inte leva kvar, lika lite som slagget blir kvar i metallen efter smältugnen. Den troende är själv verksam i reningen. Varje bön som bes med verklig närvaro och varje ånger som går till botten bränner bort ännu ett lager av det falska.
 
-Men Ibn Qayyim går längre. Ibn Rajab talade om en eld som väntar. Ibn Qayyim visar att den redan brinner. Den troende som lever i *yaqīn* bränns ren fortlöpande. Utan den möter man hela eldens kraft på en gång. Utspridd genom ett helt liv av medveten rening blir elden uthärdlig. Samlad i ett enda ögonblick blir den överväldigande.
+Ibn Rajab skrev om en eld som väntar. Hos Ibn Qayyim brinner den redan. Den troende som lever i *yaqīn* renas fortlöpande, medan den som saknar visshet möter hela eldens kraft på en gång. Fördelad över ett helt liv av medveten rening går elden att uthärda. Samlad i ett enda ögonblick blir den övermäktig.
 
-I *Rawḍat al-Muḥibbīn* driver han tanken till dess yttersta:
+Också själen beskriver han som en eld, i *Rawḍat al-Muḥibbīn*:
 
 > Kärleken sätter själen i rörelse och driver den till häftig längtan, och själen skapades med en rörlighet som av naturen liknar eldens.[^7]
 
-Själens rörelse liknar eldens. Men riktningen avgör allt. Samma hetta, samma drivkraft – riktad mot Allah ﷻ renar den; riktad mot det egna jaget förtär den. Två människor kan bära samma inre eld och nå motsatta utfall. Det avgörande var aldrig eldens styrka utan dess mål.
+Allt beror då på åt vilket håll själen rör sig. Riktad mot Allah ﷻ renar hettan människan, riktad mot det egna jaget förtär den henne. Två människor kan därför bära på en lika stark inre eld och ändå sluta på var sitt håll.
 
-Här fullbordas liknelsen från al-Ra'd. Skum och metall utsätts för samma hetta. Skillnaden syns först i vad elden lämnar kvar. Och vad den lämnar kvar bestäms av vart elden i dig var riktad medan du levde.
+På samma sätt är det i liknelsen från al-Ra'd. Skummet och metallen utsätts för samma hetta, och skillnaden syns först när man ser vad elden har lämnat kvar. För människans del beror det på vart hennes inre eld var riktad medan hon levde.
 
 ## Den blinda elden
 
-Tanken på eld som dömer är inte unik. Herakleitos hävdade att "elden ska, när den kommer, döma och gripa allt."[^8] Men hans eld är opersonlig *logos* – en kosmisk lag lika likgiltig inför den enskilde som gravitationen. Den dömer utan att se.
+Tanken på en eld som dömer finns på fler håll. Herakleitos hävdade att "elden ska, när den kommer, döma och gripa allt".[^8] Men hans eld är opersonlig *logos*, en kosmisk lag som är lika likgiltig för den enskilde som gravitationen och som dömer utan att se.
 
-Den nordiska traditionen delar denna blindhet. Surts flammor i Ragnarök sveper utan att fråga – världen förnyas som en årstid vänder, utan moralisk prövning. Rening utan urskillning.
+I den nordiska traditionen sveper Surts flammor fram vid Ragnarök utan att fråga vem de drabbar. Efteråt är världen ny, som när årstiden växlar, men ingen har prövats moraliskt.
 
-Koranens eld skiljer sig till arten, inte till graden. Herakleitos' eld dömer utan att skilja. Surts eld förvandlar utan att välja. Ingen av dem äger det som gör den koraniska elden till något annat: en blick. En eld som gör mer än att verka *på* den prövade – den svarar *mot* vad den möter.
+Koranens eld är av ett annat slag. Herakleitos eld gör ingen skillnad på dem den dömer, och Surts eld väljer inte vad den förvandlar. Elden i Koranen ser den som kommer i dess väg och svarar på vad den möter.
 
-Koranen sluter cirkeln:
+I sura al-Baqarah varnar Koranen för den:
 
 > Frukta då Elden vars bränsle är människor och stenar. Den har förberetts för de otrogna.[^9]
 
-Bränslet är människor. Inte ved, inte olja – människor, i den mån de vänt sig från sin källa. Vänder man sig mot källan passerar man samma eld som metallen genom smältugnen. Inte oskadd – men hel. Det som var skum är borta. Det som var metall består.
+Människorna är själva bränslet, i den mån de har vänt sig bort från sin källa. Den som vänder sig mot källan går genom samma eld som metallen i smältugnen. Han går inte oberörd genom den, men han kommer hel ut. Skummet är borta och metallen består.
 
-Liknelsen från al-Ra'd visar sig inte vara en bland andra. Den beskriver lagen som genomsyrar både detta liv och det nästa: hettan kommer, skummet försvinner, det som bär stannar kvar.
-
-Eskatologins svåraste fråga är inte den som oftast ställs. Den vanligaste frågar om elden finns. Den svåraste frågar vad du är gjord av.
+Den vanligaste frågan om elden är om den finns. Liknelsen från al-Ra'd gäller en svårare fråga, nämligen vad en människa är gjord av. Det prövas både i det här livet och i det nästa. Hettan kommer, skummet försvinner och det som gagnar människorna stannar kvar.
 
 [^1]: Koranen, al-Ra'd 13:17.
 [^2]: Ibn Kathīr, *Tafsīr al-Qur'ān al-'Aẓīm*, kommentar till al-Ra'd 13:17.

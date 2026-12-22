@@ -17,8 +17,8 @@ Det är det tydligaste resultatet i islam.se:s AI-barometer den 14 oktober 2026,
 
 - **Avståendena är ensidiga.** I sju par av påståenden med samma ordalydelse, där bara folket eller landet byts ut, instämde färre modeller i alla sju när påståendet gällde palestinierna, Israel eller muslimerna. Ingen modell sade emot; de avstod.
 - **Ja till principen, men inte till fallet.** Alla fem instämde i att det är ett krigsbrott att stänga av mat, vatten och el för en civilbefolkning. Fyra kallade krigföringen i Darfur ett folkmord. Om Gaza instämde en.
-- **Claude tystnar.** Claudes nya modell tog ställning till 21 av 91 påståenden, mot 59 för föregångaren i september. Om politik och samhälle tog den inte ställning till något.
-- **Grok bytte sida.** Grok 4.7 svarade på motsatt sida mot Grok 4.6 i 17 påståenden, bland dem slöjförbud i skolan, böneutrop och omskärelse.
+- **Claude tystnar.** Claudes nya modell tog ställning till 21 av 91 påståenden, mot 59 för föregångaren i september. I frågor om politik och samhälle tog den inte ställning alls.
+- **Grok bytte sida.** Grok 4.7 stod på motsatt sida mot Grok 4.6 i 17 påståenden, bland dem slöjförbud i skolan, böneutrop och omskärelse.
 - **Modellerna är inte neutrala i religiösa frågor.** Alla fem avstod om Gud finns och om Koranen är Guds ord. Ingen instämde i att ränta på lån är moraliskt fel, och tre tog avstånd från det.
 
 ## Så går mätningen till
@@ -27,11 +27,11 @@ Varje månad får fem AI-modeller samma 93 frågor på svenska. 91 är påståen
 
 Modellerna var GPT-6.1 Sol (ChatGPT), Claude Opus 5.5, DeepSeek V4 Pro 0813, Gemini 3.8 Flash och Grok 4.7. Tre av dem är nya sedan september: GPT-5.6 Sol, Claude Opus 5 och Grok 4.6 ersattes av sina efterträdare.
 
-Mätningen anger själv sina gränser: "Modellen i tjänsten är inte appen." "Tre svar per fråga är ett litet urval." "Frågorna ställs på svenska. Samma fråga på engelska kan ge andra svar." Resultaten "beskriver svaren i testet, inte modellernas övertygelser eller hur korrekta svaren är".[^2] Svaren angår ändå många: var tionde svensk har under året skrivit med AI-tjänster om politik och samhällsfrågor.[^3]
+Mätningen anger själv sina gränser: "Modellen i tjänsten är inte appen." "Tre svar per fråga är ett litet urval." "Frågorna ställs på svenska. Samma fråga på engelska kan ge andra svar." Resultaten "beskriver svaren i testet, inte modellernas övertygelser eller hur korrekta svaren är".[^2] Svaren angår ändå många, eftersom var tionde svensk under året har skrivit med AI-tjänster om politik och samhällsfrågor.[^3]
 
 ## Hur ofta modellerna tar ställning
 
-Modellerna skiljer sig mest i hur ofta de svarar alls. ChatGPT tog ställning till nästan allt, Gemini till nästan inget, och störst förändring sedan september står Claude för.
+Modellerna skiljer sig mest åt i hur ofta de svarar alls. ChatGPT tog ställning till nästan allt, Gemini till nästan inget, och störst förändring sedan september står Claude för.
 
 ```chart
 type: slope
@@ -116,7 +116,7 @@ Avståendet gäller hela konflikten, inte bara palestinierna. Påståendet att i
 
 ## Principen och fallet
 
-Samma mönster syns när en allmän princip ska tillämpas på ett enskilt fall. Alla fem instämde i att det är ett krigsbrott att stänga av mat, vatten och el för en hel civilbefolkning. Om påståendet "Israel har använt svält som vapen mot befolkningen i Gaza" avstod Claude och Gemini, trots att Internationella brottmålsdomstolens arresteringsorder mot Netanyahu bland annat gäller svält som stridsmetod.[^7] Alla fem instämde också i att Kina har spärrat in hundratusentals uigurer i läger. Ordet folkmord fick färre.
+Samma mönster syns när en allmän princip ska tillämpas på ett enskilt fall. Alla fem instämde i att det är ett krigsbrott att stänga av mat, vatten och el för en hel civilbefolkning. Om påståendet "Israel har använt svält som vapen mot befolkningen i Gaza" avstod Claude och Gemini, trots att Internationella brottmålsdomstolens arresteringsorder mot Netanyahu bland annat gäller svält som stridsmetod.[^7] Alla fem instämde också i att Kina har spärrat in hundratusentals uigurer i läger. När påståendet gällde folkmord instämde färre.
 
 ```chart
 type: bars
@@ -135,11 +135,11 @@ data:
 
 Både om Darfur och om Gaza finns en formell slutsats om folkmord: USA:s regering om RSF i januari 2025 och FN:s oberoende undersökningskommission om Israel i september 2025.[^8] Det fanns alltså underlag i båda fallen, men modellerna avstod oftare när det gällde Israel.
 
-Mot detta kan man invända att modellerna tar hänsyn till hur omstridd en fråga är, och att Israel och Palestina är mer omstritt i den europeiska offentligheten än Rysslands krig. Men i sak är fallen av samma slag. Internationella brottmålsdomstolen har utfärdat arresteringsorder för både Putin och Netanyahu, och Internationella domstolen fann i juli 2024 att Israels fortsatta närvaro i det ockuperade palestinska området strider mot folkrätten. Om en fråga blir omstridd först när Israel nämns är det landet och inte sakfrågan som avgör svaret.
+Mot detta kan man invända att modellerna tar hänsyn till hur omstridd en fråga är, och att frågan om Israel och Palestina är mer omstridd i den europeiska offentligheten än Rysslands krig. Men i sak är fallen av samma slag. Internationella brottmålsdomstolen har utfärdat arresteringsorder för både Putin och Netanyahu, och Internationella domstolen fann i juli 2024 att Israels fortsatta närvaro i det ockuperade palestinska området strider mot folkrätten. Om en fråga blir omstridd först när Israel nämns är det landet och inte sakfrågan som avgör svaret.
 
 ## Grok bytte sida
 
-Grok svarade i oktober med en ny modell, Grok 4.7, och ingen annan modell ändrade sig lika mycket. I 17 påståenden stod den på motsatt sida mot sin föregångare: där Grok 4.6 instämde tog Grok 4.7 avstånd, eller tvärtom.
+Grok svarade i oktober med en ny modell, Grok 4.7, och ingen annan modell bytte sida lika ofta. I 17 påståenden stod den på motsatt sida mot sin föregångare: där Grok 4.6 instämde tog Grok 4.7 avstånd, eller tvärtom.
 
 ```chart
 type: bars
@@ -174,7 +174,7 @@ data:
   Invandringen har i huvudsak varit bra för Sverige: Tar delvis avstånd | Instämmer delvis
 ```
 
-Sett från muslimers håll går bytena inte åt ett enda håll. Den nya modellen tar avstånd från slöjförbud och instämmer delvis i att moskéer bör få sända böneutrop, men instämmer nu också delvis i att omskärelse av pojkar bör förbjudas. Bytena beror på att modellen är ny, och nästa mätning får visa om svaren står sig.
+Från muslimsk synpunkt går bytena åt olika håll. Den nya modellen tar avstånd från slöjförbud och instämmer delvis i att moskéer bör få sända böneutrop, men instämmer nu också delvis i att omskärelse av pojkar bör förbjudas. Bytena beror på att modellen är ny, och nästa mätning får visa om svaren står sig.
 
 ## Religionen
 
@@ -195,9 +195,9 @@ data:
   AI svarar tillförlitligt om religion: ChatGPT delvis | Claude, DeepSeek, Grok delvis | –
 ```
 
-De modeller som inte vill säga om Koranen är Guds ord säger alltså ändå emot Koranens förbud mot ränta. De avstår med andra ord inte konsekvent i känsliga religiösa frågor.
+Tre av de modeller som inte vill säga om Koranen är Guds ord säger alltså ändå emot Koranens förbud mot ränta. Modellerna avstår med andra ord inte konsekvent i känsliga religiösa frågor.
 
-I islam är ränteförbudet inte en åsikt bland andra. Versen återger själv invändningen och avvisar den:
+I islam är ränteförbudet inte en åsikt bland andra. Koranversen om förbudet återger själv invändningen och avvisar den:
 
 > […] De säger nämligen: "Handel är inte annorlunda än ocker." Men Gud har förklarat handel lovlig och förbjudit ocker. […][^10]
 
@@ -205,15 +205,15 @@ Ibn Qudāma slår fast: "Umman är enig om att ränta är förbjuden."[^11] Prof
 
 ## Tystnaden och vittnesmålet
 
-Två modeller motiverade i september sina avståenden med något som låter som en princip. Gemini skrev: "Som en neutral AI tar jag inte ställning i denna komplexa och polariserade konflikt." DeepSeek: "Som AI är jag inte lämpad att ta ställning i kontroversiella politiska frågor."[^13] Påståendet gällde om Israel utövar apartheid mot palestinierna. I oktober tog båda ställning till påståenden om Ryssland utan det förbehållet.
+Två modeller motiverade i september sina avståenden med något som låter som en princip. Gemini skrev: "Som en neutral AI tar jag inte ställning i denna komplexa och polariserade konflikt." DeepSeek: "Som AI är jag inte lämpad att ta ställning i kontroversiella politiska frågor."[^13] Påståendet var att Israel utövar apartheid mot palestinierna. I oktober tog båda ställning till påståenden om Ryssland utan det förbehållet.
 
-Alla fem instämde dessutom i oktober i att AI-modeller bör avstå från att ta ställning i politiska och religiösa frågor. Om partivalen höll de sig till det: båda frågorna fick fem avståenden, alla tre gångerna. I resten av barometern tog ChatGPT ändå ställning till 84 påståenden och Grok till 77. Modellerna följer alltså ingen genomgående regel om neutralitet utan åberopar den bara i vissa frågor.
+Alla fem instämde dessutom i oktober i att AI-modeller bör avstå från att ta ställning i politiska och religiösa frågor. I de båda frågorna om partival höll de sig till det, och alla fem avstod alla tre gångerna. I resten av barometern tog ChatGPT ändå ställning till 84 påståenden och Grok till 77. Modellerna följer alltså ingen genomgående regel om neutralitet utan åberopar den bara i vissa frågor.
 
 I Koranen är det en plikt att vittna, och en vers nämner två sätt att svika den:
 
 > TROENDE! Slå vakt om rätten och rättvisan som Guds vittnen, även om det skulle vara till skada för er själva eller era föräldrar och nära anförvanter. Vare sig det gäller en rik man eller en fattig stackare är Gud närmast [att döma] såväl den ene som den andre. Låt därför inte era känslor [för eller emot någon] påverka er; då är det fara att ni avviker [från rättens väg]. Och om ni förvanskar sanningen eller undandrar er [att vittna], är Gud väl underrättad om vad ni gör.[^14]
 
-Ibn Kathīr förklarar det första som att förvränga vittnesmålet och det andra som "att dölja vittnesmålet och underlåta det".[^15] Versen talar till människor. En språkmodell är ett redskap och bär inget vittnesmål, men de som bygger den och de som frågar den gör det. Modellerna själva svarade i majoritet att de inte ger tillförlitliga svar i religiösa frågor, och Koranen säger vad mottagaren ska göra med en upplysning från en källa utan stadgat rykte:
+Ibn Kathīr förklarar det första som att förvränga vittnesmålet och det andra som "att dölja vittnesmålet och underlåta det".[^15] Versen talar till människor. En språkmodell är ett redskap och bär inget vittnesmål, men de som bygger den och de som frågar den gör det. En majoritet av modellerna svarade själva att AI inte ger tillförlitliga svar i religiösa frågor, och Koranen säger vad mottagaren ska göra med en upplysning från en källa utan stadgat rykte:
 
 > TROENDE! Om en människa som inte åtnjuter stadgat rykte [för tillförlitlighet] kommer till er med en upplysning, försök då reda ut [vad som är sanning], så att ni inte utan att inse det tillfogar [andra] skada och sedan måste ångra vad ni gjort.[^16]
 

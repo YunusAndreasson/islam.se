@@ -1,7 +1,7 @@
 ---
 title: "Får muslimska män ha flera fruar? Så säger islam"
 question: "Får muslimska män ha flera fruar?"
-description: "Enligt Koranen får en man ha högst fyra hustrur och måste kunna behandla dem rättvist. Den som befarar att han inte klarar det ska nöja sig med en."
+description: "Vad Koranen säger om månggifte, hur kravet på rättvisa ser ut i praktiken och vad som gäller i Sverige."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -14,9 +14,9 @@ keywords:
   - "får en kvinna ha flera män i islam"
 faq:
   - q: "Hur många fruar får en muslimsk man ha?"
-    a: "Högst fyra samtidigt. Taket sätts i Koranen 4:3 och förutsätter att mannen kan behandla alla hustrur rättvist i försörjning, bostad och tid."
+    a: "Högst fyra samtidigt. Gränsen sätts i Koranen 4:3, som förutsätter att mannen kan behandla alla hustrur rättvist i försörjning, bostad och tid."
   - q: "Måste en muslimsk man gifta sig med flera?"
-    a: "Nej. Flergifte är en tillåtelse (mubāḥ), aldrig en plikt eller ett ideal. Normen i islam är äktenskap med en enda hustru."
+    a: "Nej. Flergifte är tillåtet (mubāḥ) men aldrig en plikt eller ett ideal. Normen i islam är äktenskap med en enda hustru."
   - q: "Får en kvinna ha flera män i islam?"
     a: "Nej. Polyandri – att en kvinna är gift med flera män – är ḥarām (förbjudet) utan undantag, bland annat eftersom det gör barnens faderskap oklart."
   - q: "Måste den första frun ge sitt tillstånd?"
@@ -41,7 +41,7 @@ related:
   - "vad-ar-hijab"
 ---
 
-**Ja, en muslimsk man får vara gift med upp till fyra hustrur samtidigt – men endast på ett strikt villkor: att han kan behandla dem alla rättvist.** Månggifte (*polygyni*) är i islam en *tillåtelse* (*mubāh*), inte ett påbud och inte ett ideal. Normen är äktenskap med en enda hustru. Flergiftet är ett undantag med stränga villkor, och den som inte kan uppfylla dem ska enligt Koranen nöja sig med en.
+**Ja, en muslimsk man får vara gift med upp till fyra kvinnor samtidigt, men bara på villkor att han kan behandla dem alla rättvist.** Månggifte (*polygyni*) är i islam tillåtet (*mubāh*) men varken ett påbud eller ett ideal. Normen är äktenskap med en enda hustru. Flergiftet är ett undantag med stränga villkor, och den som inte kan uppfylla dem ska enligt Koranen nöja sig med en.
 
 ## Vad säger Koranen om flera fruar?
 
@@ -50,11 +50,11 @@ Tillåtelsen ges i en enda vers, i *surat an-Nisāʾ* ("Kvinnorna"):
 > Om ni är rädda att inte kunna behandla de faderlösa med rättvisa, tag då [andra] kvinnor som är tillåtna för er till hustrur – två eller tre eller fyra; men [begränsa er till] en enda om ni inte tror er om att kunna behandla dem alla lika.
 > — Koranen 4:3
 
-Versen kräver rättvisa i samma mening som den tillåter fler hustrur, och uppmaningen att nöja sig med en, för den som fruktar att inte vara rättvis, står i verstexten själv. Sammanhanget är omsorgen om faderlösa och änkor. I det förislamiska Arabien fanns inget tak alls, och versen innebar därför en reform. Gränsen är talet fyra; villkoret är rättvisan.
+Versen kräver rättvisa i samma mening som den tillåter fler hustrur, och den som fruktar att han inte kan vara rättvis uppmanas att nöja sig med en. Sammanhanget är omsorgen om faderlösa och änkor. I det förislamiska Arabien fanns ingen övre gräns alls. Versen satte gränsen vid fyra och innebar därmed en reform.
 
 ## Är flergifte ett påbud eller en tillåtelse?
 
-En tillåtelse – aldrig en plikt. Ingen av de klassiska rättsskolorna (Hanafi, Maliki, Shafiʿi eller Hanbali) gör flergifte obligatoriskt eller ens till norm; det är *mubāh*, tillåtet för den som har både behov och förmåga. Att *få* gifta sig med fler är inte detsamma som att man *bör*: den som inte kan försörja fler hustrur eller vara rättvis mot dem syndar om han ändå gifter sig med dem. Profeten Muhammed hade själv flera hustrur, och hans *sunna* visar därmed att flergifte är tillåtet, men den ålägger ingen att gifta sig med fler än en.
+Det är en tillåtelse, aldrig en plikt. Ingen av de klassiska rättsskolorna (Hanafi, Maliki, Shafiʿi eller Hanbali) gör flergifte obligatoriskt eller ens till norm; det är *mubāh*, tillåtet för den som har både behov och förmåga. Att det är tillåtet att gifta sig med fler betyder inte att man bör göra det, och den som inte kan försörja fler hustrur eller vara rättvis mot dem syndar om han ändå gifter sig med dem. Profeten Muhammed hade själv flera hustrur, och hans *sunna* visar därmed att flergifte är tillåtet, men den ålägger ingen att gifta sig med fler än en.
 
 ## Vad innebär kravet på rättvisa?
 
@@ -63,21 +63,21 @@ Rättvisan (*ʿadl*) gäller det som en man faktiskt kan styra över: försörjn
 > Den som har två hustrur och låter sin böjelse helt dra honom mot den ena, han kommer på Uppståndelsens dag med sin ena sida hängande.
 > — Sunan Abi Dawud 2133 (autentisk)
 
-Känslorna är ett annat kapitel. [Koranen](/fordjupning/koranen/) medger öppet att kärleken inte går att fördela exakt lika:
+Med känslorna är det annorlunda. [Koranen](/fordjupning/koranen/) medger att kärleken inte går att fördela exakt lika:
 
 > Det är inte möjligt för er att ge era hustrur lika behandling i allt, hur uppriktigt ni än önskar det
 > — Koranen 4:129 (Bernström)
 
-Versen förbjuder inte flergifte, men kräver att den inre dragningen aldrig tar sig uttryck i orättvisa handlingar.
+Versen förbjuder inte flergifte, men den kräver att den inre dragningen aldrig tar sig uttryck i orättvisa handlingar.
 
 ## Varför tillåter islam månggifte?
 
-Skälet är socialt snarare än sexuellt. Vers 4:3 uppenbarades i ett samhälle där krig hade lämnat änkor och faderlösa utan försörjare, och flergiftet gav dem ett hem och ett rättsligt skydd i stället för utanförskap. Klassiska lärda åberopar samma skäl när kvinnorna är fler än männen, när en hustru är långvarigt sjuk eller när ett äktenskap förblir barnlöst – situationer där en andra hustru kan vara en bättre lösning än [skilsmässa](/fordjupning/skilsmassa/) eller otrohet. Islam reglerar och begränsar något som mänskligheten praktiserat långt före uppenbarelsen, i stället för att lämna det åt godtycket.
+Skälet är socialt snarare än sexuellt. Vers 4:3 uppenbarades i ett samhälle där krig hade lämnat änkor och faderlösa utan försörjare, och flergiftet gav dem ett hem och ett rättsligt skydd i stället för utanförskap. Klassiska lärda hänvisar till samma skäl när kvinnorna är fler än männen, när en hustru är långvarigt sjuk eller när ett äktenskap förblir barnlöst – situationer där en andra hustru kan vara en bättre lösning än [skilsmässa](/fordjupning/skilsmassa/) eller otrohet. Månggifte förekom långt före uppenbarelsen, och islam reglerar och begränsar det i stället för att lämna det åt godtycket.
 
 ## Får en kvinna ha flera män?
 
-Nej. Polyandri, att en kvinna är gift med flera män samtidigt, är *harām* utan undantag; tillåtelsen går bara i en riktning. Det klassiska skälet är blodsbandet: med flera män skulle ett barns faderskap bli omöjligt att fastställa med säkerhet. Islam räknar skyddet av härkomsten (*nasab*) till de grundläggande nödvändigheter som lagen är till för att värna.
+Nej. Polyandri, att en kvinna är gift med flera män samtidigt, är *harām* utan undantag. Tillåtelsen gäller bara mannen. Det klassiska skälet är att ett barns faderskap då inte skulle gå att fastställa med säkerhet. Islam räknar härkomsten (*nasab*) till de grundläggande nödvändigheter som lagen är till för att skydda.
 
 ## Är månggifte lagligt i alla länder?
 
-Nej – inte ens överallt i den muslimska världen. Turkiet avskaffade det 1926 och Tunisien förbjöd det helt 1956, medan länder som Egypten och Marocko tillåter men reglerar det hårt genom domstol och äktenskapskontrakt. I Sverige är månggifte förbjudet i lag, och en muslim som bor här är bunden av landets civilrätt. Även där flergiftet är lagligt är det ovanligt: de allra flesta muslimska äktenskap består av en man och en kvinna.
+Nej, inte ens i hela den muslimska världen. Turkiet avskaffade det 1926 och Tunisien förbjöd det helt 1956, medan länder som Egypten och Marocko tillåter det men reglerar det i lag. I Sverige är månggifte förbjudet i lag, och en muslim som bor här är bunden av landets civilrätt. Även där flergiftet är lagligt är det ovanligt: de allra flesta muslimska äktenskap består av en man och en kvinna.

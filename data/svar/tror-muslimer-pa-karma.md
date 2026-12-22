@@ -21,7 +21,7 @@ faq:
   - q: "Kan goda gärningar utplåna dåliga i islam?"
     a: "Ja. Genom uppriktig ånger (*tawba*) och goda handlingar kan synder förlåtas helt. Till skillnad från karma är utgången aldrig automatisk, utan beror på Guds barmhärtighet."
   - q: "Straffas man redan i detta liv för sina handlingar?"
-    a: "Ibland prövas människan redan här, men den fulla räkenskapen sker i livet efter detta. Lön och straff är knutna till domedagen, inte till en mekanisk återbetalning."
+    a: "Ibland prövas människan redan här, men den fulla räkenskapen hålls i livet efter detta. Lön och straff är knutna till domedagen, inte till en mekanisk återbetalning."
 sources:
   - name: "Koranen 23:99–100"
     url: "https://quran.com/23/99-100?translations=48"
@@ -44,16 +44,16 @@ related:
 **Nej, muslimer tror inte på karma.** Islam avvisar tanken på en opersonlig kosmisk lag som av sig själv vedergäller människans handlingar genom ständig återfödelse. I stället utgår islam från *tawhīd*, Guds absoluta enhet: varje gärning vägs och vedergälls av Gud (*Allāh*) själv på domedagen, efter ett enda jordeliv, och dörren till ånger står öppen så länge människan lever.
 
 ## Vad betyder karma, och varför avvisar islam tanken?
-Ordet *karma* är sanskrit och betyder helt enkelt "handling" eller "gärning", av roten *kr*, "att göra". Läran är central i de indiska religionerna (hinduism, buddhism, jainism och sikhism) och beskriver en opersonlig morallag av orsak och verkan: goda och onda handlingar får konsekvenser som följer själen genom *samsara*, kretsloppet av födelse, död och återfödelse, tills den till slut befrias (*moksha* eller *nirvana*). Islam förkastar själva utgångspunkten. Det finns ingen självgående mekanism som dömer i universum, och ingen själ som vandrar vidare för att kvitta gamla skulder. Domen tillhör i stället Gud, *al-Hakam* (Domaren), vars vetande och vilja (*qadar*) omfattar varje skeende.
+Ordet *karma* är sanskrit och betyder helt enkelt "handling" eller "gärning", av roten *kr*, "att göra". Läran är central i de indiska religionerna (hinduism, buddhism, jainism och sikhism) och beskriver en opersonlig morallag av orsak och verkan: goda och onda handlingar får konsekvenser som följer själen genom *samsara*, kretsloppet av födelse, död och återfödelse, tills den till slut befrias (*moksha* eller *nirvana*). Islam förkastar redan utgångspunkten: i universum finns ingen självgående mekanism som dömer, och ingen själ vandrar vidare för att kvitta gamla skulder. Domen tillhör Gud, *al-Hakam* (Domaren), vars vetande och vilja (*qadar*) omfattar allt som sker.
 
 ## Hur ser islam på gärningar och deras lön?
-Islam har en egen lära om gärningarnas lön, men den heter *jazāʾ* (vedergällning) och fungerar helt annorlunda. Varje handling, hur liten den än är, antecknas av de två skrivande änglarna (*kirām al-kātibīn*) och vägs på vågen (*al-mīzān*) på Räkenskapens dag. Tron på domedagen och tron på ödet (*qadar*) hör båda till islams sex trosartiklar. Enligt Koranen faller ingenting utanför denna räkenskap:
+Islam har en egen lära om gärningarnas lön. Den heter *jazāʾ* (vedergällning) och skiljer sig helt från karma. Varje handling, hur liten den än är, antecknas av de två skrivande änglarna (*kirām al-kātibīn*) och vägs på vågen (*al-mīzān*) på Räkenskapens dag. Tron på domedagen och tron på ödet (*qadar*) hör båda till islams sex trosartiklar. Enligt Koranen faller ingenting utanför denna räkenskap:
 
 > Den Dagen skall människorna stiga fram i spridda skaror för att se sina handlingar. Och den som har gjort så litet som ett stoftkorns vikt av gott skall se det, och den som har gjort så litet som ett stoftkorns vikt av ont skall se det.
 > — Koranen 99:6–8
 
 ## Tror muslimer på återfödelse?
-Karma kan inte fungera utan *samsara*, själens återfödelse i nya kroppar. Här går islam rakt motsatt väg: människan lever ett enda jordeliv, följt av graven och mellantillståndet (*barzakh*), och därefter kroppslig uppståndelse och dom. Den döende som ångrar sig och ber att få återvända och göra det goda han försummat får nej:
+Karmaläran förutsätter *samsara*, själens återfödelse i nya kroppar. Islam lär tvärtom att människan lever ett enda jordeliv, följt av graven och mellantillståndet (*barzakh*), och därefter kroppslig uppståndelse och dom. Den döende som ångrar sig och ber att få återvända och göra det goda han försummat får nej:
 
 > Herre! Låt mig få återvända, ja, låt mig få återvända [till livet], så att jag får göra rätt, där jag [förut] försummade det!
 > — Koranen 23:99–100
@@ -64,12 +64,12 @@ Någon andra chans ges inte. Ingen själ bär heller en annans börda, och ingen
 > — Koranen 53:38–39
 
 ## Kan man arbeta bort dålig karma i islam?
-I karmaläran kommer följden automatiskt och oåterkalleligt, som en naturlag. I islam är ingen utgång mekanisk. Allt beror på Guds barmhärtighet. Uppriktig ånger (*tawba*) kan radera en synd helt, och goda gärningar utplånar onda. Om dem som ångrar sig, tror och handlar rätt säger Koranen:
+I karmaläran kommer följden automatiskt och oåterkalleligt, som en naturlag. I islam finns ingen sådan automatik, utan allt beror på Guds barmhärtighet. Uppriktig ånger (*tawba*) kan radera en synd helt, och goda gärningar utplånar onda. Om dem som ångrar sig, tror och handlar rätt säger Koranen:
 
 > I stället för deras dåliga handlingar skall Gud sätta goda handlingar, därför att Gud är ständigt förlåtande, barmhärtig.
 > — Koranen 25:70
 
-Dessutom avgörs en handlings värde av avsikten (*niyya*). Profeten Muhammed sade: "Handlingarna [bedöms] endast efter avsikterna" (Sahīh al-Bukhārī 1). En mekanisk lag kan inte bedöma vad som rör sig i ett hjärta, men det kan en allvetande och barmhärtig Domare. Karma känner ingen förlåtelse; Guds dörr till ånger står öppen ända till sista andetaget.
+Dessutom avgörs en handlings värde av avsikten (*niyya*). Profeten Muhammed sade: "Handlingarna [bedöms] endast efter avsikterna" (Sahīh al-Bukhārī 1). En opersonlig lag kan inte bedöma vad som rör sig i ett hjärta, men det kan en allvetande och barmhärtig Domare. I karmaläran finns ingen förlåtelse, men hos Gud står dörren till ånger öppen ända till sista andetaget.
 
-## Men stämmer det inte att "det man sår får man skörda"?
-Många använder ordet karma löst, i betydelsen "som man bäddar får man ligga". Så långt håller islam med: Gud låter ingen god gärning gå förlorad och ingen orätt passera ostraffad. Men likheten är ytlig. I islam kommer vedergällningen från en personlig, allvetande och barmhärtig Gud, den är knuten till detta enda liv och nästa värld, och den kan mildras av ånger. Den föds inte ur ett opersonligt kretslopp av återfödelser.
+## Stämmer det inte att "som man sår får man skörda"?
+Många använder ordet karma löst, i betydelsen "som man bäddar får man ligga". Så långt håller islam med: Gud låter ingen god gärning gå förlorad och ingen orätt passera obemärkt. Men likheten är ytlig. I islam kommer vedergällningen från en personlig, allvetande och barmhärtig Gud och inte ur ett opersonligt kretslopp av återfödelser. Den är knuten till detta enda liv och till nästa värld, och den kan mildras av ånger.

@@ -16,7 +16,7 @@ import Base from "../../layouts/Base.astro";
 import { getArticles } from "../../lib/articles";
 import { requireBySlug } from "../../lib/content-refs";
 import { FAKTA_ART, FAKTA_IMAGE_BY_SVAR, FAKTA_SLUGS } from "../../lib/fakta";
-import { readingMinutes } from "../../lib/format";
+import { readingMinutes, swedishQuotes } from "../../lib/format";
 import { answerSection, svarSeoMetadata } from "../../lib/svar";
 import { pillarBySvar } from "../../lib/svar-fordjupning";
 import { figureJsonLd } from "../../lib/inline-images";
@@ -68,7 +68,9 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { entry, related, essays, pillar } = Astro.props;
 const { data } = entry;
-const seo = svarSeoMetadata(entry.id, { title: data.title, description: data.description });
+const seo = svarSeoMetadata(entry.id, { title: data.title, description: swedishQuotes(data.description) });
+// Frontmatter never passes through smartypants; see swedishQuotes.
+const faq = (data.faq ?? []).map(({ q, a }) => ({ q: swedishQuotes(q), a: swedishQuotes(a) }));
 const { Content, headings } = await render(entry);
 const url = `${SITE_URL}/svar/${entry.id}/`;
 const sourceItems = (data.sources ?? []).map((s) => ({
@@ -143,7 +145,7 @@ const jsonLd: Record<string, unknown>[] = [
 		{ name: data.title, url },
 	]),
 ];
-if (data.faq && data.faq.length > 0) jsonLd.push(faqPageJsonLd(data.faq));
+if (faq.length > 0) jsonLd.push(faqPageJsonLd(faq));
 // The photographs set inside the answer, each with its licence and credit.
 jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 ---
@@ -220,9 +222,9 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 				</p>
 			)}
 
-			{data.faq && data.faq.length > 0 && (
+			{faq.length > 0 && (
 				<ArticleSection class="svar-faq" id="svar-faq-rubrik" title="Vanliga frågor">
-					<DefinitionList items={data.faq} />
+					<DefinitionList items={faq} />
 				</ArticleSection>
 			)}
 

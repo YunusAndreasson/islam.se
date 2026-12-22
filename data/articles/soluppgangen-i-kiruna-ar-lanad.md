@@ -3,16 +3,16 @@ title: "Soluppgången i Kiruna är lånad"
 publishedAt: "2026-12-19T00:17:17.952Z"
 wordCount: 2423
 qualityScore: 8.5
-description: "Enligt Kirunas bönetabell går solen upp klockan 11.23 den 21 december, mitt i polarnatten. Klockslaget är hämtat längre söderut. Av dagens sex tider följer bara en av solens gång över Kiruna, och fajr bestäms av samma regel som i Stockholm."
+description: "Enligt Kirunas bönetabell går solen upp klockan 11.23 den 21 december, mitt i polarnatten. Klockslaget är hämtat längre söderut. Bara en av dagens sex tider bestäms av solens gång över Kiruna, och för fajr gäller samma regel som i Stockholm."
 imageAlt: "En far och hans son står i snön uppe på ett fjäll en mulen, mörkblå middag, sedda bakifrån nästan som siluetter. Fadern har vanten på sonens axel, och sonen tittar upp mot honom. Nedanför lyser gatlyktorna i en stad, och lågt i söder syns ett svagt rosa sken där solen passerar under horisonten."
 imageCaption: "Middag den 21 december. Solen går inte upp, men tiden för ẓuhr kommer ändå. Illustration."
 category: "Skapelsen"
 ---
-Den 21 december 2026, vid vintersolståndet, står sex tider i islam.se:s bönetabell för Kiruna – fajr 08.01, soluppgång 11.23, ẓuhr 11.38, ʿaṣr 11.41, maghrib 11.52 och ʿishāʾ 15.13. Fem av dem anger när man ska be. Den sjätte, soluppgången, kan vem som helst kontrollera genom att titta ut genom fönstret.
+Den 21 december 2026, vid vintersolståndet, står sex tider i islam.se:s bönetabell för Kiruna – fajr 08.01, soluppgång 11.23, ẓuhr 11.38, ʿaṣr 11.41, maghrib 11.52 och ʿishāʾ 15.13. Fem av dem anger när man ska be. Den sjätte, soluppgången, kan vem som helst kontrollera med en blick genom fönstret.
 
 Klockan 11.23 går ingen sol upp över Kiruna. Enligt den beräkning som tabellen bygger på stannar solen under horisonten från den 10 december till nyårsafton, tjugotvå dygn i sträck.[^1] Vid middagstid står solskivans mitt en dryg grad under horisonten. Himlen i söder ljusnar en stund och mörknar sedan igen.
 
-Klockslaget går ändå att räkna fram. I adhan, ett programbibliotek med öppen källkod, kan vem som helst följa uträkningen steg för steg. Tabellen består varken av sex mätningar eller av sex påhitt. En del av tiderna följer av astronomin, andra av överenskommelser som någon har skrivit in i programmet. Frågan är vad som skiljer en sådan överenskommelse från rent godtycke.
+Klockslaget går ändå att räkna fram. I adhan, det programbibliotek med öppen källkod som tabellen bygger på, kan man följa uträkningen steg för steg. En del av tiderna följer av astronomin, andra av överenskommelser som någon har skrivit in i programmet. Frågan är vad som skiljer en sådan överenskommelse från rent godtycke.
 
 ## Varje tid var något man såg
 
@@ -48,7 +48,7 @@ Där det hos Bernström heter "i bestämda banor" står *bi-ḥusbān*, enligt b
 
 ## En dag på tjugonio minuter
 
-När solskivans övre kant syns vid horisonten står solens mitt 0,833 grader under den: en halv solskiva plus ljusets brytning i luften. Soluppgång och maghrib räknas fram som de ögonblick då solen står så högt. Under polarnatten når solen aldrig så högt i Kiruna, och ekvationen saknar lösning.
+När solskivans övre kant syns vid horisonten står solens mitt 0,833 grader under den, vilket motsvarar en halv solskiva plus ljusets brytning i luften. Soluppgång och maghrib räknas fram som de ögonblick då solen står på den höjden. Under polarnatten når den aldrig dit i Kiruna, och ekvationen saknar lösning.
 
 Då söker sig programmet söderut längs samma längdgrad, en halv breddgrad i taget, ungefär 55 kilometer. Så snart det hittar en plats där solen går upp och ned både i dag och i morgon stannar det. Metoden heter Aqrab al-Balad, närmaste ort. Den 21 december räcker det med ett steg, till 67,36 grader nordlig bredd. Där går solen upp 11.22.37 och ned 11.51.37, en dag på tjugonio minuter. Avrundat blir det tabellens 11.23 och 11.52.[^11]
 
@@ -64,7 +64,7 @@ Natten räknas från maghrib till nästa soluppgång: 23 timmar och 31 minuter. 
 
 ![Diagram över natten mellan den 21 och 22 december i Kiruna, från maghrib 11.52 till soluppgång 11.23, delad i sju lika delar. ʿIshāʾ ligger vid slutet av den första delen, 15.13, och fajr vid början av den sista, 08.01. Vinklarna hade gett 16.48 och 06.15.](../../apps/web/src/assets/images/egna/kiruna-natten-i-sjundedelar.webp "Natten mellan den 21 och 22 december 2026 i Kiruna, delad i sju. Ingen av de två tiderna följer vinkeln.")
 
-Även i Stockholm är det sjundedelen som avgör när fajr infaller. Den 21 december ger 18-gradersvinkeln 06.02 och sjundedelen 06.10, och i tabellen står 06.10. Inte en enda dag under 2025 avgjorde vinkeln fajr i Stockholm eller Göteborg. Bara i Malmö gjorde den det, under 106 dagar från den 29 oktober till den 11 februari.[^15] Sjundedelen används alltså långt utanför polarnatten.
+Även i Stockholm är det sjundedelen som avgör när fajr infaller. Den 21 december ger 18-gradersvinkeln 06.02 och sjundedelen 06.10, och i tabellen står 06.10. Inte en enda dag under 2025 avgjorde vinkeln fajr i Stockholm eller Göteborg. Bara i Malmö gjorde den det, under 106 dagar från den 29 oktober till den 11 februari.[^15] Sjundedelen används alltså inte bara under polarnatten.
 
 Den lånade dagen ersätter ett tecken som saknas, medan sjundedelen får gå före ett tecken som finns. För fajr ger den ett senare klockslag, som ryms inom bönetiden men inte är avsett att ange när fastan börjar. För ʿishāʾ ger den ett tidigare. Klockan 15.13 återstår enligt vinkeln drygt en och en halv timme innan aftonrodnaden slocknar, och den som börjar be ʿishāʾ medan något av rodnaden finns kvar ska enligt al-Shāfiʿī be bönen på nytt.[^16] Klockslaget 15.13 anger när nattens första sjundedel tar slut, och 16.48 är beräknat för den lånade breddgraden. Inget av dem visar när aftonrodnaden faktiskt slocknar över Kiruna.
 
@@ -76,7 +76,7 @@ Tiden för ẓuhr slutar enligt ash-Shīrāzī "när varje tings skugga har bliv
 
 ![Diagram med en stav och dess skugga vid middagstid den 21 december. I Mecka är middagsskuggan lika lång som staven, och ʿaṣr kommer när skuggan är dubbelt så lång. I Stockholm är middagsskuggan 7,9 stavlängder, och ʿaṣr kommer vid 8,9. I Kiruna står solen under horisonten och ingen skugga faller.](../../apps/web/src/assets/images/egna/middagsskuggan-21-december.webp "Enligt shāfiʿī-regeln kommer ʿaṣr när skuggan har vuxit med en stavlängd utöver middagsskuggan. I Kiruna finns ingen middagsskugga att lägga till.")
 
-I Kiruna den 21 december finns ingen skugga att utgå från. Ändå ger formeln på den lånade breddgraden 11.43.55, men andra dagar blir svaret orimligt. Den 9 januari 2026 satte programmet ʿaṣr i Kiruna till 04.28, långt före ẓuhr.[^19]
+I Kiruna den 21 december finns ingen skugga att utgå från. På den lånade breddgraden ger formeln visserligen 11.43.55, men andra dagar blir svaret orimligt. Den 9 januari 2026 satte programmet ʿaṣr i Kiruna till 04.28, långt före ẓuhr.[^19]
 
 Sedan november 2026 har islam.se därför en egen regel för ʿaṣr. Står middagssolen lägre än en grad söker man sig söderut till närmaste breddgrad där den står minst tre grader över horisonten. Där räknar man ut hur stor del av eftermiddagen, från ẓuhr till maghrib, som har gått när det är dags för ʿaṣr, och lika stor del låter man gå i Kiruna. Den 21 december ger det 11.41.
 
@@ -105,11 +105,9 @@ Al-Mutawallī lånar den tid det tar för aftonrodnaden att försvinna och räkn
 
 Den tredje invändningen kommer från en del av de ḥanafī-lärda, som fick en fråga från Bulghār vid Volga, där det under årets kortaste nätter gryr innan aftonrodnaden har slocknat. Ett av svaren står i handboken *Nūr al-īḍāḥ*, som en regel för ʿishāʾ och witr: "Den som inte finner deras tid är inte ålagd dem."[^25] Då finns det inte heller någon tid att uppskatta. Ibn al-Humām, som tillhörde samma skola, invände: "Att tiden saknas är att kännetecknet saknas." De fem bönerna har föreskrivits "som en allmän lag för folket i alla horisonter", och plikten "faller inte bort när de saknas".[^26]
 
-Den fjärde invändningen gäller den som räknar. Enligt shāfiʿī-skolan får den stjärnkunnige själv rätta sig efter den tid han räknat fram, men ingen annan ska följa hans beräkning.[^27] I dag ber många efter en tabell som har räknats fram av någon de aldrig har träffat. Men på samma sida svarar an-Nawawī att man får rätta sig efter en pålitlig muezzin som känner bönetiderna, och al-Bandanījī tillägger: "Det är kanske muslimernas enighet."[^28] I de stora moskéerna var det ett ämbete att hålla reda på tiderna. På 1300-talet bestämde Ibn ash-Shāṭir bönetiderna vid Umayyadmoskén i Damaskus med hjälp av astronomin, och hans kollega al-Khalīlī räknade fram tabellerna för stadens breddgrad.[^29]
+Den fjärde invändningen gäller den som räknar. Enligt shāfiʿī-skolan får den stjärnkunnige själv rätta sig efter den tid han räknat fram, men ingen annan ska följa hans beräkning.[^27] I dag ber många efter en tabell som har räknats fram av någon de aldrig har träffat. På samma sida skriver an-Nawawī dock att man får rätta sig efter en pålitlig muezzin som känner bönetiderna, och al-Bandanījī tillägger: "Det är kanske muslimernas enighet."[^28] I de stora moskéerna var det ett ämbete att hålla reda på tiderna. På 1300-talet bestämde Ibn ash-Shāṭir bönetiderna vid Umayyadmoskén i Damaskus med hjälp av astronomin, och hans kollega al-Khalīlī räknade fram tabellerna för stadens breddgrad.[^29]
 
-För att kunna lita på den som räknar behöver man veta vem han är och hur han räknar. Reglerna i adhan har namn och går att pröva, och på metodsidan redovisar islam.se sin egen regel för ʿaṣr. Det gör ingen programmerare till muezzin, och grunden för uppskattningen är fortfarande hadithen. Men den som vill kan följa beräkningen fram till den punkt där någon har valt en regel framför en annan, och där fråga vad valet grundas på.
-
-Man kan känna till var mätningen slutar och överenskommelsen börjar utan att tvivla på bönetiderna.
+För att kunna lita på den som räknar behöver man veta vem han är och hur han räknar. Reglerna i adhan har namn och går att pröva, och på metodsidan redovisar islam.se sin egen regel för ʿaṣr. Det gör ingen programmerare till muezzin, och grunden för uppskattningen är fortfarande hadithen. Men den som vill kan följa beräkningen fram till den punkt där någon har valt en regel framför en annan, och där fråga vad valet grundas på. Att känna till var mätningen slutar och överenskommelsen börjar behöver inte leda till tvivel på bönetiderna.
 
 ## Klockan 11.52
 

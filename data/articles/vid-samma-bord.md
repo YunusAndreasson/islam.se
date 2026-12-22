@@ -3,46 +3,46 @@ title: "Kan man vara norrlänning och pianist?"
 publishedAt: "2026-08-05T21:42:45.394Z"
 wordCount: 2960
 qualityScore: 8.6
-description: "Ingen skulle ställa den frågan, men om svensk och muslim ställs den gång på gång, som om tron gick i blodet. Sverige lagstiftade i mer än trehundra år om tro som medborgerlig gemenskap, medan islams grundtexter avskaffade härkomst som grund för rang. Misstanken skapar till sist den grupp den varnar för."
+description: "Frågan låter orimlig, men om svensk och muslim ställs den gång på gång, som om tron gick i blodet. I mer än trehundra år lagstiftade Sverige om tro som medborgerlig gemenskap, medan islams grundtexter avskaffade härkomst som grund för rang. Den ständiga misstanken bidrar dessutom till de parallella gemenskaper den varnar för."
 audioFile: "vid-samma-bord.mp3"
 audioDuration: 1194
 imageAlt: "I omklädningsrummet i en ishall står en skäggig pappa med vit kalott under jackans luva på knä och drar åt snörena på sin sons skridsko med båda händerna. Pojken sitter på bänken i full hockeyutrustning och gäspar stort bakom hjälmgallret, och bredvid honom ångar en pappmugg med kaffe."
 imageCaption: "Klockan sex en lördagsmorgon i ishallen. Skridskorna ska sitta hårt."
 category: "Samhälle"
 ---
-Kan man vara svensk och muslim? Frågan återkommer i svensk offentlighet så regelbundet att den knappt längre behöver något att haka upp sig på. Den ställs i tidningar, i partiprogram, i kommentarsfält, ibland vänligt och ibland inte, men alltid med samma underförstådda premiss: att svaret är osäkert, att det behöver utredas, att någon någonstans måste redovisa bevis.
+Kan man vara svensk och muslim? Frågan återkommer så regelbundet i svensk offentlighet att den knappt längre behöver någon anledning. Den ställs i tidningar, partiprogram och kommentarsfält, ibland vänligt och ibland inte, men alltid som om svaret vore osäkert och måste utredas, och som om någon vore skyldig att lägga fram bevis.
 
-Frågan är fel ställd, och felet är mer upplysande än svaret. Svenskhet är antingen en rättslig ställning, medborgarskap reglerat i lag, eller en kulturell hemhörighet som ingen myndighet utfärdar. Islam är en trosbekännelse. Att fråga om de är förenliga är som att fråga om man kan vara norrlänning och pianist.
+Frågan är fel ställd. Svenskhet är antingen en rättslig ställning, medborgarskap reglerat i lag, eller en kulturell hemhörighet som ingen myndighet kan intyga. Islam är en trosbekännelse. Att fråga om de är förenliga är som att fråga om man kan vara norrlänning och pianist.
 
-Men under kategorimisstaget ligger en bättre fråga: varför uppfattar ett av Europas mest sekulariserade länder envist en tro som ett ärftligt drag?
+Men kategorimisstaget väcker en bättre fråga: varför uppfattar ett av Europas mest sekulariserade länder så envist en tro som ett ärftligt drag?
 
 ## Det gudlösa folkets teologi
 
-Ett samhälle som förklarat tron privat och betydelselös borde rimligen ha svårt att uppfatta en trosbekännelse som något man föds in i. Om religion inte spelar roll, varför skulle det spela roll vilken religion någon har? Ändå är det just detta svensk forskning beskriver. Diskrimineringsombudsmannens kunskapsöversikt över svensk forskning 2000–2011 konstaterar att muslimer i allt högre grad uppfattas som ett *folk* och islam allt mindre som en lära: individer tillskrivs en härkomst utifrån hudfärg eller religiösa symboler, och misstron riktas mot folkgruppen, inte mot trossatserna.[^1] Man behöver inte tro på något för att bli betraktad som muslim. Det räcker med ett namn på en jobbansökan som aldrig besvaras.
+Ett samhälle som har förklarat tron för en betydelselös privatsak borde rimligen ha svårt att uppfatta den som något man föds in i. Om religionen inte spelar någon roll borde det inte heller spela någon roll vilken religion någon har. Ändå är det detta som sker, att döma av forskningen. Diskrimineringsombudsmannens kunskapsöversikt över svensk forskning 2000–2011 konstaterar att muslimer i allt högre grad uppfattas som ett folk och islam allt mindre som en lära. Individer tillskrivs en härkomst utifrån hudfärg eller religiösa symboler, och misstron riktas mot folkgruppen, inte mot trossatserna.[^1] Man behöver inte tro på något för att bli betraktad som muslim. Det räcker med ett namn på en jobbansökan som sedan aldrig besvaras.
 
-David Thurfjell har satt ord på företeelsen: svenskar är inte religionslösa, de är postlutherska. De bär en oreflekterad luthersk kulturform som blivit så självklar att den upphört att synas som form. Därför framstår all synlig religiositet som främmande, som något andra har.[^2] Grace Davie har beskrivit samma sak i två spegelvända formler: att tro utan att tillhöra, och att tillhöra utan att tro.[^3] Sverige har landat i det senare. Kyrkan står kvar som kulturarv medan tron har lämnat den, och en tillhörighet utan innehåll är svår att förklara. Man betalar kyrkoavgiften i åratal och tvekar först när ett barn frågar varför. Då blir den lätt något man ärver.
+Enligt David Thurfjell är svenskarna inte religionslösa utan postlutherska. De präglas av en luthersk kultur som har blivit så självklar att de inte längre lägger märke till den. Därför framstår all synlig religiositet som främmande, som något andra har.[^2] Grace Davie har två spegelvända formler för saken: att tro utan att tillhöra och att tillhöra utan att tro.[^3] Sverige har hamnat i det senare. Kyrkan finns kvar som kulturarv medan tron har försvunnit ur den, och en tillhörighet utan innehåll är svår att förklara. Man betalar kyrkoavgiften i åratal och tvekar först när ett barn frågar varför. Då är det lätt att se tillhörigheten som ett arv.
 
-Ellen Key hade sett det långt tidigare:
+Om fosterlandskärleken skrev Ellen Key långt tidigare:
 
 > Världens fosterlandskärlek är stark just emedan den är folkets religion.[^4]
 
-Den sekuläre som försvarar folket mot tron försvarar själv en tro; han har bara slutat kalla den så.
+I så fall försvarar också den sekuläre en tro när han försvarar folket mot tron, även om han har slutat kalla den så.
 
 ## Ett juridiskt spöke
 
-Det svenska arvet ligger närmare i tiden än de flesta tror. I mer än tre hundra år lagstiftade Sverige om trosgemenskap som medborgerlig gemenskap. Örebro religionsstadga 1617 föreskrev landsförvisning och arvsförlust för den som gick över till katolicismen. År 1624 avrättades Zacharias Anthelius, borgmästare i Södertälje, och kungliga sekreteraren Göran Bähr på Stortorget för att de i sin ungdom hade konverterat.[^5] Judereglementet 1782 tillät judar att bo i tre städer, begränsade deras yrkesval, förbjöd dem att delta i val av riksdagsmän och att gifta sig utanför den egna gruppen.[^6] Gustav III:s toleransedikt tillät katolsk gudstjänst men förbjöd svenska medborgare att delta i den.
+Det svenska religionstvånget ligger inte så långt tillbaka i tiden som många tror. I mer än trehundra år lagstiftade Sverige om trosgemenskap som medborgerlig gemenskap. Örebro religionsstadga 1617 föreskrev landsförvisning och arvsförlust för den som gick över till katolicismen. År 1624 avrättades Zacharias Anthelius, borgmästare i Södertälje, och kungliga sekreteraren Göran Bähr på Stortorget för att de i sin ungdom hade konverterat.[^5] Judereglementet 1782 tillät judar att bo i tre städer, begränsade deras yrkesval och förbjöd dem att delta i val av riksdagsmän och att gifta sig utanför den egna gruppen.[^6] Gustav III:s toleransedikt tillät katolsk gudstjänst men förbjöd svenska medborgare att delta i den.
 
-Man ska vara noggrann här. Medborgarskapet som sådant villkorades inte av bekännelse. Villkoren låg någon annanstans, och de vägde tyngre: bekännelsetillhörigheten var i princip obligatorisk, och behörigheten till offentligt ämbete var konfessionsbunden enligt 1809 års regeringsform. Från 1860 kunde man lämna Svenska kyrkan, men bara i sidled, in i ett annat godkänt kristet samfund. Man kunde byta kyrka; man kunde inte kliva ut ur bekännelseordningen. Rätten att inte tillhöra något alls kom först med religionsfrihetslagen, som trädde i kraft den 1 januari 1952.[^7] Och ända fram till 1996 blev den som förvärvade svenskt medborgarskap och var evangelisk-luthersk automatiskt medlem i Svenska kyrkan, utan någon egen handling.
+Medborgarskapet som sådant villkorades visserligen inte av bekännelsen, men andra villkor vägde tyngre. Att tillhöra bekännelsen var i princip obligatoriskt, och enligt 1809 års regeringsform var behörigheten till offentliga ämbeten konfessionsbunden. Från 1860 kunde man lämna Svenska kyrkan, men bara för ett annat godkänt kristet samfund. Rätten att inte tillhöra något alls kom först med religionsfrihetslagen, som trädde i kraft den 1 januari 1952.[^7] Och ända fram till 1996 blev den som förvärvade svenskt medborgarskap och var evangelisk-luthersk automatiskt medlem i Svenska kyrkan, utan någon egen handling.
 
-Sverige övergav ordningen där tro och medborgerlig ställning hängde ihop för mindre än ett människoliv sedan. Den som i dag kräver trosbevis av en svensk muslim ställer därför ingen invandringsfråga utan väcker ett spöke ur en ordning det egna landet avskaffade – och avskaffade därför att den var oförenlig med just det medborgarskap kravet säger sig försvara. Det finns svenskar i livet som är födda innan rätten att inte tillhöra något alls fanns.
+För mindre än ett människoliv sedan övergav Sverige alltså den ordning där tro och medborgerlig ställning hängde ihop. Det finns svenskar i livet som är födda innan man hade rätt att stå utanför alla samfund. Den som i dag kräver trosbevis av en svensk muslim ställer därför ingen invandringsfråga utan väcker ett spöke till liv, en ordning som det egna landet avskaffade därför att den var oförenlig med det medborgarskap som kravet sägs försvara.
 
-Gällande lag känner ingen sådan kategori. Enligt medborgarskapslagen förvärvas medborgarskap vid födelsen, genom adoption, anmälan eller ansökan, och naturalisationskraven rör hemvist och hederligt levnadssätt.[^8] Ingen bestämmelse rör tro. Kapitlet är inte stängt: den pågående medborgarskapsreformen med förslag om längre hemvisttid, språk- och samhällsprov samt skärpta krav på levnadssätt aktualiserar samma fråga i ny form. Vad ett samhälle kräver som bevis på tillhörighet är alltid ett svar på frågan vad tillhörighet är.
+Gällande lag ställer inget sådant krav. Enligt medborgarskapslagen förvärvas medborgarskap vid födelsen, genom adoption, anmälan eller ansökan, och naturalisationskraven rör hemvist och hederligt levnadssätt.[^8] Ingen bestämmelse rör tro. Men genom den pågående medborgarskapsreformen, med förslag om längre hemvisttid, språk- och samhällsprov samt skärpta krav på levnadssätt, har frågan kommit tillbaka i ny form. När ett samhälle bestämmer vilka bevis på tillhörighet det kräver, svarar det också på frågan vad tillhörighet är.
 
 ## Ett vägrat giftermål
 
-Anklagelsen lyder ofta att islam är ett främmande folks religion, något arabiskt, importerat, blodsburet. Det är en märklig anklagelse att rikta mot just denna tradition: islams grundtexter avskaffar uttryckligen härkomst som grund för rang.
+Ofta heter det att islam är ett främmande folks religion, något arabiskt och importerat som går i blodet. Det är en märklig anklagelse mot en tradition vars grundtexter uttryckligen avskaffar härkomst som grund för rang.
 
-I al-Qurtubis kommentar till al-Hujurat 49:13 återges flera berättelser om versens uppenbarelseanledning. En av dem, återgiven via Abu Dawuds *al-Marasil* och alltså med avbruten kedja, gäller Abu Hind. Profeten ﷺ befallde Banu Bayada att gifta bort en av sina kvinnor med honom. Deras svar kom utan omskrivningar:
+I al-Qurtubis kommentar till al-Hujurat 49:13 återges flera berättelser om varför versen uppenbarades. En av dem, som återges via Abu Dawuds *al-Marasil* och alltså har en avbruten kedja, gäller Abu Hind. Profeten ﷺ befallde Banu Bayada att gifta bort en av sina kvinnor med honom. De svarade utan omskrivningar:
 
 > Ska vi gifta bort våra döttrar med våra frigivna slavar?[^9]
 
@@ -50,72 +50,68 @@ Då kom versen:
 
 > Människor! Vi har skapat er av en man och en kvinna och gjorde er sedan till folkslag och stammar för att ni skall lära känna varandra. Den ärorikaste av er hos Allah är den gudfruktigaste.[^10]
 
-Al-Qurtubi anför också andra tillfällen: Thabit ibn Qays, och, enligt Ibn Abbas, Bilal när han kallade till bön från Kabas tak. Gemensamt för de tre är att versen varje gång kommer som en *rättelse*: någon har just rangordnat efter börd, och uppenbarelsen upphäver rangordningen. Normen formulerades alltså inte som en beskrivning av hur församlingen betedde sig, utan mot den. Avståndet mellan bud och praktik är därmed inget senare förfall: det finns med från första dagen, och budet är svaret på det.
+Al-Qurtubi nämner också andra tillfällen, ett som gäller Thabit ibn Qays och ett, enligt Ibn Abbas, då Bilal kallade till bön från Kabas tak. Alla tre gångerna har någon just rangordnat människor efter börd, och uppenbarelsen upphäver rangordningen. Budet beskrev alltså inte hur församlingen betedde sig utan rättade den. Avståndet mellan bud och praktik är därför inget senare förfall. Det fanns från första dagen, och budet kom som ett svar på det.
 
-Versen säger inte att folkslag och stammar är onda eller overkliga. Den säger att de är till för igenkännande, *li-taʿarafu*, inte för rangordning. Skillnaden mellan människor hör i Koranen till tecknen: "Och till Hans tecken hör skapelsen av himlarna och jorden och olikheterna i era tungomål och hudfärger."[^11] Härkomst finns; den bär bara ingen vikt i rangordningen.
+Versen säger inte att folkslag och stammar är onda eller overkliga. De är till för att människor ska lära känna varandra, *li-taʿarafu*, inte för att de ska rangordnas. Olikheterna mellan människor räknas i Koranen till Guds tecken: "Och till Hans tecken hör skapelsen av himlarna och jorden och olikheterna i era tungomål och hudfärger."[^11]
 
 Vid Mina, mitt under tashriq-dagarna, talade Profeten ﷺ från kamelryggen:
 
 > Er Herre är en, och er fader är en. Ingen arab har företräde framför en icke-arab, och ingen icke-arab framför en arab; ingen svart framför en röd och ingen röd framför en svart – utom genom gudsfruktan.[^12]
 
-Ali drog slutsatsen i vers: om människorna har någon ära från sitt ursprung att skryta med, så är den lera och vatten.[^13]
+Ali drog slutsatsen på vers: om människorna har något i sitt ursprung att skryta med, så är det lera och vatten.[^13]
 
 ## Jag känner ingen far i islam
 
-Tydligast blir normen där någon bryter mot den.
-
-Sa'd ibn Abi Waqqas – kurayshit, erövrare av Persien, en av de tio som fått paradiset utlovat – hamnade i ordväxling med Salman al-Farisi, persern som kommit till Medina som slav. Sa'd tog till det vapen som alltid låg närmast: "Räkna upp din härstamning, Salman!"
+Normen blir tydligast när någon bryter mot den. Sa'd ibn Abi Waqqas, kurayshit, erövrare av Persien och en av de tio som fått paradiset utlovat, hamnade i ordväxling med Salman al-Farisi, persern som hade kommit till Medina som slav. Sa'd tog till det vapen som alltid låg närmast till hands: "Räkna upp din härstamning, Salman!"
 
 Salman svarade:
 
 > Jag känner ingen far i islam – jag är Salman, islams son.[^14]
 
-Salman förnekar inte sin persiska börd; han förklarar den betydelselös för det frågan gällde. Och Umar gick, när saken nådde honom, längre än så: han sökte upp Sa'd och krävde att *han* skulle räkna upp sin härstamning. Sa'd bönföll honom vid Gud att slippa, och Umar vägrade lämna honom i fred förrän han gjort det.
+Salman förnekar inte sin persiska börd men menar att den saknar betydelse för det som frågan gällde. När saken nådde Umar gick han längre än så. Han sökte upp Sa'd och krävde att denne skulle räkna upp sin egen härstamning. Sa'd bad honom för Guds skull att få slippa, men Umar lämnade honom inte i fred förrän han hade gjort det.
 
-När perserna som följt Badhan in i islam frågade Profeten ﷺ vart de nu hörde, löd beskedet: "Ni är av oss och till oss – husets folk."[^15] Salman blev en av husets folk. Inget släktled, ingen naturalisationstid och ingen prövning av levnadssätt: bekännelsen räckte.
+När de perser som hade följt Badhan in i islam frågade Profeten ﷺ vart de nu hörde, svarade han: "Ni är av oss och till oss – husets folk."[^15] Också Salman blev en av husets folk. Det krävdes inget släktskap, ingen naturalisationstid och ingen prövning av levnadssättet. Bekännelsen räckte.
 
-Salman, islams son, är obekväm för båda sidor. Han besvärar var och en som gör svenskheten till ett pass. Han besvärar lika mycket muslimen som gör arabiskhet, turkiskhet eller somaliskhet till inträdesbiljett i den egna församlingen, eller som säger till en svensk konvertit att hon är muslim men inte riktigt av de våra. Svaret gäller alltså inte majoritetssamhället i första hand; det gäller varje tillhörighet som grundas i blod.
+Salman, islams son, är obekväm för båda sidor. Han besvärar den som gör svenskheten till ett pass men lika mycket den muslim som gör arabiskhet, turkiskhet eller somaliskhet till inträdesbiljett i den egna församlingen, eller som säger till en svensk konvertit att hon visserligen är muslim men inte riktigt en av de våra. Hans svar gäller varje tillhörighet som grundas på blod, inte i första hand majoritetssamhällets.
 
 ## Kalifens oro
 
-Normen mötte motstånd, och motståndet kom inifrån. Ordet *mawali*, de frigivna, är inget jämlikhetsord. Det namnger ett beroende: icke-araben knöts till en arabisk beskyddare och blev kvar i hans hushålls skugga. Under umayyaderna behöll man i praktiken skatten på icke-muslimer, jizya, även för konvertiter; araber gick före i understödslistorna, och giftermål över gränsen förblev känsligt. Det var i denna glipa mellan norm och praktik som shu'ubiyya-rörelsen föddes, den icke-arabiska kulturella motreaktion som skulle prägla abbasidisk litteratur i århundraden.
+Normen mötte motstånd inifrån. Ordet *mawali*, de frigivna, är inget jämlikhetsord utan betecknar ett beroende: icke-araben knöts till en arabisk beskyddare och blev kvar i skuggan av hans hushåll. Under umayyaderna fick i praktiken även konvertiter fortsätta att betala jizya, skatten på icke-muslimer. Araber gick före i understödslistorna, och giftermål mellan araber och icke-araber förblev en känslig sak. Ur klyftan mellan norm och praktik växte shu'ubiyya-rörelsen fram, den icke-arabiska kulturella motreaktion som skulle prägla den abbasidiska litteraturen i århundraden.
 
-Den mest berömda mawali-berättelsen förtjänar därför att läsas med öppna ögon. När kalifen Abd al-Malik ibn Marwan bad al-Zuhri räkna upp de religiösa auktoriteterna stad för stad, visade det sig att nästan alla var mawali. I Mecka Ata ibn Abi Rabah, i Basra Hasan al-Basri, i Medina Nafi, Maliks lärare. Kalifen utbrast: "Vid Gud, mawali kommer att leda araberna tills de predikar från predikstolarna medan araberna sitter under dem." Al-Zuhri svarade:
+Mot den bakgrunden ska man läsa den mest berömda berättelsen om mawali. När kalifen Abd al-Malik ibn Marwan bad al-Zuhri räkna upp de religiösa auktoriteterna stad för stad, visade det sig att nästan alla var mawali: i Mecka Ata ibn Abi Rabah, i Basra Hasan al-Basri och i Medina Nafi, Maliks lärare. Kalifen utbrast: "Vid Gud, mawali kommer att leda araberna tills de predikar från predikstolarna medan araberna sitter under dem." Al-Zuhri svarade:
 
 > De troendes ledare, detta är Guds sak och Hans religion – den som bevarar den råder, och den som förlorar den förnedras.[^16]
 
-Berättelsen bevisar inte att arabisk företrädesrätt saknades, utan att kalifen blev orolig – ett vittnesmål om en bestridd överhöghet, inte om dess frånvaro. Al-Zuhri medgav själv att kunskapen hade övertagits av mawali. Ibn Khaldun konstaterade långt senare att de som bar kunskapen till övervägande del var icke-araber.
+Berättelsen bevisar inte att araberna saknade företräde. Kalifens oro vittnar tvärtom om att överhögheten fanns och att den var bestridd. Al-Zuhri medgav själv att mawali hade övertagit kunskapen, och långt senare konstaterade Ibn Khaldun att de som bar den till övervägande del var icke-araber.
 
-Mönstret går igen: normen avskaffade härkomsten, samhället föll gång på gång tillbaka i den, och normen fortsatte att döma samhället. Detsamma gäller Sverige: ett samhälle kan avskaffa blodets ordning i lag och ändå bära den i vanan. Det är ingen anmärkning mot islam, utan mot den bekväma tanken att ett samhälle någon gång blir färdigt med frågan.
+Normen avskaffade rangordningen efter härkomst. Samhället föll gång på gång tillbaka i den men fortsatte att dömas efter normen. Också i Sverige kan blodets ordning vara avskaffad i lag och ändå leva kvar i vanan. Det är ingen anmärkning mot islam utan mot den bekväma tanken att ett samhälle någon gång blir färdigt med frågan.
 
-Ibn Khaldun visste varför den är seg: "Människan är ett barn av sedvana och det hon har blivit van vid. Hon är inte produkten av sin naturliga anlag och temperament."[^17] Han ogillade också det överdrivna sysslandet med avlägsna släktled, sådana som bara nås genom indicier och gissningar därför att tiden är lång: "att uppta människan med det som inte angår henne", som han skriver med hänvisning till Malik.[^18]
+Ibn Khaldun förklarar varför vanan är så seg: "Människan är ett barn av sedvana och det hon har blivit van vid. Hon är inte produkten av sin naturliga anlag och temperament."[^17] Han ogillade också att man ägnade sig för mycket åt avlägsna släktled, sådana som man bara når genom indicier och gissningar eftersom det har gått så lång tid. Det är "att uppta människan med det som inte angår henne", skriver han med hänvisning till Malik.[^18]
 
-## Vad kravet tillverkar
+## Vad kravet leder till
 
-Läsningen som följer är min, inte Ibn Khalduns, men den stöder sig på hans begrepp.
+Läsningen som följer är den här textens och inte Ibn Khalduns, men den stöder sig på hans begrepp *asabiyya*, gruppsammanhållning. Han härleder den ur blodsband men lika gärna ur skyddsförhållanden och förbund. Det är alltså relationer som skapar sammanhållningen, och blodsbandet är bara den vanligaste av dem.
 
-Ibn Khaldun härleder *asabiyya*, gruppsammanhållningen, ur blodsband, men lika gärna ur skyddsförhållanden och förbund. Sammanhållning byggs av relationer; blodet är bara det vanligaste materialet.
+Om detta stämmer får det en obehaglig följd för den som kräver trosbevis. En grupp vars tillhörighet ständigt är villkorad, och vars medlemmar oavsett medborgarskap, språk och födelseort får frågan om de egentligen hör hit, utvecklar med tiden en sammanhållning inåt. Ingen har valt den, utan den uppstår när en gräns dras runt gruppen. Man slutar rätta uttalet av sitt eget namn och söker sig till bordet där ingen frågar. Kravet på trosbevis sägs vara ett värn mot parallella gemenskaper men är ett av de säkraste sätten att skapa dem.
 
-Om detta stämmer följer något obehagligt för den som kräver trosbevis. En grupp som permanent behandlas som villkorligt tillhörig, vars medlemmar oavsett medborgarskap, språk och födelseort får frågan om de *egentligen* hör hit, utvecklar med tiden en sammanhållning inåt. Ingen har valt den; det är vad gruppgränser gör med människor. Man slutar rätta uttalet av sitt eget namn och söker sig till bordet där ingen frågar. Kravet på trosbevis utger sig för att vara ett värn mot parallella gemenskaper, och är ett av de säkraste sätten att tillverka dem.
-
-Ellen Key beskrev rörelsen från motsatt håll:
+Ellen Key beskrev hur det går till när kretsen i stället vidgas:
 
 > Ur blodsfrändskapen växer begreppet om en andlig stamförvantskap; ur denna växer känslan för äfven de icke befryndade, hvilka tillhöra samma folk.[^19]
 
-Kretsen vidgas, men rörelsen går lika lätt baklänges: ständigt tal om vilka som *inte* är av folket driver den andliga stamförvantskapen tillbaka mot blodsfrändskapen den växte ur.
+Men kretsen kan lika lätt krympa. Ständigt tal om vilka som inte hör till folket driver den andliga stamförvantskapen tillbaka mot den blodsfrändskap som den växte ur.
 
-Man kan hålla med om allt ovanstående och ändå invända mot bestämda lärosatser i islam: familjerätten, avfallet, könens ordning. Sådana invändningar handlar om lärosatser, inte om härkomst, och de har rätt att prövas i sak. Att avfärda varje kritik av islam som etnisk missläsning är i sig ett retoriskt grepp, och ett dåligt. Men gränsen går att urskilja, och den är oftast tydlig. Invändningen mot en lärosats efterfrågar argument, och argument kan bemötas. Misstanken mot en folkgrupp efterfrågar bevis på lojalitet och godtar inget svar som slutgiltigt; den är en dom som ständigt skjuts upp.
+Man kan hålla med om allt detta och ändå invända mot bestämda lärosatser i islam, om familjerätten, avfallet eller könens ordning. Sådana invändningar gäller inte härkomst, och de har rätt att prövas i sak. Att avfärda all kritik av islam som en etnisk missläsning är ett retoriskt grepp, och ett dåligt sådant. Men för det mesta är gränsen tydlig. Den som invänder mot en lärosats vill ha argument, och argument kan bemötas. Misstanken mot en folkgrupp kräver i stället bevis på lojalitet och godtar inget svar som slutgiltigt.
 
-Koranen ålägger den troende samma krav: "Allah förbjuder er inte att vara goda och rättvisa mot dem som inte krigar mot er på grund av er religion och inte driver ut er ur era hem."[^20] Och: "När ni yttrar er skall ni vara opartiska, även om det berör en nära anhörig."[^21] Rättvisa mot den som står utanför den egna gruppen är inte ett medgivande utan ett bud.
+Också på den troende ställer Koranen ett krav, att vara rättvis mot den som står utanför den egna gruppen: "Allah förbjuder er inte att vara goda och rättvisa mot dem som inte krigar mot er på grund av er religion och inte driver ut er ur era hem."[^20] Och: "När ni yttrar er skall ni vara opartiska, även om det berör en nära anhörig."[^21]
 
 ## Det osynliga folket
 
-Hur många muslimer finns i Sverige? Ingen vet. Uppskattningarna av hur många som identifierar sig som muslimer spänner från omkring 260 000 i SOM-institutets mätning 2019 till en halv miljon i en studie från 2020 och 810 000 i Pew Research Centers beräkning från 2017, en spridning på det tredubbla.[^22]
+Ingen vet hur många muslimer som finns i Sverige. Uppskattningarna går från omkring 260 000 i SOM-institutets mätning 2019 till en halv miljon i en studie från 2020 och 810 000 i Pew Research Centers beräkning från 2017. Den högsta siffran är tre gånger så stor som den lägsta.[^22]
 
 ```chart
 type: bars
 unit: personer
-caption: Uppskattningar av hur många i Sverige som identifierar sig som muslimer.
+caption: Uppskattningar av antalet muslimer i Sverige.
 source: SOM-institutets mätning 2019, en studie från 2020 och Pew Research Center 2017
 note: De tre talen mäter inte samma sak. De låga bygger på tro och självidentifikation, det höga på ursprungsland – spridningen är oenigheten om vad en muslim är, omräknad till statistik.
 data:
@@ -124,7 +120,7 @@ data:
   SOM-institutet, 2019: 260000
 ```
 
-Att siffran är okänd beror på att Sverige förbjöd religiös registrering. Det är en anständig ordning: staten vet inte vad medborgarna tror, därför att den beslutat att inte veta. Räkningen måste därför bli uppskattning, och varje sådan tvingas först välja vad en muslim är: den som bekänner sig, eller den som kommer från ett land där andra gör det. De låga siffrorna räknar tro, de höga räknar härkomst.[^23] Spridningen är alltså inget mätfel utan själva oenigheten om huruvida islam är en lära eller ett folk, omräknad till statistik. Gruppen rymmer dessutom så många språk, härkomster, klasser och sätt att praktisera att kategorin blir svår att hålla samman. Simon Sorgenfrei har visat att islams historia i Sverige mäts i mer än tusen år, inte i decennier.[^24]
+Att siffran är okänd beror på att det är förbjudet att registrera religion i Sverige. Det är en anständig ordning. Staten vet inte vad medborgarna tror, eftersom den har beslutat att inte veta. Antalet måste därför uppskattas, och den som gör det måste först bestämma vad en muslim är: den som bekänner sig till islam eller den som kommer från ett land där andra gör det. De låga siffrorna räknar tro, de höga räknar härkomst.[^23] Spridningen är alltså inget mätfel. Den beror på att man är oense om huruvida islam är en lära eller ett folk. Gruppen rymmer dessutom så många språk, härkomster, klasser och sätt att praktisera att den är svår att hålla samman som kategori. Simon Sorgenfrei har visat att islams historia i Sverige går mer än tusen år tillbaka.[^24]
 
 ```chart
 type: bars
@@ -151,25 +147,23 @@ Erik Gustaf Geijer, som få skulle misstänka för mångkulturell iver, skrev:
 
 > Föraktet för det heliga är döden i samhället och upplöser alla band. Ty samhället är sjelfvt en förening på god tro; och ingen tro finnes utan tron på det högsta.[^25]
 
-Ständigt förnyade trosbevis upplöser just en sådan förening på god tro, eftersom kravet är dess motsats: misstro satt i system, handen som räcks fram en halv sekund för sent.
+En sådan förening på god tro upplöses av ständigt förnyade krav på trosbevis, eftersom de sätter misstron i system, ända ned till handen som räcks fram en halv sekund för sent.
 
 ## Räkningen
 
-Vad förlorar Sverige på att villkora tillhörighet med tro?
+Om Sverige villkorar tillhörighet med tro blir priset ett skikt av ständigt misstänkta, människor som är födda här, har svenskt medborgarskap och talar svenska men som ändå får frågan på nytt varje gång något händer i världen. Till det kommer, om läsningen av Ibn Khaldun håller, en asabiyya som man själv har byggt och sedan pekar på som bevis för att misstänksamheten var berättigad.
 
-Ett skikt av ständigt misstänkta: människor födda här, med svenskt medborgarskap och svenskt språk, som ändå får frågan på nytt varje gång något händer i världen. Och därtill, om min läsning av Ibn Khaldun håller, en asabiyya man byggt själv och sedan pekar på som bevis för att misstänksamheten var berättigad.
-
-Hjalmar Söderberg, sällan anklagad för sentimentalitet, skrev:
+Hjalmar Söderberg har sällan anklagats för sentimentalitet, men om hemkänslan skrev han:
 
 > Hemkänslan, liksom religionen, är mystik. De trådar, som binda oss vid hemmets jord, äro av ogripbart stoff; kanhända är det därför de äro så svåra att slita.[^26]
 
-Om trådarna är av ogripbart stoff, varför skulle de vara ärftliga? Ellen Key drog samma slutsats om tvånget: "lika litet som fosterlands- eller föräldrakärlek inpräglas genom tvångsmedel, kan gudsfruktan sålunda inpräglas."[^27] Ingen tillhörighet som är värd namnet kan framtvingas, varken av staten från den troende eller av gruppen från konvertiten.
+Trådar av så ogripbart stoff kan knappast vara ärftliga. De kan inte heller tvingas fram, enligt Ellen Key: "lika litet som fosterlands- eller föräldrakärlek inpräglas genom tvångsmedel, kan gudsfruktan sålunda inpräglas."[^27] Det gäller både när staten kräver tillhörighet av den troende och när gruppen kräver den av konvertiten.
 
-En mening av August Blanche håller ännu: "En man bör vara medborgare innan man blir affärsman."[^28] Medborgare först, inte trosfrände, inte stamfrände, inte kandidat på prövotid.
+August Blanche skrev: "En man bör vara medborgare innan man blir affärsman."[^28] Så borde också den troende bemötas, som medborgare först och inte som trosfrände, stamfrände eller kandidat på prövotid.
 
-Profeten ﷺ sade: "Gud ser inte till era anor, inte till era härkomstled, inte till era kroppar och inte till era ägodelar – Han ser till era hjärtan."[^29] Meningen är svårare än den låter i en strid om tillhörighet, eftersom den flyttar avgörandet till en plats dit ingen granskare når.
+Profeten ﷺ sade: "Gud ser inte till era anor, inte till era härkomstled, inte till era kroppar och inte till era ägodelar – Han ser till era hjärtan."[^29] I en strid om tillhörighet betyder det att avgörandet flyttas till en plats dit ingen granskare når.
 
-Frågan om man kan vara svensk och muslim behöver inte besvaras utan upplösas, och till det räcker två meningar: att ingen arab har företräde framför en icke-arab utom genom gudsfruktan, och att ingen människa vet vad som ryms i en annans hjärta.
+Frågan om man kan vara svensk och muslim faller om man håller fast vid två saker: att ingen arab har företräde framför en icke-arab utom genom gudsfruktan, och att ingen människa vet vad en annan har i sitt hjärta.
 
 Salman hade sitt svar färdigt den dag någon bad honom räkna upp sina fäder, och svenska muslimer har sitt. Det som återstår att förklara är varför frågan fortfarande ställs.
 

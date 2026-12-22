@@ -1,7 +1,7 @@
 ---
 title: "Vad säger islam om abort? Gränsen vid 120 dagar"
 question: "Vad säger islam om abort?"
-description: "Islam förbjuder abort i grunden – men en gräns vid 120 dagar avgör det mesta. Vad händer när själen blåses in, och när väger moderns liv tyngre än fostrets?"
+description: "Varför gränsen går vid 120 dagar, vad de fyra lagskolorna säger om tiden dessförinnan och när moderns liv väger tyngre än fostrets."
 publishedAt: "2026-06-20T00:00:00Z"
 updatedAt: "2026-09-25T00:00:00Z"
 keywords:
@@ -16,15 +16,15 @@ faq:
   - q: "Är abort en synd i islam?"
     a: "Ja, abort betraktas i grunden som en synd eftersom livet är heligt och en gåva från Gud. Efter att själen blåsts in vid 120 dagar är abort förbjudet och jämställs med att döda en människa, utom för att rädda moderns liv."
   - q: "Är abort tillåtet vid våldtäkt i islam?"
-    a: "De flesta lärda tillåter inte abort efter 120 dagar ens vid våldtäkt, eftersom fostret är oskyldigt. En del tillåter abort i ett tidigt skede, före 40 dagar, vid våldtäkt eller svår nöd, men positionerna skiljer sig åt."
+    a: "De flesta lärda tillåter inte abort efter 120 dagar ens vid våldtäkt, eftersom fostret är oskyldigt. En del tillåter abort i ett tidigt skede, före 40 dagar, vid våldtäkt eller svår nöd, men de lärda är oense."
   - q: "Vad händer efter 120 dagar i islam?"
-    a: "Efter 120 dagar anses själen (rūḥ) ha blåsts in i fostret. Från den punkten är abort enhälligt förbjudet och betraktas som dråp, med undantag endast om graviditeten hotar moderns liv."
+    a: "Efter 120 dagar anses själen (rūḥ) ha blåsts in i fostret. Därefter är de lärda eniga om att abort är förbjudet. Handlingen betraktas som dråp, och det enda undantaget är när graviditeten hotar moderns liv."
   - q: "Är abort tillåtet om kvinnans liv är i fara?"
-    a: "Ja. Om en läkarbedömning visar att graviditeten hotar moderns liv är abort tillåten även efter 120 dagar, eftersom moderns redan etablerade liv väger tyngre än fostrets."
+    a: "Ja. Om en läkarbedömning visar att graviditeten hotar moderns liv är abort tillåtet även efter 120 dagar, eftersom moderns redan etablerade liv väger tyngre än fostrets."
   - q: "Räknas abort som mord i islam?"
-    a: "Efter själens inblåsning vid 120 dagar likställs abort med att döda en människa och kan medföra en föreskriven gottgörelse (ghurra) för fostret. Före den gränsen är handlingen klandervärd men bedöms mildare av flera lagskolor."
+    a: "När själen har blåsts in vid 120 dagar likställs abort med att döda en människa och kan medföra en föreskriven gottgörelse (ghurra) för fostret. Före den gränsen är handlingen klandervärd men bedöms mildare av flera lagskolor."
   - q: "Är preventivmedel samma sak som abort i islam?"
-    a: "Nej. Preventivmedel som hindrar befruktning är en annan fråga än abort, som avbryter en redan påbörjad graviditet. De flesta lärda tillåter familjeplanering med preventivmedel av giltiga skäl, medan abort förblir förbjuden utom i de undantagsfall som nämns ovan."
+    a: "Nej. Preventivmedel som hindrar befruktning är en annan fråga än abort, som avbryter en redan påbörjad graviditet. De flesta lärda tillåter familjeplanering med preventivmedel av giltiga skäl, medan abort förblir förbjudet utom i de undantagsfall som nämns ovan."
 sources:
   - name: "Koranen 17:31"
     url: "https://quran.com/17/31?translations=48"
@@ -42,11 +42,11 @@ related:
   - "trosbekannelsen-shahada"
 ---
 
-**Abort är enligt islam i grunden förbjudet (*harām*), eftersom livet är heligt och fostret en skapelse vars liv ytterst tillhör Gud.** Efter 120 dagar, då själen (*rūh*) anses blåsas in i fostret, likställs abort med att döda en människa och tillåts bara i ett enda fall: för att rädda moderns liv. Före den gränsen skiljer sig de klassiska lagskolorna åt, men ingen av dem tillåter abort av bekvämlighet eller av rädsla för fattigdom.
+**Abort är enligt islam i grunden förbjudet (*harām*), eftersom livet är heligt och fostret en skapelse vars liv ytterst tillhör Gud.** Efter 120 dagar, då själen (*rūh*) anses blåsas in i fostret, likställs abort med att döda en människa och tillåts bara för att rädda moderns liv. Före den gränsen skiljer sig de klassiska lagskolorna åt, men ingen av dem tillåter abort av bekvämlighet eller av rädsla för fattigdom.
 
 ## Varför ser islam fostret som ett liv värt att skydda?
 
-Människolivet är i islam okränkbart därför att det tillhör Gud och inte människan. Det följer direkt av *tawhīd*, tron på Guds enhet och oinskränkta herravälde. I det förislamiska Arabien förekom det att nyfödda flickor begravdes levande (*waʾd*) av fattigdom och skam. Koranen avskaffade seden och bröt med själva tanken att ett barn kan offras för försörjningens skull:
+Människolivet är i islam okränkbart därför att det tillhör Gud och inte människan. Det följer direkt av *tawhīd*, tron på Guds enhet och oinskränkta herravälde. I det förislamiska Arabien förekom det att nyfödda flickor begravdes levande (*waʾd*) av fattigdom och skam. Koranen avskaffade seden och bröt med tanken att ett barn kan offras för försörjningens skull:
 
 > Döda inte era barn av rädsla för fattigdom; Vi sörjer för dem och för er. Att döda [dem] är en svår synd.
 > — Koranen 17:31
@@ -55,12 +55,14 @@ Versen riktar sig mot spädbarnsdråp, men de lärda har ur samma princip härle
 
 ## Vad innebär "själens inblåsning" efter 120 dagar?
 
-Den avgörande gränsen i islamisk rätt går vid 120 dagar, och den har stöd i både Koranen och profetens *sunna*. I en hadith återberättad av Abdullāh ibn Masʿūd beskriver profeten Muhammed fostrets tillblivelse i tre steg om vardera fyrtio dagar: en droppe (*nutfa*), en hängande klump (*ʿalaqa*) och en köttklump (*mudgha*). Därefter sänds en ängel för att blåsa in själen (Sahīh al-Bukhārī 3208; Sahīh Muslim 2643). Samma stegvisa skapelse skildras i Koranen 23:13–14, där droppen blir "en grodd som sätter sig fast" och därefter "en klump". Efter att själen blåsts in räknas fostret som en levande människa: abort blir då enhälligt (*ijmāʿ*) förbjudet och behandlas som dråp, och de lärda ålägger en föreskriven gottgörelse (*ghurra*) för den som dödar ett besjälat foster.
+Den avgörande gränsen i islamisk rätt går vid 120 dagar, och den har stöd i både Koranen och profetens *sunna*. I en hadith som återges av Abdullāh ibn Masʿūd beskriver profeten Muhammed fostrets tillblivelse i tre steg om vardera fyrtio dagar: en droppe (*nutfa*), en hängande klump (*ʿalaqa*) och en köttklump (*mudgha*). Därefter sänds en ängel för att blåsa in själen (Sahīh al-Bukhārī 3208; Sahīh Muslim 2643). Samma stegvisa skapelse skildras i Koranen 23:13–14, där droppen blir "en grodd som sätter sig fast" och därefter "en klump". Efter att själen blåsts in räknas fostret som en levande människa: de lärda är eniga (*ijmāʿ*) om att abort då är förbjudet. Handlingen behandlas som dråp, och den som dödar ett besjälat foster åläggs en föreskriven gottgörelse (*ghurra*).
 
 ## Vad säger de fyra lagskolorna om abort före 120 dagar?
 
-Före själens inblåsning råder oenighet mellan de fyra klassiska lagskolorna (*madhāhib*). Den malikitiska skolan förbjuder abort i varje skede, ända från befruktningen. Enligt hanbaliternas etablerade ståndpunkt är abort tillåten under de första fyrtio dagarna om det finns ett giltigt skäl, men förbjuden därefter. En del hanafiter och shāfiʿiter tillåter abort fram till 120 dagar vid verkligt behov, medan andra inom samma skolor avråder bestämt. Det saudiska lärdomsrådet (Hayʾat Kibār al-ʿUlamāʾ) sammanfattar en utbredd hållning: under de första fyrtio dagarna kan abort vara tillåten om den tjänar ett godtagbart syfte eller avvärjer en verklig skada, men aldrig för att föräldrarna anser sig ha barn nog eller fruktar kostnaden. Inte heller i någon av skolorna har "vi har barn nog" godtagits som skäl.
+Om tiden innan själen blåses in är de fyra klassiska lagskolorna (*madhāhib*) oeniga. Den malikitiska skolan förbjuder abort i varje skede, ända från befruktningen. Enligt hanbaliternas etablerade ståndpunkt är abort tillåtet under de första fyrtio dagarna om det finns ett giltigt skäl, men förbjudet därefter. En del hanafiter och shāfiʿiter tillåter abort fram till 120 dagar vid verkligt behov, medan andra inom samma skolor avråder bestämt. Det saudiska lärdomsrådet (Hayʾat Kibār al-ʿUlamāʾ) sammanfattar en utbredd hållning: under de första fyrtio dagarna kan abort vara tillåtet om det tjänar ett godtagbart syfte eller avvärjer en verklig skada, men aldrig för att föräldrarna anser sig ha barn nog eller fruktar kostnaden.
 
 ## När är abort tillåtet – och när är det inte det?
 
-Det starkaste och mest samstämmiga undantaget är fara för moderns liv. Står valet mellan modern och fostret väger moderns redan etablerade liv tyngre, och abort tillåts även efter 120 dagar. Vid våldtäkt eller säkerställd, svår fosterskada tillåter en del lärda abort i ett tidigt skede, före 40 eller 120 dagar, medan andra håller fast vid förbudet, eftersom fostret är oskyldigt till hur det blivit till. Däremot avvisar samtliga skolor abort som preventivmedel eller av sociala och ekonomiska bekvämlighetsskäl. De 120 dagarna räknas från befruktningen, medan svensk mödravård räknar graviditetsveckor från senaste mens, ungefär två veckor tidigare. Besjälningen infaller därför kring **graviditetsvecka 19**. Den fria aborträtten i Sverige sträcker sig till och med vecka 18, strax före den gräns där islam räknar fostret som besjälat. Tidsgränserna ligger nära varandra, men före vecka 18 kräver svensk lag inget skäl, medan islamisk rätt även då förbjuder abort av bekvämlighet eller av rädsla för fattigdom.
+Det starkaste undantaget, och det som de lärda är mest eniga om, är fara för moderns liv. Står valet mellan modern och fostret väger moderns redan etablerade liv tyngre, och abort tillåts även efter 120 dagar. Vid våldtäkt eller säkerställd, svår fosterskada tillåter en del lärda abort i ett tidigt skede, före 40 eller 120 dagar, medan andra håller fast vid förbudet, eftersom fostret är oskyldigt till hur det blivit till. Däremot avvisar samtliga skolor abort som preventivmedel eller av sociala och ekonomiska bekvämlighetsskäl.
+
+De 120 dagarna räknas från befruktningen, medan svensk mödravård räknar graviditetsveckor från senaste mens, ungefär två veckor tidigare. Besjälningen infaller därför kring **graviditetsvecka 19**. Den fria aborträtten i Sverige sträcker sig till och med vecka 18, strax före den gräns där islam räknar fostret som besjälat. Tidsgränserna ligger nära varandra, men fram till den svenska gränsen krävs inget skäl, medan islamisk rätt även då förbjuder abort av bekvämlighet eller av rädsla för fattigdom.

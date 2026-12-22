@@ -1,7 +1,7 @@
 ---
 title: "Vad betyder bismillah? Orden, bruket och talet 786"
 question: "Vad betyder bismillah?"
-description: "Bismillah betyder ”i Guds namn” och inleder 113 av Koranens 114 suror. Varför saknas formeln i den nionde, och varför skriver vissa talet 786 i stället?"
+description: "Bismillah betyder \"i Guds namn\" och inleder 113 av Koranens 114 suror. Varför saknas formeln i den nionde, och varför skriver vissa talet 786 i stället?"
 publishedAt: "2026-10-29T00:00:00Z"
 keywords:
   - "vad betyder bismillah"
@@ -16,13 +16,13 @@ faq:
   - q: "Varför står ar-Rahmān före ar-Rahīm i bismillah?"
     a: "Ibn Kathīr förklarar att Gud först nämns med det namn som bara tillhör honom. Ar-Rahmān får ingen annan bära, medan rahīm i Koranen 9:128 används även om profeten. När Musaylima ändå kallade sig Rahmān al-Yamāma blev hans namn enligt Ibn Kathīr ett ordspråk för lögn, och han kallas aldrig annat än Musaylima lögnaren."
   - q: "Får man säga bismillah på svenska?"
-    a: "Ja. Ibn Qudāma skriver i al-Mughnī, om formeln vid jakt och slakt, att Guds namn får nämnas på ett annat språk än arabiska, även av den som kan arabiska, ”eftersom syftet är att Guds namn nämns, och det sker på alla språk”. Bönens takbīr är ett undantag, eftersom det där är själva ordalydelsen som avses."
+    a: "Ja. Ibn Qudāma skriver i al-Mughnī, om formeln vid jakt och slakt, att Guds namn får nämnas på ett annat språk än arabiska, även av den som kan arabiska, \"eftersom syftet är att Guds namn nämns, och det sker på alla språk\". Bönens takbīr är ett undantag, eftersom det där är ordalydelsen som avses."
   - q: "Säger man bismillah innan man går in på toaletten?"
-    a: "Ja. Enligt en hadith hos at-Tirmidhī (606) skyms människans nakenhet för djinnerna när hon säger bismillah innan hon går in; at-Tirmidhī kallar kedjan gharīb. Därefter läser man den bön som profeten läste enligt al-Bukhārī (142) och Muslim (375): allāhumma innī aʿūdhu bika mina l-khubthi wa-l-khabāʾith, ”Gud, jag söker skydd hos dig mot de onda andarna”."
+    a: "Ja. Enligt en hadith hos at-Tirmidhī (606) döljs människans nakenhet för djinnerna när hon säger bismillah innan hon går in; at-Tirmidhī kallar kedjan gharīb. Därefter läser man den bön som profeten läste enligt al-Bukhārī (142) och Muslim (375): allāhumma innī aʿūdhu bika mina l-khubthi wa-l-khabāʾith, \"Gud, jag söker skydd hos dig mot de onda andarna\"."
   - q: "Läser man bismillah före varje sura?"
     a: "Den som börjar läsa en sura från början inleder med bismillah, utom vid sura 9, at-Tawba, där orden aldrig skrevs. Före läsningen söker man dessutom skydd hos Gud mot Satan, enligt Koranen 16:98. Börjar man mitt i en sura står det läsaren fritt att säga bismillah eller inte."
   - q: "Vad är skillnaden mellan bismillah och alhamdulillah?"
-    a: "Bismillah, ”i Guds namn”, sägs när något påbörjas. Alhamdulillah, ”all lovprisning tillhör Gud”, uttrycker tack och sägs ofta när något är avslutat, till exempel efter maten. Båda fraserna står i början av Koranens första sura, al-Fātiha."
+    a: "Bismillah, \"i Guds namn\", sägs när något påbörjas. Alhamdulillah, \"all lovprisning tillhör Gud\", uttrycker tack och sägs ofta när något är avslutat, till exempel efter maten. Båda fraserna står i början av Koranens första sura, al-Fātiha."
 sources:
   - name: "Koranen 27:30"
   - name: "Koranen 96:1"
@@ -55,7 +55,7 @@ related:
   - "vad-ar-halalslakt"
 ---
 
-**Bismillah är arabiska för "i Guds namn" och den korta formen av *bismillāhi r-rahmāni r-rahīm*, "i Guds, den Nåderikes, den Barmhärtiges namn".** Hela formeln kallas *basmala*, och att uttala den kallas *tasmiya*. Den inleder 113 av Koranens 114 suror, och muslimer säger bismillah innan de äter, tvagar sig, slaktar ett djur eller börjar läsa i Koranen.
+**Bismillah är arabiska för "i Guds namn" och en kortform av *bismillāhi r-rahmāni r-rahīm*, "i Guds, den Nåderikes, den Barmhärtiges namn".** Hela formeln kallas *basmala*, och att uttala den kallas *tasmiya*. Den inleder 113 av Koranens 114 suror, och muslimer säger bismillah innan de äter, tvagar sig, slaktar ett djur eller börjar läsa i Koranen.
 
 ## Vad betyder orden i bismillah?
 
@@ -73,11 +73,11 @@ Skriftbilden har en egenhet. I den första uppenbarelsen skrivs *bi-smi* med ett
 >
 > — Koranen 96:1
 
-I bismillah saknas samma bokstav. Al-Qurtubī förklarar att den faller bort just här därför att frasen används så ofta, medan versen ovan behåller den. Ordet har nötts av bruket ända in i skriften.
+I bismillah saknas samma bokstav. Al-Qurtubī förklarar att den faller bort just här därför att frasen används så ofta, medan versen ovan behåller den.
 
 ## När säger muslimer bismillah?
 
-De lärda är oense om bismillah vid tvagningen. Ibn ʿUthaymīn, vars fatwa al-ibadah.com har översatt, räknar den som sunna, eftersom Ahmad ibn Hanbal sade att inget säkert är belagt i frågan. Nämner en man Gud när han kliver in i sitt hus och när han äter, säger Satan till sina följeslagare: "Ingen nattlogi för er och ingen kvällsmat" (Sahīh Muslim 2018).
+De lärda är oense om bismillah vid tvagningen. Ibn ʿUthaymīn, vars fatwa al-ibadah.com har översatt, räknar den som sunna, eftersom Ahmad ibn Hanbal sade att ingenting är säkert belagt i frågan. Om en man nämner Gud när han går in i sitt hus och när han äter, säger Satan enligt en hadith till sina följeslagare: "Ingen nattlogi för er och ingen kvällsmat" (Sahīh Muslim 2018).
 
 Vid maten räcker det att säga bara bismillah, skriver an-Nawawī. Den som har glömt det i början säger *bismillāhi awwalahu wa ākhirahu*, "i Guds namn, i början och i slutet" (Sunan Abī Dāwūd 3767). Mest känd är berättelsen om ʿUmar ibn Abī Salama, profetens styvson, som lät handen fara runt i fatet. Profeten sade till honom: "Pojke, nämn Guds namn, ät med din högra hand och ät av det som ligger närmast dig" (Sahīh al-Bukhārī 5376, Sahīh Muslim 2022). I Bukhārīs version tillägger ʿUmar: "Så har jag ätit sedan dess."
 
@@ -89,7 +89,7 @@ Vid slakt blir orden en rättsfråga, eftersom Koranen säger:
 >
 > — Koranen 6:121
 
-Enligt ash-Shāfiʿī är bismillah vid slakten rekommenderad. Enligt Abū Hanīfa, Mālik och den mest kända åsikten hos Ahmad är den obligatorisk, men den som glömmer den ursäktas. Ibn Taymiyya håller en tredje åsikt för den starkaste: kött som Guds namn inte har nämnts över får inte ätas, vare sig orden utelämnades med avsikt eller av glömska. Den som inte vet om slaktaren nämnde Gud får däremot äta (Sahīh al-Bukhārī 5507). Hur reglerna gäller kött i Sverige tas upp på sidan om [halalslakt](/svar/vad-ar-halalslakt/).
+Enligt ash-Shāfiʿī är bismillah vid slakten rekommenderad. Enligt Abū Hanīfa, Mālik och den mest kända åsikten hos Ahmad är den obligatorisk, men den som glömmer den ursäktas. Ibn Taymiyya anser att en tredje åsikt är den starkaste: kött som Guds namn inte har nämnts över får inte ätas, vare sig orden utelämnades med avsikt eller av glömska. Den som inte vet om slaktaren nämnde Gud får däremot äta (Sahīh al-Bukhārī 5507). Hur reglerna gäller kött i Sverige tas upp på sidan om [halalslakt](/svar/vad-ar-halalslakt/).
 
 ## Var i Koranen står bismillah?
 
@@ -105,12 +105,12 @@ Med brevet i *an-Naml* inräknat förekommer formeln 114 gånger, lika många g�
 
 ## Är bismillah en vers i Koranen?
 
-Alla är eniga om att orden i 27:30 hör till Koranen. Frågan gäller surornas början. Den shāfiʿitiska skolan räknar bismillah som en fullständig vers i al-Fātiha, och enligt an-Nawawī är skolans riktigaste åsikt att den är en vers i början av varje sura. Ibn Taymiyya resonerar annorlunda. Följeslagarna skrev ingenting annat än Koranen i sina koranexemplar, och därför är bismillah en vers, men "en vers som Gud uppenbarade i början av varje sura, även om den inte hör till suran". Den hållningen kallar han "den mest balanserade av de tre åsikterna", och frågan räknar han till *ijtihād*, där ingen av sidorna får kallas otrogen eller syndare.
+Alla är eniga om att orden i 27:30 hör till Koranen. Oenigheten gäller surornas början. Den shāfiʿitiska skolan räknar bismillah som en fullständig vers i al-Fātiha, och enligt an-Nawawī är skolans riktigaste åsikt att den är en vers i början av varje sura. Ibn Taymiyya resonerar annorlunda. Följeslagarna skrev ingenting annat än Koranen i sina koranexemplar, och därför är bismillah en vers, men "en vers som Gud uppenbarade i början av varje sura, även om den inte hör till suran". Den hållningen kallar han "den mest balanserade av de tre åsikterna", och frågan räknar han till *ijtihād*, där ingen av sidorna får kallas otrogen eller syndare.
 
-Även i bönen går hållningarna isär. Mālik läser inte bismillah alls, ash-Shāfiʿī läser den högt, och Abū Hanīfa och Ahmad läser den tyst. De som avstår från att läsa den högt stöder sig främst på Anas ibn Mālik i Sahīh Muslim 399. Han bad bakom profeten, Abū Bakr, ʿUmar och ʿUthmān, och ingen av dem hörde han läsa bismillah.
+Även när det gäller bönen går åsikterna isär. Mālik läser inte bismillah alls, ash-Shāfiʿī läser den högt, och Abū Hanīfa och Ahmad läser den tyst. De som avstår från att läsa den högt stöder sig främst på Anas ibn Mālik i Sahīh Muslim 399. Han bad bakom profeten, Abū Bakr, ʿUmar och ʿUthmān, och hörde ingen av dem läsa bismillah.
 
 ## Är 786 samma sak som bismillah?
 
-Särskilt i Sydasien skrivs talet 786 överst i brev och på skyltar i stället för basmalan. Talet är summan av bokstävernas värden i det arabiska *abjad*-systemet, och skälet som brukar anges är aktning: ett papper med Guds namn kan hamna bland soporna, ett tal kan inte vanhelgas. Några hanafitiska muftier tillåter talet när den risken finns, men tillägger att bruket saknar stöd i Koranen och hadith och inte är sunna.
+Särskilt i Sydasien skrivs talet 786 överst i brev och på skyltar i stället för basmalan. Talet är summan av bokstävernas värden i det arabiska *abjad*-systemet, och skälet som brukar anges är aktning. Ett papper med Guds namn kan hamna bland soporna, medan ett tal inte kan vanhelgas. Några hanafitiska muftier tillåter talet när den risken finns, men tillägger att bruket saknar stöd i Koranen och hadith och inte är sunna.
 
-Profetens egen praxis går åt andra hållet. Hans brev till den bysantinske kejsaren Herakleios, som inte var muslim, inleddes med hela basmalan (Sahīh al-Bukhārī 7), precis som Salomos brev till drottningen av Saba. Ibn Bāz lägger ansvaret hos mottagaren: den som får ett brev där Guds namn står får inte kasta det bland skräp. Muhammad Sālih al-Munajjid är kortare: "Talet 786 betyder 786 och ingenting mer." Den som skriver 786 har räknat bokstäverna men inte nämnt Gud.
+Profeten själv gjorde tvärtom. Hans brev till den bysantinske kejsaren Herakleios, som inte var muslim, inleddes med hela basmalan (Sahīh al-Bukhārī 7), precis som Salomos brev till drottningen av Saba. Ibn Bāz lägger ansvaret hos mottagaren: den som får ett brev där Guds namn står får inte kasta det bland skräp. Muhammad Sālih al-Munajjid skriver: "Talet 786 betyder 786 och ingenting mer." Den som skriver 786 har alltså inte nämnt Guds namn.

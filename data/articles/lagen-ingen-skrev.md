@@ -3,56 +3,50 @@ title: "Lagen ingen skrev"
 publishedAt: "2025-11-28T12:00:00.000Z"
 wordCount: 1094
 qualityScore: 8.6
-description: "»Vilka ha skrivit skogslagen? Tjuvar!« I *Röda rummet* från 1879 låter Strindberg anklagelserna hagla mot det svenska lagverket. Samma misstro mot mänsklig lagstiftning präglar den islamiska rättsteorin, som byggt ett helt system på principen att rättens källa måste ligga bortom mänsklig räckvidd."
+description: "Strindberg lät en romanfigur anklaga tjuvar och svindlare för att ha skrivit Sveriges lagar. Den islamiska rättsteorin delar misstron mot mänskliga lagstiftare och hämtar rättens källor ur uppenbarelsen."
 imageAlt: "Gammal kallmurad stenmur som löper genom vinterskog, täckt av mossa och snö."
-imageCaption: "Gränsen som ingen stiftade och alla håller."
+imageCaption: "En gräns som ingen har stiftat men som alla rättar sig efter."
 category: "Rättvisa"
 ---
-Scenen i *Röda rummet* är bland de skarpaste i svensk litteratur. Två vänner grälar. Den ene frågar vem som egentligen står bakom lagen, och svaret är en litania:
+I *Röda rummet* finns ett av den svenska litteraturens häftigaste gräl. Två vänner är oense om lagen. Den ene frågar vem som egentligen står bakom den, och svaret är en litania:
 
 > Vilka skrevo den nya successionsordningen? Lagbrytare! Vilka ha skrivit skogslagen? Tjuvar! Vem skrev lagen om privatbankernas sedelutgivningsrätt? Svindlare![^1]
 
-Mot denna uppräkning ställs den fromma invändningen: "Lagen har hela folket och det allmänna rättsmedvetandet skrivit, den har Gud skrivit!" Strindbergs svar är förödande: "Stackars Gud!"[^2]
+Den andre invänder fromt: "Lagen har hela folket och det allmänna rättsmedvetandet skrivit, den har Gud skrivit!" Svaret blir: "Stackars Gud!"[^2]
 
 ## Herrens lag, slavens lag
 
-Strindbergs raseri träffar en nerv som rättsfilosofin aldrig lyckats bedöva. Om lagen är ett mänskligt alster – skriven, antagen, tolkad av människor – varför skulle den inte gynna sina upphovsmän?[^3] Strindberg ger frågan ansikte och röst, en ilska som inte låter sig blidkas av abstraktioner.
+Strindbergs raseri gäller en fråga som rättsfilosofin aldrig har blivit kvitt. Om lagen är skriven, antagen och tolkad av människor, varför skulle den inte gynna sina upphovsmän?[^3] Strindberg ställer frågan med en ilska som inte låter sig blidkas av abstraktioner.
 
-Två sekler före Strindberg blottlade Pascal mekanismen: "Då vi inte kunnat göra det rättfärdiga starkt, har vi gjort det starka rättfärdigt."[^4]
+Två sekler tidigare hade Pascal beskrivit hur det går till: "Då vi inte kunnat göra det rättfärdiga starkt, har vi gjort det starka rättfärdigt."[^4] Erik Gustaf Geijer (1783–1847) såg det hända i 1800-talets Sverige: "Överallt där jorden skiftas äro de väldige till hands, säkrast om godtycket klädes i lagens formar."[^5]
 
-Samma mönster såg Erik Gustaf Geijer (1783–1847) i 1800-talets Sverige: "Överallt där jorden skiftas äro de väldige till hands, säkrast om godtycket klädes i lagens formar."[^5]
+## Boken och vågen
 
-## Boken och vågan
+I Koranen är det Gud som ger både lagen och måttet: "Det är Allah ﷻ som har sänt ned Boken med sanningen och likaså rättvisans våg."[^6] Boken och vågen sänds ned och är inte människors uppfinning. På den grundsatsen bygger den islamiska rättsteorin, *uṣūl al-fiqh*, som härleder rättskällorna ur uppenbarelsen och inte ur mänsklig lagstiftning.[^7] Ingen klass, ingen härskare och ingen majoritet kan därför kalla sig lagens upphovsman.
 
-Koranen svarar med en bild: "Det är Allah ﷻ som har sänt ned Boken med sanningen och likaså rättvisans våg."[^6] Boken och vågan. De sänds ned. De uppfinns inte. På denna grundsats vilar den islamiska rättsteorin, *uṣūl al-fiqh*: rättskällorna härleds ur uppenbarelsen, inte ur mänsklig lagstiftning.[^7] Ingen klass, ingen härskare, ingen majoritet kan kalla sig upphovsman.
-
-Thomistisk naturrätt och judisk *Halakha*[^8] reser besläktade anspråk, men *uṣūl al-fiqh* tillför den metodiska skärpan: ett formellt system för hur uppenbarelsen omsätts i rättslig praxis, med inbyggda spärrar mot godtycke.[^9]
+Thomistisk naturrätt och judisk *Halakha*[^8] gör besläktade anspråk. Det som utmärker *uṣūl al-fiqh* är metoden, ett formellt system för hur uppenbarelsen omsätts i rättslig praxis, med inbyggda spärrar mot godtycke.[^9]
 
 ## Rättvisan som gräns
 
-Ibn Khaldūn (1332–1406) drog den politiska konsekvensen: "Den religiösa lagen censurerar inte makten i sig utan endast de ondskefulla följderna av den: tyranni, orättvisa och lystnad."[^10] Makten förbjuds inte, men härskaren är underordnad lagen, inte lagens upphovsman. På annat ställe hävdar han att orättvisa leder till civilisationens undergång, och menar det bokstavligt: ett samhälle som tål förtryck gnager sönder sig självt inifrån.[^11] Sexhundra år senare underbyggde ekonomen Daron Acemoglu tesen med data: samhällen vars regler utformas till en elits fördel går under.[^12]
+Den politiska följden beskrev Ibn Khaldūn (1332–1406): "Den religiösa lagen censurerar inte makten i sig utan endast de ondskefulla följderna av den: tyranni, orättvisa och lystnad."[^10] Makten är alltså tillåten, men härskaren är underordnad lagen och har inte själv stiftat den. På ett annat ställe hävdar Ibn Khaldūn att orättvisa leder till civilisationens undergång, och han menar det bokstavligt. Ett samhälle som tål förtryck förstör sig självt inifrån.[^11] Sexhundra år senare gav ekonomen Daron Acemoglu tesen stöd i data: samhällen vars regler utformas till en elits fördel går under.[^12]
 
-Ibn Taymiyyah (1263–1328) går längre: rättvisan är inte en dygd bland andra utan normen som bär alla andra. "Rättvisan är påbjuden i alla handlingar och orättvisan förbjuden utan undantag."[^13] Människors enighet om rättvisans godhet överträffar, menar han, deras enighet om de flesta förnuftssanningar.[^14] Rättvisan är inte resonemangets frukt. Den är dess förutsättning.
+Ibn Taymiyyah (1263–1328) går längre. För honom är rättvisan ingen dygd bland andra utan den norm som alla de andra vilar på. "Rättvisan är påbjuden i alla handlingar och orättvisan förbjuden utan undantag."[^13] Människor är, menar han, mer eniga om att rättvisan är god än om de flesta förnuftssanningar.[^14] De resonerar sig inte fram till den utan utgår från den när de resonerar.
 
-Koranen uppenbarar vad som händer när de mäktiga skriver sina egna regler: "Vi har också i varje stad låtit de mäktiga bli deras förbrytare för att smida sina planer där. Men de smider endast planer mot sig själva utan att märka det."[^15] Samma mekanism som hos Strindberg, men med en förklaring Strindberg saknar: den samlade makten förgör sig själv. Strindberg pekar på orättvisan och kräver att den upphör. Koranens förklaring går längre: orättvisan upphör *av sig själv*, inte för att någon kräver det utan för att den bryter mot den ordning som bär samhället. Skillnaden är den mellan protest och prognos.
+Om de mäktiga som skriver sina egna regler säger Koranen: "Vi har också i varje stad låtit de mäktiga bli deras förbrytare för att smida sina planer där. Men de smider endast planer mot sig själva utan att märka det."[^15] Strindberg beskriver samma mekanism. Han pekar på orättvisan och kräver att den ska upphöra. Koranen säger också hur det slutar: den samlade makten förgör sig själv, och orättvisan upphör vare sig någon kräver det eller inte, eftersom den bryter mot den ordning som bär samhället.
 
 ## Den farliga mellanhanden
 
-Gudomlig lag bryter den onda cirkeln – rättens källa kan inte ägas av en klass – men väcker en annan fråga: vem tolkar den? Muḥammad ibn al-Munkadir, en av Medinas stora rättslärda i första seklet efter *hijrah*, sade: "Den rättslärde träder in mellan Gud och Hans tjänare – låt honom se till hur han träder in."[^16]
+Ingen klass kan äga källan till en gudomlig lag. Men någon måste tolka den. Muḥammad ibn al-Munkadir, en av Medinas stora rättslärda i första seklet efter *hijrah*, sade: "Den rättslärde träder in mellan Gud och Hans tjänare – låt honom se till hur han träder in."[^16]
 
-Tolkaren kan bli den nye lagstiftaren, kläda sitt godtycke i rättens former. Makten byter hand, inte väsen. Vad hindrar det?
-
-Geijer pekade åt samma håll: "Kärleken är lagens fullbordan, utan hvilken lagen sjelf endast är en yttre form och ett, ehuru nödvändigt, ondt."[^17] *Taqwā*, gudsfruktan, är inte en prydnad utan en förutsättning. Det är den lärde som tvekar innan han talar, som känner tyngden i sitt svar.
+Tolkaren kan bli den nye lagstiftaren och klä sitt godtycke i rättens former. Då har makten bara bytt händer. Geijer skrev: "Kärleken är lagens fullbordan, utan hvilken lagen sjelf endast är en yttre form och ett, ehuru nödvändigt, ondt."[^17] I den islamiska traditionen är det *taqwā*, gudsfruktan, som ska hålla tolkaren tillbaka. Den är ingen prydnad utan en förutsättning för att få tolka lagen. En lärd med gudsfruktan tvekar innan han talar och känner tyngden i sitt svar.
 
 ## Vågen som inte kan luras
 
-Selma Lagerlöf åkallar "den högre rättvisan" som var "av annat slag än den lägre, jordiska. Den förstod, när en stackare var i nödläge."[^18] Både hon och Strindberg anar att rättvisan finns, men ingen av dem äger en metod, en källa att peka på.
+Selma Lagerlöf åkallar "den högre rättvisan" som var "av annat slag än den lägre, jordiska. Den förstod, när en stackare var i nödläge."[^18] Både hon och Strindberg anar att rättvisan finns, men ingen av dem har en metod för den eller en källa att hänvisa till.
 
-Den islamiska traditionen erbjuder vad de saknar: en rättsordning vars giltighet inte vilar på dem som tillämpar den utan på Den som uppenbarade den. Ordningen bär sin egen kritik – genom krav på de lärdas integritet, genom grundsatsen att makt utan kunskap om den gudomliga lagen medför orättvisa,[^19] genom påminnelsen att den rättslärde en dag skall stå till svars.
+I den islamiska traditionen beror rättsordningens giltighet inte på dem som tillämpar den utan på Gud, som har uppenbarat den. Kritiken av makthavarna ingår i ordningen: i kraven på de lärdas integritet, i grundsatsen att makt utan kunskap om den gudomliga lagen medför orättvisa[^19] och i påminnelsen om att den rättslärde en dag ska stå till svars.
 
-Strindbergs fråga genljuder ännu: vem skrev lagen för den fattige? Allt står och faller med dem som bär ansvaret.
-
-Koranens bild är en våg, inte ett svärd. Svärdet avgör. Vågen väger. Den kan inte luras – om den som håller den gör det med rak hand.
+Strindbergs fråga om vem som skrev lagen för den fattige är ändå inte överspelad. Också en gudomlig lag tolkas och tillämpas av människor, och allt hänger på hur de sköter sitt ansvar. Koranens bild för rättvisan är en våg, och den visar rätt bara när den som håller i den är ärlig.
 
 ---
 

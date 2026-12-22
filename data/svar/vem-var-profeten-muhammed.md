@@ -18,13 +18,13 @@ faq:
   - q: "Hur gammal var Muhammed när han blev profet?"
     a: "Han var omkring 40 år när han enligt islam tog emot den första uppenbarelsen genom ärkeängeln Jibrīl (Gabriel) i grottan Hira utanför Mecka, omkring år 610."
   - q: "Varför kallas Muhammed profeternas insegel?"
-    a: "För att han enligt Koranen 33:40 är den siste i raden av profeter; ingen profet kommer efter honom. Uttrycket betyder ungefär ”det som beseglar och avslutar” profetlängden."
+    a: "För att han enligt Koranen 33:40 är den siste i raden av profeter; ingen profet kommer efter honom. Uttrycket betyder ungefär \"det som beseglar och avslutar\" profetlängden."
   - q: "Vem tog över efter Muhammed?"
     a: "Abū Bakr as-Siddīq, hans närmaste följeslagare, som valdes till kalif i Medina i juni 632. Efter honom följde ʿUmar, ʿUthmān och ʿAlī, de fyra rättledda kaliferna."
   - q: "Får man avbilda profeten Muhammed?"
     a: "Inom klassisk islam avbildas han inte, för att förhindra att vördnad glider över i överdrift eller avgudadyrkan. Frågan hör nära samman med läran om Guds enhet, tawhīd."
   - q: "Vad betyder ﷺ efter Muhammeds namn?"
-    a: "Det är en fridshälsning, ”Guds frid och välsignelser vare över honom” (salla Allāhu ʿalayhi wa sallam), som muslimer fogar till när profeten nämns."
+    a: "Det är en fridshälsning, \"Guds frid och välsignelser vare över honom\" (salla Allāhu ʿalayhi wa sallam), som muslimer fogar till när profeten nämns."
 sources:
   - name: "Koranen 5:3"
     url: "https://quran.com/5/3?translations=48"
@@ -75,17 +75,17 @@ related:
   - "vad-ar-tawhid"
 ---
 
-**Muhammed (med fullständigt namn *Muhammad ibn ʿAbdullah*, ca 570–632) var islams siste profet och sändebud – den man som muslimer tror tog emot Koranen från Gud och därmed beseglade den långa raden av profeter från Adam till Jesus.** Han föddes i Mecka, förkunnade *tawhīd*, Guds absoluta enhet, och dog i Medina. Hans liv och ord, *sunna*, är efter Koranen den näst viktigaste källan i islam.
+**Muhammed (med fullständigt namn *Muhammad ibn ʿAbdullah*, ca 570–632) var islams siste profet och sändebud – den man som muslimer tror tog emot Koranen från Gud och därmed beseglade den långa raden av profeter från Adam till Jesus.** Han föddes i Mecka, förkunnade *tawhīd*, Guds absoluta enhet, och dog i Medina. Hans liv och ord, *sunna*, är efter Koranen den viktigaste källan i islam.
 
 ## När och var levde Muhammed?
 
-Muhammed föddes omkring år 570 i Mecka, i den mäktiga stammen Quraysh och klanen Banū Hāshim. Mecka var vid den tiden en handelsstad och ett hedniskt kultcentrum, där Kaba omgavs av hundratals avgudabilder. Muhammed blev tidigt föräldralös: fadern ʿAbdullah dog före hans födelse, modern Āmina när han var omkring sex år. Han uppfostrades först av farfadern ʿAbd al-Muttalib och sedan av farbrodern Abū Tālib. Som vuxen försörjde han sig på handel och blev känd för sådan ärlighet att meckaborna kallade honom *al-Amīn*, "den pålitlige". Han gifte sig med affärskvinnan Khadīja, vars handelsresor han hade lett, och hon blev den första som trodde på hans budskap.
+Muhammed föddes omkring år 570 i Mecka, i den mäktiga stammen Quraysh och klanen Banū Hāshim. Mecka var vid den tiden en handelsstad och ett hedniskt kultcentrum, där Kaba omgavs av hundratals avgudabilder. Muhammed blev tidigt föräldralös: fadern ʿAbdullah dog före hans födelse, modern Āmina när han var omkring sex år. Han uppfostrades först av farfadern ʿAbd al-Muttalib och sedan av farbrodern Abū Tālib. Som vuxen försörjde han sig på handel och blev så känd för sin ärlighet att meckaborna kallade honom *al-Amīn*, "den pålitlige". Han gifte sig med affärskvinnan Khadīja, vars handelsresor han hade lett, och hon blev den första som trodde på hans budskap.
 
-Den äldsta levnadsteckningen, *sīra*, skrevs av Ibn Ishāq mer än hundra år efter profetens död och är bevarad i Ibn Hishāms bearbetning. De sena källorna har granskats hårt av modern historieforskning. Patricia Crone, den källkritiska skolans mest kända namn, slår ändå fast att det inte råder något tvivel om att Muhammed existerade, och att belägget för en profet verksam bland araberna under 600-talets första decennier är ovanligt starkt. Ett av de tyngsta beläggen kommer inte från muslimskt håll. Den syriske prästen Tomas skrev omkring år 640 en krönika där det under fredagen den 4 februari 634 noteras ett slag "mellan romarna och Muhammeds araber" öster om Gaza. Notisen är daterad på dagen och skriven av en utomstående utan intresse av att stödja islams anspråk, och den nämner profetens namn i samband med en händelse mindre än två år efter hans död. När Muhammed dog hade han enat större delen av Arabiska halvön.
+Den äldsta levnadsteckningen, *sīra*, skrevs av Ibn Ishāq mer än hundra år efter profetens död och är bevarad i Ibn Hishāms bearbetning. De sena källorna har granskats hårt av modern historieforskning. Patricia Crone, den källkritiska skolans mest kända namn, slår ändå fast att det inte råder något tvivel om att Muhammed existerade, och att belägget för en profet verksam bland araberna under 600-talets första decennier är ovanligt starkt. Ett av de tyngsta beläggen kommer från kristet håll. Den syriske prästen Tomas skrev omkring år 640 en krönika där det under fredagen den 4 februari 634 noteras ett slag "mellan romarna och Muhammeds araber" öster om Gaza. Notisen är daterad på dagen och skriven av en utomstående utan intresse av att stödja islams anspråk, och den nämner profetens namn i samband med en händelse mindre än två år efter hans död. När Muhammed dog hade han enat större delen av Arabiska halvön.
 
 ## Hur blev Muhammed profet?
 
-Omkring år 610, vid ungefär 40 års ålder, drog han sig tillbaka för eftertanke i grottan Hira på berget Jabal an-Nūr utanför Mecka. Där visade sig enligt islam ärkeängeln Jibrīl (Gabriel), och uppenbarelsen började med ett enda ord: *Iqra* – läs. Det var de första verserna ur sura al-ʿAlaq (96). Enligt traditionen svarade Muhammed: "Jag kan inte läsa" (Sahīh al-Bukhārī 3), och ängeln upprepade befallningen tre gånger innan orden kom. Skakad av mötet sökte sig Muhammed hem till Khadīja, som lugnade honom.
+Omkring år 610, när Muhammed var ungefär 40 år, drog han sig tillbaka för eftertanke i grottan Hira på berget Jabal an-Nūr utanför Mecka. Där visade sig enligt islam ärkeängeln Jibrīl (Gabriel), och uppenbarelsen började med ordet *Iqra* (läs) och de första verserna i sura al-ʿAlaq (96). Enligt traditionen svarade Muhammed: "Jag kan inte läsa" (Sahīh al-Bukhārī 3), och ängeln upprepade befallningen tre gånger innan orden kom. Skakad av mötet sökte sig Muhammed hem till Khadīja, som lugnade honom.
 
 ![Ett brant, kalt berg med en spetsig topp reser sig över ett bostadsområde, med fler bergskedjor i diset bakom.](../../apps/web/src/assets/images/inline/jabal-an-nur-mecka-2017.webp "Jabal an-Nūr utanför Mecka, berget där grottan Hira ligger. September 2017.")
 
@@ -93,9 +93,9 @@ Uppenbarelsen kom till Muhammed utan att han hade sökt den. I den fornnordiska 
 
 > Jag vet att jag hängde i det vindpinade trädet nio hela nätter, sårad av spjut och given åt Oden, jag själv åt mig själv, i det träd där ingen vet ur vilken rot det växer. Ingen gav mig bröd eller horn att dricka ur. Jag spanade nedåt, tog upp runorna, tog dem skrikande, och föll så tillbaka.
 
-Oden plågar sig till sin visdom, medan Muhammed blir tilltalad av en ängel. Därför lägger islam stor vikt vid att profeten var *ummī*, att han varken kunde läsa eller skriva. Den som aldrig har läst en skrift kan inte ha hämtat sitt stoff ur de tidigare skrifterna, ett argument som också finns i Koranen: "Du har aldrig läst upp [något ur en] uppenbarad Skrift innan denna [uppenbarades för dig]; inte heller har du egenhändigt skrivit ned något [ur en Skrift]; annars kunde de som ifrågasätter [uppenbarelsens sanning] haft fog för sina tvivel" (Koranen 29:48).
+Oden plågar sig till sin visdom, medan Muhammed blir tilltalad av en ängel. Därför lägger islam stor vikt vid att profeten var *ummī*, det vill säga varken kunde läsa eller skriva. Den som aldrig har läst en skrift kan inte ha hämtat sitt stoff ur de tidigare skrifterna. Samma argument finns i Koranen: "Du har aldrig läst upp [något ur en] uppenbarad Skrift innan denna [uppenbarades för dig]; inte heller har du egenhändigt skrivit ned något [ur en Skrift]; annars kunde de som ifrågasätter [uppenbarelsens sanning] haft fog för sina tvivel" (Koranen 29:48).
 
-Uppenbarelserna fortsatte sedan i ungefär 23 år, fram till hans död, och utgör tillsammans Koranen. I tretton år förkunnade han i Mecka mot avgudadyrkan och för de svagas rätt, men motståndet hårdnade: de första muslimerna förföljdes, och en grupp sändes i skydd till det kristna Abessinien. År 622 utvandrade Muhammed och hans följeslagare till Medina – *hijra*, utgångspunkten för den islamiska tideräkningen.
+Uppenbarelserna fortsatte sedan i ungefär 23 år, fram till hans död, och utgör tillsammans Koranen. I tretton år förkunnade han i Mecka mot avgudadyrkan och för de svagas rätt, men motståndet hårdnade: de första muslimerna förföljdes, och en grupp sändes till det kristna Abessinien för att få skydd. År 622 utvandrade Muhammed och hans följeslagare till Medina. Utvandringen, *hijra*, är utgångspunkten för den islamiska tideräkningen.
 
 ## Vad var Muhammeds budskap?
 
@@ -124,7 +124,7 @@ Under avskedsvallfärden år 632, inför tiotusentals pilgrimer, uppenbarades ve
 
 Muhammed dog en måndag i juni 632 i Medina, knappt tre månader efter avskedsvallfärden. Han var 63 år gammal (Sahīh al-Bukhārī 4466). Han hade insjuknat i feber och svår huvudvärk, och när sjukdomen förvärrades bad han sina hustrur om lov att få vårdas hos ʿĀʾisha. De gav sitt samtycke, och han fick stödjas dit av två män, med fötterna släpande mot marken (Sahīh al-Bukhārī 198).
 
-De sista dagarna orkade han inte leda bönen i moskén. Han lät hälsa Abū Bakr att leda den i hans ställe, och när ʿĀʾisha invände att hennes far var för känslosam för att stå på profetens plats, upprepade han uppdraget tills det blev utfört (Sahīh al-Bukhārī 664). För *ahl as-sunna* är det ett av de tydligaste tecknen på Abū Bakrs företräde bland följeslagarna, och det var han som blev [den förste av de rättledda kaliferna](/svar/de-rattledda-kaliferna/).
+De sista dagarna orkade han inte leda bönen i moskén. Han skickade bud till Abū Bakr att leda den i hans ställe, och när ʿĀʾisha invände att hennes far var för känslosam för att stå på profetens plats, upprepade han befallningen tills den blev åtlydd (Sahīh al-Bukhārī 664). För *ahl as-sunna* är det ett av de tydligaste tecknen på Abū Bakrs företräde bland följeslagarna, och det var han som blev [den förste av de rättledda kaliferna](/svar/de-rattledda-kaliferna/).
 
 ʿĀʾisha berättar att profeten dog i hennes hus med huvudet mot hennes bröst, och att han begravdes på samma plats (Sahīh al-Bukhārī 1389). Medan han var frisk hade han sagt att ingen profet dör förrän han fått se sin plats i paradiset och sedan fått välja. Hans sista ord var en bön, *Allāhumma ar-rafīq al-aʿlā*, "O Gud, den högsta gemenskapen", och ʿĀʾisha förstod då att han hade valt (Sahīh al-Bukhārī 4463).
 
@@ -142,7 +142,7 @@ Ibn ʿAbbās mindes att det var som om folket inte hade känt till versen förr�
 
 ## Varför är Muhammed ett föredöme för muslimer?
 
-För muslimer är Muhammeds liv förebilden för hur man ska leva. Hans *sunna* – hans handlingar, ord och tysta gillanden, bevarade i *hadīth*-samlingar som Sahīh al-Bukhārī – vägleder allt från bön till handel. De som håller fast vid denna *sunna* kallas *ahl as-sunna*, "traditionens folk". I Koranen står det uttryckligen att han är ett föredöme:
+För muslimer är Muhammeds liv förebilden för hur man ska leva. Hans *sunna* – hans handlingar, ord och tysta gillanden, bevarade i *hadīth*-samlingar som Sahīh al-Bukhārī – ger vägledning i allt från bön till handel. De som håller fast vid denna *sunna* kallas *ahl as-sunna*, "traditionens folk". I Koranen står det uttryckligen att han är ett föredöme:
 
 > I GUDS Sändebud har ni ett gott föredöme för alla som [med bävan och hopp] ser fram mot [mötet med] Gud och den Yttersta dagen och som ständigt har Gud för ögonen.
 > — Koranen 33:21
@@ -151,8 +151,8 @@ Själv sammanfattade han sitt syfte: "Jag sändes endast för att fullkomna de �
 
 > Det är två slags enhet, och ingen räddas undan Guds straff utom genom dem båda: att den som sände är en enda, och att sändebudet är den ende som följs.
 
-Att följa honom är ändå aldrig att dyrka honom: profeten förblir en tjänare (*ʿabd*) och ett sändebud.
+Men att följa honom är inte detsamma som att dyrka honom. Profeten förblir en tjänare (*ʿabd*) och ett sändebud.
 
 ## Hur många följer Muhammed i dag?
 
-Muslimer världen över ber mot Mecka, fastar i ramadan och formar sina liv efter Muhammeds exempel, oavsett språk eller folk. Varje gång hans namn uttalas följs det av fridshälsningen ﷺ. I dag har islam omkring två miljarder anhängare, ungefär en fjärdedel av mänskligheten, och är världens näst största religion (Pew Research Center). Mellan 2010 och 2020 växte antalet muslimer mer än antalet anhängare av alla andra religioner tillsammans. Nästan sex av tio muslimer bor i Asien- och Stillahavsregionen, där Indonesien, Pakistan och Indien har de största muslimska befolkningarna.
+Muslimer världen över ber vända mot Mecka, fastar under ramadan och formar sina liv efter Muhammeds exempel, oavsett språk eller folk. Varje gång hans namn uttalas följs det av fridshälsningen ﷺ. I dag har islam omkring två miljarder anhängare, ungefär en fjärdedel av mänskligheten, och är världens näst största religion (Pew Research Center). Mellan 2010 och 2020 växte antalet muslimer mer än antalet anhängare av alla andra religioner tillsammans. Nästan sex av tio muslimer bor i Asien- och Stillahavsregionen, där Indonesien, Pakistan och Indien har de största muslimska befolkningarna.

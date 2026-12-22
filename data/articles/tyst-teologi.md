@@ -20,57 +20,53 @@ Vad är det då med just bönerummet som gör att bilden får ge vika?
 
 ## Ljusets nisch
 
-Om moskén inte talar genom bilder, vad talar den genom? Svaret finns i en av Koranens mest kommenterade verser:
+En av Koranens mest kommenterade verser handlar om ljus:
 
 > Allah är himlarnas och jordens ljus. Liknelsen om Hans ljus är en lykta i vilken det finns en lampa. Lampan är omgiven av glas. Glaset är som om det var en starkt skimrande stjärna. Den är tänd med olja från ett välsignat träd – ett olivträd – som varken stått enbart östligt eller västligt. Dess olja lyser nästan utan att ha rörts av eld. Ljus över ljus![^2]
 
-Omedelbart därefter: "Det finns hus som Allah har låtit uppföras och låtit Sitt namn i dem prisas. Där upphöjs Han både mornar och aftnar."[^3]
+Versen därefter talar om platsen: "Det finns hus som Allah har låtit uppföras och låtit Sitt namn i dem prisas. Där upphöjs Han både mornar och aftnar."[^3]
 
-Ljuset och huset. Metafysiken och arkitekturen. Koranen binder samman dem som om det vore självklart, för det *är* självklart: moskén är lampans hus, den fysiska gestaltningen av den kosmiska liknelsen.
+Koranen för samman ljuset och huset utan någon förklaring, som om det vore självklart. Moskén är lampans hus, liknelsen i byggd form.
 
-Al-Ghazālī ägnade ett helt verk, *Mishkāt al-Anwār*, åt att utforska denna vers. Hans tolkning vänder arkitekturen inåt: nischen motsvarar kroppen, glaset hjärtat, lampan den gudomliga kunskapen.[^4] Mihrabens konkava fördjupning i moskéns qibla-vägg blir i hans läsning en miniatyr av hela den andliga resan. Det trängsta rummet öppnar sig mot det vidaste. Ljus bär ljus, det ena inneslutet i det andra, och allting pekar inåt och uppåt samtidigt.
+Al-Ghazālī ägnade ett helt verk, *Mishkāt al-Anwār*, åt denna vers. Han läser den som en bild av människan, där nischen motsvarar kroppen, glaset hjärtat och lampan den gudomliga kunskapen.[^4] Mihraben, den konkava fördjupningen i moskéns qibla-vägg, blir med den läsningen en bild i liten skala av hela den andliga resan, inåt och uppåt på samma gång.
 
-Ljuset i moskén *är* annorlunda. Det filtreras, riktas, mjukas. Där katedralens ljus passerar genom berättande glasmålningar – varje fönster en scen, varje färg en symbol – anländer moskéns ljus oförmedlat. Det bär ingen bild. Det bär sig självt.
+Ljuset i moskén filtreras, riktas och mjukas upp. Katedralens ljus passerar genom berättande glasmålningar, där varje fönster är en scen och varje färg en symbol. I moskén kommer det in utan någon bild.
 
-Redan på 1100-talet utvecklade abbot Suger vid Saint-Denis en ljusteologi där det gudomliga ljuset genomströmmade kyrkorummet som ett förebud om paradiset.[^5] Också katedralen kände ljusets teologi. Men betoningen skiljer sig: katedralen filtrerar ljuset genom berättelsen, moskén låter det falla rent. I den ena traditionen talar ljuset *om* något. I den andra talar det *som* sig självt.
+Även katedralen har sin ljusteologi. Redan på 1100-talet utvecklade abbot Suger vid Saint-Denis tanken att det gudomliga ljuset genomströmmar kyrkorummet som ett förebud om paradiset.[^5] Men betoningen är en annan. I katedralen lyser ljuset genom en berättelse. I moskén faller det rent och får vara enbart ljus.
 
 ## Geometrins bön
 
-Där katedralens väggar befolkas av gestalter täcks moskéns ytor av mönster. Geometriska figurer som upprepar sig, vecklar ut sig, glider in i varandra utan början och utan slut. Systemet saknar centrum. Det har ingen kant.
+Katedralens väggar befolkas av gestalter, moskéns täcks av mönster. Geometriska figurer upprepas, vecklas ut och glider in i varandra utan början och slut. Mönstret har varken centrum eller kant.
 
-*Tawhid*, Guds absoluta enhet, är islams grundval. Varje figurativ bild riskerar att begränsa, att fästa det gränslösa vid en form. Det geometriska mönstret gör tvärtom: det antyder oändlighet genom upprepning, enhet genom variationens rikedom. Koranen förbinder skapelsens mönster med andlig kunskap: "I skapelsen av himlarna och jorden och i växlingen mellan natt och dag finns sannerligen tecken för dem som har förstånd."[^6]
+Islams grundval är *tawhid*, Guds absoluta enhet. En figurativ bild riskerar att fästa det gränslösa vid en form. Det geometriska mönstret antyder i stället oändlighet genom upprepning och enhet genom variation. Koranen förbinder skapelsens mönster med andlig kunskap: "I skapelsen av himlarna och jorden och i växlingen mellan natt och dag finns sannerligen tecken för dem som har förstånd."[^6]
 
-Konsthistorikern Doris Behrens-Abouseif har invänt att skönheten i islamisk konst ofta uppskattades för sin egen skull, utan koppling till religiösa kriterier.[^7] Men de två läsningarna utesluter inte varandra. Mönstret griper det estetiska sinnet och leder det vidare, förbi ytan, mot något som inte kan ritas.
+Konsthistorikern Doris Behrens-Abouseif har invänt att skönheten i islamisk konst ofta uppskattades för sin egen skull, utan koppling till religiösa kriterier.[^7] Men det ena utesluter inte det andra. Mönstret tilltalar skönhetssinnet och leder det sedan vidare, mot det som inte går att avbilda.
 
-Betraktar man ett sådant mönster länge nog händer något med blicken. Ögat söker ett centrum och finner inget. Det söker en kant och finner bara mer mönster. Upprepningen skapar en sorts visuell *dhikr* – åminnelse – där betraktaren ställs inför oändligheten utan att ett enda ord behöver uttalas.
+Den som ser länge på ett sådant mönster märker att något händer med blicken. Ögat söker ett centrum och hittar inget, söker en kant och hittar bara mer mönster. Upprepningen blir ett slags *dhikr*, åminnelse, för ögat, och betraktaren ställs inför oändligheten utan att ett ord har sagts.
 
-## Tystnaden som talar
+## Tystnaden i bönerummet
 
-Men moskéns mest radikala uttryck är varken ljuset eller mönstret. Det är tystnaden.
+Det mest radikala i moskén är varken ljuset eller mönstret utan tystnaden. Den är visuell. Människor ber, reciterar och rör sig, så ljudlöst är det inte. Men inga bilder kräver uppmärksamhet, och det finns ingen berättelse att följa. Då blir det plats för det inre.
 
-En visuell tystnad. Människor ber, reciterar, rör sig – ljuden lever. Inga bilder kräver uppmärksamhet. Inga berättelser måste följas. I den frånvaron öppnas ett rum av ett annat slag: det inre.
+Profeten Muḥammad ﷺ sade: "Den som tiger är räddad."[^8] Bakom orden finns en hel tradition där tystnaden är en förberedelse, den mark som meningsfullt tal växer ur. Al-Shāfiʿī gav rådet: "Sök hjälp för talet genom tystnaden, och för slutledningen genom tänkandet."[^9]
 
-Profeten Muḥammad ﷺ sade: "Den som tiger är räddad."[^8] Bakom dem vilar en hel tradition: tystnaden som förberedelse, den mark ur vilken meningsfullt tal kan växa. Al-Shāfiʿī vände på förhållandet: "Sök hjälp för talet genom tystnaden, och för slutledningen genom tänkandet."[^9]
+Hos Ibn Qayyim gäller tystnaden bönen. *Khushūʿ*, den inre ödmjukheten, definierade han som "hjärtats stillastående inför Herren i underkastelse, vördnad och samlad närvaro".[^10] Det är hjärtat som erfar den, inte kroppen. Moskéns arkitektur hjälper till genom att skala bort det yttre. Kvar är det geometriskt ordnade rummet och ljuset, och det som sker i hjärtat får pågå ostört.
 
-Ibn Qayyim förde tanken in i bönerummet. *Khushūʿ*, den inre ödmjukheten, definierade han som "hjärtats stillastående inför Herren i underkastelse, vördnad och samlad närvaro".[^10] Platsen för denna erfarenhet är inte kroppen. Det är hjärtat. Moskéns arkitektur understöder detta genom att rensa det yttre fältet: bara det geometriskt ordnade rummet och ljuset, så att den inre processen kan äga rum ostörd.
+Al-Ghazālī var mer direkt: "Hjärtats närvaro i bönen är förpliktelsen."[^11] I *Iḥyāʾ ʿUlūm al-Dīn* förklarar han vad den närvaron innebär. Profeten ﷺ beskrev bönen som "min ögonfröjd", men en bön går varken att lukta på eller röra vid. Glädjen i den är utom räckhåll för de fem sinnena. Det är det inre ögat, det sjätte sinnet, som gläds.[^12]
 
-Mer direkt var al-Ghazālī: "Hjärtats närvaro i bönen är förpliktelsen."[^11] Och i *Iḥyāʾ ʿUlūm al-Dīn* utvecklade han vad den närvaron innebär med en oväntad bild: Profeten ﷺ beskrev bönen som "min ögonfröjd" – men bönen varken luktas eller berörs. Dess glädje överstiger de fem sinnenas räckvidd. Det är det inre ögat, det sjätte sinnet, som gläds.[^12]
+För detta sjätte sinne är moskén byggd. De fem yttre sinnena vill ha former att gripa om, ljud att följa och ytor att röra vid. Själen behöver att allt detta viker undan, och därför är tomrummet i moskén ingen brist. Koranen säger: "Åkalla er Herre ödmjukt och lågmält!"[^13]
 
-Moskén bygger för detta sjätte sinne. De fem yttre sinnena vill ha former att gripa, ljud att följa, ytor att beröra. Själen behöver att allt detta viker undan. Moskéns tomrum är därför inte brist utan förutsättning: en akustik för det ohörbara. Koranen slår an tonen: "Åkalla er Herre ödmjukt och lågmält!"[^13]
+I Norden frågade Ellen Key om den bildande konsten skulle "åter lära människorna att höra tystnaden".[^14] Strindberg, som sällan förknippas med stillhet, skrev: "Jag förstår dig bäst i tystnaden och på avstånd; då är du mig närmast, utan missförstånd."[^15]
 
-I Norden ställde Ellen Key frågan: skulle den bildande konsten "åter lära människorna att höra tystnaden"?[^14] Strindberg, som sällan förknippas med stillhet, skrev ord som kunde stå i en mihrab: "Jag förstår dig bäst i tystnaden och på avstånd; då är du mig närmast, utan missförstånd."[^15]
-
-De menade inte detsamma – Key talade om estetisk erfarenhet, Strindberg om mänsklig närhet. Men de stannade vid samma tröskel: där orden upphör. Det islamiska svaret har ett namn: *tawhid*. Guds enhet, upplevd genom närvaro, inte genom argument.
+Key talade om estetisk erfarenhet och Strindberg om närhet mellan människor, men båda kom till en gräns där orden tar slut. Vid den gränsen talar den islamiska traditionen om *tawhid*, Guds enhet, som där upplevs genom närvaro och inte genom argument.
 
 ## Källarmoskén
 
-Om tyst teologi förutsätter arkitektur – vad händer när arkitekturen försvinner?
+I svenska förorter samlas muslimer till bön i ombyggda källare, i före detta lagerlokaler och i andra rum som aldrig ritades för andakt.[^16] Där finns inga geometriska mönster i gips och inget ljus som silas genom alabaster. Det finns en matta, en vägg som vetter mot Mecka och tystnaden.
 
-I svenska förorter samlas muslimer till bön i ombyggda källarlokaler, i före detta lagerlokaler, i rum som aldrig ritades för andakt.[^16] Inga geometriska mönster i gips. Inget filtrerat ljus genom alabaster. Bara en matta, en vägg som vetter mot Mecka, och tystnaden.
+Den tysta teologin klarar sig också där. Det viktiga i moskéns arkitektur har aldrig varit byggnaden utan frånvaron av bilder, av yttre brus och av allt annat som ställer sig mellan hjärtat och dess Herre. Det villkoret uppfyller en källarlokal lika väl som Córdobas stora moské. Karin Boye skrev i *Kallocain*: "Ni bygger utifrån, vi byggs inifrån."[^17]
 
-Teologin håller. Den håller därför att moskéns verkliga arkitektur aldrig var byggnaden. Det var frånvaron – av bilder, av yttre brus, av allt som ställer sig mellan hjärtat och dess Herre. En källarlokal uppfyller detta villkor lika oförmedlat som Córdobas stora moské. Karin Boye skrev i *Kallocain*: "Ni bygger utifrån, vi byggs inifrån."[^17]
-
-Ibn Qayyim: "All skönhet i tillvaron är spår av Hans skapande."[^18] Ljuset faller genom ett fönster i Alhambras sal, och genom ett källarfönster i Rosengård. Det bär ingen bild. Det bär sig självt.
+"All skönhet i tillvaron är spår av Hans skapande", skriver Ibn Qayyim.[^18] Ljuset som faller in i en sal i Alhambra faller också in genom ett källarfönster i Rosengård.
 
 ---
 

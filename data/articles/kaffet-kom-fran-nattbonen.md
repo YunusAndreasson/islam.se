@@ -3,7 +3,7 @@ title: "425 gram kaffe till Göteborg"
 publishedAt: "2026-10-25T16:07:18.502Z"
 wordCount: 4155
 qualityScore: 8.6
-description: "I Aden vid mitten av 1400-talet drack man kaffe för att orka vaka i nattens bön. Till Sverige kom kaffet utan nattbönen. Drycken är tillåten, men enligt Ibn Taymiyya beror det tillåtnas värde på vad det används till och vad det tränger undan."
+description: "I Aden vid mitten av 1400-talet drack man kaffe för att orka vaka i nattens bön. Till Sverige kom kaffet utan nattbönen. Drycken är tillåten, men enligt Ibn Taymiyya beror värdet av det tillåtna på vad det används till och vad det tränger undan."
 category: "Samhälle"
 imageAlt: "Fem män sitter på en grön bönematta i en moskélokal om natten. En äldre man med lindad huvudduk pumpar kaffe ur en termos i en liten kopp som en sömnig ung man håller fram, och en annan har somnat mot väggen. På mattan står en bricka med koppar och en påse dadlar."
 imageCaption: "Sista tredjedelen av natten i en svensk moské. Kaffet kommer ur en pumptermos och gör samma tjänst som i Aden på 1400-talet."
@@ -14,19 +14,19 @@ Handlingarna säger ingenting om varifrån drycken kom; Amsterdam var bara en me
 
 ![Kopparstick av en hamnstad med låga vita hus, torn och en hög minaret bakom en redd full av segelfartyg. Överst ett band med texten De stadt Mocha.](../../apps/web/src/assets/images/inline/mocka-hamnen-omkring-1680.webp "Mocka i Jemen omkring 1680, kopparstick utgivet i Amsterdam (Olfert Dapper, Jacob van Meurs). Enligt plåtens förklaring låg det holländska och det engelska handelshuset i staden; på redden ligger europeiska skepp.")
 
-Hur drycken ställdes inför rätta i Mecka 1511 och gick fri inom ett år, och hur Sverige förbjöd den i omgångar från 1756 till början av 1820-talet, har essän "[Kaffet inför rätta](/kaffet-infor-ratta/)" berättat. Den visade också att drycken är tillåten. Här är frågan en annan: spelar det någon roll vad man använder det tillåtna till, och vad händer när kaffet inte längre dricks för nattbönens skull?
+Hur drycken ställdes inför rätta i Mecka 1511 och gick fri inom ett år, och hur Sverige förbjöd den i omgångar från 1756 till början av 1820-talet, har essän "[Kaffet inför rätta](/kaffet-infor-ratta/)" berättat. Den visade också att drycken är tillåten. Men spelar det någon roll vad man använder det tillåtna till, och vad händer när kaffet inte längre dricks för nattbönens skull?
 
 ## Ett av vinets namn
 
 Arabiskans *qahwa* blev turkiskans *kahve* och, genom europeiska språk, svenskans kaffe. Men ordet är äldre än drycken. Redan i det äldsta arabiska lexikonet, al-Khalīl ibn Aḥmads *Kitāb al-ʿAyn* från 700-talet, betyder *qahwa* vin. Förklaringen är densamma där och i det stora lexikon som Ibn Manẓūr sammanställde fem sekel senare, *Lisān al-ʿArab*: vinet kallas så därför att det tar matlusten ifrån den som dricker det.[^2]
 
-Drycken som håller sinnet vaket fick alltså samma namn som drycken som grumlar det. Ordet som svenskar säger varje dag betydde från början en dryck som islam förbjuder.
+Drycken som håller sinnet vaket fick alltså samma namn som den som grumlar det, och ordet som svenskar säger varje dag var från början namnet på en dryck som islam förbjuder.
 
 ## Trötthet och tröghet
 
 Under 1500-talet skrev ʿAbd al-Qādir al-Jazīrī en bok om att kaffet är tillåtet, *ʿUmdat al-ṣafwa fī ḥill al-qahwa*. Där spårar han drycken till Aden vid mitten av 1400-talet och till stadens mufti, den rättslärde Jamāl al-Dīn al-Dhabḥānī, död 875/1470. Enligt al-Jazīrī tog al-Dhabḥānī drycken i bruk och fann att den drev bort trötthet och tröghet.[^3] I Aden började man sedan dricka den för att hålla sig vaken i nattens bön och andakt.
 
-Kaffet hade ingen egen betydelse för gudstjänsten. Det gjorde det bara lättare att hålla sig vaken. Att natten är en tid för bön visste man långt före kaffet, från Koranen och sunnan.
+Kaffet hade ingen egen betydelse för gudstjänsten utan gjorde det bara lättare att hålla sig vaken. Att natten är en tid för bön visste man långt före kaffet, från Koranen och sunnan.
 
 ## Den sista tredjedelen
 
@@ -48,11 +48,11 @@ Hadithen finns hos både al-Bukhārī och Muslim och tas emot som den står, uta
 
 > Abū Mūsā sade: "Guds profet, i vårt land finns en dryck av korn, al-mizr, och en dryck av honung, al-bitʿ." Han svarade: "Allt som berusar är förbjudet." Sedan gav de sig av, och Muʿādh sade till Abū Mūsā: "Hur läser du Koranen?" Han sade: "Stående, sittande och på min ridkamel, och jag läser den lite i taget." Muʿādh sade: "Jag för min del sover och står upp [i bön], och jag räknar med lön för min sömn så som jag räknar med lön för mitt stående."[^10]
 
-Svaret om dryckerna är den regel som kaffet långt senare prövades mot och klarade. I nästa andetag nämner Muʿādh själv ett medel för nattbönen, och det är sömnen. I en annan berättelse i samma kapitel säger Muʿādh det utförligare: "Jag sover första delen av natten och står upp när jag har fått min del av sömnen."[^11]
+Svaret om dryckerna är den regel som kaffet långt senare prövades mot och klarade. Strax därefter nämner Muʿādh själv ett medel för nattbönen, nämligen sömnen. I en annan berättelse i samma kapitel säger Muʿādh det utförligare: "Jag sover första delen av natten och står upp när jag har fått min del av sömnen."[^11]
 
 Samma ordning återkommer i en av al-Bukhārīs rubriker. Direkt efter hadithen om nedstigandet kommer kapitlet "Den som sov första delen av natten och vakade [i bön] under den sista". I rubriken står att Salmān al-Fārisī sade till Abū al-Dardāʾ: "Sov", och när det led mot slutet av natten: "Stå upp" – och att Profeten ﷺ sade: "Salmān har talat sant." Under rubriken frågar al-Aswad ʿĀʾisha hur Profetens ﷺ bön om natten var. Hon svarade: "Han sov dess första del och stod upp i dess sista och bad."[^12]
 
-Versen om de gudfruktiga, som sov bara en kort del av natten, kan få sömnen att se ut som vakans fiende. Men om den bön som är Gud kärast sade Profeten ﷺ att det är Dāwūds: "han sov halva natten, stod upp en tredjedel av den och sov en sjättedel".[^13] Dāwūd sov alltså både före och efter sin vaka.
+Versen om de gudfruktiga, som sov bara en kort del av natten, kan få det att verka som om sömnen vore vakans fiende. Men om den bön som är Gud kärast sade Profeten ﷺ att det är Dāwūds: "han sov halva natten, stod upp en tredjedel av den och sov en sjättedel".[^13] Dāwūd sov alltså både före och efter sin vaka.
 
 Sömnen och kaffet är på sätt och vis varandras motsatser, men båda kan hjälpa människan upp till nattbönen. Deras värde ligger då i vad de används till. En skillnad är att Muʿādh talar om lön för sin sömn, medan inget sådant är sagt om kaffet.
 
@@ -64,7 +64,7 @@ Från Jemen gick drycken vidare till Mecka och Kairo. I Istanbul var den okänd 
 
 I Aden hade man druckit kaffe för att orka be, men i Istanbul var det kaffehusen som lockade. Det märktes i moskéerna. Hos Peçevi heter det att imamerna och muezzinerna klagade: "Folk rusar till kaffehusen, och ingen kommer till moskéerna." De lärda sade om husen: "Det är hus för dåligt leverne; det är bättre att gå till en krog än dit." Predikanterna lade ned stor möda på att få dem förbjudna.[^15]
 
-Klagomålen var inte gripna ur luften, och det framgår av Peçevis egen beskrivning. Tavla är ett brädspel av samma släkt som det spel som i hadithen heter *nardashīr*: "Den som spelar nardashīr är som den som har doppat sin hand i svinets kött och blod." Flertalet lärda har ansett spelet förbjudet.[^16] Även själva kaffebönan prövades: muftierna förklarade i fatwor drycken otillåten, eftersom det förkolnade är otillåtet. Senare fastslog predikanter och muftier att bönan inte var helt förkolnad, och förbudet hävdes.[^17] Därmed var bönan friad, men inte kaffehusen.
+Klagomålen var inte gripna ur luften, vilket framgår av Peçevis egen beskrivning. Tavla är ett brädspel av samma släkt som det spel som i hadithen heter *nardashīr*: "Den som spelar nardashīr är som den som har doppat sin hand i svinets kött och blod." Flertalet lärda har ansett spelet förbjudet.[^16] Även själva kaffebönan prövades: muftierna förklarade i fatwor att drycken var otillåten, eftersom det förkolnade är otillåtet. Senare fastslog predikanter och muftier att bönan inte var helt förkolnad, och förbudet hävdes.[^17] Därmed var bönan friad, men inte kaffehusen.
 
 Imamerna såg vad kaffehusen trängde undan. Att dricka kaffe var ingen synd, men när husen fylldes medan moskéerna stod tomma var det inte längre likgiltigt vad som pågick där. Nu jämfördes kaffehuset med krogen, och ordet *qahwa* förknippades åter med vin. Kaffet, som hade varit ett medel för bönen, hade börjat konkurrera med den.
 
@@ -94,9 +94,7 @@ Till Sverige kom kaffet utan den bön som det hade druckits för i Aden. Är det
 
 Därför, fortsätter han, förbannade Profeten ﷺ den som pressar vinet och den som låter pressa det, så som han förbannade den som dricker det. Den som pressar druvor gör av dem en saft som kan användas till något tillåtet. Men när det är känt att avsikten är att göra vin av saften, får han inte låta det som i sig är tillåtet bli en hjälp till olydnad mot Gud. Hos Abū Dāwūd står hadithen under rubriken "Druvan som pressas till vin": Gud har förbannat "vinet, den som dricker det, den som skänker det, den som säljer det, den som köper det, den som pressar det, den som låter pressa det, den som bär det och den som det bärs till".[^26]
 
-Det som i sig är tillåtet bedöms alltså också efter vad det ska användas till.
-
-Läst för sig kan meningen låta som om allt tillåtet blir förbjudet för den som inte har något fromt syfte med det. Så långt går inte Ibn Taymiyya. På ett annat ställe beskriver han en mellangrupp:
+Det som i sig är tillåtet bedöms alltså också efter vad det ska användas till. Läst för sig kan regeln låta som om allt tillåtet blir förbjudet för den som inte har något fromt syfte med det, men så långt går inte Ibn Taymiyya. På ett annat ställe beskriver han en mellangrupp:
 
 > Den som gör det tillåtna i tanklöshet, eller gör mer av det tillåtna än han behöver, sådant som inte används till hjälp för lydnad, och samtidigt fullgör de föreskrivna plikterna och undviker det förbjudna, inre och yttre, han hör till de måttfulla, de på högra sidan.[^27]
 
@@ -110,7 +108,7 @@ Ibn Taymiyya vänder också på frågan:
 
 Enligt den regeln spelar det också roll vad det tillåtna tränger undan. En kopp kaffe kan hålla en människa borta från bönen, men också från sysslolöshet eller synd. I Aden drack man kaffe för att inte somna från nattbönen. I Istanbul klagade imamerna på att kaffehusen drog folk från moskén. Under en svensk arbetsdag dricker man det för att orka med eftermiddagen.
 
-Ibn Taymiyya tar själv steget från sängen till bordet. Till det som kan tas till hjälp för gudsdyrkan räknar han "sömnen som man avser som hjälp till gudsdyrkan, och att äta och dricka"; görs det utan den avsikten är det "en brist hos tjänaren".[^29] Sömnen och drycken står i samma mening hos honom: båda är medel, och ingetdera är gudstjänst i sig. Kaffet är tillåtet även för den som inte dricker det för bönens skull. Förbjudet blir det bara som medel till synd, och till ett medel för något gott blir det genom hur det används.
+Till det som kan tas till hjälp för gudsdyrkan räknar Ibn Taymiyya "sömnen som man avser som hjälp till gudsdyrkan, och att äta och dricka"; görs det utan den avsikten är det "en brist hos tjänaren".[^29] Sömnen och drycken står i samma mening hos honom: båda är medel, och ingetdera är gudstjänst i sig. Kaffet är tillåtet även för den som inte dricker det för bönens skull. Förbjudet blir det bara som medel till synd, och om det blir ett medel för något gott beror på hur det används.
 
 Hjalmar Bergman skriver:
 
@@ -128,7 +126,7 @@ I kaffehusen i Istanbul tillbringade man just sådana kvällar. Sitter man uppe 
 
 Svaret finns i samma kommentar: "Det samtal som ogillas efter kvällsbönen är det som gäller saker utan nytta. Det som har nytta och är gott ogillas inte." De lärda är enligt al-Nawawī eniga om att samtal efter kvällsbönen ogillas "utom det som gäller något gott", och efter Abū Barzas hadith satte al-Bukhārī ett kapitel med rubriken "Nattligt samtal om kunskap och gott efter kvällsbönen".[^33] Samtalet ogillas alltså för vad det leder till och vad det tränger undan, precis som i Ibn Taymiyyas regel om det tillåtna. Al-Nawawīs första skäl visar dessutom att tidpunkten har betydelse. Vakar man i nattens början riskerar man att sova bort dess slut, medan Muʿādh gjorde tvärtom och sov först för att kunna stå upp sist. Samma kaffe kan hjälpa en människa upp till den sista tredjedelen eller få henne att missa den, beroende på när hon dricker det. Invändningen stämmer alltså, men den visar bara att det är användningen som avgör.
 
-Den andra invändningen är att detta är att läsa in religion i en vanlig dryck. Kaffet blev svenskt just genom att lämna religionen bakom sig – det var därför det kunde bli allas – och svenskar som dricker kaffe gör det inte av religiösa skäl.
+Den andra invändningen är att man på det här sättet läser in religion i en vanlig dryck. Kaffet blev svenskt just genom att lämna religionen bakom sig, och därför kunde det bli allas. Svenskar som dricker kaffe gör det inte av religiösa skäl.
 
 Men att dricka kaffe är inte heller någon gudstjänst i sig. Avsikten finns hos den som dricker och följer inte med i ett knappt halvkilo bönor från Amsterdam. Att kaffet blev svenskt utan nattbönen visar därför inte att bönen var en privatsak eller hörde till en annan tid.
 

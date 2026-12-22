@@ -3,86 +3,82 @@ title: "Äter ni var för sig?"
 publishedAt: "2026-03-07T12:00:00.000Z"
 wordCount: 1590
 qualityScore: 8.7
-description: "År 1377 skrev den nordafrikanske historikern Ibn Khaldūn att samhällen föds ur gemensamma måltider och dör när aptiten blir privat. Sexhundra år senare lever fyrtiotvå procent av Sveriges hushåll ensamma, och ett möbelföretag reser ett långbord på torget för att fylla tomrummet."
+description: "År 1377 skrev den nordafrikanske historikern Ibn Khaldūn att samhällen föds ur gemensamma måltider och dör när aptiten blir privat. Sexhundra år senare består 42 procent av Sveriges hushåll av en enda person, och ett möbelföretag reser ett långbord på torget för att fylla tomrummet."
 imageAlt: "Ensam man i vit bönemössa på en busskur vid en grå svensk sjö, blicken sänkt mot telefonen."
 imageCaption: "Han äter ensam vid det grå vattnet."
 category: "Samhälle"
 ---
-En stockholmare sitter vid köksbordet, om det ens finns ett köksbord; kanske är det skrivbordet, omgjort till matplats för stunden. Matkassen levererades till dörren, portionerad för en, vald av en algoritm. Måltiden tar tolv minuter. Ingen ser honom äta. Ingen vet vad han åt.
+En stockholmare sitter och äter vid köksbordet, om det nu finns ett köksbord. Kanske är det skrivbordet som får duga som matplats för stunden. Matkassen levererades till dörren, portionerad för en och vald av en algoritm. Måltiden tar tolv minuter. Ingen ser honom äta, och ingen vet vad han åt.
 
-Fyrtiotvå procent av Sveriges hushåll består, enligt SCB:s siffror från 2024, av en enda person.[^1] Trehundratusen svenskar lever i vad Folkhälsomyndigheten samma år kallar social isolering.[^2] På 1300-talet skulle en nordafrikansk historiker ha betraktat scenen och sett något annat än en livsstil. Han skulle ha sett ett sjukdomstecken.
+Enligt SCB:s siffror från 2024 består 42 procent av Sveriges hushåll av en enda person.[^1] Samma år levde 300 000 svenskar i det som Folkhälsomyndigheten kallar social isolering.[^2] En nordafrikansk historiker på 1300-talet skulle knappast ha sett den ensamma måltiden som en livsstil. För honom hade den varit ett sjukdomstecken.
 
 ## Maten gör människan
 
-Ibn Khaldūn (1332–1406) var ingen dietist. Hans *Muqaddimah*, det väldiga förordet till en universalhistoria, skrivet i Nordafrika 1377, vill förklara varför samhällen uppstår, blomstrar och går under. Hans svar var oväntat: maten.
+Ibn Khaldūn (1332–1406) var ingen dietist. Hans *Muqaddimah*, skriven i Nordafrika 1377, är det väldiga förordet till en universalhistoria. Där vill han förklara varför samhällen uppstår, blomstrar och går under, och han söker förklaringen på ett oväntat ställe, i maten.
 
 > Det som människan äter påverkar hennes natur djupt; från detta följer hennes karaktär.[^3]
 
-Argumentet var sociologiskt, inte moraliskt: nomaderna åt enkelt och sparsamt, av nödvändighet, inte av dygd. När överlevnaden kräver samarbete, när måltiden delas för att den måste delas, uppstår det Ibn Khaldūn kallade *ʿaṣabiyyah*: den gruppkänsla, den inbördes lojalitet, som gör gemensamt handlande möjligt.[^4]
+Resonemanget var sociologiskt snarare än moraliskt. Nomaderna åt enkelt och sparsamt därför att de måste, inte av dygd. När överlevnaden kräver samarbete och maten måste delas uppstår det som Ibn Khaldūn kallade *ʿaṣabiyyah*, den gruppkänsla och inbördes lojalitet som gör att människor kan handla gemensamt.[^4]
 
-Nomaderna erövrar staden. I staden finns bekvämlighet. Bekvämligheten förfinar smaken. Den förfinade smaken gör aptiten privat. Den privata aptiten löser de band som en gång höll gruppen samman.
+Så erövrar nomaderna staden. Bekvämligheten där förfinar smaken, den förfinade smaken gör aptiten till en privat sak, och till slut löses de band upp som en gång höll gruppen samman.
 
 > Folket fortsätter att omfatta allt nyare former av lyx och stadskulturens lugn, stillhet och mjukhet. De fjärmas från ökenlivet.[^5]
 
-Dynastier, skrev han, liknar frukter: för hårda att äta i början, fasta och goda när de mognar, men smakliga först när de närmar sig förruttnelsen.[^6] Det som gör ett samhälle framgångsrikt – välstånd, trygghet, förfining – förgör det. Framgången är ett lyckorus, inte motgångens motsats utan dess förutsättning.
+Dynastier, skrev han, liknar frukter. I början är de för hårda att äta, när de mognar är de fasta och goda, men riktigt smakliga blir de först när de närmar sig förruttnelsen.[^6] Välståndet, tryggheten och förfiningen som gör ett samhälle framgångsrikt är också det som förstör det.
 
 ## Borden som en gång bars fram
 
-I *Hemsöborna* skildrar Strindberg bröllopsfesten på Hemsö med en scen som vibrerar av gemenskap:
+I *Hemsöborna* skildrar Strindberg ett bröllop på Hemsö:
 
 > Flickorna buro fram smör i såtar, strömming i vålmar på skärbräden, pannkakor i staplar, köttbullar i travar. Och när det var färdigt, klappade brudgummen i händerna: – Var så goda och ta en smorrgås![^7]
 
-Pluralerna säger allt: *såtar*, *vålmar*, *staplar*, *travar*. Maten mäts i mängder som förutsätter gemenskap. Pastorn saknas, och "utan pastorn ville ingen börja". Man väntar på varandra.
+Maten räknas i *såtar*, *vålmar*, *staplar* och *travar*, mängder som förutsätter att många ska äta. Men pastorn saknas, och "utan pastorn ville ingen börja". Därför väntar man.
 
-Tusentals gånger spelades den scenen upp i det Sverige som snart skulle kalla sig folkhem. I sitt berömda tal 1928 använde Per Albin Hansson hemmet som politisk bild:
+Sådana scener utspelades tusentals gånger i det Sverige som snart skulle kalla sig folkhem. I sitt berömda tal 1928 använde Per Albin Hansson hemmet som politisk bild:
 
 > Det goda hemmet känner icke till några privilegierade eller tillbakasatta, inga kelgrisar och inga styvbarn.[^8]
 
-Det var en vision om jämlikhet, men visionen krävde en jordisk grund, och den grunden var till stor del det gemensamma ätandet. Husmanskost – ärtsoppa på torsdag, köttbullar på söndag, pannkakor till middag – det var där folkhemmets solidaritet utövades, inte debatterades. Seden är äldre än folkhemmet: redan i *Njáls saga* mäts vänskap i inbjudningar till bords. Gunnar och Njáll bjöd varandra till gästabud varje skörd och utbytte rika gåvor, år efter år.[^9] Den som inte bjöd hade brutit bandet.
+Det var en vision om jämlikhet, men den behövde också något att stå på i vardagen, och det var till stor del det gemensamma ätandet. Med ärtsoppa på torsdagen, köttbullar på söndagen och pannkakor till middag blev folkhemmets solidaritet något man gjorde och inte bara debatterade. Seden är äldre än folkhemmet. Redan i *Njals saga* mäts vänskap i inbjudningar till bords. Gunnar och Njal bjöd varandra till gästabud vid varje skörd och utbytte rika gåvor, år efter år.[^9] Den som inte bjöd hade brutit bandet.
 
 ## Vad som hände sedan
 
-Den gemensamma husmanskostens tid var också konformismens tid. Den som inte passade vid bordet – samerna, romerna, de som talade ett annat språk – stod utanför gemenskapen. Det gemensamma ätandet förutsatte en redan avgränsad gemenskap, och avgränsningen uteslöt.
+Den gemensamma husmanskostens tid var också konformismens tid. Samerna, romerna och de som talade ett annat språk passade inte vid bordet och stod utanför. Det gemensamma ätandet förutsatte att det redan var bestämt vilka som hörde dit.
 
-Matkassar leder inte alltid till ensamätande; familjer lagar maten tillsammans. Men omärkligt har något glidit oss ur händerna: från mat som något man *gör tillsammans* till mat som något man *ordnar för sig själv*.[^10]
+Matkassen leder inte alltid till att man äter ensam, och det finns familjer som lagar maten tillsammans. Men något har långsamt förändrats. Från att ha varit något man gör tillsammans har maten blivit något man ordnar för sig själv.[^10]
 
-Förskjutningen är äldre än matkassarna. Redan Platon såg samma mönster i sitt Athen. I *Staten* visar han hur Homeros serverar sina hjältar enbart rostade köttstycken, ingen fisk trots att de bor vid kusten, inga kokta rätter, inga söta såser. Enkel mat för starka människor. Men Athen förfinas:
+Förändringen började långt före matkassarna. Platon såg ett liknande mönster i sitt Athen. I *Staten* påpekar han att Homeros bara serverar sina hjältar rostat kött. De får ingen fisk trots att de bor vid kusten, inga kokta rätter och inga söta såser. Det är enkel mat för starka människor. Annat blir det när Athen förfinas:
 
 > Där frosseri och omåttlighet råder fyller staden snabbt med läkare och advokater.[^11]
 
-Varken Platon eller Ibn Khaldūn kommer längre än till diagnosen. Platons medborgare formas av statens ordning, Ibn Khaldūns nomad av öknens villkor. Inget av systemen ger den enskilda människan en handling som bryter den samlade driften mot förfall. Platon vill styra uppifrån: kontrollera maten, kontrollera karaktären. Ibn Khaldūn beskriver ett kretslopp utan utväg.
+Platons medborgare formas av statens ordning och Ibn Khaldūns nomad av öknens villkor. Platon vill styra uppifrån och fostra karaktären genom att kontrollera maten. Ibn Khaldūn beskriver ett kretslopp utan utväg. Vad en enskild människa kan göra för att hejda förfallet säger ingen av dem.
 
 ## Den tredje rösten
 
-"Adams barn", säger Koranen, "ät och drick men gå inte till överdrift. Han älskar verkligen inte dem som går till överdrift."[^12] Versen riktar sig till en människa, aldrig till en stat. Den nöjer sig inte med att förbjuda; den säger varför: "Den som Min vrede drabbar har fallit", versen i sura *Ṭā Hā* som förbinder överdrift med inre förfall.[^13]
+"Adams barn", säger Koranen, "ät och drick men gå inte till överdrift. Han älskar verkligen inte dem som går till överdrift."[^12] Versen riktar sig till människan, inte till staten. Varför hon ska hålla måttan framgår av en vers i sura *Ṭā Hā*, som förbinder överdrift med inre förfall: "Den som Min vrede drabbar har fallit".[^13]
 
-Men det är i Profetens ﷺ liv som orden blir levande. Hadithen om magens tredjedelar har återgivits så ofta att den riskerar att nötas: en tredjedel för mat, en tredjedel för dryck, en tredjedel för andning.[^14] Mot Ibn Khaldūns kretslopp avtecknar sig skillnaden: där sociologen iakttar ett öde ger hadithen ett enskilt *bruk* som bryter det. Vid varje måltid kan varje människa välja återhållsamhet. Ingen behöver invänta samhällets kretslopp.
+I Profetens ﷺ liv blir orden till vana. Enligt en ofta återgiven hadith ska magen ha en tredjedel för mat, en tredjedel för dryck och en tredjedel för andning.[^14] Där Ibn Khaldūn beskriver ett öde ger hadithen den enskilde något att göra. Vid varje måltid kan en människa välja att hålla igen, utan att först vänta på att samhället ska förändras.
 
-Sedan kommer det andra steget. Profeten ﷺ fick höra sina följeslagare klaga: "Vi äter men vi blir inte mätta." Hans svar var inte att föreslå mer mat. Han frågade: "Äter ni var för sig?" Och sedan: "Samlas kring er mat och nämn Allahs namn, så välsignas den åt er."[^15]
-
-Maten räckte. Det var bordssällskapet som saknades.
+Nästa steg är att äta tillsammans. Profetens ﷺ följeslagare klagade: "Vi äter men vi blir inte mätta." Han frågade: "Äter ni var för sig?" Och sedan sade han: "Samlas kring er mat och nämn Allahs namn, så välsignas den åt er."[^15] Det de saknade var bordssällskap, inte mer mat. I en annan hadith heter det:
 
 > En persons mat räcker för två, och tvås mat räcker för fyra.[^16]
 
-Löftet trotsar räknesätten: *barakah*, välsignelsen som uppstår i delandet. Den ensamma måltiden besvarar en fråga: är du mätt? Den delade besvarar en annan: har du gett?
+Med vanlig räkning går det inte ihop. Det som tillkommer är *barakah*, välsignelsen som uppstår när man delar. Den som äter ensam behöver bara fråga sig om han är mätt. Den som delar får också fråga sig om han har gett.
 
-Platon ville styra maten uppifrån. Ibn Khaldūn beskrev förändringen som oundviklig. Den islamiska traditionen går nerifrån: måtta vid varje måltid, gemenskap kring varje bord, medvetenhet om Gud vid varje tugga.
+Platon ville styra maten uppifrån. Den islamiska traditionen börjar nedifrån, med måtta vid varje måltid, sällskap kring bordet och medvetenhet om Gud vid varje tugga.
 
 ## Köksbordet som tystnat
 
-Vad händer när gemenskapen kring bordet försvinner? Ny forskning bekräftar vad traditionen länge hävdat. Amanda Björnwalls avhandling vid Uppsala universitet (2025) visar att det bland 70–75-åringar inte är ensamätandet i sig som skadar, utan att *vara* ensam vid bordet – att måltiden förlorar sin roll som social händelse.[^17][^18]
+Vad som händer när gemenskapen kring bordet försvinner har Amanda Björnwall undersökt i en avhandling vid Uppsala universitet (2025). Hon visar att det bland 70–75-åringar inte är ensamätandet i sig som skadar utan ensamheten vid bordet, när måltiden förlorar sin roll som social händelse.[^17][^18]
 
-År 2024 reste IKEA vad de kallade "Sveriges största långbord".[^19] Ett möbelföretag försöker fylla ett tomrum genom att bygga ett bord. Sorgligt just för att det är nödvändigt: någon måste *bygga* det bord som en gång var givet.
+År 2024 reste IKEA det som företaget kallade "Sveriges största långbord".[^19] Ett möbelföretag försökte fylla ett tomrum genom att bygga ett bord. Det sorgliga är att det behövdes. Förr var bordet givet.
 
-Strindbergs bröllopsscen igen:
+På bröllopet i *Hemsöborna* står gästerna och väntar:
 
 > Man stod i hopar kring borden som hungriga hundar med glimrande ögon, färdiga att störta in, men ingen hand rörde sig och tystnaden tryckte.[^20]
 
-De väntar på varandra. Ingen börjar förrän alla är redo. Det är *ʿaṣabiyyah* – den samhörighet som uppstår när man delar bröd.
+Ingen börjar förrän alla är redo. Det är *ʿaṣabiyyah*, samhörigheten mellan dem som delar bröd.
 
-Det tystaste som hänt Sverige på femtio år är ingen politisk omvälvning. Köksbordet tystnade. Vi slutade vänta.
-
-Profetens ﷺ fråga kvarstår: "Äter ni var för sig?"
+Stockholmaren vid köksbordet har ingen att vänta på. Den fråga som Profeten ﷺ ställde till sina följeslagare gäller också honom.
 
 ---
 
@@ -94,7 +90,7 @@ Profetens ﷺ fråga kvarstår: "Äter ni var för sig?"
 [^6]: Ibn Khaldūn, *Muqaddimah*, kap. 3, liknelsen om dynastier och frukter.
 [^7]: August Strindberg, *Hemsöborna* (1887), kap. 5, bröllopsscenen.
 [^8]: Per Albin Hansson, folkhemstalet i riksdagen, 18 januari 1928.
-[^9]: *Njáls saga*, kap. 33–35. Jfr A.U. Bååths svenska översättning (1879).
+[^9]: *Njals saga*, kap. 33–35. Jfr A.U. Bååths svenska översättning (1879).
 [^10]: Statista, *Meal Kit Delivery – Sweden*, marknadsprognos 2024–2029.
 [^11]: Platon, *Staten*, bok III, 404c–405c, i Benjamin Jowetts översättning. Svensk tolkning.
 [^12]: Koranen, al-Aʿrāf 7:31.
