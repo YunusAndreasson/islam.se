@@ -220,7 +220,7 @@ describe("ClaudeRunner", () => {
 	});
 
 	describe("buildClaudeArgs", () => {
-		const model = "claude-opus-5-5";
+		const model = "claude-opus-5-6";
 		/** The value following a flag, or undefined when the flag is absent. */
 		const flagValue = (args: string[], flag: string) => {
 			const i = args.indexOf(flag);

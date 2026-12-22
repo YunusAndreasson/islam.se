@@ -22,9 +22,9 @@ export const MODEL_MAP = {
 	 *  sets the ceiling every later stage can only patch. */
 	fable: "claude-fable-5-2",
 	/** Deep reasoning, long-horizon agentic work — the default for every stage but Authoring. */
-	opus: "claude-opus-5-5",
+	opus: "claude-opus-5-6",
 	/** Near-Opus quality at lower cost — used to economise on a long run. */
-	sonnet: "claude-sonnet-5-5",
+	sonnet: "claude-sonnet-5-6",
 	/** Cheapest tier; bulk mechanical extraction over tens of thousands of rows. */
 	haiku: "claude-haiku-5-5",
 } as const;
