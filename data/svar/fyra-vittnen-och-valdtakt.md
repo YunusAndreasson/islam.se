@@ -89,4 +89,4 @@ I Sverige krävs inga vittnen. Våldtäkt är enligt lagen sex med någon som in
 
 Till stor del från Pakistan. En lag från 1979 krävde fyra manliga vittnen för att en våldtäktsman skulle få det strängaste straffet, och det kravet hade lagstiftarna hämtat från de äldre juristerna. Samma lag gjorde sex utanför äktenskapet straffbart. En kvinna som anmälde en våldtäkt utan att kunna bevisa den riskerade därför att själv bli dömd. Så gick det för Safia Bibi, som var blind och ogift. Hon blev gravid och dömdes 1983 till tre års fängelse och femton piskrapp, medan de män som hon anklagade friades. Efter protester upphävde en högre domstol domen, men då hade hon redan suttit sex månader i fängelse och fått piskrappen.
 
-År 2006 flyttade parlamentet våldtäkt till den vanliga strafflagen, och en kvinna som inte kan bevisa en våldtäkt ska inte längre dömas för otukt.
+År 2006 flyttade parlamentet våldtäktsbrottet till den vanliga strafflagen, och en kvinna som inte kan bevisa en våldtäkt ska inte längre dömas för otukt.

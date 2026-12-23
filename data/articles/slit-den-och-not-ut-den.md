@@ -17,7 +17,7 @@ I dag är det Black Friday. Förra året räknade Svensk Handel med att det skul
 
 Till Profeten ﷺ kom det en gång en packe kläder, och bland dem låg en liten svart mantel med mönster i grönt eller gult. "Vem tycker ni att vi ska klä i den?" frågade han. Ingen svarade. Då bad han dem hämta Umm Khālid, en flicka som var så liten att hon fick bäras dit. Hon var född i Abessinien, där hennes föräldrar hade levt som flyktingar, och hade nyligen kommit till Medina. Han satte själv på henne manteln och sade: "Slit den och nöt ut den." Sedan visade han på mönstret. "Umm Khālid, det här är *sanā*", sade han, och det betyder vackert på abessinska.[^3]
 
-Att slita ut sina kläder får barn i vanliga fall skäll för. Bland araberna var det något man önskade varandra, förklarar Ibn Ḥajar i sin kommentar till al-Bukhārī. Flickan skulle få leva så länge att manteln hann ta slut. Al-Khalīl, som på 700-talet gjorde den första arabiska ordboken, återgav uttrycket med orden "lev, slit hål på dina kläder och lappa dem".[^4] Vuxna sade något liknande till varandra. När någon av Profetens ﷺ följeslagare kom i ett nytt plagg brukade han få höra: "Må du slita ut det, och må Gud ge dig ett annat i stället."[^5]
+Att slita ut sina kläder får barn i vanliga fall skäll för. Bland araberna var det något man önskade varandra, förklarar Ibn Ḥajar i sin kommentar till al-Bukhārī. Flickan skulle få leva så länge att manteln hann bli utsliten. Al-Khalīl, som på 700-talet gjorde den första arabiska ordboken, återgav uttrycket med orden "lev, slit hål på dina kläder och lappa dem".[^4] Vuxna sade något liknande till varandra. När någon av Profetens ﷺ följeslagare kom i ett nytt plagg brukade han få höra: "Må du slita ut det, och må Gud ge dig ett annat i stället."[^5]
 
 ## Köp, slit, släng
 
@@ -27,7 +27,7 @@ Det hon hade velat tala om var ägandet. Människor höll på att bli sina tings
 
 Men tingen släpper inte taget för att de byts ut oftare. Svenskarna köper knappt sju T-tröjor om året per person, enligt en beräkning från 2019, och varje tröja används omkring trettio gånger och tvättas femton.[^8] Av Lena Larssons fyra ord är det *köp* och *släng* som har klarat sig bäst. Förra året kom det in 15,2 kilo nya textilier i landet för varje invånare, tolv procent mer än året före.[^9] Före 2025, då kommunerna började samla in textilavfall för sig, låg 7–9 kilo textil per person och år bland de sopor som brändes.[^10]
 
-Kravet på sortering fick snart ett undantag. Från den 1 oktober 2025 behöver man inte längre sortera ut textil som är så sliten eller trasig att det knappast går att göra något mer av den.[^11] En hel tröja får man däremot inte kasta i soppåsen.
+Snart kom ett undantag från kravet på sortering. Från den 1 oktober 2025 behöver man inte längre sortera ut textil som är så sliten eller trasig att det knappast går att göra något mer av den.[^11] En hel tröja får man däremot inte kasta i soppåsen.
 
 ## Brudklänningen i Medina
 
@@ -35,7 +35,7 @@ En man som hette Ayman kom på besök hos ʿĀʾisha, Profetens ﷺ änka. Hon h
 
 ʿĀʾisha levde länge nog för att se muslimerna bli rika. En annan besökare bad hon vänta medan hon satt och sydde på sin kjol. Om han gick ut och berättade om det här, sade han, skulle folk säga att hon var snål. "Sköt du ditt", svarade hon. "Den som inte går i det gamla har inget nytt."[^13] ʿUmar gick med tre lappar mellan skuldrorna, den ena ovanpå den andra, när han var härskare över hela det muslimska riket.[^14] Och Profeten ﷺ, berättade ʿĀʾisha, brukade själv sy sina kläder och laga sina sandaler.[^15]
 
-Men meningen var inte att man skulle se fattig ut. En man kom till Profeten ﷺ i trasor och fick frågan om han ägde något. Ja, allt möjligt, svarade mannen, både kameler och får. "Låt då Guds nåd och ära synas på dig", blev svaret.[^16]
+Men meningen var inte att man skulle se fattig ut. En man i trasor kom till Profeten ﷺ och fick frågan om han ägde något. Ja, allt möjligt, svarade mannen, både kameler och får. "Låt då Guds nåd och ära synas på dig", blev svaret.[^16]
 
 ## Två kupade händer
 

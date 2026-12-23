@@ -7,7 +7,7 @@ qualityScore: 8.9
 description: "Ibn Khaldūn skyllde sina svaga verser på läroböckerna han kunde utantill. Själen tar färg av det den upprepar, menade han, och därför är det inte likgiltigt vad det är."
 category: "Själen"
 ---
-Ibn Khaldūn (1332–1406) hade svårt att få till en dikt. En dag tog han upp saken med sin vän Ibn al-Khaṭīb, som var vesir i Granada och ansågs främst i sin tid på både vers och prosa. Själv hade han ju öra för vers, sade Ibn Khaldūn, och han kunde mycket av det bästa utantill, ur Koranen, ur hadith och ur den äldre litteraturen. Ändå tog det emot varje gång. Felet måste ligga i det andra som han hade lärt sig. Han räknade upp det: två långa lärodikter om hur Koranen ska läsas, Ibn al-Ḥājibs böcker i juridik, al-Khūnajī om logik och delar av en grammatik. Allt detta hade fyllt minnet och skadat den förmåga som han hade försökt skaffa sig.
+Ibn Khaldūn (1332–1406) hade svårt att få till en dikt. En dag tog han upp saken med sin vän Ibn al-Khaṭīb, som var vesir i Granada och ansågs vara den främste i sin tid på både vers och prosa. Själv hade han ju öra för vers, sade Ibn Khaldūn, och han kunde mycket av det bästa utantill, ur Koranen, ur hadith och ur den äldre litteraturen. Ändå tog det emot varje gång. Felet måste ligga i det andra som han hade lärt sig. Han räknade upp det: två långa lärodikter om hur Koranen ska läsas, Ibn al-Ḥājibs böcker i juridik, al-Khūnajī om logik och delar av en grammatik. Allt detta hade fyllt minnet och skadat den förmåga som han hade försökt skaffa sig.
 
 Ibn al-Khaṭīb betraktade honom en stund. "Vem mer än du skulle kunna säga något sådant?" sade han sedan.[^1]
 
@@ -31,7 +31,7 @@ Med Koranen är det annorlunda. Där får inte ett ord bytas ut, och därför ka
 
 Domaren Abū Bakr ibn al-ʿArabī från Sevilla (d. 1148) ville vända på ordningen. Först skulle barnet lära sig språket och dikten, sedan räkna, och Koranen fick komma när det var moget att förstå den. Hur kan våra landsmän vara så tanklösa, klagade han, att de låter en pojke läsa sådant som han inte begriper?
 
-Det är den invändning som utantilläsning alltid får, och Ibn Khaldūn tycker att den är god. Kunde man vara säker på att barnet fortsatte att studera skulle domarens ordning vara den bästa av alla. Men det kan man inte. Barn lyder så länge de är barn. Sedan kan ungdomens vindar gripa tag i dem och kasta upp dem på sysslolöshetens strand, och då ska de åtminstone ha fått Koranen med sig.[^7]
+Det är den vanliga invändningen mot utantilläsning, och Ibn Khaldūn tycker att den är god. Kunde man vara säker på att barnet fortsatte att studera skulle domarens ordning vara den bästa av alla. Men det kan man inte. Barn lyder så länge de är barn. Sedan kan ungdomens vindar gripa tag i dem och kasta upp dem på sysslolöshetens strand, och då ska de åtminstone ha fått Koranen med sig.[^7]
 
 Att de lyder ger ingen rätt att vara hård. Nästa kapitel handlar om det. Den som har fått kunskapen inpiskad lär sig ljuga, skriver Ibn Khaldūn, och visar upp något annat än det han har inom sig, av rädsla för handen som är lyft. Som ett bättre exempel återger han vad kalifen Hārūn al-Rashīd sade till sin sons lärare. Låt ingen timme gå utan att pojken får med sig något av värde, säger kalifen, men gör honom inte ledsen, för då dör hans förstånd. Var inte heller så eftergiven att han får smak för att göra ingenting. Stränghet är till för när allt annat har misslyckats.[^9]
 
@@ -47,7 +47,7 @@ Den som bara vill få ett bättre språk kan alltså hitta genare vägar än att
 
 Ibn Qayyim al-Jawziyya (1292–1350) beskriver läsningen som en vandring fram och tillbaka. Det man minns ger något att tänka på, och tanken skickar en tillbaka till det man minns, tills låset till hjärtat öppnas.[^12] Läser man så är det tionde varvet inte detsamma som det nionde.
 
-En natt ställde sig Profeten ﷺ i bön och kom inte längre än till en enda vers. Han läste den om och om igen, bugade med den och föll ned med den, tills det blev morgon. Han kunde den ju redan. Abū Dharr, som hade hört honom, frågade varför, och han svarade att han hade bett om att få gå i förbön för sitt folk och att det hade beviljats honom.[^13] Versen är en av dem där Jesus står inför Gud på den yttersta dagen och ska svara för sina:
+En natt ställde sig Profeten ﷺ i bön och kom inte längre än till en enda vers. Han läste den om och om igen, bugade med den och föll ned med den, tills det blev morgon. Han kunde den ju redan. Abū Dharr, som hade hört honom, frågade varför, och han svarade att han hade bett om att få gå i förbön för sitt folk och att det hade beviljats honom.[^13] Versen är en av dem där Jesus står inför Gud på den yttersta dagen och ska svara för de sina:
 
 > Om Du straffar dem är de ju Dina tjänare; och om Du förlåter dem är Du den Allsmäktige, den Vise.[^14]
 

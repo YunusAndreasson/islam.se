@@ -51,7 +51,7 @@ Brudgummen hittar honom på dasset, där han sitter för öppen dörr och resone
 
 Rådet att samlas kring maten finns kvar tack vare en familj i Ḥimṣ i Syrien. En man vid namn Waḥshī ibn Ḥarb hade det från sin far, som hade det från sin far, och farfadern hette också Waḥshī ibn Ḥarb.[^17] Några hadithkännare trodde inte att det kunde vara den Waḥshī som alla kände till. Det var han, skriver Ibn ʿAbd al-Barr.[^18]
 
-Den Waḥshī som alla kände till hade varit slav i Mecka. Hans ägare lovade honom friheten om han dödade Ḥamza, Profetens ﷺ farbror, och i slaget vid Uḥud låg Waḥshī gömd bakom en sten tills Ḥamza kom inom spjuthåll. Några år senare, när islam hade nått Mecka, följde han med sändebuden från Ṭāʾif till Profeten ﷺ för att bli muslim. Profeten ﷺ frågade om det var han som hade dödat Ḥamza. Profeten ﷺ tog ingen hämnd men bad om en sak: "Kan du hålla ditt ansikte borta från mig?"[^19]
+Den Waḥshī som alla kände till hade varit slav i Mecka. Hans ägare lovade honom friheten om han dödade Ḥamza, Profetens ﷺ farbror, och i slaget vid Uḥud låg Waḥshī gömd bakom en sten tills Ḥamza kom inom spjuthåll. Några år senare, när muslimerna hade intagit Mecka, följde han med sändebuden från Ṭāʾif till Profeten ﷺ för att bli muslim. Profeten ﷺ frågade om det var han som hade dödat Ḥamza. Profeten ﷺ tog ingen hämnd men bad om en sak: "Kan du hålla ditt ansikte borta från mig?"[^19]
 
 Waḥshī gick. I Abū Dāwūds version av hadithen om maten säger han inte "vi". Han säger att det var Profetens ﷺ följeslagare som frågade.
 

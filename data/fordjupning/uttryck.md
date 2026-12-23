@@ -26,7 +26,7 @@ faq:
   - q: "Vad svarar man när någon säger as-salamu alaykum?"
     a: "Wa alaykum as-salam, \"och med er vare frid\". Man kan lägga till wa rahmatullahi wa barakatuh, \"och Guds nåd och hans välsignelser\". Enligt Koranen 4:86 ska man svara med samma ord eller med en hövligare hälsning."
   - q: "Betyder inshallah att något inte kommer att bli av?"
-    a: "Nej. Orden betyder \"om Gud vill\" och säger bara att utgången beror på Gud. Språkforskare har däremot visat att inshallah ofta används för att avsluta ett samtalsämne, ungefär som \"vi får väl se\"."
+    a: "Nej. Orden betyder \"om Gud vill\" och säger bara att utgången beror på Gud. Språkforskare har däremot visat att inshallah ofta används för att lämna ett samtalsämne, ungefär som \"vi får väl se\"."
   - q: "Får den som inte är muslim säga inshallah eller mashallah?"
     a: "Det finns inget förbud mot det, och arabisktalande kristna använder också uttrycken. Var försiktig med wallah. Det är en ed vid Gud, och många muslimer tycker illa om att det används som slang."
   - q: "Är det syndigt att säga wallah som slanguttryck?"
@@ -125,7 +125,7 @@ data:
 
 **Svar:** *wa alaykum as-salam*, "och med er vare frid".
 
-Till hälsningen kan man lägga *wa rahmatullahi wa barakatuh*, "och Guds nåd och hans välsignelser". En man kom till Muhammed och sade den korta hälsningen. "Tio", sade Muhammed. Nästa man lade till Guds nåd och fick höra "tjugo". Den tredje sade alltihop, och då blev det "trettio". Talen var de belöningar som var och en av dem hade fått hos Gud.[^2] Den som svarar bör svara minst lika fullständigt, enligt Koranen:
+Till hälsningen kan man lägga *wa rahmatullahi wa barakatuh*, "och Guds nåd och hans välsignelser". En man kom till Muhammed och sade den korta hälsningen. "Tio", sade Muhammed. Nästa man lade till Guds nåd och fick höra "tjugo". Den tredje sade alltihop, och då blev det "trettio". Talen angav hur stor belöning var och en av dem hade fått hos Gud.[^2] Den som svarar bör svara minst lika fullständigt, enligt Koranen:
 
 > När någon riktar en hälsning till er, besvara den då med en hövligare hälsning eller med samma ord. Gud håller räkning på allt.[^3]
 
@@ -161,7 +161,7 @@ I bönen skiljer sig rättsskolorna åt. Shafiiterna räknar basmalan till al-Fa
 
 **Svar:** Ofta upprepar den andre bara *inshallah*.
 
-Betyder inshallah nej? Språkforskarna Rebecca Clift och Fadi Helani lyssnade på inspelade samtal på arabiska, de flesta från Syrien. Där användes inshallah ofta för att avsluta ett samtalsämne, ungefär som svenskans "vi får väl se".[^14] Men orden säger bara att utgången beror på Gud. Man kan till och med säga dem om sådant som är helt säkert. I Koranen använder Gud själv uttrycket i ett löfte, påpekar Ibn Qudama.[^15]
+Betyder inshallah nej? Språkforskarna Rebecca Clift och Fadi Helani lyssnade på inspelade samtal på arabiska, de flesta från Syrien. Där användes inshallah ofta för att lämna ett samtalsämne, ungefär som svenskans "vi får väl se".[^14] Men orden säger bara att utgången beror på Gud. Man kan till och med säga dem om sådant som är helt säkert. I Koranen använder Gud själv uttrycket i ett löfte, påpekar Ibn Qudama.[^15]
 
 Inshallah är inte heller någon ursäkt för att vara passiv. "Sträva efter det som är till nytta för dig, be Gud om hjälp och ge inte upp", sade Muhammed.[^16]
 
@@ -183,7 +183,7 @@ Uttrycket är även ett gammalt stridsrop. Muhammed ropade det när han red in i
 
 ### Subhanallah: Gud är fri från varje brist
 
-*Subhanallah* (سبحان الله) översätts också "ära vare Gud" och kallas *tasbih*. Man säger det när något är vackert, märkligt eller svårt att tro. Efter bönen säger många subhanallah, alhamdulillah och Allahu akbar trettiotre gånger var.[^22] Två längre former är *subhanallahi wa bihamdih*, "Gud är fri från varje brist, och jag prisar honom", och *subhanallahi al-azim*, "Gud den Väldige är fri från varje brist". De är "lätta på tungan, tunga på vågen och älskade av den Nåderike", sade Muhammed.[^23]
+*Subhanallah* (سبحان الله) översätts också "ära vare Gud" och kallas *tasbih*. Man säger det när något är vackert, märkligt eller svårt att tro. Efter bönen säger många subhanallah, alhamdulillah och Allahu akbar trettiotre gånger vardera.[^22] Två längre former är *subhanallahi wa bihamdih*, "Gud är fri från varje brist, och jag prisar honom", och *subhanallahi al-azim*, "Gud den Väldige är fri från varje brist". De är "lätta på tungan, tunga på vågen och älskade av den Nåderike", sade Muhammed.[^23]
 
 ### La ilaha illa Allah: det finns ingen gud utom Gud
 

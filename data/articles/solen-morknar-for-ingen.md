@@ -17,7 +17,7 @@ Historien står på en av de drygt tvåhundra lösa lappar som Carl von Linné f
 
 I inledningen till *Systema naturae* skriver Linné att han har läst Guds fotspår i det skapade och funnit kraft, vishet och fullkomlighet i alltihop, också i det allra minsta.[^3] På lapparna går han till väga på samma sätt med sina grannar. "Tror du ej" den heliga skrift, skriver han till sonen, "så tro af Experiencen". Sedan följer fallen, med namn och ort, och namnen har han satt ut för "att öfwertyga dig".[^4]
 
-En botaniker lägger även in exemplar som inte stämmer med beskrivningen i sitt herbarium. Så gjorde inte Linné här. Fogdar som fick behålla både hästarna och livet har ingen lapp, och när Elias Fries gav ut ett urval av anteckningarna lade han märke till att så gott som alla handlar om straff. Belöning hittade han på sin höjd en.[^5]
+En botaniker lägger i sitt herbarium även in exemplar som inte stämmer med beskrivningen. Så gjorde inte Linné här. Fogdar som fick behålla både hästarna och livet har ingen lapp, och när Elias Fries gav ut ett urval av anteckningarna lade han märke till att så gott som alla handlar om straff. Belöningar hittade han på sin höjd en.[^5]
 
 Två lappar visar hur det gick till när bevis saknades. Hovkvartermästaren Asp var rik och en god lantbrukare, tills han välte med sin vagn och slog i huvudet. Fordringsägarna kom, båda svågrarna förlorade förståndet, dottern dog i kopporna efter en förlossning, och sonen gick med lungsot. "Hwad de giort, fick jag ej wetta", skriver Linné. "Gud dömer ej utan orsak, det wet jag."[^6]
 

@@ -9,7 +9,7 @@ imageAlt: "En kvinna i grå hijab och en man i mörk mössa blickar upp mot stj�
 imageCaption: "Två resenärer under samma stjärnhimmel."
 category: "Skapelsen"
 ---
-Nära slutet av en hymn i Rigveda fattas det två stavelser. Raden gäller frågan om världen är skapad eller inte. Den borde ha haft elva stavelser, som de flesta andra i dikten, men tar slut efter nio. Felet hade varit lätt att laga, för det räcker att upprepa ett verb som ändå är underförstått. Sanskritisten Joel Brereton liknar diktaren vid någon som har trampat på sina egna skosnören. Vare sig det var en olycka eller meningen, skriver han, är den haltande raden en bild av en skapelseberättelse som inte går ihop.[^1]
+Nära slutet av en hymn i Rigveda fattas det två stavelser. Raden gäller frågan om världen är skapad eller inte. Den borde ha haft elva stavelser, som de flesta andra i dikten, men tar slut efter nio. Felet hade varit lätt att rätta till, för det räcker att upprepa ett verb som ändå är underförstått. Sanskritisten Joel Brereton liknar diktaren vid någon som har trampat på sina egna skosnören. Vare sig det var en olycka eller meningen, skriver han, är den haltande raden en bild av en skapelseberättelse som inte går ihop.[^1]
 
 Hymnen är omkring tre tusen år gammal och har nummer 129 i Rigvedas tionde bok. Den börjar före allting, när varken det som är eller det som inte är fanns till, och frågar vad som rörde sig där och i vems beskydd. Mot slutet letar diktaren efter någon som kan ha sett hur det gick till. Gudarna går inte att fråga, eftersom de kom till efter världen. Då återstår bara en ensam väktare:
 
@@ -29,7 +29,7 @@ På den punkten är texterna ense. Skillnaden gäller väktaren i högsta himlen
 
 ## Kamelen vid dörren
 
-Profeten ﷺ fick en gång hymnens fråga. ʿImrān ibn Ḥuṣayn, som berättar om det, hade bundit sin kamel vid dörren och gått in. Några män från stammen Tamīm var där. Profeten ﷺ bad dem ta emot glada budskap. Det hade de redan gjort, tyckte de, och de bad att få något i handen i stället. Efter dem kom en grupp från Jemen som ville veta hur allting började. De fick detta svar:
+Profeten ﷺ fick en gång samma fråga som hymnen ställer. ʿImrān ibn Ḥuṣayn, som berättar om det, hade bundit sin kamel vid dörren och gått in. Några män från stammen Tamīm var där. Profeten ﷺ bad dem ta emot glada budskap. Det hade de redan gjort, tyckte de, och de bad att få något i handen i stället. Efter dem kom en grupp från Jemen som ville veta hur allting började. De fick detta svar:
 
 > Gud fanns, och det fanns ingenting utom Honom. Hans tron var över vattnet. Han skrev allting i Boken, och Han skapade himlarna och jorden.[^8]
 

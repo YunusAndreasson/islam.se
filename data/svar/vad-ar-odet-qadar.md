@@ -92,7 +92,7 @@ Om det som är nedskrivet sade Muhammed: "Det första Gud skapade var Pennan. Ha
 
 ## Har människan fri vilja om allt redan är skrivet?
 
-Det undrade redan Muhammeds följeslagare. Muhammed satt vid en begravning och ristade i marken med en pinne. Varje människas plats i paradiset eller helvetet är redan nedskriven, sade han. Kan vi då inte lita på det som står där och sluta anstränga oss, undrade någon. Muhammed sade nej. De skulle fortsätta att handla, för var och en får hjälp till det som han är skapad för (Sahīh al-Bukhārī 4949).
+Det undrade redan Muhammeds följeslagare. Muhammed satt vid en begravning och ristade i marken med en pinne. Varje människas plats i paradiset eller helvetet är redan nedskriven, sade han. Kan vi då inte lita på det som står där och sluta anstränga oss? undrade någon. Muhammed sade nej. De skulle fortsätta att handla, för var och en får hjälp till det som han är skapad för (Sahīh al-Bukhārī 4949).
 
 Senare uppstod två grupper som gick till var sin ytterlighet. *Qadariyya* menade att Gud inte bestämmer över människans handlingar och *jabriyya* att hon inte har något val alls. Sunnitiska lärda har avvisat båda. Ibn Taymiyya skriver att viljan är skapad av Gud, som allt annat, men att den ändå är verklig. Därför kan människan ställas till svars. Koranen talar först till "dem av er som vill följa en rak väg" och fortsätter sedan:
 

@@ -100,4 +100,4 @@ En troende med många synder kan hamna i elden en tid men blir inte kvar. Muhamm
 
 För den som tror på domen spelar det roll vad man gör även när ingen ser på. En människa som har blivit illa behandlad hela livet kan också räkna med upprättelse, om inte förr så efter döden.
 
-Muhammed rådde folk att besöka gravar, eftersom det påminner om livet efter detta (Sunan Ibn Māja 1569). Han lärde dem också att hälsa på de döda där. Man säger "Fred vare med er" och tillägger att man själv kommer efter, om Gud vill (Sahīh Muslim 975).
+Muhammed rådde folk att besöka gravar, eftersom det påminner om livet efter detta (Sunan Ibn Māja 1569). Han lärde dem också en hälsning till de döda där. Man säger "Fred vare med er" och tillägger att man själv kommer efter, om Gud vill (Sahīh Muslim 975).

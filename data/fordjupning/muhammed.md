@@ -25,7 +25,7 @@ faq:
   - q: "Varför finns det ändå persiska och osmanska bilder av Muhammed?"
     a: "Bildförbudet bygger på hadither och följdes inte av alla konstnärer. Persiska och osmanska handskrifter från 1200-talet och framåt innehåller bilder av honom, ofta med slöja för ansiktet. De fyra rättsskolorna har ändå hållit fast vid att sådana bilder är otillåtna."
   - q: "Hur många hustrur hade Muhammed?"
-    a: "Under de omkring tjugofem åren med Khadija var han gift bara med henne. Efter hennes död gifte han sig flera gånger, och nio hustrur överlevde honom. Koranen begränsar andra män till fyra hustrur men gav honom ett undantag i 33:50."
+    a: "Under de omkring tjugofem åren med Khadija var han gift bara med henne. Efter hennes död gifte han sig flera gånger, och nio hustrur överlevde honom. Koranen begränsar andra män till fyra hustrur men gjorde ett undantag för honom i 33:50."
   - q: "Skiljer sig hadith från Koranen i auktoritet?"
     a: "Ja. Koranen räknas ord för ord som Guds tal. En hadith är en berättelse om vad Muhammed sade eller gjorde, och de lärda har prövat hur säkert var och en är överförd. En säker hadith är bindande, men en enskild berättelse kan underkännas. Det kan ingen vers i Koranen."
   - q: "Vad menas med att Muhammed var analfabet?"
@@ -114,7 +114,7 @@ Omkring år 619 dog både Khadija och Abu Talib. Farbrodern hade aldrig blivit m
 
 I Medina blev han ledare för hela staden. Ett avtal som Ibn Ishaq återger band samman utvandrarna, medinaborna och de judiska klanerna till försvar av staden. "Judarna har sin religion och muslimerna sin", heter det där.[^10]
 
-Kriget med Mecka fortsatte i flera år. Vid Badr år 624 besegrade drygt trehundra muslimer en här som var omkring tre gånger så stor. Året därpå förlorade de vid berget Uhud. Muhammed sårades i ansiktet, och hans dotter Fatima fick stilla blodet med aska från en bränd matta.[^11] År 627 belägrade tio tusen man Medina, men muslimerna hade grävt ett dike runt den öppna sidan av staden, och hären gav upp.
+Kriget med Mecka fortsatte i flera år. Vid Badr år 624 besegrade drygt trehundra muslimer en här som var omkring tre gånger så stor. Året därpå förlorade de vid berget Uhud. Muhammed sårades i ansiktet, och hans dotter Fatima fick stilla blodet med aska från en bränd matta.[^11] År 627 belägrade tio tusen man Medina, men muslimerna hade grävt ett dike längs den öppna sidan av staden, och hären gav upp.
 
 Året efter ville Muhammed vallfärda till Mecka men stoppades vid Hudaybiyya utanför staden. Meckaborna gick med på en vapenvila men vägrade skriva under ett avtal där han kallades Guds sändebud. Ali, som förde pennan, ville inte stryka orden. Då lät Muhammed skriva "Muhammed, Abdullahs son" i stället.[^12] Muslimerna skulle vända hem utan att ha vallfärdat, och den som blev muslim i Mecka och tog sig till Medina skulle skickas tillbaka. Umar tyckte att villkoren var förnedrande och frågade varför de skulle gå med på dem när de hade rätt.[^13]
 
@@ -136,7 +136,7 @@ Hans son Ibrahim dog som liten. Muhammed höll honom i famnen och grät. En av h
 
 Rik blev han aldrig. När han dog låg hans brynja i pant hos en jude för trettio mått korn.[^25]
 
-Efter Khadijas död gifte han sig flera gånger, och nio hustrur överlevde honom.[^26] Koranen begränsar andra män till fyra men gav honom ett undantag.[^27] Alla hans hustrur utom Aisha hade varit gifta tidigare.[^28] Flera av äktenskapen band honom till viktiga familjer och stammar. Aisha var dotter till Abu Bakr och Hafsa till Umar, de två män som skulle bli kalifer efter honom.
+Efter Khadijas död gifte han sig flera gånger, och nio hustrur överlevde honom.[^26] Koranen begränsar andra män till fyra men gjorde ett undantag för honom.[^27] Alla hans hustrur utom Aisha hade varit gifta tidigare.[^28] Flera av äktenskapen band honom till viktiga familjer och stammar. Aisha var dotter till Abu Bakr och Hafsa till Umar, de två män som skulle bli kalifer efter honom.
 
 ## Vad muslimer följer: sunna
 
@@ -144,7 +144,7 @@ Efter Khadijas död gifte han sig flera gånger, och nio hustrur överlevde hono
 
 Muhammeds föredöme kallas [*sunna*](/svar/vad-ar-sunna/). Dit räknas det han sade, det han gjorde och det han såg andra göra utan att invända. I islamisk rätt är sunnan den andra rättskällan, efter Koranen. Hur man ber, vad man betalar i allmosa och hur vallfärden går till står i detalj i berättelserna om honom, *hadith*, och inte i Koranen.
 
-Allt han gjorde är ändå inte en regel. En gång bjöds han på grillad ödla. Han hade redan sträckt fram handen när någon talade om vad det var, och då drog han tillbaka den. Var ödla förbjudet? frågade Khalid ibn al-Walid, som satt bredvid. "Nej", sade Muhammed, "men den finns inte där mitt folk bor, och jag känner motvilja mot den." Khalid drog till sig fatet och åt medan Muhammed såg på.[^30] De lärda skiljer därför mellan det han lärde ut och hans personliga vanor, till exempel vilken mat han tyckte om. Ingen är skyldig att ta efter vanorna.
+Ändå är inte allt han gjorde en regel. En gång bjöds han på grillad ödla. Han hade redan sträckt fram handen när någon talade om vad det var, och då drog han tillbaka den. Var ödla förbjudet? frågade Khalid ibn al-Walid, som satt bredvid. "Nej", sade Muhammed, "men den finns inte där mitt folk bor, och jag känner motvilja mot den." Khalid drog till sig fatet och åt medan Muhammed såg på.[^30] De lärda skiljer därför mellan det han lärde ut och hans personliga vanor, till exempel vilken mat han tyckte om. Ingen är skyldig att ta efter vanorna.
 
 I världsliga ting kunde han ta miste. Han såg medinaborna pollinera sina palmer för hand och trodde att det var onödigt. De lät bli, och skörden blev dålig. "Ni vet bäst själva hur ni ska sköta era världsliga angelägenheter", sade han då.[^31] En gång räknade han fel i bönen. "Jag är en människa som ni och glömmer som ni glömmer", sade han efteråt och bad dem påminna honom nästa gång.[^32] Därför faller muslimer ned två extra gånger i slutet av bönen när de har räknat fel. Koranen klandrar honom också, till exempel för att han vände sig bort från en blind man som kom med en fråga medan han talade med stadens mäktiga.[^33]
 
@@ -176,7 +176,7 @@ Saʿd, som låg för döden av ett pilsår från belägringen, dömde männen ti
 
 ### Aishas ålder
 
-Aisha berättar själv att hon var sex år när äktenskapet ingicks och nio när hon flyttade hem till honom och det fullbordades. Hon hade med sig sina leksaker. Uppgiften står både hos al-Bukhari och hos Muslim, i vissa versioner med sju år i stället för sex.[^52] Ibn Kathir skriver att ingen är oense om den.[^53] Några sentida lärda, bland dem den syriske hadithforskaren Salah al-Din al-Idlibi, har jämfört den med andra årtal i källorna och räknat fram en ålder på mellan sjutton och nitton år. De flesta lärda avvisar det med hänvisning till hennes egna ord.[^54]
+Aisha berättar själv att hon var sex år när äktenskapet ingicks och nio när hon flyttade hem till honom och det fullbordades. Hon hade med sig sina leksaker. Uppgiften står både hos al-Bukhari och hos Muslim, i vissa versioner med sju år i stället för sex.[^52] Ibn Kathir skriver att alla är ense om den.[^53] Några sentida lärda, bland dem den syriske hadithforskaren Salah al-Din al-Idlibi, har jämfört den med andra årtal i källorna och räknat fram en ålder på mellan sjutton och nitton år. De flesta lärda avvisar det med hänvisning till hennes egna ord.[^54]
 
 De klassiska rättsskolorna lät en far gifta bort en minderårig dotter. Mannen och flickans familj fick komma överens om när paret skulle börja leva ihop, men det fick inte skada flickan. Blev de oense måste mannen enligt Malik, Abu Hanifa och al-Shafii vänta tills hon var kroppsligt mogen. Någon bestämd ålder satte de inte. Ahmad ibn Hanbal satte gränsen vid nio år. Al-Shafii rådde fäder att vänta med att gifta bort en dotter tills hon var vuxen och kunde tillfrågas, så att hon inte blev fånge hos en man som hon inte ville ha.[^55] Muhammeds motståndare i Mecka och Medina kritiserade honom för många saker, men ingen källa säger att de tog upp detta äktenskap. Aisha levde länge efter hans död, och över två tusen hadither går tillbaka på henne.[^56] I Sverige får ingen under arton år gifta sig, och [barnäktenskap från andra länder erkänns normalt inte](/fordjupning/aktenskap/).
 
@@ -184,7 +184,7 @@ De klassiska rättsskolorna lät en far gifta bort en minderårig dotter. Mannen
 
 Muhammed avskaffade inte slaveriet, som fanns i hela Arabien och i länderna runt omkring. Han ägde själv slavar. Ett tiotal män frigav han, enligt den lista som Ibn al-Qayyim har gjort. Där nämns också fyra slavinnor som Muhammed levde med. En av dem var Maria, Ibrahims mor.[^57]
 
-Däremot fick slavägarna plikter, och frigivning blev en god gärning. Den som ägde en slav skulle ge honom samma mat och kläder som han själv hade, och den som slog sin slav skulle sona det med att frige honom.[^58] Koranen gör frigivning till bot för bland annat dråp av misstag och bruten ed.[^59] I sura 90 kallas det goda livet "den branta vägen", och det första som nämns är att befria en människa ur slaveri.[^60]
+Däremot fick slavägarna plikter, och frigivning blev en god gärning. Den som ägde en slav skulle ge honom samma mat och kläder som han själv hade, och den som slog sin slav skulle sona det med att frige honom.[^58] Koranen gör frigivning till bot för bland annat den som har dödat någon av misstag eller brutit en ed.[^59] I sura 90 kallas det goda livet "den branta vägen", och det första som nämns är att befria en människa ur slaveri.[^60]
 
 ## Muhammed i svensk rätt
 

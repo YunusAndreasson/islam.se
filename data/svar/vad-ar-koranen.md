@@ -86,7 +86,7 @@ Muhammed kunde själv varken läsa eller skriva. Han lät skrivare anteckna vers
 
 Kort därefter dödades många av dem som kunde Koranen utantill i slaget vid Yamama, och kalifen Abu Bakr blev orolig. Han gav Zayd ibn Thabit, en ung man som hade varit Muhammeds skrivare, i uppdrag att samla allt. Zayd sade att det hade varit lättare att få order om att flytta ett berg. Han gick igenom palmblad, tunna stenskivor och "människors bröst", det vill säga vad de mindes, och skrev samman alltihop.
 
-Omkring tjugo år efter Muhammeds död hade muslimerna spritt sig över stora områden, och de började gräla om hur verser skulle läsas. Kalifen Uthman lät då Zayd och tre andra göra avskrifter av samlingen. En skickades till varje provins, och andra uppteckningar brändes. De Koraner som trycks i dag följer Uthmans text. Enligt muslimsk tro är det Gud som har sett till att den finns kvar:
+Omkring tjugo år efter Muhammeds död hade muslimerna spritt sig över stora områden, och de började gräla om hur verser skulle läsas. Kalifen Uthman lät då Zayd och tre andra göra avskrifter av samlingen. En skickades till varje provins, och andra uppteckningar brändes. De koraner som trycks i dag följer Uthmans text. Enligt muslimsk tro är det Gud som har sett till att den finns kvar:
 
 > Det är Vi som har uppenbarat denna Koran steg för steg och Vi skall helt visst slå vakt om den!
 > — Koranen 15:9
@@ -118,4 +118,4 @@ I alla de fem dagliga bönerna läser man ur Koranen, på arabiska oavsett vilke
 
 För att veta vad en vers innebär i praktiken går man till Muhammeds eget exempel, [*sunna*](/svar/vad-ar-sunna/), och till de lärda som har förklarat texten. Den tryckta boken behandlar man med respekt. De flesta lärda anser att man ska ha tvättat sig som inför bönen innan man rör vid den arabiska texten.
 
-På svenska har hela Koranen översatts från arabiskan fem gånger, första gången 1843. Mest läst är Mohammed Knut Bernströms översättning från 1998, som också citeras här. Mer om bokens historia finns i fördjupningen om [Koranen](/fordjupning/koranen/).
+Till svenska har hela Koranen översatts från arabiskan fem gånger, första gången 1843. Mest läst är Mohammed Knut Bernströms översättning från 1998, som också citeras här. Mer om bokens historia finns i fördjupningen om [Koranen](/fordjupning/koranen/).

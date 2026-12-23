@@ -203,7 +203,7 @@ Vid talaq behåller hustrun hela brudgåvan, *mahr*. Om makarna har kommit över
 
 I svensk domstol kan det gå annorlunda. Ett par gifte sig i Iran 1996 och avtalade om 690 guldmynt, värda omkring en och en halv miljon kronor. Mannen bodde redan i Sverige, och de tänkte leva här. När de skildes krävde hon mynten. Högsta domstolen sade nej 2017. Svensk lag gällde för avtalet. Enligt den kan makar i förväg bestämma vad som ska vara enskild egendom, men inte att den ena ska betala den andra vid en skilsmässa. Hade båda bott i Iran när de skrev avtalet skulle iransk lag ha gällt.[^43]
 
-I en svensk skilsmässa görs en bodelning. Makarnas skulder räknas av, och resten av tillgångarna delas lika. Det som är enskild egendom ingår inte. Sedan försörjer var och en sig själv. Den ena kan få underhåll av den andra under en övergångstid, och längre bara i särskilda fall.[^44] Ingen behöver betala den andra för att få skilsmässa i tingsrätten.
+Vid en svensk skilsmässa görs en bodelning. Makarnas skulder räknas av, och resten av tillgångarna delas lika. Det som är enskild egendom ingår inte. Sedan försörjer var och en sig själv. Den ena kan få underhåll av den andra under en övergångstid, och längre bara i särskilda fall.[^44] Ingen behöver betala den andra för att få skilsmässa i tingsrätten.
 
 ## Barnen: hadana och svensk vårdnad
 

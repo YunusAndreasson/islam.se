@@ -5,7 +5,7 @@ updatedAt: "2026-12-23T12:00:00.000Z"
 wordCount: 1197
 qualityScore: 8.6
 description: "Abū Bakr försörjde en fattig släkting. När släktingen förde vidare ett rykte om hans dotter svor Abū Bakr på att aldrig mer betala. Sedan kom en vers i Koranen."
-imageAlt: "På en lerig skolgård sitter en lärare i grön sjal på huk mellan två pojkar och för deras händer mot varandra. Den ene, med trasig jacka och hål på knät, ser bort. Tre barn i vinterkläder ser på, ett av dem äter ett äpple."
+imageAlt: "På en lerig skolgård sitter en lärare i grön sjal på huk mellan två pojkar och för deras händer mot varandra. Den ene, med trasig jacka och hål på knät, ser bort. Bakom dem står tre barn i vinterkläder. Ett äter ett äpple, ett annat har tröttnat och går."
 imageCaption: "På skolgården ska man skaka hand på det. Alla är inte övertygade."
 category: "Själen"
 ---

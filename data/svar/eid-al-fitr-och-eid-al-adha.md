@@ -95,7 +95,7 @@ Offret är bara till för Gud. Att slakta till ett helgons eller en andes ära r
 
 ## Hur firar man Eid?
 
-På morgonen tvättar man sig, tar på sig sina bästa kläder och går till eid-bönen. På vägen säger man *takbīr*: "Allāhu akbar, Allāhu akbar, lā ilāha illā Allāh…" ("Gud är större, Gud är större, ingen gud finns utom Gud"). Bönen hålls gärna utomhus, och efteråt följer en kort predikan. Muhammed ville att alla skulle vara med. Kvinnor med mens deltar inte i bönen men skulle ändå komma dit (Sahīh al-Bukhārī 351).
+På morgonen tvättar man sig, tar på sig sina bästa kläder och går till eid-bönen. På vägen säger man *takbīr*: "Allāhu akbar, Allāhu akbar, lā ilāha illā Allāh…" ("Gud är större, Gud är större, ingen gud finns utom Gud"). Bönen hålls gärna utomhus, och efteråt följer en kort predikan. Muhammed ville att alla skulle vara med. Kvinnor med mens deltar inte i bönen men ska ändå komma dit (Sahīh al-Bukhārī 351).
 
 ![Hundratals män står i långa rader på färggranna bönemattor ute på en sandslätt i låg morgonsol, med berg i bakgrunden och långa skuggor framför sig.](../../apps/web/src/assets/images/inline/eid-bon-sanddyner-parangkusumo-2022.webp "Eid-bön på sanddynerna vid Parangkusumo söder om Yogyakarta, morgonen den 9 juli 2022, vid offerhögtiden.")
 

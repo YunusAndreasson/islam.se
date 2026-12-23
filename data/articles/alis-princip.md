@@ -21,7 +21,7 @@ När motboken var borta ökade spritkonsumtionen kraftigt. Mot slutet av 1956 h�
 
 År 656 stod ʿAlī ibn Abī Ṭālib, den fjärde kalifen, vid Basra mot en här som leddes av Ṭalḥah och al-Zubayr. Båda hörde till de tio som Profeten ﷺ hade lovat paradiset.[^5] En man som hette al-Ḥārith ibn Ḥawṭ sade till ʿAlī: "Tror du att vi tror att Ṭalḥah och al-Zubayr hade fel?"
 
-Det är ingen dum invändning. När det egna omdömet säger emot två av Profetens närmaste män är det rimligt att misstro omdömet. ʿAlī svarade: "Ḥārith, saken har blivit oklar för dig. Sanningen känns inte igen genom människor. Lär känna sanningen, så känner du igen dess folk."[^6]
+Det är ingen dum invändning. När det egna omdömet säger emot två av Profetens närmaste män är det rimligt att misstro omdömet. ʿAlī svarade: "Ḥārith, saken har blivit oklar för dig. Sanningen känner man inte igen på vem som säger den. Lär känna sanningen, så känner du igen dess folk."[^6]
 
 Svaret har gått från bok till bok, och då glömmer man lätt vem som gav det. ʿAlī var kalif, Profetens kusin och en av de tio. Han kunde ha sagt åt al-Ḥārith att lita på honom, men han åberopade inte ens sitt eget namn.
 

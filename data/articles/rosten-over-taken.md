@@ -35,13 +35,13 @@ Så läste mannen upp utropet för honom, mening för mening. På morgonen gick 
 
 Ord går att svara på. Koranen låter de troende säga "Vi har hört rösten som kallar [oss] till tron"[^9] och talar på ett annat ställe om människor som, "när kallelsen till bön ljuder, hånar och gör narr av den".[^10]
 
-Abū Maḥdhūra från Mecka hörde till de senare. Han var ute med några kamrater när Profeten ﷺ och hans följe var på väg hem från slaget vid Ḥunayn år 630. När någon i följet kallade till bön började ungdomarna härma honom på skämt. De blev hämtade. Vem var det som hade en så stark röst, frågade Profeten ﷺ. De andra pekade på Abū Maḥdhūra och fick gå, men han blev kvar, och Profeten ﷺ lärde honom utropet sats för sats och sade åt honom att ta i. Efteråt fick han en pung med silver. Då bad han att få bli böneutropare i Mecka, och det blev han.[^11]
+Abū Maḥdhūra från Mecka hörde till de senare. Han var ute med några kamrater när Profeten ﷺ och hans följe var på väg hem från slaget vid Ḥunayn år 630. När någon i följet kallade till bön började ungdomarna härma honom på skämt. De blev hämtade. Vem var det som hade en så stark röst? frågade Profeten ﷺ. De andra pekade på Abū Maḥdhūra och fick gå, men han blev kvar, och Profeten ﷺ lärde honom utropet sats för sats och sade åt honom att ta i. Efteråt fick han en pung med silver. Då bad han att få bli böneutropare i Mecka, och det blev han.[^11]
 
 ## Tre minuter och 45 sekunder
 
 I maj 2018 fick moskén i Växjö tillstånd att sända ut sitt böneutrop i högtalare på fredagar, mellan klockan 13.00 och 13.03.45.[^12] I Fittja hade man börjat 2013 och i Karlskrona 2017.[^13] Innan Växjö fick sitt tillstånd bad polisen kommunen om riktvärden för bullret. "Vi kommer inte att titta på innehållet i ljuduppspelningarna utan hur ljudnivåerna kan påverka närområdet", förklarade Magnus Rothoff på polisens rättsenhet.[^14]
 
-Det är den ordningen motionärerna vill ändra på. För Eklind är frågan "mycket större" än buller, och ett förbud av hans slag skulle kräva att någon lyssnade efter vad som sägs.
+Det är den ordningen motionärerna vill ändra på. För Eklind är frågan "mycket större" än buller, och ett förbud som hans skulle kräva att någon lyssnade efter vad som sägs.
 
 Växjös biskop Fredrik Modéus var för utropet, och han hade en annan uppfattning om klockor än motionärerna. "Även kyrkklockor har ett budskap", svarade han på stiftets webbplats, "de kallar till gudstjänst, visar att här finns kristna människor och fungerar lite som en bön för världen." Han varnade också för vad som följer om man förbjuder böneutrop för innehållets skull. Då blir det "orimligt att samtidigt tillåta friluftsgudstjänster, frikyrkliga torgmöten eller luciatåg på offentliga platser".[^12]
 

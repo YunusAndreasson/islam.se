@@ -5,7 +5,7 @@ updatedAt: "2026-12-23T12:00:00.000Z"
 wordCount: 1262
 qualityScore: 8.9
 description: "August Strindberg plågades av att inte ha någon att tacka. När han väl hade hittat försynen fick en läkare i Ystad läsa vad gästen tyckte om honom."
-imageAlt: "En äldre man med vitt rufsigt hår och svart överrock halkar i en brant, isig kullerstensbacke. Hatten flyger av, och ett matbud med turkos ryggväska har kastat sig fram och fångar honom under armarna. Budets cykel ligger bredvid."
+imageAlt: "En äldre man med vitt rufsigt hår och svart överrock halkar i en brant, isig kullerstensbacke. Hatten har ramlat av, och ett matbud med turkos ryggväska har kastat sig fram och fångar honom under armarna. Budets cykel ligger bredvid."
 imageCaption: "Ett steg fel i backen, och någon som hann fram."
 category: "Livsfrågor"
 ---

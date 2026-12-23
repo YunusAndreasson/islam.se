@@ -112,7 +112,7 @@ När Muhammed intog Mecka år 630 stod det 360 avgudabilder runt Kaba, som Abrah
 
 ## Räknas treenigheten som shirk?
 
-Att säga att Jesus är Gud eller Guds son är shirk enligt islam. Kristna ser det inte så. De tror på en enda Gud, som är Fadern, Sonen och den heliga Ande, och menar att Gud själv blev människa i Jesus. Enligt Koranen var Jesus en människa, född av jungfrun Maria, och ett av Guds största sändebud. I en vers säger han till sitt folk:
+Att säga att Jesus är Gud eller Guds son är shirk enligt islam. Kristna ser det inte så. De tror på en enda Gud, som är Fadern, Sonen och den heliga anden, och menar att Gud själv blev människa i Jesus. Enligt Koranen var Jesus en människa, född av jungfrun Maria, och ett av Guds största sändebud. I en vers säger han till sitt folk:
 
 > Israeliter! Dyrka Gud, min Herre och er Herre.
 > — Koranen 5:72

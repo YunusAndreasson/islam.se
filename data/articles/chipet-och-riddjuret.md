@@ -23,7 +23,7 @@ I fråga om metoden är det svårt att hitta någon gräns mellan honom och en b
 
 ## "Jag orkar mer än så"
 
-I Medina var en ung man en gång på väg att göra det. ʿAbdallāh ibn ʿAmr var ung och hade svurit att fasta varje dag och be varje natt så länge han levde. Profeten ﷺ fick höra det och sade att tre dagars fasta i månaden var nog. Jag orkar mer än så, svarade ʿAbdallāh. Fasta då en dag och låt bli i två, sade Profeten ﷺ. Jag orkar mer än så. Varannan dag då, som David, det är den bästa fastan. Jag orkar mer än så, sade ʿAbdallāh. "Det finns inget bättre än så", sade Profeten ﷺ.[^9]
+I Medina var en ung man en gång på väg att göra det. ʿAbdallāh ibn ʿAmr hade svurit att fasta varje dag och be varje natt så länge han levde. Profeten ﷺ fick höra det och sade att tre dagars fasta i månaden var nog. Jag orkar mer än så, svarade ʿAbdallāh. Fasta då en dag och låt bli i två, sade Profeten ﷺ. Jag orkar mer än så. Varannan dag då, som David, det är den bästa fastan. Jag orkar mer än så, sade ʿAbdallāh. "Det finns inget bättre än så", sade Profeten ﷺ.[^9]
 
 I en annan version får ʿAbdallāh veta varför:
 

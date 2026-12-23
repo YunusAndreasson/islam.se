@@ -19,7 +19,7 @@ Kan man vara svensk och muslim? Man kan lika gärna fråga om någon kan vara no
 
 ## Sex kvinnor
 
-Örebro stadga från 1617 dömde den som gick över till katolicismen till landsförvisning och förlust av arvsrätten. Sju år senare avrättades borgmästaren i Södertälje, Zacharias Anthelius, och den kungliga sekreteraren Göran Bähr på Stortorget i Stockholm, sedan det hade kommit fram att de hade konverterat i sin ungdom.[^2]
+Enligt Örebro stadga från 1617 skulle den som gick över till katolicismen landsförvisas och förlora arvsrätten. Sju år senare avrättades borgmästaren i Södertälje, Zacharias Anthelius, och den kungliga sekreteraren Göran Bähr på Stortorget i Stockholm, sedan det hade kommit fram att de hade konverterat i sin ungdom.[^2]
 
 Straffet fanns kvar när de första järnvägarna byggdes. Den 19 maj 1858 dömde Svea hovrätt Hanna Olivia Andersson, Carolina Christina Funk, Sofia Wilhelmina Lundegren, Maria Charlotta Offerman, Anna Schütze och Hedvig Catharina Wåhlander till landsförvisning. De hade blivit katoliker. Ingen av dem överklagade och ingen sökte nåd. "En dom, som kommer att göra sin rund öfver hela den civiliserade verlden", skrev Aftonbladet samma dag, och franska tidningar hjälpte till att samla in pengar till kvinnornas uppehälle. I Blekingeposten misstänkte man att "Jesuitismen och qvinnoslugheten" hade gått ihop för att dra den svenska allmänheten vid näsan.[^3]
 
@@ -35,7 +35,7 @@ Sverigedemokraterna har skrivit ned vad som krävs. För att räknas till den sv
 
 Samma misstanke riktades länge mot katolikerna, vars övernationella kyrka ansågs hota rikets säkerhet,[^8] och få skulle i dag säga att en katolik inte kan vara svensk. Muslimska jurister tog upp frågan redan på medeltiden. En muslim som har släppts in i ett icke-muslimskt land med löfte om säkerhet får inte svika folket där, skriver Ibn Qudāma, som dog i Damaskus 1223. Löftet gavs på det villkoret även om ingen sade det högt, "och svek duger inte i vår religion".[^9] Partiprogrammet talar om lojalitet med en annan nation, och islam är ingen nation. En familj som två gånger var på väg till Turkiet och båda gångerna valde Stockholm borde uppfylla kravet.
 
-Hur många muslimer som bor i Sverige vet ingen. Den senaste folkräkning som frågade efter tro gjordes 1930, och uppskattningarna går från omkring 200 000 till 810 000.[^10]
+Hur många muslimer som bor i Sverige vet ingen. Den senaste folkräkning som frågade om tro gjordes 1930, och uppskattningarna går från omkring 200 000 till 810 000.[^10]
 
 ```chart
 type: bars
@@ -78,13 +78,13 @@ Yezidier från Irak och ateister från Iran flydde just därför att de inte var
 
 I mitten av 1950-talet sökte en man som hette Gunnar Eriksson upp föreningen i Stockholm och ville bli muslim. Didar Samaletdin, dotter till ordföranden Ali Zakerov, minns vad som sades: "Han är ju helsvensk och rödhårig, kan han bli muslim?" Medan medlemmarna diskuterade saken tröttnade Eriksson och gick till ahmadiyya, som de andra betraktade som en sekt. Då blev Samaletdins far "väldigt arg", berättar hon, för föreningen hade begått "en stor synd" när den inte tog emot någon som ville konvertera. Osman Soukkans son, som också träffade Eriksson, minns inte att föreningen skulle ha avvisat någon.[^13]
 
-Zakerov hade goda skäl att bli arg. När Mecka hade intagits lät Profeten ﷺ Bilāl stiga upp på Kabas tak och kalla till bön. Bilāl var svart och hade varit slav där. En av stadens män tackade Gud för att hans far var död och slapp se den dagen, och en annan undrade om Muhammed inte hade hittat någon annan än "den här svarta korpen" att ropa ut bönen. Det var då den här versen kom, enligt det som berättas från Ibn ʿAbbās:[^14]
+Zakerov hade goda skäl att bli arg. När Mecka hade intagits lät Profeten ﷺ Bilāl stiga upp på Kabas tak och kalla till bön. Bilāl var svart och hade varit slav där. En av stadens män tackade Gud för att hans far var död och slapp se den dagen, och en annan undrade om Muhammed inte hade hittat någon annan än "den här svarta korpen" som kunde ropa ut bönen. Det var då den här versen kom, enligt Ibn ʿAbbās:[^14]
 
 > Människor! Vi har skapat er av en man och en kvinna, och Vi har samlat er i folk och stammar för att ni skall lära känna varandra. Inför Gud är den av er den bäste vars gudsfruktan är djupast.[^15]
 
 Folken blev kvar. Bilāl kallades abessiniern i hela sitt liv, Ṣuhayb kallades romaren och Salmān persern, och ingen begärde att de skulle lägga av namnen när de blev muslimer.
 
-Vanan att räkna upp sina anfäder satt i, också hos de främsta. Saʿd ibn Abī Waqqāṣ, en av de tio som hade fått löfte om paradiset, kom en gång i gräl med Salmān och uppmanade honom att räkna upp sin härstamning. "Jag känner ingen far i islam", svarade persern, "men jag är Salmān, islams son." Saken nådde ʿUmar, som sökte upp Saʿd och bad honom räkna upp sin egen härstamning. Saʿd bad för Guds skull att få slippa, men ʿUmar gav sig inte förrän det var gjort. Sedan påminde han om att hans egen far, al-Khaṭṭāb, hade varit den mäktigaste i Quraysh innan islam kom. "Och jag är ʿUmar, islams son, bror till Salmān, islams son."[^16]
+Vanan att räkna upp sina anfäder satt i, också hos de främsta. Saʿd ibn Abī Waqqāṣ, en av de tio som hade fått löfte om paradiset, kom en gång i gräl med Salmān och uppmanade honom att räkna upp sina förfäder. "Jag känner ingen far i islam", svarade persern, "men jag är Salmān, islams son." Saken nådde ʿUmar, som sökte upp Saʿd och bad honom räkna upp sin egen härstamning. Saʿd bad för Guds skull att få slippa, men ʿUmar gav sig inte förrän det var gjort. Sedan påminde han om att hans egen far, al-Khaṭṭāb, hade varit den mäktigaste i Quraysh innan islam kom. "Och jag är ʿUmar, islams son, bror till Salmān, islams son."[^16]
 
 Osman Soukkan ledde högtidsbönerna i Medborgarhuset på Södermalm tills han fick Parkinsons sjukdom. En av dem som var med har berättat hur han läste sin predikan på turkiska från ett papper som fladdrade mellan händerna. Han dog 1975 och begravdes i Helsingfors. Sonen Türker gick i svensk skola på 1950-talet. Han och hans syster sjöng så bra att de fick sjunga psalmer, och det hade fadern inget emot, "imam som han var", har sonen berättat. Under skolans morgonböner sade pojken den muslimska trosbekännelsen tyst för sig själv. "Jag kände mig inte som invandrare förrän termen dök upp", säger han.[^17]
 

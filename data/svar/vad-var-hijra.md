@@ -87,7 +87,7 @@ Utvandrarna, *al-muhājirūn*, hade fått lämna det mesta hemma. Muhammed lät 
 
 ## Varför börjar den islamiska tideräkningen med hijra?
 
-Omkring år 637 fick Umar, den andre kalifen, se en skuldsedel som förföll i månaden shaʿban. Vilket års shaʿban, undrade han. Någon gemensam årtalsräkning fanns inte, och han frågade Muhammeds gamla följeslagare till råds. Några ville räkna från Muhammeds födelse, andra från den första uppenbarelsen. De enades om utvandringen, eftersom alla kände till den.
+Omkring år 637 fick Umar, den andre kalifen, se en skuldsedel som förföll i månaden shaʿban. Vilket års shaʿban? undrade han. Någon gemensam årtalsräkning fanns inte, och han frågade Muhammeds gamla följeslagare till råds. Några ville räkna från Muhammeds födelse, andra från den första uppenbarelsen. De enades om utvandringen, eftersom alla kände till den.
 
 ## Gäller hijra fortfarande i dag?
 

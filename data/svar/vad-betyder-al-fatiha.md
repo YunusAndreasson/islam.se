@@ -86,7 +86,7 @@ I den sista versen nämns tre slags människor. De som Gud har välsignat är en
 
 ## Varför kallas al-Fatiha "Koranens moder"?
 
-På arabiska kallar man ofta det viktigaste för "moder". Mecka kallas till exempel städernas moder. En del lärda menar att suran har fått namnet därför att den står först, både i Koranen och när man läser ur Koranen i bönen. Andra menar att resten av Koranen bygger ut det som redan nämns där, nämligen vem Gud är, varför bara han ska dyrkas, vad som händer på domens dag och hur man följer den raka vägen.
+På arabiska kallar man ofta det viktigaste för "moder". Mecka kallas till exempel städernas moder. En del lärda menar att suran har fått namnet därför att den inleder både Koranen och läsningen i bönen. Andra menar att resten av Koranen bygger ut det som redan nämns där, nämligen vem Gud är, varför bara han ska dyrkas, vad som händer på domens dag och hur man följer den raka vägen.
 
 Muhammed lovade en gång en man att lära honom Koranens största sura innan de lämnade moskén. När de var på väg ut påminde mannen om löftet. Den största suran är al-Fatiha, svarade Muhammed (Sahīh al-Bukhārī 5006).
 

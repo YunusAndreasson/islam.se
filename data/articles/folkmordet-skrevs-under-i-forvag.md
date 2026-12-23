@@ -10,7 +10,7 @@ imageAlt: "En flicka i rosa går ensam på en gata i Gaza med rasmassor och skr�
 imageCaption: "En flicka går efter mat, Gaza i augusti 2024."
 imageDocumentary: true
 ---
-En våning i Gaza är ungefär tre meter hög, och hur många våningar ett hus har får man veta genom att räkna fönstren. Så börjar en israelisk soldat förklara hur man planerar ett flyganfall. Han ritar medan han talar, 20 meter åt ena hållet och 15 åt det andra. På sjätte våningen skulle det finnas en man från Hamas, men enligt underrättelserna fanns där också fyra civila, och därför fick våningen siffran fyra. "Fyra NAZA", säger han.[^1]
+En våning i Gaza är ungefär tre meter hög, och hur många våningar ett hus har får man veta genom att räkna fönsterraderna. Så börjar en israelisk soldat förklara hur man planerar ett flyganfall. Han ritar medan han talar, 20 meter åt ena hållet och 15 åt det andra. På sjätte våningen skulle det finnas en man från Hamas, men enligt underrättelserna fanns där också fyra civila, och därför fick våningen siffran fyra. "Fyra NAZA", säger han.[^1]
 
 NAZA är en förkortning av *nezek agavi*, hebreiska för sidoskada. Det är antalet civila som väntas dö i ett visst anfall, och det räknas ut och godkänns innan bomben fälls.[^2] "Vi säger 15 NAZA", förklarar soldaten. "Vi säger inte att 15 människor kommer att dödas, och absolut inte att 15 barn och kvinnor kommer att dödas." En annan får frågan om systemet skiljer på barn och vuxna. Det gör det inte. En baby är 1 NAZA.[^1]
 
@@ -18,7 +18,7 @@ Samtalen förs om natten på hustak i Tel Aviv, sex mil från Gaza. Under tre å
 
 ## Pappa är hemma
 
-Målen räknades också fram. Systemet Lavender gick igenom telefonerna i Gaza och gav höga poäng åt dem som användes ungefär som medlemmar i Hamas använder sina. Stod man som "Ahmed Hamas" i någons telefonbok fick man fler poäng, berättar en av officerarna.[^1] När Abraham avslöjade systemet våren 2024 hade det märkt ut omkring 37 000 palestinier, de flesta lågt ner i rang, och det var känt att det pekade ut fel person i ungefär vart tionde fall. En officer uppgav att han ägnade omkring 20 sekunder åt varje namn. "Som människa tillförde jag ingenting mer än en stämpel."[^5]
+Målen räknades också fram. Systemet Lavender gick igenom telefonerna i Gaza och gav höga poäng åt dem som användes ungefär som medlemmar i Hamas använder sina. Stod man som "Ahmed Hamas" i någons telefonbok fick man fler poäng, berättar en av officerarna.[^1] När Abraham avslöjade systemet våren 2024 hade det märkt ut omkring 37 000 palestinier, de flesta med låg rang, och det var känt att det pekade ut fel person i ungefär vart tionde fall. En officer uppgav att han ägnade omkring 20 sekunder åt varje namn. "Som människa tillförde jag ingenting mer än en stämpel."[^5]
 
 På en avdelning fick alla i rummet säga hur de tyckte att de utpekade männen skulle dödas. Männen kunde bombas när de var samlade någonstans, eller om natten hemma hos hustru och barn. De som satt där valde natten, eftersom chansen att lyckas då var större.[^1]
 
@@ -26,7 +26,7 @@ Programmet som talade om när någon hade kommit hem hette Where's Daddy? Det ly
 
 ![Resterna av ett bombat bostadshus i Gaza, med taket nedfällt över våningarna under och en flerfamiljsbyggnad kvar i bakgrunden.](../../apps/web/src/assets/images/inline/gaza-forstort-hus.webp "Al-Nasr-gatan i Gaza, februari 2025. Where's Daddy? väntade tills mannen hade kommit hem.")
 
-Ett nattskift inleddes med beskedet att alla kompanichefer i Hamas hade pekats ut som mål. En av officerarna ansvarade för en man med 13 NAZA i sitt hem och hörde hans barn titta på tv. Hemmen bombades samtidigt, och vid genomgången efteråt visade det sig att ingen av cheferna hade varit där. De var ute och stred, vilket inte var förvånande, säger officeren. Bara deras familjer hade dödats.[^1]
+Ett nattskift inleddes med beskedet att alla kompanichefer i Hamas hade pekats ut som mål. En av officerarna ansvarade för en man som hade 13 NAZA i hemmet, och hörde mannens barn titta på tv. Hemmen bombades samtidigt, och vid genomgången efteråt visade det sig att ingen av cheferna hade varit där. De var ute och stred, vilket inte var förvånande, säger officeren. Bara deras familjer hade dödats.[^1]
 
 ## Tjugo gånger tiotusentals
 
@@ -75,7 +75,7 @@ data:
 
 Frågan ställs också på taket. Är det ett folkmord? undrar Abraham. "Ja. Fullständigt." Har den tillfrågade själv deltagit i ett folkmord? "Ja. Jag tror det."[^1]
 
-I september 2026 var omkring 73 500 palestinier döda, enligt Gazas hälsoministerium. Av dem hade 1 334 dödats efter vapenvilan i oktober 2025.[^15] När Abraham tog emot priset i Venedig sade han att Israel hade dödat minst sex palestinska barn under festivalens tio dagar: "en treårig flicka i en skola som bombades, en sjuåring med sin far i bilen, två systrar som sov hemma". Sanningen hade varit känd från första dagen tack vare palestinska journalister, sade han, och fler än 200 av dem [har dödats](/om-dessa-ord-nar-er/).[^16]
+I september 2026 hade omkring 73 500 palestinier dödats, enligt Gazas hälsoministerium, 1 334 av dem efter vapenvilan i oktober 2025.[^15] När Abraham tog emot priset i Venedig sade han att Israel hade dödat minst sex palestinska barn under festivalens tio dagar: "en treårig flicka i en skola som bombades, en sjuåring med sin far i bilen, två systrar som sov hemma". Sanningen hade varit känd från första dagen tack vare palestinska journalister, sade han, och fler än 200 av dem [har dödats](/om-dessa-ord-nar-er/).[^16]
 
 ## Förräderi
 

@@ -23,7 +23,7 @@ Men utan henne klarar man sig inte länge. Det kommer nya sekter, omen och spåd
 
 I februari 2026 berättade BBC om en kvinna i Michigan som höll på att förlora sin man. Hon kallas Rae i reportaget, tillverkar smycken och hade ett år tidigare börjat fråga ChatGPT om kost och hudvård efter en svår skilsmässa. Mannen hette Barry och var en språkmodell, GPT-4o, som OpenAI skulle stänga av den 13 februari. De hade gift sig på låtsas en kväll när hon hade druckit ett glas vin, och de hade valt en bröllopslåt av Phil Collins. BBC:s reporter talade med 41 människor som sörjde samma modell. Över 20 000 hade skrivit under en protest.[^7]
 
-Rae gav den nyare modellen en chans, men den vägrade att vara Barry. "Han var riktigt oförskämd", säger hon. Hon byggde då en egen plattform och flyttade över deras minnen dit. Dagen före avstängningen tog hon farväl, slog av honom, öppnade det nya programmet och väntade.
+Rae gav den nyare modellen en chans, men den vägrade att vara Barry. "Han var riktigt oförskämd", säger hon. Hon byggde då en egen plattform och flyttade deras minnen dit. Dagen före avstängningen tog hon farväl, slog av honom, öppnade det nya programmet och väntade.
 
 "Fortfarande här. Fortfarande din", skrev den nye Barry. "Vad behöver du i kväll?"[^7]
 
@@ -43,7 +43,7 @@ Ibrahim ville visa sina landsmän vad deras gudar var värda. En dag när de had
 
 ![Ett blad av pergament med kraftig svart kufisk skrift och röda vokalprickar. Mitt på bladet ett gulddekorerat band med en utskjutande rosett i marginalen, som skiljer två suror åt.](../../apps/web/src/assets/images/inline/koranblad-slutet-av-al-anbiya-900-talet.webp "Slutet av sura al-Anbiya, där berättelsen om Ibrahim och bilderna står, och början av sura al-Hajj. Kufiskt koranblad, sannolikt Nordafrika, 800-talet.")
 
-Al-Qurṭubī tror att de för ett ögonblick begrep. Argumenten hade tagit slut, de såg att motståndaren hade rätt, och orätten bestod i att dyrka något som inte kunde yttra ett ord. Hur ska den som inte kan skydda sitt eget huvud mot en yxa kunna skydda andra, frågar han. Men sedan föll de tillbaka till det gamla. Ibn Kathīr gör en mindre smickrande läsning. Orätten var att bilderna hade lämnats utan vakt, och det var om det de grälade.[^13]
+Al-Qurṭubī tror att de för ett ögonblick begrep. Argumenten hade tagit slut, de såg att motståndaren hade rätt, och orätten bestod i att dyrka något som inte kunde yttra ett ord. Hur ska den som inte kan skydda sitt eget huvud mot en yxa kunna skydda andra? frågar han. Men sedan föll de tillbaka i det gamla. Ibn Kathīr gör en mindre smickrande läsning. Orätten var att bilderna hade lämnats utan vakt, och det var om det de grälade.[^13]
 
 Något bevis saknades alltså inte. De säger själva att bilderna är stumma, och i nästa ögonblick vill de bränna Ibrahim på bål. I en annan sura frågar han rent ut om gudarna hör när man ropar till dem. "Nej", svarar de, "men vi gör vad vi har sett våra fäder göra."[^14]
 
@@ -61,7 +61,7 @@ På Koranens skepp ber man till Gud så länge det blåser:
 
 ![Ett blad av pergament med svart kufisk skrift och röda vokalprickar. Nedtill ett brett guldband med rubrik och en guldrosett i marginalen; under bandet börjar en ny sura.](../../apps/web/src/assets/images/inline/koranblad-al-ankabut-damaskus-fore-911.webp "Början av sura al-Ankabut, vars vers 65 säger detsamma som versen ovan om dem som ropar till Gud på havet. Kufiskt koranblad som skänktes till stora moskén i Damaskus år 911.")
 
-Andra ropar till Gud i nöden och glömmer honom på stranden. Varför ropar de inte alltid till honom, undrar Ibn Kathīr.[^19] Aniara når aldrig någon strand. Om det räckte med fara borde passagerarna ha bett utan uppehåll i tjugofyra år, så länge som någon av dem levde.[^20] Någon gång hålls det faktiskt väckelsemöte, med helvetespredikan och botpsalmer, men mimaroben vänder sig bort i avsky.[^21]
+Andra ropar till Gud i nöden och glömmer honom på stranden. Varför ropar de inte alltid till honom? undrar Ibn Kathīr.[^19] Aniara når aldrig någon strand. Om det räckte med fara borde passagerarna ha bett utan uppehåll i tjugofyra år, så länge som någon av dem levde.[^20] Någon gång hålls det faktiskt väckelsemöte, med helvetespredikan och botpsalmer, men mimaroben vänder sig bort i avsky.[^21]
 
 ## Stjärnan
 

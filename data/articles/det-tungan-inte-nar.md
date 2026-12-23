@@ -17,7 +17,7 @@ Koranens mönster för den som sörjer är emellertid en man som klagar. När Ja
 
 > Han vände sig ifrån dem med en tung suck: "Hur svår är inte saknaden efter Josef!" Hans blick skymdes [av tårar] och han försjönk i stum sorg.[^4]
 
-Josef har då varit borta i många år, och det är sönerna som tappar tålamodet. Ska fadern hålla på så här tills han dör, undrar de. Han svarar: "Min sorg och min smärta anförtror jag bara Gud och Gud har låtit mig veta något som ni inte vet."[^5]
+Josef har då varit borta i många år, och det är sönerna som tappar tålamodet. Ska fadern hålla på så här tills han dör? undrar de. Han svarar: "Min sorg och min smärta anförtror jag bara Gud och Gud har låtit mig veta något som ni inte vet."[^5]
 
 Med Job är det likadant. Hans tålamod har blivit ett talesätt på svenska, och Koranen prisar det, men samme man ropade till sin Herre: "Jag har prövats av olyckor och elände."[^6] Fromma läsare har generats av Jobs rop och försökt förklara bort det. Job beskrev bara sitt tillstånd, sade någon, han bad inte om något. Det var inte smärtan han klagade över, sade en annan, utan att tungan hade blivit för svag för att prisa Gud. Ibn Qayyim al-Jawziyya (d. 1350) räknar upp förklaringarna och kallar dem dumheter. Att klaga över Gud går inte ihop med tålamodet, skriver han, men att klaga inför Gud gör det:
 
@@ -29,7 +29,7 @@ En lärjunge kom på besök när Aḥmad var sjuk och frågade hur han mådde. D
 
 Ibn Qayyim har försökt dra en gräns. Den sjuke som talar med sin läkare klagar inte, och inte heller den som har råkat illa ut och berättar det för någon som kan hjälpa. Blir man illa behandlad får man säga det till en människa som kan ge upprättelse. Till och med stönandet delar Ibn Qayyim in i två slag. Det ena är klagan, det andra ett sätt att få lindring, och det senare har han inget emot.[^8]
 
-Kvar av förbudet blir att klaga över Gud inför folk. Al-Fuḍayl ibn ʿIyāḍ (d. 803) hörde en man beklaga sig för en annan och sade: "Klagar du på den som förbarmar sig över dig, inför en som inte gör det?"[^10] Och det kan man göra utan att öppna munnen. Ibn Qayyim skiljer mellan att klaga med tungan och att klaga med hela sitt sätt att vara, och han tror att det senare är värst.[^11] Man kan bita ihop i åratal och ändå gå omkring som en anklagelse.
+Kvar blir förbudet mot att klaga över Gud inför folk. Al-Fuḍayl ibn ʿIyāḍ (d. 803) hörde en man beklaga sig för en annan och sade: "Klagar du på den som förbarmar sig över dig, inför en som inte gör det?"[^10] Och det kan man göra utan att öppna munnen. Ibn Qayyim skiljer mellan att klaga med tungan och att klaga med hela sitt sätt att vara, och han tror att det senare är värst.[^11] Man kan bita ihop i åratal och ändå gå omkring som en anklagelse.
 
 Strax efteråt citerar han Kaʿb al-Aḥbār, som tyckte att det hör till det sämsta en människa kan göra att ha det bra och klaga när någon frågar hur det är.[^11] I Sverige ljuger man oftare åt andra hållet och säger att allt är bra.
 

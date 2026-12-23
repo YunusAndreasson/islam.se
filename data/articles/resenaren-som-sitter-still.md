@@ -15,7 +15,7 @@ audioDuration: 1065
 ---
 Vid gaveln hemma i Duvemåla stod ett astrakanträd. Kristina lämnade det när hon och Karl Oskar gick ombord i Karlshamn 1850, men i Minnesota sökte sig hennes hemlängtan gång på gång tillbaka till just det trädet. Till sist skrev Karl Oskar hem och bad om kärnor. De fördes över havet, han sådde dem i den nya jorden, och ett träd sköt upp. Grannarna varnade för att det kunde bli en annan sort. Kristina medgav att det ibland blev sura äpplen av kärnor och lade till tre ord på sin småländska: "Vi får si!"
 
-Trädet blommade, och frosten tog skörden, år efter år. Det tar tre romaner innan kärnorna från Duvemåla blir frukt. Först när trädet blommade för fjärde gången bar det äpplen, "stora som barnhuvuden", och då låg Kristina för döden. Hon dog med det första äpplet i handen. Det gled ur hennes grepp, rullade nedför täcket och föll ned på golvet.[^1]
+Trädet blommade, och frosten tog skörden, år efter år. Det tar tre romaner innan kärnorna från Duvemåla har blivit träd som bär frukt. Först när trädet blommade för fjärde gången bar det äpplen, "stora som barnhuvuden", och då låg Kristina för döden. Hon dog med det första äpplet i handen. Det gled ur hennes grepp, rullade nedför täcket och föll ned på golvet.[^1]
 
 ## Landet som ville att de skulle stanna
 
@@ -27,7 +27,7 @@ Debatten om bidraget handlar ytterst om en fråga som Kristina hade känt igen: 
 
 ## Feber i Medina
 
-Utvandringen till Medina år 622 började i feber. Staden var då, med ʿĀʾishas ord, "den mest febersjuka jord Gud skapat", och bäcken i dalen Buṭḥān rann med unket vatten. Abū Bakr blev sjuk, och det blev också Bilāl, som hade plågats i Mecka för sin tro. När febern släppte honom höjde han rösten och sjöng:
+Utvandringen till Medina år 622 började med feber. Staden var då, med ʿĀʾishas ord, "den mest febersjuka jord Gud skapat", och i dalen Buṭḥān rann unket vatten. Abū Bakr blev sjuk, och det blev också Bilāl, som hade plågats i Mecka för sin tro. När febern släppte honom höjde han rösten och sjöng:
 
 > Om jag ändå visste om jag någon natt får sova i en dal med *idhkhir* och *jalīl* omkring mig, om jag någon dag får gå ned till Majannas vatten, om Shāma och Ṭafīl någonsin visar sig för mig.[^6]
 
@@ -51,7 +51,7 @@ Med äpplet i handen säger Kristina till sist att äpplena är mogna "hos oss",
 
 ![Svartvitt fotografi av män, kvinnor och barn uppställda framför en liten timmerstuga i skogen, med två hästar förspända en vagn till höger.](../../apps/web/src/assets/images/inline/svenska-utvandrare-rush-city-minnesota.webp "Svenska utvandrare vid sin timmerstuga i Rush City, Minnesota. Olof Olsson från Kil i Närke kom dit omkring 1880.")
 
-Vad *hemma* betyder på en kristen dödsbädd hör till Kristinas egen tro och får stanna där. Som ord om en plats på jorden går repliken att läsa på två sätt. Kanske är hon i dödsstunden tillbaka i Duvemåla, vid gaveln där allt började. Men äpplet i hennes hand hör till båda platserna, med kärnan från Duvemåla och jorden från Minnesota, och det var i Minnesota som äpplena mognade. Kanske är det där hon är hemma. Då har hon till slut fått det som bönen i Medina bad om: den nya platsen har blivit så kär att hon kallar den sin. Men i så fall får hon det i samma stund som hon ska lämna platsen, och orden om hemmet blir ett avsked.
+Vad *hemma* betyder på en kristen dödsbädd hör till Kristinas egen tro och får stanna där. Som ord om en plats på jorden går repliken att läsa på två sätt. Kanske är hon i dödsstunden tillbaka i Duvemåla, vid gaveln där allt började. Men äpplet i hennes hand hör till båda platserna, med kärnan från Duvemåla och jorden från Minnesota, och det var i Minnesota som äpplena mognade. Kanske är det där hon är hemma. Då har hon till slut fått det som Profeten ﷺ bad om i Medina: den nya platsen har blivit så kär att hon kallar den sin. Men i så fall får hon det i samma stund som hon ska lämna platsen, och orden om hemmet blir ett avsked.
 
 Hennes längtan hade hela tiden gått bakåt, mot den första platsen. Den islamiska traditionen säger att längtan är riktig, men att den första platsen ligger längre bort än Duvemåla.
 

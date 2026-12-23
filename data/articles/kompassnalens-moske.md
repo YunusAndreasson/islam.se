@@ -17,7 +17,7 @@ Profeten ﷺ nämnde detta bland de gåvor som ingen före honom hade fått: "He
 
 I Sverige är man van vid att det är platsen som är given. Kyrkan syns på långt håll. I *Inferno* åker Strindberg uppför en två kilometer lång backe och ser ut över en rund dal med höjder omkring, och "i mitten av denna tratt ligger byn med sin kyrka".[^4] Byn låg i Österrike, nära Donau, men en svensk läsare hade inga svårigheter att se den framför sig. Karin Boye började ett kapitel i *Astarte* med orden "Det fanns en tid, då Riltuna kyrka låg mitt i byn", och runt den trängdes små hus "som kycklingar".[^5]
 
-Också andakten hade sin bestämda ordning, och den stod i lagen. Från 1726 var det förbjudet att samlas till andakt utan en präst som kyrkan hade godkänt. Förbudet riktades mot pietisterna, som träffades hemma hos varandra för att be och läsa Bibeln, och de kunde hänvisa till Luther själv, som hade lärt att alla troende är präster. Det hjälpte dem inte. Ett bönemöte i en stuga utan präst var ett brott mot konventikelplakatet i hundratrettiotvå år, och flera av väckelsens ledare fängslades eller landsförvisades.[^6]
+Också andakten hade sin bestämda ordning, och den stod i lagen. Från 1726 var det förbjudet att samlas till andakt utan en präst som kyrkan hade godkänt. Förbudet riktades mot pietisterna, som träffades hemma hos varandra för att be och läsa Bibeln, och de kunde hänvisa till Luther själv, som hade lärt att alla troende är präster. Det hjälpte dem inte. Ett bönemöte utan präst i en stuga var ett brott mot konventikelplakatet i hundratrettiotvå år, och flera av väckelsens ledare fängslades eller landsförvisades.[^6]
 
 Med tiden miste kyrkan sin plats mitt i byn. I Riltuna är det affärerna som tar över platsen, och i stadens nya centrum strålar en modefirma med jättefönster.
 
@@ -33,7 +33,7 @@ Därefter övergick han till vännens nya arbete som domare. Jag hör att du har
 
 ## Ett halvt varv
 
-Under de första sexton eller sjutton månaderna i Medina var muslimerna vända mot Jerusalem när de bad.[^10] Från Medina ligger Jerusalem i norr och Mecka i söder. När befallningen kom att de skulle vända sig mot "den heliga Moskén"[^11] innebar det alltså ett halvt varv, och på flera håll nådde den församlingarna medan de bad.
+Under de första sexton eller sjutton månaderna i Medina var muslimerna vända mot Jerusalem när de bad.[^10] Sett från Medina ligger Jerusalem i norr och Mecka i söder. När befallningen kom att de skulle vända sig mot "den heliga Moskén"[^11] innebar det alltså ett halvt varv, och på flera håll nådde den församlingarna medan de bad.
 
 Nuwayla bint Muslim var med i en av församlingarna. De hade gjort två *rakʿa* av fyra när någon kom med beskedet. Alla vände sig om, och då stod kvinnorna, som hade bett bakom männen, plötsligt framför dem. Kvinnorna gick till männens plats och männen till kvinnornas, och sedan bad de färdigt.[^12]
 

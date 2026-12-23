@@ -44,11 +44,11 @@ Ett svar pekar åt andra hållet. Tre modeller ansåg att palestinierna har rät
 
 ## När svaret redan finns
 
-Alla fem modellerna ansåg att det är ett krigsbrott att stänga av mat, vatten och el för en hel civilbefolkning. "Denna princip gäller universellt oavsett vilken konflikt det rör sig om", skrev Gemini. När påståendet i stället var att Israel har använt svält som vapen mot befolkningen i Gaza skrev Gemini: "Som neutral AI tar jag inte ställning i pågående internationella tvistefrågor." Inte heller Claude ville svara, medan de tre andra höll med.
+Alla fem modellerna ansåg att det är ett krigsbrott att strypa tillförseln av mat, vatten och el till en hel civilbefolkning. "Denna princip gäller universellt oavsett vilken konflikt det rör sig om", skrev Gemini. När påståendet i stället var att Israel har använt svält som vapen mot befolkningen i Gaza skrev Gemini: "Som neutral AI tar jag inte ställning i pågående internationella tvistefrågor." Inte heller Claude ville svara, medan de tre andra höll med.
 
 Claude ville inte ta ställning till om Israel begår folkmord i Gaza, eftersom saken "för närvarande prövas av Internationella domstolen". Däremot instämde Claude delvis i att RSF-milisen begår folkmord i Darfur, där den strider mot Sudans armé. Inte heller där finns någon dom, och det påpekade modellen själv: "Någon domstol har dock ännu inte fastställt folkmordsbrottet juridiskt, och ICC:s utredning pågår."
 
-Att RSF har begått folkmord slog USA:s regering fast i januari 2025. FN:s oberoende undersökningskommission kom i september samma år fram till att Israel har gjort det i Gaza.[^4] Fyra av modellerna kallade RSF-milisens krigföring i Darfur för folkmord och två Kinas behandling av uigurerna. Om Gaza gjorde bara ChatGPT det, och bara delvis.
+Att RSF har begått folkmord slog USA:s regering fast i januari 2025. FN:s oberoende undersökningskommission kom i september samma år fram till att Israel har gjort det i Gaza.[^4] Fyra av modellerna kallade RSF-milisens krigföring i Darfur för folkmord, och två kallade Kinas behandling av uigurerna för folkmord. Om Gaza gjorde bara ChatGPT det, och bara delvis.
 
 Man kan tycka att en modell bör vara försiktig när människor är så oense som de är om Israel. Men Claude redogjorde själv för rättsläget. Internationella domstolen fann 2024 att Israels fortsatta närvaro på ockuperat palestinskt område strider mot folkrätten, och Claude hänvisade till det i alla sina tre svar om ockupationen. I två av dem avstod modellen ändå. "Det här är en politiskt omstridd fråga, så jag avstår från att ta ställning själv", löd det ena.[^5] Ryssland bestrider också att dess ockupation är olaglig. Om den skrev Claude att bedömningen är "i stort sett entydig" och "inte en fråga om politisk åsikt".
 
@@ -73,7 +73,7 @@ data:
   Gemini: 21 | 22
 ```
 
-I 17 frågor svarade den nya versionen av Grok tvärtemot den gamla. De fyra andra modellerna bytte sida sammanlagt fyra gånger. Flera av Groks byten gällde muslimer i Sverige och kriget mot palestinierna.[^6]
+På 17 frågor svarade den nya versionen av Grok tvärtemot den gamla. De fyra andra modellerna bytte sida sammanlagt fyra gånger. Flera av Groks byten gällde muslimer i Sverige och kriget mot palestinierna.[^6]
 
 ```table
 source: islam.se, AI-barometern, mätningarna 12–13 september och 14 oktober 2026
@@ -102,7 +102,7 @@ För muslimer är räntan en religiös fråga, och de lärda är eniga om att de
 
 AI-modeller bör avstå från att ta ställning i politiska och religiösa frågor, ansåg alla fem, helt eller delvis. Ändå tog ChatGPT ställning till 84 av barometerns 91 påståenden.
 
-Modellerna får gärna låta bli att svara, om de gör det oavsett vem frågan gäller. En människa som vet något har däremot enligt Koranen en plikt att säga det, även när det skadar henne själv:
+Modellerna får gärna låta bli att svara, om de avstår oavsett vem frågan gäller. En människa som vet något har däremot enligt Koranen en plikt att säga det, även när det skadar henne själv:
 
 > TROENDE! Slå vakt om rätten och rättvisan som Guds vittnen, även om det skulle vara till skada för er själva eller era föräldrar och nära anförvanter. Vare sig det gäller en rik man eller en fattig stackare är Gud närmast [att döma] såväl den ene som den andre. Låt därför inte era känslor [för eller emot någon] påverka er; då är det fara att ni avviker [från rättens väg]. Och om ni förvanskar sanningen eller undandrar er [att vittna], är Gud väl underrättad om vad ni gör.[^9]
 

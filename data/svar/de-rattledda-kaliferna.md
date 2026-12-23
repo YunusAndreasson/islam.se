@@ -64,7 +64,7 @@ related:
 
 *Kalif* kommer av arabiskans *khalīfa*, som betyder efterträdare eller ställföreträdare. [Kalifen](/fordjupning/kalifatet/) skulle styra landet och skydda religionen i Muhammeds ställe, men han var ingen profet. "Jag har fått makten över er, och jag är inte den bäste av er", sade Abu Bakr när han hade blivit vald. "Gör jag rätt, så hjälp mig. Gör jag fel, så rätta mig" (Ibn Hisham 2:661).
 
-Uttrycket "rättledda" kommer från Muhammed. Han förutsade att muslimerna skulle bli oense efter hans död och sade åt dem att då hålla fast "vid min *sunna* och de rättledda, vägledda kalifernas sunna" (Sunan Abī Dāwūd 4607). Enligt en annan hadith skulle kalifatet vara i trettio år och sedan bli kungadöme. Safina, som återgav hadithen, räknade ihop de fyra kalifernas tid och kom avrundat till trettio år (Jāmiʿ at-Tirmidhī 2226). Bland sunnimuslimer räknas den tiden som den mest förebildliga efter Muhammeds egen. Därefter gick makten i arv, först i släkten Umayya.
+Uttrycket "rättledda" kommer från Muhammed. Han förutsade att muslimerna skulle bli oense efter hans död och sade åt dem att då hålla fast "vid min *sunna* och de rättledda, vägledda kalifernas sunna" (Sunan Abī Dāwūd 4607). Enligt en annan hadith skulle kalifatet vara i trettio år och sedan bli kungadöme. Safina, som återgav hadithen, räknade ihop de fyra kalifernas tid och kom fram till ungefär trettio år (Jāmiʿ at-Tirmidhī 2226). Bland sunnimuslimer räknas den tiden som den mest förebildliga efter Muhammeds egen. Därefter gick makten i arv, först i släkten Umayya.
 
 ## Hur länge styrde de fyra kaliferna?
 

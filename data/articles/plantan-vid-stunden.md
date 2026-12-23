@@ -11,7 +11,7 @@ imageAlt: "En äldre man i keps och lappad blå arbetsjacka står på knä på e
 imageCaption: "Mätpinnarna står redan i landet. Han sätter löken ändå."
 category: "Skapelsen"
 ---
-På 1960-talet skulle Stockholm bygga ett storsjukhus i Dalen i Enskede. På platsen låg ett av stadens största koloniområden, anlagt 1911, med 352 lotter. Nästan nio av tio stugor revs. Sedan krympte planerna, och marken låg orörd i sju år innan det till slut byggdes ett mindre sjukhus där och ett bostadsområde.[^1] Under tiden hade man hunnit sätta och ta upp potatis sju gånger.
+På 1960-talet skulle Stockholm bygga ett storsjukhus i Dalen i Enskede. På platsen låg ett av stadens största koloniområden, anlagt 1911, med 352 lotter. Nästan nio av tio stugor revs. Sedan krympte planerna, och marken låg orörd i sju år innan det till slut byggdes ett mindre sjukhus och ett bostadsområde där.[^1] Under tiden hade man hunnit sätta och ta upp potatis sju gånger.
 
 Fyrtiotre lotter blev kvar, och våren 2024 kom ett nytt byggförslag. Den här gången gällde det bara en av dem, men på den ville ett företag bygga lägenheter och garage, och föreningen befarade att ett höghus skulle ta solen från de andra. Föreningen erbjöds en annan yta att odla på, men det var berg, sade ordföranden till SVT.[^2]
 

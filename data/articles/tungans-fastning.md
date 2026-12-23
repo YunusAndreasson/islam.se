@@ -33,7 +33,7 @@ Talesättet om den stumme djävulen var gammalt redan då.[^3] Ibn Qayyims lära
 
 Det första verbet betyder ordagrant att vrida på tungan, skriver han, och det gör den som ljuger. Det andra betyder att vända sig bort, och det gör den som döljer vad han vet.[^5]
 
-Utläggningen står i ett svar om lärare och elever som har delat upp sig i läger. En lärare som kräver att hans elever ska ha samma vänner och ovänner som han själv är av samma slag som Djingis khan, heter det där. Uppstår det en tvist får ingen ta parti förrän han har tagit reda på vem som har rätt. När han vet det ska han hjälpa den som har rätt, vare sig det är en av de egna eller en av de andras.[^5]
+Utläggningen står i ett svar om lärare och elever som har delat upp sig i läger. En lärare som kräver att hans elever ska ha samma vänner och ovänner som han själv är av samma slag som Djingis khan, heter det där. Uppstår det en tvist får ingen ta parti förrän han har tagit reda på vem som har rätt. När han vet det ska han hjälpa den som har rätt, vare sig det är en av de egna eller en av de andra.[^5]
 
 ## En tystlåten ung man
 
@@ -45,7 +45,7 @@ Al-Māwardī lutade åt det hållet, men han visste också vad tystnaden kan dö
 
 "Brorson", sade al-Aḥnaf, "om vi ändå hade låtit dig förbli en hemlighet."[^10]
 
-För Ibn Qayyim är tystnaden den andra av tungans två stora faror. En människa som har klarat sig undan talets fara kan ha fallit i tystnadens, och vilken som är värst beror på stunden.[^11] När tre organisationsforskare för några år sedan gick igenom vad som är känt om anställda som säger ifrån och anställda som tiger fann de att de två sakerna nästan inte hänger ihop. En frispråkig medarbetare kan mycket väl hålla inne med det viktigaste. Tystnaden hade mer att göra med hur trygga människor kände sig, och den hade ett starkare samband med utbrändhet än talet hade.[^12]
+För Ibn Qayyim är tystnaden den andra av tungans två stora faror. En människa som har klarat sig undan talets fara kan ha råkat ut för tystnadens, och vilken som är värst beror på stunden.[^11] När tre organisationsforskare för några år sedan gick igenom vad som är känt om anställda som säger ifrån och anställda som tiger fann de att de två sakerna nästan inte hänger ihop. En frispråkig medarbetare kan mycket väl hålla inne med det viktigaste. Tystnaden hade mer att göra med hur trygga människor kände sig, och den hade ett starkare samband med utbrändhet än talet hade.[^12]
 
 Ett undantag gör Ibn Qayyim. Den tigande är en stum djävul, skriver han, "om han inte fruktar för sig själv".[^11] Hur stort hotet måste vara säger han inte, men *frukta* är ett starkt ord för den som bara är rädd om stämningen.
 

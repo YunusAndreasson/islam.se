@@ -147,7 +147,7 @@ Hos Livsmedelsverket går det att söka på E-nummer och få veta om ämnet kan 
 
 Oenigheten om gelatin går tillbaka på en gammal fråga. Jurister på medeltiden diskuterade vad som händer om en gris ramlar ned i en saltgruva och med tiden blir till salt. Är saltet orent? Ja, svarade shafiiterna och de flesta hanbaliter. Det som är orent blir inte rent av att förvandlas, utom när vin blir till vinäger.[^14] Hanafiterna svarade nej, och Ibn Taymiyya höll med dem. Verserna som förbjuder svinkött gäller varken salt eller aska, skrev han.[^15]
 
-Frågan i dag är om grishud som kokas till gelatin förvandlas lika grundligt. Islamic Organization for Medical Sciences i Kuwait anser det och godtar gelatinet. Islamiska fiqhrådet i Jidda sade nej 1986, eftersom det går att göra gelatin av växter och tillåtna djur. Saudiarabiens fatwakommitté säger också nej.[^16] År 2015 tog rådet i Jidda upp gelatinet igen men nöjde sig med att begära en ny utredning.[^17] Samma oenighet gäller gelatinkapslar med vitaminer och läkemedel.[^18] I godishyllan är det enklast att välja det som är märkt halal eller veganskt.
+Frågan i dag är om grishud som kokas till gelatin förvandlas lika grundligt. Islamic Organization for Medical Sciences i Kuwait anser det och godtar gelatinet. Islamiska fiqhrådet i Jidda sade nej 1986, eftersom det finns ersättning från växter och tillåtna djur. Saudiarabiens fatwakommitté säger också nej.[^16] År 2015 tog rådet i Jidda upp gelatinet igen men nöjde sig med att begära en ny utredning.[^17] Samma oenighet gäller gelatinkapslar med vitaminer och läkemedel.[^18] I godishyllan är det enklast att välja det som är märkt halal eller veganskt.
 
 ## När halalmärkt mat innehöll gris
 
@@ -175,7 +175,7 @@ Det år då Muhammed intog Mecka sade han där att Gud och hans sändebud har f�
 
 Hur är det då med en anställd? I mitten av 1980-talet fick Islamiska fiqhrådet i Jidda ett brev från Washington. Många muslimska studenter i USA måste arbeta för att klara studierna, stod det, och hittade bara jobb på restauranger med vin och fläsk på menyn. Rådet svarade att de fick ta ett sådant arbete om det inte gick att hitta något annat. Däremot fick de inte själva servera, laga eller sälja det förbjudna.[^31] Saudiarabiens fatwakommitté är strängare och säger nej även till att diska tallrikarna.[^32]
 
-Abu Thalaba, en av Muhammeds följeslagare, hade grannar som kokade gris i sina grytor och drack vin ur sina kärl. Fick han äta ur dem? Muhammed svarade att han skulle ta andra kärl om det fanns några, och annars skölja grannarnas med vatten och äta.[^33] Kärlen blir rena när de diskas, förklarar al-Nawawi, men eftersom de brukar användas till gris avråder han från dem när det finns andra.[^34]
+Abu Thalaba, en av Muhammeds följeslagare, hade grannar som kokade gris i sina grytor och drack vin ur sina kärl. Fick han äta ur dem? Muhammed svarade att man skulle ta andra kärl om det fanns några, och annars skölja grannarnas med vatten och äta.[^33] Kärlen blir rena när de diskas, förklarar al-Nawawi, men eftersom de brukar användas till gris avråder han från dem när det finns andra.[^34]
 
 ## Fläskfri skolmat: vad gäller?
 

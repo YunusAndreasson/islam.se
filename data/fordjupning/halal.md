@@ -167,11 +167,11 @@ De lärda utgår från en vers om judar och kristna:
 
 > Denna dag har all god, hälsosam föda blivit tillåten för er; och födan hos dem som fick del av uppenbarelsen [i äldre tid] är tillåten för er och er föda är tillåten för dem.[^20]
 
-Med deras föda menas de djur som de har slaktat. Det är alla lärda eniga om, skrev Ibn Kathir på 1300-talet. Han förutsatte att judar och kristna säger Guds namn när de slaktar.[^21] På ett svenskt slakteri är det sällan någon som gör det. Slaktaren kan vara kristen, muslim eller ateist, och det får kunden i affären inte veta.
+Med deras föda menas de djur som de har slaktat. Det är alla lärda eniga om, skrev Ibn Kathir på 1300-talet. Han förutsatte att judar och kristna säger Guds namn när de slaktar.[^21] På ett svenskt slakteri är det sällan någon som gör det. Kunden i affären får inte veta om slaktaren är kristen, muslim eller ateist.
 
 Vet man inte om Guds namn nämndes är köttet tillåtet, menade Ibn Qudama. Vet man däremot att en kristen slaktare med flit har låtit bli att säga Guds namn är köttet förbjudet enligt honom.[^22] Fiqhrådet i Jidda har svarat muslimer i länder som Sverige att de får äta kött som judar och kristna har slaktat. Det gäller inte om man vet att djuret dog av något annat än slakten. Köttet får däremot inte komma från en slaktare som är ateist.[^8]
 
-En statlig utredning beskrev 1999 hur svenska muslimer gjorde när de köpte kött. En del åt inget nötkött eller lamm som var slaktat i Sverige, på grund av bedövningen. Andra åt det om bedövningen var lätt och en muslim hade slaktat. En tredje grupp åt allt svenskt nötkött och lamm, eftersom de räknade slaktaren som kristen.[^23] Hur många som gör på det ena eller andra sättet i dag är inte känt.
+En statlig utredning beskrev 1999 hur svenska muslimer gjorde när de köpte kött. En del åt inte nötkött eller lamm från svenska slakterier, på grund av bedövningen. Andra åt det om bedövningen var lätt och en muslim hade slaktat. En tredje grupp åt allt svenskt nötkött och lamm, eftersom de räknade slaktaren som kristen.[^23] Hur många som gör på det ena eller andra sättet i dag är inte känt.
 
 ## Vad halalmärket betyder
 
@@ -205,7 +205,7 @@ Ost kan göras med löpe från magen på en kalv. Umar, den andre kalifen, fick 
 
 Karmin är ett rött färgämne som görs av sköldlöss, en sorts insekter. Det finns i en del godis, yoghurt och drycker. Hanafiter, shafiiter och hanbaliter förbjuder alla insekter utom gräshoppor, medan Malik tillät att man äter insekter.[^28] Indonesiens ulamaråd beslutade 2011 att karmin är tillåtet så länge det inte är skadligt.[^29]
 
-Vin i grytan blir inte tillåtet av att det kokar. De flesta lärda säger att en dryck som berusar är förbjuden i varje mängd, också när den har kokat.[^30] Fiqhrådet säger uttryckligen nej till choklad och glass med vin i. Ett färgämne som har lösts upp i lite alkohol är däremot tillåtet, eftersom alkoholen nästan helt är borta när varan är färdig.[^27] De flesta lärda tillåter också [vinäger](/svar/ar-vinager-halal/).
+Vin i grytan blir inte tillåtet av att det kokar. De flesta lärda säger att en dryck som berusar är förbjuden oavsett mängd, också när den har kokat.[^30] Fiqhrådet säger uttryckligen nej till choklad och glass med vin i. Ett färgämne som har lösts upp i lite alkohol är däremot tillåtet, eftersom alkoholen nästan helt är borta när varan är färdig.[^27] De flesta lärda tillåter också [vinäger](/svar/ar-vinager-halal/).
 
 ## Halal på restaurang och i skolan
 

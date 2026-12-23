@@ -31,7 +31,7 @@ Muezzinen hade inte sovit på en månad, av rädsla för att missa gryningsböne
 
 ## Trehundra eftermiddagsböner
 
-De lärda blev inte eniga om vad som gäller på en sådan plats. Al-Baqqālī, en jurist på 1100-talet, svarade att nattbönen inte är någon plikt för dem som aldrig får någon natt. Han jämförde med en människa som har förlorat armarna upp till armbågen. Hon behöver inte tvätta händerna före bönen. Ibn al-Humām återger svaret på 1400-talet och håller inte med. Händerna är själva det som ska tvättas, säger han. Tiden är bara ett kännemärke på plikten, och saknas märket kan man få veta samma sak på annat sätt. Gud har påbjudit fem böner för alla människor, var de än bor.[^4]
+De lärda blev inte eniga om vad som gäller på en sådan plats. Al-Baqqālī, en jurist på 1100-talet, svarade att nattbönen inte är någon plikt för dem som aldrig får någon natt. Han jämförde med en människa som har förlorat armarna upp till armbågarna. Hon behöver inte tvätta händerna före bönen. Ibn al-Humām återger svaret på 1400-talet och håller inte med. Händerna är själva det som ska tvättas, säger han. Tiden är bara ett kännemärke på plikten, och saknas märket kan man få veta samma sak på annat sätt. Gud har påbjudit fem böner för alla människor, var de än bor.[^4]
 
 Dessutom finns ett fall där Profeten ﷺ själv har svarat. Det gäller Dajjāl, den falske Messias, som ska stanna på jorden i fyrtio dagar innan tiden tar slut. En av dagarna blir lång som ett år, en som en månad och en som en vecka. Följeslagarna ville veta hur de skulle be:
 
@@ -39,7 +39,7 @@ Dessutom finns ett fall där Profeten ﷺ själv har svarat. Det gäller Dajjāl
 
 På den dagen blir det över trehundra eftermiddagsböner innan skuggan ens har hunnit växa till sin rätta längd, påpekar Ibn al-Humām.[^4] Al-Nawawī beskriver hur det ska gå till. När det efter gryningen har gått lika lång tid som det brukar gå till middagsbönen, så ber man den. Sedan väntar man så länge som det brukar dröja till nästa, och så fortsätter man tills dagen är slut.[^6]
 
-På samma sida hos al-Nawawī står också invändningen. Svaret gäller bara just den dagen, menar al-Qāḍī ʿIyāḍ.[^6] Den dagen är lång som ett år. Ett dygn i Kiruna är tjugofyra timmar som alla andra. Ändå stödde sig Saudiarabiens lärdomsråd på bland annat den här hadithen i ett beslut 1978, sedan islamiska föreningar i Malmö hade ställt frågan. Där solen inte går ned ska man be fem böner om dygnet, svarade rådet, med ledning av tiderna i närmaste land där de går att skilja åt.[^7] Kiruna får då [låna sina tider](/soluppgangen-i-kiruna-ar-lanad/) av en annan ort.
+På samma sida hos al-Nawawī står också invändningen. Svaret gäller bara just den dagen, menar al-Qāḍī ʿIyāḍ.[^6] Den dagen är lång som ett år. Ett dygn i Kiruna är tjugofyra timmar långt, som alla andra dygn. Ändå stödde sig Saudiarabiens lärdomsråd på bland annat den här hadithen i ett beslut 1978, sedan islamiska föreningar i Malmö hade ställt frågan. Där solen inte går ned ska man be fem böner om dygnet, svarade rådet, med ledning av tiderna i närmaste land där de går att skilja åt.[^7] Kiruna får då [låna sina tider](/soluppgangen-i-kiruna-ar-lanad/) av en annan ort.
 
 ## Selfier vid midnatt
 

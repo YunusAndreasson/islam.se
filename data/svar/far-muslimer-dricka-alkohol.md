@@ -72,7 +72,7 @@ Det arabiska ordet i versen är *khamr*, som Bernström översätter med "rusdry
 >
 > — Sahīh Muslim 2003
 
-Man får inte heller dricka så lite att man inte blir berusad, för "det som berusar i stor mängd är förbjudet även i liten mängd" (Jāmiʿ at-Tirmidhī 1865).
+Man får inte ens dricka så lite att man inte blir berusad, för "det som berusar i stor mängd är förbjudet även i liten mängd" (Jāmiʿ at-Tirmidhī 1865).
 
 ## Varför är alkohol förbjudet i islam?
 

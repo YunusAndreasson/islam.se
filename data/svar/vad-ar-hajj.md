@@ -116,4 +116,4 @@ De som reser långt gör ofta båda på samma resa. Vanligast är att man gör u
 
 ## Vad är belöningen för en godtagen hajj?
 
-Att få sina synder förlåtna. "Den som utför hajj och varken har samlag eller begår synd återvänder så som den dag då hans mor födde honom", sade Muhammed (Sahīh al-Bukhārī 1521). Koranen förbjuder också gräl under vallfärden (2:197), och det kan vara svårt nog i värme och trängsel bland mer än en miljon människor.
+Att få sina synder förlåtna. "Den som utför hajj och varken har samlag eller begår synd återvänder så som den dag då hans mor födde honom", sade Muhammed (Sahīh al-Bukhārī 1521). Koranen förbjuder också gräl under vallfärden (2:197), och det budet kan vara svårt att hålla i värme och trängsel bland mer än en miljon människor.

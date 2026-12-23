@@ -295,7 +295,7 @@ Barn börjar ofta med de korta surorna i slutet. Reglerna för uttal och pauser 
 
 De fyra rättsskolorna kräver att man är [rituellt ren](/fordjupning/tvagning/) för att röra vid ett exemplar av den arabiska texten, en *mushaf*. Hanafiterna tillåter ändå att man håller i boken om den ligger i ett löst fodral. Att läsa ur minnet under mens är enligt de flesta lärda inte heller tillåtet, men Malik tillät det, eftersom kvinnan annars kunde hinna glömma vad hon hade lärt sig.[^34]
 
-Ett utslitet exemplar ska man göra sig av med på ett värdigt sätt. Bladen får inte rivas sönder eller läggas där någon kan trampa på dem, skriver al-Suyuti. Man kan tvätta bort skriften eller göra som Uthman och bränna dem. Al-Nawawi tyckte illa om att bränna dem, och i en del hanafitiska böcker står det att de ska grävas ned.[^35] Att förstöra en Koran för att håna den är en helt annan sak och räknas som otro.[^36]
+Ett utslitet exemplar ska man göra sig av med på ett värdigt sätt. Bladen får inte rivas sönder eller läggas där någon kan trampa på dem, skriver al-Suyuti. Man kan tvätta bort skriften eller göra som Uthman och bränna dem. Al-Nawawi tyckte illa om att bränna dem, och i en del hanafitiska böcker står det att de ska grävas ned.[^35] Att förstöra en koran för att håna den är en helt annan sak och räknas som otro.[^36]
 
 ## Koranen på svenska
 
@@ -315,11 +315,11 @@ Utöver de fem finns en översättning från 1988 av Qanita Sadiqa, utgiven inom
 
 ## Koranbränning och svensk lag
 
-Ingen svensk lag förbjuder uttryckligen att man bränner en Koran. Det sista av de gamla hädelsebrotten, brott mot trosfrid, avskaffades 1970.[^42] Den som bränner en Koran offentligt kan däremot dömas för hets mot folkgrupp, beroende på hur det går till och vad som sägs.
+Ingen svensk lag förbjuder uttryckligen att man bränner en koran. Det sista av de gamla hädelsebrotten, brott mot trosfrid, avskaffades 1970.[^42] Den som bränner en koran offentligt kan däremot dömas för hets mot folkgrupp, beroende på hur det går till och vad som sägs.
 
 När koranexemplar brändes i Stockholm 2023 prövades två olika frågor. Den ena var om polisen hade rätt att säga nej i förväg. Det hade den inte, slog förvaltningsrätten fast i april och kammarrätten i juni samma år, eftersom hotbilden inte var tillräckligt konkret.[^43] Den andra frågan var om den som brände Koranen och talade till folket hade begått ett brott. I februari 2025 dömdes Salwan Najem i Stockholms tingsrätt för hets mot folkgrupp i fyra fall. Domen gällde det som hade sagts vid bränningarna. Åtalet mot Salwan Momika lades ned sedan han hade skjutits till döds veckan före.[^44] Svea hovrätt fällde också Najem, i november 2025, och Högsta domstolen tog inte upp målet.[^45]
 
-Sedan den 1 juli 2026 får polisen ändra tid eller plats för en sammankomst eller ställa in den, om det behövs för att skydda människors liv eller hälsa. Lagen förbjuder inte att någon bränner en Koran.[^46] I Danmark är det sedan december 2023 straffbart att offentligt behandla en skrift som är viktig för ett erkänt trossamfund på ett otillbörligt sätt.[^47]
+Sedan den 1 juli 2026 får polisen ändra tid eller plats för en sammankomst eller ställa in den, om det behövs för att skydda människors liv eller hälsa. Lagen förbjuder inte att någon bränner en koran.[^46] I Danmark är det sedan december 2023 straffbart att offentligt behandla en skrift som är viktig för ett erkänt trossamfund på ett otillbörligt sätt.[^47]
 
 ---
 

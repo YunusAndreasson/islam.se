@@ -66,7 +66,7 @@ Den 3 januari ska El-Sayed svära eden inför Vance, som under valrörelsen kall
 
 ![Kapitoliums senatsflygel i Washington, en vit fasad med korintiska kolonner och en bred trappa under klarblå himmel.](../../apps/web/src/assets/images/inline/capitolium-senatsflygeln-2024.webp "Senatsflygeln på Kapitolium i Washington, september 2024. Här tillträder han den 3 januari.")
 
-Till ceremonin har han valt en Koran som tillhör University of Michigan, där han en gång höll sitt tal. Den trycktes i Springfield, Massachusetts, 1806 och hör till den första upplaga av Koranen som gavs ut i USA. År 1821 stod den i bokhyllan hos prästen John Monteith, universitetets förste rektor.[^28] Nättidskriften The Federalist har redan protesterat mot valet av bok och menar att landets grundare visste att islam var oförenlig med republiken. En av grundarna, John Adams, ägde samma upplaga.[^29]
+Till ceremonin har han valt en koran som tillhör University of Michigan, där han en gång höll sitt tal. Den trycktes i Springfield, Massachusetts, 1806 och hör till den första upplaga av Koranen som gavs ut i USA. År 1821 stod den i bokhyllan hos prästen John Monteith, universitetets förste rektor.[^28] Nättidskriften The Federalist har redan protesterat mot valet av bok och menar att landets grundare visste att islam var oförenlig med republiken. En av grundarna, John Adams, ägde samma upplaga.[^29]
 
 Texten är översatt till engelska från franska, och förordet är inte vänligt. Där kallas Koranen för Profetens ﷺ eget påhitt, och läsaren försäkras att kunskapen om vad som står i den "kommer att göra den lagen föraktlig".[^30] El-Sayed tycker om utgåvan just för att den är på engelska. Där står vad han tror på, säger han, "och vem som helst kan gå och titta".[^31]
 

@@ -13,7 +13,7 @@ När David Thurfjell frågar folk vad de har känt i skogen är det många som r
 
 Thurfjell är religionshistoriker och har intervjuat 72 skogsvandrare i strövområdena kring Stockholm, för boken *Granskogsfolk*.[^2] En av dem kände sig omgiven av välvilja, som om träden stod där för att ta hand om besökaren.[^1] Inför havet kan man få känslan av att möta evigheten, säger Thurfjell, men svenskar i en skogsdunge talar hellre om naturen som en famn. "Att vandra bland välvilliga träd är som att vara i mormors kök", säger han.[^3]
 
-Att skogen har blivit svenskarnas kyrka är nästan en stående fras, och det finns siffror bakom den. När sociologen Fereshteh Ahmadi frågade drygt 2 300 cancerpatienter var de hade sökt tröst svarade 68 procent att de först och främst gick till naturen. Kyrkan valde 14 procent.[^4] Thurfjell började själv med antagandet att naturen hade ersatt kyrkan, men det visade sig vara mer komplicerat. "De som är mest naturandliga är faktiskt de som också är bekännande kristna", säger han. De övriga har tappat orden. Med "nåd" och "helighet" känner de sig obekväma, och inget har kommit i stället. "Resultatet blir att de liksom måste tystna och hålla sina upplevelser inom sig i ett ordlöst inre rum", säger han.[^5]
+Att skogen har blivit svenskarnas kyrka är nästan en stående fras, och det finns siffror bakom den. När sociologen Fereshteh Ahmadi frågade drygt 2 300 cancerpatienter var de hade sökt tröst svarade 68 procent att de först och främst sökte sig till naturen. Kyrkan valde 14 procent.[^4] Thurfjell började själv med antagandet att naturen hade ersatt kyrkan, men det visade sig vara mer komplicerat. "De som är mest naturandliga är faktiskt de som också är bekännande kristna", säger han. De övriga har tappat orden. Med "nåd" och "helighet" känner de sig obekväma, och inget har kommit i stället. "Resultatet blir att de liksom måste tystna och hålla sina upplevelser inom sig i ett ordlöst inre rum", säger han.[^5]
 
 Mormors kök är inget teologiskt problem. Dit går man för att bli omhändertagen, och ingen faller på knä för spisen. I en kyrka brukar man däremot vända sig till någon. Vem skulle det vara, mellan granarna?
 
@@ -56,7 +56,7 @@ Skogen kan inte vara kyrka, men den går utmärkt som moské. Ordet *masjid* bet
 
 På mossan är man dessutom i sällskap. Solen, månen, bergen och träden faller ned inför Gud, säger Koranen,[^19] och vad det innebär för den som står bredvid och ser på handlar essän "[Träden hade andakt](/traden-hade-andakt/)" om. Granarna är i så fall församlingen.
 
-Däremot behövs det en kompass, för mellan stammarna är det svårt att ta ut riktningen på annat sätt. Från Stockholm ligger Mecka på 148 grader, ungefär i sydsydost.[^20] Halva skogen hamnar bakom ryggen på den som ber.
+Däremot behövs det en kompass, för mellan stammarna är det svårt att ta ut riktningen på annat sätt. Från Stockholm är riktningen till Mecka 148 grader, ungefär sydsydost.[^20] Halva skogen hamnar bakom ryggen på den som ber.
 
 ---
 

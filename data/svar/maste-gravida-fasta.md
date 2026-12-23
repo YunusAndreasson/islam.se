@@ -59,13 +59,13 @@ Hon avgör saken själv, med hjälp av läkare eller barnmorska när hon är os�
 
 Enligt alla fyra rättsskolorna ska hon ta igen de dagar som hon har missat (*qadā*). Det gör hon efter ramadan, när hon orkar och helst innan nästa ramadan börjar. Är hon gravid igen då, eller ammar hon, får det vänta.
 
-*Fidya* innebär att man ger mat åt en fattig för varje dag. Har hon avbrutit fastan för sin egen hälsas skull behöver hon inte betala fidya, och det är de lärda eniga om. Men om hon själv mådde bra och bara var rädd för barnet svarar rättsskolorna olika:
+*Fidya* innebär att man ger mat åt en fattig för varje dag. Har hon avbrutit fastan för sin egen hälsas skull behöver hon inte betala fidya, och det är de lärda eniga om. Men om hon själv mådde bra och bara var orolig för barnet svarar rättsskolorna olika:
 
 - Hanafiterna kräver ingen fidya, bara att dagarna tas igen.
 - Malikiterna kräver fidya av den ammande men inte av den gravida.
 - Shafiiterna och hanbaliterna kräver fidya av både den gravida och den ammande.
 
-Oenigheten går tillbaka på en vers om fastan: "de som har möjlighet skall som offer ge en nödställd att äta" (Koranen 2:184). Följeslagaren Ibn ʿAbbās förklarade att den gäller gamla människor, men också gravida och ammande som är rädda för sina barn. Han och Ibn ʿUmar ansåg till och med att maten räcker, så att dagarna inte behöver tas igen (*al-Mughnī* 3:150). Hanafiterna hänvisar i stället till hadithen ovan, där Muhammed inte nämner någon fidya. Bland nutida lärda kräver den permanenta fatwakommittén i Saudiarabien bara att dagarna tas igen, och Ibn ʿUthaymīn kallade den ståndpunkten stark.
+Oenigheten går tillbaka på en vers om fastan: "de som har möjlighet skall som offer ge en nödställd att äta" (Koranen 2:184). Följeslagaren Ibn ʿAbbās förklarade att den gäller gamla människor, men också gravida och ammande som är oroliga för sina barn. Han och Ibn ʿUmar ansåg till och med att maten räcker, så att dagarna inte behöver tas igen (*al-Mughnī* 3:150). Hanafiterna hänvisar i stället till hadithen ovan, där Muhammed inte nämner någon fidya. Bland nutida lärda kräver den permanenta fatwakommittén i Saudiarabien bara att dagarna tas igen, och Ibn ʿUthaymīn kallade den ståndpunkten stark.
 
 ## Vad gäller ammande kvinnor och fastan i Sverige?
 

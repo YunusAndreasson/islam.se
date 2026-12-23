@@ -27,7 +27,7 @@ Somliga har hört detta som ett löfte om att man inte behöver packa. På 600-t
 
 > För med er det som ni kan ha behov av, men den bästa vägkosten är gudsfruktan.[^5]
 
-Ett par hundra år senare kom en man till Aḥmad ibn Ḥanbal i Bagdad och sade att han ville göra vallfärden på tillit allena. Res ensam då, svarade Aḥmad. Nej, mannen tänkte resa med de andra. Då är det deras matsäckar du litar till, sade Aḥmad.[^6]
+Ett par hundra år senare kom en man till Aḥmad ibn Ḥanbal i Bagdad och sade att han ville göra vallfärden utan matsäck och bara lita till Gud. Res ensam då, svarade Aḥmad. Nej, mannen tänkte resa med de andra. Då är det deras matsäckar du litar till, sade Aḥmad.[^6]
 
 Han hade läst hadithen rätt. Det är ungarna som sitter kvar i boet och väntar på mat. Ibn Kathīr stannar vid de två verben i texten, flyger ut och återvänder. Fåglarna letar efter sin föda, skriver han, och litar till Gud medan de gör det.[^7]
 
@@ -45,7 +45,7 @@ Hur ska man veta vad man litar till? I *Madārij al-Sālikīn* går Ibn Qayyim i
 
 > Den som förlitar sig anstränger sig till det yttersta med de medel som är föreskrivna, och eftersom det är med dem han tröttar ut sig får han vila från allt annat.[^9]
 
-Den bekväme gör precis så mycket att ingen kan klandra honom. Sedan jämför Ibn Qayyim den förlitande med en man som planterar ett träd eller sår en åker. Han har gjort sitt, och i fråga om skörden litar han till Gud. "Förtröstan är giltig först när ansträngningen är gjord", skriver Ibn Qayyim.[^9]
+Den bekväme gör precis så mycket att ingen kan klandra honom. Sedan jämför Ibn Qayyim den som förlitar sig på Gud med en man som planterar ett träd eller sår en åker. Han har gjort sitt, och i fråga om skörden litar han till Gud. "Förtröstan är giltig först när ansträngningen är gjord", skriver Ibn Qayyim.[^9]
 
 Ibn al-Jawzī (d. 1201), som inte hade något tålamod med asketer som väntade på att bli matade, svarade med exempel. Profeten ﷺ bar två brynjor på en gång, han rådfrågade två läkare och han gömde sig i grottan.[^10]
 

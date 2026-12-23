@@ -85,7 +85,7 @@ Den mest kända versen om Gud är tronversen, *Āyat al-Kursī*, som många musl
 > GUD – det finns ingen gud utom Han, den Levande, skapelsens evige Vidmakthållare. Slummer överraskar Honom inte och inte heller sömn. [...] Hans allmakts tron omsluter himlarna och jorden. Att värna och bevara dem är för Honom ingen börda. Han är den Höge, den Härlige.
 > — Koranen 2:255
 
-En gång när några krigsfångar just hade kommit till Medina jämförde Muhammed Guds barmhärtighet med en mors. En av fångarna var en kvinna som letade efter sitt barn. Varje spädbarn hon hittade tryckte hon intill sig och gav bröstet. Skulle hon kunna kasta sitt eget barn i elden, frågade Muhammed. Nej, sade de som var med. Gud är barmhärtigare mot sina tjänare än hon är mot sitt barn, svarade han då (Sahīh al-Bukhārī 5999).
+En gång när några krigsfångar just hade kommit till Medina jämförde Muhammed Guds barmhärtighet med en mors. En av fångarna var en kvinna som letade efter sitt barn. Varje spädbarn hon hittade tryckte hon intill sig och gav bröstet. Skulle hon kunna kasta sitt eget barn i elden? frågade Muhammed. Nej, sade de som var med. Gud är barmhärtigare mot sina tjänare än hon är mot sitt barn, svarade han då (Sahīh al-Bukhārī 5999).
 
 Muslimer lär sig Guds namn för att veta vem de ber till. Ibn Taymiyya skriver:
 

@@ -11,9 +11,9 @@ imageCaption: "Omröstning på årsmötet. En man låter händerna vila på käp
 audioFile: "rosten-ar-ingen-beloning.mp3"
 audioDuration: 952
 ---
-När Skatteverket anställer en handläggare får myndigheten enligt grundlagen bara gå efter "sakliga grunder, såsom förtjänst och skicklighet".[^1] För att sitta i riksdagen och bestämma om skatten räcker det att vara svensk medborgare, att någon gång ha bott i landet och att ha fyllt arton.[^2] Om en ledamot duger till uppgiften får väljarna avgöra.
+När Skatteverket anställer en handläggare får myndigheten enligt grundlagen bara gå efter "sakliga grunder, såsom förtjänst och skicklighet".[^1] För att få sitta i riksdagen och bestämma om skatten räcker det att vara svensk medborgare, att någon gång ha bott i landet och att ha fyllt arton.[^2] Om en ledamot duger till uppgiften får väljarna avgöra.
 
-De flesta vet inte vem de väljer. Efter valet 2022 kunde 23 procent av väljarna nämna någon som hade kandiderat till riksdagen i deras egen valkrets. Så få hade det aldrig varit sedan valforskarna i Göteborg började fråga. Ungefär lika många hade kryssat ett namn på valsedeln, och av dem kunde 38 procent berätta vem.[^3] Man röstar visserligen på ett parti, med en personröst som tillval,[^4] och krysset får betydelse först när en kandidat har samlat fem procent av partiets röster i valkretsen.[^5] Men det är personerna på listan som sedan ska sitta i riksdagen i fyra år och rösta om lagarna.
+De flesta vet inte vem de väljer. Efter valet 2022 kunde 23 procent av väljarna nämna någon som hade kandiderat till riksdagen i deras egen valkrets. Så få hade det aldrig varit sedan valforskarna i Göteborg började fråga. Ungefär lika många hade kryssat ett namn på valsedeln, och av dem kunde 38 procent säga vilket.[^3] Man röstar visserligen på ett parti, med en personröst som tillval,[^4] och krysset får betydelse först när en kandidat har samlat fem procent av partiets röster i valkretsen.[^5] Men det är personerna på listan som sedan ska sitta i riksdagen i fyra år och rösta om lagarna.
 
 ## Abū Dharr och Khālid
 
@@ -45,7 +45,7 @@ Ibn Taymiyya ville att ämbeten skulle fördelas efter duglighet och inte efter 
 
 Ibn Taymiyya skrev för sultanens män, men han räknar in också byhövdingar och befälet för en liten trupp.[^15] Om väljare skriver han inte. Al-Māwardī, som skrev om kalifatet på 1000-talet, ställde krav på dem som utser kalifen. De ska vara redbara, veta nog för att känna igen den som uppfyller villkoren och ha omdöme att ta den lämpligaste.[^17] I ett svenskt riksdagsval räcker det att vara medborgare, ha fyllt arton och någon gång ha varit folkbokförd här.
 
-En muslim i Sverige kan ha sina egna dåliga skäl att kryssa ett namn. Kandidaten hälsar med salām. Hans föräldrar kommer från samma stad som ens egna. Han sade något vänligt om moskén när ingen annan gjorde det, och han har aldrig missat en fredagsbön. Allt detta är skäl att tycka om honom. Men det säger ingenting om han kan läsa en budget eller rösta mot sin partiledning när det behövs. Den dugligaste på listan kan vara någon som aldrig har önskat glad eid.
+En muslim i Sverige kan ha sina egna dåliga skäl att kryssa ett namn. Kandidaten hälsar med salām. Hans föräldrar kommer från samma stad som ens egna. Han sade något vänligt om moskén när ingen annan gjorde det, och han har aldrig missat en fredagsbön. Allt detta är skäl att tycka om honom. Men det visar inte om han kan läsa en budget eller rösta mot sin partiledning när det behövs. Den dugligaste på listan kan vara någon som aldrig har önskat glad eid.
 
 ## Tyget i packningen
 

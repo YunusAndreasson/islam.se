@@ -23,7 +23,7 @@ En äldre sed hade avskaffats fyrahundra år tidigare. Vid riksdagen i Västerå
 
 En natt såg folk i Medina ett eldsken på begravningsplatsen och gick dit för att se vad det var. Då stod Profeten ﷺ nere i en grav. "Räck mig er vän", sade han. Den döde var en man som alla kände till, eftersom han brukade prisa Gud med hög röst.[^9]
 
-Elden lyste för dem som arbetade. Behöver man ljus när man begraver någon om natten är det inget fel med det, skriver Ibn Qudāma, en av 1200-talets stora rättslärda i Damaskus.[^10] Att ställa lampor på gravarna är däremot inte tillåtet. Då behöver ingen längre ljuset för att se, och Ibn Qudāma kallar det "slöseri med egendom utan nytta" och "en överdriven vördnad av gravarna som liknar vördnaden av avgudar".[^11]
+Elden lyste för dem som arbetade. Behöver man ljus när man begraver någon om natten är det inget fel med det, skriver Ibn Qudāma, en av 1200-talets stora rättslärda i Damaskus.[^10] Att ställa lampor på gravarna är däremot inte tillåtet. Då behöver ingen längre ljuset för att se, och Ibn Qudāma kallar det "slöseri med egendom utan nytta" och "en överdriven vördnad för gravarna som liknar vördnaden för avgudar".[^11]
 
 Det kan låta överdrivet att tala om avgudar när någon har satt en lykta på mormors grav. Ingen ber till sin mormor. Men på samma sida påminner han om hur det hade gått till en gång, när [bilderna av de döda](/guden-som-gick-sonder/) blev avgudar. Det började med att man ville hedra dem. Och i Bagdad, berättar den något äldre Ibn al-Jawzī, brukade folk en bestämd natt om året gå ut till gravarna och tända eldar.[^12]
 

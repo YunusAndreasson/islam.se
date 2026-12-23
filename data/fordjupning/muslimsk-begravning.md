@@ -30,7 +30,7 @@ faq:
   - q: "Vem betalar för en muslimsk gravplats?"
     a: "Gravplatsen är betald i 25 år genom begravningsavgiften, som alla folkbokförda betalar över skatten. Avgiften täcker också att graven öppnas och fylls, förvaring av den döde och en lokal utan religiösa symboler. Familjen betalar själv för bland annat kista, tvagning, svepning, begravningsbyrå och gravsten."
   - q: "Får kvinnor följa med till graven?"
-    a: "Umm Atiyya, en av kvinnorna kring Muhammed, berättade att kvinnor förbjöds att följa begravningståget, \"men det ålades oss inte strängt\". De flesta lärda avråder därför från det men kallar det inte förbjudet, och Malik avrådde bara unga kvinnor. I Sverige gör församlingar och familjer olika. Begravningsbönen får kvinnor delta i."
+    a: "Umm Atiyya, en av kvinnorna kring Muhammed, berättade att kvinnor förbjöds att följa begravningståget, \"men förbudet var inte strängt\". De flesta lärda avråder därför från det men kallar det inte förbjudet, och Malik avrådde bara unga kvinnor. I Sverige gör församlingar och familjer olika. Begravningsbönen får kvinnor delta i."
   - q: "Kan en muslim tvätta och begrava en anhörig som inte var muslim?"
     a: "Enligt al-Shafii och Abu Hanifa får en muslim tvätta en sådan anhörig, följa med till graven och begrava honom eller henne. Malik och de flesta hanbaliter menar att andra ska göra det om det finns några. Alla är överens om att man inte ber den muslimska begravningsbönen. Kondoleanser får man ta emot."
 sources:
@@ -107,7 +107,7 @@ De ord som muslimer säger vid ett dödsbud kommer ur Koranen: "Vi tillhör Gud 
 
 Om någon dör hemma och det var väntat ringer man den vårdgivare som hade ansvaret, till exempel hemsjukvården. En läkare konstaterar dödsfallet och skriver ett dödsbevis, som går till Skatteverket. På sjukhus och vårdhem ordnar personalen detta. Finns det misstanke om en olycka eller ett brott ska polisen kontaktas.[^5]
 
-Sedan ringer man en begravningsbyrå och sin moské. Kyrkogården får inte begrava den döde utan ett intyg från Skatteverket, och det beställer byrån. Anlitar familjen ingen byrå får den själv vända sig till Skatteverket. Moskén kan hjälpa till med tvagningen och bönen. Det finns också byråer som är inriktade på muslimska begravningar och som sköter allt, även papperen.[^6]
+Sedan ringer man en begravningsbyrå och sin moské. Den döde får inte begravas utan ett intyg från Skatteverket, och det beställer byrån. Anlitar familjen ingen byrå får den själv vända sig till Skatteverket. Moskén kan hjälpa till med tvagningen och bönen. Det finns också byråer som är inriktade på muslimska begravningar och som sköter allt, även papperen.[^6]
 
 Många muslimer vill undvika obduktion, eftersom kroppen ska lämnas hel. Läkaren bör få veta det tidigt. Om de närmaste säger nej får sjukhuset i regel obducera bara när det är särskilt viktigt att få veta dödsorsaken. En rättsmedicinsk undersökning, som polisen beslutar om, görs däremot även mot familjens vilja.[^7] Enligt Vårdhandboken godtar muslimska församlingar obduktion i vissa fall, till exempel vid misstanke om brott, och efteråt ska alla organ läggas tillbaka i kroppen.[^8]
 
@@ -119,7 +119,7 @@ När Muhammeds dotter Zaynab dog tvättades hon av några kvinnor, bland dem Umm
 
 Så går tvagningen, *ghusl*, till än i dag. Den görs oftast i ett särskilt rum på sjukhuset eller bårhuset, och på några orter i moskén. Den dödes underliv är täckt hela tiden. Man tvättar från huvudet till fötterna, ett udda antal gånger.[^11] Det man ser under tvagningen talar man inte om efteråt. Enligt en hadith sade Muhammed att den som tvättar en död och tiger om vad han har sett blir förlåten fyrtio gånger.[^12]
 
-Män tvättar män och kvinnor tvättar kvinnor. De lärda är eniga om att en hustru också får tvätta sin man. Abu Bakr, den förste kalifen, hade bett att hans hustru Asma skulle göra det, och det gjorde hon. En man får tvätta sin hustru enligt tre av de fyra rättsskolorna, malikiter, shafiiter och hanbaliter, men inte enligt hanafiterna.[^13] Finns det ingen som får göra det stryker man enligt de flesta lärda över den dödes ansikte och händer med ren jord i stället. Så gör man också när kroppen är för skadad för att tvättas.[^14]
+Män tvättar män och kvinnor tvättar kvinnor. De lärda är eniga om att en hustru också får tvätta sin man. Abu Bakr, den förste kalifen, hade bett att hans hustru Asma skulle göra det, och det gjorde hon. En man får tvätta sin hustru enligt tre av de fyra rättsskolorna, malikiterna, shafiiterna och hanbaliterna, men inte enligt hanafiterna.[^13] Finns det ingen som får göra det stryker man enligt de flesta lärda över den dödes ansikte och händer med ren jord i stället. Så gör man också när kroppen är för skadad för att tvättas.[^14]
 
 Sedan sveps kroppen i *kafan*, vitt och enkelt tyg. Muhammed sveptes i tre vita tygstycken av bomull, utan skjorta och turban, och tre stycken är det vanliga för män. För kvinnor rekommenderar de flesta lärda fem delar, bland dem en skjorta och en huvudduk.[^15]
 
@@ -137,7 +137,7 @@ När han hörde bönen, berättade Awf, önskade han att det var han själv som 
 
 Bönen hålls i moskén eller vid graven. När Sad ibn Abi Waqqas hade dött ville Aisha och Muhammeds andra änkor be för honom, och de lät bära in båren i moskén. Folk tyckte att det var fel. Aisha svarade att Muhammed själv hade bett för Suhayl ibn Bayda där inne.[^19] De flesta lärda följer henne. Abu Hanifa och en del malikiter vill att båren står utanför.
 
-Ett barn som har levt, om så bara en kort stund, tvättas och får sin begravningsbön. Det är alla eniga om. Om man ska be också för ett dödfött barn är de lärda oense. Hanbaliterna tvättar det och ber begravningsbönen, om graviditeten hade varat i mer än fyra månader. Malikiter och hanafiter ber bara om barnet har visat livstecken, och bland shafiiterna finns båda uppfattningarna. Ett foster som är yngre än fyra månader sveps in och begravs utan bön.[^20] Enligt svensk lag har ett dödfött barn rätt till en gravplats. Har fostret dött före utgången av vecka 22 krävs det att modern ber om det och att det finns ett läkarintyg.[^21]
+Ett barn som har levt, om så bara en kort stund, tvättas och får sin begravningsbön. Det är alla eniga om. Om man ska be också för ett dödfött barn är de lärda oense. Hanbaliterna tvättar det och ber begravningsbönen, om graviditeten har varat i mer än fyra månader. Malikiter och hanafiter ber bara om barnet har visat livstecken, och bland shafiiterna finns båda uppfattningarna. Ett foster som är yngre än fyra månader sveps in och begravs utan bön.[^20] Enligt svensk lag har ett dödfött barn rätt till en gravplats. Har fostret dött före utgången av vecka 22 krävs det att modern ber om det och att det finns ett läkarintyg.[^21]
 
 ## Vid graven
 
@@ -153,7 +153,7 @@ Många av dem som är med kastar tre nävar jord i graven. Ahmad ibn Hanbal, som
 
 När graven var fylld brukade Muhammed stanna kvar en stund. "Be om förlåtelse för er broder", sade han till de andra, "och be att han får stå fast, för nu blir han utfrågad."[^27] Han menade [änglarnas frågor i graven](/svar/vad-sager-islam-om-livet-efter-doden/): vem den dödes Herre är, vilken religion han har och vem som är hans profet.
 
-Umm Atiyya, som hade tvättat Zaynab, berättade om kvinnorna: "Vi förbjöds att följa begravningståget, men det ålades oss inte strängt." De flesta lärda avråder därför kvinnor från att gå med till graven men kallar det inte förbjudet. Malik avrådde bara unga kvinnor.[^28] I Sverige gör församlingar och familjer olika. Vill en dotter eller hustru vara med är det bäst att tala med imamen i förväg.
+Umm Atiyya, som hade tvättat Zaynab, berättade om kvinnorna: "Vi förbjöds att följa begravningståget, men förbudet var inte strängt." De flesta lärda avråder därför kvinnor från att gå med till graven men kallar det inte förbjudet. Malik avrådde bara unga kvinnor.[^28] I Sverige gör församlingar och familjer olika. Vill en dotter eller hustru vara med är det bäst att tala med imamen i förväg.
 
 Graven får en låg kulle eller en sten, så att ingen går på den. När Uthman ibn Mazun hade begravts lade Muhammed en stor sten vid huvudet. "Med den känner jag igen min brors grav", sade han, "och hos honom begraver jag dem i min familj som dör."[^29] Muhammed förbjöd folk att putsa gravar, bygga på dem och sitta på dem.[^30] På al-Baqi i Medina, där han begravde sina följeslagare, är gravarna låga jordkullar.[^31]
 
@@ -161,7 +161,7 @@ Graven får en låg kulle eller en sten, så att ingen går på den. När Uthman
 
 ## Kista eller inte
 
-Begravningslagen säger ingenting om kista. Det är kyrkogården som bestämmer. År 2020 gick det att begravas utan kista på Östra kyrkogården i Malmö men inte i Limhamn i samma stad. Skälet är oftast de anställdas säkerhet, eftersom kistan håller emot jorden så att gravens väggar inte rasar.[^32] Lokalerna är också byggda för kistor. En familj som vill begrava utan kista kan behöva köra den döde till graven själv eller använda en kista bara under transporten.[^33]
+Begravningslagen säger ingenting om kista. Det är kyrkogården som bestämmer. År 2020 gick det att begravas utan kista på Östra kyrkogården i Malmö men inte i Limhamn i samma stad. Skälet är oftast de anställdas säkerhet, eftersom kistan håller emot jorden så att gravens väggar inte rasar.[^32] Lokalerna är också byggda för kistor. En familj som vill begrava utan kista kan behöva själv köra den döde till graven eller använda en kista bara under transporten.[^33]
 
 De klassiska lärda avråder från kista, eftersom varken Muhammed eller hans följeslagare begravdes så. Den shafiitiske juristen al-Nawawi trodde att alla var överens om det, men han gjorde undantag för jord som är lös eller fuktig.[^34] Al-Qurtubi, som dog 1273, berättar om en hanafitisk lärd som tillät kista i sina trakter av just det skälet. Han rådde folk att strö jord i kistan och ställa lätta tegelstenar på båda sidor om den döde, så att kistan liknade en gravnisch.[^35] En familj som måste använda kista har alltså stöd hos dessa lärda.
 
@@ -173,7 +173,7 @@ Svenska kyrkan har hand om de allmänna begravningsplatserna, utom i Stockholm o
 
 ![Enkla gravstenar i rader på en gräsmatta med vårblommor, kala träd och en vit byggnad med kupol i bakgrunden.](../../apps/web/src/assets/images/inline/bobigny-muslimska-begravningsplatsen-2025.webp "Den muslimska begravningsplatsen i Bobigny utanför Paris, april 2025, med bönesalen i bakgrunden.")
 
-Begravningsavgiften betalas över skatten av alla som är folkbokförda i Sverige, vilken tro de än har. Den täcker gravplatsen i 25 år, att graven öppnas och fylls, förvaring och visning av den döde och en lokal utan religiösa symboler. Den täcker också transporten från det att kyrkogården har tagit över ansvaret. Avgiften täcker också en grav i ett muslimskt gravkvarter på en annan ort, om de två kyrkogårdarna har avtal.[^42] Familjen betalar själv för kistan, tvagningen och svepningen, transporten från bårhuset, begravningsbyrån och gravstenen. Saknar dödsboet pengar kan kommunen ge bidrag, och socialkontoret vet vad som gäller.[^43]
+Begravningsavgiften betalas över skatten av alla som är folkbokförda i Sverige, vilken tro de än har. Den täcker gravplatsen i 25 år, öppning och igenfyllning av graven, förvaring och visning av den döde och en lokal utan religiösa symboler. Den täcker också transporten från det att kyrkogården har tagit över ansvaret. Avgiften täcker också en grav i ett muslimskt gravkvarter på en annan ort, om de två kyrkogårdarna har avtal.[^42] Familjen betalar själv för kistan, tvagningen och svepningen, transporten från bårhuset, begravningsbyrån och gravstenen. Saknar dödsboet pengar kan kommunen ge bidrag, och socialkontoret vet vad som gäller.[^43]
 
 Efter 25 år har familjen i regel rätt att behålla graven, om den är väl vårdad och man har anmält det i tid. Ibland får man betala en avgift.[^44] Enligt islamisk rätt ska en grav vara i fred så länge något finns kvar av kroppen. Först när allt har blivit till jord får någon annan begravas där. Hittar man ben när man gräver ska de täckas igen, och man får gräva på ett annat ställe.[^45]
 
@@ -193,7 +193,7 @@ Det han förbjöd var den gamla seden att skrika, slå sig i ansiktet och riva s
 
 När Jafar ibn Abi Talib hade stupat sade Muhammed åt folk att laga mat till hans familj, "för de har fått annat att tänka på".[^56] Släkt och grannar kommer med mat, och familjen ska inte behöva bjuda gästerna. Man kondolerar fram till begravningen och under tre dagar efter den. Har någon varit bortrest går det bra att göra det senare.[^57] Al-Shafii tyckte inte om sorgesamlingar, eftersom de river upp sorgen igen och kostar pengar.[^58]
 
-En änka har sorg efter sin man i fyra månader och tio dagar, och under den tiden får hon inte gifta om sig. För andra anhöriga bär en kvinna sorg i högst tre dagar.[^59]
+En änka har sorg efter sin man i fyra månader och tio dagar, och under den tiden får hon inte gifta om sig. Efter andra anhöriga bär en kvinna sorg i högst tre dagar.[^59]
 
 Gravbesök förbjöd Muhammed först, men sedan bad han folk att gå dit, eftersom graven påminner om livet efter detta. Han lärde dem att önska de döda frid och be för dem.[^60] Om kvinnor får göra det är de lärda oense. Aisha kom en dag från sin bror Abd al-Rahmans grav, och någon frågade om inte Muhammed hade förbjudit sådana besök. Jo, svarade hon, han förbjöd dem, men sedan uppmanade han till dem.[^61]
 

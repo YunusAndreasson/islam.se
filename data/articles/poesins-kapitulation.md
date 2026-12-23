@@ -17,7 +17,7 @@ Spåman, sade de. Nej, svarade Walīd, vi har sett spåmän, och det där är va
 
 Trollkarl? Trollkarlar blåser på knutar, sade Walīd, och det gör inte han.[^1]
 
-Samtalet återges av Ibn Isḥāq (d. 767), vars biografi över Profeten är den äldsta som finns i behåll. När förslagen var slut frågade de andra vad de i så fall skulle säga. Walīd svarade att det fanns en sötma i mannens ord. De var som en palm med god rot och grenarna fulla av frukt, och vad man än sade om dem skulle folk höra att det var osant. Närmast till hands låg ändå trollkarl. Man kunde säga att han kom med ord som skilde en man från hans far, hans bror, hans hustru och hans släkt. Så fick det bli, och när pilgrimerna kom satt det män längs vägarna och varnade dem.[^1]
+Samtalet återges av Ibn Isḥāq (d. 767), vars biografi över Profeten är den äldsta som finns i behåll. När förslagen var slut frågade de andra vad de i så fall skulle säga. Walīd svarade att det fanns en sötma i mannens ord. De var som en palm med god rot och grenarna fulla av frukt, och vad man än anklagade honom för skulle folk höra att det var osant. Närmast till hands låg ändå trollkarl. Man kunde säga att han kom med ord som skilde en man från hans far, hans bror, hans hustru och hans släkt. Så fick det bli, och när pilgrimerna kom satt det män längs vägarna och varnade dem.[^1]
 
 ## Rim utan versmått
 

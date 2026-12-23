@@ -12,7 +12,7 @@ category: "Koranen"
 ---
 Våren 2020 fattade en handläggare i Göteborg tusentals beslut på en gång. De gällde var 11 832 barn skulle gå i skola, och det gick till så att handläggaren låste placeringarna i ett nyinköpt datorsystem.
 
-Systemet hade räknat ut avståndet till skolorna fågelvägen. Enligt stadens regler var det skolvägen som gällde, men leverantören hade meddelat att systemet inte klarade båda måtten, och förvaltningen valde det ena. Året innan, när arbetet gjordes för hand, hade man kunnat rätta till sådant som var orimligt, till exempel att Göta älv låg mellan barnet och skolan. En del av besluten skulle formellt fattas av en enhetschef. När stadens revisorer hörde sig för visade det sig att chefen aldrig hade sett dem.[^1]
+Systemet hade räknat ut avståndet till skolorna fågelvägen. Enligt stadens regler var det skolvägen som gällde, men leverantören hade meddelat att systemet inte klarade båda måtten, och förvaltningen valde det ena. Året innan, när arbetet gjordes för hand, hade man kunnat rätta till orimliga placeringar, till exempel när Göta älv låg mellan barnet och skolan. En del av besluten skulle formellt fattas av en enhetschef. När stadens revisorer hörde sig för visade det sig att chefen aldrig hade sett dem.[^1]
 
 I Koranen finns en vers om att bli erbjuden ett ansvar och tacka nej:
 

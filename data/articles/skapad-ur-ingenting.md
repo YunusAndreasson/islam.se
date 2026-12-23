@@ -21,11 +21,11 @@ Ateismen beskriver han i bokens första kapitel, och den är av ett egendomligt 
 
 Makterna nämns närmare fyrtio gånger i boken, oftare än Gud, och snart hör de av sig överallt. De varnar honom genom en dansk dogg som ligger i en port. De straffar honom genom en boktryckare som kastar om sidorna i hans bok och kräver dubbelt betalt. Vid ett monument nära observatoriet i Paris ligger två pappbitar med talen 207 och 28 på marken, och den som försöker göra guld känner igen atomvikterna för bly och kisel. "Kan man tala om slump", frågar han.[^2]
 
-Han brevväxlar vid den här tiden med en teosof, och de blir oense om vilka makterna är. För Strindberg har de uppenbarat sig "såsom en eller flera konkreta, levande, individualiserade personer".[^2] Att det finns någon där tvivlar han inte längre på. Om det är en eller flera får stå öppet.
+Han brevväxlar vid den här tiden med en teosof, och de blir oense om vilka makterna är. För Strindberg har de uppenbarat sig "såsom en eller flera konkreta, levande, individualiserade personer".[^2] Att det finns någon där tvivlar han inte längre på. Om det är en eller flera lämnar han öppet.
 
 ## Vem slog mig?
 
-Motgångarna i Paris beskriver han som stryk: "Den osynliges hand är lyftad, och slagen falla tätt på min hjässa."[^2] Ibn Taymiyya (1263–1328) har också skrivit om ett sådant slag, men hos honom är det ett barn som får det. En pojke blir slagen av någon som han inte hann se. Vem slog mig? frågar han. Säger man att ingen har slagit honom går han inte med på det. Får han höra vem det var gråter han tills den skyldige också har fått ett slag.[^4]
+Motgångarna i Paris beskriver han som stryk: "Den osynliges hand är lyftad, och slagen falla tätt på min hjässa."[^2] Ibn Taymiyya (1263–1328) har också skrivit om ett sådant slag, men hos honom är det ett barn som får det. En pojke blir slagen av någon som han inte hinner se. Vem slog mig? frågar han. Säger man att ingen har slagit honom går han inte med på det. Får han höra vem det var gråter han tills den skyldige också har fått ett slag.[^4]
 
 Pojken vet två saker utan att ha lärt sig dem, menar Ibn Taymiyya: det som händer har en upphovsman, och en oförrätt ska gottgöras. Det första gäller allt som har blivit till utan att ha funnits förut. Han nämner molnen, regnet, växterna, djuren och oss själva. En vuxen karl kan inte göra sig en tum längre, och ännu mindre kan han ha skapat sig själv. Tanken har han hämtat ur Koranen:
 

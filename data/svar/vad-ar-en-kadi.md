@@ -95,11 +95,11 @@ Uppdraget kommer från kalifen eller hans ståthållare, som bestämmer i vilket
 
 ## Hur gick en rättegång inför en kadi till?
 
-Umar, den andre kalifen, skrev ett berömt brev till sin domare Abu Musa al-Ashari: "Behandla alla lika, i vilken plats du ger dem, i hur du ser på dem och i hur du dömer, så att ingen mäktig hoppas att du dömer orätt till hans fördel och ingen svag misströstar om din rättvisa."
+Umar, den andre kalifen, skrev ett berömt brev till sin domare Abu Musa al-Ashari: "Behandla alla lika när du ger dem plats, när du ser på dem och när du dömer, så att ingen mäktig hoppas att du dömer orätt till hans fördel och ingen svag misströstar om din rättvisa."
 
-Det berättas om en domare i det gamla Israel som hade bett att få sin grav öppnad en tid efter sin död. Kroppen var hel, men det ena örat hade blivit till jord. Han hade aldrig dömt orätt, men en gång hade en av parterna varit hans vän, och då hade han lyssnat lite mer med det örat.
+Det berättas om en domare i det gamla Israel som hade bett att få sin grav öppnad en tid efter sin död. Kroppen var hel, men det ena örat hade blivit till jord. Han hade aldrig dömt orätt, men en gång hade en av parterna varit hans vän, och då hade han lyssnat lite mer på vännen, med just det örat.
 
-Umar skrev också att den som kräver något ska lägga fram bevis, till exempel vittnen. Finns det inga får motparten svära på att kravet är falskt och slipper då betala. En domare kan bara gå efter det han får höra, och den som vinner ett mål kan ha gjort det bara för att han är bättre på att tala för sig. Det varnade Muhammed för. Den som på det sättet får något som tillhör en annan ska inte ta emot det, sade han, för det är "ett stycke av Elden" (Sahīh al-Bukhārī 7169).
+Umar skrev också att den som kräver något ska lägga fram bevis, till exempel vittnen. Finns det inga, får motparten svära på att kravet är falskt och slipper då betala. En domare kan bara gå efter det han får höra, och den som vinner ett mål kan ha gjort det bara för att han är bättre på att tala för sig. Det varnade Muhammed för. Den som på det sättet får något som tillhör en annan ska inte ta emot det, sade han, för det är "ett stycke av Elden" (Sahīh al-Bukhārī 7169).
 
 Kadin skulle sitta på en öppen plats mitt i staden så att alla kunde komma till honom. Han fick inte döma när han var arg (Sahīh al-Bukhārī 7158), och helst inte heller när han var hungrig, sjuk eller ledsen. Han fick inte döma i sin egen sak, och enligt de flesta inte heller i en tvist där hans barn eller föräldrar var part.
 

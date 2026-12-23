@@ -58,7 +58,7 @@ Sorgen gäller det som har varit och oron det som ska komma, förklarar Ibn Qayy
 
 Mannen i dikten har bara sig själv att tala med. Profeten ﷺ lärde en av sina följeslagare vad han skulle säga när han hade lagt sig. "Jag överlämnar min sak åt Dig", heter det där, "och jag stöder min rygg mot Dig, i längtan efter Dig och fruktan för Dig."[^8] Fruktan nämns i samma andetag som längtan.
 
-Är oron en sjukdom ska den ha läkare. Någon undrade om botemedel och försiktighet kan hindra det som Gud har bestämt, och Profeten ﷺ svarade att de också är bestämda av Gud.[^9]
+Är oron en sjukdom ska man gå till läkare. Någon undrade om botemedel och försiktighet kan hindra det som Gud har bestämt, och Profeten ﷺ svarade att de också är bestämda av Gud.[^9]
 
 ## Stigbygeln
 

@@ -13,7 +13,7 @@ En ung karl plöjer sitt träde en sommarmorgon. Hästarna är yra av morgonluft
 
 > Men jag har tänkt så här också, att det är besynnerligt, att vi Ingemarer ha blivit behållna vid gården i många hundra år, medan alla andra gårdar bytt om ägare. Och så tänker jag, att det är därför, att Ingemarerna sökt att gå Guds vägar. Vi Ingemarer behöva inte frukta människor, vi skola bara gå Guds vägar.[^1]
 
-Fadern lyfter på ögonen: "Det här är en svår fråga, Ingmar. Jag tror att jag skall gå in och fråga de andra Ingmarssönerna." Han går in i storstugan, och sonen blir sittande utanför. När Ingmar efter många timmar går in till honom sitter alla de gamla med slutna ögon och funderar. "Och jag väntar och väntar, och jag väntar väl än", tänker han vid plogen.
+Fadern tittar upp: "Det här är en svår fråga, Ingmar. Jag tror att jag skall gå in och fråga de andra Ingmarssönerna." Han går in i storstugan, och sonen blir sittande utanför. När Ingmar efter många timmar går in till honom sitter alla de gamla med slutna ögon och funderar. "Och jag väntar och väntar, och jag väntar väl än", tänker han vid plogen.
 
 De flesta har fått sin tro av sina föräldrar, eller sin otro. I Lagerlöfs roman räcker arvet inte när en främmande predikant kommer till socknen. Också den som är född muslim kan behöva fråga sig om han tror för att det är sant eller för att hans far trodde.
 

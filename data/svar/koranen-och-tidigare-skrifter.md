@@ -100,7 +100,7 @@ Svaret är att Gud själv har lovat det:
 
 Något sådant löfte finns inte om Toran. Att bevara den var rabbinernas och de lärdas uppdrag (5:44).
 
-Al-Qurtubī återger en berättelse om en jude med vacker handstil som ville pröva religionerna. Han skrev av Toran, Evangeliet och Koranen i tre exemplar var och smög in fel i alla. I synagogan och kyrkan köpte man hans avskrifter. Men bokhandlarna som fick Koranerna bläddrade i dem, upptäckte felen och ville inte ha dem. Därför blev han muslim, berättade han.
+Al-Qurtubī återger en berättelse om en jude med vacker handstil som ville pröva religionerna. Han skrev av Toran, Evangeliet och Koranen i tre exemplar var och smög in fel i alla. I synagogan och kyrkan köpte man hans avskrifter. Men bokhandlarna som fick koranerna bläddrade i dem, upptäckte felen och ville inte ha dem. Därför blev han muslim, berättade han.
 
 Felen gick att upptäcka eftersom så många kunde texten utantill, och så är det än i dag. Den skrevs också ned tidigt. Omkring år 650 hörde Hudhayfa, en av Muhammeds följeslagare, soldater från olika trakter tvista om hur Koranen skulle läsas. "Rädda detta samfund innan de blir oense om Boken så som judarna och de kristna blev före dem", sade han till kalifen ʿUthmān. Kalifen lät då göra likadana avskrifter och skickade ut dem i riket (Sahīh al-Bukhārī 4987).
 
@@ -124,7 +124,7 @@ Också de äldsta handskrifterna tyder på att texten bestämdes tidigt. Språkf
 
 ## Förkastar islam Bibeln och Toran?
 
-Nej, och en muslim får inte håna dem, eftersom det kan finnas ord från Gud i dem. Den som har läst Koranen känner igen många av berättelserna, till exempel de om Noa, Josef och Mose.
+Nej, och en muslim får inte håna dem, eftersom det kan finnas ord från Gud i dem. Den som har läst Koranen känner igen många av berättelserna, till exempel om Noa, Josef och Mose.
 
 Den största skillnaden gäller Jesus. Enligt Koranen är han en profet och inte Guds son, och han dog inte på korset (4:157). Läs mer i svaret [Vem är Jesus i islam?](/svar/jesus-i-islam/)
 

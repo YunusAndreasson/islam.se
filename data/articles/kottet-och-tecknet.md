@@ -11,7 +11,7 @@ category: "Skapelsen"
 ---
 Himlen kan kallas Ymers skalle, skriver Snorre Sturlason på 1220-talet, jorden hans kött och havet hans blod.[^1] Omskrivningarna står i en lärobok för unga skalder. Island hade varit kristet i mer än tvåhundra år, och Snorre påpekar att kristna människor inte ska tro på de hedniska gudarna. Bilderna måste en diktare kunna ändå. Hovskalden Arnor prisade på 1000-talet en furste med orden att ingen så frikostig ung man går ombord på ett skepp "under Ymers gamla skalle".[^2]
 
-Vad skallen gör där uppe har läsaren fått veta i bokens första del. Gylfe, som är kung i Svitjod, reser förklädd till asarnas borg och får fråga ut tre män i varsitt högsäte. De säger att Odin och hans två bröder dödade jätten Ymer och förde honom till mitten av det stora gapet. Där gjorde de jorden av köttet, havet och sjöarna av blodet och bergen av benen. Tänder och brutna benbitar blev sten och grus. Skallen satte de upp till himmel, med en dvärg under varje hörn, och hjärnan kastade de i luften.[^3] Som stöd läser de upp en äldre dikt:
+Vad skallen gör där uppe har läsaren fått veta i bokens första del. Gylfe, som är kung i Svitjod, reser förklädd till asarnas borg och får fråga ut tre män i varsitt högsäte. De säger att Odin och hans två bröder dödade jätten Ymer och förde honom till mitten av det stora gapet. Där gjorde de jorden av köttet, havet och sjöarna av blodet och bergen av benen. Tänder och brutna benbitar blev sten och grus. Av skallen gjorde de himlen, med en dvärg under varje hörn, och hjärnan kastade de i luften.[^3] Som stöd läser de upp en äldre dikt:
 
 > Av Ymers kött  
 > blev jorden skapt,  
@@ -65,7 +65,7 @@ Människan är inte gjord av Ymer. Odin och hans bröder gick längs havsstrande
 
 Eddans gudar gjorde jord av en kropp. Profeten ﷺ berättade om en jord som blev till en kropp. Gud skapade Adam av en handfull som han tog från hela jorden, och Adams barn blev olika, liksom jorden: "några röda, några vita, några svarta och några däremellan, några lätta och några svåra, några dåliga och några goda".[^17]
 
-*Sahl* och *ḥazn*, som här är översatta med lätt och svår, är på arabiska ord för mark. Det ena är jämn mark som är lätt att gå på, det andra stenig och tung. Där marken var mjuk fick folket ett mjukt sinnelag, förklarar 1300-talskommentatorn al-Muẓhirī, och där den var skrovlig blev de skrovliga.[^18]
+*Sahl* och *ḥazn*, som här är översatta med lätt och svår, är på arabiska ord för mark. Det ena är jämn mark som är lätt att gå på, det andra stenig och tung. Där marken var mjuk fick folket ett mjukt sinnelag, förklarar 1300-talskommentatorn al-Muẓhirī, och där den var hård blev de hårda.[^18]
 
 ---
 

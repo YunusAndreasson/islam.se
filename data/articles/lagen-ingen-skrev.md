@@ -5,7 +5,7 @@ updatedAt: "2026-12-23T12:00:00.000Z"
 wordCount: 988
 qualityScore: 8.6
 description: "Struve i Röda rummet säger att Gud har skrivit Sveriges lagar, och Falk räknar upp vilka som egentligen gjorde det. Kalifen Umar hade kunnat ge dem rätt båda två."
-imageAlt: "På en lång träbänk i en tingshuskorridor sitter en man i slitna arbetskläder och leriga kängor med en plastpåse mellan fötterna. Han ser bort mot andra änden, där tre män i mörka rockar och portföljer skrattar tillsammans."
+imageAlt: "På en lång träbänk i en tingshuskorridor sitter en man i slitna arbetskläder och leriga kängor med en plastpåse mellan fötterna. Han ser bort mot andra änden, där tre män i mörka rockar står och pratar lågt. En av dem ser på klockan."
 imageCaption: "Korridoren utanför rättssalen. Bänken är densamma för alla."
 category: "Rättvisa"
 ---
@@ -39,13 +39,13 @@ En gång när en skrivare skulle sätta upp ett beslut av kalifen Umar ibn al-Kh
 
 Samma försiktighet hade Profeten ﷺ krävt av sina befälhavare. Om folket i en belägrad borg erbjöd sig att ge upp mot löfte om att få Guds dom skulle befälhavaren säga nej till villkoret. De fick underkasta sig hans egen dom i stället, "för du vet inte om du träffar Guds dom om dem eller inte".[^8]
 
-Skillnaden mellan Guds lag och det som någon har läst ut ur den blev med tiden ett eget ämne, *uṣūl al-fiqh*, med regler för vad som får räknas som källa och hur man får sluta sig till något ur den.[^9] Och tolkningarna fick namn efter sina upphovsmän. De fyra rättsskolorna är uppkallade efter Abū Ḥanīfa, Mālik, al-Shāfiʿī och Aḥmad ibn Ḥanbal. "Den rättslärde träder in mellan Gud och Hans tjänare – låt honom se till hur han träder in", sade Muḥammad ibn al-Munkadir, en av Medinas lärda i det första århundradet efter *hijrah*.[^10]
+Skillnaden mellan Guds lag och det som någon har läst ut ur den blev med tiden ett eget ämne, *uṣūl al-fiqh*, med regler för vad som får räknas som källa och vilka slutsatser man får dra ur den.[^9] Och tolkningarna fick namn efter sina upphovsmän. De fyra rättsskolorna är uppkallade efter Abū Ḥanīfa, Mālik, al-Shāfiʿī och Aḥmad ibn Ḥanbal. "Den rättslärde träder in mellan Gud och Hans tjänare – låt honom se till hur han träder in", sade Muḥammad ibn al-Munkadir, en av Medinas lärda i det första århundradet efter *hijrah*.[^10]
 
 ## Citadellet i Kairo
 
 Det räcker inte alltid att skilja Guds lag från de lärdas tolkningar på papperet. I april 1306 fördes Ibn Taymiyya upp till citadellet i Kairo för att svara för vad han lärde om Gud. Vem ska döma mig? frågade han. Den mālikitiske domaren Ibn Makhlūf, blev svaret. "Hur kan du döma mig när du är min motpart?" sade Ibn Taymiyya. Domaren blev rasande, och den anklagade fördes till fängelset.[^11]
 
-Därifrån skrev han att Ibn Makhlūf och hans folk ständigt påstod sig ha handlat efter Muḥammads ﷺ lag. Själv skilde han mellan tre saker som i hans samtid gick under det namnet. Den första är den lag som Gud har uppenbarat, och den måste alla följa. Den andra är de lärdas tolkningar, till exempel Māliks skola. Dem får man följa, men ingen har rätt att tvinga dem på alla andra. Den tredje är den förfalskade lagen, dit han räknade lögner om Gud, falska vittnesmål och uppenbar orättvisa.[^12]
+Därifrån skrev han att Ibn Makhlūf och hans folk ständigt påstod sig ha handlat efter Muḥammads ﷺ lag. Själv skilde han mellan tre saker som i hans samtid gick under det namnet. Den första är den lag som Gud har uppenbarat, och den måste alla följa. Den andra är de lärdas tolkningar, till exempel inom Māliks skola. Dem får man följa, men ingen har rätt att tvinga dem på alla andra. Den tredje är den förfalskade lagen, dit han räknade lögner om Gud, falska vittnesmål och uppenbar orättvisa.[^12]
 
 Överste Sabelmans prygellag hör till den tredje sorten så fort Struve säger att Gud har skrivit den.
 

@@ -53,7 +53,7 @@ I en annan vers är det bönen det gäller. Inför Gud faller "solen och månen 
 
 ## Takten
 
-I slutet av romanen har David blivit galen som sin farfar. Han har tagit över dennes hammare, och när Hartman kommer resande för att hälsa på sitter han i en glänta nedanför föräldrahemmet och slår sönder granit och kvarts. Varje brottyta granskar han noga. "Det är Hans hjärta jag letar efter här i stenarna", säger han. "Tror du inte att Guds barmhärtighet finns här?" Då hörs två gamla röster uppifrån stugan. Föräldrarna sjunger och tackar Gud för att han "gav och tog". David börjar gnola med, och med släggan knackar han varsamt takten mot en sten.[^13]
+I slutet av romanen har David blivit galen som sin farfar. Han har tagit över farfaderns hammare och sitter, när Hartman kommer resande för att hälsa på, i en glänta nedanför föräldrahemmet och slår sönder granit och kvarts. Varje brottyta granskar han noga. "Det är Hans hjärta jag letar efter här i stenarna", säger han. "Tror du inte att Guds barmhärtighet finns här?" Då hörs två gamla röster uppifrån stugan. Föräldrarna sjunger och tackar Gud för att han "gav och tog". David börjar gnola med, och med släggan knackar han varsamt takten mot en sten.[^13]
 
 Om vad ett träd säger när det ber finns det en gammal berättelse. En man kom till Profeten ﷺ och sade att han under natten hade drömt att han bad bakom ett träd. När han föll ned föll trädet också ned, och han hörde det säga:
 

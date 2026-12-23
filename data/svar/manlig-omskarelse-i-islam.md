@@ -71,7 +71,7 @@ Qatāda, en av de tidiga kommentatorerna, menade att det var just omskärelsen s
 
 Enligt hanafiterna och malikiterna är omskärelsen *sunna*, något som Muhammed starkt har rekommenderat. Malikiten al-Qurtubī tillägger att en man ändå inte bör låta bli. Shafiiterna och hanbaliterna räknar den som en plikt, *wājib*.
 
-De som talar för en plikt har också ett annat argument. Man får inte visa sina könsorgan för andra. Vore omskärelsen bara frivillig skulle det förbudet inte få brytas för den (Ibn Qudāma, *al-Mughnī* 1:64). Al-Qurtubī återger en invändning mot det. Hos läkaren får man klä av sig, fast ingen är skyldig att söka vård.
+De som talar för en plikt har också ett annat argument. Man får inte visa sina könsorgan för andra. Vore omskärelsen bara frivillig skulle det förbudet inte få brytas för dess skull (Ibn Qudāma, *al-Mughnī* 1:64). Al-Qurtubī återger en invändning mot det. Hos läkaren får man klä av sig, fast ingen är skyldig att söka vård.
 
 Samma fråga gäller vuxna män som blir muslimer. Hanbaliten Ibn Qudāma anser att de ska låta omskära sig, men att plikten faller bort för den som är rädd att ta skada av det. Al-Hasan al-Basrī, som levde ett halvt årtusende tidigare, såg mildare på saken. Han påminde om att bysantiner, perser och etiopier blev muslimer på Muhammeds tid utan att någon undersökte dem (Ibn al-Qayyim, *Tuhfat al-mawdūd* 1:168).
 

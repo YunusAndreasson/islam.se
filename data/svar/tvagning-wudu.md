@@ -65,7 +65,7 @@ related:
 
 "Ingen bön godtas utan rening", sade Muhammed (Sahīh Muslim 224). Det handlar inte om smuts. Man kan komma direkt ur duschen och ändå behöva göra wudu.
 
-Man måste också ha gjort wudu för att få hålla i ett exemplar av Koranen på arabiska. Muhammed sade också att vattnet tar med sig synder. När man tvättar ansiktet rinner ögonens synder bort, och sedan händernas och fötternas (Sahīh Muslim 244).
+Man måste också ha gjort wudu för att få hålla i ett exemplar av Koranen på arabiska. Muhammed sade också att vattnet tar med sig synder. När man tvättar ansiktet rinner ögonens synder bort, och när man tvättar händerna och fötterna går det likadant (Sahīh Muslim 244).
 
 ## Hur gör man wudu steg för steg?
 
@@ -89,7 +89,7 @@ Fyra av momenten står i Koranen och är nödvändiga enligt alla fyra rättssko
 > TROENDE! När ni går till bön, två då ansikte och händer samt armarna upp till armbågarna och stryk med [de våta] händerna över huvudet och [två] fötterna upp till fotknölarna.
 > — Koranen 5:6
 
-Det räcker att tvätta en gång på varje ställe, om vattnet når överallt. Nagellack måste därför bort först. Avsikten i steg 1 är nödvändig enligt alla utom hanafiterna. Hanbaliterna har flest krav: man måste följa ordningen, inte göra långa uppehåll och skölja munnen och näsan. Shafiiterna kräver också ordningen, och malikiterna kräver att man inte gör uppehåll.
+Det räcker att tvätta en gång på varje ställe, om vattnet når överallt. Nagellack måste därför bort först. Avsikten i steg 1 är nödvändig enligt alla utom hanafiterna. Hanbaliterna har flest krav: man måste följa ordningen, inte göra långa uppehåll och skölja munnen och näsan. Shafiiterna kräver också att man följer ordningen, och malikiterna kräver att man inte gör uppehåll.
 
 Resten är rekommenderat: att säga *bismillāh*, börja med händerna, ta höger sida först och tvätta tre gånger. Gör man alla tio stegen i följd och gnider huden med händerna gäller tvagningen enligt alla fyra skolorna.
 

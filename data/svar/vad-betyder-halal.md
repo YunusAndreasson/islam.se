@@ -88,7 +88,7 @@ När det gäller att dyrka Gud är det tvärtom. Ingen får hitta på nya sätt 
 
 Bara Gud, enligt islam. Muhammed förmedlade vad Gud hade förbjudit, och de lärda försöker ta reda på vad som gäller men får inte stifta egna lagar.
 
-Före islam hade araberna själva hittat på regler för sin boskap och sagt att de kom från Gud. Vissa djur fick man inte rida på eller lasta. Ungarna i magen på somliga djur fick bara männen äta, inte deras hustrur (Koranen 6:138–139). Koranen vände sig mot detta:
+Före islam hade araberna själva hittat på regler för sin boskap och sagt att reglerna kom från Gud. Vissa djur fick man inte rida på eller lasta. Ungarna i magen på somliga djur fick bara männen äta, inte deras hustrur (Koranen 6:138–139). Koranen vände sig mot detta:
 
 > Låt därför ingen osanning komma över era läppar då ni talar om [dessa ting och kallar] det ena lovligt och det andra förbjudet, så att ni lögnaktigt påbördar Gud era egna idéer.
 > — Koranen 16:116
@@ -115,7 +115,7 @@ Nej. När an-Nawawī räknar upp det som tydligt är haram ställer han lögn, f
 > Men Gud har förklarat handel lovlig och förbjudit ocker.
 > — Koranen 2:275
 
-Den som köper halalkött för stulna pengar äter ändå något förbjudet. Muhammed berättade om en man på resa som sträckte händerna mot himlen och bad, men det han hade ätit och druckit och kläderna han bar var haram. Hur skulle han kunna bli bönhörd, frågade Muhammed (Sahīh Muslim 1015).
+Den som köper halalkött för stulna pengar äter ändå något förbjudet. Muhammed berättade om en man på resa som sträckte händerna mot himlen och bad, men det han hade ätit och druckit och kläderna han bar var haram. Hur skulle han kunna bli bönhörd? frågade Muhammed (Sahīh Muslim 1015).
 
 Också i trosfrågor används orden. Ibn Bāz, som var Saudiarabiens stormufti, räknade [amuletter som hängs på barn och sjuka](https://al-ibadah.com/troslara/amuletter-och-talismaner/tillatna-och-otillatna-amuletter/) till det förbjudna.
 

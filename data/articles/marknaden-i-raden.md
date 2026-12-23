@@ -35,7 +35,7 @@ Kamelens ägare hade inte ljugit, och han hade ingenting att sälja. Hans ärend
 
 Partier väcker också oenighet. I augusti frågade Novus, på uppdrag av tidskriften Fokus, muslimska väljare hur de tänkte rösta. Underlaget var litet. En stor majoritet svarade Socialdemokraterna eller Vänsterpartiet, men omkring var tionde svarade Sverigedemokraterna.[^16] En imam som berättar från predikstolen vilket parti man ska rösta på kan räkna med att några av dem som sitter framför honom tänker rösta på ett annat.
 
-De kan inte säga emot. "Om du säger 'var tyst' till din granne medan imamen predikar på fredagen har du själv pratat strunt", sade Profeten ﷺ.[^17] Abū ad-Dardāʾ frågade en gång mannen bredvid när den sura som lästes i predikan hade uppenbarats. Han fick inget svar. Efter bönen sade grannen att det enda Abū ad-Dardāʾ hade fått ut av fredagen var sitt eget prat, och Profeten ﷺ gav grannen rätt.[^18] Undantag har förekommit. En beduin reste sig mitt i predikan och bad Profeten ﷺ om regn, och det började regna innan Profeten ﷺ hade stigit ned.[^19] Men beduinen bad om hjälp och sade inte emot. På ett torgmöte kan man bua eller gå hem. Går man hem från fredagspredikan har man gått från fredagsbönen.
+De kan inte säga emot. "Om du säger 'var tyst' till din granne medan imamen predikar på fredagen har du själv pratat strunt", sade Profeten ﷺ.[^17] Abū ad-Dardāʾ frågade en gång mannen bredvid när den sura som lästes i predikan hade uppenbarats. Han fick inget svar. Efter bönen sade grannen att det enda Abū ad-Dardāʾ hade fått ut av fredagen var hans eget prat, och Profeten ﷺ gav grannen rätt.[^18] Undantag har förekommit. En beduin reste sig mitt i predikan och bad Profeten ﷺ om regn, och det började regna innan Profeten ﷺ hade stigit ned.[^19] Men beduinen bad om hjälp och sade inte emot. På ett torgmöte kan man bua eller gå hem. Går man hem från fredagspredikan har man gått från fredagsbönen.
 
 Det finns lärda som är mildare. År 2011 fick webbplatsen Islamweb frågan om man får göra valpropaganda för ett muslimskt parti i moskéerna. Svaret blev ja, så länge propagandan är fri från lögn och förtal och gör mer nytta än skada. Leder den däremot till "gräl och tvister, med sorl, söndring och oenighet bland de bedjande" ska moskéerna skyddas från den.[^20] Som stöd anförs vad Profeten ﷺ sade när raderna ställdes upp till bön: "Akta er för marknadernas tumult."[^21] Oense om vilket parti man ska rösta på är muslimer i Sverige redan, enligt Novus siffror.
 
@@ -43,13 +43,13 @@ Det finns lärda som är mildare. År 2011 fick webbplatsen Islamweb frågan om 
 
 En imam som tror att Mosaiq har rätt om Tidöpartierna kan svara att det här är finkänslighet på fel ställe. Hans församlings framtid i landet står på spel, och så skulle han stå där och tala om rättvisa i allmänhet?
 
-Allmän behöver han inte vara. Hijab, skolor, medborgarskap och folkmordet i Gaza angår församlingen både i dess religion och i dess värld, och om dem får han säga precis vad han tänker. Men att rekommendera ett parti är att gå i god för det, och det är enligt Koranen ingenting man gör gratis:
+Allmän behöver han inte vara. Hijab, skolor, medborgarskap och folkmordet i Gaza angår församlingen både religiöst och världsligt, och om dem får han säga precis vad han tänker. Men att rekommendera ett parti är att gå i god för det, och det är enligt Koranen ingenting man gör gratis:
 
 > Den som ingriper i och stöder en god sak får dela dess [goda följder], och den som ingriper i och stöder en orättfärdig sak får bära [en del av] ansvaret för dess [onda följder].[^22]
 
 Ett parti är många saker på en gång. Vänsterpartiet, som låg i topp på Mosaiqs lista, vill inte ha några religiösa friskolor, och det var Mosaiq självt kritiskt mot.[^7] En väljare kan ställa det mot partiets hållning i Palestinafrågan, bestämma sig bakom valskärmen och sedan stå för sitt val. Säger imamen partiets namn från predikstolen har han gått i god för hela programmet, och det i allas namn.
 
-Att man bör rösta kan moskén gärna säga, och varför. Partierna kan den bjuda in en vardagskväll, när det bjuds på kaffe och vem som helst får begära ordet. Khan klagade på att moskéerna bara ville ha partier som redan hade mandat till sina debatter.[^8] Det går att ändra på till nästa val.
+Att man bör rösta kan moskén gärna säga, och varför. Partierna kan den bjuda in en vardagskväll, när det bjuds på kaffe och vem som helst får begära ordet. Khan klagade på att moskéerna till sina debatter bara ville ha partier som redan hade mandat.[^8] Det går att ändra på till nästa val.
 
 ## I smädelsernas ställe
 

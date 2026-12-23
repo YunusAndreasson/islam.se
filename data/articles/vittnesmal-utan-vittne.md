@@ -31,7 +31,7 @@ Al-Barāʾ hade inte heller lärt sin kamel att gå in i trädgårdar, men djur�
 
 ## Josefs bröder
 
-En språkmodell kan skriva "Jag är osäker här, låt mig tänka igenom det steg för steg", och det låter uppriktigt. Forskare på Anthropic lät sin modell Claude räkna ut 36 plus 59 och fick svaret 95. Sedan frågade de hur den hade gjort. Claude svarade att den hade lagt ihop entalen, flyttat upp ettan och sedan tagit tiotalen, som man lär sig i skolan. Forskarna hade samtidigt följt räkningen inuti modellen. Där uppskattade en del av modellen summan till ungefär 92, medan en annan bara räknade ut att sista siffran måste vara en femma. Claude hade "uppenbarligen inte" räknat som den sade, skriver de i sin rapport.[^10]
+En språkmodell kan skriva "Jag är osäker här, låt mig tänka igenom det steg för steg", och det låter uppriktigt. Forskare på Anthropic lät sin modell Claude räkna ut 36 plus 59 och fick svaret 95. Sedan frågade de hur den hade gjort. Claude svarade att den hade lagt ihop entalen, flyttat upp ettan och sedan tagit tiotalen, som man lär sig i skolan. Forskarna hade samtidigt följt beräkningen inuti modellen. Där uppskattade en del av modellen summan till ungefär 92, medan en annan bara räknade ut att sista siffran måste vara en femma. Claude hade "uppenbarligen inte" räknat som den sade, skriver de i sin rapport.[^10]
 
 På 600-talet kom en kvinna och en man inför domaren Shurayḥ i Kufa, och kvinnan började gråta. Domarens vän al-Shaʿbī satt bredvid. "Den stackaren måste ha blivit orättvist behandlad", sade han. "Shaʿbī", svarade Shurayḥ, "Josefs bröder kom gråtande till sin far om kvällen."[^11] De hade just kastat Josef i brunnen.
 

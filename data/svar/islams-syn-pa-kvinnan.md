@@ -107,7 +107,7 @@ Om äktenskapet säger Koranen att mannen ska leva med sin hustru "i vänskap oc
 
 ## Betyder olika roller att kvinnan är underordnad?
 
-I familjen har mannen huvudansvaret. Koranen säger att männen ska "ha ansvar för och omsorg om kvinnorna", bland annat därför att de är "försörjare" (Koranen 4:34). Mannen ska stå för mat, kläder och bostad också när hustrun är rikare än han. Hustrun ska enligt klassisk rätt lyda honom i det som rör familjen, men inte om han vill att hon gör något som Gud har förbjudit. Enligt Koranen har hustrun "rättigheter [mot mannen] motsvarande [dem han har] mot henne". Samma vers säger att mannens rätt "ligger dock ett steg framför hennes" (Koranen 2:228).
+I familjen har mannen huvudansvaret. Koranen säger att männen ska "ha ansvar för och omsorg om kvinnorna", bland annat därför att de är "försörjare" (Koranen 4:34). Mannen ska stå för mat, kläder och bostad också när hustrun är rikare än han. Hustrun ska enligt klassisk rätt lyda honom i det som rör familjen, men inte om han vill att hon gör något som Gud har förbjudit. Enligt Koranen har hustrun "rättigheter [mot mannen] motsvarande [dem han har] mot henne". Samma vers säger att mannens rätt ligger "ett steg framför hennes" (Koranen 2:228).
 
 Mest omdiskuterat är slutet av vers 4:34. Om hustrun visar "illvilja" ska mannen först förmana henne, sedan sova för sig och till sist tillrättavisa henne "handgripligen". Ett slag får aldrig skada henne, sade Muhammed, och enligt Aisha slog han själv aldrig någon kvinna (Sahīh Muslim 1218 och 2328). Det är bättre att låta bli helt, skriver an-Nawawi i sin kommentar. Enligt svensk lag är det misshandel att slå sin hustru.
 

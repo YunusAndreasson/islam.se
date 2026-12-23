@@ -20,7 +20,7 @@ Montern stod på Demokratitorget, som är nytt för i år och som mässan har pr
 
 Året innan hade Vänskapsförbundet anmält en programpunkt med rubriken "Den fabricerade svälten i Gaza". I ett upprop anklagade 72 författare och översättare mässan för folkmordspropaganda, och Ekström tyckte själv att förbundets rubriker var onödigt polariserande. Efter ett samtal med mässan döpte förbundet om programpunkten till "Svälter Gaza?".[^8][^9]
 
-En månad före mässan, den 22 augusti 2025, hade IPC, det system som FN-organen använder för att mäta hunger, slagit fast att det rådde svält i guvernementet Gaza, där Gaza stad ligger. Mer än en halv miljon människor i Gazaremsan levde i katastrofläge. "Eftersom denna svält är helt och hållet människoskapad kan den stoppas och vändas", skrev systemets granskningskommitté.[^10]
+En månad före mässan, den 22 augusti 2025, hade IPC, det system som FN-organen använder för att mäta hunger, slagit fast att det rådde svält i guvernementet Gaza, där Gaza stad ligger. Mer än en halv miljon människor i Gazaremsan befann sig i fas 5, den värsta på skalan. "Eftersom denna svält är helt och hållet människoskapad kan den stoppas och vändas", skrev systemets granskningskommitté.[^10]
 
 ![En pojke sedd bakifrån bär en blå balja med mat på axeln längs en gata; längre fram går en man.](../../apps/web/src/assets/images/inline/deir-al-balah-pojke-bar-mat-januari-2025.webp "Deir al-Balah den 24 januari 2025. En pojke bär hem mat till familjen. I augusti samma år fastställde IPC svält i guvernementet Gaza.")
 
@@ -36,7 +36,7 @@ Före invigningen 2026 var Ekström enligt TT kritisk till flera av Conricus utt
 
 Mässan hade inte bjudit in Conricus, framhöll Ekström. Utställarna ordnar över 3 000 programpunkter och har det redaktionella ansvaret för dem, medan mässan ansvarar för vilka utställare den släpper in.[^4] Alla utställare granskas, har han också sagt.[^18] Vad man kom fram till i det här fallet har mässan inte berättat.
 
-I oktober vände sig tretton akademiker vid Göteborgs universitet till mässan i en debattartikel i Göteborgs-Posten. De ansåg att förbundets program bröt mot koden på flera punkter och bad att få veta hur beslutet hade fattats.[^6] Frågan var ställd till mässan, men det var Vänskapsförbundet som svarade. Vad bestod regelbrottet i, undrade förbundet. Akademikerna hänvisade till vad Conricus hade sagt i andra sammanhang men gav inget exempel från montern, påpekade förbundets ordförande David Lega och två av hans kolleger. "Att bjuda in en person för att tala om ett ämne innebär inte att arrangören ställer sig bakom allt personen tidigare har sagt."[^19]
+I oktober vände sig tretton akademiker vid Göteborgs universitet till mässan i en debattartikel i Göteborgs-Posten. De ansåg att förbundets program bröt mot koden på flera punkter och bad att få veta hur beslutet hade fattats.[^6] Frågan var ställd till mässan, men det var Vänskapsförbundet som svarade. Vad bestod regelbrottet i? undrade förbundet. Akademikerna hänvisade till vad Conricus hade sagt i andra sammanhang men gav inget exempel från montern, påpekade förbundets ordförande David Lega och två av hans kolleger. "Att bjuda in en person för att tala om ett ämne innebär inte att arrangören ställer sig bakom allt personen tidigare har sagt."[^19]
 
 Ingen av de redaktioner som var på plats har heller rapporterat att Conricus tog upp svälten. Och en mässa som avvisade alla med gamla inlägg på samvetet skulle få svårt att fylla sina scener. Men Lega ville höra Conricus för hans "kompetens, erfarenhet och kunskap kring konflikterna".[^4] Erfarenheten hade han skaffat sig som den israeliska arméns talesman, bland annat hösten 2023 när Gaza bombades.[^20] I programmet utlovades en bild av hur internationella organisationer "konsekvent missgynnar Israel".[^21] Det var internationella organisationer som slog fast att det rådde svält i Gaza.
 
@@ -50,11 +50,11 @@ När Edwan fem månader senare talade om Conricus använde hon nästan samma arg
 
 ## Utan grund i avtalet
 
-Mässans besked 2017 gällde den högerextrema tidningen Nya Tider. Sommaren 2016 hade mässan sagt upp tidningens monter, eftersom utställaren inte delade synen på "alla människors lika värde". Tolv dagar senare togs beslutet tillbaka. Mässan hade låtit granska monteravtalet och inte hittat någon grund för en uppsägning.[^28][^29]
+Mässans besked 2017 gällde den högerextrema tidningen Nya Tider. Sommaren 2016 hade mässan sagt upp avtalet om tidningens monter, eftersom utställaren inte delade synen på "alla människors lika värde". Tolv dagar senare togs beslutet tillbaka. Mässan hade låtit granska monteravtalet och inte hittat någon grund för en uppsägning.[^28][^29]
 
 ![En man i mörk kavaj talar i mikrofon framför en vepa med tidningsnamnet Nya Tider och texten En ny tid kräver ny media.](../../apps/web/src/assets/images/inline/nya-tiders-monter-bokmassan-2016.webp "Nya Tiders monter på Bokmässan den 24 september 2016, drygt tre veckor efter att mässan hade tagit tillbaka uppsägningen. I mikrofonen chefredaktören Vávra Suk.")
 
-Året därpå fick tidningen komma igen, med motiveringen att även avskyvärda åsikter kan förekomma på en bokmässa "så länge de ryms inom demokratins gemensamma regler: lagen".[^27] Över 200 författare höll sig borta, och i november nekades Nya Tider plats till nästa mässa. De sjunkande besökssiffrorna hade haft "en liten betydelse" för beslutet, medgav mässans tillförordnade chef Frida Edman.[^29][^30]
+Året därpå fick tidningen komma igen, med motiveringen att även avskyvärda åsikter kan förekomma på en bokmässa "så länge de ryms inom demokratins gemensamma regler: lagen".[^27] Över 200 författare höll sig borta, och i november nekades Nya Tider plats på nästa mässa. De sjunkande besökssiffrorna hade haft "en liten betydelse" för beslutet, medgav mässans tillförordnade chef Frida Edman.[^29][^30]
 
 Conricus ska inte jämställas med en högerextrem tidning. Men 2016 åberopade mässan en värdegrund som inte stod i avtalet, och nu när det finns en skriven kod talar den i stället om yttrandefriheten. SVT frågade Ekström om mässan hade låtit en tidigare talesperson för en rysk myndighet prata om att världen är orättvis mot Ryssland. "Vi spekulerar inte i hypotetiska frågor", svarade han, "men vi har regler och villkor som är konsekventa."[^31]
 

@@ -1,6 +1,6 @@
 # Att läsa och avgöra efter omskrivningen den 23 december 2026
 
-Alla 80 essäer, 70 svar och 24 fördjupningar har gåtts igenom. De är tillsammans en fjärdedel kortare än förut. De publicerades den 23 december, på ägarens beslut, innan någon människa hade läst dem. Redaktionssidan lovar att en människa har läst varje text innan den publiceras. Listan gäller det som ägaren bör läsa först.
+Alla 80 essäer, 70 svar och 24 fördjupningar har gåtts igenom. De är tillsammans en fjärdedel kortare än förut. De publicerades den 23 december, på ägarens beslut, innan någon människa hade läst dem. Redaktionssidan lovade att en människa har läst varje text innan den publiceras. Ägaren lät ta bort löftet samma dag. Det kan komma tillbaka när texterna är lästa. Listan gäller det som ägaren bör läsa först.
 
 ## Trosfrågor och känsliga ämnen
 
@@ -104,3 +104,5 @@ De nya texterna får alltså högre betyg för klarhet, men läsarna känner for
 - **El-Sayed-essän** behöver ändras efter den 3 januari, då han har svurit eden.
 - **Omslag:** 17 av 25 är utbytta efter valen i bildgranskningen, de sex sista den 23 december på eftermiddagen. Tio nya förslag valdes inte, och där ligger de tidigare bilderna kvar.
 - **Fyra rubriker** är kortade, eftersom ett långt ord bröts utan bindestreck på smala telefoner: Bokmässan, Försäkringskassans algoritm, matförsörjningen och Doktor Glas.
+- **Rättningar efter publiceringen:** de 174 texterna gick ut den 23 december på kvällen (c48c67b3). Därefter gjordes 211 små språkrättningar i 99 filer. De ändrar inga sakuppgifter.
+- **Sju omslag har bytts mot en rättad version** på ägarens beslut: Strindbergs enda steg, Kompassnålens moské, Lagen ingen skrev, Förlåtelsens pris, Matstickan som redan finns, Den starkaste tjänaren och Guden som bokför. I ett blindtest med 21 omgångar valdes den rättade bilden i 19. Samma modell hade gjort bilderna och bedömde dem, så provet är en fingervisning.

@@ -108,7 +108,7 @@ De flesta svenska moskéer tar gärna emot besökare som inte är muslimer, och 
 
 ## Muhammeds moské
 
-Sin första moské grundade Muhammed 622 i Quba, strax utanför Medina, där han stannade drygt tio nätter. När han sedan red in i staden lade sig hans kamel ned på en plats där man torkade dadlar, och där lät han bygga sin moské. Marken tillhörde två föräldralösa pojkar, Sahl och Suhayl. De ville skänka den, men Muhammed insisterade på att betala.[^17] Själv bar han tegel till bygget. Pelarna var palmstammar, och när någon föreslog ett riktigt tak svarade han att det räckte med ett enkelt skjul, som det Mose hade haft.[^18]
+Sin första moské grundade Muhammed 622 i Quba, strax utanför Medina. Han stannade där i drygt tio nätter. När han sedan red in i staden lade sig hans kamel ned på en plats där man torkade dadlar, och där lät han bygga sin moské. Marken tillhörde två föräldralösa pojkar, Sahl och Suhayl. De ville skänka den, men Muhammed insisterade på att betala.[^17] Själv bar han tegel till bygget. Pelarna var palmstammar, och när någon föreslog ett riktigt tak svarade han att det räckte med ett enkelt skjul, som det Mose hade haft.[^18]
 
 ![Sepiafotografi av en muromgärdad stad på en slätt, med minareter och en kupol i fjärran och berg vid horisonten.](../../apps/web/src/assets/images/inline/medina-1880-sadiq-bey.webp "Medina omkring 1880, fotograferad av Muhammad Sadiq Bey. Profetens ﷺ moské reser sig bakom stadsmuren.")
 
@@ -164,7 +164,7 @@ data:
 
 ## Böneutrop och bygglov
 
-Böneutropet, *adhan*, hörs i varje moské före bönen.[^31] Att ropa ut det i högtalare utomhus är tillåtet i Sverige men kräver tillstånd av polisen, eftersom det enligt ordningslagen räknas som en allmän sammankomst på offentlig plats.[^32] Fittja fick [det första tillståndet](/rosten-over-taken/) 2013, för ett utrop i veckan på högst tre minuter. Karlskrona följde 2017 och Växjö 2018. Tillstånden har getts för ett år i taget.[^33] Beslutet i Växjö överklagades, men kammarrätten ansåg att tre minuter och fyrtiofem sekunder på fredagarna var en rimlig avvägning.[^34] Kyrkklockor kräver inget tillstånd men kan begränsas i efterhand om de stör grannarna.[^35] Riksdagsledamöter har flera gånger motionerat om ett förbud mot böneutrop, men i december 2026 finns ingen sådan lag.
+Böneutropet, *adhan*, hörs i varje moské före bönen.[^31] Att ropa ut det i högtalare utomhus är tillåtet i Sverige men kräver tillstånd av polisen, eftersom det enligt ordningslagen räknas som en allmän sammankomst på offentlig plats.[^32] Fittja fick [det första tillståndet](/rosten-over-taken/) 2013, för ett utrop i veckan på högst tre minuter. Karlskrona följde 2017 och Växjö 2018. Tillstånden har getts för ett år i taget.[^33] Beslutet i Växjö överklagades, men kammarrätten ansåg att tre minuter och fyrtiofem sekunder på fredagarna var en rimlig avvägning.[^34] Kyrkklockor kräver inget tillstånd, men ringningen kan begränsas i efterhand om den stör grannarna.[^35] Riksdagsledamöter har flera gånger motionerat om ett förbud mot böneutrop, men i december 2026 finns ingen sådan lag.
 
 En moské behöver bygglov precis som andra hus. Kommunen prövar byggnaden och platsen, inte vad som predikas där. I Karlstad tog det lång tid. Detaljplanen antogs 2017, och först i februari 2026 fick den muslimska föreningen bygglov för ett hus som är lägre än det planerade och saknar minaret.[^36]
 

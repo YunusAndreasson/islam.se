@@ -96,7 +96,7 @@ Koranen och haditherna nämner ingen nyårsdag, och de klassiska rättsböckerna
 
 ## Varför åren räknas från hijra
 
-Före islam hade åren inga nummer. Araberna räknade från stora händelser, till exempel Elefantåret, då en här med en elefant anföll Mecka.[^3] Några år efter Muhammeds död, när Umar ibn al-Khattab var kalif, lades en skuldsedel fram för honom. Skulden förföll i shaʿban. Vilken shaʿban, undrade Umar, årets, förra årets eller nästa års?
+Före islam numrerade araberna inte åren. De räknade från stora händelser, till exempel Elefantåret, då en här med en elefant anföll Mecka.[^3] Några år efter Muhammeds död, när Umar ibn al-Khattab var kalif, lades en skuldsedel fram för honom. Skulden förföll i shaʿban. Vilken shaʿban, undrade Umar, årets, förra årets eller nästa års?
 
 Han kallade samman dem som hade känt Muhammed för att komma överens om hur man skulle ange datum. Perserna räknade åren efter sina kungar och bysantinerna från Alexander den store. Umar ville inte göra som någon av dem. Förslagen att utgå från Muhammeds födelse, hans kallelse eller hans död fick inte heller tillräckligt stöd. Till sist enades man om utvandringen, som alla kände till.[^4] Enligt al-Dhahabi var det Ali som hade föreslagit den.[^5] Beslutet dateras oftast till år 16, men Ibn Kathir nämner också år 17 och 18, alltså 637–639. I Jemen lär ståthållaren Yaʿla ibn Umayya redan ha börjat datera på samma sätt.[^6]
 
@@ -142,7 +142,7 @@ Blodiga riter, där män slår sig med knivar eller kedjor, är omstridda också
 
 ## Får man önska gott nytt år?
 
-Muhammad ibn Salih al-Uthaymin, en av 1900-talets mest lästa saudiska rättslärda, kände inte till att de första muslimerna skulle ha gratulerat varandra till det nya året. Han rådde därför folk att inte önska gott nytt år först men att svara om någon annan gjorde det. Ahmad ibn Hanbal hade på 800-talet samma hållning till hälsningar vid eid.[^25] ʿAbd al-Karim al-Khudayr går lite längre och tillåter att man önskar någon ett gott år av vänlighet.[^26]
+Muhammad ibn Salih al-Uthaymin, en av 1900-talets mest lästa saudiska rättslärda, kände inte till att de första muslimerna skulle ha gratulerat varandra till det nya året. Han rådde därför folk att inte önska gott nytt år först men att svara om någon annan gjorde det. Ahmad ibn Hanbal hade på 800-talet samma hållning till hälsningar vid eid.[^25] ʿAbd al-Karim al-Khudayr går lite längre och tillåter att man av vänlighet önskar någon ett gott år.[^26]
 
 Vid årsskiftet sprids ofta en särskild bön, *duʿāʾ ākhir al-sana*, tillsammans med en berättelse om änglar som ännu inte har skrivit färdigt det gamla årets goda gärningar. Bönen går inte att föra tillbaka till Muhammed. IslamWeb hittade den inte i de stora hadithsamlingarna utan bara i böcker vars författare inte granskar sina uppgifter, och avråder från den.[^27]
 

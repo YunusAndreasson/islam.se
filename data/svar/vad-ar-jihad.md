@@ -76,7 +76,7 @@ På arabiska står det att han ska föra "en stor jihad" mot dem. Koranen lovar 
 
 "Heligt krig" är ett europeiskt uttryck som inte finns i Koranen eller hos de äldre rättslärda. Väpnad strid heter på arabiska *qitāl* och är ett av flera slags jihad. I de gamla lagböckerna är det ändå mest krig som kapitlen om jihad handlar om.
 
-Muhammed använde ordet också om annat. En man kom och ville följa med ut i strid. Muhammed frågade om hans föräldrar levde, och när mannen svarade ja sade han: "Sträva då i deras tjänst" (Sahīh al-Bukhārī 3004). Muhammeds hustru ʿĀʾisha undrade om kvinnorna också borde ge sig ut, och han svarade att den bästa jihad för dem är en vallfärd som Gud godtar (Sahīh al-Bukhārī 1520). En annan gång fick han frågan vilken jihad som är främst. Svaret blev "ett sant ord inför en orättfärdig härskare" (Sunan an-Nasāʾī 4209).
+Muhammed använde ordet också om annat. En man kom och ville följa med ut i strid. Muhammed frågade om hans föräldrar levde, och när mannen svarade ja sade han: "Sträva då i deras tjänst" (Sahīh al-Bukhārī 3004). Muhammeds hustru ʿĀʾisha undrade om kvinnorna också borde ge sig ut, och han svarade att den bästa jihaden för dem är en vallfärd som Gud godtar (Sahīh al-Bukhārī 1520). En annan gång fick han frågan vilken jihad som är främst. Svaret blev "ett sant ord inför en orättfärdig härskare" (Sunan an-Nasāʾī 4209).
 
 ## Vilka former av jihad finns det?
 

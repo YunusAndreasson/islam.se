@@ -9,7 +9,7 @@ category: "Samhälle"
 ---
 Helt vete behöver koka i 65 minuter om vattnet stormkokar och i 90 om det bara sjuder. Livsmedelsverkets provkök har prövat, och resultatet blev "ett ätbart korn med visst tuggmotstånd".[^1]
 
-Försöket hade en praktisk orsak. Sedan juni 2026 har staten beredskapslager av vete i Norrbotten, Västerbotten, Jämtland och Västernorrland. Det är den första mat som staten har lagt upp på ett kvarts sekel.[^2] I de fyra länen finns ingen industriell kvarn som kan mala vetet.[^1]
+Försöket hade en praktisk orsak. Sedan juni 2026 har staten beredskapslager av vete i Norrbotten, Västerbotten, Jämtland och Västernorrland. Det är den första mat som staten har lagt i lager på ett kvarts sekel.[^2] I de fyra länen finns ingen industriell kvarn som kan mala vetet.[^1]
 
 ## Kaffe för försvarsviljan
 

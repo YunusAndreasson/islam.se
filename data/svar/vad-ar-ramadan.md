@@ -141,7 +141,7 @@ Den som är för gammal för att orka, eller har en sjukdom som inte går över,
 
 "Dem som levde före er" är judar och kristna, som också har sina fastedagar. Man fastar enligt versen för att få *taqwā*, som betyder ungefär att leva med Gud i tankarna. När man är ensam är det bara Gud som vet om man håller fastan. En dag utan mat påminner också om hur de har det som ofta går hungriga.
 
-Till den som fastar "av tro och i hopp om belöning" lovade Muhammed förlåtelse för tidigare synder (Sahīh al-Bukhārī 38). I paradiset finns en port, *ar-Rayyān*, som bara de som har fastat får gå in genom (Sahīh al-Bukhārī 1896).
+Muhammed lovade den som fastar "av tro och i hopp om belöning" förlåtelse för tidigare synder (Sahīh al-Bukhārī 38). I paradiset finns en port, *ar-Rayyān*, som bara de som har fastat får gå in genom (Sahīh al-Bukhārī 1896).
 
 ## Hur avslutas ramadan?
 

@@ -108,7 +108,7 @@ Väntan blir så svår att människorna går till den ene profeten efter den and
 > På Uppståndelsens dag skall Vi ställa fram rättvisande vågar och ingen skall då lida den minsta orätt. [Allt,] till och med det som väger så litet som ett senapskorn, skall Vi dra fram i ljuset.
 > — Koranen 21:47
 
-Till sist ska alla gå över en bro som ligger spänd över helvetet. Följeslagaren Abū Saʿīd al-Khudrī hade hört att den är tunnare än ett hårstrå och vassare än ett svärd (Sahīh Muslim 183).
+Till sist ska alla gå över en bro som är spänd över helvetet. Följeslagaren Abū Saʿīd al-Khudrī hade hört att den är tunnare än ett hårstrå och vassare än ett svärd (Sahīh Muslim 183).
 
 ## Vad avgör paradiset eller helvetet?
 

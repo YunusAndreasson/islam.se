@@ -65,7 +65,7 @@ related:
 
 ## Vad är agnosticism, och hur skiljer den sig från ateism?
 
-Det var den brittiske biologen Thomas Henry Huxley som 1869 hittade på ordet. Han hade gått med i ett filosofiskt sällskap i London där nästan alla kallade sig något på -ist, och själv hade han inget namn på sin hållning. Då tog han namnet *agnostic*, av grekiskans ord för "inte" och "kunskap". Han hade de gamla gnostikerna i tankarna. De sade sig veta mycket om just det som han själv inte visste.
+Det var den brittiske biologen Thomas Henry Huxley som 1869 hittade på ordet. Han hade gått med i ett filosofiskt sällskap i London där nästan alla kallade sig något på -ist, och själv hade han inget namn på sin hållning. Då kallade han sig *agnostic*, av grekiskans ord för "inte" och "kunskap". Han hade de gamla gnostikerna i tankarna. De sade sig veta mycket om just det som han själv inte visste.
 
 En agnostiker säger sig inte veta om Gud finns. En del menar att ingen kan veta det. En ateist säger däremot att Gud inte finns. Det finns också agnostiker som tror på Gud men anser att det inte går att veta säkert.
 
@@ -78,7 +78,7 @@ I Koranen svarar profeterna sina tvivlande folk med en motfråga:
 
 Människan vet av naturen att hon har en Skapare, skriver Ibn Kathir om versen. Men hos somliga kan den vissheten störas av tvivel, och då behöver de titta närmare på bevisen. Därför hänvisar profeterna genast till himlarna och jorden.
 
-Kunskapen om Gud kommer enligt detta synsätt från två håll. En del är medfödd (Koranen 30:30). Resten får man genom att iaktta världen och fundera över den, till exempel att den har en början och följer en ordning. Mer om det står i svaret om [bevis för Guds existens](/svar/finns-bevis-for-gud/).
+Kunskapen om Gud kommer enligt detta synsätt från två håll. En del är medfödd (Koranen 30:30). Resten får man veta genom att iaktta världen och fundera över den, till exempel att den har en början och följer en ordning. Mer om det står i svaret om [bevis för Guds existens](/svar/finns-bevis-for-gud/).
 
 ## Vad säger Koranen om att bygga sin världsbild på antaganden?
 

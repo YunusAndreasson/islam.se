@@ -94,7 +94,7 @@ En bön tar fem till tio minuter. Den går att be nästan överallt, för hela j
 
 ## Så ber man
 
-Innan man börjar ska bönens tid vara inne. Man har gjort [tvagningen](/fordjupning/tvagning/), har rena kläder och står på ett rent underlag. Män täcker åtminstone kroppen från naveln till knäna, kvinnor allt utom ansiktet och händerna.[^3] Från Sverige ligger Mecka åt sydost. Man ska också ha bestämt sig för vilken av bönerna man tänker be, men det behöver inte sägas högt. Bönen räknas i [*rakʿa*](/svar/sa-ber-man-steg-for-steg/), och en sådan går till så här:
+Innan man börjar ska bönens tid vara inne. Man har gjort [tvagningen](/fordjupning/tvagning/), har rena kläder och står på ett rent underlag. Män täcker åtminstone kroppen från naveln till knäna, kvinnor allt utom ansiktet och händerna.[^3] Sett från Sverige ligger Mecka åt sydost. Man ska också ha bestämt sig för vilken av bönerna man tänker be, men det behöver inte sägas högt. Bönen räknas i [*rakʿa*](/svar/sa-ber-man-steg-for-steg/), och en sådan går till så här:
 
 1. Stå vänd mot [Kaba](/fordjupning/kaba/), lyft händerna till axlarna eller öronen och säg *Allahu akbar*, "Gud är större".
 2. Läs al-Fatiha, Koranens första sura, och efter den några verser till.
@@ -152,7 +152,7 @@ Böneutroparen hade inte sovit på en månad, av rädsla för att missa grynings
 
 I Sverige är sommarnätterna lika ljusa. Vid midsommar sjunker solen bara sju grader under horisonten i Stockholm, och norr om polcirkeln går den inte ned alls. Då uteblir de tecken som nattbönen och gryningsbönen räknas från. Muhammed berättade en gång att den falske Messias, *Dajjal*, ska komma och att hans första dag på jorden blir lång som ett år. Räcker det då med fem böner den dagen? undrade hans följeslagare. "Nej, uppskatta dess mått", svarade han.[^14] Lärda har använt svaret också för de ljusa nätterna. Redan på 1000-talet skrev al-Mutawalli att man på platser där rodnaden inte försvinner ska följa tiderna på närmaste plats där det blir mörkt.[^15]
 
-Uppskattningen kan göras på flera sätt. Muslimska världsligans råd för islamisk rätt beslutade 1986 att nattbönen och gryningsbönen i större delen av Sverige ska följa närmaste ort där tecknen syns. Norr om 66:e breddgraden följer man i stället tiderna på den 45:e.[^16] Sveriges imamråd låter sedan 2014 den som bor i Boden eller längre norrut använda Malmös tider för solnedgångsbönen, nattbönen, gryningsbönen och fastan.[^17] Europeiska rådet för fatwa och forskning godtar att man ber solnedgångsbönen och nattbönen tillsammans när nattbönens tecken uteblir.[^18]
+Uppskattningen kan göras på flera sätt. Muslimska världsligans råd för islamisk rätt beslutade 1986 att nattbönen och gryningsbönen i större delen av Sverige ska följa tiderna på närmaste ort där tecknen syns. Norr om 66:e breddgraden följer man i stället tiderna på den 45:e.[^16] Sveriges imamråd låter sedan 2014 den som bor i Boden eller längre norrut använda Malmös tider för solnedgångsbönen, nattbönen, gryningsbönen och fastan.[^17] Europeiska rådet för fatwa och forskning godtar att man ber solnedgångsbönen och nattbönen tillsammans när nattbönens tecken uteblir.[^18]
 
 I [bönetiderna på islam.se](/bonetider/) delas natten i sju lika delar. Nattbönen börjar senast efter den första delen och gryningsbönen tidigast efter den sjätte. Där solen inte går ned eller upp [hämtas tiderna](/bonetider/metod/) från närmaste breddgrad där den gör det. Ingen bestämmer tiderna för hela landet, och därför kan två moskéer i samma stad ha olika tider. Enklast är att följa den moské man brukar gå till.
 

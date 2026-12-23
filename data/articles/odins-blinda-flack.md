@@ -9,7 +9,7 @@ imageAlt: "Rakt ned i en gammal stensatt brunn med mossa och ormbunkar i fogarna
 imageCaption: "En gammal gårdsbrunn. Det räcker med en droppe för att spegelbilden ska gå sönder."
 category: "Norden"
 ---
-Spåkvinnan i *Völuspá* berättar att hon satt ensam ute när en gammal man kom och såg henne i ögat. Hon ville veta varför han prövade henne. Vem han var behövde hon inte fråga:
+Spåkvinnan i *Völuspá* berättar att hon satt ensam ute när en gammal man kom och såg henne i ögonen. Hon ville veta varför han prövade henne. Vem han var behövde hon inte fråga:
 
 > Allt vet jag, Oden,  
 > var ditt öga du gömde  
@@ -47,7 +47,7 @@ Eddan har också en dikt där Odin själv delar ut råd, *Hávamál*, den höges
 > ingen på förhand;  
 > då är honom sorglösast sinnet.[^8]
 
-Strofen före tillägger att den som är allvis sällan är glad. Levnadsreglerna i den här delen av dikten är antagligen äldre än den ram som gör Odin till talare, och det vore att gå för långt att läsa dem som ett erkännande. Men någon satte dem i hans mun, och i den handskrift från 1200-talet som har bevarat dikterna kommer de direkt efter den dikt där spåkvinnan berättar om ögat.[^9]
+Strofen före tillägger att den som är allvis sällan är glad. Levnadsreglerna i den här delen av dikten är antagligen äldre än den ram som gör Odin till talare, och det vore att gå för långt att läsa dem som ett erkännande. Men någon lade dem i hans mun, och i den handskrift från 1200-talet som har bevarat dikterna kommer de direkt efter den dikt där spåkvinnan berättar om ögat.[^9]
 
 ## Vid varje köp
 

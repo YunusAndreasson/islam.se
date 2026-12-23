@@ -156,7 +156,7 @@ Att bryta fastan är en sak mellan människan och Gud, och Koranen nämner inget
 
 Bönen räknas i *rakat*, böneenheter. I många moskéer omfattar tarawih tjugo sådana, i andra åtta. Muhammeds hustru Aisha berättade att han själv bad elva eller tretton böneenheter under en natt, men de var långa. När Umar som kalif samlade alla bakom en och samma böneledare blev det i stället tjugo böneenheter, och de var kortare. Ibn Taymiyya ansåg att båda sätten är rätt och att antalet beror på hur länge de som ber orkar stå. Muhammed fastställde aldrig något bestämt antal, påpekade han.[^18]
 
-En av de sista nätterna är viktigare än de andra. Då började Koranen uppenbaras, och den natten är enligt sura 97 "mera värd än tusen månader".[^19] På arabiska heter den *Laylat al-Qadr*, i Bernströms översättning Allmaktens Natt. Ingen vet säkert vilken den är. Muhammed berättade att han hade fått veta vilken natt det var men sedan glömt det. Man ska söka den, sade han, bland de udda nätterna av de tio sista.[^20] Många håller den 27:e för den troligaste. En del tillbringar de sista tio dygnen i moskén, vilket kallas *iʿtikaf*.
+En av de sista nätterna är viktigare än de andra. Då började Koranen uppenbaras, och den natten är enligt sura 97 "mera värd än tusen månader".[^19] På arabiska heter den *Laylat al-Qadr*, i Bernströms översättning Allmaktens Natt. Ingen vet säkert vilken den är. Muhammed berättade att han hade fått veta vilken natt det var men sedan glömt det. Man ska söka den, sade han, under de udda nätterna bland de tio sista.[^20] Många håller den 27:e för den troligaste. En del tillbringar de sista tio dygnen i moskén, vilket kallas *iʿtikaf*.
 
 När nästa nymåne syns är månaden slut, och då firar man [eid al-fitr](/svar/eid-al-fitr-och-eid-al-adha/).
 
@@ -166,7 +166,7 @@ Fastan föreskrevs andra året efter utvandringen till Medina, alltså omkring 6
 
 > TROENDE! Det är en plikt för er att fasta, liksom det var en plikt för dem som levde före er – kanske skall ni frukta Gud.[^22]
 
-"De som levde före er" är enligt kommentatorerna judar och kristna. Judar fastar ett helt dygn på Yom Kippur, och kristna har fastan före påsk, då man brukar avstå från viss mat.
+"De som levde före er" är enligt kommentatorerna judar och kristna. Judar fastar ett helt dygn på jom kippur, och kristna har fastan före påsk, då man brukar avstå från viss mat.
 
 Meningen med fastan är enligt versens sista ord att frukta Gud. Det arabiska ordet är *taqwa*, som betyder ungefär att leva med Gud i tankarna. Ingen annan än Gud märker om man i smyg dricker ett glas vatten i köket.
 

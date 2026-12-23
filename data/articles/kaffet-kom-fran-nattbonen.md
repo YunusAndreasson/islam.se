@@ -43,7 +43,7 @@ Ett annat råd till den som vill vara vaken på natten gavs i Jemen, åtta sekel
 
 I en annan version säger Muʿādh att han sover den första delen av natten och stiger upp när han har fått sin del av sömnen. Han sov för att ha krafter kvar till slutet av natten, och därför kunde han räkna med lön också för sömnen, förklarar Ibn Rajab.[^14] Profeten ﷺ delade natten på samma sätt. Han "sov dess första del och stod upp i dess sista och bad", berättade ʿĀʾisha när någon frågade.[^15]
 
-Ibn Taymiyya resonerade likadant om mat och dryck. De är goda gärningar om man tar dem till hjälp i gudstjänsten och annars bara mat och dryck.[^16] Han dog mer än hundra år innan någon i Aden kokade kaffe, men muftins kopp hade passat in under samma regel som Muʿādhs sömn.
+Ibn Taymiyya resonerade likadant om mat och dryck. De är goda gärningar om man tar dem till hjälp i gudstjänsten och annars bara mat och dryck.[^16] Han dog mer än hundra år innan någon i Aden kokade kaffe, men muftins kopp hade fallit under samma regel som Muʿādhs sömn.
 
 ## Tahtakale
 
@@ -75,7 +75,7 @@ Kaffet behövde inga lyckta dörrar, i alla fall inte före det första förbude
 
 ![En päronformad kaffekanna i blank, slät silver på tre böjda ben, med kupigt lock med en liten blomknopp, kort pip och ett svart S-format handtag av trä.](../../apps/web/src/assets/images/inline/kaffekanna-goteborg-1740-talet.webp "Kaffekanna i silver, gjord i Göteborg på 1740-talet av guldsmeden Georg Ernst Wendt. Röhsska museet.")
 
-Den dag då skeppet lade till i Karlshamn, den 17 januari enligt dagens kalender, går solen där ned vid fyratiden. Nattens sista tredjedel börjar strax efter ett och varar till sex.[^29]
+Den dag då skeppet lade till i Karlshamn, den 17 januari enligt dagens kalender, gick solen där ned vid fyratiden. Nattens sista tredjedel börjar strax efter ett och varar till sex.[^29]
 
 ---
 

@@ -11,7 +11,7 @@ category: "Rättvisa"
 ---
 När Mose hade dragit upp vatten åt två systrar vid en brunn i Madyan ville den ena att deras far skulle ge honom arbete. "Du kan inte få en bättre man [än han]; han är både stark och pålitlig", säger hon i Koranen.[^1] I en berättelse som förs tillbaka till Ibn ʿAbbās blev fadern misstänksam. Hur visste hon att främlingen var stark? Och hur visste hon att han var pålitlig?
 
-Det första var lätt att svara på. Hon hade sett honom vid brunnen och aldrig sett någon få upp så mycket vatten. Det andra hade hon fått räkna ut själv. När hon kom för att hämta honom hade han tittat upp, men så fort han såg att det var en kvinna sänkte han huvudet och höll det sänkt tills hon hade framfört sitt ärende. Sedan bad han henne gå bakom honom och säga vilken väg de skulle ta.[^2] Då var fadern nöjd, och Mose fick stanna i minst åtta år.
+Det första var lätt att svara på. Hon hade sett honom vid brunnen och aldrig sett någon få upp så mycket vatten. Det andra hade hon fått räkna ut själv. När hon kom för att hämta honom tittade han upp, men så fort han såg att det var en kvinna sänkte han huvudet och höll det sänkt tills hon hade framfört sitt ärende. Sedan bad han henne gå bakom honom och säga vilken väg de skulle ta.[^2] Då var fadern nöjd, och Mose fick stanna i minst åtta år.
 
 ## Den syndige befälhavaren
 
@@ -23,9 +23,9 @@ När det är pengar som ska vaktas blir ordningen den omvända, och pålitlighet
 
 ## 2 277 föräldrar
 
-Hösten 2013 prövade Försäkringskassan i Jönköping en modell som räknade ut vilka ansökningar om ersättning för vård av sjukt barn som troligen innehöll fel. Försöket gick så bra att metoden infördes i den vanliga handläggningen. Hur stark den var framgår av en granskning som Inspektionen för socialförsäkringen, ISF, gjorde av 2017 års kontroller. Av de ansökningar som hade plockats ut på måfå var det något fel i 34 procent. Det kunde räcka med att en förälder hade räknat in lunchrasten i arbetstiden. Bland dem som modellen hade pekat ut var det fel i 55 procent.[^7]
+Hösten 2013 prövade Försäkringskassan i Jönköping en modell som räknade ut vilka ansökningar om ersättning för vård av sjukt barn som troligen innehöll fel. Försöket gick så bra att metoden infördes i den vanliga handläggningen. Hur stark den var framgår av en granskning som Inspektionen för socialförsäkringen, ISF, gjorde av 2017 års kontroller. Av de ansökningar som hade plockats ut på måfå var det något fel i 34 procent. Det kunde räcka med att en förälder hade räknat in lunchrasten i arbetstiden. Av dem som modellen hade pekat ut var det fel i 55 procent.[^7]
 
-ISF undersökte också vilka modellen hade pekat ut. Kvinnor och män gjorde fel lika ofta, men 56 procent av de slumpvis utvalda var kvinnor och 68 procent av dem som modellen valde. Bland föräldrar med utländsk bakgrund var fel något vanligare, men inte så mycket vanligare som modellen fick det till. De stod för 28 procent av de felaktiga ansökningarna i slumpurvalet och 48 procent av dem som modellen hittade. Den klarade inte inspektionens test för likabehandling, och vad snedheten berodde på gick inte att avgöra. ISF bedömde att snedheten hade liten praktisk betydelse så länge kontrollerna var få, men att det kunde ändras om de blev fler.[^8] Av de 5 086 föräldrar som modellen hade valt ut hade 2 277 gjort allting rätt.
+ISF undersökte också vilka modellen hade pekat ut. Kvinnor och män gjorde fel lika ofta, men kvinnorna var 56 procent av de slumpvis utvalda och 68 procent av dem som modellen valde. Bland föräldrar med utländsk bakgrund var fel något vanligare, men inte så mycket vanligare som modellen fick det till. De stod för 28 procent av de felaktiga ansökningarna i slumpurvalet och 48 procent av dem som modellen hittade. Den klarade inte inspektionens test för likabehandling, och vad snedheten berodde på gick inte att avgöra. ISF bedömde att snedheten hade liten praktisk betydelse så länge kontrollerna var få, men att det kunde ändras om de blev fler.[^8] Av de 5 086 föräldrar som modellen hade valt ut hade 2 277 gjort allting rätt.
 
 Den ansvarige chefen på Försäkringskassan har sagt att det inte är någon nackdel att bli utvald, eftersom det alltid är en människa som fattar beslutet.[^9] Så långt stämmer det att modellen inte avslog någons ansökan. Men från hösten 2016 gjordes kontrollen innan pengarna betalades ut, och myndigheten förklarade själv för ISF vad man vann på det: "då ligger bevisbördan på den försäkrade".[^10] Den förälder som hade varit hemma med ett febrigt barn fick vänta på pengarna och visa att barnet hade varit sjukt.
 
@@ -43,7 +43,7 @@ Strax före kapitlet om styrka och pålitlighet berättar Ibn Taymiyya om Abū M
 
 De styrande är enligt Ibn Taymiyya också folkets ombud, och ett ombud som anlitar en sämre medhjälpare när det finns en bättre har svikit sin uppdragsgivare.[^14]
 
-I juni 2025 inledde Integritetsskyddsmyndigheten tillsyn och bad Försäkringskassan beskriva modellen: hur den fungerade, vilka uppgifter den använde och när den hade börjat användas. Svaret kom i september. Modellen hade tagits ur bruk en dryg månad tidigare, och det fanns för närvarande inga planer på att använda den igen. I november avskrevs ärendet, eftersom det inte längre fanns något att granska.[^15] Vad modellen hade gått efter när den valde ut de 2 277 föräldrarna står det ingenting om i beslutet.
+I juni 2025 inledde Integritetsskyddsmyndigheten tillsyn och bad Försäkringskassan beskriva modellen: hur den fungerade, vilka uppgifter den använde och när den hade börjat användas. Svaret kom i september. Modellen hade tagits ur bruk en dryg månad tidigare, och det fanns inga planer på att använda den igen. I november avskrevs ärendet, eftersom det inte längre fanns något att granska.[^15] Vad modellen hade gått efter när den valde ut de 2 277 föräldrarna står det ingenting om i beslutet.
 
 ---
 

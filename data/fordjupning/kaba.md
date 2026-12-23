@@ -118,7 +118,7 @@ Om man inte vet åt vilket håll Mecka ligger får man bedöma det så gott det 
 
 ## Böneriktningen från Sverige
 
-Från Sverige ligger Mecka åt sydost, omkring 450 mil bort. Från Malmö och Göteborg är riktningen ungefär 139 grader, från Stockholm 148, från Umeå 153 och från Kiruna 155. Ju längre norrut man bor, desto närmare rakt söder ligger riktningen.[^12] Graderna är räknade från geografiskt norr. En kompassnål kan avvika några grader från det. Böneriktningen, *qibla*, är här räknad längs den kortaste vägen över jordklotet, precis som i telefonens appar.
+Sett från Sverige ligger Mecka åt sydost, omkring 450 mil bort. Från Malmö och Göteborg är riktningen ungefär 139 grader, från Stockholm 148, från Umeå 153 och från Kiruna 155. Ju längre norrut man bor, desto närmare rakt söderut ligger riktningen.[^12] Graderna är räknade från geografiskt norr. En kompassnål kan avvika några grader från det. Böneriktningen, *qibla*, är här räknad längs den kortaste vägen över jordklotet, precis som i telefonens appar.
 
 Också den döde [begravs](/fordjupning/muslimsk-begravning/) med ansiktet mot Mecka.[^13] Enligt begravningslagen ska den som sköter begravningarna på orten, oftast Svenska kyrkan, ordna särskilda gravplatser för dem som inte tillhör något kristet trossamfund.[^14] På Röddinge kyrkogård i Skåne har församlingen mätt ut riktningen i det muslimska kvarteret med kompass.
 
@@ -132,7 +132,7 @@ Stenen har också varit bortrövad. I januari 930 stormade qarmaterna, en uppror
 
 ## Tawaf, sju varv runt Kaba
 
-Rundvandringen kallas *tawaf*. Man går sju varv motsols, med huset på vänster sida. Under sin sista vallfärd gick Muhammed de tre första varven i snabb takt och de fyra sista i vanlig. Därefter bad han två böneenheter bakom Abrahams plats, ett stenblock som Abraham enligt traditionen stod på när han byggde.[^23] Tawaf ingår både i den stora vallfärden, [hajj](/svar/vad-ar-hajj/), och i den mindre, umra, och utförs dygnet runt av pilgrimer och andra besökare.
+Rundvandringen kallas *tawaf*. Man går sju varv motsols, med huset på vänster sida. Under sin sista vallfärd gick Muhammed de tre första varven i snabb takt och de fyra sista i vanlig takt. Därefter bad han två böneenheter bakom Abrahams plats, ett stenblock som Abraham enligt traditionen stod på när han byggde.[^23] Tawaf ingår både i den stora vallfärden, [hajj](/svar/vad-ar-hajj/), och i den mindre, umra, och utförs dygnet runt av pilgrimer och andra besökare.
 
 ![Tryckt planritning över moskén i Mecka: Kaba mitt i en oval gård, den halvcirkelformade al-hijr intill, och numrerade byggnader runt omkring.](../../apps/web/src/assets/images/inline/moskens-plan-mecka-1888.webp "Plan över moskén i Mecka ur Christiaan Snouck Hurgronjes bildatlas, 1888. Siffran 2 markerar al-hijr; vid 6, 8, 9 och 10 hade de fyra rättsskolorna var sin böneplats.")
 
@@ -146,7 +146,7 @@ Mecka är stängt för den som inte är muslim. Förbudet står i saudisk lag oc
 
 För muslimer är vallfärden "en plikt gentemot Gud för var och en som har möjlighet att genomföra den".[^28] Plikten gäller en gång i livet. Från Sverige har ett par tusen personer om året rest till hajj, enligt Folkhälsomyndigheten. För visum krävs vaccination mot meningokocker.[^29] Sedan 2022 behöver en kvinna inte längre ha med sig en manlig anhörig för att få göra vallfärden.[^30] Malik och al-Shafiʿi godtog att hon reser i ett tryggt sällskap, medan Abu Hanifa och Ahmad ibn Hanbal krävde en make eller nära släkting.[^31]
 
-Ett skolbarn som ska följa med måste få ledigt av rektorn. Kortare ledighet kan beviljas för enskilda angelägenheter. För längre krävs det synnerliga skäl, och rektorn ska pröva varje ansökan för sig.[^32]
+Ett skolbarn som ska följa med måste få ledigt av rektorn. Kortare ledighet kan beviljas för enskilda angelägenheter. För längre ledighet krävs det synnerliga skäl, och rektorn ska pröva varje ansökan för sig.[^32]
 
 ## Kabas historia och ombyggnader
 
@@ -156,7 +156,7 @@ Koranen kallar Kaba det första tempel som restes åt människorna och berättar
 
 Det finns också berättelser om att Adam skulle ha varit där före dem. Ibn Kathir hittade ingen säker uppgift om det.[^34]
 
-Omkring år 605, när Muhammed var trettiofem, stod där ett hus av lösa stenar, lite högre än en man och utan tak. Stammen Quraysh, som styrde Mecka, ville bygga nytt. Ett skepp hade förlist vid Jedda, och virket från det räckte till ett tak. Till bygget tog man bara emot hederligt förtjänade pengar. Inkomster från prostitution, ränta och orättfärdiga affärer godtogs inte.[^35] Pengarna tog slut, och huset blev mindre än Abrahams. Ingen vågade ta det första hugget. Till sist grep en av stammens ledare, al-Walid ibn al-Mughira, hackan. "Gud, vi vill bara väl", sade han och började riva. De andra väntade till nästa morgon för att se om han skulle drabbas av något.[^36]
+Omkring år 605, när Muhammed var trettiofem, stod där ett hus av lösa stenar, lite högre än en man och utan tak. Stammen Quraysh, som styrde Mecka, ville bygga nytt. Ett skepp hade förlist vid Jedda, och virket från det räckte till ett tak. Till bygget tog man bara emot hederligt förtjänade pengar. Inkomster från prostitution, ränta och orättfärdiga affärer godtogs inte.[^35] Pengarna tog slut, och huset blev mindre än Abrahams. Ingen vågade hugga först. Till sist grep en av stammens ledare, al-Walid ibn al-Mughira, hackan. "Gud, vi vill bara väl", sade han och började riva. De andra väntade till nästa morgon för att se om han skulle drabbas av något.[^36]
 
 När Svarta stenen skulle sättas på plats ville alla klaner ha äran, och det var nära att bli strid. De enades om att den förste som kom in genom porten skulle få avgöra. Det blev Muhammed. Han lade stenen på ett tygstycke och lät varje klan lyfta i en kant. Sedan satte han den på plats med egna händer.[^37]
 

@@ -66,7 +66,7 @@ Córdoba var då en av Europas största städer. Abd ar-Rahman III:s son al-Haka
 
 ![En hästskoformad båge kring en ljus nisch, omgiven av guldmosaik med växtslingor och band av blå och guldfärgad skrift, i en vägg av snidad sten.](../../apps/web/src/assets/images/inline/cordoba-mihraben-al-hakam-ii.webp "Mihraben i stora moskén i Córdoba, byggd under kalifen al-Hakam II på 960-talet. April 2017.")
 
-Några årtionden senare blev det krig om makten. De flesta av böckerna såldes när Córdoba belägrades, och resten plundrades. År 1031 upphörde kalifatet, och al-Andalus delades i ett tjugotal småriken, *taifa*-riken.
+Några årtionden senare blev det krig om makten. De flesta av böckerna såldes när Córdoba belägrades, och resten togs av plundrare. År 1031 upphörde kalifatet, och al-Andalus delades i ett tjugotal småriken, *taifa*-riken.
 
 ## Varför kallas al-Andalus en lärdomens guldålder?
 

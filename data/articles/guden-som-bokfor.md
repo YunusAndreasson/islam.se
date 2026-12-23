@@ -5,7 +5,7 @@ updatedAt: "2026-12-23T12:00:00.000Z"
 wordCount: 1386
 qualityScore: 8.7
 description: "Linné skrev upp andras brott och Guds straff på drygt tvåhundra lappar och bad sonen hålla dem hemliga. Ett av bladen handlar om honom själv."
-imageAlt: "I en tömd våning med mörkröda tapeter sitter en gammal man på en trälåda och ser två flyttkarlar bära ut en stor förgylld spegel. I glaset syns han själv. På väggarna finns mörkare fyrkanter efter tavlor."
+imageAlt: "I en tömd våning med mörkröda tapeter sitter en gammal man på en trälåda och ser två flyttkarlar bära ut en stor förgylld spegel. I glaset syns väggen och fönstret. På väggarna finns mörkare fyrkanter efter tavlor."
 imageCaption: "Tavlorna är redan borta. Fläckarna på tapeten visar var de hängde."
 category: "Livsfrågor"
 ---
@@ -37,7 +37,7 @@ Samme Fries prövade också anklagelsen mot Rosén. Han letade efter förordning
 
 Också i Koranen förs det bok. På Uppståndelsens dag får människan sin egen bok uppslagen framför sig, och en röst säger: "Läs nu din bok! I dag behövs ingen annan granskare av räkenskapen för dina handlingar än du själv."[^10] ʿUmar ibn al-Khaṭṭāb rådde folk att börja i förväg: "Håll räkenskap med er själva innan ni ställs till räkenskap."[^11]
 
-Posterna är små. "Och den som har gjort så litet som ett stoftkorns vikt av gott skall se det, och den som har gjort så litet som ett stoftkorns vikt av ont skall se det."[^12] Mālik återger hur en tiggare bad ʿĀʾisha om något att äta när hon satt med druvor framför sig. Hon sade åt någon i rummet att ta en druva och ge honom. Den hon bad såg häpet på druvan. "Förvånar det dig?" sade hon. "Hur många stoftkorns vikt tror du att det finns i den?"[^13]
+Posterna är små. "Och den som har gjort så litet som ett stoftkorns vikt av gott skall se det, och den som har gjort så litet som ett stoftkorns vikt av ont skall se det."[^12] Mālik återger hur en tiggare bad ʿĀʾisha om något att äta när hon satt med druvor framför sig. Hon sade åt någon i rummet att ge honom en druva. Den hon bad såg häpet på druvan. "Förvånar det dig?" sade hon. "Hur många stoftkorns vikt tror du att det finns i den?"[^13]
 
 Även det som inte blir av kan skrivas upp. Profeten ﷺ berättade hur änglarna talar om för Gud att en av hans tjänare tänker göra något ont, fast Gud redan vet det. "Håll ögonen på honom", svarar Gud. "Gör han det, så skriv upp det för vad det är. Låter han bli, så skriv upp det som en god gärning, för han lät bli för Min skull."[^14] Linné skrev upp hämnden som inte blev av, därför att det gick så bra för honom efteråt. I hadithen är det själva avståendet som skrivs upp, vad som än händer sedan.
 

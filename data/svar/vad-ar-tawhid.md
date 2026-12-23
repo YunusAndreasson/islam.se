@@ -91,7 +91,7 @@ De lärda är överens om att Gud har fler namn än så, skriver an-Nawawī på 
 
 I Koranen står det att Gud hör och ser och att han har höjt sig över tronen. En man frågade Mālik ibn Anas, som den malikitiska rättsskolan är uppkallad efter, hur Gud har höjt sig över tronen. Vad orden betyder är inte okänt, svarade Mālik, men hur det sker kan förnuftet inte fatta. Man är skyldig att tro på det. Att fråga hur är att införa något nytt i religionen. Sedan lät han köra ut mannen.
 
-Hans svar har blivit en regel som brukar sammanfattas *bi-lā kayf*, "utan att fråga hur". Den stöder sig på en vers:
+Hans svar har blivit en regel som brukar sammanfattas med orden *bi-lā kayf*, "utan att fråga hur". Den stöder sig på en vers:
 
 > Ingenting är som Han – Han som hör allt, ser allt.
 > — Koranen 42:11

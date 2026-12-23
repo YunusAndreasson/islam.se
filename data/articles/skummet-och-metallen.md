@@ -15,7 +15,7 @@ Orden är inte Profetens ﷺ. De är en berättares, och Kaʿb var känd för si
 
 ## Grumligt vatten
 
-I den trettonde suran är det sanning och lögn som ska skiljas åt, och där är liknelsen vatten och metall:
+I den trettonde suran är det sanning och lögn som ska skiljas åt, och där handlar liknelsen om vatten och metall:
 
 > Han låter regn falla, som [fyller] uttorkade flodbäddar till brädden, och det skummande vattnet för upp bottenslammet till ytan; på samma sätt [utfälls] slagg ur [metallen] som de smälter över eld för att av den tillverka prydnads- eller nyttoföremål. Så beskriver Gud sanningen och lögnen: slammet och slaggen stöts bort och försvinner, men det som är till människornas nytta blir kvar på jorden.[^4]
 
