@@ -26,6 +26,13 @@ fi
 [ -f $ROOT/data/redaktion.db ] || install -m 660 -o redaktion -g redaktion /dev/null $ROOT/data/redaktion.db
 runuser -u redaktion -- env REDAKTION_DATA=$ROOT/data sh -c "umask 007; cd $APP/apps/redaktion && $ROOT/node/bin/node src/cli.ts migrate"
 
+# `ssh hetzner desk rules` reads the lessons from a session on the laptop.
+cat >/usr/local/bin/desk <<DESK
+#!/bin/sh
+cd $APP/apps/redaktion && exec runuser -u redaktion -- env REDAKTION_DATA=$ROOT/data $ROOT/node/bin/node src/cli.ts "\$@"
+DESK
+chmod 755 /usr/local/bin/desk
+
 grep -q '^REDAKTION_SECRET=' /etc/redaktion/web.env ||
 	echo "REDAKTION_SECRET=$(head -c 48 /dev/urandom | base64 -w0 | tr -d '/+=')" >>/etc/redaktion/web.env
 [ -f /etc/redaktion/firewall.nft ] || { echo "Run scripts/redaktion/home-ip.sh first: there is no firewall rule yet." >&2; exit 1; }
