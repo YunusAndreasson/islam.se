@@ -468,6 +468,10 @@ main {
 		font-weight: 400;
 		white-space: nowrap;
 
+		@media (width < 32rem) {
+			padding-right: 0.55rem;
+			font-size: 0.85rem;
+		}
 		&[data-at="done"] {
 			border-color: var(--quiet);
 		}
@@ -794,11 +798,17 @@ main {
 	@media (pointer: coarse) {
 		position: fixed;
 		inset: auto 0 0 0 !important;
-		justify-content: center;
-		overflow-x: auto;
+		flex-wrap: wrap;
 		translate: none;
 		padding-bottom: env(safe-area-inset-bottom);
 		border-radius: 0;
+
+		/* Two rows of three, wide enough for a thumb. */
+		& button {
+			flex: 1 0 33%;
+			min-height: 3rem;
+			padding-inline: 0.25rem;
+		}
 	}
 }
 
