@@ -14,9 +14,10 @@ import { alertContent } from '@/lib/alert-copy';
 import { getAlarmStatus } from '@/lib/fajr-alarm';
 import type { LatLng } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
+import { storage } from '@/lib/storage';
 import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
 import { PRAYER_COUNTDOWN_URL } from './links';
-import { activityTargetAt, liveActivityPayloadAt, type ActivityTarget, type WidgetPayload } from './payload';
+import { activityTargetAt, liveActivityPayloadAt, type ActivityTarget } from './payload';
 
 /** Only show the activity when the next prayer is this close. */
 export const LIVE_ACTIVITY_WINDOW_MS = 60 * 60 * 1000;
@@ -42,17 +43,12 @@ export function isWithinLiveActivityWindow(nextAtMs: number | null, now: number)
  * is what lets {@link syncPrayerLiveActivity} skip a redundant ActivityKit update.
  */
 export function buildPrayerActivityProps(
-  payload: WidgetPayload | ActivityTarget,
+  payload: ActivityTarget,
   now: number,
   following: ActivityTarget | null = null,
 ): PrayerActivityProps | null {
   if (!isWithinLiveActivityWindow(payload.nextAtMs, now)) return null;
-  // Older widget payloads omitted the explicit key on rollover.
-  let nextKey = payload.nextKey;
-  if (!nextKey && 'rows' in payload) {
-    nextKey = payload.nextDayKey ?? payload.previousDayNextKey ?? payload.rows.find(row => row.isNext)?.key ??
-      (payload.nextIsTomorrow ? 'fajr' : undefined);
-  }
+  const { nextKey } = payload;
   if (!nextKey || payload.nextAtMs == null) return null;
   const after = following?.nextAtMs != null ? following : null;
   return {
@@ -100,21 +96,41 @@ function activityContentKey(props: PrayerActivityProps): string {
   ].join('|');
 }
 
-/** What we last handed ActivityKit in this app session. Module state, so it resets on a
- *  cold start — at which point one reconciling update is correct anyway. */
-let appliedContentKey: string | null = null;
+/**
+ * The banner we last handed ActivityKit: which activity, and what it shows. On disk, because
+ * the background task usually runs in a fresh process. With only a module variable it could
+ * not recognise a correct banner, took it down, and may not start another (`canStart`): the
+ * countdown vanished from the Lock Screen until the app was next opened.
+ */
+const APPLIED_KEY = 'liveActivity:v1';
+let applied: { id: string; key: string } | null | undefined;
+
+async function readApplied() {
+  if (applied === undefined) {
+    const raw = await storage.getItem(APPLIED_KEY).catch(() => null);
+    try { applied = raw ? JSON.parse(raw) as { id: string; key: string } : null; } catch { applied = null; }
+  }
+  return applied;
+}
+
+async function writeApplied(value: typeof applied) {
+  if (applied === null && value === null) return;
+  applied = value;
+  // A failed write costs one replaced banner on the next cold start, as before.
+  await (value ? storage.setItem(APPLIED_KEY, JSON.stringify(value)) : storage.removeItem(APPLIED_KEY)).catch(() => undefined);
+}
 
 /** Serialises reconciles — see applyPrayerActivity. */
 let reconcileQueue: Promise<void> = Promise.resolve();
 
 /** Test seam — mirrors resetSyncStateForTests() in @/lib/notifications. */
 export function resetLiveActivityStateForTests(): void {
-  appliedContentKey = null;
+  applied = undefined;
   reconcileQueue = Promise.resolve();
 }
 
 /** One running activity, as far as this module is concerned. */
-type LiveActivityHandle = Pick<LiveActivity<PrayerActivityProps>, 'end'>;
+type LiveActivityHandle = Pick<LiveActivity<PrayerActivityProps>, 'end' | 'getId'>;
 
 /**
  * The slice of expo-widgets' LiveActivityFactory this module drives. Injected rather
@@ -182,12 +198,13 @@ async function reconcileActivity(
   props: PrayerActivityProps | null,
   { canStart, wakeAt }: ReconcileOptions,
 ): Promise<void> {
+  const last = await readApplied();
   const instances = [...api.getInstances()];
 
   if (!props) {
     // Nothing to count down to — clear any remaining or legacy banners.
     await endAll(instances);
-    appliedContentKey = null;
+    await writeApplied(null);
     return;
   }
 
@@ -198,12 +215,12 @@ async function reconcileActivity(
   // being skipped past.
   const dismissAt = Math.min(props.nextAtMs, wakeAt ?? props.nextAtMs);
   const key = activityContentKey(props) + '|' + dismissAt;
-  if (key === appliedContentKey && instances.length === 1) return;
+  if (last?.key === key && instances.length === 1 && instances[0]!.getId() === last.id) return;
 
   // Ended banners ignore updates. Replace changed content, clearing old/duplicate
   // banners first; a background task can clean up but must never start a replacement.
   await endAll(instances);
-  appliedContentKey = null;
+  await writeApplied(null);
   if (!canStart) return;
 
   const started = api.start(props, PRAYER_COUNTDOWN_URL, new Date(props.nextAtMs));
@@ -211,7 +228,8 @@ async function reconcileActivity(
   // The one-hour countdown window is within ActivityKit's four-hour dismissal limit.
   // Final content keeps its system timer; no background JS or end push is needed.
   await started.end({ after: new Date(dismissAt) }, props);
-  appliedContentKey = key;
+  // Only now: a banner started but never given its dismissal must be replaced, not trusted.
+  await writeApplied({ id: started.getId(), key });
 }
 
 /**

@@ -1,4 +1,5 @@
+<!-- The prayer whose time it is. Kept equal to src/widget/sky.ts (currentFill) by sky.test.ts. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#fff0cd" />
+    <solid android:color="#2e191821" />
     <corners android:radius="8dp" />
 </shape>

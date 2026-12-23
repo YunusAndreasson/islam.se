@@ -10,7 +10,7 @@ import type { LatLng } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
 import { PRAYER_COUNTDOWN_URL } from './links';
-import type { ActivityTarget } from './payload';
+import { activityTargetAt, type ActivityTarget } from './payload';
 import { prayerActivityPropsAt } from './live-activity';
 
 const NOTIFICATION_ID = 'prayer-upcoming';
@@ -59,8 +59,10 @@ export function applyOngoingPrayerNotification(
       autoCancel: false,
       url: PRAYER_COUNTDOWN_URL,
       timeoutAfter: remaining,
-      title: `${props.isMarker ? 'Fajr slutar' : 'Nästa bön: ' + props.nextArabic}`,
-      text: `${props.nextTime} · ${props.nextSwedish}`,
+      // For the surfaces that do not draw our layout: a watch, a car, Do Not Disturb's list.
+      title: `${props.isMarker ? 'Fajr slutar' : props.nextArabic} ${props.nextTime}`,
+      ...(props.followingArabic && props.followingTime
+        ? { text: `Därefter ${props.followingArabic} ${props.followingTime}` } : {}),
     });
     appliedKey = key;
   });
@@ -80,7 +82,8 @@ export async function syncAndroidPrayerNotification(
     const { default: api } = await import('../widgets/PrayerOngoingNotification');
     let props: PrayerActivityProps | null = null;
     if (settings.notifications.enabled && await getNotificationPermissionState() === 'granted') {
-      props = prayerActivityPropsAt(coords, settings, now, current);
+      props = prayerActivityPropsAt(coords, settings, now,
+        current ?? activityTargetAt(coords, settings, now, settings.notifications.fajrWindowEnd));
       if (props && !isAlertEnabled(settings.notifications, props.nextKey)) props = null;
     }
     if (props && !channelCreated) {

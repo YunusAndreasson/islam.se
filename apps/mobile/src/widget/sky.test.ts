@@ -1,17 +1,53 @@
+import { readFileSync } from 'node:fs';
+
 import { expect, it } from '@jest/globals';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { wcagContrast } from '@/test-utils/contrast';
-import { skies, skyAt } from './sky';
+import { currentFill, skies, skyAt, widgetInk } from './sky';
 import { buildTimeline } from './timeline';
 
 it('keeps every text colour legible at both ends of all sky gradients', () => {
   for (const sky of skies) {
     for (const scheme of ['light', 'dark'] as const) {
-      const inks = scheme === 'light' ? ['#191821', '#403743', '#633b13'] : ['#fff5e3', '#e5dfdf', '#ffda92'];
-      for (const ink of inks) {
+      for (const ink of Object.values(widgetInk[scheme])) {
         for (const stop of sky[scheme].slice(0, 2)) expect(wcagContrast(ink, stop)).toBeGreaterThanOrEqual(4.5);
       }
     }
+  }
+});
+
+// White on a light sky measured 1.02 to 1.10:1: the current prayer was marked, and nobody
+// could see it, on either platform.
+it('marks the current prayer visibly on every sky, with its text still legible', () => {
+  const over = (fill: string, ground: string) => {
+    const at = (hex: string, i: number) => Number.parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16);
+    const alpha = at(fill, 3) / 255;
+    return '#' + [0, 1, 2].map(i => Math.round(at(fill, i) * alpha + at(ground, i) * (1 - alpha))
+      .toString(16).padStart(2, '0')).join('');
+  };
+  for (const scheme of ['light', 'dark'] as const) {
+    const { ink } = widgetInk[scheme];
+    for (const stop of skies.flatMap(sky => sky[scheme].slice(0, 2))) {
+      const ground = over(currentFill[scheme], stop);
+      expect(wcagContrast(ground, stop)).toBeGreaterThanOrEqual(1.35);
+      expect(wcagContrast(ink, ground)).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
+it('uses the same colours on iOS and Android', () => {
+  const layout = readFileSync('src/widgets/PrayerTimesWidget.tsx', 'utf8');
+  const views = readFileSync('modules/prayer-widget/android/src/main/java/se/islam/widget/PrayerWidgetViews.kt', 'utf8');
+  const res = 'modules/prayer-widget/android/src/main/res/drawable';
+  for (const scheme of ['light', 'dark'] as const) {
+    const fill = currentFill[scheme];
+    for (const ink of Object.values(widgetInk[scheme])) {
+      expect(layout).toContain(`'${ink}'`);
+      expect(views).toContain(`rgb("${ink}")`);
+    }
+    expect(layout).toContain(`'${fill}'`);
+    // Android writes the alpha first.
+    expect(readFileSync(`${res}/islam_widget_current_${scheme}.xml`, 'utf8')).toContain(`#${fill.slice(7)}${fill.slice(1, 7)}`);
   }
 });
 

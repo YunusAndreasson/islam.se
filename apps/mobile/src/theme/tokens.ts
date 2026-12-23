@@ -109,11 +109,6 @@ export const lightPalette = {
   // the card as it was: it now separates by warmth instead of by darkness, which also
   // holds over the night dock's cool card where a darker tile only read as a smudge.
   // lib/solar/palette.test.ts measures the names on it across every dock surface.
-  //
-  // ⚠️ THE HOME-SCREEN WIDGETS CARRY THEIR OWN COPY of this value, and both copies are
-  // NATIVE source: `tint` in src/widgets/PrayerTimesWidget.tsx (hashed into the runtime
-  // fingerprint) and modules/prayer-widget's islam_widget_current_light.xml. Change this
-  // and they must change with it, together, under a new runtime version.
   highlight: '#b8862f',
   highlightSoft: '#fff0cd',
   highlightText: '#805b1f',

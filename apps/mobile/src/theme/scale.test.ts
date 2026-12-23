@@ -67,8 +67,7 @@ describe('the type scale', () => {
   const EXCEPTIONS: Record<string, readonly number[]> = {
     'app/vader.tsx': [72], //                        the temperature over the scene, the screen's one display numeral
     'components/intro/FirstMapTitle.tsx': [32], //   the opening title, in Literata
-    'components/intro/WidgetGuide.tsx': [22, 38], //     a mock of the home-screen widget's own numeral
-    'components/intro/WidgetSample.tsx': [22], //        the same numeral, on the first run's plate
+    'components/intro/WidgetSample.tsx': [22, 38], //    a drawing of the home-screen widget's own numeral
     'components/intro/beats/LineBeat.tsx': [44], //      the prayer's time, the line beat's one display numeral
     'components/map/PrayerDock.tsx': [11, 12, 13, 15, 16], // the countdown block and the hour ruler (see its styles)
     'components/map/MapMarkersOverlay.tsx': [10, 14], //       labels drawn ON the map, sized as cartography

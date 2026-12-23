@@ -5,10 +5,17 @@ struct PrayerRing: View {
   let date: Date
   let props: [String: Any]?
 
+  // The time the headline names, so that the ring closes at the end of Fajr too. A prayer that
+  // has just begun has none; its ring starts over towards the next one.
+  static func target(_ props: [String: Any]?) -> Double? {
+    let hero = props?["hero"] as? [String: Any]
+    return ((hero?["atMs"] ?? props?["nextAtMs"]) as? NSNumber)?.doubleValue
+  }
+
   var body: some View {
     if family == .accessoryCircular,
        let from = (props?["previousAtMs"] as? NSNumber)?.doubleValue,
-       let to = (props?["nextAtMs"] as? NSNumber)?.doubleValue,
+       let to = PrayerRing.target(props),
        from <= date.timeIntervalSince1970 * 1000, date.timeIntervalSince1970 * 1000 < to {
       let fraction = (date.timeIntervalSince1970 * 1000 - from) / (to - from)
       ZStack {
@@ -32,25 +39,45 @@ extension PrayerTimesWidgetTimelineEntry {
     return Date(timeIntervalSince1970: ms.doubleValue / 1000)
   }
 
+  private var target: Date? {
+    PrayerRing.target(props).map { Date(timeIntervalSince1970: $0 / 1000) }
+  }
+
+  // Ask for the top of a Smart Stack for exactly what the headline says: a time that is near,
+  // or a prayer that has just begun.
   var relevance: TimelineEntryRelevance? {
-    guard let next = instant("nextAtMs"), next > date else { return nil }
-    let remaining = next.timeIntervalSince(date)
-    if remaining <= 1800 {
-      return TimelineEntryRelevance(score: remaining <= 600 ? 100 : 50, duration: remaining)
+    let hero = props?["hero"] as? [String: Any]
+    if hero?["kind"] as? String == "arrived", let start = instant("previousAtMs") {
+      let left = 600 - date.timeIntervalSince(start)
+      return left > 0 ? TimelineEntryRelevance(score: 70, duration: left) : nil
     }
-    if let dawn = instant("fajrEndMs"), dawn > date, dawn.timeIntervalSince(date) <= 600 {
-      return TimelineEntryRelevance(score: 90, duration: dawn.timeIntervalSince(date))
-    }
-    if let start = instant("previousAtMs"), date >= start, date.timeIntervalSince(start) < 300,
-       let rows = props?["rows"] as? [[String: Any]], rows.contains(where: { $0["isCurrent"] as? Bool == true }) {
-      return TimelineEntryRelevance(score: 70, duration: 300 - date.timeIntervalSince(start))
-    }
-    return nil
+    guard let target, target > date else { return nil }
+    let remaining = target.timeIntervalSince(date)
+    guard remaining <= 1800 else { return nil }
+    return TimelineEntryRelevance(score: remaining <= 600 ? 100 : 50, duration: remaining)
+  }
+
+  // After the last entry only the app can write a new schedule, and doing so reloads the
+  // widget. Asking again for the one that has run out would spend the day's reloads on nothing.
+  static func policy(_ entries: [Self], now: Date) -> TimelineReloadPolicy {
+    guard let last = entries.last else { return .never }
+    if last.date > now { return .atEnd }
+    // The reader may be back in the schedule's own zone before opening the app.
+    return last.props?["status"] as? String == "zone" ? .after(now.addingTimeInterval(3600)) : .never
   }
 
   // Derive intermediate entries only in the extension. No extra storage,
   // network requests or app launches. Never cross a real schedule boundary.
-  static func scheduled(_ entries: [Self], family: WidgetFamily, now: Date) -> [Self] {
+  static func scheduled(_ stored: [Self], family: WidgetFamily, now: Date) -> [Self] {
+    // Stop at the first entry made for another time zone, and say so instead of a wrong time.
+    var entries = stored
+    if let foreign = stored.firstIndex(where: { !PrayerZone.matches($0.props, at: max($0.date, now)) }) {
+      let entry = stored[foreign]
+      let notice = Self(date: max(entry.date, now), name: entry.name,
+                        props: ["status": "zone", "rows": [Any](), "theme": entry.props?["theme"] ?? "system"],
+                        entryIndex: nil, configuration: entry.configuration)
+      entries = stored[..<foreign].filter { $0.date < notice.date } + [notice]
+    }
     guard let first = entries.lastIndex(where: { $0.date <= now }) else { return entries }
     let circle = family == .accessoryCircular
     // Keep the latest snapshot even when it happens to be a solar sample.
@@ -71,7 +98,7 @@ extension PrayerTimesWidgetTimelineEntry {
     var result: [Self] = []
     for (index, entry) in visible.enumerated() {
       result.append(entry)
-      guard index + 1 < visible.count, let next = entry.instant("nextAtMs") else { continue }
+      guard index + 1 < visible.count, let next = entry.target else { continue }
       let end = min(visible[index + 1].date, next)
       var candidates: [Date] = []
       if circle {
@@ -89,9 +116,6 @@ extension PrayerTimesWidgetTimelineEntry {
       } else if family == .systemSmall || family == .systemMedium || family == .systemLarge {
         candidates = [next.addingTimeInterval(-600)]
         if family != .systemSmall { candidates.append(next.addingTimeInterval(-1800)) }
-        if let dawn = entry.instant("fajrEndMs") {
-          candidates.append(dawn.addingTimeInterval(-600))
-        }
       }
       var last = entry.date
       for tick in candidates.sorted() where tick.timeIntervalSince(last) >= 300 && end.timeIntervalSince(tick) >= 300 {

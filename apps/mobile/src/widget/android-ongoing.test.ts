@@ -31,7 +31,16 @@ describe('Android ongoing prayer notification reconciliation', () => {
       id: 'prayer-upcoming', channelId: 'prayer-upcoming-v1', ongoing: true,
       alertOnlyOnce: true, timeoutAfter: 30 * 60_000,
       url: 'islamse:///countdown/prayer-times',
+      title: 'ʿIshāʾ 19:30',
     }));
+    // Nothing known to follow it, so no second line to invent.
+    expect(api.post.mock.calls[0]?.[1]).not.toHaveProperty('text');
+  });
+  it('leads with the name and the time, and names what follows', async () => {
+    const api = fakeApi();
+    await applyOngoingPrayerNotification(api, { ...props, nextKey: 'sunrise', nextArabic: 'Shurūq', isMarker: true,
+      nextTime: '08:37', followingArabic: 'Ẓuhr', followingTime: '11:52' }, () => NOW);
+    expect(api.post.mock.calls[0]?.[1]).toMatchObject({ title: 'Fajr slutar 08:37', text: 'Därefter Ẓuhr 11:52' });
   });
   it('does not re-post unchanged content on each foreground tick', async () => {
     const api = fakeApi();

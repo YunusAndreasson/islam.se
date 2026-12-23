@@ -1,7 +1,8 @@
 // Turns a day of prayer times into a WidgetKit timeline. The iOS widget is NOT a
 // live JS process — instead the app hands WidgetKit a list of dated entries and the
 // system renders each at its scheduled instant, advancing the "next prayer" with no
-// background execution. Entries start at each prayer, midnight and solar phase change.
+// background execution. Entries start at each prayer, ten minutes later when »Dags för« gives
+// way to the next one, at midnight and at each solar phase change.
 import type { PrayerTimes } from 'adhan';
 import type { WidgetTimelineEntry } from 'expo-widgets';
 import type { LatLng } from '@/lib/prayer-times';
@@ -9,7 +10,7 @@ import { computePrayerTimes, PRAYER_ORDER } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import { sunAltitudeDeg } from '@/lib/solar/sun';
 import { addZoneDays, startOfZoneDay, zonePrayerDate } from '@/lib/zone-time';
-import { buildPayloadAt, sampleWidgetAt, type WidgetPayload, widgetSolarDay } from './payload';
+import { arrivalEnd, buildPayloadAt, sampleWidgetAt, type WidgetPayload, widgetSolarDay } from './payload';
 
 export type PrayerTimelineEntry = WidgetTimelineEntry<WidgetPayload>;
 
@@ -25,8 +26,9 @@ export type PrayerTimelineEntry = WidgetTimelineEntry<WidgetPayload>;
  *  The next foreground re-pushes from `now`. */
 const SPAN_DAYS = 7;
 const SPAN_MS = SPAN_DAYS * 24 * 60 * 60 * 1000;
-/** Enough for solar phase transitions, prayer boundaries and DST headroom. */
-const MAX_ENTRIES = 176;
+/** Every prayer, arrival and midnight, the final-minute entries and the sky's phases, with
+ *  room left to move the sun. timeline.test.ts holds the total under 256 KB. */
+const MAX_ENTRIES = 200;
 const MINUTE = 60_000;
 
 /** Fill the spaces between essential events. Prioritize the next 24 hours,
@@ -100,6 +102,7 @@ export function buildTimeline(
   const boundaries = new Set<number>([now]);
   const skyUpdates = new Set<number>();
   const seconds = new Set<number>();
+  const settles = new Set<number>();
   const horizon = now + SPAN_MS;
 
   // Include both adjacent prayer days. A late Isha can cross into the first
@@ -113,10 +116,13 @@ export function buildTimeline(
       const t = times[key].getTime();
       if (!Number.isFinite(t)) continue; // skip polar-unresolved slots
       if (t > now && t < horizon) boundaries.add(t);
+      // Also for a prayer that began just before `now`: its »Dags för« is still on screen.
+      const settled = key === 'sunrise' ? null : arrivalEnd(t, resolveDay);
+      if (settled != null && settled > now && settled < horizon) settles.add(settled);
       // A single extra entry switches the native timer to seconds. Android
       // controls the format in its provider, independently of this timeline.
-      const lastMinute = t - 60_000;
-      if (widgetKit && key !== 'sunrise' && lastMinute > now && lastMinute < horizon) seconds.add(lastMinute);
+      const lastMinute = t - MINUTE;
+      if (widgetKit && lastMinute > now && lastMinute < horizon) seconds.add(lastMinute);
     }
   }
 
@@ -156,8 +162,10 @@ export function buildTimeline(
   }
 
   // Reserve every schedule boundary and expiry before spending slots on artwork.
+  for (const at of settles) if (boundaries.has(at)) settles.delete(at); else boundaries.add(at);
   const required = new Set(boundaries);
-  for (const at of seconds) boundaries.add(at);
+  // Two prayers a minute apart (Kiruna in June) need no second entry in between.
+  for (const at of seconds) if (![...required].some(t => Math.abs(at - t) < MINUTE / 2)) boundaries.add(at);
   for (const at of skyUpdates) {
     if (boundaries.size >= MAX_ENTRIES - 1) break;
     // A nearby later prayer already has the new sky. An earlier one still
@@ -185,6 +193,7 @@ export function buildTimeline(
         return { date: new Date(at), props };
       }
       const props = buildPayloadAt(coords, settings, at, location, resolveDay, resolveSolar);
+      if (settles.has(at)) props.settles = true;
       if (widgetKit && props.solar) {
         base = props;
         day = resolveSolar(startOfZoneDay(at));
@@ -198,8 +207,8 @@ export function buildTimeline(
   entries.push({
     date: new Date(horizon),
     props: {
-      location, theme: settings.theme, gregorian: '', hijri: '', rows: [], status: 'expired',
-      nextArabic: '', nextSwedish: '', nextTime: '–', nextAtMs: null, nextIsTomorrow: false,
+      location, theme: settings.theme, hijri: '', rows: [], status: 'expired',
+      nextArabic: '', nextTime: '–', nextAtMs: null, nextIsTomorrow: false,
     },
   });
   return entries;

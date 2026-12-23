@@ -7,3 +7,6 @@ version = '1.0.0'
 android {
   namespace 'se.islam.widget'
 }
+dependencies {
+  testImplementation 'junit:junit:4.13.2'
+}

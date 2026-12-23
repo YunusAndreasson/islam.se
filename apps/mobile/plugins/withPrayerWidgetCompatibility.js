@@ -8,7 +8,7 @@ const swift = name => fs.readFileSync(path.join(__dirname, 'prayer-widget', name
 function addShortcuts(source) {
   const marker = '// islam.se prayer shortcuts';
   const end = '// end islam.se prayer shortcuts';
-  const block = [marker, swift('OpenPrayerScreen'), swift('PrayerShortcuts'), swift('StopFajr'), end].join('\n\n');
+  const block = [marker, swift('PrayerZone'), swift('OpenPrayerScreen'), swift('PrayerShortcuts'), swift('StopFajr'), end].join('\n\n');
   if (!source.includes(marker)) return source.trimEnd() + '\n\n' + block + '\n';
   if (!source.includes(end)) throw new Error('Missing end of prayer shortcuts in AppDelegate.');
   return source.slice(0, source.indexOf(marker)) + block + source.slice(source.indexOf(end) + end.length);
@@ -27,18 +27,20 @@ function preserveWidget(directory) {
     throw new Error('Review the Expo widget template before generating Bönetider for iOS 16.');
   }
   const timeline = 'let entries = self.parseTimeline(configuration: configuration)';
+  const policy = 'entries: entries, policy: .atEnd';
   const view = 'PrayerTimesWidgetEntryView(entry: entry)';
   const activity = '    WidgetLiveActivity()';
-  if (!source.includes(timeline) || !source.includes(view) || !bundle.includes(activity)) {
+  if (!source.includes(timeline) || !source.includes(policy) || !source.includes(view) || !bundle.includes(activity)) {
     throw new Error('Review the Expo timeline and widget bundle before installing prayer controls.');
   }
   const configured = source
     .replace(timeline, 'let entries = PrayerTimesWidgetTimelineEntry.scheduled(self.parseTimeline(configuration: configuration), family: context.family, now: Date())')
+    .replace(policy, 'entries: entries, policy: PrayerTimesWidgetTimelineEntry.policy(entries, now: Date())')
     .replace(view, view + '.overlay { PrayerRing(date: entry.date, props: entry.props) }')
     .replace('Bönetider Configuration', 'Bönetider')
     .replace(/^(struct PrayerTimesWidget(?:ConfigurationAppIntent|TimelineEntry|TimelineProvider|EntryView):)/gm,
       '@available(iOS 17.0, *)\n$1');
-  fs.writeFileSync(widget, [configured, swift('PrayerTimeline'), swift('OpenPrayerScreen'), swift('QiblaControl'),
+  fs.writeFileSync(widget, [configured, swift('PrayerZone'), swift('PrayerTimeline'), swift('OpenPrayerScreen'), swift('QiblaControl'),
     fs.readFileSync(path.join(__dirname, '../modules/prayer-widget/ios/FajrMetadata.swift'), 'utf8'),
     swift('StopFajr'), swift('FajrActivity')].join('\n\n'));
   fs.writeFileSync(index, bundle.replace('@main\nstruct ExportWidgets0', `@main
@@ -104,7 +106,16 @@ struct LegacyPrayerProvider: TimelineProvider {
   }
 
   func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<WidgetsTimelineEntry>) -> Void) {
-    provider.getTimeline(in: context, completion: completion)
+    let empty = placeholder(in: context)
+    provider.getTimeline(in: context) { timeline in
+      let now = Date()
+      // This entry type cannot be made outside Expo's module. The placeholder says »Öppna appen«.
+      guard PrayerZone.matches(timeline.entries.last(where: { $0.date <= now })?.props, at: now) else {
+        completion(Timeline(entries: [empty], policy: .after(now.addingTimeInterval(3600))))
+        return
+      }
+      completion(timeline)
+    }
   }
 }
 

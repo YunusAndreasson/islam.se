@@ -9,6 +9,16 @@ export const skies = [
   { label: 'Solnedgång', light: ['#f5bc9b', '#ffefce', '#d75728'], dark: ['#40273d', '#613628', '#ffcf7e'] },
 ] as const;
 
+/** The widget's own text colours. The serialized iOS layout and PrayerWidgetViews.kt repeat them. */
+export const widgetInk = {
+  light: { ink: '#191821', muted: '#403743', brass: '#633b13' },
+  dark: { ink: '#fff5e3', muted: '#e5dfdf', brass: '#ffda92' },
+} as const;
+
+/** The ground behind the prayer whose time it is, as #rrggbbaa. The serialized iOS layout and
+ *  the Android drawables repeat these two; sky.test.ts holds all of them together. */
+export const currentFill = { light: '#1918212e', dark: '#ffffff29' } as const;
+
 export function skyAt(altitude: number, rising: boolean) {
   if (altitude < -12) return skies[3];
   if (altitude < -2) return skies[rising ? 1 : 2];

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import { type LatLng } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
+import { storage } from '@/lib/storage';
 import { oracleTimes } from '@/test-utils/prayer-oracle';
 import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
 import {
@@ -10,7 +11,7 @@ import {
   type LiveActivityApi,
   resetLiveActivityStateForTests,
 } from './live-activity';
-import { buildPayloadAt } from './payload';
+import { activityTargetAt } from './payload';
 import { first } from '@/test-utils/at';
 
 const STOCKHOLM: LatLng = { latitude: 59.3293, longitude: 18.0686 };
@@ -24,6 +25,7 @@ const PASSED = ref.asr.getTime() + 60 * 1000;
 
 type Policy = 'immediate' | { after: Date };
 interface FakeActivity {
+  getId(): string;
   dismissAt: Date | null;
   end: jest.Mock<(policy: Policy, props?: PrayerActivityProps) => Promise<void>>;
 }
@@ -32,8 +34,11 @@ interface FakeActivity {
  * listed until dismissed. Removing it here would hide duplicate-banner regressions. */
 function fakeApi() {
   const instances: FakeActivity[] = [];
+  let ids = 0;
   const start = jest.fn((_props: PrayerActivityProps, _url: string | undefined, _stale: Date) => {
+    const id = `activity-${++ids}`;
     const activity: FakeActivity = {
+      getId: () => id,
       dismissAt: null,
       end: jest.fn(async (policy: Policy) => {
         if (policy !== 'immediate') {
@@ -54,11 +59,11 @@ function fakeApi() {
 /** The props one sync at `now` hands ActivityKit — composed the way syncPrayerLiveActivity
  *  composes them, which Jest cannot reach through its dynamic import. */
 function propsAt(now: number): PrayerActivityProps | null {
-  const payload = buildPayloadAt(STOCKHOLM, DEFAULT_SETTINGS, now, 'Stockholm');
+  const payload = activityTargetAt(STOCKHOLM, DEFAULT_SETTINGS, now);
   const following =
     payload.nextAtMs == null
       ? null
-      : buildPayloadAt(STOCKHOLM, DEFAULT_SETTINGS, payload.nextAtMs + 1, 'Stockholm');
+      : activityTargetAt(STOCKHOLM, DEFAULT_SETTINGS, payload.nextAtMs + 1);
   return buildPrayerActivityProps(payload, now, following);
 }
 
@@ -74,7 +79,10 @@ const backgroundSyncAt = (api: LiveActivityApi, now: number): Promise<void> =>
 const BEFORE_MAGHRIB = ref.maghrib.getTime() - 30 * 60 * 1000;
 
 describe('applyPrayerActivity', () => {
-  beforeEach(() => resetLiveActivityStateForTests());
+  beforeEach(async () => {
+    resetLiveActivityStateForTests();
+    await storage.removeItem('liveActivity:v1');
+  });
 
   it('hands off to the alarm at wake-up and restores normal dismissal after a skip', async () => {
     const { api, instances } = fakeApi();
@@ -163,11 +171,35 @@ describe('applyPrayerActivity', () => {
     await syncAt(api, INSIDE);
     const old = first(instances, 'previous session');
     resetLiveActivityStateForTests();
+    // A record of some other activity says nothing about this one.
+    await storage.setItem('liveActivity:v1', JSON.stringify({ id: 'another', key: 'x' }));
     await syncAt(api, INSIDE);
     expect(old.end).toHaveBeenLastCalledWith('immediate');
     expect(start).toHaveBeenCalledTimes(2);
     expect(instances).toHaveLength(1);
     expect(first(instances, 'new session').dismissAt).toEqual(new Date(ref.asr.getTime()));
+  });
+
+  // The background task runs in a fresh process. It used to take the banner down, and is not
+  // allowed to start another: the countdown was gone until the app was next opened.
+  it.each([true, false])('leaves a correct banner alone after a cold start (foreground %s)', async canStart => {
+    const { api, instances, start } = fakeApi();
+    await syncAt(api, INSIDE);
+    const activity = first(instances, 'previous session');
+    resetLiveActivityStateForTests();
+    await applyPrayerActivity(api, propsAt(INSIDE + 60_000), { canStart });
+    expect(instances).toEqual([activity]);
+    expect(activity.end).toHaveBeenCalledTimes(1);
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it('replaces a banner that never got its dismissal time', async () => {
+    // The app was killed between start() and end(): nothing would ever remove this one.
+    const { api, instances, start } = fakeApi();
+    start(propsAt(INSIDE)!, undefined, new Date());
+    await syncAt(api, INSIDE);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(first(instances, 'replacement').dismissAt).toEqual(new Date(ref.asr.getTime()));
   });
 
   it('ends the activity once there is nothing to count down to', async () => {

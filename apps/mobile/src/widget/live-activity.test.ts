@@ -11,7 +11,7 @@ import {
   LIVE_ACTIVITY_WINDOW_MS,
   prayerActivityPropsAt,
 } from './live-activity';
-import { buildPayloadAt, liveActivityPayloadAt } from './payload';
+import { activityTargetAt, liveActivityPayloadAt } from './payload';
 
 const STOCKHOLM: LatLng = { latitude: 59.3293, longitude: 18.0686 };
 const KIRUNA: LatLng = { latitude: 67.8558, longitude: 20.2253 };
@@ -61,7 +61,7 @@ describe('buildPrayerActivityProps', () => {
 
   it('inside the window, produces a countdown anchored at now and ending at the prayer', () => {
     const now = ref.asr.getTime() - 30 * 60 * 1000; // 30 min before ʿAṣr
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
     const props = buildPrayerActivityProps(payload, now);
 
     expect(props).not.toBeNull();
@@ -84,7 +84,7 @@ describe('buildPrayerActivityProps', () => {
     // foreground looked like a content change and spent an update rendering the exact
     // same countdown. If this test fails, that waste is back.
     const target = ref.asr.getTime();
-    const payloadAt = (at: number) => buildPayloadAt(STOCKHOLM, settings(), at, 'Stockholm');
+    const payloadAt = (at: number) => activityTargetAt(STOCKHOLM, settings(), at);
     const first = buildPrayerActivityProps(payloadAt(target - 59 * 60_000), target - 59 * 60_000);
     const later = buildPrayerActivityProps(payloadAt(target - 60_000), target - 60_000);
     expect(first).not.toBeNull();
@@ -105,20 +105,20 @@ describe('buildPrayerActivityProps', () => {
 
   it('does not start a prayer countdown before sunrise when Ẓuhr is still hours away', () => {
     const now = ref.sunrise.getTime() - 10 * 60_000;
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
     expect(buildPrayerActivityProps(payload, now)).toBeNull();
   });
 
   it('returns null outside the window — no activity hours before a prayer', () => {
     const now = ref.asr.getTime() - LIVE_ACTIVITY_WINDOW_MS - 60_000;
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
     expect(buildPrayerActivityProps(payload, now)).toBeNull();
   });
 
   it('counts down to Fajr in the early morning (the day’s first prayer must appear)', () => {
     const tomorrow = oracleTimes(STOCKHOLM, new Date(2026, 2, 21));
     const now = tomorrow.fajr.getTime() - 30 * 60 * 1000;
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
     const props = buildPrayerActivityProps(payload, now);
 
     expect(props?.nextKey).toBe('fajr');
@@ -126,28 +126,10 @@ describe('buildPrayerActivityProps', () => {
     expect(props?.nextAtMs).toBe(tomorrow.fajr.getTime());
   });
 
-  it('resolves Fajr on a synthetic nextIsTomorrow payload (defensive rollover branch)', () => {
-    // In production nextIsTomorrow only holds between Isha and midnight, and Fajr is
-    // never under an hour from then — but if that ever changed (calculation methods,
-    // polar rules), the rows carry no isNext flag and the props must still resolve to
-    // Fajr rather than silently returning null.
-    const now = new Date(2026, 2, 20, 23, 30).getTime();
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
-    const synthetic = {
-      ...payload,
-      nextIsTomorrow: true,
-      nextAtMs: now + 30 * 60 * 1000,
-      rows: payload.rows.map((r) => ({ ...r, isNext: false })),
-    };
-    const props = buildPrayerActivityProps(synthetic, now);
-    expect(props?.nextKey).toBe('fajr');
-    expect(props?.isMarker).toBe(false);
-  });
-
   describe('the view once the prayer has arrived', () => {
     const now = ref.asr.getTime() - 30 * 60 * 1000;
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
-    const following = buildPayloadAt(STOCKHOLM, settings(), ref.asr.getTime() + 1, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
+    const following = activityTargetAt(STOCKHOLM, settings(), ref.asr.getTime() + 1);
 
     // A cross-surface contract: at the prayer the banner flips to this title while the
     // lead-0 alert for the same prayer lands on the same Lock Screen. If they ever say
@@ -183,13 +165,8 @@ describe('buildPrayerActivityProps', () => {
       23,
       30,
     ).getTime();
-    const payload = buildPayloadAt(
-      KIRUNA,
-      settings({ polarCircleResolution: 'unresolved' }),
-      noon,
-      'Kiruna',
-    );
-    expect(payload.nextDayKey).toBe('dhuhr');
+    const payload = activityTargetAt(KIRUNA, settings({ polarCircleResolution: 'unresolved' }), noon);
+    expect(payload.nextKey).toBe('dhuhr');
     expect(buildPrayerActivityProps(payload, noon)).toBeNull();
     expect(buildPrayerActivityProps(payload, payload.nextAtMs! - 60_000)?.nextKey).toBe('dhuhr');
   });
