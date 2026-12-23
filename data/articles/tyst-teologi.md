@@ -5,7 +5,7 @@ updatedAt: "2026-12-23T12:00:00.000Z"
 wordCount: 1238
 qualityScore: 8.7
 description: "Moskéns tomma vägg brukar förklaras med bildförbudet. I hadithsamlingarna handlar det lika mycket om en mantel, ett förhänge och en blick som fastnar."
-imageAlt: "En rad män står axel mot axel i bön i en liten moské, sedda bakifrån, och imamen står ensam framför dem i en tom nisch i den vita väggen. Den låga vintersolen kastar deras skuggor högt upp på väggen, som i övrigt är helt kal."
+imageAlt: "En rad män står axel mot axel i bön i en liten moské, sedda bakifrån, och imamen står ensam framför dem i en tom nisch i den vita väggen. Den låga vintersolen faller in genom fönstret till vänster och kastar deras skuggor på väggen, som i övrigt är helt kal."
 imageCaption: "Väggen är tom. De enda gestalterna på den är skuggorna av dem som ber."
 category: "Koranen"
 ---

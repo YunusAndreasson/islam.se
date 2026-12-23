@@ -6,6 +6,8 @@ wordCount: 1156
 qualityScore: 8.9
 description: "Ibn Khaldūn skyllde sina svaga verser på läroböckerna han kunde utantill. Själen tar färg av det den upprepar, menade han, och därför är det inte likgiltigt vad det är."
 category: "Själen"
+imageAlt: "I förarhytten på en gammal spårvagn lutar en man i stickad mössa huvudet mot rutan. Han blundar och läser något tyst för sig själv, och ett finger slår takten mot handtaget."
+imageCaption: "Några minuters väntan vid ändhållplatsen."
 ---
 Ibn Khaldūn (1332–1406) hade svårt att få till en dikt. En dag tog han upp saken med sin vän Ibn al-Khaṭīb, som var vesir i Granada och ansågs vara den främste i sin tid på både vers och prosa. Själv hade han ju öra för vers, sade Ibn Khaldūn, och han kunde mycket av det bästa utantill, ur Koranen, ur hadith och ur den äldre litteraturen. Ändå tog det emot varje gång. Felet måste ligga i det andra som han hade lärt sig. Han räknade upp det: två långa lärodikter om hur Koranen ska läsas, Ibn al-Ḥājibs böcker i juridik, al-Khūnajī om logik och delar av en grammatik. Allt detta hade fyllt minnet och skadat den förmåga som han hade försökt skaffa sig.
 

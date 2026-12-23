@@ -6,6 +6,8 @@ wordCount: 927
 qualityScore: 8.6
 description: "En förälskad man trodde att han skulle bli botad om han bara fick titta en gång till. Ibn Qayyim hade tio skäl att säga nej, och ett av dem handlar om en häst."
 category: "Själen"
+imageAlt: "En man med kort skägg håller en svart spade för ena ögat och stirrar rakt fram med det andra. En äldre optiker lutar sig in och håller en lins framför ögat."
+imageCaption: "En synprövning med ena ögat i taget."
 ---
 En man såg en kvinna en enda gång och kunde sedan inte få henne ur sinnet. När han inte längre stod ut kom han på en möjlig bot. Kanske berodde alltihop på att han bara hade sett henne hastigt. Fick han titta en gång till skulle han märka att hon inte alls var så märkvärdig som han inbillade sig, och då gick det väl över. Var det tillåtet att titta en gång till?
 

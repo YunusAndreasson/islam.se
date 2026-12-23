@@ -6,6 +6,8 @@ wordCount: 996
 qualityScore: 8.9
 description: "Kaʿb al-Aḥbār liknade helvetets eld vid fett som smälter i en gryta. I Koranen skiljer elden slagget från metallen, och enligt en hadith finns det något hos människan som den inte får röra."
 category: "Själen"
+imageAlt: "En kvinna i grå sjal ligger febrig under filtar. Hennes man sitter på golvet bredvid sängen och har somnat med handen utsträckt och en våt trasa mot hennes kind."
+imageCaption: "Feber, sent på natten."
 ---
 Någon frågade Kaʿb al-Aḥbār om en vers i Koranen, och han svarade med en gryta. Versen står i suran Maryam och gäller helvetets eld: "Ingen av er skall slippa ifrån denna [syn]."[^1] Kaʿb var från Jemen, en judisk lärd som hade blivit muslim efter Profetens ﷺ död och kommit till Medina under Umars tid.[^2] Har du inte sett en gryta med mycket fett i när den har kallnat, frågade han. Ytan lägger sig slät och vit som talg. Men tänder man under den sjunker fettet undan, lite här och lite där.
 

@@ -6,6 +6,8 @@ wordCount: 1163
 qualityScore: 8.9
 description: "Någon får skulden i sin frånvaro, och den som vet bättre säger inget. Hos Ibn Qayyim förklarar djävulen själv varför han kanske har mest nytta av den som teg."
 category: "Själen"
+imageAlt: "Vid skohyllan i en moské håller en man med svart skägg fram handen och hälsar. Mannen bredvid har hört honom men ser ned på sin sko och knyter den."
+imageCaption: "Han knyter skon en gång till."
 ---
 Vid Tabuk, många dagsresor norr om Medina, satt Profeten ﷺ bland sina män och frågade vad som hade hänt med Kaʿb ibn Mālik. Det var år 630. Marschen hade gått i svår hetta, och Kaʿb var inte med. En av männen hade svaret redo. Kaʿb hade stannat hemma för sina två fina mantlars skull, sade han, för att kunna vrida på sig och se hur de satt.
 

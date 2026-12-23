@@ -6,6 +6,8 @@ wordCount: 942
 qualityScore: 8.6
 description: "Blake frågade om den som skapade lammet också hade skapat tigern. I en hadith har vargen själv ett svar, och Abū Bakr, som hörde till de bästa bland människor, önskade att han vore en fågel."
 category: "Skapelsen"
+imageAlt: "En djurskötare i grön jacka sitter på huk framför ett stålnät. På andra sidan ligger en tiger med huvudet på tassarna, och de ser på varandra på nära håll."
+imageCaption: "De har setts varje morgon i flera år."
 ---
 William Blake gav sin mest kända dikt en ovanligt snäll tiger. Den står i profil längst ned på kopparplåten till "The Tyger" från 1794, med runda ögon och halvöppen mun, och ser mer förvånad ut än farlig. Texten ovanför frågar vilken odödlig hand som har vågat göra något så skräckinjagande, och i femte strofen kommer den till saken: "Did he who made the Lamb make thee?" Skapade han som skapade Lammet också dig?[^1] Något svar ger dikten inte.
 

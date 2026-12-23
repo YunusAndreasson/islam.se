@@ -6,6 +6,8 @@ wordCount: 1148
 qualityScore: 8.9
 description: "Mördaren i Selma Lagerlöfs Bannlyst har bekänt och mår bättre än på åratal. Hon låter honom inte komma undan med det. Om vad ångern kräver utöver känslan, och om ett brev i en drunknad mans plånbok."
 category: "Själen"
+imageAlt: "På däcket till en fiskebåt sitter en ung fiskare med blött hår och håller en drunknad gammal sjöman i famnen. Runt dem ligger makrill och ett nät, och fiskaren ser upp på någon som står bredvid."
+imageCaption: "Han kom upp med makrillen."
 ---
 Julius Martin Lamprecht har fått ett papper med tre frågor, en penna och en timme på sig. Har han mördat torparen Jonas Mikaelsson med ett yxhugg? Har han mördat torparens hustru? Gjorde han det för att komma åt deras sparbanksbok? Bredvid honom i häktet sitter en ödmjuk man vid namn Sven Elversson, som lovar fem tusen kronor till Lamprechts dotter Julia om han bekänner. Lamprecht skriver tre krokiga nej. En stund senare försäger han sig, faller på knä och ber att få ett nytt papper.
 

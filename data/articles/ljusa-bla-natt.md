@@ -6,6 +6,8 @@ wordCount: 1078
 qualityScore: 8.7
 description: "Doktor Glas kan inte sova på midsommarnatten, och orsaken är en annan midsommarnatt tio år tidigare. Koranen frågar vem som skulle ge oss mörker att vila i om dagen aldrig tog slut."
 category: "Själen"
+imageAlt: "En man i uppknäppt vit skjorta lutar pannan mot en fönsterkarm. Utanför är natthimlen ljusblå över Stockholms tak, och på fönsterbrädan står en björkkvist i ett glas."
+imageCaption: "Kvart över två på natten, och ingen lampa behövs."
 ---
 I den tjugoåttonde suran får Meckas avgudadyrkare en fråga som blir svårare att vifta bort ju längre norrut den ställs:
 

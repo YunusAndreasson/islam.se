@@ -6,6 +6,8 @@ wordCount: 1277
 qualityScore: 8.7
 description: "I Karin Boyes Kallocain får en man serum i blodet och talar om att sanning måste ges frivilligt. Islam lär att inget är dolt för Gud, men förbjuder människor att spionera på varandra."
 category: "Samhälle"
+imageAlt: "En man i skjorta trycker örat mot en vägg i en mörk hall. Bakom honom står hans son i pyjamas med ett glas vatten, och mannen har just märkt att han är sedd."
+imageCaption: "Han lyssnar på grannarna, och sonen har sett det."
 ---
 Edo Rissen förs in i handbojor och får sätta sig i en stol framför en domare, två sekreterare och en halvcirkel av sina egna elever. Han är anklagad för statsfientlig sinnesart. Han får en spruta kallocain, ett blekgrönt serum som förmår människor att säga vad de tänker, och domaren väntar på en bekännelse. Rissen börjar i stället tala om sanningen:
 

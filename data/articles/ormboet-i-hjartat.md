@@ -6,6 +6,8 @@ wordCount: 1323
 qualityScore: 8.9
 description: "Den avundsjuke får inte det han avundas, även om den andre förlorar det. Något får han ändå ut av det, menade Ibn Taymiyya, ungefär som en patient får ut något av smärtstillande."
 category: "Själen"
+imageAlt: "På en uteservering gömmer sig en man bakom sin tidning och ser över kanten på en annan man, som sitter tillbakalutad några bord bort med ansiktet i solen."
+imageCaption: "Han har inte läst en rad."
 ---
 Filologen al-Aṣmaʿī (d. omkring 828) samlade ord och vers hos beduinerna, och en av dem var så gammal att al-Aṣmaʿī måste fråga hur det hade gått till. "Jag slutade avundas", sade mannen, "och så blev jag kvar."[^1]
 

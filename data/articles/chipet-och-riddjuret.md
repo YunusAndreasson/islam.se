@@ -6,6 +6,8 @@ wordCount: 1068
 qualityScore: 8.7
 description: "Ibn al-Jawzī åt för att tänka snabbare, delade in dygnet och tog medel för minnet. Han skrev också att kroppen är ett riddjur, och i en hadith har den en rätt som ägaren måste respektera."
 category: "Samhälle"
+imageAlt: "På ett pendeltåg håller en konduktör sin läsare mot handryggen på en passagerare i dunjacka. Båda ser ned på handen."
+imageCaption: "Biljetten sitter under huden."
 ---
 När Ibn al-Jawzī dog i Bagdad år 1201 var hans skägg mycket kort och färgat svart. Han hade druckit *balādhur*, saften av en indisk frukt som ansågs stärka minnet, och skägget hade fallit av. Uppgiften finns hos historikern al-Dhahabī, som också berättar om två hadithlärda i Basra som hade provat samma medel på 700-talet. Den ene fick spetälska och den andre vita fläckar på huden.[^1] På svenska har frukten kallats elefantlus.[^2]
 

@@ -6,6 +6,8 @@ wordCount: 820
 qualityScore: 8.9
 description: "Vissa människor ser genast vem de har framför sig. Ibn Qayyim al-Jawziyya liknade insikten vid ett lejon som slår sitt byte, och rådet till den som ville ha den handlade om mat, ögon och ensamhet."
 category: "Själen"
+imageAlt: "I ett kök har en äldre kvinna i mörkbrun sjal stannat med sleven i luften och ser över glasögonen på sin vuxne son. Han har ytterkläderna på sig och ser ned i grytan."
+imageCaption: "Han säger att allt är bra. Hon har redan sett honom."
 ---
 I 1300-talets Damaskus försökte Ibn Qayyim al-Jawziyya förklara vad som händer i den ene när han med ens genomskådar den andre. Insikten kastar sig över hjärtat, skrev han, så som ett lejon kastar sig över sitt byte, och driver bort allt som talar emot den.[^1]
 

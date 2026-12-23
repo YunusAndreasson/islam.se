@@ -6,6 +6,8 @@ wordCount: 1004
 qualityScore: 8.7
 description: "Vem tackar man för att man vaknade i morse? Om en lista från Kalifornien, om Strindberg som ville tacka för samma hustru två gånger och om kungen som avundades en tjänare hans vatten."
 category: "Själen"
+imageAlt: "En gråhårig man ligger i en behandlingsstol med två slangar fasttejpade på armen. Vid handfatet står en ung vårdare i blått och dricker ur ett stort glas vatten, och patienten ser på honom."
+imageCaption: "En klunk vatten, sedd från dialysstolen."
 ---
 Varje måndag i nio veckor lämnade ett sextiotal studenter vid University of California i Davis in en lista på upp till fem saker som de var tacksamma för. "Att jag vaknade i morse", skrev någon. Andra nämnde sina vänners generositet och sina underbara föräldrar, eller tackade Gud för viljestyrkan. En tackade Rolling Stones. En lika stor grupp fick i stället skriva upp vad som hade irriterat dem. De skrev att det var svårt att hitta parkering, att ingen ville städa köket och att man hade gjort en kompis en tjänst som han inte uppskattade.
 

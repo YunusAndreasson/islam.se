@@ -6,6 +6,9 @@ wordCount: 1105
 qualityScore: 8.6
 description: "ʿAlī ibn Abī Ṭālib fick en gång frågan om två av Profetens närmaste män verkligen kunde ha fel. Svaret går att pröva på motboken, högertrafiken och folkomröstningen om kärnkraften."
 category: "Samhälle"
+imageAlt: "Kungsgatan i Stockholm sedd uppifrån i morgongryningen. Personbilar, taxibilar och en lastbil står på båda sidor av gatan, och bakom dem fyller hundratals människor hela körbanan."
+imageCaption: "Kungsgatan i Stockholm klockan 04.50 den 3 september 1967, när trafiken skulle flytta över till höger sida."
+imageDocumentary: true
 ---
 Söndagen den 16 oktober 1955 fick svenskarna säga vilken sida av vägen de ville köra på. Vänstertrafiken fick 2 139 996 röster och högertrafiken 400 061. Regeringen meddelade riksdagen att folket hade uttryckt sig klart och lät saken bero.[^1]
 
@@ -51,7 +54,7 @@ Den 3 september 1967 klockan 04.50 skulle alla fordon som var ute på de svenska
 
 ---
 
-[^1]: Kungl. Maj:ts skrivelse till riksdagen 1955:217, s. 2–3.
+[^1]: Kungl. Maj:ts skrivelse till riksdagen 1955:217, s. 2–3. Bilden överst: Jan Collsiöö, Kungsgatan i Stockholm, 3 september 1967, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kungsgatan_1967.jpg), fri i Sverige som fotografisk bild tagen före 1969. Beskuren.
 [^2]: Jeanette Persson, "Dagen då vi bytte sida", Trivectors tidning *2038*, hösten och vintern 2015–16, efter uppgifter från Trafikverket.
 [^3]: Proposition 1954:151, s. 113, 125, 147 och 183–186. Kommitténs betänkande är SOU 1952:52–53. Motboken avskaffades den 1 oktober 1955.
 [^4]: SOU 1972:91, *Efterfrågan på rusdrycker i Sverige*, s. 17.

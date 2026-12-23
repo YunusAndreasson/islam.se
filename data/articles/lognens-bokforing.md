@@ -6,6 +6,8 @@ wordCount: 1344
 qualityScore: 8.7
 description: "I ett försök vid ett brittiskt universitet fick lögnarna ett papper med allt som de måste komma ihåg. I Koranen är det någon annan som antecknar."
 category: "Själen"
+imageAlt: "En ung man i grå huvtröja sitter i ett förhörsrum och ser upp i taket med munnen halvöppen. Mitt emot honom har en polis stannat upp med pennan."
+imageCaption: "Han försöker komma ihåg vad han sade förra gången."
 ---
 De som skulle ljuga fick ett papper att läsa på. Där stod att de hade spelat Fyra i rad med någon som hette Sam. De hade suttit mitt emot varandra och småpratat tills Sams mobiltelefon ringde och Sam gick ut en stund. När de hade satt i gång igen hade någon kommit in, sagt något om spelet och torkat bort formlerna från tavlan. Sedan hade en annan person letat efter sin plånbok. Den hade kommit fram, men det fattades pengar i den.
 

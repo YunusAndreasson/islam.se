@@ -6,6 +6,8 @@ wordCount: 859
 qualityScore: 8.9
 description: "Sex av tio européer kan inte längre se Vintergatan där de bor. Det har också gjort en av Koranens bilder svårare att förstå: ett mörker så tätt att den som håller upp handen knappt ser den."
 category: "Skapelsen"
+imageAlt: "En äldre man i mössa och tjock jacka står vid ett teleskop på ett fält om natten. Hela horisonten lyser orange av en stad, och bara några få stjärnor syns."
+imageCaption: "Fyra stjärnor och en stad vid horisonten."
 ---
 När forskare 2016 kartlade hur konstgjort ljus lyser upp natthimlen fann de att mer än en tredjedel av jordens befolkning bor där Vintergatan inte längre syns. I Europa gäller det sex av tio invånare.[^1]
 

@@ -6,6 +6,8 @@ wordCount: 953
 qualityScore: 8.6
 description: "Josef bad själv att få sköta Egyptens förråd. I norra Sverige har staten åter lagt upp vete för en kris, men där finns ingen industriell kvarn som kan mala det."
 category: "Samhälle"
+imageAlt: "I en kall lada lägger en gammal man i skinnkeps handen på drivremmen till en rostig kvarn. Bredvid honom sitter en yngre man på huk med vetekorn i händerna och ser upp på honom."
+imageCaption: "Vetet finns. Någon måste också kunna mala det."
 ---
 Helt vete behöver koka i 65 minuter om vattnet stormkokar och i 90 om det bara sjuder. Livsmedelsverkets provkök har prövat, och resultatet blev "ett ätbart korn med visst tuggmotstånd".[^1]
 

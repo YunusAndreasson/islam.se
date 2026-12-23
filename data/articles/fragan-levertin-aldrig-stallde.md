@@ -6,6 +6,9 @@ wordCount: 987
 qualityScore: 8.7
 description: "Oscar Levertin ville att naturens lagar skulle ta gudarnas plats. I hans essä om Lucretius från 1898 tilltalar en romare en naturlag som om den kunde höra honom."
 category: "Livsfrågor"
+imageAlt: "Målat porträtt av Oscar Levertin i profil, med mörkt lockigt hår, skägg och hög vit krage. Bakom honom slingrar sig växter i guld, grönt och blått."
+imageCaption: "Oscar Levertin, målad av Carl Larsson 1906. Detalj."
+imageDocumentary: true
 ---
 Oscar Levertin har skrivit en bön till en naturlag. Den står i en essä från 1898 om den romerske poeten Lucretius, och han har lagt den i munnen på en romare som han själv har hittat på. Decius heter han. En sommarkväll sitter han under pinjerna ovanför havet och läser Lucretius dikt om atomerna tills det blir för mörkt, och då börjar han tala för sig själv. Rom håller på att bli ett "salutorg för gudar", säger han. Det finns en för varje behov, till och med "för tandvärk och trög afföring". Själv vill han ägna natten åt något större:
 
@@ -53,7 +56,7 @@ Epikuréerna, som Lucretius hörde till, förnekade inte att det finns gudar. De
 
 ---
 
-[^1]: Oscar Levertin, *Diktare och drömmare* (Albert Bonniers förlag, 1898), "Till 'Naturens Epos'", slutet av essän.
+[^1]: Oscar Levertin, *Diktare och drömmare* (Albert Bonniers förlag, 1898), "Till 'Naturens Epos'", slutet av essän. Bilden överst: Carl Larsson, *Oscar Levertin*, 1906, Thielska Galleriet, foto Tord Lund [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carl_Larsson_Portrait_of_Oscar_Levertin_Thielska_209.tif). Beskuren.
 [^2]: Oscar Levertin, *Diktare och drömmare*, samma essä.
 [^3]: Pew Research Center, *Being Christian in Western Europe* (2018), kapitlet "Beliefs about God". Frågan ställdes inte till muslimer.
 [^4]: Pew Research Center, *Being Christian in Western Europe*, kapitlet "Religious practice and belief".

@@ -6,6 +6,8 @@ wordCount: 1078
 qualityScore: 8.7
 description: "I Koranens berättelse om Josef gråter Jakob sig blind av saknad, fast han har lovat att visa tålamod. Får den som förtröstar på Gud klaga, och i så fall för vem?"
 category: "Själen"
+imageAlt: "En man med skägg sitter ensam i sin parkerade bil en regnig kväll. Ögonen är blanka, han talar högt och har ena handen på ratten."
+imageCaption: "Ingen annan sitter i bilen."
 ---
 I den sjukdom som blev hans sista bad Aḥmad ibn Ḥanbal sin son att hämta en bok och läsa högt ur den. Det var i Bagdad år 855. Han ville höra en uppgift om Ṭāwūs, en lärd som hade varit död i mer än hundra år och som tyckte illa om att sjuka stönar. En koranläsare i Kufa hade fått höra det när han låg för döden, och efter det hörde ingen honom stöna mer. Sonen läste. Sedan stönade inte Aḥmad heller. Två av sönerna har berättat om saken. Enligt den ene stönade deras far aldrig mer, enligt den andre stönade han inte igen förrän den natt han dog.[^1]
 
