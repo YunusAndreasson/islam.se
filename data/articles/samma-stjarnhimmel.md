@@ -1,96 +1,73 @@
 ---
 title: "Skapelsehymnen som slutar med ett kanske"
 publishedAt: "2026-06-05T22:52:56.907Z"
-wordCount: 1438
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1109
 qualityScore: 8.8
-description: "En indisk hymn frågar om världen alls blev skapad och låter frågan stå öppen. Carl Sagan hörde vetenskapens ödmjukhet i den. Koranen talar om samma himmel som ett tecken för dem som tänker efter."
+description: "En vedisk hymn frågar hur världen blev till och svarar att kanske inte ens den som vakar över den vet. Några män från Jemen ställde samma fråga till Profeten. Mitt i svaret slet sig en kamel."
 imageAlt: "En kvinna i grå hijab och en man i mörk mössa blickar upp mot stjärnorna från ett färjedäck."
 imageCaption: "Två resenärer under samma stjärnhimmel."
 category: "Skapelsen"
 ---
-För tretusen år sedan satt en namnlös siare under den nordindiska natthimlen och försökte säga något sant om världens början. Den hundratjugonionde hymnen i Rigvedas tionde mandala, Nasadiya-sukta, är förmodligen den äldsta bevarade dikt som uttryckligen frågar efter världens ursprung. Det stora med den är att den inte låtsas veta svaret.
+Nära slutet av en hymn i Rigveda fattas det två stavelser. Raden gäller frågan om världen är skapad eller inte. Den borde ha haft elva stavelser, som de flesta andra i dikten, men tar slut efter nio. Felet hade varit lätt att laga, för det räcker att upprepa ett verb som ändå är underförstått. Sanskritisten Joel Brereton liknar diktaren vid någon som har trampat på sina egna skosnören. Vare sig det var en olycka eller meningen, skriver han, är den haltande raden en bild av en skapelseberättelse som inte går ihop.[^1]
 
-> Hur denna skapelse är för sig gången, om nu den skaptes eller icke skaptes, det vet förvisso han, som den bevakar i högsta himlen, eller vet det icke.[^1]
+Hymnen är omkring tre tusen år gammal och har nummer 129 i Rigvedas tionde bok. Den börjar före allting, när varken det som är eller det som inte är fanns till, och frågar vad som rörde sig där och i vems beskydd. Mot slutet letar diktaren efter någon som kan ha sett hur det gick till. Gudarna går inte att fråga, eftersom de kom till efter världen. Då återstår bara en ensam väktare:
 
-Inte ens gudarna får sista ordet. De kom till efter skapelsen, säger hymnen, och vet kanske lika litet som vi. Filologen Joel Brereton har påpekat att slutraden är metriskt stympad, två stavelser för kort. Han läser det som ett medvetet grepp: dikten stammar till inför möjligheten att världen kanske inte ens blev skapad.[^2] Tjugonio sekler senare hörde Carl Sagan i raderna vetenskapens egen dygd, "en tradition av skeptiskt frågande och osjälvmedveten ödmjukhet inför de stora kosmiska mysterierna".[^3] Astronomen och siaren såg, tänkte han, upp mot samma natthimmel. Men också Koranen hänvisar till den himlen.
+> Hur denna skapelse är för sig gången, om nu den skaptes eller icke skaptes, det vet förvisso han, som den bevakar i högsta himlen, eller vet det icke.[^2]
 
-## Samma himmel, ett annat svar
+På sanskrit är de sista orden en bisats som aldrig får någon huvudsats.[^1]
 
-> I himlarnas och jordens skapelse, i växlingen mellan natt och dag, i skeppen som sveper fram på havet ... i det vatten som Allah sänder ned från himlen och återupplivar jorden med sedan den varit död ... finns sannerligen tecken för människor som använder sitt förstånd.[^4]
+Carl Sagan läste upp raderna i tv-serien *Cosmos* 1980, som exempel på en indisk tradition av "skeptiskt frågande och okonstlad ödmjukhet inför de stora kosmiska mysterierna".[^3] Men det var inte alla i den traditionen som ville lämna frågan öppen. Åtta hymner tidigare i samma bok frågar en diktare, vers efter vers, vilken gud det är som offret ska gå till. Själv svarar han inte. Det gör däremot den tionde och sista versen, som någon har lagt till i efterhand: guden heter Prajāpati.[^4]
 
-Den vediske siaren svindlar inför himlen, medan den som läser Koranen når visshet. De ser samma stjärnor men drar olika slutsatser, och det borde oroa varje vän av designargumentet. Om natthimlen vore ett tvingande bevis skulle den övertyga var och en som lyfter blicken, men den övertygade inte Rigvedas siare. Tecknet avgör alltså inte saken ensamt.
+## Inga vittnen
 
-## Vem verserna vänder sig till
+Också Koranen säger att ingen såg det hända. "Jag lät dem lika litet bevittna skapelsen av himlarna och jorden som deras egen skapelse", säger Gud i den artonde suran om de väsen som människor tar till beskyddare i stället för honom.[^5] Ibn Kathīr lägger till en förklaring som påminner om hymnens rad om gudarna. De äger ingenting, skriver han, de fick inte närvara när himlarna och jorden skapades, "och de fanns inte ens till på den tiden".[^6]
 
-Det tycks också framgå av hur Koranens verser är byggda. Många av dem som handlar om tecknen slutar med att nämna vem tecknen är till för, som i orden *li-qawmin yatafakkarūn*:
+På den punkten är texterna ense. Skillnaden gäller väktaren i högsta himlen. Hymnen säger att han vakar över världen men inte om det är han som har gjort den, och därför kan det förbli osäkert vad han vet. I Koranen är den som vet densamme som den som skapade:
 
-> Han är den som har brett ut jorden och på den gjorde bergmassor och floder ... Han låter natten täcka dagen. I detta finns sannerligen tecken för människor som tänker efter.[^5]
+> Skulle inte Han, Skaparen, känna det som Han har skapat, Han, den Outgrundlige som genomskådar allt, som är underrättad om allt?[^7]
 
-Den här versen talar till dem som tänker efter, andra till dem som använder sitt förstånd eller till dem som har förstånd.[^6] Tydligast är sura Yunus:
+## Kamelen vid dörren
 
-> Säg: "Se vad som finns i himlarna och på jorden!" Varken tecken eller varningar är till nytta för människor som inte tror.[^7]
+Profeten ﷺ fick en gång hymnens fråga. ʿImrān ibn Ḥuṣayn, som berättar om det, hade bundit sin kamel vid dörren och gått in. Några män från stammen Tamīm var där. Profeten ﷺ bad dem ta emot glada budskap. Det hade de redan gjort, tyckte de, och de bad att få något i handen i stället. Efter dem kom en grupp från Jemen som ville veta hur allting började. De fick detta svar:
 
-En advokat som visste att hans bevis var vattentätt skulle aldrig lägga till ett sådant förbehåll. Versen medger att tecknen inte når fram av sig själva. Man kan läsa den strängt, så att inget bevis biter på den som redan har valt att förneka, eller mildare, så att bevisen i sig inte räcker ända fram. I båda fallen ligger det avgörande hos mottagaren och inte i himlen.
+> Gud fanns, och det fanns ingenting utom Honom. Hans tron var över vattnet. Han skrev allting i Boken, och Han skapade himlarna och jorden.[^8]
 
-## Tecknet tvingar inte
+Vattnet finns också i hymnen, där det ligger i mörker och saknar kännetecken.[^9] Jemeniterna får dessutom veta vem som var där och vad han gjorde. Hur det gick till säger svaret ingenting om, åtminstone inte så långt ʿImrān hann höra. Men frågan fick de ställa. Ibn Ḥajar, som kommenterade hadithen i Kairo på 1400-talet, drar uttryckligen slutsatsen att det är tillåtet att fråga om tingens ursprung och att forska i det.[^10]
 
-Av skriften väntar man sig annars att den ska använda skapelsens ordning som ett bevis som fäller varje tvivlare, så som överväldigande bevisning övertygar en jury. I stället medger Koranen vad varje ärlig skeptiker anar, att tecknen bara når vissa läsare. Rigvedas siare tvivlade inte för att det fattades stjärnor.
+## En stjärna mot Kaba
 
-Men bristen ligger inte heller i tecknet. Ibn al-Qayyim skriver:
+Rigvedas diktare kunde ha invänt att Profeten ﷺ inte heller var med. Han hade fått ett besked, och besked kan man låta bli att tro på. Koranen hänvisar därför gång på gång till sådant som var och en kan se. Den räknar upp berg, floder, växter och natten som sveper in dagen, och kallar alltsammans *āyāt*, tecken. I Bernströms svenska översättning heter de budskap:
 
-> Hela universum med allt det rymmer är tecken, vittnesbörd och bevis; Gud har inte skapat något av det för att vilseleda, och inte ställt något i det förgäves.[^8]
+> Helt visst ligger det budskap i detta till människor som tänker.[^11]
 
-Om tecknet är fullkomligt men ändå inte når fram måste felet sökas hos betraktaren. Ibn Taymiyya och Ibn al-Qayyim hävdar att tecknen inte fungerar som syllogismer utan som *tabsira*, en andlig varseblivning. De delas in i *āyāt al-āfāq*, tecknen vid horisonten, och *āyāt al-anfus*, tecknen i själen – "de inre föreställningarna i medvetandet", skriver Ibn Taymiyya, "hör till Guds tecken".[^9] Ett tecken tvingar inte fram en slutsats genom en kedja av premisser. Det väcker en kunskap som redan finns i hjärtat, *qalb*, där *fitra*, den medfödda naturen, har sitt säte. Det är som när man plötsligt kommer på ett bortglömt namn och inser att man har kunnat det hela tiden.
+Men diktaren hade också sett natten svepa in dagen, och han hade tänkt. Under en himmel med långt fler synliga stjärnor än den vi har över städerna kom han fram till ett kanske. Något bevis som övertygar alla som ser upp är natthimlen tydligen inte, och Koranen påstår det inte heller. "Begrunda allt det som himlarna och jorden rymmer!" heter det i den tionde suran, och direkt därefter: "Men vilken nytta har människor som inte vill tro av budskap och varningar?"[^12]
 
-> Gud har format hjärtana med en medfödd benägenhet att ta emot sanningen, böja sig för den och finna ro i den.[^10]
+Bland de muslimska teologerna fanns det ändå de som litade till bevisföringen. Al-Juwaynī menade att det första en vuxen människa är skyldig att göra är att ge sig in i ett resonemang som leder fram till att världen har en upphovsman.[^13] Ibn Taymiyya hade läst sådana resonemang och frågade vad de egentligen ger. Allt som har uppkommit har en upphovsman, säger man, och eftersom världen har uppkommit måste den ha en. Slutsatsen stämmer, men den gäller en upphovsman i allmänhet, för mer än så stod det inte i premisserna. Vem det är får människan veta genom en annan kunskap, som Gud lägger i hjärtat.[^14]
 
-Att tecknen väcker snarare än tvingar är de taymiyyanska lärarnas läsning. Den klassiska kalām-traditionen, med ashʿariter, māturīditer och muʿtaziliter, hävdade motsatsen. Enligt den ger *naẓar*, den ordnade begrundan av skapelsen, en förnuftsmässigt bindande kunskap, och den som vägrar sitt bifall begår ett tankefel.[^11] Tvisten är gammal och oavgjord. Men även den strängaste rationalisten bland dem måste förklara varför det bevis han kallar bindande inte band den vediske siaren. Det taymiyyanska svaret söker förklaringen hos läsaren och inte i argumentet.
+Utan den kunskapen vet man att det finns en skapare men inte vem han är, och längre än till en namnlös i högsta himlen kommer inte hymnen heller. I hjärtat hade man för övrigt också sökt. I den fjärde versen skriver diktaren om vise som letade där, och vad de fann var ett band mellan det som är och det som inte är.[^9] Någon att be till nämner han inte.
 
-## Spegeln och putsduken
+Koranens tecken är en annan sorts bevis än teologernas, menar Ibn Taymiyya. De leder från en bestämd sak till en annan bestämd sak, som när solen visar att det är dag. Hans andra exempel är resenären som tar ut riktningen till Kaba efter en stjärna.[^14]
 
-Om hjärtat är det organ som läser tecknen kan det vara klart eller grumlat. Al-Ghazali skriver:
+## Luftspegeln
 
-> Människan har en kropp och ett hjärta; med hjärtat menar jag själens verklighet, vilken är platsen för kunskapen om Gud.[^12]
+ʿImrān hann aldrig höra klart. Medan Profeten ﷺ ännu talade ropade någon till ʿImrān att hans kamel hade slitit sig. Han gick ut för att hämta den, men då var den redan så långt borta att han bara såg luften dallra över sanden. "Vid Gud, jag önskar att jag hade låtit den gå", sade han efteråt.[^8]
 
-Hjärtat är skapat för den kunskapen. Dess egentliga njutning, skriver han på ett annat ställe, är att känna sin Skapare, och den njutningen upphör inte när kroppen dör.[^13] *Tafakkur*, den eftertanke som Koranen ständigt uppmanar till, går därför inte ut på att samla fler bevis. Den putsar hjärtat som man putsar en spegel. Ibn al-Qayyim talar om två vida portar, att begrunda Koranens tecken och att begrunda skapelsens, och båda öppnar sig inåt.[^14] Genom dem tar sig människan ut ur den oro som tvivlet har fött och som Viktor Rydberg lät en av sina gestalter genomleva:
-
-> Tvivlet födde oro, oron en längtan att frigöra sig därifrån.[^15]
-
-Det är den längtan som får människan att putsa spegeln. Målet är vad de gamla kallade *yaqīn*, visshet: att kunna se upp mot himlen utan att längre leta efter ett svar i den.
-
-Carl von Linné använder en liknande bild:
-
-> Jag conciperar menniskan som waxlius. Solen uplyser kroppen, wishet siählen. Gud uptänder hvar och ens siähl med sin eld.[^16]
-
-Hos Linné är det alltså Gud som tänder ljuset, och argumenten har ingen del i det. Närmast den tanken kommer Ellen Key när hon läser Rousseau:
-
-> I människonaturens egna djup har religionen liksom sedligheten sitt ursprung: endast känslan kan bevisa den förra.[^17]
-
-Key förlägger tron till människonaturens djup och till känslan, inte till beviset. Men för henne bevisar känslan ingenting utöver sig själv. Den är en privat värme. Enligt läran om *fitra* vittnar känslan om mer än så, eftersom hjärtat är skapat med en benägenhet att läsa det sanna. Hjärtat är ett organ som är inställt på något som verkligen finns.
-
-## Vad siaren inte kunde veta
-
-Man kunde säga att Veda och Koran till sist möts, båda ödmjuka inför mysteriet och främmande för advokatens visshet. Men det vore förhastat. Nasadiya-hymnen betvivlar att ursprunget alls kan vetas, ens av honom som vakar i högsta himlen. I Koranen finns inte det tvivlet. Där kan tecknen läsas, och det osäkra är om den som ser dem gör det. Siaren, heter det i hymnen, sökte med hjärtats tanke och fann linjen där vetandet tar slut.[^18] Också Koranen vänder sig till hjärtat, *qalb*, men där går gränsen inte vid vetandets slut utan vid en spegel som har lämnats oputsad.
-
-Natthimlen har inte ändrat sig på tretusen år. Vad Koranen håller fast vid är att den som ser upp mot den kan göra det. Att verserna vänder sig till dem som tänker efter är därför en inbjudan och ingen dom, för eftertanke är något som vem som helst kan börja med.
+Det grämde inte bara honom. Ibn Ḥajar skriver att han själv hade letat länge efter det som ʿImrān trodde att han hade gått miste om. Till sist hittade han en annan berättelse om samma fråga. Den handlade om Nāfiʿ ibn Zayd från Ḥimyar, som Ibn Ḥajar antog var en av jemeniterna i rummet. ʿImrān hade nog inte missat mycket, blev slutsatsen, för den andra berättelsen var bara en sats längre: "och Han höjde Sig över Sin tron."[^10]
 
 ---
 
-[^1]: Rigveda X.129 (Nasadiya-sukta), sjunde versen; svensk poetisk tolkning.
-[^2]: Joel P. Brereton, "Edifying Puzzlement: Ṛgveda 10.129 and the Uses of Enigma", *Journal of the American Oriental Society* 119:2 (1999).
-[^3]: Carl Sagan, *Cosmos* (1980), avsnittet om kosmologiska traditioner.
-[^4]: Koranen, al-Baqara 2:164.
-[^5]: Koranen, ar-Raʿd 13:3.
-[^6]: Koranen, an-Nahl 16:12 ("som använder sitt förstånd") och Āl ʿImrān 3:190 ("som har förstånd").
-[^7]: Koranen, Yunus 10:101.
-[^8]: Ibn al-Qayyim, *Madārij as-sālikīn*.
-[^9]: Ibn Taymiyya, *ar-Radd ʿalā al-manṭiqiyyīn* (Vederläggningen av logikerna); jfr Jamie B. Turner, "Ibn Taymiyya on Theistic Signs and Knowledge of God", *Religious Studies* (2021), om indelningen i *āfāq* och *anfus*.
-[^10]: Ibn al-Qayyim, *Madārij as-sālikīn*.
-[^11]: Om begrundans förpliktande karaktär (*wujūb al-naẓar*) i ashʿaritisk och māturīditisk kalām, se t.ex. al-Juwaynī, *Kitāb al-Irshād*.
-[^12]: al-Ghazali, *al-Munqidh min aḍ-ḍalāl* (Räddaren ur villfarelsen).
-[^13]: al-Ghazali, *Kīmiyā as-saʿāda* (Lyckans alkemi).
-[^14]: Ibn al-Qayyim, *al-Fawāʾid*.
-[^15]: Viktor Rydberg, *Den siste atenaren*.
-[^16]: Carl von Linné, *Nemesis Divina* (i originalets stavning).
-[^17]: Ellen Key, *Livslinjer*, tredje delen (tanken hämtad från Rousseau).
-[^18]: Rigveda X.129, fjärde versen.
+[^1]: Joel P. Brereton, "Edifying Puzzlement: Ṛgveda 10.129 and the Uses of Enigma", *Journal of the American Oriental Society* 119:2 (1999), s. 248–260. Den ofullständiga raden är versens andra, den ofullständiga meningen dess sista.
+[^2]: Rigveda X.129, sjunde versen, i en äldre svensk översättning.
+[^3]: Carl Sagan i *Cosmos: A Personal Voyage* (1980), avsnitt 10, "The Edge of Forever". Citatet är översatt från engelska.
+[^4]: Rigveda X.121. Att den tionde versen är ett senare tillägg skriver Stephanie W. Jamison och Joel P. Brereton i *The Rigveda: The Earliest Religious Poetry of India* (Oxford University Press, 2014).
+[^5]: Koranen, al-Kahf 18:51.
+[^6]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 5:169.
+[^7]: Koranen, al-Mulk 67:14.
+[^8]: *Ṣaḥīḥ al-Bukhārī*, nr 3191, med detaljer ur nr 7418. Översättningen är gjord för den här texten.
+[^9]: Rigveda X.129, tredje och fjärde versen.
+[^10]: Ibn Ḥajar al-ʿAsqalānī, *Fatḥ al-Bārī* 6:288–290.
+[^11]: Koranen, ar-Raʿd 13:3.
+[^12]: Koranen, Yunus 10:101.
+[^13]: al-Juwaynī, *Kitāb al-Irshād*, i det inledande kapitlet om begrundan (*naẓar*).
+[^14]: Ibn Taymiyya, *ar-Radd ʿalā al-manṭiqiyyīn* (Vederläggningen av logikerna), s. 344–345.

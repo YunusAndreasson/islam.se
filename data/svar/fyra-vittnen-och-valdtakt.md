@@ -1,9 +1,9 @@
 ---
 title: "Krävs fyra vittnen för en våldtäkt i islam?"
 question: "Krävs fyra vittnen för att en våldtäkt ska räknas i islam?"
-description: "Påståendet att ett våldtäktsoffer måste skaffa fyra vittnen är en seglivad myt. Vad kravet gäller, hur en våldtäkt bevisas i klassisk islamisk rätt och var missförståndet kommer ifrån."
+description: "Koranens regel om fyra vittnen gäller den som anklagar någon för otukt. Så dömde Muhammed och de äldre rättslärda i våldtäktsfall, och så gick det till i Pakistan."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "fyra vittnen våldtäkt islam"
   - "krävs fyra vittnen för våldtäkt"
@@ -13,59 +13,80 @@ keywords:
   - "fyra vittnen koranen"
 faq:
   - q: "Måste ett våldtäktsoffer ha fyra vittnen i islam?"
-    a: "Nej. Kravet på fyra vittnen gäller hadd-straffet för frivillig otukt (zinā), inte våldtäkt. Ett offer behöver inga vittnen och bär inget straff."
+    a: "Nej. Regeln om fyra vittnen gäller den som anklagar någon annan för otukt. En kvinna som säger att hon har blivit våldtagen behöver inte skaffa fram fyra vittnen."
   - q: "Straffas en kvinna som blivit våldtagen?"
-    a: "Nej. Klassisk rätt friar den som tvingats; profeten lät straffet enbart drabba gärningsmannen (Jāmiʿ at-Tirmidhī 1454)."
+    a: "De lärda är eniga om att den som har blivit tvingad inte ska straffas. De var däremot oense om vad som skulle gälla när en ogift kvinna blev gravid och inte kunde visa att det hade skett med tvång."
   - q: "Hur bevisas en våldtäkt i islamisk rätt?"
-    a: "Genom bekännelse eller stödjande omständigheter och spår. Saknas det stränga hadd-beviset kan domaren ändå döma genom taʿzīr, straff efter eget omdöme."
+    a: "Genom att gärningsmannen erkänner, genom vittnen eller genom andra spår och omständigheter. Räcker bevisen inte till det fasta straffet kan domaren döma till ett annat straff."
   - q: "Var kommer myten om fyra vittnen ifrån?"
-    a: "Främst från Pakistans Hudood-förordning (1979), som felaktigt blandade ihop våldtäkt med zinā. Den reformerades 2006."
+    a: "Till stor del från Pakistan, där en lag från 1979 gjorde att kvinnor som anmälde våldtäkt kunde fällas för otukt. Våldtäkt flyttades till den vanliga strafflagen 2006."
   - q: "Vad är skillnaden mellan zinā och ightisāb?"
-    a: "Zinā är frivillig otukt; ightisāb är våldtäkt, ett övergrepp genom tvång där bara förövaren är skyldig."
+    a: "Zinā är sex utanför äktenskapet. Ightisāb betyder att ta något med våld och används i dag om våldtäkt, där bara förövaren är skyldig."
 sources:
   - name: "Koranen 24:4"
     url: "https://quran.com/24/4?translations=48"
-  - name: "Jāmiʿ at-Tirmidhī 1454"
+  - name: "Koranen 24:11–13"
+    url: "https://quran.com/24/11-13?translations=48"
+  - name: "Jāmiʿ at-Tirmidhī 1453 och 1454"
     url: "https://sunnah.com/tirmidhi:1454"
   - name: "Sahīh al-Bukhārī 6949"
     url: "https://sunnah.com/bukhari:6949"
-  - name: "Sunan Ibn Mājah 2045"
-    url: "https://sunnah.com/ibnmajah:2045"
+  - name: "Mālik, al-Muwattaʾ, kapitlen om våldtäkt"
+  - name: "Ibn Qudāma, al-Mughnī 9:59 och 9:79–80"
+  - name: "Ibn al-Qayyim, at-Turuq al-hukmiyya 1:53–54"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Straffet för våldtäkt"
     url: "https://islamqa.info/en/answers/72338"
   - name: "Wikipedia – Hudood Ordinances (Pakistan 1979)"
     url: "https://en.wikipedia.org/wiki/Hudood_Ordinances"
   - name: "Wikipedia – Women's Protection Bill (Pakistan 2006)"
     url: "https://en.wikipedia.org/wiki/Women%27s_Protection_Bill"
+  - name: "Wikipedia – Safia Bibi rape case"
+    url: "https://en.wikipedia.org/wiki/Safia_Bibi_rape_case"
+  - name: "Brottsbalk (1962:700), 6 kap. 1 §"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/"
+  - name: "Sunan Ibn Mājah 2045"
+    url: "https://sunnah.com/ibnmajah:2045"
 related:
   - "islams-syn-pa-kvinnan"
   - "vad-ar-sharia"
   - "vad-sager-islam-om-hedersmord"
 ---
 
-**Nej, islam kräver inte fyra vittnen för att en våldtäkt ska räknas.** Kravet på fyra vittnen gäller *hadd*-straffet för frivillig otukt (*zinā*) och drabbar den som falskt anklagar någon för otukt. Våldtäkt är i klassisk islamisk rätt ett eget våldsbrott (*ightisāb*) och kan bevisas på andra sätt. Föreställningen att den som utsatts själv måste skaffa fram fyra vittnen för att bli trodd kommer av att två helt skilda rättsfrågor har blandats ihop.
+**Nej. Koranens krav på fyra vittnen gäller den som anklagar någon annan för otukt, alltså sex utanför äktenskapet.** Den som har blivit våldtagen behöver inte skaffa fram fyra vittnen, och de lärda är eniga om att den som har blivit tvingad inte ska straffas.
 
 ## Varifrån kommer kravet på fyra vittnen?
 
-Regeln har sin grund i Koranen, i sura *an-Nūr*. Den som anklagar en ärbar person för otukt utan att kunna styrka det med fyra vittnen begår själv ett brott, förtal (*qadhf*):
+Regeln står i den tjugofjärde suran och skyddar den som blir utpekad:
 
 > Och de som anklagar ärbara kvinnor [för äktenskapsbrott] och sedan inte visar sig ha stöd av fyra vittnen, straffas med åttio piskrapp och skall i framtiden inte få avge vittnesmål; de har visat grovt trots mot Gud.
 > — Koranen 24:4
 
-Fyra ögonvittnen till själva akten är ett beviskrav som medvetet har satts nästan omöjligt högt, och det skyddar den anklagade. Om anklagelsen inte håller får anklagaren själv åttio piskrapp och förlorar sin trovärdighet som vittne. Versen är från början ett värn mot förtal.
+De fyra ska ha sett själva samlaget. Några verser längre fram handlar suran om ett rykte som hade spritts om Muhammeds hustru ʿĀʾisha. Hon hade falskt pekats ut som otrogen, och Koranen frågar varför ingen hade krävt fyra vittnen av dem som spred ryktet (24:13).
 
 ## Räknas våldtäkt som otukt (*zinā*) i islam?
 
-Nej. Klassiska jurister håller isär *zinā*, som förutsätter samtycke från båda parter, och *ightisāb*, övergrepp genom tvång (*ikrāh*). Fyrvittnesregeln gäller anklagelsen om en gemensam, frivillig handling, inte ett ensidigt angrepp på en annan människa. Alla fyra rättsskolorna (hanafī, mālikī, shāfiʿī och hanbalī) behandlar den tvingade som ett brottsoffer, aldrig som medgärningsman. Att rubricera övergreppet som otukt vore att tvinga offret att bevisa sin egen oskuld.
+Nej, inte för den som har blivit våldtagen. Ibn Qudāma skriver att han inte känner till någon lärd som vill straffa en kvinna som har tvingats (*al-Mughnī* 9:59). Muhammed sade att Gud har förlåtit muslimerna det som de gör av misstag, av glömska eller under tvång (Sunan Ibn Mājah 2045). Förövaren har däremot begått otukt och straffas för det. Mālik, ash-Shāfiʿī och andra krävde dessutom att han skulle betala kvinnan ett belopp som motsvarade hennes brudgåva. Om han använde vapen räknar en del lärda dådet som *hirāba*, ungefär väpnat rån, som straffas ännu hårdare.
+
+I äldre arabiska lagböcker heter det ofta att kvinnan har "tvingats". Det ord som används i dag är *ightisāb*, som betyder att ta något med våld.
 
 ## Måste ett våldtäktsoffer skaffa fyra vittnen?
 
-Nej, och tanken motsägs direkt av profetens egen praxis. Under hans tid våldtogs en kvinna på väg till bönen. Han sade till henne "Gå, Gud har förlåtit dig" och lät straffet drabba gärningsmannen, som steg fram och erkände (Jāmiʿ at-Tirmidhī 1454). Kalifen ʿUmar ibn al-Khattāb dömde likadant och lät prygla och landsförvisa en man som förgripit sig på en kvinna, men lämnade henne ostraffad eftersom hon hade tvingats (Sahīh al-Bukhārī 6949). Principen gäller också mer allmänt. Profeten sade att Gud har förlåtit hans samfund "misstag, glömska och det de tvingats till" (Sunan Ibn Mājah 2045). Ett offer bär därför inget ansvar och behöver inga vittnen för att styrka sin oskuld.
+På Muhammeds tid blev en kvinna överfallen och våldtagen när hon var på väg till bönen. Hon ropade på hjälp, och några män grep en man som hon sedan pekade ut. Muhammed skulle just låta straffa mannen, och i berättelsen nämns inget krav på fyra vittnen. Då steg en annan man fram och erkände att det var han. "Gå, Gud har förlåtit dig", sade Muhammed till kvinnan (Jāmiʿ at-Tirmidhī 1454). I en del versioner avrättades den skyldige. I andra skonades han för att han själv hade erkänt.
+
+När kalifen ʿUmar dömde en slav som hade våldtagit en slavinna lät han piska och förvisa honom. Hon straffades inte, eftersom hon hade blivit tvingad (Sahīh al-Bukhārī 6949).
+
+Det fanns också äldre jurister som inte litade på kvinnans ord. Mālik ansåg att en ogift kvinna som blev gravid och sade att hon hade blivit våldtagen skulle straffas för otukt, om inget tydde på att hon hade tvingats, till exempel att hon hade ropat på hjälp eller kommit hem blödande. Abū Hanīfa och ash-Shāfiʿī ansåg att hon inte skulle straffas. Ibn Qudāma höll med dem och hänvisade till att ʿUmar släppte en gravid kvinna som sade att hon hade blivit tvingad (*al-Mughnī* 9:79–80).
 
 ## Hur bevisas en våldtäkt då?
 
-Med de bevismedel som varje rättssystem använder: gärningsmannens bekännelse eller omständigheter och spår som stöder anklagelsen. Redan klassiska domare vägde in tecken som motstånd, skador och rop på hjälp. I modern rätt tillkommer DNA och rättsläkarintyg. Saknas det stränga *hadd*-beviset (fyra vittnen eller bekännelse) går förövaren ändå inte fri. Domaren dömer då genom *taʿzīr*, straff efter eget omdöme, och kan ålägga honom att betala offret brudgåva (*mahr*) som upprättelse. Vissa jurister räknar grov, väpnad våldtäkt som *hirāba*, brottet att med våld sprida skräck i samhället (Muhammad Sālih al-Munajjid).
+Ibn al-Qayyim, som på 1300-talet skrev en bok om bevis, tog upp fallet med kvinnan på väg till bönen. Den gripne mannen hade setts springa från platsen, han medgav att han hade varit hos henne och hon pekade ut honom. Tillsammans var det starka skäl att misstänka honom, trots att det visade sig vara fel man (*at-Turuq al-hukmiyya* 1:54).
+
+De flesta jurister krävde ändå ett erkännande eller fyra vittnen för det strängaste straffet, som för en gift man var döden. Räckte bevisen inte så långt fick domaren döma till ett annat straff. I dag kan också dna och läkarintyg användas som bevis.
+
+I Sverige krävs inga vittnen. Våldtäkt är enligt lagen sex med någon som inte deltar frivilligt, och straffet är normalt fängelse i minst tre år.
 
 ## Var kommer missförståndet ifrån?
 
-Myten är till stor del en produkt av modern lagstiftning. Pakistans Hudood-förordning från 1979 blandade ihop våldtäkt med *zinā* och kunde i praktiken vända beviskravet mot offret: en kvinna som inte kunde styrka övergreppet riskerade själv att åtalas för otukt. Ordningen kritiserades hårt och mjukades upp genom Protection of Women Act 2006. I västerländsk debatt har den pakistanska tillämpningen ofta framställts som "det islam säger", trots att den klassiska rätt som lagen påstod sig tillämpa har dömt tvärtom i århundraden.
+Till stor del från Pakistan. En lag från 1979 krävde fyra manliga vittnen för att en våldtäktsman skulle få det strängaste straffet, och det kravet hade lagstiftarna hämtat från de äldre juristerna. Samma lag gjorde sex utanför äktenskapet straffbart. En kvinna som anmälde en våldtäkt utan att kunna bevisa den riskerade därför att själv bli dömd. Så gick det för Safia Bibi, som var blind och ogift. Hon blev gravid och dömdes 1983 till tre års fängelse och femton piskrapp, medan de män som hon anklagade friades. Efter protester upphävde en högre domstol domen, men då hade hon redan suttit sex månader i fängelse och fått piskrappen.
+
+År 2006 flyttade parlamentet våldtäkt till den vanliga strafflagen, och en kvinna som inte kan bevisa en våldtäkt ska inte längre dömas för otukt.

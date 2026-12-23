@@ -1,124 +1,67 @@
 ---
 title: "Döm maskinen efter vad den gör"
 publishedAt: "2026-08-29T14:13:28.331Z"
-wordCount: 2222
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1027
 qualityScore: 8.8
-description: "Ingen kan i dag avgöra om en språkmodell upplever något, och ändå låter debatten hela frågan om ansvar hänga på det. Redan al-Shāfiʿī skrev att domaren dömer efter det som syns och lämnar det dolda åt Gud. Det är en bättre grund för krav på maskinerna än gissningar om vad som finns inuti."
+description: "Ett flygbolag hävdade att chattboten fick svara för sig själv. Domare har haft liknande mål förut, om får i en vingård och en kamel som hade lärt sig att äta av andras odlingar."
 category: "Rättvisa"
 imageAlt: "En kvinna i mörkblå hijab och skyddsglasögon granskar en stålring. Genom ringen syns hennes ena öga. Bakom henne står en orange industrirobot."
 imageCaption: "Hon kan inte se in i maskinen, men hon kan se vad den gör."
 ---
-Någon ber en språkmodell om hjälp med ett svårt beslut. Svaret inleds: "Jag är osäker här. Låt mig tänka igenom det steg för steg." Den som läser blir lite rörd. Där inne tycks det finnas någon som tvekar.
+Jake Moffatt i Vancouver förlorade en nära släkting i november 2022 och behövde flyga till Toronto. Moffatt frågade chattboten på Air Canadas webbplats om bolaget hade lägre priser vid dödsfall. Den svarade att det gick att köpa biljetten med en gång och begära rabatten inom nittio dagar, och så gjorde Moffatt. Sedan blev det nej, för på en annan sida på samma webbplats stod det att ingenting betalades ut i efterhand. Bolaget erbjöd en kupong på 200 dollar och lovade att uppdatera chattboten.[^1]
 
-Ingenting i svaret ger fog för känslan, men ingenting vederlägger den heller.
+Moffatt vände sig till den tribunal i British Columbia som prövar småmål. Air Canada svarade att bolaget inte kunde hållas ansvarigt för vad chattboten hade sagt. "I praktiken menar Air Canada att chattboten är en egen juridisk person som ansvarar för sina egna handlingar", skrev Christopher Rivers, som avgjorde målet, i beslutet i februari 2024. "Det är ett anmärkningsvärt påstående."[^2] Bolaget fick betala 650 dollar i prisskillnad, plus ränta och avgifter.
 
-Nästan hela debatten går ut på att slippa den dubbelheten. Antingen är maskinen en skicklig papegoja, eller så är den på väg att bli någon. De två lägren är oense om allt utom en sak: att frågan om insidan måste avgöras innan vi vet vad vi ska kräva av det som talar. Den islamiska rätten börjar i andra änden.
+Om en maskin kan vara en person är annars något som filosofer tvistar om. Här var det ett flygbolag som tog upp det för att slippa betala.
 
-## Det enda vi någonsin haft
+## Får i vingården
 
-Ingen har någonsin sett en annan människas medvetande. Vi sluter oss till det från ansikten, gester, tonfall och framför allt från ord. Victoria Benedictsson lät en av sina gestalter uttrycka misstanken i dess bittraste form: "Orden äro till för att dölja tankarne."[^1] Även när vi tror oss veta något om varandra bygger vetandet på det som syns och hörs.
+Koranen berättar om ett mål som David och hans son Salomo fick döma i. En fårhjord hade tagit sig in på en odling om natten och betat av den.[^3] Enligt Ibn Masʿūd var det en vingård där druvklasarna just hade börjat växa. David dömde att vinodlaren skulle få fåren. Salomo tyckte att han bara skulle få låna dem. Vinodlaren skulle få fårens mjölk, och under tiden skulle fårägaren sköta vingården. När den såg ut som förut skulle de byta tillbaka.[^4]
 
-Filosofin kallar det problemet med andra medvetanden. Den klassiska lösningen är ett analogislut: de egna inre tillstånden hör ihop med det egna beteendet, andra beter sig likadant, alltså har de sannolikt liknande inre tillstånd. Hela slutledningens styrka ligger i att kropparna är lika, med samma nervsystem, samma historia och samma hunger. Den som ser någon annan rycka undan handen från plattan känner det i sin egen. Tar man bort likheten gäller slutledningen inte längre, och då säger den ingenting alls, inte heller att medvetande saknas.
+I Medina hade al-Barāʾ ibn ʿĀzib en kamel som var van att äta av andras odlingar, och till slut tog hon sig in i en trädgård och förstörde den. Profeten ﷺ dömde att den som har en odling ska vakta den om dagen och att den som har djur ska vakta dem om natten. Det som djuren förstör på natten ska deras ägare ersätta.[^5] Så gjorde bönderna redan, förklarar juristen Ibn Qudāma. På dagen släpptes djuren ut för att beta och på natten stängdes de in, och den som hade slarvat med sin del av vakten fick stå för skadan. Al-Layth ibn Saʿd i Egypten gjorde ingen skillnad på dag och natt utan lät ägaren betala. Enligt Abū Ḥanīfa slapp ägaren betala om djuret hade varit ute på egen hand.[^6]
 
-Det visste Alan Turing. Hans test var inget svar på frågan om maskiner kan tänka. Den frågan gick inte att komma åt, och därför bytte han medvetet ut den mot en annan. Han ersatte insidan med en yta som gick att pröva.
+Om ett djur har fått smak för säd och frukt räcker det inte att betala, ansåg Mālik. Då ska det skickas bort och säljas i en trakt där ingenting odlas, och enligt Ibn Ḥabīb ska det ske även om ägaren sätter sig emot det.[^7]
 
-Bytet fungerade länge. I ett förregistrerat trepartstest 2025 samtalade förhörare i fem minuter med en människa och en maskin samtidigt och fick avgöra vem som var vem. En del av maskinerna hade fått en människolik persona att spela.[^2]
+## Hunden som lärde sig galoppera
 
-```chart
-type: bars
-unit: procent
-caption: Andel samtal där förhöraren tog maskinen för människan.
-source: Cameron R. Jones & Benjamin K. Bergen, "Large Language Models Pass the Turing Test", arXiv:2503.23674 (2025), tabell 1
-sourceUrl: https://arxiv.org/abs/2503.23674
-note: 50 procent vore ren gissning. Talen väger samman två deltagargrupper, studenter och en bredare panel.
-data:
-  GPT-4.5 med persona: 73
-  Llama 3.1 med persona: 56
-  Llama 3.1 utan persona: 38
-  GPT-4.5 utan persona: 36
-  ELIZA (1966): 23
-  GPT-4o utan persona: 21
-```
+År 2004 skrev filosofen Andreas Matthias om vem som bär ansvaret för maskiner som lär sig själva. Ett av hans exempel var Sonys robothund Aibo. Hunden kan pröva sig fram och märka att batteriet räcker längre när den galopperar. En dag kommer den farande genom lägenheten och springer på ett barn. Tillverkaren har aldrig lärt den att galoppera, och föräldrarna har bara köpt en leksak. Enligt Matthias vore det orättvist att ställa någon av dem till svars, och våra vanliga begrepp om ansvar räcker då inte till.[^8]
 
-Med personan valdes GPT-4.5 oftare än de verkliga människorna. Utan den föll samma modell ned mot ELIZA. Avståndet säger mer om iscensättning än om maskiner, och den yta som Turing valde skiljer inte längre människa från maskin.
+Al-Barāʾ hade inte heller lärt sin kamel att gå in i trädgårdar, men djurägaren svarar ändå för det som djuren förstör på natten. I november 2026 sade riksdagen ja till en ny produktansvarslag. Från den 1 januari 2027 svarar tillverkaren av ett program för skador som beror på brister i säkerheten, precis som tillverkaren av en brödrost, även om ingen har varit vårdslös. Bland det som en domstol ska ta hänsyn till när den bedömer säkerheten nämns "en förmåga hos produkten att fortsätta lära sig eller förvärva nya egenskaper efter att den har släppts ut på marknaden".[^9] Moffatts 650 dollar hade lagen däremot inte täckt, för den gäller skador på människor, saker och data.
 
-Att tal kan sakna täckning är gammal kunskap. Koranens ord om hycklarna gäller människor, men mekanismen är densamma:
+## Josefs bröder
 
-> När du ser dem behagas du av deras yttre, och när de talar lyssnar du till deras tal.[^3]
+En språkmodell kan skriva "Jag är osäker här, låt mig tänka igenom det steg för steg", och det låter uppriktigt. Forskare på Anthropic lät sin modell Claude räkna ut 36 plus 59 och fick svaret 95. Sedan frågade de hur den hade gjort. Claude svarade att den hade lagt ihop entalen, flyttat upp ettan och sedan tagit tiotalen, som man lär sig i skolan. Forskarna hade samtidigt följt räkningen inuti modellen. Där uppskattade en del av modellen summan till ungefär 92, medan en annan bara räknade ut att sista siffran måste vara en femma. Claude hade "uppenbarligen inte" räknat som den sade, skriver de i sin rapport.[^10]
 
-## Kedjan som inte visar vägen
+På 600-talet kom en kvinna och en man inför domaren Shurayḥ i Kufa, och kvinnan började gråta. Domarens vän al-Shaʿbī satt bredvid. "Den stackaren måste ha blivit orättvist behandlad", sade han. "Shaʿbī", svarade Shurayḥ, "Josefs bröder kom gråtande till sin far om kvällen."[^11] De hade just kastat Josef i brunnen.
 
-En AI-modell är visserligen inte längre någon svart låda. Vikter går att läsa, aktiveringar att kartlägga och kretsar att spåra, och resultaten är anmärkningsvärda. Anthropics forskare kunde visa att en AI-modell som skriver rimmad vers planerar rimordet i slutet av nästa rad innan den skriver orden däremellan. Undertrycker man begreppet "rabbit" byter AI-modellen till ett annat planerat rim, och matar man in "green" skriver den en meningsfull rad som slutar på "green".[^4] Här är orsaken påvisad.
+En domare behöver inte veta vad som rör sig inom folk för att kunna döma mellan dem. Al-Shāfiʿī skriver:
 
-Samma arbete visade något annat. Ombedd att räkna ut cosinus för ett stort tal redovisade AI-modellen en uträkning, men något spår av räknandet gick inte att finna inuti den. Med en felaktig ledtråd arbetade den ibland baklänges från det svar som ledtråden angav och konstruerade mellansteg som ledde dit.
+> När domaren dömer efter det yttre, som har anförtrotts honom, griper han inte efter det inre, som Gud har förbehållit sig.[^12]
 
-Mönstret återkommer i försök där forskare grep in i AI-modellernas redovisade tankekedjor, lade in fel och skrev om dem. Sambandet mellan kedjan och slutsvaret varierade kraftigt, och större, skickligare AI-modeller gav för det mesta mindre trogna redogörelser för sitt eget arbete.[^5] Senare mätningar på AI-modeller som är byggda för att resonera pekade åt samma håll. Claude 3.7 Sonnet nämnde bara i ungefär en fjärdedel av fallen en ledtråd som den faktiskt hade använt, och de otrogna kedjorna tenderade att vara längre än de trogna.[^6]
+Också nämnden i British Columbia gick efter vad som hade skrivits. Chattboten hade lovat en rabatt, och för att döma i saken behövde ingen ta reda på hur den hade kommit på det.
 
-Det ligger nära till hands att anklaga AI-modellen för att ljuga om sig själv. Men den anklagelsen är för billig, för tankekedjan är inget fönster mot insidan. Den är en yta till, framställd av samma maskineri som den första.
+## Ett stycke eld
 
-Forskningsinstitutet METR har invänt att tankekedjor ändå är högst upplysande för tillsyn, även när de inte klarar trohetsproven.[^7] Invändningen är befogad, och den stärker snarast resonemanget. Att en text duger som underlag för granskning är något helt annat än att den vittnar om ett inre. Karin Boye beskrev förhållandet från motsatt håll: "Den objektiva världsbilden, den logiskt-vetenskapliga, är ett gradnät som vi spänner över våra personliga upplevelser."[^8] Nätet är verkligt och nyttigt, men det är inte upplevelsen.
+Den som vinner ett mål och vet med sig att han hade fel får ändå inte ta emot det han har vunnit, fortsätter al-Shāfiʿī, för ingen domare kan göra det förbjudna tillåtet.[^12]
 
-Obekvämt nog gäller något liknande oss själva. Ibn Khaldūn menade att avsikter uppstår ur föreställningar vars ursprung ingen har insyn i:
+Umm Salama har berättat om två män från Medina som kom till Profeten ﷺ. De tvistade om ett gammalt arv, och ingen av dem hade några bevis. "Jag är bara en människa", sade Profeten ﷺ, "och ni kommer till mig med era tvister. Kanske är någon av er bättre än den andre på att lägga fram sin sak, och jag dömer efter vad jag hör. Om jag ger någon av er något som är hans brors ska han inte ta det. Det är ett stycke eld jag ger honom."[^13]
 
-> Varje föreställning som uppkommer i själen har en okänd orsak, ty ingen får insyn i de själsliga tingens begynnelser eller i deras ordningsföljd.[^9]
-
-Också våra egna redogörelser för varför vi gjorde något är efterhandskonstruktioner. Man säger upp sig på tisdagen och har på fredagen ett skäl som låter som om det har funnits hela tiden. Det som skiljer oss från maskinen ligger någon annanstans, och juristerna har gett det ett namn.
-
-## Domaren griper inte efter hjärtat
-
-Al-Shāfiʿī, den islamiska rättsvetenskapens grundläggare, skriver i *al-Umm* om vad en dom egentligen gör:
-
-> När domaren dömer efter det yttre, som har anförtrotts honom, griper han inte efter det inre, som Gud har tagit hand om utan honom. Ingen domare gör något tillåtet eller förbjudet; domen gäller endast det yttre, medan det tillåtna och det förbjudna beror på vad den dömde och den till vars förmån domen gått själva vet.[^10]
-
-Domen över det yttre är inget nödvändigt ont i väntan på bättre insyn. Den är fullständig men avgör ingenting om insidan, som är Guds att döma. Båda domarna är verkliga, men den ena kan inte överklagas till den andra. Domaren har inte misslyckats med att nå hjärtat, för hjärtat låg aldrig inom hans domvärjo.
-
-Maximen brukar återges som "vi dömer efter det yttre och Gud tar hand om det fördolda", och den citeras ofta som profetord. Det är den inte. Ibn Hajar al-ʿAsqalānī bedömde ordalydelsen som *munkar*, Ibn Kathīr fann ingen överföringskedja till den, och formuleringen tycks komma från al-Shāfiʿīs egen penna och först senare ha missförståtts som hadith.[^11] Dess verkliga stöd är ʿUmars ord i Bukhārī: människor bedömdes efter uppenbarelsen medan Profeten ﷺ levde, uppenbarelsen har upphört, och nu dömer vi er efter det som visar sig av era gärningar. En regel om att inte överskrida sin kunskap har alltså själv prövats efter den måttstocken. Det är inget pinsamt för traditionen, som bara gör vad den lär ut.
-
-Ibn Taymiyya hävdar att skillnaden mellan de två domarna "står fast genom mångfaldigt överförda texter och genom känd samstämmighet".[^12] Men hans egen lära går längre. Det yttre är enligt honom ett *lāzim* till det inre, en nödvändig följeslagare, och därför är frånvaron av det yttre ett bevis. Den som ingenting hindrar från att tala kan inte hysa fullkomlig tro inombords och förneka den utåt, och därför säger hans tystnad något. Närvaron bevisar däremot föga, eftersom hycklaren framställer tecknet felfritt.
-
-Människans dolda inre, *bāṭin*, är bundet vid det yttre, och därför betyder det något när tecknen uteblir. AI-modellens utdata är inte bundna vid något inre som vi känner till. Varken närvaro eller frånvaro av tecken ger därför någon information. Vår ovisshet om maskinen är av ett annat slag än den vi lever med om varandra.
-
-## Pennan är lyft från tre
-
-Här finns en befogad invändning: hela apparaten förutsätter en *mukallaf*, en rättsperson som kan bära förpliktelser, och det är en maskin inte. Att flytta över regeln vore ett kategorimisstag.
-
-Men rätten har redan en regel för den som inte kan bära förpliktelser. "Pennan är lyft från tre: den sovande tills han vaknar, barnet tills det når mognad, och den vansinnige tills han återfår sitt förstånd."[^13] Den vansinniges handling är verklig. Skadan är också verklig, och ersättning utgår ur hans egendom. Det som hålls tillbaka är domen över själen. Handlingen tillskrivs honom, skadan ersätts och räkenskapen med hjärtat lämnas därhän.
-
-Maskinen är ingen *majnūn*, ingen vansinnig. Om den vansinnige vet vi att ett inre finns, även om det inte är i ett skick som kan bära förpliktelse. Om maskinen vet vi inte ens det. Ändå går regeln att överföra. Pennan lyfts inte för att någon har granskat den vansinniges hjärta och funnit det otillräckligt. Den lyfts för att domen fäster sig vid det som visar sig: tillståndet, handlingen, skadan. En regel som aldrig frågar efter insidan påverkas inte av hur lite vi vet om den. Den fungerar lika väl på ett tomrum som på ett dolt djup, och det är en sådan regel vi behöver.
-
-Ytan får ändå inte läsas slarvigt, och den klassiska processen höll sig aldrig enbart till den. *Qarāʾin*, indicier, är erkända bevismedel. Juristerna tvistade om huruvida domaren får döma på sin egen kunskap, och Ibn Qayyim ägnade ett helt verk åt hur en domare läser tecken. En domare märker när svaret på en viss fråga kommer för fort. Han ska läsa ytan så noga han kan men aldrig kalla sin läsning för en bekännelse. Det han har är *qarāʾin*, inte *iqrār*, erkännande. Strindberg citerade Talmud: "Om du vill lära känna det osynliga så observera ytterst noga det synliga."[^14] Satsen förutsätter ändå att det finns något osynligt som det synliga kan peka mot.
-
-## Krav utan svar om insidan
-
-En grupp medvetandeforskare, bland dem Chalmers, Bengio och Birch, har föreslagit att beteendeproven överges. I stället härleder de kännetecken ur gängse medvetandeteorier och prövar dem mot hur systemen är byggda. Deras analys tyder på att inget nuvarande system uppfyller villkoren men också på att inga uppenbara tekniska hinder står i vägen för system som gör det.[^15] Att metoden alls behöver konstrueras är ett erkännande av att utdata inte kan avgöra saken.
-
-Anthropic startade våren 2025 ett forskningsprogram om AI-modellernas eventuella välfärd och konstaterade att det saknas vetenskaplig samstämmighet om huruvida dagens eller morgondagens system kan ha upplevelser som förtjänar etisk hänsyn.[^16] Att ett företag uttalar sig om sin egen produkts moraliska ställning bör tas för vad det är, åt båda hållen. Men i sak är hållningen den enda hederliga, för ingen vet.
-
-Slutsatsen stör båda lägren: eftersom insidan inte kan avgöras får den inte heller vara en förutsättning. Steget är inte självklart, och man kan invända att osäkerhet snarare manar till försiktighet. Men en förutsättning måste gå att fastställa, annars styr den ingenting. Den som bygger sin norm på en oavgjord insida bygger den i själva verket på ett antagande som fanns med från början. Det gäller den som kräver rättigheter: "den kanske lider, alltså ställning". Det gäller också den som vill ha ansvarsfrihet: "det är bara statistik, alltså inga hårda krav". Båda utgår från en avgjord metafysik som ingen har. Koranen säger: "De flesta av dem följer inte annat än antaganden. Men antaganden kan aldrig ersätta sanningen på något sätt."[^17]
-
-Juristernas ordning klarar sig utan sådana antaganden. Handlingen tillskrivs, skadan ersätts och räkenskapen med hjärtat lämnas därhän. Mer än så behövs inte för att reglera dessa system: en dom som binder fullt ut efter förmåga, utdata och följd, och som tiger om insidan. Den som har fått ett felaktigt besked behöver ingen utredning av vad AI-modellen kände när den gav det.
-
-Hjalmar Söderberg lät en skollärare säga till sina elever att det inte tillhör dem "att afgöra, hvarken nu eller när ni bli stora, om en människa hör till de fulla eller de tomma axen. Sådant kan en människa aldrig riktigt veta om en annan. Det vet bara Gud."[^18] Skolläraren stannar vid den gränsen. Juristerna gjorde den till ett arbetssätt.
-
-Meningen står kvar på skärmen: "Jag är osäker här." Om någon menade den får vi inte veta, och det låg aldrig inom vår domvärjo att avgöra. Vad vi ska kräva av det som talar har aldrig hängt på det svaret, varken när det gäller maskinen eller när det gäller varandra.
+De två männen började gråta och sade till varandra: "Min rätt är din." "När ni nu har gjort så", sade Profeten ﷺ, "så dela, och försök att träffa rätt. Dra sedan lott, och förlåt varandra."[^14]
 
 ---
 
-[^1]: Victoria Benedictsson, *Modern: En berättelse*.
-[^2]: Cameron R. Jones & Benjamin K. Bergen, "Large Language Models Pass the Turing Test", arXiv:2503.23674 (2025). Två förregistrerade, slumpmässiga trepartstest på oberoende deltagargrupper.
-[^3]: Koranen, Hycklarna (al-Munāfiqūn) 63:4.
-[^4]: Anthropic, "Tracing the thoughts of a large language model" (2025).
-[^5]: Anthropic, "Measuring Faithfulness in Chain-of-Thought Reasoning" (2023). Den omvända skalningen, att större modeller ger mindre trogna redogörelser, gällde de flesta av de undersökta uppgifterna.
-[^6]: Anthropic, "Reasoning Models Don't Always Say What They Think" (2025). Sambandet mellan längd och otrohet är statistiskt: de otrogna kedjorna var längre, inte tvärtom.
-[^7]: METR, "CoT May Be Highly Informative Despite Unfaithfulness" (augusti 2025).
-[^8]: Karin Boye, *Språket bortom logiken*.
-[^9]: Ibn Khaldūn, *Muqaddimah*, avsnittet om handlingens orsaker i det synliga. Övers. från arabiskan.
-[^10]: al-Shāfiʿī, *al-Umm*, kapitlet om domarens dom. Övers. från arabiskan.
-[^11]: Bedömningen gäller formuleringen *naḥnu naḥkumu bi-l-ẓāhir wa-Allāh yatawallā al-sarāʾir*; se hadithkritikernas behandling hos Ibn Hajar al-ʿAsqalānī och Ibn Kathīr. Sakinnehållet stöds av ʿUmar ibn al-Khaṭṭābs uttalande i Sahih al-Bukhari, Kitāb al-Shahādāt. al-Ghazālī återger satsen som rättsregel i *al-Munqidh min al-Ḍalāl*.
-[^12]: Ibn Taymiyya, *Kitāb al-Īmān*. Övers. från arabiskan. Läran om det yttre som *lāzim* utvecklas i samma verk, i vederläggningen av jahmiyyas tes att fullkomlig inre tro kan bestå jämte yttre förnekelse.
-[^13]: Sunan Abi Dawud, Kitāb al-Ḥudūd, nr 4403.
-[^14]: August Strindberg, *Svarta fanor: Sedeskildringar från sekelskiftet*.
-[^15]: Patrick Butlin, Robert Long, Eric Elmoznino, Yoshua Bengio, Jonathan Birch, David Chalmers m.fl., "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness", arXiv:2308.08708; publicerad i bearbetad form i *Trends in Cognitive Sciences* (2025). Preprinten är den version som varit tillgänglig för denna text.
-[^16]: Anthropic, forskningsprogrammet om *model welfare*, lanserat i april 2025; refererat i TechCrunch 24 april 2025.
-[^17]: Koranen, Jona (Yūnus) 10:36.
-[^18]: Hjalmar Söderberg, *Martin Bircks ungdom*.
+[^1]: Ashley Belanger, "Air Canada must honor refund policy invented by airline's chatbot", *Ars Technica*, 16 februari 2024. Biljetterna hade kostat 1 640 kanadensiska dollar.
+[^2]: *Moffatt v. Air Canada*, 2024 BCCRT 149, citerad hos Barry Sookman, "Moffatt v. Air Canada: A Misrepresentation by an AI Chatbot", 16 februari 2024: "In effect, Air Canada suggests the chatbot is a separate legal entity that is responsible for its own actions. This is a remarkable submission."
+[^3]: Koranen, al-Anbiyāʾ 21:78–79.
+[^4]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 5:355. I en version från Ibn ʿAbbās får vinodlaren också lammen.
+[^5]: *Sunan Abī Dāwūd* 3:323, kapitlet om djur som förstör andras gröda. Även Mālik, *al-Muwaṭṭaʾ*, kapitlet om djur som har vant sig vid att beta på odlad mark. Kedjan är bruten i flera versioner, men enligt Ibn ʿAbd al-Barr har de lärda i Hijaz godtagit den.
+[^6]: Ibn Qudāma, *al-Mughnī* 9:188. Mālik, al-Shāfiʿī och Aḥmad följer hadithen om al-Barāʾs kamel. Abū Ḥanīfa stöder sig på en annan, "den skada som ett djur vållar ersätts inte".
+[^7]: al-Qurṭubī, *al-Jāmiʿ* 11:317–318.
+[^8]: Andreas Matthias, "The responsibility gap: Ascribing responsibility for the actions of learning automata", *Ethics and Information Technology* 6 (2004), s. 175–183. Exemplet med Aibo står på s. 176–177.
+[^9]: Prop. 2026/27:12, En ny produktansvarslag, 2 kap. 2–3 §§. Riksdagen biföll förslaget den 25 november 2026 (betänkande 2026/27:CU4).
+[^10]: Jack Lindsey m.fl., "On the Biology of a Large Language Model", *Transformer Circuits Thread*, Anthropic (2025), avsnittet om addition. Modellen var Claude 3.5 Haiku.
+[^11]: Ibn al-Qayyim, *al-Ṭuruq al-ḥukmiyya* 1:24. Om bröderna: Koranen, Yūsuf 12:15–16.
+[^12]: al-Shāfiʿī, *al-Umm* 6:213, inledningen till Kitāb al-aqḍiya. Citat från arabiska och engelska är översatta för den här texten.
+[^13]: *Ṣaḥīḥ al-Bukhārī* nr 2680 och *Ṣaḥīḥ Muslim* nr 1713. Att det sades till två män som tvistade om ett arv framgår av *Sunan Abī Dāwūd* 3:328 och av Ibn Kathīr, *Tafsīr* 2:404.
+[^14]: *Sunan Abī Dāwūd* 3:328, kapitlet om när en domare dömer fel.

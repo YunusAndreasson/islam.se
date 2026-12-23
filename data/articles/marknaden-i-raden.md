@@ -1,134 +1,87 @@
 ---
 title: "Ska moskén tala om hur du ska rösta?"
 publishedAt: "2026-09-18T18:42:56.565Z"
-wordCount: 2875
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1244
 qualityScore: 8.7
-description: "Veckan efter valet anklagades moskéerna från två håll för att ha styrt väljarna. Traditionen förbjuder inte politik i moskén, och Profetens ﷺ moské var styrelsens säte. Gränsen går vid marknadernas tumult, och varningen för det står i samma hadith som befaller raka rader."
+description: "I svenska kyrkor lästes stulna hästar upp från predikstolen, medan Profeten ﷺ inte ville höra talas om en bortsprungen kamel. Efter valet i höstas gällde frågan en lista med partier vid moskéns dörr."
 category: "Samhälle"
 imageAlt: "Två män står axel mot axel i böneraden, den ene i gul varseljacka och den andre i mörk kavaj."
 imageCaption: "Före fredagsbönen sluter sig raden."
 ---
-Innan bönen började gick Guds sändebud ﷺ genom raderna, från den ena ändan till den andra, och strök över deras axlar och bröst.[^1] Så minns al-Barāʾ ibn ʿĀzib det. Abū Masʿūd al-Anṣārī minns handen på skuldrorna och orden som följde med den:
+As-Sāʾib ibn Yazīd stod i Profetens ﷺ moské i Medina när han träffades av en liten sten. Han såg sig om. Det var kalifen, ʿUmar ibn al-Khaṭṭāb, som hade kastat den. Han ville ha två män hämtade. De visade sig vara från Ṭāʾif. "Hade ni varit från staden hade jag straffat er", sade ʿUmar till dem. "Ni höjer era röster i Guds sändebuds ﷺ moské."[^1]
 
-> Stå jämnt och var inte oense, då blir era hjärtan oense. Låt de förståndiga och kloka bland er stå närmast mig, sedan de som följer dem, sedan de som följer dem.[^2]
+Det var rösterna han inte ville ha i moskén, inte politiken. Den hörde hemma där. Där knöts fanorna före fälttågen, skriver Ibn Taymiyya, där utsågs befälhavare och ombud, och där samlades muslimerna hos Profeten ﷺ för det som angick dem "i deras religion och deras värld".[^2] När Abū Bakr blev vald till kalif var ett av skälen att han hade fått leda bönen under Profetens ﷺ sista sjukdom. "Guds sändebud ﷺ godtog honom för vår religion", resonerade följeslagarna, "ska vi då inte godta honom för vår värld?"[^3]
 
-Än i dag brukar imamen vända sig om före bönen och säga *istawū*, stå jämnt. Ordet är så välbekant att knappt någon hör det.
+Den som vill hålla valet utanför moskén med argumentet att religion och politik är skilda saker får alltså ingen hjälp från Medina.
 
-## Anklagelser från två håll
+## Listan utanför dörren
 
-Fredagen den 18 september, fem dagar efter valet, var utgången avgjord, men landet hade ännu ingen regering. Då sade Jimmie Åkesson inför pressen:
+Veckan efter valet i september blev svenska moskéer utpekade från två håll. Jimmie Åkesson sade att Vänsterpartiet och Socialdemokraterna hade "varit väldigt bra på att mobilisera de islamistiska rösterna",[^4] och strax före valet hade han talat om att motståndarna mobiliserade i moskéer.[^5] Mikail Yüksel, som just hade avgått som ledare för Partiet Nyans efter ett dåligt val, menade att moskéer "indirekt" hade uppmanat folk att rösta på Miljöpartiet och Vänsterpartiet. De skulle ha gjort det genom att sätta upp resultatet av en undersökning utanför dörren, där alla som kom ut fick se det. "Nästan alla moskéer har haft den", sade Yüksel om listan.[^6]
 
-> Mycket tyder på att Vänsterpartiet kanske primärt, men också Socialdemokraterna, har varit väldigt bra på att mobilisera de islamistiska rösterna som tidigare hade andra partier att rösta på men nu har valt att rösta på Vänsterpartiet och möjligen Socialdemokraterna.[^3]
+Undersökningen var gjord av organisationen Mosaiq, som hade gett riksdagspartierna betyg från minus två till plus två efter hur bra eller dåliga de var för "muslimskt liv". Miljöpartiet och Vänsterpartiet hamnade överst. Ett fortsatt Tidöstyre kallades "ett direkt existentiellt hot mot muslimskt liv i Sverige".[^7] Yüksel pekade ut Malmö och Göteborg men nämnde ingen enskild moské. Hans tidigare partikamrat Hassan Khan påstod ungefär detsamma, och även Khans nya parti hade förlorat.[^8]
 
-Redan i valrörelsens sista vecka hade han sagt att partierna på andra sidan mobiliserade i moskéer.[^4] Anklagelsen gäller väljarna och deras skäl, men också moskéerna. De pekades dessutom ut från motsatt håll.
+Det som går att belägga är beskedligare. I Rosengårdsmoskén i Malmö uppmanade imamen i sin fredagspredikan församlingen att gå och rösta, och utanför stod valambassadörer som tillsammans talade sju språk. Något parti nämns inte i SVT:s reportage.[^9] Uppsala moské höll valskola. Göteborgs moské gjorde en egen valkompass, med frågor om bland annat hijab och religiösa friskolor.[^10] I den fick besökaren åtminstone svara själv.
 
-Dagen efter valet påstod Mikail Yüksel, ledare för Partiet Nyans, i 100.se att "moskéer har indirekt uppmanat folk att rösta på Miljöpartiet och Vänsterpartiet". Han beskrev en enkät som rangordnade partierna efter hur muslimvänliga de var, med de två i topp: "Nästan alla moskéer har haft den. Alla moskéer nästan i Malmö och i Göteborg."[^5] Samma fredag som Åkesson talade återgav 100.se ett inlägg av Hassan Khan, som har lämnat Nyans och nu sitter i Visionpartiets styrelse: "Flera muslimska organisationer och moskéer främjade indirekt MP och V som de 'mest muslimvänliga' partierna."[^6]
+## Den röda kamelen
 
-Det är påståenden, inte belägg. De kommer från konkurrenter till de utpekade partierna, och båda männens partier förlorade valet. Ingen moské namnges, det framgår inte vem som har gjort enkäten, och inget svar från någon moské återges.
+En man ställde sig en gång upp efter bönen i Medina och frågade om någon hade sett till en röd kamel. "Måtte du inte finna den", svarade Profeten ﷺ. "Moskéerna byggdes för det som de byggdes för."[^11]
 
-Påståendena räcker inte till någon dom. Men de väcker en fråga, och den är lika befogad även om det är valets förlorare som har ställt den. Om en moské gjorde så, var det då fel?
+I en svensk kyrka hade han fått hjälp. I augusti 1796 fick församlingen i S:t Karins utanför Åbo, som då låg i Sverige, höra från predikstolen om en häst som hade stulits på stadens betesmark, en tio år gammal blekbrun vallack med bokstäverna A.P. på framhovarna.[^12] Enligt 1686 års kyrkolag skulle allt som kungen och hans tjänstemän ville ha sagt läsas upp i kyrkan. Prästerna klagade, men församlingarna ville ha det kvar, för någon annan nyhetsförmedling fanns inte.[^13] Den 1 juli 1942 upphörde uppläsningarna i huvudsak.[^14]
 
-Det som är belagt ser annorlunda ut. Vid Rosengårdsmoskén i Malmö drev Islamiska förbundet kampanjen "Din röst gör skillnad", med valambassadörer och hjälp på sju språk, och i fredagspredikan uppmanade imamen församlingen att rösta. SVT:s reportage om kampanjen nämner inget parti.[^7] Uppsala moské höll valskola. Göteborgs moské hade valambassadörer i Hammarkullen och gjorde tillsammans med studieförbundet Sensus en egen valkompass, med frågor om bland annat hijab och religiösa friskolor. Enligt SVT betonar kampanjerna att de är partipolitiskt oberoende.[^8]
+Kamelens ägare hade inte ljugit, och han hade ingenting att sälja. Hans ärende var bara hans eget, och rummet var allas. Al-Nawawī har tagit med hadithen i samma kapitel som historien om stenen, tillsammans med texter om dem som köpslår, grälar och höjer rösten i moskén.[^15]
 
-Reportaget säger inte vad Göteborgskompassen gjorde med svaren, och ingenting knyter den till enkäten som Yüksel beskrev. Men en kompass och en rangordning är olika redskap. En kompass frågar vad man anser om till exempel hijab och religiösa friskolor. Redan urvalet lär visserligen ut vilka frågor som väger tyngst, men svaren ger väljaren själv. En rangordning har på förhand bestämt svaret.
+## Var tionde
 
-## Vilka som står i raden
+Partier väcker också oenighet. I augusti frågade Novus, på uppdrag av tidskriften Fokus, muslimska väljare hur de tänkte rösta. Underlaget var litet. En stor majoritet svarade Socialdemokraterna eller Vänsterpartiet, men omkring var tionde svarade Sverigedemokraterna.[^16] En imam som berättar från predikstolen vilket parti man ska rösta på kan räkna med att några av dem som sitter framför honom tänker rösta på ett annat.
 
-Fredagen efter valet ställde sig de bedjande i rader till *jumuʿa* i landets moskéer. Hur de hade röstat vet ingen exakt, och de mått som finns mäter olika saker. I augusti frågade Novus på uppdrag av Fokus väljare som själva uppgav att de var muslimer. De var 2,6 procent av de svarande, ett litet underlag, och valforskaren Henrik Ekengren Oscarsson tyckte att talen såg höga ut. En stor majoritet svarade Socialdemokraterna eller Vänsterpartiet. Men omkring var tionde svarade Sverigedemokraterna, och knappt fyra procent Moderaterna, Kristdemokraterna eller Liberalerna.[^9]
+De kan inte säga emot. "Om du säger 'var tyst' till din granne medan imamen predikar på fredagen har du själv pratat strunt", sade Profeten ﷺ.[^17] Abū ad-Dardāʾ frågade en gång mannen bredvid när den sura som lästes i predikan hade uppenbarats. Han fick inget svar. Efter bönen sade grannen att det enda Abū ad-Dardāʾ hade fått ut av fredagen var sitt eget prat, och Profeten ﷺ gav grannen rätt.[^18] Undantag har förekommit. En beduin reste sig mitt i predikan och bad Profeten ﷺ om regn, och det började regna innan Profeten ﷺ hade stigit ned.[^19] Men beduinen bad om hjälp och sade inte emot. På ett torgmöte kan man bua eller gå hem. Går man hem från fredagspredikan har man gått från fredagsbönen.
 
-SVT:s vallokalsundersökning mäter något annat, väljare med utomeuropeisk bakgrund, och det är inte detsamma som muslimer. Bland dem röstade drygt en fjärdedel på Tidöpartierna.[^10] I raden står också de som inte röstade alls.
+Det finns lärda som är mildare. År 2011 fick webbplatsen Islamweb frågan om man får göra valpropaganda för ett muslimskt parti i moskéerna. Svaret blev ja, så länge propagandan är fri från lögn och förtal och gör mer nytta än skada. Leder den däremot till "gräl och tvister, med sorl, söndring och oenighet bland de bedjande" ska moskéerna skyddas från den.[^20] Som stöd anförs vad Profeten ﷺ sade när raderna ställdes upp till bön: "Akta er för marknadernas tumult."[^21] Oense om vilket parti man ska rösta på är muslimer i Sverige redan, enligt Novus siffror.
 
-Mer än så säger siffrorna inte, men enligt alla mått som finns är raden blandad. En imam som från predikstolen pekar ut ett parti talar till en församling där en del röstade på ett annat.
+## Ett existentiellt hot
 
-## Där fanorna knöts
+En imam som tror att Mosaiq har rätt om Tidöpartierna kan svara att det här är finkänslighet på fel ställe. Hans församlings framtid i landet står på spel, och så skulle han stå där och tala om rättvisa i allmänhet?
 
-Det svar som ligger närmast till hands är att politik inte hör hemma i moskén. Men så ser inte traditionen på saken. Ibn Taymiyya beskriver Profetens ﷺ moské så här:
+Allmän behöver han inte vara. Hijab, skolor, medborgarskap och folkmordet i Gaza angår församlingen både i dess religion och i dess värld, och om dem får han säga precis vad han tänker. Men att rekommendera ett parti är att gå i god för det, och det är enligt Koranen ingenting man gör gratis:
 
-> Imamernas platser och ummans samlingsplatser var moskéerna. Profeten ﷺ grundade sin välsignade moské på gudsfruktan: i den fanns bönen, läsningen, åminnelsen, undervisningen och predikningarna; i den fanns styrelsen, där knöts fanorna och standaren, där utsågs befälhavarna och ombuden, och där samlades muslimerna hos honom för det som angick dem i deras religion och deras värld.[^11]
+> Den som ingriper i och stöder en god sak får dela dess [goda följder], och den som ingriper i och stöder en orättfärdig sak får bära [en del av] ansvaret för dess [onda följder].[^22]
 
-Ibn Khaldūn räknar ämbetet att leda bönen som det högsta av kalifatets ämbeten, högre än kungadömet självt, och beviset hämtar han hos följeslagarna. Under Profetens ﷺ sista sjukdom hade Abū Bakr lett bönen. När det sedan skulle avgöras vem som skulle styra drog följeslagarna sin slutsats av bönen: "Guds sändebud ﷺ godtog honom för vår religion – ska vi då inte godta honom för vår värld?"[^12]
+Ett parti är många saker på en gång. Vänsterpartiet, som låg i topp på Mosaiqs lista, vill inte ha några religiösa friskolor, och det var Mosaiq självt kritiskt mot.[^7] En väljare kan ställa det mot partiets hållning i Palestinafrågan, bestämma sig bakom valskärmen och sedan stå för sitt val. Säger imamen partiets namn från predikstolen har han gått i god för hela programmet, och det i allas namn.
 
-I vår tid har frågan också ställts uttryckligen om val. En fatwa från Islamweb, daterad den 22 december 2011, tar upp valpropaganda för ett muslimskt parti i moskéerna och förbjuder den inte i sig. Är propagandan fri från lögn, förtal och annat förbjudet, tjänar den sanningen och muslimernas nytta och väger skadan inte tyngre än nyttan, så finns det inget hinder.[^13] Det är en enskild fatwa och inget uttryck för enighet bland samtida lärda. Men den som vill stänga ute allt tal om val från moskén har den emot sig.
+Att man bör rösta kan moskén gärna säga, och varför. Partierna kan den bjuda in en vardagskväll, när det bjuds på kaffe och vem som helst får begära ordet. Khan klagade på att moskéerna bara ville ha partier som redan hade mandat till sina debatter.[^8] Det går att ändra på till nästa val.
 
-Om Profetens ﷺ moské var styrelsens säte, och om en fatwa inte ens förbjuder valpropaganda, varför skulle då en moské inte få peka ut det parti som den tror tjänar muslimerna bäst? Att moskén får tala om det som angår muslimerna i deras värld står fast, men det finns en gräns.
+## I smädelsernas ställe
 
-## Marknadernas tumult
+Predikstolen har varit partisk förr. Under umayyaderna smädades ʿAlī ibn Abī Ṭālib, den fjärde kalifen, i fredagspredikan, uppger historikern al-Suyūṭī. När ʿUmar ibn ʿAbd al-ʿAzīz blev kalif år 717 avskaffade han bruket och skrev till sina ståthållare att de skulle göra detsamma. I smädelsernas ställe läste han en vers:
 
-Fatwan har nämligen en andra del. Om valpropagandan åtföljs av "gräl och tvister, med sorl, söndring och oenighet bland de bedjande", så "måste moskéerna skyddas och hållas rena från den".[^14] Som belägg anför fatwan en välkänd hadith i en form som sällan hörs. ʿAbdullāh ibn Masʿūd bevarade samma ord om vilka som ska stå närmast Profeten ﷺ, men i hans version slutar de med en varning:
+> GUD befaller att rätt och rättvisa skall råda [människor emellan och befaller dem] att göra gott och att vara givmilda mot de närmaste, och Han förbjuder alla skamlösa handlingar och allt som strider mot rimlighet och förnuft och allt som innebär en kränkning av andras rätt.[^23]
 
-> … och akta er för marknadernas tumult.[^15]
-
-Vad *hayshāt al-aswāq* är förklarar an-Nawawī, så som fatwan återger honom: marknadernas sammanblandning, dispyter och gräl, höjda röster, sorl och söndring. Det är torget där var och en ropar ut sitt eget pris och ingen hör grannen.
-
-Gränsen går alltså inte mellan religion och politik, där den svenska debatten brukar dra den, utan mellan böneraden och marknaden. Den står i samma hadith som ligger bakom imamens *istawū*, fast i en annan följeslagares version.
-
-Hur mycket som räknas till marknaden framgår av *Riyāḍ aṣ-ṣāliḥīn*. Där samlar an-Nawawī flera saker under en rubrik: att tvista i moskén, att höja rösten där, att efterlysa bortsprungna djur och att köpslå. Under rubriken står Profetens ﷺ ord: "Den som hör en man efterlysa ett bortsprunget djur i moskén ska säga: Må Allah ﷻ inte ge det tillbaka åt dig – ty moskéerna byggdes inte för detta."[^16] Mannen som efterlyser sitt djur säljer ingenting, men han ropar ut ett enskilt ärende i hela församlingens rum och släpper på så sätt in marknaden.
-
-Den gränsen upprätthölls också i den moské som var styrelsens säte. En dag träffades as-Sāʾib ibn Yazīd av en liten sten där. Det var ʿUmar ibn al-Khaṭṭāb som hade kastat den, eftersom han ville att as-Sāʾib skulle hämta två män. De var från Ṭāʾif. "Hade ni varit från staden hade jag straffat er", sade ʿUmar. "Ni höjer era röster i Guds sändebuds ﷺ moské."[^17] Kalifen hade sin plats i moskén, men höjda röster hörde inte hemma där.
-
-## Grannen vid axeln
-
-Abū Bakr, som i Ibn Khaldūns berättelse gick från att leda bönen till att styra, var en man som hela raden redan hade stått bakom. Moskén i Medina kunde vara styrelsens säte eftersom den tillhörde hela umman och inte ägdes av någon fraktion. Traditionen skiljer mellan *jamāʿa* och *tafarruq*, gemenskap och splittring, mellan att stå kvar i raden och att flytta sig ett steg för att slippa stå bredvid någon.
-
-Var gränsen går anger Ibn Taymiyya i ett svar om sin tids *futuwwa*-brödraskap och deras ledare, "partiets huvudman". Ett sådant parti är något annat än ett riksdagsparti, men principen är allmän:
-
-> Är de samlade kring det Allah ﷻ och Hans sändebud ﷺ befallt, utan tillägg och utan avdrag, är de troende, med de troendes rättigheter och skyldigheter. Men har de lagt till eller dragit ifrån – som att hålla på dem som gått in i deras parti, vare sig de har rätt eller fel, och vända sig bort från dem som inte gått in, vare sig dessa har rätt eller fel – då hör det till den splittring som Allah ﷻ och Hans sändebud ﷺ fördömt. Ty Allah ﷻ och Hans sändebud ﷺ befallde gemenskap och samdräkt och förbjöd splittring och oenighet.[^18]
-
-Att samlas är alltså ingen splittring i sig. Splittringen har två kännetecken: partiskheten, *taʿaṣṣub*, då man håller på de sina oavsett rätt och fel, och bortvändandet, *iʿrāḍ*, från dem utanför. Båda är sådana tillägg och avdrag som Ibn Taymiyya talar om. Allah ﷻ har befallt rättvisa, men inget riksdagsparti. Valet mellan partierna är en vägning av nytta mot skada, så som fatwan själv beskriver den, och två troende kan väga olika utan att någon av dem har lämnat något som befallts. Den som från predikstolen gör sin vägning till församlingens hållning har lagt något till det raden samlas kring.
-
-Ett parti har medlemmar och utomstående, men i moskén står alla i samma rad. Att peka ut ett parti från predikstolen är att ta ställning i en politisk fråga, men det gör också grannen vid axeln till en utomstående.
-
-Gränsen blir därför snävare här än i fatwan, men den dras med fatwans eget villkor. Fatwan förbjuder valpropaganda som skapar oenighet bland de bedjande, och frågan den besvarade gällde ett muslimskt parti i ett samhälle med muslimsk majoritet. I en svensk moské, där raden enligt alla mått är blandad, går oenigheten att förutse, och då gäller förbudet redan innan någon har hunnit väga nytta mot skada.
-
-## Förordets börda
-
-Om den som talar för någon annan säger Koranen:
-
-> Den som lägger ett gott förord får en del av det, och den som lägger ett ont förord får bära en del av det.[^19]
-
-Enligt Mujāhid, en av de tidigaste koranuttolkarna, gäller versen människors förord för varandra, deras *shafāʿa*. Ibn Kathīr följer den läsningen: den som verkar för något som leder till gott får del i det, och den som verkar för något som leder till ont bär en börda av det.[^20] Det vet den som har gått i god för någon och sedan fått stå till svars för vad den andre gjorde.
-
-Versen nämner ingen predikstol, men steget dit är kort. Ett förord för ett parti gäller hela dess program, också de delar som strider mot det Allah ﷻ befallt, och den som förordar bär sin del av det. En privatperson som gör det talar för sig själv. Från predikstolen ges förordet i hela församlingens namn, också grannens.
-
-## Vad imamen får säga
-
-Mycket är ändå tillåtet från predikstolen. Imamen får lära församlingen att väga: vilka frågor som är viktigast, vad rättvisa kräver och att man svarar för sin röst. Han får uppmana till deltagande och samla församlingen kring det som angår den i dess religion och dess värld. Ett möte där partierna svarar på församlingens frågor ligger närmare bilden av moskén som ummans samlingsplats än en rangordning gör, eftersom församlingen då väger själv. Även ett sådant möte lyder under fatwans villkor, och när samtalet blir gräl har marknaden kommit in.
-
-Däremot får han inte peka ut vilket parti som väger tyngst, för där börjar marknaden. Ämnet är lika politiskt i båda fallen, men när ett parti pekas ut delas raden upp i dem som fick rätt och dem som inte fick det. Den som röstade annorlunda knyter skorna i hallen efteråt utan att se upp.
-
-## En gammal svensk form
-
-Lewi Pethrus, pingströrelsens ledare och grundare av tidningen Dagen, var 1964 en av initiativtagarna till Kristen Demokratisk Samling, ett parti som växte fram ur frikyrkornas värld.[^21] I Svenska kyrkans val ställer flera riksdagspartier upp med egna nomineringsgrupper. Jämförelsen med moskén haltar, för en väckelserörelse som bildar ett eget parti, eller partier som ställer upp i kyrkans val, är något annat än en församling som från predikstolen förordar ett riksdagsparti. Men den gäller vad Sverige tål. Här är frågan vad moskén är till för.
-
-## Raden efter valet
-
-Nästa fredag vänder sig imamen om före bönen och säger *istawū*. Det är ett av moskéns mest vardagliga ord, och svaret finns i det. Profeten ﷺ band det yttre vid det inre: det som skiljer i raden skiljer hjärtana, även när det som skiljer är en valsedel. Grannen som röstade annorlunda står redan vid axeln, och raden ska rätas från den ena ändan till den andra, med honom i den.
-
-Abū Masʿūd hade själv känt handen över sin skuldra, och han levde länge efter Profeten ﷺ. När han återgav orden för dem som kom efter lade han till en egen mening. Profetens ﷺ ord var befallningar. Tillägget är en iakttagelse, och om den stämmer avgörs i varje ny rad, också i raden efter valet:
-
-> I dag är ni mer oense.[^22]
+Al-Suyūṭī skrev på 1400-talet och tillägger att versen ännu lästes i predikan.[^24] Så är det än i dag. I många moskéer är den det sista imamen läser innan han stiger ned för att leda bönen.
 
 ---
 
-[^1]: Sunan an-Nasāʾī nr 811, från al-Barāʾ ibn ʿĀzib: كان رسول الله ﷺ يتخلل الصفوف من ناحية إلى ناحية يمسح مناكبنا وصدورنا. Alla översättningar från arabiska är gjorda för den här texten.
-[^2]: Ṣaḥīḥ Muslim, Kitāb aṣ-ṣalāt, bāb taswiyat aṣ-ṣufūf, nr 432 (Fuʾād ʿAbd al-Bāqīs numrering), från Abū Masʿūd al-Anṣārī: كان رسول الله ﷺ يمسح مناكبنا في الصلاة ويقول: استووا ولا تختلفوا فتختلف قلوبكم، ليلني منكم أولو الأحلام والنهى، ثم الذين يلونهم، ثم الذين يلونهم.
-[^3]: TV4, 18 september 2026, https://www.tv4.se/artikel/20kMM7oj64MUWidAvY0fRn/akesson-v-och-s-har-mobiliserat-islamistiska-roester
-[^4]: SVT, 11 september 2026, intervju med Jimmie Åkesson efter partiledarnas slutdebatt.
-[^5]: 100.se, 14 september 2026, https://www.100.se/artiklar/samtal/yueksel-moskeer-uppmanade-att-roesta-v-och-mp. Ingen moské namnges, och inget svar från någon moské återges.
-[^6]: Inlägg på X, återgivet i 100.se, 18 september 2026, https://www.100.se/artiklar/analys/avhoppare-ger-yueksel-raett-om-moskepaverkan. Inte heller här namnges någon moské, och inget svar återges.
-[^7]: SVT Skåne, 5 september 2026, https://www.svt.se/nyheter/lokalt/skane/rosengardsmosken-i-malmo-uppmanar-forsamlingsbor-att-ga-och-rosta
-[^8]: SVT Väst, 10 september 2026, uppdaterad 15 september, https://www.svt.se/nyheter/lokalt/vast/moskeer-mobiliserar-infor-valet-forsta-gangen-sa-manga-pratar-om-att-rosta
-[^9]: Novus för Fokus, publicerad 24 augusti 2026, https://www.fokus.se/nyheter/ny-matning-s-och-v-far-80-procent-bland-muslimska-valjare/. Bland svarande som uppgav att de var muslimer: S 61,6, V 18,7, SD 10,4, MP 4,9, M 2,1, KD 1,5 och L 0,2 procent.
-[^10]: SVT:s vallokalsundersökning Valu 2026. Bland väljare med utomeuropeisk bakgrund fick de rödgröna partierna 70 procent och Tidöpartierna 27 procent.
-[^11]: Ibn Taymiyya, *Majmūʿ al-fatāwā*, band 35, i avsnittet om kalifatet och kungadömet: وكانت مواضع الأئمة ومجامع الأمة هي المساجد … وفيه السياسة وعقد الألوية والرايات وتأمير الأمراء وتعريف العرفاء، وفيه يجتمع المسلمون عنده لما أهمهم من أمر دينهم ودنياهم.
-[^12]: Ibn Khaldūn, *al-Muqaddima*, avsnittet om kalifatets religiösa ämbeten: فأما إمامة الصلاة فهي أرفع هذه الخطط كلها وأرفع من الملك بخصوصه … ارتضاه رسول الله ﷺ لديننا أفلا نرضاه لدنيانا.
-[^13]: Islamweb, fatwa nr 169873, حكم الدعاية الانتخابية للأحزاب في المساجد ("Om valpropaganda för partier i moskéer"), 27 muḥarram 1433 / 22 december 2011, https://www.islamweb.net/ar/fatwa/169873/. Den tillåtande delen återges här i sammandrag.
-[^14]: Samma fatwa: فالدعاية الانتخابية إن اقترنت بالخصومات والنزاعات ووقوع اللغط والفتنة والخلاف بين المصلين، فيجب صيانة المساجد وتنزيهها عنها.
-[^15]: Ṣaḥīḥ Muslim, Kitāb aṣ-ṣalāt, nr 432, från ʿAbdullāh ibn Masʿūd: ليلني منكم أولو الأحلام والنهى ثم الذين يلونهم (ثلاثاً) وإياكم وهيشات الأسواق. Abū Masʿūds och Ibn Masʿūds versioner är två skilda berättarkedjor under samma nummer. An-Nawawīs förklaring ur *Sharḥ Ṣaḥīḥ Muslim*, så som fatwan återger den: اختلاطها والمنازعة والخصومات وارتفاع الأصوات واللغط والفتن.
-[^16]: Ṣaḥīḥ Muslim, Kitāb al-masājid, nr 568, från Abū Hurayra: من سمع رجلاً ينشد ضالة في المسجد فليقل: لا ردها الله عليك، فإن المساجد لم تبن لهذا. An-Nawawī, *Riyāḍ aṣ-ṣāliḥīn*, kapitlet om att det är ogillat att tvista i moskén och höja rösten där, att efterlysa bortsprungna djur och att köpa, sälja och hyra ut.
-[^17]: Ṣaḥīḥ al-Bukhārī, Kitāb aṣ-ṣalāt, nr 470, från as-Sāʾib ibn Yazīd, återgiven av an-Nawawī i *al-Majmūʿ sharḥ al-Muhadhdhab*: لو كنتما من أهل البلد لأوجعتكما، ترفعان أصواتكما في مسجد رسول الله ﷺ.
-[^18]: Ibn Taymiyya, *Majmūʿ al-fatāwā*, band 11, "Faṣl fī maʿnā lafẓ al-fatā", i ett svar om futuwwa-gruppernas "partiets huvudman" (رأس الحزب): فإن كانوا مجتمعين على ما أمر الله به ورسوله من غير زيادة ولا نقصان فهم مؤمنون لهم ما لهم وعليهم ما عليهم، وإن كانوا قد زادوا في ذلك ونقصوا مثل التعصب لمن دخل في حزبهم بالحق والباطل والإعراض عمن لم يدخل في حزبهم سواء كان على الحق والباطل فهذا من التفرق الذي ذمه الله تعالى ورسوله، فإن الله ورسوله أمرا بالجماعة والائتلاف ونهيا عن التفرقة والاختلاف.
-[^19]: Koranen, an-Nisāʾ 4:85: مَّن يَشْفَعْ شَفَاعَةً حَسَنَةً يَكُن لَّهُ نَصِيبٌ مِّنْهَا ۖ وَمَن يَشْفَعْ شَفَاعَةً سَيِّئَةً يَكُن لَّهُ كِفْلٌ مِّنْهَا. Översättningen följer arabiskan nära.
-[^20]: Mujāhid: نزلت في شفاعات الناس بعضهم لبعض. Återgivet av Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm*, om 4:85, som läser versen i dess allmänna mening. Aṭ-Ṭabarī återger också Mujāhids ord i *Jāmiʿ al-bayān*, men föredrar själv att läsa versen i ljuset av uppmaningen till strid i 4:84.
-[^21]: *Svenskt biografiskt lexikon*, artikeln "Lewi Pethrus", där Pethrus kallas en av många initiativtagare till partiet.
-[^22]: Ṣaḥīḥ Muslim nr 432, se not 2. Abū Masʿūds tillägg: فأنتم اليوم أشد اختلافاً.
+[^1]: Ṣaḥīḥ al-Bukhārī, nr 470.
+[^2]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 35:39. Översättningarna från arabiska är gjorda för den här texten.
+[^3]: Ibn Khaldūn, *al-Muqaddima*, avsnittet om kalifatets religiösa ämbeten (*Tārīkh* 1:219).
+[^4]: TV4, 18 september 2026, https://www.tv4.se/artikel/20kMM7oj64MUWidAvY0fRn/akesson-v-och-s-har-mobiliserat-islamistiska-roester. Han sade att "mycket tyder på" det.
+[^5]: SVT, 11 september 2026, intervju med Jimmie Åkesson efter partiledarnas slutdebatt.
+[^6]: 100.se, 14 september 2026, https://www.100.se/artiklar/samtal/yueksel-moskeer-uppmanade-att-roesta-v-och-mp.
+[^7]: "Rapport: MP och V bäst för 'muslimskt liv'", 100.se, https://www.100.se/artiklar/analys/rapport-mp-och-v-baest-foer-muslimskt-liv, om Mosaiqs analys "Val 2026 och muslimskt liv" från augusti 2026. Om friskolorna skriver Mosaiq där att Vänsterpartiets förslag "får avsevärda effekter på muslimskt liv".
+[^8]: Hassan Khan i ett inlägg på X, återgivet i 100.se, 18 september 2026, https://www.100.se/artiklar/analys/avhoppare-ger-yueksel-raett-om-moskepaverkan. Han sitter i styrelsen för Visionpartiet. Inte heller han namnger någon moské.
+[^9]: SVT Skåne, 5 september 2026, https://www.svt.se/nyheter/lokalt/skane/rosengardsmosken-i-malmo-uppmanar-forsamlingsbor-att-ga-och-rosta
+[^10]: SVT Väst, 10 september 2026, uppdaterad 15 september, https://www.svt.se/nyheter/lokalt/vast/moskeer-mobiliserar-infor-valet-forsta-gangen-sa-manga-pratar-om-att-rosta
+[^11]: Ṣaḥīḥ Muslim, nr 569, från Burayda, i *Riyāḍ aṣ-ṣāliḥīn* 1:475.
+[^12]: "Senaste nytt från predikstolen", I grevens tid, https://igrevenstid.fi/abotexter/senaste_nytt_fran_predikstolen/.
+[^13]: Gudrun Sandén, "Kulturskatten i Låssa och Håbo Tibble kyrkor", 2010, https://www.ukforsk.se/lokalhist/kungorel-lassa-habo-tibble.htm.
+[^14]: "Kungörelseläsandets avskaffande", *Svensk Juristtidning* 1942, s. 443.
+[^15]: al-Nawawī, *Riyāḍ aṣ-ṣāliḥīn* 1:474–475.
+[^16]: Novus för Fokus, publicerad 24 augusti 2026, https://www.fokus.se/nyheter/ny-matning-s-och-v-far-80-procent-bland-muslimska-valjare/. Bland svarande som uppgav att de var muslimer: S 61,6, V 18,7, SD 10,4, MP 4,9, M 2,1, KD 1,5 och L 0,2 procent.
+[^17]: Ṣaḥīḥ al-Bukhārī, nr 934, från Abū Hurayra.
+[^18]: al-Nawawī, *al-Majmūʿ sharḥ al-Muhadhdhab* 4:443, där hadithen bedöms som *ṣaḥīḥ*. Grannen var Ubayy ibn Kaʿb. Enligt al-Nawawī räknar Mālik, Abū Ḥanīfa och Aḥmad det som förbjudet att tala under predikan, medan den gängse uppfattningen bland shafiiterna är att det inte är direkt förbjudet.
+[^19]: Ṣaḥīḥ al-Bukhārī, nr 933, från Anas ibn Mālik.
+[^20]: Islamweb, fatwa nr 169873, "Om valpropaganda för partier i moskéer", 22 december 2011, https://www.islamweb.net/ar/fatwa/169873/. Det är en enskild fatwa och inget uttryck för enighet bland samtida lärda.
+[^21]: Ṣaḥīḥ Muslim, nr 432, från ʿAbdullāh ibn Masʿūd. Al-Nawawī förklarar uttrycket med blandning, dispyter, gräl och höjda röster, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 4:156.
+[^22]: Koranen, an-Nisāʾ 4:85.
+[^23]: Koranen, al-Nahl 16:90.
+[^24]: al-Suyūṭī, *Tārīkh al-khulafāʾ*, kapitlet om ʿUmar ibn ʿAbd al-ʿAzīz. Han anger ingen källa, och hur utbrett bruket var är omtvistat.

@@ -1,114 +1,74 @@
 ---
 title: "Ljusa blå natt"
 publishedAt: "2026-01-03T12:00:00.000Z"
-wordCount: 1826
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1078
 qualityScore: 8.7
-description: "Hjalmar Söderbergs doktor Glas får ingen ro i den ljusa midsommarnatten. I Koranen dras dagen av natten som ett skinn, och mörkret som blir kvar är till för människans vila. Ibn Qayyim lärde att varje stund dessutom har sin egen uppgift."
+description: "Doktor Glas kan inte sova på midsommarnatten, och orsaken är en annan midsommarnatt tio år tidigare. Koranen frågar vem som skulle ge oss mörker att vila i om dagen aldrig tog slut."
 category: "Själen"
 ---
-Hjalmar Söderberg gav 1905 sin doktor Glas en mening som sedan dess har hört ihop med den svenska midsommarnatten:
+I den tjugoåttonde suran får Meckas avgudadyrkare en fråga som blir svårare att vifta bort ju längre norrut den ställs:
 
-> Midsommarnatt, ljusa blå natt, du var ju dock förr så lätt och luftig och yr, hvarför ligger du nu som en ångest öfver mitt bröst?[^1]
+> Säg: "Vad tror ni? Om Gud lät dagen råda över er utan avbrott till Uppståndelsens dag, vem är den gud - utom Gud - som kan ge er mörker, så att ni får vila?"[^1]
 
-Raden har oftast lästs som en mans sorg över en natt som har förlorat sin magi. Men det är ljuset som plågar honom. Det suddar ut gränsen mellan dag och natt, och då försvinner också den vila som gränsen skyddar.
+I Mecka är natten över tio timmar lång också när den är som kortast. I Stockholm är solen borta i knappt fem och en halv timme vid midsommar, och den hinner aldrig så långt under horisonten att det blir riktigt mörkt.[^2] Ibn Kathīr (omkring 1300–1373), som bodde i Damaskus, fick föreställa sig hur en dag utan slut skulle vara. Folk skulle slita ut sig på allt de hade att göra, skriver han. En natt utan slut vore inte bättre, för då skulle folk tröttna och känna sig instängda.[^3]
 
-## Sömnlösa sommarnätter
+## Tio år just i natt
 
-Oscar Levertin (1862–1906), Söderbergs samtida, kände ett liknande obehag inför sommarnatten:
+Den 23 juni sitter doktor Glas vid sitt fönster ovanför kyrkogården vid Klara kyrka i Stockholm och skriver dagbok. Han är 33 år och sover dåligt. Folk skulle kanske ha mindre förtroende för sin läkare om de visste hur dåligt, tror han. Så slutar anteckningen:
 
-> Min korta sommars långa nätter med timmar glödande som eld, med ensamhet så bäsk som etter och längtan aldrig tillfredsställd.[^2]
+> Midsommarnatt, ljusa blå natt, du var ju dock förr så lätt och luftig och yr, hvarför ligger du nu som en ångest öfver mitt bröst?[^4]
 
-Levertins smärta har en riktning, för han längtar efter något. Ångesten hos Glas saknar föremål, och han skriver mest för att få tiden att gå: "Jag skrifver för att röra min hand, min tanke rör sig af sig själf; skrifver för att döda en sömnlös timme."[^3]
+Lösryckt låter det som allmänt vemod. I Hjalmar Söderbergs roman från 1905 kommer meningen efter flera sidor om en annan midsommarnatt, på en morbrors lantställe. Glas gick genom skogen med en flicka. När hon snubblade på en rot räckte han henne handen, och sedan gick de hand i hand fast vägen blev jämn. De satt vid ett bål tills de andra hade gått. De dansade, och de kysstes bakom en syrenhäck när solen bröt fram. Att de skulle ses nästa dag och sedan hela livet tog båda för givet. Nästa dag regnade det. Några dagar senare läste han i tidningen att hon hade drunknat, och om nätterna såg han för sig hur folk kom i en båt och drog upp henne med en dragg.
 
-Enligt modern sömnforskning stör ihållande ljus den dygnsrytm som skiljer vakenhet från vila.[^4] Det förklarar sömnlösheten men inte hela ångesten.
+"Det är tio år sedan dess, tio år just i natt, och ännu i dag blir jag sjuk och galen när jag tänker på detta."[^4]
 
-Också Strindberg kände den. I *Inferno* beskriver han den sömnlösa natten som ett möte med det osynliga:
+Över ljuset klagar han inte. Felet med natten är att den ser ut som den gjorde då, och "alltid väcker du upp det minnet igen", säger han till den.
 
-> Solen skiner, vardagslivet går sin gilla gång, arbetarnas buller stämmer sinnena till glädje. [...] Men om natten falla tystnaden och ensligheten över en, övermodet skingras, hjärtat slår hörbart och bröstet beklämmes.[^5]
+## Ett ur utan visare
 
-Strindbergs fruktan är religiös, och det som plågar honom har ett ansikte. Den trösten har inte Glas. Hans natt är tom.
+I augusti får han syn på en gammal silverboett i en urmakares fönster. Verket är utslitet och visarna är borta, och han köper den som den är. Han ska ha den till de piller med cyankalium som han en gång har gjort i ordning åt sig själv, och den ska ligga i västfickan som pendang till den riktiga klockan. Urtavlan påminner honom om "ansiktet hos en död".[^5]
 
-## Natten i Koranen
+Ibn Qayyim (1292–1350) skriver i *Madārij al-Sālikīn* om människans tid, det korta stycke som ligger mellan det som har varit och det som kommer. Den som ägnar sig åt det förflutna eller framtiden förlorar stunden han har. När nästa stund kommer är han upptagen då också, och till slut har han förlorat dem alla.[^6] En människas tid är hennes liv, står det i en annan av hans böcker, och den som har slösat bort den får den aldrig tillbaka.[^7]
 
-I Koranen har natten en uppgift. Om Gud heter det: "Han är klyvaren av gryningen och har gjort natten för vila och solen och månen för tideräkning."[^6] Ordet för vilan är *sakan*, som också betyder stillhet. I suran *Yā Sīn* blir bilden kroppslig: "Ett tecken för dem är natten; Vi drar undan dagen ur den och då sveps de i mörker."[^7]
+"Ja, åren gingo, och lifvet drog mig förbi", skriver Glas.[^4] Han kunde ha varit Ibn Qayyims skolexempel. Men det är hårt sagt om någon som ser en drunknad flicka framför sig när han blundar. Profeten ﷺ grät när hans lille son Ibrāhīm låg för döden, och när någon förvånade sig över tårarna svarade han att de var barmhärtighet.[^8] Den som sörjer slösar inte bort sin tid. Åren då ingenting hände är en annan sak.
 
-Det arabiska verbet *naslakh* betyder att dra bort eller flå av, och det våldsamma i ordet hörs fortfarande. Ibn Kathīr (ca. 1300–1373) förtydligar bilden med en profettradition om när gränsen är passerad: "När natten anländer från detta håll och dagen drar sig undan från det hållet och solen har gått ned".
+## Handen under kinden
 
-Också nattsömnen hör till tecknen: "Och till Hans tecken hör er sömn om natten och att ni under dagen söker Hans goda."[^8]
+Ibn Qayyim har också skrivit om sömn. I *Zād al-Maʿād* finns ett kapitel som kunde vara skrivet av en husläkare. Där står hur man bör ligga för matsmältningens skull, varför man inte ska sova halvt i sol och halvt i skugga och hur Profeten ﷺ gjorde: i säng tidigt, på höger sida, ibland med handen under kinden, på en skinnbädd stoppad med palmfiber. När halva natten hade gått steg han upp och bad. Han sov inte mer än han behövde, och han nekade sig inte heller den sömn han behövde.[^9]
 
-Men den gräns som i Koranen är ett tecken från Gud löses upp i midsommarnattens ljus, och Glas blir kvar i ett nu som varken börjar eller slutar.
+En av Profetens ﷺ följeslagare, Muʿādh ibn Jabal, fick en gång frågan hur han brukade läsa Koranen. Han svarade med att beskriva sin natt. Han sov en del av den, steg upp och läste i bönen, och han räknade med lön från Gud för sömnen precis som för läsningen.[^10]
 
-## Tidens fånge
+Den som sover kan inte vakta sig själv. Han liknar en död, skriver Ibn Qayyim, och någon annan måste vaka över kroppen och själen så länge. Därför lärde Profeten ﷺ ut vad man ska säga när man har lagt sig:
 
-Den andalusiske teologen Ibn Ḥazm (d. 1064) beskrev redan på 1000-talet hur tiderna går över i varandra: "När det kommande anländer blir det som nyss var nu till det förflutna, och de förenas."[^9] Förflutet, nu och framtid ser ut som tre skilda tider men är en och samma punkt i rörelse.
+> Gud, jag har överlämnat min själ åt Dig, vänt mitt ansikte till Dig, anförtrott Dig min sak och sökt stöd hos Dig, av längtan till Dig och av fruktan för Dig. Det finns ingen tillflykt från Dig och ingen räddning utom hos Dig.[^11]
 
-"Lifvet är kort, men timmarne äro långa", antecknar Glas,[^10] och den som har legat sömnlös vet att det stämmer. Mot slutet erkänner han: "Mig gick lifvet förbi."[^11] Han tänker, iakttar och skriver, han planerar till och med ett mord, och ändå lever han hela tiden utanför sin egen tid.
+Orden är inget sömnmedel. Också den som läser dem kan bli liggande med öppna ögon och se en båt och en dragg. Dör du i natt, fortsatte Profeten ﷺ, så dör du i den tro du är skapad till, och lever du när det blir morgon har du fått en belöning.[^11] Han sade ingenting om att man måste ha sovit däremellan.
 
-## Att vara sin tids barn
+När Profeten ﷺ själv gick till sängs tackade han Gud för mat, dryck och tak över huvudet. Sedan tänkte han på de andra: "Hur många finns det inte som ingen sörjer för och ingen ger skydd!"[^12]
 
-I *Madārij al-Sālikīn* utvecklade Ibn Qayyim (1292–1350) en hel lära om tiden, och han byggde den på ett äldre arv. Imām al-Shāfiʿī (d. 820) lär ha sagt att det mest värdefulla han lärde sig av sufierna var att "tiden är ett svärd: antingen skär du den eller skär den dig".[^12] Ibn Qayyim nöjer sig inte med talesättet.
+## Oktober
 
-*Waqt* betyder ögonblick, eller den tid man lever i. Hos Ibn Qayyim står ordet för vad stunden kräver, den plikt och det tillstånd som hör till just den. Den som söker Gud är *ibn waqtihi*, sin tids barn, och går aldrig utöver den uppgift som nuet ger honom. Han ber i gryningen, arbetar medan det är ljust och vilar när det är mörkt.[^13]
+Glas har ingen att tala med. I september går han gatorna runt och undrar om han ska söka upp den kvinna han älskar och berätta allt, för han härdar inte ut "att ensam veta hvem jag är".[^13] Vid det laget har han förgiftat hennes man med ett av pillren. Han står på gatan utanför hennes hus och ser att det lyser, men han går inte upp.
 
-Den som är upptagen av det förflutna och det kommande förlorar nuet. Varje gång ett nytt nu kommer griper han efter det som var och det som ska bli, tills alla hans stunder har runnit ut.[^14]
+I Koranen får frågan om den ändlösa dagen sitt svar i versen efter: "I Sin nåd skapade Han för er natten och dagen, så att ni skall ha en tid för vila […]."[^14]
 
-Trehundra år senare skrev Pascal, som inte kände till Ibn Qayyim: "Vi håller oss aldrig till det närvarande. Vi irrar i tider som inte är våra och tänker inte på den enda som tillhör oss."[^15] De beskriver samma flykt men förklarar den olika. Enligt Pascal flyr vi nuet därför att det är tomt och i sig outhärdligt, enligt Ibn Qayyim därför att vi inte ser vad det innehåller.
-
-Glas är fången i minnet av en ungdom som aldrig blev vad den lovade och i väntan på en framtid som han inte tror på. Dagboken pendlar ständigt mellan de två, och varje stund glider honom ur händerna medan han antecknar den. "Lif, jag förstår dig inte", bekänner han.[^16] Men *waqt* kräver något annat än att man förstår.
-
-Det som krävs är närvaro. Ibn Qayyim talar om *nūr al-murāqabah*, den vaksamma närvarons ljus, som slocknar när tiden förspills.[^17] Ljuset utanför blir outhärdligt först för den som saknar riktning inom sig.
-
-## Tiden utan ram
-
-Søren Kierkegaard kallade ångesten "frihetens svindel", den yrsel som griper den som stirrar ned i sina möjligheter.[^18] Det stämmer på Glas. Kierkegaards väg ut ur förlamningen är *trossprånget*, men vad människan ska göra med sin tid när hon har landat säger han inte. Hos Ibn Qayyim har varje ögonblick sin plats och sin uppgift.
-
-Människans tid är enligt honom hennes liv, det som hennes eviga tillvaro formas av.[^19][^20] Dit hör stillheten efter gryningsbönen, *fajr*, men också ordet vid bordet och steget tillbaka från ilskan.
-
-Glas har ingenting att hålla sig i utanför sitt eget jag. Han kan inte vara sin tids barn, eftersom hans tid saknar uppgift. Den bara pågår, utan böner som delar in dygnet, utan *fajr* som ger morgonen fäste och utan kvällsbönen, *ʿishāʾ*, som ger natten djup. Midsommarnattens ljus liknar hans inre tillstånd, en enda obruten dag som aldrig viker för natten.
-
-Koranen säger att "i skapelsen av himlarna och jorden och i växlingen mellan natt och dag finns sannerligen tecken för dem som har förstånd".[^21] Den ordningen ger tiden mening. Utan den är dygnet tomt, hur ljust det än är.
-
-## Natten som nåd
-
-Ibn al-Jawzī (d. 1201) skrev att "förspilld tid är den största förlusten".[^22] Det kan låta som en uppmaning att vara effektiv, men i sammanhanget handlar det om att dröja vid varje ögonblick, vare sig uppgiften är bön, arbete, vila eller tystnad. I Koranens ordning är natten dessutom dagens villkor, för utan mörker finns ingen gryning.
-
-"Från mörker till mörker", konstaterar Glas.[^23] Mellan födelsens mörker och dödens följer *waqt* på *waqt*, och vart och ett har sin mening för den som kan ta emot den.
-
-"Stillastående och förblifvande är oss icke gifvet", skriver han också.[^24] Men det är en sak att ryckas med av tiden utan fotfäste och en annan att som en *sālik*[^26] vandra genom stationerna med vaken blick.
-
-## Den blå nattens fråga
-
-Kvar är frågan från midsommarnatten: *hvarför ligger du nu som en ångest öfver mitt bröst?*
-
-Koranen svarar med en bild. Dagen dras undan ur natten, mörkret sveper in människan, och där får hon den vila som hon skapades för.
-
-*Var din tids barn*, manar Ibn Qayyim.[^25] Det gäller den här stunden, i ljus eller mörker, med den plikt som hör till den.
+Den 7 oktober gör Glas sin sista anteckning. Natten är då nästan tretton timmar lång i Stockholm. "Då jag vaknade i morse", skriver han, "trodde jag först att det hade snöat".[^15]
 
 ---
 
-[^1]: Hjalmar Söderberg, *Doktor Glas* (1905), dagboken 23 juni.
-[^2]: Oscar Levertin, *Legender och visor* (1891).
-[^3]: Söderberg, *Doktor Glas*, dagboken 12 augusti.
-[^4]: Om ljusets inverkan på melatoninproduktion och dygnsrytm, se t.ex. iForm, "Psykolog: 'Sommardepression ger en känsla av förlust'" (2024).
-[^5]: August Strindberg, *Inferno* (1897), kap. XII.
-[^6]: Koranen, al-Anʿām 6:96.
-[^7]: Koranen, Yā Sīn 36:37.
-[^8]: Koranen, al-Rūm 30:23.
-[^9]: Ibn Ḥazm, *al-Taqrīb li-Ḥadd al-Manṭiq*.
-[^10]: Söderberg, *Doktor Glas*, dagboken 14 augusti.
-[^11]: Söderberg, *Doktor Glas*, dagboken 7 september.
-[^12]: al-Shāfiʿīs ord om sufierna återges av Ibn Qayyim al-Jawziyyah i *Madārij al-Sālikīn* (De vandrandes stationer), avsnittet om *waqt*.
-[^13]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, avsnittet om *waqt* (tidens station).
-[^14]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, avsnittet om *waqt*.
-[^15]: Blaise Pascal, *Pensées* (1670), fragment 172 (Lafuma-numrering).
-[^16]: Söderberg, *Doktor Glas*, dagboken 17 juni.
-[^17]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, avsnittet om *murāqabah* (medveten närvaro).
-[^18]: Søren Kierkegaard, *Begrebet Angest* (1844).
-[^19]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, avsnittet om *waqt*.
-[^20]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ*.
-[^21]: Koranen, Āl ʿImrān 3:190.
-[^22]: Ibn al-Jawzī, *Ṣayd al-Khāṭir*.
-[^23]: Söderberg, *Doktor Glas*, dagboken 2 oktober.
-[^24]: Söderberg, *Doktor Glas*, dagboken 12 augusti.
-[^25]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, avsnittet om *waqt*.
-[^26]: *Sālik* (vandrare) betecknar den som medvetet vandrar de andliga stationerna mot Gud. Ibn Qayyims *Madārij al-Sālikīn* – De vandrandes stationer – är det mest kända verket i genren.
+[^1]: Koranen, al-Qaṣaṣ 28:72.
+[^2]: Tiden mellan solnedgång och soluppgång vid sommarsolståndet, beräknad för Meckas och Stockholms breddgrader. I Stockholm står solen då som lägst drygt sju grader under horisonten. Riktigt mörkt blir det först vid arton.
+[^3]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 6:251–252, till Koranen 28:71–73.
+[^4]: Hjalmar Söderberg, *Doktor Glas* (Albert Bonniers förlag, 1905), dagboken 23 juni.
+[^5]: Söderberg, *Doktor Glas*, dagboken 10 juli och 10 augusti.
+[^6]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn* (De vandrandes stationer) 3:124, avsnittet om *waqt*, tid.
+[^7]: Ibn Qayyim al-Jawziyya, *al-Dāʾ wa-l-Dawāʾ* (Sjukdomen och botemedlet), s. 156.
+[^8]: Ṣaḥīḥ al-Bukhārī, nr 1303.
+[^9]: Ibn Qayyim al-Jawziyya, *Zād al-Maʿād* 4:219–223.
+[^10]: Ṣaḥīḥ al-Bukhārī, nr 4341–4342 och 4344. Det var Abū Mūsā al-Ashʿarī som frågade. De två var då utsända till var sin del av Jemen.
+[^11]: Ṣaḥīḥ al-Bukhārī, nr 7488. Ibn Qayyims förklaring står i *Zād al-Maʿād* 4:223–224. Bönen är förkortad på slutet, och översättningen är gjord för den här texten.
+[^12]: Ṣaḥīḥ Muslim, nr 2715. Översättningen är gjord för den här texten.
+[^13]: Söderberg, *Doktor Glas*, dagboken 20 september.
+[^14]: Koranen, al-Qaṣaṣ 28:73.
+[^15]: Söderberg, *Doktor Glas*, dagboken 7 oktober.

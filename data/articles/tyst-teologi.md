@@ -1,90 +1,74 @@
 ---
 title: "Tyst teologi"
 publishedAt: "2026-03-04T12:00:00.000Z"
-wordCount: 1071
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1238
 qualityScore: 8.7
-description: "I ett persiskt bokmåleri kan man möta ett helt hov av människor. I moskéns bönerum söker sig blicken till en tom nisch i väggen. Den visar åt vilket håll man ska be."
+description: "Moskéns tomma vägg brukar förklaras med bildförbudet. I hadithsamlingarna handlar det lika mycket om en mantel, ett förhänge och en blick som fastnar."
 imageAlt: "En rad män står axel mot axel i bön i en liten moské, sedda bakifrån, och imamen står ensam framför dem i en tom nisch i den vita väggen. Den låga vintersolen kastar deras skuggor högt upp på väggen, som i övrigt är helt kal."
 imageCaption: "Väggen är tom. De enda gestalterna på den är skuggorna av dem som ber."
 category: "Koranen"
 ---
-I en katedral kan besökaren följa en berättelse från det ena fönstret till det andra. En gestalt som nyss syntes i en glasmålning återkommer kanske som skulptur i en nisch.
+Abū Jahm fick tillbaka sin present. Han hade gett Profeten ﷺ en syrisk mantel av ylle med ett mönster i, och Profeten ﷺ hade den på sig när han bad. Sedan skickade han hem den till givaren och bad att få en annan av hans mantlar, en grövre sort utan mönster. "Den distraherade mig nyss i bönen", förklarade han. Han hade sett på mönstret en enda gång.[^1]
 
-I moskén söker sig blicken också till nischen. Den är tom.
+Al-Nawawī, som kommenterade berättelsen på 1200-talet, tror inte att Abū Jahm tog illa upp. Så gör man bara med en god vän, menar han, och vännen blev säkert glad över att få byta. Bönen gällde också, för det gör den även när tankarna far i väg. Sedan drar han en slutsats om något som inte nämns i berättelsen. När mönstret på en mantel kan störa Profetens ﷺ egen bön bör man inte heller smycka moskéns vägg eller nischen i den, som visar riktningen mot Mecka och som alla i rummet har framför sig.[^2]
 
-Det vore lätt att dra slutsatsen att den muslimske konstnären aldrig fick avbilda en människa.
+Att nischen är tom brukar förklaras med bildförbudet, och det räcker en bit. ʿĀʾisha hade en gång hängt upp ett förhänge med figurer på. Profeten ﷺ rev ned det och sade att de som försöker efterlikna Guds skapelse får det strängaste straffet på uppståndelsens dag. Av tyget blev det kuddar.[^3] Hadither av det slaget är skälet till att man inte ser profeter eller änglar på väggen i en moské. Men på Abū Jahms mantel fanns bara ett mönster, och det var ändå för mycket. Om ett annat förhänge hos ʿĀʾisha sade Profeten ﷺ att hon skulle ta bort det, "för dess bilder dyker hela tiden upp för mig i bönen".[^4]
 
-Den som bläddrat i en bok med persiska eller mogulska miniatyrer vet hur mycket omsorg konstnärerna kunde ägna en enskild gestalt. Figurativa motiv förekom också i palatsen.[^1]
+## Rött och gult
 
-Vad är det då med just bönerummet som gör att bilden får ge vika?
+Någon lära om den tomma väggen finns knappast i trosböckerna. Den ligger utspridd i kapitlen om bönen, bland kläder, mattor och gardiner. När ʿUmar ibn al-Khaṭṭāb lät bygga om moskén i Medina sade han: "Skydda folk från regnet, men akta dig för rött och gult, så att du inte frestar dem."[^5] Aḥmad ibn Ḥanbal, som en av de fyra rättsskolorna är uppkallad efter, ville inte ha något alls upphängt i böneriktningen, inte ens ett exemplar av Koranen. Han ville inte heller att något skulle skrivas på väggen. Den som ber kunde råka börja läsa.[^6]
 
-## Ljusets nisch
+Skrift finns det gott om i moskéer ändå. Uppe i kupolen står inte sällan versen om nischen:[^7]
 
-En av Koranens mest kommenterade verser handlar om ljus:
+> GUD ÄR himlarnas och jordens ljus. Hans ljus kan liknas vid en nisch där en lykta står. Lyktan är [omsluten] av glas och glaset lyser med en stjärnas glans.[^8]
 
-> Allah är himlarnas och jordens ljus. Liknelsen om Hans ljus är en lykta i vilken det finns en lampa. Lampan är omgiven av glas. Glaset är som om det var en starkt skimrande stjärna. Den är tänd med olja från ett välsignat träd – ett olivträd – som varken stått enbart östligt eller västligt. Dess olja lyser nästan utan att ha rörts av eld. Ljus över ljus![^2]
+Al-Ghazālī skrev en hel bok om den versen. Lampan i liknelsen är hos honom förståndet och glaset föreställningsförmågan. Nischen är sinnena, eftersom ljuset kommer in i människan genom flera öppningar: ögonen, öronen, näsborrarna.[^9]
 
-Versen därefter talar om platsen: "Det finns hus som Allah har låtit uppföras och låtit Sitt namn i dem prisas. Där upphöjs Han både mornar och aftnar."[^3]
+Därefter lämnar Koranen lampan och går vidare till husen och till dem som ber i dem:
 
-Koranen för samman ljuset och huset utan någon förklaring, som om det vore självklart. Moskén är lampans hus, liknelsen i byggd form.
+> I DE HUS som Gud har befallt skall uppföras för att Hans namn där skall ljuda högt, prisas Han morgon och afton av dem, vilkas tankar varken handel eller köpenskap kan avvända från åkallan av Gud och förrättandet av bönen[^10]
 
-Al-Ghazālī ägnade ett helt verk, *Mishkāt al-Anwār*, åt denna vers. Han läser den som en bild av människan, där nischen motsvarar kroppen, glaset hjärtat och lampan den gudomliga kunskapen.[^4] Mihraben, den konkava fördjupningen i moskéns qibla-vägg, blir med den läsningen en bild i liten skala av hela den andliga resan, inåt och uppåt på samma gång.
+ʿUmars son ʿAbdullāh var på marknaden en dag när det blev dags för bön. Han såg köpmännen stänga sina bodar och gå in i moskén, och sade att de här orden hade uppenbarats om sådana människor.[^11] Verbet som översättaren Bernström återger med "avvända" är samma verb som Profeten ﷺ använde om Abū Jahms mantel.
 
-Ljuset i moskén filtreras, riktas och mjukas upp. Katedralens ljus passerar genom berättande glasmålningar, där varje fönster är en scen och varje färg en symbol. I moskén kommer det in utan någon bild.
+## Damaskus
 
-Även katedralen har sin ljusteologi. Redan på 1100-talet utvecklade abbot Suger vid Saint-Denis tanken att det gudomliga ljuset genomströmmar kyrkorummet som ett förebud om paradiset.[^5] Men betoningen är en annan. I katedralen lyser ljuset genom en berättelse. I moskén faller det rent och får vara enbart ljus.
+Hur husen ska se ut säger versen inget om, men de som ville ha dem vackra stödde sig på den. Ordet som i översättningen blivit "uppföras" kan också betyda att husen ska hållas i ära, skriver korankommentatorn al-Qurṭubī, och hur ärar man ett hus om inte genom att göra det fint? Det argumentet hade tunga namn på sin sida. ʿUthmān, den tredje kalifen, byggde om Profetens ﷺ moské med huggen sten och tak av teak, och Abū Ḥanīfa hade ingenting emot förgyllning. Al-Qurṭubī återger båda uppfattningarna utan att själv välja, och tar sedan upp frågan om man får komma till moskén när man har ätit vitlök.[^12]
 
-## Geometrins bön
+ʿUmar ibn ʿAbd al-ʿAzīz hann tillhöra båda lägren. Som guvernör i Medina, åren kring 708, lät han smycka Profetens ﷺ moské, och medeltida historiker uppger att det var där den urgröpta bönenischen byggdes för första gången.[^13] Som kalif tio år senare ville han riva bort guldet ur den stora moskén i Damaskus, som hans kusin al-Walīd hade byggt. Där löpte en vinranka av guld längs väggarna, och ovanför den låg mosaiker med städer och fruktträd och med Kaʿba över nischen. ʿUmar tänkte skicka alltihop till statskassan och stryka lera på väggarna i stället.
 
-Katedralens väggar befolkas av gestalter, moskéns täcks av mönster. Geometriska figurer upprepas, vecklas ut och glider in i varandra utan början och slut. Mönstret har varken centrum eller kant.
+Stadens främsta män gick till honom och protesterade. Ungefär då kom en beskickning från den bysantinske kejsaren in genom porten. Ledaren fick syn på salen och svimmade, och det tog flera dagar innan han repade sig. Han hade inte trott, sade han, att muslimerna kunde bygga något sådant, och hade räknat med att deras välde skulle bli kortare. När ʿUmar fick höra det gav han med sig. Var moskén till sådan förtret för bysantinerna kunde den få vara som den var, sade han.[^14]
 
-Islams grundval är *tawhid*, Guds absoluta enhet. En figurativ bild riskerar att fästa det gränslösa vid en form. Det geometriska mönstret antyder i stället oändlighet genom upprepning och enhet genom variation. Koranen förbinder skapelsens mönster med andlig kunskap: "I skapelsen av himlarna och jorden och i växlingen mellan natt och dag finns sannerligen tecken för dem som har förstånd."[^6]
+Berättelsen är nog tillputsad. Ingen i den kommer i alla fall på tanken att försvara guldet med att det hjälper någon att be.
 
-Konsthistorikern Doris Behrens-Abouseif har invänt att skönheten i islamisk konst ofta uppskattades för sin egen skull, utan koppling till religiösa kriterier.[^7] Men det ena utesluter inte det andra. Mönstret tilltalar skönhetssinnet och leder det sedan vidare, mot det som inte går att avbilda.
+## S:t Eriksgatan
 
-Den som ser länge på ett sådant mönster märker att något händer med blicken. Ögat söker ett centrum och hittar inget, söker en kant och hittar bara mer mönster. Upprepningen blir ett slags *dhikr*, åminnelse, för ögat, och betraktaren ställs inför oändligheten utan att ett ord har sagts.
+Al-Ghazālī hade praktiska råd till den som har svårt att samla sig. Han borde be i ett mörkt rum eller nära en vägg, så att blicken inte når så långt, och undvika utsmyckade platser och färgade mattor. Förr, skriver han, brukade de fromma be "i ett litet mörkt rum, lagom stort för att falla ned i bön". De som var starkare gick till moskén, men där såg de aldrig längre än till fläcken framför sig, dit pannan skulle.[^15]
 
-## Tystnaden i bönerummet
+På den fläcken ligger numera ofta en bönematta. Islamologen Jan Hjärpe har beskrivit hur den brukar se ut: en nisch som huvudmönster, i nischen en moskélampa, ett vaxljus på var sida och gärna en vas med blommor nedanför.[^7] Det al-Nawawī ville ha bort från väggen ligger alltså precis där blicken ska vara. Hjärpe ser för sin del inget störande i utsmyckningen. Inskrifterna i en moské är ofta så svåra att tyda att man får stå länge och titta, skriver han, och då händer det att man upptäcker en vers som man redan kan och älskar. Det stämmer säkert, men det var just att folk skulle börja läsa som Aḥmad ibn Ḥanbal befarade.
 
-Det mest radikala i moskén är varken ljuset eller mönstret utan tystnaden. Den är visuell. Människor ber, reciterar och rör sig, så ljudlöst är det inte. Men inga bilder kräver uppmärksamhet, och det finns ingen berättelse att följa. Då blir det plats för det inre.
+I Sverige har guldet sällan varit något problem. När religionsvetaren Göran Larsson skrev om muslimskt gudstjänstliv 2008 fanns det sex moskéer i landet som var byggda för ändamålet. Merparten av de övriga låg i källare och lägenheter. En fredag satt han med i källarmoskén på S:t Eriksgatan i Stockholm, där ett hundratal personer hade trängt ihop sig för att höra predikan, delvis på svenska. Han kallade lokalen vacker men mycket enkel. Efter bönen skyndade de flesta tillbaka till jobbet.[^16]
 
-Profeten Muḥammad ﷺ sade: "Den som tiger är räddad."[^8] Bakom orden finns en hel tradition där tystnaden är en förberedelse, den mark som meningsfullt tal växer ur. Al-Shāfiʿī gav rådet: "Sök hjälp för talet genom tystnaden, och för slutledningen genom tänkandet."[^9]
+Ingen av dem hade väl hamnat i en källare för al-Ghazālīs skull. Han skrev dessutom om den ensamme i sin kammare och inte om hundra på lunchrasten. Men vad en sådan lokal måste ha går fort att räkna upp: en riktning, ett rent golv och ett tak som håller tätt.
 
-Hos Ibn Qayyim gäller tystnaden bönen. *Khushūʿ*, den inre ödmjukheten, definierade han som "hjärtats stillastående inför Herren i underkastelse, vördnad och samlad närvaro".[^10] Det är hjärtat som erfar den, inte kroppen. Moskéns arkitektur hjälper till genom att skala bort det yttre. Kvar är det geometriskt ordnade rummet och ljuset, och det som sker i hjärtat får pågå ostört.
-
-Al-Ghazālī var mer direkt: "Hjärtats närvaro i bönen är förpliktelsen."[^11] I *Iḥyāʾ ʿUlūm al-Dīn* förklarar han vad den närvaron innebär. Profeten ﷺ beskrev bönen som "min ögonfröjd", men en bön går varken att lukta på eller röra vid. Glädjen i den är utom räckhåll för de fem sinnena. Det är det inre ögat, det sjätte sinnet, som gläds.[^12]
-
-För detta sjätte sinne är moskén byggd. De fem yttre sinnena vill ha former att gripa om, ljud att följa och ytor att röra vid. Själen behöver att allt detta viker undan, och därför är tomrummet i moskén ingen brist. Koranen säger: "Åkalla er Herre ödmjukt och lågmält!"[^13]
-
-I Norden frågade Ellen Key om den bildande konsten skulle "åter lära människorna att höra tystnaden".[^14] Strindberg, som sällan förknippas med stillhet, skrev: "Jag förstår dig bäst i tystnaden och på avstånd; då är du mig närmast, utan missförstånd."[^15]
-
-Key talade om estetisk erfarenhet och Strindberg om närhet mellan människor, men båda kom till en gräns där orden tar slut. Vid den gränsen talar den islamiska traditionen om *tawhid*, Guds enhet, som där upplevs genom närvaro och inte genom argument.
-
-## Källarmoskén
-
-I svenska förorter samlas muslimer till bön i ombyggda källare, i före detta lagerlokaler och i andra rum som aldrig ritades för andakt.[^16] Där finns inga geometriska mönster i gips och inget ljus som silas genom alabaster. Det finns en matta, en vägg som vetter mot Mecka och tystnaden.
-
-Den tysta teologin klarar sig också där. Det viktiga i moskéns arkitektur har aldrig varit byggnaden utan frånvaron av bilder, av yttre brus och av allt annat som ställer sig mellan hjärtat och dess Herre. Det villkoret uppfyller en källarlokal lika väl som Córdobas stora moské. Karin Boye skrev i *Kallocain*: "Ni bygger utifrån, vi byggs inifrån."[^17]
-
-"All skönhet i tillvaron är spår av Hans skapande", skriver Ibn Qayyim.[^18] Ljuset som faller in i en sal i Alhambra faller också in genom ett källarfönster i Rosengård.
+Taket var det första ʿUmar ibn al-Khaṭṭāb tänkte på också. I Profetens ﷺ moské hade det varit av palmblad. En natt i ramadan, efter en dag utan ett moln på himlen, regnade det in just där Profeten ﷺ brukade be. Abū Saʿīd al-Khudrī var med på morgonen och såg honom vända sig om efter bönen, med ansiktet fullt av lera och vatten.[^17]
 
 ---
 
-[^1]: Figurativ konst florerade i den persiska, mogulska och osmanska traditionen. Anikonismen var en medveten princip för det heliga rummet, inte ett förbud som präglade hela civilisationen.
-[^2]: Koranen, al-Nur 24:35.
-[^3]: Koranen, al-Nur 24:36.
-[^4]: al-Ghazālī, *Mishkāt al-Anwār*, kap. 1.
-[^5]: Abbot Suger, *De administratione* och *De consecratione* (ca 1144–1149).
-[^6]: Koranen, Āl ʿImrān 3:190–191.
-[^7]: Doris Behrens-Abouseif, *Beauty in Arabic Culture*, Markus Wiener Publishers, 1999.
-[^8]: Hadith, återgiven i al-Tirmidhī. Se även Ibn Abī al-Dunyā, *Kitāb al-Ṣamt wa Ādāb al-Lisān*.
-[^9]: al-Shāfiʿī, citerad i Ibn al-Jawzī, *Ṣifat al-Ṣafwah*.
-[^10]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, avsnittet om *khushūʿ*.
-[^11]: al-Ghazālī, *Aṣnāf al-Maghūrīn*.
-[^12]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, bok 36 (*Kitāb al-Maḥabbah*).
-[^13]: Koranen, al-Aʿrāf 7:55.
-[^14]: Ellen Key, *Lifslinjer*, tredje delen.
-[^15]: August Strindberg, *Götiska rummen*.
-[^16]: Jfr Jan Hjärpe, "Heliga rum i muslimsk kontext", *Svenskt Gudstjänstliv* 2008.
-[^17]: Karin Boye, *Kallocain*.
-[^18]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*.
+[^1]: al-Bukhārī, *Ṣaḥīḥ*, nr 373, från ʿĀʾisha. Att manteln var en gåva och att den kom från Syrien står hos Mālik, *al-Muwaṭṭaʾ*, i avsnittet om att i bönen se på sådant som distraherar.
+[^2]: al-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 5:43–44.
+[^3]: al-Bukhārī, *Ṣaḥīḥ*, nr 5954. Det blev "en eller två kuddar", säger ʿĀʾisha.
+[^4]: al-Bukhārī, *Ṣaḥīḥ*, nr 374, från Anas.
+[^5]: al-Bukhārī, *Ṣaḥīḥ*, i inledningen till avsnittet om hur moskén byggdes, före nr 446. Ibn Kathīr tar upp samma ord i sin kommentar till Koranen 24:36.
+[^6]: Ibn Qudāma, *al-Mughnī* 2:178.
+[^7]: Jan Hjärpe, "Heliga rum i muslimsk kontext", *Svenskt Gudstjänstliv* 83 (2008), s. 122 om bönemattan och s. 125 om inskrifterna.
+[^8]: Koranen, al-Nur 24:35.
+[^9]: al-Ghazālī, *Mishkāt al-Anwār*, i W. H. T. Gairdners översättning *The Niche for Lights* (London 1924), s. 150–152.
+[^10]: Koranen, al-Nur 24:36–37.
+[^11]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 6:68.
+[^12]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 12:266–267. Om ʿUthmāns ombyggnad: al-Bukhārī, *Ṣaḥīḥ*, nr 446.
+[^13]: Att ʿUmar smyckade moskén som guvernör: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 12:267. Om historikernas uppgifter om den första nischen, som de daterar till åren 707–709, se Nuha N. N. Khoury, "The Mihrab: From Text to Form", *International Journal of Middle East Studies* 30:1 (1998), s. 1–27.
+[^14]: Ibn Kathīr, *al-Bidāya wa-l-nihāya* 9:172. Beskrivningen av väggarna står på s. 170.
+[^15]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, Kitāb Asrār al-Ṣalāt, tredje kapitlet, om det som hjälper hjärtat att vara närvarande.
+[^16]: Göran Larsson, "Muslimskt gudstjänstliv i Sverige – några exempel", *Svenskt Gudstjänstliv* 83 (2008), s. 130–131.
+[^17]: al-Bukhārī, *Ṣaḥīḥ*, nr 2016 och 2018.

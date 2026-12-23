@@ -3,7 +3,7 @@ title: "Vad var det muslimska Spanien (al-Andalus)?"
 question: "Vad var det muslimska Spanien (al-Andalus)?"
 description: "Al-Andalus var namnet på de delar av dagens Spanien och Portugal som styrdes av muslimer. Gränserna ändrades många gånger mellan 711 och 1492."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-10-17T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "det muslimska Spanien"
   - "al-Andalus"
@@ -14,26 +14,32 @@ keywords:
   - "Tariq ibn Ziyad"
 faq:
   - q: "När erövrade muslimerna Spanien?"
-    a: "År 711 förde den berbiske befälhavaren Tariq ibn Ziyad en armé över Gibraltarsundet och besegrade visigoterna. Inom sju år stod större delen av Iberiska halvön under muslimskt styre."
+    a: "År 711 förde den berbiske befälhavaren Tariq ibn Ziyad en armé över sundet från Nordafrika och besegrade visigoterna. Inom sju år var nästan hela Iberiska halvön under muslimskt styre."
   - q: "När och hur föll al-Andalus?"
-    a: "Det sista muslimska riket, Nasriddynastins Granada, kapitulerade den 2 januari 1492 inför Ferdinand och Isabella. Därmed avslutades nära 800 års muslimskt styre på halvön."
+    a: "De kristna rikena i norr erövrade stad efter stad från slutet av 1000-talet. Granada, det sista muslimska riket, kapitulerade den 2 januari 1492 för Ferdinand och Isabella."
   - q: "Vad hände med muslimerna efter 1492?"
-    a: "De tvingades konvertera, fly eller bli slavar. De som blev kvar kallades morisker, och uppemot 300 000 av dem fördrevs slutgiltigt 1609–1614."
+    a: "De hade fått löfte om att behålla sin religion, men från 1502 måste de konvertera eller lämna landet. Ättlingarna till dem som stannade, moriskerna, fördrevs 1609–1614. De var omkring 300 000."
   - q: "Vilken rättsskola dominerade i al-Andalus?"
-    a: "Den malikitiska rättsskolan (madhhab) dominerade helt, och al-Andalus fostrade ledande lärda som Ibn Abd al-Barr, al-Qurtubi och al-Shatibi."
+    a: "Den malikitiska. Bland de malikitiska lärda från al-Andalus finns Ibn Abd al-Barr, al-Qurtubi och al-Shatibi, som alla fortfarande läses."
   - q: "Var ligger al-Andalus i dag?"
-    a: "Namnet lever kvar i den spanska regionen Andalusien. Under medeltiden omfattade al-Andalus större delen av dagens Spanien och Portugal."
+    a: "I Spanien och Portugal. Namnet lever kvar i Andalusien, regionen i södra Spanien där bland annat Córdoba, Sevilla och Granada ligger."
 sources:
-  - name: "Koranen 3:140"
-    url: "https://quran.com/3/140?translations=48"
-  - name: "Sahīh al-Bukhārī 71"
-    url: "https://sunnah.com/bukhari:71"
   - name: "Wikipedia – Al-Andalus"
     url: "https://sv.wikipedia.org/wiki/Al-Andalus"
+  - name: "Wikipedia – Al-Andalus (engelska: erövringen, Granada 1066, Córdobas och Sevillas fall)"
+    url: "https://en.wikipedia.org/wiki/Al-Andalus"
   - name: "Wikipedia – Kalifatet Córdoba"
     url: "https://sv.wikipedia.org/wiki/Kalifatet_C%C3%B3rdoba"
-  - name: "Wikipedia – Al-Hakam II (biblioteket, uppgiven omfattning enligt medeltida krönikörer)"
-    url: "https://en.wikipedia.org/wiki/Al-Hakam_II"
+  - name: "Ibn Khaldūn, Tārīkh 4:146–147 (al-Hakam II:s bibliotek)"
+  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 4:272 (faderns död)"
+  - name: "Wikipedia – Al-Zahrawi"
+    url: "https://en.wikipedia.org/wiki/Al-Zahrawi"
+  - name: "Wikipedia – Hasdai ibn Shaprut"
+    url: "https://en.wikipedia.org/wiki/Hasdai_ibn_Shaprut"
+  - name: "Wikipedia – Maimonides"
+    url: "https://en.wikipedia.org/wiki/Maimonides"
+  - name: "Wikipedia – Treaty of Granada (1491)"
+    url: "https://en.wikipedia.org/wiki/Treaty_of_Granada_(1491)"
   - name: "Bild: mihraben i stora moskén i Córdoba, april 2017. Foto Jl FilpoC, Wikimedia Commons, licens CC BY-SA 4.0, beskuren"
     url: "https://commons.wikimedia.org/wiki/File:Fachada_del_mihrab_de_la_Mezquita_de_C%C3%B3rdoba,_Espa%C3%B1a.jpg"
   - name: "Bild: al-Zahrawis Kitāb at-Tasrīf, avskrift från 1200-talet, Chester Beatty Library, Ar 3172 (fri från upphovsrätt), beskuren"
@@ -44,38 +50,42 @@ related:
   - "vad-ar-koranen"
 ---
 
-**Det muslimska Spanien, på arabiska *al-Andalus*, var det muslimskt styrda området på Iberiska halvön mellan åren 711 och 1492.** Det bestod i nära 800 år och omfattade som mest större delen av dagens Spanien och Portugal. Härskarna kallades *morer* i det medeltida Europa. På 900-talet hade Córdoba offentliga bad, bevattnade trädgårdar och ett av Europas största bibliotek.
+**Det muslimska Spanien, på arabiska *al-Andalus*, var de delar av Iberiska halvön som styrdes av muslimer mellan åren 711 och 1492.** Till en början var det nästan hela dagens Spanien och Portugal. Från 1000-talet krympte området, och från mitten av 1200-talet var bara Granada kvar. De kristna kallade muslimerna där för *morer*.
 
 ## Hur erövrade muslimerna Spanien?
 
-Erövringen inleddes år 711, då den berbiske befälhavaren *Tariq ibn Ziyad* förde en armé på omkring 7 000 man över sundet från Nordafrika. Berget där han gick i land bär ännu hans namn: *Jabal Tariq*, Gibraltar. I slaget vid Guadalete besegrade han visigoternas kung Roderik, och inom sju år stod nästan hela Iberiska halvön under muslimskt styre; bara det kristna kungariket Asturien i norr höll stånd. Området införlivades i det umayyadiska väldet och fick namnet al-Andalus. Att en så liten styrka kunde ta nästan hela halvön på sju år förklaras av att visigoternas rike redan var splittrat och hade svagt stöd bland sina egna undersåtar.
+År 711 förde den berbiske befälhavaren Tariq ibn Ziyad omkring 7 000 man över sundet från Nordafrika. Klippan där de gick i land har fått sitt namn efter honom. Namnet Gibraltar kommer av *Jabal Tariq*, Tariqs berg. Visigoterna, som styrde halvön, låg i inbördeskrig. Tariq besegrade deras kung Roderik vid Guadalete, och inom sju år var nästan hela halvön erövrad. Längst i norr höll det kristna Asturien stånd.
+
+De som kom från Arabien och Nordafrika var få i förhållande till befolkningen. Men många invånare gick över till islam, och under 900-talet tros muslimerna ha blivit fler än de kristna.
 
 ## Vad var kalifatet i Córdoba?
 
-När umayyaderna störtades i Damaskus år 750 flydde prinsen *Abd al-Rahman I* västerut och grundade 756 ett självständigt emirat med Córdoba som huvudstad. År 929 tog hans ättling *Abd al-Rahman III* steget fullt ut och utropade sig till kalif. Córdoba blev därmed ett [*kalifat*](/fordjupning/kalifatet/), jämbördigt med Bagdad. Det var Córdobas guldålder. Staden växte till en av Europas folkrikaste, och kalifen *al-Hakam II* lät enligt uppgift samla ett bibliotek på hundratusentals band. Stora moskén med sina långa rader av rödvita valvbågar står kvar än i dag. Men år 1031 föll kalifatet sönder inifrån och delades i ett tjugotal rivaliserande småriken, *taifa*-kungadömen.
+När släkten umayyaderna förlorade makten i Damaskus år 750 flydde en av dem, Abd ar-Rahman, till Spanien. Han tog makten i Córdoba 756 och styrde sedan utan att lyda kalifen i Bagdad. Hans ättling Abd ar-Rahman III kallade sig själv [kalif](/fordjupning/kalifatet/) från 929.
+
+Córdoba var då en av Europas största städer. Abd ar-Rahman III:s son al-Hakam II skickade köpmän till andra länder för att köpa böcker. En gång sände han tusen gulddinarer till Abu l-Faraj al-Isfahani i Irak för att få hans *Sångernas bok* innan den gavs ut där. Bara förteckningen över böckerna i al-Hakams bibliotek fyllde fyrtiofyra band (Ibn Khaldun 4:146).
 
 ![En hästskoformad båge kring en ljus nisch, omgiven av guldmosaik med växtslingor och band av blå och guldfärgad skrift, i en vägg av snidad sten.](../../apps/web/src/assets/images/inline/cordoba-mihraben-al-hakam-ii.webp "Mihraben i stora moskén i Córdoba, byggd under kalifen al-Hakam II på 960-talet. April 2017.")
 
+Några årtionden senare blev det krig om makten. De flesta av böckerna såldes när Córdoba belägrades, och resten plundrades. År 1031 upphörde kalifatet, och al-Andalus delades i ett tjugotal småriken, *taifa*-riken.
+
 ## Varför kallas al-Andalus en lärdomens guldålder?
 
-Kunskap stod högt i kurs i al-Andalus, i linje med profeten Muhammeds ord:
-
-> Om Gud vill en människa väl skänker Han henne förståelse av religionen.
-> — Sahīh al-Bukhārī 71
-
-Den *malikitiska* rättsskolan (*madhhab*) var helt dominerande, och halvön fostrade ledande lärda: hadithmästaren *Ibn Abd al-Barr*, koranuttolkaren *al-Qurtubi*, vars *tafsīr* läses än i dag, och *al-Shatibi* från Granada, vars *al-Muwāfaqāt* blev den utförligaste framställningen av läran om *maqāsid*, sharias högre syften. Vid sidan av de religiösa vetenskaperna blomstrade medicin, astronomi och matematik. Kirurgen *al-Zahrawi* (Abulcasis), livläkare hos al-Hakam II, skrev uppslagsverket *Kitāb at-Tasrīf*, vars avsnitt om kirurgi förblev standardverk vid Europas universitet i femhundra år.
+Mycket av det som skrevs i al-Andalus lästes sedan i det kristna Europa. Al-Zahrawi, läkare i Córdoba omkring år 1000, beskrev hur man opererar och ritade av instrumenten. Hans bok om kirurgi översattes till latin på 1100-talet och användes vid universiteten i flera hundra år. Domaren och filosofen Ibn Rushd kallades Averroes på latin och lästes för sina kommentarer till Aristoteles.
 
 ![Uppslagen bok med två sidor tät arabisk skrift i svart bläck; röda rubriker och avlånga instrument ritade i rött mellan raderna.](../../apps/web/src/assets/images/inline/al-zahrawi-kitab-at-tasrif-kirurgin.webp "Uppslag ur kirurgiavsnittet i al-Zahrawis Kitāb at-Tasrīf, i en avskrift från 1200-talets Mellanöstern. Instrumenten är ritade i rött mellan raderna. Chester Beatty Library, Dublin.")
 
+Nästan alla muslimer i al-Andalus följde den malikitiska rättsskolan. Al-Qurtubis korankommentar läses fortfarande i hela den muslimska världen. Al-Qurtubi växte upp i Córdoba när staden var hotad. I kommentaren berättar han att hans far dödades en morgon i ramadan 1230, när fienden överföll folk som arbetade med skörden (4:272).
+
 ## Levde muslimer, kristna och judar sida vid sida?
 
-Ja, men inte som jämlikar i modern mening. Kristna och judar levde som *dhimmi*, skyddade icke-muslimer som mot en särskild skatt, *jizya*, fick behålla sin tro, sina lagar och sina gudshus. Det ledde till ett ovanligt rikt utbyte. Judiska tänkare som Maimonides och kristna översättare verkade mitt i det muslimska samhället, och arabiska, hebreiska och latin möttes i det översättningsarbete som senare skulle omforma hela Europa. Men bilden av al-Andalus som ett paradis av gränslös tolerans är en efterhandskonstruktion. Judar och kristna hade en underordnad ställning, och under de strängare almohaderna på 1100-talet drabbades de hårt. Ändå kunde judar, kristna och muslimer leva på samma gata under ojämlika men ordnade förhållanden, något som det övriga Europa inte klarade vid den tiden.
+Ja, men inte med samma rättigheter. Kristna och judar var *dhimmi*, skyddade. De fick behålla sin tro, sina lagar och sina gudshus och betalade i gengäld en särskild skatt, *jizya*. En del fick höga ämbeten. Hasdai ibn Shaprut, som var jude, var läkare hos Abd ar-Rahman III och skötte kalifens kontakter med andra länder.
+
+Det fanns också perioder av förföljelse. År 1066 dödade en folkmassa många av judarna i Granada. När almohaderna, en berbisk dynasti, tog Córdoba 1148 miste judar och kristna sitt skydd, och många tvingades konvertera eller fly. Den judiske filosofen Maimonides var barn då. Hans familj lämnade landet, och han slog sig till slut ned i Egypten.
 
 ## Hur föll al-Andalus och vad hände sedan?
 
-De kristna kungarikena i norr trängde söderut i det som kallas *Reconquista*. Två berbiska dynastier från Nordafrika, *almoraviderna* (*al-Murabitun*) och *almohaderna* (*al-Muwahhidun*), höll dem en tid tillbaka men förlorade till slut mark. Kvar fanns ett enda muslimskt rike, Nasriddynastins Granada, vars palats Alhambra hör till världens mest beundrade byggnadsverk. Den 2 januari 1492 överlämnade dess siste sultan, Muhammad XII (Boabdil), staden till Ferdinand och Isabella. Riken reser sig och faller, som Koranen påminner om efter ett nederlag:
+De kristna rikena i norr erövrade Toledo 1085, Córdoba 1236 och Sevilla 1248. På spanska kallas de kristnas framryckning *reconquista*, återerövringen. Två gånger tog berbiska dynastier från Nordafrika över försvaret, först almoraviderna och sedan almohaderna. Till slut fanns bara Granada kvar, där sultanerna byggde palatset Alhambra. Den 2 januari 1492 överlämnade den siste sultanen, Muhammad XII eller Boabdil, staden till Ferdinand och Isabella.
 
-> Vi låter människorna, de ena efter de andra, uppleva sådana [svarta] dagar ...
-> — Koranen 3:140
+I avtalet om stadens överlämnande stod det att muslimerna fick behålla sin religion. Redan 1499 började muslimer tvingas att döpa sig, och 1502 fick de som var kvar i Kastilien välja mellan dopet och att lämna landet. Åren 1609–1614 fördrevs också *moriskerna*, ättlingar till dem som hade låtit döpa sig. De var omkring 300 000.
 
-Al-Andalus reste sig aldrig igen. I kapitulationsfördraget fick muslimerna löfte om att behålla sin tro, men inom ett decennium var löftet brutet. De som stannade och tvingades konvertera, *moriskerna*, var uppemot 300 000 när de slutgiltigt fördrevs 1609–1614. I dag är stora moskén i Córdoba en katedral, och namnet al-Andalus lever kvar i den spanska regionen Andalusien.
+Stora moskén i Córdoba är i dag katedral. I spanskan finns många arabiska lånord kvar, till exempel *aceite* (olja) och *azúcar* (socker).

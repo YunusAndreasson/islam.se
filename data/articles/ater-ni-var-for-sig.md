@@ -1,104 +1,82 @@
 ---
 title: "Äter ni var för sig?"
 publishedAt: "2026-03-07T12:00:00.000Z"
-wordCount: 1590
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1158
 qualityScore: 8.7
-description: "År 1377 skrev den nordafrikanske historikern Ibn Khaldūn att samhällen föds ur gemensamma måltider och dör när aptiten blir privat. Sexhundra år senare består 42 procent av Sveriges hushåll av en enda person, och ett möbelföretag reser ett långbord på torget för att fylla tomrummet."
-imageAlt: "Ensam man i vit bönemössa på en busskur vid en grå svensk sjö, blicken sänkt mot telefonen."
-imageCaption: "Han äter ensam vid det grå vattnet."
+description: "Det fanns en stam som hellre gick hungrig än åt ensam. Om två miljoner enpersonshushåll, ett bröllop på Hemsö och den frigivne slav som förde ett råd om maten vidare."
+imageAlt: "En kvinna i mörkblå sjal och blommigt förkläde står i ett trapphus med en stor ångande gryta mellan två kökshanddukar. Grannens dörr är öppen så långt säkerhetskedjan räcker, och i springan syns halva ansiktet på en äldre man."
+imageCaption: "Grytan räcker till båda sidor om trapphuset."
 category: "Samhälle"
 ---
-En stockholmare sitter och äter vid köksbordet, om det nu finns ett köksbord. Kanske är det skrivbordet som får duga som matplats för stunden. Matkassen levererades till dörren, portionerad för en och vald av en algoritm. Måltiden tar tolv minuter. Ingen ser honom äta, och ingen vet vad han åt.
+En man av Banū Layth kunde driva sina kameler framför sig, med juver sprängfulla av mjölk, och ändå vara hungrig. Han drack inte förrän han hade träffat någon som ville dricka med honom. Att äta ensam var en skam i stammen, och hellre än att göra det gick man utan mat, ibland i flera dagar.
 
-Enligt SCB:s siffror från 2024 består 42 procent av Sveriges hushåll av en enda person.[^1] Samma år levde 300 000 svenskar i det som Folkhälsomyndigheten kallar social isolering.[^2] En nordafrikansk historiker på 1300-talet skulle knappast ha sett den ensamma måltiden som en livsstil. För honom hade den varit ett sjukdomstecken.
+Så berättas det i korankommentarerna om livet i Arabien före islam. Seden sades vara ett arv från Ibrāhīm, som inte åt utan sällskap.[^1] Enligt Qatāda, en av de tidiga korantolkarna, var det den stammen Gud talade till:
 
-## Maten gör människan
+> […] Ingen kan klandra er för att ni vill inta er måltid i sällskap eller [för att ni vill göra det] i ensamhet. […][^2]
 
-Ibn Khaldūn (1332–1406) var ingen dietist. Hans *Muqaddimah*, skriven i Nordafrika 1377, är det väldiga förordet till en universalhistoria. Där vill han förklara varför samhällen uppstår, blomstrar och går under, och han söker förklaringen på ett oväntat ställe, i maten.
+Versen börjar med de blinda, de halta och de sjuka, som folk drog sig för att äta med. Enligt en av förklaringarna gjorde de det av ren hänsyn. Den blinde ser ju inte vilka bitar som är bäst, och någon annan kan hinna före.[^3] Den andalusiske domaren Ibn ʿAṭiyya, som skrev sin korankommentar på 1100-talet, tyckte att Banū Layths sed var ädel men att de hade drivit den för långt. Det är fint att skaffa sig sällskap till maten, menade han, så länge man inte förbjuder någon att äta ensam.[^1]
 
-> Det som människan äter påverkar hennes natur djupt; från detta följer hennes karaktär.[^3]
+## Var femte
 
-Resonemanget var sociologiskt snarare än moraliskt. Nomaderna åt enkelt och sparsamt därför att de måste, inte av dygd. När överlevnaden kräver samarbete och maten måste delas uppstår det som Ibn Khaldūn kallade *ʿaṣabiyyah*, den gruppkänsla och inbördes lojalitet som gör att människor kan handla gemensamt.[^4]
+I Sverige består 42 procent av hushållen av en enda person. Det är drygt två miljoner människor, var femte invånare,[^4] och många av dem äter varje dag på det sätt som Banū Layth skämdes för.
 
-Så erövrar nomaderna staden. Bekvämligheten där förfinar smaken, den förfinade smaken gör aptiten till en privat sak, och till slut löses de band upp som en gång höll gruppen samman.
+Amanda Björnwall, som disputerade vid Institutionen för kostvetenskap i Uppsala i januari 2025, har frågat 695 svenskar mellan 70 och 75 år hur de äter. En fjärdedel räknades som ensamätare. Maten var ungefär lika bra som hos de andra och de vägde inte mer, men de åt oftare färdigrätter, och mer än hälften av dem åt högst två huvudmål om dagen.[^5] Ensamma kände de sig också oftare. Ändå var det bara ett fåtal som sade att de ofta eller alltid besvärades av att äta för sig själva.[^6] När Björnwall och hennes kolleger intervjuade tjugo pensionärer om saken var det framför allt de som hade någon att äta med som tyckte att ensamma måltider var ett problem. För de andra var det vardag.[^7]
 
-> Folket fortsätter att omfatta allt nyare former av lyx och stadskulturens lugn, stillhet och mjukhet. De fjärmas från ökenlivet.[^5]
+Den 14 februari 2026 dukade Ikea långbord i sina svenska varuhus och bjöd på våffelhjärtan med sylt till frukost. Ofrivillig ensamhet är dåligt för hälsan, var motiveringen. Maten räckte till de femhundra kundklubbsmedlemmar som kom först till varje varuhus.[^8]
 
-Dynastier, skrev han, liknar frukter. I början är de för hårda att äta, när de mognar är de fasta och goda, men riktigt smakliga blir de först när de närmar sig förruttnelsen.[^6] Välståndet, tryggheten och förfiningen som gör ett samhälle framgångsrikt är också det som förstör det.
+## Tunt bröd och kamfer
 
-## Borden som en gång bars fram
+Några av Profetens ﷺ följeslagare hade ett problem. "Vi äter men vi blir inte mätta", sade de till honom.
 
-I *Hemsöborna* skildrar Strindberg ett bröllop på Hemsö:
+Historikern Ibn Khaldūn ansåg att mättnad är en vana. I *Muqaddimah*, färdig i sin första version 1377, skriver han att ökenfolken, som får nöja sig med mjölk och kött, har friskare kroppar och klarare huvuden än de som lever gott i bördiga trakter. De håller också ihop bättre, och därför händer det gång på gång att de erövrar städerna. Till en början vet de inte vad de har fått. Araberna som tog Persien lär ha trott att det tunna brödet var pergamentbitar, och när de hittade kamfer i storkonungens förråd saltade de degen med den. Barnen lärde sig. Barnbarnen glömde öknen, kunde inte vara utan det goda livet och förlorade den *ʿaṣabiyya*, den sammanhållning, som hade gjort deras farfäder till segrare.[^9] När det blir missväxt är det de välfödda som dör först:
 
-> Flickorna buro fram smör i såtar, strömming i vålmar på skärbräden, pannkakor i staplar, köttbullar i travar. Och när det var färdigt, klappade brudgummen i händerna: – Var så goda och ta en smorrgås![^7]
+> De som omkommer i hungersnöd har dödats av den mättnad som de var vana vid, inte av den hunger som kom efteråt.[^10]
 
-Maten räknas i *såtar*, *vålmar*, *staplar* och *travar*, mängder som förutsätter att många ska äta. Men pastorn saknas, och "utan pastorn ville ingen börja". Därför väntar man.
+Något liknande hade Profeten ﷺ också kunnat svara. Vid ett annat tillfälle sade han att några munsbitar är nog för att hålla ryggen rak.[^11] Men den här gången ställde han en motfråga: "Äter ni var för sig?" Ja, det gjorde de. "Samlas kring er mat och nämn Guds namn, så välsignas den åt er."[^12]
 
-Sådana scener utspelades tusentals gånger i det Sverige som snart skulle kalla sig folkhem. I sitt berömda tal 1928 använde Per Albin Hansson hemmet som politisk bild:
+De fick alltså inte höra att de åt för lite eller för mycket. I en annan hadith heter det att mat för en räcker till två och mat för två till fyra,[^13] och al-Nawawī läser den som en uppmaning att dela med sig också när det är ont om mat. Det blir nog för alla, skriver han, och en välsignelse kommer över dem som är med.[^14] Versen om Banū Layth gäller fortfarande. Det är tillåtet att äta ensam, sammanfattar Ibn Kathīr, men bättre att äta tillsammans.[^15]
 
-> Det goda hemmet känner icke till några privilegierade eller tillbakasatta, inga kelgrisar och inga styvbarn.[^8]
+## Pastorn dröjer
 
-Det var en vision om jämlikhet, men den behövde också något att stå på i vardagen, och det var till stor del det gemensamma ätandet. Med ärtsoppa på torsdagen, köttbullar på söndagen och pannkakor till middag blev folkhemmets solidaritet något man gjorde och inte bara debatterade. Seden är äldre än folkhemmet. Redan i *Njals saga* mäts vänskap i inbjudningar till bords. Gunnar och Njal bjöd varandra till gästabud vid varje skörd och utbytte rika gåvor, år efter år.[^9] Den som inte bjöd hade brutit bandet.
+Under hadithen om att samlas kring maten har Abū Dāwūd, som tog med den i sin samling på 800-talet, lagt till ett råd. Är man bjuden och maten står framme ska man inte börja förrän husets herre säger till.[^12]
 
-## Vad som hände sedan
+På bröllopet i Strindbergs *Hemsöborna* har husets herre redan sagt till. Smöret står framme i såtar, köttbullarna ligger i travar, och brudgummen har klappat i händerna och ropat: "Var så goda och ta en smorrgås!" Men pastorn fattas, och utan pastorn vill ingen börja.
 
-Den gemensamma husmanskostens tid var också konformismens tid. Samerna, romerna och de som talade ett annat språk passade inte vid bordet och stod utanför. Det gemensamma ätandet förutsatte att det redan var bestämt vilka som hörde dit.
+> Man stod i hopar kring borden som hungriga hundar med glimrande ögon, färdiga att störta in, men ingen hand rörde sig och tystnaden tryckte.[^16]
 
-Matkassen leder inte alltid till att man äter ensam, och det finns familjer som lagar maten tillsammans. Men något har långsamt förändrats. Från att ha varit något man gör tillsammans har maten blivit något man ordnar för sig själv.[^10]
+Brudgummen hittar honom på dasset, där han sitter för öppen dörr och resonerar med professorn om något i tidningen. Börja ni, säger pastorn, men det går inte för sig. När han till sist står vid bordet är han så full att han håller jultal mitt i sommaren och måste vända sig bort och kräkas. Först då får gästerna äta. Björnwalls ensamätare slipper i alla fall vänta på pastorn.
 
-Förändringen började långt före matkassarna. Platon såg ett liknande mönster i sitt Athen. I *Staten* påpekar han att Homeros bara serverar sina hjältar rostat kött. De får ingen fisk trots att de bor vid kusten, inga kokta rätter och inga söta såser. Det är enkel mat för starka människor. Annat blir det när Athen förfinas:
+## Ḥimṣ
 
-> Där frosseri och omåttlighet råder fyller staden snabbt med läkare och advokater.[^11]
+Rådet att samlas kring maten finns kvar tack vare en familj i Ḥimṣ i Syrien. En man vid namn Waḥshī ibn Ḥarb hade det från sin far, som hade det från sin far, och farfadern hette också Waḥshī ibn Ḥarb.[^17] Några hadithkännare trodde inte att det kunde vara den Waḥshī som alla kände till. Det var han, skriver Ibn ʿAbd al-Barr.[^18]
 
-Platons medborgare formas av statens ordning och Ibn Khaldūns nomad av öknens villkor. Platon vill styra uppifrån och fostra karaktären genom att kontrollera maten. Ibn Khaldūn beskriver ett kretslopp utan utväg. Vad en enskild människa kan göra för att hejda förfallet säger ingen av dem.
+Den Waḥshī som alla kände till hade varit slav i Mecka. Hans ägare lovade honom friheten om han dödade Ḥamza, Profetens ﷺ farbror, och i slaget vid Uḥud låg Waḥshī gömd bakom en sten tills Ḥamza kom inom spjuthåll. Några år senare, när islam hade nått Mecka, följde han med sändebuden från Ṭāʾif till Profeten ﷺ för att bli muslim. Profeten ﷺ frågade om det var han som hade dödat Ḥamza. Profeten ﷺ tog ingen hämnd men bad om en sak: "Kan du hålla ditt ansikte borta från mig?"[^19]
 
-## Den tredje rösten
+Waḥshī gick. I Abū Dāwūds version av hadithen om maten säger han inte "vi". Han säger att det var Profetens ﷺ följeslagare som frågade.
 
-"Adams barn", säger Koranen, "ät och drick men gå inte till överdrift. Han älskar verkligen inte dem som går till överdrift."[^12] Versen riktar sig till människan, inte till staten. Varför hon ska hålla måttan framgår av en vers i sura *Ṭā Hā*, som förbinder överdrift med inre förfall: "Den som Min vrede drabbar har fallit".[^13]
+Många år senare bodde han i Ḥimṣ. Två resande som ville höra om Ḥamza hittade honom där, i skuggan av hans hus. Den ene, ʿUbaydallāh ibn ʿAdī, hade virat turbanen om ansiktet, så att Waḥshī bara såg hans ögon och fötter. "Känner du igen mig?" frågade han. Nej, sade Waḥshī. Men en gång i Mecka hade han burit en nyfödd pojke, son till en man som hette ʿAdī, när barnet skulle få en amma. "Det är som om det vore dina fötter jag såg."
 
-I Profetens ﷺ liv blir orden till vana. Enligt en ofta återgiven hadith ska magen ha en tredjedel för mat, en tredjedel för dryck och en tredjedel för andning.[^14] Där Ibn Khaldūn beskriver ett öde ger hadithen den enskilde något att göra. Vid varje måltid kan en människa välja att hålla igen, utan att först vänta på att samhället ska förändras.
-
-Nästa steg är att äta tillsammans. Profetens ﷺ följeslagare klagade: "Vi äter men vi blir inte mätta." Han frågade: "Äter ni var för sig?" Och sedan sade han: "Samlas kring er mat och nämn Allahs namn, så välsignas den åt er."[^15] Det de saknade var bordssällskap, inte mer mat. I en annan hadith heter det:
-
-> En persons mat räcker för två, och tvås mat räcker för fyra.[^16]
-
-Med vanlig räkning går det inte ihop. Det som tillkommer är *barakah*, välsignelsen som uppstår när man delar. Den som äter ensam behöver bara fråga sig om han är mätt. Den som delar får också fråga sig om han har gett.
-
-Platon ville styra maten uppifrån. Den islamiska traditionen börjar nedifrån, med måtta vid varje måltid, sällskap kring bordet och medvetenhet om Gud vid varje tugga.
-
-## Köksbordet som tystnat
-
-Vad som händer när gemenskapen kring bordet försvinner har Amanda Björnwall undersökt i en avhandling vid Uppsala universitet (2025). Hon visar att det bland 70–75-åringar inte är ensamätandet i sig som skadar utan ensamheten vid bordet, när måltiden förlorar sin roll som social händelse.[^17][^18]
-
-År 2024 reste IKEA det som företaget kallade "Sveriges största långbord".[^19] Ett möbelföretag försökte fylla ett tomrum genom att bygga ett bord. Det sorgliga är att det behövdes. Förr var bordet givet.
-
-På bröllopet i *Hemsöborna* står gästerna och väntar:
-
-> Man stod i hopar kring borden som hungriga hundar med glimrande ögon, färdiga att störta in, men ingen hand rörde sig och tystnaden tryckte.[^20]
-
-Ingen börjar förrän alla är redo. Det är *ʿaṣabiyyah*, samhörigheten mellan dem som delar bröd.
-
-Stockholmaren vid köksbordet har ingen att vänta på. Den fråga som Profeten ﷺ ställde till sina följeslagare gäller också honom.
+Då tog ʿUbaydallāh bort tyget från ansiktet.[^19]
 
 ---
 
-[^1]: SCB, *Hushållens sammansättning*, 2024. Ensamhushåll utgör 42,1 % av svenska hushåll.
-[^2]: Regeringskansliet, *Ofrivillig ensamhet – ett folkhälsoproblem*, 2024.
-[^3]: Ibn Khaldūn, *Muqaddimah* (Inledningen), kap. 1, avsnitt om beduinernas och stadsbornas karaktärsskillnader.
-[^4]: Ibn Khaldūn, *Muqaddimah*, kap. 2, om *ʿaṣabiyyah* och dess förutsättningar.
-[^5]: Ibn Khaldūn, *Muqaddimah*, kap. 4, om övergången från nomadliv till stadsliv.
-[^6]: Ibn Khaldūn, *Muqaddimah*, kap. 3, liknelsen om dynastier och frukter.
-[^7]: August Strindberg, *Hemsöborna* (1887), kap. 5, bröllopsscenen.
-[^8]: Per Albin Hansson, folkhemstalet i riksdagen, 18 januari 1928.
-[^9]: *Njals saga*, kap. 33–35. Jfr A.U. Bååths svenska översättning (1879).
-[^10]: Statista, *Meal Kit Delivery – Sweden*, marknadsprognos 2024–2029.
-[^11]: Platon, *Staten*, bok III, 404c–405c, i Benjamin Jowetts översättning. Svensk tolkning.
-[^12]: Koranen, al-Aʿrāf 7:31.
-[^13]: Koranen, Ṭā Hā 20:81.
-[^14]: Jāmiʿ al-Tirmidhī 2380. Hadithen bedöms som *ḥasan ṣaḥīḥ* (god och autentisk) av al-Tirmidhī. Berättad av al-Miqdām ibn Maʿdīkarib.
-[^15]: Sunan Abī Dāwūd 3764. Bedömd som *ḥasan* (god) av al-Albānī.
-[^16]: Ṣaḥīḥ Muslim 2059a. Berättad av Jābir ibn ʿAbd Allāh.
-[^17]: Amanda Björnwall m.fl., "The impact of eating alone on food intake and everyday eating routines", *BMC Public Health* 24 (2024).
-[^18]: Amanda Björnwall, *Eating alone or eating in loneliness*, avhandling, Uppsala universitet (2025).
-[^19]: IKEA, pressmeddelande: "IKEA dukar upp till Sveriges största långbord – för ökad gemenskap", 2024. Via TT Nyhetsbyrån.
-[^20]: August Strindberg, *Hemsöborna*, kap. 5.
+[^1]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 12:317, om Koranen 24:61, där Ibn ʿAṭiyya citeras. Berättelsen om kamelerna går tillbaka på Qatāda och återges hos Ibn Kathīr, *Tafsīr* 6:86.
+[^2]: Koranen, an-Nūr 24:61.
+[^3]: Ibn Kathīr, *Tafsīr* 6:85, efter Saʿīd ibn Jubayr och Miqsam.
+[^4]: SCB, *Hushållens boende 2024*: 42 procent av hushållen var enpersonshushåll. Antalet är hämtat från SCB:s *Hushåll i Sverige*. Andelen av befolkningen är uträknad från samma uppgifter.
+[^5]: Amanda Björnwall m.fl., "The impact of eating alone on food intake and everyday eating routines", *BMC Public Health* 24 (2024). Som ensamätare räknades de som inte åt tillsammans med någon varje dag.
+[^6]: Amanda Björnwall, *Eating alone or eating in loneliness. Food routines, health, and social relations in later life*, avhandling, Uppsala universitet (2025), och den nyss nämnda artikeln.
+[^7]: Amanda Björnwall m.fl., "Perceptions and experiences of eating alone among community-living retired Swedes: Loss, routine and independence", *Appetite* (2023).
+[^8]: IKEA Sverige, pressmeddelande den 10 februari 2026. I Uppsala gällde det de hundra första.
+[^9]: Ibn Khaldūn, *Muqaddimah* (*Tārīkh Ibn Khaldūn* 1:87–88, om maten, 1:170–171, om de tre generationerna, och 1:172, om brödet och kamfern).
+[^10]: Ibn Khaldūn, *Muqaddimah* (*Tārīkh Ibn Khaldūn* 1:89).
+[^11]: al-Tirmidhī, *Sunan*, nr 2380, från al-Miqdām ibn Maʿdīkarib. Al-Tirmidhī bedömer hadithen som god och autentisk (*ḥasan ṣaḥīḥ*).
+[^12]: Abū Dāwūd, *Sunan*, nr 3764. Al-Albānī bedömer hadithen som god (*ḥasan*).
+[^13]: Muslim, *Ṣaḥīḥ*, nr 2059, från Jābir ibn ʿAbd Allāh.
+[^14]: al-Nawawī, *al-Minhāj* 14:23.
+[^15]: Ibn Kathīr, *Tafsīr* 6:86, om Koranen 24:61. Han anför hadithen om att samlas kring maten som stöd.
+[^16]: August Strindberg, *Hemsöborna* (1887), kap. 5.
+[^17]: Ibn Māja, *Sunan*, nr 3286, där hela namnkedjan är utskriven. Om att familjen bodde kvar i Ḥimṣ: Ibn Saʿd, *al-Ṭabaqāt al-kubrā*, under Waḥshī.
+[^18]: Ibn ʿAbd al-Barr, *al-Istīʿāb*, under Waḥshī ibn Ḥarb. Själva kedjan ansåg han inte vara stark.
+[^19]: al-Bukhārī, *Ṣaḥīḥ*, nr 4072.

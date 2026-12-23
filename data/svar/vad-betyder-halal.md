@@ -3,6 +3,7 @@ title: "Vad är halal och haram? Orden, maten och köttet"
 question: "Vad betyder halal och haram?"
 description: "Halal betyder tillåtet och haram förbjudet, men orden gäller långt mer än kött. Vem får dra gränsen, och vad gör en muslim med det som ligger mittemellan?"
 publishedAt: "2026-10-30T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad betyder halal"
   - "vad betyder haram"
@@ -17,15 +18,15 @@ keywords:
   - "vad är skillnaden mellan halal och haram"
 faq:
   - q: "Vad är haram i islam?"
-    a: "Haram är allt som Gud och hans sändebud har förbjudit. Exempel är svinkött, blod, vin, ocker, stöld, äktenskapsbrott, lögn, förtal och shirk, att sätta något vid Guds sida."
+    a: "Allt som Gud och Muhammed har förbjudit. Exempel är svinkött, blod, vin, ocker, stöld, äktenskapsbrott, lögn, förtal och shirk, att sätta något vid Guds sida."
   - q: "Vad är skillnaden mellan haram och makruh?"
-    a: "Haram är förbjudet och en synd att göra. Makruh är ogillat: den som avstår belönas, men den som gör det straffas inte."
+    a: "Det som är haram är förbjudet och en synd att göra. Det som är makruh är ogillat. Man blir belönad om man avstår men inte straffad om man gör det."
   - q: "Får en muslim äta något som är haram i en nödsituation?"
-    a: "Ja. Koranen 2:173 säger att den som tvingas av hunger inte begår någon synd, så länge det inte sker av trots och inte går längre än hungern driver."
+    a: "Ja. Enligt Koranen 2:173 begår den som tvingas av hunger ingen synd, så länge man inte gör det av trots och inte äter mer än man behöver."
   - q: "Kan en god avsikt göra något haram tillåtet?"
-    a: "Nej. Det förbjudna förblir förbjudet även om syftet är hedervärt. En god avsikt kan göra en tillåten handling till gudsdyrkan (Ibn al-Qayyim, *Madārij as-sālikīn* 1:128), men den ändrar inte vad Gud har förbjudit."
+    a: "Nej. Det förbjudna är förbjudet också när syftet är gott. En god avsikt kan däremot göra en vardaglig handling, som att äta eller arbeta, till något som Gud belönar."
   - q: "Kan haram betyda något annat än förbjudet?"
-    a: "Ja. Roten används också om det avskilda och okränkbara, och Koranen använder ordet om Kaba. I arabiskt vardagstal kan utropet \"haram!\" dessutom betyda \"vilken synd\"."
+    a: "Ja. Ordet används också om det som är helgat, och Koranen använder det om Kaba. I arabiskt vardagsspråk kan utropet \"haram!\" betyda \"vilken synd\"."
 sources:
   - name: "Koranen 2:29"
   - name: "Koranen 2:168"
@@ -33,15 +34,16 @@ sources:
   - name: "Koranen 2:275"
   - name: "Koranen 5:90"
   - name: "Koranen 5:97"
+  - name: "Koranen 6:138–139"
   - name: "Koranen 9:31"
   - name: "Koranen 16:116"
   - name: "Koranen 39:53"
   - name: "Sahīh al-Bukhārī 52"
   - name: "Sahīh Muslim 1015, 1599, 1933 och 1934"
-  - name: "Sunan Abī Dāwūd 3802"
-  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 7:67, 21:535, 21:540, 29:17, 29:345, 35:240"
-  - name: "Ibn Taymiyya, al-Furqān bayna awliyāʾ ar-Rahmān wa-awliyāʾ ash-shaytān 1:165"
-  - name: "an-Nawawī, al-Minhāj sharh Sahīh Muslim 7:100, 11:27–28, 17:25"
+  - name: "Jāmiʿ at-Tirmidhī 3095"
+  - name: "Ibn Kathīr, Tafsīr al-Qurʾān al-ʿazīm 4:609"
+  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 7:67, 21:535, 29:17, 35:240"
+  - name: "an-Nawawī, al-Minhāj sharh Sahīh Muslim 11:27–28, 17:25"
   - name: "Ibn al-Qayyim, Madārij as-sālikīn 1:128"
   - name: "al-ibadah.com – Tillåtna och otillåtna amuletter (Ibn Bāz)"
     url: "https://al-ibadah.com/troslara/amuletter-och-talismaner/tillatna-och-otillatna-amuletter/"
@@ -55,73 +57,81 @@ related:
   - "varfor-ater-muslimer-inte-griskott"
 ---
 
-**Halal är det som är tillåtet i islam och haram det som är förbjudet.** Orden gäller mat och kött, men också pengar, tal, relationer och tro, och gränsen dras av Gud och hans sändebud.
+**Halal betyder tillåtet och haram betyder förbjudet.** Orden hörs mest när det gäller mat, men de används om allt man gör, till exempel hur man tjänar sina pengar och hur man talar om andra.
 
 ## Vad betyder orden halal och haram?
 
-*Halāl* (حلال) betyder "tillåtet" och *harām* (حرام) "förbjudet". Båda betonas på den långa sista stavelsen.
+Orden är arabiska, *halāl* och *harām*, och båda betonas på sista stavelsen. Rättslärda delar in det människor gör i fem grupper:
 
-Klassisk rättslära delar in handlingar i fem kategorier, som Ibn al-Qayyim räknar upp i *Madārij as-sālikīn* (1:128): *wājib* (obligatoriskt), *mustahabb* (rekommenderat), *mubāh* (neutralt), *makrūh* (ogillat) och *harām*. I vid mening är halal allt som inte är haram, i snäv mening det neutrala. Att något är halal behöver inte betyda att det är klokt.
+- plikt, till exempel de fem dagliga bönerna
+- rekommenderat, till exempel att fasta frivilligt
+- neutralt, till exempel att välja te eller kaffe
+- ogillat (*makrūh*), det som man bör låta bli men inte straffas för
+- förbjudet (*harām*).
 
-Roten till *harām* används också om det avskilda och okränkbara. Därifrån kommer *ihrām*, [vallfärdarens](/svar/vad-ar-hajj/) särskilda tillstånd, och ordet harem. I Koranen 5:97 kallas [Kaba](/svar/vad-ar-kaba/) *al-bayt al-harām*, det helgade huset. Ordet kan alltså gälla både svinköttet, som hålls borta från matbordet, och Kaba, som är avskild från resten av världen.
+Allt utom det förbjudna är alltså halal.
+
+*Harām* betyder också helgad eller fredad. I Koranen kallas [Kaba](/svar/vad-ar-kaba/) för *al-bayt al-harām*, det helgade huset (5:97), och under [vallfärden](/svar/vad-ar-hajj/) befinner sig pilgrimen i ett särskilt tillstånd, *ihrām*. Svenskans *harem* är besläktat och betecknade den del av huset dit främmande män inte fick komma.
 
 ## Är allt tillåtet som inte är förbjudet?
 
-Ja, i vardagliga ting, så länge inget belägg talar emot. Ett förbud kan också gälla sådant som texterna inte nämner vid namn. De flesta nutida lärda räknar till exempel [rökning](/svar/far-muslimer-roka/) som haram utifrån förbudet mot att skada sig själv. Koranen 2:29 säger att Gud "för er har skapat allt vad jorden bär", och 2:168 vänder sig till alla:
+Ja, i vardagslivet. Koranen säger att Gud har skapat allt på jorden åt människorna (2:29), och Ibn Taymiyya drar slutsatsen att allt som finns här är tillåtet så länge inget visar motsatsen (*Majmūʿ al-fatāwā* 21:535). Den som påstår att en maträtt är förbjuden måste kunna visa varför.
 
 > MÄNNISKOR! Ät av det som jorden ger och som är tillåtet och hälsosamt, och följ inte i Djävulens spår; han är sannerligen er svurne fiende.
 > — Koranen 2:168
 
-Ibn Taymiyya ställer 2:29 först bland sina belägg för att allt som finns, oavsett slag, i grunden är tillåtet för människorna och rent (*Majmūʿ al-fatāwā* 21:535). Redan Ibn ʿAbbās sade: det Gud tillät är tillåtet, det han förbjöd är förbjudet och det han teg om är förlåtet (Sunan Abī Dāwūd 3802).
+En sak kan vara förbjuden fast Koranen inte nämner den. Tobak var okänd på Muhammeds tid, men de flesta nutida lärda räknar [rökning](/svar/far-muslimer-roka/) som haram, eftersom man inte får skada sig själv.
 
-På två områden gäller en annan regel. Gudsdyrkan kräver stöd i texterna, något som Ibn Taymiyya (29:17) återger från Ahmad ibn Hanbal och andra lärda, och kött från tillåtna djur kräver korrekt slakt. Bevisbördan ligger på den som förbjuder en vardaglig sak och på den som inför en ny rit i gudsdyrkan.
+När det gäller att dyrka Gud är det tvärtom. Ingen får hitta på nya sätt att dyrka Gud, utan varje rit måste ha stöd i Koranen eller hos Muhammed.
 
 ## Vem bestämmer vad som är halal och haram?
 
-Gud ensam, enligt islamisk lära. Koranen varnar för att människor sätter egna etiketter på saker, och på arabiska innehåller versen båda orden: *hādhā halālun wa-hādhā harāmun*, "detta är halal och detta är haram".
+Bara Gud, enligt islam. Muhammed förmedlade vad Gud hade förbjudit, och de lärda försöker ta reda på vad som gäller men får inte stifta egna lagar.
+
+Före islam hade araberna själva hittat på regler för sin boskap och sagt att de kom från Gud. Vissa djur fick man inte rida på eller lasta. Ungarna i magen på somliga djur fick bara männen äta, inte deras hustrur (Koranen 6:138–139). Koranen vände sig mot detta:
 
 > Låt därför ingen osanning komma över era läppar då ni talar om [dessa ting och kallar] det ena lovligt och det andra förbjudet, så att ni lögnaktigt påbördar Gud era egna idéer.
 > — Koranen 16:116
 
-Ibn Taymiyya kallar detta religionens grund (*Majmūʿ al-fatāwā* 29:345): det tillåtna är det Gud och hans sändebud har tillåtit, det förbjudna det de har förbjudit och religionen det de har föreskrivit. De lärda stiftar inga lagar. Som IslamQA beskriver söker de efter domen, och i nya frågor resonerar de sig fram genom analogi och självständig bedömning (*ijtihād*). Deras slutsats väger bara så mycket som beläggen för den i [Guds lag](/svar/vad-ar-sharia/), och där texten är klar eller de lärda är eniga finns inget att pröva.
+ʿAdī ibn Hātim, som var kristen, hörde en gång Muhammed läsa en vers om dem som "har tagit sina rabbiner och klosterbröder till herrar och beskyddare i Guds ställe" (9:31). Folk bad inte till rabbinerna och munkarna, förklarade Muhammed, men de rättade sig efter dem i allt som dessa förbjöd och tillät (Jāmiʿ at-Tirmidhī 3095). Att låta någon annan än Gud bestämma vad som är synd strider alltså mot [tron på en enda Gud](/svar/vad-ar-tawhid/).
 
-Vem som får tillåta och förbjuda är därför också en fråga om [gudsdyrkan](/svar/vad-ar-tawhid/). Koranen 9:31 säger att Bokens folk "har tagit sina rabbiner och klosterbröder till herrar och beskyddare i Guds ställe". Ibn Taymiyya återger i *al-Furqān* (1:165), från Ahmads *Musnad* och at-Tirmidhī, hur ʿAdī ibn Hātim invände att ingen hade dyrkat dem. Profeten svarade att rabbinerna förklarat det förbjudna tillåtet och det tillåtna förbjudet, och att lydnaden mot dem var deras dyrkan. Ibn Taymiyya bedömer hadithen som god (*hasan*, 7:67).
+När något nytt dyker upp jämför de lärda det med sådant som redan är avgjort. Narkotika räknas till exempel som förbjudet därför att det berusar som [vin](/svar/far-muslimer-dricka-alkohol/). I andra fall kommer de fram till olika svar på samma fråga.
 
-## Vad är halal mat och halal kött?
+## Vilken mat är halal?
 
-Halal mat är all mat som inte hör till det förbjudna. An-Nawawī (*al-Minhāj* 11:27) räknar bröd, frukt, olja och honung som tydligt tillåtet. Koranens grundlista är kort:
+Det mesta man kan äta är halal. An-Nawawī nämner bröd, frukt, olja, honung, mjölk och ägg som självklara exempel (*al-Minhāj* 11:27). Koranens lista över det förbjudna är kort:
 
 > Vad Han har förbjudit er är kött av självdöda djur, blod och svinkött och sådant som offrats åt en annan än Gud.
 > — Koranen 2:173
 
-Profeten förbjöd dessutom rovdjur med huggtänder och rovfåglar med klor (Sahīh Muslim 1933–1934), och Koranen 5:90 rusdrycker. Ibn Taymiyya (21:540) ser ett mönster: nytta hör samman med tillåtelse, skada med förbud. Fler fall behandlas på sidorna om [griskött](/svar/varfor-ater-muslimer-inte-griskott/), [alkohol](/svar/far-muslimer-dricka-alkohol/) och [vinäger](/svar/ar-vinager-halal/).
+Koranen förbjuder också rusdrycker (5:90), och Muhammed förbjöd rovdjur med huggtänder och rovfåglar med klor (Sahīh Muslim 1933–1934). Läs mer om [griskött](/svar/varfor-ater-muslimer-inte-griskott/), [alkohol](/svar/far-muslimer-dricka-alkohol/) och [vinäger](/svar/ar-vinager-halal/).
 
-Halal kött kommer från ett tillåtet djur som slaktats på föreskrivet sätt. Annars är det förbjudet. Köparen behöver ändå inte granska varje djur: det räcker att slaktaren var muslim, jude eller kristen, så länge inget visar att slakten brutit mot reglerna (IslamQA). Ibn Taymiyya (35:240) säger att den som inte vet om Guds namn nämndes får äta, medan den som vet att det inte skedde ska avstå. Om [slakten](/svar/vad-ar-halalslakt/) och om [svenskt butikskött](/fordjupning/halal/) finns egna sidor.
+Halalkött kommer från till exempel ko, får eller höna, som en muslim, jude eller kristen har [slaktat på föreskrivet sätt](/svar/vad-ar-halalslakt/). Köparen behöver inte undersöka varje bit. Är det oklart om Guds namn nämndes vid slakten får man äta köttet, skriver Ibn Taymiyya. Man ska avstå först när man vet att det utelämnades (*Majmūʿ al-fatāwā* 35:240). Muslimer är oense om det omärkta köttet i svenska butiker, och [fördjupningen om halal](/fordjupning/halal/) förklarar varför.
 
 ## Gäller halal och haram bara mat?
 
-Nej. Tydligt förbjudet är enligt an-Nawawī (11:27) vin och svinkött, men också äktenskapsbrott, lögn och förtal. Orden gäller också handeln:
+Nej. När an-Nawawī räknar upp det som tydligt är haram ställer han lögn, förtal och äktenskapsbrott bredvid vin och svinkött. Orden gäller också pengar:
 
 > Men Gud har förklarat handel lovlig och förbjudit ocker.
 > — Koranen 2:275
 
-Även i trosfrågor används orden. I [ett utlåtande på al-ibadah.com](https://al-ibadah.com/troslara/amuletter-och-talismaner/tillatna-och-otillatna-amuletter/) kallar Ibn Bāz de amuletter som hängs på barn och sjuka otillåtna och en sorts *shirk*, att sätta något vid Guds sida.
+Den som köper halalkött för stulna pengar äter ändå något förbjudet. Muhammed berättade om en man på resa som sträckte händerna mot himlen och bad, men det han hade ätit och druckit och kläderna han bar var haram. Hur skulle han kunna bli bönhörd, frågade Muhammed (Sahīh Muslim 1015).
 
-En halalmärkning på förpackningen säger ingenting om hur pengarna till maten är förtjänade. Gud "tar bara emot det goda" (Sahīh Muslim 1015), och enligt an-Nawawī (7:100) gäller det också vad man äter, dricker och har på sig.
+Också i trosfrågor används orden. Ibn Bāz, som var Saudiarabiens stormufti, räknade [amuletter som hängs på barn och sjuka](https://al-ibadah.com/troslara/amuletter-och-talismaner/tillatna-och-otillatna-amuletter/) till det förbjudna.
 
 ## Vad gör en muslim med det som är oklart?
 
-Svaret ges i en av islams mest citerade hadither, återgiven av an-Nuʿmān ibn Bashīr:
+En av de mest kända haditherna handlar om det:
 
 > Det tillåtna är tydligt och det förbjudna är tydligt, och mellan dem finns tvetydiga ting som många människor inte känner till. Den som undviker de tvetydiga tingen har tryggat sin religion och sin heder. Den som hamnar i dem är som en herde som vallar invid ett fredat område och snart råkar in i det.
 > — Sahīh al-Bukhārī 52
 
-Hadithen, som också finns i Sahīh Muslim 1599, slutar med hjärtat: när det är sunt är hela kroppen sund. An-Nawawī uppger att en grupp lärda kallat den en tredjedel av islam (11:27). Han påpekar att det tvetydiga (*mushtabihāt*) är okänt för "många", inte för alla: de lärda kan avgöra frågan genom texter, analogi eller annan bevisföring (11:28). Även när en lärd kommer fram till att något är tillåtet kan det vara fromt (*waraʿ*) att avstå om belägget är osäkert, men saken förblir tillåten.
+På den tiden brukade härskare reservera betesmarker för sina egna djur. En herde som vallade sina djur nära gränsen kunde lätt råka släppa in dem på härskarens mark.
 
-Bilden kommer från härskare som fredade betesmark åt sig själva. Guds fredade område, fortsätter hadithen, är det han har förbjudit. Den som vallar vid gränsen kommer lätt över den utan att ha tänkt det.
+Det som är oklart för de flesta kan de lärda ofta svara på, påpekar an-Nawawī. Den som är osäker kan alltså fråga någon av dem eller avstå från det oklara. Att avstå för säkerhets skull räknas som fromt men är ingen plikt.
 
 ## Vad händer om en muslim ändå gör något som är haram?
 
-Då har muslimen syndat, men vägen tillbaka står öppen. Koranen 39:53 riktar sig till den som har gjort orätt mot sig själv: "misströsta då inte om Guds nåd. Gud förlåter alla synder".
+Då är det en synd, men synder kan bli förlåtna. Koranen säger till dem som har gjort orätt: "misströsta då inte om Guds nåd. Gud förlåter alla synder" (39:53).
 
-An-Nawawī (17:25) återger de lärdas tre villkor för ånger (*tawba*): att sluta med synden, ångra den och vara fast besluten att inte begå den igen. Gäller synden en annan människa krävs också att det som tagits lämnas tillbaka eller att den drabbade förlåter.
+Tre saker krävs, enligt an-Nawawī (*al-Minhāj* 17:25). Man ska sluta med det man gör, ångra sig och bestämma sig för att aldrig göra om det. Har man skadat någon annan ska man också lämna tillbaka det man har tagit eller få den andres förlåtelse.

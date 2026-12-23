@@ -4,7 +4,7 @@
 		"name": "Ibn Qayyim al-Jawziyya",
 		"slug": "ibn-qayyim",
 		"tradition": "sunni",
-		"framing": "Lärd i Damaskus och elev till Ibn Taymiyya. Hans texter om begär, vanor och självbehärskning återkommer i essäerna.",
+		"framing": "Rättslärd i Damaskus (1292–1350) och elev till Ibn Taymiyya. I essäerna handlar det oftast om vad han skrev om längtan, begär och hur man håller ordning på sin tid.",
 		"match": ["Ibn Qayyim"],
 		"sameAs": [
 			"https://en.wikipedia.org/wiki/Ibn_Qayyim_al-Jawziyya",
@@ -16,7 +16,7 @@
 		"name": "Ibn Taymiyya",
 		"slug": "ibn-taymiyya",
 		"tradition": "sunni",
-		"framing": "Hanbalitisk lärd (1263–1328). Hans texter om tro och handling citeras i essäerna, liksom hans lärjunge Ibn Qayyims.",
+		"framing": "Rättslärd och teolog (1263–1328) som dog i fängelse i Damaskus. Han fick frågor om allt från nattbönen till vem som bör få ett ämbete, och essäerna använder ofta hans svar.",
 		"match": ["Ibn Taymiyy"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Ibn_Taymiyya",
@@ -28,7 +28,7 @@
 		"name": "Ibn al-Jawzī",
 		"slug": "ibn-al-jawzi",
 		"tradition": "sunni",
-		"framing": "Predikant och författare i Bagdad (1116–1201). Essäerna tar upp hans texter om begär och självbehärskning.",
+		"framing": "Predikant i Bagdad, död 1201. Han kallade kroppen för människans riddjur och drev på sitt eget med medel för minnet, tills skägget föll av.",
 		"match": ["Ibn al-Jawzī"],
 		"sameAs": [
 			"https://en.wikipedia.org/wiki/Ibn_al-Jawzi",
@@ -40,7 +40,7 @@
 		"name": "Ibn Khaldūn",
 		"slug": "ibn-khaldun",
 		"tradition": "sunni",
-		"framing": "Historiefilosof (1332–1406). Hans begrepp ʿaṣabiyya, social sammanhållning, används i essäerna om gemenskap och samhälle.",
+		"framing": "Historiker från Tunis (1332–1406). Han undersökte varför riken växer och faller, men också varför barn som får stryk lär sig att ljuga.",
 		"match": ["Ibn Khaldūn"],
 		"sameAs": ["https://sv.wikipedia.org/wiki/Ibn_Khaldun", "https://www.wikidata.org/wiki/Q9294"]
 	},
@@ -49,7 +49,7 @@
 		"name": "al-Māwardī",
 		"slug": "al-mawardi",
 		"tradition": "sunni",
-		"framing": "Shafiitisk domare och statstänkare (972–1058). Hans verk om styre och rättvisa citeras i essäerna om makt och ansvar.",
+		"framing": "Överdomare i Bagdad, död 1058. Han skrev om vad domare och ämbetsmän får göra, och han sade nej när hans egen emir ville kalla sig kungarnas kung.",
 		"match": ["Māwardī"],
 		"sameAs": ["https://en.wikipedia.org/wiki/Al-Mawardi", "https://www.wikidata.org/wiki/Q335635"]
 	},
@@ -58,7 +58,7 @@
 		"name": "al-Ghazālī",
 		"slug": "al-ghazali",
 		"tradition": "sunni",
-		"framing": "Teolog (1058–1111). Essäerna tar upp hans texter om tro, tvivel och kunskapens gränser.",
+		"framing": "Teolog (1058–1111) som lämnade sin tjänst som lärare i Bagdad för att leva som asket. Essäerna tar upp hans råd om bönen, nattvakan och när man får ljuga.",
 		"match": ["Ghazālī"],
 		"sameAs": ["https://en.wikipedia.org/wiki/Al-Ghazali", "https://www.wikidata.org/wiki/Q9546"]
 	},
@@ -67,7 +67,7 @@
 		"name": "August Strindberg",
 		"slug": "strindberg",
 		"tradition": "western",
-		"framing": "Under Inferno-åren sökte Strindberg religiösa förklaringar till sina upplevelser. Essäerna jämför hans sökande med islamisk tro.",
+		"framing": "Under sin kris på 1890-talet såg Strindberg tecken överallt och började läsa Swedenborg. Den vändningen, som han skildrade i Inferno, återkommer i flera av essäerna.",
 		"match": ["Strindberg"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/August_Strindberg",
@@ -79,7 +79,7 @@
 		"name": "Karin Boye",
 		"slug": "boye",
 		"tradition": "western",
-		"framing": "Hennes texter om längtan och tro återkommer i essäerna och jämförs med islamiska källor.",
+		"framing": "Poet och romanförfattare (1900–1941). I hennes Kallocain sprutas ett serum in i folk så att de måste tala sanning. Den romanen är med i flera av essäerna.",
 		"match": ["Boye"],
 		"sameAs": ["https://sv.wikipedia.org/wiki/Karin_Boye", "https://www.wikidata.org/wiki/Q237413"]
 	},
@@ -88,7 +88,7 @@
 		"name": "Hjalmar Söderberg",
 		"slug": "soderberg",
 		"tradition": "western",
-		"framing": "Skeptiker som skrev om viljans frihet. Hans frågor om tron jämförs med islamiska texter.",
+		"framing": "Författare (1869–1941). Hans doktor Glas, som ligger vaken och undrar om han har rätt att döda en människa, är med i flera av essäerna.",
 		"match": ["Söderberg"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Hjalmar_S%C3%B6derberg",
@@ -100,7 +100,7 @@
 		"name": "Ellen Key",
 		"slug": "ellen-key",
 		"tradition": "western",
-		"framing": "Skrev om livsåskådning, själen och uppfostran. En av de mest citerade författarna i essäerna.",
+		"framing": "Författare och debattör (1849–1926) som avskydde all aga. I en essä om hur barn lär sig möter hon Ibn Khaldūn, som också varnade för stryk.",
 		"match": ["Ellen Key"],
 		"sameAs": ["https://sv.wikipedia.org/wiki/Ellen_Key", "https://www.wikidata.org/wiki/Q238443"]
 	},
@@ -109,7 +109,7 @@
 		"name": "Erik Gustaf Geijer",
 		"slug": "geijer",
 		"tradition": "western",
-		"framing": "Historiker, skald och en av företrädarna för den götiska rörelsen. Hans syn på svenskt kulturarv diskuteras i essäerna.",
+		"framing": "Historiker och skald (1783–1847). I essäerna talar han om föraktet för det heliga och skickar ett par skor till sin hustru.",
 		"match": ["Geijer"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Erik_Gustaf_Geijer",
@@ -121,7 +121,7 @@
 		"name": "Selma Lagerlöf",
 		"slug": "lagerlof",
 		"tradition": "western",
-		"framing": "Hennes skildringar av tro och längtan jämförs med islamisk tradition.",
+		"framing": "Författare (1858–1940). Hennes Jerusalem, om bönderna som lämnar Dalarna för den heliga staden, är ämnet för en av essäerna.",
 		"match": ["Lagerlöf"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Selma_Lagerl%C3%B6f",
@@ -133,7 +133,7 @@
 		"name": "Viktor Rydberg",
 		"slug": "rydberg",
 		"tradition": "western",
-		"framing": "Skrev om förhållandet mellan tro och vetande. I essäerna diskuteras hans syn på förnuftets gränser.",
+		"framing": "Författare och mytforskare (1828–1895). Essäerna tar upp hur han tolkade de fornnordiska myterna om världens skapelse och undergång.",
 		"match": ["Rydberg"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Viktor_Rydberg",
@@ -145,7 +145,7 @@
 		"name": "Dag Hammarskjöld",
 		"slug": "hammarskjold",
 		"tradition": "western",
-		"framing": "I Vägmärken skrev Hammarskjöld om tro, samvete och ansvar. Essäerna jämför hans tankar med klassiska islamiska texter.",
+		"framing": "FN:s generalsekreterare från 1953 till sin död 1961. I sina anteckningar, Vägmärken, skrev han att han en gång svarade ja utan att veta vem som hade frågat.",
 		"match": ["Hammarskjöld"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Dag_Hammarskj%C3%B6ld",
@@ -157,7 +157,7 @@
 		"name": "Emanuel Swedenborg",
 		"slug": "swedenborg",
 		"tradition": "western",
-		"framing": "Vetenskapsman och siare. Essäerna jämför hans religiösa idéer med islamisk lära.",
+		"framing": "Naturforskare (1688–1772) som letade efter själen i hjärnan och på äldre dagar berättade om samtal med änglar. Strindberg läste honom under sin kris.",
 		"match": ["Swedenborg"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Emanuel_Swedenborg",
@@ -169,7 +169,7 @@
 		"name": "Oscar Levertin",
 		"slug": "levertin",
 		"tradition": "western",
-		"framing": "Kritiker och poet vid sekelskiftet 1900. I essäerna diskuteras hans frågor om tro och skönhet.",
+		"framing": "Poet och kritiker (1862–1906). Han ville att människor skulle känna inför naturens lagar vad de förr hade känt inför gudarna.",
 		"match": ["Levertin"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Oscar_Levertin",
@@ -181,7 +181,7 @@
 		"name": "Søren Kierkegaard",
 		"slug": "kierkegaard",
 		"tradition": "western",
-		"framing": "Dansk filosof vars Begreppet ångest jämförs med Ibn Qayyims texter om människans oro.",
+		"framing": "Dansk filosof (1813–1855). I Begreppet ångest får människan genom ångesten veta att hon är fri. En av essäerna jämför det med hur Ibn Qayyim såg på oron.",
 		"match": ["Kierkegaard"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/S%C3%B8ren_Kierkegaard",
@@ -193,7 +193,7 @@
 		"name": "Carl von Linné",
 		"slug": "linne",
 		"tradition": "western",
-		"framing": "Naturforskare som beskrev naturens ordning. I essäerna används hans texter i resonemang om skapelsen.",
+		"framing": "Naturforskare (1707–1778). I Nemesis Divina samlade han berättelser om människor som gjorde orätt och sedan gick under, och två av essäerna handlar om den boken.",
 		"match": ["Linné"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Carl_von_Linn%C3%A9",

@@ -1,11 +1,11 @@
 ---
 title: "Det islamiska nyåret: 1 muharram, hijrakalendern och ashura"
 term: "Det islamiska nyåret"
-description: "Ingen text i Koranen eller haditherna nämner en nyårsdag. Tideräkningen var ett administrativt beslut av kalifen Umar, och det bruk källorna föreskriver i muharram är fastan på ashura, den tionde."
+description: "Muslimernas tideräkning började med en skuldsedel som saknade årtal. Varken Koranen eller haditherna nämner någon nyårsdag. Den dag i muharram som Muhammed uppmärksammade var ashura, den tionde."
 seoDescription: "1 muharram inleder hijraåret. Om Umars kalenderbeslut, muharrams helgd, ashura och det islamiska nyårets ställning i svensk rätt."
 blurb: "Det var kalifen Umar som bestämde från vilket år muslimerna skulle räkna tiden."
 publishedAt: "2026-09-02T00:00:00Z"
-updatedAt: "2026-10-17T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "islamiska nyåret"
   - "1 muharram"
@@ -23,28 +23,24 @@ about:
     - "https://www.wikidata.org/wiki/Q922388"
 faq:
   - q: "När infaller det islamiska nyåret?"
-    a: "På 1 muharram, som vandrar omkring elva dygn bakåt i den gregorianska almanackan varje år. År 2026 anges den 16 juni. Eftersom det muslimska dygnet börjar vid solnedgången räknas kvällen innan till dagen."
+    a: "På 1 muharram, som vandrar omkring elva dygn bakåt i den gregorianska almanackan varje år. År 2026 inföll det den 16 juni, och år 2027 väntas det omkring den 6 juni. Eftersom det muslimska dygnet börjar vid solnedgången räknas kvällen innan till dagen."
   - q: "Firar muslimer nyår?"
-    a: "Det finns ingen föreskriven nyårsrit. Muharram är i den klassiska traditionen en fastemånad, och det bruk källorna talar om gäller den tionde dagen, ashura. Gratulationer förekommer och är omdiskuterade, men ingen av de lärda kallar dem gudstjänst."
+    a: "Det finns ingen nyårsbön och ingen föreskriven rit. En del önskar varandra gott nytt år. Muhammed själv uppmärksammade den tionde muharram, ashura, genom att fasta."
   - q: "Varför börjar året i muharram och inte i rabiʿ al-awwal, när utvandringen ägde rum?"
-    a: "Malik ibn Anas ansåg just att året borde räknas från rabiʿ al-awwal. Majoriteten valde muharram därför att det redan var det arabiska månårets första månad. Då blev det lättare att hålla reda på ordningen."
+    a: "Muharram var redan den första månaden i arabernas år, och då är pilgrimerna på väg hem från vallfärden. Malik ibn Anas ansåg ändå att året borde börja i rabiʿ al-awwal, när Muhammed kom till Medina."
   - q: "Är det tillåtet att önska någon ett gott nytt hijraår?"
-    a: "Ahmad ibn Hanbal skilde mellan att svara på en gratulation, vilket är en plikt, och att inleda den, vilket varken är sunna eller förbjudet. Ibn Uthaymin säger detsamma, medan ʿAbd al-Karim al-Khudayr tillåter en allmän välönskan."
+    a: "Ja, ingen av de lärda som nämns här förbjuder det. Ibn Uthaymin rådde folk att inte börja men att svara om någon annan gör det. ʿAbd al-Karim al-Khudayr tillåter en allmän välgångsönskan."
   - q: "Varför anger olika moskéer olika datum?"
-    a: "Därför att den klassiska oenigheten om månobservation lever kvar. Ibn Qudama anser att en observation binder alla länder, al-Nawawi att den binder orter med samma horisont. Islamiska Förbundet följer Europeiska fatwarådets globala beräkning."
-  - q: "Vad är skillnaden mellan ashura i den klassiska traditionen och inom shiaislam?"
-    a: "I den klassiska traditionen är ashura en frivillig fastedag, knuten till Moses räddning. Inom shiaislam är den sorgedagen över Husayn ibn Ali, dödad vid Karbala år 680. Ibn Taymiyya avvisar sorgeriterna men håller själva olyckan för verklig."
+    a: "De lärda är oeniga om vem som måste ha sett nymånen. En del godtar att den har setts var som helst i världen, andra bara att den har setts i närheten, och många räknar ut månen i förväg. Islamiska Förbundet följer Europeiska fatwarådets beräkning."
+  - q: "Vad är skillnaden mellan ashura för sunnimuslimer och shiamuslimer?"
+    a: "För sunnimuslimer är ashura en frivillig fastedag till minne av att Gud räddade Mose. För shiamuslimer är den sorgedagen över Muhammeds dotterson Husayn ibn Ali, som dödades vid Karbala år 680."
 sources:
   - name: "Koranen 9:36–37 (Knut Bernströms tolkning)"
     url: "https://quran.com/9/36?translations=48"
-  - name: "Koranen 2:189 (Knut Bernströms tolkning)"
-    url: "https://quran.com/2/189?translations=48"
   - name: "Muslimska kalendern, svenskspråkiga Wikipedia"
     url: "https://sv.wikipedia.org/wiki/Muslimska_kalendern"
   - name: "Ashura, engelskspråkiga Wikipedia"
     url: "https://en.wikipedia.org/wiki/Ashura"
-  - name: "Svenska kalendern, svenskspråkiga Wikipedia"
-    url: "https://sv.wikipedia.org/wiki/Svenska_kalendern"
   - name: "Lag (1989:253) om allmänna helgdagar"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1989253-om-allmanna-helgdagar_sfs-1989-253/"
   - name: "Konstitutionsutskottets betänkande 2020/21:KU15, Allmänna helgdagar m.m."
@@ -53,12 +49,6 @@ sources:
     url: "https://www.lawpluralism.unimib.it/en/oggetti/229-kosteski-c-ex-repubblica-jugoslava-di-macedonia-n-55170-00-corte-edu-terza-sezione-13-luglio-2006"
   - name: "Ledighet i skolan, Skolverket (7 kap. 18 § skollagen)"
     url: "https://www.skolverket.se/regler-och-ansvar/ansvar-i-skolfragor/ledighet-i-skolan"
-  - name: "AD 2018 nr 51, Arbetsdomstolen"
-    url: "https://lagen.nu/dom/ad/2018:51"
-  - name: "Trossamfund – antal betjänade, MUCF"
-    url: "https://www.mucf.se/rapporter-och-statistik/trossamfund-antal-betjanade"
-  - name: "Europe's Growing Muslim Population, Pew Research Center (2017)"
-    url: "https://www.pewresearch.org/religion/2017/11/29/europes-growing-muslim-population/"
   - name: "Några viktiga muslimska högtider, SO-rummet"
     url: "https://www.so-rummet.se/fakta-artiklar/nagra-viktiga-muslimska-hogtider"
   - name: "Imam Hussein Manifestation – Ashura, Imam Ali Islamic Center (2015)"
@@ -73,12 +63,14 @@ sources:
     url: "https://www.islamweb.net/ar/fatwa/45049/"
   - name: "Global Hijri Calendar (om Istanbulkongressen 2016), moonsighting.com"
     url: "https://www.moonsighting.com/globalcalendar.html"
+  - name: "Sahih al-Bukhari nr 2002–2004 och 4662; Sahih Muslim nr 1134, 1162 och 1163"
   - name: "al-Nawawi, al-Majmuʿ sharh al-Muhadhdhab, kapitlet om frivillig fasta"
   - name: "Ibn Qudama, al-Mughni, kapitlet om fastan"
   - name: "al-Marghinani, al-Hidaya fi sharh Bidayat al-mubtadi, kitab al-sawm"
   - name: "Ibn Taymiyya, Minhaj al-sunna al-nabawiyya, avsnittet om ashura"
-  - name: "Ibn Kathir, al-Bidaya wa-l-nihaya, händelserna år 16 efter hijra"
-  - name: "al-Ghazali, Bidayat al-hidaya, avsnittet om frivillig fasta"
+  - name: "Ibn Kathir, al-Bidaya wa-l-nihaya, händelserna år 1 och 16 efter hijra"
+  - name: "Ibn Kathir, Tafsir al-Quran al-azim, till 9:36–37"
+  - name: "Ibn al-Qayyim, Zad al-maʿad 3:281"
   - name: "Bild: papyruskvittot PERF 558, år 22 efter hijra, Österreichische Nationalbibliothek, Wien (fri från upphovsrätt), beskuren"
     url: "https://commons.wikimedia.org/wiki/File:PERF_558,_recto.jpg"
 related:
@@ -98,170 +90,111 @@ essays:
   - "samma-stjarnhimmel"
 ---
 
-**Det islamiska nyåret** är den första dagen i muharram, den första månaden i hijrakalendern, och inleder ett nytt år i den muslimska tideräkning som utgår från profeten Muhammeds utvandring från Mecka till Medina år 622. Kalendern har tolv månmånader på 29 eller 30 dagar, och ett vanligt år är 354 dagar. Därför infaller nyåret omkring elva dygn tidigare i den gregorianska almanackan för varje år som går.[^1] Den svenska webbplatsen Islamiskt forum anger datumet till den 16 juni 2026, med tillägget att det muslimska dygnet börjar vid solnedgången och att kvällen innan därför räknas till dagen.[^2]
+**Det islamiska nyåret** är den första dagen i muharram, den första månaden i den muslimska kalendern. Åren räknas från profeten Muhammeds utvandring, *hijra*, från Mecka till Medina år 622. Månaderna följer månen och är 29 eller 30 dagar långa, så ett vanligt år har 354 dagar. Därför kommer nyåret omkring elva dygn tidigare i almanackan varje år.[^1] År 2026 inföll det den 16 juni, då året 1448 började, och år 2027 väntas det omkring den 6 juni. Det muslimska dygnet börjar vid solnedgången, och därför hör kvällen innan till nyårsdagen.[^2]
 
-Varken Koranen eller hadithsamlingarna nämner en nyårsdag, och de klassiska rättsböckerna har inget kapitel om saken. Tideräkningen går tillbaka på ett administrativt beslut under kalifen Umar ibn al-Khattab, fattat för att skuldsedlar skulle kunna dateras. Profeten anlände till Medina i rabiʿ al-awwal, och Malik ibn Anas ansåg därför att året borde börja där. Att året ändå fick börja i muharram hade praktiska skäl.
+Koranen och haditherna nämner ingen nyårsdag, och de klassiska rättsböckerna har inget kapitel om den. Det finns ingen nyårsbön och ingen särskild måltid. Den dag i muharram som Muhammed själv uppmärksammade är den tionde, *ashura*, då han fastade.
 
-En svensk läsare möter tre olika beskrivningar av månaden, och bara en av dem har stöd i texterna. I den klassiska traditionen är muharram en fastemånad, och den dag texterna faktiskt talar om är den tionde, ashura. Sorgeriterna kring Husayn ibn Alis död vid Karbala år 680 saknar den grunden. Det gör också bilden av dagen som ett nyårsfirande med gratulationer och god mat, som förekommer i folklig praxis och i svenskt skolmaterial.
+## Varför åren räknas från hijra
 
-## Orden bakom det islamiska nyåret: hijra, muharram och nasiʾ
+Före islam hade åren inga nummer. Araberna räknade från stora händelser, till exempel Elefantåret, då en här med en elefant anföll Mecka.[^3] Några år efter Muhammeds död, när Umar ibn al-Khattab var kalif, lades en skuldsedel fram för honom. Skulden förföll i shaʿban. Vilken shaʿban, undrade Umar, årets, förra årets eller nästa års?
 
-Hijra kommer av roten h-j-r, som betyder att bryta upp, lämna och skilja sig från. I källtexterna syftar ordet på händelsen, utvandringen år 622, inte på ett datum eller en högtid. Adjektivet hijri, "som hör till hijra", är ett sent, administrativt ord som beskriver en tideräkning. Den arabiska termen för själva nyårsdagen, *raʾs al-sana al-hijriyya*, "hijraårets huvud", förekommer varken i Koranen eller i hadithsamlingarna.
+Han kallade samman dem som hade känt Muhammed för att komma överens om hur man skulle ange datum. Perserna räknade åren efter sina kungar och bysantinerna från Alexander den store. Umar ville inte göra som någon av dem. Förslagen att utgå från Muhammeds födelse, hans kallelse eller hans död fick inte heller tillräckligt stöd. Till sist enades man om utvandringen, som alla kände till.[^4] Enligt al-Dhahabi var det Ali som hade föreslagit den.[^5] Beslutet dateras oftast till år 16, men Ibn Kathir nämner också år 17 och 18, alltså 637–639. I Jemen lär ståthållaren Yaʿla ibn Umayya redan ha börjat datera på samma sätt.[^6]
 
-Muharram kommer av roten h-r-m, samma rot som i haram och ihram, och betyder ungefär det som är förbjudet eller fredat. Ibn Kathir återger ʿAlam al-Din al-Sakhawis förklaring att månaden heter så därför att den är fredad, och dennes eget tillägg att namnet är en förstärkning av dess okränkbarhet, eftersom araberna brukade kasta om den och göra den tillåten ett år och förbjuden ett annat.[^3] De övriga månadsnamnen förutsätter en kalender som låg fast mot årstiderna. Safar heter så därför att husen stod tomma när männen red ut, medan rabiʿ och jumada har namn efter väderförhållanden. I arabernas räkning vandrade inte månaderna, konstaterar Ibn Kathir.
-
-Ashura är den tionde dagen i muharram, och ordet härleds vanligen ur ett arameiskt ord för "den tionde".[^4] *Nasiʾ* betyder uppskjutande och är namnet på det förislamiska bruket att flytta en fredad månad framåt, så att ett krigståg kunde genomföras utan att den fredade tiden kränktes. Termen förekommer en enda gång i Koranen.
-
-I en hadith hos Muslim kallas muharram *shahr Allāh*, "Guds månad". Det är den enda hedersbeteckning månaden har i källorna, och hadithen handlar om fasta.
-
-## Koranen och haditherna om muharram och de tolv månaderna
-
-Grunden för kalendern finns i den nionde suran, i en vers som fastställer både antalet månader och att fyra av dem är fredade:
-
-> ANTALET månader är tolv enligt Guds dekret – vilket Han fastställde den dag då Han skapade himlarna och jorden. Av dem är fyra helgade; detta är [Guds] evigt sanna lag. Vanhelga därför inte dessa [månader] till skada för er själva. Och var orubbliga i ert motstånd mot dem som sätter gudar vid Guds sida, liksom de är orubbliga i sitt motstånd mot er, och var förvissade om att Gud är med de gudfruktiga.[^5]
-
-Nästa vers riktar sig mot bruket att skjuta in skottmånader:
-
-> Genom att lägga till [en månad] ger de mer kraft åt förnekandet av sanningen och därmed växer förnekarnas förvirring – ett år förklarar de detta är tillåtet och ett [annat] år förbjuder de det så att det stämmer överens med antalet av Gud helgade månader. På så sätt förgriper de sig på det som Gud har heligförklarat.[^6]
-
-Vilka de fyra månaderna är framgår av Profetens predikan under avskedsvallfärden: "Tiden har vänt tillbaka till sin form från den dag då Gud skapade himlarna och jorden. Året har tolv månader, av dem fyra fredade. Tre i följd, dhu al-qaʿda, dhu al-hijja och muharram, samt rajab, mudarstammens månad, som ligger mellan jumada och shaʿban."[^7]
-
-Att månens faser är till för att ange tiden sägs uttryckligen:
-
-> DE FRÅGAR dig om innebörden av månens nytändning. Säg: "Den visar människorna tidpunkten då [vissa skyldigheter skall fullgöras] och [tiden för] vallfärden." Det är inte fromhet att stiga in i ett hus genom [en dörr på] dess baksida; nej, fromhet visar den som fruktar Gud.[^8]
-
-Två andra verser lägger till att fasernas gång är fastställd för att människor ska kunna räkna åren och mäta tiden.[^9] Tideräkning är därmed en tillåten mänsklig vetenskap, och samma argument har senare anförts för att räkna fram nymånen astronomiskt i stället för att observera den med blotta ögat.
-
-Muharram som månad pekas ut i en enda hadith. Enligt Abu Hurayra svarade Profeten på frågan om vilken fasta som är bäst efter ramadan: "Guds månad, den ni kallar al-muharram."[^10] Om den tionde dagen finns däremot flera. Ibn Abbas berättar att Profeten kom till Medina, fann att judarna fastade på ashura, frågade varför och fick svaret att det var dagen då Gud räddade Israels barn från deras fiende och att Mose fastade den. Han svarade: "Jag står Mose närmare än ni", fastade dagen och befallde att den skulle fastas.[^11] Ett år före sin död sade han om dagen: "Om jag lever till nästa år skall jag sannerligen fasta den nionde."[^12] Muʿawiya återgav senare från predikstolen i Medina Profetens ord om vad som gäller: detta är ashuradagen, Gud har inte föreskrivit er att fasta den, jag fastar, den som vill må fasta och den som vill må äta.
-
-## Rättsskolorna om muharram, ashura och nyårsgratulationen
-
-De fyra rättsskolorna är eniga om att frivillig fasta i muharram är förtjänstfull. Al-Ghazali räknar i Bidayat al-hidaya de fredade månaderna bland de rekommenderade fastetiderna: dhu al-qaʿda, dhu al-hijja, muharram och rajab, en ensam och tre i följd. Direkt därefter varnar han för att göra fastan till en yttre räkneövning, och anför hadithen om att mången som fastar inte får ut något annat av sin fasta än hunger och törst.[^13]
-
-När det gäller ashura är de lärda oense redan om vilken dag det är. Al-Nawawi skriver i al-Majmuʿ att ashura är den tionde och *tasūʿāʾ* den nionde, och tillägger att Ibn Abbas menade att ashura är den nionde, en uppgift som står i Muslims samling.[^14] Al-Qurtubi uppger däremot att al-Shafiʿi själv lutade åt den nionde med stöd av en hadith från al-Hakam ibn al-Aʿraj, och avvisar samtidigt tanken att Profeten skulle ha följt Mose lag, eftersom Quraysh enligt ʿAʾisha fastade dagen redan före islam.[^15] Inom den shafiitiska skolan ger därmed huvudlinjen och grundaren olika svar. Al-Nawawi anger tre skäl att lägga till den nionde: att skilja sig från judarna, som nöjer sig med den tionde, att inte låta ashura stå ensam, på samma sätt som fredagsfastan inte får stå ensam, och att gardera sig ifall nymånen har iakttagits en dag för sent och den nionde i själva verket är den tionde.
-
-Om vad man i övrigt bör göra den dagen står uppgifterna mot varandra. Al-Marghinani skriver i den hanafitiska standardhandboken al-Hidaya att Profeten på ashuradagen uppmanade till att måla ögonen med kohl och till att fasta, som en rekommendation och inte en plikt.[^16] Ibn Taymiyya hävdar motsatsen. Det som är styrkt om dagens förtjänst är enligt honom fastan, att den sonar ett år och att Gud den dagen räddade Mose från att drunkna. Allt annat som görs på dagen är en förkastlig innovation som ingen av imamerna har rekommenderat. Han räknar upp kohl, hårfärgning, kokta gryn, offerkött och extra frikostighet mot familjen, och härleder själv bruket till Husayns mördare och deras likar.[^17]
-
-I samma skrift avvisar han sorgeriterna. Han beskriver bruket att göra dagen till en dödsvaka där dråpet läses upp och klagosånger framförs, och underkänner det med hadithen "Han hör inte till oss som slår sig för kinderna, river sönder kläderna och ropar jahiliyyans rop."[^18] Sorgen som sådan förnekar han däremot inte. Husayns död kallar han en verklig olycka, som den troende möter med orden att vi tillhör Gud och till honom återvänder. Den sorg som är tillåten är densamma som varje troende är skyldig en dräpt troende. Skillnaden i synen på muharram följer i sin tur av en skillnad i lära, om imamatet och om följeslagarnas ställning.
-
-Vilken dag som blir årets första beror på en gammal oenighet om månobservation. Al-Nawawi räknar upp sex shafiitiska ståndpunkter om vilka som är bundna av en observation på en ort, och stannar för att det är orter med samma horisont som observationsplatsen. Ibn Qudama ger den hanbalitiska regeln att en observation binder alla länder. Han återger samtidigt hadithen om Kurayb, som hade sett nymånen i Syrien natten till fredagen och i Medina fick höra av Ibn Abbas att man där hade sett den natten till lördagen. På frågan om inte Muʿawiyas observation räckte svarade Ibn Abbas: "Nej."[^19]
-
-Om gratulationen är de lärda inte eniga, men ingen av dem förbjuder den. Enligt Ibn Uthaymin ska den som blir gratulerad svara, men man bör inte själv hälsa först. Ahmad ibn Hanbal skilde på samma sätt mellan att svara, vilket är en plikt, och att inleda, vilket varken är sunna eller förbjudet, medan ʿAbd al-Karim al-Khudayr tillåter en allmän välönskan när avsikten är vänlighet.[^20] Den tillåtande hållningen bygger på den vanliga åtskillnaden mellan gudstjänsthandlingar, som kräver belägg i texterna, och seder, som är tillåtna så länge inget förbud har påvisats. Ingen av dem kallar hälsningen en gudstjänsthandling.
-
-## Hijrakalenderns historia: från Umars beslut till dagens månobservation
-
-Före islam räknade araberna år från byggandet av Kaba, senare från Kaʿb ibn Luʾayys död och därefter från Elefantåret.[^21]
-
-Den fredade tiden manipulerades öppet. Hos al-Azraqi stiger mannen som förrättade *nasiʾ* upp vid Kabas mur på avfärdsdagen och ropar till pilgrimerna: "Ni människor, gör inte era fredade ting tillåtna, och håll era heliga tecken i ära. Jag blir åtlydd och klandras inte." Genom att förbjuda muharram ett år och safar ett annat kunde de som styrde vallfärden låta den vandra genom hela året och återkomma till sin utgångspunkt vart tjugofjärde år.[^22] Ibn Kathir namnger Junada ibn ʿAwf al-Kinani som den som varje år ropade ut vilken månad som gällde.[^23]
-
-År 16 efter hijra lät Umar ibn al-Khattab införa en tideräkning, och anledningen var praktisk. En skuldsedel förföll "i shaʿban", varpå Umar frågade vilken shaʿban som avsågs, detta års, förra årets eller nästa års. Han samlade följeslagarna och sade: "Ge folk något varmed de kan känna igen när deras skulder förfaller." Förslaget att räkna efter härskarna, som perserna gjorde, förkastades, liksom tideräkningen från Alexander, som sträckte sig för långt tillbaka. Också Profetens födelse och hans kallelse fördes fram som utgångspunkt. Ali ibn Abi Talib och andra föreslog utvandringen, eftersom den är uppenbar för var och en och tydligare än både födelsen och kallelsen, och Umar och följeslagarna gillade förslaget.[^24] Al-Dhahabi nämner samma årtal och tillägger att tideräkningen infördes på Alis inrådan.[^25]
-
-Sedan återstod frågan om vilken månad året skulle börja i. Profeten kom till Medina i rabiʿ al-awwal, och Malik ibn Anas ansåg enligt al-Suhayli att året borde räknas därifrån. Majoriteten valde för säkerhets skull muharram, som redan var det arabiska månårets första månad. Då kom månaderna inte i oordning.[^26] Ibn Hazm höll enligt Ibn al-Qayyim fast vid rabiʿ al-awwal. I samma verk uppges, med en överföringskedja som Ahmad ibn Hanbal godtog som sund, att den förste som daterade efter hijra var Yaʿla ibn Umayya i Jemen, alltså före Umars beslut.[^27]
-
-Också årtalet är osäkert. Ibn Kathir förlägger beslutet till år 16 på ett ställe och till år 17 eller 18 på ett annat, vilket talar för att samtiden inte uppfattade det som en händelse vars datum var värt att bevara.[^24]
+Därefter återstod frågan vilken månad året skulle börja i. Muhammed hade kommit fram till Medina i rabiʿ al-awwal, den tredje månaden, och Malik ibn Anas ansåg senare att året borde börja där.[^7] Också ramadan kom på tal. Det blev muharram. Då är pilgrimerna på väg hem från vallfärden, löd en motivering, och månaden är fredad.[^8] Muharram var dessutom redan den första månaden i arabernas år, så ordningen mellan månaderna behövde inte ändras.
 
 ![Ett brunt papyrusblad med veck och små hål; överst rader i grekisk skrift, därunder tre rader arabisk skrift.](../../apps/web/src/assets/images/inline/perf-558-kvitto-ar-22.webp "Kvitto på papyrus från Egypten, skrivet på grekiska och arabiska och daterat i jumādā al-ūlā år 22, april 643. Det hör till de äldsta bevarade handlingarna där åren räknas från hijra. Österrikiska nationalbiblioteket, Wien.")
 
-Sorgen kring månaden har däremot ett bestämt datum. Husayn ibn Ali dödades vid Karbala den 10 muharram 61, den 10 oktober 680.[^28] I buyidernas Bagdad var dagen en offentlig sorgedag. Aska och halm ströddes på gator och torg, säckväv hängdes på bodarna, och många drack inget vatten den natten till minne av att Husayn dödades törstig. Ibn Kathir skildrar samtidigt hur en del av Syriens folk gjorde tvärtom. På ashura kokade de gryn, badade, parfymerade sig, tog på sig sina finaste kläder och gjorde dagen till en fest, uttryckligen för att gå de andra emot.[^29] Han framställer bruken som svar på varandra och underkänner dem båda: varken sorgeriterna eller festmåltiden har stöd i sunnan. Det förklarar inte allt firande av ashura, men det visar hur tidigt dagen blev en stridsfråga.
+## Muharram, en av de fyra fredade månaderna
 
-I modern tid förs striden om riterna också inom shiaislam. Tatbir, att slå sig med knivar eller kedjor, är förbjudet i Iran och bland Libanons shiitiska samfund sedan mitten av 1990-talet, med motiveringen att bruket saknar förebild hos deras egna imamer.[^30] Den klassiska hållningen avvisar det på annan och äldre grund, med hadithen om den som slår sig för kinderna och river sönder sina kläder.
+Muharram betyder ungefär "den fredade". Redan före islam fanns det fyra månader om året då araberna inte skulle strida. Koranen behöll de fyra månaderna:
 
-Enligt en sammanställning hos moonsighting.com samlades den 18 februari 2016 en internationell kongress i Istanbul, där Yusuf al-Qaradawi, ordförande i Europeiska fatwarådet, föreslog en gemensam hijrakalender. Kriteriet blev att månen någonstans på jorden vid lokal solnedgång ska stå minst fem grader över horisonten och minst åtta grader från solen.[^31] Uppgiften kommer från en enskild källa och har inte kunnat stämmas av mot kongressens egna handlingar. Under alla omständigheter har kalendern inte genomförts överallt.
+> ANTALET månader är tolv enligt Guds dekret – vilket Han fastställde den dag då Han skapade himlarna och jorden. Av dem är fyra helgade; detta är [Guds] evigt sanna lag. Vanhelga därför inte dessa [månader] till skada för er själva. Och var orubbliga i ert motstånd mot dem som sätter gudar vid Guds sida, liksom de är orubbliga i sitt motstånd mot er, och var förvissade om att Gud är med de gudfruktiga.[^9]
+
+I sin predikan under avskedsvallfärden räknade Muhammed upp dem. Tre kommer i följd, dhu al-qaʿda, dhu al-hijja och muharram. Den fjärde, rajab, ligger för sig själv mitt i året.[^10]
+
+Före islam hade araberna ett sätt att flytta de fredade månaderna. En man av stammen Kinana brukade komma ridande på sin åsna till vallfärden och ropa: "Jag klandras inte och ingen säger emot mig, och det jag säger går inte att ändra. Vi har fredat muharram och skjutit upp safar." Året därpå ropade han ut motsatsen.[^11] På så vis kunde ett krigståg genomföras i en månad som egentligen var fredad. Bruket kallades *nasiʾ*, uppskov. En del kommentatorer beskriver det i stället som att man sköt in en extra månad, och så har Bernström översatt versen där Koranen fördömer det:
+
+> Genom att lägga till [en månad] ger de mer kraft åt förnekandet av sanningen och därmed växer förnekarnas förvirring – ett år förklarar de detta är tillåtet och ett [annat] år förbjuder de det så att det stämmer överens med antalet av Gud helgade månader. På så sätt förgriper de sig på det som Gud har heligförklarat.[^12]
+
+Den muslimska kalendern har därför inga skottmånader, och månaderna vandrar genom årstiderna. Ändå bär några av dem namn efter vädret. Jumada syftar på vatten som fryser och ramadan på hettan. En förklaring är att varje månad hörde till en viss årstid när den fick sitt namn, men det tvivlade Ibn Kathir på. Araberna följde redan då månen, skriver han, så namnen beskriver nog bara vädret det år då de gavs.[^13]
+
+I en hadith kallar Muhammed muharram för "Guds månad" och säger att fastan då är den bästa efter ramadans.[^14]
+
+## Ashura, den tionde muharram
+
+När Muhammed kom till Medina fick han se att judarna fastade på ashura. De berättade att Gud den dagen hade räddat Israels barn från deras fiende och att Mose därför hade fastat. "Jag står Mose närmare än ni", svarade Muhammed. Han fastade själv och uppmanade de andra att göra detsamma.[^15] Seden var inte ny för honom. Enligt hans hustru Aisha fastade hans egen stam Quraysh den dagen redan före islam, och det hade Muhammed också gjort. När fastan i ramadan blev en plikt blev den på ashura frivillig.[^16]
+
+Fastan på ashura sonar det gångna årets synder, sade Muhammed enligt en hadith i Muslims samling.[^17] Muʿawiya påminde många år senare från predikstolen i Medina om att den inte var någon plikt. Muhammed hade själv fastat, och den som ville fick göra som han.[^16]
+
+Året innan Muhammed dog sade han: "Om jag lever till nästa år skall jag sannerligen fasta den nionde."[^18] Därför fastar många både den nionde och den tionde. Al-Nawawi nämner tre skäl till det. Man skiljer sig från judarna, som bara fastade den tionde. Man fastar två dagar i rad och inte bara en enda. Och man får med den rätta dagen även om man har tagit miste på när månaden började.[^19]
+
+Till dagen hör också seder som inte har med fastan att göra. I Maghreb lagar man särskild mat, ger allmosor och tänder eldar som man hoppar över.[^20] En vanlig uppgift är att den som är extra frikostig mot sin familj på ashura får det gott hela året. Ahmad ibn Hanbal fick frågan om den hadithen och svarade att den saknade grund.[^21] Al-Marghinani, som hör till den hanafitiska skolan, ansåg däremot att Muhammed hade rekommenderat att man målar ögonen med kohl den dagen.[^22] Enligt Ibn Taymiyya är det bara fastan som har stöd.
+
+## Sorgen över Husayn
+
+Den tionde muharram är också dagen då Husayn ibn Ali, Muhammeds dotterson, dödades vid Karbala i Irak, den 10 oktober 680.[^20] För shiamuslimer är ashura därför en stor sorgedag, med processioner och klagosånger.
+
+I Bagdad var sorgen offentlig omkring år 1000, då staden styrdes av den shiitiska buyidätten. Man strödde aska och halm på gatorna och hängde säckväv på bodarna, och många drack inget vatten natten till ashura, eftersom Husayn hade dött törstig. I Syrien fanns de som gjorde tvärtom. De kokade gryn, badade, tog på sig sina finaste kläder och höll fest för att reta shiamuslimerna.[^23]
+
+Ibn Taymiyya underkände både klagoriterna och festen. Klagoriterna hade uppstått bland dem som gick för långt i sin kärlek till Husayn, skrev han, och festen bland dem som var hans fiender.[^21] Själva sorgen hade han inget emot. Husayns död kallade han en verklig olycka. Då ska man göra som vid andra olyckor och säga: Vi tillhör Gud, och till honom ska vi återvända. Muhammed hade tagit avstånd från dem som slår sig för kinderna och river sönder sina kläder.[^24]
+
+Blodiga riter, där män slår sig med knivar eller kedjor, är omstridda också bland shiamuslimer. I Iran och bland Libanons shiitiska grupper är de förbjudna sedan mitten av 1990-talet.[^20]
+
+## Får man önska gott nytt år?
+
+Muhammad ibn Salih al-Uthaymin, en av 1900-talets mest lästa saudiska rättslärda, kände inte till att de första muslimerna skulle ha gratulerat varandra till det nya året. Han rådde därför folk att inte önska gott nytt år först men att svara om någon annan gjorde det. Ahmad ibn Hanbal hade på 800-talet samma hållning till hälsningar vid eid.[^25] ʿAbd al-Karim al-Khudayr går lite längre och tillåter att man önskar någon ett gott år av vänlighet.[^26]
+
+Vid årsskiftet sprids ofta en särskild bön, *duʿāʾ ākhir al-sana*, tillsammans med en berättelse om änglar som ännu inte har skrivit färdigt det gamla årets goda gärningar. Bönen går inte att föra tillbaka till Muhammed. IslamWeb hittade den inte i de stora hadithsamlingarna utan bara i böcker vars författare inte granskar sina uppgifter, och avråder från den.[^27]
+
+## Varför moskéerna anger olika datum
+
+En ny månad börjar när nymånen syns, och de lärda har aldrig enats om vem som måste ha sett den. En man som hette Kurayb kom på 600-talet hem till Medina från Syrien, där han hade sett ramadanmånen natten till fredagen. Men Ibn Abbas berättade att man i Medina hade sett den först natten därpå. Kurayb undrade om det inte räckte att Muʿawiya i Syrien hade sett den och börjat fasta. "Nej", svarade Ibn Abbas.[^28]
+
+Al-Nawawi ansåg att en iakttagelse gäller för orter med samma horisont. Ibn Qudama återger Kuraybs berättelse men anser själv att en iakttagelse gäller för alla länder. I dag räknar många ut nymånen i förväg. Islamiska Förbundet i Sverige följer Europeiska fatwarådet, som använder astronomiska beräkningar och räknar hela jorden som en enda plats.[^29] Andra väntar på besked från något annat land eller följer en annan kalender, och därför kan två moskéer i samma stad börja året på olika dagar. En kongress i Istanbul förordade 2016 en gemensam kalender, men den används inte överallt.[^30]
 
 ## Det islamiska nyåret i Sverige
 
-Svensk lag nämner inte dagen. Lagen (1989:253) om allmänna helgdagar räknar upp söndagar, nyårsdagen, trettondedag jul, långfredagen, påskdagen, annandag påsk, första maj, Kristi himmelsfärds dag, pingstdagen, nationaldagen, midsommardagen, alla helgons dag, juldagen och annandag jul.[^32] Ingen icke-kristen religiös högtid finns med, varken judisk, muslimsk eller annan. Frågan har prövats i modern tid, om än från motsatt håll. I motion 2020/21:2672 föreslog Joar Forssell (L) att de religiösa helgdagarna skulle ersättas av lediga dagar som var och en disponerar själv, med hänvisning till att ingen kultur eller religion bör gynnas av staten. Konstitutionsutskottet svarade den 4 februari 2021: "Utskottet anser liksom tidigare att antalet helgdagar inte bör ändras och är inte berett att förorda att någon gällande helgdag tas bort eller att någon ny helgdag införs."[^33] Något förslag om att lägga till en muslimsk helgdag har däremot aldrig legat på utskottets bord.
+Nyåret är inte helgdag i Sverige. De religiösa högtider som räknas upp i lagen om allmänna helgdagar är alla kristna.[^31] När riksdagens konstitutionsutskott senast prövade saken, 2021, gällde det ett förslag om att ersätta de religiösa helgdagarna med dagar som var och en förfogar över själv. Utskottet ville varken ta bort någon helgdag eller införa någon ny.[^32]
 
-Europakonventionen ger inget stöd åt en annan ordning. I Kosteski mot f.d. jugoslaviska republiken Makedonien slog Europadomstolen den 13 april 2006 fast att artikel 9 inte som sådan garanterar arbetstagarens rätt att ta ledigt från arbetet på religiösa högtidsdagar. Klaganden hade bötfällts för frånvaro på en muslimsk högtid, och domstolen fann ingen kränkning. Den godtog också att staten kan kräva åtminstone någon form av belägg för att den som åberopar undantaget verkligen tillhör samfundet.[^34]
+En elev kan få ledigt en kortare tid för en religiös högtid. Rektorn avgör, och någon rätt till det finns inte.[^33] En vuxen måste komma överens med sin arbetsgivare om ledighet. Europadomstolen slog 2006 fast att religionsfriheten inte i sig ger rätt till ledighet på religiösa högtider. Målet gällde en man i Makedonien som hade bötfällts för att han uteblev från arbetet en muslimsk högtidsdag.[^34] I Sverige finns inget avgörande i en sådan fråga.
 
-I skolan finns en öppning. Enligt 7 kap. 18 § skollagen får en elev beviljas kortare ledighet för enskilda angelägenheter, och Skolverket anger med hänvisning till förarbetena religiösa högtider som ett exempel på sådana. Längre ledighet kräver synnerliga skäl. Rektorn beslutar efter en samlad bedömning, och någon rätt till ledighet finns inte.[^35]
-
-För arbetslivet saknas prejudikat i frågan. De två svenska avgöranden om religion på arbetsplatsen som oftast anförs är AD 2017 nr 65 och AD 2018 nr 51. I det senare fann Arbetsdomstolen att en tolkförmedling hade utsatt en muslimsk kvinna för indirekt diskriminering och dömde ut 40 000 kronor i diskrimineringsersättning. Skyddet omfattar enligt domstolen uppfattningar som har nått en viss nivå av övertygelse, seriositet, koherens och betydelse. Den citerade också Europadomstolens princip att "en överprövning av det befogade i religiösa uppfattningar eller uttryck är enligt Europadomstolen inte förenlig med statens skyldighet att förhålla sig neutral och opartisk".[^36] Skyddet gäller därmed också en tolkning som bara en minoritet av de troende följer. Något svenskt avgörande om nekad ledighet för en muslimsk högtid finns däremot inte.
-
-Hur många som berörs beror på vad som mäts. Pew Research Center uppskattade antalet personer med muslimsk bakgrund i Sverige år 2016 till 810 000, åtta procent av befolkningen, ett mått som utgår från ursprungsland och migrationsdata, inte från tro eller praktik.[^37] Myndighetsstatistiken över betjänade i trossamfund omfattar i stället medlemmar och andra som regelbundet deltar i verksamheten.[^38]
-
-Vilken dag nyåret infaller avgörs i praktiken av institutioner. Islamiska Förbundet i Sverige följer Europeiska fatwarådet och astronomisk beräkning, och rådets metod utgår från global månobservation, där hela jorden räknas som en enda plats när nymånen ska observeras.[^39] Förbundet har därmed valt hanbaliternas globala ståndpunkt framför al-Nawawis horisontregel, och det är en av orsakerna till att två moskéer i samma svenska stad kan lägga 1 muharram på olika dagar.
-
-Skolmaterialet ger en tredje bild. SO-rummet beskriver dagen som ett tillfälle att berätta om händelser ur Muhammeds liv och önska varandra ett gott nytt år, och tillägger att man festar och äter mycket god mat.[^40]
-
-Festbeskrivningen är inte gripen ur luften. Ashura räknas på många håll som en tacksägelsedag och en glädjens dag, och i Maghreb firas den med fasta, allmosor, åminnelse av de döda, särskilda rätter, eldar som man hoppar över och karnevaler. Bruket är gammalt: den som ställer frågan till Ibn Taymiyya beskriver hur folk badar, smyckar sig, hälsar på varandra och kokar gryn just den dagen.[^41] Skolmaterialet ger firandet fel datum och fel innebörd. Det bruk som beskrivs hör hemma på den tionde muharram, inte på den första, och Ibn Taymiyya och Ibn Kathir avvisar det.
-
-Det muharrambruk som syns offentligt i Sverige är ett annat. Imam Ali Islamic Center i Järfälla, grundat 1997, samlade den 24 oktober 2015 ett tåg från Humlegårdsparken till Sergels torg, och enligt arrangören brukar 2 000 till 2 500 personer delta.[^42] Det är en sorgeprocession, och den hör till de sorgeriter som den klassiska hållningen, med Ibn Taymiyya, avvisar. Den sorg som är tillåten över Husayn är densamma som över varje dräpt troende.
-
-## När Sverige bytte kalender
-
-Frågan vem som avgör vilket datum det är har också en svensk historia. I november 1699 beslöt Sverige att gå över till den gregorianska kalendern gradvis, genom att utelämna skottdagen under elva skottår, och resultatet kallades "nya stilen" för att man skulle slippa nämna påven. Skottdagen ströks 1700 som planerat. Under stora nordiska kriget glömdes den bort både 1704 och 1708, och Sverige hamnade i en egen kalender, tio dagar efter den gregorianska och en dag före den julianska. I januari 1711 beslöt Karl XII att återvända till gamla stilen, och en tillökningsdag lades in efter den 29 februari 1712. Den dagen blev den 30 februari 1712, ett datum som aldrig officiellt har existerat någon annanstans. Först 1753 gick Sverige över till den gregorianska kalendern, genom att den 17 februari följdes av den 1 mars.[^43]
-
-Att almanackan var en myndighetsfråga hindrade inte att den ifrågasattes som mått på årstiderna. Linné skrev i Öländska resa 1745 om "våren, som ej bör mätas efter kalendarium utan efter klimatet och värmen".[^44]
-
-Också högtidernas innehåll förändrades. Hjalmar Bergman noterade i Vi Bookar, Krokar och Rothar hur de svenska festdagarna hade bytt karaktär under ett par generationer:[^45]
-
-> Mickelsmässan var alltjämt en syndens stora dag. Men jul och valborgsmässa och midsommar och Lucia hade blivit fromma, stillsamma dagar.
-> — Hjalmar Bergman, *Vi Bookar, Krokar och Rothar*
-
-I svensk prosa från förra sekelskiftet är nyårsnatten mer bokslut än fest. Hos Hjalmar Söderberg heter det om Martin Birck: "Då nyårsnattens stjärna brann öfver de hvita taken, tänkte Martin med en frysande känsla på den rad af gråa vinterdagar som väntade."[^46]
-
-Allt detta hör till en annan tradition. Den svenska kalenderstriden gällde vem som hade rätt att fastställa datum i ett Europa som var delat av reformationen, och författarna skrev om högtiderna i sin egen tid. Om vad islamisk rätt föreskriver för muharram säger det ingenting.
-
-## Invändningar och vanliga frågor
-
-Muhammed ibn Salih al-Uthaymin känner inte till någon uppgift om att de tidiga generationerna gratulerade varandra vid nyåret, och de betraktade inte den första i muharram som årets början förrän under Umar ibn al-Khattabs kalifat.[^20] Det är riktigt, och därför behandlar de lärda 1 muharram som ett datum och inte som en gudstjänst. Något förbud följer dock inte av detta, och al-Uthaymin drar samma gräns som Ahmad ibn Hanbal: gratulationen ska besvaras, men man inleder den inte själv. Den som tillåter hälsningen ser en välönskan som en sed och ingen rit, och den som önskar en medmänniska väl vid ett årsskifte gör inte anspråk på någon belöning och hänvisar inte till någon text. Det som avvisas är att ge dagen ett föreskrivet rituellt innehåll.
-
-Årsslutsbönen, *duʿāʾ ākhir al-sana*, sprids varje år i meddelanden och på forum, tillsammans med en berättelse om änglar som ännu inte har hunnit skriva färdigt föregående års goda gärningar. Den saknar överföringskedja. IslamWeb fann vid sin genomgång ingen uppgift om den i de stora hadithsamlingarna och konstaterade att texten bara återfinns i verk som inte granskar sina hadither. Slutsatsen är att man ska avstå från den.[^47]
-
-Umar kunde välja vilket år tideräkningen skulle börja, men det som är heligt i kalendern bestämde han inte över. Antalet månader, deras ordning och vilka fyra som är fredade anges i 9:36 som Guds dekret, och al-Qurtubi framhåller att hedningarnas namnbyten inte ändrade något av det Gud har fastställt: att de kallade muharram safar och safar muharram flyttade inte helgden.[^48] Det Umar införde var en utgångspunkt att räkna från.
-
-Muslimer kan också vara oense om vilken dag det nya året börjar. Al-Nawawi räknar upp sex ståndpunkter om vilka en observation binder, Ibn Qudama återger regeln att den binder alla länder, och Ibn Abbas svarade nej på frågan om Muʿawiyas observation räckte för Medina. Istanbulkongressen 2016 försökte lösa saken och lyckades inte överallt. Striden gäller vem som fastställer datumet, inte vad som är föreskrivet den dagen.
-
-En sista invändning gäller den svenska ordningen. Det islamiska nyåret har ingen ställning i svensk helgdagslagstiftning, och konstitutionsutskottet avvisade så sent som 2021 varje ändring av helgdagsförteckningen, om än utan att något förslag om en muslimsk helgdag hade lagts fram. Europakonventionen ger ingen rätt till ledighet, och det finns inget svenskt avgörande om nekad ledighet för en muslimsk högtid. Den som vill vara ledig för ashurafastan är hänvisad till rektorns bedömning eller arbetsgivarens välvilja. Det är en verklig brist, och den går inte att avhjälpa med hänvisning till religiös rätt.
+Skolwebbplatsen SO-rummet beskriver nyåret som en dag då man berättar om Muhammeds liv, önskar varandra ett gott nytt år och äter mycket god mat.[^35] Maten och firandet hör snarare till ashura, nio dagar senare. Det som syns mest på gatorna i Sverige är shiamuslimernas sorgeprocession, som sunnimuslimer inte deltar i. Ett tåg som Imam Ali Islamic Center i Järfälla ordnade i oktober 2015 gick från Humlegårdsparken till Sergels torg i Stockholm, och enligt arrangören brukar 2 000–2 500 personer delta.[^36]
 
 ---
 
 [^1]: Muslimska kalendern, svenskspråkiga Wikipedia.
 [^2]: Islamiskt nyår, Islamiskt forum.
-[^3]: Ibn Kathir, Tafsir al-Quran al-azim, till al-Tawba 9:36, med citat ur ʿAlam al-Din al-Sakhawis al-Mashhur fi asmaʾ al-ayyam wa-l-shuhur.
-[^4]: Ashura, engelskspråkiga Wikipedia.
-[^5]: Koranen, al-Tawba 9:36.
-[^6]: Koranen, al-Tawba 9:37. Versen är förkortad vid meningsgräns.
-[^7]: Sahih al-Bukhari nr 4662, från Abu Bakra; parallell i nr 3197 och i Sahih Muslim nr 1679.
-[^8]: Koranen, al-Baqara 2:189. Versen är förkortad vid meningsgräns.
-[^9]: Koranen, Yunus 10:5 och al-Isra 17:12.
-[^10]: Sahih Muslim nr 1163, från Abu Hurayra; samma hadith i Sunan Ibn Maja nr 1742.
-[^11]: Sahih al-Bukhari nr 2004, från Ibn Abbas; jämför nr 2003, från Muʿawiya, och nr 2005, från Abu Musa.
-[^12]: Sahih Muslim nr 1134, från Ibn Abbas.
-[^13]: al-Ghazali, Bidayat al-hidaya, avsnittet om frivillig fasta. Uppgiften återges här som referat och inte som ordagrant citat.
-[^14]: al-Nawawi, al-Majmuʿ sharh al-Muhadhdhab, kapitlet om frivillig fasta.
-[^15]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran, avsnittet om ashura-fastan.
-[^16]: al-Marghinani, al-Hidaya fi sharh Bidayat al-mubtadi, kitab al-sawm. Hållningen anges där som rekommendation (nadb).
-[^17]: Ibn Taymiyya, Minhaj al-sunna al-nabawiyya, avsnittet om ashura. Härledningen av bruket till Husayns mördare är Ibn Taymiyyas egen.
-[^18]: Hadithen står i Sahih al-Bukhari, kitab al-janaʾiz, och i Sahih Muslim, kitab al-iman, från Ibn Masʿud; den anförs av Ibn Taymiyya i Minhaj al-sunna al-nabawiyya.
-[^19]: Ibn Qudama, al-Mughni, kapitlet om fastan, där hadithen om Kurayb och Ibn Abbas återges.
-[^20]: Ibn Uthaymin, återgiven i IslamQA nr 21290, där även Ahmad ibn Hanbals åtskillnad och ʿAbd al-Karim al-Khudayrs ståndpunkt refereras.
-[^21]: Ibn Kathir, al-Bidaya wa-l-nihaya, om tideräkningen före islam.
-[^22]: al-Azraqi, Akhbar Makka, avsnittet om nasiʾ.
-[^23]: Ibn Kathir, Tafsir al-Quran al-azim, till al-Tawba 9:37.
-[^24]: Ibn Kathir, al-Bidaya wa-l-nihaya, händelserna år 16 efter hijra; på annat ställe anges år 17 eller 18.
-[^25]: al-Dhahabi, Tarikh al-islam, om tideräkningens införande år 16 och om att det skedde på Alis inrådan.
-[^26]: Ibn Kathir, al-Bidaya wa-l-nihaya, där Malik ibn Anas ståndpunkt refereras via al-Suhayli.
-[^27]: Ibn al-Qayyim, Zad al-maʿad, avsnittet om tideräkningen, där Ibn Hazms hållning återges och där uppgiften om Yaʿla ibn Umayya anförs med en kedja som Ahmad ibn Hanbal höll för sund.
-[^28]: Ashura, engelskspråkiga Wikipedia.
-[^29]: Ibn Kathir, al-Bidaya wa-l-nihaya, om ashura i Bagdad under buyiderna.
-[^30]: Ashura, engelskspråkiga Wikipedia.
-[^31]: Global Hijri Calendar, moonsighting.com, om kongressen i Istanbul den 18 februari 2016. Uppgiften är egenpublicerad och har inte kunnat stämmas av mot kongressens egna handlingar.
-[^32]: Lag (1989:253) om allmänna helgdagar, 1 §. Lagen utfärdades den 18 maj 1989.
-[^33]: Konstitutionsutskottets betänkande 2020/21:KU15, Allmänna helgdagar m.m., beslut den 4 februari 2021.
+[^3]: Ibn Kathir, al-Bidaya wa-l-nihaya, om tideräkningen före islam.
+[^4]: Ibn Kathir, al-Bidaya wa-l-nihaya 3:251 och 7:85.
+[^5]: al-Dhahabi, Tarikh al-islam, om tideräkningens införande år 16.
+[^6]: Ibn al-Qayyim, Zad al-maʿad 3:281. Uppgiften återges av Ahmad ibn Hanbal med en kedja som Ibn al-Qayyim kallar sund.
+[^7]: Ibn Kathir, al-Bidaya wa-l-nihaya 3:252, efter al-Suhayli.
+[^8]: Muhammad ibn Sirins berättelse hos Ibn Kathir, al-Bidaya wa-l-nihaya 3:252.
+[^9]: Koranen, al-Tawba 9:36.
+[^10]: Sahih al-Bukhari nr 4662, från Abu Bakra; parallell i nr 3197 och i Sahih Muslim nr 1679.
+[^11]: Mujahid hos Ibn Kathir, Tafsir al-Quran al-azim 4:151, till al-Tawba 9:37.
+[^12]: Koranen, al-Tawba 9:37. Versen är förkortad vid meningsgräns.
+[^13]: Ibn Kathir, Tafsir al-Quran al-azim 4:146–147, i svar till ʿAlam al-Din al-Sakhawi.
+[^14]: Sahih Muslim nr 1163, från Abu Hurayra; samma hadith i Sunan Ibn Maja nr 1742.
+[^15]: Sahih al-Bukhari nr 2004, från Ibn Abbas.
+[^16]: Sahih al-Bukhari nr 2002, från Aisha; Muʿawiyas predikan i nr 2003.
+[^17]: Sahih Muslim nr 1162, från Abu Qatada.
+[^18]: Sahih Muslim nr 1134, från Ibn Abbas.
+[^19]: al-Nawawi, al-Majmuʿ sharh al-Muhadhdhab 6:406–407. Ibn Abbas räknade enligt samma ställe den nionde som ashura; de flesta lärda räknar den tionde.
+[^20]: Ashura, engelskspråkiga Wikipedia.
+[^21]: Ibn Taymiyya, Minhaj al-sunna al-nabawiyya 4:554–555.
+[^22]: al-Marghinani, al-Hidaya fi sharh Bidayat al-mubtadi 1:123, kitab al-sawm.
+[^23]: Ibn Kathir, al-Bidaya wa-l-nihaya 8:220.
+[^24]: Sahih al-Bukhari, kitab al-janaʾiz, och Sahih Muslim, kitab al-iman, från Ibn Masʿud; anförd av Ibn Taymiyya i Minhaj al-sunna al-nabawiyya.
+[^25]: Ahmads ord om eid återges av Ibn Taymiyya, Majmuʿ al-fatawa 24:253.
+[^26]: al-Uthaymin och al-Khudayr i IslamQA nr 21290.
+[^27]: IslamWeb, fatwa nr 45049, om den så kallade årsslutsbönen.
+[^28]: Ibn Qudama, al-Mughni 3:107, där hadithen om Kurayb återges.
+[^29]: Islamiska Förbundet i Sverige, Fastställande av datum för ramadan och eid al-fitr 2025.
+[^30]: Global Hijri Calendar, moonsighting.com, om kongressen i Istanbul den 18 februari 2016. Uppgiften är egenpublicerad och har inte kunnat stämmas av mot kongressens egna handlingar.
+[^31]: Lag (1989:253) om allmänna helgdagar, 1 §.
+[^32]: Konstitutionsutskottets betänkande 2020/21:KU15, Allmänna helgdagar m.m., beslut den 4 februari 2021, med anledning av motion 2020/21:2672.
+[^33]: 7 kap. 18 § skollagen; Skolverket, Ledighet i skolan.
 [^34]: Kosteski mot f.d. jugoslaviska republiken Makedonien, mål nr 55170/00, Europadomstolens tredje sektion, dom den 13 april 2006, slutgiltig den 13 juli 2006.
-[^35]: 7 kap. 18 § skollagen; Skolverket, Ledighet i skolan.
-[^36]: AD 2018 nr 51.
-[^37]: Pew Research Center, Europe's Growing Muslim Population (29 november 2017), basår 2016.
-[^38]: MUCF, Trossamfund – antal betjänade.
-[^39]: Islamiska Förbundet i Sverige, Fastställande av datum för ramadan och eid al-fitr 2025.
-[^40]: SO-rummet, Några viktiga muslimska högtider.
-[^41]: Ashura, engelskspråkiga Wikipedia, om ashura som tacksägelsedag och om bruken i Maghreb; frågeställarens beskrivning av badandet, smyckandet och grynkoket återges av Ibn Taymiyya i Minhaj al-sunna al-nabawiyya.
-[^42]: Imam Ali Islamic Center, pressmeddelandet Imam Hussein Manifestation – Ashura (2015). Deltagarantalet är arrangörens egen uppgift och avser 2015.
-[^43]: Svenska kalendern, svenskspråkiga Wikipedia.
-[^44]: Carl von Linné, Öländska resa (1745).
-[^45]: Hjalmar Bergman, Vi Bookar, Krokar och Rothar (1912).
-[^46]: Hjalmar Söderberg, Martin Bircks ungdom (1901).
-[^47]: IslamWeb, fatwa nr 45049, om den så kallade årsslutsbönen.
-[^48]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran, till al-Tawba 9:36.
+[^35]: SO-rummet, Några viktiga muslimska högtider.
+[^36]: Imam Ali Islamic Center, pressmeddelandet Imam Hussein Manifestation – Ashura (2015). Deltagarantalet är arrangörens egen uppgift och avser 2015.

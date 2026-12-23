@@ -3,7 +3,7 @@ title: "Vad säger islam om omskärelse av pojkar?"
 question: "Vad säger islam om omskärelse av pojkar?"
 description: "Är omskärelsen ett krav eller en rekommendation? De fyra rättsskolorna svarar olika. Om varifrån seden kommer, vad den har med bönen att göra och när den brukar ske."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "omskärelse islam"
   - "omskärelse av pojkar islam"
@@ -14,13 +14,13 @@ keywords:
   - "omskärelse sunna"
 faq:
   - q: "Är omskärelse av pojkar obligatorisk i islam?"
-    a: "Skolorna är oeniga. Shāfiʿī- och Hanbalī-skolorna ser den som obligatorisk (wājib) för män, medan Hanafī- och Mālikī-skolorna ser den som en starkt rekommenderad sunna. Ingen klassisk skola behandlar den som valfri."
+    a: "Rättsskolorna är oense. Shafiiter och hanbaliter räknar den som en plikt (wājib) för män, medan hanafiter och malikiter räknar den som en starkt rekommenderad sunna."
   - q: "Står omskärelse i Koranen?"
-    a: "Nej, ingreppet nämns inte uttryckligen i Koranen. Seden bygger på profeten Muhammeds sunna och på påbudet att följa Abrahams rena gudstro (Koranen 16:123)."
+    a: "Nej, Koranen nämner den inte. Seden bygger på vad Muhammed sade och gjorde och på påbudet att följa Abraham (Koranen 16:123)."
   - q: "Vid vilken ålder omskärs muslimska pojkar?"
-    a: "Islam anger ingen bestämd ålder. I praktiken sker det mellan födelsen och puberteten; de flesta lärda förordar tidig barndom, gärna innan pojken börjar be regelbundet."
+    a: "Någon bestämd ålder finns inte. I praktiken sker det mellan födelsen och puberteten, oftast medan pojken är liten."
   - q: "Är manlig och kvinnlig omskärelse samma sak?"
-    a: "Nej. De delar bara det arabiska ordet khitān. Vid manlig omskärelse avlägsnas förhuden, och ingreppet är medicinskt erkänt. Kvinnlig könsstympning är ett helt annat ingrepp med en annan rättslig ställning."
+    a: "Nej. Det arabiska ordet khitān används om båda, men omskärelse av pojkar är tillåten i Sverige och hör till alla fyra rättsskolornas lära. Könsstympning av flickor är ett brott och fördöms i dag också av muslimska lärda."
 sources:
   - name: "Koranen 16:123"
     url: "https://quran.com/16/123?translations=48"
@@ -28,14 +28,19 @@ sources:
     url: "https://sunnah.com/bukhari:5889"
   - name: "Sahīh Muslim 257"
     url: "https://sunnah.com/muslim:257a"
-  - name: "Sahīh al-Bukhārī 6298"
+  - name: "Sahīh al-Bukhārī 6298 och 6299"
     url: "https://sunnah.com/bukhari:6298"
   - name: "Sahīh Muslim 2370"
     url: "https://sunnah.com/muslim:2370"
+  - name: "Ibn Qudāma, al-Mughnī 1:64"
+  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 2:99"
+  - name: "an-Nawawī, al-Majmūʿ 1:366–368"
+  - name: "Ibn al-Qayyim, Tuhfat al-mawdūd 1:168 och 1:184"
+  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 21:113–114"
   - name: "al-ibadah.com – Omskärelse för män och kvinnor"
     url: "https://al-ibadah.com/renhet/blandade-utlatanden"
-  - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Domen om omskärelse"
-    url: "https://islamqa.info/en/answers/9412"
+  - name: "Lag (2001:499) om omskärelse av pojkar"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2001499-om-omskarelse-av-pojkar_sfs-2001-499/"
   - name: "University of Sydney (2016) – global omskärelsestatistik"
     url: "https://www.sydney.edu.au/news-opinion/news/2016/03/08/male-circumcision--1-in-3-globally-but-almost-universal-in-musli.html"
 related:
@@ -44,31 +49,37 @@ related:
   - "vad-ar-sunna"
 ---
 
-**Omskärelse av pojkar, på arabiska *khitān*, är en föreskriven sed i islam, och de klassiska rättsskolorna betraktar den antingen som obligatorisk eller som en starkt rekommenderad *sunna* för pojkar och män.** Den hör till människans naturliga läggning (*fitra*) och till profeten Abrahams väg. Ingreppet, att avlägsna förhuden, räknas till islams yttre kännetecken. Seden delas med den judiska traditionen genom den gemensamme stamfadern Abraham (*Ibrāhīm*).
+**Alla fyra rättsskolorna anser att pojkar ska omskäras, men de är oense om det är en plikt eller en stark rekommendation.** Seden går tillbaka på Abraham och finns också bland judar. I Sverige är den tillåten, och en särskild lag bestämmer vem som får göra ingreppet och hur.
 
 ## Vad är omskärelse i islam, och varifrån kommer seden?
 
-Omskärelse (*khitān*) innebär att förhuden avlägsnas på pojkar. Ingen koranvers nämner seden uttryckligen; den bygger på profeten Muhammeds *sunna*. Den klassiska grunden är en hadith där följeslagaren Abu Hurayra återger profetens ord:
+Vid omskärelse, på arabiska *khitān*, tar man bort förhuden. Koranen nämner inte ingreppet. Däremot räknade Muhammed upp det bland fem saker som hör till *fitra*, människans naturliga läggning:
 
 > Fem ting hör till den naturliga läggningen (*fitra*): omskärelsen, rakningen av könshåret, att klippa mustaschen, att klippa naglarna och att rycka bort håret under armarna.
 >
 > — Sahīh al-Bukhārī 5889; Sahīh Muslim 257
 
-Seden förknippas framför allt med Abraham. Profeten berättade att Abraham omskar sig själv vid åttio års ålder (al-Bukhārī 6298, Muslim 2370), och Koranen befaller uttryckligen profeten att följa Abrahams rena gudstro:
+Enligt en annan hadith omskar Abraham sig själv när han var åttio år gammal (Sahīh al-Bukhārī 6298; Sahīh Muslim 2370). Därför har också den här versen fått betydelse för frågan:
 
 > Och tiden kom då Vi gav dig, [Muhammad, ingivelsen] att följa Abraham i hans rena, ursprungliga tro, han som inte var en sådan som ger avgudar sin dyrkan.
 >
 > — Koranen 16:123
 
-Muslimerna följer därmed en sed som går tillbaka på Abraham.
+Qatāda, en av de tidiga kommentatorerna, menade att det var just omskärelsen som Muhammed skulle ta efter (al-Qurtubī 2:99).
 
 ## Är omskärelse av pojkar obligatorisk eller en rekommendation?
 
-De fyra klassiska rättsskolorna skiljer sig åt. Hanafī- och Mālikī-skolorna ser omskärelsen som en starkt rekommenderad *sunna* (*sunna muʾakkada*) snarare än som ett absolut krav. Shāfiʿī- och Hanbalī-skolorna betraktar den däremot som obligatorisk (*wājib*) för män. Den hanbalitiske rättslärde Ibn Qudāma räknar den som en plikt för männen, och Ibn Taymiyya och Ibn al-Qayyim lutade åt samma håll. Den samtida lärde Ibn al-ʿUthaymīn anser också att den mest korrekta uppfattningen är att omskärelsen är obligatorisk för mannen. Skolorna är oense om hur bindande budet är, men ingen av dem ser omskärelsen som frivillig.
+Enligt hanafiterna och malikiterna är omskärelsen *sunna*, något som Muhammed starkt har rekommenderat. Malikiten al-Qurtubī tillägger att en man ändå inte bör låta bli. Shafiiterna och hanbaliterna räknar den som en plikt, *wājib*.
+
+De som talar för en plikt har också ett annat argument. Man får inte visa sina könsorgan för andra. Vore omskärelsen bara frivillig skulle det förbudet inte få brytas för den (Ibn Qudāma, *al-Mughnī* 1:64). Al-Qurtubī återger en invändning mot det. Hos läkaren får man klä av sig, fast ingen är skyldig att söka vård.
+
+Samma fråga gäller vuxna män som blir muslimer. Hanbaliten Ibn Qudāma anser att de ska låta omskära sig, men att plikten faller bort för den som är rädd att ta skada av det. Al-Hasan al-Basrī, som levde ett halvt årtusende tidigare, såg mildare på saken. Han påminde om att bysantiner, perser och etiopier blev muslimer på Muhammeds tid utan att någon undersökte dem (Ibn al-Qayyim, *Tuhfat al-mawdūd* 1:168).
 
 ## Varför omskärs muslimska pojkar?
 
-Ett skäl är renheten (*tahāra*). Under förhuden kan urindroppar samlas, och då är det svårt att uppnå den fullständiga renhet som bönen kräver. Därför knyter Shāfiʿī- och Hanbalī-skolorna ingreppet direkt till bönens giltighet. Omskärelsen räknas också som en del av *fitra*, människans ursprungliga, sunda läggning. Dessutom är den ett synligt tecken på att man hör till muslimernas gemenskap, i Abrahams efterföljd. Enligt en studie från University of Sydney (2016) är så gott som alla män i muslimska länder omskurna: omkring 100 procent i Iran, 99 procent i Irak och 93 procent i Indonesien, världens folkrikaste muslimska land. I hela världen är andelen omkring 38 procent.
+Vid sidan av Muhammeds ord hänvisar rättslärda till renheten. Muslimer tvättar sig före bönen, och Ahmad ibn Hanbal ansåg att man inte blir riktigt ren om förhuden sitter kvar. Ibn Qudāma skriver också att omskärelsen är ett av muslimernas kännetecken.
+
+I muslimska länder är nästan alla män omskurna, enligt en forskningsöversikt från 2016. I världen som helhet är det drygt en av tre.
 
 ```chart
 type: bars
@@ -86,8 +97,10 @@ data:
 
 ## När ska en pojke omskäras?
 
-Islam anger ingen bestämd ålder, och i praktiken sker omskärelsen någon gång mellan födelsen och puberteten beroende på land och familjetradition. De flesta lärda förordar tidig barndom, helst före den ålder då pojken börjar be regelbundet, så att han kan utföra bönen i full renhet. Vissa anser att den sjunde dagen efter födelsen är en lämplig tidpunkt. Ofta firas dagen som en familjehögtid.
+Ingen ålder är bestämd, och det finns ingen säker hadith som anger när det ska ske. När någon frågade Ibn ʿAbbās hur gammal han var när Muhammed dog svarade han att han redan var omskuren. På den tiden väntade man tills pojkarna närmade sig vuxen ålder (Sahīh al-Bukhārī 6299). Senare lärda har ofta förordat att det görs tidigt, eftersom det är lindrigare för ett litet barn. An-Nawawī rekommenderar den sjunde dagen om barnet är starkt nog, medan Mālik ogillade just den dagen. I dag varierar åldern mellan länder och familjer, och många ordnar en fest.
+
+I Sverige gäller lagen (2001:499) om omskärelse av pojkar. Ingreppet får göras om vårdnadshavarna har sagt ja och fått veta vad det innebär. Har pojken två vårdnadshavare måste båda gå med på det. Bara en legitimerad läkare får omskära. Under pojkens två första månader får också en person med särskilt tillstånd från Inspektionen för vård och omsorg göra det. Pojken ska få smärtlindring av läkare eller sjuksköterska. Är han gammal nog att förstå ska han också få information, och ingreppet får aldrig göras mot hans vilja.
 
 ## Är manlig omskärelse detsamma som kvinnlig omskärelse?
 
-Nej. Det arabiska ordet *khitān* används om båda, men det är två helt skilda ingrepp. Manlig omskärelse, att förhuden avlägsnas, är ett avgränsat ingrepp som erkänns inom sjukvården och som alla de klassiska skolorna räknar som föreskrivet. Kvinnlig könsstympning (FGM), som Världshälsoorganisationen fördömer, har en helt annan rättslig och medicinsk ställning och behandlas för sig i islamisk rätt. Den tas upp på en egen sida här.
+Arabiskan har ett ord, *khitān*, för båda, men det är två olika ingrepp och de bedöms helt olika. Könsstympning av flickor är ett brott i Sverige, även om föräldrarna eller flickan själv har gått med på det, och Egyptens fatwaämbete har förklarat den förbjuden i islam. Mer om det finns i svaret på frågan "[Vad säger islam om kvinnlig omskärelse?](/svar/vad-sager-islam-om-kvinnlig-omskarelse/)".

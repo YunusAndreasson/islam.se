@@ -1,173 +1,110 @@
 ---
 title: "425 gram kaffe till Göteborg"
 publishedAt: "2026-10-25T16:07:18.502Z"
-wordCount: 4155
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1707
 qualityScore: 8.6
-description: "I Aden vid mitten av 1400-talet drack man kaffe för att orka vaka i nattens bön. Till Sverige kom kaffet utan nattbönen. Drycken är tillåten, men enligt Ibn Taymiyya beror värdet av det tillåtna på vad det används till och vad det tränger undan."
+description: "En sjuk mufti i Aden prövade kaffe och märkte att det höll honom vaken. Nattvakan fick en dryck, hantverkarna tog efter, och 1685 kom ett skålpund till Göteborg."
 category: "Samhälle"
 imageAlt: "Fem män sitter på en grön bönematta i en moskélokal om natten. En äldre man med lindad huvudduk pumpar kaffe ur en termos i en liten kopp som en sömnig ung man håller fram, och en annan har somnat mot väggen. På mattan står en bricka med koppar och en påse dadlar."
 imageCaption: "Sista tredjedelen av natten i en svensk moské. Kaffet kommer ur en pumptermos och gör samma tjänst som i Aden på 1400-talet."
 ---
-Sommaren 1685 kom omkring 425 gram kaffe från Amsterdam till Göteborg. Uppgiften finns i handlingar som förvaras i Landsarkivet i Göteborg, och sändningen räknas som det första belagda kaffet i Sverige.[^1] Mängden var mindre än ett vanligt kaffepaket i dag, och kaffet såldes till en början på apotek.
+Visiren i Silistra, vid Donau, lät hämta kaffe och lärde Claes Rålamb hur han skulle dricka det utan att bränna sig. Det var våren 1657, och Rålamb var på väg till sultanen som Karl X Gustavs sändebud.[^1] Drycken kokades på "ett slags ärter" från Egypten, antecknade han, och turkarna sörplade den i sig "i stället för brännewijn". Själv var han inte imponerad. "Det är elljest illa smakande, lijka som det wore lag af steckte Erter." Så lyder det första kända omdömet från en svensk om en kopp kaffe.[^2]
 
-Handlingarna säger ingenting om varifrån drycken kom; Amsterdam var bara en mellanstation. Både ordet och bruket leder längre bort, till en hamnstad i Jemen där man drack kaffe för att orka be om natten.
+Till Sverige kom drycken sommaren 1685. I Landsarkivet i Göteborg finns handlingar om en sändning från Amsterdam, det första kaffe som är belagt i Sverige.[^3] Den vägde omkring 425 gram, alltså ett skålpund. Till en början såldes kaffet bara på apotek.
+
+Från början kom bönorna varken från Egypten eller från Amsterdam. De skeppades från Jemen, och där hade man druckit kaffe i mer än tvåhundra år.
 
 ![Kopparstick av en hamnstad med låga vita hus, torn och en hög minaret bakom en redd full av segelfartyg. Överst ett band med texten De stadt Mocha.](../../apps/web/src/assets/images/inline/mocka-hamnen-omkring-1680.webp "Mocka i Jemen omkring 1680, kopparstick utgivet i Amsterdam (Olfert Dapper, Jacob van Meurs). Enligt plåtens förklaring låg det holländska och det engelska handelshuset i staden; på redden ligger europeiska skepp.")
 
-Hur drycken ställdes inför rätta i Mecka 1511 och gick fri inom ett år, och hur Sverige förbjöd den i omgångar från 1756 till början av 1820-talet, har essän "[Kaffet inför rätta](/kaffet-infor-ratta/)" berättat. Den visade också att drycken är tillåten. Men spelar det någon roll vad man använder det tillåtna till, och vad händer när kaffet inte längre dricks för nattbönens skull?
+## En mufti blir sjuk
 
-## Ett av vinets namn
+Under 1500-talet skrev ʿAbd al-Qādir al-Jazīrī en hel bok till kaffets försvar, och där finns berättelsen om hur det gick till. Jamāl al-Dīn al-Dhabḥānī var mufti i Aden och hade till uppgift att granska andra rättslärdas utlåtanden. Var ett utlåtande riktigt intygade han det längst ned på papperet. Ett ärende tvingade honom att resa över havet till Afrika, och där lade han märke till att folk drack kaffe, men vad det var bra för kände han inte till. Hemma i Aden blev han sjuk och kom att tänka på drycken. Han prövade den och mådde bättre. Dessutom märkte han att den drev bort sömnighet och tröghet och gjorde kroppen lätt.
 
-Arabiskans *qahwa* blev turkiskans *kahve* och, genom europeiska språk, svenskans kaffe. Men ordet är äldre än drycken. Redan i det äldsta arabiska lexikonet, al-Khalīl ibn Aḥmads *Kitāb al-ʿAyn* från 700-talet, betyder *qahwa* vin. Förklaringen är densamma där och i det stora lexikon som Ibn Manẓūr sammanställde fem sekel senare, *Lisān al-ʿArab*: vinet kallas så därför att det tar matlusten ifrån den som dricker det.[^2]
+Med tiden slöt han sig till en krets asketer i staden. De drack kaffe för att orka ägna natten åt att lovprisa Gud, och de rättslärda i Aden tog efter. Det gjorde också vanligt folk, som ville ha ork till sina studier och sitt hantverk.[^4] Kaffet hade med andra ord knappt hunnit bli nattvakans dryck förrän det också var arbetsdagens.
 
-Drycken som håller sinnet vaket fick alltså samma namn som den som grumlar det, och ordet som svenskar säger varje dag var från början namnet på en dryck som islam förbjuder.
+Al-Jazīrī hade berättelsen från Ibn ʿAbd al-Ghaffār, en äldre författare i Egypten, som påpekade att den inte gick att svära på. Någon annan kunde mycket väl ha fört kaffet till Aden. I så fall hade muftin, som dog omkring 1470, fått äran därför att det var genom honom som bruket spreds.[^4]
 
-## Trötthet och tröghet
+Till och med namnet förklarades med natten. *Qahwa* hade i arabiskan betytt vin sedan åtminstone 700-talet, och vinet kallades så, enligt de stora lexikonen, för att det tar matlusten ifrån den som dricker det.[^5] Kaffet tar bort lusten att sova. Därför förtjänar kaffet sitt namn mycket bättre än vinet, tyckte en av dess försvarare i Mecka.[^6]
 
-Under 1500-talet skrev ʿAbd al-Qādir al-Jazīrī en bok om att kaffet är tillåtet, *ʿUmdat al-ṣafwa fī ḥill al-qahwa*. Där spårar han drycken till Aden vid mitten av 1400-talet och till stadens mufti, den rättslärde Jamāl al-Dīn al-Dhabḥānī, död 875/1470. Enligt al-Jazīrī tog al-Dhabḥānī drycken i bruk och fann att den drev bort trötthet och tröghet.[^3] I Aden började man sedan dricka den för att hålla sig vaken i nattens bön och andakt.
+## Den röda lerkrukan
 
-Kaffet hade ingen egen betydelse för gudstjänsten utan gjorde det bara lättare att hålla sig vaken. Att natten är en tid för bön visste man långt före kaffet, från Koranen och sunnan.
+Kring år 1500 började man dricka kaffe i Kairo, och det skedde inne i al-Azharmoskén. Jemeniterna hade en egen del av byggnaden. Där samlades de frommaste bland dem natten till måndag och natten till fredag, med kaffet i en stor kruka av röd lera. Deras ledare öste upp med en liten skål och lät den gå runt från höger, medan de sade att det inte finns någon gud utom Gud, den sanne Konungen. Andra som var där fick också. Ibn ʿAbd al-Ghaffār satt med många gånger. De vakade ända till morgonbönen, skriver han, och bad den tillsammans med de övriga i moskén utan att känna sig trötta.[^7] Några år senare drog en ämbetsman i Mecka [drycken inför rätta](/kaffet-infor-ratta/).
 
-## Den sista tredjedelen
+För al-Jazīrī var kaffet bara ett av flera sätt att hålla sig vaken. Den som vill vaka kan också äta lite, sova middag och låta bli att slita ut sig på dagen. Av överdomaren i Mecka hade han lärt sig att dricka kallt vatten före kaffet, så att det inte störde sömnen för mycket efteråt.[^8]
 
-Suran Den insvepte börjar med en befallning om natten:
+Nattvakan var mycket äldre än kaffet. I en av de tidigaste surorna får Profeten ﷺ befallningen: "Vaka [i bön] under natten, inte hela, men halva natten – eller förkorta denna tid något, eller förläng den".[^9] Senare lättades plikten, och nattbönen blev med ʿĀʾishas ord "frivillig efter att ha varit en plikt".[^10] Skälet att ändå gå upp står två verser längre ned: "Den nattliga [bönen] går med stadigare steg och dess ord ljuder renare".[^11] Och när den sista tredjedelen av natten återstår stiger Herren, enligt en hadith som både al-Bukhārī och Muslim har tagit med, ned till den närmaste himlen och [frågar vem som ber till honom](/vintern-ar-den-troendes-var/), så att han kan svara.[^12]
 
-> DU som täcker över dig [med din mantel]! Vaka [i bön] under natten, inte hela, men halva natten - eller förkorta denna tid något, eller förläng den - och läs högt ur Koranen i en lugn och jämn rytm, med klart uttal och tanken fäst vid dess mening.[^4]
+## Muʿādhs sömn
 
-Plikten upphävdes sedan genom surans sista vers, och nattbönen – som Profeten ﷺ kallade den bästa bönen efter de föreskrivna[^5] – blev med ʿĀʾishas ord "frivillig efter att ha varit en plikt".[^6] Samma sura säger varför den hör hemma i mörkret: "Den nattliga [bönen] går med stadigare steg och dess ord ljuder renare".[^7] Det är alltså natten som gör bönen stadigare, oavsett vad man tar till för att hålla sig vaken.
+Ett annat råd till den som vill vara vaken på natten gavs i Jemen, åtta sekel före kaffet. När Profeten ﷺ sände två av sina följeslagare dit talade de om både drycker och nätter:
 
-Om de gudfruktiga säger en annan sura att "de ägnade inte mera än en kort del av natten åt sömn och i den tidiga gryningen bad de om Guds förlåtelse för sina synder".[^8] De två verserna satte al-Bukhārī som rubrik över ett kapitel, och under dem står Profetens ﷺ ord, återgivna av Abū Hurayra:
+> Abū Mūsā sade: "Guds profet, i vårt land finns en dryck av korn, al-mizr, och en dryck av honung, al-bitʿ." Han svarade: "Allt som berusar är förbjudet." Sedan gav de sig av, och Muʿādh sade till Abū Mūsā: "Hur läser du Koranen?" Han sade: "Stående, sittande och på min ridkamel, och jag läser den lite i taget." Muʿādh sade: "Jag för min del sover och står upp [i bön], och jag räknar med lön för min sömn så som jag räknar med lön för mitt stående."[^13]
 
-> Vår Herre, välsignad och upphöjd, stiger varje natt ned till den närmaste himlen när den sista tredjedelen av natten återstår, och säger: Vem åkallar Mig, så att Jag kan svara honom? Vem ber Mig, så att Jag kan ge honom? Vem ber Mig om förlåtelse, så att Jag kan förlåta honom?[^9]
+I en annan version säger Muʿādh att han sover den första delen av natten och stiger upp när han har fått sin del av sömnen. Han sov för att ha krafter kvar till slutet av natten, och därför kunde han räkna med lön också för sömnen, förklarar Ibn Rajab.[^14] Profeten ﷺ delade natten på samma sätt. Han "sov dess första del och stod upp i dess sista och bad", berättade ʿĀʾisha när någon frågade.[^15]
 
-Hadithen finns hos både al-Bukhārī och Muslim och tas emot som den står, utan att man frågar hur. Det var för de timmarnas skull man drack kaffe i Aden.
+Ibn Taymiyya resonerade likadant om mat och dryck. De är goda gärningar om man tar dem till hjälp i gudstjänsten och annars bara mat och dryck.[^16] Han dog mer än hundra år innan någon i Aden kokade kaffe, men muftins kopp hade passat in under samma regel som Muʿādhs sömn.
 
-## Muʿādh sover först
+## Tahtakale
 
-Åtta sekel innan man började dricka kaffe i Aden sände Profeten ﷺ Abū Mūsā al-Ashʿarī och Muʿādh ibn Jabal till Jemen. I al-Bukhārīs kapitel om sändningen finns en kort berättelse som rör både drycken och natten:
-
-> Abū Mūsā sade: "Guds profet, i vårt land finns en dryck av korn, al-mizr, och en dryck av honung, al-bitʿ." Han svarade: "Allt som berusar är förbjudet." Sedan gav de sig av, och Muʿādh sade till Abū Mūsā: "Hur läser du Koranen?" Han sade: "Stående, sittande och på min ridkamel, och jag läser den lite i taget." Muʿādh sade: "Jag för min del sover och står upp [i bön], och jag räknar med lön för min sömn så som jag räknar med lön för mitt stående."[^10]
-
-Svaret om dryckerna är den regel som kaffet långt senare prövades mot och klarade. Strax därefter nämner Muʿādh själv ett medel för nattbönen, nämligen sömnen. I en annan berättelse i samma kapitel säger Muʿādh det utförligare: "Jag sover första delen av natten och står upp när jag har fått min del av sömnen."[^11]
-
-Samma ordning återkommer i en av al-Bukhārīs rubriker. Direkt efter hadithen om nedstigandet kommer kapitlet "Den som sov första delen av natten och vakade [i bön] under den sista". I rubriken står att Salmān al-Fārisī sade till Abū al-Dardāʾ: "Sov", och när det led mot slutet av natten: "Stå upp" – och att Profeten ﷺ sade: "Salmān har talat sant." Under rubriken frågar al-Aswad ʿĀʾisha hur Profetens ﷺ bön om natten var. Hon svarade: "Han sov dess första del och stod upp i dess sista och bad."[^12]
-
-Versen om de gudfruktiga, som sov bara en kort del av natten, kan få det att verka som om sömnen vore vakans fiende. Men om den bön som är Gud kärast sade Profeten ﷺ att det är Dāwūds: "han sov halva natten, stod upp en tredjedel av den och sov en sjättedel".[^13] Dāwūd sov alltså både före och efter sin vaka.
-
-Sömnen och kaffet är på sätt och vis varandras motsatser, men båda kan hjälpa människan upp till nattbönen. Deras värde ligger då i vad de används till. En skillnad är att Muʿādh talar om lön för sin sömn, medan inget sådant är sagt om kaffet.
-
-## Tahtakale, år 962
-
-Från Jemen gick drycken vidare till Mecka och Kairo. I Istanbul var den okänd fram till år 962 efter hijra, omkring 1554–55. Så skriver den osmanske historikern İbrahim Peçevi, som i Robert Mantrans franska översättning berättar att två män, Ḥakam från Aleppo och Shams från Damaskus, öppnade var sin stora butik i kvarteret Tahtakale.[^14] Butikerna blev enligt Peçevi samlingsplatser för de nöjeslystna och sysslolösa, men också för några kvicka och belästa människor. Man läste, spelade tavla och schack, kom med nya dikter och talade om litteratur.
+Till Istanbul kom kaffet i mitten av 1550-talet. Då öppnade två män, en från Aleppo och en från Damaskus, var sin stora butik i kvarteret Tahtakale, berättar den osmanske historikern Peçevi. Där satt snart sysslolösa och nöjeslystna, men också kvicka och belästa människor, som läste, visade upp nya dikter och spelade tavla och schack.[^17] Imamerna och muezzinerna beklagade sig: "Folk rusar till kaffehusen, och ingen kommer till moskéerna." Predikanterna gjorde vad de kunde för att få husen förbjudna.[^18]
 
 ![En skuggig stenlagd gård mellan höga gråa stenväggar och ett stort träd, där några män sitter vid en vägg och säckar ligger staplade.](../../apps/web/src/assets/images/inline/tahtakale-under-rustem-pasha-2004.webp "Under Rüstem Pashas moské i Tahtakale, Istanbul, juni 2004. Moskén byggdes på 1560-talet, några år efter de första kaffehusen i kvarteret.")
 
-I Aden hade man druckit kaffe för att orka be, men i Istanbul var det kaffehusen som lockade. Det märktes i moskéerna. Hos Peçevi heter det att imamerna och muezzinerna klagade: "Folk rusar till kaffehusen, och ingen kommer till moskéerna." De lärda sade om husen: "Det är hus för dåligt leverne; det är bättre att gå till en krog än dit." Predikanterna lade ned stor möda på att få dem förbjudna.[^15]
+Predikanterna var inte bara rädda om sin publik. Profeten ﷺ ogillade att man satt och pratade efter kvällsbönen,[^19] och al-Nawawī, som kommenterade hadithen på 1200-talet, förklarar varför. Man blir sittande för länge och riskerar att försova sig till nattbönen eller till gryningsbönen. Nyttiga samtal hade de lärda inget emot, och inte heller att man höll en gäst sällskap.[^20] Kaffet kan alltså göra nytta och skada samma natt. Samma kopp som ska hjälpa någon att vakna till bönen kan hålla honom uppe så länge att han försover sig.
 
-Klagomålen var inte gripna ur luften, vilket framgår av Peçevis egen beskrivning. Tavla är ett brädspel av samma släkt som det spel som i hadithen heter *nardashīr*: "Den som spelar nardashīr är som den som har doppat sin hand i svinets kött och blod." Flertalet lärda har ansett spelet förbjudet.[^16] Även själva kaffebönan prövades: muftierna förklarade i fatwor att drycken var otillåten, eftersom det förkolnade är otillåtet. Senare fastslog predikanter och muftier att bönan inte var helt förkolnad, och förbudet hävdes.[^17] Därmed var bönan friad, men inte kaffehusen.
+Tillåtet är kaffet i båda fallen. Skillnaden är vad det tränger undan, och den saken har Ibn Taymiyya tänkt igenom:
 
-Imamerna såg vad kaffehusen trängde undan. Att dricka kaffe var ingen synd, men när husen fylldes medan moskéerna stod tomma var det inte längre likgiltigt vad som pågick där. Nu jämfördes kaffehuset med krogen, och ordet *qahwa* förknippades åter med vin. Kaffet, som hade varit ett medel för bönen, hade börjat konkurrera med den.
+> Det överflödiga av det tillåtna, som inte hjälper till lydnad, är bättre borta än närvarande om [människan] utan det skulle vara upptagen av lydnad mot Gud, ty då håller det honom borta från den. Men om det håller honom borta från något som är sämre, är det bättre för honom än det sämre. Och om det håller honom borta från olydnad mot Gud, är det en barmhärtighet för honom.[^21]
 
-## Främlingar bakom lyckta dörrar
+Den som bara vill ha sitt kaffe har inte gjort något orätt. Sköter han sina plikter och håller sig från det förbjudna räknar Ibn Taymiyya honom till "de måttfulla".[^22]
 
-Svenskarna lärde känna kaffet hos osmanerna. Claes Brorson Rålamb ledde den svenska beskickningen till Höga porten 1657–1658, och i Turkiet lärde han sig, med Malmö stads ord, "konsten att dricka kaffe". I sin skildring av resan skrev han också den första översiktliga introduktionen till islam på svenska, under rubriken "Turckarnes Religion och tro hwar utj hon förnembligast består".[^18]
+## Skeppet till Karlshamn
 
-Ett halvsekel senare levde svenskar i åratal bland osmaner. Karl XII togs emot som en viktig bundsförvant och ledsagades av ett stort följe in i Bender den 22 juli 1709, och svenskarna blev kvar där till 1711, då de flyttade till Varnitza. "Mellan 1709 och 1714 regerades alltså Sverige från muslimskt territorium", skriver religionsvetaren Simon Sorgenfrei.[^19] Enligt Malmö stad var det med Karl XII och karolinerna på 1710-talet som bruket att dricka kaffe "verkar ha blivit mera allmänt".[^20] Den gängse berättelsen i Sverige går längre och låter kungen föra hem kaffet, men enligt källorna kom Rålamb och Göteborgspartiet före.
+Rålambs landsmän fick god tid på sig att vänja sig vid smaken. I juli 1709 kom Karl XII med ett stort följe till Bender i det osmanska riket, och de blev kvar i flera år. "Mellan 1709 och 1714 regerades alltså Sverige från muslimskt territorium", skriver religionsvetaren Simon Sorgenfrei.[^23] Det brukar heta att kungen hade med sig kaffet hem. Han var inte först, men det var med honom och karolinerna som bruket att dricka det "verkar ha blivit mera allmänt".[^24]
 
 ![Ett fyrkantigt stentorn med spetsigt rött tegeltak reser sig ur en lång krenelerad mur. Nedanför breder flodslätten ut sig med en bred flod, träd och en järnvägsbro av stål i fjärran.](../../apps/web/src/assets/images/inline/fastningen-i-bender-vid-dnjestr-2008.webp "Den osmanska fästningen i Bender vid floden Dnjestr, maj 2008. Karl XII och hans följe kom hit i juli 1709 och låg kvar i trakten till 1713.")
 
-I kungens spår följde också några av dem som hade lånat honom pengar. Den 6 januari 1716 kom ett fartyg till Karlshamn med ett sextiotal personer – fordringsägare med familjer och tjänare – och där blev de kvar tills de 1719 flyttades till Stockholm.[^21] Enligt Sorgenfrei rörde det sig om närmare trettio fordringsägare och lika många familjemedlemmar. "Hälften av dem var muslimer, ofta officerare i den osmanska armén", medan resten mest var osmanska judar och en mindre grupp kristna armenier. De inkvarterades hos stadens borgare.[^22] I ett svar till amiralitetskonsistoriet skrev kungen:
+De som hade lånat kungen pengar följde efter. Den 6 januari 1716 kom ett fartyg till Karlshamn med ett sextiotal fordringsägare, familjemedlemmar och tjänare, som inkvarterades hos stadens borgare och blev kvar i tre år.[^25] Hälften av dem var muslimer, ofta officerare, och de övriga mest judar. I ett svar till amiralitetskonsistoriet skrev kungen:
 
-> […] berörde judar och turkar fuller intet bör betagas inom lyckta dörrar och öva deras gudstjänst […] emedan de icke som undersåtare utan som främmande sig här i landet uppehålla.[^23]
+> […] berörde judar och turkar fuller intet bör betagas inom lyckta dörrar och öva deras gudstjänst […] emedan de icke som undersåtare utan som främmande sig här i landet uppehålla.[^26]
 
-I samma svar uttrycks förhoppningen att prästerskapet skulle kunna övertala någon av dem att anta den kristna läran. Medgivandet gällde främlingar och innebar inget erkännande, men enligt Sorgenfrei bröt det mot tidigare lagtext och praxis.
+Det gick emot både lagen och det som hade varit praxis, konstaterar Sorgenfrei.[^27]
 
-Under samma årtionde som kaffet blev allmännare i Sverige fick muslimer alltså hålla gudstjänst här, om än som främlingar och bakom lyckta dörrar. För kaffet gick det lättare. Under 1700-talets första hälft hade Stockholm enligt Smålands museum ett femtiotal kaffehus.[^24]
+Kaffet behövde inga lyckta dörrar, i alla fall inte före det första förbudet 1756. Stockholm fick ett femtiotal kaffehus under första hälften av seklet.[^28] På 1740-talet, ett drygt halvsekel efter skålpundet från Amsterdam, gjorde guldsmeden Georg Ernst Wendt i Göteborg en kaffekanna i silver.
 
 ![En päronformad kaffekanna i blank, slät silver på tre böjda ben, med kupigt lock med en liten blomknopp, kort pip och ett svart S-format handtag av trä.](../../apps/web/src/assets/images/inline/kaffekanna-goteborg-1740-talet.webp "Kaffekanna i silver, gjord i Göteborg på 1740-talet av guldsmeden Georg Ernst Wendt. Röhsska museet.")
 
-## Druvan som pressas
-
-Till Sverige kom kaffet utan den bön som det hade druckits för i Aden. Är det då fortfarande tillåtet? Hos Ibn Taymiyya finns en regel som först låter sträng:
-
-> Det tillåtna har bara tillåtits för de troende, som tar hjälp av det till lydnad. Gud har aldrig tillåtit någon något för att han skulle ta hjälp av det till otro, ogudaktighet eller olydnad.[^25]
-
-Därför, fortsätter han, förbannade Profeten ﷺ den som pressar vinet och den som låter pressa det, så som han förbannade den som dricker det. Den som pressar druvor gör av dem en saft som kan användas till något tillåtet. Men när det är känt att avsikten är att göra vin av saften, får han inte låta det som i sig är tillåtet bli en hjälp till olydnad mot Gud. Hos Abū Dāwūd står hadithen under rubriken "Druvan som pressas till vin": Gud har förbannat "vinet, den som dricker det, den som skänker det, den som säljer det, den som köper det, den som pressar det, den som låter pressa det, den som bär det och den som det bärs till".[^26]
-
-Det som i sig är tillåtet bedöms alltså också efter vad det ska användas till. Läst för sig kan regeln låta som om allt tillåtet blir förbjudet för den som inte har något fromt syfte med det, men så långt går inte Ibn Taymiyya. På ett annat ställe beskriver han en mellangrupp:
-
-> Den som gör det tillåtna i tanklöshet, eller gör mer av det tillåtna än han behöver, sådant som inte används till hjälp för lydnad, och samtidigt fullgör de föreskrivna plikterna och undviker det förbjudna, inre och yttre, han hör till de måttfulla, de på högra sidan.[^27]
-
-Att avsikten saknas kallar han strax före "en brist hos honom", men han kallar det inte en synd. Den som dricker sitt kaffe utan en tanke på nattbönen har inte gjort något orätt.
-
-## Det som kaffet tränger undan
-
-Ibn Taymiyya vänder också på frågan:
-
-> Det överflödiga av det tillåtna, som inte hjälper till lydnad, är bättre borta än närvarande om han utan det skulle vara upptagen av lydnad mot Gud, ty då håller det honom borta från den. Men om det håller honom borta från något som är sämre, är det bättre för honom än det sämre. Och om det håller honom borta från olydnad mot Gud, är det en barmhärtighet för honom.[^28]
-
-Enligt den regeln spelar det också roll vad det tillåtna tränger undan. En kopp kaffe kan hålla en människa borta från bönen, men också från sysslolöshet eller synd. I Aden drack man kaffe för att inte somna från nattbönen. I Istanbul klagade imamerna på att kaffehusen drog folk från moskén. Under en svensk arbetsdag dricker man det för att orka med eftermiddagen.
-
-Till det som kan tas till hjälp för gudsdyrkan räknar Ibn Taymiyya "sömnen som man avser som hjälp till gudsdyrkan, och att äta och dricka"; görs det utan den avsikten är det "en brist hos tjänaren".[^29] Sömnen och drycken står i samma mening hos honom: båda är medel, och ingetdera är gudstjänst i sig. Kaffet är tillåtet även för den som inte dricker det för bönens skull. Förbjudet blir det bara som medel till synd, och om det blir ett medel för något gott beror på hur det används.
-
-Hjalmar Bergman skriver:
-
-> Gott kaffe vill alla dricka. Och rätta vägen vill alla vandra, om blott de veta, var den går.[^30]
-
-I Aden hörde kaffet och den rätta vägen ihop.
-
-## Samtal efter kvällsbönen
-
-En invändning kommer inifrån traditionen själv. Kaffet som höll människor vakna för bön i Aden kan lika gärna hålla dem vakna för sådant som traditionen ogillar. Profeten ﷺ ogillade, återger Abū Barza al-Aslamī, "att man sov före kvällsbönen och att man satt och samtalade efter den".[^31] Al-Nawawī förklarar varför:
-
-> Skälet till att samtal efter kvällsbönen ogillas är att det leder till sena kvällar och att man riskerar att sova bort nattbönen […] Och därför att nattvak gör en trög om dagen inför det man har att göra av religionens plikter, lydnadshandlingar och världsliga angelägenheter.[^32]
-
-I kaffehusen i Istanbul tillbringade man just sådana kvällar. Sitter man uppe och samtalar över en kopp kaffe kan man sova bort både nattens sista tredjedel och gryningen. Kaffet skulle i så fall snarare motverka nattbönen än hjälpa den.
-
-Svaret finns i samma kommentar: "Det samtal som ogillas efter kvällsbönen är det som gäller saker utan nytta. Det som har nytta och är gott ogillas inte." De lärda är enligt al-Nawawī eniga om att samtal efter kvällsbönen ogillas "utom det som gäller något gott", och efter Abū Barzas hadith satte al-Bukhārī ett kapitel med rubriken "Nattligt samtal om kunskap och gott efter kvällsbönen".[^33] Samtalet ogillas alltså för vad det leder till och vad det tränger undan, precis som i Ibn Taymiyyas regel om det tillåtna. Al-Nawawīs första skäl visar dessutom att tidpunkten har betydelse. Vakar man i nattens början riskerar man att sova bort dess slut, medan Muʿādh gjorde tvärtom och sov först för att kunna stå upp sist. Samma kaffe kan hjälpa en människa upp till den sista tredjedelen eller få henne att missa den, beroende på när hon dricker det. Invändningen stämmer alltså, men den visar bara att det är användningen som avgör.
-
-Den andra invändningen är att man på det här sättet läser in religion i en vanlig dryck. Kaffet blev svenskt just genom att lämna religionen bakom sig, och därför kunde det bli allas. Svenskar som dricker kaffe gör det inte av religiösa skäl.
-
-Men att dricka kaffe är inte heller någon gudstjänst i sig. Avsikten finns hos den som dricker och följer inte med i ett knappt halvkilo bönor från Amsterdam. Att kaffet blev svenskt utan nattbönen visar därför inte att bönen var en privatsak eller hörde till en annan tid.
-
-De flesta svenskar som dricker kaffe har ingen anknytning till islam, men drycken har en muslimsk historia. Ordet på varje kaffepaket kommer från arabiskan. Svenskarna lärde känna bruket vid sultanens hov och i Bender. Det kungliga medgivande som visar att islam utövades i Sverige på 1710-talet skrevs för människor från samma värld. Och nattbönen, som man en gång drack kaffe för att orka med, är frivillig och öppen för var och en också här.
-
-## Också i november
-
-Bönorna kom till Sverige från Amsterdam, ordet genom andra språk och bruket med ett sändebud och en armé. Nattens sista tredjedel har däremot alltid funnits här. Den infaller varje natt i Karlshamn liksom i Aden, också i november, när nätterna är långa och morgonen dröjer.
+Den dag då skeppet lade till i Karlshamn, den 17 januari enligt dagens kalender, går solen där ned vid fyratiden. Nattens sista tredjedel börjar strax efter ett och varar till sex.[^29]
 
 ---
 
-[^1]: Riksarkivet, *Snapshot! 400 års minnesbilder ur arkiven* (2018), s. 403, om handlingar i Landsarkivet i Göteborg. Att kaffet till en början bara såldes på apotek: Kulturparken Småland/Smålands museum, kaffekanna, [DigitaltMuseum](https://digitaltmuseum.se/021027433893/kaffekanna). Bilderna i texten: Atlas of Mutual Heritage, [Mocka omkring 1680](https://commons.wikimedia.org/wiki/File:AMH-6606-KB_View_of_the_city_of_Mocha.jpg), fri från upphovsrätt; Dosseman, Tahtakale, [8 juni 2004](https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pasha_Mosque_substructure_in_2004.jpg), licens [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); Richardfabi, Bender, [3 maj 2008](https://commons.wikimedia.org/wiki/File:Transnistrienfortress.jpg), fri från upphovsrätt; Röhsska museet, foto Carl Ander, [kaffekanna RKM 18-1963](https://commons.wikimedia.org/wiki/File:R%C3%B6hsskaMuseet_Kaffekanna_rkm18-1963_D8A9004.tif), licens [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Samtliga via Wikimedia Commons; bilderna av Mocka, Bender och kaffekannan är beskurna.
-[^2]: al-Khalīl ibn Aḥmad, *Kitāb al-ʿAyn*, roten q-h-w: والقهوة: الخمر، [سميت قهوة] لأنها تقهي الإنسان، أي: تشبعه، وتذهب بشهوة الطعام. Ibn Manẓūr (d. 1311), *Lisān al-ʿArab*, samma rot: والقهوة الخمر، سميت بذلك لأنها تقهي شاربها عن الطعام أي تذهب بشهوته. Varför ordet kom att användas om kaffet är omstritt; att det betydde vin långt före kaffet är det inte. Översättningarna från arabiska och franska är gjorda för den här texten. Koranen citeras i Knut Bernströms översättning.
-[^3]: ʿAbd al-Qādir al-Jazīrī, *ʿUmdat al-ṣafwa fī ḥill al-qahwa* (1500-talet), här efter Ralph S. Hattox, *Coffee and Coffeehouses: The Origins of a Social Beverage in the Medieval Near East* (University of Washington Press 1985). Uttrycket "trötthet och tröghet" återger den engelska lydelsen "drove away fatigue and lethargy" hos Bennett Alan Weinberg och Bonnie K. Bealer, *The World of Caffeine* (Routledge 2001), s. 10. Berättelsen om al-Dhabḥānī bygger på al-Jazīrī och är omstridd.
-[^4]: Koranen 73:1–4.
-[^5]: Muslim, *Ṣaḥīḥ*, Kitāb al-ṣiyām, nr 1163, från Abū Hurayra.
-[^6]: Muslim, *Ṣaḥīḥ*, Kitāb ṣalāt al-musāfirīn, nr 746 (1:512–513), från ʿĀʾisha: فصار قيام الليل تطوعا بعد فريضة. Den vers som upphävde plikten är Koranen 73:20; jfr Ibn Qudāma, *al-Mughnī* 2:100: ثم نسخ. För Profetens ﷺ gemenskap är nattbönen frivillig enligt de lärdas enighet (al-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 6:26).
-[^7]: Koranen 73:6.
-[^8]: Koranen 51:17–18.
-[^9]: al-Bukhārī, *Ṣaḥīḥ*, Kitāb al-tahajjud, nr 1145 (2:52–53), i kapitlet "Åkallan i bönen under nattens sista del", som har Koranen 51:17–18 som rubrik: ينزل ربنا تبارك وتعالى كل ليلة إلى السماء الدنيا حين يبقى ثلث الليل الآخر يقول: من يدعوني، فأستجيب له من يسألني فأعطيه، من يستغفرني فأغفر له. Även Muslim, *Ṣaḥīḥ*, Kitāb ṣalāt al-musāfirīn, nr 758.
-[^10]: al-Bukhārī, *Ṣaḥīḥ*, Kitāb al-maghāzī, kapitlet om när Abū Mūsā och Muʿādh sändes till Jemen före avskedsvallfärden, nr 4344. Muʿādhs ord: أما أنا فأنام وأقوم، فأحتسب نومتي كما أحتسب قومتي.
-[^11]: al-Bukhārī, *Ṣaḥīḥ*, nr 4341–4342: أنام أول الليل، فأقوم وقد قضيت جزئي من النوم، فأقرأ ما كتب الله لي، فأحتسب نومتي كما أحتسب قومتي. Ibn Rajab förklarar att han med sin sömn avsåg att få kraft att stå upp i nattens sista del: يعني: أنه ينوي بنومه التقوي على القيام في آخر الليل (*Jāmiʿ al-ʿulūm wa-l-ḥikam* 2:192–193).
-[^12]: al-Bukhārī, *Ṣaḥīḥ*, Kitāb al-tahajjud, kapitlet باب من نام أول الليل وأحيا آخره och nr 1146 (2:53). Salmāns ord står i kapitelrubriken; med fullständig berättarkedja finns berättelsen i nr 6139.
-[^13]: al-Bukhārī, *Ṣaḥīḥ*, nr 3420 och 1131: وأحب الصلاة إلى الله صلاة داود، كان ينام نصف الليل ويقوم ثلثه، وينام سدسه.
-[^14]: Robert Mantran, "Le café à Istanbul au XVIIe siècle", i *Le café en Méditerranée. Histoire, anthropologie, économie. XVIIIe–XXe siècle* (IREMAM 1980), s. 17–30, [OpenEdition](https://books.openedition.org/iremam/1193), som översätter İbrahim Peçevi, *Tārīḫ* (Konstantinopel 1866), I:362–364. Mantran skriver den förste mannens namn Hakim. Om gästerna: "les amateurs de plaisir, les oisifs, mais aussi pour quelques beaux esprits".
-[^15]: Mantran, "Le café à Istanbul", efter Peçevi: "les gens se précipitent vers les cafés, et personne ne vient dans les mosquées"; de lärda: "ce sont des maisons de mauvaise vie ; il vaut mieux aller dans une taverne que là"; "Les prédicateurs firent d'énormes efforts pour interdire les cafés". Till de klagande räknar Peçevi också en grupp som han själv kallar skenheliga, "les hypocrites dévots"; omdömet är hans.
-[^16]: Muslim, *Ṣaḥīḥ*, Kitāb al-shiʿr, nr 2260: من لعب بالنردشير، فكأنما صبغ يده في لحم خنزير ودمه. Enligt al-Nawawī, *al-Minhāj* 15:15, är spelet förbjudet enligt al-Shāfiʿī och flertalet lärda. Om schack var de oense: i hans egen skola ogillades det, medan Mālik och Aḥmad förbjöd det.
-[^17]: Mantran, "Le café à Istanbul": muftierna "émirent des fetva-s contre le café" med motiveringen att det som har bränts till kol är otillåtet; senare förklarade predikanter och muftier att kaffet "n'était pas complètement carbonisé", och "l'interdit fût levé".
-[^18]: Malmö stad, ["När kaffet kom till Malmö"](https://malmo.se/Uppleva-och-gora/Arkitektur-och-kulturarv/Malmos-historia/Handelser-och-fenomen/Nar-kaffet-kom-till-Malmo.html), där det också heter att kaffet i Sverige "kanske första gången" omtalas av Rålamb. Simon Sorgenfrei, *Islam i Sverige – de första 1300 åren*, om Rålambs *Diarium under resa till Konstantinopel 1657–1658* (utg. Christian Callmer, 1963).
-[^19]: Sorgenfrei, *Islam i Sverige – de första 1300 åren*.
-[^20]: Malmö stad, "När kaffet kom till Malmö". Att kungen och hans uppvaktning under exilen i Osmanska riket hade vant sig vid att dricka kaffe: Sara Griberg, "Så blev kaffet Sveriges nationaldryck", *Populär Historia* 4/2017.
-[^21]: Lars Ericson Wolke, "Vad hände med Karl XII:s kreditorer?", *Släkthistoria* 9/2017.
-[^22]: Sorgenfrei, *Islam i Sverige – de första 1300 åren*, där det också framgår att var och en enligt kungens direktiv skulle få en silverdaler om dagen i uppehälle.
-[^23]: Karl XII:s svar till amiralitetskonsistoriet, citerat efter Sorgenfrei, *Islam i Sverige – de första 1300 åren*. Svaret ger dem också rätt att begrava sina döda på en lämplig plats i staden. Förhoppningen om omvändelse avslutas med orden "så vore det både Gud och konungen behagligt".
-[^24]: Kulturparken Småland/Smålands museum, kaffekanna (DigitaltMuseum).
-[^25]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 7:50: والمباحات لم تبح إلا لأهل الإيمان الذين يستعينون بها على الطاعات وإلا فالله لم يبح قط لأحد شيئا أن يستعين به على كفر ولا فسوق ولا عصيان.
-[^26]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 7:50–51. Abū Dāwūd, *Sunan*, Kitāb al-ashriba, nr 3674 (i andra utgåvor 3676), från Ibn ʿUmar; ṣaḥīḥ enligt al-Albānī. Hadithen finns även hos Ibn Mājah, nr 3380. Hadithens egen lydelse nämner bara den som pressar och den som låter pressa. Villkoret om avsikten kommer från Ibn Taymiyyas förklaring, och hans exempel gäller den som hjälper någon vars syndiga avsikt han känner till.
-[^27]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:459–460: وأما من فعل المباحات مع الغفلة أو فعل فضول المباح التي لا يستعان بها على طاعة مع أداء الفرائض واجتناب المحارم باطنا وظاهرا فهذا من المقتصدين أصحاب اليمين. Strax före: مع أن هذا نقص منه.
-[^28]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:460: ففضول المباح التي لا تعين على الطاعة عدمها خير من وجودها إذا كان مع عدمها يشتغل بطاعة الله … وإن شغلته عن معصية الله كانت رحمة في حقه.
-[^29]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:461: كالنوم الذي يقصد به الاستعانة على العبادة؛ والأكل والشرب واللباس والنكاح الذي يمكن الاستعانة به على العبادة؛ إذا لم يقصد به ذلك كان ذلك نقصا من العبد.
-[^30]: Hjalmar Bergman, *Vi Bookar, Krokar och Rothar* (1912).
-[^31]: al-Bukhārī, *Ṣaḥīḥ*, nr 547 och 599: وكان يكره النوم قبلها، والحديث بعدها.
-[^32]: al-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 5:145–146.
-[^33]: al-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 5:146–147, där han ger exempel på nyttigt samtal, bland dem att studera kunskap tillsammans och att samtala med en gäst: واتفق العلماء على كراهة الحديث بعدها إلا ما كان في خير. Kapitlet efter al-Bukhārī nr 599: باب السمر في الفقه والخير بعد العشاء.
+[^1]: *Svenska Akademiens ordbok*, "kaffe" (1935), ur Rålambs reseberättelse: visiren "lät … hämta Cafe, och lärde migh huru iagh skulle dricka thet förvthan at brenna migh". Ståthållare i Silistra var Melek Ahmed Pascha; se Charlotta Forss, "Knowledge and Agency: The Case of Claes Rålamb and the Swedish Embassy to Istanbul, 1657–58", *Legatio* 5 (2021), s. 147.
+[^2]: Omdömet är citerat efter Sara Griberg, "Så blev kaffet Sveriges nationaldryck", *Populär Historia* 4/2017, och ärterna från Egypten efter Malmö stad, ["När kaffet kom till Malmö"](https://malmo.se/Uppleva-och-gora/Arkitektur-och-kulturarv/Malmos-historia/Handelser-och-fenomen/Nar-kaffet-kom-till-Malmo.html), där stavningen är moderniserad. "Stekta" betyder här rostade. Att det är första gången kaffe nämns i den svenska litteraturen skriver Alf Åberg, "Svenskarna i Konstantinopel", *Svenska Forskningsinstitutet i Istanbul. Meddelanden* 16 (1991), s. 7.
+[^3]: Riksarkivet, *Snapshot! 400 års minnesbilder ur arkiven* (2018), s. 403, om handlingar i Landsarkivet i Göteborg. Skålpundet vägde 425,076 gram (*Svenska Akademiens ordbok*, "skålpund"). Att kaffet till en början bara såldes på apotek: Kulturparken Småland/Smålands museum, kaffekanna, [DigitaltMuseum](https://digitaltmuseum.se/021027433893/kaffekanna). Bilderna i texten: Atlas of Mutual Heritage, [Mocka omkring 1680](https://commons.wikimedia.org/wiki/File:AMH-6606-KB_View_of_the_city_of_Mocha.jpg), fri från upphovsrätt; Dosseman, Tahtakale, [8 juni 2004](https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pasha_Mosque_substructure_in_2004.jpg), licens [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); Richardfabi, Bender, [3 maj 2008](https://commons.wikimedia.org/wiki/File:Transnistrienfortress.jpg), fri från upphovsrätt; Röhsska museet, foto Carl Ander, [kaffekanna RKM 18-1963](https://commons.wikimedia.org/wiki/File:R%C3%B6hsskaMuseet_Kaffekanna_rkm18-1963_D8A9004.tif), licens [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Samtliga via Wikimedia Commons; bilderna av Mocka, Bender och kaffekannan är beskurna.
+[^4]: ʿAbd al-Qādir al-Jazīrī, *ʿUmdat al-ṣafwa fī ḥill al-qahwa*, i utdrag och fransk översättning hos Antoine-Isaac Silvestre de Sacy, *Chrestomathie arabe*, andra upplagan, I (Paris 1826), s. 416–418. Landet på andra sidan havet kallas där *ʿAjam*, och al-Jazīrī räknar Abessinien dit (s. 419). Muftins dödsår anges till 875 efter hijra. En annan uppgift, som al-Jazīrī också återger, ger äran åt en annan man och låter muftin vara den som bytte ut khatblad mot kaffe.
+[^5]: al-Khalīl ibn Aḥmad, *Kitāb al-ʿAyn*, roten q-h-w: والقهوة: الخمر، [سميت قهوة] لأنها تقهي الإنسان، أي: تشبعه، وتذهب بشهوة الطعام. Ibn Manẓūr (d. 1311), *Lisān al-ʿArab*, samma rot: والقهوة الخمر، سميت بذلك لأنها تقهي شاربها عن الطعام أي تذهب بشهوته. Varför ordet kom att användas om kaffet är omstritt; att det betydde vin långt före kaffet är det inte. Översättningarna från arabiska och franska är gjorda för den här texten. Koranen citeras i Knut Bernströms översättning.
+[^6]: Fakhr al-Dīn Abū Bakr ibn Abī Yazīd al-Makkī, återgiven av al-Jazīrī; Silvestre de Sacy, *Chrestomathie arabe* I, s. 414. *Svenska Akademiens ordbok* håller för troligt att det var i Jemen som ordet gick över från vinet till kaffet.
+[^7]: Ibn ʿAbd al-Ghaffār, återgiven av al-Jazīrī; Silvestre de Sacy, *Chrestomathie arabe* I, s. 420–422.
+[^8]: al-Jazīrī; Silvestre de Sacy, *Chrestomathie arabe* I, s. 415–416.
+[^9]: Koranen, al-Muzzammil 73:2–4.
+[^10]: Muslim, *Ṣaḥīḥ*, Kitāb ṣalāt al-musāfirīn, nr 746 (1:512–513), från ʿĀʾisha: فصار قيام الليل تطوعا بعد فريضة. Den vers som upphävde plikten är Koranen 73:20; jfr Ibn Qudāma, *al-Mughnī* 2:100: ثم نسخ. För Profetens ﷺ gemenskap är nattbönen frivillig enligt de lärdas enighet (al-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 6:26).
+[^11]: Koranen, al-Muzzammil 73:6.
+[^12]: al-Bukhārī, *Ṣaḥīḥ*, Kitāb al-tahajjud, nr 1145 (2:52–53), i kapitlet "Åkallan i bönen under nattens sista del", som har Koranen 51:17–18 som rubrik: ينزل ربنا تبارك وتعالى كل ليلة إلى السماء الدنيا حين يبقى ثلث الليل الآخر يقول: من يدعوني، فأستجيب له من يسألني فأعطيه، من يستغفرني فأغفر له. Även Muslim, *Ṣaḥīḥ*, Kitāb ṣalāt al-musāfirīn, nr 758.
+[^13]: al-Bukhārī, *Ṣaḥīḥ*, Kitāb al-maghāzī, kapitlet om när Abū Mūsā och Muʿādh sändes till Jemen före avskedsvallfärden, nr 4344. Muʿādhs ord: أما أنا فأنام وأقوم، فأحتسب نومتي كما أحتسب قومتي.
+[^14]: al-Bukhārī, *Ṣaḥīḥ*, nr 4341–4342: أنام أول الليل، فأقوم وقد قضيت جزئي من النوم، فأقرأ ما كتب الله لي، فأحتسب نومتي كما أحتسب قومتي. Ibn Rajab förklarar att han med sin sömn avsåg att få kraft att stå upp i nattens sista del: يعني: أنه ينوي بنومه التقوي على القيام في آخر الليل (*Jāmiʿ al-ʿulūm wa-l-ḥikam* 2:192–193).
+[^15]: al-Bukhārī, *Ṣaḥīḥ*, Kitāb al-tahajjud, kapitlet باب من نام أول الليل وأحيا آخره och nr 1146 (2:53). Salmāns ord står i kapitelrubriken; med fullständig berättarkedja finns berättelsen i nr 6139.
+[^16]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:461: كالنوم الذي يقصد به الاستعانة على العبادة؛ والأكل والشرب واللباس والنكاح الذي يمكن الاستعانة به على العبادة؛ إذا لم يقصد به ذلك كان ذلك نقصا من العبد.
+[^17]: Robert Mantran, "Le café à Istanbul au XVIIe siècle", i *Le café en Méditerranée. Histoire, anthropologie, économie. XVIIIe–XXe siècle* (IREMAM 1980), s. 17–30, [OpenEdition](https://books.openedition.org/iremam/1193), som översätter İbrahim Peçevi, *Tārīḫ* (Konstantinopel 1866), I:362–364. Året är 962 efter hijra, som började i november 1554.
+[^18]: Mantran, "Le café à Istanbul", efter Peçevi: "les gens se précipitent vers les cafés, et personne ne vient dans les mosquées"; "Les prédicateurs firent d'énormes efforts pour interdire les cafés".
+[^19]: al-Bukhārī, *Ṣaḥīḥ*, nr 547 och 599: وكان يكره النوم قبلها، والحديث بعدها.
+[^20]: al-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 5:146–147.
+[^21]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:460: ففضول المباح التي لا تعين على الطاعة عدمها خير من وجودها إذا كان مع عدمها يشتغل بطاعة الله … وإن شغلته عن معصية الله كانت رحمة في حقه.
+[^22]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:459–460: وأما من فعل المباحات مع الغفلة أو فعل فضول المباح التي لا يستعان بها على طاعة مع أداء الفرائض واجتناب المحارم باطنا وظاهرا فهذا من المقتصدين أصحاب اليمين. Strax före: مع أن هذا نقص منه.
+[^23]: Sorgenfrei, *Islam i Sverige – de första 1300 åren*.
+[^24]: Malmö stad, "När kaffet kom till Malmö". Att kungen och hans uppvaktning under exilen i Osmanska riket hade vant sig vid att dricka kaffe: Griberg, "Så blev kaffet Sveriges nationaldryck".
+[^25]: Lars Ericson Wolke, "Vad hände med Karl XII:s kreditorer?", *Släkthistoria* 9/2017.
+[^26]: Karl XII:s svar till amiralitetskonsistoriet, citerat efter Sorgenfrei, *Islam i Sverige – de första 1300 åren*. Svaret ger dem också rätt att begrava sina döda på en lämplig plats i staden. Förhoppningen om omvändelse avslutas med orden "så vore det både Gud och konungen behagligt".
+[^27]: Sorgenfrei, *Islam i Sverige – de första 1300 åren*, där det också framgår att var och en enligt kungens direktiv skulle få en silverdaler om dagen i uppehälle.
+[^28]: Kulturparken Småland/Smålands museum, kaffekanna (DigitaltMuseum).
+[^29]: Den 6 januari i 1716 års svenska kalender motsvarar den 17 januari i vår. Beräknat för Karlshamns breddgrad, från solnedgången till den första gryningen, då solen står 18 grader under horisonten.

@@ -1,9 +1,9 @@
 ---
 title: "Vad betyder jihad i islam? Strävan på Guds väg"
 question: "Vad betyder jihad i islam?"
-description: "Jihad återges ofta som heligt krig men betyder strävan på Guds väg. Ibn al-Qayyim delar in den i fyra slag, och bara ett av dem kan föras med vapen."
+description: "Jihad återges ofta som heligt krig men betyder ansträngning för Guds sak. Vad ordet står för i Koranen, vilka slags jihad som finns och vilka regler som gäller i krig."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad betyder jihad"
   - "jihad islam betydelse"
@@ -14,20 +14,22 @@ keywords:
   - "stora och lilla jihad"
 faq:
   - q: "Betyder jihad heligt krig?"
-    a: "Nej. Uttrycket \"heligt krig\" saknar motsvarighet i islams källor. Jihad betyder strävan på Guds väg; väpnad strid (qital) är bara en av dess former, och den mest reglerade."
+    a: "Nej. Heligt krig är ett europeiskt uttryck. Jihad betyder ansträngning för Guds sak, och krig är en av formerna."
   - q: "Vad är jihad an-nafs?"
-    a: "Jihad an-nafs är kampen mot det egna jaget och dess lustar. Ibn al-Qayyim räknar den som jihads främsta form och grunden för all annan strävan."
+    a: "Kampen mot det egna jaget: att lära känna sin religion, leva efter den, lära ut den och stå ut med motgångar. Ibn al-Qayyim ansåg att den måste komma före all annan jihad."
   - q: "Är jihad en av islams fem pelare?"
-    a: "Nej. De fem pelarna är trosbekännelsen, bönen, allmosan (zakat), fastan och vallfärden (hajj). Jihad är en plikt men ingen pelare."
+    a: "Nej. De fem pelarna är trosbekännelsen, bönen, allmosan, fastan och vallfärden."
   - q: "Stämmer hadithen om den stora och lilla jihad?"
-    a: "Berättelsen \"vi har återvänt från den lilla till den stora jihad\" saknar kedja och kan enligt Ibn Taymiyya inte tillskrivas Profeten, även om kampen mot själen verkligen kommer först."
+    a: "Den är inte tillförlitlig. Ibn Taymiyya skrev att den saknar grund. Men det finns en tillförlitlig hadith där Muhammed säger att jihad är att kämpa mot sin egen själ."
   - q: "När är väpnad jihad tillåten?"
-    a: "Klassisk rätt skiljer på försvar när muslimskt land angrips (fard ayn) och strid som inleds av samfundet (fard kifaya). Det är bara en rättmätig ledare som har rätt att inleda strid, aldrig enskilda grupper, och för båda formerna gäller att civila inte får skadas och att ingen får tvingas till tro."
+    a: "Enligt klassisk rätt när muslimskt land angrips eller när en rättmätig härskare beslutar om krig. Enskilda personer och grupper får inte göra det, och kvinnor och barn får inte dödas."
 sources:
   - name: "Koranen 2:190"
     url: "https://quran.com/2/190?translations=48"
   - name: "Koranen 2:256"
     url: "https://quran.com/2/256?translations=48"
+  - name: "Koranen 9:41"
+    url: "https://quran.com/9/41?translations=48"
   - name: "Koranen 25:52"
     url: "https://quran.com/25/52?translations=48"
   - name: "Koranen 29:69"
@@ -36,51 +38,71 @@ sources:
     url: "https://sunnah.com/bukhari:1520"
   - name: "Sahīh al-Bukhārī 3004"
     url: "https://sunnah.com/bukhari:3004"
+  - name: "Sahīh Muslim 1731"
+    url: "https://sunnah.com/muslim:1731a"
   - name: "Jāmiʿ at-Tirmidhī 1621"
     url: "https://sunnah.com/tirmidhi:1621"
   - name: "Sunan an-Nasāʾī 4209"
     url: "https://sunnah.com/nasai:4209"
-  - name: "Ibn al-Qayyim, Zād al-Maʿād"
-  - name: "Ibn Taymiyya, Majmūʿ al-Fatāwā"
+  - name: "Mālik, al-Muwattaʾ, Abū Bakrs regler till hären"
+  - name: "Ibn al-Qayyim, Zād al-maʿād 3:5–10"
+  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 11:197"
+  - name: "Ibn Kathīr, Tafsīr 1:682–683"
+  - name: "Ibn Qudāma, al-Mughnī 9:202"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Domen om jihad och dess slag"
     url: "https://islamqa.info/en/answers/20214"
+  - name: "Wikipedia – Letter to Baghdadi (2014)"
+    url: "https://en.wikipedia.org/wiki/Letter_to_Baghdadi"
+  - name: "Koranen 8:61"
+    url: "https://quran.com/8/61?translations=48"
 related:
   - "vad-ar-tawhid"
   - "vad-ar-sharia"
   - "vad-ar-hajj"
 ---
 
-**Jihad betyder strävan: att en muslim anstränger sig till det yttersta på Guds väg** – först mot sitt eget jag, sedan med kunskap, ord och egendom, och bara i sista hand med vapen, under en rättmätig ledare och enligt stränga regler. Ordet syftar på en livslång kamp för att leva rätt och inte i första hand på krig.
+**Jihad betyder ansträngning eller kamp för Guds sak.** Ordet används om att kämpa mot sina egna brister, om att säga ifrån mot orätt och om krig, som enligt islam bara får föras efter bestämda regler.
 
 ## Vad betyder ordet jihad?
 
-Ordet [*jihad*](/fordjupning/jihad/) kommer från den arabiska roten *j-h-d*, som också ger *juhd*, möda och ansträngning. Att utföra jihad är att lägga ned all sin kraft på något som Gud älskar. Det fullständiga uttrycket i Koranen är *jihad fi sabilillah*, "strävan på Guds väg", och den som utövar den kallas *mujahid*, "den som strävar", inte "den heliga krigaren" som ordet så ofta återges i nyhetsspråket. Koranen knyter strävan direkt till vägledning:
-
-> Men dem som strävar och kämpar för Vår sak skall Vi sannerligen leda på de vägar som för till Oss. Gud är alltid med dem som gör det goda och det rätta.
-> — Koranen 29:69
-
-## Är jihad detsamma som heligt krig?
-
-Nej. "Heligt krig" är en europeisk term utan motsvarighet i islams källor; det arabiska ordet för väpnad strid är *qital*, och *qital* är bara en av jihads former. Jihad är inte heller en av islams fem pelare (trosbekännelsen, bönen, allmosan, fastan och *hajj*). Profeten Muhammed pekade ut fredliga handlingar som den högsta strävan. När en man bad om lov att gå ut i strid frågade profeten om hans föräldrar levde och sade: "Sträva då i deras tjänst" (Sahīh al-Bukhārī 3004). För Aisha förklarade han att kvinnans bästa jihad är en godtagen vallfärd (Sahīh al-Bukhārī 1520), och han kallade "ett sant ord inför en orättfärdig härskare" för den främsta jihad (Sunan an-Nasāʾī 4209). Den väpnade striden är undantaget och den mest reglerade formen av jihad.
-
-## Vilka former av jihad finns det?
-
-Den lärde Ibn al-Qayyim (d. 1350), elev till Ibn Taymiyya, räknar i sitt verk *Zād al-Maʿād* upp tretton grader av jihad, ordnade i fyra slag: strävan mot det egna jaget (*jihad an-nafs*), strävan mot Djävulen (*jihad ash-shaytan*), strävan mot förnekare och hycklare, och strävan mot förtryck och orätt. Kampen mot själen har i sin tur fyra steg: att lära sig sanningen, att handla efter den, att kalla andra till den och att hålla ut. Mot förnekare förs jihad med hjärtat, tungan, egendomen eller kroppen; mot orättvisa med handen, annars med tungan och, om inte heller det går, med hjärtat. Av de fyra slagen kan alltså bara ett över huvud taget föras med vapen, och även där nämner Ibn al-Qayyim hjärtat, tungan och egendomen före kroppen.
-
-## Vad är den största jihad – det inre eller det yttre?
-
-Många har hört att profeten efter ett fältslag ska ha sagt: "Vi har återvänt från den lilla jihad till den stora jihad", med syftning på kampen mot själen. Ibn Taymiyya konstaterar dock att berättelsen helt saknar överföringskedja och inte kan tillskrivas profeten. Rangordningen stämmer ändå, men på andra grunder. Ibn al-Qayyim förklarar att strävan mot det egna jaget måste komma först och är grunden för allt annat, eftersom den som inte besegrat sina egna lustar aldrig kan besegra en yttre fiende. I en hadith med säker kedja säger profeten: "Den som strävar är den som kämpar mot sin egen själ i lydnad mot Gud" (Jāmiʿ at-Tirmidhī 1621). Koranen kallar till och med kampen med uppenbarelsens budskap för en väldig strävan:
+[*Jihad*](/fordjupning/jihad/) är släkt med det arabiska ordet *juhd*, möda. I Koranen finns ordet på fyra ställen, och räknar man med verbet *jāhada*, att kämpa, blir det trettio verser. Många av dem gäller krig, som när de troende uppmanas att kämpa "med er egendom och med livet" (9:41). I andra handlar ordet inte om krig. En vers kom medan muslimerna bodde i Mecka och inte fick strida. Där uppmanas Muhammed att kämpa med Koranen som hjälp:
 
 > Men lyssna inte till vad förnekarna säger utan kämpa oförtröttligt mot dem med [Koranens hjälp].
 > — Koranen 25:52
 
+På arabiska står det att han ska föra "en stor jihad" mot dem. Koranen lovar också vägledning åt "dem som strävar och kämpar för Vår sak" (29:69).
+
+## Är jihad detsamma som heligt krig?
+
+"Heligt krig" är ett europeiskt uttryck som inte finns i Koranen eller hos de äldre rättslärda. Väpnad strid heter på arabiska *qitāl* och är ett av flera slags jihad. I de gamla lagböckerna är det ändå mest krig som kapitlen om jihad handlar om.
+
+Muhammed använde ordet också om annat. En man kom och ville följa med ut i strid. Muhammed frågade om hans föräldrar levde, och när mannen svarade ja sade han: "Sträva då i deras tjänst" (Sahīh al-Bukhārī 3004). Muhammeds hustru ʿĀʾisha undrade om kvinnorna också borde ge sig ut, och han svarade att den bästa jihad för dem är en vallfärd som Gud godtar (Sahīh al-Bukhārī 1520). En annan gång fick han frågan vilken jihad som är främst. Svaret blev "ett sant ord inför en orättfärdig härskare" (Sunan an-Nasāʾī 4209).
+
+## Vilka former av jihad finns det?
+
+På 1300-talet delade Ibn al-Qayyim in jihad i flera slag. Först kommer kampen mot en själv, som går ut på att lära känna sin religion, leva efter den, lära ut den och stå ut med motgångar. Sedan kommer kampen mot djävulen, som väcker tvivel och begär.
+
+Kampen mot förnekare och hycklare kan föras i hjärtat, med ord, med pengar och med livet som insats. Mot förnekare gäller det främst strid, mot hycklare främst ord. Till sist nämner Ibn al-Qayyim kampen mot orätt. Den som kan ska ingripa, den som inte kan ska säga ifrån, och den som inte ens kan det ska ta avstånd i sitt hjärta (*Zād al-maʿād* 3:9–10).
+
+## Vad är den största jihad?
+
+Enligt en känd berättelse kom Muhammed hem från ett fälttåg och sade: "Vi har återvänt från den lilla jihad till den stora jihad". Den stora skulle vara kampen mot det egna jaget. Ibn Taymiyya skrev att ingen hadithkännare har fört berättelsen vidare. Själv räknade han kriget till de främsta gärningarna (*Majmūʿ al-fatāwā* 11:197).
+
+Att den inre kampen är viktig har bättre stöd på annat håll. I en tillförlitlig hadith säger Muhammed: "Den som strävar [*mujāhid*] är den som kämpar mot sin egen själ" (Jāmiʿ at-Tirmidhī 1621). Ibn al-Qayyim menade att den kampen måste komma först. En människa som inte kan få sig själv att göra det Gud har befallt klarar inte heller en fiende utifrån.
+
 ## När är väpnad jihad (qital) tillåten?
 
-Väpnad jihad är tillåten men strängt reglerad. Koranen drar gränsen i samma vers som tillåter striden:
+De första muslimerna fick inte slå tillbaka när de förföljdes i Mecka. Efter flytten till Medina år 622 fick de tillåtelse att strida, och Koranen satte en gräns:
 
 > KÄMPA för Guds sak mot dem som för krig mot er, men var inte de första som griper till vapen; Gud älskar sannerligen inte angripare.
 > — Koranen 2:190
 
-Klassisk fiqh skiljer på två fall. Det ena är *jihād ad-dafʿ*, försvaret när muslimskt land angrips; då blir det en plikt för var och en (*fard ʿayn*). Det andra är *jihād at-talab*, den strid som samfundet självt inleder. De fyra rättsskolorna räknar den som en kollektiv plikt (*fard kifāya*), och det är bara en rättmätig ledare (*walī al-amr*) som har rätt att inleda den, aldrig enskilda grupper eller individer. Att framställa jihad som enbart försvar är en modern förenkling som källorna inte stöder, men att framställa den som strid utan regler är ett grövre fel.
+Orden om att inte vara den förste som griper till vapen är Bernströms tolkning. På arabiska står det ungefär "överskrid inte gränserna".
 
-Syftet var aldrig att framtvinga tro. Versen "TVÅNG skall inte förekomma i trosfrågor" (Koranen 2:256) är inte upphävd, och enligt den klassiska rätten har de erövrade folken rätt att behålla sin religion. Strid förs mot stridande: fiqhen förbjuder uttryckligen att döda kvinnor, barn, åldringar och munkar, liksom att förstöra grödor och döda boskap i onödan, och ingångna avtal ska hållas. Att döda oskyldiga i jihads namn är att strida mot Guds sak.
+De äldre rättslärda skilde mellan två slags krig. Angreps muslimskt land var det en plikt för alla där att försvara det. En härskare kunde också själv inleda ett krig, och då behövde inte alla delta, bara så många som krävdes. Hären skulle först erbjuda motståndarna att bli muslimer eller att betala en särskild skatt, *jizya*, och strida om de sade nej till båda (Sahīh Muslim 1731). Beslutet om krig var härskarens och ingen annans (*al-Mughnī* 9:202). Var fienden beredd till fred skulle också muslimerna vara det (Koranen 8:61).
+
+Judar och kristna som betalade skatten fick behålla sin religion. Koranen säger att "TVÅNG skall inte förekomma i trosfrågor" (2:256). Många äldre lärda ansåg att versen gäller just dem, medan andra ansåg att den hade upphävts av verserna om krig (Ibn Kathīr 1:682–683).
+
+När den förste kalifen, Abū Bakr, skickade en här mot Syrien gav han befälhavaren tio regler. Han fick inte döda kvinnor, barn eller gamla, inte hugga ned fruktträd, inte förstöra bebyggelse och inte slakta djur annat än för att äta dem. Munkar skulle lämnas i fred (*al-Muwattaʾ*).
+
+I september 2014 skrev över 120 muslimska lärda ett öppet brev till ledaren för terrorgruppen IS. De skrev att islam förbjuder att man dödar oskyldiga och att man tvingar någon att bli muslim. De skrev också att jihad är försvarskrig, men de äldre rättslärda räknade som sagt även med krig som härskaren själv inledde.

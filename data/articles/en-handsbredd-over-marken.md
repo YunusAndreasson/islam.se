@@ -1,170 +1,92 @@
 ---
 title: "En handsbredd över marken"
 publishedAt: "2026-07-27T21:39:59.657Z"
-wordCount: 2578
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1438
 qualityScore: 8.6
-description: "I minneslunden, Sveriges vanligaste gravform, ska ingen kunna peka ut var någon ligger. Islam förbjuder gravmonumentet men låter graven höjas en handsbredd över marken, så mycket som behövs för att veta var den är. Den svenska ordningen är den omvända."
-seoDescription: "I minneslunden finns monumentet kvar men inte den enskilda platsen. I islam är det tvärtom: ingen gravprakt, men en grav som höjs en handsbredd så att den syns."
+description: "I en minneslund får ingen veta var den döde ligger, men anhöriga går dit och gissar. En muslimsk grav höjs en handsbredd, så mycket som behövs för att den ska gå att hitta."
+seoDescription: "I en minneslund får ingen veta var den döde ligger. En muslimsk grav höjs en handsbredd över marken, så att den går att hitta."
 imageAlt: "Rund stenplatta och gravlykta i en minneslund i skymningen, med klippta häckar, grusgång och kala björkar mot ett vinterfält."
 imageCaption: "En svensk minneslund. Blommorna kan bara läggas vid den gemensamma stenen."
-pullquotes:
-  - "En plikt utan adress är bara en känsla."
-  - "Adressen ristas inte utan överlämnas."
+pullquotes: ["Rutans nummer får de inte veta, och lagen kräver inte ens att det skrivs upp."]
 category: "Samhälle"
 ---
-Carl Michael Bellman gravsattes på Klara kyrkogård i februari 1795. Att han ligger där är belagt, men sedan 1800-talets omgrävningar känner ingen till den exakta platsen.[^1]
+En fredagskväll i juli 1994 begravdes en man på Östra kyrkogården i Malmö utan att kyrkogårdsförvaltningen visste om det. Han var bosnier och hade dött fem veckor tidigare i Jordanien, dit han hade förts med svåra krigsskador. Hans änka hade flytt till Nybro med deras nyfödda dotter. När kroppen kom till Malmö skulle det kosta 23 000 kronor att köra den vidare, och de pengarna hade hon inte. Hon bad att få begrava honom i Malmö i stället, men kyrkogårdsnämnden sade nej. Efter en ceremoni i moskén Islamic Center körde några män ändå ut med kistan till kyrkogården. En av dem var Bejzat Becirov, som hade grundat moskén. I kistan hade de lagt alla mannens papper. Änkan var med.
 
-Femtiosex år senare lät Svenska Akademien ändå resa en minnesvård över skalden på samma kyrkogård, nära utgången mot Klarabergsgatan, prydd av vännen Tobias Sergels medaljong.[^1] Vården visar alltså inte var Bellman ligger.
+På måndagen upptäckte personalen graven och öppnade den. Av papperen i kistan såg man genast vem den döde var. Nämnden blev oense. Några politiker tyckte att han skulle få ligga där han låg, medan andra ville att änkan skulle gräva upp sin man och flytta honom. Att han skulle flyttas var "obegripligt, av humanitära skäl", sade civilministern Inger Davidson till Expressen och tillade att graven var "professionellt gjord och ligger på en bra plats". Till slut fick den vara kvar, och den finns där än i dag.[^1]
 
-Bellmans minnesvård är inget undantag i svensk gravkultur. I tvåhundra år har vi rest monument över platser som vi inte längre kan peka ut, och under de senaste sextio åren har vi gjort bristen till ett gravskick.
+På samma kyrkogård ligger Sveriges första minneslund, från 1959. "Ingen får vetskap om var askan placerats", skriver förvaltningen om sina minneslundar.[^2]
 
-Det väcker en nästan juridisk fråga: kan man vara skyldig någon något utan att ha en adress att lämna det på?
+## Stenen i Medina
 
-## Det allmänna varvet blev allas
+När de första muslimerna hade flytt från Mecka drog familjerna i Medina lott om vem som skulle ta emot vem. ʿUthmān ibn Maẓʿūn kom till Umm al-ʿAlāʾ och hennes familj. Där blev han sjuk, och de skötte honom tills han dog.[^3] När han var begravd bad Profeten ﷺ en man att hämta en sten. Mannen orkade inte lyfta den. Då gick Profeten ﷺ själv bort till stenen och blottade underarmarna. En av dem som var med sade efteråt att det var som om han fortfarande såg hur vita de var. Profeten ﷺ bar stenen till gravens huvudända och sade:
 
-På den svenska kyrkogården syntes det länge vilken klass de döda hade tillhört. De välbärgade lades inne i kyrkan eller strax utanför, under hällar och stenkors. De fattigas gravar fick en liten jordkulle och möjligen ett träkors.[^2]
+> "Med den känner jag igen min brors grav, och hos honom begraver jag dem av min familj som dör."[^4]
 
-Ytterst låg det allmänna varvet, den fria begravningsmarken där man lades i den ordning man dog. Makar kunde inte räkna med att hamna bredvid varandra. Det var de fattigas lott, och den var anonym.
+Att något skulle ha stått skrivet på stenen sägs inte i berättelsen. Men Umm al-ʿAlāʾ berättade om sin gäst för Khārija ibn Zayd, som växte upp i Medina ett par årtionden senare. Han och hans jämnåriga visste vems graven var, och de brukade hoppa över den. "Den av oss som hoppade bäst var den som kom över ʿUthmān ibn Maẓʿūns grav", berättade Khārija, som blev en av stadens stora rättslärda.[^5]
 
-Rangordningen är äldre än kyrkogården. När den arabiske resenären Ahmad ibn Fadlan år 922 iakttog rusernas begravningsbruk vid Volga fäste han sig vid skillnaden. För den fattige brändes en liten båt. För den rike brändes ett skepp, och kvarlåtenskapen delades i tre delar.[^3]
-
-Men i Norden fanns också en annan tanke. I Hávamál heter det att minnesmärken sällan står vid vägen om inte frände har rest dem åt frände.[^4] Stenen var ingen statlig angelägenhet. Att märka ut graven var en plikt inom släkten innan det blev en statussymbol.
-
-År 1959 anlades Sveriges första minneslund på Östra kyrkogården i Malmö.[^5] Skälen som anges är att kremeringen hade slagit igenom och att befolkningen hade blivit rörlig.[^2] Den som flyttar tre gånger i livet sköter ingen familjegrav.
-
-Reformen avskaffade klasskyrkogården, men i stället för att ge alla prostens häll gav den alla det allmänna varvet. Om ingen får en egen plats är ingen förmer än någon annan. Men stenarna hade rests av två skäl, och bara det ena var rang. Det andra var plikten mot en frände. Den nya ordningen uppfattade varje sten som ett anspråk på status och tog bort både status och plikt på en gång, eftersom de såg likadana ut i granit. De fattigas villkor blev allas rättighet och kallades framsteg. I Malmö gravsattes 2024 femtiofem procent av de avlidna i minneslund.[^5]
-
-Vad det betyder att få långt till sina döda skrev Hjalmar Bergman om långt före minneslunden: "Det blev svårt för de gamla att dö när Södra kyrkogården stängdes och de döda måste färdas långt bort."[^6]
-
-## Den som sändes ut för att jämna gravarna
-
-Om någon religion borde uppskatta minneslunden är det islam. Få har varit lika obevekliga mot gravprakt. I Koranen pågår människornas tävlan om rikedom ända tills de besöker gravarna.[^7] Abū l-Hayyāj al-Asadī berättar vad ʿAlī ibn Abī Ṭālib sade till honom:
-
-> "Skall jag inte sända dig med det som Guds sändebud ﷺ sände mig med? Att du inte lämnar en bildstod utan att utplåna den, och inte en upphöjd grav utan att jämna den."[^8]
-
-Jābir ibn ʿAbdillāh berättar att Profeten ﷺ förbjöd att graven putsas med gips, att man sätter sig på den och att man bygger över den.[^9] Förbuden har stått sig och gäller kupoler, andra byggnader, järnstaket och gips. Al-Shāfiʿī förordade för egen del *tastīh*, att gravkullens ovansida jämnas plan.[^10]
-
-Det ligger därför nära till hands att kalla minneslunden Sveriges mest islamiska gravskick. Men det är fel, och felet visar vad markeringen av en grav är till för.
-
-Samme Profet ﷺ som förbjöd byggnaden bar själv en sten till ʿUthmān ibn Maẓʿūns grav och lade den vid huvudändan. Abū Dāwūd återger händelsen, och al-Albānī graderar hadithen som *hasan*. Profeten ﷺ förklarade varför han gjorde det:
-
-> "Med den skall jag känna igen min broders grav, och vid den skall jag begrava dem av mina anhöriga som dör."[^11]
-
-Han nämner två syften, och båda gäller platsen: att känna igen graven och att begrava sina närmaste intill den. Enligt an-Nawawī är det sunna att sätta en synlig markör av sten eller trä vid gravens huvudända.[^10]
-
-Islam tar alltså bort monumentet och behåller platsen. I minneslunden är det tvärtom. Där finns monumentet kvar, med lunden, hägnet, den vackra anläggningen och den gemensamma blomsterplatsen, men den enskilda platsen är borta.
-
-## Varför graven höjs en handsbredd
-
-Det tydligaste svaret ger hanbaliten Ibn Qudāma al-Maqdisī:
-
-> "Och graven höjs en handsbredd över marken, för att man skall veta att det är en grav, så att den undviks och barmhärtighet bes för dess innevånare."[^12]
-
-Meningen säger ingenting om minne, saknad eller eftermäle. Den nämner två plikter.
-
-Den första är att graven ska undvikas. Man trampar inte på den, sätter sig inte på den och bygger inte över den. Den andra är att man ska be om barmhärtighet för den som ligger där.
-
-Båda förutsätter att man vet var graven är. En plats som ingen kan peka ut kan man varken undvika eller stanna vid. En plikt utan adress är bara en känsla.
-
-Hur den första plikten uppfylls i praktiken kan man se i Skåne. I Lövestads församling utmärks platserna i det muslimska gravkvarteret med gröna markörer, uttryckligen för att de inte ska trampas på.[^13]
-
-Begravningslagen ålägger huvudmannen att tillhandahålla särskilda gravplatser för dem som inte tillhör något kristet trossamfund.[^14] På sina håll räcker kvarteren dåligt till, och i Skåne har trycket blivit långt större än man räknade med när de anlades. Det är en annan och besvärligare fråga.
-
-## Ett tilltal förutsätter någon som tilltalas
-
-"Besök gravarna, ty de påminner om döden", sade Profeten ﷺ.[^15] Han lärde också ut, ord för ord, vad man säger när man har kommit dit:
-
-> "Frid vare med er, ni boningarnas folk av troende och muslimer. Vi skall, om Gud vill, följa efter er. Vi ber Gud om välbefinnande för oss och för er."[^16]
-
-Hälsningen är riktad till de döda, i andra person plural. Ibn al-Qayyim al-Jawziyya drar den självklara men obekväma slutsatsen:
-
-> "Detta är ett tilltal till någon som hör och förstår. Vore det inte så, vore tilltalet detsamma som att tala till det icke-existerande eller till död materia."[^17]
-
-När begravningen var över gick Profeten ﷺ inte därifrån. Han ställde sig vid graven och sade: "Be om förlåtelse för er broder och be att han skall stå fast, ty han förhörs nu."[^18] Den som gör så blir stående på ett bestämt ställe tills bönen är färdig.
-
-Också ett av Koranens förbud förutsätter en bestämd plats. Om hycklarna heter det:
-
-> "Och be inte någonsin över någon av deras döda och stå inte vid hans grav."[^19]
-
-Man kan bara förbjuda det som är möjligt att göra. Att förbjuda någon att stå vid en viss grav har mening bara om graven går att hitta. I minneslunden går det inte ens att bryta mot versen.
-
-## Men al-Baqīʿ, då?
-
-Mot detta finns en tung invändning. Islams mest kända begravningsplats, al-Baqīʿ i Medina, är i dag ett fält av låga, namnlösa kullar. Efter jämningen 1926 går de enskilda följeslagarnas gravar inte längre att peka ut. Om markeringen är en plikt, hur kan den muslimska världen då leva med detta?
+Begravningsplatsen heter al-Baqīʿ och används än i dag. Stenarna där saknar text.[^6]
 
 ![Ett sandfält med hundratals låga gravkullar, var och en med en mörk, ohuggen sten; i fjärran minareter och en grön kupol.](../../apps/web/src/assets/images/inline/al-baqi-medina-gravkullar.webp "Al-Baqīʿ i Medina, juli 2021: låga kullar med en omärkt sten vid huvudändan. I bakgrunden Profetens ﷺ moské.")
 
-Förlusten är verklig. Men graven höjs "för att man skall veta att det är en grav", inte för att man ska veta vems. I al-Baqīʿ visar varje kulle fortfarande att där finns en grav. Man kan undvika den, och man kan stanna vid den och be om barmhärtighet för den som ligger där. Båda plikterna går alltså att fullgöra vid varje enskild grav. I Medina gick namnen förlorade, i minneslunden är det platserna.
+Samtidigt fick en grav inte synas för mycket. Profeten ﷺ hade förbjudit att gravar putsas med gips och att man bygger på dem,[^7] och han hade skickat ut sin kusin ʿAlī för att jämna dem som var för höga.[^8] I Damaskus på 1200-talet fick al-Nawawī därför förklara varför hans egen skola ville att graven skulle höjas en handsbredd. Stred inte det mot ordern till ʿAlī? Nej, svarade han, det var kullens topp som skulle göras plan. Graven skulle inte försvinna.[^9] Ibn Qudāma, som hade verkat i samma stad ett halvsekel tidigare, skriver att graven höjs "för att man ska veta att det är en grav, så att man aktar sig för den och ber om barmhärtighet för den som ligger där".[^10] I Röddinge i Skåne får varje muslimsk grav i dag en grön markör, "för att man skall undvika att trampa på den gravsatta ytan".[^11]
 
-Också den fattiges gravkulle på det allmänna varvet gick att hitta. Den saknade namn, men de som bodde kvar i trakten visste vilken kulle som var deras och gick dit.
+Al-Qāsim ibn Muḥammad, sonson till den förste kalifen Abū Bakr, bad en gång sin faster ʿĀʾisha att få se platsen i hennes hus där Profeten ﷺ låg begravd tillsammans med de två första kaliferna. Hon visade honom. Där låg tre gravar, "varken höga eller jämna med marken", med rött grus strött ovanpå.[^12] En av dem var hans farfars.
 
-Den allvarligaste invändningen kommer inifrån traditionen. Profeten ﷺ förbjöd att något skrivs på graven,[^20] och an-Nawawī räknar inskrifter bland de ogillade handlingarna.[^10] Den markör som *fiqh* talar om är en sten utan text. Om namnet inte får ristas, vad återstår då av adressen?
+## Numrerade rutor
 
-En sten med namn klarar sig utan människor och kan läsas i tvåhundra år av vem som helst som går förbi. En namnlös sten fungerar bara så länge det finns någon i livet som vet vem den står över. Islam överlåter alltså kunskapen om vem som ligger var åt de levande. Adressen ristas inte utan överlämnas. Någon tar med sig ett barn ut till kvarteret, pekar på den tredje stenen från muren och säger vems den är.
+Minneslunden i Malmö var från början en öppen plats för ceremonier. Den användes inte så ofta, och 1959 gjordes den om. I dag är marken uppdelad i numrerade rutor, och askan grävs ner där i små urnor av papp, 24 åt gången.[^13] Efteråt får de anhöriga ett minnesblad med posten. Rutans nummer får de inte veta, och lagen kräver inte ens att det skrivs upp. För en vanlig grav ska gravboken ange platsens nummer på kartan och var i graven askan ligger. För en minneslund räcker det med vem den döde var och vilken dag askan gravsattes.[^14]
 
-Det är ett hårdare krav än det svenska. Inskrifter har Sverige gott om, och Bellmans minnesvård är idel inskrift. Det som har gått förlorat är överlämnandet. Jan-Olof Aggedal, docent i praktisk teologi, utgår från erfarenheten snarare än från någon lära:
+Tierps pastorat i Uppland kallar minneslunden "en symbol för alla människors lika värde".[^15] På de gamla kyrkogårdarna låg de välbärgade under stenhällar och de fattiga under en liten jordkulle, möjligen med ett träkors.[^16] I en minneslund ligger alla under samma gräsmatta. Förra året gravsattes 14 158 personer i en minneslund, och då är bara orter med krematorium medräknade. Färre än hälften så många fick en grav av de nyare slagen, där namnet sätts ut på en skylt.[^17]
 
-> "Det gör också någonting med oss när vi ser namnet på en människa vi känner. I en minneslund vet vi bara att här ligger kanske tusen människor, men jag vet inte vilka de är."[^21]
+## "Inget måste"
 
-Namnet upplyser honom inte om något nytt, för han känner ju människan innan han läser det. Det bekräftar att han står på rätt ställe. Inskriften gör alltså samma tjänst som den namnlösa stenen men upprepar dessutom vad han redan vet. Upprepningen har skapat ett missförstånd: när stenen togs bort såg det ut som om bara fåfängan försvann.
+"Den generation som nu lämnar oss vill inte gärna vara till besvär", sade Tommy Östher, kyrkogårdschef i Solna, till TT 2019. "Jag har hört så många gånger att man inte vill ligga sina efterlevande till last." För dem är minneslunden utmärkt, tyckte han. "Den är alltid fin och välskött och det blir inget måste att gå dit."[^18]
 
-## Gravrätten löper ut ändå
+Den som har en gravrätt är mycket riktigt skyldig att hålla platsen "i ordnat och värdigt skick",[^19] och barnen bor kanske i en annan del av landet. Men en grav behöver inte vara något märkvärdigt. Enligt Ibn Qudāma behövs bara jorden som grävdes upp, lite vatten som håller ihop den och en sten eller en träbit vid huvudändan.[^20]
 
-Den tredje invändningen är svensk. Även den markerade graven är tidsbegränsad. Gravrätt får upplåtas i minst femton och högst femtio år, eller för alltid. Bestäms ingen tid varar upplåtelsen i tjugofem.[^22] Sedan kan stenen tas bort och platsen tas i anspråk på nytt. Den markerade graven skulle då bara vara en långsammare minneslund.
+Erik Ljungberg har arbetat på Malmös kyrkogårdar sedan 1995. Också han har mött äldre som väljer minneslund för att barnen inte ska få bekymmer med en gravplats. Men för barnen blir det inte alltid lättare. "Vi har märkt att en del kommer till minneslundar och försöker gissa var den anhöriga ligger för att kunna smycka med blommor och annat", säger han.[^21]
 
-Heidenstam har skildrat hur minnet tar slut. I *Folkungaträdet* står de levande och tänker på de döda och vet att de själva ska bli tänkta på, och att det ska fortsätta så, år efter år, tills ingen längre vet att de har funnits till.[^23]
+I Örebro gick en kvinna under ett års tid till minneslunden och kände sig nära sin mamma. Så ringde kyrkogårdsförvaltningen och undrade om urnan inte skulle gravsättas snart. Den stod kvar på en hylla i krematoriet. "Det blev alldeles svart i mitt huvud", sade hon till tidningen Dagen i somras.[^22] Orsaken var en beställningslapp som hade kommit bort. Anhöriga får inte vara med vid gravsättningen, så hon kunde inte veta att den aldrig hade blivit av.
 
-Det stämmer, men handsbredden är inte heller tänkt för evigheten. En *shibr* är en jordkulle en hand hög, som regn och tjäle jämnar ut på ett par decennier om ingen förnyar den. Ibn Qudāma föreskriver ingenting som ska stå kvar för all framtid. Han föreskriver så mycket markering som behövs medan det finns någon vid liv som är skyldig den döde något, någon som på tisdagskvällen sträcker sig efter telefonen innan minnet hinner ikapp.
+"Vad man ofta glömmer är att sorgen inte är rationell", skriver pastoratet i Tierp, som av erfarenhet vet att anhöriga ibland ångrar sig.[^15] Då är det för sent. Aska i en minneslund får inte flyttas.[^23] I Malmö har man sedan 2003 anlagt elva askgravplatser, där familjen får stå bredvid när urnan sänks ner och där namnet sätts på en skylt i närheten. "Ett tag skulle allt vara så anonymt, men det har börjat ändras litegrann", säger Ljungberg.[^21]
 
-Det är ungefär en generation, och den svenska normalupplåtelsen är tjugofem år. Lagen är alltså inte problemet. I minneslunden saknas platsen redan första året.
+## Hjärtat och duvan
 
-## Den sista gåvan
+I en uppsats från 2009 går det att följa hur de muslimska gravarna vid Östra kyrkogården har förändrats. En från 1985 har två enkla stenar av ljusgrå granit, en vid huvudet och en vid fötterna, och jorden mellan dem höjer sig knappt märkbart över gräset. På en från 2001 håller två händer upp ett hjärta av sten. Där finns en ros, en fotboll och orden "Vi saknar dig", och uppe på hjärtat sitter en vit duva och tittar ner mot graven. Den som ligger där dog ung.[^24]
 
-Den ömtåligaste invändningen handlar om kärlek. Många väljer själva minneslunden, i förväg, för att inte lämna efter sig en grav som måste skötas. De gör det av omsorg, och ofta är det den sista omsorg de hinner visa.
+Al-Nawawī skulle ha ogillat nästan allt på den graven. De flesta rättslärda, skriver han, ogillar också att den dödes namn sätts ut, även om Abū Ḥanīfa inte hade något emot det.[^25]
 
-Ändå bygger valet på antagandet att det man annars efterlämnar är en börda. Den som är rädd att bli en börda har redan gått med på att se omsorgen som en kostnad. Så är det med den som säger till sina barn att de inte behöver komma, och menar det, och hoppas något annat.
+Andra muslimska gravar har ingen sten alls. På Norra kyrkogården i Örebro begravdes 2010 en pojke i det som kallades en muslimsk barnminneslund, där barnen låg bredvid varandra utan gravstenar. Föräldrarna skötte platsen och visste exakt var han låg. En dag stod där en skylt med ett främmande namn. Någon hade satt den på fel ställe, förklarade kyrkogårdsförvaltningen, som tog bort den och lovade familjen att de skulle få sätta upp en egen sten.[^26]
 
-I islam förebyggs problemet genom att graven hålls enkel. Där finns ingen gips, ingen kupol och inget staket, ingen plantering som kräver skötsel och ingen sten att putsa. Av de efterlevande krävs bara att de kommer dit och ber i tio sekunder. Det är en sådan plats den svensk som bävar för gravskötseln vill ha. Minneslunden avskaffar bördan genom att avskaffa platsen, islam genom att avskaffa monumentet. Bara i det senare fallet finns en adress kvar.
-
-## Glöm honom aldrig
-
-En gemensam grav behöver inte vara anonym. På Gudmundrå kyrkogård i Kramfors ligger fyra av Ådalsoffren i samma grav. Den 29 november 1936 restes en sten över dem med Erik Blombergs ord, först tryckta i Social-Demokraten 1931:
-
-> "Här vilar en svensk arbetare. Stupad i fredstid. Vapenlös, värnlös. Arkebuserad av okända kulor. Brottet var hunger. Glöm honom aldrig."[^24]
-
-Fyra döda ligger i graven, men platsen är känd och orden står i singular. Det avgörande är alltså inte om graven är enskild eller gemensam, utan om det finns en plats att gå till.
-
-Svensk begravningssed är långsamt på väg tillbaka till sådana platser. "Minneslunden är fortfarande den vanligaste gravformen", säger Aggedal. "Men utbudet varierar och askgravlunden och askgravplatsen är på frammarsch och kommer vara det stora i framtiden."[^21] I askgravlunden sätts namnet ut, oftast på en plakett, och de anhöriga får normalt vara med när askan gravsätts.[^25] Förändringen tycks komma från de sörjande och inte från teologerna.
-
-Den kvinna som lägger sina blommor på minneslundens gemensamma blomsterplats saknar inte kärlek. Hon kan sörja där, men hon kan inte fullgöra någon plikt mot den döde. Sorgen kan hon bära med sig var som helst, men plikten hör till en bestämd plats.
-
-Om människan säger Koranen: "Sedan lät Han honom dö och gav honom en grav."[^26] En handsbredd över marken räcker inte till ett monument. Men den räcker till en adress, så länge det finns någon i livet som har något att lämna där.
+På svenska kyrkogårdar fanns länge det som kallades allmänna varvet. Där lades de som inte hade köpt någon gravplats, i den ordning de dog, och makar fick inte ligga bredvid varandra. De anhöriga hade ingen bestämmanderätt över platsen, men ibland satte de ändå dit en liten sten. Ordningen upphörde först 1964, fem år efter att minneslunden i Malmö hade kommit till. På Gryta kyrkogård i Uppland finns några av stenarna bevarade. På en av dem står det Far, och på en annan, ett stycke därifrån, Mor.[^27]
 
 ---
 
-[^1]: Bellmanssällskapet, "Bellmans Stockholm", bellman.org. Bilden i texten: Saleh Al Hussain, al-Baqīʿ i Medina, 20 juli 2021, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Al-Baqi_Cemetery_2021.jpg), licens [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); beskuren.
-[^2]: Lagunda församling, Svenska kyrkan, "Kyrkogårdens historia – från gravkullar till minneslundar".
-[^3]: Ahmad ibn Fadlan, *Risāla* (skildringen av rusernas begravning vid Volga, 922). Parafras, ej citat.
-[^4]: *Hávamál*, str. 72. Övers. från fornisländskan.
-[^5]: Svenska kyrkan Malmö, "Kyrkogårdarnas minnesplatser då och nu". Siffran avser Malmö 2024 och är lokal; någon nationell andel anges inte här.
-[^6]: Hjalmar Bergman, *Vi Bookar, Krokar och Rothar*.
-[^7]: Koranen (at-Takathur 102:1–2). Parafras.
-[^8]: Sahih Muslim, Kitab al-Jana'iz, nr 969. Övers. från arabiskan.
-[^9]: Sahih Muslim, Kitab al-Jana'iz, nr 970.
-[^10]: an-Nawawi, *al-Majmu' sharh al-Muhadhdhab* 5:263–266.
-[^11]: Abu Dawud, *Sunan*, nr 3206; graderad *hasan* av al-Albani. Övers. från arabiskan.
-[^12]: Ibn Qudama al-Maqdisi, *al-Mughni* 2:190. Övers. från arabiskan.
-[^13]: Lövestads församling, Svenska kyrkan, "Särskilt gravkvarter".
-[^14]: Begravningslag (1990:1144) 2 kap. 2 §.
-[^15]: Sahih Muslim, Kitab al-Jana'iz, nr 976.
-[^16]: Sahih Muslim, Kitab al-Jana'iz (Buraydas hadith om vad som sägs vid gravarna).
-[^17]: Ibn Qayyim al-Jawziyya, *Kitab ar-Ruh*. Övers. från arabiskan.
-[^18]: Abu Dawud, *Sunan* (från Uthman ibn Affan), återgiven i Ibn Qayyim al-Jawziyya, *Kitab ar-Ruh*.
-[^19]: Koranen (at-Tawba 9:84).
-[^20]: at-Tirmidhi, *Sunan*, nr 1052.
-[^21]: Jan-Olof Aggedal i Kyrkans Tidning, "Gravtypen som allt fler väljer".
-[^22]: Begravningslag (1990:1144) 7 kap. 5–6 §§.
-[^23]: Verner von Heidenstam, *Folkungaträdet*.
-[^24]: Erik Blomberg, "Gravskrift", först tryckt i Social-Demokraten 1931, senare samlad i *Nattens ögon* (1943). Stenen på Gudmundrå kyrkogård restes den 29 november 1936.
-[^25]: Göteborgs begravningssamfällighet, "Minneslund och askgravlund".
-[^26]: Koranen (Abasa 80:21). Verbet *aqbara* betyder ordagrant att förse med grav.
+[^1]: Simon Sorgenfrei, *Muslimska begravningsseder och begravningsceremonier* (Myndigheten för stöd till trossamfund, 2021), s. 30–31, som bygger på Expressen den 16 och 17 juli 1994 och på intervjuer, bland annat med den dåvarande kyrkogårdschefen Malte Sahlgren.
+[^2]: Malmö kyrkogårdsförvaltning, "Minneslund", svenskakyrkan.se/malmokyrkogard, läst den 23 december 2026. Att lunden var landets första och kom till 1959 uppger Malmö stad, "Östra kyrkogården", malmo.se. Förvaltningen själv skriver "en av Sveriges första".
+[^3]: al-Bukhārī, *Ṣaḥīḥ*, nr 7018.
+[^4]: Abū Dāwūd, *Sunan*, nr 3206, enligt al-Albānī *ḥasan*: أتعلم بها قبر أخي وأدفن إليه من مات من أهلي. Översättningarna från arabiska är gjorda för den här texten.
+[^5]: al-Bukhārī, *Ṣaḥīḥ*, i kapitlet om palmkvistar på graven, före nr 1361: وإن أشدنا وثبة الذي يثب قبر عثمان بن مظعون حتى يجاوزه. Khārija säger att de var unga på kalifen ʿUthmāns tid, som började omkring år 644. ʿUthmān ibn Maẓʿūn dog enligt al-Dhahabī år 3 efter hijra (*Siyar aʿlām al-nubalāʾ* 3:103), det vill säga omkring 625. Det är också Khārija som återger berättelsen från Umm al-ʿAlāʾ.
+[^6]: Bilden i texten: Saleh Al Hussain, al-Baqīʿ i Medina, 20 juli 2021, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Al-Baqi_Cemetery_2021.jpg), licens [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); beskuren.
+[^7]: Muslim, *Ṣaḥīḥ*, nr 970, från Jābir ibn ʿAbdillāh. Man får inte heller sitta på graven.
+[^8]: Muslim, *Ṣaḥīḥ*, nr 969, där ʿAlī ger Abū l-Hayyāj al-Asadī samma uppdrag som han själv hade fått av Profeten ﷺ.
+[^9]: al-Nawawī, *al-Majmūʿ sharḥ al-Muhadhdhab* 5:258–259: لم يرد التسوية بالأرض وإنما أراد تسطيحه. Om kullen helst ska vara plan eller välvd var skolorna oense.
+[^10]: Ibn Qudāma, *al-Mughnī* 2:375–376: ويرفع القبر عن الأرض قدر شبر؛ ليعلم أنه قبر، فيتوقى ويترحم على صاحبه.
+[^11]: Lövestads församling, "Särskilt gravkvarter", svenskakyrkan.se.
+[^12]: Abū Dāwūd, *Sunan*, nr 3220: لا مشرفة ولا لاطئة مبطوحة ببطحاء العرصة الحمراء. Al-Nawawī kallar kedjan sund (*al-Majmūʿ* 5:257).
+[^13]: Malmö stad, "Östra kyrkogården", malmo.se. Lunden togs i bruk 1960.
+[^14]: Begravningsförordning (1990:1147), 5 och 6 §§.
+[^15]: Tierps pastorat, "Minneslund", svenskakyrkan.se/tierp, läst den 23 december 2026.
+[^16]: Eva Grönwall, "Kyrkogårdens historia – från gravkullar till minneslundar", Lagunda församling, svenskakyrkan.se. Beskrivningen gäller medeltidens kyrkogårdar, men skillnaden mellan köpta och fria gravplatser bestod in på 1900-talet.
+[^17]: Sveriges kyrkogårds- och krematorieförbund, *Kremationsstatistik 2025*, s. 20. I askgravplats gravsattes 2 823 och i askgravlund 3 966. Någon siffra för hela landet finns inte där.
+[^18]: TT, "Kyrkogårdar töms när många överger gravstenar", *Göteborgs-Posten*, 27 april 2019.
+[^19]: Begravningslag (1990:1144), 7 kap. 3 §.
+[^20]: Ibn Qudāma, *al-Mughnī* 2:376. Han anser att graven inte bör få mer jord än den som grävdes upp ur den.
+[^21]: Svenska kyrkan Malmö, "Kyrkogårdarnas minnesplatser då och nu – nya gravskicket växer i popularitet", 29 oktober 2025.
+[^22]: "Kyrkan slarvade bort Carinas mammas aska", *Dagen*, 5 augusti 2026, här delvis efter Nyheter24, 8 augusti 2026. Uppgiften om hyllan i krematoriet kommer från "Carina: 'Mammas aska glömdes bort'", *Nerikes Allehanda*, 6 augusti 2026. Förvaltningen säger att rutinerna har ändrats.
+[^23]: Malmö kyrkogårdsförvaltning, "Gravar och gravplatser", svenskakyrkan.se/malmokyrkogard. För gravsatt aska i allmänhet kan tillstånd ges om det finns särskilda skäl, enligt begravningslagen (1990:1144), 6 kap. 1 §.
+[^24]: Eva-Marie Larsson, *Muslimska begravningsplatsen i Malmö – förändring över tid* (Sveriges lantbruksuniversitet, 2009), s. 17.
+[^25]: al-Nawawī, *al-Majmūʿ sharḥ al-Muhadhdhab* 5:260. Att Profeten ﷺ förbjöd skrift på gravar står hos al-Tirmidhī, *Sunan*, nr 1052.
+[^26]: P4 Örebro, "Mystisk gravsten uppsatt", Sveriges Radio, 23 februari 2012.
+[^27]: Lagunda församling, "Upptäck Gryta kyrkogård" (broschyr) och "Kyrkogårdens historia – från gravkullar till minneslundar", båda svenskakyrkan.se.

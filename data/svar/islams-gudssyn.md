@@ -1,9 +1,9 @@
 ---
 title: "Hur ser islam på Gud? Islams gudssyn"
 question: "Hur ser islam på Gud?"
-description: "Islam ser Gud som en enda, oskapad skapare – fullkomligt olik allt skapat, ändå nära människan genom sitt vetande. Om tawhīd, Guds namn och tron på Allah."
+description: "Muslimer tror på en enda Gud, som har skapat allt och inte liknar något annat. Vem Allah är, vad Koranen säger om honom och hur nära han är människan."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "islams gudssyn"
   - "hur ser islam på gud"
@@ -14,30 +14,31 @@ keywords:
   - "guds egenskaper i islam"
 faq:
   - q: "Är Allah samma Gud som i kristendomen och judendomen?"
-    a: "Allah är Guds eget namn på arabiska, och arabisktalande kristna och judar använder samma ord. Islam lär att det är samme Skapare som uppenbarade sig för Abraham, Mose och Jesus. Men gudsbilden är inte densamma: islam avvisar bestämt treenigheten och tanken att Gud skulle ha en son, och den som tillskriver Gud en son beskriver honom enligt islam inte längre som han är."
+    a: "Ja, enligt islam är det samme Gud som talade till Abraham, Mose och Jesus, och arabisktalande kristna och judar kallar honom också Allah. Men muslimer tror inte på treenigheten eller att Gud har en son."
   - q: "Hur många gudar tror muslimer på?"
-    a: "En enda. Tron på Guds absoluta enhet (tawhīd) är islams kärna, och att sätta något vid Guds sida (shirk) räknas som den allvarligaste synden."
+    a: "En enda. Att dyrka något vid sidan av Gud kallas shirk och räknas som den allvarligaste synden."
   - q: "Har Gud ett kön i islam?"
-    a: "Nej. Gud är varken man eller kvinna, eftersom 'ingenting är som Han' (Koranen 42:11). De grammatiskt maskulina formerna på arabiska innebär inget kön."
+    a: "Nej, Gud är varken man eller kvinna, eftersom \"ingenting är som Han\" (Koranen 42:11). Att han kallas \"han\" beror på den arabiska grammatiken."
   - q: "Kan man avbilda Gud i islam?"
-    a: "Nej. Gud får aldrig avbildas eller liknas vid något skapat, just därför att Gud är fullkomligt olik sin skapelse. Det finns inga bilder eller statyer av Gud i islam."
+    a: "Nej. Ingen vet hur Gud ser ut, och inget som är skapat liknar honom. Därför finns det inga bilder eller statyer av Gud i islam."
   - q: "Vad är Guds 99 namn?"
-    a: "Det är Guds skönaste namn (al-asmāʾ al-husnā), till exempel den Nåderike och den Barmhärtige. En hadith nämner att Gud har nittionio namn (Sahīh al-Bukhārī 2736)."
+    a: "Det är namn som beskriver hur Gud är, till exempel den Nåderike och den Barmhärtige. Att de är nittionio står i en hadith (Sahīh al-Bukhārī 2736)."
 sources:
-  - name: "Koranen 112:1–4"
-    url: "https://quran.com/112/1-4?translations=48"
   - name: "Koranen 2:255"
     url: "https://quran.com/2/255?translations=48"
-  - name: "Koranen 7:180"
-    url: "https://quran.com/7/180?translations=48"
   - name: "Koranen 42:11"
     url: "https://quran.com/42/11?translations=48"
   - name: "Koranen 50:16"
     url: "https://quran.com/50/16?translations=48"
+  - name: "Koranen 112:1–4"
+    url: "https://quran.com/112/1-4?translations=48"
   - name: "Sahīh al-Bukhārī 2736"
     url: "https://sunnah.com/bukhari:2736"
-  - name: "Sahīh Muslim 2677"
-    url: "https://sunnah.com/muslim:2677"
+  - name: "Sahīh al-Bukhārī 2992"
+    url: "https://sunnah.com/bukhari:2992"
+  - name: "Sahīh al-Bukhārī 5999"
+    url: "https://sunnah.com/bukhari:5999"
+  - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 7:398 (till 50:16)"
   - name: "Ibn Taymiyya, Kitāb al-Īmān"
   - name: "Carl von Linné, Nemesis Divina"
   - name: "Ahmad ibn Fadlan, Risāla (922)"
@@ -51,11 +52,11 @@ related:
   - "vad-ar-koranen"
 ---
 
-**Islams gudssyn är en kompromisslös monoteism: det finns bara en enda Gud (på arabiska *Allah*) som har skapat allt, är fullkomligt olik sin skapelse och ensam har rätt att dyrkas.** Allt annat i religionen följer av detta. Vittnesbördet om detta, "det finns ingen gud utom Gud", är första hälften av trosbekännelsen *(shahada)* och det som gör en människa till muslim. Omkring två miljarder människor, en dryg fjärdedel av jordens befolkning enligt Pew Research Center, vänder sig i dag till denne ende Gud.
+**Muslimer tror på en enda Gud, som har skapat allt och inte liknar något av det han har skapat, men som ändå är nära den som ber till honom.** Den tron delar omkring två miljarder människor, en dryg fjärdedel av alla på jorden, enligt Pew Research Center.
 
 ## Vad menar islam med att Gud är "en"?
 
-Läran om Guds enhet kallas *tawhīd* och är islams absoluta kärna. De klassiska lärda urskiljer tre delar: Gud är ensam *Herre* som skapar och upprätthåller allt *(rubūbiyya)*, Gud är den ende som får dyrkas *(ulūhiyya)*, och Gud äger ensam sina fullkomliga namn och egenskaper *(asmāʾ wa sifāt)*. Den mest koncentrerade beskrivningen finns i sura *al-Ikhlās*, "Den rena tron":
+Gud har ingen vid sin sida, varken hjälpare, barn eller jämlike. Suran som säger det hör till det första som muslimska barn lär sig utantill:
 
 > SÄG: "Han är Gud – En,  
 > Gud, den Evige, den av skapelsen Oberoende, av vilken alla beror.  
@@ -63,49 +64,55 @@ Läran om Guds enhet kallas *tawhīd* och är islams absoluta kärna. De klassis
 > och ingen finns som kan liknas vid Honom."
 > — Koranen 112:1–4
 
-Suran slår fast att Gud varken har medhjälpare, barn, ursprung eller like. Den hör till det första som muslimska barn lär sig recitera.
+Den som blir muslim säger samma sak i trosbekännelsen: det finns ingen gud utom Gud, och Muhammed är hans sändebud.
 
-Tanken att en sådan Gud kan anas i naturen har funnits också i Sverige. Carl von Linné, som ägnade sitt liv åt att ordna och namnge det skapade, förde privata anteckningar under namnet *Nemesis Divina*. Den regellista han ställde upp där inleds med orden, här i moderniserad språkdräkt:
+Att allt i naturen beror av Gud tänkte också Carl von Linné, som var kristen. I sina privata anteckningar, *Nemesis Divina*, skrev han upp sina levnadsregler. Den första lyder så här med modern stavning:
 
 > Var övertygad av naturen och erfarenheten om en Gud som har gjort, uppehåller och regerar allt; som ser, hör och vet allt; inför vars ansikte du står.
 
-Formuleringen motsvarar den första av tawhīds tre delar, *rubūbiyya*: Gud som ensam skapar, uppehåller och råder. Islam grundar dock inte tron på naturen. Tecknen i skapelsen väcker en kunskap som människan redan bär inom sig, men vad gudstron innehåller får hon veta först genom uppenbarelsen.
+Också enligt islam kan en människa ana sin skapare när hon ser på naturen. Men vem han är och vad han vill får hon veta genom profeterna. Att Gud är en heter på arabiska [*tawhīd*](/svar/vad-ar-tawhid/).
 
-## Vem är Allah – och är det en annan gud?
+## Är Allah en annan gud än de kristnas?
 
-*Allah* är inte namnet på en särskild "muslimsk" gud. Det är Guds eget namn på arabiska, enligt många grammatiker bildat av *al-ilāh*, guden. Arabisktalande kristna och judar har använt samma ord i århundraden och gör det än i dag; i arabiska biblar står *Allāh* redan i skapelseberättelsens första mening. Islam lär att det är samme Gud som uppenbarade sig för Abraham *(Ibrāhīm)*, Mose och Jesus, och att profeternas budskap i grunden var ett och detsamma: tillbe den ende Skaparen. Det som skiljer religionerna åt är hur Gud beskrivs. Islam avvisar bestämt tanken att Gud skulle ha avlat en son, ingå i en treenighet eller ta mänsklig gestalt. Muslimer tillber alltså samme Gud, men med en gudsbild rensad från det som människor med tiden har lagt till.
+*Allah* är Guds namn på arabiska, enligt många grammatiker bildat av *al-ilāh*, "guden". Arabisktalande kristna och judar använder samma ord. I arabiska biblar står *Allāh* redan i första meningen, där Gud skapar himmel och jord.
+
+Enligt islam är det samme Gud som talade till Abraham, Mose och Jesus, och alla tre lärde ut att ingen annan ska dyrkas. Men de tre religionerna beskriver honom olika. Muslimer tror inte att han har en son, att han är tre i en eller att han har blivit människa. De anser att sådana tankar har kommit till efter Jesus, som själv var en av profeterna.
 
 ## Hur beskriver Koranen Guds egenskaper?
 
-Koranen beskriver Gud som levande, allvetande och allsmäktig, tydligast i Tronversen *(Āyat al-Kursī)*:
+Den mest kända versen om Gud är tronversen, *Āyat al-Kursī*, som många muslimer kan utantill:
 
 > GUD – det finns ingen gud utom Han, den Levande, skapelsens evige Vidmakthållare. Slummer överraskar Honom inte och inte heller sömn. [...] Hans allmakts tron omsluter himlarna och jorden. Att värna och bevara dem är för Honom ingen börda. Han är den Höge, den Härlige.
 > — Koranen 2:255
 
-Gud beskrivs genom sina skönaste namn *(al-asmāʾ al-husnā)*, bland dem den Nåderike, den Barmhärtige och den Förlåtande. I 7:180 uppmanas de troende uttryckligen att anropa honom med dem. I en hadith heter det att "Gud har nittionio namn" och att den som lär känna dem stiger in i paradiset (Sahīh al-Bukhārī 2736; Sahīh Muslim 2677). Den klassiska traditionen, företrädd av Ibn Taymiyya och Ibn al-Qayyim, bekräftar dessa namn och egenskaper så som de har uppenbarats, utan att förvränga dem, förneka dem, fråga "hur?" eller likna Gud vid det skapade. Ibn Taymiyya drar slutsatsen i *Kitāb al-Īmān*:
+En gång när några krigsfångar just hade kommit till Medina jämförde Muhammed Guds barmhärtighet med en mors. En av fångarna var en kvinna som letade efter sitt barn. Varje spädbarn hon hittade tryckte hon intill sig och gav bröstet. Skulle hon kunna kasta sitt eget barn i elden, frågade Muhammed. Nej, sade de som var med. Gud är barmhärtigare mot sina tjänare än hon är mot sitt barn, svarade han då (Sahīh al-Bukhārī 5999).
 
-> Den som vet och känner mest om Guds namn och egenskaper, vet och känner mest om Gud själv.
+Muslimer lär sig Guds namn för att veta vem de ber till. Ibn Taymiyya skriver:
+
+> Den som bäst vet och känner Guds namn och egenskaper vet och känner också Gud bäst.
 
 ## Kan Gud avbildas eller liknas vid något?
 
-Nej. Eftersom Gud är fullkomligt olik allt skapat går det varken att avbilda honom, föreställa sig honom eller jämföra honom med en människa. I Koranen sägs det kort:
+Nej, det går inte ens att föreställa sig honom.
 
 > Ingenting är som Han.
 > — Koranen 42:11
 
-I islam finns därför inga bilder eller statyer av Gud, och moskéernas konst består främst av kalligrafi och geometriska mönster. Gud tillskrivs inte heller något kön: de grammatiskt maskulina formerna i arabiskan innebär inget sådant. Att likna Gud vid skapelsen kallas *tamthīl* och avvisas kategoriskt; de lärda tar emot Guds egna beskrivningar av sig själv som de står, utan att fråga hur *(bilā kayf)*. Att tillskriva Gud en like, eller att rikta tillbedjan mot något annat än honom, kallas *shirk* och räknas som den allvarligaste av alla synder. Det är motsatsen till *tawhīd*.
+Därför finns det inga bilder eller statyer av Gud, och moskéer är smyckade med skrift och geometriska mönster. Gud är inte heller man eller kvinna. På arabiska är hans namn ett maskulint ord, men det gäller bara grammatiken. Koranen säger att han hör och ser, och det tror muslimer på utan att tänka sig att det går till som hos en människa.
 
-Ahmad ibn Fadlan såg med egna ögon hur shirk kan se ut i praktiken. År 922 färdades han som sändebud för kalifen i Bagdad uppför Volga och mötte där de handelsmän han kallar *rūs*, i allmänhet identifierade som nordbor. Han såg dem gå i land, söka upp en hög trästolpe med ett ansikte som en människas och falla ned inför den med orden:
+Att dyrka något vid sidan av Gud kallas *shirk* och är den allvarligaste synden. Ahmad ibn Fadlan såg det på nära håll. Han var sändebud för kalifen i Bagdad och mötte år 922 vid Volga handelsmän som han kallar *rūs* och som i allmänhet anses ha varit nordbor. När en av dem hade kommit i land gick han till en hög trästolpe med ett ansikte som en människas, föll ned inför den och sade:
 
 > Herre, jag har kommit från ett avlägset land med så och så många trälinnor och så och så många sobelskinn. [...] Jag har med mig den här gåvan till dig, och jag önskar att du sänder mig en köpman med gott om dinarer och dirhemer, som köper allt jag vill sälja utan att pruta.
 
-Om handeln gick väl slaktade mannen boskap och lade köttet framför stolpen. Om natten kom hundarna och åt upp det, och han förklarade att hans herre var nöjd och hade tagit emot gåvan. Bönen är lätt att förstå: en köpman långt hemifrån ber om hjälp med det han rest för. Men den riktas till något som människan själv har täljt och tror sig kunna köpslå med, och det är shirk.
+Gick handeln bra slaktade han boskap och lade köttet framför stolpen. Om natten åt hundarna upp det, och då sade han att hans herre hade tagit emot gåvan.
 
 ## Hur nära är Gud människan?
 
-Trots att Gud är upphöjd över sin skapelse är han inte fjärran. Koranen beskriver en Gud som hör varje viskning:
+På en resa prisade Muhammeds följeslagare Gud med höga rop varje gång de kom till en dal. Muhammed bad dem dämpa sig. Den de ropade på var varken döv eller frånvarande utan hörde dem och var nära, sade han (Sahīh al-Bukhārī 2992). Koranen uttrycker det så här:
 
 > Vi har skapat människan och Vi vet vad hennes själ viskar till henne; ja, Vi är närmare henne än hennes egen halspulsåder.
 > — Koranen 50:16
 
-I klassisk troslära betyder detta att Gud är nära genom sitt vetande, inte att han blandas med skapelsen. Han förblir upphöjd över allt, men ingenting undgår honom. Därför präglas förhållandet till Gud av både vördnad och förtröstan. Människan dyrkar honom i bön, hoppas på hans nåd och fruktar hans rättvisa, och hon åkallar honom *(duʿā)* utan mellanhänder, i förvissning om att han hör varje ord.
+Många lärda förklarar att Gud är nära genom att han vet allt om människan. Ibn Kathir menar att "Vi" i just den här versen står för änglarna, som finns hos varje människa på Guds uppdrag. Gud själv är upphöjd över sin skapelse och finns inte inuti den.
+
+Muslimer vänder sig direkt till honom när de ber, utan präst eller helgon emellan. De hoppas på hans barmhärtighet och fruktar hans dom. En personlig bön, *duʿā*, kan man be när som helst, och det räcker att viska den.

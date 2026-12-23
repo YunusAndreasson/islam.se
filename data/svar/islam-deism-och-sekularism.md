@@ -1,9 +1,9 @@
 ---
 title: "Vad säger islam om deism och sekularism?"
 question: "Vad säger islam om deism och sekularism?"
-description: "Redan Meckas avgudadyrkare erkände att Gud hade skapat världen. Varför det inte räcker i islam, och vad det betyder för synen på deism och sekularism."
+description: "Deister tror på en Gud som inte har talat genom profeter. Varför det inte räcker i islam, och hur en muslim kan leva i ett sekulärt land."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "deism islam"
   - "sekularism islam"
@@ -14,28 +14,41 @@ keywords:
   - "islams syn på sekulär stat"
 faq:
   - q: "Är deism samma sak som islam eftersom båda tror på en skapare?"
-    a: "Nej. Att erkänna en skapare kallas tawhīd ar-rubūbiyya, och det gjorde även Meckas avgudadyrkare. Islam kräver dessutom att man dyrkar Gud ensam och tar emot hans uppenbarelse och profeter."
+    a: "Nej. Att världen har en skapare trodde också folket i Mecka före islam. En muslim tror dessutom att Gud har talat genom profeter och dyrkar honom så som de har lärt."
   - q: "Kan en muslim vara sekulär?"
-    a: "En muslim kan leva lojalt i ett sekulärt samhälle, men islam erkänner ingen uppdelning mellan heligt och världsligt. Den troende underkastar sig Guds vägledning även i frågor om lag och samhälle."
+    a: "En muslim kan leva i ett sekulärt land och följa dess lagar. Men tron gäller hela livet, också arbete, pengar och samhälle, och går inte att begränsa till det privata."
   - q: "Är deism och sekularism former av otro?"
-    a: "Båda förnekar väsentliga delar av tawhīd – deismen förkastar uppenbarelse och profetskap, sekularismen Guds rätt att stifta lag. Att avvisa detta är enligt klassiska lärda ett brott mot tron på Guds enhet."
+    a: "Att förneka profeterna, eller Guds rätt att avgöra vad som är tillåtet och förbjudet, går inte att förena med islam. Det är en bedömning av åsikterna. En enskild muslim som har sådana tankar får man inte döma utan noggrann prövning."
   - q: "Tror islam att Gud ingriper i världen?"
-    a: "Ja. Till skillnad från deismens avlägsna urmakargud är Gud al-Qayyūm, den som ständigt uppehåller skapelsen, sänder budbärare och besvarar bön."
+    a: "Ja. Gud håller hela tiden världen vid liv, han har sänt profeter och han hör den som ber (Koranen 2:186)."
   - q: "Skiljer sig islams syn på sekularism från kristendomens?"
-    a: "Ja. Orden om att 'ge kejsaren det som tillhör kejsaren' ger kristendomen ett utrymme för åtskillnad mellan kyrka och stat; någon sådan tudelning finns inte i islam."
+    a: "Ja. Många kristna har läst Jesus ord om att ge kejsaren det som tillhör kejsaren som stöd för att skilja kyrkan från staten. I islam finns ingen sådan uppdelning."
 sources:
   - name: "Koranen 39:38"
     url: "https://quran.com/39/38?translations=48"
+  - name: "Koranen 6:91"
+    url: "https://quran.com/6/91?translations=48"
+  - name: "Koranen 74:52"
+    url: "https://quran.com/74/52?translations=48"
+  - name: "Koranen 2:186"
+    url: "https://quran.com/2/186?translations=48"
   - name: "Koranen 12:40"
     url: "https://quran.com/12/40?translations=48"
-  - name: "Koranen 6:162"
-    url: "https://quran.com/6/162?translations=48"
+  - name: "Koranen 12:55"
+    url: "https://quran.com/12/55?translations=48"
+  - name: "Ibn Taymiyya, Majmūʿ al-Fatāwā 12:466 (om att döma en enskild muslim) och 20:56–57 (om Josef i Egypten)"
+  - name: "Thomas Paine, The Age of Reason (1794), första kapitlet"
+    url: "https://www.marxists.org/reference/archive/paine/works/age-reason/ch01.htm"
+  - name: "Regeringsformen 2 kap. 1 §"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/"
   - name: "al-ibadah.com – Definitionen av tawhīd och dess olika typer"
     url: "https://al-ibadah.com/troslara/tawhid/definitionen-av-tawhid-och-dess-olika-typer/"
   - name: "Wikipedia – Deism"
     url: "https://en.wikipedia.org/wiki/Deism"
   - name: "Wikipedia – Secularism"
     url: "https://en.wikipedia.org/wiki/Secularism"
+  - name: "Wikipedia – Svenska kyrkan"
+    url: "https://sv.wikipedia.org/wiki/Svenska_kyrkan"
 related:
   - "vad-ar-tawhid"
   - "vad-sager-islam-om-agnosticism"
@@ -45,41 +58,47 @@ essays:
   - "fragan-levertin-aldrig-stallde"
 ---
 
-**Islam förkastar både deism och sekularism, eftersom båda urholkar tron på Guds enhet (*tawhīd*).** Deismen behåller en skapare men förnekar att han talar till människan genom uppenbarelse och profeter. Sekularismen medger att Gud finns men vill hålla hans vägledning borta från lag, politik och samhälle.
+**En muslim kan leva i ett sekulärt land och följa dess lagar. Deismen går däremot inte att förena med islam, och inte heller en sekularism där Gud saknar betydelse för hur man lever.** Muslimer tror att Gud har talat till människorna genom profeter och att det han har sagt gäller hela livet.
 
-## Vad är deism och sekularism?
+## Vad är deism?
 
-Deism är tron på en gud som skapade världen men sedan inte ingriper i den, en avlägsen "urmakargud" som varken ger uppenbarelse, sänder profeter, gör under eller besvarar bön. Tron bygger enbart på det mänskliga förnuftet. Idén hör hemma i 1600- och 1700-talets Europa, och Lord Herbert of Cherbury, vars *De Veritate* utkom 1624, brukar kallas den engelska deismens fader. Sekularism är däremot principen att religionen ska hållas åtskild från staten och det gemensamma livet. Ordet myntades av den brittiske fritänkaren George Holyoake 1851. Deismen handlar om Gud och sekularismen om samhället, men i grunden upphöjer båda människans eget förnuft till högsta domare.
+Thomas Paine, som var med om både den amerikanska och den franska revolutionen, trodde på Gud men inte på någon helig skrift. En uppenbarelse, skrev han 1794, är en uppenbarelse bara för den som själv har fått den. För alla andra är den hörsägen. Som exempel nämnde han bland annat Koranen, som en ängel skulle ha fört till Muhammed.
 
-## Varför förkastar islam deismen?
+Paine var deist. Deister tror att Gud har skapat världen och att människan kan lära känna honom med hjälp av förnuftet och naturen. Tanken spreds i Europa på 1600- och 1700-talen. En del deister liknade Gud vid en urmakare som har gjort klart sitt verk och lämnat det, medan andra trodde att han styr världen och belönar eller straffar människan efter döden.
 
-Deisten erkänner att det finns en skapare. I islamisk terminologi kallas det *tawhīd ar-rubūbiyya*: att Gud ensam skapar, äger och uppehåller allt. Men det har aldrig räckt. Meckas avgudadyrkare, stammen Quraysh, bekände samma sak när profeten Muhammed kom till dem:
+## Varför kan en muslim inte vara deist?
+
+[Trosbekännelsen](/svar/trosbekannelsen-shahada/) har två led. Det första är att ingen utom Gud har rätt att dyrkas och det andra att Muhammed är hans sändebud. Deisten kan hålla med om det första men inte om det andra.
+
+Muhammed mötte människor i Mecka som trodde på en skapare:
 
 > Och om du frågar människorna: "Vem har skapat himlarna och jorden?" – svarar de helt visst: "Gud."
 > — Koranen 39:38
 
-Ändå kallar Koranen dem inte troende. Den klassiska läran, så som bland andra Ibn Taymiyya har formulerat den, skiljer mellan herraväldets enhet och dyrkans enhet (*tawhīd al-ulūhiyya*). Det var i dyrkan som avgudadyrkarna gick vilse, eftersom de vägrade att rikta den till Gud ensam. Ur Koranens perspektiv är deistens gud ingen annan än den som Quraysh redan bekände.
+De bad ändå till avgudar, och de trodde inte att Gud hade sänt Muhammed. Några krävde att själva få var sin skrift från himlen (Koranen 74:52). Andra menade att Gud aldrig hade uppenbarat något, och dem svarar Koranen:
 
-## Vad säger islam om sekularism?
+> De underskattar Guds [makt och Hans visdom] som säger: "Gud har inte uppenbarat något för mänskligheten."
+> — Koranen 6:91
 
-I islam finns ingen skiljelinje mellan det heliga och det världsliga. Till *dīn*, tron, hör lag, handel och styre lika mycket som bön och övertygelse. Att hålla Guds vägledning utanför det offentliga och låta enbart mänskliga lagar råda strider mot grundsatsen att det är Gud som avgör vad som är tillåtet och förbjudet:
+Med förnuftet kan en människa enligt islam förstå att det finns en skapare. Men hur han vill bli dyrkad och vad som händer efter döden måste han själv berätta, och det har han gjort genom profeterna.
 
-> Vad ni dyrkar vid sidan av Honom är ingenting annat än namn som ni har tänkt ut, ni och era förfäder; Gud har inte gett er tillstånd till detta. Ingen dömer utom Gud; Han befaller er att dyrka Honom ensam. Detta är den evigt sanna tron, men de flesta människor har ingen kunskap [om detta].
+## Vad är sekularism?
+
+George Holyoake, en brittisk skribent, började använda ordet *sekularism* 1851. Han letade efter ett namn som inte lät som ateism, för han ville kunna samarbeta med troende. I dag betyder ordet oftast att staten inte ska styras av någon religion. Ibland menar man i stället en livsåskådning som klarar sig utan Gud.
+
+En sådan livsåskådning kan en muslim inte ha, för islam har regler också för handel, arv och äktenskap. I Medina var Muhammed dessutom både sändebud, domare och statsöverhuvud, och de äldre rättslärda räknade med att en härskare skulle döma efter Guds lag:
+
+> Ingen dömer utom Gud; Han befaller er att dyrka Honom ensam.
 > — Koranen 12:40
 
-Också i den troendes bekännelse tillhör hela livet Gud:
+Många kristna har velat skilja kyrkan från staten med stöd av Jesus ord om att man ska "ge kejsaren det som tillhör kejsaren och Gud det som tillhör Gud". Men i Sverige var kyrkan statskyrka från 1500-talet till år 2000.
 
-> Säg: "Min bön och all min andakt, mitt liv och min död tillhör Gud, världarnas Herre."
-> — Koranen 6:162
+## Kan en muslim leva i ett sekulärt land?
 
-Sekularismen förnekar inte att Gud finns, men den bryter mot *tawhīd* genom att ta ifrån honom rätten att stifta lag.
+Den svenska grundlagen ger var och en frihet att utöva sin religion, ensam eller tillsammans med andra. Muslimer kan be, fasta och ge allmosor här och samtidigt vara laglydiga medborgare.
 
-## Är deism och sekularism samma sak som ateism?
+Också profeten Josef tjänade ett land med en annan tro. Han bad själv kungen av Egypten att få ansvar för landets förråd (Koranen 12:55). Ibn Taymiyya skriver att Josef inte hade makt att införa allt som Gud har befallt men handlade så rättvist som han kunde.
 
-Nej. Ateismen förnekar att Gud över huvud taget finns. Deismen behåller Gud men förnekar uppenbarelsen och att han ingriper i världen. Sekularismen kan tillåta en privat tro men håller den utanför lag och samhälle. För islam är ingen av dem en neutral medelväg. Att erkänna en skapare men förneka att han talar och stiftar lag räcker inte till *tawhīd al-ulūhiyya*.
+## Slutar man vara muslim om man tänker som en deist?
 
-Samtidigt skiljer *ahl as-sunna* mellan domen över en **lära** och domen över en **människa**: att en ståndpunkt i sig strider mot *tawhīd* betyder inte att alla som har omfattat den därmed är dömda. Innan ett sådant omdöme får fällas om en bestämd person måste enligt Ibn Taymiyya budskapet ha nått fram och hindren – okunnighet, feltolkning och tvång – vara undanröjda. På den punkten skiljer sig *ahl as-sunna* från *khawārij*, som fällde domen över enskilda människor utan en sådan prövning.
-
-## Hur skiljer sig islams hållning från kristendomens?
-
-Sekularismen växte fram i en kristen kulturkrets. Evangeliernas ord om att "ge kejsaren det som tillhör kejsaren och Gud det som tillhör Gud" har gett kristendomen ett inbyggt utrymme för åtskillnad mellan kyrka och stat. En muslim kan visserligen leva lojalt i ett sekulärt samhälle utan att göra sekularismen till livsåskådning, men islam har ingen motsvarande uppdelning av tron. Profeten Muhammed var i Medina på en gång budbärare, domare och statsöverhuvud.
+Det får ingen avgöra på egen hand. Många kan ha tagit intryck av deistiska eller sekulära tankar utan att veta vad islam säger om dem. Ingen får döma ut en muslim som otrogen, skriver Ibn Taymiyya, förrän personen har fått veta vad som gäller och missförstånden har retts ut.

@@ -1,8 +1,9 @@
 ---
 title: "Är musik haram? Instrumenten ja, sången inte alltid"
 question: "Är musik haram?"
-description: "De fyra rättsskolorna förbjuder musikinstrument, men profeten lät flickor slå på daff vid ett bröllop. Vad skiljer trumman från gitarren, och sång från musik?"
+description: "De fyra rättsskolorna förbjuder musikinstrument, men Muhammed lät flickor slå på trumma vid ett bröllop. Vad gäller för sång, nashīd och musiken man hör i affären?"
 publishedAt: "2026-11-06T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "är musik haram"
   - "är det haram att lyssna på musik"
@@ -15,13 +16,13 @@ keywords:
   - "daff i islam"
 faq:
   - q: "Vilka instrument omfattas av förbudet?"
-    a: "Enligt Ibn Taymiyya omfattar ordet maʿāzif allt man spelar på för förströelse. Om stränginstrumenten, dit gitarren hör, rapporterar han ingen oenighet inom skolorna (Majmūʿ al-fatāwā 11:577). Om vassflöjten rådde tvekan, bland annat hos några senare shāfiʿiter och hos mālikiten Ibn al-ʿArabī (al-Qurtubī, al-Jāmiʿ 14:54). Undantaget är ramtrumman daff vid bröllop och högtider."
+    a: "Alla som man spelar på för nöjes skull, enligt Ibn Taymiyya. Skolorna har varit eniga om att förbjuda stränginstrument, dit gitarren hör, medan några lärda har tvekat om vassflöjten. Undantaget är ramtrumman daff vid bröllop och högtider."
   - q: "Är det också haram att själv spela ett instrument?"
-    a: "Ja. Ibn Qudāma räknar också spelandet på strängar, flöjter och pipor till det förbjudna, och den som ständigt lyssnar på dem förlorar enligt honom sin rätt att vittna (al-Mughnī 10:153)."
+    a: "Ja, enligt de fyra rättsskolorna. Förbudet gäller både den som spelar och den som väljer att lyssna."
   - q: "Är trummor haram?"
-    a: "Daffen är tillåten vid bröllop och högtider, men andra trummor faller under huvudregeln: profeten räknade kūba, som tradenten ʿAlī ibn Badhīma förklarade som trumman, till det Gud har förbjudit (Musnad Ahmad 2476). En del lärda gör undantag, som Ibn al-ʿArabī för krigstrumman (al-Qurtubī, al-Jāmiʿ 14:54)."
+    a: "Daffen är tillåten vid bröllop och högtider, men andra trummor räknas till det förbjudna. En del lärda gör undantag för krigstrumman."
   - q: "Är det tillåtet att recitera Koranen melodiskt?"
-    a: "Ja, så länge melodin inte förvränger orden. Profeten sade: \"Den hör inte till oss som inte reciterar Koranen melodiskt\" (Sahīh al-Bukhārī 7527). Den som drar ut vokalerna så att de blir nya bokstäver gör enligt Ibn Qudāma något ogillat, och en del hanbaliter förbjuder det eftersom det ändrar Koranen (al-Mughnī 10:161–162)."
+    a: "Ja, så länge melodin inte förvränger orden. Muhammed sade: \"Den hör inte till oss som inte reciterar Koranen melodiskt\" (Sahīh al-Bukhārī 7527). Att dra ut vokalerna så att det blir nya bokstäver räknas däremot som ogillat eller förbjudet."
 sources:
   - name: "Koranen 31:6"
     url: "https://quran.com/31/6?translations=48"
@@ -37,25 +38,23 @@ sources:
   - name: "Jāmiʿ at-Tirmidhī 1088"
     url: "https://sunnah.com/tirmidhi:1088"
   - name: "Musnad Ahmad 2476"
+  - name: "Ibn Hishām, as-Sīra an-nabawiyya 1:457"
   - name: "Ibn Kathīr, Tafsīr al-Qurʾān al-ʿazīm 6:330"
   - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 14:51–55"
-  - name: "Ibn al-Jawzī, Talbīs Iblīs 1:206–207"
   - name: "Ibn Hazm, al-Muhallā 7:565–566 (masʾala 1566)"
   - name: "an-Nawawī, al-Minhāj sharh Sahīh Muslim 1:18 och 6:182–183"
   - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 11:535 och 11:566–577"
   - name: "Ibn Taymiyya, al-Wasiyya al-kubrā 1:123–124"
-  - name: "Ibn Taymiyya, Amrād al-qulūb 1:73"
   - name: "Ibn al-Qayyim, Madārij as-sālikīn 1:483"
   - name: "Ibn Qudāma, al-Mughnī 10:153–155 och 10:161–162"
-  - name: "al-Marghīnānī, al-Hidāya 4:365"
   - name: "Dār al-Iftāʾ al-Misriyya – Jād al-Haqq ʿAlī Jād al-Haqq, fatwa om musik (1980)"
     url: "https://www.dar-alifta.org/ar/fatwa/details/11981/%D8%A7%D9%84%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89"
   - name: "IslamQA – Are Nashids Haram? (fråga 11563)"
     url: "https://islamqa.info/en/answers/11563"
+  - name: "Pew Research Center – The World’s Muslims: Religion, Politics and Society (2013)"
+    url: "https://www.pewresearch.org/religion/2013/04/30/the-worlds-muslims-religion-politics-society-science-and-popular-culture/"
   - name: "Skollagen (2010:800), 7 kap. 19 § och 10 kap. 4 §"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/skollag-2010800_sfs-2010-800/"
-  - name: "Wikipedia – Ibn Hazm"
-    url: "https://en.wikipedia.org/wiki/Ibn_Hazm"
 related:
   - "vad-betyder-halal"
   - "eid-al-fitr-och-eid-al-adha"
@@ -64,40 +63,54 @@ essays:
   - "forsta-dagen-i-shawwal"
 ---
 
-**Musik med instrument är *haram*, förbjuden, enligt alla fyra klassiska rättsskolor. Enkel sång med rena ord är tillåten, medan den konstfulla sången är omstridd. Ramtrumman *daff* är tillåten vid bröllop och högtider.** Islamisk rätt skiljer mellan två saker som på svenska båda heter musik: rösten, *ghināʾ* (غناء, sång), och instrumenten, *maʿāzif* (معازف).
+**Enligt alla fyra rättsskolorna är det *haram*, förbjudet, att spela och lyssna på musikinstrument.** Undantaget är ramtrumman *daff*, som är tillåten vid bröllop och högtider. Sång utan instrument är i grunden också tillåten, om orden är anständiga. När utbildade sångare framför konstfulla melodier går de lärdas meningar isär.
 
 ## Står det i Koranen att musik är haram?
 
-Inte ordagrant. Koranen nämner inget musikinstrument, men tidiga lärda läste tre verser som varningar mot sång, främst denna:
+Koranen nämner inga musikinstrument. Men flera av de tidigaste korantolkarna läste den här versen som en varning mot sång:
 
 > Men det finns människor som betalar [historieberättarna för deras] historier för att [med deras hjälp], utan egen kunskap, locka [andra att avvika] från Guds väg, och som [försöker] göra narr av [dem som följer] den. De skall få utstå ett förödmjukande straff.
 >
 > — Koranen 31:6
 
-Ibn Masʿūd fick frågan om uttrycket *lahw al-hadīth* (لهو الحديث), ungefär "tal som förströr", och svarade tre gånger: "Det är sång, vid Gud, förutom vilken ingen gud finns" (Ibn Kathīr, *Tafsīr* 6:330). I *Talbīs Iblīs* lägger Ibn al-Jawzī till 53:61, där Ibn ʿAbbās läser *sāmidūn* som sång, och 17:64, där Mujāhid förklarar Djävulens röst som "sång och flöjter". Al-Qurtubī kallar Ibn Masʿūds tolkning "det högsta som sagts om denna vers" och återger att versen gällde an-Nadr ibn al-Hārith, som köpte sångerskor och böcker med persiska kungasagor (*al-Jāmiʿ* 14:52).
+Det som här översätts med "historier" heter på arabiska *lahw al-hadīth*, ungefär "tal som förströr". Ibn Masʿūd, en av Muhammeds närmaste följeslagare, fick frågan vad som menas och svarade tre gånger: "Det är sång, vid Gud, förutom vilken ingen gud finns" (Ibn Kathīr, *Tafsīr* 6:330).
+
+Enligt andra uppgifter handlar versen om an-Nadr ibn al-Hārith i Mecka. Han berättade sagor om persiska kungar och sade att de var bättre än det Muhammed hade att komma med. När han hörde att en man tänkte bli muslim tog han med honom till en sångerska, som fick sjunga och servera mat och vin (al-Qurtubī, *al-Jāmiʿ* 14:52). Också 17:64 och 53:61 har lästs som varningar mot sång.
 
 ## Vilken hadith förbjuder musikinstrument?
 
-Huvudbeviset är profetens förutsägelse i Sahīh al-Bukhārī 5590: "Det kommer att finnas människor i min *umma* som betraktar otukt, siden, vin och musikinstrument som tillåtna." Hadithen slutar med att Gud förvandlar andra "till apor och svin fram till Uppståndelsens dag". Med hänvisning till fördömandet och hotet slår Ibn Taymiyya fast att "de fyra imamernas lära är att alla instrument för förströelse är förbjudna" (*Majmūʿ al-fatāwā* 11:535, 11:576). Den hanafitiska handboken *al-Hidāya* räknar alla förströelseinstrument som förbjudna, "till och med sång till takten av en käpp" (4:365).
+De lärda stöder sig framför allt på en förutsägelse av Muhammed: "Det kommer att finnas människor i min *umma* som betraktar otukt, siden, vin och musikinstrument som tillåtna" (Sahīh al-Bukhārī 5590). Med *umma* menas alla muslimer. Otukt och vin är förbjudna, och siden är det för män. Därför drar de lärda slutsatsen att också instrumenten är förbjudna. Människorna i förutsägelsen får också ett straff. Gud låter ett berg falla över några av dem och förvandlar andra "till apor och svin fram till Uppståndelsens dag". Ibn Taymiyya, som dog 1328, sammanfattade: "de fyra imamernas lära är att alla instrument för förströelse är förbjudna" (*Majmūʿ al-fatāwā* 11:576).
 
-Ibn Hazm (994–1064), zāhiriten från [al-Andalus](/svar/det-muslimska-spanien-al-andalus/), tillät instrumenten. Eftersom al-Bukhārī inleder kedjan med "Hishām ibn ʿAmmār sade" ansåg Ibn Hazm att den var bruten: "Inget i detta ämne är autentiskt" (*al-Muhallā* 7:565). En fatwa från 1980 hos Egyptens fatwaämbete Dār al-Iftāʾ lutar åt att musik är tillåten "oavsett instrument", så länge den inte väcker begär eller hör ihop med vin och dans. Den bygger på Ibn Hazms tanke att avsikten avgör.
+Ibn Hazm (994–1064) från [al-Andalus](/svar/det-muslimska-spanien-al-andalus/) underkände hadithen. Al-Bukhārī inleder hadithen med "Hishām ibn ʿAmmār sade" i stället för att skriva att han själv hörde det. Ibn Hazm drog slutsatsen att en länk saknades i kedjan av berättare, och om hadither mot musik skrev han: "Inget i detta ämne är autentiskt" (*al-Muhallā* 7:565). Hade en enda av dem kunnat föras tillbaka till Muhammed genom pålitliga berättare skulle han ha följt den, tillade han. Hadithkännaren Ibn as-Salāh svarade att al-Bukhārī hade träffat Hishām och lyssnat på honom, och att samma hadith finns i andra samlingar, där ingen länk saknas (an-Nawawī, *al-Minhāj* 1:18).
 
-Ibn Hazm satte själv villkoret: om bara en av dessa hadither vore överförd av pålitliga tradenter ända till profeten, "skulle vi inte tveka att ta den" (7:566). Ibn as-Salāh svarade att al-Bukhārī hade träffat och hört sin lärare Hishām, och att hadithen finns med obruten kedja utanför hans samling (an-Nawawī, *al-Minhāj* 1:18). Därmed är Ibn Hazms villkor uppfyllt. Fatwan nämner inte hadithen, och al-Ghazālī, som den stöder sig på, räknar själv pipor, strängar och kūba-trumman som förbjudna.
+Också i modern tid har lärda tillåtit musik. Egyptens fatwaämbete, Dār al-Iftāʾ, gav 1980 ut en fatwa som lutar åt att musik är tillåten "oavsett instrument", så länge den inte väcker begär eller hör ihop med vin och dans. Fatwan bygger på Ibn Hazms tanke att avsikten avgör men tar inte upp hadithen hos al-Bukhārī. Den åberopar också al-Ghazālī, trots att han själv räknade pipor och stränginstrument som förbjudna.
 
 ## Varför är musik haram?
 
-Grunden är hadithen, och de lärda förklarar förbudet med musikens verkan på hjärtat. Ibn al-Qayyim skriver: "Aldrig har kärleken till sång och kärleken till Koranen samlats i en tjänares hjärta utan att den ena har drivit ut den andra" (*Madārij as-sālikīn* 1:483). Värst är musik som görs till gudstjänst. Koranen säger om avgudadyrkarna vid [Kaba](/svar/vad-ar-kaba/): "Deras gudstjänst framför Helgedomen består av enbart visslingar och handklappning" (8:35). Den som gör något liknande till gudsdyrkan har enligt Ibn Taymiyya delvis efterliknat dem, och de tre första generationerna gjorde aldrig något sådant (*al-Wasiyya al-kubrā* 1:123–124). Principen står i *Amrād al-qulūb* (1:73): "Liksom inget är förbjudet utom det Gud har förbjudit, finns ingen religion utom det Gud har föreskrivit." Den som spelar flöjt på en fest begår en synd, men den som spelar flöjt i en gudstjänst gör synden till religion.
+De lärda har oftast motiverat förbudet med att den som fyller sina dagar med musik får svårare att ta till sig Koranen. Ibn al-Qayyim skrev på 1300-talet: "Aldrig har kärleken till sång och kärleken till Koranen samlats i en tjänares hjärta utan att den ena har drivit ut den andra" (*Madārij as-sālikīn* 1:483).
+
+Musik får inte heller användas för att dyrka Gud. Koranen säger om avgudadyrkarna vid [Kaba](/svar/vad-ar-kaba/): "Deras gudstjänst framför Helgedomen består av enbart visslingar och handklappning" (8:35). Ibn Taymiyya påpekade att de tre första generationerna muslimer aldrig dyrkade Gud på det sättet (*al-Wasiyya al-kubrā* 1:123–124). I moskén används inga instrument vid bönen. Där hörs bara den mänskliga rösten, i böneutropet och när Koranen läses.
 
 ## Är sång och *nashīd* halal?
 
-Ja, om sången är enkel och orden rena. Om den konstfulla sång som väcker begär är de lärda oense, även utan instrument. Enligt an-Nawawī tillät en grupp lärda i Hijāz den, och enligt en uppgift gjorde Mālik detsamma, medan Abū Hanīfa och de irakiska lärda förbjöd den. Ash-Shāfiʿīs skola och den kända linjen i Māliks skola räknar den som ogillad, *makrūh* (*al-Minhāj* 6:182). Mālik själv förbjöd sång och att lyssna på den (al-Qurtubī, *al-Jāmiʿ* 14:55), och Ibn Taymiyya, som avvisar uppgiften om motsatsen, återger hans ord: "Hos oss är det bara de syndiga som gör det" (*Majmūʿ al-fatāwā* 11:577). Bland Ahmads lärjungar finns tre åsikter: att den är tillåten, ogillad eller förbjuden (*al-Mughnī* 10:155). Enkel versrecitation, *inshād*, och kamelförarnas sång, *hudāʾ*, tillät följeslagarna (*al-Minhāj* 6:183). Hit hör berättelsen om [högtidsdagen](/svar/eid-al-fitr-och-eid-al-adha/) då två flickor hos ʿĀʾisha sjöng dikter från slaget vid Buʿāth, "och de var inga sångerskor", tillägger hon. När Abū Bakr kallade det "Satans flöjter" svarade profeten: "Varje folk har sin högtid, och detta är vår högtid" (Sahīh al-Bukhārī 952). IslamQA godtar dagens *nashīd* (نشيد) om bland annat inga förbjudna instrument används och inga rösteffekter låter som instrument (fråga 11563). En *nashīd* där en dator lägger trummor under rösten uppfyller alltså inte villkoren.
+Enkel sång har muslimer ägnat sig åt sedan Muhammeds tid. Hans följeslagare sjöng när de drev på kamelerna och när de grävde vallgraven vid Medina (al-Qurtubī, *al-Jāmiʿ* 14:54). På en [högtidsdag](/svar/eid-al-fitr-och-eid-al-adha/) sjöng två flickor hemma hos hans hustru ʿĀʾisha om en gammal strid mellan Medinas stammar. Hennes far Abū Bakr kallade det "Satans flöjter", men Muhammed svarade: "Varje folk har sin högtid, och detta är vår högtid" (Sahīh al-Bukhārī 952).
+
+"De var inga sångerskor", tillade ʿĀʾisha, och där drar många lärda gränsen. Yrkesmässig sång om vin eller kvinnors skönhet räknar de som förbjuden. Om yrkesmässig sång med oskyldiga ord är de oense, även när inga instrument används. Abū Hanīfa förbjöd även sådan sång. Mālik sade om sången i sin hemstad Medina: "Hos oss är det bara de syndiga som gör det" (*Majmūʿ al-fatāwā* 11:577). De malikitiska och shafiitiska skolorna räknar ändå oftast sådan sång som *makrūh*, ogillad. Hanbaliterna är oense om den är tillåten, ogillad eller förbjuden.
+
+En *nashīd* är en sång med religiöst innehåll. Fatwasajten IslamQA godtar sådana, om de framförs utan förbjudna instrument och rösterna inte har bearbetats så att de låter som instrument (fråga 11563). En nashīd med trumljud, inspelat eller gjort i en dator, är enligt sajten inte tillåten.
 
 ## När är trumman *daff* tillåten?
 
-Vid bröllop och högtider. Profeten sade: "Det som skiljer det förbjudna från det tillåtna är daffen och rösten." At-Tirmidhī återger orden i kapitlet om att offentliggöra [äktenskap](/svar/aktenskap-i-islam/) och bedömer hadithen som *hasan*, god (Jāmiʿ at-Tirmidhī 1088). Med det förbjudna avses här den hemliga förbindelsen och med det tillåtna avses äktenskapet. Om daffen vid andra glada tillfällen, och om män får slå den, är de lärda oense: Ibn Qudāma tillåter den också när någon kommer hem från en resa, men kallar den ogillad för män (*al-Mughnī* 10:154–155). Det spelar också roll vad som sjungs. På ar-Rubayyiʿ bint Muʿawwidhs bröllop slog flickor daff och sörjde hennes fäder som fallit vid Badr, tills en av dem sjöng: "Bland oss finns en profet som vet vad som sker i morgon." Profeten sade: "Låt bli det, och säg det du sade förut" (Sahīh al-Bukhārī 5147). Flickorna fick fortsätta, men inte sjunga raden som tillskrev en människa Guds kunskap.
+En *daff* har skinn på ena sidan av en rund träram. Man slår på den framför allt vid bröllop, så att alla ska få veta att två människor har gift sig. Muhammed sade: "Det som skiljer det förbjudna från det tillåtna är daffen och rösten" (Jāmiʿ at-Tirmidhī 1088). Det förbjudna är här en hemlig förbindelse och det tillåtna ett [äktenskap](/svar/aktenskap-i-islam/).
+
+Efter ar-Rubayyiʿ bint Muʿawwidhs bröllop kom Muhammed på besök. Några flickor slog på daff och sjöng om hennes far och andra släktingar som hade stupat i slaget vid Badr. Då sjöng en av dem: "Bland oss finns en profet som vet vad som sker i morgon." Muhammed avbröt henne: "Låt bli det, och säg det du sade förut" (Sahīh al-Bukhārī 5147). Bara Gud vet vad som ska hända. Att flickorna spelade och sjöng hade han inget emot.
+
+De lärda är oense om man får spela daff vid andra glada tillfällen. Ibn Qudāma tillåter den till exempel när någon kommer hem från en resa. Han anser däremot att män inte bör slå på den, eftersom det på Muhammeds tid var något som kvinnor gjorde (*al-Mughnī* 10:154–155).
 
 ## Får muslimer lyssna på musik?
 
-Inte på musik med instrument, men den som bara hör den, i butiken eller på bussen, har inte syndat. Ibn Taymiyya skiljer mellan att lyssna, *istimāʿ*, och att höra, *samāʿ*: "Befallning och förbud gäller bara det som tjänaren har avsikt med och gör" (*Majmūʿ al-fatāwā* 11:566–567). Ibn Qudāma påpekar att Gud i 28:55 säger att de troende drar sig undan från lättsinnigt tal, inte att de täpper till öronen (*al-Mughnī* 10:154). Den som sätter på musiken själv lyssnar däremot.
+Förbudet gäller den som väljer att lyssna. Den som råkar höra musik i en butik eller på bussen har inte syndat. "Befallning och förbud gäller bara det som tjänaren har avsikt med och gör", skrev Ibn Taymiyya (*Majmūʿ al-fatāwā* 11:566–567). De troende i Koranen 28:55 vänder sig bort från lättsinnigt tal, men de täpper inte till öronen, påpekar Ibn Qudāma.
 
-I skolan är det svårare. Musik hör till grundskolans ämnen enligt skollagen (10 kap. 4 §). Rektorn får på vårdnadshavarens begäran befria en elev från obligatoriska inslag i undervisningen "om det finns synnerliga skäl", men ett sådant beslut "får endast avse enstaka tillfällen under ett läsår" (7 kap. 19 §). Något helt ämne går därför inte att välja bort, och det är en verklig svårighet för muslimska familjer i Sverige.
+Många muslimer lyssnar ändå på musik. Pew Research Center frågade 2013 muslimer runt om i världen om västerländsk musik, film och tv. I 18 av 38 länder svarade minst hälften att de tyckte om sådan underhållning.
+
+I den svenska grundskolan är musik ett obligatoriskt ämne (skollagen 10 kap. 4 §). Rektorn kan befria en elev från delar av undervisningen om vårdnadshavaren begär det och "om det finns synnerliga skäl", men beslutet "får endast avse enstaka tillfällen under ett läsår" (7 kap. 19 §). Hela ämnet kan man inte välja bort.

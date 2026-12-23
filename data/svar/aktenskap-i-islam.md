@@ -1,9 +1,9 @@
 ---
 title: "Hur ser islam på äktenskap? Ett avtal inför vittnen"
 question: "Hur ser islam på äktenskap?"
-description: "Vad som krävs för ett giltigt nikah, varför profeten avvisade celibatet och vem en muslim får gifta sig med enligt klassisk rättslära."
+description: "Vad som krävs för ett giltigt nikah, vem en muslim får gifta sig med, vad som händer om bruden inte vill och vad ett muslimskt bröllop betyder enligt svensk lag."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-11-06T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "hur ser islam på äktenskap"
   - "äktenskap i islam"
@@ -14,56 +14,83 @@ keywords:
   - "äktenskapets syfte islam"
 faq:
   - q: "Är äktenskap obligatoriskt i islam?"
-    a: "För de flesta är äktenskap en stark rekommendation (mandūb), inte en plikt. Det kan dock bli en plikt för den som riskerar otillåtna relationer, och den som inte kan försörja en familj kan avrådas från det."
+    a: "För de flesta är det starkt rekommenderat men ingen plikt. Det blir en plikt för den som annars riskerar att hamna i otillåtna förbindelser, och den som inte kan försörja en familj kan avrådas."
   - q: "Vad krävs för ett giltigt nikah?"
-    a: "Båda parternas samtycke, en walī (målsman för bruden), minst två vittnen, en mahr (brudgåva) till bruden samt ett uttalat anbud och godtagande (ījāb och qabūl)."
+    a: "Att båda samtycker och att den ena parten erbjuder och den andra tar emot. De flesta lärda kräver också två vittnen och en målsman för bruden (walī). Bruden har rätt till en brudgåva, mahr."
   - q: "Är äktenskap i islam ett sakrament?"
-    a: "Nej. Till skillnad från det kristna sakramentet är nikāḥ ett juridiskt avtal som ingås, regleras och kan upplösas enligt islamisk rätt. Koranen kallar det ändå ett \"högtidligt löfte\"."
+    a: "Nej. Nikāh är ett avtal mellan två människor. Ingen präst behöver viga dem, och avtalet kan upplösas genom skilsmässa. Koranen talar ändå om det som ett högtidligt löfte."
   - q: "Vad är mahr (brudgåva)?"
-    a: "Mahr är en gåva från mannen som blir kvinnans egen egendom och ekonomiska trygghet. Den är inte ett brudpris. Profeten lärde att det mest välsignade äktenskapet är det minst kostsamma."
+    a: "En gåva från mannen till bruden, till exempel pengar eller ett smycke. Den är hennes egen egendom och går inte till hennes familj."
   - q: "Får en muslim gifta sig med en icke-muslim?"
-    a: "Enligt klassisk rättslära får en muslimsk man gifta sig med en kysk kvinna bland ahl al-kitāb (judar och kristna), medan en muslimsk kvinna bara får gifta sig med en muslimsk man."
+    a: "Enligt klassisk rättslära får en muslimsk man gifta sig med en ärbar judisk eller kristen kvinna. En muslimsk kvinna får bara gifta sig med en muslimsk man."
 sources:
   - name: "Koranen 30:21"
     url: "https://quran.com/30/21?translations=48"
   - name: "Koranen 24:32"
     url: "https://quran.com/24/32?translations=48"
+  - name: "Koranen 5:5"
+    url: "https://quran.com/5/5?translations=48"
   - name: "Koranen 4:21"
     url: "https://quran.com/4/21?translations=48"
-  - name: "Sahīh al-Bukhārī 5063"
+  - name: "Sahīh al-Bukhārī 5063 och 5066"
     url: "https://sunnah.com/bukhari:5063"
-  - name: "Sahīh al-Bukhārī 5066"
-    url: "https://sunnah.com/bukhari:5066"
-  - name: "al-Ghazālī, Iḥyāʾ ʿulūm al-dīn – Ādāb al-nikāḥ"
+  - name: "Sahīh al-Bukhārī 5087, 5090 och 5138"
+    url: "https://sunnah.com/bukhari:5138"
+  - name: "Jāmiʿ at-Tirmidhī 1088"
+    url: "https://sunnah.com/tirmidhi:1088"
+  - name: "Ibn Qudāma, al-Mughnī 7:4–5 och 7:43–44"
+  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 32:22–25"
+  - name: "Äktenskapsbalk (1987:230), 2 och 4 kap."
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktenskapsbalk-1987230_sfs-1987-230/"
+  - name: "Brottsbalk (1962:700), 4 kap. 4 c §"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/"
+  - name: "Kammarkollegiet – Trossamfund med vigselrätt"
+    url: "https://www.kammarkollegiet.se/vara-tjanster/vigselratt/hitta-trossamfund-med-vigselratt"
 related:
   - "islams-syn-pa-kvinnan"
   - "far-muslimska-man-ha-flera-fruar"
   - "vad-ar-sunna"
 ---
 
-**Islam ser äktenskapet (*nikāh*) som ett bindande avtal mellan en man och en kvinna och som en starkt rekommenderad del av profeten Muhammeds *sunna*.** Avtalet bygger på ömsesidigt samtycke, *mahr* (brudgåva) och ansvar inför Gud.
+**I islam är äktenskapet (*nikāh*) ett avtal mellan en man och en kvinna, och Muhammed uppmanade alla som kan att gifta sig.** Båda måste gå med på det, och bruden har rätt till en brudgåva som blir hennes egen.
 
 ## Vad är äktenskap i islam?
 
-Äktenskap i islam är ett juridiskt avtal (*ʿaqd*) som gör samlevnaden mellan man och kvinna tillåten och reglerar parternas rättigheter och skyldigheter. Koranen kallar det ett "högtidligt löfte" (*mithāqan ghalīza*, 4:21), vilket ger avtalet en närmast helig tyngd. Till skillnad från det kristna sakramentet förmedlar *nikāh* ingen nåd och kräver ingen präst. Det ingås, regleras och kan vid behov upplösas enligt *sharīʿa*. Men eftersom Gud själv kallar löftet högtidligt ska det varken ingås eller brytas lättvindigt.
+Avtalet gör det tillåtet för paret att leva ihop och ger dem rättigheter och skyldigheter mot varandra. Mannen ska till exempel försörja familjen, också om hustrun har egna pengar. Ofta leds vigseln av en imam som håller ett kort tal, men vigseln är giltig enligt islam också utan honom. Till skillnad från i den katolska kyrkan är äktenskapet inget sakrament, och det kan upplösas genom skilsmässa. Koranen påminner ändå mannen om hans "högtidliga löfte" till hustrun (4:21).
 
 ## Är det obligatoriskt att gifta sig i islam?
 
-Enligt klassisk rättslära är äktenskap för de flesta inte en plikt (*wājib*) utan en stark rekommendation (*mandūb*). Men domen beror på den enskildes situation. För den som riskerar att hamna i otillåtna relationer kan det bli en plikt att gifta sig, medan den som varken kan försörja en familj eller uppfylla sina skyldigheter kan avrådas från det. Celibat som ideal är däremot främmande för islam. När tre män för fromhetens skull ville be hela nätterna, fasta varje dag och avstå från äktenskap svarade profeten: "…jag ber och jag sover, jag fastar och jag bryter fastan, och jag gifter mig med kvinnor. Den som vänder sig bort från min *sunna* hör inte till mig" (Sahīh al-Bukhārī 5063). Hadithen gör äktenskapet till en del av den profetiska väg som *ahl as-sunna* följer.
+För de flesta är det en stark rekommendation. "Och välj hustru eller man bland dem av er som är ensamstående", säger Koranen (24:32). Ibn Qudāma skriver att det blir en plikt för den som annars riskerar att bryta mot förbudet mot sex utanför äktenskapet (*al-Mughnī* 7:4). Den som inte kan försörja en familj får däremot rådet att vänta.
+
+Att leva ensam för Guds skull är inget ideal. Tre män bestämde sig en gång för att be hela nätterna, fasta varje dag och aldrig gifta sig. När Muhammed fick höra det svarade han: "…jag ber och jag sover, jag fastar och jag bryter fastan, och jag gifter mig med kvinnor. Den som vänder sig bort från min *sunna* hör inte till mig" (Sahīh al-Bukhārī 5063). Med *sunna* menas hans sätt att leva.
 
 ## Vad krävs för ett giltigt äktenskap (nikah)?
 
-För att *nikāh* ska vara giltigt krävs båda parternas samtycke, en *walī* (målsman som företräder bruden), minst två vittnen, en *mahr* till bruden samt ett uttalat anbud och godtagande (*ījāb* och *qabūl*). Eftersom samtycket är ett villkor är ett påtvingat äktenskap ogiltigt. Vittnena gör äktenskapet offentligt, och hemliga förbindelser erkänns inte. Bröllopet ska också höras: "Det som skiljer det förbjudna från det tillåtna är daffen och rösten" (Jāmiʿ at-Tirmidhī 1088), och [ramtrumman *daff*](/svar/ar-musik-haram/) är tillåten vid bröllop även enligt de lärda som förbjuder andra instrument. *Mahr* är inte ett brudpris utan en gåva som blir kvinnans egen egendom och hennes ekonomiska trygghet, och profeten lärde att det mest välsignade äktenskapet är det som kostar minst. De fyra rättsskolorna (*madhāhib*) skiljer sig åt i detaljerna. Hanafiterna låter till exempel en vuxen kvinna ingå avtalet själv.
+Äktenskapet ingås genom att den ena parten föreslår det och den andra säger ja. De flesta lärda kräver att två vittnen är med, medan malikiterna i första hand kräver att äktenskapet blir allmänt känt. Tre av de fyra rättsskolorna kräver också att bruden företräds av en målsman, *walī*, oftast hennes far. Hanafiterna låter en vuxen kvinna ingå avtalet själv.
+
+Mannen ska ge bruden en brudgåva, *mahr*. Den kan vara liten. En fattig man som ville gifta sig fick rådet att leta efter något att ge kvinnan, om så bara en järnring. Han hittade ingen. Då fick han gifta sig med henne mot att han lärde henne det han kunde av Koranen (Sahīh al-Bukhārī 5087).
+
+Folk ska få veta att paret har gift sig, och därför spelar man på [ramtrumman *daff*](/svar/ar-musik-haram/) på bröllopet. "Det som skiljer det förbjudna från det tillåtna är daffen och rösten", sade Muhammed (Jāmiʿ at-Tirmidhī 1088).
+
+Ingen ska giftas bort mot sin vilja. Khansāʾ bint Khidām, som hade varit gift förut, blev bortgift av sin far med en man som hon inte ville ha. Hon gick till Muhammed, och han upphävde äktenskapet (Sahīh al-Bukhārī 5138). Trots det ansåg många äldre lärda att en far fick gifta bort en vuxen dotter utan hennes ja om hon aldrig hade varit gift. Hanafiterna höll inte med. Det gjorde inte heller Ibn Taymiyya, som påpekade att Muhammed hade sagt att också hon ska tillfrågas (*Majmūʿ al-fatāwā* 32:22–25).
+
+## Gäller ett nikah enligt svensk lag?
+
+Ett *nikāh* gäller enligt svensk lag bara om vigselförrättaren har rätt att viga. Före vigseln ska Skatteverket ha prövat om det finns något hinder mot äktenskapet. Flera muslimska samfund har vigselrätt. Har en imam utan vigselrätt vigt paret räknas de som ogifta, och då ärver de till exempel inte varandra.
+
+Båda måste ha fyllt 18 år. Kusiner får gifta sig med varandra enligt islam, men i Sverige är det förbjudet sedan den 1 juli 2026. Den som tvingar någon att gifta sig eller låter en minderårig gifta sig döms till fängelse i minst sex månader och högst sex år. Straffet är detsamma om äktenskapet bara är religiöst och inte registrerat.
 
 ## Vad är äktenskapets syfte i islam?
 
-Syftet är ro, kärlek och barmhärtighet mellan makarna, det som Koranen kallar *sakīna*, *mawadda* och *rahma*:
+Koranen talar om ro, kärlek och ömhet:
 
 > Och till Hans under hör att Han har skapat hustrur åt er av er egen art, så att ni kan finna ro hos dem, och Han har låtit kärlek och ömhet uppstå mellan er. I detta ligger helt visst budskap till människor som tänker.
 > — Koranen 30:21
 
-Äktenskapet skyddar också kyskheten: "Den av er unga män som har möjlighet bör gifta sig, ty det hjälper honom att sänka blicken och bevara sin kyskhet" (Sahīh al-Bukhārī 5066). Genom barnen och deras fostran för det samhället vidare, i linje med människans *fitra* (medfödda natur). De klassiska lärda behandlade ämnet utförligt: al-Ghazālī ägnade en hel bok i *Ihyāʾ ʿulūm al-dīn* åt äktenskapets etik, och Ibn al-Qayyim skrev ingående om kärleken mellan makar.
+Äktenskapet ger också sexualiteten en plats: "Den av er unga män som har möjlighet bör gifta sig, ty det hjälper honom att sänka blicken och bevara sin kyskhet" (Sahīh al-Bukhārī 5066). Dessutom gifter man sig för att få barn och uppfostra dem tillsammans.
 
 ## Vilka får en muslim gifta sig med?
 
-Grundregeln är att muslimer gifter sig med varandra. Koranen uppmanar: "Och välj hustru eller man bland dem av er som är ensamstående" (24:32). En muslimsk man får gifta sig med en kysk kvinna bland *ahl al-kitāb* (judar och kristna), medan en muslimsk kvinna bara får gifta sig med en muslimsk man. Det är den klassiska rättslärans dom, och skälet är att hemmet och barnens fostran ska bygga på tron. Hos en friare går karaktären före förmögenheten, och profeten rådde den som söker en hustru att välja tron före skönheten och rikedomen.
+En muslimsk man får gifta sig med en muslimsk kvinna och enligt Koranen 5:5 också med en ärbar judisk eller kristen kvinna. En muslimsk kvinna får enligt klassisk rättslära bara gifta sig med en muslim. Skälet är att hemmet och barnens uppfostran ska bygga på tron.
+
+Muhammed sade att män brukar välja hustru efter fyra saker: förmögenhet, släkt, skönhet och tro. Han rådde männen att välja en kvinna för hennes tro (Sahīh al-Bukhārī 5090).

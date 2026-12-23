@@ -3,7 +3,7 @@ title: "Vad är sharia? Betydelse, källor och fiqh"
 question: "Vad är sharia?"
 description: "I svensk debatt handlar sharia mest om straff, men det mesta av den rör bön, fasta och hederlighet. Var kommer reglerna ifrån, och vad skiljer sharia från fiqh?"
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad är sharia"
   - "sharia betydelse"
@@ -14,19 +14,21 @@ keywords:
   - "sharia källor"
 faq:
   - q: "Betyder sharia samma sak som sharialagar och straff?"
-    a: "Nej. Straffrätten (hudūd) är en liten del av sharia. Lejonparten rör gudsdyrkan, kost och hederlighet i den enskildes liv, inte brott och straff."
+    a: "Nej. Straffen finns där, men de är en liten del. Det mesta handlar om bön, fasta, mat, äktenskap, arv och affärer."
   - q: "Vad är skillnaden mellan sharia och fiqh?"
-    a: "Sharia är Guds egen, fullkomliga vägledning. Fiqh är de lärdas mänskliga förståelse och tillämpning av den, utarbetad genom tolkning (ijtihād), och kan därför variera och innehålla fel."
+    a: "Sharia är det som Gud har befallt. Fiqh är vad lärda har kommit fram till när de har studerat källorna. De lärda kan ha fel, och därför finns det flera rättsskolor."
   - q: "Var i Koranen nämns sharia?"
-    a: "Ordet förekommer i Koranen 45:18, där Gud säger att han har visat profeten Muhammed 'en väg' att följa. Besläktade ord finns bland annat i 5:48."
+    a: "I 45:18, där Gud säger att han har visat Muhammed en väg att följa. Ett närbesläktat ord, som Bernström översätter med lag, står i 5:48."
   - q: "Måste muslimer i Sverige följa sharia?"
-    a: "En muslim följer landets lag och lever samtidigt efter sharia i sin gudsdyrkan och moral. För att be, fasta och äta halal behövs ingen domstol."
+    a: "De följer den i sådant som var och en bestämmer över själv, till exempel bön, fasta och mat. I domstol gäller svensk lag för alla."
 sources:
   - name: "Koranen 45:18"
     url: "https://quran.com/45/18?translations=48"
   - name: "Koranen 5:48"
     url: "https://quran.com/5/48?translations=48"
   - name: "Ibn al-Qayyim al-Jawziyya, Iʿlām al-muwaqqiʿīn"
+  - name: "Jāmiʿ at-Tirmidhī 1424 (om att undvika straff vid tvivel)"
+    url: "https://sunnah.com/tirmidhi:1424"
   - name: "al-ibadah.com – Troslära (ʿaqīda)"
     url: "https://al-ibadah.com/troslara/"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Islams rättskällor"
@@ -41,38 +43,46 @@ essays:
   - "rattigheterna-utan-grund"
 ---
 
-**Sharia är Guds väg, den vägledning som Gud har uppenbarat i Koranen och i profeten Muhammeds *sunna* om hur människan ska tro, leva och dyrka honom.** Ordet betyder ursprungligen "vägen ner till vattenkällan", och i islam står *sharia* för den raka väg som leder till Gud. Den bygger helt på *tawhīd*, tron på Guds enhet, och omfattar långt mer än straffrätt: dess kärna är bön, renhet, ärlighet och hur människor bemöter varandra.
+**Sharia är de regler och den vägledning som Gud enligt islam har gett människorna genom profeten Muhammed.** Det mesta handlar om hur man ber, fastar, gifter sig, gör affärer och uppför sig mot andra. Straff för brott är en liten del, men det är den som brukar komma upp i svensk debatt.
 
 ## Vad betyder ordet sharia?
 
-Ordet [*sharia*](/fordjupning/sharia/) (شريعة) användes på arabiska om den upptrampade stig som leder ner till en vattenkälla. I öknen är vägen till vattnet vägen till livet, och därför fick ordet en bildlig innebörd: den väg som Gud har stakat ut för människan. Så används det i Koranen, när Gud talar till profeten Muhammed:
+I äldre arabiska var [*sharia*](/fordjupning/sharia/) stigen ned till ett vattenställe. I Koranen står ordet för den väg som Gud har visat, och Bernström översätter det så:
 
 > Därefter har Vi visat dig [Muhammad] en väg till förverkligandet [av trons] syfte; följ därför denna väg och fäst dig inte vid de okunnigas önskningar.
 > — Koranen 45:18
 
-Bernström återger här *sharia* med "väg".
+Enligt Koranen hade också tidigare profeter fått regler av Gud, men de var inte desamma som Muhammeds:
+
+> För var och en av er har Vi fastställt en lag och en levnadsregel [...] Tävla därför med varandra om att göra gott!
+> — Koranen 5:48
 
 ## Var kommer sharia ifrån?
 
-Sharia har två grundkällor: Koranen, som är Guds ord, och profeten Muhammeds *sunna*, det vill säga hans ord, handlingar och tysta godkännanden, bevarade i hadithsamlingarna. Ur dessa härleder de lärda regler med hjälp av samstämmighet (*ijmāʿ*) och analogi (*qiyās*). Att profeterna har kommit med olika lagar till olika samfund framgår av sura al-Māʾida:
+Först och främst från Koranen. Där står till exempel att man ska be, men inte hur bönen går till. Det vet man genom *sunna*, det som Muhammed själv sade och gjorde och som finns nedskrivet i hadithsamlingarna.
 
-> För var och en av er har Vi fastställt en lag och en levnadsregel ... Tävla därför med varandra om att göra gott!
-> — Koranen 5:48
-
-Varje sändebud kom med en sharia formad för sin tid, och de som följer Muhammeds väg kallas *ahl as-sunna*, "efterföljarna av profetens sunna". Från all annan lag skiljer sig sharia genom att den är uppenbarad och inte stiftad: ingen lärd, ingen domstol och inget parlament kan lägga till en paragraf.
+Många frågor besvaras varken i Koranen eller i sunnan. Då undersöker man om de lärda i en tidigare generation var eniga om saken. Annars letar man efter ett liknande fall som redan är avgjort. Narkotika nämns till exempel inte. Men vin är förbjudet därför att det berusar, och samma skäl gäller för narkotika.
 
 ## Vad är skillnaden mellan sharia och fiqh?
 
-Sharia är den gudomliga vägledningen, fullkomlig och felfri eftersom den kommer från Gud. *Fiqh* är människors förståelse och tillämpning av den, utarbetad genom lärd tolkning (*ijtihād*). Fiqh kan variera och ibland vara felaktig, men det kan inte sharia. Ur detta arbete växte de fyra klassiska rättsskolorna (*madhāhib*) fram, liksom läran om rättskällorna, *usūl al-fiqh*. Skolorna är uppkallade efter Abū Hanīfa (d. 767), Mālik ibn Anas (d. 795), ash-Shāfiʿī (d. 820) och Ahmad ibn Hanbal (d. 855).
+*Fiqh* är vad de lärda har kommit fram till när de har studerat källorna. Muslimer tror att sharia kommer från Gud och är fullkomlig. De lärda kan däremot missförstå en vers eller sakna kännedom om en hadith, och därför har de ofta kommit till olika resultat.
+
+Fyra rättsskolor finns kvar i dag, uppkallade efter Abū Hanīfa, Mālik, ash-Shāfiʿī och Ahmad ibn Hanbal, som levde på 700- och 800-talen. I de stora frågorna är skolorna överens. Alla lär att man ska be fem gånger om dagen, och de beskriver bönerna på i stort sett samma sätt. Däremot är de till exempel oense om huruvida man måste tvätta sig på nytt före bönen när man har rört vid sin hustru eller man.
 
 ## Vad omfattar sharia?
 
-Det mesta av sharia handlar inte om brott och straff utan om gudsdyrkan (*ʿibādāt*) – bön, fasta, allmosa (*zakāt*), vallfärd och rituell renhet – och om mellanmänskliga förhållanden (*muʿāmalāt*): handel, familj, arv och ärligt umgänge. Varje handling placeras i en av fem kategorier: obligatorisk (*wājib*), rekommenderad (*mandūb*), tillåten (*mubāh*), ogillad (*makrūh*) eller förbjuden (*harām*). Samma skala avgör vad som räknas som [*halal*](/fordjupning/halal/). Syftet, det de lärda kallar *maqāsid ash-sharīʿa*, är att skydda fem ting: religionen, livet, förståndet, släktet och egendomen. Ibn al-Qayyim sammanfattar i *Iʿlām al-muwaqqiʿīn*:
+Hela livet. Allt som en människa gör är enligt de rättslärda antingen obligatoriskt, rekommenderat, tillåtet, ogillat eller förbjudet. De fem dagliga bönerna är en plikt, medan ytterligare böner är rekommenderade. Vilken färg man har på jackan får man bestämma själv. Att slösa med vatten när man tvättar sig är ogillat. Att ljuga, ta ränta och äta griskött är förbjudet. Allt som inte är förbjudet kallas [*halal*](/fordjupning/halal/).
 
-> Sharian ... är rättvisa alltigenom, barmhärtighet alltigenom, nytta alltigenom och vishet alltigenom.
+Många regler handlar om sådant som ett samhälle måste ordna: köp och lån, äktenskap, skilsmässa, arv, vittnesmål och styre. Enligt de lärda ska sharia skydda fem ting: religionen, livet, förståndet, släkten och egendomen. Ibn al-Qayyim, som var rättslärd i Damaskus på 1300-talet, beskrev hela regelverket så här:
 
-Det som går från rättvisa till förtryck eller från barmhärtighet till hårdhet hör därför inte till sharian, även om någon kallar det så.
+> Sharian [...] är rättvisa alltigenom, barmhärtighet alltigenom, nytta alltigenom och vishet alltigenom.
+
+Om en regel leder till förtryck hör den alltså inte till sharia, tillade han, även om någon lärd har kommit fram till den.
 
 ## Är sharia samma sak som "sharialagar" och straffrätt?
 
-Nej. I svensk debatt har "sharialagar" kommit att betyda piskrapp och stympning, men straffrätten (*hudūd*) är en liten del av sharia, och beviskraven var så höga att den i praktiken sällan kunde tillämpas. Lejonparten rör den enskildes bön, fasta, kost och hederlighet. En muslim i Sverige följer landets lag och lever samtidigt efter sharia i sin gudsdyrkan och moral. För att be, fasta i ramadan, äta *halal* och tala sanning behövs ingen domstol.
+Koranen och sunna innehåller bestämda straff, *hudūd*, för några få brott, bland dem stöld, rån och utomäktenskapligt sex. Straffen är hårda, från piskrapp till dödsstraff. Bara en domare får döma till dem, och kraven på bevis är höga. För utomäktenskapligt sex krävs fyra vittnen som själva har sett det ske eller en frivillig bekännelse. Finns det minsta tvivel ska den anklagade slippa straffet, och därför har straffen sällan kunnat dömas ut. "Det är bättre att ledaren gör fel när han förlåter än när han straffar", heter det i en hadith. De lärda är oense om det är Muhammed själv som har sagt det eller hans hustru ʿĀʾisha (Jāmiʿ at-Tirmidhī 1424).
+
+I dag har ett fåtal länder sådana straff i lagen, till exempel Iran, Pakistan och Brunei. Betydligt fler muslimska länder bygger sina lagar om äktenskap och arv på sharia.
+
+I Sverige dömer domstolarna efter svensk lag, oavsett vilken religion man har. Muslimer här följer sharia i sådant som var och en själv bestämmer över: de ber, fastar, ger allmosor och låter bli fläsk och alkohol. Några ber en imam om råd när de är osams om pengar eller äktenskap, men det han säger har ingen rättslig verkan.

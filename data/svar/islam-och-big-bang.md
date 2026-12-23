@@ -1,9 +1,9 @@
 ---
 title: "Vad säger islam om Big Bang? Koranen och skapelsen"
 question: "Vad säger islam om Big Bang?"
-description: "En muslim kan tro att Gud skapade universum och samtidigt godta Big Bang som en förklaring till hur det uppstod."
+description: "En muslim kan tro att Gud skapade universum och samtidigt godta Big Bang. Vad kosmologin säger, vad Koranens verser säger och vad som är senare tolkning."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "islam och big bang"
   - "vad säger islam om big bang"
@@ -14,28 +14,41 @@ keywords:
   - "expanderande universum koranen"
 faq:
   - q: "Tror muslimer på Big Bang?"
-    a: "En muslim får tro på Big Bang, eftersom det är en vetenskaplig modell för hur universum började och inte en trosartikel. Obligatoriskt är att tro att Gud skapade himlarna och jorden, inte att godta en viss fysikalisk teori."
+    a: "Det finns inget i islam som hindrar det, och inget som kräver det. En muslim måste tro att Gud skapade himlarna och jorden, men hur det gick till är en fråga för vetenskapen."
   - q: "Nämns Big Bang i Koranen?"
-    a: "Big Bang nämns inte med namn, men vissa uttolkare läser vers 21:30 (himmel och jord skildes från en massa) och 51:47 (Gud utvidgar världsalltet) som antydningar. Den klassiska traditionen manar dock till försiktighet med att binda verser vid dagens teorier."
+    a: "Nej. Många läser i dag in teorin i vers 21:30, om himlarna och jorden som skildes åt, och 51:47, om Gud som utvidgar världsalltet. De äldre kommentatorerna förstod verserna på andra sätt."
   - q: "Hur gammalt är universum enligt islam?"
-    a: "Islam anger ingen exakt ålder. Koranen säger att universum är skapat och har en början, vilket är förenligt med den vetenskapliga uppskattningen på omkring 13,8 miljarder år."
+    a: "Koranen anger ingen ålder. Den säger att himlarna och jorden är skapade och har en början. Kosmologerna räknar med omkring 13,8 miljarder år."
   - q: "Strider Big Bang mot skapelsen på sex dagar?"
-    a: "Nej. Det arabiska ordet yawm betyder både 'dag' och 'skede', och Koranen säger att en dag inför Gud kan vara mycket lång. 'Sex dagar' beskriver ordnade faser, inte sex dygn à 24 timmar."
+    a: "Inte nödvändigtvis. Det arabiska ordet yawm kan betyda både dag och en längre tid, och redan tidiga lärda var oense om hur långa de sex dagarna var."
 sources:
   - name: "Koranen 21:30"
     url: "https://quran.com/21/30?translations=48"
   - name: "Koranen 51:47"
     url: "https://quran.com/51/47?translations=48"
-  - name: "Koranen 41:11"
-    url: "https://quran.com/41/11?translations=48"
+  - name: "Koranen 41:9–12"
+    url: "https://quran.com/41/9-12?translations=48"
   - name: "Koranen 22:47"
     url: "https://quran.com/22/47?translations=48"
+  - name: "Koranen 70:4"
+    url: "https://quran.com/70/4?translations=48"
+  - name: "Sahīh al-Bukhārī 3191"
+    url: "https://sunnah.com/bukhari:3191"
+  - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 3:426 (till 7:54), 5:338–340 (till 21:30) och 7:424 (till 51:47)"
+  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 1:255–256 (till 2:29) och 17:52 (till 51:47)"
+  - name: "al-Ghazālī, Tahāfut al-falāsifa, andra inledningen (utdrag ur Marmuras översättning)"
+    url: "https://www.vaticanobservatory.org/wp-content/uploads/2018/10/Incoherence.pdf"
+  - name: "Muhammad Asad, The Message of the Qurʾān (1980), noten till 21:30"
+  - name: "Université catholique de Louvain, arkivet om Lemaître: Pius XII och talet Un'Ora"
+    url: "https://archives.uclouvain.be/exhibits/show/georges-lemaitre-en/beginning-or-creation/pius-xii-un-ora"
   - name: "al-ibadah.com – Definitionen av tawhīd och dess olika typer"
     url: "https://al-ibadah.com/troslara/tawhid/definitionen-av-tawhid-och-dess-olika-typer"
+  - name: "Wikipedia – Big Bang"
+    url: "https://en.wikipedia.org/wiki/Big_Bang"
+  - name: "Wikipedia – Fred Hoyle"
+    url: "https://en.wikipedia.org/wiki/Fred_Hoyle"
   - name: "Wikipedia – Georges Lemaître (det expanderande universum, 1927)"
     url: "https://en.wikipedia.org/wiki/Georges_Lema%C3%AEtre"
-  - name: "Wikipedia – Cosmic microwave background (upptäckten 1965)"
-    url: "https://en.wikipedia.org/wiki/Cosmic_microwave_background"
   - name: "Wikipedia – Age of the universe (13,8 miljarder år, Planck 2018)"
     url: "https://en.wikipedia.org/wiki/Age_of_the_universe"
 related:
@@ -46,39 +59,53 @@ essays:
   - "samma-stjarnhimmel"
 ---
 
-**Islam står inte i konflikt med Big Bang-teorin.** För en muslim beskriver Big Bang hur universum kan ha börjat men inte vem som låg bakom. Att kosmos hade en början, som teorin tyder på, har den klassiska islamiska traditionen alltid lärt.
+**En muslim kan godta Big Bang och samtidigt tro att det är Gud som har skapat universum.** Ibland påstås det också att Koranen förutsade teorin, men det bygger på en modern tolkning av ett par verser.
 
 ## Säger Koranen att universum hade en början?
 
-Ja. Hela den islamiska gudssynen bygger på *tawhīd*: Gud (*Allāh*) är ensam evig, medan allt annat är skapat och uppkommet (*hādith*). Att kosmos har en början är därför inget problem för tron utan bekräftar den. Klassiska teologer som al-Ghazālī formulerade det som ett bevis i tre led: det som börjar existera måste ha en orsak, världen började existera, och alltså har världen en upphovsman. Georges Lemaître beskrev 1927 ett expanderande universum, och 1965 upptäcktes bakgrundsstrålningen. Båda talar för att universum har haft en början, en tanke som *kalām*-argumentet då hade byggt på i tusen år. I dag beräknas universums ålder till omkring 13,8 miljarder år.
+Ja, himlarna och jorden är skapade och har inte alltid funnits. Några män från Jemen frågade Muhammed hur allt började. Först fanns bara Gud, svarade han, och sedan skapade Gud himlarna och jorden (Sahīh al-Bukhārī 3191).
+
+Filosofer som följde Aristoteles menade däremot att världen är evig. Mot dem skrev al-Ghazālī i slutet av 1000-talet. Allt som börjar finnas har en orsak, resonerade han, och eftersom världen har börjat finnas måste den också ha en.
+
+Enligt Big Bang-teorin var universum för omkring 13,8 miljarder år sedan oerhört tätt och hett. Sedan dess har det utvidgats och svalnat. Ett av beläggen är att galaxerna fortfarande rör sig bort från varandra. Hur det allra första ögonblicket var, och om något fanns före det, vet ingen. Teorin passar bra ihop med tanken på en början, men den bevisar inte att världen är skapad.
 
 ## Förutspår Koranen Big Bang?
 
-Många moderna uttolkare läser två verser så. Den första talar om hur himmel och jord en gång var sammanfogade och skildes åt:
+Två verser brukar nämnas. Den första lyder:
 
 > INSER DE inte, de som vill förneka sanningen, att himlarna och jorden [en gång] utgjorde en enda, sammanhållen massa och [att] Vi skilde dem åt?
 > — Koranen 21:30
 
-Den andra läses som en förutsägelse av det expanderande universum:
+När Muhammeds kusin Ibn ʿAbbās fick frågan vad det betyder talade han om regn. Himlen var sluten och gav inget vatten, och jorden var sluten och gav inga växter. Sedan öppnade Gud dem båda. Andra tidiga kommentatorer menade att himlen och jorden satt ihop tills Gud lyfte himlen och lät luften skilja dem åt.
+
+Den andra handlar om himlen:
 
 > VI HAR byggt världsalltet och gett det en fast struktur, och förvisso är det Vi som utvidgar det.
 > — Koranen 51:47
 
-Översättaren Mohammed Knut Bernström såg själv i dessa verser en antydan om Big Bang. Men den klassiska traditionen manar till försiktighet med sådan *tafsīr ʿilmī* (vetenskaplig exeges), eftersom Koranen är en vägledning (*hudā*) för människan. Den som spikar fast en vers vid dagens teori sätter tron på spel den dag teorin revideras.
+Det arabiska ord som här har översatts med "utvidgar" kan också betyda "har makt" eller "ger rikligt", och så förstod flera av de äldsta kommentatorerna det. Andra menade att Gud har gjort himlen vidsträckt. Varken Ibn Kathir eller al-Qurtubī nämner att himlen skulle fortsätta att växa.
+
+I dag är det många som ser Big Bang i verserna. Korantolkaren Muhammad Asad (1900–1992) tyckte att 21:30 tydligt syftar på att universum har ett gemensamt ursprung. Ändå varnade han i samma kommentar för att bygga förklaringar av Koranen på vetenskapliga rön, eftersom de kan motbevisas i morgon.
 
 ## Strider Big Bang mot skapelsen i sex dagar?
 
-Nej, det behöver den inte göra. Det arabiska *yawm* betyder "dag" men också "skede" eller "epok", och Koranen säger själv att en dag inför Gud kan vara som tusen år (22:47), i en annan vers till och med femtiotusen. "Sex dagar" beskriver alltså ordnade faser, inte sex dygn à 24 timmar. Koranen beskriver dessutom ett tidigt kosmos som ännu var formlöst:
+Koranen säger att himlarna och jorden skapades på sex dagar men inte hur långa dagarna var. Ordet *yawm*, dag, kan på arabiska också betyda en tidsperiod. Det var man oense om långt före den moderna vetenskapen. En del lärda tänkte på vanliga dagar. Andra, bland dem Ahmad ibn Hanbal på 800-talet, menade att varje dag var tusen år. I en vers är en dag inför Gud som tusen år (Koranen 22:47), i en annan är den femtiotusen (Koranen 70:4).
 
-> Och Han vände sig mot rymden, som var rök
+Om himlen sägs det att den först var rök:
+
+> Och Han vände sig mot rymden, som var rök [...]
 > — Koranen 41:11
 
-Bilden av en ursprunglig "rök" (*dukhān*), ett hett och diffust urtillstånd, går att förena med tanken på en het urplasma. Koranen vill visa ordningen och avsikten bakom skapelsen, inte dess tidtabell, och därför uppstår ingen motsättning mellan "sex dagar" och miljarder år.
+Somliga jämför röken med den heta gasen i det tidiga universum. Men i samma avsnitt nämns jorden före himlen, och enligt astronomerna bildades jorden först omkring nio miljarder år efter Big Bang. Också de gamla kommentatorerna var oense om vad som skapades först. Verserna är riktade till människor som dyrkade andra gudar, och de ska visa vem som har skapat allt.
 
 ## Måste en muslim tro på Big Bang?
 
-Nej. Big Bang är en vetenskaplig modell, inte en trosartikel. En muslim är skyldig att tro att Gud skapade himlarna och jorden, vilket hör till trosläran (*ʿaqīda*), men behöver inte godta någon särskild fysikalisk modell för hur det gick till. Om modellen en dag förfinas eller ersätts påverkar det inte tron, som aldrig har byggt på den. En troende behöver inte heller frukta något i väletablerad vetenskap. Sann kunskap om skapelsen kan inte motsäga uppenbarelsen från Skaparen, eftersom båda har samma upphov. De klassiska lärda läste naturen som *āyāt*, tecken som pekar mot Gud. Påståendet att Big Bang gör Gud överflödig är ett uttryck för en livsåskådning och kan inte beläggas med mätningar.
+Att Gud är skaparen måste en muslim tro, men ingen fysikalisk teori är en del av trosläran. Man behöver inte heller säga nej till en teori för trons skull. Al-Ghazālī skrev om samma problem på 1000-talet, och då gällde det solförmörkelser. Astronomerna kunde räkna ut dem i förväg, och ändå trodde somliga att en god muslim borde säga emot. De skadar religionen, skrev han. En människa som förstår uträkningen och får höra att den strider mot islam börjar tvivla på islam och inte på uträkningen.
+
+Man kan också vara för snabb att ta vetenskapen till hjälp. Georges Lemaître, som 1927 beskrev hur universum utvidgas, var katolsk präst. När påven i ett tal 1951 använde teorin som stöd för skapelsetron blev Lemaître illa berörd. Teorin var inte bevisad, tyckte han, och att världen har en början är inte detsamma som att den är skapad.
 
 ## Vem låg bakom Big Bang?
 
-Även en fullständig fysikalisk beskrivning av de första sekunderna förklarar bara mekanismen, inte varför det finns något i stället för ingenting. Termen "Big Bang" myntades av Fred Hoyle, som själv höll fast vid ett evigt universum och fick fel. En smäll förutsätter någon som tänder den, och för en muslim är det Gud. Tron på honom som ensam herre och skapare, den ende som frambringar ur ingenting, kallas *tawhīd ar-rubūbiyya*. Som al-ʿUthaymīn skriver innebär den att "det enbart är Allāh som är Skaparen och att det inte finns någon skapare jämsides med Honom".
+Namnet Big Bang hittade astronomen Fred Hoyle på i ett radioprogram 1949. Själv trodde han inte på teorin, bland annat för att han tyckte att en början lät som ett argument för en skapare. Han ansåg att universum alltid har funnits och ändrade sig aldrig.
+
+Varför det över huvud taget finns ett universum kan inga mätningar svara på. En ateist kan mena att det inte behöver finnas någon förklaring. En muslim svarar att Gud har skapat det av fri vilja, och det svaret behöver inte ändras om Big Bang en dag byts ut mot en bättre teori.

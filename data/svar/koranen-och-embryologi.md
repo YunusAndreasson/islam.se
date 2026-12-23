@@ -1,9 +1,9 @@
 ---
 title: "Vad säger Koranen om fostrets utveckling?"
 question: "Vad säger Koranen om människans utveckling i moderlivet?"
-description: "Varför talar Koranen om fostret, när får det sin själ, och är verserna verkligen ett vetenskapligt mirakel?"
+description: "Vad Koranens verser om fostret betyder, när det får sin själ enligt Muhammed och varför en del ser ett vetenskapligt mirakel i dem."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "koranen embryologi"
   - "fostrets utveckling i koranen"
@@ -14,63 +14,79 @@ keywords:
   - "koranen och vetenskap"
 faq:
   - q: "Vilka stadier av fosterutveckling nämner Koranen?"
-    a: "En droppe (nutfa), en fastsittande grodd (ʿalaqa), en köttklump (mudgha), därefter ben som kläs med kött, och slutligen en 'ny skapelse' – ordningen ges i sura 23:12–14."
+    a: "I sura 23:12–14 nämns en droppe, en grodd som sätter sig fast och en köttklump. Sedan kommer benen, som kläs med kött, och till sist blir fostret \"en ny skapelse\"."
   - q: "När får fostret en själ enligt islam?"
-    a: "Enligt en hadith hos al-Bukhārī och Muslim blåses själen in efter de tre fyrtiodagarsstadierna, alltså omkring 120 dagar efter befruktningen."
+    a: "Omkring 120 dagar efter befruktningen. Då har fostret enligt en hadith varit fyrtio dagar i vart och ett av de tre första stadierna (Sahīh al-Bukhārī 3208)."
   - q: "Är Koranens beskrivning av fostret ett vetenskapligt mirakel?"
-    a: "Många muslimer ser en slående överensstämmelse med embryologin, men Koranens eget syfte är att peka på Skaparen och uppståndelsen, inte att vara en lärobok."
+    a: "Många muslimer tror det, men tanken är från 1980-talet. Äldre kommentatorer läste verserna som ett bevis för att Gud kan väcka de döda."
   - q: "Vad betyder nutfa, ʿalaqa och mudgha?"
-    a: "Nutfa är droppen av säd, ʿalaqa något som hänger eller sätter sig fast och mudgha en tuggad köttklump. Det är de tre bilder Koranen använder för de tidiga stadierna."
+    a: "Nutfa är en droppe. ʿAlaqa är något som hänger fast, och Bernström översätter det med \"en grodd som sätter sig fast\". Mudgha är en bit kött, lagom stor att tugga."
 sources:
   - name: "Koranen 22:5"
     url: "https://quran.com/22/5?translations=48"
-  - name: "Koranen 23:12–14"
-    url: "https://quran.com/23/12-14?translations=48"
+  - name: "Koranen 23:12–16"
+    url: "https://quran.com/23/12-16?translations=48"
   - name: "Sahīh al-Bukhārī 3208"
     url: "https://sunnah.com/bukhari:3208"
   - name: "Sahīh Muslim 2643"
     url: "https://sunnah.com/muslim:2643"
-  - name: "al-ibadah.com – Allahs förutbestämmelse (qadar)"
-    url: "https://al-ibadah.com/troslara/allahs-forutbestammelse"
-  - name: "Basim Musallam, Sex and Society in Islam (Cambridge University Press, 1983)"
-  - name: "Wikipedia – Galen (den antika stadieindelade embryologin)"
-    url: "https://en.wikipedia.org/wiki/Galen"
+  - name: "Sahīh Muslim 2645"
+    url: "https://sunnah.com/muslim:2645"
+  - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 5:466 (till 23:12–14)"
+  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 12:6–9 (till 22:5) och 12:109–110 (till 23:14)"
+  - name: "an-Nawawī, al-Minhāj (kommentaren till Sahīh Muslim) 16:191"
+  - name: "Rafaqat Rashid, When does ensoulment occur in the human foetus? (Journal of the British Islamic Medical Association)"
+    url: "https://jbima.com/article/when-does-ensoulment-occur-in-the-human-foetus/"
+  - name: "Wikipedia – On Semen (Galenos om fostrets stadier)"
+    url: "https://en.wikipedia.org/wiki/On_Semen"
+  - name: "Wikipedia – Sergius of Reshaina (Galenos på syriska)"
+    url: "https://en.wikipedia.org/wiki/Sergius_of_Reshaina"
+  - name: "Wikipedia – Keith L. Moore"
+    url: "https://en.wikipedia.org/wiki/Keith_L._Moore"
+  - name: "Wikipedia – Prenatal development"
+    url: "https://en.wikipedia.org/wiki/Prenatal_development"
 related:
   - "islam-och-big-bang"
   - "vad-sager-islam-om-abort"
   - "vad-ar-odet-qadar"
 ---
 
-**Koranen beskriver människans utveckling i moderlivet som en rad tydliga stadier**, från en droppe (*nutfa*) via en fastsittande grodd (*ʿalaqa*) och en köttklump (*mudgha*) till ett skelett som kläs med kött, innan Gud låter fostret "stiga fram som en ny skapelse". Beskrivningen återkommer på flera ställen i Koranen och har ett teologiskt syfte. Den är ett tecken på Skaparen och ett argument för uppståndelsen, inte biologi för sin egen skull.
+**Koranen beskriver hur människan blir till i moderlivet, från en droppe säd till ett färdigt barn.** Verserna är skrivna för att visa Guds makt. Att de också skulle innehålla modern vetenskap är en tanke från 1980-talet, och den är omstridd.
 
 ## Vilka stadier nämner Koranen?
 
-Den utförligaste passagen står i sura al-Muʾminūn, här i Mohammed Knut Bernströms svenska tolkning *Koranens budskap*:
+Mest utförlig är sura 23:
 
 > VI HAR skapat människan av finaste lera; därefter lämnar Vi henne som en droppe säd i [skötets] fasta förvar. Därefter skapar Vi av droppen en grodd som sätter sig fast och av grodden en klump och i klumpen skapar Vi ben och dessa ben klär Vi med kött; därefter låter Vi henne stiga fram som en ny skapelse. Välsignad vare Gud, den bäste Formgivaren!
 > — Koranen 23:12–14
 
-Varje arabiskt ord är en bild: *nutfa* är droppen, *ʿalaqa* det som hänger eller sätter sig fast, *mudgha* en tuggad köttklump. Samma ordning återkommer i sura al-Hajj (22:5), och redan den allra första uppenbarelsen, i sura al-ʿAlaq, säger att människan skapades av en *ʿalaq*. I varje led är det Gud som skapar, och passagen slutar med att prisa honom som "den bäste Formgivaren".
+Droppen heter *nutfa* på arabiska. Grodden heter *ʿalaqa*, något som hänger fast, och samma ord används om iglar. Klumpen heter *mudgha*, ett ord för en bit kött som är lagom stor att tugga.
+
+Ibn Kathir förklarade stadierna på 1300-talet. Droppen kommer från både mannen och kvinnan. Grodden är röd och avlång, och enligt flera kommentatorer består den av stelnat blod. Köttklumpen har först ingen form, men efter hand får den huvud, armar och ben.
 
 ## Varför beskriver Koranen fostret över huvud taget?
 
-Stadierna framställs i Koranen som en *āya*, ett tecken, och nämns nästan alltid för att svara den som tvivlar på att de döda kan väckas till liv. Så inleds också uppräkningen i sura al-Hajj (22:5):
+För att övertyga dem som inte trodde att de döda kan få liv igen:
 
 > Om ni tvivlar på uppståndelsen, [tänk då på att] Vi har skapat er av jord och sedan av en droppe säd, därefter av en grodd som sätter sig fast, därefter av en klump, dels formad, dels ännu formlös.
 > — Koranen 22:5
 
-Klassiska kommentatorer som Ibn Kathīr och al-Qurtubī läser därför verserna som bevis för Guds makt och för domens dag. Argumentet är att den som en gång har format en hel människa ur nästan ingenting inte har svårare att göra det en andra gång.
+Om Gud har kunnat skapa en människa av en droppe kan han också väcka henne från de döda. Sura 23 fortsätter på samma sätt med att människorna ska dö och sedan få nytt liv (23:15–16).
 
 ## När blåses själen in i fostret?
 
-Koranen anger inte när själen blåses in; det gör sunnan. Enligt ʿAbdullāh ibn Masʿūd förklarade profeten Muhammed hur stadierna fördelar sig i tid (Sahīh al-Bukhārī 3208; Sahīh Muslim 2643). Varje människa samlas i moderlivet som en droppe i fyrtio dagar, blir därefter en *ʿalaqa* lika länge och sedan en *mudgha* lika länge. Då sänder Gud en ängel, som blåser in själen och får befallning att skriva ned fyra ting: människans försörjning, hennes livslängd, hennes gärningar och om hon ska bli salig eller osalig.
+Efter 120 dagar, enligt en hadith. Muhammed berättade att människan är en droppe i fyrtio dagar, en *ʿalaqa* i fyrtio och en *mudgha* i fyrtio. Sedan skickar Gud en ängel som blåser in själen. Ängeln skriver också ned hur länge barnet ska leva, vad det ska få att leva av, hur det kommer att handla och om det blir lyckligt eller olyckligt i nästa liv (Sahīh al-Bukhārī 3208; Sahīh Muslim 2643).
 
-Hadithen förlägger besjälningen till omkring 120 dagar efter befruktningen, en gräns som klassiska jurister knyter till frågor om livets början och om abort. Det som skrivs ned hör till läran om *qadar*, Guds förutbestämmelse.
+Al-Qurtubī skrev på 1200-talet att alla lärda var överens om att det sker då. Gränsen har fått stor betydelse i frågan om [abort](/svar/vad-sager-islam-om-abort/). Många av de äldsta kommentatorerna trodde att det var själen som gjorde fostret till "en ny skapelse", som det heter i sura 23.
+
+Enligt en annan hadith kommer en ängel redan efter 42 nätter och formar hörsel, syn, hud, kött och ben (Sahīh Muslim 2645). An-Nawawī trodde att ängeln då bara skriver ned hur barnet ska bli, eftersom ett så litet foster inte brukar ha någon synlig form (*al-Minhāj* 16:191).
 
 ## Är detta ett "vetenskapligt mirakel"?
 
-En populär apologetik, förknippad med bland andra predikanten Zakir Naik, framställer verserna som ett *iʿjāz ʿilmī*, ett naturvetenskapligt under, med argumentet att en oläskunnig man på 600-talet omöjligt kunde ha känt till det som verserna beskriver. Kritiker invänder att en stadieindelad embryologi fanns redan i antikens medicin, hos den grekiske läkaren Galenos, och att sådana föreställningar levde kvar i senantikens lärda värld.
+Många muslimer tror det. De menar att en man på 600-talet, som dessutom inte kunde läsa, omöjligt kan ha vetat hur ett foster utvecklas. Tanken fick fäste genom Keith Moore, en kanadensisk professor och författare till en känd lärobok i embryologi. Han bjöds in till Saudiarabien och sade sig vara häpen över hur väl verserna stämde. År 1983 kom hans bok i en särskild utgåva med koranverser.
 
-Invändningen stämmer bara delvis. Galenos räknade visserligen med stadier, men de är inte desamma som Koranens. Han beskriver sädesvätska, därefter en blodfylld och oformad massa och sedan organens utveckling. Hos honom finns ingen *ʿalaqa*, ingenting som "hänger fast". Orden i 23:12–14 är dessutom vanlig arabiska, bilder hämtade ur vardagen (en droppe, en igel eller något som fastnar, en tuggad bit), inte grekiska fackord i översättning. Den lärda miljö som gjorde Galenos tillgänglig på arabiska uppstod först med översättningsrörelsen i 700- och 800-talets Bagdad, generationer efter uppenbarelsen. Om verserna vore ett lån måste kunskapen alltså ha förmedlats på ett sätt som ingen har kunnat påvisa.
+Kritikerna invänder att ungefär samma stadier var kända långt före Muhammed. Den grekiske läkaren Galenos skrev på 170-talet att fostret först är säd och sedan en oformad massa, och att hjärna, hjärta och lever framträder före resten av kroppen. Flera av hans böcker fanns på syriska redan på 500-talet. Men ordningen hos Galenos är en annan än i Koranen, som dessutom använder vanliga arabiska ord och inga översatta facktermer. Ingen har heller kunnat visa hur grekisk medicin skulle ha nått Muhammed.
 
-Den klassiska hållningen är ändå inte beroende av den jämförelsen. Att Koranens bilder så nära följer fostrets verkliga utveckling får gärna stärka den troendes förundran, men verserna är ingen lärobok, och deras sanning avgörs inte av vad forskningen kommer fram till nästa år. Koranen vill att moderlivet läses som ett tecken på den som formar fostret.
+Verserna är så kortfattade att de inte kan prövas mot en modern lärobok. Det stämmer att fostret fäster i livmodern och får sin form efter hand. Hadithen om de tre perioderna på fyrtio dagar är svårare att förena med dagens kunskap, eftersom alla viktiga organ är anlagda redan efter åtta veckor. En del muslimer föreslår därför att alla tre stadierna ryms inom de första fyrtio dagarna, men det går emot vad de äldre lärda var eniga om.
+
+Ibn Kathir och al-Qurtubī skrev långt innan någon hade sett ett foster i mikroskop. De läste verserna som ett bevis för att Gud, som har skapat människan en gång, kan göra det igen.

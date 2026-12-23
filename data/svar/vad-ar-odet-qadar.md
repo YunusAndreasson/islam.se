@@ -1,9 +1,9 @@
 ---
 title: "Vad är ödet (qadar)? Islams sjätte trosartikel"
 question: "Vad säger islam om ödet (qadar)?"
-description: "Qadar är Guds förutbestämmelse i fyra led: han har vetat, skrivit ned, velat och skapat allt som sker. Hur det går ihop med människans verkliga vilja, och vad som skiljer den från ren ödestro."
+description: "Allt som händer är enligt islam bestämt av Gud, men människan väljer själv och får svara för det. Hur det går ihop, och varför man ändå tar sin medicin."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "qadar"
   - "ödet i islam"
@@ -14,39 +14,43 @@ keywords:
   - "qada och qadar"
 faq:
   - q: "Är ödet en av islams trosartiklar?"
-    a: "Ja. Tron på det förutbestämda (qadar), dess goda och dess onda, är den sjätte av islams sex trosartiklar enligt Jibrīls hadith (Sahīh Muslim 8)."
+    a: "Ja. Muhammed räknade upp den sist av de sex, \"och ödet, dess goda och dess onda\" (Sahīh Muslim 8)."
   - q: "Vad är skillnaden mellan qada och qadar?"
-    a: "Qadāʾ syftar på Guds övergripande beslut och qadar på dess fastställda mått och förverkligande i tid och rum. Många lärda använder orden synonymt; tillsammans uttrycker de samma tro på förutbestämmelsen."
+    a: "Många använder orden om samma sak. När man skiljer dem åt är qadāʾ Guds beslut och qadar det bestämda mått som han ger allt som sker."
   - q: "Har människan fri vilja i islam?"
-    a: "Ja. Människan har en verklig vilja och förmåga, men de är i sin tur skapade av Gud. Hon väljer och handlar i verklig mening och bär därför fullt ansvar för sina gärningar."
+    a: "Ja. Människan väljer själv vad hon gör och får svara för det. Samtidigt är hennes vilja skapad av Gud, och hon kan inte vilja något mot hans vilja (Koranen 81:28–29)."
   - q: "Kan bön och handling förändra ödet?"
-    a: "Bön och ansträngning är själva en del av ödet, inte ett sätt att kringgå det. Profeten lärde att duʿāʾ kan avvärja prövning – men även det är redan skrivet hos Gud."
+    a: "Bön och ansträngning hör själva till det som är bestämt. Muhammed sade att bönen kan avvärja det som annars skulle ha skett (Jāmiʿ at-Tirmidhī 2139), men också det har Gud vetat och skrivit ned."
 sources:
+  - name: "Koranen 6:148"
+    url: "https://quran.com/6/148?translations=48"
   - name: "Koranen 54:49"
     url: "https://quran.com/54/49?translations=48"
   - name: "Koranen 57:22"
     url: "https://quran.com/57/22?translations=48"
   - name: "Koranen 57:23"
     url: "https://quran.com/57/23?translations=48"
-  - name: "Koranen 9:51"
-    url: "https://quran.com/9/51?translations=48"
   - name: "Koranen 81:28–29"
     url: "https://quran.com/81/28-29?translations=48"
+  - name: "Sahīh al-Bukhārī 4949"
+    url: "https://sunnah.com/bukhari:4949"
   - name: "Sahīh al-Bukhārī 5729"
     url: "https://sunnah.com/bukhari:5729"
   - name: "Sahīh Muslim 8"
     url: "https://sunnah.com/muslim:8"
   - name: "Sahīh Muslim 2219"
     url: "https://sunnah.com/muslim:2219"
+  - name: "Sahīh Muslim 2664"
+    url: "https://sunnah.com/muslim:2664"
   - name: "Sunan Abī Dāwūd 4700"
     url: "https://sunnah.com/abudawud:4700"
+  - name: "Jāmiʿ at-Tirmidhī 2139"
+    url: "https://sunnah.com/tirmidhi:2139"
   - name: "Jāmiʿ at-Tirmidhī 2155"
     url: "https://sunnah.com/tirmidhi:2155"
-  - name: "an-Nawawīs 40 hadīther, nr 2"
   - name: "Ibn al-Qayyim, Shifāʾ al-ʿalīl"
-  - name: "Ibn al-Jawzi, Sayd al-khātir"
   - name: "Ibn Taymiyya, al-ʿUbūdiyya"
-  - name: "Njáls saga, kapitel 67"
+  - name: "at-Tahāwīs trosbekännelse, med Ibn Abī al-ʿIzz kommentar 1:225"
   - name: "al-ibadah.com – Förutbestämmelsen (al-Qadar)"
     url: "https://al-ibadah.com/troslara/allahs-forutbestammelse"
   - name: "Pew Research Center – The World's Muslims (2012)"
@@ -61,49 +65,52 @@ essays:
   - "vikingarna-hade-inte-angest"
 ---
 
-**Qadar (ödet) är Guds förutbestämmelse: att han i sin eviga kunskap har vetat, skrivit ned, velat och skapat allt som sker. Tron på detta är den sjätte av islams sex trosartiklar.** Samtidigt lär islam att människan har en verklig vilja och fullt ansvar för sina handlingar – *qadar* är varken blind ödestro eller en ursäkt för synd. Tron på det förutbestämda hör till *tawhīd*: erkännandet av Gud som ensam herre (*rubūbiyya*) över allt som finns och sker.
+**Ödet heter *qadar* på arabiska. Med det menas i islam att Gud i förväg både känner till och har bestämt allt som händer.** Människan väljer ändå själv vad hon gör och får svara för det.
 
 ## Vad betyder ödet (qadar) i islam?
 
-Ordet *qadar* betyder ett fastställt mått, och tillsammans med *qadāʾ* (Guds beslut) syftar det på att ingenting inträffar utan att Gud på förhand vetat om det, bestämt det och skapat det. När ängeln Jibrīl (Gabriel) frågade profeten Muhammed om tron (*īmān*) räknade profeten upp sex ting: tron på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen "och ödet, dess goda och dess onda" (Sahīh Muslim 8). Imamen an-Nawawī tog med hadithen som nummer två i sin berömda samling av fyrtio. Också skapelsen har enligt Koranen sitt bestämda mått:
+*Qadar* betyder egentligen mått, och i den betydelsen står ordet i Koranen:
 
 > ALLT har Vi skapat med rätta mått
 > — Koranen 54:49
 
-Ingenting i tillvaron sker alltså utan Guds beslut, inte heller det människor kallar slump.
+Tron på ödet är den sjätte och sista av trosartiklarna. När Muhammed räknade upp vad man ska tro på slutade han med "ödet, dess goda och dess onda" (Sahīh Muslim 8). Sjukdomar och olyckor är alltså bestämda av Gud lika väl som lyckliga händelser. När Pew Research Center 2012 frågade muslimer i 23 länder om de trodde på ödet svarade minst sju av tio ja i 19 av länderna. I Tunisien var det 98 procent.
 
 ## Vilka är de fyra nivåerna i tron på ödet?
 
-De lärda, däribland Ibn al-Qayyim i *Shifāʾ al-ʿalīl*, sammanfattar tron på ödet i fyra nivåer (*marātib al-qadar*). Den första är kunskapen (*ʿilm*): Gud har från evighet vetat allt som har varit, är och kommer att bli. Den andra är nedskrivningen (*kitāba*) på den bevarade tavlan, *al-Lawh al-Mahfūz*. Profeten sade: "Det första Gud skapade var Pennan. Han sade till den: Skriv. Den sade: Vad skall jag skriva? Han sade: Skriv ned allt som är bestämt till dess timmen är inne" (Sunan Abī Dāwūd 4700; även Jāmiʿ at-Tirmidhī 2155). Den tredje nivån är viljan (*mashīʾa*): inget rör sig utan att Gud vill det. Den fjärde är skapelsen (*khalq*): Gud har skapat allt, även människans gärningar. Om nedskrivningen står det i Koranen:
+Ibn al-Qayyim och andra lärda delar upp tron i fyra nivåer:
 
-> Ingen olycka drabbar jorden och inte heller er själva utan att den förts in i [Vår] bok, innan Vi sätter den i verket
+1. Gud vet allt som har hänt och allt som ska hända.
+2. Han har låtit skriva ned det.
+3. Ingenting sker utan att han vill det.
+4. Han har skapat allt, också det som människor gör.
+
+Om det som är nedskrivet sade Muhammed: "Det första Gud skapade var Pennan. Han sade till den: Skriv. Den sade: Vad skall jag skriva? Han sade: Skriv ned allt som är bestämt till dess timmen är inne" (Sunan Abī Dāwūd 4700; även Jāmiʿ at-Tirmidhī 2155). Det gäller även olyckorna:
+
+> Ingen olycka drabbar jorden och inte heller er själva utan att den förts in i [Vår] bok, innan Vi sätter den i verket.
 > — Koranen 57:22
 
 ## Har människan fri vilja om allt redan är skrivet?
 
-Här går *ahl as-sunna* en medelväg mellan två villoläror. *Qadariyya* förnekade att Gud förutbestämt och skapat människans handlingar, och överdrev därmed den fria viljan. *Jabriyya* förnekade människans vilja helt och gjorde henne till ett viljelöst redskap. Enligt den klassiska läran, så som Ibn Taymiyya formulerade den, har människan en verklig vilja och förmåga (*qudra*), men både viljan och förmågan är i sin tur skapade av Gud. Koranen nämner både människans vilja och Guds, i två verser som följer på varandra: den ena talar om den människa som vill gå den raka vägen (81:28), den andra säger att ingen kan vilja om inte Gud, världarnas Herre, vill (81:29). Människan väljer och handlar i verklig mening och bär därför fullt ansvar på domens dag, men hennes val sker aldrig utanför det Gud har skapat.
+Det undrade redan Muhammeds följeslagare. Muhammed satt vid en begravning och ristade i marken med en pinne. Varje människas plats i paradiset eller helvetet är redan nedskriven, sade han. Kan vi då inte lita på det som står där och sluta anstränga oss, undrade någon. Muhammed sade nej. De skulle fortsätta att handla, för var och en får hjälp till det som han är skapad för (Sahīh al-Bukhārī 4949).
+
+Senare uppstod två grupper som gick till var sin ytterlighet. *Qadariyya* menade att Gud inte bestämmer över människans handlingar och *jabriyya* att hon inte har något val alls. Sunnitiska lärda har avvisat båda. Ibn Taymiyya skriver att viljan är skapad av Gud, som allt annat, men att den ändå är verklig. Därför kan människan ställas till svars. Koranen talar först till "dem av er som vill följa en rak väg" och fortsätter sedan:
+
+> Men ni kan bara vilja [det] i den mån Gud, världarnas Herre, vill [att ni följer denna väg].
+> — Koranen 81:29
+
+At-Tahāwī skrev på 900-talet att ödet är Guds hemlighet och varnade för att grubbla över hur det går ihop.
 
 ## Får man skylla sina synder på ödet?
 
-Nej. Det som drabbar människan utifrån, som sjukdom, förlust och motgång, bär hon med tålamod som Guds beslut; synden är hennes eget val och möts med ånger, aldrig med ursäkten "det var ödet". Ibn Taymiyya drar gränsen i *al-ʿUbūdiyya*:
+Några i Mecka försökte. Om Gud hade velat, sade de, skulle de aldrig ha dyrkat avgudar. Den ursäkten godtar inte Koranen. Vad Gud hade bestämt visste de ju inte när de valde att dyrka avgudarna (6:148).
 
-> Ödet har vi blivit befallda att finna oss i och att härda under vad det för med sig, i de olyckor som drabbar oss: fattigdom, sjukdom och fruktan.
+Ibn Taymiyya skiljer mellan det man råkar ut för och det man gör. En synd ska man ångra. Fattigdom, sjukdom och annat som man inte rår över ska man däremot bära med tålamod.
 
-Att Pennan skrivit allt upphäver inte plikten att handla och ta till de medel (*asbāb*) som står till buds. Det är det som skiljer tron på *qadar* från ren ödestro. I den fornnordiska ödestron kunde slutsatsen bli att försiktighet saknar mening. I *Njáls saga* avfärdar Gunnar på Hlíðarendi en varning med orden:
-
-> Döden kommer när den kommer, var jag än är, om det är mitt öde.
-
-Islam delar utgångspunkten att stunden är utsatt, men drar motsatt slutsats om medlen: också de är skrivna, och därför ska de användas. När pesten härjade i Shām vände kalifen ʿUmar ibn al-Khattāb om i stället för att rida in i det drabbade landet. De som invände frågade om han flydde undan Guds beslut; han svarade att han flydde "från Guds beslut till Guds beslut" (Sahīh al-Bukhārī 5729; Sahīh Muslim 2219).
+Man får också försöka undgå olyckor. Kalifen ʿUmar var på väg till Syrien när han fick veta att det var pest där, och han bestämde sig för att vända. En av hans närmaste män frågade om han flydde undan Guds beslut. Ja, "från Guds beslut till Guds beslut", svarade ʿUmar. Han jämförde med en herde som kommer till en dal där ena sidan är grön och den andra kal. Vilken sida herden än väljer låter han kamelerna beta enligt Guds beslut (Sahīh al-Bukhārī 5729; Sahīh Muslim 2219). En muslim som är sjuk går därför till läkaren och ber till Gud om att bli frisk, och båda delarna hör till det som Gud har bestämt.
 
 ## Vad ger tron på ödet den troende?
 
-Tron ger inre vila och förtröstan (*tawakkul*). Den som vet att ingen olycka når honom utan Guds tillåtelse blir varken förkrossad av en förlust eller högmodig av framgång. Syftet anges i versen efter den om nedskrivningen: "för att ni inte skall sörja över det som ni har gått miste om, och inte heller jubla i övermod över det som Han har skänkt er" (Koranen 57:23). Förnöjsamheten med Guds beslut, *ridā*, kallas i den klassiska trosläran för hjärtats ro. Ibn al-Jawzi beskriver i *Sayd al-khātir* hur den ron ser ut när den sätts på prov:
+Allt är nedskrivet, säger Koranen till de troende, "för att ni inte skall sörja över det som ni har gått miste om, och inte heller jubla i övermod över det som Han har skänkt er" (57:23). Muhammed gav ett råd som många muslimer följer när något har gått fel. Man ska inte plåga sig med vad som hade kunnat hända om man hade gjort på något annat sätt. I stället ska man säga: "Gud har bestämt det, och han gör vad han vill." Men i samma andetag sade Muhammed att man ska sträva efter det man har nytta av, be Gud om hjälp och inte ge upp (Sahīh Muslim 2664). Att göra vad man kan och sedan lita på Gud kallas *tawakkul*.
 
-> Den vars tro är hel bär inget invändande i hjärtat och låter ingen viskning slå sig ner inför det som sker; ju hårdare prövningen blir, desto mer växer hans tro och desto fastare blir hans överlåtelse. Han kan be utan att se något svar och ändå vara oförändrad i sitt inre, eftersom han vet att han ägs, och att den som äger honom förfogar efter sin vilja.
-
-I Koranen uppmanas de troende att säga:
-
-> Säg: "Ingenting kan drabba oss om det inte är förutbestämt för oss av Gud. Han är vår Herre och vår Beskyddare. Till Gud skall de troende lita!"
-> — Koranen 9:51
-
-Tron på det förutbestämda är utbredd. I 19 av 23 undersökta länder delade minst sju av tio muslimer den, i Tunisien hela 98 procent (Pew Research Center, 2012).
+När muslimer berättar vad de tänker göra säger de därför [*inshallah*](/svar/vad-betyder-inshallah/), "om Gud vill".

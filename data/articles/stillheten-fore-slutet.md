@@ -1,92 +1,92 @@
 ---
-title: "Klimatångesten är ingen Ragnarök"
+title: "Klimatångesten är inget Ragnarök"
 publishedAt: "2026-03-08T12:00:00.000Z"
-wordCount: 1237
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1185
 qualityScore: 8.9
-description: "Völuspá och IPCC beskriver undergångar som liknar varandra. I Ragnarök skiljer elden det ruttna från det som ska leva vidare, men klimatångestens undergång lovar ingenting efteråt. I Koranen slutar världen med att skapelsen återställs."
+description: "Efter Ragnarök hittar gudarna sina spelbrickor i gräset. Den som oroar sig för klimatet i dag har inget sådant att vänta på. Också i Koranen går världen under, men där är det någon som rullar ihop den."
 imageAlt: "En glaciolog i röd jacka står på knä på en glaciär och mäter med tumstock längs en smältstav av aluminium. En blå tejpremsa högt upp på staven visar var isytan låg tidigare. Bredvid rinner en smältvattenbäck, och längre bort står fler stavar."
 imageCaption: "Tejpen på staven visar var isen låg i början av sommaren."
 category: "Norden"
 ---
-Tre vintrar kommer i rad utan någon sommar emellan. Bröder dödar varandra för småpengar, solen svartnar, stjärnorna faller och elden slukar allt. Så går världen under i Eddan, och den som har läst IPCC:s femte syntesrapport kan känna igen sig. Men likheten vilseleder. Ragnarök och klimatångesten förutspår ungefär detsamma, men i fråga om vad förstörelsen innebär är de varandras raka motsatser.
+I Rök i Östergötland står en sten på fem ton som en man vid namn Varin lät resa efter sin döde son omkring år 800. Den är täckt av mer än sjuhundra runor, och i hundrafemtio år har forskarna varit oense om vad de betyder. Länge trodde de flesta att där stod något om en gotisk kung. År 2020 föreslog fyra svenska forskare en annan läsning. Enligt den är texten en rad gåtor. Svaret på fem av dem är solen, och det som plågade Varin var tanken att den skulle slockna en gång till.[^1]
 
-## Surts eld
+Det hade nämligen hänt förut. Ungefär nio släktled tidigare, med början år 536, följde flera stora vulkanutbrott på varandra och drog en slöja för solen över norra halvklotet. Somrarna uteblev, åkrarna kring Rök växte igen till skog, och enligt en uppskattning försvann minst hälften av människorna på den skandinaviska halvön.[^1] En av de fyra, arkeologen Bo Gräslund, har sedan länge hävdat att minnet av de åren finns kvar i Eddans fimbulvinter, de tre vintrarna utan sommar som inleder Ragnarök.[^2]
 
-Undergången i Völuspá är på en gång brutal och skön. Surts eld förtär himmel och jord, men den skiljer mellan det ruttna och det som ska leva vidare. Världsträdet Yggdrasil darrar i lågorna men faller inte. Solen som stiger efter katastrofen är dotter till den gamla, född före undergången och oskadd av den. Fälten bär skörd utan att någon har sått, Balder återvänder, och i gräset på Idavallen återfinns de gyllene runetavlorna.
+Stämmer det är Ragnarök åtminstone delvis gammal klimatångest. Ändå är det svårt för en nutida läsare att känna igen sig, och det beror på vad som händer sedan.
 
-Förstörelsen är en dom som tjänar ett syfte. Viktor Rydberg (1828–1895) skrev:
+## Brickorna i gräset
 
-> Den germanska mytologin har inte betraktat världens pånyttfödelse som en ny skapelse. Det liv som i tidens morgon utvecklades ur kaos förintas inte av Surts lågor, utan räddar sig, renat, för den kommande tidsåldern.[^1]
+Solen svartnar, jorden sjunker i havet och elden leker högt mot himlen. Så ser völvan jorden komma upp igen, grön. Forsarna faller, och en örn fiskar uppe på fjället. De gudar som är kvar träffas på Idavallen, där de satt och spelade bräde när världen var ny, och i gräset hittar de sina gamla spelbrickor av guld.[^3]
 
-Livet överlever tack vare elden, som är ett prov världen måste bestå för att få fortsätta. I grunden är den germanska visionen hoppfull, för förstörelsen leder till förnyelse.
+På svenska har brickorna haft ett växlande öde. I Esaias Tegnérs *Fritiofs saga* är de "runetavlorna av guld", och där är Ragnarök dessutom "asarnas försoningsdag". Det onda dör för alltid, och det goda stiger ur elden "luttrat till ett högre liv".[^4] Tegnér var biskop i Växjö när boken kom ut. Sextio år senare skrev Viktor Rydberg i samma anda att livet räddar sig, renat, ur Surts lågor.[^5] I den gamla dikten renar elden ingenting. De två människor som klarar sig gör det, enligt en annan eddadikt, för att de har gömt sig i en skogsdunge och levt på morgondagg tills det var över.[^6] Och allra sist, när åkrarna redan bär utan att någon har sått, kommer draken Nidhögg flygande med lik i fjädrarna.
 
-Men trösten har en brist, och den syns i Rydbergs ordval. Livet räddar sig självt, och gudarna har inget val. Odin vet att han ska falla för Fenrisulven, och han faller. Elden i Ragnarök renar som en naturlag eller ett kretslopp och frågar inte efter någons namn. Det som tål värmen blir kvar. Ödesmodet har en karg skönhet och är storslaget, men Ragnarök kan bara ge människan mod att möta undergången och inget skäl att göra det.
+En tröst hade Varin ändå, om forskarna har läst rätt. Oden behövde folk till den sista striden mot vargen, och där skulle sonen vara med.
 
-## Apokalyps utan rike
+## Tiondels grader
 
-Vår tids berättelse om undergången är en annan. Klimatvetenskapens kurvor pekar mot sammanbrott: temperaturen stiger, arter försvinner och tröskelvärden passeras. I Ragnarök fanns det något på andra sidan, och det saknas här. Det bästa klimatberättelsen kan lova är att katastrofen blir mindre. Ragnarök lovade att den hade en mening.
+Den som i dag ligger vaken och oroar sig för klimatet har ingen sådan strid att se fram emot. FN:s klimatpanel förutspår inte att världen går under. Den skriver att farorna blir fler och värre för varje höjning av temperaturen, hur liten den än är.[^7] Det kommer alltså aldrig någon dag då saken är avgjord. Det finns en kurva, som blir brantare eller flackare beroende på vad vi gör.
 
-Redan under kärnvapenåldern gav Günther Anders (1902–1992) tillståndet ett namn: *Apokalypse ohne Reich*, apokalyps utan rike.[^2] Det är en undergång som inte öppnar för något nytt, med synd men ingen nåd och skuld men ingen förlåtelse. Det religiösa språket har tömts på innehåll men lämnat ångesten kvar, som en nerv som fortfarande värker efter att tanden har dragits ut. Vi har ärvt domedagens känsla utan dess löfte, och det förlamande är att undergången inte leder någonstans.
+Filosofen Günther Anders (1902–1992) beskrev halva saken redan när kärnvapnen var nya. Kristna och revolutionärer hade alltid räknat med att undergången skulle öppna för något, Guds rike eller det klasslösa samhället. Vi är de första, skrev han, som väntar oss en *Apokalypse ohne Reich*, en undergång som ingenting kommer efter.[^8] Men den som fruktade bomben kunde åtminstone föreställa sig en knapp och ett finger. Klimatförändringen har varken ett rike på andra sidan eller ett finger att hålla ögonen på.
 
-Anders skrev om kärnvapnen, men det han säger stämmer ännu bättre på klimatångesten. Den som fruktar ett atomkrig fruktar åtminstone en handling, ett beslut och en knapp som trycks in. Den som fruktar klimatkollapsen fruktar trögheten, att ingen trycker på något alls och att undergången inte ens förtjänar ordet *händelse*. Den bara sker, grad för grad, medan vi ser på. I en apokalyps med ett rike finns martyriet, lidandet som tjänar något. Utan rike återstår bara att uthärda, och ingen är vittne till det.
-
-I *Aniara* konstaterar Harry Martinson:
+I Harry Martinsons *Aniara*, utgiven 1956 medan kärnvapnen provsprängdes, är jorden förstörd och rymdskeppet på väg ut i ingenting. Där står raderna:
 
 > Hur svårt att tro på livet efter detta.  
-> Hur rätt att önska livet efter detta.[^3]
+> Hur rätt att önska livet efter detta.[^9]
 
-Längtan har överlevt tron. Så är det också i Anders apokalyps: själen söker fortfarande riket fast intellektet har avskaffat det.
+## Den hoprullade himlen
 
-## Människans ängslan
+Koranen skonar inte heller jorden. Solen lindas in i mörker, stjärnorna mister sitt sken och bergen sätts i rörelse,[^10] och så långt skulle Varin ha känt igen sig. Skillnaden är vem som finns kvar. I Völuspá faller Oden för vargen och Tor för ormen. I Koranen förgår allt på jorden, "men din Herre förblir i evighet",[^11] och han säger själv vad som ska hända:
 
-Enligt Koranen hör ängslan till hur människan är skapad:
+> Den Dagen skall Vi rulla ihop himlen som en fullskriven pergamentrulle. Liksom Vi grep Oss an med den första skapelsen skall Vi förnya den – för detta löfte borgar Vi och Vi har makt att göra det![^12]
 
-> Människan har sannerligen skapats ängslig.[^4]
+I hans hand, sade Profetens ﷺ kusin Ibn Abbas om versen, blir de sju himlarna och de sju jordarna med allt som finns i dem som ett senapskorn.[^13]
 
-Det arabiska ordet *halūʾan* betyder rastlös och otålig och används om den som grips av skräck i motgång och av girighet i framgång. Ängslan är här ett tillstånd att förstå snarare än ett symtom att bota. Människan har en oro som inget skapat kan stilla, eftersom det hon söker inte finns i det skapade.
+Något löfte om att glaciärerna blir kvar finns däremot inte. På ett annat ställe står det att jorden den dagen "förvandlas till en annan jord",[^14] och den som sörjer just den här har skäl till det. Men en rulle som rullas ihop har någon skrivit, och han lovar att skapa på nytt.
 
-Det jordiska livet är enligt Ibn Qayyim al-Jawziyyah (1292–1350) "den kommande världens åkerfält och dess förebud".[^5] Med den synen är ångesten inför förstörelsen en förklädd längtan efter det som kommer sedan. Den som är rädd för att allting ska ta slut hoppas innerst inne att något kommer efteråt.
+## Rastlös och otålig
 
-Vore ångesten bara rädsla skulle den gå att bedöva med förströelse, med aktivism eller med vetenskapens löfte om att allt går att hantera. Men ångesten är också ett behov, och ett behov stillas bara av det man behöver.
+För den som oroar sig har Koranen ett ord som den bara använder en enda gång, *halūʿ*. I Bernströms svenska översättning behövs det två: människan är skapad "rastlös och otålig".[^15] Grammatikern Thaʿlab, verksam i 800-talets Bagdad, tyckte inte att ordet behövde förklaras, eftersom Gud själv gör det i verserna efter:[^16]
 
-Anders skrev att vår tid har förlorat riket bortom undergången. För Ibn Qayyim sitter förlusten djupare än i intellektet. Själen söker sitt upphov, och när den inte finner det kallar den sin längtan för ångest. Klimatångesten har kunskap nog men inget namn för vad den är.
+> Hon beklagar sig så fort hon drabbas av något ont, men om det goda kommer på hennes lott visar hon [de behövande] ifrån sig.[^17]
 
-Passagerarna i Martinsons *Aniara* vet exakt vart de är på väg. Det som fattas dem är ett skäl att komma fram, och det kan inga data ge.
+Klimatångest är ett namn på den första halvan. Den andra, som gäller hur människor beter sig medan det ännu går bra för dem, har inte fått något. I den sjuttionde suran, där orden står, hör de två halvorna ihop. Domen gör undantag för dem som håller fast vid sin bön och som av sin egendom ger "rättmätiga andelar" åt tiggarna och åt dem som lider nöd i tysthet.[^18] Orädda är de inte. Ett par verser längre fram står det att de "fruktar sin Herres straff".[^19]
 
-## Löftet om återställelse
+## Säd
 
-I Ragnarök överlever det goda av egen kraft, som världsträdet i lågorna. Det är storartat, men elden förlåter ingen. Det som klarar sig gör det för att det tål hettan och inte för att någon vill det. Ingen röst säger: *jag minns dig*.
+Det kan tyckas att den som väntar på en ny jord inte behöver bry sig om den gamla. Ibn Qayyim al-Jawziyya kallar det jordiska livet "den kommande världens åkerfält",[^20] och en åker som man tänker skörda sköter man om. Koranens egen berättelse om missväxt är inte heller fatalistisk. Egyptens kung drömmer om sju feta kor som äts upp av sju magra, och Josef svarar med en prognos för fjorton år. Hälften av svaret är instruktioner. Fortsätt att så, säger han, och låt [säden sitta kvar i axen](/forradshusens-vaktare/), utom den ni behöver till föda.[^21]
 
-I Koranen är det Gud som talar:
+När de svåra åren kommer drabbar de också Josefs far. Jakob har sörjt sin son så länge att blicken har skymts av tårar. Nu har han förlorat en son till, som blev kvar i Egypten när de andra kom hem därifrån med säd. Då säger han:
 
-> Den dagen skall Vi rulla ihop himlen, så som pergamentrullar med skrifter rullas ihop. Som Vi inledde skapelsen första gången skall Vi återställa den – ett löfte Vi ålagt Oss att uppfylla.[^6]
+> Bege er [nu] i väg, mina söner, för att forska efter Josefs och hans broders öden – och ge aldrig upp hoppet om Guds nåd som stillar all oro och lindrar all sorg.[^22]
 
-Skapelsen ska återställas och inte börja om från början. Den har en Herre som minns sitt verk och fullföljer det som en gång sattes i rörelse. Ibn Kathīr (ca 1300–1373) återger hur Ibn Abbas tolkade versen: Gud viker ihop de sju himlarna och de sju jordarna med allt som finns i dem, och i Guds hand blir allt detta som ett senapskorn.[^7] Samme Gud vet vad varje människa heter.
+Det är orden om hoppet som brukar citeras. De står i en mening som börjar med att sönerna ska ge sig av. Det gjorde de, och när de kom fram bad de om mer säd.[^23]
 
-Ibn Taymiyyah (1263–1328) skrev: "Det man älskar nås som regel inte utan att uthärda det man ogillar."[^8] Vikingen uthärdar elden för att han inte har något val. Den troende uthärdar prövningen för att han älskar det som väntar på andra sidan, och den som väntar där är *al-Raḥmān*, den Barmhärtige.
-
-Två gånger i rad säger Koranen:
-
-> På varje svårighet följer förvisso lättnad.  
-> På varje svårighet följer förvisso lättnad.[^9]
-
-Svårigheten föder lättnaden, så som elden i Ragnarök föder den förnyade jorden, men i Koranen är det ett löfte och ingen naturlag.
-
-Jakob säger till sina söner:
-
-> Mina söner! Ge aldrig upp hoppet om Allahs barmhärtighet. Ingen ger upp hoppet om Allahs barmhärtighet utom de som förnekar sanningen.[^10]
-
-Ett sådant hopp är något annat än optimism, som kräver bevis. Det är en visshet om att den som förstör också är den som återställer, och att undergången ligger i händerna på den som inledde skapelsen och har ålagt sig att fullfölja den.
+Varins sten fick med tiden en annan uppgift. När man på medeltiden byggde en bod för socknens tiondesäd lades stenen i muren, med framsidan utåt, och där låg den tills boden revs 1843. En beskrivning av Östergötland från 1760 nämner den i förbigående. Runstenen i bodens vägg är, står det, "alldeles obegriplig och oläslig".[^24]
 
 ---
 
-[^1]: Viktor Rydberg, *Undersökningar i germanisk mytologi*, vol. 1, kapitlet om Ragnarök och världsförnyelse. Engelsk översättning: *Teutonic Mythology: Gods and Goddesses of the Northland*.
-[^2]: Günther Anders, *Endzeit und Zeitenende: Gedanken über die atomare Situation* (1972). Anders (1902–1992), österrikisk-judisk filosof, utvecklade begreppet *Apokalypse ohne Reich* för kärnvapenålderns meningslösa undergång.
-[^3]: Harry Martinson, *Aniara: En revy om människan i tid och rum*, Bonniers, 1956.
-[^4]: Koranen, al-Maʿārij 70:19.
-[^5]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ* (Sjukdomen och boten). Svensk översättning av artikelförfattaren.
-[^6]: Koranen, al-Anbiyāʾ 21:104.
-[^7]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till 21:104.
-[^8]: Ibn Taymiyyah, *al-ʿUbūdiyyah* (Om tjänarskapet). Svensk översättning av artikelförfattaren.
-[^9]: Koranen, al-Sharḥ 94:5–6.
-[^10]: Koranen, Yūsuf 12:87.
+[^1]: Per Holmberg, Bo Gräslund, Olof Sundqvist och Henrik Williams, "The Rök Runestone and the End of the World", *Futhark* 9–10 (2018–2019, tryckt 2020), s. 7–38. Författarna understryker att många detaljer i texten fortfarande är oklara.
+[^2]: Bo Gräslund, "Fimbulvintern, Ragnarök och klimatkrisen år 536–537 e.Kr.", *Saga och sed* 2007. Se även Bo Gräslund och Neil Price, "Twilight of the gods? The 'dust veil event' of AD 536 in critical perspective", *Antiquity* 86, 2012. De tre vintrarna utan sommar beskrivs i Snorres Edda.
+[^3]: *Völuspá* 7–8 och 57–66, i Erik Brates översättning (*Eddan*, 1913). Brate kallar dem "guldbrädspelsbrickorna", på isländska *gullnar tǫflur*.
+[^4]: Esaias Tegnér, *Fritiofs saga* (1825), sista sången, "Försoningen".
+[^5]: Viktor Rydberg, *Undersökningar i germanisk mytologi*, del 1 (1886), i avsnittet om Mimers lund och Liv och Leiftraser. Här efter Rasmus B. Andersons engelska översättning, *Teutonic Mythology*, del 1.
+[^6]: *Vavtrudnesmål* 44–45, i Erik Brates översättning (*Eddan*, 1913).
+[^7]: IPCC, *Climate Change 2023: Synthesis Report*, Summary for Policymakers, B.1.
+[^8]: Günther Anders, *Endzeit und Zeitenende: Gedanken über die atomare Situation* (1972). På engelska i utdrag som "Apocalypse without Kingdom", *e-flux Journal* 97, 2019.
+[^9]: Harry Martinson, *Aniara: En revy om människan i tid och rum*, Bonniers, 1956.
+[^10]: Koranen, al-Takwīr 81:1–3.
+[^11]: Koranen, al-Raḥmān 55:27.
+[^12]: Koranen, al-Anbiyāʾ 21:104.
+[^13]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till 21:104 (5:382).
+[^14]: Koranen, Ibrāhīm 14:48.
+[^15]: Koranen, al-Maʿārij 70:19.
+[^16]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, kommentar till 70:19 (18:290).
+[^17]: Koranen, al-Maʿārij 70:20–21.
+[^18]: Koranen, al-Maʿārij 70:22–25.
+[^19]: Koranen, al-Maʿārij 70:27.
+[^20]: Ibn Qayyim al-Jawziyya, *al-Dāʾ wa-l-Dawāʾ* (Sjukdomen och boten), 1:123. Översättningen är gjord för den här texten.
+[^21]: Koranen, Yūsuf 12:47–49.
+[^22]: Koranen, Yūsuf 12:87.
+[^23]: Koranen, Yūsuf 12:88.
+[^24]: C.F. Broocman, citerad i Helmer Gustavson, *Rökstenen* (Svenska kulturminnen 23, Riksantikvarieämbetet, 1991), där också stenens öden beskrivs.

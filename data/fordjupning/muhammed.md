@@ -1,11 +1,11 @@
 ---
 title: "Profeten Muhammed: liv, källor och svensk rättspraxis"
 term: "Profeten Muhammed"
-description: "Muslimer hämtar vägledning i hur profeten Muhammed levde. För de lärda gäller det att avgöra vilka handlingar han avsåg att andra skulle följa och vilka som hörde till hans egna vanor."
+description: "Föräldralös köpman i Mecka, profet, make, domare och befälhavare. Muhammeds liv i tidsordning, vad muslimer följer i hans exempel och svar på de frågor som väcker mest kritik."
 seoDescription: "Vad källorna säger om Muhammed, hur de lärda avgränsat vad hos honom som binder, och hur svensk rätt har bedömt hans praxis."
 blurb: "Hur skiljer de lärda profetens personliga vanor från det han ville att andra skulle göra?"
 publishedAt: "2026-09-04T00:00:00Z"
-updatedAt: "2026-10-11T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "profeten muhammed"
   - "muhammed"
@@ -23,66 +23,55 @@ about:
     - "https://www.wikidata.org/wiki/Q9458"
 faq:
   - q: "Varför finns det ändå persiska och osmanska bilder av Muhammed?"
-    a: "Koranen innehåller inget uttryckligt bildförbud. De klassiska rättsskolorna härleder förbudet mot att avbilda levande varelser ur hadithlitteraturen, och på den grunden har bilder av Profeten ansetts otillåtna. Persiska och osmanska handskrifter från 1200-talet och framåt innehåller ändå bilder av honom, ofta med slöjat eller tomt ansikte."
+    a: "Bildförbudet bygger på hadither och följdes inte av alla konstnärer. Persiska och osmanska handskrifter från 1200-talet och framåt innehåller bilder av honom, ofta med slöja för ansiktet. De fyra rättsskolorna har ändå hållit fast vid att sådana bilder är otillåtna."
   - q: "Hur många hustrur hade Muhammed?"
-    a: "Under de tjugofem åren med Khadija var han gift bara med henne, och alla hans barn utom Ibrahim föddes i det äktenskapet. Efter hennes död gifte han sig enligt Ibn Hisham och Ibn Kathir flera gånger, och nio hustrur överlevde honom. Flera av äktenskapen var förbund med klaner och stammar. I Koranen 33:53 finns särskilda regler för hans hushåll, som inte gäller andra muslimer."
+    a: "Under de omkring tjugofem åren med Khadija var han gift bara med henne. Efter hennes död gifte han sig flera gånger, och nio hustrur överlevde honom. Koranen begränsar andra män till fyra hustrur men gav honom ett undantag i 33:50."
   - q: "Skiljer sig hadith från Koranen i auktoritet?"
-    a: "Ja. Koranen räknas ordagrant som Guds ord och är överförd genom massöverföring. Hadither är rapporter om vad Profeten sade och gjorde, graderade efter hur stark överföringskedjan är, från sahih till svag. För rättsskolorna är sunnan bindande som andra rättskälla, men en enskild hadith kan underkännas av källkritiska skäl. Det kan ingen koranvers."
+    a: "Ja. Koranen räknas ord för ord som Guds tal. En hadith är en berättelse om vad Muhammed sade eller gjorde, och de lärda har prövat hur säkert var och en är överförd. En säker hadith är bindande, men en enskild berättelse kan underkännas. Det kan ingen vers i Koranen."
   - q: "Vad menas med att Muhammed var analfabet?"
-    a: "Uttrycket kommer av al-ummi i Koranen 7:157, som traditionellt tolkas som att han varken kunde läsa eller skriva. I klassisk teologi används det som ett argument för att Koranen har gudomligt ursprung. Enligt en minoritetstolkning syftar ordet på den som saknar tidigare uppenbarad skrift."
+    a: "Koranen kallar honom al-ummi i 7:157, och de flesta kommentatorer förstår det så att han varken kunde läsa eller skriva. Muslimer ser det som ett tecken på att han inte kan ha hämtat Koranen ur andra böcker."
   - q: "Finns Ibn Hishams biografi över Muhammed på svenska?"
-    a: "Någon svensk utgåva är inte känd. Den som vill läsa den klassiska levnadsteckningen är därför hänvisad till engelska, tyska eller franska utgåvor, medan Koranen har funnits på svenska sedan 1843."
+    a: "Nej, ingen svensk översättning är känd. På engelska finns Alfred Guillaumes översättning The Life of Muhammad från 1955. Den mest kända biografin på svenska är Tor Andræs Muhammed: hans liv och hans tro från 1930."
   - q: "Vad hände med trosfridsbrottet i svensk rätt?"
-    a: "Hädelsebrottet gjordes 1949 om till brott mot trosfrid och kom då att omfatta även andra religioner än kristendomen. Det avskaffades helt genom proposition 1970:125, eftersom ett särskilt skydd för religionen inte ansågs motivera inskränkningar i yttrandefriheten. Sedan dess prövas angrepp på religiösa gestalter i Sverige enligt reglerna om hets mot folkgrupp."
+    a: "Hädelsebrottet gjordes 1949 om till brott mot trosfrid, som gällde alla religioner. Det avskaffades 1970. Sedan dess kan ett angrepp på en religiös gestalt bara straffas om det också är hets mot folkgrupp eller något annat brott."
 sources:
+  - name: "Koranen, Knut Bernström, Koranens budskap (1998)"
   - name: "Koranen, al-Ahzab 33:21"
     url: "https://quran.com/33/21?translations=48"
   - name: "Koranen, al-Ahzab 33:40"
     url: "https://quran.com/33/40?translations=48"
   - name: "Koranen, al-Kahf 18:110"
     url: "https://quran.com/18/110?translations=48"
-  - name: "Koranen, Al Imran 3:159"
-    url: "https://quran.com/3/159?translations=48"
-  - name: "Koranen, al-Anbiya 21:107"
-    url: "https://quran.com/21/107?translations=48"
-  - name: "Koranen, al-Balad 90:13 (frigivningen som gottgörelse)"
+  - name: "Koranen, al-Balad 90:13"
     url: "https://quran.com/90/13?translations=48"
-  - name: "Arbetsdomstolen, AD 2018 nr 51 (handskakningsdomen)"
-    url: "https://lagen.nu/dom/ad/2018:51"
-  - name: "Göran Lambertz, Bränna Koranen är hets mot folkgrupp, Svensk Juristtidning 2023 s. 312"
-    url: "https://svjt.se/svjt/2023/312"
-  - name: "SVT Nyheter: Muhammedhund inte hets mot folkgrupp (JK:s beslut 2007)"
-    url: "https://www.svt.se/nyheter/lokalt/orebro/muhammedhund-inte-hets-mot-folkgrupp"
-  - name: "SVT Nyheter: Domen efter koranbränningarna i Stockholm, 3 februari 2025"
-    url: "https://www.svt.se/nyheter/lokalt/stockholm/nu-faller-domen-efter-koranbranningar-i-stockholm"
-  - name: "SVT Nyheter: Jomshof (SD) i blåsväder efter uttalande om islam"
-    url: "https://www.svt.se/nyheter/jomshof-sd-i-blasvader-efter-uttalande-om-islam"
-  - name: "Regeringen.se: Säkerhetspolisen har beslutat om höjd terrorhotnivå"
-    url: "https://www.regeringen.se/artiklar/2023/08/sakerhetspolisen-har-beslutat-om-hojd-terrorhotniva/"
-  - name: "Sveriges kristna råd: gemensamt uttalande med anledning av Muhammedbilderna, 10 februari 2006"
-    url: "https://www.skr.org/svenska-muslimer-och-kristna-i-gemensamt-uttalande-med-anledning-av-muhammedbilderna/"
-  - name: "MUCF: Trossamfund, antal betjänade (2024)"
-    url: "https://www.mucf.se/rapporter-och-statistik/trossamfund-antal-betjanade"
-  - name: "Skolverket, kursplan i religionskunskap, grundskolan"
-    url: "https://syllabuswebb.skolverket.se/compulsorycw/jsp/subject.htm?subjectCode=GRGRREL01&tos=gr"
-  - name: "Svenskt översättarlexikon: Svenska Koranöversättningar"
-    url: "https://litteraturbanken.se/%C3%B6vers%C3%A4ttarlexikon/artiklar/Svenska_Koran%C3%B6vers%C3%A4ttningar"
+  - name: "Ibn Hisham, al-Sira al-nabawiyya (bearbetning av Ibn Ishaq)"
+  - name: "Sahih al-Bukhari"
+  - name: "Sahih Muslim"
+  - name: "Sunan Abi Dawud nr 4406 och Sunan al-Tirmidhi 4:144–145, om Banu Qurayza"
+  - name: "Ibn al-Qayyim, Zad al-maʿad"
+  - name: "Ibn Kathir, al-Bidaya wa-l-nihaya"
+  - name: "al-Dhahabi, Siyar aʿlam al-nubala"
+  - name: "al-Nawawi, al-Minhaj sharh Sahih Muslim"
+  - name: "Ibn Taymiyya, al-Tawba, Minhaj al-sunna al-nabawiyya och Iqtida al-sirat al-mustaqim"
+  - name: "Patricia Crone, What do we actually know about Mohammed? (openDemocracy, 2008)"
+    url: "https://www.opendemocracy.net/en/mohammed_3866jsp/"
+  - name: "Tomas presbytern, Krönikan från år 640, i A. Palmer, The Seventh Century in the West-Syrian Chronicles (Liverpool University Press 1993), s. 18–19"
+  - name: "W. N. Arafat, New Light on the Story of Banu Qurayza and the Jews of Medina, Journal of the Royal Asiatic Society 1976"
+    url: "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/new-light-on-the-story-of-banu-qurayza-and-the-jews-of-medina/A58B7CE9831C07049AF0D212B472DD44"
+  - name: "M. J. Kister, The Massacre of the Banu Qurayza, Jerusalem Studies in Arabic and Islam 8 (1986)"
   - name: "New Lines Magazine: Why Scholars of Islam Disagree About the Age of the Prophet Muhammad's Youngest Wife"
     url: "https://newlinesmag.com/essays/why-scholars-of-islam-disagree-about-the-age-of-the-prophet-muhammads-youngest-wife/"
   - name: "Yaqeen Institute: The Age of Aisha (ra): Rejecting Historical Revisionism and Modernist Presumptions"
     url: "https://yaqeeninstitute.org/read/paper/the-age-of-aisha-ra-rejecting-historical-revisionism-and-modernist-presumptions"
   - name: "MANA: To Mawlid or Not to Mawlid"
     url: "https://manajustice.org/to-mawlid-or-not-to-mawlid/"
-  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab, kapitlet om besök vid Profetens grav"
-  - name: "Ibn Taymiyya, al-Tawba, avsnittet om ofelbarheten (isma)"
-  - name: "Ibn al-Qayyim, Zad al-maad, avsnittet om Profetens karaktärsdrag"
-  - name: "Ibn Hisham, al-Sira al-nabawiyya (recension av Ibn Ishaq)"
-  - name: "al-Dhahabi, Siyar alam al-nubala"
-  - name: "Ibn Kathir, al-Bidaya wa-l-nihaya"
-  - name: "Ibn Taymiyya, al-Wasiyya al-kubra"
-  - name: "Ibn Taymiyya, Minhaj al-sunna al-nabawiyya"
-  - name: "Ibn al-Jawzi, Sifat al-safwa"
-  - name: "Sean W. Anthony, Muhammad and the Empires of Faith, University of California Press 2020"
+  - name: "Mawlid, engelskspråkiga Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Mawlid"
+  - name: "Prop. 1970:125 (trosfridsbrottets avskaffande)"
+  - name: "SVT Nyheter: Muhammedhund inte hets mot folkgrupp (JK:s beslut 2007)"
+    url: "https://www.svt.se/nyheter/lokalt/orebro/muhammedhund-inte-hets-mot-folkgrupp"
+  - name: "Arbetsdomstolen, AD 2018 nr 51 (handskakningsdomen)"
+    url: "https://lagen.nu/dom/ad/2018:51"
   - name: "Bild: Mecka omkring 1880. Foto Muhammad Sadiq Bey, Khalili Collections, licens CC BY-SA 3.0, beskuren"
     url: "https://commons.wikimedia.org/wiki/File:Edited_Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_arc.pp_0211.02-Photo_of_Mecca_by_Muhammad_Sadiq_Bey_ca.1880-ccbysa3.0.png"
 related:
@@ -99,170 +88,173 @@ essays:
   - "domaren-utan-svard"
 ---
 
-**Profeten Muhammed** (omkring 570–632) är islams profet och Guds siste sändebud. Han tog emot Koranen och ledde det första muslimska samhället, i Medina, och hans ord, handlingar och tysta godkännanden är islams andra rättskälla efter Koranen.
+**Profeten Muhammed** (omkring 570–632) är enligt islam den siste av Guds profeter. Han växte upp som föräldralös i handelsstaden Mecka. Från fyrtio års ålder tog han emot Koranen, och under sina sista tio år ledde han det första muslimska samhället, i Medina.
 
-Striden om honom gäller sällan om han har funnits, utan hur långt hans föredöme sträcker sig. De muslimska lärda har länge och ingående diskuterat vilka av hans handlingar som var lagstiftande och vilka som bara var en människas vanor. De har också tvistat om hans felfrihet omfattade vardagliga förbiseenden, och om ett årligt firande av hans födelsedag är en from sedvänja eller en otillåten nyhet. I frågan om vad hos honom som är bindande och i frågan om mawlid går skiljelinjerna tvärs igenom de fyra klassiska rättsskolorna, och båda frågorna har varit öppna i åttahundra år.
+Han var köpman, make, far, domare och befälhavare. Muslimer ser hans liv som ett föredöme. Därför har de bevarat berättelser om hans krig och predikningar, men också om hur han åt, vad han gjorde hemma och hur han sörjde sin son.
 
-I Sverige ställs frågan annorlunda. Sedan trosfridsbrottet upphörde att gälla 1971 finns inget svenskt lagrum som skyddar en religiös gestalt mot förolämpning. Konflikterna om Muhammed prövas därför antingen som hets mot folkgrupp, ett brott som skyddar grupper av människor och inte läror, eller enligt diskrimineringslagen. Närmast frågan om hans föredöme kom ett arbetsrättsligt mål. När Arbetsdomstolen 2018 avgjorde vad som räknas som en skyddad religionsmanifestation återgav den en sakkunnigutsaga om Profetens praxis.
+## Från föräldralös till profet
 
-## Namnet Muhammed och titlarna nabi och rasul
+Muhammeds far dog före hans födelse. Modern dog när han var sex år och farfadern två år senare, och sedan växte han upp hos sin farbror Abu Talib.[^1] Koranen påminner honom om det: "Fann Han dig inte faderlös och gav dig ett hem?"[^2]
 
-Namnet Muhammed kommer av den arabiska roten h-m-d, som har med lov och pris att göra, och betyder ungefär den mycket prisade. Till samma rot hör *hamd* i Koranens öppningsvers, gudsnamnet al-Hamīd, den prisvärde, och namnformen Ahmad, som förekommer i Koranen 61:6. Han har också två titlar, som den klassiska teologin håller isär. *Nabī*, profet, är den som får budskap från Gud, och ordet hör samman med *nabaʾ*, underrättelse. *Rasūl*, sändebud, är den som sänds med ett uppdrag, en *risāla*. De lärda har i allmänhet ansett att varje sändebud är profet men inte varje profet sändebud, eftersom sändebudet kommer med en ny lag eller skrift.
+Khadija, en förmögen kvinna i Mecka, anlitade honom för en handelsresa till Syrien. Hans ärlighet gjorde intryck på henne, och hon friade själv. Han ska ha varit tjugofem år. Så länge hon levde tog han ingen annan hustru, och hon var mor till alla hans barn utom sonen Ibrahim.[^3]
 
-Namnet Muhammed förekommer på fyra ställen i Koranen, Ahmad på ett. På ett av de fyra får han också den titel som avslutar profetraden: *khātam al-nabiyyīn*, profeternas insegel.[^1] Före kallelsen var han i Mecka känd som al-Amīn, den pålitlige, eftersom han enligt Ibn Ishaq var främst i sitt folk i heder, sannfärdigast i tal och störst i tålamod.[^2] Hans *kunya*, faderstiteln efter den äldste sonen, var Abū al-Qāsim.
-
-Koranen 33:56 uppmanar de troende att be om välsignelse över Profeten. Därifrån kommer den fasta frasen *sallā llāhu ʿalayhi wa-sallam*, Guds frid och välsignelse över honom, som i arabiska tryck skrivs ut varje gång han nämns. Några andra begrepp återkommer i hela litteraturen om honom: *sunna*, den upptrampade vägen, *hadīth*, den enskilda rapporten, *sīra*, levnadsteckningen, *shamāʾil*, de yttre och inre karaktärsdragen, och *mawlid*, både födelsen och firandet av den.
-
-## Koranens och hadithens bild av Muhammed
-
-Koranen talar om Muhammed långt oftare än den namnger honom. Den vers som är avgörande för hans ställning som norm står i sura 33:
-
-> I GUDS Sändebud har ni ett gott föredöme för alla som [med bävan och hopp] ser fram mot [mötet med] Gud och den Yttersta dagen och som ständigt har Gud för ögonen.[^3]
-
-Nitton verser längre fram kommer den vers som avslutar profetraden:
-
-> Troende! Muhammad är inte fader till någon av era män. Han är Guds Sändebud och Profetlängdens Sigill. Gud har kunskap om allt.[^4]
-
-En tredje vers har den klassiska teologin läst som en spärr mot överdriven vördnad. I den åläggs Profeten att säga om sig själv:
-
-> Säg: "Jag är bara en vanlig människa som ni. Genom uppenbarelsen vet jag att er Gud är den Ende Guden. Var och en som med hopp ser fram mot mötet med sin Herre skall [sträva efter att] leva ett gott och rättskaffens liv och att inte göra någon delaktig av den dyrkan som han ägnar sin Herre!"[^5]
-
-De övriga verserna om Muhammed rör sig mellan dessa poler. Han är sänd som en nåd åt alla folk, hans karaktär prisas och han beskrivs som mån om de troende och full av kärlek till dem.[^6] Den vers som gör sunnan till rättskälla står i sura 59: de troende ska ta emot vad Sändebudet ger dem och avstå från det han förbjuder dem.[^7]
-
-Det mesta som är känt om honom kommer ändå inte från Koranen utan från tre andra slags texter. I hadithsamlingarna är rapporterna ordnade efter ämne och graderade efter hur stark överföringskedjan är. Som de strängast prövade räknas al-Bukharis och Muslims samlingar från 800-talet. Levnadsteckningen, *sīra*, går tillbaka på Muhammad ibn Ishaq, död omkring 767, vars verk är bevarat i Ibn Hishams bearbetning från 800-talet. Till den kommer al-Waqidi, Ibn Saʿd och al-Tabari.[^8] Avståndet i tid är stort, och det tas upp som en invändning i sista avsnittet.
-
-Den tredje gruppen är *shamāʾil*, uppgifterna om hans utseende och vardag. Al-Dhahabi återger flera sådana. När Profeten dog var hans brynja pantsatt hos en jude mot korn. Han åt kött, fastade och bröt fastan, sov, använde parfym, åt det som fanns och klädde sig i det som fanns utan krus, och han bar en silverring på höger hand med inskriptionen Muhammed Guds sändebud.[^9] När Aisha fick frågan hur han var svarade hon att hans karaktär var Koranen.[^10] Al-Tirmidhi samlade på 800-talet uppgifter av det slaget i ett eget verk, och genren har haft egna kommentatorer ända in på 1900-talet.
-
-## De lärda om Muhammeds sunna, felfrihet och mawlid
-
-I läran om rättskällorna kommer sunnan näst efter Koranen, före samstämmigheten och analogislutet. Att samstämmigheten är giltig härleder Ibn Taymiyya ur att profetraden är avslutad. Eftersom Muhammed är inseglet och ingen profet kommer efter honom bevarade Gud hans samfund från att enas om villfarelse, och därför är samstämmigheten ett giltigt bevis på samma sätt som Boken och sunnan är det.[^11]
-
-Sunnan delas in i tre slag: det han sade, det han gjorde och det han lät passera utan invändning. Den avgörande gränsen går bland det han gjorde. Rättsteoretikerna skiljer mellan handlingar som var lagstiftande och sådana som var mänskliga vanor, *jibilliyya*, till exempel hur han satt, vilken mat han föredrog och att han färgade sitt hår. De flesta har ansett att vanorna på sin höjd är rekommenderade, aldrig obligatoriska. Svaren på hur långt föredömet sträcker sig har ändå gått isär. Längst går Ibn al-Qayyim, hanbaliten som annars hör till dem som varnar för överdriven vördnad. Att följa Sändebudet är enligt hans framställning i *Madārij al-sālikīn* att anta hans seder både i det yttre och i det inre och att låta hans dom gälla på båda områdena, alltså inte bara där lagen uttryckligen reglerar något.[^12]
-
-Felfriheten, *ʿisma*, har de lärda däremot velat avgränsa. Ibn Taymiyya skriver att alla muslimernas företrädare och religionens ledare är eniga om att ingen efter Guds sändebud är ofelbar eller bevarad, varken från synder eller från felsteg, och att somligt kan tas emot och somligt förkastas av varje människas ord utom Sändebudets.[^13] Han förklarar också vad det betyder att profeterna själva är bevarade: inte att de aldrig felade, utan att de aldrig blev kvar i felet.[^14] Här går skiljelinjen mot tolvimamsläran, som utsträcker felfriheten till de tolv imamerna. När den klassiska hållningen avvisar det grundar den sig på texten själv. Profeten glömde i bönen, och ur det förbiseendet härleder rättsskolorna de extra nedfallen vid glömska, *sujūd al-sahw*. Malik, Abu Hanifa och Ahmad ålägger den som har räknat fel på böneställningarna att göra dem, medan al-Shafii håller dem för sunna. Om Profeten aldrig kunde glömma skulle en av bönens egna regler förlora sin grund.
-
-Striden om *mawlid* har varit lika hård, och den har helt förts inom de fyra rättsskolornas krets. Ibn Taymiyya räknade det årliga firandet av Profetens födelsedag som en otillåten nyhet, med argumentet att en god handling kräver textstöd. Senare forskning har visat att hans hållning är mer sammansatt än både anhängare och motståndare brukar återge den. Bland dem som godtog former av mawlid fanns shafiiterna al-Suyuti och Ibn Hajar al-ʿAsqalani.[^15] Motståndarnas starkaste argument är snarare historiskt än formellt. Följeslagarna älskade och hedrade honom mer än senare generationer har gjort, och ändå inrättade de ingen årlig högtid.
-
-Samma oenighet gäller besöket vid graven i Medina. Al-Nawawi föreskriver ordagrant vad besökaren ska säga, utan att höja rösten, medan Ibn Taymiyya ifrågasatte resor som görs för gravens skull. Också bildfrågan hör hit. Koranen innehåller inget uttryckligt bildförbud. Rättsskolorna härleder förbudet ur hadithlitteraturen, som fördömer dem som avbildar levande varelser, och alla fyra har hållit fast vid att bilder av Profeten faller under det.
-
-De som nämns här hörde till olika rättsskolor. Ibn Taymiyya och Ibn al-Qayyim var hanbaliter, al-Nawawi, Ibn Hajar al-ʿAsqalani och al-Suyuti shafiiter.
-
-## Muhammeds liv och eftermäle från 570 till i dag
-
-Ibn Ishaq daterar födelsen till en måndag, den tolfte natten av månaden rabīʿ al-awwal, under Elefantens år.[^16] Det är det datum då mawlid firas. Fadern dog innan han föddes och modern under hans barndom, och i 93:6 påminns han om att Gud fann honom faderlös och gav honom skydd. Vid tjugofem års ålder gifte han sig med köpmannen Khadija bint Khuwaylid, som först hade anlitat honom för sina handelsresor och sedan själv friade. Han gav henne tjugo unga kamelston i brudgåva och tog ingen annan hustru så länge hon levde. Alla hans barn utom Ibrahim föddes i det äktenskapet.[^17]
+I Mecka kallades han al-Amin, den pålitlige. När stadens klaner byggde om Kaba blev de oense om vem som skulle få sätta den svarta stenen på plats, och det var nära att de tog till vapen. De enades om att den som först kom in på gården skulle avgöra saken. In kom Muhammed. Han lade stenen på ett tygstycke, lät varje klan hålla i en kant och satte sedan själv dit den.[^4]
 
 ![Sepiapanorama över en tätbebyggd stad i en dal mellan kala berg; i förgrunden en stor gård med pelargångar och Kaba i mitten.](../../apps/web/src/assets/images/inline/mecka-1880-panorama-sadiq-bey.webp "Mecka omkring 1880 i Muhammad Sadiq Beys panorama: staden i dalen kring helgedomen.")
 
-Kallelsen kom omkring 610 i grottan på Hira. Motståndet i Mecka hårdnade, och en grupp följeslagare sökte skydd i Abessinien. Omkring 619 dog både Khadija och farbrodern Abu Talib, under det år som traditionen kallar sorgens år.[^18] År 622 utvandrade han till Medina, och den händelsen är utgångspunkten för den islamiska tideräkningen. I Medina blev han samtidigt lagstiftare, domare och militär ledare. Under de tio åren där utkämpades slagen vid Badr och Uhud och slaget vid skyttegraven, och 628 slöts fördraget i Hudaybiyya. Mecka intogs 630. Efter slaget vid Hunayn samma år kom Hawazins delegation och bad om sina fångar, och Profeten svarade att det som tillhörde honom och ʿAbd al-Muttalibs söner var deras.[^19] Han dog i Medina den 8 juni 632, i Aishas hus. Hon berättar att hon höll hans hand och läste bönen över den, och att han drog den ur hennes och sade: Herre, förlåt mig och förena mig med det högsta sällskapet.[^20]
+Omkring år 610 hade han dragit sig undan till en grotta på berget Hira när ängeln Gabriel enligt traditionen kom till honom med [de första orden ur Koranen](/svar/forsta-uppenbarelsen/). Han kom hem skakande och bad Khadija svepa in honom. Han var rädd för vad som höll på att hända honom. "Nej, vid Gud", sade hon. "Gud skulle aldrig förödmjuka dig. Du håller ihop släkten, bär de svagas bördor, ger åt den som ingenting har, tar väl emot gäster och hjälper den som drabbas av olycka."[^5] Hon blev den första som trodde på honom.
 
-Under 800-talet fick hadithlitteraturen sin klassiska form. Det årliga mawlid-firandet växte fram i det fatimidiska Kairo och fick sedan bred spridning från Irbil i början av 1200-talet. Under samma århundrade började Profeten avbildas i persiska och senare i osmanska handskrifter, ofta med slöjat eller tomt ansikte eller omgiven av en flammande gloria. Konsthistorikern Christiane Gruber har dokumenterat en stor mängd sådana bilder. Att de finns upphäver inte de lärdas hållning. Det slöjade ansiktet är i sig ett spår av den press som förbudet satte på hovets konstnärer.
+Muhammed förkunnade att det bara finns en Gud och att de döda ska uppstå och dömas. Hans egen stam, Quraysh, styrde Mecka och vakade över gudabilderna vid Kaba, och motståndet hårdnade. Värst drabbades de muslimer som inte hade någon som skyddade dem. Slaven Bilal lades på rygg i middagshettan med ett stenblock på bröstet och uppmanades att överge Muhammed. "En, en", svarade han.[^6] Omkring åttio män, flera med sina familjer, flydde till det kristna Abessinien, där kungen gav dem en fristad.[^7]
 
-Politiseringen är modern. Hållpunkter i den svenska och europeiska konflikten om Profeten är dödsdomen mot Salman Rushdie 1989, Jyllands-Postens tolv teckningar den 30 september 2005, Lars Vilks rondellhund 2007, morden på Charlie Hebdos redaktion den 7 januari 2015 och koranbränningarna på svenska gator sommaren 2023.
+Omkring år 619 dog både Khadija och Abu Talib. Farbrodern hade aldrig blivit muslim, men han hade beskyddat Muhammed mot resten av stammen. Till åren före utvandringen hör också nattresan. Koranen berättar att Gud på en natt förde honom från Mecka till "den fjärran böneplatsen", som muslimer förlägger till Jerusalem.[^8]
 
-## Profeten Muhammed i svensk rätt och svensk offentlighet
+## Medina
 
-Hädelse har inte varit straffbart i Sverige på drygt femtio år. Hädelsebrottet skrevs 1949 om till brott mot trosfrid och kom då att omfatta även andra religioner än kristendomen, och det avskaffades helt genom proposition 1970:125. Ett särskilt skydd för religionen ansågs inte motivera inskränkningar i yttrandefriheten. Ett angrepp på Profeten prövas därför i Sverige som ett möjligt angrepp på en grupp människor.
+År 622 planerade ledarna i Mecka att döda honom. Hans unge kusin Ali lade sig i hans säng för att lura dem, och Muhammed kom undan tillsammans med vännen Abu Bakr. De gömde sig i en grotta medan förföljarna sökte utanför. Abu Bakr sade att de skulle bli upptäckta om någon såg ned mot sina fötter. "Vad tror du om två som har Gud som den tredje?" svarade Muhammed.[^9] Utvandringen till Medina, [hijra](/svar/vad-var-hijra/), är utgångspunkten för den islamiska tideräkningen.
 
-Den 20 september 2007 beslutade justitiekanslern Göran Lambertz att inte väcka åtal mot Nerikes Allehanda för publiceringen av Vilks teckning. Bland anmälarna fanns Sveriges Muslimska Förbund och Förenade Islamiska Föreningar i Sverige. Många troende muslimer uppfattade särskilt teckningen som stötande, men enligt beslutet kunde innehållet inte anses gå utöver vad som är tillåtet i tryckfrihetsrättslig mening.[^21] Sexton år senare kom samme jurist till en annan slutsats, i en fråga som hör under brottsbalken. I Svensk Juristtidning 2023 hävdar Lambertz att det normalt är hets mot folkgrupp att offentligt bränna Koranen. Han stöder sig på lagtext och förarbeten och på sex avgöranden från Högsta domstolen som han menar inte talar emot slutsatsen, bland dem NJA 1982 s. 128, NJA 2005 s. 805 och NJA 2020 s. 1083.[^22]
+I Medina blev han ledare för hela staden. Ett avtal som Ibn Ishaq återger band samman utvandrarna, medinaborna och de judiska klanerna till försvar av staden. "Judarna har sin religion och muslimerna sin", heter det där.[^10]
 
-Det är inte bara tiden som skiljer de två ställningstagandena åt. Det första gällde en teckning i periodisk skrift och prövades enligt tryckfrihetsförordningen, där justitiekanslern är ensam åklagare och missaktningsrekvisitet enligt instruktionen ska läsas restriktivt. Det andra gäller handlingar på gatan, som prövas enligt brottsbalkens sextonde kapitel i den vanliga straffprocessen. Lambertz kan alltså ha hållit fast vid sin syn på tryckta bilder men ändrat uppfattning om handlingar.
+Kriget med Mecka fortsatte i flera år. Vid Badr år 624 besegrade drygt trehundra muslimer en här som var omkring tre gånger så stor. Året därpå förlorade de vid berget Uhud. Muhammed sårades i ansiktet, och hans dotter Fatima fick stilla blodet med aska från en bränd matta.[^11] År 627 belägrade tio tusen man Medina, men muslimerna hade grävt ett dike runt den öppna sidan av staden, och hären gav upp.
 
-Rättstillämpningen har rört sig åt det senare hållet. Den 3 februari 2025 dömde Stockholms tingsrätt Salwan Najem för hets mot folkgrupp i fyra fall till villkorlig dom och dagsböter. Enligt rätten hade han gått längre än saklig debatt och kritik. Det finns ett brett utrymme att kritiskt diskutera religion, menade rätten, men inte att säga vad som helst. Åtalet mot den medåtalade Salwan Momika lades ned sedan han hade skjutits till döds i Södertälje den 29 januari 2025, kort innan domen skulle ha meddelats. Domen mot Najem överklagades, och den 7 november 2025 fastställde Svea hovrätt ansvaret för hets mot folkgrupp i fyra fall men bestämde påföljden till enbart dagsböter.[^23]
+Året efter ville Muhammed vallfärda till Mecka men stoppades vid Hudaybiyya utanför staden. Meckaborna gick med på en vapenvila men vägrade skriva under ett avtal där han kallades Guds sändebud. Ali, som förde pennan, ville inte stryka orden. Då lät Muhammed skriva "Muhammed, Abdullahs son" i stället.[^12] Muslimerna skulle vända hem utan att ha vallfärdat, och den som blev muslim i Mecka och tog sig till Medina skulle skickas tillbaka. Umar tyckte att villkoren var förnedrande och frågade varför de skulle gå med på dem när de hade rätt.[^13]
 
-I augusti 2023 höjde Säkerhetspolisen terrorhotnivån från tre till fyra på en femgradig skala, med bedömningen att Sverige hade gått från "legitimt mål" till "prioriterat mål". I maj 2025 sänktes nivån till tre igen.[^24]
+## Mecka intas och Muhammed dör
 
-Det rättsfall som ligger närmast Profetens egen praxis kommer ändå från arbetsrätten. I AD 2018 nr 51, meddelad den 15 augusti 2018, prövade Arbetsdomstolen Diskrimineringsombudsmannens talan mot Almega Tjänsteföretagen och Semantix Tolkjouren. En arbetsgivare hade avbrutit en anställningsintervju sedan den arbetssökande avböjt att ta en manlig företrädare för företaget i hand. Domskälen återger en sakkunnig, som förklarade att tolkningen utgår från olika rättskällor, främst Koranen och profettraditionen, och att Profeten enligt vissa källor inte skakade hand med kvinnorna. Domstolen tog inte ställning till vad Profeten faktiskt gjorde, och sunnan blev inte svensk rätt. Den fann i stället att handlandet hade så nära och direkt koppling till en religiös trosuppfattning att det är en skyddad religionsmanifestation enligt Europakonventionens artikel 9. Bolaget dömdes för indirekt diskriminering till 40 000 kronor i diskrimineringsersättning.[^25] Att avstå från handslag fick alltså skydd som religionsutövning, och en uppgift om vad Profeten gjorde kom att stå i domskälen från en svensk sista instans.
+Två år senare bröt en av Meckas bundsförvanter vapenvilan. Muhammed tågade då mot Mecka med tio tusen man, och staden gav sig nästan utan strid. Han gick fram till Kaba och stötte omkull de 360 gudabilderna med en stav.[^14] "Vad tror ni att jag ska göra med er?" frågade han invånarna, som hade drivit bort honom åtta år tidigare. De svarade att de väntade sig gott av en ädel släkting. "Gå, ni är fria", sade han enligt Ibn Ishaq.[^15]
 
-Den 27 juli 2023 beskrev Richard Jomshof, ordförande i riksdagens justitieutskott, islam som grundad av "krigsherren, massmördaren, slavhandlaren och rövaren Muhammed". Morgan Johansson krävde hans avgång och kallade det hatpropaganda, medan Magdalena Andersson och Gulan Avci kritiserade uttalandet i andra ordalag.[^26] Mindre känt är ett uttalande från den 10 februari 2006. Där tog Sveriges Muslimska Råd och Svenska Islamiska Samfundet tillsammans med Sveriges kristna råds presidium avstånd både från publiceringen av karikatyrerna och från våldet som de utlöste. Man får inte, hette det, låta de krafter som vill skapa polarisering mellan religioner och folk få framgång.[^27]
+Strax därpå besegrade han stammen Hawazin vid Hunayn. Stammens män blev sedan muslimer och kom för att be om sina tillfångatagna anhöriga och sin egendom. Muhammed sade att de bara kunde få det ena, och de valde de anhöriga. Han bad sina följeslagare att släppa fångarna, och det gjorde de.[^16]
 
-Hur många muslimer det finns i Sverige går inte att fastställa, eftersom landet inte har fört någon religionsstatistik sedan folkräkningen 1930. Enligt den statliga statistiken över trossamfund för redovisningsåret 2024 betjänar de bidragsberättigade muslimska samfunden sammanlagt 203 663 personer, av 844 694 i samtliga samfund. Måttet avser medlemskap och regelbundet deltagande och ligger till grund för bidragen, men det säger ingenting om antalet muslimer.[^28] Pew Research Center uppskattade befolkningen med muslimsk bakgrund till omkring 810 000 vid mitten av 2016, och SOM-institutet fann omkring 260 000 självidentifierade muslimer 2019. De tre talen mäter olika saker och kan inte jämföras med varandra.
+I mars 632 ledde han vallfärden till Mecka och talade till folket. "Lyssna på mig, för jag vet inte om jag får möta er här igen efter i år", började han. Ingen av dem fick ta en annans liv eller egendom, sade han. Alla ränteskulder ströks, och han började med dem som andra hade till hans egen farbror al-Abbas.[^17]
 
-I Skolverkets kursplan i religionskunskap nämns Muhammed inte vid namn i någon årskurs. Inte heller Jesus eller Buddha förekommer, för det centrala innehållet namnger ingen religionsstiftare. Det är uppbyggt efter teman, inte efter personer, och tar upp högtider, symboler och berättelser, ritualer och heliga rum och centrala tankegångar inom kristendom, islam och judendom.[^29]
+Tre månader senare insjuknade han i feber. Han dog i Medina i juni 632, i Aishas hus och med huvudet mot hennes bröst. "Gud, förlåt mig, förbarma dig över mig och förena mig med det högsta sällskapet", hörde hon honom säga.[^18] Umar vägrade tro att han var död. Då talade Abu Bakr till folket: "Den som dyrkade Muhammed ska veta att Muhammed är död. Den som dyrkar Gud ska veta att Gud lever och inte dör."[^19] Abu Bakr blev den förste av [de fyra rättledda kaliferna](/svar/de-rattledda-kaliferna/).
 
-Den vardagliga sidan når nästan aldrig den svenska offentligheten. I svenska moskéer och muslimska hem möter man Profeten framför allt i den välsignelseformel som 33:56 föreskriver, i levnadsteckningen, som läses som fromhetslitteratur, och, hos dem som firar mawlid, vid sammankomsterna kring hans födelse. Inget av detta har fått något större utrymme i svensk press eller forskning, där han i stället förekommer i domstolsreferat och hotbildsbedömningar.
+## Hur Muhammed levde hemma
 
-## Bilden av Muhammed i 1800-talets litteratur på svenska
+Aisha fick en gång frågan vad han gjorde hemma. "Han hjälpte till med sysslorna", sade hon, "och när det var dags för bön gick han till bönen."[^20] Han lagade sina sandaler själv.[^21] Hon såg honom aldrig slå en kvinna eller en tjänare.[^22] Hans karaktär var Koranen, sade hon.[^23]
 
-Koranen kom sent på svenska. Fredrik Crusenstolpes fullständiga översättning gavs ut 1843 och följdes av Carl Johannes Tornbergs 1873–1874 och Karl Vilhelm Zetterstéens 1917. Åke Ohlmarks parafraserade valda delar 1961, och 1998 utkom Mohammed Knut Bernströms *Koranens budskap*, som i dag är standardtexten. I facklitteraturen beskrivs den som en tolkning byggd på Muhammad Asads engelska *The Message of the Qurʾān* från 1980, vars kommentar återges bearbetad.[^30] Den som på svenska läser Koranens verser om Muhammed möter dem alltså genom en modernistisk 1900-talskommentar. Någon svensk översättning av Ibn Hishams levnadsteckning finns inte förtecknad i Svenskt översättarlexikons genomgång av svenska koranöversättningar och angränsande verk.
+Hans son Ibrahim dog som liten. Muhammed höll honom i famnen och grät. En av hans vänner blev förvånad. "Ögat gråter och hjärtat sörjer", sade Muhammed, "men vi säger bara det som vår Herre är nöjd med."[^24]
 
-I 1800-talets svenskspråkiga litteratur var religionsstiftaren en typ och ingen person. Den finlandssvenske Zacharias Topelius skriver i *Stjärnornas kungabarn*:
+Rik blev han aldrig. När han dog låg hans brynja i pant hos en jude för trettio mått korn.[^25]
 
-> Här uppstå religionsstiftarne, profeterne, despoterne; här följa dem tallösa hjordar af blinde anhängare, hvilka i nästa generation förströs utan spår för att lämna plats åt en ny beundran.
-> — Zacharias Topelius, *Stjärnornas kungabarn*
+Efter Khadijas död gifte han sig flera gånger, och nio hustrur överlevde honom.[^26] Koranen begränsar andra män till fyra men gav honom ett undantag.[^27] Alla hans hustrur utom Aisha hade varit gifta tidigare.[^28] Flera av äktenskapen band honom till viktiga familjer och stammar. Aisha var dotter till Abu Bakr och Hafsa till Umar, de två män som skulle bli kalifer efter honom.
 
-Topelius nämner ingen vid namn utan beskriver Österlandet som sådant. Av sådana texter kunde en svensk läsare på 1800-talet bilda sig en uppfattning om vad en profet i öknen var för slags figur. Också i den akademiska religionshistorien fanns ett tomrum. Nathan Söderblom, ärkebiskop och lärare för flera av de svenska orientalisterna, räknar i *Uppenbarelse* upp de religiösa gestalter som han ser som tänkare:
+## Vad muslimer följer: sunna
 
-> Många religiösa stormän hafva varit tänkare, logiker, kritiker, forskare — Origenes, Augustinus, Pascal, Kierkegaard och många andra.
-> — Nathan Söderblom, *Uppenbarelse*
+> I GUDS Sändebud har ni ett gott föredöme för alla som [med bävan och hopp] ser fram mot [mötet med] Gud och den Yttersta dagen och som ständigt har Gud för ögonen.[^29]
 
-Uppräkningen följer den kristna traditionen från 200-talet till 1800-talet, och Muhammed finns inte med.[^31]
+Muhammeds föredöme kallas [*sunna*](/svar/vad-ar-sunna/). Dit räknas det han sade, det han gjorde och det han såg andra göra utan att invända. I islamisk rätt är sunnan den andra rättskällan, efter Koranen. Hur man ber, vad man betalar i allmosa och hur vallfärden går till står i detalj i berättelserna om honom, *hadith*, och inte i Koranen.
 
-Tomrummet fylldes av en av Söderbloms egna elever. Tor Andræ, religionshistoriker och senare biskop i Linköping, skrev 1918 *Die Person Muhammeds in Lehre und Glauben seiner Gemeinde*, en undersökning av hur samfundets tro formade bilden av grundaren. År 1930 kom den biografi som blev hans mest lästa arbete, *Muhammed: hans liv och hans tro*. Boken översattes till flera språk och var länge ett standardverk, prisat för sin religionspsykologiska inlevelse. I dag är den också ett tidsdokument från religionsvetenskapen kring 1930 och ska inte citeras som aktuell forskning, även om Andræ fortfarande åberopas av både muslimska och icke-muslimska forskare.
+Allt han gjorde är ändå inte en regel. En gång bjöds han på grillad ödla. Han hade redan sträckt fram handen när någon talade om vad det var, och då drog han tillbaka den. Var ödla förbjudet? frågade Khalid ibn al-Walid, som satt bredvid. "Nej", sade Muhammed, "men den finns inte där mitt folk bor, och jag känner motvilja mot den." Khalid drog till sig fatet och åt medan Muhammed såg på.[^30] De lärda skiljer därför mellan det han lärde ut och hans personliga vanor, till exempel vilken mat han tyckte om. Ingen är skyldig att ta efter vanorna.
 
-Den jämförande religionshistorien utgick från sina egna mått. Söderbloms uppräkning ordnar religiösa gestalter efter tankekraft, och Andræs undersökning förklarar profetens medvetande med religionspsykologins begrepp. Båda förutsätter att uppenbarelsen helt kan beskrivas som något som sker inom en enskild människa, en förutsättning som traditionen inte delar. Enligt den klassiska framställningen stiftade Muhammed ingen religion. Han tog emot ett budskap som han inte hade författat och avslutade en profetrad som räknas från Adam, och i 18:110 säger han själv att han är en människa som andra. Om han finns med på en svensk lista över tänkare eller inte avgör därför ingenting om hans profetskap.
+I världsliga ting kunde han ta miste. Han såg medinaborna pollinera sina palmer för hand och trodde att det var onödigt. De lät bli, och skörden blev dålig. "Ni vet bäst själva hur ni ska sköta era världsliga angelägenheter", sade han då.[^31] En gång räknade han fel i bönen. "Jag är en människa som ni och glömmer som ni glömmer", sade han efteråt och bad dem påminna honom nästa gång.[^32] Därför faller muslimer ned två extra gånger i slutet av bönen när de har räknat fel. Koranen klandrar honom också, till exempel för att han vände sig bort från en blind man som kom med en fråga medan han talade med stadens mäktiga.[^33]
 
-## Källkritik och omstridda händelser i Muhammeds liv
+> Säg: "Jag är bara en vanlig människa som ni. Genom uppenbarelsen vet jag att er Gud är den Ende Guden. Var och en som med hopp ser fram mot mötet med sin Herre skall [sträva efter att] leva ett gott och rättskaffens liv och att inte göra någon delaktig av den dyrkan som han ägnar sin Herre!"[^34]
 
-Muhammeds levnadstecknare Ibn Ishaq dog omkring 767, ungefär hundrafemtio år efter de händelser han beskriver, och hans verk finns bara i en senare bearbetning. På 1970-talet drog Patricia Crone och Michael Cook i *Hagarism* slutsatsen att islams uppkomst måste rekonstrueras enbart ur samtida icke-arabiska källor och att rörelsen ursprungligen var judisk-arabisk och messiansk. Boken citeras fortfarande, men Crone lämnade i sin senare forskning huvudtesen alltmer och behandlade den som en hypotes snarare än ett resultat. Hon sägs också ha kallat boken ett doktorandarbete, men den ofta återgivna repliken bygger på en enda andrahandsuppgift som hon aldrig bekräftade offentligt, och den bör inte anföras som hennes ord.
+Sunnimuslimer är överens om att han aldrig förmedlade något falskt om Gud och att han blev rättad om han misstog sig i religionen.[^35] Efter honom är ingen människa felfri. Vad andra säger kan man godta eller avvisa, skriver Ibn Taymiyya, men inte det Guds sändebud har sagt.[^36] Koranen kallar honom "Profetlängdens Sigill", och muslimer tror att ingen profet kommer efter honom.[^37]
 
-Mittfåran i dagens forskning företräds av Sean Anthonys *Muhammad and the Empires of Faith* från 2020, där muslimska och icke-muslimska källor läses tillsammans. Att flera oberoende vittnesbörd stämmer överens gör det enligt Anthony alltmer osannolikt att Muhammed var en konstruktion.
+## Mawlid och bilder av Muhammed
 
-Den klassiska traditionen hade dessutom en egen källkritik före den moderna. Vetenskapen om överförarna, *ʿilm al-rijāl*, skilde uttryckligen mellan levnadsteckningens lösare material och de strängt prövade hadithsamlingarna. Just på den grunden kritiserades Ibn Ishaq av Malik ibn Anas, som gett den malikitiska rättsskolan dess namn, och av andra. Att blanda samman sira och sahih är ett fel som de klassiska lärda själva varnade för.
+Enligt Ibn Ishaq föddes Muhammed den tolfte i månaden rabi al-awwal.[^38] Den dagen firar många muslimer *mawlid*, hans födelsedag, med måltider, dikter och berättelser ur hans liv. Seden uppstod vid fatimidernas hov i Kairo, flera hundra år efter hans död, och spreds från Irbil i norra Irak i början av 1200-talet. En gäst vid festen där räknade till tio tusen höns och trettio tusen fat med sötsaker.[^39]
 
-En omstridd händelse gäller stammen Banu Qurayza. Enligt traditionen dödades stammens vuxna män sedan den hade kapitulerat efter slaget vid skyttegraven, och kvinnor och barn togs till fånga. W. N. Arafat hävdade att Ibn Ishaqs skildring är opålitlig på grund av avståndet i tid. Tesen har prövats i den senare forskningen, främst av M. J. Kister, och är omstridd. Osäkerheten i källorna gäller framför allt antalet. Den klassiska hållningen förnekar ingenting utan redovisar förloppet: stammen hade brutit fördraget under belägringen, den godtog själv Saʿd ibn Muʿadh som skiljedomare, och domen föll enligt den lag som stammen erkände.
+De lärda är oense om man får fira. Al-Suyuti och Ibn Hajar al-Asqalani godtog det.[^40] Ibn Taymiyya menade att islam har två högtider och att ingen får lägga till en tredje. De första muslimerna älskade Muhammed mer än senare generationer gör, skrev han, och de firade inte hans födelsedag. Gud kan ändå belöna dem som firar för deras kärlek till profeten, men inte för att de har infört något nytt i religionen.[^41]
 
-Samma källor berättar också att Hawazins fångar frigavs efter Hunayn och att Profeten förrättade begravningsbönen över hycklarnas ledare ʿAbdallah ibn Ubayy, trots ʿUmars uttryckliga protest.[^32] I *Zād al-maʿād* räknar Ibn al-Qayyim upp båda sidor av det som källorna visar: tålamod, värdighet, sinneslugn, barmhärtighet, uthållighet och trohet, men också styrka och stränghet mot dem som Profeten såg som Guds fiender.[^33]
+Muslimer avbildar i regel inte Muhammed. I Koranen finns inget uttryckligt bildförbud. Stödet för ett förbud är hadither, bland annat en där Muhammed säger att de som gör bilder får det strängaste straffet på domens dag.[^42] Al-Nawawi räknar det till de stora synderna att göra bilder av levande varelser, och de fyra rättsskolorna har hållit fast vid att bilder av profeten är otillåtna.[^43] Trots det finns han avbildad i persiska och osmanska handskrifter från 1200-talet och framåt, ofta med slöja för ansiktet.
 
-Även uppgifterna om Aishas ålder har väckt debatt. Enligt invändningen beskriver traditionens egna, strängast prövade samlingar ett äktenskap som fullbordades med ett barn. Också en läsare som godtar källorna kan finna förloppet stötande. Enligt Ibn Kathir ingicks äktenskapet när hon var sex år och fullbordades i Medina när hon var nio. Al-Dhahabi anger samma ålder vid fullbordandet men en något annan kronologi för kontraktet.[^34] Uppgifterna är inte enhetliga ens i det mest noggrant prövade materialet: vid sidan av sex år förekommer sju år i både Muslims och al-Nasaʾis samlingar.
+## Kritiska frågor om Muhammed
 
-Också muslimska lärda har ifrågasatt uppgifterna. New Lines Magazine redovisar att Ibn al-Athir noterade varianter som anger sex respektive sju år, att Ibn Hajar såg inkonsekvenser i tidsangivelserna hos al-Bukhari och att Salah al-Din al-Idlibi räknar sig fram till en ålder närmare sjutton. Den läsningen är omstridd inom samfundet. Yaqeen Institute avvisar den som en eftergift åt moderna förutsättningar och pekar på att uppgifterna kommer från Aisha själv, hos både al-Bukhari och Muslim, och att Ibn Hazm skrev att åldern är belagd utan meningsskiljaktighet.[^35]
+### Hur säkra är källorna?
 
-Den klassiska hållningen står alltså kvar, och den stöder sig på tre saker. Rapporterna är hennes egna, äktenskapet ingicks offentligt med hennes fars samtycke, och de meckabor och medinabor som angrep Profeten för allt annat förebrådde honom aldrig för detta. På åldersfrågan svarar den att gränsen för äktenskap i det samhället gick vid puberteten och inte vid en fastställd ålder. Den som utgår från en modern myndighetsålder använder alltså ett mått som varken källorna eller de samtida kritikerna kände till. Det är på den punkten som invändningen faller.
+Den äldsta bevarade levnadsteckningen skrevs av Ibn Ishaq, som dog omkring 767, över hundra år efter händelserna. Den finns kvar i Ibn Hishams bearbetning från 800-talet. Från 800-talet är också de stora hadithsamlingarna, där varje berättelse har en lista över dem som har fört den vidare. De lärda litade mindre på levnadsteckningarna än på dessa samlingar, och Malik ibn Anas kallade Ibn Ishaq för en bedragare.[^44]
 
-År 2018 godtog Europadomstolen en österrikisk fällande dom mot en kvinna som hade kallat Muhammed pedofil vid seminarier, med hänvisning till att uttalandena saknade sakligt underlag och historiskt sammanhang. Domen gällde gränserna för yttrandefriheten i österrikisk rätt. Den historiska frågan prövades aldrig, och avgörandet kan bara med stora förbehåll föras över på svenska förhållanden.
+På 1970-talet försökte Patricia Crone och Michael Cook skriva islams äldsta historia enbart efter källor utanför islam. Crone tog senare avstånd från flera av slutsatserna och skrev 2008 att det inte råder något tvivel om att Muhammed har funnits.[^45] En kristen präst i Syrien, Tomas, nämner "Muhammeds araber" i en krönika från omkring 640 och daterar ett slag utanför Gaza till den 4 februari 634, mindre än två år efter hans död.[^46] På svenska finns religionshistorikern Tor Andræs biografi *Muhammed: hans liv och hans tro* från 1930.
 
-Den politiska invändningen sammanfattas i Jomshofs uppräkning av epitet. I svensk offentlighet kritiserades den både för språkbruket och för skadan på svenska intressen mitt under krisen kring koranbränningarna. I sak gör den ett helt liv till en anklagelseakt, och två av orden går att pröva mot källorna. Anklagelsen för massmord bygger på Banu Qurayza, som har behandlats ovan: domen fälldes av en skiljeman som stammen själv hade utsett, och den gällde en part som hade brutit ett fördrag under pågående belägring. Ordet slavhandlare vänder upp och ned på förhållandet. Slaveriet fanns i Arabien långt före honom, och källorna gör frigivningen till en stående gottgörelse. Att befria en människa är den föreskrivna boten för bruten ed, för dråp av misstag och för *zihār*, och i 90:13 räknas det till de gärningar som leder uppför den branta vägen.[^37] Koranen ålägger honom uttryckligen att vara mild:
+### Banu Qurayza
 
-> I Sin barmhärtighet lät Gud dig visa dem mildhet; om du hade varit sträng och hård och tillslutit ditt hjärta [för dem], skulle de helt säkert ha dragit sig ifrån dig. Glöm därför nu [deras fel] och be Gud förlåta dem. Inhämta deras råd i de angelägenheter [som är av vikt] och när du väl har fattat ditt beslut, sätt då din lit till Gud; Gud älskar dem som sätter sin lit till Honom.[^36]
+Två av Medinas judiska stammar, Qaynuqa och Nadir, hade tvingats lämna staden efter konflikter med muslimerna. Den tredje, Qurayza, bröt enligt Ibn Ishaq sitt avtal med Muhammed medan Medina var belägrat år 627.[^47] När belägrarna hade dragit bort omringade Muhammed stammens borg, och efter tjugofem dagar gav stammen upp. Aws, en av Medinas arabiska stammar, var Qurayzas gamla bundsförvanter och bad för dem. Muhammed lät då en man ur Aws, Saʿd ibn Muʿadh, avgöra saken. Enligt en annan uppgift hade Qurayza gett upp just på villkoret att Saʿd skulle döma.[^48]
 
-Till invändningarna kommer ett svenskt problem av annat slag. Sedan 1971 har Sverige ingen rättslig kategori för angrepp på en religiös gestalt, och striden förs därför som hets mot folkgrupp, ett brott som skyddar människor och inte läror. Den svenska rätten får därmed pröva frågor som den inte är byggd för, och utfallet har skiftat mellan justitiekanslerns beslut 2007 och hovrättens dom 2025. Det är en brist i den svenska ordningen, oavsett vad man anser om Muhammed.
+Saʿd, som låg för döden av ett pilsår från belägringen, dömde männen till döden och kvinnorna och barnen till slaveri. Muhammed sade att det var Guds dom. Männen halshöggs i Medina, och en kvinna avrättades också. Pojkar som inte hade kommit i puberteten skonades.[^49] Enligt en hadith avrättades fyrahundra. Ibn Ishaq skriver sex- eller sjuhundra och tillägger att andra räknade till åtta- eller niohundra.[^50] Historikern W. N. Arafat hävdade 1976 att berättelsen inte går att lita på. Tio år senare försvarade M. J. Kister berättelsen.[^51] Muslimska lärda har i allmänhet hållit fast vid att händelsen ägde rum och sett domen som ett straff för förräderi mitt under ett krig.
+
+### Aishas ålder
+
+Aisha berättar själv att hon var sex år när äktenskapet ingicks och nio när hon flyttade hem till honom och det fullbordades. Hon hade med sig sina leksaker. Uppgiften står både hos al-Bukhari och hos Muslim, i vissa versioner med sju år i stället för sex.[^52] Ibn Kathir skriver att ingen är oense om den.[^53] Några sentida lärda, bland dem den syriske hadithforskaren Salah al-Din al-Idlibi, har jämfört den med andra årtal i källorna och räknat fram en ålder på mellan sjutton och nitton år. De flesta lärda avvisar det med hänvisning till hennes egna ord.[^54]
+
+De klassiska rättsskolorna lät en far gifta bort en minderårig dotter. Mannen och flickans familj fick komma överens om när paret skulle börja leva ihop, men det fick inte skada flickan. Blev de oense måste mannen enligt Malik, Abu Hanifa och al-Shafii vänta tills hon var kroppsligt mogen. Någon bestämd ålder satte de inte. Ahmad ibn Hanbal satte gränsen vid nio år. Al-Shafii rådde fäder att vänta med att gifta bort en dotter tills hon var vuxen och kunde tillfrågas, så att hon inte blev fånge hos en man som hon inte ville ha.[^55] Muhammeds motståndare i Mecka och Medina kritiserade honom för många saker, men ingen källa säger att de tog upp detta äktenskap. Aisha levde länge efter hans död, och över två tusen hadither går tillbaka på henne.[^56] I Sverige får ingen under arton år gifta sig, och [barnäktenskap från andra länder erkänns normalt inte](/fordjupning/aktenskap/).
+
+### Slaveri
+
+Muhammed avskaffade inte slaveriet, som fanns i hela Arabien och i länderna runt omkring. Han ägde själv slavar. Ett tiotal män frigav han, enligt den lista som Ibn al-Qayyim har gjort. Där nämns också fyra slavinnor som Muhammed levde med. En av dem var Maria, Ibrahims mor.[^57]
+
+Däremot fick slavägarna plikter, och frigivning blev en god gärning. Den som ägde en slav skulle ge honom samma mat och kläder som han själv hade, och den som slog sin slav skulle sona det med att frige honom.[^58] Koranen gör frigivning till bot för bland annat dråp av misstag och bruten ed.[^59] I sura 90 kallas det goda livet "den branta vägen", och det första som nämns är att befria en människa ur slaveri.[^60]
+
+## Muhammed i svensk rätt
+
+Sverige har ingen lag som skyddar Muhammed eller någon annan religiös gestalt mot förolämpningar. Det sista hädelsebrottet, brott mot trosfrid, avskaffades 1970.[^61] En bild eller ett uttalande kan ändå vara hets mot folkgrupp, om det uttrycker missaktning för muslimer som grupp. År 2005 publicerade danska Jyllands-Posten tolv teckningar av Muhammed, som ledde till protester i stora delar av världen. När Nerikes Allehanda 2007 publicerade Lars Vilks teckning av Muhammed som rondellhund beslutade justitiekanslern att inte väcka åtal.[^62] [Koranbränning](/fordjupning/koranen/) har däremot lett till en fällande dom för hets mot folkgrupp, mot Salwan Najem 2025.
+
+Muhammeds eget exempel har en gång prövats indirekt i svensk domstol. En kvinna som sökte arbete som tolk avböjde av religiösa skäl att ta en man i hand, och företaget avbröt intervjun. I handskakningsdomen, AD 2018 nr 51, kom Arbetsdomstolen fram till att hon hade blivit indirekt diskriminerad och skulle få 40 000 kronor. I domen återges en sakkunnig som säger att profeten enligt vissa källor inte tog kvinnor i hand.[^63] Aisha berättar till exempel att han lät kvinnor svära honom trohet med ord och aldrig rörde en främmande kvinnas hand.[^64]
 
 ---
 
-[^1]: Koranen, al-Ahzāb 33:40. Namnet Muhammed förekommer även i 3:144, 47:2 och 48:29, och formen Ahmad i al-Saff 61:6.
-[^2]: Ibn Kathir, *al-Bidāya wa-l-nihāya*, citerande Muhammad ibn Ishaq; i egen översättning från arabiskan.
-[^3]: Koranen, al-Ahzāb 33:21.
-[^4]: Koranen, al-Ahzāb 33:40.
-[^5]: Koranen, al-Kahf 18:110.
-[^6]: Koranen, al-Anbiyāʾ 21:107, al-Qalam 68:4 och al-Tawba 9:128.
-[^7]: Koranen, al-Hashr 59:7.
-[^8]: Ibn Hisham, *al-Sīra al-nabawiyya*, recension av Ibn Ishaqs verk.
-[^9]: al-Dhahabi, *Siyar aʿlām al-nubalāʾ*, återgivande Asmāʾ bint Yazīd; i egen översättning.
-[^10]: Aisha, återgiven av Ibn Kathir i *al-Bidāya wa-l-nihāya*; hadithen finns i Sahih Muslim, bönens bok, och hos al-Nasaʾi.
-[^11]: Ibn Taymiyya, *al-Wasiyya al-kubrā*; i egen översättning.
-[^12]: Ibn al-Qayyim, *Madārij al-sālikīn*; sammanfattning av hans framställning, inte ordagrant citat.
-[^13]: Ibn Taymiyya, *al-Tawba*, avsnittet om ofelbarheten; i egen översättning.
-[^14]: Ibn Taymiyya, *Minhāj al-sunna al-nabawiyya*; i egen översättning.
-[^15]: MANA, "To Mawlid or Not to Mawlid". Om Ibn Taymiyyas mer sammansatta position, se REMMM 155/1 (2024) s. 87–104.
-[^16]: Ibn Hisham, *al-Sīra al-nabawiyya*, återgivande Ibn Ishaq.
-[^17]: Ibn Hisham, *al-Sīra al-nabawiyya*, avsnittet om äktenskapet med Khadija.
-[^18]: al-Dhahabi, *Siyar aʿlām al-nubalāʾ*, citerande Ibn Ishaq.
-[^19]: al-Nasaʾi, *Sunan*, via ʿAmr ibn Shuʿayb från hans fader från hans farfader.
-[^20]: Ibn al-Jawzi, *Sifat al-safwa*, som anger att hadithen finns i både al-Bukhari och Muslim.
-[^21]: Justitiekanslerns beslut den 20 september 2007, refererat av SVT Nyheter. Om justitiekanslerns roll som ensam åklagare i tryckfrihetsmål, se jk.se.
-[^22]: Göran Lambertz, "Bränna Koranen är hets mot folkgrupp", Svensk Juristtidning 2023 s. 312.
-[^23]: Stockholms tingsrätts dom den 3 februari 2025, refererad av SVT Nyheter. Svea hovrätt fastställde ansvaret den 7 november 2025 och bestämde påföljden till dagsböter.
-[^24]: Regeringen.se, "Säkerhetspolisen har beslutat om höjd terrorhotnivå". Säkerhetspolisen anger den 17 augusti 2023 som beslutsdatum, regeringens artikel den 18 augusti.
-[^25]: Arbetsdomstolen, AD 2018 nr 51, meddelad den 15 augusti 2018.
-[^26]: SVT Nyheter, rapportering om Richard Jomshofs uttalande den 27 juli 2023.
-[^27]: Sveriges kristna råd, gemensamt uttalande den 10 februari 2006.
-[^28]: Statistik över trossamfund, antal betjänade, redovisningsår 2024, redovisad av Myndigheten för ungdoms- och civilsamhällesfrågor. Delsumman för de muslimska samfunden är räknad ur den publicerade tabellen och är ingen officiellt redovisad post.
-[^29]: Skolverket, kursplan i religionskunskap för grundskolan, centralt innehåll för årskurs 1–3, 4–6 och 7–9. Ingen religionsstiftare namnges i det centrala innehållet.
-[^30]: Svenskt översättarlexikon, artikeln "Svenska Koranöversättningar".
-[^31]: Nathan Söderblom, *Uppenbarelse*.
-[^32]: al-Dhahabi, *Siyar aʿlām al-nubalāʾ*, återgivande en hadith som finns i både al-Bukhari och Muslim.
-[^33]: Ibn al-Qayyim, *Zād al-maʿād*, avsnittet om Profetens karaktärsdrag; sammanfattning, inte ordagrant citat.
-[^34]: Ibn Kathir, *Tafsīr al-Qurʾān al-ʿazīm*, och al-Dhahabi, *Siyar aʿlām al-nubalāʾ*.
-[^35]: Yaqeen Institute, "The Age of Aisha (ra): Rejecting Historical Revisionism and Modernist Presumptions" (2018).
-[^36]: Koranen, Āl ʿImrān 3:159.
-[^37]: Koranen, al-Balad 90:13; frigivningen som föreskriven bot: al-Māʾida 5:89 (bruten ed), al-Nisāʾ 4:92 (dråp av misstag) och al-Mujādala 58:3 (*zihār*).
+[^1]: Ibn Hisham, al-Sira al-nabawiyya 1:158, 1:168–169 och 1:179. Ibn Ishaq daterar födelsen till elefantens år, uppkallat efter ett fälttåg mot Mecka.
+[^2]: Koranen, al-Duha 93:6.
+[^3]: Ibn Hisham, al-Sira al-nabawiyya 1:187–190.
+[^4]: Ibn Hisham, al-Sira al-nabawiyya 1:197.
+[^5]: Sahih al-Bukhari nr 3, från Aisha; förkortat.
+[^6]: Ibn Hisham, al-Sira al-nabawiyya 1:317–318.
+[^7]: Ibn Hisham, al-Sira al-nabawiyya 1:330 och 1:335–336.
+[^8]: Koranen, al-Isra 17:1.
+[^9]: Ibn Hisham, al-Sira al-nabawiyya 1:482; Sahih al-Bukhari nr 4663, från Abu Bakr.
+[^10]: Ibn Hisham, al-Sira al-nabawiyya 1:501–503.
+[^11]: Sahih al-Bukhari nr 2903. Antalet vid Badr och Medina: Ibn Hisham, al-Sira al-nabawiyya 1:617, 1:706 och 2:219.
+[^12]: Sahih al-Bukhari nr 2699, från al-Bara ibn Azib.
+[^13]: Sahih al-Bukhari nr 2731–2732 (villkoren) och 3182.
+[^14]: Sahih al-Bukhari nr 2478, från Ibn Masʿud; antalet krigare hos Ibn Hisham, al-Sira al-nabawiyya 2:400.
+[^15]: Ibn Hisham, al-Sira al-nabawiyya 2:412.
+[^16]: Sahih al-Bukhari nr 2307.
+[^17]: Ibn Hisham, al-Sira al-nabawiyya 2:603.
+[^18]: Sahih al-Bukhari nr 1389 och 4440, från Aisha.
+[^19]: Sahih al-Bukhari nr 1242.
+[^20]: Sahih al-Bukhari nr 676.
+[^21]: al-Bukhari, al-Adab al-mufrad nr 539.
+[^22]: Sahih Muslim nr 2328.
+[^23]: Sahih Muslim nr 746.
+[^24]: Sahih al-Bukhari nr 1303, från Anas ibn Malik.
+[^25]: Sahih al-Bukhari nr 2916, från Aisha.
+[^26]: Ibn al-Qayyim, Zad al-maʿad 1:110.
+[^27]: Koranen, al-Nisa 4:3 och al-Ahzab 33:50.
+[^28]: Sahih al-Bukhari nr 4753, från Ibn Abbas.
+[^29]: Koranen, al-Ahzab 33:21.
+[^30]: Sahih al-Bukhari nr 5391, från Khalid ibn al-Walid.
+[^31]: Sahih Muslim nr 2362 och 2363.
+[^32]: Sahih al-Bukhari nr 401, från Ibn Masʿud.
+[^33]: Koranen, Abasa 80:1–10.
+[^34]: Koranen, al-Kahf 18:110.
+[^35]: Ibn Taymiyya, Minhaj al-sunna al-nabawiyya 1:471–472.
+[^36]: Ibn Taymiyya, al-Tawba 1:266.
+[^37]: Koranen, al-Ahzab 33:40.
+[^38]: Ibn Hisham, al-Sira al-nabawiyya 1:158.
+[^39]: Ibn Kathir, al-Bidaya wa-l-nihaya 13:159–160. Om fatimiderna: Mawlid, engelskspråkiga Wikipedia, efter Nico Kaptein.
+[^40]: MANA, "To Mawlid or Not to Mawlid".
+[^41]: Ibn Taymiyya, Iqtida al-sirat al-mustaqim 2:123.
+[^42]: Sahih al-Bukhari nr 5950, från Ibn Masʿud.
+[^43]: al-Nawawi, al-Minhaj sharh Sahih Muslim 14:81, om levande varelser i allmänhet.
+[^44]: al-Dhahabi, Siyar aʿlam al-nubala 6:495. Ahmad ibn Hanbal, som återger omdömet, ansåg själv att Ibn Ishaqs hadither var godtagbara.
+[^45]: Patricia Crone, "What do we actually know about Mohammed?", openDemocracy 2008. Den tidigare boken är Hagarism (1977).
+[^46]: Tomas presbytern i A. Palmer, The Seventh Century in the West-Syrian Chronicles (Liverpool University Press 1993), s. 18–19.
+[^47]: Ibn Hisham, al-Sira al-nabawiyya 2:47, 2:190 och 2:221.
+[^48]: Ibn Hisham, al-Sira al-nabawiyya 2:235–239; Sahih al-Bukhari nr 3043, från Abu Saʿid al-Khudri.
+[^49]: Ibn Hisham, al-Sira al-nabawiyya 2:241–242; Sunan Abi Dawud nr 4406, från Atiyya al-Qurazi, som var en av pojkarna.
+[^50]: Sunan al-Tirmidhi 4:144–145; Ibn Hisham, al-Sira al-nabawiyya 2:241.
+[^51]: W. N. Arafat, "New Light on the Story of Banu Qurayza and the Jews of Medina", Journal of the Royal Asiatic Society 1976; M. J. Kister, "The Massacre of the Banu Qurayza", Jerusalem Studies in Arabic and Islam 8 (1986).
+[^52]: Sahih al-Bukhari nr 5133–5134; Sahih Muslim nr 1422.
+[^53]: Ibn Kathir, al-Bidaya wa-l-nihaya 3:161.
+[^54]: New Lines Magazine, "Why Scholars of Islam Disagree About the Age of the Prophet Muhammad's Youngest Wife"; Yaqeen Institute, "The Age of Aisha (ra)".
+[^55]: al-Nawawi, al-Minhaj sharh Sahih Muslim 9:206.
+[^56]: al-Dhahabi, Siyar aʿlam al-nubala 3:428.
+[^57]: Ibn al-Qayyim, Zad al-maʿad 1:110–111. Uppgiften om de fyra går tillbaka på Abu Ubayda.
+[^58]: Sahih al-Bukhari nr 30, från Abu Dharr; Sahih Muslim nr 1657, från Ibn Umar.
+[^59]: Koranen, al-Nisa 4:92 och al-Maʾida 5:89; också al-Mujadala 58:3.
+[^60]: Koranen, al-Balad 90:12–13.
+[^61]: Prop. 1970:125.
+[^62]: Justitiekanslerns beslut den 20 september 2007, refererat av SVT Nyheter.
+[^63]: Arbetsdomstolen, AD 2018 nr 51, den 15 augusti 2018. Två ledamöter var skiljaktiga.
+[^64]: Sahih al-Bukhari nr 5288; Sahih Muslim nr 1866.

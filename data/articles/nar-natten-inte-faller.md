@@ -1,97 +1,83 @@
 ---
 title: "Hur ber man maghrib när solen aldrig går ned?"
 publishedAt: "2026-06-05T20:02:12.611Z"
-wordCount: 2020
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1199
 qualityScore: 8.6
-description: "I Kiruna står solen över horisonten i sju veckor, och kvällsbönen är knuten till en solnedgång som aldrig kommer. Svaret finns i en hadith om en dag som är lång som ett år. Där säger Profeten ﷺ att tiderna ska räknas fram."
-imageAlt: "Ung kvinna i hijab står på en höjd i kvällsljus och blickar ut över en nordsvensk stad medan solen står lågt vid horisonten."
-imageCaption: "Långt i norr, där solen inte går ned men maghrib ändå ska bes."
+description: "Kiruna har midnattssol i sju veckor. När ber man då den bön som hör till solnedgången? Muslimer vid Volga hade ett liknande bekymmer på 900-talet, och ett svar finns i en hadith om en dag som är lång som ett år."
+imageAlt: "En gruvarbetare i varselkläder kommer upp ur en mörk ort, med hjälmen i handen och en bönematta under armen, och skuggar ögonen mot midnattssolen. Två arbetskamrater går förbi i det starka ljuset."
+imageCaption: "Skiftet slutar vid midnatt, i fullt solsken."
 category: "Skapelsen"
 ---
-Fyrtiosju dygn i sträck står solen över Kiruna utan att gå ned.[^1] Under dessa veckor ska en muslim be maghrib, bönen som inträder i samma stund som solen sjunker under horisonten. Den fjärde av dagens fem böner är alltså knuten till något som inte inträffar.
+Den första dagen i Kiruna väntade Fatima Kaniz på att solen skulle gå ned. Det var i juni, och hon skulle be maghrib, bönen som börjar när solskivan har försvunnit under horisonten. Hon väntade till klockan tre på natten. Då förklarade hennes kinesiska rumskamrat på asylboendet att det inte var någon idé. "Jag tänkte: Vad är det här för konstigt ställe?" berättade hon fem år senare för Al Jazeera.[^1]
 
-Det gäller inte bara maghrib. Alla bönetiderna följer solens vandring: gryningen, middagshöjden, eftermiddagsskuggans längd, nedgången och den röda glöden som slocknar. Den som ber får varje dag läsa av himlen, men under midnattssolen norr om polcirkeln ger den inte alla besked.
+Kiruna har midnattssol i fyrtiosju dygn i sträck, från slutet av maj till mitten av juli.[^2] Tiderna för middagsbönen och eftermiddagsbönen går att bestämma som på andra håll, efter solens höjd och skuggornas längd. Men maghrib hör till solnedgången, ʿishāʾ till natten och fajr till gryningen, och inget av det kommer. Frågan är om bönerna ska bes ändå, och i så fall när.
 
-Det vore lätt att vifta bort detta som ett praktiskt bekymmer för några hundra troende längst i norr. Men växlingen mellan natt och dag, *ikhtilāf al-layl wa-l-nahār*, hör till de tecken som Koranen oftast nämner, gång på gång som bevis för dem som tänker:
+## Skräddaren från Bagdad
 
-> och i växlingen mellan natt och dag och i regnet, som Gud sänder ned från skyn för att med detta ge nytt liv åt den jord som varit död, och i vindarnas växlingar – [i allt detta] ligger tecken för människor som använder sitt förstånd.[^2]
+År 922 kom kalifens sändebud Ibn Faḍlān till volgabulgarerna, långt upp längs Volga. Deras kung hade bett om någon som kunde lära folket islam. En kväll satt han i sitt tält och pratade med en skräddare från Bagdad som hade hamnat hos kungen. De väntade på kallelsen till nattbönen. När utropet kom hade de inte pratat så länge som det tar att läsa en halv sjundedel av Koranen, men ute hade det redan grytt. Ibn Faḍlān frågade muezzinen vad det var han hade ropat ut.
 
-Tecknet återkommer i sura efter sura, i skapelseberättelsen, i naturskildringen och i åkallan.[^3] När växlingen upphör är det därför mer än en tidtabell som faller. Ett av uppenbarelsens vanligaste argument tycks inte gälla just där den troende råkar bo. Är ett tecken som gäller överallt utom i Kiruna verkligen ett tecken, eller är det ett tecken med ett hål i?
+> "Gryningsbönen", svarade han.
+>
+> "Och nattbönen då?"
+>
+> "Den ber vi tillsammans med solnedgångsbönen."
+>
+> "Och natten?"
+>
+> "Som du ser. Den har varit kortare än så här, men nu har den börjat bli längre."[^3]
 
-## Växlingen är tecknet
+Muezzinen hade inte sovit på en månad, av rädsla för att missa gryningsbönen. Om någon satte en gryta på elden vid solnedgången hann maten inte bli färdig före gryningsbönen. Nästa kväll satte sig Ibn Faḍlān utanför tältet och tittade upp. Han räknade till ungefär femton stjärnor, och kvällsrodnaden slocknade aldrig.
 
-Koranen lägger tonvikten på den uppmätta växlingen mellan natt och dag, mer än på att de finns. Mawdudi framhåller regelbundenheten: ljuset följer på mörkret i fullständig ordning, dagen blir kortare och natten längre tills de är lika långa, sedan sker det omvända, och den jämna gången vittnar om en enda ordnande vilja.[^4] Tecknet är alltså en rytm som går att mäta, till exempel i skuggan som på eftermiddagen har blivit så lång att det är dags för bön.
+## Trehundra eftermiddagsböner
 
-## När himlen tiger
+De lärda blev inte eniga om vad som gäller på en sådan plats. Al-Baqqālī, en jurist på 1100-talet, svarade att nattbönen inte är någon plikt för dem som aldrig får någon natt. Han jämförde med en människa som har förlorat armarna upp till armbågen. Hon behöver inte tvätta händerna före bönen. Ibn al-Humām återger svaret på 1400-talet och håller inte med. Händerna är själva det som ska tvättas, säger han. Tiden är bara ett kännemärke på plikten, och saknas märket kan man få veta samma sak på annat sätt. Gud har påbjudit fem böner för alla människor, var de än bor.[^4]
 
-Kring 45–48:e breddgraden infaller alla fem märkena varje dygn. Mellan 48 och 66 grader går *ishā* och *fajr* ihop under vissa veckor, eftersom kvällsrodnaden inte hinner slockna innan gryningen kommer. Bortom polcirkeln vid 66,5 grader återstår ett enda långt dygn av ljus och, ett halvår senare, ett enda långt mörker.[^5] De lärda måste därför svara på en högst konkret fråga, nämligen hur man ber fem gånger när himlen inte längre ger fem märken.
+Dessutom finns ett fall där Profeten ﷺ själv har svarat. Det gäller Dajjāl, den falske Messias, som ska stanna på jorden i fyrtio dagar innan tiden tar slut. En av dagarna blir lång som ett år, en som en månad och en som en vecka. Följeslagarna ville veta hur de skulle be:
 
-Svaret har de hämtat ur en hadith om Dajjāl, den falske messias vars dagar vid tidens slut ska bli onaturligt långa. Profeten ﷺ fick frågan direkt:
+> "Guds sändebud, den dag som är lång som ett år, räcker det att vi ber en dags böner under den?" Han svarade: "Nej, uppskatta dess mått."[^5]
 
-> Vi sade: "Guds sändebud, den dag som är lång som ett år – räcker det att vi ber en dags böner under den?" Han svarade: "Nej – beräkna [tiderna] åt den efter dess längd."[^6]
+På den dagen blir det över trehundra eftermiddagsböner innan skuggan ens har hunnit växa till sin rätta längd, påpekar Ibn al-Humām.[^4] Al-Nawawī beskriver hur det ska gå till. När det efter gryningen har gått lika lång tid som det brukar gå till middagsbönen, så ber man den. Sedan väntar man så länge som det brukar dröja till nästa, och så fortsätter man tills dagen är slut.[^6]
 
-Orden *uqdurū lahu qadrahu* betyder att man ska uppskatta tiden och mäta ut den. Profeten ﷺ tillfrågades om en kommande avvikelse i himlens gång och svarade med *taqdīr*, beräkning. De fem bönerna består, och tiderna räknas fram. I Kiruna reser sig den troende därför till maghrib medan solen ännu lyser in genom fönstret. Från det svaret utgår alla fatwor om bönen i polartrakterna.
+På samma sida hos al-Nawawī står också invändningen. Svaret gäller bara just den dagen, menar al-Qāḍī ʿIyāḍ.[^6] Den dagen är lång som ett år. Ett dygn i Kiruna är tjugofyra timmar som alla andra. Ändå stödde sig Saudiarabiens lärdomsråd på bland annat den här hadithen i ett beslut 1978, sedan islamiska föreningar i Malmö hade ställt frågan. Där solen inte går ned ska man be fem böner om dygnet, svarade rådet, med ledning av tiderna i närmaste land där de går att skilja åt.[^7] Kiruna får då [låna sina tider](/soluppgangen-i-kiruna-ar-lanad/) av en annan ort.
 
-Hur man ska räkna är de lärda däremot inte överens om. AMJA, en församling amerikanska jurister, förordar att man beräknar tiderna efter den närmaste plats där natt alls kan skiljas från dag, och tillägger att saken är föremål för *ijtihād*, självständig rättslig bedömning.[^7] Det europeiska fatwarådet rekommenderade i stället att man skulle utgå från det sista dygn då dag och natt gick att urskilja. I Kiruna innebar det att en fasta som tidigare hade varat närmare ett dygn nu började kring tre på morgonen och slutade kring åtta på kvällen.[^8] Andra menar att man bör räkna efter Mecka eller Medina:
+## Selfier vid midnatt
 
-> Argumentet hos dem som menar att beräkningen bör utgå från en av de två heliga städerna är att Mecka är uppenbarelsens ursprungsplats, jordens mittpunkt och den mest tempererade, mediana platsen.[^9]
+Sommaren 2014 inföll halva ramadan under midnattssolen, och maghrib är också den stund då fastan bryts. Några i Kiruna följde Stockholms tider, andra Istanbuls eller Meckas och ytterligare andra Kirunas egen tabell. Safwaan al-Taieb från Syrien följde Stockholms tider och hans syster Meckas, så de åt inte tillsammans.[^1]
 
-Söder om polcirkeln, på breddgrader som ändå är extrema, delar man natten i sjundedelar eller följer närmaste tempererade ort kring den 45:e breddgraden.[^5]
+Föreningen Salam bjöd in det europeiska fatwarådet, som har sitt säte i Dublin. Strax före midnatt körde man upp ledamöterna på ett berg, och där tog de selfier i solskenet.[^8] "De hade också bara hört att solen inte går ner", har föreningens ordförande Abdulnassir Mohammed berättat för SVT.[^9] Först rekommenderade rådet Stockholms tider. Året därpå kom en ny lösning, att gå tillbaka i almanackan till den senaste dag då natt och dag tydligt gick att skilja åt på orten.[^10] För Kiruna är det i mars, och fastan varar då från ungefär tre på morgonen till åtta på kvällen. Med Stockholms sommartider hade den varit tre timmar längre. SVT frågade om inte andra muslimer i Sverige tyckte att det var lite fusk. "Vi fuskar inte. Vi säger att vi har tur", svarade Mohammed.[^9]
 
-Så långt tycks skeptikern få rätt. Lösningarna är många, och de splittrar. I norra Sverige används minst fyra olika tidtabeller parallellt, efter Mecka, Istanbul, Stockholm och lokal tid, och i brist på en gemensam auktoritet väljer varje hushåll själv. Lina Farhat berättar att det har skapat sprickor till och med inom familjer. Hon känner en kvinna som följer lokal tid medan mannen vill följa Turkiet.[^10] Mohammed Amin Kharraki vid Islamiska Förbundet kallar det "en väldigt svår fråga som vi kommer att brottas med under flera år" och medger att sista ordet knappast är sagt.[^11] Av tecknet återstår, kunde man säga, bara en mängd klockslag som säger emot varandra.
+Det känns ändå konstigt, kanske fel, att bryta fastan när solen skiner, har medlemmar i föreningen sagt till forskaren Simon Sorgenfrei.[^8] Lina Farhat, som kom till Gällivare som tonåring, godtar inga sådana lösningar. Koranen säger att man ska fasta från gryning till skymning, "så då är det så vi måste göra". Som längst har hon fastat i tjugotvå timmar.[^11]
 
-## Räkningen fanns där från början
+## Klockan 00.41
 
-Läser man Koranens text en gång till ser problemet annorlunda ut. Där står nämligen vad dagens tecken är till för:
+Koranen återkommer ofta till växlingen mellan natt och dag. På ett ställe står det vad den är till för:
 
-> Vi har gjort natten och dagen till två tecken; Vi har låtit nattens tecken utplånas och gjort dagens tecken till ett ljus som låter er se, så att ni kan söka det goda som er Herre ger och så att ni lär känna årens antal och beräkningen [av tiden].[^12]
+> Vi har gjort natten och dagen till två mäktiga tecken. Vi har låtit nattens tecken utplånas [i mörker] och gjort dagens tecken till ett klart ljus, så att ni kan se och [bege er ut] och söka det som er Herre i Sin godhet [beviljar er] och för att ni skall veta årens antal och hur [tiden] beräknas.[^12]
 
-I en tidigare sura sägs detsamma om himlakropparna: solen och månen är satta till mått för beräkning av tiden.[^13] Redan i uppenbarelsens ord hör tecknet och räkningen ihop. Dagen är ett tecken för att människorna ska kunna räkna.
+Ibn Kathīr räknar upp vad folk behöver hålla reda på: dagar, veckor, månader och år, och när det är dags för gudstjänst och för att betala skulder och hyra. Vore tiden likadan rakt igenom skulle inget av det gå att veta, skriver han.[^13]
 
-Då kan man också läsa hadithens *uqdurū lahu qadrahu* på ett annat sätt. Det är en läsning och ingen avgjord rättsfråga, för de lärda är fortfarande oense. Enligt den är beräkningen ingen lagning av ett brustet tecken utan just det som tecknet gavs för att framkalla. Den som bor i tempererade trakter kan läsa himlen i förbifarten, medan den som ber i Kiruna uttryckligen måste göra det som versen alltid har begärt, nämligen räkna. På den punkten möts hadithen om Dajjāl och den sjuttonde suran.
+I Kiruna är tiden inte likadan rakt igenom ens i juni. Solen går runt. Vid midsommar står den högst klockan 12.41, i söder, och lägst klockan 00.41, i norr, drygt en grad över horisonten.[^14] Skuggan av en käpp i marken vandrar ett helt varv. Tecknen är enligt versen till för att vi ska kunna räkna, och det går under midnattssolen också. Så kan versen läsas. Vems tabell som är den rätta avgör den inte.
 
-De många metoderna behöver då inte betyda att ett universellt tecken har brutit samman. De är resultatet av *ijtihād*, av det förnuftsarbete som versen om natt och dag vill ha hos "människor som använder sitt förstånd". Tecknet kräver eftertanke överallt, men mest av allt längst i norr.
+## Till halv nio
 
-## Kroppens klocka
+När Al Jazeera hälsar på Fatima Kaniz under ramadan 2014 har hon bott fem år i Kiruna och följer ortens egen tabell. "Jag bor i Kiruna och ber efter Kirunas tid hela året. Varför skulle jag ändra på det under ramadan och plötsligt följa Stockholm?" De flesta dygn ger det omkring arton timmars fasta, och ett dygn blir det tjugotre. Vissa dagar de tidigare åren var hon så trött att hon tog bussen hem från jobbet i stället för att gå. Annars gick det bra. "Men jag tittade på klockan många gånger."
 
-Uppmaningen att räkna riktas inte till en åskådare utan till en kropp på en bestämd plats. Två vittnen utanför traditionen säger samma sak.
-
-Det första är kroppens egen klocka. Kronobiologin beskriver en inre rytm på ungefär ett dygn, som ljuset ställer in men inte skapar och som vi bär med oss oavsett breddgrad. Under midnattssolen kommer den i olag. "Dygnet blir mer flytande", heter det från Gällivare; många sover mindre, känner sig uppskruvade och vill hinna mer.[^14] Även när tecknet uteblir på himlen fortsätter kroppen att vänta på det. Den läsare som versen vände sig till är inställd på en jämn växling mellan ljus och mörker.
-
-Det andra vittnet är Selma Lagerlöf. När Nils Holgersson, inte större än en tumme, tillbringar sin första natt ensam i skogen upptäcker han vad natt egentligen är:
-
-> Det var alldeles förfärligt kusligt att sitta så där om natten ute i skogen. Han hade aldrig förr vetat vad det ville säga, att det var natt. Det var, som om hela världen hade förstenats och aldrig mer skulle kunna vakna till liv igen.[^15]
-
-Pojken hade sovit sig igenom tusen nätter men visste inte vad natt var förrän han satt ute i den. Natten är en erfarenhet som man gör med kroppen. Lagerlöf stannar vid skräcken, vid en förstenad värld som aldrig mer ska vakna. I Koranen är natten gjord till vila, och den ingår i "den Allsmäktiges, den Allvetandes ordning".[^13] Där Lagerlöf beskriver en värld av sten ser versen ordning och nåd.
-
-Också skildringarna av det nordligaste Sverige hör hit. Fredrika Bremer kallade landet där natten aldrig kommer för "ljusets rike", ett vackert namn på en plats där tecknet natt saknas.[^16] Dit reste också Linné, som skulle komma att ge allt levande ett namn och en plats i sitt system, och fann det enda landskap där himlen inte kan läsas med ögonen utan måste räknas. Samerna delar in året i åtta årstider som glider över i varandra, så att den tvära motsatsen mellan natt och dag blir en rad övergångar. De som verkligen bor under den uteblivna natten slutade alltså inte räkna tiden när de två märkena suddades ut. De fann fler. Det är också vad versen förutsätter: där himlen ger färre tecken får människan läsa noggrannare.
-
-## Den som har tur
-
-Ett tecken med ett undantag kan tyckas försvagat. Men undantaget visar vad tecknet alltid har varit, en uppmaning till en människa på en viss plats och i en viss tid att räkna årens antal, mäta dagen och uppskatta tiderna när märkena uteblir. Polartrakterna gör alltså inget hål i tecknet. De visar bara hur lätt vi andra har haft att läsa det.
-
-Kharraki har rätt i att sista ordet inte är sagt. Men att frågan är öppen betyder inte att tecknet sviker. Förnuftet arbetar ännu med det, precis som versen begärde. Abdulnassir Mohammed i Kiruna, som efter att ha fastat kanske tjugotre timmar i sträck blickar upp mot en sol som inte vill sjunka, säger det enklare än någon jurist:
-
-> Vi fuskar inte. Vi säger att vi har tur.[^17]
-
-Turen är kanske att få leva där man måste tänka över tecknet och inte bara kan se det, därför att natten uteblir och tiderna måste räknas fram.
+Solen lyser in genom persiennerna medan hon lagar maten som ska stå klar till halv nio, då det är maghrib enligt tabellen. Det blir chapati och pakoras med raita, linsgryta och svenska fiskpinnar.[^1]
 
 ---
 
-[^1]: SMHI, "Midnattssol och polarnatt". I Kiruna står solen över horisonten oavbrutet från 29 maj till 14 juli, 47 dygn i följd; polarnatten varar omkring 27 dygn.
-[^2]: al-Jathiya 45:5. Svensk tolkning enligt Mohammed Knut Bernströms *Koranens budskap*.
-[^3]: Se Āl ʿImrān 3:190, Yunus 10:6 och al-Baqara 2:164, där samma tecken åberopas i tur och ordning för "dem som har förstånd", "människor som fruktar Honom" och "människor som använder sitt förstånd".
-[^4]: Abul A'la Mawdudi, *Tafhim al-Qur'an*, kommentaren till sura al-Jathiya (45). Originalspråk urdu/arabiska.
-[^5]: "Prayer in Polar Areas", islamicfiqh.net. Breddgrad 45–48°: tecknen finns hela dygnet. 48–66°: *ishā* och *fajr* smälter samman; beräkna efter närmaste ort med tydliga tecken. Bortom 66°: uppskatta efter motsvarande tempererad plats, vanligen kring 45°. Originalspråk arabiska.
-[^6]: Sahih Muslim, *Kitab al-Fitan*, nr 2937a, återberättat av al-Nawwas ibn Sam'an. Originalspråk arabiska; översättningen är gjord för den här texten.
-[^7]: AMJA (Assembly of Muslim Jurists of America), "Polar Prayer Times & Fasting". Den föredragna metoden är att räkna efter närmaste plats där natt skiljs från dag; "frågan är föremål för *ijtihād*". Originalspråk arabiska/engelska.
-[^8]: SVT Nyheter Norrbotten, "Oklara råd för fasta i midnattssol"; jfr Al Arabiya, "New Ramadan rules to help Nordic Muslims in midnight sun" (2015). Det europeiska fatwarådet (ECFR) rekommenderade att utgå från det sista dygn där dag och natt gick att urskilja.
-[^9]: Återgivet i fiqh-litteraturen om höga breddgrader, *Sammanfattning av de lärdas hållning*. Originalspråk arabiska; översättningen är gjord för den här texten.
-[^10]: "Ramadan where the sun never sets", Hyphen, 11 mars 2024. Minst fyra tidtabeller används i norra Sverige; uttalandena av Lina Farhat återges i artikeln. Originalspråk engelska; översättningen är gjord för den här texten.
-[^11]: Mohammed Amin Kharraki, Islamiska Förbundet, citerad i SVT Nyheter / Göteborgs-Posten.
-[^12]: al-Isra 17:12. Bernströms tolkning.
-[^13]: al-An'am 6:96: "Han har gjort natten till vila och solen och månen till [mått för] beräkning av tiden. Detta är den Allsmäktiges, den Allvetandes ordning." Bernströms tolkning.
-[^14]: "Vad innebär midnattssol?", gellivarelapland.se. Citatet återger en levd erfarenhet av det ständiga ljuset, inte en vetenskaplig utsaga.
-[^15]: Selma Lagerlöf, *Nils Holgerssons underbara resa genom Sverige*, kapitlet om den första natten i skogen.
-[^16]: Fredrika Bremers Norrlands- och Lapplandsskildringar; jfr studien "Ljusets rike. Fredrika Bremer i Norrland" (DiVA).
-[^17]: Abdulnassir Mohammed, ordförande för föreningen Salam i Kiruna, i SVT Nyheter Norrbotten, "Ramadan samtidigt som midnattssolen".
+[^1]: Cajsa Wikström, "Ramadan in Sweden with no dusk, no dawn", Al Jazeera, 7 juli 2014. Citaten är översatta från engelska för den här texten.
+[^2]: SMHI, "Midnattssol och polarnatt". Enligt Den svenska almanackan varar midnattssolen i Kiruna från den 29 maj till och med den 14 juli (2013).
+[^3]: Ibn Faḍlān, *Risāla*, utg. Sāmī ad-Dahhān, s. 67 (kungens begäran) och 124–125. Översättningen är gjord för den här texten. Handskriften och Yāqūts återgivning skiljer sig åt i enskilda ord; att rodnaden inte slocknade står bara hos Yāqūt.
+[^4]: Ibn al-Humām, *Fatḥ al-qadīr* 1:224: *fa-qad awjaba akthara min thalāthimiʾati ʿaṣrin qabla ṣayrūrati ẓ-ẓilli mithlan aw mithlayn*. Frågan gäller hos honom nattbönen på platser där det gryr innan kvällsrodnaden har försvunnit.
+[^5]: Muslim, *Ṣaḥīḥ*, Kitāb al-fitan, nr 2937, efter an-Nawwās ibn Samʿān: *lā, uqdurū lahu qadrahu*.
+[^6]: al-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 18:65–66.
+[^7]: Hayʾat kibār al-ʿulamāʾ, beslut nr 61, 12/4/1398 h (mars 1978), återgivet i *Fatāwā al-Lajna ad-Dāʾima* 6:130–136.
+[^8]: Simon Sorgenfrei, *Islam i Sverige – de första 1300 åren*, kapitlet om muslimska högtider i Sverige.
+[^9]: "Kirunamuslimer fastade 23 timmar om dygnet", SVT Nyheter Norrbotten, 22 juni 2017. SVT anger att fatwarådet besökte Kiruna 2015, Sorgenfrei och Al Jazeera att det var 2014.
+[^10]: "Ramadan i midnattssolen", Sveriges Radio Ekot, 14 juni 2015.
+[^11]: "Ramadan where the sun never sets", Hyphen, 11 mars 2024. Citatet är översatt från engelska för den här texten.
+[^12]: Koranen, Den nattliga färden 17:12.
+[^13]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 5:49, till 17:12.
+[^14]: Svensk sommartid, räknat för stadens koordinater (67,86° N, 20,23° Ö) den 21 juni. Solens mitt står då 1,3 grader över en plan horisont, och ljusets brytning lyfter den ytterligare något.

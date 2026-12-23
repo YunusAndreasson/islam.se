@@ -1,9 +1,9 @@
 ---
 title: "Vad är islams fem pelare? – arkan al-islam"
 question: "Vad är islams fem pelare?"
-description: "Trosbekännelsen, bönen, allmosan, fastan under ramadan och vallfärden till Mecka kallas tillsammans islams fem pelare."
+description: "Trosbekännelsen, bönen, allmosan, fastan under ramadan och vallfärden till Mecka kallas islams fem pelare. Här är vad de innebär och vilka de gäller."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-11-04T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "islams fem pelare"
   - "arkan al-islam"
@@ -13,33 +13,46 @@ keywords:
   - "vad är islams fem pelare"
 faq:
   - q: "Gäller islams fem pelare även barn?"
-    a: "Nej. Plikterna gäller först från puberteten. Barn övar sig ofta i bön och fasta tidigare än så, men de är inte skyldiga till det förrän de är religiöst myndiga."
+    a: "Nej, plikterna börjar gälla vid puberteten. Muhammed sade åt föräldrar att lära sina barn att be från sju års ålder, och många barn provar att fasta några timmar eller någon dag."
   - q: "Vilken är den viktigaste av de fem pelarna?"
-    a: "Trosbekännelsen. Den är en trosakt som ligger till grund för de fyra övriga; utan uppriktig tawhīd saknar de andra handlingarna värde inför Gud."
+    a: "Trosbekännelsen. Man måste tro på Gud för att bönen, allmosan, fastan och vallfärden ska räknas som dyrkan av honom."
   - q: "Måste alla muslimer göra hajj?"
-    a: "Nej. Vallfärden är obligatorisk en gång i livet, men bara för den som har fysisk och ekonomisk förmåga. Enligt Koranen 3:97 gäller den ’var och en som har möjlighet’."
+    a: "Nej. Vallfärden är en plikt en gång i livet, och bara ’för var och en som har möjlighet att genomföra den’ (Koranen 3:97). Det kräver både hälsa och pengar."
   - q: "Står de fem pelarna uppräknade i Koranen?"
-    a: "Varje enskild pelare har stöd i Koranen, men själva uppräkningen som ’fem’ kommer från en hadith hos al-Bukhārī (nr 8) och Muslim (nr 16)."
+    a: "Inte på ett och samma ställe. Koranen talar till exempel om bönen och allmosan i 2:43, fastan i 2:183 och vallfärden i 3:97. Det är Muhammed som räknar upp alla fem tillsammans (Sahīh al-Bukhārī 8 och Sahīh Muslim 16)."
   - q: "Vad är skillnaden mellan islams fem pelare och trons sex pelare?"
-    a: "De fem pelarna (arkan al-islam) är yttre handlingar. Trons sex artiklar (arkan al-iman) gäller den inre tron: på Gud, änglarna, skrifterna, sändebuden, Domedagen och ödet."
+    a: "De fem pelarna är sådant man gör. Trons sex pelare är det man tror på: Gud, hans änglar, hans skrifter, hans sändebud, Domedagen och ödet."
 sources:
   - name: "Koranen 2:43"
     url: "https://quran.com/2/43?translations=48"
-  - name: "Koranen 2:183"
-    url: "https://quran.com/2/183?translations=48"
+  - name: "Koranen 2:183–185"
+    url: "https://quran.com/2/183-185?translations=48"
   - name: "Koranen 3:97"
     url: "https://quran.com/3/97?translations=48"
   - name: "Koranen 9:60"
     url: "https://quran.com/9/60?translations=48"
   - name: "Sahīh al-Bukhārī 8"
     url: "https://sunnah.com/bukhari:8"
-  - name: "Sahīh Muslim 16"
-    url: "https://sunnah.com/muslim:16"
+  - name: "Sahīh al-Bukhārī 46"
+    url: "https://sunnah.com/bukhari:46"
+  - name: "Sahīh al-Bukhārī 1395"
+    url: "https://sunnah.com/bukhari:1395"
   - name: "Sahīh Muslim 8"
     url: "https://sunnah.com/muslim:8"
-  - name: "Ibn Taymiyya, Kitāb al-Īmān"
+  - name: "Sahīh Muslim 16"
+    url: "https://sunnah.com/muslim:16"
+  - name: "Sunan Abī Dāwūd 495 (barn och bönen)"
+    url: "https://sunnah.com/abudawud:495"
+  - name: "an-Nawawī, al-Minhāj 1:167 (mannen från Najd) och 2:70 (den som slutar be)"
+  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 7:605–606 (när plikterna infördes)"
+  - name: "islam.se, bönetider för svenska orter"
+    url: "https://islam.se/bonetider/"
+  - name: "Guldpris 1 217 kr/g och silverpris 13,97 kr/g den 23 december 2026 (meltvalue.com)"
+    url: "https://meltvalue.com/se/guldpris"
   - name: "Saudiarabiens statistikmyndighet GASTAT – Hajj 2026 (1 707 301 pilgrimer)"
     url: "https://www.stats.gov.sa/en/w/news/194"
+  - name: "Pew Research Center – global muslimsk befolkning"
+    url: "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
   - name: "al-ibadah.com – Trosbekännelsen (shahada)"
     url: "https://al-ibadah.com/troslara/trosbekannelsen/"
 related:
@@ -48,60 +61,54 @@ related:
   - "tro-och-handling-i-islam"
 ---
 
-**Islams fem pelare är trosbekännelsen (*shahada*), bönen (*salāt*), allmoseskatten (*zakat*), fastan (*sawm*) under ramadan och vallfärden (*hajj*) till Mecka – religionens fem grundläggande plikter.** Tillsammans kallas de *arkan al-islam*. Uppräkningen går tillbaka på profeten Muhammed, och de fem plikterna är desamma för muslimer i alla länder och i alla rättsskolor.
+**Islams fem pelare är trosbekännelsen, bönen, allmosan, fastan under ramadan och vallfärden till Mecka.** De räknas som en muslims viktigaste plikter och är desamma i alla länder och rättsskolor.
 
 ## Vilka är islams fem pelare?
 
-1. **Trosbekännelsen (*shahada*).** Att vittna att ingen har rätt att dyrkas utom Gud och att Muhammed är hans sändebud.
-2. **Bönen (*salāt*).** Fem gånger varje dygn, vänd mot Kaba i Mecka.
-3. **Allmoseskatten (*zakat*).** 2,5 procent av det sparade överskottet, en gång om året.
-4. **Fastan (*sawm*).** Från gryningen till solnedgången, varje dag under ramadan.
-5. **Vallfärden (*hajj*).** Till Mecka en gång i livet, för den som har förmåga.
+1. **Trosbekännelsen (*shahada*).** Man vittnar om att ingen har rätt att dyrkas utom Gud och att Muhammed är hans sändebud.
+2. **Bönen (*salāt*).** Man ber fem gånger om dygnet, vänd mot Kaba i Mecka.
+3. **Allmosan (*zakat*).** En gång om året ger man bort en del av det man har sparat, vanligen 2,5 procent.
+4. **Fastan (*sawm*).** Under månaden ramadan fastar man varje dag från gryningen till solnedgången.
+5. **Vallfärden (*hajj*).** Man reser till Mecka en gång i livet, om man har råd och orkar.
 
-Uppräkningen kommer från en välkänd hadith som återberättas av profetens följeslagare ʿAbdullah ibn ʿUmar:
+Alla fem finns i Koranen, men på olika ställen. Muhammed räknade upp dem tillsammans och sade att islam "är byggd på fem" (Sahīh al-Bukhārī 8). Därför talar man om pelare. ʿAbdullah ibn ʿUmar, som återgav Muhammeds ord, var noga med ordningen. När en man upprepade orden men nämnde vallfärden före fastan rättade ʿAbdullah honom: "Nej, fastan under ramadan och vallfärden. Så hörde jag det av Guds sändebud" (Sahīh Muslim 16).
 
-> Islam är byggd på fem [pelare]: vittnesbördet att ingen har rätt att dyrkas utom Gud och att Muhammed är Guds sändebud, att förrätta bönen, att ge allmoseskatten, att vallfärda till Huset och att fasta under ramadan.
-> — Sahīh al-Bukhārī 8
-
-Hadithen finns i de två mest tillförlitliga samlingarna, *Sahīh al-Bukhārī* (nr 8) och *Sahīh Muslim* (nr 16); hos Muslim nämns fastan före vallfärden, som i listan ovan, men i övrigt är innehållet detsamma. Bilden av pelare kommer från hadithen, som liknar islam vid en byggnad på fem bärande stöd. Den första pelaren skiljer sig från de andra genom att vara ett vittnesbörd, en trosakt. De fyra övriga är handlingar som förutsätter den. Den som av svaghet eller lättja brister i någon av de fyra är fortfarande muslim, men utan trosbekännelsen faller allt. Om den som medvetet slutar be därmed lämnar islam är de lärda däremot oense. Flera av de främsta menar att han gör det.
-
-![Teckning av ett enkelt tak av palmblad som bärs av fyra stammar av dadelpalm, märkta bönen, zakat, fastan och hajj. Stammarna står på en bred, låg grund av huggen sten i ockra, märkt shahada.](../../apps/web/src/assets/images/egna/fem-pelare-pa-en-grund.webp "Hadithen liknar islam vid en byggnad på fem. De fyra handlingarna står på vittnesbördet, och utan grunden står ingenting.")
+Plikterna infördes inte på en gång. De fem dagliga bönerna kom medan Muhammed ännu bodde i Mecka. Fastan under ramadan infördes andra året efter flytten till Medina år 622, och vallfärden enligt de flesta lärda först det nionde eller tionde året (Ibn Taymiyya, *Majmūʿ al-fatāwā* 7:605–606).
 
 ## Varför är trosbekännelsen den första pelaren?
 
-Trosbekännelsen, *shahada*, består av två led: att ingen gud finns utom Gud (*Lā ilāha illā Allāh*) och att Muhammed är hans sändebud. Det första ledet uttrycker *tawhīd*, Guds absoluta enhet, som är kärnan i islam och det som ger alla andra handlingar deras värde. En bön, en gåva eller en vallfärd som riktas till någon annan än Gud blir därför *shirk*, att ge någon annan del i den dyrkan som tillkommer Gud ensam.
+Man måste tro på Gud för att kunna be till honom. När Muhammed skickade Muʿadh ibn Jabal till Jemen sade han därför åt honom att börja med trosbekännelsen. Om folket tog emot den skulle Muʿadh berätta om de fem bönerna, och sedan om allmosan (Sahīh al-Bukhārī 1395).
 
-Ledet om Muhammed innebär att muslimen följer profetens exempel och dyrkar Gud på det sätt som han visade. Den som uttalar *shahada* med övertygelse blir muslim. Den klassiska traditionen (*ahl as-sunna*) räknar uppriktig *tawhīd* som varje människas första plikt.
+Bekännelsen har två delar. Att ingen gud finns utom Gud (*Lā ilāha illā Allāh*) innebär att bara han får dyrkas. Att Muhammed är hans sändebud innebär att Gud ska dyrkas på det sätt som Muhammed visade. Säger man orden och menar dem är man muslim.
+
+![Teckning av ett enkelt tak av palmblad som bärs av fyra stammar av dadelpalm, märkta bönen, zakat, fastan och hajj. Stammarna står på en bred, låg grund av huggen sten i ockra, märkt shahada.](../../apps/web/src/assets/images/egna/fem-pelare-pa-en-grund.webp "Hadithen liknar islam vid en byggnad på fem. De fyra handlingarna står på vittnesbördet, och utan grunden står ingenting.")
 
 ## Hur ser bön, zakat och fasta ut i praktiken?
 
-Bönen, *salāt*, förrättas fem gånger varje dygn: Fajr i gryningen, Dhuhr mitt på dagen, Asr på eftermiddagen, Maghrib efter solnedgången och Isha om natten, alltid med ansiktet mot Kaba i Mecka. [De fem dagliga bönetiderna](/bonetider/) följer solen och inte klockan, och skiftar därför med både ort och årstid.
+[De fem dagliga bönetiderna](/bonetider/) följer solen. Man ber i gryningen, mitt på dagen, på eftermiddagen, efter solnedgången och på natten. I Stockholm infaller tre av bönetiderna vid jul inom ungefär tre timmar. Vid midsommar börjar tiden för den första bönen redan före klockan tre på natten. En bön tar bara några minuter och kan förrättas nästan var som helst.
 
-Allmoseskatten, *zakat*, är 2,5 procent (en fyrtiondel) av det sparade överskottet och betalas en gång om året, när förmögenheten överstiger en viss gräns, *nisab*. I klassisk rätt motsvarar gränsen värdet av 85 gram guld. Allmosan går till de fattiga och de övriga grupper som Koranen räknar upp (9:60). I Koranen nämns bönen och allmosan ofta i samma andetag:
+[Zakat](/svar/vad-ar-zakat/) räknar man på det man har ägt i ett helt år, om det når en viss gräns. Gränsen är 85 gram guld eller 595 gram silver. Den 23 december 2026 motsvarade guldet omkring 103 000 kronor och silvret drygt 8 000. Vilken av gränserna man går efter beror på vilka lärda man följer. Har man 120 000 kronor sparade ger man 3 000. Pengarna går till fattiga, skuldsatta och några andra grupper som Koranen räknar upp (9:60).
 
-> Förrätta bönen och ge åt de behövande och böj era huvuden med de andra som böjer sina huvuden [i bön].
-> — Koranen 2:43
-
-Fastan, *sawm*, hålls hela ramadan. Från gryningens första ljus till solnedgången avstår den fastande från mat, dryck och samliv. Påbudet finns i Koranen:
+Under fastan äter och dricker man ingenting, inte ens vatten, och man har inte sex. När solen har gått ned är allt detta tillåtet igen. Den som är sjuk eller på resa får ta igen dagarna senare (2:184). Koranen säger att också tidigare folk har fastat:
 
 > TROENDE! Det är en plikt för er att fasta, liksom det var en plikt för dem som levde före er – kanske skall ni frukta Gud.
 > — Koranen 2:183
 
 ## Vem måste utföra hajj?
 
-Den femte pelaren är vallfärden, *hajj*, till Mecka, som äger rum under bestämda dagar i månaden dhū-l-hijja. Den är en plikt en gång i livet, men Koranen säger uttryckligen att den bara gäller den som förmår:
+Alla vuxna muslimer som har möjlighet:
 
 > Vallfärden till denna Helgedom är en plikt gentemot Gud för var och en som har möjlighet att genomföra den.
 > — Koranen 3:97
 
-Den som saknar hälsa, medel eller en trygg resväg är alltså inte skyldig att resa. År 2026 samlades omkring 1,7 miljoner pilgrimer i Mecka. Männen bär likadana dräkter av två osydda vita tygstycken, *ihram*, och skillnader i rang och rikedom syns inte. Under vallfärdsdagarna går pilgrimerna sju varv runt Kaba och följer i övrigt de riter som islam för tillbaka på Abraham. Höjdpunkten är vistelsen på ʿArafat-slätten den nionde dhū-l-hijja, då pilgrimerna står i bön till solnedgången. Dagen därpå börjar offerhögtiden Eid al-Adha, som firas av muslimer världen över.
+Man ska alltså ha råd med resan och hälsa nog att klara den, och vägen ska vara säker. År 2026 kom omkring 1,7 miljoner pilgrimer.
+
+Vallfärden pågår under några dagar i den islamiska kalenderns sista månad. Pilgrimerna går sju varv runt Kaba, och den nionde i månaden står de på slätten ʿArafat och ber till solnedgången. Alla män bär två vita tygstycken utan sömmar, så att rika och fattiga är klädda lika. Dagen efter ʿArafat firar muslimer i hela världen [eid al-adha](/svar/eid-al-fitr-och-eid-al-adha/).
 
 ## Räcker de fem pelarna för att vara muslim?
 
-Det är en vanlig missuppfattning att islam inte är mer än dessa fem handlingar. Pelarna är *islam* i betydelsen yttre underkastelse. Vid sidan av dem finns *iman*, tron, med sina sex artiklar: tron på Gud, hans änglar, hans skrifter, hans sändebud, Domedagen och ödet (*qadar*). Över båda står *ihsan*, dyrkans fullkomning, som profeten förklarade med orden: "Att du dyrkar Gud som om du såg honom; ty även om du inte ser honom, så ser han dig." Alla tre nivåerna beskrivs i Jibrīl-hadithen (Sahīh Muslim 8), där ängeln Jibrīl (Gabriel) i en människas gestalt ställer frågor till profeten inför hans följeslagare.
+En man med rufsigt hår kom en gång från Najd i det inre av Arabien och frågade Muhammed vad islam är. Han fick höra om de fem bönerna, fastan och allmosan, och varje gång undrade han om han måste göra något mer. "Nej, om du inte gör det frivilligt", svarade Muhammed. Mannen gick och lovade att varken lägga till något eller dra ifrån. "Han har lyckats, om han talar sanning", sade Muhammed (Sahīh al-Bukhārī 46).
 
-I klassisk troslära går tro och handling inte att skilja åt: *iman* är övertygelse i hjärtat, bekännelse med tungan och handling med lemmarna. Ibn Taymiyya återger traditionens formel i *Kitāb al-Īmān*:
+Det betyder inte att pelarna är allt. Muhammed räknade inte upp alla plikter och förbud för mannen, påpekar an-Nawawī, som har kommenterat hadithen. Dessutom förutsätter pelarna att man tror på Gud, hans änglar, hans skrifter, hans sändebud, Domedagen och ödet. När ängeln Gabriel frågade Muhammed om islam och tron frågade han också om *ihsān*, som betyder att göra något så väl man kan. Muhammed svarade: "Att du dyrkar Gud som om du såg honom; ty även om du inte ser honom, så ser han dig" (Sahīh Muslim 8).
 
-> Tron är ord och handling; den ökar och den minskar – den ökar genom lydnad och minskar genom synd.
-
-Handlingar som utförs mekaniskt, utan tro, är därför tomma, och en tro som aldrig tar sig uttryck i handling räknas inte som fullständig.
+Om man av lättja struntar i fastan eller allmosan har man begått en svår synd, men man är fortfarande muslim. När det gäller bönen är de lärda oeniga. Malik, Abu Hanifa och ash-Shafiʿi ansåg att en muslim som slutar be är en syndare, medan flera andra tidiga lärda ansåg att han har lämnat islam.

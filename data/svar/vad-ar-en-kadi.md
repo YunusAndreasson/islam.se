@@ -1,9 +1,9 @@
 ---
 title: "Vad är en kadi? Domaren i islamisk rätt"
 question: "Vad är en kadi (islamisk domare)?"
-description: "En kadi avgör verkliga tvister, medan muftin bara ger råd. Profeten Muhammed delade in domarna i tre slag, och två av dem hamnar i Elden."
+description: "En kadi är en domare som dömer efter islamisk rätt. Här står vad han gjorde, vad som krävdes av honom och i vilka länder det finns kadier i dag."
 publishedAt: "2026-08-08T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad är en kadi"
   - "kadi islam"
@@ -15,15 +15,15 @@ keywords:
   - "kadidomstol"
 faq:
   - q: "Vad är skillnaden mellan en kadi och en mufti?"
-    a: "Muftin utfärdar rättsutlåtanden (fatwa) på förfrågan, och den som frågar kan välja att följa dem eller inte. Kadin avgör ett bestämt mål mellan två parter, och hans dom är bindande och verkställs."
+    a: "En kadi dömer i en bestämd tvist, och domen måste följas. En mufti svarar på frågor om vad rätten säger, och man väljer själv om man vill följa svaret."
   - q: "Vilka mål dömer en kadi i?"
-    a: "I den klassiska ordningen alla slags mål: tvister om egendom, skulder och arv, äktenskap och skilsmässa samt brottmål. Dessutom hade han uppgifter som i dag räknas som förvaltning: tillsyn över fromma stiftelser (waqf), verkställande av testamenten, godkännande av vittnen och förmynderskap för föräldralösa barn."
+    a: "Förr alla slags mål: tvister om egendom, skulder och arv, äktenskap och skilsmässa samt brott. I dag har de ofta bara hand om familjerätten, i Kenya till exempel äktenskap, skilsmässa och arv."
   - q: "Kan en kvinna vara kadi?"
-    a: "De flesta av de klassiska rättsskolorna – shafiiter, malikiter och hanbaliter – kräver att kadin är man. Hanafiterna tillät att en kvinna dömde i de mål där hennes vittnesmål godtas, alltså inte i straffrättsliga mål, medan historikern at-Tabari tillät det utan begränsning."
+    a: "Tre av de fyra rättsskolorna säger nej. Hanafiterna låter en kvinna döma i de mål där hon får vittna, alltså inte i brottmål, och historikern at-Tabari ansåg att hon kan döma i alla mål. Israel fick sin första kvinnliga kadi 2017."
   - q: "Kan en kadis dom överklagas?"
-    a: "I den klassiska ordningen var domen slutgiltig och kunde inte överklagas till en högre instans. Den kunde bara rivas upp om den stred mot en klar text eller mot enighet bland de lärda. Högre instanser infördes först under 1800-talets rättsreformer."
+    a: "Länge gick det inte. En dom kunde bara rivas upp om den stred mot Koranen eller sunna eller mot det som alla lärda var överens om. Högre domstolar att överklaga till infördes först på 1800-talet."
   - q: "Är kadi samma sak som imam?"
-    a: "Nej. Imamen leder bönen i moskén och har ingen dömande makt. Kadin är en juridisk ämbetsman som utses av makthavaren och som avgör tvister om egendom, äktenskap och brott."
+    a: "Nej. Imamen leder bönen i moskén och kan inte döma någon. Kadin är domare och utses av staten."
 sources:
   - name: "Koranen 4:58"
     url: "https://quran.com/4/58?translations=48"
@@ -37,67 +37,86 @@ sources:
     url: "https://sunnah.com/bukhari:7352"
   - name: "Sahīh Muslim 1716"
     url: "https://sunnah.com/muslim:1716"
-  - name: "Ibn al-Qayyim – Iʿlām al-muwaqqiʿīn"
   - name: "al-Māwardī – al-Ahkām as-sultāniyya"
-  - name: "Ibn Qudāma – al-Mughnī"
-  - name: "ash-Shāfiʿī – al-Umm"
-  - name: "Ibn Taymiyya – as-Siyāsa ash-sharʿiyya"
   - name: "islamqa.info – Att undvika att utses till domare"
     url: "https://islamqa.info/en/answers/95366"
+  - name: "Sahīh al-Bukhārī 7158 (att inte döma i vrede)"
+    url: "https://sunnah.com/bukhari:7158"
+  - name: "Sahīh al-Bukhārī 7169 (den som har orätt men vinner)"
+    url: "https://sunnah.com/bukhari:7169"
+  - name: "Ibn al-Qayyim – Iʿlām al-muwaqqiʿīn 1:29 och 1:67–70"
+  - name: "Ibn Qudāma – al-Mughnī 10:32–34 och 10:93"
+  - name: "ash-Shāfiʿī – al-Umm 6:214–215"
+  - name: "Ibn Rushd – Bidāyat al-mujtahid 4:243 (kvinnor som domare)"
+  - name: "al-Marghīnānī – al-Hidāya 3:101"
+  - name: "al-Khatīb al-Baghdādī – Tārīkh Baghdād 15:449–450 (Abu Hanifa) och 16:359 (Abu Yusuf)"
+  - name: "Ibn Kathīr – al-Bidāya wa-n-nihāya 13:286 (fyra överdomare)"
+  - name: "Kenyas grundlag, artikel 170 (Kenya Law Reform Commission)"
+    url: "https://www.klrc.go.ke/index.php/constitution-of-kenya/133-chapter-ten-judiciary/136-part-3-subordinate-courts/339-170-kadhis-courts"
+  - name: "The Times of Israel – Israel appoints first female judge to Sharia court (2017)"
+    url: "https://www.timesofisrael.com/israel-appoints-first-female-judge-to-sharia-court/"
+  - name: "Bernama – Illegal Marriage Syndicates In Thailand Pose Religious, Legal Risks (2026, om kadier i Malaysia)"
+    url: "https://www.bernama.com/en/region/news.php?id=2628622"
 related:
   - "vad-ar-sharia"
   - "den-islamiska-guldaldern"
   - "det-muslimska-spanien-al-andalus"
 ---
 
-**En kadi är en domare i islamisk rätt**, en ämbetsman som utses av makthavaren för att avgöra tvister mellan parter och döma i mål enligt sharia. Till skillnad från den lärde som besvarar frågor har kadin verkställande makt bakom sig: hans avgörande binder båda parter. Ämbetet fanns redan under profeten Muhammeds livstid och blev under kalifatet den muslimska världens viktigaste rättsinstitution.
+**En kadi är en domare som dömer efter islamisk rätt.** Han får sitt uppdrag av den som styr landet, och båda parter måste följa hans dom. Förr dömde kadier i nästan alla slags mål i den muslimska världen. I dag finns kadier bland annat i Saudiarabien, Kenya och Israel.
 
 ## Vad betyder ordet kadi, och vad gör en kadi?
 
-Ordet kommer från arabiskans *qādī*, av roten *qadāʾ*, som betyder att avgöra, avsluta och fullborda: en kadi för en tvist till dess slut.
+Det arabiska ordet *qādī* kommer av ett verb som betyder både avgöra och slutföra. Svenskan har fått ordet genom turkiskan.
 
-Den vidaste definitionen ger Ibn Taymiyya i *as-Siyāsa ash-sharʿiyya*: kadi är benämningen på var och en som dömer mellan två parter, vare sig han är kalif, sultan, ställföreträdare eller ståthållare. I praktiken hade kadin också uppgifter utanför domstolssalen. Han förvaltade fromma stiftelser (*waqf*), verkställde testamenten, godkände vittnen och var förmyndare för föräldralösa barn.
+Till kadin gick man med tvister om skulder, egendom och arv, och när man ville skiljas eller hade blivit utsatt för ett brott. Han såg också till att testamenten följdes, var förmyndare för föräldralösa barn och hade hand om stiftelser (*waqf*), som till exempel betalade för moskéer och skolor.
 
-Rollen skiljer sig från muftins. Ibn al-Qayyim förklarar i *Iʿlām al-muwaqqiʿīn* att muftin upplyser om vad rätten säger, medan kadin ålägger en bestämd person att följa den. En fatwa kan man låta bli att följa, men en dom verkställs av makthavaren, med eller utan den dömdes samtycke.
+En mufti dömer inte. Han svarar på frågor om vad rätten säger, och svaret kallas *fatwa*. Den är ett råd som man kan låta bli att följa. Kadins dom måste man däremot följa, och staten kan se till att den verkställs.
 
 ## Vad säger Koranen och sunna om att döma mellan människor?
 
-Ämbetet grundar sig på två ställen i Koranen. Det första riktar sig till alla som anförtrotts makt över andra:
+I Koranen står det:
 
-> GUD befaller er att till dem som med rätta väntar det återlämna det som anförtrotts åt er och att, när ni dömer mellan människor, döma rättvist.
+> GUD befaller er att till den rättmätige ägaren återlämna det som ni fått er anförtrott och att, när ni dömer mellan människor, döma rättvist.
 > — Koranen 4:58
 
-Det andra riktar sig till profeten David, som i Koranen framställs som förebild för den som dömer:
+Kung David, som är profet i islam, får höra samma sak:
 
-> David! Vi har gett dig makt och myndighet på jorden. Döm därför mellan människor med sanning och rättvisa och lyssna inte till [dina] önskningar och begär, så att de leder dig bort från Guds väg.
+> [Och Vi sade:] "David! Vi har gett dig makt och myndighet på jorden. Döm därför mellan människor med sanning och rättvisa och låt dig inte påverkas av känslor [för eller emot en part]; då kan du lockas att överge Guds väg."
 > — Koranen 38:26
 
-Sunnan varnar ännu strängare. Buraida ibn al-Husaib återger att profeten delade in domarna i tre slag, ett i Paradiset och två i Elden: den som känner sanningen och dömer efter den, den som känner sanningen men dömer mot den, och den som dömer i okunnighet (Sunan Abi Dawud 3573).
+Muhammed dömde själv i tvister och sände Ali till Jemen som domare. Han sade att det finns tre slags domare. Bara en av dem hamnar i paradiset, den som vet vad som är rätt och dömer efter det. De andra två hamnar i Elden: den som vet vad som är rätt men dömer annorlunda, och den som dömer utan att veta (Sunan Abi Dawud 3573).
 
 ## Vilka krav ställer den klassiska rätten på en kadi?
 
-Ibn Qudāma slår i *al-Mughnī* fast att det är en kollektiv plikt, *fard kifāya*, att tillsätta domare. Samhällets angelägenheter kan inte ordnas utan dem, och plikten vilar därför på alla tills någon fullgör den. Han hänvisar till de lärdas enighet om att rättskipning måste finnas.
+En kadi ska vara vuxen, muslim, vid sina sinnens fulla bruk och känd för att vara hederlig. De flesta lärda kräver också att han är man och att han själv kan komma fram till vad Koranen och sunna säger i en ny fråga, vilket kallas *ijtihād*. Hanafiterna är mindre stränga. Enligt dem räcker det att han kan fråga någon som är kunnigare, och i vissa mål kan en kvinna döma.
 
-Al-Māwardī beskriver i *al-Ahkām as-sultāniyya* hur ämbetet tillsätts. Kadin dömer inte i eget namn utan på uppdrag av kalifen eller hans ståthållare, och fullmakten anger vilket område och vilka måltyper den omfattar. Makten är delegerad och kan återkallas.
-
-Kraven på personen är stränga. Kadin ska vara en myndig muslim vid sina sinnens fulla bruk, känd för sin redbarhet (*ʿadāla*) och så kunnig i *fiqh* att han kan utöva *ijtihād*, alltså självständigt härleda regler ur Koranen och sunna. Ibn Taymiyya sammanfattar de viktigaste egenskaperna som styrka och trohet: styrkan är kunskap om rättvisan och förmåga att verkställa domar, troheten är gudsfruktan och att inte sälja Guds tecken för ett ringa pris.
+Uppdraget kommer från kalifen eller hans ståthållare, som bestämmer i vilket område och i vilka slags mål kadin får döma och som också kan avsätta honom.
 
 ## Hur gick en rättegång inför en kadi till?
 
-Den mest citerade instruktionen är kalifen Umar ibn al-Khattabs brev till sin domare Abu Musa al-Ashari, återgivet och kommenterat av Ibn al-Qayyim i *Iʿlām al-muwaqqiʿīn*. Umar skriver att domarämbetet är en fastställd plikt och en sunna som ska följas, och fortsätter: "behandla människorna lika i ditt ansikte, i din rättvisa och i din sittning, så att ingen förnäm hoppas på din partiskhet och ingen svag misströstar om din rättvisa". Därefter följer den regel som har blivit huvudregel i islamisk bevisrätt: den som hävdar något ska lägga fram bevis, och den som förnekar ska avlägga ed.
+Umar, den andre kalifen, skrev ett berömt brev till sin domare Abu Musa al-Ashari: "Behandla alla lika, i vilken plats du ger dem, i hur du ser på dem och i hur du dömer, så att ingen mäktig hoppas att du dömer orätt till hans fördel och ingen svag misströstar om din rättvisa."
 
-Ash-Shāfiʿī beskriver förfarandet i *al-Umm*. Kadin ska sitta på en öppen plats, ta målen i den ordning parterna kommit, höra en part i taget och inte avkunna dom förrän saken står klar för honom. Han får inte döma i eget mål, och inte heller till förmån för sitt barn eller sin förälder. Den som inte kunde styrka sitt anspråk förlorade målet, även om det var sant.
+Det berättas om en domare i det gamla Israel som hade bett att få sin grav öppnad en tid efter sin död. Kroppen var hel, men det ena örat hade blivit till jord. Han hade aldrig dömt orätt, men en gång hade en av parterna varit hans vän, och då hade han lyssnat lite mer med det örat.
+
+Umar skrev också att den som kräver något ska lägga fram bevis, till exempel vittnen. Finns det inga får motparten svära på att kravet är falskt och slipper då betala. En domare kan bara gå efter det han får höra, och den som vinner ett mål kan ha gjort det bara för att han är bättre på att tala för sig. Det varnade Muhammed för. Den som på det sättet får något som tillhör en annan ska inte ta emot det, sade han, för det är "ett stycke av Elden" (Sahīh al-Bukhārī 7169).
+
+Kadin skulle sitta på en öppen plats mitt i staden så att alla kunde komma till honom. Han fick inte döma när han var arg (Sahīh al-Bukhārī 7158), och helst inte heller när han var hungrig, sjuk eller ledsen. Han fick inte döma i sin egen sak, och enligt de flesta inte heller i en tvist där hans barn eller föräldrar var part.
 
 ## Varför vägrade många lärda att bli kadi?
 
-Ämbetet betraktades som andligt livsfarligt. Abu Huraira återger profetens ord att den som satts att döma mellan människor har slaktats utan kniv (Sunan Abi Dawud 3571), och Ibn Qudāma skriver att de tidiga generationerna bestämt avböjde posten av rädsla för riskerna.
+De var rädda för att döma fel och få stå till svars för det inför Gud. "Den som har satts att döma mellan människor har slaktats utan kniv", sade Muhammed (Sunan Abi Dawud 3571).
 
-Samtidigt återger Amr ibn al-As att domaren som anstränger sig i sin bedömning och träffar rätt får två belöningar, och den som anstränger sig och träffar fel får en (Sahīh al-Bukhārī 7352, Sahīh Muslim 1716). Ibn Qudāma räknar också upp ämbetets förtjänster: att påbjuda det rätta, hjälpa den förtryckte, ge var och en sin rätt och hindra förtryckaren.
+När den lärde Abu Qilaba skulle bli domare i Basra flydde han till al-Yamama på Arabiska halvön. Där ville man också göra honom till domare, och då flydde han vidare till Syrien. En domare är som en simmare som har fallit i havet, förklarade han. Han simmar en dag och en dag till, men den tredje dagen orkar armarna inte mer.
 
-Den klassiska bedömningen är tredelad, och fatwasamlingar som islamqa.info återger den på samma sätt i dag: ämbetet är förbjudet för den okunnige, tillåtet för den kunnige när andra kan ta platsen, och obligatoriskt för den kunnige när ingen annan kan göra det. Ändå avböjde många. Abu Hanifa vägrade upprepade gånger att ta emot ämbetet och dog, enligt den klassiska traditionen, i fängelse i Bagdad.
+Abu Hanifa, som den hanafitiska skolan är uppkallad efter, sattes i fängelse av kalifen al-Mansur för att han vägrade. "Jag duger inte till domare", sade han. "Du ljuger", svarade kalifen. "Då har du själv sagt att jag inte duger", sade Abu Hanifa, för en lögnare kan inte vara domare. Han fördes tillbaka till fängelset, där han senare ska ha dött.
+
+En domare som gör sitt bästa får ändå lön av Gud, två belöningar om han dömer rätt och en om han dömer fel (Sahīh al-Bukhārī 7352). Man får inte bli domare om man saknar kunskap. Den som är kunnig får tacka nej, om det finns någon annan som kan bli kadi.
 
 ## Finns det kadier i dag?
 
-Ämbetet byggdes ut under umayyaderna, när ståthållarna i det snabbt växande riket började delegera tvistemålen. Under abbasiderna skapades posten som överdomare, *qādī al-qudāt*, vars förste innehavare var Abu Yusuf, elev till Abu Hanifa. Mamluksultanatet i Egypten och Syrien (1250–1517) utsåg fyra överdomare, en för var och en av de klassiska rättsskolorna. I al-Andalus var domarämbetet en av de mest ansedda posterna; filosofen och juristen Ibn Rushd var kadi i Córdoba. Via osmanskans *kadı*, titeln på domaren i varje distrikt, kom ordet in i svenskan.
+Ja. I Saudiarabien finns ämbetet kvar. I Kenya har muslimer egna kadidomstolar för äktenskap, skilsmässa och arv, och de står inskrivna i grundlagen från 2010. Ett mål kan bara tas upp där om alla parter är muslimer och går med på det. Israel har kvar sina kadidomstolar sedan osmansk tid, och 2017 fick landet sin första kvinnliga kadi. I Malaysia är det en kadi som viger muslimska par.
 
-Under 1800-talets rättsreformer trängdes kadidomstolarna undan av statliga lagböcker och sekulära domstolar. Samtidigt fick de en instansordning som de tidigare hade saknat, och domar som förr var slutgiltiga kunde nu överklagas. I dag finns ämbetet kvar i Saudiarabien. Muslimska minoriteter i bland annat Israel och Kenya har kadidomstolar för familjerätt, i Kenya inskrivna i grundlagen från 2010. I Malaysia är kadin i första hand den som viger muslimska par.
+I Sverige finns ingen kadi som kan döma. Bara tingsrätten kan upplösa ett äktenskap, och svenska församlingar gör olika när det gäller [den religiösa skilsmässan](/fordjupning/skilsmassa/).
+
+Redan på 700-talet hade kadierna i Bagdad en egen chef, överdomaren. Den förste hette Abu Yusuf och var elev till samme Abu Hanifa som hade vägrat. På 1260-talet fick Kairo och Damaskus fyra överdomare var, en för varje rättsskola. Filosofen Ibn Rushd, i Europa känd som Averroës, var kadi i Córdoba, och i Osmanska riket fanns det en kadi i varje distrikt. På 1800-talet tog statliga domstolar med nya lagböcker över de flesta av kadiernas mål.

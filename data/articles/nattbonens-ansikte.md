@@ -1,135 +1,62 @@
 ---
 title: "Hon bad om natten för att bli vacker"
 publishedAt: "2026-03-26T12:00:00.000Z"
-wordCount: 1897
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 871
 qualityScore: 8.6
-description: "Skönhetsindustrin säljer brist och lovar ett ansikte som aldrig blir färdigt. Ibn Qayyim menade att människans inre skönhet också syns utanpå, och tydligast hos den som ber om natten när ingen ser på."
+description: "Enligt Ibn Qayyim gör nattbönen ansiktet vackert. Enligt ett försök i Stockholm gör en vaken natt tvärtom. Om en namnlös kvinna och om konsten att dölja sin fromhet."
 audioFile: "nattbonens-ansikte.mp3"
 audioDuration: 636
 imageAlt: "I den klara delen av en immig badrumsspegel syns en blå bönematta och ett vitt bönekläde i rummet intill."
 imageCaption: "Spegeln är ännu immig, men platsen för nattbönen syns redan i rummet intill."
 category: "Själen"
 ---
-Mitt i natten stiger en kvinna upp för att be. Hon står i timmar, böjer sig och reser sig igen medan världen sover. När någon frågar varför svarar hon: "Bönen förskönar ansiktet, och jag älskar att mitt ansikte är vackert."[^1]
+Sharīk ibn ʿAbd Allāh var domare i Kufa på 700-talet och hade svårt att låta bli att skämta. En dag satt han och dikterade för sina elever. Han läste upp en kedja av namn, vem som hade hört orden av vem, hela vägen tillbaka till Profeten ﷺ, och där gjorde han en paus. I samma ögonblick kom Thābit ibn Mūsā in. Thābit var blind, och man visste om honom att han ägnade nätterna åt bön. Sharīk fick syn på honom och sade: "Den som ber mycket om natten blir vacker i ansiktet om dagen."
 
-Historien berättas av Ibn Qayyim al-Jawziyyah (1292–1350) i *Rawḍat al-Muḥibbīn*, *De älskandes trädgård*.
+Ungefär så tänkte sig hadithkännaren Ibn Numayr att det hade gått till.[^1] Thābit förstod inte att läraren skojade. Han trodde att meningen hörde ihop med namnen och förde den vidare som Profetens ﷺ ord. Den kom med hos Ibn Mājah, i en av de sex stora hadithsamlingarna, och har sedan dess fått tjäna som exempel på hur ett misstag uppstår.[^2]
 
-## En industri som säljer brist
+Skämtet byggde på något som folk redan trodde. Al-Ḥasan al-Baṣrī, som dog 728, fick en gång frågan varför de som ber om natten hör till de vackraste i ansiktet. "De har varit ensamma med den Barmhärtige", svarade han, "och Han har klätt dem i ljus av sitt ljus."[^3]
 
-Med serum, filler, filter och ingrepp har skönhet blivit något man köper sig till. Naomi Wolf visade i *The Beauty Myth* (1990) att bilderna av kvinnlig skönhet har tyngt kvinnor hårdare ju fler rättsliga och samhälleliga hinder de har brutit igenom.[^2] Hon ställde diagnosen men anvisade inget botemedel. Skönhetskritiken vet vad den är emot men sällan vad den är för.
+## Hennes svar
 
-## Skönhetens två slag
+I *Rawḍat al-Muḥibbīn*, Ibn Qayyim al-Jawziyyahs (1292–1350) stora bok om kärleken, finns en kvinna som inte har något namn. Hon ber länge om nätterna, och någon frågar henne om saken. "Det gör ansiktet vackert", säger hon, "och jag vill gärna ha ett vackert ansikte."[^4]
 
-Ibn Qayyim börjar med att skilja mellan två slags skönhet:
+Berättelsen står i ett kapitel om skönhet. Den inre skönheten är den man älskar för dess egen skull, skriver Ibn Qayyim, och han räknar upp kunskap, förstånd, frikostighet, kyskhet och mod. Den inre skönheten stannar inte på insidan. En god människa blir angenäm att se på, även om hon inte är vacker, och särskilt gäller det den som ber om natten.[^4] Den yttre skönheten är för den skull inget att skämmas för. I samma kapitel frågar en man om det är högmod att tycka om fina kläder och skor. "Gud är vacker och älskar skönhet", svarar Profeten ﷺ.[^5]
 
-> Vet att skönheten är av två slag: yttre och inre. Den inre skönheten är den som älskas för sin egen skull – den är kunskapens, förståndets, generositetens, kyskhetens och modets skönhet.[^3]
+Kvinnans svar lämnar Ibn Qayyim utan kommentar.
 
-Generositeten märks när främlingen slappnar av vid bordet, och modet syns i en rak rygg.
+## Trettioen timmar
 
-Den yttre skönheten, skriver han, är en utsmyckning som Gud ger vissa gestalter framför andra.[^4] Koranen säger: "Vi har skapat människan i den bästa skapnad."[^5] Al-Māwardī (974–1058) menar att en vacker gestalt är lyckans första tecken.[^6] Islams syn på kroppen är inte asketisk. Den yttre skönheten är en gåva från Gud och värd tacksamhet.
+Föräldrar till små barn kan ha en invändning här. År 2010 redovisade forskare i Stockholm ett försök där 23 unga vuxna hade fotograferats två gånger, dels efter åtta timmars sömn, dels efter en kort natt och trettioen timmar i vaket tillstånd. Sextiofem personer som inte visste vilken bild som var vilken fick bedöma ansiktena. På bilderna efter vaknatten såg de fotograferade tröttare ut, sjukare och mindre tilldragande. Skillnaden i skönhet var bara några procent, men den gick åt fel håll.[^6]
 
-Men det finns en rangordning. Al-Māwardī och Ibn Qayyim säger inte emot varandra, för den ene talar om tecknet och den andre om källan. Och källan förändrar tecknet:
+Att nattvak syns i ansiktet är alltså sant. Men Koranen säger om de troende:
 
-> Denna inre skönhet förskönar den yttre gestalten även om den saknar fysisk fägring, och klär sin ägare i skönhet, värdighet och behag i samma mån som själen iklätt sig dessa egenskaper.[^7]
+> […] i sina ansikten bär de spåren av [de många] nedfallen under bönen.[^7]
 
-Man ser den som är rättfärdig eller generös eller har en vacker karaktär och finner honom vacker, "även om han inte är fysiskt vacker". Det omvända gäller lika mycket. En inre fulhet övervinner den yttre skönheten och släcker den.[^8]
+Vad det är för spår har kommentatorerna haft olika meningar om. En menade att det är den gula hyn efter en vaken natt. En annan frågade sin lärare Mujāhid om det är märket som somliga får i pannan av golvet. Nej, sade Mujāhid. En karl kan ha något som liknar ett getknä mellan ögonen och ändå ha ett hjärta hårdare än sten. Spåret är ett ljus som kommer av ödmjukhet. Och al-Ḥasan sade att man tar dem för sjuka när man ser dem, fast de inte är det.[^8]
 
-Var och en kan pröva det mot sin egen erfarenhet. Selma Lagerlöf beskriver ett sådant ansikte i *Bannlyst*:
+Det är samme al-Ḥasan som räknade dem till de vackraste. Han visste alltså hur de såg ut, och vad han än menade med ljuset kan det inte ha varit hyn.
 
-> Själva sättet, varpå hans hår var benat och kammat, antydde ödmjukhet. Frånvaron av mustascher och skägg antydde ödmjukhet. Allt, vad som hette egenkärlek, självkänsla, egenrättfärdighet, var utplånat hos denna människa.[^9]
+## Morgonsömnen
 
-Mannens inre har trängt igenom ytan och satt sin prägel på varje detalj, till och med på hur håret är kammat.
+Hos al-Ghazālī (d. 1111) finns ett praktiskt råd till den som vill be om natten: sov den sista stunden före gryningen. Då slipper man vara sömnig på morgonen, och ansiktet blir inte lika gult. En gul ansiktsfärg avslöjade den som hade vakat, och de fromma ville helst inte bli kända för sådant.[^9] De sov sin skönhetssömn för att ingen skulle märka något.
 
-## Bönen ingen ser
+Samme al-Ghazālī är sträng mot dem som har ett annat skäl än Gud till sin gudstjänst. Han nämner den som fastar för hälsans skull och den som ber om natten för att hålla sig vaken och vakta sitt bagage. Även om man från början gör det för Guds skull är avsikten då inte längre ren.[^10] Med den måttstocken hade kvinnan hos Ibn Qayyim inte klarat sig så bra.
 
-Tydligast märks den inre skönheten i det yttre, menar Ibn Qayyim, hos den som ber *qiyām al-layl*, den frivilliga bönen under nattens mörkaste timmar. "Den lyser upp ansiktet och förskönar det", skriver han.[^10]
+Såvida hon menade det hon sade. Någon hade fått reda på vad hon gjorde om nätterna, och ett uppriktigt svar hade gett henne ett rykte om fromhet. Hon sade att hon ville vara vacker. Boken avgör inte om hon var fåfäng eller slug, och kanske var hon lite av båda.
 
-Att bli vacker av möda och för lite sömn, av att stiga upp ur en varm säng och stå ensam i mörkret, går emot allt som kroppen vill. Ingmar Bergmans riddare kände det mörkret:
-
-> Tron är ett svårt lidande. Det är som att älska någon som finns därute i mörkret och som aldrig visar sig hur man än ropar.[^11]
-
-Riddaren ropar utan att få svar. Den som ber *tahajjud*[^26] ropar också i mörkret, och får ljus i ansiktet.
-
-Profeten Muḥammad ﷺ sade:
-
-> Den troendes ära är nattbönen, och hans värdighet är att vara oberoende av människorna.[^12]
-
-Nattbönen är det ingen som ser. Den ger inget anseende och går inte att fotografera, och Gud är dess enda vittne.
-
-Ansiktet är den mest sociala delen av kroppen. Det arbetar ständigt inför andra, bevakar hur det uppfattas och anpassar sina uttryck. I nattens ensamhet upphör det arbetet. Den som regelbundet står utan åskådare övar sig i att vara utan mask, och det är den övningen som lyser igenom huden. Koranen återkommer ofta till ansikten som strålar: "Ansikten skall den Dagen vara glänsande, leende, fyllda av glädje."[^13] Versen talar om Domedagen, men ljuset börjar redan här, i nattens ensamhet. En annan vers gör det påtagligt: "Deras kännetecken syns i ansiktena – spåren av nedfallandet i bön."[^14]
-
-Skönhetsindustrin förutsätter att ytan kan behandlas utan att det inre berörs. För Ibn Qayyim kommer det yttre ur det inre. Vissa människor har ett ljus, en värme som är svår att förklara och en värdighet som inte beror på symmetri. Man känner igen det i ansikten som åren har fårat men som ändå drar blicken till sig.
-
-Fredrika Bremer var inne på något liknande i ett av sina brev:
-
-> Vakor, mödor, ansträngning af mångfaldig art fordras dertill. Lidandet kan icke äfven det framkalla en helt egen skönhet, en, bredvid hvilken glädjens, helsans och all verldens prakt blekna?[^15]
-
-Bremer talade om moralisk mognad, men också för henne kan skönhet komma av det som kostar på. Av bekvämlighet kommer den inte.
-
-## Klädnadens tyngd
-
-Anne Charlotte Leffler (1849–1892) beskrev i *Kvinnlighet och erotik* vad en modeklänning gjorde med en kvinnas gestalt:
-
-> Det fina, mjuka, luftiga i hennes figur tyngdes ner af en modeklädning; modejournalens fantasier syntes platta och oädla på denna fint mejslade gestalt.[^16]
-
-I Karin Boyes *Astarte* gäller det också ansiktena:
-
-> små välsminkade uttryckslösa ansikten på små välformade kroppar – små mal, som virrar mot lågan, mot glansen, mot nöjet.[^17]
-
-Priset är att ansiktet förlorar sitt uttryck. Sminket jämnar till det, och det levande bakom ögonen slocknar.
-
-## Ljus och mörker
-
-Koranen återkommer ständigt till ljuset, både som bild och som verklighet: "Det är Han och Hans änglar som välsignar er för att leda er ut ur mörkren till ljuset."[^18] Ibn Kathīr (ca. 1300–1373) anför en profettradition som säger något om vad nattbönen är:
-
-> Skall jag inte berätta för er om den bästa av era handlingar, den renaste inför er Herre, bättre för er än att ge guld och silver? De sade: Vad är det, Guds sändebud? Han sade: Åminnelsen av Gud.[^27]
-
-Nattbönen är en sådan åminnelse, och den renaste, eftersom den inte har någon annan publik. Man stiger upp i det yttre mörkret för att nå det inre ljuset.
-
-Al-Ḥasan al-Baṣrī förklarade koranversen om de strålande ansiktena: "Gud förskönade dem genom att de fick skåda Honom – och det är med rätta de strålar, de som blickar mot sin Herre."[^19] Den skönheten hör till den kommande världen och är Guds belöning till de troende. "Gud är vacker och älskar skönhet", lyder en välkänd *ḥadīth*.[^20] Den har genom historien också fått rättfärdiga uppskattningen av fysisk skönhet och prydnad, och i den islamiska traditionen är spänningen mellan det yttre och det inre större än en enkel rangordning låter ana. Ibn Qayyims grundtanke är ändå att det djupaste ljuset har en annan källa än huden.
-
-Vanligen ses skönhet som ett mål i sig, som status, dragningskraft och makt. Hos Ibn Qayyim är den en frukt av något annat. Man söker Gud, och skönheten följer med.
-
-Det är skillnad mellan att försköna sig framför spegeln för att bli sedd och att stå inför Gud och bli vacker av det.
-
-## Det ansikte som inte kan ljuga
-
-Al-Fuḍayl ibn ʿIyāḍ (d. 803) talade om det motsatta fallet: "Tjänaren begår en synd och berövas därigenom nattbönen."[^21] Om godheten lyser upp ansiktet släcker synden dess ljus, och ett ansikte kan inte ljuga så som ord kan. Ibn Qayyim anför en versrad: "O du med vackert ansikte, sky det skamliga – byt inte skönheten mot skam!"[^22]
-
-Luqmān sade: "Den som ljuger förlorar sin fägring."[^23] Erik Gustaf Geijer (1783–1847) såg ett samband åt andra hållet: "den äkta skönheten renar sinnet och har ett stort moraliskt inflytande".[^24] Han menade det estetiskt, att konsten förädlar människan. Hos Ibn Qayyim är det den förädlade människan som blir vacker, inifrån och ut.
-
-## Det som inte går att köpa
-
-Varje år lägger världen hundratals miljarder dollar på att göra ansikten vackrare utifrån.[^25] Ingen kräm har gett ett ansikte det ljus som kommer av godhet. Det visste den namnlösa kvinnan som steg upp i natten för att be.
-
-*Wajh*, det arabiska ordet för ansikte, betyder även riktning. Ansiktet är det som människan vänder mot världen, men där syns också vad hon själv är vänd mot.
+Att fromma människor gömde sig på det sättet finns det exempel på. Ayyūb al-Sakhtiyānī, hadithlärare i Basra och död 748, hade yvigt hår och mustasch och gick klädd i en fin skjorta från Herat, en dyrbar mössa och en mantel från Aden. Så litet såg han ut som en from man, sade en av hans elever, att ingen hade gett honom ens en klunk vatten för fromhetens skull. Skjortan var längre än vad de gudfruktiga brukade ha, och när någon påpekade det sade Ayyūb att det nu för tiden var de korta skjortorna som väckte uppseende. Han bad hela nätterna och teg om det. Strax före gryningen höjde han rösten, så att det skulle låta som om han just hade stigit upp.[^11]
 
 ---
 
-[^1]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn wa-Nuzhat al-Mushtāqīn* (De älskandes trädgård och de längtandes njutning), kapitel om skönhetens slag.
-[^2]: Naomi Wolf, *The Beauty Myth: How Images of Beauty Are Used Against Women* (1990), inledningen. Wolfs bok förblir ett inflytelserikt feministiskt verk, även om författarens senare offentliga karriär har blivit kontroversiell.
-[^3]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*.
-[^4]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*.
-[^5]: Koranen, al-Tīn 95:4.
-[^6]: al-Māwardī, *Adab al-Dunyā wa-l-Dīn* (Etik för religion och världsligt liv). Al-Māwardīs uttalande speglar en bredare islamisk tradition som uppskattar fysisk skönhet som en gudomlig gåva – den inre skönhetens företräde innebär inte att den yttre föraktas.
-[^7]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*.
-[^8]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*.
-[^9]: Selma Lagerlöf, *Bannlyst*, Albert Bonniers Förlag, 1918.
-[^10]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*.
-[^11]: Ingmar Bergman, *Det sjunde inseglet* (1957).
-[^12]: Återgiven i Ibn Rajab al-Ḥanbalī, *Jāmiʿ al-ʿUlūm wa-l-Ḥikam* (Samling av vetenskaper och visdomsord).
-[^13]: Koranen, ʿAbasa 80:38–39.
-[^14]: Koranen, al-Fatḥ 48:29.
-[^15]: Fredrika Bremer, *Fredrika Bremers Brev*, brevsamling.
-[^16]: Anne Charlotte Leffler, *Kvinnlighet och erotik* (1890).
-[^17]: Karin Boye, *Astarte*.
-[^18]: Koranen, al-Aḥzāb 33:43.
-[^19]: al-Ḥasan al-Baṣrī, citerad i Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*, angående Koranen *al-Qiyāmah* 75:22–23.
-[^20]: Ṣaḥīḥ Muslim, *Kitāb al-Īmān*, nr 91.
-[^21]: al-Fuḍayl ibn ʿIyāḍ, citerad i Ibn Rajab al-Ḥanbalī, *Jāmiʿ al-ʿUlūm wa-l-Ḥikam*.
-[^22]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*.
-[^23]: Luqmān (fred vare med honom), citerad i Ibn Abī al-Dunyā, *Kitāb al-Ṣamt wa-Adab al-Lisān* (Boken om tystnad och tungans etik).
-[^24]: Erik Gustaf Geijer, i en biografisk text om Friherre Malte Ramel.
-[^25]: Enligt branschrapporter uppgår den globala skönhetsindustrins värde till över 400 miljarder dollar. Se bl.a. McKinsey & Company, *The State of Fashion: Beauty* (2025).
-[^27]: Ḥadīth återgiven i al-Tirmidhī (nr 3377), Ibn Mājah och Aḥmad. Citerad av Ibn Kathīr i *Tafsīr al-Qurʾān al-ʿAẓīm*.
-[^26]: *Tahajjud* är den frivilliga nattbönen som förrättas efter den obligatoriska kvällsbönen (*ʿishāʾ*) och före gryningen, vanligen i nattens sista tredjedel. Den hör till de mest uppmuntrade frivilliga handlingarna i islam.
+[^1]: Ibn ʿAdī, *al-Kāmil fī Ḍuʿafāʾ al-Rijāl*, under Thābit ibn Mūsā. Att Thābit var blind uppger al-ʿUqaylī, återgiven i Ibn Ḥajar, *Tahdhīb al-Tahdhīb*. Muḥammad ibn ʿAbd Allāh ibn Numayr dog 848.
+[^2]: *Sunan Ibn Mājah*, nr 1333. Ibn al-ʿArabī, enligt al-Qurṭubī 16:293: inte en bokstav av det kommer från Profeten ﷺ. Ibn Kathīr räknar det som ett yttrande från de första generationerna, *Tafsīr* 7:361.
+[^3]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, boken om dagens och nattens andakter (*Kitāb Tartīb al-Awrād*).
+[^4]: Ibn Qayyim al-Jawziyya, *Rawḍat al-Muḥibbīn* 1:220–222, kap. 19.
+[^5]: Ṣaḥīḥ Muslim, *Kitāb al-Īmān*, nr 91.
+[^6]: J. Axelsson m.fl., "Beauty sleep: experimental study on the perceived health and attractiveness of sleep deprived people", *BMJ* 341 (2010), c6614.
+[^7]: Koranen, al-Fatḥ 48:29.
+[^8]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 16:293–294. Den gula hyn är Shimr ibn ʿAṭiyyahs förklaring.
+[^9]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, *Kitāb Tartīb al-Awrād*, om hur natten delas in.
+[^10]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, boken om avsikt och uppriktighet (*Kitāb al-Niyya wa-l-Ikhlāṣ*).
+[^11]: Ibn al-Jawzī, *Ṣifat al-Ṣafwa* 2:173–174. Eleven är Ḥammād ibn Zayd.

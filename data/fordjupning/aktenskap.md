@@ -1,11 +1,11 @@
 ---
 title: "Äktenskapet i islam: kontraktet, rätten och svensk praxis"
 term: "Äktenskapet"
-description: "Ett par kan ha gift sig i en moské utan att vigseln gäller i Sverige. Det omvända problemet uppstår när tingsrätten har dömt till skilsmässa men makarna fortfarande räknas som gifta enligt islamisk rätt."
+description: "Vad som krävs för att två muslimer ska vara gifta, vem man får gifta sig med och vad brudgåvan är. Och varför ett bröllop i moskén inte alltid gäller enligt svensk lag."
 seoDescription: "Vad äktenskapet är i islam: koranverserna, rättsskolornas oenighet om målsman och villkor, mahr i svensk domstol och lagarna 2019–2026."
 blurb: "En vigsel i en moské gäller inte alltid enligt svensk lag."
 publishedAt: "2026-07-30T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "äktenskap i islam"
   - "nikah"
@@ -23,56 +23,66 @@ about:
     - "https://www.wikidata.org/wiki/Q1155569"
 faq:
   - q: "Är ett nikāh giltigt i Sverige?"
-    a: "Bara om vigselförrättaren är förordnad och tillhör ett trossamfund som har fått vigselrätt av Kammarkollegiet, och om Skatteverket först har gjort en hindersprövning. Ett nikāh som förrättas av en imam utan sådant förordnande saknar civilrättslig verkan: det ger varken bodelningsrätt, arvsrätt eller efterlevandepension. Paret kan gifta sig borgerligt för sig och därefter hålla nikāh."
+    a: "Bara om paret har gått igenom Skatteverkets hindersprövning och imamen har rätt att viga. Den rätten får han genom ett förordnande från Kammarkollegiet, och hans trossamfund måste ha vigselrätt. Annars är paret inte gift enligt svensk lag och ärver till exempel inte varandra utan testamente. Paret kan också gifta sig borgerligt och hålla nikāh för sig."
   - q: "Kan en kvinna kräva ut sin mahr i svensk domstol?"
-    a: "I regel inte. I NJA 2017 s. 168 prövade Högsta domstolen ett mahravtal som hade ingåtts i Iran av makar som sedan bosatte sig i Sverige. Domstolen fann att avtalet närmast var att betrakta som ett föravtal om framtida partiell bodelning, och sådana är ogiltiga enligt äktenskapsbalken. Tidigare hade lägre instanser växlat mellan att se mahr som underhåll och som en utjämning av makarnas förmögenhet."
+    a: "I regel inte, om svensk lag gäller för makarnas ekonomi. Högsta domstolen prövade 2017 ett avtal som ett par hade ingått i Iran innan de bosatte sig i Sverige. Domstolen såg det närmast som en uppgörelse i förväg om en framtida bodelning, och sådana är ogiltiga enligt äktenskapsbalken."
   - q: "Vad är skillnaden mellan talāq och khulʿ?"
-    a: "Talāq innebär att mannen ensidigt upplöser äktenskapet. Genom khulʿ löser sig hustrun ur det mot att hon avstår något ekonomiskt, med stöd i Koranen 2:229. En tredje möjlighet är faskh, då en domare upplöser äktenskapet på grund av till exempel utebliven försörjning eller skada. Faskh kräver i klassisk rätt en fungerande domstol, och en sådan saknas för muslimer i diasporan."
+    a: "Vid talāq är det mannen som upplöser äktenskapet. Vid khulʿ är det hustrun som vill skiljas, och hon ger då tillbaka brudgåvan eller en del av den. Det bygger på Koranen 2:229. En domare kan också upplösa äktenskapet, till exempel om mannen inte försörjer sin hustru, men någon islamisk domstol finns inte i Sverige."
   - q: "Måste en kvinna ha en målsman för att gifta sig?"
-    a: "Här är rättsskolorna oense. Maliki-, shafii- och hanbaliskolan kräver att en manlig anhörig (wali) medverkar när kontraktet ingås. Hanafiskolan menar att en myndig kvinna kan ingå kontraktet själv, med stöd i hadithen om att en tidigare gift kvinna har större rätt över sig själv än hennes målsman har. Alla skolor kräver ett uttryckligt ja av den tidigare gifta kvinnan, men inte av jungfrun. Enligt maliki-, shafii- och hanbaliskolan är det rekommenderat men inte nödvändigt att fadern frågar henne, även när hon är myndig. Hanafiterna är undantaget."
+    a: "Ja, enligt malikiter, shafiiter och hanbaliter. De kräver att hennes wali, oftast fadern, ingår avtalet för hennes räkning. Enligt hanafiterna får en vuxen kvinna ingå det själv. Alla fyra skolorna kräver ett uttryckligt ja av en kvinna som har varit gift förut. Hanafiterna kräver samtycke också av den vuxna dotter som aldrig har varit gift. Malik och al-Shafii ansåg bara att fadern bör fråga henne, och bland hanbaliterna finns båda uppfattningarna."
   - q: "Hur många muslimer lever i polygama äktenskap?"
-    a: "Få. Pew Research Center uppskattar att omkring två procent av världens befolkning lever i polygama hushåll, och att företeelsen är koncentrerad till ett bälte i Väst- och Centralafrika, inte till muslimska länder i allmänhet. I Sverige identifierade Skatteverket 169 fall av månggifte i folkbokföringen 2021–2023."
+    a: "Någon säker siffra för världens muslimer finns inte. Pew Research Center uppskattar att omkring två procent av jordens befolkning lever i polygama hushåll, främst i Väst- och Centralafrika. I Sverige hittade Skatteverket 171 verkliga månggiften i folkbokföringen när myndigheten räknade 2024, och två tredjedelar av dem bestod fortfarande."
 sources:
-  - name: "UNICEF, global databas om barnäktenskap"
-    url: "https://sdmx.data.unicef.org/"
-  - name: "Koranen 30:21 (Bernström)"
+  - name: "Koranen 30:21 (Knut Bernströms översättning)"
     url: "https://quran.com/30/21?translations=48"
-  - name: "Koranen 4:34 (Bernström)"
+  - name: "Koranen 4:3, 4:4 och 4:34–35 (Knut Bernströms översättning)"
     url: "https://quran.com/4/34?translations=48"
-  - name: "Koranen 2:229 (Bernström)"
+  - name: "Koranen 2:229 och 2:237 (Knut Bernströms översättning)"
     url: "https://quran.com/2/229?translations=48"
-  - name: "Sahih Muslim 1421 – änkans och den frånskildas rätt över sig själv"
+  - name: "Sahih Muslim nr 1421 om den gifta kvinnans rätt över sig själv"
     url: "https://hadeethenc.com/en/browse/hadith/58068"
-  - name: "al-Nawawī, al-Majmūʿ sharḥ al-Muhadhdhab (shafiitisk fiqh)"
-  - name: "Ibn Qudāma, al-Mughnī (hanbalitisk fiqh)"
-  - name: "al-Marghīnānī, al-Hidāya (hanafitisk fiqh)"
-  - name: "Ibn Taymiyya, al-Qawāʿid al-nūrāniyya al-fiqhiyya"
-  - name: "NJA 2017 s. 168 – mahr inför svensk domstol"
-    url: "https://lagen.nu/dom/nja/2017s168"
-  - name: "Prop. 2017/18:288 Förbud mot erkännande av utländska barnäktenskap"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forbud-mot-erkannande-av-utlandska-barnaktenskap_h503288/html/"
-  - name: "Prop. 2020/21:149 Förbud mot erkännande av utländska månggiften"
-    url: "https://www.regeringen.se/rattsliga-dokument/proposition/2021/03/prop.-202021149"
+  - name: "Sahih al-Bukhari nr 676, 5090, 5150, 5151, 5155, 5273 och 5275; Sahih Muslim nr 1218, 1406, 1427 och 2328"
+  - name: "Sunan Abi Dawud nr 2134 och 2146; Sunan al-Tirmidhi nr 1087, 1101 och 3895; Sunan al-Nasai nr 3268, 3269 och 3341; Sunan Ibn Maja nr 1874 och 1977"
+  - name: "Ibn Qudama, al-Mughni, band 7 och 8 (hanbalitisk rätt)"
+  - name: "al-Marghinani, al-Hidaya fi sharh al-Bidaya 1:191 (hanafitisk rätt)"
+  - name: "Ibn Rushd, Bidayat al-mujtahid 3:43–51 (jämförande rätt)"
+  - name: "al-Nawawi, al-Minhaj sharh Sahih Muslim 9:206 och 15:84 (shafiitisk rätt)"
+  - name: "al-Qurtubi, al-Jami li-ahkam al-Quran 5:172–173"
+  - name: "Ibn Taymiyya, Majmu al-fatawa 28:383–384 och 32:22–24"
+  - name: "Äktenskapsbalk (1987:230), lydelse t.o.m. SFS 2026:951"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktenskapsbalk-1987230_sfs-1987-230/"
+  - name: "Lag (1904:26 s. 1) om vissa internationella rättsförhållanden rörande äktenskap och förmynderskap, lydelse t.o.m. SFS 2026:952"
+    url: "https://lagen.nu/1904:26_s.1"
+  - name: "Brottsbalken 4 kap. 4 c § om äktenskapstvång och barnäktenskapsbrott, SFS 2026:950"
+    url: "https://lagen.nu/1962:700"
+  - name: "Prop. 2025/26:213 Stärkt lagstiftning mot hedersrelaterat våld och förtryck"
+    url: "https://data.riksdagen.se/dokument/HD03213"
+  - name: "Betänkande 2025/26:JuU43 Stärkt lagstiftning mot hedersrelaterat våld och förtryck"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_hd01juu43/"
   - name: "Betänkande 2025/26:CU33 Förbud mot kusinäktenskap"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/forbud-mot-kusinaktenskap-och-aktenskap-mellan_hd01cu33/"
-  - name: "Jämställdhetsmyndigheten: Ett liv präglat av våld (2025)"
-    url: "https://jamstalldhetsmyndigheten.se/aktuellt/nyheter/stor-valdsutsatthet-nar-barn-och-kvinnor-tvingas-till-aktenskap/"
-  - name: "NCK, Uppsala universitet: Tvångsäktenskap och barnäktenskap"
-    url: "https://www.uu.se/centrum/nck/kunskapsbank-om-vald/fakta-och-forskning-om-vald/tvangsaktenskap-och-barnaktenskap"
   - name: "Kammarkollegiet: trossamfund med vigselrätt"
     url: "https://www.kammarkollegiet.se/vara-tjanster/vigselratt/hitta-trossamfund-med-vigselratt"
-  - name: "Mosa Sayed, SvJT 2013 s. 877"
-    url: "https://svjt.se/svjt/2013/877"
-  - name: "SVT Uppdrag granskning om islamisk skilsmässa (2022)"
-    url: "https://www.svt.se/nyheter/granskning/ug/svt-forklarar-kvinnor-tvingas-kvar-sa-fungerar-en-islamisk-skilsmassa"
-  - name: "Kecia Ali, Marriage and Slavery in Early Islam (Harvard UP, 2010)"
-    url: "https://www.hup.harvard.edu/books/9780674050594"
-  - name: "Ayesha S. Chaudhry, Domestic Violence and the Islamic Tradition (Oxford UP)"
-    url: "https://global.oup.com/academic/product/domestic-violence-and-the-islamic-tradition-9780198766193"
+  - name: "Regeringskansliet: Samboförhållande"
+    url: "https://regeringen.se/regeringens-politik/familjeratt/samboforhallande/"
+  - name: "Pensionsmyndigheten: Till efterlevande (2026)"
+    url: "https://www.pensionsmyndigheten.se/content/dam/pensionsmyndigheten/blanketter---broschyrer---faktablad/broschyrer-och-faktablad/broschyrer/2025/Till-efterlevande-26-01-webb.pdf"
+  - name: "NJA 2017 s. 168 – mahr inför svensk domstol"
+    url: "https://lagen.nu/dom/nja/2017s168"
+  - name: "Skatteverkets kartläggning av barnäktenskap och månggifte i Sverige, rapport 2025:07"
+    url: "https://skatteverket.se/download/18.54ac3bb219561f68a261b6/1741178024237/Skatteverkets%20kartl%C3%A4ggning%20av%20barn%C3%A4ktenskap%20och%20m%C3%A5nggifte%20i%20Sverige.pdf"
+  - name: "UNICEF, global databas om barnäktenskap"
+    url: "https://sdmx.data.unicef.org/"
   - name: "Pew Research Center: Polygamy is rare around the world (2020)"
     url: "https://www.pewresearch.org/short-reads/2020/12/07/polygamy-is-rare-around-the-world-and-mostly-confined-to-a-few-regions/"
-  - name: "SCB: Gifta i Sverige"
-    url: "https://www.scb.se/hitta-statistik/sverige-i-siffror/manniskorna-i-sverige/gifta-i-sverige/"
+  - name: "SVT Uppdrag granskning om islamisk skilsmässa (2022)"
+    url: "https://www.svt.se/nyheter/granskning/ug/svt-forklarar-kvinnor-tvingas-kvar-sa-fungerar-en-islamisk-skilsmassa"
+  - name: "IslamicFiqh.net: Divorce by a non-Muslim judge (med Europeiska fatwarådets beslut)"
+    url: "https://islamicfiqh.net/en/articles/divorce-by-a-non-muslim-judge-330"
+  - name: "Rätt att välja, stödlinje mot hedersrelaterat våld och förtryck"
+    url: "https://rattattvalja.se/"
+  - name: "Kvinnofridslinjen"
+    url: "https://kvinnofridslinjen.se/"
 related:
   - "aktenskap-i-islam"
   - "far-muslimska-man-ha-flera-fruar"
@@ -88,63 +98,51 @@ heroEssay: "passionens-klangvaxt"
 imageAlt: "Par som ligger tätt intill varandra i en träeka på stilla vatten"
 ---
 
-**Äktenskapet** är i islam ett rättsligt avtal, *nikāh*, som ingås mellan två parter inför vittnen och mot en brudgåva som tillfaller hustrun personligen. Det är inget sakrament, ingen präst behöver medverka och bandet är inte oupplösligt. Avtalet kan förses med villkor, det ger vardera parten rättigheter gentemot den andra och det kan sägas upp. Att äktenskapet är ett kontrakt snarare än en vigning förklarar det mesta som skiljer islamisk äktenskapsrätt från den kristna tradition som svensk familjerätt har vuxit fram ur.
+**Äktenskapet** är i islam ett avtal mellan en man och en kvinna. På arabiska heter det *nikah*. Avtalet ingås muntligt inför vittnen, både mannen och kvinnan ska ha sagt ja, och mannen ger hustrun en brudgåva som blir hennes egen. Det behövs ingen präst, och fungerar inte äktenskapet får det upplösas.
 
-Avtalsformen ger hustrun ett skydd, men den är också det som kritiken riktar in sig på. Hon behåller sin egendom, sitt namn och rätten att själv bestämma över brudgåvan. Villkor kan skrivas in i kontraktet, och [skilsmässa](/fordjupning/skilsmassa/) är tillåten utan att skulden behöver läggas på någon. Samtidigt har parterna inte samma ställning i avtalet, och rätten att bryta upp är ojämnt fördelad. Mannen kan häva avtalet ensidigt genom *talāq*. Hustrun är i klassisk rätt hänvisad till *khulʿ* mot ekonomisk kompensation eller till en domare som upplöser äktenskapet.
+I Sverige räcker avtalet inte. Ett par som har gift sig i en moské inför någon utan vigselrätt är inte gifta enligt svensk lag, och dör den ena utan testamente ärver den andra ingenting. En kvinna kan också vara skild i tingsrätten men fortfarande räknas som gift i sin församling.
 
-Debatten handlar sällan om vad Koranen säger. Nästan alltid gäller den antingen vad de tidiga juristerna gjorde av texterna eller, i Sverige, vad som händer när två rättsordningar överlappar varandra utan att stämma överens. Kecia Ali har framhållit att juristerna beskrev äktenskapet med ett språk hämtat från ägande och köp. Den svenska frågan uppstår eftersom ett nikāh utan vigselrätt saknar civilrättslig verkan, medan en svensk skilsmässa inte utan vidare upplöser det religiösa bandet. Så uppstår de haltande äktenskapen, där kvinnan är fri enligt lagen men bunden enligt den ordning som hennes omgivning erkänner. Hon har domen i handen och kan ändå inte gifta om sig utan att förlora sin familj.
+## Vad som krävs för ett giltigt äktenskap
 
-## Nikah och aqd: orden för äktenskapet
+För att ingå avtalet räcker det med två meningar. "Jag gifter bort min dotter med dig", säger brudens far, och brudgummen svarar: "Jag tar emot."[^1] Sedan är de gifta. De kan göra det hemma lika väl som i en moské. Ofta leder en imam ceremonin, men det är inte han som gör dem till makar.
 
-Roten *n-k-h* kan i klassisk arabiska syfta både på att ingå äktenskap och på samlivet i det. Grammatikerna diskuterade länge vilken av betydelserna som är den grundläggande. I rättslitteraturen används *nikāh* nästan alltid om avtalet. Kontraktet kallas också *ʿaqd*, ett ord som även används om köpeavtal och andra bindande överenskommelser, och de klassiska rättsverkens kapitel om äktenskap är i allt väsentligt uppställda som avtalsrätt.
+Innan dess måste bruden ha fått säga vad hon vill. Khansa, en kvinna i Medina som hade varit gift förut, blev bortgift igen av sin far mot sin vilja. Hon gick till Muhammed, och han upphävde äktenskapet. En annan kvinna klagade över att hennes far hade gett henne åt sin brorson för att själv få bättre anseende. Muhammed lät henne avgöra saken. Då sade hon att hon godtog det fadern hade gjort. Hon hade bara velat att kvinnorna skulle få veta att fäderna inte bestämmer över detta.[^2]
 
-Ett annat ord för äktenskapet är *zawāj*, av roten *z-w-j*, "par" eller "make". Samma rot står i Koranen 30:21, och ordet för tankarna till ett par, till två som kompletterar varandra och till ett hem, inte till ett kontrakt. I Koranen 4:21 kallas förbindelsen *mīthāq ghalīdh*, ett starkt bindande fördrag. Uttrycket används annars om förbunden mellan Gud och profeterna.[^1]
+Alla fyra rättsskolorna kräver ett uttryckligt ja av en kvinna som har varit gift. De är oense om vad som gäller för en vuxen dotter som aldrig har varit gift. Hanafiterna lär att ingen får tvinga henne. Malik och al-Shafii ansåg att fadern bör fråga henne men att äktenskapet gäller även om han inte har gjort det. Bland hanbaliterna finns båda uppfattningarna.[^3] En av dem som försvarade kvinnans rätt var Ibn Taymiyya. En far får inte göra av med sin vuxna dotters pengar utan att fråga henne, skrev han. Hur skulle han då få ge bort henne själv mot hennes vilja?[^4]
 
-En rad andra termer återkommer så snart ämnet diskuteras. *Mahr* eller *sadāq* är brudgåvan, som tillfaller hustrun och inte hennes familj. *Walī* är den målsman som enligt tre av fyra rättsskolor ska medverka när kontraktet ingås. *Nafaqa* är mannens försörjningsplikt, som gäller oavsett vad hustrun själv äger, också när hon tjänar mer än han. *ʿIdda* är den tid som en frånskild kvinna eller en änka måste vänta innan hon får gifta om sig. För den frånskilda är den enligt Koranen 2:228 tre menstruationsperioder. *Talāq* innebär att mannen säger upp äktenskapet, *khulʿ* att hustrun löser sig ur det och *faskh* att en domstol upphäver det. *Kafāʾa*, likvärdighet, är den omdiskuterade läran om att makarna bör vara socialt jämbördiga. Hanafiterna utvecklade den mest, malikiterna minst.
+Bruden företräds av sin *wali*, på svenska ofta kallad målsman. Det är i första hand hennes far. Malikiter, shafiiter och hanbaliter kräver att han ingår avtalet för hennes räkning, eftersom Muhammed sade att inget äktenskap ingås utan en wali. Hanafiterna låter en vuxen kvinna ingå det själv. De hänvisar till att Muhammed också sade att en kvinna som har varit gift bestämmer mer över sig själv än hennes wali gör.[^5]
 
-*Mutʿa* är ett tidsbegränsat äktenskap. Det avskaffades under Profetens livstid och är förbjudet. Att det ändå lever kvar i tolvshiitisk rätt är skälet till att det förekommer i svensk debatt, under namnet njutningsäktenskap.
+Vägrar fadern utan giltigt skäl går uppgiften över till nästa manliga släkting eller till en muslimsk domare. En far som inte är muslim kan inte vara wali för sin muslimska dotter. Finns varken en muslimsk släkting eller en muslimsk domare får en rättrådig man gifta bort henne med hennes samtycke, enligt ett uttalande av Ahmad ibn Hanbal.[^6] En kvinna som har konverterat i Sverige kan alltså vända sig till en imam.
 
-## Vad Koranen säger om äktenskapet: ro, kärlek och ömhet
+Äktenskapet får inte vara hemligt. Hanafiter, shafiiter och hanbaliter kräver två vittnen när avtalet ingås. För Malik var det viktigaste att äktenskapet blev känt, och om vittnena hade blivit ombedda att tiga skulle det upplösas.[^7] Därför hör det också till att bjuda på mat. När Abd al-Rahman ibn Awf berättade att han hade gift sig sade Muhammed: "Gud välsigne dig! Ställ till med fest, om så bara med ett får."[^8]
 
-Den vers som oftast citeras när äktenskapet ska beskrivas positivt står i sura ar-Rūm och räknar förbindelsen till skapelsens tecken:
+Avtalet får inte heller ha ett slutdatum. Att gifta sig för en månad eller ett år, *muta*, förbjöd Muhammed "till Uppståndelsens dag", och alla fyra rättsskolorna räknar ett sådant äktenskap som ogiltigt.[^9] I svensk debatt kallas det njutningsäktenskap. Det förekommer bland tolvshiiter, den största gruppen shiamuslimer, som inte godtar förbudet.
 
-> Och till Hans under hör att Han har skapat hustrur åt er av er egen art, så att ni kan finna ro hos dem, och Han har låtit kärlek och ömhet uppstå mellan er. I detta ligger helt visst budskap till människor som tänker.[^2]
+## Så gifter man sig i Sverige
 
-De centrala orden är *sakan*, ro eller hemvist, och de två substantiv som följer, *mawadda*, tillgivenhet, och *rahma*, barmhärtighet. *Sakan* har samma rot som ordet för bostad, det man kommer hem till och slår sig till ro i. Versen gör ingen skillnad mellan makarna. Sura an-Nūr uppmanar samhället att underlätta giftermål för de ensamstående och lovar att fattigdom inte ska stå i vägen.[^3] Sura al-Baqara beskriver makarna med en bild som återkommer i nästan all senare litteratur: de är en klädnad för varandra.[^4]
+Paret börjar hos Skatteverket. De begär tillsammans en *hindersprövning*, och om ingenting hindrar äktenskapet får de ett intyg. Vigseln måste ske inom fyra månader.[^10]
 
-Den ekonomiska sidan regleras kort och tydligt. Brudgåvan är obligatorisk och tillfaller kvinnan, men om hon frivilligt avstår något av den får mannen använda det.[^5] Om paret skiljer sig innan äktenskapet har fullbordats, och brudgåvan är fastställd, ska hälften ändå betalas.[^6] Vers 4:19 förbjuder män att ärva kvinnor som egendom och att behandla dem hårt för att få tillbaka något av brudgåvan. Den ålägger dem också att leva med sina hustrur i vänskap och samförstånd.
+Sedan finns det två sätt. Det ena är att en imam med rätt att viga förrättar den svenska vigseln och nikah på samma gång. Kammarkollegiet ger trossamfund vigselrätt och utser deras vigselförrättare. På myndighetens lista står 35 samfund, bland dem Bosniakiska Islamiska Samfundet, Förenade Islamiska Föreningar i Sverige, Islamic Center i Malmö och Sveriges Muslimska Förbund.[^11] Det räcker inte att samfundet står på listan, för imamen måste också själv ha ett förordnande. Det andra sättet är att gifta sig borgerligt och hålla nikah för sig.
 
-I dag gäller tvisten främst två ställen. Koranen 4:3 tillåter upp till fyra hustrur på villkor att de behandlas lika, och säger att den som inte kan uppfylla villkoret ska nöja sig med en.[^7] I 4:129 heter det att männen aldrig kommer att kunna behandla flera hustrur rättvist, hur mycket de än vill, men att de ändå inte får luta helt åt ett håll och lämna den andra hängande i luften.[^8] Vers 4:34 gör mannen till hustruns försörjare och ansvarig för henne. Vid illvilja anvisar den tre åtgärder: förmaning, avhållsamhet i nattlägret och en tredje, som uttrycks med verbet *daraba*. Verbet har översatts mycket olika till svenska och står i centrum för den moderna striden om versen.[^9] Nästa vers föreskriver en skiljedomare från vardera familjen vid svår osämja.[^10]
+Vid vigseln ska båda vara på plats samtidigt, och det ska finnas vittnen. Förrättaren frågar dem var för sig om de vill gifta sig och förklarar dem sedan för makar. De får ett bevis, och förrättaren meddelar Skatteverket. Om förrättaren inte var behörig är vigseln ogiltig. Då är det bara regeringen som kan godkänna den i efterhand, och det kräver synnerliga skäl.[^12]
 
-Skilsmässan regleras i al-Baqara. Den kan återkallas två gånger, och därefter ska makarna antingen återuppta samlivet i hedersamma former eller skiljas i godo.[^11] Samma vers ligger till grund för *khulʿ*: om båda fruktar att de inte kan hålla sig inom Guds gränser kan hustrun avstå något ekonomiskt för att bli fri. Versen före slår fast att hustrun har rättigheter som motsvarar hennes skyldigheter, och att mannen därutöver står en grad över henne.[^12]
+Informella äktenskap, där paret bara har hållit nikah, ger få rättigheter. I lagen kan paret räknas som sambor men inte som gifta. Skiljs de åt kan de dela på gemensam bostad och bohag, men inte på annat. Sambor ärver inte varandra om de inte har skrivit testamente. Dör den ena kan den andra i vissa fall få omställningspension, till exempel om paret har barn ihop.[^13]
 
-Haditherna om äktenskapet är många. Profeten uppmanar unga som har råd att gifta sig,[^13] kallar en rättskaffens hustru världens bästa tillgång[^14] och säger enligt Ibn Māja att inget går upp mot äktenskapet för två som älskar varandra.[^15] Andra hadither gäller hustruns skyldigheter. Änglarna förbannar den hustru som vägrar komma till mannens säng,[^16] och enligt en hadith hos al-Tirmidhī sade Profeten att om han hade befallt någon att buga sig för en annan människa, skulle han ha befallt hustrun att buga sig för mannen.[^17] Al-Nawawī samlade båda slagen i samma kapitel av *Riyād al-sālihīn*, det om makarnas ömsesidiga rättigheter.
+Att tvinga någon att gifta sig är ett brott, även när bröllopet bara är religiöst. Lagen gäller också den som lurar någon till det eller utnyttjar att någon är i en utsatt situation.[^14] Den som är rädd att bli bortgift kan ringa stödlinjen Rätt att välja, 020-57 70 70, dygnet runt. Samtalet är gratis och anonymt.
 
-## Juristerna om anbud, accept, vittnen och brudgåva
+## Vem man får gifta sig med
 
-På dessa texter byggde de klassiska juristerna en avtalsrätt. Kontraktet krävde anbud, accept och parternas samtycke. Om vittnena är skolorna oense: hanafiter, shafiiter och hanbaliter kräver två, medan malikiterna i stället kräver att äktenskapet kungörs. Brudgåvan är däremot inget giltighetsvillkor i någon skola. Ett äktenskap som ingås utan angiven brudgåva, *nikāh al-tafwīd*, är giltigt, och hustrun får då den brudgåva som är bruklig för kvinnor i hennes ställning. Vers 2:236 förutsätter uttryckligen ett sådant äktenskap. Ibn Taymiyya såg offentligheten enbart som ett skydd. Vittnena och kungörelsen finns till för att värna härstamningen och för att kvinnorna inte ska likställas med prostituerade, inte för att någon bestämd formulering skulle vara påbjuden.[^18]
+"En kvinna gifter man sig med för hennes pengar, släkt, skönhet eller religion", sade Muhammed. "Välj den som har religionen."[^15] Paret får träffas före bröllopet. Al-Mughira ibn Shuba berättade för Muhammed att han hade friat till en kvinna och fick rådet att först se på henne, för då skulle de lättare bli goda vänner.[^16]
 
-Rättsskolorna är också oense om målsmannen. Maliki-, shafii- och hanbaliskolan kräver att en manlig anhörig medverkar när en kvinna ingår kontraktet, och utan *walī* är äktenskapet enligt dem inte giltigt. Hanafiskolan låter tvärtom en myndig kvinna ingå avtalet själv, bland annat med stöd i en hadith hos Muslim. Där slås det fast att den tidigare gifta kvinnan har större rätt över sig själv än hennes målsman har, medan jungfrun ska tillfrågas och hennes tystnad räknas som samtycke.[^19]
+Koranen räknar upp de släktingar som man inte får gifta sig med. Dit hör föräldrar och barn, syskon, syskonbarn och föräldrars syskon, liksom svärföräldrar och svärbarn. Två barn som har ammats av samma kvinna räknas också som syskon.[^17] Kusiner finns inte med. Islamisk rätt tillåter kusiner att gifta sig men uppmanar dem inte till det. I Sverige är det förbjudet sedan den 1 juli 2026. Kusiner som gifte sig här före dess är fortfarande gifta.[^18]
 
-Alla skolor kräver ett uttryckligt ja av den tidigare gifta kvinnan, men inte av jungfrun. Ibn Qudama behandlar frågan under rubriken om den myndiga jungfruns far. Han skriver att det är önskvärt att fadern frågar henne, inte att han måste: "vi känner ingen oenighet om att det är rekommenderat att fråga henne".[^19b] Enligt huvudlinjen gällde alltså *ijbār*, faderns rätt att ingå äktenskapet utan uttryckligt samtycke, för att kvinnan var jungfru och inte för att hon var omyndig. Därmed omfattade läran också den vuxna kvinnan. Undantaget är hanafiterna, som alltid kräver den myndiga kvinnans samtycke. Att i stället knyta *ijbār* till låg ålder är Ibn Taymiyyas avvikande mening och inte skolornas gemensamma. Alla klassiska skolor erkände *ijbār* i olika omfattning, och i dag är avståndet mellan förmodern fiqh och modern lagstiftning inte så stort på någon annan enskild punkt.
+En muslimsk man får gifta sig med en muslimsk kvinna och även med en judinna eller en kristen kvinna, vilket flera av Muhammeds följeslagare gjorde. En muslimsk kvinna får bara gifta sig med en muslim. På den punkten är de fyra rättsskolorna eniga.[^19] Svensk lag hindrar inte en muslimsk kvinna från att gifta sig med en man som inte är muslim, men enligt islamisk rätt gäller äktenskapet inte.
 
-När det gäller villkoren i kontraktet gick hanbaliterna längst till hustruns fördel. Ibn Taymiyya citerar en hadith hos al-Bukhārī om att man är mest skyldig att uppfylla de villkor som har gjort samlivet tillåtet. Av den drar han slutsatsen att villkoren i ett äktenskap binder hårdare än villkoren vid köp och hyra.[^20] I praktiken betyder det att en hustru kan skriva in i kontraktet att mannen inte får ta en hustru till, att han inte får flytta henne från hennes stad eller att hon behåller rätten att arbeta. Bryter han mot villkoret har hon rätt att upplösa äktenskapet. Hanafiter och shafiiter var mer restriktiva och underkände villkor som ansågs strida mot kontraktets natur.
+I Medina friade Abu Talha till Umm Sulaym innan han hade blivit muslim. "En man som du avvisar man inte, Abu Talha", svarade hon, "men du är inte troende och jag är muslim, och jag får inte gifta mig med dig. Blir du muslim är det min brudgåva, och jag ber inte om något annat." Han blev muslim. Thabit, som förde berättelsen vidare, sade att han aldrig hade hört om någon kvinna med en finare brudgåva.[^20]
 
-Vid månggifte skilde de lärda mellan två slags rättvisa. Rättvisan i Koranen 4:3 gäller sådant som kan mätas: bostad, underhåll och hur nätterna fördelas. Den som 4:129 förklarar omöjlig gäller känslorna. Ibn Qayyim al-Jawziyya återger att både Ibn ʿAbbās och den tidige juristen ʿAbīda tolkade 4:129 som en vers om kärleken och samlivet. Han hänvisar också till ʿĀʾishas berättelse om att Profeten fördelade rättvist mellan sina hustrur och därefter bad Gud att inte klandra honom för det som han själv inte rådde över.[^21]
+I Sverige är åldersgränsen 18 år, utan undantag. Det är också ett brott att låta ett barn gifta sig, även om det bara är ett religiöst äktenskap och barnet själv vill. Straffet är fängelse i minst sex månader och högst sex år.[^21]
 
-Vad makarna var skyldiga varandra behandlades ofta som en öppen tvistefråga. Ibn Taymiyya konstaterar att hustrun har anspråk på mannens egendom genom brudgåvan och underhållet och på hans person genom samlivet. Om han avhåller sig har hon enligt de lärdas samstämmighet rätt att få äktenskapet upplöst.[^22] När det gäller hushållsarbetet redovisar han tre uppfattningar: att hon är skyldig att utföra det, att hon inte är det och att hon bara är skyldig att göra det lättare arbetet.[^23] Ibn Qayyim avfärdar uppfattningen att samlivet enbart är mannens rätt som en av de svagaste i hela traditionen. Att hustrun har motsvarande rätt härleder han direkt ur orden om ömsesidighet i 2:228.[^24]
-
-## Äktenskapets historia: från förislamiskt Arabien till kodifierad familjerätt
-
-I det förislamiska Arabien förekom flera former av samlevnad. Källorna beskriver bland annat att änkor kunde tillfalla den avlidnes arvingar som en del av kvarlåtenskapen, att brudgåvan ofta tillföll brudens familj och att antalet hustrur var obegränsat. Det första förbjuds uttryckligen i 4:19, och det andra ändras i 4:4, där gåvan tillfaller kvinnan själv. Vers 4:3 sätter en övre gräns för antalet hustrur och ställer upp ett villkor.
-
-Under de två första islamiska århundradena blev detta en rättsvetenskap. Att juristerna jämförde äktenskapet med ett köpeavtal är en filologisk iakttagelse snarare än polemik. De skrev om *milk al-nikāh* på ett sätt som lånade struktur från *milk al-yamīn*, och analogierna till köp och frigivning återkommer i handböckerna. Vad det betyder är omstritt och behandlas nedan.
-
-Under de följande århundradena var praxis mer varierad än rättslitteraturen antyder. Bevarade äktenskapskontrakt från mamlukisk och osmansk tid visar hustrur som skriver in villkor och kvinnor som driver skilsmässoprocesser inför qadin. De visar också brudgåvor som är uppdelade, så att en del betalas vid vigseln och resten när äktenskapet upplöses eller mannen dör. Den uppskjutna delen kunde krävas ut så snart mannen hade uttalat ordet och var därför i praktiken ett ekonomiskt skydd mot godtycklig *talāq*.
-
-När familjerätten kodifierades blev den också en politisk fråga. Det osmanska familjelagsdekretet 1917 var det första försöket att lagfästa islamisk familjerätt i modern form. Turkiet ersatte det i sin helhet 1926 med en civillag efter schweizisk förebild. Tunisien förbjöd månggifte 1956 med stöd i Koranen: eftersom den kräver rättvisa och själv förklarar att rättvisan inte går att uppnå, föll tillåtelsen enligt lagstiftaren bort. Egypten reformerade i etapper från 1920 och framåt. I Marocko höjde *Mudawwana* 2004 giftasåldern till 18 år för båda parter, gjorde skilsmässa till en domstolsfråga och krävde tillstånd för månggifte.
-
-Indien förbjöd trippel-*talāq*, tre uppsägningar i ett andetag, genom en lag 2019, sedan Högsta domstolen hade underkänt bruket 2017. Domstolen dömde på konstitutionell grund och fann bruket godtyckligt. Ibn Taymiyya hävdade på sin tid att en sådan förklaring bara ska räknas som en enda återkallelig uppsägning. Det stred mot den etablerade läran i hans egen skola, där Ahmad ibn Hanbal räknade de tre som tre, och kostade honom fängelse.
+De klassiska juristerna satte ingen bestämd åldersgräns, och de lät en far ingå avtal också för en minderårig dotter. Al-Shafii och hans elever rådde ändå fadern att vänta tills hon var vuxen och kunde tillfrågas, för att hon inte skulle hamna i "mannens fångenskap" mot sin vilja.[^22] I vår tid har många stater skrivit in en gräns i lagen. Marocko höjde giftasåldern till 18 år 2004. Hur vanligt det är att flickor gifter sig tidigt varierar mycket mellan länder med muslimsk majoritet.
 
 ```chart
 type: bars
@@ -166,106 +164,109 @@ data:
   Tunisien: 2,4
 ```
 
-På en punkt är de lärda enligt Ibn Taymiyya eniga: skilsmässa är förbjuden när allt står rätt till mellan makarna.[^25] Den ofta citerade hadithen om att Gud av allt tillåtet avskyr skilsmässan mest är däremot omdiskuterad. Al-Hākim bedömde den som autentisk, medan Abū Hātim menade att det saknas en följeslagare i den starkare överföringskedjan.[^26]
+Den som har gift sig utomlands är i regel gift också i Sverige. Men sedan den 2 juli 2026 erkänns barnäktenskap, tvångsäktenskap, månggiften och äktenskap mellan nära släktingar aldrig här. Den tidigare möjligheten till undantag är borttagen. Finns det synnerliga skäl, och är båda över 18 år, kan äktenskapet ändå få viss verkan, till exempel när det gäller arv. Om någon av dem var svensk medborgare eller bodde i Sverige måste båda dessutom ha varit på plats vid vigseln. Ett äktenskap genom ombud eller per telefon räknas då inte.[^23]
 
-## Äktenskapet i Sverige
+## Brudgåvan och villkoren
 
-Svensk rätt känner bara till ett slags äktenskap, det som ingås inför en behörig vigselförrättare efter Skatteverkets hindersprövning. Ett trossamfund kan ansöka om vigselrätt hos Kammarkollegiet, och ett fyrtiotal har den. Bland dem finns Bosniakiska Islamiska Samfundet, Förenade Islamiska Föreningar i Sverige, Islamic Center i Malmö och Sveriges Muslimska Förbund.[^27] Ett nikāh som förrättas av någon utan sådan behörighet är civilrättsligt verkningslöst och ger varken bodelning, arvsrätt eller efterlevandepension. Det märks ofta först vid ett dödsfall, när den efterlevande sitter med ett dokument som ingen myndighet erkänner.
+> Ge kvinnorna som en ren skänk deras brudgåva; men om de frivilligt avstår något av den, får ni ta emot och njuta det med gott samvete.[^24]
 
-Europadomstolen prövade den principen i Şerife Yiğit mot Turkiet, där en kvinna som hade levt 26 år i ett religiöst äktenskap nekades efterlevandepension när mannen dog. Storkammaren avgjorde saken den 2 november 2010 och fann att artikel 8 inte hade kränkts. En stat får kräva civil registrering för att ett äktenskap ska ha rättsverkan.[^28] En kammare i domstolen hade tidigare kommit fram till samma sak med knapp majoritet, men det är storkammarens dom som är prejudikat. I Muñoz Díaz mot Spanien 2009 fick däremot en romsk kvinna rätt. Spanska staten hade i praktiken behandlat hennes traditionella äktenskap som giltigt i andra sammanhang men nekade henne efterlevandepension när mannen dog.[^29] Tillsammans väcker de två domarna den egentliga rättsfrågan: hur mycket verkan en stat kan ge ett religiöst eller traditionellt äktenskap utan att urholka den civila registreringen.
+Brudgåvan, *mahr*, är hustruns egen och inte hennes familjs. Den kan vara pengar, ett smycke eller något annat av värde, och någon övre gräns finns inte. En fattig man som ville gifta sig ägde bara det höftskynke han hade på sig. "Leta, om så bara efter en ring av järn", sade Muhammed. Mannen hittade ingen ring, men han kunde några av Koranens suror utantill. Då fick de räknas som brudgåva, och Muhammed vigde paret. Shafiiter och hanbaliter har därför ingen lägsta gräns. Malikiter och hanafiter har en, även om den är låg.[^25]
 
-Svenska domstolar har prövat brudgåvan flera gånger med växlande resultat. Hovrätten över Skåne och Blekinge behandlade 1993 mahr som en form av underhåll (RH 1993:116), medan en senare hovrättsdom i stället bedömde den som en utjämning av makarnas förmögenhetsförhållanden (RH 2005:66).[^30] Högsta domstolen tog upp frågan 2017. Makarna hade avtalat om mahr i Iran men bosatt sig i Sverige, och därför var svensk lag tillämplig på deras förmögenhetsförhållanden. Domstolen fann att ett sådant mahravtal närmast är att se som ett föravtal om framtida partiell bodelning, och att det därför inte uppfyller de formkrav som gäller för sådana avtal.[^31]
+Paret får inte komma överens om att hoppa över brudgåvan. Har de bara glömt att bestämma den är de ändå gifta, och hustrun har rätt till så mycket som är brukligt för en kvinna i hennes ställning.[^26] Skiljer de sig innan de har levt ihop ska hon ha hälften av det som var avtalat.[^27] Ofta delar man upp gåvan, så att en del ges vid bröllopet och resten först om paret skiljs eller mannen dör.
 
-Domen gäller just den situationen och betyder inte att varje löfte om mahr saknar verkan i Sverige. Men den mest närliggande möjligheten att kräva ut brudgåvan är stängd, och därmed försvinner i praktiken det starkaste ekonomiska skydd som islamisk rätt ger hustrun vid skilsmässa. Mosa Sayed har påpekat att mahr hos svenska konvertitpar ofta är symbolisk, till exempel ett smycke, ett koranexemplar eller en möbel. Därför är frågan mindre brännande för dem än för par som har gift sig utomlands.
+Den uppskjutna delen är svår att få ut i Sverige. En man hade vid ett bröllop i Iran lovat sin hustru 690 guldmynt, och de bodde sedan i Sverige när äktenskapet tog slut. Högsta domstolen ansåg 2017 att löftet närmast var en uppgörelse i förväg om en framtida bodelning. Sådana uppgörelser är ogiltiga enligt svensk lag.[^28]
 
-Lagstiftningen har skärpts i snabb takt. Äktenskapstvång blev brottsligt 2014, och stämpling till sådant brott kriminaliserades 2016. Sedan den 1 januari 2019 erkänns inte utländska barnäktenskap, oavsett parternas anknytning till Sverige. Undantag görs bara om båda har fyllt 18 år och det finns synnerliga skäl.[^32] Den 1 juli 2020 infördes barnäktenskapsbrottet, som varken förutsätter tvång eller utnyttjande, och utreseförbud enligt LVU för barn som riskerar att föras utomlands. Sedan den 1 juli 2021 erkänns inte heller utländska månggiften.[^33] Oskuldskontroller och oskuldsintyg blev egna brott i brottsbalken först nyligen, genom proposition 2024/25:189. Samtidigt fördes ett förbud mot oskuldsingrepp in i könsstympningslagen. Dessförinnan fanns ingen särskild kriminalisering.[^34]
+I avtalet kan hustrun också ställa villkor. En man hade lovat sin hustru att hon skulle få bo kvar i sitt hus men ville sedan flytta med henne. Kalifen Umar gav henne rätt. "Då kommer kvinnorna ju att skilja sig från oss!" sade mannen. "Rättigheterna avgörs av villkoren", svarade Umar. Hanbaliterna följer den domen. Hos dem kan hustrun skriva in att hon inte ska behöva flytta från sin stad eller att mannen inte får ta en hustru till, och bryter han löftet får hon lämna honom. Abu Hanifa, Malik och al-Shafii ansåg däremot att sådana villkor inte binder mannen.[^29]
 
-Sedan den 1 juli 2026 gäller dessutom ett undantagslöst förbud mot kusinäktenskap. Det omfattar också äktenskap där den ena parten är avkomling till den andras syskon, liksom äktenskap mellan halvsyskon och mellan adoptivsyskon. Den tidigare möjligheten till dispens är borttagen. Riksdagen antog lagen med acklamation den 26 maj 2026 och angav hedersrelaterat förtryck som motiv.[^35]
+## Livet som gifta
 
-Under 2025 förrättades enligt SCB 46 431 vigslar i Sverige, och medelåldern vid första giftermålet låg kring 35 år för kvinnor och 37 för män. Jämställdhetsmyndigheten har räknat till 556 registrerade äktenskap 2014–2021 där en av makarna var under 18 år vid vigseln. Uppgiften gäller registreringar i folkbokföringen, även av äktenskap som har ingåtts utomlands och förts in i efterhand, och säger i sig ingenting om tvång eller om parternas religion. Samma myndighet anger att det sedan 2014 har gjorts mellan 28 och 118 anmälningar om äktenskapstvång per år och sedan 2021 mellan 46 och 87 om barnäktenskapsbrott.[^36] Skatteverket behandlade 134 ansökningar om erkännande av utländska barnäktenskap 2021–2023, avslog 118 och registrerade 16. Dessutom identifierade myndigheten 169 fall av månggifte i folkbokföringen. Under 2020–2021 meddelades ett trettiotal domar om utreseförbud enligt LVU, och alla gällde flickor.
+> Och till Hans under hör att Han har skapat hustrur åt er av er egen art, så att ni kan finna ro hos dem, och Han har låtit kärlek och ömhet uppstå mellan er. I detta ligger helt visst budskap till människor som tänker.[^30]
 
-Organisationen GAPF och andra kritiker pekar på att få anmälningar leder till dom. Utifrån brottsstatistik från Brå räknar GAPF till drygt 600 polisanmälda fall av äktenskapstvång 2014–2022 med tolv fällande domar, och över 150 anmälda barnäktenskapsbrott 2021–2022 med två. Det är föreningens egen sammanställning och inte en myndighets redovisning. GAPF kräver skärpta straff, slopade undantag och ett uttryckligt förbud mot njutningsäktenskap. Muslimska samfund invänder att lagstiftningen riktar sig mot bruk som de själva tar avstånd från. Samtidigt lämnar den enligt dem det verkliga problemet orört, nämligen förbindelser som ingen av rättsordningarna når.
+Mannen ska försörja sin hustru. Han står för mat, kläder och bostad, och det är alla lärda eniga om.[^31] Det gäller även om hon har egna pengar. Det hon äger, tjänar eller ärver är hennes, och hon behöver inte byta namn.
 
-På det problemet finns ett svar inom islam, men det är omtvistat. Europeiska fatwarådet, som samlar lärda verksamma i Europa, har slagit fast att en skilsmässa som meddelas av en icke-muslimsk statlig domstol upplöser äktenskapet också religiöst. Motiveringen är att muslimer i Europa saknar egna domstolar och att statens domare därför träder i qadins ställe när ett äktenskap ska upphävas.[^37] Alla godtar inte det. Imamer och församlingar som avvisar ståndpunkten menar att en icke-muslimsk domare saknar behörighet i frågan och att bara mannens *talāq* eller ett *khulʿ*-avtal duger. I den offentliga debatten saknas systematiska uppgifter om hur svenska imamer och fatwaorgan ställer sig, och i praktiken avgör varje församling frågan för sig.
+Vem som ska sköta hemmet har de lärda tvistat om. Ahmad ibn Hanbal ansåg att hustrun inte är skyldig att baka och laga mat. Andra svarade att Muhammed hade låtit sin dotter Fatima sköta arbetet inne i huset och hennes man Ali arbetet utanför. En tredje uppfattning är att hon är skyldig att göra det lättare arbetet.[^32] Aisha fick en gång frågan vad Muhammed gjorde när han var hemma. "Han hjälpte sin familj", svarade hon, "och när det blev dags för bön gick han ut till bönen."[^33]
 
-Uppdrag granskning intervjuade 2022 tio kvinnor som var skilda enligt svensk lag men fortfarande religiöst bundna, sedan imamer hade vägrat upplösa äktenskapet utan mannens samtycke. Den brittiska Siddiqui-översynen 2018 fann samma mönster i England och Wales och rekommenderade att den civila vigseln ska ske före nikāh eller samtidigt. Problemet är inte enbart muslimskt. Enligt judisk rätt måste mannen överlämna ett skilsmässobrev, *get*, och en kvinna som nekas det kallas *aguna*, bunden. Storbritannien införde därför Divorce (Religious Marriages) Act 2002, som låter domstolen skjuta upp den civila skilsmässan tills det religiösa bandet är upplöst. Delstaten New York har motsvarande lagstiftning sedan 1983 och 1992.[^38] Att mönstret återkommer i tre rättsordningar och två religioner talar för att det beror på glappet mellan civil och religiös rätt.
+Samlivet är en rätt för båda. Om en man svär att hålla sig borta från sin hustru har hon enligt alla lärda rätt till skilsmässa. Hustrun ska för sin del inte avvisa honom, så länge det inte skadar henne eller hindrar henne från en plikt.[^34]
 
-Men kvinnor i religiösa äktenskap är inte alltid fångade i dem. Hanna Cinthios forskning om äktenskapspraktiker bland muslimer i Sverige visar att par fullt medvetet kan välja nikāh utan civil registrering, för att skjuta upp det rättsliga steget, för att visa familjen att förbindelsen är ordnad eller av skäl som har med bidrag och boende att göra.[^39] Det ändrar ingenting för dem som fastnar, men gruppen är mindre enhetlig än den brukar framställas i debatten.
+Mannen har enligt Koranen också ansvaret för familjen, och hustrun ska följa honom i det som är rätt. Koranen säger så här om en hustru som vägrar att uppfylla sina plikter:
 
-## Ellen Key och striden om äktenskapet
+> Om ni ser tecken på illvilja hos dem, förmana dem då och varna dem och [om detta inte hjälper] håll er borta från deras nattläger och [som sista utväg] tillrättavisa dem handgripligen. Om de sedan visar sig medgörliga, sök då inte sak med dem. Gud är upphöjd, stor [i försvaret av de svagare].[^35]
 
-I Sverige har man också länge stridit om vad ett äktenskap är. Fram till 1734 års lag var giftermålet i praktiken en uppgörelse mellan släkter, förmedlad av flickans giftoman, och morgongåvan var en ekonomisk säkerhet för hustrun. Ogifta kvinnor var omyndiga. Från 1858 kunde de ansöka om myndighet, och först 1863 blev de myndiga automatiskt. Gifta kvinnor fick full rättskapacitet 1921, samma år som en ny giftermålsbalk avskaffade mannens målsmanskap över hustrun. Obligatoriskt civiläktenskap infördes aldrig. Sverige valde i stället att låta samfund få vigselrätt, och det är den ordningen som i dag avgör om ett nikāh får rättsverkan.
+Det är orden om att tillrättavisa handgripligen som har gjort Koranen 4:34 omstridd. Muhammed sade i sitt avskedstal att ett sådant slag inte får vara hårt. Det får inte bryta något ben eller lämna märken, förklarar al-Qurtubi, och Ibn Abbas talade om ett slag med den lilla kvist som man rengör tänderna med.[^36] När många kvinnor hade klagat hos Muhammeds hustrur över att deras män slog dem sade han om männen: "De är inte de bästa av er."[^37] Själv slog han aldrig, berättade Aisha, varken en kvinna eller en tjänare. Al-Nawawi drog slutsatsen att det är bättre att låta bli.[^38]
 
-Striden märks i litteraturen. I *Folkungaträdet* låter Verner von Heidenstam en av sina figurer uttrycka den gamla synen: "Gifte av kärlek, det blir sorg, men gifte av klokhet, det blir fröjd i borg." Repliken hör till romanens medeltid och är inte författarens tes, men föreställningen levde kvar långt in på 1800-talet. August Blanche skrev 1851 att den förnäma världens husliga missöden berodde på att kvinnans frihet var för liten före äktenskapet och för stor efter det.[^40] Victoria Benedictsson lät en av sina gestalter fråga om inte tjugo års tillgivenhet vore en solidare grund för ett äktenskap än ungdomens flyktiga tycke.
+Versen ger ingen rätt att misshandla sin hustru, och i Sverige är det ett brott att slå henne över huvud taget. Kvinnofridslinjen svarar dygnet runt på 116 016. "Den bäste bland er är den som är bäst mot sin familj, och jag är den bäste mot min", sade Muhammed.[^39]
 
-Ellen Key gick längst. Hon menade att kvinnans beroende bara kunde upphävas genom att hennes hemarbete värderades ekonomiskt,[^41] och att äktenskapets värde måste avgöras av den som lever i det:
+## Mer än en hustru
 
-> Hvarken religionen eller lagen, samhället eller familjen kan afgöra hvad ett äktenskap dödar hos en människa eller hvad hon under detta skall kunna rädda. Endast hon själf vet det ena och anar det andra.
+> …tag då [andra] kvinnor som är tillåtna för er till hustrur - två eller tre eller fyra; men [begränsa er till] en enda om ni inte tror er om att kunna behandla dem alla lika…[^40]
 
-Den islamiska rättstraditionen har en helt annan utgångspunkt. Key låter individen avgöra, medan fiqh fördelar avgörandet mellan parterna, deras familjer och en domare. I båda traditionerna har man stridit om giftomannens makt, men det gör dem inte till varandras spegelbilder. I Sverige slutade striden med att giftomannen avskaffades helt, och det säger ingenting om hur den islamiska frågan bör avgöras.
+En man får enligt Koranen ha upp till fyra hustrur. Det är en tillåtelse och ingen uppmaning. Han måste vara hos dem lika många nätter, och var och en ska ha den bostad och den försörjning som hon har rätt till.[^41] Kärleken går inte att dela lika, säger Koranen längre fram i samma sura, men mannen får inte låta det gå ut över någon av dem. Muhammed fördelade sin tid rättvist och bad: "Gud, detta är min fördelning av det jag råder över. Klandra mig inte för det som jag inte råder över."[^42]
 
-## Varför jämförde juristerna vigseln med ett köp?
+Omkring två procent av jordens befolkning lever i hushåll med flera hustrur eller män. Det är vanligast i Väst- och Centralafrika.[^43]
 
-Kecia Ali har undersökt vilka ord juristerna på 700- och 800-talen använde när de utformade äktenskapsrätten. Hon visar hur de lånade begrepp från äganderätten. De talade om *milk al-nikāh* i analogi med *milk al-yamīn*, liknade vigseln vid köp och skilsmässan vid frigivning och såg mahr som en motprestation för sexuell ensamrätt.[^42] Invändningen gäller juristernas ordval och inte uppenbarelsen, men den blandas lätt ihop med en kritik av normen. Normen sätts av Koranen och sunnan, inte av de analogier som juristerna tog till när de skulle systematisera dem.
+I Sverige får man inte gifta om sig så länge man är gift. En andra hustru som bara har ett religiöst äktenskap är alltså inte gift enligt lagen. Utländska månggiften erkänns inte, och sedan sommaren 2026 gäller det också dem som redan hade registrerats här. Skatteverket hittade 171 verkliga månggiften i folkbokföringen när myndigheten räknade 2024, och de flesta hade ingåtts på 1990-talet.[^44]
 
-Mohammad Fadel har visat varför äktenskapets natur inte kan utläsas ur sådana ord. I juristernas fackspråk är *milk* en nyttjanderätt av samma slag som vid hyra och andra bytesavtal, alltså något helt annat än att äga en person.[^43] Att en rättslig kategori lånar struktur från en annan är en fråga om juridisk teknik och säger inte mycket om juristernas människosyn. Avgörande är vad texterna faktiskt kräver: 4:19 förbjuder att kvinnor ärvs som egendom, och brudgåvan tillfaller henne och ingen annan. Profeten sade också: "den bäste bland er är den som är bäst mot sin familj, och jag är den bäste mot min".[^46]
+## När äktenskapet tar slut
 
-Ayesha Chaudhry har gått igenom 4:34 på liknande sätt. Hennes läsning av förmodern exegetik och rättslitteratur visar att juristerna nästan enhälligt godtog fysisk tillrättavisning. Debatten gällde graden och omständigheterna, inte om det var tillåtet.[^44] Uppgiften är riktig, men det brukar utelämnas hur hårt tillåtelsen sedan inskränktes. Vid avskedsvallfärden begränsade Profeten den till *ghayr mubarrih*, det som inte får skada, och ʿĀʾisha berättar att han själv aldrig slog något med sin hand, varken kvinna eller tjänare.[^47] Åtgärden får komma i fråga först efter förmaning och avhållsamhet, den följs av skiljedomarna i nästa vers, och den utesluter skada. Sändebudet utnyttjade den aldrig, och den ger ingen rätt att bruka våld. Den som vill hävda en egalitär läsning måste ändå försvara den öppet och inte låtsas att traditionen redan har gjort den.
+När makar inte längre kommer överens ska de först få hjälp:
 
-Att bara mannen skulle ha rätt att bryta upp är däremot en missuppfattning. *Talāq* och *khulʿ* är två vägar ut ur äktenskapet, och *khulʿ* är ingen eftergift. Khulʿ har sin grund i ett avgörande av Profeten själv. När Thābit b. Qays hustru sade att hon inte hade något att anmärka på sin mans karaktär eller religion men inte kunde leva kvar, frågade Profeten om hon ville lämna tillbaka trädgården och skilde dem när hon sade ja.[^48] Dessutom finns *faskh* genom domare och den delegerade rätt till skilsmässa som kan skrivas in i kontraktet redan vid vigseln.
+> Om ni är rädda för oenighet mellan en man och hans hustru, utse då en skiljeman ur hans familj och en skiljeman ur hennes familj; om båda [innerst inne] vill försonas, skall Gud återställa det goda förhållandet mellan dem.[^45]
 
-Det verkliga problemet är svenskt och praktiskt. Utan islamisk domstol finns ingen domare att gå till, och då krävs mannens samtycke, om man inte godtar fatwarådets linje. Hadithen om att paradisets doft är förbjuden för den hustru som begär skilsmässa utan att något ont har drabbat henne[^45] används ibland som påtryckning i just sådana lägen. Men enligt sin egen ordalydelse gäller den bara när hon inte har lidit någon skada.
+Går det ändå inte kan mannen upplösa äktenskapet, *talaq*. Hustrun kan be om skilsmässa mot att hon ger tillbaka brudgåvan, *khul*. En av de första som gjorde det var gift med Thabit ibn Qays. Hon hade ingenting att anmärka på hans karaktär eller tro, sade hon till Muhammed, men hon stod inte ut med honom. "Ger du tillbaka hans trädgård?" frågade han. Trädgården var hennes brudgåva. Hon sade ja, och Muhammed bad Thabit att ta emot den och skilja sig från henne.[^46] En domare kan också upplösa äktenskapet, till exempel om mannen inte försörjer sin hustru.
 
-Andra invändningar bygger på sakfel. Islam föreskriver inte månggifte. Koranen 4:3 tillåter det på villkor att hustrurna behandlas rättvist, och Pew uppskattar att omkring två procent av världens befolkning lever i polygama hushåll, främst i Väst- och Centralafrika. Kvinnan saknar inte heller egendomsrätt i äktenskapet: brudgåvan är hennes, liksom allt annat som hon äger och tjänar. Hon byter inte namn, och mannens försörjningsplikt kvarstår. Inte heller är kvinnans samtycke allmänt umbärligt. Alla rättsskolor kräver det av den tidigare gifta kvinnan, och hanafiterna av varje myndig kvinna. Oenigheten gäller jungfrun och frågan om en målsman dessutom måste medverka. Barnäktenskap är inte heller någon särskilt islamisk företeelse. Låg giftasålder var normen i stora delar av Europa långt in i modern tid. Det gör inte de svenska fallen mindre allvarliga, och det förklarar inte varför de förekommer.
+Enligt svensk lag är man gift tills tingsrätten har dömt till äktenskapsskillnad. Vill bara den ena skiljas, eller bor någon av dem med egna barn under 16 år, måste de först vänta i minst sex månader. Ingen väntan behövs om de har levt åtskilda i två år eller om en av dem blev tvingad till äktenskapet eller var under 18 år.[^47]
+
+Tingsrättens dom räknas inte alltid i församlingen. Uppdrag granskning talade 2022 med tio kvinnor som var skilda enligt svensk lag men nekades en islamisk skilsmässa, eftersom deras män inte gick med på den.[^48] De lärda är oense om vad som gäller. Europeiska fatwarådet anser att den som har gift sig enligt landets lag också har godtagit att en domare i det landet kan upplösa äktenskapet. Andra, bland dem Suhaib Hasan vid det brittiska shariarådet, menar att bara en muslimsk domare kan göra det.[^49] Efter en [skilsmässa](/fordjupning/skilsmassa/) måste kvinnan vänta innan hon får gifta om sig, enligt Koranen i tre menstruationer.[^50]
 
 ---
 
-[^1]: Koranen, al-Nisāʾ 4:21.
-[^2]: Koranen, al-Rūm 30:21, i Knut Bernströms översättning *Koranens budskap* (1998).
-[^3]: Koranen, al-Nūr 24:32.
-[^4]: Koranen, al-Baqara 2:187.
-[^5]: Koranen, al-Nisāʾ 4:4.
-[^6]: Koranen, al-Baqara 2:237.
-[^7]: Koranen, al-Nisāʾ 4:3.
-[^8]: Koranen, al-Nisāʾ 4:129.
-[^9]: Koranen, al-Nisāʾ 4:34. Om verbets återgivning i svenska tolkningar, se Knut Bernström, *Koranens budskap* (1998), med tillhörande not.
-[^10]: Koranen, al-Nisāʾ 4:35.
-[^11]: Koranen, al-Baqara 2:229.
-[^12]: Koranen, al-Baqara 2:228.
-[^13]: al-Bukhārī 5065 och Muslim 1400; citerad av Ibn Qayyim al-Jawziyya i *Rawdat al-muhibbīn*.
-[^14]: Muslim 1467; citerad av Ibn Qayyim, *Rawdat al-muhibbīn*.
-[^15]: Ibn Māja; citerad av Ibn Qayyim, *Rawdat al-muhibbīn*.
-[^16]: al-Bukhārī 3237 och Muslim 1436; upptagen av al-Nawawī i *Riyād al-sālihīn*, kapitlet om makars ömsesidiga rättigheter.
-[^17]: al-Tirmidhī, kapitlet om hustruns skyldigheter mot mannen; upptagen av al-Nawawī i *Riyād al-sālihīn*, samma kapitel som herdehadithen (al-Bukhārī 893, Muslim 1829).
-[^18]: Ibn Taymiyya, *al-Qawāʿid al-nūrāniyya al-fiqhiyya*.
-[^19b]: Ibn Qudama, *al-Mughnī*, kitāb al-nikāh, masʿala 5203 om den myndiga jungfruns samtycke.
-[^19]: Muslim 1421, berättad av Ibn ʿAbbās.
-[^20]: Ibn Taymiyya, *al-Qawāʿid al-nūrāniyya al-fiqhiyya*; hadithledet hos al-Bukhārī 2721. Första ledet är hadithtext, det andra Ibn Taymiyyas egen rättsregel.
-[^21]: Ibn Qayyim al-Jawziyya, *Rawdat al-muhibbīn wa-nuzhat al-mushtāqīn*; ʿĀʾishas hadith hos Abū Dāwūd 2134 och al-Tirmidhī 1140.
-[^22]: Ibn Taymiyya, *al-Siyāsa al-sharʿiyya*, avsnittet om makarnas rättigheter.
-[^23]: Ibn Taymiyya, *al-Siyāsa al-sharʿiyya*.
-[^24]: Ibn Qayyim, *Rawdat al-muhibbīn*, med hänvisning till Koranen 2:228.
-[^25]: Ibn Taymiyya, *al-Qawāʿid al-nūrāniyya al-fiqhiyya*.
-[^26]: Abū Dāwūd 2178 och Ibn Māja. Autenticiteten är omtvistad och hadithen bör inte anföras som oomstridd.
-[^27]: Kammarkollegiet, förteckning över trossamfund med vigselrätt.
-[^28]: Şerife Yiğit mot Turkiet, Europadomstolens storkammare, dom den 2 november 2010.
-[^29]: Muñoz Díaz mot Spanien, Europadomstolen, dom den 8 december 2009.
-[^30]: RH 1993:116 och RH 2005:66.
-[^31]: NJA 2017 s. 168 (mål T 2415-15), Högsta domstolens dom den 29 mars 2017.
-[^32]: Prop. 2017/18:288; ändring i 1 kap. 8 a § lagen (1904:26 s. 1) om vissa internationella rättsförhållanden rörande äktenskap och förmynderskap.
-[^33]: Prop. 2020/21:149, beslutad den 23 mars 2021; se även SOU 2020:2.
-[^34]: Proposition 2024/25:189, *Kriminalisering av oskuldskontroller, oskuldsintyg och oskuldsingrepp*, behandlad i betänkande 2025/26:JuU3.
-[^35]: Betänkande 2025/26:CU33 och prop. 2025/26:154.
-[^36]: Jämställdhetsmyndigheten, *Ett liv präglat av våld* (5 mars 2025); NCK, Uppsala universitet, kunskapsbanken om tvångsäktenskap och barnäktenskap.
-[^37]: Europeiska fatwarådet (European Council for Fatwa and Research), resolution om skilsmässa meddelad av icke-muslimsk domstol.
-[^38]: Divorce (Religious Marriages) Act 2002 (Storbritannien); New York Domestic Relations Law, ändringar 1983 och 1992.
-[^39]: Hanna Cinthio, forskning om äktenskapspraktiker bland muslimer i Sverige.
-[^40]: August Blanche, *Sonen af söder och nord* (1851).
-[^41]: Ellen Key, *Lifslinjer*, första delen (1903); det följande citatet ur samma verk.
-[^42]: Kecia Ali, *Marriage and Slavery in Early Islam*.
-[^43]: Mohammad Fadel, kritik av läsningen av äktenskapet som ägande.
-[^44]: Ayesha S. Chaudhry, *Domestic Violence and the Islamic Tradition*.
-[^45]: Abū Dāwūd 2226 och al-Tirmidhī 1187; citerad av Ibn Taymiyya i *al-Qawāʿid al-nūrāniyya al-fiqhiyya*.
-[^46]: al-Tirmidhī 3895 och Ibn Māja 1977, "khayrukum khayrukum li-ahlihi".
-[^47]: Om *ghayr mubarrih*, se Jābir b. ʿAbdallāhs återgivning av avskedspredikan, Sahīh Muslim 1218; om profetens egen praxis ʿĀʾishas hadith, Sahīh Muslim 2328.
-[^48]: Hustrun till Thābit b. Qays; Sahīh al-Bukhārī 5273.
+[^1]: Ibn Qudama, *al-Mughni* 7:78. Enligt en av al-Shafiis två uppfattningar måste brudgummen säga "Jag tar emot detta äktenskap".
+[^2]: Om Khansa, Sunan al-Nasai nr 3268. Om brorsonen, Sunan al-Nasai nr 3269 och Sunan Ibn Maja nr 1874. Ibn Qudama anmärker att ett led saknas i kedjan till den andra berättelsen (*al-Mughni* 7:40).
+[^3]: al-Marghinani, *al-Hidaya* 1:191; Ibn Qudama, *al-Mughni* 7:40. När hon tillfrågas räknas hennes tystnad som ett ja, Sahih Muslim nr 1421.
+[^4]: Ibn Taymiyya, *Majmu al-fatawa* 32:22–24.
+[^5]: Sunan al-Tirmidhi nr 1101 och Sahih Muslim nr 1421. Skolornas ståndpunkter hos Ibn Qudama, *al-Mughni* 7:6, och al-Marghinani, *al-Hidaya* 1:191.
+[^6]: Ibn Qudama, *al-Mughni* 7:18–19, 7:27 och 7:30–31. Ahmads uttalande gällde en by utan domare. Andra hanbaliter ansåg att kravet på en wali gäller även då.
+[^7]: Ibn Rushd, *Bidayat al-mujtahid* 3:43–44; Ibn Qudama, *al-Mughni* 7:8.
+[^8]: Sahih al-Bukhari nr 5155 och Sahih Muslim nr 1427.
+[^9]: Sahih Muslim nr 1406. Ibn Qudama, *al-Mughni* 7:178, som räknar upp Malik, Abu Hanifa, al-Shafii och Ahmad.
+[^10]: Äktenskapsbalken 3 kap. 1 och 4 §§ samt 4 kap. 5 §.
+[^11]: Kammarkollegiets förteckning över trossamfund med vigselrätt, läst i december 2026.
+[^12]: Äktenskapsbalken 4 kap. 1–3, 7 och 8 §§.
+[^13]: Sambolagen (2003:376) 1 och 3 §§; Regeringskansliet, *Samboförhållande*; Pensionsmyndigheten, *Till efterlevande* (2026).
+[^14]: Brottsbalken 4 kap. 4 c §.
+[^15]: Sahih al-Bukhari nr 5090.
+[^16]: Sunan al-Tirmidhi nr 1087.
+[^17]: Koranen, al-Nisa 4:23. Där nämns också styvbarn och två systrar samtidigt.
+[^18]: Äktenskapsbalken 2 kap. 3 § i lydelse enligt SFS 2026:947. Förbudet gäller också den som vill gifta sig med ett syskons barn, och halvsyskon och adoptivsyskon kan inte längre få tillstånd.
+[^19]: Koranen, al-Maida 5:5; Ibn Qudama, *al-Mughni* 7:129 och 7:169.
+[^20]: Sunan al-Nasai nr 3341.
+[^21]: Äktenskapsbalken 2 kap. 1 § och brottsbalken 4 kap. 4 c § i lydelse från den 2 juli 2026.
+[^22]: al-Nawawi, *al-Minhaj sharh Sahih Muslim* 9:206; Ibn Qudama, *al-Mughni* 7:40.
+[^23]: Lagen (1904:26 s. 1) 1 kap. 8 a § i lydelse enligt SFS 2026:952; prop. 2025/26:213. För äktenskap som redan var registrerade hos Skatteverket gäller äldre regler, utom vid månggifte.
+[^24]: Koranen, al-Nisa 4:4.
+[^25]: Berättelsen finns hos Ibn Rushd, *Bidayat al-mujtahid* 3:45–46, och i kort form i Sahih al-Bukhari nr 5150. Den lägsta gränsen är enligt Malik en fjärdedels gulddinar och enligt Abu Hanifa tio silverdirham.
+[^26]: Ibn Rushd, *Bidayat al-mujtahid* 3:44 och 3:51; Ibn Qudama, *al-Mughni* 7:237.
+[^27]: Koranen, al-Baqara 2:237.
+[^28]: NJA 2017 s. 168, Högsta domstolens dom den 29 mars 2017 i mål T 2415-15. Domen gäller när svensk lag är tillämplig på makarnas ekonomi.
+[^29]: Ibn Qudama, *al-Mughni* 7:92–93. Umars ord återges också i Sahih al-Bukhari före nr 5151, där Muhammed säger att inga villkor är viktigare att hålla än de som gäller äktenskapet.
+[^30]: Koranen, al-Rum 30:21.
+[^31]: Ibn Qudama, *al-Mughni* 8:195.
+[^32]: Ibn Qudama, *al-Mughni* 7:295–296; Ibn Taymiyya, *Majmu al-fatawa* 28:384.
+[^33]: Sahih al-Bukhari nr 676.
+[^34]: Ibn Taymiyya, *Majmu al-fatawa* 28:383–384.
+[^35]: Koranen, al-Nisa 4:34. Versen är förkortad vid meningsgräns.
+[^36]: Avskedstalet finns i Sahih Muslim nr 1218. al-Qurtubi, *al-Jami li-ahkam al-Quran* 5:172–173.
+[^37]: Sunan Abi Dawud nr 2146.
+[^38]: Sahih Muslim nr 2328; al-Nawawi, *al-Minhaj sharh Sahih Muslim* 15:84.
+[^39]: Sunan Ibn Maja nr 1977 och Sunan al-Tirmidhi nr 3895.
+[^40]: Koranen, al-Nisa 4:3. Versen är förkortad i början och slutet.
+[^41]: Ibn Qudama, *al-Mughni* 7:301 och 7:305.
+[^42]: Koranen, al-Nisa 4:129. Bönen finns i Sunan Abi Dawud nr 2134.
+[^43]: Pew Research Center, 7 december 2020.
+[^44]: Äktenskapsbalken 2 kap. 4 §; SFS 2026:952; Skatteverket, rapport 2025:07. Uppgiften om 1990-talet gäller de 169 som hade hittats redan 2017.
+[^45]: Koranen, al-Nisa 4:35. Versen är förkortad vid meningsgräns.
+[^46]: Koranen, al-Baqara 2:229; Sahih al-Bukhari nr 5273 och 5275.
+[^47]: Äktenskapsbalken 5 kap. 1–5 §§.
+[^48]: SVT, *Uppdrag granskning*, maj 2022.
+[^49]: Rådets beslut och invändningarna mot det återges av IslamicFiqh.net, *Divorce by a non-Muslim judge*.
+[^50]: Koranen, al-Baqara 2:228. För den som är gravid eller änka gäller andra tider (65:4 och 2:234).

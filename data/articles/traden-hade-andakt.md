@@ -1,96 +1,80 @@
 ---
 title: "Träden hade andakt"
 publishedAt: "2026-03-09T12:00:00.000Z"
-wordCount: 1275
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1168
 qualityScore: 8.7
-description: "I David Ramms arv avundas Dan Andersson träden, som har andakt medan människan bara har oro. Koranen håller med om att allt skapat prisar Gud. Men den ger också människan det Andersson saknade, ett sätt att själv svara."
+description: "David Ramm i Dan Anderssons roman avundas träden deras andakt. Hans vän kallar bönen en kostym, al-Ghazālī säger att den kan växa fast, och i en gammal berättelse får ett träd självt be."
 audioFile: "traden-hade-andakt.mp3"
 audioDuration: 498
 imageAlt: "En skogsväg efter ett tungt snöfall. En rad björkar har böjts i höga bågar av snön, med kronorna mot marken, medan granarna bakom står raka. Nere till vänster kommer en äldre man på spark och ser upp mot dem."
 imageCaption: "Efter snöfallet står björkarna böjda med kronorna mot marken."
 category: "Skapelsen"
 ---
-Kolvaktaren sitter ensam i natten och lyssnar. Elden arbetar långsamt inne i milan, och ovanför honom står stjärnorna i sina banor. Träden har andakt. Så skrev Dan Andersson i *David Ramms arv*, med en bitterhet som man måste läsa noga för att höra:
+David Ramm har sotiga händer och en bucklig hink när han en höstkväll går ned till källan efter vatten. Han är tjugofyra år och har hyrt en stuga i skogen, med kalkade väggar och råtthål i golvet, för att skriva en bok. Ljungen blommar på heden och himlen är full av stjärnor, och det slår honom hur illa han själv passar in i alltihop:
 
 > Räven och mården var bättre varelser, åtminstone renare i pälsen! Träden hade andakt och människan endast oro, stjärnorna stapplade aldrig på sina vägar, men vi låg jämt i träcken, vi snubblade bland Guds bedjande backrinkor och nyckelblomster![^1]
 
-Han bekänner att hela skapelsen deltar i något som han själv är utestängd från. Träden, stjärnorna och backrinkorna ber, medan han snubblar omkring bland dem och inte kan göra detsamma. Han är som den som hör musiken men inte kan sjunga.
+Det står i Dan Anderssons roman *David Ramms arv* från 1919. David tror inte längre på Gud, "icke ens en minut", men han har kvar "ett brännande behov" av honom.[^2] Blommorna på heden ber alltså till någon som han själv inte når. Några nätter senare ligger han sjuk på golvet, ensam i stugan, och försöker läsa högt ur Bibeln innan febern tar honom.
 
-## En fromhet utan ord
+## Kandidat Larsson
 
-I *Granskogsfolk* har David Thurfjell visat hur skogen har blivit svenskarnas verkliga religion, en personlig och ordlös naturandlighet som formas av uppväxt och kultur.[^2] Den som söker Gud i Sverige gör det helst ensam och i tysthet, utan förmedling.[^3] Naturen är kyrka och tystnaden liturgi, och för många räcker det.
+Skogen gör honom gott. En dag i maj sitter han länge vid en myrstack och hjälper en myra med ett halmstrå. Sedan lutar han sig mot stammen på en fura och somnar, och han sover nästan tills solen går ned. Många svenskar går [till skogen](/skogen-ar-inte-min-kyrka/) av samma skäl.
 
-Men i en gudstjänst utan ord ger människan inget svar. Man kan stå i katedralen och gripas av ljuset genom rosettfönstret utan att delta i mässan.
+Samma natt blir han ändå sittande vaken och skriver om syndernas förlåtelse. För att ha någon att tala med utnämner han träbocken vid spisen till filosofie kandidat och ger den namnet Larsson. Med Larsson går han igenom saken punkt för punkt. Det som plågar honom är kärleken till en gift kvinna. Kan Gud göra honom kvitt den? "Ja, men först fordras det att jag tror så mycket på Gud att jag kan bedja, men det kan jag inte."[^3]
 
-Ellen Key skrev om samma oro:
+Tron måste alltså komma först. Om den saknas är bönen teater, och det har hans vän Hartman redan varnat honom för. Hartman dricker, tar opium och har läst allt. En kväll i Stockholm, över ett glas vin, förklarade han hur det går för den som försöker be ändå:
 
-> Människans hjärta är skapadt för Gud och är därför oroligt, innan det hvilar i Gud.[^4]
+> Nej, kära du, mig synes ingenting farligare än att gå och sy själen en kostym av uppsuggererad andakt och tro och bön och allt det där – en vacker dag blåser kläderna av en och då är man naknare än förut.[^4]
 
-Orden är ett eko av Augustinus. Key ser att hjärtat söker och vet vad det söker, men går inte längre än så. För att få vila i Gud måste hjärtat göra något: söka, vända sig om, minnas. Vilken handling det skulle vara lämnar hon öppet.
+David invände att "tro något måste man, annars går man under". Helgonens kostym hade i alla fall hållit ända till bålet. Det var bättre material i de människorna, svarade Hartman.
 
-Naturupplevelse och bön har förenats förr, i franciskansk naturmystik, i ortodox hesykasm och i samernas jojk, där landskap och rit hörde ihop.[^5] Men reformationen skar bort det mesta av mystiken, och koloniseringen undertryckte jojken. I det moderna Sverige blev känslan kvar utan formen.
+## Tjugo år
 
-Enligt Viktor Rydberg går det glappet inte att undvika. Människan är "en från naturen utskjuten varelse, genom sitt självmedvetande dömd att leva i en helt annan, osynlig värld av andliga konflikter."[^6] Trädet ber utan att veta om det, och räven är ren utan att anstränga sig. Människan är medveten och måste välja, och för det behöver hon ett språk och en form, något att göra.
+Den som har bett utan att känna något vet vad Hartman menar, och det visste även al-Ghazālī. I sin bok om *dhikr*, åminnelsen av Gud, skriver han att den i början är *takalluf*, något man tvingar sig till och som sitter illa. Han räknar bara inte med att det förblir så. Folk kan vänja sig vid en mat som de först tyckte var motbjudande, påpekar han, om de fortsätter att äta den, och till slut klarar de sig inte utan den. En äldre lärd, Thābit al-Bunānī i Basra, sade att han hade kämpat med Koranen i tjugo år och sedan haft glädje av den i tjugo år till.[^5]
 
-Det saknade Andersson. Vad han hade var fruktan: "Jag är rädd för Den Oändlige."[^7] Han visste också att något hade gått förlorat: "Hos dem var gudsbegreppet en styrka – hos oss är det hjärtats stora feghet – nervernas uppror."[^8]
+Al-Ghazālī talar till dem som tror men inte känner något. Davids läge är svårare, för han vill tro "så mycket" innan han börjar. Men på ett annat ställe kallar han sig "på något litet sätt troende, fast icke fullt säker", och där finns något att börja med. ʿUmayr ibn Ḥabīb, en av Profetens ﷺ följeslagare, sade att tron växer och krymper. Någon ville veta hur det går till. "När vi minns Gud och prisar och lovsjunger Honom växer den", svarade han, "och när vi blir likgiltiga och glömmer krymper den."[^6]
 
-Han var långt ifrån ensam om det. Många i hans kultur hörde skapelsens bön utan att veta vad de skulle göra med det de hade hört, och blev stående i skogsbrynet med tomma händer.
+Hartmans tal om bättre material får sitt svar i romanen. Davids far Efraim är av samma virke som sonen. Efraims farfar var en försupen soldat som hade skjutit en officer i ryggen, och Efraims far en galning som satt vid vägkanten och slog sönder sten medan han sjöng. "Jag hade fröet till alla synder i mig", säger Efraim om sig själv. Nu sitter han på sitt skräddarbord och syr. Han har begravt flera av sina barn, och han knäböjer varje kväll.[^7]
 
-## Allt som finns prisar
+## Bordet
 
-Koranen beskriver samma kör i sura al-Isrā:
+Om träden hade David rätt. Yazīd al-Raqāshī skulle äta hos al-Ḥasan al-Baṣrī, den mest ansedde läraren i Basra vid 700-talets början. När träbordet bars fram frågade Yazīd: "Prisar det här bordet Gud, Abū Saʿīd?"
 
-> Honom prisar de sju himlarna och jorden och allt som finns i dem. Det finns ingenting som inte prisar Hans lov, men ni förstår inte deras prisande.[^9]
+"Det gjorde det en gång", svarade al-Ḥasan.[^8]
 
-Träden, stjärnorna och backrinkorna sjunger alla med, utan uppehåll. Men versen slutar med ett förbehåll, *ni förstår inte*. Människan hör kören men har glömt hur man lyssnar.
+Frågan gällde en vers i Koranen:
 
-Koranen kräver dessutom att människan själv väljer att delta: "Dyrka Mig och förrätta bönen för att åminnas Mig."[^10] Versen kunde ha talat om att uppleva eller känna, men den säger *li-dhikrī*, "för att åminnas Mig". I åminnelsen, *dhikr*, kommer handlingen före känslan och övningen före stämningen. Tungan formar ett namn innan hjärtat har hunnit vakna. Naturandligheten börjar i andra änden, med känslan, och hoppas att handlingen ska följa. Men känslan infinner sig när det rör sig i skogen och försvinner när man lämnar gläntan. Börjar man med handlingen är man inte längre beroende av att bli berörd.
+> De sju himlarna prisar Honom liksom jorden och allt det som de rymmer; ja, ingenting finns som inte sjunger Hans lov. Men ni förstår inte innebörden av deras lovsång.[^9]
 
-Om dem som låter bli säger Koranen: "Satan har tagit över dem och fått dem att släppa Allah ur minnet."[^11] Den som hör kören men aldrig svarar väljer fångenskapen.
+Al-Ḥasan menade, förklarar Ibn Kathīr, att trädet hade lovprisat så länge det var levande och grönt och tystnat när det fälldes. Andra var frikostigare och räknade in gnisslet från en dörr. Några tog versen bildligt: allt skapat vittnar om en skapare genom att finnas till. Mot dem invändes att ett sådant vittnesbörd är lätt att förstå, och versen säger att vi inte gör det.[^10]
 
-Andersson kallade sig själv "en sådan orolig, rädd liten stackare, med ett så vekt och dock så stormande hjärta."[^12] Han trodde att ensamheten inför skapelsens bön kom av människans ringhet. I Koranen är oron tvärtom ett tecken på hennes rang. Trädet prisar utan att ha valt det, och stjärnan stapplar inte, eftersom den inte kan välja att stappla. Människan kan däremot välja mellan att minnas och att glömma, och oron är priset för det. Därför betyder det något när hon ber.
+I en annan vers är det bönen det gäller. Inför Gud faller "solen och månen och stjärnorna och bergen och träden och djuren och människor i stort antal".[^11] Räven och mården är med, bland djuren, och träden faller enligt Ibn Kathīr ned genom skuggan som de lägger på marken, åt höger och åt vänster. För allt annat i uppräkningen gäller det utan undantag. Men av människorna är det bara ett "stort antal" som faller ned, och strax efteråt nämns "många andra" som har vägrat. De människor som faller ned gör det frivilligt och av eget val, skriver Ibn Kathīr.[^12] Davids träd har aldrig haft något annat än andakt att välja på.
 
-## Hjärtats rost
+## Takten
 
-Teologen och juristen Ibn Qayyim al-Jawziyyah beskriver i *al-Wabil al-Sayyib* vad glömskan gör med hjärtat. Han återger sin lärare Ibn Taymiyyah:
+I slutet av romanen har David blivit galen som sin farfar. Han har tagit över dennes hammare, och när Hartman kommer resande för att hälsa på sitter han i en glänta nedanför föräldrahemmet och slår sönder granit och kvarts. Varje brottyta granskar han noga. "Det är Hans hjärta jag letar efter här i stenarna", säger han. "Tror du inte att Guds barmhärtighet finns här?" Då hörs två gamla röster uppifrån stugan. Föräldrarna sjunger och tackar Gud för att han "gav och tog". David börjar gnola med, och med släggan knackar han varsamt takten mot en sten.[^13]
 
-> Åminnelsen är för hjärtat vad vattnet är för fisken – hur blir det för fisken när den lämnar vattnet?[^13]
+Om vad ett träd säger när det ber finns det en gammal berättelse. En man kom till Profeten ﷺ och sade att han under natten hade drömt att han bad bakom ett träd. När han föll ned föll trädet också ned, och han hörde det säga:
 
-Fisken har inte gjort något fel. Den dör därför att den har lämnat det enda som kan bära den, och på samma sätt slocknar hjärtat som glömmer.
+> Gud, skriv upp en lön hos Dig för mig för detta, lyft av mig en börda för det, låt det bli ett förråd åt mig hos Dig och ta emot det av mig så som Du tog emot det av Din tjänare David.
 
-Åminnelsen, skriver Ibn Qayyim, "polerar hjärtat från dess rost – och hjärtats rost är glömska och begär, och dess polering är åminnelse, ånger och bön om förlåtelse."[^14] Ett rostigt hjärta är inte ont men frånvarande, som den som hör sitt namn ropas och inte vänder sig om.
-
-Den som minns Gud ger också glädje omkring sig. Ibn Qayyim berättar att bergen och ödemarken jublar över den som nämner Guds namn.[^15] Platserna gläds och marken lyser. Profeten ﷺ sade: "Den som minns Gud bland de glömska är som ett grönt träd mitt bland torra."[^16]
-
-I Anderssons kolskogar blir träden långsamt till kol. Det torra förtärs av elden. I liknelsen är det gröna trädet den som minns.
-
-## Att svara
-
-Andersson skrev: "Tro något måste man, annars går man under."[^17] Det hade han rätt i. Men att tro är något man gör, inte något man känner. Man stiger upp före gryningen och tvättar ansiktet med kallt vatten. I Koranen heter det:
-
-> De som har antagit tron och vars hjärtan finner ro i att prisa Allah. Visst är det i Allahs pris som hjärtan finner ro![^18]
-
-Det oroliga hjärta som Ellen Key beskrev, skapat för Gud och rastlöst utan honom, söker ro i solnedgången men finner den när det nämner Guds namn.
-
-Andersson hörde skapelsen be i Finnmarkens kolskogar och kände sin egen tomhet. Känslan och intrycken hade han redan. Vad han saknade var ett sätt att svara.
+Den David som trädet nämner är profeten, han som lovsjöng tillsammans med bergen.[^14] Profeten Muhammed ﷺ läste då upp ett av de ställen i Koranen där man ska falla ned, och föll ned. Ibn Abbas, som var med, hörde honom be med samma ord som trädet.[^15]
 
 ---
 
-[^1]: Dan Andersson, *David Ramms arv*.
-[^2]: David Thurfjell, *Granskogsfolk: Hur naturen blev svenskarnas religion* (Norstedts, 2020).
-[^3]: Jfr "The Religious Landscape in Sweden", *Thinking Faith*: religionen uppfattas i Sverige som en rent inre och privat angelägenhet, och naturmystiken blir därigenom ett särskilt tilltalande uttryck.
-[^4]: Ellen Key, *Lifslinjer*, andra delen. Formuleringen ekar Augustinus, *Bekännelser* I:1.
-[^5]: En fullständig diskussion av dessa traditioner ligger utanför essäns ramar. Om samisk andlighet, se Ester Blenda Nordström, *Kåtornas folk* – en skildring, om än genom en utomståendes blick, av hur natur, sång och det heliga var oupplösligt förenade.
-[^6]: Viktor Rydberg, *De vandrande djäknarne*.
-[^7]: Dan Andersson, *David Ramms arv*.
-[^8]: Ibid.
+[^1]: Dan Andersson, *David Ramms arv* (1919), kapitlet "Diakonen".
+[^2]: Dan Andersson, *David Ramms arv*, kapitlet "Diakonen". Behovet gäller i romanen "en personlig gud"; David försöker i stället tänka sig ett gudomligt väsende utan egenskaper.
+[^3]: Dan Andersson, *David Ramms arv*, kapitlet "Ur David Ramms skrivbok".
+[^4]: Dan Andersson, *David Ramms arv*, kapitlet "Hos de sorglösa". Därifrån är också Davids och Hartmans repliker om helgonen.
+[^5]: al-Ghazālī, *Iḥyāʾ ʿulūm al-dīn*, boken om åminnelse och åkallan. Där är Thābits ord anonyma; hans namn står i boken om Koranens läsning.
+[^6]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 7:224.
+[^7]: Dan Andersson, *David Ramms arv*, inledningen.
+[^8]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Isrāʾ 17:44 (5:81), efter al-Ṭabarī. Abū Saʿīd var al-Ḥasans tilltalsnamn.
 [^9]: Koranen, al-Isra 17:44.
-[^10]: Koranen, Ta Ha 20:14.
-[^11]: Koranen, al-Mujadala 58:19.
-[^12]: Dan Andersson, *David Ramms arv*.
-[^13]: Ibn Qayyim al-Jawziyyah, *al-Wabil al-Sayyib min al-Kalim al-Tayyib*. Uttalandet tillskrivs Ibn Taymiyyah.
-[^14]: Ibid.
-[^15]: Ibn Qayyim al-Jawziyyah, *al-Wabil al-Sayyib*. En känd *athar* (följeslagarberättelse) efter Ibn Masud.
-[^16]: Återberättad av al-Bazzar; bedömd som *hasan* av al-Albani.
-[^17]: Dan Andersson, *David Ramms arv*.
-[^18]: Koranen, ar-Rad 13:28.
+[^10]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 5:80–81; al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 10:266.
+[^11]: Koranen, al-Hajj 22:18.
+[^12]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Hajj 22:18 (5:403–404).
+[^13]: Dan Andersson, *David Ramms arv*, kapitlet "Lovsången".
+[^14]: Koranen, Ṣād 38:18.
+[^15]: Sunan al-Tirmidhī, nr 579 och 3424. Al-Tirmidhī anmärker att berättelsen är känd genom en enda kedja. Ibn Qudāma räknar bönen bland dem man gott kan använda när man faller ned vid en koranvers (*al-Mughnī* 1:445).

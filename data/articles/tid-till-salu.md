@@ -1,78 +1,74 @@
 ---
 title: "Vad köper du när du betalar ränta?"
 publishedAt: "2026-03-13T12:00:00.000Z"
-wordCount: 1127
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 999
 qualityScore: 8.6
-description: "Pengar är som en spegel, skrev al-Ghazālī: de visar tingens värde men har inget eget. Aristoteles fördömde räntan, och både den medeltida kyrkan och Koranen förbjöd den. Koranens skäl har att göra med vem som äger morgondagen."
-imageAlt: "Över en sliten disk i en pantbank skjuter en kvinnas hand fram ett tunt guldarmband, och pantlånarens händer lägger det på en liten mässingsvåg under en bordslampa."
-imageCaption: "Ett armband på vågen i dag, mot pengar som kostar mer i morgon."
+description: "Den som betalar ränta betalar för att tiden går. Aristoteles, den medeltida kyrkan och Koranen fördömde alla affären, men av olika skäl. Koranen jämför räntan med allmosan."
+imageAlt: "Ett par sett från baksätet i en gammal parkerad bil i regnet. Han håller båda händerna på ratten. Hon, i mörkblå sjal, har lagt handen mot hans nacke och ser ut genom sidorutan."
+imageCaption: "Lånet är undertecknat. Ingen av dem har startat bilen."
 category: "Rättvisa"
 ---
-Den som betalar ränta får varken en vara, en tjänst eller någons arbete för pengarna. Det han köper är tid. Hela det moderna finanssystemet bygger på att tiden har ett pris, och på kontoutdraget syns det som en rad för skulden och en rad för väntan.
+Den som har lånat två miljoner kronor till fyra procents ränta betalar åttiotusen det första året. För de pengarna kommer ingen och målar om. Lägenheten är lika stor som förut, och om inget har amorterats är skulden det också. Det som har hänt är att ett år har gått.
 
-Men vems är tiden som säljs? Frågan kan låta naiv, men Aristoteles ställde den, och den medeltida kyrkan byggde en hel rättslära kring den. Koranen gav ett klart svar, som den moderna nationalekonomin i tysthet har förträngt.
+Att väntan kostar är så självklart i dag att det knappt räknas som en åsikt. Under större delen av historien var det ett påstående som krävde försvar. Aristoteles föraktade räntan, den medeltida kyrkan förbjöd den, och i Koranen väntar Elden dem som inte slutar ta den. Alla tre frågade vad låntagaren egentligen betalar för, men de fick inte riktigt samma svar.
 
-## Spegeln
+## Saffran mot en kamel
 
-I 1000-talets Bagdad liknade al-Ghazālī pengar vid en spegel. De visar tingens värde men har inget eget, så som en spegel visar ett ansikte utan att själv ha något. Med pengar mäter man vete, tyg och arbete, men själva är de inget av detta.[^1]
+Aristoteles invändning, nära tusen år före Koranen, gäller vad pengar är till för. De uppfanns för att underlätta byten, skriver han i *Politiken*, och ska inte föröka sig. Det grekiska ordet för ränta, *tokos*, betyder också avkomma, och han tar fasta på det. Att låta mynt föda mynt är enligt honom det mest onaturliga av alla sätt att bli rik.[^1]
 
-Att ta ränta är att kräva att spegeln ska lysa av sig själv, som om pengar kunde ge avkastning och föda avkomma utan att vara knutna till någon vara. Men en spegel har inget eget ljus utan kastar bara tillbaka det som faller på den.
+Al-Ghazālī (d. 1111) kom fram till detsamma, men han började med någon som behöver en kamel. Mannen har saffran. Kamelens ägare vill inte ha saffran, eller i varje fall inte till vilket pris som helst, och hur mycket saffran går det på en kamel? Det finns inget i de två tingen som svarar på det. Därför har Gud skapat guld- och silvermynten till att döma mellan dem, så att det går att säga att kamelen är värd hundra dinarer och den här mängden saffran hundra dinarer.[^2]
 
-Nio sekler före Koranen skrev Aristoteles om samma problem. I *Politiken* kallar han med öppet förakt räntan *tokos*, det grekiska ordet för "avkomma". Att låta pengar föda pengar var enligt honom det mest onaturliga av alla förvärvssätt. Pengar hade uppfunnits som bytesmedel, och det låg inte i deras natur att föröka sig.[^2]
+För att kunna döma måste pengarna själva stå utanför. Al-Ghazālī liknar dem vid en spegel, som inte har någon egen färg men återger alla andras. Att gömma undan mynten är därför som att spärra in domaren, och att ta ränta på dem är att göra domaren till en vara bland de andra.[^2]
 
-Men varför räntan är onaturlig förklarar Aristoteles inte. Förklaringen finns hos al-Ghazālī: pengar är till sitt väsen en spegling, och den som kräver att de ska skapa något har missförstått vad de är.
+Stycket står inte i en handbok i handelsrätt, som man kunde tro, utan i boken om tacksamhet i *Iḥyāʾ ʿUlūm al-Dīn*. Där räknas pengarna till Guds gåvor, och otacksam är den som använder en gåva till fel sak.
 
-## Ockret och allmosan
+## Ordet för att växa
 
-Koranen säger vad varken den grekiska filosofin eller det medeltida påvedömet kunde säga. De som livnär sig på ränta ska på domedagen resa sig som människor slagna med vansinne, "för att de säger: Handel är ju detsamma som ocker. Men Allah har tillåtit handeln och förbjudit ockret."[^8]
+Kyrkans jurister hade ett annat skäl, och för en modern läsare är det mest slående. Ockraren säljer tid, hette det, och tiden är Guds.[^3]
 
-Vansinnet består i att inte kunna skilja mellan att sälja en vara och att sälja tid. "Handel är ju detsamma som ocker" är den förblindades försvar. Men handelsmannen säljer något som finns, vete, tyg eller arbete. Ockraren har bara väntan att sälja, och den äger han inte.
+I Koranen får de som lever på ränta själva komma till tals. De har ett argument, och det är inte dumt:
 
-I nästa vers ställs räntan och allmosan mot varandra:
+> "Handel är inte annorlunda än ocker." Men Gud har förklarat handel lovlig och förbjudit ocker.[^4]
 
-> Allah utplånar ockret och utökar allmosorna.[^9]
+En köpman köper för hundra och säljer för hundratjugo. En långivare lånar ut hundra och får tillbaka hundratjugo. Versen förklarar inte skillnaden för läsaren. Den säger att det ena är tillåtet och det andra förbjudet, och fortsätter med en annan jämförelse:
 
-Verben är varandras motsatser: *yamhaqu*, utplånar, och *yurbī*, utökar. Den tillväxt som räntan lovar utplånas av Gud, och det som allmosan tycks kosta blir mångfaldigat.
+> Gud utplånar vinsten av ockret men låter allmosornas värde växa.[^5]
 
-Ibn Taymiyyah förklarade varför de två nämns tillsammans. Ockret riktar sig i grunden mot den som har det svårt, och tillägget är ett förtryck mot den behövande. Därmed är det allmosornas raka motsats.[^3] Allmosan ger till den som saknar något, och räntan tar från honom.
+På arabiska heter räntan *ribā*, som egentligen betyder ökning. Verbet som här översätts med "låter växa", *yurbī*, kommer av samma rot. Ordet för tillväxt tas alltså ifrån långivaren och ges till den som har skänkt bort sina pengar.
 
-Båda har också med tid att göra. Den som ger allmosa ger utan villkor och överlåter åt Gud om det ska komma något tillbaka, när och i vilken form. Han lägger sedeln i den andres hand och går utan att se sig om. Räntelångivaren skänker ingenting. Han bestämmer i förväg hur mycket han ska få och vilken dag, oavsett vad som händer.
+Varför just allmosan? Därför att den som behöver låna och den som behöver allmosa i grunden är samma människa, svarar Ibn Taymiyya. Ingen välbärgad lånar tusen i dag mot att lämna tillbaka tusentvåhundra längre fram, om han inte behöver de tusen. Det gör en människa i nöd. Lagen ålägger den rike att ge henne något, och räntan tar i stället något av henne.[^6]
 
-Vad pengarna beträffar är framtiden därmed avgjord. Långivaren har avtalat bort sin osäkerhet, och låntagaren bär hela risken. I varje räntekontrakt är det den som har mest som lägger över osäkerheten på den som har minst. Bonden kan förlora skörden men blir inte av med skulden. I allmosan är tiden fortfarande Guds, medan räntan gör den till en vara.
+Det kan invändas att banken får betalt för en risk, eftersom kunden kan bli utan arbete. Men då säljs kundens lägenhet, och räcker inte pengarna är resten av skulden kvar. Bonden som har lånat till utsäde kan förlora hela skörden och är fortfarande skyldig vad han var skyldig, med tillägg för den tid som har gått.
 
-Strindberg såg detsamma utanför finansvärlden: "De föräldrar som begära tacksamhet av sina barn äro som procentare: de låta kapitalet gärna riskeras bara de få ut räntan."[^4] Räntetänkandet kan flytta från banken till familjen eftersom det i grunden gäller relationer och inte pengar. Varje gåva som ges med en förutbestämd avkastning, vare sig det är tacksamhet, lydnad eller en gentjänst, är egentligen ett lån. Ockrets motsats är att ge utan att veta vad man får tillbaka, som när man lagar mat åt någon som kanske aldrig bjuder igen.
+Allmosan har varken kontrakt eller förfallodag. Men också den som aldrig skulle ta ränta kan ge en gåva och vänta sig något tillbaka. I *Röda rummet* finns en kommentar till budet om att hedra far och mor: "De föräldrar som begära (det finnes till och med de som fordra) tacksamhet af sina barn äro som procentare: de låta kapitalet gärna riskeras bara de få ut räntan."[^7]
 
-## Vems morgondag?
+## Symaskinen
 
-Nu tillåter visserligen islamisk rätt ett högre pris vid försäljning på kredit. Om en vara kostar hundra kronor kontant och hundratjugo vid senare betalning tycks ju säljaren ha satt ett pris på tiden.
+Islamisk rätt tillåter ändå att en vara kostar mer på kredit än kontant. En symaskin får kosta tusen i dag och tolvhundra om den betalas i vår. Är inte det ett pris på tid?
 
-Men jämförelsen visar att förbudet inte är godtyckligt. I kreditaffären säljs en vara, som levereras nu och betalas senare, och mellanskillnaden hör till ett tyg, ett hus eller en maskin. I ett räntelån finns ingen vara, bara pengar som byts mot samma pengar plus ett tillägg. För det tillägget får låntagaren ingenting annat än att tiden går.
+De flesta rättslärda har svarat att det är ett pris på en symaskin. Den byter ägare när avtalet sluts, och summan är bestämd en gång för alla. Blir köparen sen växer den inte. I räntelånet byts pengar mot samma slags pengar plus ett tillägg, och tillägget motsvaras inte av något annat än väntetiden. Juristerna kallar det *ribā al-nasīʾa*, uppskovets ränta.
 
-I kreditaffären återger al-Ghazālīs spegel ett verkligt föremål. I räntelånet ska den spegla sig själv. Den klassiska rättstraditionen kallar det *ribā al-nasīʾa*, ränta för enbart tid, utan koppling till en verklig vara. De klassiska rättslärda var inte naiva inför handelns villkor, och de var noga med när ett tillägg för tiden är tillåtet.
+Gränsen kan se hårfin ut, och den som vill kringgå den har aldrig haft svårt att få fram en symaskin. Al-Ghazālī förstod varför den ändå måste dras. Att låna ut en silverslant och få tillbaka en likadan är en ren tjänst, skriver han, och den ger både beröm och lön hos Gud. En affär ger ingetdera, och gör man affär av lånet blir det ingen tjänst kvar.[^2]
 
-Att slösa bort sin tid är värre än att dö, skrev Ibn Qayyim al-Jawziyyah. Slöseriet skiljer människan från Gud och det kommande livet, medan döden bara skiljer henne från den här världen.[^5] I ett annat verk säger han: "Människans tid är i verkligheten hennes liv – det är råmaterialet för hennes eviga tillvaro."[^6]
+## Gumman vid brunnen
 
-Det är metafysik snarare än moral: tiden är det ämne som människans liv är gjort av, och det ämnet tillhör Gud. Gryningen kommer utan att någon har bett om den. Den som tar betalt av en annan människa för att tiden går handlar med något som aldrig har varit hans.
+"Människans tid är i verkligheten hennes liv – det är råmaterialet för hennes eviga tillvaro", skriver Ibn Qayyim al-Jawziyya.[^8] Att slösa bort den är enligt honom värre än att dö, för döden skiljer människan bara från den här världen.[^9]
 
-Edith Södergran, märkt av sjukdom, skrev i sin sista diktsamling: "Det finnes ingen som har tid i världen än Gud allena."[^7]
+Edith Södergran hade haft lungsot i halva sitt liv när hon skrev en av sina sista dikter. Den börjar: "Det finnes ingen som har tid i världen än Gud allena."[^10] Raden låter som en klagan, men dikten fortsätter åt ett annat håll. Därför, står det, kommer alla blommor till honom, liksom myran, som ber om kraft nog att fatta strået. En gumma och hennes katt råkar mötas vid brunnen och blir glada båda två. Den som har all tid i världen ger bort den.
 
-Hon kommer fram till detsamma som Ibn Qayyim al-Jawziyyah men från andra hållet. För honom är det uppenbarelsen som säger att tiden tillhör Gud, och för henne är det dödligheten som visar att den aldrig har varit hennes. Att de möts antyder att påståendet inte bara säger något om islams lära utan också om vad tid är.
-
-Det moderna axiomet att tiden kan prissättas framstår då som ytligt. Det frågar inte, som Koranen, vad som händer med ett samhälle som säljer det som ingen människa äger:
-
-> Ingen själ vet vad den skall skörda under morgondagen.[^10]
-
-Tre civilisationer har fördömt räntan, och vår tids ekonomi har glömt varför. Räntekontraktet gör anspråk på att veta det som ingen själ vet. Den avkastning som Gud har lämnat öppen står redan där, med belopp och datum.
+Människor har inte tid på det sättet. "[I]ngen vet vad morgondagen bär i sitt sköte", säger Koranen, "och ingen vet var på denna jord han skall dö."[^11] I låneavtalet står dagen utsatt, och beloppet.
 
 ---
 
-[^1]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, avsnittet om pengar och handelsrätt.
-[^2]: Aristoteles, *Politiken*, I:10, 1258b.
-[^3]: Ibn Taymiyyah, *al-Qawāʿid al-Nūrāniyyah al-Fiqhiyyah*.
-[^4]: August Strindberg, *Röda rummet* (1879).
-[^5]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid*.
-[^6]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ*.
-[^7]: Edith Södergran, "Landet som icke är", *Landet som icke är* (1925).
-[^8]: Koranen, al-Baqarah 2:275.
-[^9]: Koranen, al-Baqarah 2:276.
-[^10]: Koranen, Luqmān 31:34.
+[^1]: Aristoteles, *Politiken*, I:10, 1258b.
+[^2]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, Kitāb al-Ṣabr wa-l-Shukr (boken om tålamod och tacksamhet).
+[^3]: Thomas av Chobham, *Summa confessorum* (omkring 1216). Se Jacques Le Goff, *Your Money or Your Life: Economy and Religion in the Middle Ages* (New York: Zone Books, 1988), kap. 3.
+[^4]: Koranen, al-Baqarah 2:275.
+[^5]: Koranen, al-Baqarah 2:276.
+[^6]: Ibn Taymiyya, *al-Qawāʿid al-Nūrāniyyah*, regeln om tillåtna och förbjudna avtal, i *Majmūʿ al-Fatāwā* 29:21–24.
+[^7]: August Strindberg, *Röda rummet* (1879).
+[^8]: Ibn Qayyim al-Jawziyya, *al-Dāʾ wa-l-Dawāʾ*.
+[^9]: Ibn Qayyim al-Jawziyya, *al-Fawāʾid*.
+[^10]: Edith Södergran, "Det finnes ingen som har tid i världen", ur den postuma samlingen *Landet som icke är* (1925).
+[^11]: Koranen, Luqmān 31:34.

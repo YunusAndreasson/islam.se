@@ -1,9 +1,9 @@
 ---
 title: "Varför äter muslimer inte griskött? Förbudet i islam"
 question: "Varför äter muslimer inte griskött?"
-description: "Trikiner brukar anges som förklaring, men förbudet har en annan grund. Vad menar Koranen med att svinkött är orent, och när får en muslim äta det ändå?"
+description: "Trikiner brukar anges som förklaring, men Koranen nämner ingen sjukdom. Vad menas med att svinkött är orent, hur är det med gelatin och när får en muslim äta griskött ändå?"
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "varför äter muslimer inte griskött"
   - "är griskött haram"
@@ -13,15 +13,15 @@ keywords:
   - "varför är fläsk förbjudet i islam"
 faq:
   - q: "Är griskött haram i islam?"
-    a: "Ja. Svinkött är ḥarām, otillåtet, och förbudet nämns på fyra ställen i Koranen. Alla fyra klassiska rättsskolor är eniga om det."
+    a: "Ja. Koranen förbjuder svinkött på fyra ställen, och alla fyra rättsskolorna är eniga om att det är ḥarām, otillåtet."
   - q: "Varför är svinkött förbjudet i islam?"
-    a: "Främst handlar det om lydnad mot Gud: muslimen avstår för att Gud har förbjudit det. Koranen 6:145 beskriver dessutom svinkött som orent (rijs)."
+    a: "Därför att Gud har förbjudit det i Koranen. Det enda skäl som anges är att köttet är orent (rijs), i vers 6:145."
   - q: "Får en muslim äta gelatin från gris?"
-    a: "Nej. Gelatin från gris räknas som otillåtet. Gelatin från halalslaktade djur eller från växter är däremot tillåtet."
+    a: "Nej, enligt bland annat Islamiska fiqhrådet i Jidda och Saudiarabiens fatwakommitté. Gelatin från halalslaktade djur är tillåtet, och det finns också växtbaserade alternativ."
   - q: "Får muslimer äta griskött om de håller på att svälta?"
-    a: "Ja. Vid verklig livsfara, när inget annat finns, får man äta så mycket som krävs för att överleva, utan att synda."
+    a: "Ja. Den som riskerar att dö och inte har något annat att äta får äta så mycket som behövs för att överleva, utan att det är en synd."
   - q: "Äter judar griskött?"
-    a: "Nej. Även judendomen förbjuder svinkött genom kosherreglerna (kashrut), så förbudet är inte unikt för islam."
+    a: "Nej, inte de som följer judendomens kosherregler (kashrut). Där är grisen förbjuden, precis som i islam."
 sources:
   - name: "Koranen 2:173"
     url: "https://quran.com/2/173?translations=48"
@@ -31,43 +31,62 @@ sources:
     url: "https://quran.com/6/145?translations=48"
   - name: "Koranen 16:115"
     url: "https://quran.com/16/115?translations=48"
+  - name: "Koranen 33:5"
+    url: "https://quran.com/33/5?translations=48"
+  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 2:223"
+  - name: "an-Nawawī, al-Majmūʿ 2:524"
+  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 21:478"
   - name: "al-ibadah.com – Visdomen bakom att förbjuda griskött"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Varför är griskött förbjudet?"
     url: "https://islamqa.info/en/answers/49688"
+  - name: "islamqa.info – Är gelatin halal?"
+    url: "https://islamqa.info/en/answers/219137"
+  - name: "Livsmedelsverket – animaliska tillsatser"
+    url: "https://www.livsmedelsverket.se/livsmedel-och-innehall/tillsatser-e-nummer/animaliska"
+  - name: "Livsmedelsverket – E 471, mono- och diglycerider av fettsyror"
+    url: "https://www.livsmedelsverket.se/livsmedel-och-innehall/tillsatser-e-nummer/sok-e-nummer/e-471---mono--och-diglycerider-av-fettsyror/"
 related:
   - "vad-ar-halalslakt"
   - "far-muslimer-dricka-alkohol"
   - "far-muslimer-roka"
 ---
 
-**Muslimer äter inte griskött därför att Koranen uttryckligen förbjuder det: svinkött (*lahm al-khinzir*) räknas som [*harām*](/svar/vad-betyder-halal/), otillåtet, och beskrivs i uppenbarelsen som orent.** Ytterst handlar det om lydnad mot Gud, inte om hälsa. Att avstå är ett konkret uttryck för *islām*, underkastelse under Skaparens bud. Förbudet hör till de mest entydiga av islams matregler. Det upprepas fyra gånger i Koranen, och alla klassiska rättsskolor är överens om det.
+**Muslimer äter inte griskött eftersom Koranen förbjuder det.** Svinkött (*lahm al-khinzir*) är [*harām*](/svar/vad-betyder-halal/), otillåtet, och i en av verserna står det att köttet är orent. Någon annan förklaring ger Koranen inte.
 
 ## Var i Koranen förbjuds griskött?
 
-Svinkött förbjuds på fyra ställen i [Koranen](/fordjupning/koranen/): 2:173, 5:3, 6:145 och 16:115. Varje gång nämns grisen tillsammans med självdöda djur (*al-mayta*) och blod:
+Förbudet står på fyra ställen i [Koranen](/fordjupning/koranen/): 2:173, 5:3, 6:145 och 16:115. Två av verserna kom medan Muhammed ännu bodde i Mecka och två sedan han hade flyttat till Medina. Alla fyra räknar upp ungefär samma saker:
 
 > Vad Han har förbjudit er är kött av självdöda djur, blod och svinkött och sådant som offrats åt en annan än Gud.
 > — Koranen 2:173
 
-I sura 6 kallas svinkött uttryckligen orent:
+Bara i sura 6 finns ett skäl:
 
 > I det som har uppenbarats för mig finner jag ingenting ätbart som är förbjudet utom självdöda djur, spillt blod eller svinkött – det är orent.
 > — Koranen 6:145
 
-Samma bud återkommer i både tidiga och sena uppenbarelser, och texten är så klar att de lärda aldrig har behövt strida om den.
+Verserna talar om köttet, men rättslärda är eniga om att förbudet också gäller fettet och resten av djuret (al-Qurtubī 2:223).
 
 ## Är det av hälsoskäl muslimer avstår från griskött?
 
-Nej, även om det är ett vanligt missförstånd. Att fläsk kan bära parasiter som trikiner förs gärna fram som förklaring, men det är inte den egentliga grunden. En muslim avstår i första hand av lydnad mot Guds vilja och följer budet därför att Gud har gett det, inte därför att ett laboratorium har bekräftat en risk. Klassiska lärda som Ibn al-Qayyim räknade visserligen upp grisens skadeverkningar, men de gjorde det för att visa på visdomen (*hikma*) i budet, aldrig för att ange dess grund. En regel som bygger på vetenskapliga rön faller när rönen ändras, men ett gudomligt bud står fast.
+Många svenskar har hört att det beror på trikiner, parasiter som kan finnas i fläsk. Koranen nämner ingen sjukdom. Muslimska författare tar ibland upp hälsoriskerna för att visa att förbudet är klokt. Men muslimer följer förbudet för att det kommer från Gud, även när skälet inte är känt. Att köttet numera kontrolleras och att trikiner dör när det genomsteks har därför inte ändrat något.
 
 ## Vad betyder det att svinkött är "orent" (najis)?
 
-När Koranen kallar svinkött *rijs* säger den mer än att det inte får ätas. I klassisk fiqh räknas grisen som *najis*, rituellt oren, och kontakt med köttet eller dess fett kan därför påverka renheten (*tahāra*) inför bönen. De fyra rättsskolorna, hanafi, maliki, shafiʿi och hanbali, är eniga (*ijmāʿ*) om att svinet är förbjudet, och de flesta räknar hela djuret som orent. Därmed skiljer sig grisen från ett djur som blivit otillåtet enbart genom felaktig slakt. Kött från tillåtna djur blir halal genom en korrekt *halalslakt*, men grisen är otillåten i sig.
+I versen används ordet *rijs*, som betyder något smutsigt eller motbjudande. Rättslärda talar om *najis*, det som gör en människa eller hennes kläder orena inför bönen. Får man fläskfett på händerna eller tröjan ska det alltså tvättas bort innan man ber.
+
+De flesta lärda räknar hela grisen som oren, även medan den lever. Mālik ansåg däremot att en levande gris är ren (an-Nawawī, *al-Majmūʿ* 2:524). För köttet spelar det ingen roll. Ett får eller en ko blir tillåten mat genom *halalslakt*, men det finns inget sätt att slakta en gris som gör köttet halal.
 
 ## Gäller förbudet även gelatin och fläsk i charkvaror?
 
-Ja. Förbudet omfattar hela djuret och alla dess produkter: ister, korv, charkvaror och dolda ingredienser. Gelatin utvunnet ur gris (ofta dolt bakom E441) räknas som otillåtet, liksom emulgeringsmedel och enzymer av grisursprung. Därför läser många muslimer innehållsförteckningar noga och söker *halāl*-märkning. Gelatin från halalslaktade djur eller från växtkällor är däremot tillåtet. En minoritet av de lärda diskuterar *istihāla*, alltså om en råvara som har förvandlats helt på kemisk väg upphör att vara svin. Men huvudregeln är enkel och försiktig: om råvaran kommer från gris är produkten otillåten tills motsatsen är bevisad. I tveksamma fall väljer den troende det säkra framför det misstänkta.
+Skinka, bacon, ister och korv med fläsk i är förbjudna. Det gäller också små mängder, till exempel fläsk i en köttfärsblandning. Svårare är ämnen som har utvunnits ur grisen och bearbetats, framför allt gelatin, som finns i godis, efterrätter och kapslar, men också vissa enzymer.
+
+Om dem är de lärda oense. Frågan är vad som händer när ett orent ämne omvandlas till något helt annat. Abū Hanīfa ansåg att det då blir rent, och Ibn Taymiyya höll med honom (*Majmūʿ al-fatāwā* 21:478). Med det argumentet har Islamic Organization for Medical Sciences godkänt gelatin från gris. Islamiska fiqhrådet i Jidda och Saudiarabiens fatwakommitté förbjuder det. Rådet i Jidda påpekar att det går bra att framställa gelatin av halalslaktade djur eller använda växter i stället. Därför läser många muslimer innehållsförteckningen noga eller letar efter *halāl*-märkning.
+
+Gelatin är lätt att hitta, för det står som "gelatin" i förteckningen. Med emulgeringsmedel är det knepigare. E 471 kan till exempel vara gjort på fett från gris eller från växter, och det syns inte på förpackningen. Livsmedelsverket råder den som vill veta att fråga tillverkaren.
 
 ## Får en muslim äta griskött i en nödsituation?
 
-Ja. Samma vers som förbjuder svinkött, Koranen 2:173, fortsätter med att den som tvingas av nöd, utan att åtrå det och utan att gå längre än nödvändigt, inte begår någon synd. Detta kallas *darūra*, tvingande nödvändighet, och gäller verklig livsfara: en människa som annars skulle svälta eller dö får äta precis så mycket som krävs för att överleva. Vanlig hunger, en pinsam situation vid bordet eller ovisshet om en ingrediens räknas inte hit. Den som äter griskött av misstag bär däremot ingen skuld.
+Vers 2:173 fortsätter med att den som av hunger tvingas äta det förbjudna "begår ingen synd", så länge han inte gör det av trots och inte äter mer än han behöver. Det gäller den som riskerar att dö och inte har något annat. Att vara hungrig en vanlig dag eller tycka att det är pinsamt att tacka nej räcker inte.
+
+Har man ätit griskött av misstag har man inte syndat. I ett annat sammanhang säger Koranen om misstag att det avgörande är "vad ni innerst inne syftar till" (33:5).

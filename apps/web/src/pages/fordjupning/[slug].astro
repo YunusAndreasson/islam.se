@@ -57,7 +57,7 @@ const relatedItems = related.map((r) => ({ label: r.question, href: `/svar/${r.s
 const essayItems = essays.map((e) => ({ label: e.title, href: `/${e.slug}/` }));
 const sourceItems = data.sources
 	.filter((s) => s.url)
-	.map((s) => ({ label: s.name, ...(s.url === undefined ? {} : { href: s.url }) }));
+	.map((s) => ({ label: swedishQuotes(s.name), ...(s.url === undefined ? {} : { href: s.url }) }));
 
 const hero = await resolveHero(entry);
 // The clean photograph, not the text-laden OG card, is the Article's representative

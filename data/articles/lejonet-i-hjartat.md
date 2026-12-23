@@ -1,74 +1,62 @@
 ---
 title: "Lejonet i hjärtat"
 publishedAt: "2025-08-18T12:00:00.000Z"
-wordCount: 919
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 820
 qualityScore: 8.9
-description: "Ibn Qayyim gav den som ville bli bättre på att genomskåda andra ett besvärligt råd: börja med att granska hur du själv lever."
+description: "Vissa människor ser genast vem de har framför sig. Ibn Qayyim al-Jawziyya liknade insikten vid ett lejon som slår sitt byte, och rådet till den som ville ha den handlade om mat, ögon och ensamhet."
 category: "Själen"
 ---
-Ibland räcker det med några ord för att man ska börja tvivla på en berättelse. Frågar någon vad som var osant i den kan det vara svårt att svara.
+I 1300-talets Damaskus försökte Ibn Qayyim al-Jawziyya förklara vad som händer i den ene när han med ens genomskådar den andre. Insikten kastar sig över hjärtat, skrev han, så som ett lejon kastar sig över sitt byte, och driver bort allt som talar emot den.[^1]
 
-Först efteråt, när man vet hur det gick, blir det lätt att peka ut den där detaljen som borde ha väckt ens misstankar. Då är det också lätt att glömma alla gånger man misstog sig.
+*Firāsah* heter förmågan på arabiska, och den har fått ett eget kapitel i hans *Madārij al-Sālikīn*. En läsare i dag tänker lätt på det som psykologen Daniel Kahneman kallar System 1, det snabba och intuitiva tänkande som har svaret färdigt långt innan skälen för och emot är vägda.[^2] Så långt stämmer jämförelsen. Men System 1 har alla människor, och det misstar sig gärna. Om firāsah skriver Ibn Qayyim:
 
-Vad krävs för att ett första intryck ska vara värt att lita på?
+> Firāsah är ett ljus som Gud kastar i Sin tjänares hjärta, genom vilket han skiljer sanning från lögn.[^3]
 
-Daniel Kahneman använder beteckningen System 1 för det snabba och intuitiva tänkandet.[^1] Det hjälper oss att bilda oss en uppfattning om en situation långt innan vi hinner väga skälen för och emot.
+## Den första ingivelsen
 
-Den som dömer snabbt kan ta miste. En svårare fråga är vilken roll det spelar vad man innerst inne vill se.
+Lejon är olika starka, och ljuset lyser inte lika klart hos alla. Vad som avgör saken står några rader längre ned:
 
-## Lejonet
+> Firāsah är så stark som tron är. Den som har starkast tro har också störst firāsah.[^4]
 
-Ibn Qayyim al-Jawziyyah, verksam i 1300-talets Damaskus, ägnade ett kapitel i *Madārij al-Sālikīn* åt *firāsah*, en klarsyn som han höll noga isär från både vardaglig intuition och gudomlig uppenbarelse. Han skriver:
+Den som gärna vill tro illa om någon har förstås lätt att ta sin egen lust för klarsyn. Bland de äldre auktoriteter som Ibn Qayyim låter komma till tals finns Abū Jaʿfar al-Ḥaddād, som visar hur man skiljer den ena från den andra. Firāsah är den första ingivelsen, den som inte möter något motstånd. Dyker det genast upp en annan som säger emot är det bara själen som talar med sig själv.[^1]
 
-> Firāsah är ett ljus som Gud kastar i Sin tjänares hjärta, genom vilket han skiljer sanning från lögn.[^2]
+Strax därefter kommer Abū Ḥafṣ al-Naysābūrī med en invändning mot alla som tycker sig ha gåvan. Profeten ﷺ sade: "Akta er för den troendes firāsah, ty han ser med Guds ljus."[^5] Han sade alltså åt människor att akta sig för den hos andra, påpekar Abū Ḥafṣ. Han sade inte åt någon att utöva den.[^1]
 
-Det är alltså något annat än en magkänsla som kanske stämmer. Hur starkt ljuset är beror på den som tar emot det.
+Kapitlet är fullt av exempel på vad som menas. En okänd man kommer till Umar ibn al-Khaṭṭāb, som ser på honom och säger att om han inte misstar sig har mannen varit spåman före islam. Det hade han.[^6] De mest klarsynta av alla var enligt Ibn Masʿūd tre: egyptiern som köpte Josef och bad sin hustru att ta väl hand om honom, Shuʿaybs dotter som rådde sin far att anställa Mose, och Abū Bakr när han utsåg Umar till sin efterträdare.[^6] Ingen av de tre läste någons tankar. De såg vad en människa gick för, och de såg det innan hon hade hunnit visa det.
 
-Firāsah, skriver Ibn Qayyim, kastar sig över hjärtat som ett lejon över sitt byte. Den är den första impulsen, den som kommer före allt tvivel.[^3] Kommer en likadan impuls en gång till är det inte längre klarsyn. Då är det hjärtat som pratar vidare, den inre röst som klär känslan i skäl.
+## Fem vanor
 
-Lejonet varken tvekar eller beräknar. Men ett svagt lejon slår osäkert och ett starkt med dödlig precision, och det som ger styrkan är tron:
+*Ilhām*, den rena inspirationen, kommer när den kommer. Firāsah går enligt Ibn Qayyim att förvärva genom andlig ansträngning,[^7] och vad den säger måste alltid prövas mot Koranen och Profetens levnadsmönster.[^8] Vari ansträngningen består förklarade på 800-talet Shāh al-Kirmānī, en asket med rykte om sig att aldrig ta miste. Den som vänder bort blicken från det förbjudna, står emot begären, vakar över sitt inre, följer Profetens ﷺ sedvänja i sitt yttre och vänjer sig vid att bara äta det tillåtna, den människans klarsyn tar inte fel.[^9]
 
-> Firāsah är i enlighet med trons styrka; den med starkast tro har skarpast firāsah.[^4]
+Det märkliga med listan är vad som saknas på den. Al-Kirmānī ber ingen läsa mer, tänka långsammare eller granska sina slutsatser en gång till. Han frågar vart man riktar ögonen, vad man gör när ingen ser på och varifrån maten på tallriken kommer.
 
-Därmed får omdömet ett moraliskt villkor. Den som gärna vill tro illa om någon kan ta sitt eget begär för klarsyn.
+För en modern läsare har sådant inte med saken att göra. En professor kan vara en bedragare i sitt privatliv utan att uträkningarna blir fel, och ordningen att pröva kunskapen för sig och karaktären för sig har tjänat vetenskapen väl. Men firāsah gäller inte uträkningar. Den gäller människor, löften och lägen där den som bedömer själv har något att vinna eller förlora, och där är det svårare att hålla isär kunskapen och karaktären. En man som lever på det som inte är hans har skäl att inte lägga märke till vissa saker. Efter några år ser han dem inte längre, och de beslut han då fattar kallar han omdöme.
 
-Profeten Muḥammad ﷺ sade: "Akta er för den troendes firāsah, ty han ser med Guds ljus."[^5]
-
-Till skillnad från *ilhām*, ren inspiration, är firāsah enligt Ibn Qayyim ingen oförklarlig gåva. Den kan förvärvas genom andlig ansträngning.[^6] Den räcker inte heller på egen hand utan måste ständigt prövas mot Koranen och Profetens levnadsmönster.[^7] Vari består då ansträngningen, och hur lär man sig att skilja klarsynen från det egna begäret?
-
-## Fyra handlingar
-
-Shāh al-Kirmānī, en tidig asket som Ibn Qayyim ofta anförde som föredöme, angav fyra villkor: att följa Profetens ﷺ sedvänja i sitt yttre, att ständigt vaka över sitt inre, att sänka blicken från det förbjudna och att äta det tillåtna.[^8]
-
-Inget av villkoren gäller förståndet. Al-Kirmānī ber ingen att läsa mer, tänka snabbare eller granska grundligare. Allt handlar om hur man lever: hur man uppträder, vad man äter, vart man riktar ögonen och om man vakar över sitt eget inre.
-
-Det strider mot ett modernt grundantagande. Vi skiljer kunskap från moral och menar att det en människa vet inte har något att göra med hur hon lever. En lysande analytiker kan vara moraliskt fördärvad, och en god människa kan vara trångsynt. Den övertygelsen är sällan uttalad, men hela det västerländska kunskapsidealet vilar på den. En professor kan vara en bedragare utan att hans forskning lider, eller så inbillar vi oss åtminstone.
-
-Shāh al-Kirmānī hävdar motsatsen. Hur en människa lever avgör vad hon gör, men framför allt vad hon förmår se. Äter någon det förbjudna fördunklar han sitt hjärta, och med ett fördunklat hjärta ser han inte klart. Han fattar dåliga beslut och kallar det omdöme. Det är en fråga om orsak och verkan. Den klara blicken är ingen belöning för gudsfruktan utan växer fram ur ett bestämt sätt att leva.
-
-Villkoren kräver inte heller någon viss grad av övertygelse, för de beskriver handlingar och inte trosbekännelser. Man kan pröva dem som man prövar en levnadsregel, följa dem en tid och se om blicken klarnar. Traditionen hävdar att den gör det. Det är ett påstående om verkligheten, och ingen måste tro på det i förväg.
-
-Alla känner igen växlingarna. Ibland förstår man ett läge med en klarhet som förvånar en själv. I andra perioder är det som om dimman har lagt sig, och man fattar beslut som man senare inte begriper. Ibn Qayyim hävdar att skillnaden inte är slumpmässig. Ett oredligt liv gör människan moraliskt svag, men det gör också hennes hjärta blint. Hon ser fel och förväxlar fara med trygghet, det tillfälliga med det beständiga och ytan med djupet.
+Sambandet är alltså snarare orsak och verkan än förtjänst och belöning. Den klara blicken delas inte ut som pris för gudsfruktan utan växer fram ur ett bestämt sätt att leva, och därför går det att arbeta på den.
 
 ## Teckenläsarna
 
-Om vad den klara blicken ser finns en vers i sura al-Ḥijr som Ibn Qayyim ofta återvände till:
+Den vers som Ibn Qayyim knyter till firāsah står i suran al-Ḥijr:
 
-> I detta finns sannerligen tecken för de insiktsfulla.[^9]
+> I detta ligger sannerligen budskap till dem som försöker tränga in i tingens innersta mening.[^10]
 
-De insiktsfulla heter på arabiska *mutawassimīn*, teckenläsarna, de som har firāsah. Ibn Kathīr återger att Profeten ﷺ reciterade just denna vers omedelbart efter att ha uttalat orden om den troendes firāsah och Guds ljus.[^10] De två hör samman. Hadithen ger förmågan ett namn, och versen säger att det finns något för den att läsa.
+På arabiska är versen kortare och handfastare. Den säger att det finns tecken, *āyāt*, för *al-mutawassimīn*, ungefär teckenläsarna. Ibn Kathīr återger att Profeten ﷺ läste upp just den versen i samma andetag som han talade om den troendes firāsah och Guds ljus.[^11]
 
-Världen döljer ingenting. Den ligger öppen och är full av mening, men det krävs ett stilla hjärta för att uppfatta den. Den ingivelse som i Ibn Qayyims bild kommer som ett lejon, utan förvarning, och genast skiljer sanning från lögn förutsätter ingen särskild begåvning, bara ett rent hjärta.
+Tecknen som versen talar om är ruiner. Den avslutar berättelsen om Lots folk, vars stad lades i grus, och raden efter upplyser om att platsen låg vid en väg som fortfarande fanns.[^12] Meckas köpmän färdades där. I en annan sura får de höra att de passerar resterna både morgon och kväll, och sedan kommer frågan om de inte vill använda sitt förstånd.[^13] Stenarna hade alla sett.
 
 ---
 
-[^1]: Daniel Kahneman, *Thinking, Fast and Slow* (New York: Farrar, Straus and Giroux, 2011).
-[^2]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, kapitlet om firāsah.
-[^3]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, kapitlet om firāsah.
-[^4]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, kapitlet om firāsah.
+[^1]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah (2:453–454).
+[^2]: Daniel Kahneman, *Thinking, Fast and Slow* (New York: Farrar, Straus and Giroux, 2011).
+[^3]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah (2:453).
+[^4]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah (2:453).
 [^5]: Återgiven via al-Tirmidhī; hadithens enskilda berättarkedjor är svaga men den klassificeras som *ḥasan li-ghayrihi* genom samstämmighet. Ibn Qayyim citerar den i *Madārij al-Sālikīn*.
-[^6]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, kapitlet om firāsah.
-[^7]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, kapitlet om firāsah.
-[^8]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn* och *al-Dāʾ wa-l-Dawāʾ*, citerande Shāh al-Kirmānī.
-[^9]: Koranen, al-Ḥijr 15:75.
-[^10]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Ḥijr 15:75.
+[^6]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah (2:454–455). Mannen som var spåman hette Sawād ibn Qārib.
+[^7]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah.
+[^8]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah.
+[^9]: Shāh al-Kirmānīs ord återges i Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn* (2:454), och i *Rawḍat al-Muḥibbīn* (1:101).
+[^10]: Koranen, al-Ḥijr 15:75.
+[^11]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Ḥijr 15:75.
+[^12]: Koranen, al-Ḥijr 15:76.
+[^13]: Koranen, al-Ṣāffāt 37:137–138.

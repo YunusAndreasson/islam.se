@@ -41,7 +41,7 @@ const crumbs = [
 ];
 
 const description =
-	"Så beräknas bönetiderna på islam.se: solens verkliga läge, beräkningsmetoder (Muslim World League m.fl.), madhhab, regler för höga latituder, tidszon – och våra källor (SCB, GeoNames, adhan).";
+	"Så räknar islam.se ut bönetiderna: solens vinklar, metoder som Muslim World League och Diyanet, ʿAṣr enligt de olika rättsskolorna och vad som gäller under ljusa sommarnätter.";
 
 // Machine-readable sources for the TechArticle citation[]. External works are
 // typed CreativeWork (not Dataset): citation accepts the supertype, and bare
@@ -57,32 +57,32 @@ const sources: Record<string, unknown>[] = [
 const faq = [
 	{
 		q: "Hur beräknas bönetiderna på islam.se?",
-		a: "Tiderna räknas fram ur solens verkliga läge för varje orts latitud och longitud med en etablerad astronomisk modell (NOAA:s solpositionsalgoritm) – inte ur en färdig tabell. Beräkningen sker i din webbläsare och uppdateras varje dygn.",
+		a: "Vi räknar ut var solen står på varje ort, med formler ur astronomen Jean Meeus handbok »Astronomical Algorithms«. Beräkningen görs i din webbläsare.",
 	},
 	{
 		q: "Vilken beräkningsmetod används som standard?",
-		a: "Muslim World League (Fajr 18°, ʿIshāʾ 17°), som passar svenska latituder väl. I inställningarna kan du byta till bland andra Diyanet, Umm al-Qurā, ISNA, Egyptiska myndigheten och Moonsighting Committee.",
+		a: "Muslim World League, där Fajr börjar när solen står 18° under horisonten och ʿIshāʾ när den står 17° under. Du kan byta till en annan metod i inställningarna.",
 	},
 	{
 		q: "Hur hanteras Sveriges ljusa sommarnätter?",
-		a: "När solen inte sjunker de 18° under horisonten som krävs för Fajr och ʿIshāʾ används en regel för höga latituder – som standard sjundedelen av natten, där Fajr sätts en sjundedel av natten före soluppgången och ʿIshāʾ lika långt efter solnedgången. Norr om polcirkeln, där solen delar av året inte går ner eller inte går upp alls, hämtas tiderna i stället från närmaste plats där de går att beräkna (Aqrab al-Balad).",
+		a: "Natten delas i sju delar. Fajr börjar en sjundedel av natten före soluppgången och ʿIshāʾ en sjundedel efter solnedgången. När solen inte går ned eller upp alls, som under delar av året norr om polcirkeln, används tiderna från närmaste plats där de går att räkna ut.",
 	},
 	{
 		q: "Vilka källor bygger bönetiderna på?",
-		a: `Beräkning med det öppna biblioteket adhan, orter och koordinater från GeoNames (CC BY 4.0) och befolkningsstatistik från ${SCB_SOURCE} (${SCB_REF}). islam.se driver inget eget system för månsiktning – ramadans början och högtiderna fastställs genom officiell månsiktning.`,
+		a: `Tiderna räknas ut med adhan, ett programbibliotek med öppen källkod. Orternas läge kommer från GeoNames (CC BY 4.0) och invånarantalen från ${SCB_SOURCE} (${SCB_REF}).`,
 	},
 	{
 		q: "Vad heter bönen och bönetiderna på arabiska?",
-		a: "Bönen heter på arabiska ṣalāh (صلاة) och själva tidtabellen awqāt aṣ-ṣalāh; på turkiska och bosniska används ordet namaz. De fem dagliga bönerna är Fajr, Ẓuhr, ʿAṣr, Maghrib och ʿIshāʾ, plus Shurūq (soluppgången) som avslutar Fajr-tiden.",
+		a: "Bönen heter ṣalāh (صلاة) och bönetiderna awqāt aṣ-ṣalāh. På turkiska och bosniska heter bönen namaz. De fem dagliga bönerna är Fajr, Ẓuhr, ʿAṣr, Maghrib och ʿIshāʾ.",
 	},
 ];
 const prayerDefinitions = [
-	{ term: "Fajr", description: "gryningen, när solen står en bestämd vinkel under horisonten före soluppgången." },
+	{ term: "Fajr", description: "gryningen, när solen före uppgången har nått en viss vinkel under horisonten." },
 	{ term: "Shurūq", description: "soluppgången, då Fajr-tiden tar slut." },
-	{ term: "Ẓuhr", description: "strax efter att solen passerat sin högsta punkt (solens meridianpassage)." },
-	{ term: "ʿAṣr", description: "på eftermiddagen, när ett föremåls skugga nått en viss längd (beror på madhhab)." },
+	{ term: "Ẓuhr", description: "strax efter att solen har stått som högst." },
+	{ term: "ʿAṣr", description: "på eftermiddagen, när skuggorna har nått en viss längd. Hur lång beror på rättsskolan." },
 	{ term: "Maghrib", description: "solnedgången." },
-	{ term: "ʿIshāʾ", description: "kvällen, när solen åter står en bestämd vinkel under horisonten." },
+	{ term: "ʿIshāʾ", description: "kvällen, när solen har sjunkit en viss vinkel under horisonten." },
 ];
 ---
 
@@ -115,97 +115,95 @@ const prayerDefinitions = [
 		{/* Bönetider's drawing opens the section's prose page, as a section's drawing
 		    opens its hub: /bonetider/ itself opens on its tool. */}
 		<PageHead title="Så beräknas bönetiderna" crumbs={crumbs} sectionHeading>
-			Vi beräknar bönetiderna utifrån solens läge på varje ort. Här beskriver vi
-			vilka metoder du kan välja, hur vi räknar under ljusa sommarnätter och vilka källor vi använder.
+			Bönetiderna följer solen, och därför skiljer de sig mellan orterna. Här står hur vi räknar ut
+			dem, vilka metoder du kan välja mellan och vad som gäller när sommarnatten är ljus.
 		</PageHead>
 
 		<TitledSection first id="m-boner" title="De sex tiderna">
 			<p>
-				Varje bön är knuten till en bestämd solhöjd. Vi visar sex tidpunkter per dygn:
+				Muslimer ber fem gånger om dagen. Vi visar också soluppgången, eftersom tiden för Fajr slutar då.
 			</p>
 			<DefinitionList items={prayerDefinitions} />
 			<SunDayCurve location={FIGURE_PLACE} date={MIDWINTER} dateLabel="midvinter">
-				Shurūq och Maghrib ligger på horisonten och Ẓuhr vid kurvans topp. Fajr och ʿIshāʾ hamnar
-				nere i skymningen, där solen står 18° respektive 17° under horisonten – de vinklar
-				standardmetoden Muslim World League räknar med. ʿAṣr bestäms inte av en vinkel utan av en
-				skugga; se <a href="#m-metoder">Beräkningsmetoder och madhhab</a>.
+				Shurūq och Maghrib ligger på horisonten och Ẓuhr vid kurvans topp. Vid Fajr står solen 18°
+				under horisonten och vid ʿIshāʾ 17°, enligt Muslim World League. ʿAṣr bestäms av skuggans
+				längd, som förklaras under <a href="#m-metoder">Beräkningsmetoder och rättsskolor</a>.
 			</SunDayCurve>
 		</TitledSection>
 
-		<TitledSection id="m-solen" title="Solens läge, inte en tabell">
+		<TitledSection id="m-solen" title="Solens läge">
 			<p>
-				Tiderna räknas fram ur solens position med en etablerad astronomisk modell (NOAA:s
-				solpositionsalgoritm). För varje ort används latitud och longitud, så att Ẓuhr infaller exakt
-				när solen står som högst just där, och Fajr/ʿIshāʾ när solen når de valda vinklarna under
-				horisonten. Allt sker direkt i din webbläsare och uppdateras varje dygn.
+				Vi räknar ut var solen står på varje ort, med formler ur astronomen Jean Meeus handbok{" "}
+				<cite lang="en">Astronomical Algorithms</cite>. Solen står som högst nästan en halvtimme tidigare
+				i Stockholm än i Strömstad, trots att städerna ligger på ungefär samma breddgrad. Därför har
+				varje ort egna tider. Beräkningen görs i din webbläsare.
 			</p>
 		</TitledSection>
 
-		<TitledSection id="m-metoder" title="Beräkningsmetoder och madhhab">
+		<TitledSection id="m-metoder" title="Beräkningsmetoder och rättsskolor">
 			<p>
-				Olika institutioner använder något olika vinklar för Fajr och ʿIshāʾ. Standard på islam.se är{" "}
-				<strong>Muslim World League</strong> (Fajr 18°, ʿIshāʾ 17°), som passar svenska latituder väl.
-				I inställningarna kan du byta till bland andra Diyanet (Turkiet), Umm al-Qurā (Mecka), ISNA
-				(Nordamerika), Egyptiska myndigheten och Moonsighting Committee – kartan och tiderna uppdateras direkt.
+				De lärda är inte överens om exakt hur långt under horisonten solen ska stå vid Fajr och ʿIshāʾ.
+				Vi följer <strong>Muslim World League</strong>, som räknar med 18° för Fajr och 17° för ʿIshāʾ.
+				I inställningarna kan du byta till bland andra Diyanet i Turkiet, Umm al-Qurā i Mecka, ISNA i
+				Nordamerika, den egyptiska myndigheten eller Moonsighting Committee.
 			</p>
 			<p>
-				För <strong>ʿAṣr</strong> kan du välja madhhab: standard (Shāfiʿī, Mālikī, Ḥanbalī) där skuggan
-				är lika lång som föremålet, eller Ḥanafī där den är dubbelt så lång. Vill du att tiderna ska
-				stämma exakt med din moské, välj samma metod och madhhab som den – och justera vid behov
-				enskilda böner med några minuter under Avancerat. Inställningarna sparas lokalt i din
-				webbläsare.
+				Tiden för <strong>ʿAṣr</strong> beror på rättsskolan. Enligt den shafiitiska, den malikitiska
+				och den hanbalitiska börjar den när skuggan har vuxit med föremålets egen längd sedan solen
+				stod som högst. Enligt den hanafitiska ska den ha vuxit med dubbla längden. Vill du ha samma
+				tider som din moské väljer du den metod och den rättsskola som moskén följer. Under Avancerat
+				kan du dessutom flytta varje bön några minuter. Inställningarna sparas bara i din webbläsare.
 			</p>
 			<AsrShadow location={FIGURE_PLACE} date={EQUINOX} dateLabel="vårdagjämningen">
-				islam.se visar som standard den tidigare tiden; den senare väljs i inställningarna.
+				Vi visar den tidigare tiden om du inte väljer den senare i inställningarna.
 			</AsrShadow>
 		</TitledSection>
 
 		<TitledSection id="m-latitud" title="Höga latituder och ljusa nätter">
 			<p>
-				På svenska breddgrader blir sommarnatten ofta så ljus att solen aldrig sjunker de 18° under
-				horisonten som krävs för den vanliga vinkelberäkningen av Fajr och ʿIshāʾ. Då används en regel
-				för höga latituder – som standard <em>sjundedelen av natten</em>, där Fajr sätts en sjundedel av
-				natten före soluppgången och ʿIshāʾ lika långt efter solnedgången. Norr om polcirkeln, där
-				midnattssol och polarnatt råder delar av året, finns ingen natt att dela; där hämtas tiderna
-				i stället från närmaste plats där de går att beräkna (Aqrab al-Balad). Inställningen väljs
-				automatiskt utifrån orten, men kan ändras manuellt. Kring midvinter står middagssolen längst
-				i norr dessutom så lågt att skuggan inte går att mäta. Då läggs ʿAṣr lika långt in i
-				eftermiddagen, mellan Ẓuhr och Maghrib, som på närmaste breddgrad söderut där solen vid
-				middagstid står minst tre grader över horisonten.
+				På sommaren blir det så ljust i Sverige att solen aldrig sjunker 18° under horisonten. Då delar
+				vi natten, från solnedgång till soluppgång, i sju lika långa delar. ʿIshāʾ börjar en sjundedel
+				efter solnedgången och Fajr en sjundedel före soluppgången. Regeln kallas{" "}
+				<em>sjundedelen av natten</em>.
 			</p>
 			<p>
-				Sjundedelen gäller dessutom som en gräns, inte bara när vinkeln saknas: skulle vinkeln ge
-				en Fajr tidigare än en sjundedel av natten före soluppgången, är det sjundedelen som
-				gäller. Ju längre norrut, desto oftare avgör den. I Malmö följer Fajr vinkeln ungefär från
-				november till februari; i Stockholm sätter sjundedelen Fajr året runt.
+				Den sätter också en gräns för hur tidigt Fajr kan börja resten av året. Infaller vinkeln
+				tidigare än så är det sjundedelen som gäller. I Malmö följer Fajr vinkeln ungefär från november
+				till februari. I Stockholm avgör sjundedelen året runt.
+			</p>
+			<p>
+				Norr om polcirkeln finns det veckor då solen inte går ned och veckor då den inte går upp, och då
+				finns det ingen natt att dela. Vi använder i stället tiderna från närmaste plats där de går att
+				räkna ut, på arabiska <em>aqrab al-balad</em>. Kring midvinter står solen dessutom så lågt längst
+				i norr att skuggan inte går att mäta. ʿAṣr läggs då lika långt in mellan Ẓuhr och Maghrib som på
+				närmaste breddgrad söderut där solen når minst tre grader över horisonten.
+			</p>
+			<p>
+				Vi väljer regel efter orten. Vill du följa en annan kan du ändra det i inställningarna.
 			</p>
 			<SunDayCurve location={FIGURE_PLACE} date={MIDSUMMER} dateLabel="midsommar">
-				Jämför med midvinter ovan: här ger vinkeln varken Fajr eller ʿIshāʾ, så prickarna ligger i
-				stället en sjundedel av natten före soluppgången och efter solnedgången – ovanför den
-				streckade linjen, inte på den.
+				Vid midvinter låg Fajr och ʿIshāʾ på den streckade linjen. Vid midsommar når solen aldrig ned
+				dit, och prickarna ligger en sjundedel av natten före soluppgången och efter solnedgången.
 			</SunDayCurve>
 		</TitledSection>
 
 		<TitledSection id="m-tid" title="Tidszon och sommartid">
 			<p>
-				Alla tider visas i tidszonen Europe/Stockholm och växlar automatiskt mellan normaltid och
-				sommartid. Tiderna gäller den valda ortens position, inte din webbläsares tidszon.
+				Alla tider är svensk tid, med sommartid när den gäller, även om du är utomlands när du läser
+				dem.
 			</p>
 		</TitledSection>
 
-		<TitledSection id="m-kallor" title="Källor och öppenhet">
-			<p>Varifrån uppgifterna kommer och hur de används:</p>
+		<TitledSection id="m-kallor" title="Källor">
 			<ul class="bt-sources">
 				<li>
-					<strong>Beräkning:</strong> det öppna biblioteket <span lang="en">adhan</span>, ett etablerat
-					programbibliotek för beräkning av bönetider.
+					<strong>Beräkning:</strong> <span lang="en">adhan</span>, ett programbibliotek med öppen källkod.
 				</li>
 				<li>
 					<strong>Orter och koordinater:</strong> GeoNames (CC BY 4.0).
 				</li>
 				<li>
-					<strong>Befolkningsstatistik:</strong> {SCB_SOURCE} ({SCB_REF}) – officiell statistik per
-					tätort. SCB:s statistik är fri att återanvända.
+					<strong>Invånarantal:</strong> {SCB_SOURCE} ({SCB_REF}).
 				</li>
 				<li>
 					<strong>Sveriges kontur på kartan:</strong> öppna kartdata (allmän egendom).
@@ -217,8 +215,8 @@ const prayerDefinitions = [
 				</li>
 			</ul>
 			<p>
-				islam.se driver inget eget system för månsiktning. Bönetiderna beräknas astronomiskt enligt
-				ovan, medan ramadans början och de två högtiderna fastställs genom officiell månsiktning och kan därför skilja sig något från ren uträkning.
+				Ramadan och de två högtiderna börjar när nymånen har synts. Våra datum är uträknade i förväg och
+				kan därför skilja sig en dag från det som din moské meddelar.
 			</p>
 		</TitledSection>
 

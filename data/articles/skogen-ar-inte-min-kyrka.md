@@ -1,87 +1,82 @@
 ---
 title: "Skogen är inte min kyrka"
 publishedAt: "2026-06-05T20:58:03.598Z"
-wordCount: 1423
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1161
 qualityScore: 8.6
-description: "Religionsforskaren David Thurfjell mötte svensk efter svensk som sökte det heliga i skogen. Fröding gick den vägen tills Gud löstes upp i naturen. Koranen kallar naturen för tecken, och ett tecken pekar mot den som har gjort det."
+description: "Svenskar säger gärna att skogen är deras kyrka men ritar citattecken i luften när de talar om det. Gustaf Fröding tänkte tanken till slut. En muslim får be på mossan, men inte till granarna."
 imageAlt: "En pojke i gul regnoverall lutar sig bakåt för att se upp mot en väldig rotvälta. En kvinna i hijab håller honom i handen."
 imageCaption: "När granen föll kom det som växt i mörkret upp i ljuset."
 category: "Skapelsen"
 ---
-En och samma tanke återkom när religionssociologen David Thurfjell intervjuade ett sjuttiotal vandrare i skogsområdena kring Stockholm och Uppsala:
+När David Thurfjell frågar folk vad de har känt i skogen är det många som ritar citattecken i luften med pekfingrarna medan de svarar. Andra skrattar till och säger: "Det där lät ju lite religiöst."[^1]
 
-> Många sekulariserade svenskar skulle kunna skriva under på att naturen eller skogen är min kyrka.[^1]
+Thurfjell är religionshistoriker och har intervjuat 72 skogsvandrare i strövområdena kring Stockholm, för boken *Granskogsfolk*.[^2] En av dem kände sig omgiven av välvilja, som om träden stod där för att ta hand om besökaren.[^1] Inför havet kan man få känslan av att möta evigheten, säger Thurfjell, men svenskar i en skogsdunge talar hellre om naturen som en famn. "Att vandra bland välvilliga träd är som att vara i mormors kök", säger han.[^3]
 
-Tanken uttrycks med värme och självklarhet, och få stannar upp vid ordet kyrka. En kyrka är en plats där något tillbeds. Om skogen är en kyrka, vad är det då som tillbeds där inne mellan granstammarna?
+Att skogen har blivit svenskarnas kyrka är nästan en stående fras, och det finns siffror bakom den. När sociologen Fereshteh Ahmadi frågade drygt 2 300 cancerpatienter var de hade sökt tröst svarade 68 procent att de först och främst gick till naturen. Kyrkan valde 14 procent.[^4] Thurfjell började själv med antagandet att naturen hade ersatt kyrkan, men det visade sig vara mer komplicerat. "De som är mest naturandliga är faktiskt de som också är bekännande kristna", säger han. De övriga har tappat orden. Med "nåd" och "helighet" känner de sig obekväma, och inget har kommit i stället. "Resultatet blir att de liksom måste tystna och hålla sina upplevelser inom sig i ett ordlöst inre rum", säger han.[^5]
 
-## Det ordlösa rummet
+Mormors kök är inget teologiskt problem. Dit går man för att bli omhändertagen, och ingen faller på knä för spisen. I en kyrka brukar man däremot vända sig till någon. Vem skulle det vara, mellan granarna?
 
-Thurfjell lade också märke till att hans sekulariserade landsmän började tala om naturen så snart han förde religion på tal. Det var där de hade haft sina djupaste upplevelser, av samhörighet med andra arter och med ett oöverskådligt universum. Men orden saknades. Det religiösa språket hade de lämnat bakom sig, och inget annat hade trätt i dess ställe. Vandraren stannar mellan stammarna, känner något stiga i bröstet och vet inte vad han ska kalla det.
+## Ett blad bakom hemlighuset
 
-> De saknar det symbolmättade språk som kristendomen erbjuder och lämnas i ett ordlöst inre rum.[^2]
+Gustaf Fröding försökte på allvar tänka ut vad det skulle betyda att Gud finns i naturen. I diktsamlingen *Gralstänk* från 1898 är gral en lysande livssaft som har stänkt ut över världen, och minsta ting bär på en gnista av den. Den flammar till ur murknade trädstammar, den finns i räven och haren, i glädjeflickan och till och med hos kejsar Nero, och Fröding går längre än så:
 
-Ändå bär de på ett arv utan att veta om det. Den romantiska traditionen, påpekar Thurfjell, använde naturen som en spegel för människans inre, så att skogen blev dyster eller upphöjd allt efter betraktarens sinnesstämning.[^3] Den som söker Gud bland träden riskerar då att till sist möta sig själv.
+> Något är skönt  
+> ock i en lus,  
+> ock i ett grönt  
+> blad bak ett hemlighus.[^6]
 
-## När guden löses upp
+Iakttagelsen är svår att säga emot. Gudsläran är besvärligare, och det visste Fröding. I samma samling står en dikt som heter "Gud?", med frågetecken. Om Gud är i allt, undrar han, lider då inte Gud själv helvetets kval i varje själ som hamnar där? Om han bara finns i det goda, hur är det då med djur och växter, som inte vet vad ondska är? "Ingen kan svara", heter det i den femte av diktens sex avdelningar, "vi fråga, / fråga och fråga och fråga blott."[^7] *Svenskt biografiskt lexikon* säger om hans tankar från de här åren att de mynnade ut i "en panteism förenad med moralisk relativism, där motsatsen mellan gott och ont är upphävd".[^8] Dikten om gral slutar med att han väntar på någon: "När skall han komma, den rätte, / han, som skall allting förklara."[^6] Gnistor hade han hittat överallt, men de hade inte sagt något till honom.
 
-Tanken att Gud finns i naturen har en logisk slutpunkt, och i den svenska litteraturen har någon redan gått dit. Gustaf Frödings religiösa grubbel mynnade ut i panteism, läran att Gud och världen är ett och detsamma. Svenskt biografiskt lexikon sammanfattar att hans spekulation "resulterade i en panteism där motsättningen mellan gott och ont upphävdes och gudsbegreppet upplöses".[^4]
+Hos Dan Andersson hörs det åtminstone en röst. Hans tiggare från Luossa sitter vid lägerelden och sjunger om det som är "bortom bergen, bortom blommorna och sången", och därifrån kommer en viskning: "Kom till oss, ty denna jorden den är icke riket ditt!"[^9] Vem det är som viskar får sällskapet kring elden aldrig veta.
 
-Om Gud är lika närvarande i giftet som i brödet och i mördaren som i offret upphör skillnaden mellan heligt och oheligt. När Gud är allt är Gud till sist ingenting bestämt, och då finns inget avskilt kvar att tillbe. Jan-Olof Bengtsson har skrivit:
+## Stjärnan som gick ned
 
-> Utan transcendens – Gud som är fjärran – finns ingen immanens, ingen Gud som är nära; utan immanens ingen transcendens.[^5]
+I Koranen står Abraham ute en natt och ser en stjärna. "Detta är min Herre!" utropar han, men när den går ned säger han: "Jag kan inte dyrka något som sjunker och försvinner." Med månen går det likadant. På morgonen kommer solen, som är störst av dem, och mot kvällen sjunker också den.[^10] Ibn Kathīr, som skrev sin kommentar på 1300-talet, menar att Abraham inte letade för egen del. Han talade inför sitt folk, som dyrkade himlakropparna, och stjärnan i berättelsen är Venus, tror han. Hon lyser vackert, skriver han, men hon följer en utstakad bana, får inte vika av vare sig till höger eller till vänster och råder inte över sig själv.[^11]
 
-Panteismen avskaffar avståndet för att komma Gud nära och blir därmed av med både avståndet och närheten. En essäist går så långt som att säga att panteismen "förminskar såväl Gud som människan och naturen och tenderar alltid att leda till avgudadyrkan".[^6]
+En gran har det inte friare. Den står där fröet råkade falla, och den blåser omkull i en höststorm om den inte hinner avverkas dessförinnan. Det är ingen brist hos granen. Koranen säger inte heller något ont om det största och mest livgivande vi har:
 
-## Något bortom bergen
+> Bland Hans tecken är natten och dagen, solen och månen. Fall inte ned på ert ansikte inför solen, inte heller inför månen; fall ned i tillbedjan inför Gud som har skapat dem - om det är Honom ni vill dyrka.[^12]
 
-Dan Andersson, vislyrikern från Finnmarkens skogar, kände starkare än de flesta att naturen inte är allt:
+Solen kallas alltså ett tecken, *āya*. Koranens egna verser heter likadant, och dem läser man för att någon har skickat dem.
 
-> Det är något bortom bergen, bortom blommorna och sången, det är något bakom stjärnor, bakom heta hjärtat mitt.[^7]
+## Halspulsådern
 
-Längtan stannar inte i landskapet utan sträcker sig förbi det. Inte ens för en poet som var så förtrogen med berg och hed var bergen vägens slut. Och man längtar inte efter det man redan är. Om hjärtat söker sig förbi skogen kan målet inte vara skogen. Vore Gud landskapet skulle längtan gå i en cirkel, och det vore Gud som sökte Gud genom granen. Men längtan liknar en pil, som förutsätter ett mål skilt från den som spänner bågen. Den rörelsen, ut ur spegeln och mot ett du, har panteismen inte plats för. I Koranen står den i centrum.
+Mot detta kan en skogsvandrare invända att det gör Gud avlägsen. Granarna är här, de doftar och ger lä, medan Skaparen är ovan himlarna. Har inte Koranen för övrigt själv sagt något annat? I den andra suran heter det att "vart ni än vänder er [finner ni] Guds anlete",[^13] och i den femtionde:
 
-## Tecknet och konstnären
+> Vi är närmare henne än hennes egen halspulsåder.[^14]
 
-Arabiskan har ett ord för det som pekar vidare. *Aya*, i plural *ayat*, betyder både en vers i skriften och en företeelse i naturen.[^8] Solen, regnet, växlingen mellan natt och dag och skillnaderna mellan människors språk och hudfärger är alla *ayat*. Koranen upprepar att det i skapelsen av himlarna och jorden finns "tecken för dem som har förstånd".[^9] Att läsa dem kallas *tafakkur*, eftertanke. Naturen är given för att läsas och inte för att tillbes. Man kan stanna på stigen och se hur ljuset faller utan att falla på knä inför träden.
+Det är människan det gäller, och de klassiska kommentatorerna var väl medvetna om hur orden kunde läsas. Ibn Kathīr menar att de syftar på Guds änglar, och versen efter handlar mycket riktigt om de två som sitter på var sin sida om människan och skriver upp vad hon säger. Andra har förklarat närheten så att Gud vet allt om henne. De ville inte att någon skulle få för sig att Gud bor i det han har skapat eller har smält samman med det, skriver Ibn Kathīr, och att båda delarna är uteslutna är de lärda eniga om.[^15] Några granskogar fanns det inte i trakten av Damaskus på 1300-talet, men frågan om skogskyrkan var utredd där.
 
-En vers säger det uttryckligen:
+Att Gud är nära förnekar ingen av dem. Han säger det själv på ett annat ställe, och där är det fråga om ett samtal: "Jag är nära; Jag besvarar den bedjandes bön, när han ber till Mig."[^16]
 
-> Bland Hans tecken är natten och dagen, solen och månen. Fall inte ned i tillbedjan inför solen, inte heller inför månen – fall ned inför Gud som har skapat dem, om det är Honom ni vill dyrka.[^10]
+## Mattan på mossan
 
-Ingen gud ligger närmare till hands än solen, som ger ljus, värme och liv, och den förbjuder Koranen människan att tillbe. Solen är ett tecken, och ett tecken pekar mot den som har gjort det. Den som stannar vid tecknet förväxlar konstverket med konstnären. Universum "är ett tecken på Guds allmakt – det är ett konstverk och inte konstnären själv".[^11]
+Skogen kan inte vara kyrka, men den går utmärkt som moské. Ordet *masjid* betyder en plats där man faller ned med pannan mot marken, och Profeten ﷺ sade: "Jorden har gjorts till böneplats åt mig och till rening, och var och en i mitt samfund som bönetiden hinner ifatt ska be."[^17] Al-Qurṭubī räknar det som en förmån som inget tidigare folk har fått. De bad i sina synagogor och kyrkor, skriver han, men vi ber i moskéer, i hus och var vi än är när det blir dags för bön.[^18] Allemansrätten har inget att invända.
 
-## Nära men åtskild
+På mossan är man dessutom i sällskap. Solen, månen, bergen och träden faller ned inför Gud, säger Koranen,[^19] och vad det innebär för den som står bredvid och ser på handlar essän "[Träden hade andakt](/traden-hade-andakt/)" om. Granarna är i så fall församlingen.
 
-Man brukar ställa två gudsbilder mot varandra. Immanensen, Gud i naturen, framstår som den varma och generösa tron och transcendensen, Guds avlägsenhet, som det kyliga alternativet. Det tycks tala till skogskyrkans fördel, men så enkelt är det inte.
-
-I panteismen smälter tecknet samman med det som det betecknar, tills bara landskapet återstår. Och när landskapet inte längre har någon över sig blir det, precis som i den romantiska traditionen, en spegel för jaget. Den som tillber Gud i skogen slutar då med att tillbe sina egna stämningar. Driven till sin spets är immanensen självupptagen.
-
-Är naturen däremot ett tecken på Gud, och inte Gud, blir den på allvar något annat än människan. Skogen är inte gudomlig utan riktad till henne av någon annan, och därför får den vara skog och inte en duk för hennes känslor. Avståndet i det lilla ordet "på" är ingen köld. Det låter skogen förbli skog och Gud förbli Gud.
-
-Men är Koranens Gud då en fjärran Gud, undandragen bakom horisonten? Invändningen är berättigad, och den kommer inte minst inifrån islam. Traditionens mystiker har i sekler brottats med hur nära Gud kan sägas vara, och spänningen mellan att hålla Gud fri från all liknelse (*tanzih*) och att tala om hans närhet hör till dess äldsta inre tvister. Avlägsen är Koranens Gud nämligen inte:
-
-> Vi är närmare människan än hennes egen halspulsåder. Vart ni än vänder er, där är Guds ansikte.[^12]
-
-Så nära kommer ingen panteism. Men det är en Skapares närhet till sin skapelse, den Vetandes till det han vet, och de två smälter inte samman. Gud är närmare människan än hennes egen halspulsåder, men halspulsådern är inte Gud. I panteismen, där gränsen är upplöst och Gud är allt, finns det ingen att vända sig till. Som tecken låter naturen Gud vara så nära att människan kan vända sig till honom vart hon än ser, och så åtskild från henne att blicken inte slutar i en spegel.
-
-Därför pekar Koranen åt två håll på en gång:
-
-> Vi skall visa dem Våra tecken vid horisonten och inom dem själva, till dess det står klart för dem att detta är sanningen.[^13]
-
-Vid horisonten finns skogen, bergen och växlingen mellan natt och dag. Till tecknen inom människan hör den längtan som Dan Andersson kände, den som sträcker sig förbi stjärnorna. Inget av dem är målet. Skogen är då ingen kyrka utan ett ord riktat till människan, och det pekar bortom bergen, mot den som kan tillbes därför att han inte är skogen.
+Däremot behövs det en kompass, för mellan stammarna är det svårt att ta ut riktningen på annat sätt. Från Stockholm ligger Mecka på 148 grader, ungefär i sydsydost.[^20] Halva skogen hamnar bakom ryggen på den som ber.
 
 ---
 
-[^1]: David Thurfjell, *Granskogsfolk: Hur naturen blev svenskarnas religion* (Norstedts, 2020). Thurfjell intervjuade ett sjuttiotal vandrare i skogsområdena kring Stockholm och Uppsala.
-[^2]: Thurfjell, intervju i *Kyrkpressen*, 2020; jfr *Granskogsfolk* (2020).
-[^3]: Thurfjells analys av den romantiska naturuppfattningen som spegel för människans inre, *Granskogsfolk* (2020); jfr *Forskning & Framsteg*, nr 9 (2020). Hans intervjupersoner beskrev själva en känsla av samhörighet; "spegeln" är hans kritiska läsning av den romantiska traditionen.
-[^4]: "Gustaf Fröding", uppslagsord i *Svenskt biografiskt lexikon*.
-[^5]: Jan-Olof Bengtsson, "Immanens och transcendens" (essä, 2020).
-[^6]: "Den besjälade naturen", teologisk essä, Läsarna.
-[^7]: Dan Andersson, "Omkring tiggarn från Luossa", ur *Svarta ballader* (1917).
-[^8]: Om *aya* som "tecken" för både skriftvers och naturfenomen, se *Dixikon*, "Koranen och skapelsen – om sharia, ansvar och ekologisk islam".
-[^9]: Koranen, Āl ʿImrān 3:190; jfr al-Baqara 2:164 och ar-Rūm 30:22. Svensk tolkning efter Mohammed Knut Bernström, *Koranens budskap*.
-[^10]: Koranen, Fussilat 41:37.
-[^11]: "Skaparen och skapelsen: Konstverket är inte konstnären", islam.se.
-[^12]: Koranen, Qāf 50:16 och al-Baqara 2:115.
-[^13]: Koranen, Fussilat 41:53.
+[^1]: "Naturen som religion", intervju med David Thurfjell i *Forskning & Framsteg* 9/2020.
+[^2]: David Thurfjell, *Granskogsfolk: Hur naturen blev svenskarnas religion* (Norstedts, 2020).
+[^3]: "Under ytan", intervju med David Thurfjell, Danderyds församling, svenskakyrkan.se.
+[^4]: "Svenskar väljer naturen för att klara livskriser", *SVT Nyheter*, 22 juni 2015, om Ahmadis studie vid Högskolan i Gävle och Uppsala universitet.
+[^5]: "De som är mest naturandliga är faktiskt de som också är bekännande kristna", intervju med David Thurfjell i *Kyrkpressen*, 18 augusti 2020.
+[^6]: Gustaf Fröding, "Gralstänk", XI och XIV, ur *Gralstänk* (1898). Bilden av livssaften och gnistan förklarar han i samlingens förord.
+[^7]: Gustaf Fröding, "Gud?", IV och V, ur *Gralstänk* (1898).
+[^8]: "Gustaf Fröding", *Svenskt biografiskt lexikon* (sok.riksarkivet.se/sbl, artikel 14556).
+[^9]: Dan Andersson, "Omkring tiggarn från Luossa", ur *Svarta ballader* (1917).
+[^10]: Koranen, al-Anʿām 6:76–78.
+[^11]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 3:292–293.
+[^12]: Koranen, Fussilat 41:37.
+[^13]: Koranen, al-Baqarah 2:115.
+[^14]: Koranen, Qāf 50:16.
+[^15]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 7:398, till Qāf 50:16–18. De två orden han använder är *ḥulūl*, att Gud tar sin boning i det skapade, och *ittiḥād*, att de två blir ett.
+[^16]: Koranen, al-Baqarah 2:186.
+[^17]: *Ṣaḥīḥ al-Bukhārī*, nr 335. Översättningen är gjord för den här texten.
+[^18]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 8:371–372.
+[^19]: Koranen, al-Hajj 22:18.
+[^20]: Storcirkelriktningen från Stockholm (59,33° N, 18,07° O) till Kaba (21,42° N, 39,83° O).

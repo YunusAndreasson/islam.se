@@ -1,9 +1,9 @@
 ---
 title: "Hur gör man wudu (tvagning) – och vad bryter den?"
 question: "Hur gör man tvagning (wudu) och vad bryter den?"
-description: "Tvagningen (wudu) före bönen följer en bestämd ordning. Här står vilka fyra moment som är obligatoriska, vad som bryter tvagningen och varför kamelkött nämns."
+description: "Så gör man wudu före bönen, steg för steg: vad som är nödvändigt, vad som är rekommenderat och vad som bryter tvagningen."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "tvagning"
   - "wudu"
@@ -14,72 +14,100 @@ keywords:
   - "tvagning före bön"
 faq:
   - q: "Vad bryter tvagningen?"
-    a: "Wudu bryts av allt som kommer ut framifrån eller bakifrån (urin, avföring, gaser), av djup sömn eller annan medvetslöshet, och av att äta kamelkött."
+    a: "Urin, avföring och gaser, djup sömn, svimning och berusning. Hanbaliterna gör också ny wudu när de har ätit kamelkött."
   - q: "Måste man tvätta sig om inför varje bön?"
-    a: "Nej. En giltig wudu gäller tills något bryter den, och med en enda tvagning kan man be flera böner i rad."
+    a: "Nej. Wudu gäller tills något bryter den, och fram till dess kan man be flera böner."
   - q: "Räcker det att tvätta varje kroppsdel en gång?"
-    a: "Ja, en gång är obligatoriskt och fullt giltigt. Att upprepa tvättningen tre gånger är sunna, en förtjänst men inget krav."
+    a: "Ja, om vattnet når överallt. Att tvätta tre gånger är rekommenderat men inget krav."
   - q: "Bryter det tvagningen att röra vid sin fru?"
-    a: "Rättsskolorna är oense. Hanafi-skolan säger nej. Enligt maliki och hanbali bryts tvagningen bara om beröringen sker med begär, och enligt shafii-skolan räcker beröringen i sig. Ibn Taymiyya läser lamastum i Koranen 5:6 som samlag och anser att beröring inte bryter wudu."
+    a: "Det beror på rättsskola. Enligt hanafiterna bryter beröring ingenting, enligt malikiter och hanbaliter bara om den sker med begär. Enligt shafiiterna räcker det att hud rör vid hud."
   - q: "Vad gör man om det inte finns vatten?"
-    a: "Då utförs tayammum, en torr rening där man stryker händerna mot ren mark och sedan över ansikte och händer, enligt Koranen 5:6."
+    a: "Då gör man tayammum. Man slår handflatorna lätt mot ren jord och stryker sig sedan över ansiktet och händerna (Koranen 5:6)."
 sources:
   - name: "Koranen 5:6"
     url: "https://quran.com/5/6?translations=48"
   - name: "Sahīh al-Bukhārī 159"
     url: "https://sunnah.com/bukhari:159"
-  - name: "Sahīh Muslim 360 (Jābir ibn Samura, om kamelkött)"
-    url: "https://sunnah.com/muslim:360"
   - name: "al-ibadah.com – Tvagning (renhet)"
     url: "https://al-ibadah.com/renhet/tvagning"
   - name: "al-ibadah.com – Tvagning utan vatten (tayammum)"
     url: "https://al-ibadah.com/renhet/tayammum"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Det som bryter wudu"
     url: "https://islamqa.info/en/answers/20330"
+  - name: "Sahīh al-Bukhārī 137 (om tvekan)"
+    url: "https://sunnah.com/bukhari:137"
+  - name: "Sahīh al-Bukhārī 157 (en gång på varje ställe)"
+    url: "https://sunnah.com/bukhari:157"
+  - name: "Sahīh al-Bukhārī 214 (en wudu för flera böner)"
+    url: "https://sunnah.com/bukhari:214"
+  - name: "Sahīh Muslim 224 (ingen bön utan rening)"
+    url: "https://sunnah.com/muslim:224"
+  - name: "Sahīh Muslim 234 (trosbekännelsen efteråt)"
+    url: "https://sunnah.com/muslim:234"
+  - name: "Sahīh Muslim 244 (synderna och vattnet)"
+    url: "https://sunnah.com/muslim:244"
+  - name: "Sahīh Muslim 360 (om kamelkött)"
+    url: "https://sunnah.com/muslim:360"
+  - name: "Sunan Abī Dāwūd 108 (ʿUthmān visar wudu)"
+    url: "https://sunnah.com/abudawud:108"
+  - name: "Ibn Rushd, Bidāyat al-mujtahid 1:15–47"
+  - name: "Ibn Qudāma, al-Mughnī 1:76–141"
+  - name: "al-Marghīnānī, al-Hidāya 1:15–16"
 related:
   - "vad-ar-ghusl"
   - "sa-ber-man-steg-for-steg"
   - "vad-ar-sunna"
 ---
 
-**Wudu är den rituella tvättningen med rent vatten som föregår bönen: man tvättar ansiktet och armarna upp till och med armbågarna, stryker över huvudet och tvättar fötterna upp till anklarna. Den bryts av allt som lämnar kroppen framifrån eller bakifrån, av djup sömn och av annan medvetslöshet.**
+**Wudu är den tvättning som muslimer gör före bönen.** Man tvättar ansiktet och armarna, stryker vatten över huvudet och tvättar fötterna. Det tar ett par minuter vid ett vanligt handfat. Tvättningen räcker till flera böner, men har man sovit eller varit på toaletten måste den göras om.
 
 ## Vad är wudu och varför behövs den?
 
-*Wudu* utförs för att häva det mindre orenhetstillståndet *hadath* och göra muslimen redo för bönen. Den hör till läran om *tahāra* (renhet), som i klassisk islam är nyckeln till bönen: ingen *salāh* godtas utan giltig rening. Reningen är därför inget hygienpåbud utan ett villkor för att få träda fram inför Gud, och eftersom muslimen ber fem gånger om dygnet hör den till vardagen. Att ställa sig ren inför sin Herre är *tawhīd* i handling, där hela kroppen och inte bara tungan tas i Guds tjänst.
+"Ingen bön godtas utan rening", sade Muhammed (Sahīh Muslim 224). Det handlar inte om smuts. Man kan komma direkt ur duschen och ändå behöva göra wudu.
+
+Man måste också ha gjort wudu för att få hålla i ett exemplar av Koranen på arabiska. Muhammed sade också att vattnet tar med sig synder. När man tvättar ansiktet rinner ögonens synder bort, och sedan händernas och fötternas (Sahīh Muslim 244).
 
 ## Hur gör man wudu steg för steg?
 
-Tvagningen följer en fast ordning. Man börjar med avsikten (*niyya*) i hjärtat och säger [*bismillāh*](/svar/vad-betyder-bismillah/). Därefter:
+1. Ha avsikten att göra wudu. Den behöver inte sägas högt.
+2. Säg [*bismillāh*](/svar/vad-betyder-bismillah/), "i Guds namn".
+3. Tvätta händerna till handlederna, tre gånger.
+4. Skölj munnen, tre gånger.
+5. Dra in lite vatten i näsan och snyt ut det, tre gånger.
+6. Tvätta ansiktet från hårfästet till hakan och från öra till öra, tre gånger.
+7. Tvätta höger arm till och med armbågen, tre gånger. Tvätta sedan vänster arm likadant.
+8. Stryk med våta händer över hela huvudet, från pannan till nacken och tillbaka, en gång.
+9. Stryk med våta fingrar över öronen, en gång.
+10. Tvätta höger fot till och med ankeln, tre gånger. Tvätta sedan vänster fot likadant.
 
-1. tvätta händerna tre gånger,
-2. skölj munnen (*madmada*) och näsan (*istinshāq*) tre gånger,
-3. tvätta ansiktet tre gånger, från hårfäste till haka,
-4. tvätta armarna upp till och med armbågarna, höger arm före vänster,
-5. stryk med våta händer över hela huvudet och öronen en gång,
-6. tvätta fötterna upp till anklarna, höger fot före vänster.
+Så gjorde ʿUthmān ibn ʿAffān, den tredje kalifen, när han bad om ett kärl med vatten för att visa hur Muhammed hade gjort (Sahīh al-Bukhārī 159, Sunan Abī Dāwūd 108). Efteråt läser många [trosbekännelsen](/svar/trosbekannelsen-shahada/).
 
-Grunden är Koranen 5:6:
+## Vilka moment är obligatoriska och vilka rekommenderade?
+
+Fyra av momenten står i Koranen och är nödvändiga enligt alla fyra rättsskolorna:
 
 > TROENDE! När ni går till bön, två då ansikte och händer samt armarna upp till armbågarna och stryk med [de våta] händerna över huvudet och [två] fötterna upp till fotknölarna.
 > — Koranen 5:6
 
-Profetens egen tvagning beskrevs av följeslagaren Uthmān ibn ʿAffān (Sahīh al-Bukhārī 159), som lät hämta vatten och visade, kroppsdel för kroppsdel, hur var och en tvättades tre gånger. Hela tvagningen tar knappt en minut, och den görs i dag med samma rörelser som Uthmān visade.
+Det räcker att tvätta en gång på varje ställe, om vattnet når överallt. Nagellack måste därför bort först. Avsikten i steg 1 är nödvändig enligt alla utom hanafiterna. Hanbaliterna har flest krav: man måste följa ordningen, inte göra långa uppehåll och skölja munnen och näsan. Shafiiterna kräver också ordningen, och malikiterna kräver att man inte gör uppehåll.
 
-## Vilka moment är obligatoriska och vilka rekommenderade?
-
-De lärda skiljer mellan det obligatoriska (*fard*) och det rekommenderade (*sunna*). Fyra tvättmoment är obligatoriska och hämtade direkt ur Koranen 5:6: att tvätta **ansiktet**, **armarna upp till armbågarna**, att **stryka över huvudet** (öronen räknas till huvudet) och att tvätta **fötterna upp till anklarna**. Till detta hör att följa ordningen och utföra momenten i en följd utan långa avbrott. Allt övrigt är sunna: att säga *bismillāh*, tvätta händerna först, skölja mun och näsa, börja med höger sida och upprepa varje tvättning tre gånger. Därför är tvagningen fullt giltig om varje obligatorisk del tvättas en gång, medan tre gånger är det fulländade sättet.
+Resten är rekommenderat: att säga *bismillāh*, börja med händerna, ta höger sida först och tvätta tre gånger. Gör man alla tio stegen i följd och gnider huden med händerna gäller tvagningen enligt alla fyra skolorna.
 
 ## Vad bryter tvagningen?
 
-Enligt klassisk fiqh bryts wudu bland annat av:
+- urin, avföring, gaser och annat som kommer ut ur underlivet eller ändtarmen
+- djup sömn
+- svimning, berusning och annan medvetslöshet
+- kamelkött, enligt hanbaliterna
 
-- allt som kommer ut framifrån eller bakifrån: urin, avföring och gaser,
-- att förlora medvetandet, vare sig genom djup sömn, svimning, berusning eller sjukdom,
-- att äta kamelkött: på frågan om man måste tvätta sig på nytt efter kamelkött svarade profeten kort "Ja" (Sahīh Muslim 360, berättat av Jābir ibn Samura).
+Muhammed svarade ja när en man frågade om han måste tvätta sig efter att ha ätit kamelkött (Sahīh Muslim 360). De andra tre skolorna anser att den regeln upphävdes senare. Skolorna är också oense om blod ur ett sår, och alla sådana fall står i en tabell i fördjupningen om [tvagning](/fordjupning/tvagning/).
 
-Däremot är det en klassisk tvistefråga om beröring av en kvinna bryter tvagningen. Svaret beror på hur ordet *lāmastum* i Koranen 5:6 förstås. *Hanafī*-skolan anser att beröring inte bryter wudu alls. Enligt *mālikī*- och *hanbalī*-skolorna bryts den vid beröring med begär, men inte annars. *Shāfiʿī*-skolan menar att beröringen i sig räcker, med eller utan begär. Ibn Taymiyya läser *lāmastum* som samlag och drar därför slutsatsen att beröring inte bryter tvagningen. Att ta sin hustru i handen bryter alltså inte tvagningen enligt tre av de fyra skolorna, förutsatt att det sker utan begär. Den som är osäker på om reningen brutits utgår från att den består, eftersom en visshet inte upphävs av ett senare tvivel.
+Om wudu bryts av att en man och en kvinna rör vid varandra beror på ett ord längre fram i samma vers, *lāmastum*, som betyder ungefär "haft beröring med". Hanafiterna läser det som samlag, och för dem bryter en vanlig beröring ingenting. Shafiiterna tar ordet bokstavligt, och för dem räcker det att hud rör vid hud. Malikiter och hanbaliter säger att beröringen måste ske med begär.
+
+Är man osäker på om tvagningen är bruten gäller den fortfarande. Man ska inte avbryta bönen, sade Muhammed, "förrän man hör ett ljud eller känner en lukt" (Sahīh al-Bukhārī 137).
 
 ## Måste man göra ny tvagning inför varje bön?
 
-Nej. En giltig wudu gäller tills något bryter den, och med en enda tvagning kan muslimen be flera böner i rad. Vid större orenhet räcker inte wudu. Efter samlag eller utlösning (*janāba*) och efter avslutad menstruation tvättas hela kroppen i *ghusl*. Om vatten saknas eller inte kan användas föreskriver Koranen 5:6 i stället *tayammum*, en torr rening där man stryker rena händer mot ren mark och sedan över ansikte och händer. Versen slutar med att Gud vill rena de troende, inte lägga bördor på dem. Därför får en bön aldrig utebli för att vattnet är slut.
+Nej, men det är bra att göra det. Muhammed tvättade sig oftast före varje bön. Hans tjänare Anas fick en gång frågan hur de andra gjorde. "För oss räckte det med en wudu, tills den bröts", svarade han (Sahīh al-Bukhārī 214).
+
+Efter samlag, utlösning, mens eller förlossning räcker inte wudu. Då måste man göra [*ghusl*](/svar/vad-ar-ghusl/), en tvagning av hela kroppen. Den som inte har något vatten, eller som är sjuk och inte tål det, gör *tayammum* i stället. Man slår handflatorna lätt mot ren jord och stryker sig sedan över ansiktet och händerna. "Gud vill inte lägga på er tunga bördor", står det i versen.

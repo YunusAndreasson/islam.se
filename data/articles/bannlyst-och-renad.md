@@ -1,82 +1,67 @@
 ---
 title: "Bannlyst och renad"
 publishedAt: "2025-08-30T12:00:00.000Z"
-wordCount: 891
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1148
 qualityScore: 8.9
-description: "När mördaren har bekänt i Selma Lagerlöfs Bannlyst tycker han synd om mannen som fick honom att tala. Vad har hänt med de båda männen i häktet?"
+description: "Mördaren i Selma Lagerlöfs Bannlyst har bekänt och mår bättre än på åratal. Hon låter honom inte komma undan med det. Om vad ångern kräver utöver känslan, och om ett brev i en drunknad mans plånbok."
 category: "Själen"
 ---
-Julius Martin Lamprecht försäger sig. Han har just skrutit med att han ska gå fri när Sven Elversson frågar varför han stack ut ögonen på de döda. Det gjorde någon annan, svarar Lamprecht. I sin iver att rentvå sig har han röjt att han själv var där.
+Julius Martin Lamprecht har fått ett papper med tre frågor, en penna och en timme på sig. Har han mördat torparen Jonas Mikaelsson med ett yxhugg? Har han mördat torparens hustru? Gjorde han det för att komma åt deras sparbanksbok? Bredvid honom i häktet sitter en ödmjuk man vid namn Sven Elversson, som lovar fem tusen kronor till Lamprechts dotter Julia om han bekänner. Lamprecht skriver tre krokiga nej. En stund senare försäger han sig, faller på knä och ber att få ett nytt papper.
 
-Nu ber han om ett nytt papper att skriva på. Han vill hjälpa sin dotter Julia. En stund senare sitter han mitt emot domaren i häktet. Selma Lagerlöf beskriver honom i *Bannlyst* som en människa som just har badat.
+Så går det till i Selma Lagerlöfs *Bannlyst* från 1918. När domaren kommer tillbaka ser fången ut som om han har badat, fastän, som Lagerlöf upplyser i rapportens ton, "ingen yttre rengöringsåtgärd med honom hade blivit vidtagen".
 
-> Men han hade bekänt. Inte bara på papperet hade han med ja besvarat de två första punkterna och med nej den sista, utan han hade också avlagt en fullständig och öppen bekännelse. […] Han var renad, frigjord från synd.[^1]
+> Men han hade bekänt. Inte bara på papperet hade han med ja besvarat de två första punkterna och med nej den sista, utan han hade också avlagt en fullständig och öppen bekännelse. […] Han var renad, frigjord från synd. Han hade inte känt sig så väl till mods sedan sin första nattvardsgång.[^1]
 
-Det märkliga med badet är att ingen har tvättat honom. Lagerlöf är så mån om att vi ska förstå det att hon särskilt påpekar saken. Först får vi se hur fången ser ut för den som kommer in i cellen. Sedan får vi låna hans ögon.
+Kapitlet hade kunnat sluta där. I stället följer en sida till, och på den får dottern veta att fadern har förhandlat sig till att Sven Elversson ska fria till henne. Hon säger nej, inte med den mannen, och därmed känner Lamprecht att han har fått sin hämnd. Sedan börjar han lägga sig till med ett minne:
 
-Vid väggen står Sven Elversson hopsjunken med blicken i golvet. Lamprecht tycker synd om honom. Alldeles nyss låg han på knä inför samme man och bad att få ta tillbaka vad han sagt. Nu är han fri nog att lägga märke till hur illa den andre mår.
+> Den verkliga bekännelsen hoppade mördaren över i sina tankar. Han utplånade den ur sitt minne. Han var en man, som hade behov av att se sig själv i en vacker dager. Han gjorde redan upp en skön, rörande historia om hur han endast för denna dotters skull hade bekänt och anropat Guds och människors förlåtelse.[^1]
 
-I den lutherska nådeläran är det Gud som tar initiativet till människans försoning.[^2] Lagerlöfs scen väcker en annan fråga. Vad kan en människa göra i samma stund som hon erkänner sin skuld?
+Så länge han levde skulle han dikta på den historien, får vi veta, och tro på den. Att han kände sig ren betvivlar Lagerlöf aldrig.
 
-## Vad Arvid Stjärnblom kan lova
+## Det fjärde villkoret
 
-I Hjalmar Söderbergs *Den allvarsamma leken* vill Arvid Stjärnblom förklara för sin hustru varför hon inte kan förlåta honom hans otrohet.
+Vad som krävs utöver känslan har de lärda i islam ägnat stor möda åt att reda ut. De flesta, skriver Ibn Qayyim al-Jawziyya (1292–1350), förklarar *tawbah*, ångern, med tre saker: man slutar, man grämer sig över det man har gjort och man bestämmer sig för att aldrig göra om det. Har en annan människa kommit till skada tillkommer en fjärde sak, att göra upp med henne.
 
-> Förlåtelse förutsätter ånger och bättring. Och jag kan varken lova det ena eller det andra.[^3]
+Själv nöjer han sig inte ens med det. Ordet betyder återvändande, och den som vänder om från det Gud avskyr måste vända om till det han älskar.[^2] Att bara lägga av med en synd är inte ånger, heter det i en annan av hans böcker, för ångern är en handling och inte bara att låta bli.[^3] I Koranen står de båda leden intill varandra, i versen om en tjuv som ångrar sig:
 
-Det låter hederligt. Ett löfte om bättring skulle i Arvids mun bli ännu en lögn. Men han har också tagit sig rätten att avgöra vad hans hustru kan förlåta. Hon får knappast något att säga till om.
+> Men den som efter att ha begått brottet ångrar sig och gör bot och bättring [skall se att] Gud tar emot hans ånger; Gud är ständigt förlåtande, barmhärtig.[^4]
 
-Inte heller Lamprecht kan veta hur han kommer att leva resten av sitt liv. Däremot vet han vad han kan göra med det nya papperet. Han kan skriva under på vad han har gjort.
+Lamprecht lär inte mörda igen, inlåst som han är, även om det säger mer om låset än om honom. Med de två i torpet går det inte att göra upp. Återstår dottern, och de fem tusen som hon får ur faderns hand har Sven Elversson samlat in bland folk i trakten.
 
-## Helomvändning
+En romanförfattare får gå in i en människas huvud och se efter hur det står till med ångern. Andra får inte det. Usāma ibn Zayd dödade i strid en man som just hade uttalat trosbekännelsen, och försvarade sig med att mannen bara hade gjort det av rädsla för vapnet. "Klöv du hans hjärta, så att du fick veta det?" frågade Profeten ﷺ, om och om igen, tills Usāma önskade att han hade blivit muslim först den dagen.[^5] Listan med villkor är till för den egna ångern.
 
-Det arabiska ordet *tawbah* betyder återvändande. När Ibn Qayyim al-Jawziyyah (1292–1350) förklarar vad som krävs av den som ångrar sig lägger han särskild vikt vid vart människan vänder sig.
+## En handsbredd
 
-> *Tawbah* är en återvändo från det Allah ﷻ avskyr till det Han älskar – inte bara att överge synden, ty den som överger synden utan att vända tillbaka till det som Herren älskar är inte ångerfull.[^4]
+Också i hadithlitteraturen finns en mördare som vill ångra sig, en man från äldre tider med nittionio liv på sitt samvete. En munk säger till honom att det är för sent, och munken blir hans hundrade offer. En lärd säger att det visst går, för vem skulle kunna ställa sig mellan honom och ångern? Men då måste han flytta till en trakt där människorna dyrkar Gud, och han får aldrig återvända hem, för där är folket ont.
 
-Det är lätt att läsa förbi de sista orden. Den som har ljugit kan sluta ljuga genom att tiga. Om någon annan fått skulden för vad han gjort kan tystnaden rentav bli ett sätt att låta lögnen bestå.
+Halvvägs dör han. Straffets änglar gör anspråk på honom eftersom han aldrig har gjort något gott, och det är alldeles riktigt. Barmhärtighetens änglar säger att han kom ångerfull, med hjärtat vänt mot Gud. En ängel i människogestalt får döma i tvisten och låter mäta vägen åt båda hållen. Mannen visar sig ligga en handsbredd närmare det ställe som han var på väg till.[^6]
 
-I Koranens femte sura hör ännu något till ångern.
+Om han kände någon lättnad får man inte veta. Al-Ḥasan al-Baṣrī hade hört berättas att han i dödsögonblicket sköt sig framåt med bröstet.[^6]
 
-> Men om någon vänder sig till Allah ﷻ i ånger efter sin orättfärdighet *och ställer till rätta* så godtar Allah ﷻ hans ånger.[^5]
+## Den förste i noten
 
-För Lamprecht är möjligheterna att ställa till rätta förfärande små. De döda kan han aldrig ge livet åter, men Julia kan han ännu hjälpa.
+Mannen som fick Lamprecht att bekänna är romanens huvudperson, och det är han som är den bannlyste. Sven Elversson var med på en engelsk polarexpedition som höll på att svälta ihjäl, och kamraterna har berättat för honom att han, liksom de, åt av en död. När prästen i hemsocknen inte kan hålla äcklet tillbaka utan berättar det från predikstolen går Sven ut ur kyrkan och kommer inte tillbaka. I åratal hjälper han luffare och gatubarn, och folk säger att han är ute efter att få hedern åter. Mördaren ser på honom i cellen och tycker synd om honom. Själv kan han ju bekänna sitt brott och avtjäna straffet, tänker han, men den där blir aldrig av med sin skamfläck.
 
-Det dröjer ända till romanens tredje del innan vi får höra vad det betyder för Sven Elversson själv att gå fri från skuld. Kyrkoherden har just sagt att församlingen ångrar det lidande den vållat honom. Sven tar emot upprättelsen med glädje. Ändå tänker han för sig själv:
+Sommaren 1916, efter det stora slaget i Nordsjön, är Sven Elversson med ute på makrillfiske när noten kommer upp full av fisk och drunknade sjömän. Skepparen ger order om att allt ska överbord. Då har Sven just lyft upp den förste, en äldre man med sjömansskägg.
 
-> Det förnämsta var, att jag blev befriad från skuld i min själ, i mitt hjärta.[^6]
+"Om du kastar den här i sjön, får du kasta mig med", säger han.[^7]
 
-Orden är nästan desamma i de båda scenerna. Om mördaren säger berättaren att han är frigjord från synd, och Sven talar om att ha blivit befriad från skuld. I hans fall är det församlingen som har fått bekänna vad den gjort honom.
+Skepparen svär till och låter honom hållas. I en vecka seglar Sven och hans bror sedan mellan skären och samlar upp de döda, så att de ska få ligga i vigd jord. Han har fått höra att han har förgripit sig på en död människa, och här är det de döda han hjälper. Han behöver knappt sova och har inte varit så lätt till sinnes på åtta år.
 
-## Syndens omvandling
+Vid massgraven tar prästen inför hela församlingen tillbaka det han en gång sade. Sedan läser han upp några rader som har hittats i en engelsk sjömans plånbok, skrivna kvällen före slaget. Brevskrivaren hade varit med på expeditionen, och han ber sin Mary att gå till Svens fosterföräldrar och säga dem att deras son var oskyldig.
 
-I en annan sura beskriver Koranen vad Gud kan göra med de gärningar som människan själv aldrig kan göra ogjorda.
+> Han låg i feber. Vi trodde, att han redan var död, och ingen tänkte på honom. När han sedan levde upp igen, så inbillade vi honom, att han hade varit med, för att han inte skulle vittna emot oss. Detta skriver jag för att få fred, när jag nu – – –[^8]
 
-> Deras onda handlingar skall Allah ﷻ omvandla till goda handlingar.[^7]
-
-Det är Gud som handlar i den meningen. Den som har gjort en annan människa illa kan knappast själv förklara att det onda nu har blivit till något gott.
-
-Ändå går det att ana hur erfarenheten av egen skuld kan komma någon annan till hjälp. Den som själv har legat på knä och bett att få ta tillbaka ett ord kanske lättare känner igen förtvivlan hos en människa som står tyst vid en vägg.
-
-Så långt låter Lagerlöf oss följa Lamprecht. Om hans ånger inför Gud kan vi bara gissa. Vi vet att han först ville slippa undan, att han blev lurad att röja sig och att han till sist bad att få skriva en ny bekännelse.
-
-Hur frivillig var den? Sven kallar den frivillig när han erbjuder Lamprecht ett nytt försök. Några stycken senare kallar berättaren Sven för den man som tvingat honom att bekänna. Lagerlöf låter båda beskrivningarna stå kvar.
-
-Koranen förbinder återvändandet till Gud med vad den ångerfulle gör.
-
-> Den som ångrar sig och handlar rättfärdigt har sannerligen vänt tillbaka till Allah ﷻ i sann ånger.[^8]
-
-Arvid Stjärnblom har rätt i att det är vanskligt att lova bättring. Ett sådant löfte gäller en framtid som man ännu vet mycket litet om.
-
-I cellen ger Sven Elversson fången en betydligt kortare tid att råda över. Timmen är ännu inte ute. Han river sönder det första papperet.
+Längre hann han inte. Plånboken fanns på den förste i noten, han med sjömansskägget.
 
 ---
 
 [^1]: Selma Lagerlöf, *Bannlyst* (1918), första delen, "Sämre än den sämste".
-[^2]: Jfr Augsburgska bekännelsen, art. IV–V, om trons rättfärdiggörelse genom nåden allena.
-[^3]: Hjalmar Söderberg, *Den allvarsamma leken* (1912).
-[^4]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid* (Nyttorna).
-[^5]: Koranen, al-Māʾidah 5:39.
-[^6]: Selma Lagerlöf, *Bannlyst* (1918), tredje delen, "Talet om livets helighet".
-[^7]: Koranen, al-Furqān 25:70.
-[^8]: Koranen, al-Furqān 25:71.
+[^2]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, avsnittet om ångern (1:312–313).
+[^3]: Ibn Qayyim al-Jawziyya, *al-Fawāʾid* (Nyttorna), 1:127.
+[^4]: Koranen, al-Māʾidah 5:39.
+[^5]: Ṣaḥīḥ Muslim, nr 96.
+[^6]: Ṣaḥīḥ Muslim, nr 2766; Ṣaḥīḥ al-Bukhārī, nr 3470.
+[^7]: Selma Lagerlöf, *Bannlyst* (1918), tredje delen, "Drivgarnsfiske".
+[^8]: Selma Lagerlöf, *Bannlyst* (1918), tredje delen, "Talet om livets helighet".

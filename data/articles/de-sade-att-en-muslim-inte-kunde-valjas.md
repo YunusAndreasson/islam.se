@@ -1,169 +1,108 @@
 ---
 title: "Vad säger El-Sayeds seger om islam?"
 publishedAt: "2026-11-04T22:17:38.064Z"
-wordCount: 3628
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1370
 qualityScore: 8.6
 category: "Samhälle"
 imageAlt: "Abdul El-Sayed står i mörk tröja och talar till väljare i en konferenssal, med en kampanjbanderoll och Michigans flagga bakom sig. I förgrunden sitter åhörare bakifrån, och en av dem filmar med telefonen."
 imageCaption: "Abdul El-Sayed möter väljare vid Michigan Technological University i oktober 2025, ett år före valet."
 imageDocumentary: true
-description: "Motståndarna gjorde Abdul El-Sayeds namn till en valfråga, men i Dearborn fick han över 82 procent och natten till den 4 november valdes han till USA:s senat. Att förtalet misslyckades är glädjande. Men vad säger segern om islam?"
+description: "Abdul El-Sayed blir USA:s förste muslimske senator. I Mecka slog Abū Bakr en gång vad om en seger som verkligen sade något om islam, och efter sex år såg han ut att ha förlorat."
 ---
-Omkring en timme innan nyhetsbyrån Associated Press utropade honom till segrare gjorde Abdul El-Sayed det själv, på Demokraternas valvaka i Detroit: "Michigan, vi klarade det."[^1] AP gav sitt besked klockan 2.27 på natten, östamerikansk tid. När 85 procent av rösterna var räknade låg han nästan sex procentenheter före republikanen Mike Rogers, och på morgonen var avståndet omkring tio enligt de preliminära siffrorna. Han är 42 år, son till egyptiska invandrare och har aldrig tidigare varit folkvald. Nu är han den förste muslim som har valts till USA:s senat, och han tillträder den 3 januari.[^2]
+När Abdul El-Sayed tog examen från University of Michigan våren 2007 höll han studenternas tal. Efteråt kom huvudtalaren Bill Clinton fram till honom, undrade varför han skulle läsa till läkare och tyckte att han borde kandidera till något. "Jag vet inte om du såg mitt namn", svarade El-Sayed, enligt vad han själv har berättat. "Det kommer inte att gå för mig."[^1]
 
-![Kapitoliums senatsflygel i Washington, en vit fasad med korintiska kolonner och en bred trappa under klarblå himmel.](../../apps/web/src/assets/images/inline/capitolium-senatsflygeln-2024.webp "Senatsflygeln på Kapitolium i Washington, september 2024. Här tillträder han den 3 januari.")
-
-Rösterna räknas fortfarande. Men vad valrörelsen skulle handla om hade hans motståndare bestämt långt innan vallokalerna öppnade.
-
-## Namnet på valsedeln
-
-På examensceremonin vid University of Michigan 2007 föreslog Bill Clinton att El-Sayed kanske borde kandidera till något ämbete. Så här har han själv återgett sitt svar: "Jag vet inte om du såg mitt namn. Det kommer inte att gå för mig."[^3]
-
-Nitton år senare hade namnet blivit en valfråga. President Donald Trump använde gång på gång hans mellannamn, Mohamed, och kritiker beskrev det som en signal till vissa väljare.[^4] Mohamed är också faderns namn. Mohamed El-Sayed växte upp i Alexandria, blev professor i maskinteknik vid Kettering University i Flint och är dessutom imam.
+Hela namnet är Abdulrahman Mohamed El-Sayed. Nitton år senare ställde han upp för Demokraterna i valet till USA:s senat. Donald Trump kallade honom gång på gång "Mohamed", vilket kritiker uppfattade som ett sätt att väcka misstro mot muslimer.[^2] Presidenten kallade honom också "jihadist".[^3] Han påstod också, liksom vicepresident JD Vance och den republikanske motkandidaten Mike Rogers, att El-Sayed eller hans familj hade band till Muslimska brödraskapet. Det fanns ingen grund för det.[^4] På ett möte i småstaden Caro i oktober bad en man El-Sayed att ta avstånd från rörelsen. Det gjorde han på fläcken och jämförde sig sedan med John F. Kennedy, som hade fått frågan om det var påven han tänkte lyda. "Jag kandiderar inte för att bli muslimsk senator", sade El-Sayed. "Jag kandiderar till USA:s senat och råkar vara muslim."[^5]
 
 ![Porträtt av Abdul El-Sayed med kort skägg, i rutig kavaj och svart tröja, mot en ljus bakgrund.](../../apps/web/src/assets/images/inline/abdul-el-sayed-wayne-county-2025.webp "Abdul El-Sayed 2025, då chef för Wayne Countys förvaltning för hälsa, social service och veteraner.")
 
-Det egentliga förtalet var grövre än så. Trump och andra republikaner kallade honom "jihadist".[^5] Rogers, presidenten och vicepresident Vance påstod att han eller hans familj hade band till Muslimska brödraskapet. Påståendena saknade grund. El-Sayed har förnekat dem och tagit avstånd från rörelsen.[^6] "Det har funnits mycket öppen islamofobi i omlopp", sade Yasmin Bazzi, 31 år, i Dearborn.[^7]
+Den 3 november fick han 52,6 procent av rösterna mot 45,4 för Rogers.[^6] Ingen muslim hade tidigare valts till senaten.[^7] På valvakan i Detroit berättade han att han under hela kampanjen hade sagt *inshallah* så fort någon förde utgången på tal. Nu kunde han byta ut det mot *alhamdulillah*. "För högerns utsända", tillade han, "det betyder bara 'prisad vare Gud'."[^8]
 
-I segertalet berättade han vad han hade fått höra: "De sade till oss att någon med ett namn och min historia, en muslim, inte gick att välja – än mindre i ett senatsval över hela Michigan."[^8] Bakom det omdömet låg antagandet att väljarna inte skulle se något annat än hans religion och att de skulle rösta därefter.
+## En konservburk
 
-## Förtalet slog fel
+När El-Sayed började sin kampanj fick han höra att en muslim inte kunde vinna i Michigan.[^9] Han trodde inte på det. "Folk i Michigan bryr sig inte om hur du ber", sade han i september. "De bryr sig om vad du ber om och vad du hoppas på."[^10]
 
-Så blev det inte. Dearborn är en förort till Detroit som kallas det arabiska Amerikas huvudstad. Där var valdeltagandet högt, med köer vid vallokalerna, och enligt inofficiella siffror fick El-Sayed mer än 82 procent av rösterna mot knappt 17 för Rogers. I Dearborn Heights fick han 75 procent.[^9] Ali Baleed Almaklani, en ledargestalt bland jemenitiska amerikaner, sade till Al Jazeera att kampanjen mot muslimerna hade fått arabiska och muslimska väljare att rösta i högre grad. Sally Howell, professor emerita i historia vid University of Michigan-Dearborn, sade: "Den här förändringen innefattar också ett avvisande av hatet i politiken, särskilt hatet mot muslimer."[^10]
+I Dearborn, förorten till Detroit som brukar kallas det arabiska Amerikas huvudstad, blev det köer till vallokalerna, och enligt de inofficiella siffrorna gav staden honom mer än 82 procent.[^11] Kampanjen mot muslimerna hade fått fler av dem att gå och rösta, menade Ali Baleed Almaklani, en ledargestalt bland jemenitiska amerikaner.[^12] "Jag är stolt över honom. Jag blir rörd", sade Motahar Fadhel i Hamtramck.[^13]
 
 ![Butiker och restauranger med arabiska och engelska skyltar längs en bred gata under blå himmel, en bil i körfältet.](../../apps/web/src/assets/images/inline/dearborn-warren-avenue-2012.webp "Warren Avenue i Dearborn, oktober 2012. Gatan genom stadens arabiska kvarter.")
 
-Det Israel gör i Gaza är ett folkmord, och El-Sayed kallade det så: "Om du inte kan kalla det vad det är, ett folkmord, hur ska du då kunna stå upp mot Donald Trump?"[^11] Inför primärvalet den 4 augusti lade United Democracy Project, AIPAC:s super-PAC, tiotals miljoner dollar på att stödja hans motståndare Haley Stevens och angripa honom. Han vann ändå, med omkring en procentenhet.[^12]
+Det Israel gör i Gaza är ett folkmord, och El-Sayed kallade det så under valrörelsen: "Om du inte kan kalla det vad det är, ett folkmord, hur ska du då kunna stå upp mot Donald Trump?"[^14] Inför primärvalet i augusti lade AIPAC:s super-PAC tiotals miljoner dollar på att angripa honom och stödja motståndaren Haley Stevens. Han vann med omkring en procentenhet.[^15] På valnatten i november tackade han AIPAC för att han hade fått slå dem två gånger.[^8]
 
-Det finns alltså goda skäl att glädjas. Väljarna avvisade förtalet, och den kandidat som kallade ett folkmord vid dess rätta namn vann trots pengarna som satsades mot honom.
-
-## Samma slutsats åt andra hållet
-
-Ändå finns det en frestelse i glädjen, och den är lätt att missa. Motståndarna sade att en muslim inte kunde väljas, och de som jublar svarar att en muslim just har blivit vald. Båda sidor fäster sig vid namnet, och båda ser valet som en dom över islam.
-
-Den muslimska traditionen dömer inte människor på det sättet. Profeten ﷺ sade:
-
-> Gud ser inte till era gestalter och era ägodelar, utan Han ser till era hjärtan och era gärningar.[^13]
-
-Meningen med hadithen, skriver an-Nawawī, är att det är hjärtat som räknas i allt detta.[^14] Namnet nämns inte bredvid gestalterna och ägodelarna, men också det hör till det yttre, till sådant man har fått utan att själv ha gjort något för det. En annan hadith säger samma sak om härkomsten: "Den vars gärning håller honom tillbaka, honom skyndar inte hans härkomst fram."[^15] Man ska inte förlita sig på släktens ära och fädernas förtjänst och försumma gärningen, förklarar an-Nawawī.[^16] Hadithen talar om härkomst, och att föra över den på ett namn är en analogi. Men steget är kort, för namnet är en del av arvet och ibland, som här, faderns eget.
-
-Essän "[En from människa kan vara en dålig ledare](/rosten-ar-ingen-beloning/)" har visat att inte ens fromheten ensam meriterar för ett ämbete. Ett namn meriterar ännu mindre, och det diskvalificerar lika lite.
-
-I Koranen heter det: "på ingen bärare av bördor skall läggas en annans börda", och "ingenting skall tillerkännas människan utom det som hon har eftersträvat".[^17] Ibn Kathīr läser de två leden tillsammans: så som en annans börda inte läggs på människan, får hon inte heller annan lön än den hon själv har förvärvat.[^18] Ett namn är inget man har strävat efter.
-
-Segern säger därför en del om väljarna i Michigan men ingenting om islam. ʿAlī ibn Abī Ṭālib sade: "Sanningen känns inte igen genom människor. Känn igen sanningen, så känner du igen dess folk."[^19] Islams sanning var densamma kvällen före valet och hade varit densamma om Rogers hade vunnit.
-
-Det betyder inte att El-Sayeds tro är oväsentlig, bara att det är Guds sak att bedöma den.
-
-## Det Ibrahim bad om
-
-Namnet saknar betydelse inför Gud men kan ändå få följder bland människor. I sura 60 har Ibrahim och de som följde honom just tagit avstånd från sitt folk och dess avgudar. Därefter kommer en bön:
-
-> Herre! Gör oss inte till [Ditt redskap när] Du vill sätta förnekarna av sanningen på prov! Och Herre! Förlåt oss [våra synder]! Du är den Allsmäktige, den Vise!"[^20]
-
-Qatāda förklarade vilken prövning som avses: ge dem inte övertaget över oss, så att de förleds av det och tror att de har fått övertaget för att de har rätt. Den tolkningen valde aṭ-Ṭabarī, som själv förklarar bönen så: "genom att Du ger dem makt över oss, så att de anser att de har rätt och att vi har fel". Mujāhid läste den som en bön om att inte straffas, varken genom förnekarnas händer eller med ett straff från Gud, "så att de säger: om dessa hade haft rätt hade detta inte drabbat dem".[^21]
-
-Moses folk bad med nästan samma ord (10:85). Där återger Ibn Kathīr samma förklaring efter Abū Mijlaz och Abū aḍ-Ḍuḥā: förnekarna ska inte tro att de har fått makt för att de har rätt och de troende fel.[^22] Tolkarna beskriver ett och samma tankefel. Man ser vem som har övertaget och vem som lider, och av det sluter man sig till vem som har sanningen. Den slutsatsen är prövningen, *fitna*. Bönen går ut på att det som drabbar de troende inte ska tas som bevis för att de har fel.
-
-Tolkarna talar om nederlaget, och essän "[Linné läste Guds dom i andras olyckor](/solen-morknar-for-ingen/)" har visat att en synlig olycka inte är någon dom över en människa. Steget från nederlaget till segern tar tolkarna inte själva, men skälet är deras eget: om ett nederlag inte visar att förnekarna har rätt, visar en seger inte heller att de troende har det. Den som ser valresultatet som en upprättelse för islam gör samma tankefel, bara med omvänt förtecken.
-
-Ibn Taymiyya ger bönen en vidare innebörd. Det gör han i ett avsnitt om människans egna synder, som med en god utgång kan bli en nåd också för andra, när de drar lärdom av dem. Där räknar han orden "Gud, gör mig inte till ett varnande exempel för andra" till de bästa bönerna. Bredvid dem ställer han Moses folks och Ibrahims böner och bönen i 25:74 om att bli föredömen för de gudfruktiga, och han tolkar dem så här:
-
-> gör oss till föredömen för den som följer oss och tar oss till förebild, och gör oss inte till en prövning för den som går vilse genom oss och blir olycklig.[^23]
-
-Här är faran inte längre bara att fienden får övertaget. Andra kan också gå vilse genom det den troende själv gör. Så förstådd gäller bönen varje muslim som människor lägger märke till, och den som ber den måste börja med sig själv. En muslim får ofta stå för hela sin religion, i både vänners och fienders ögon. Ett otrevligt svar i snabbköpskassan återberättas vid middagsbordet som något muslimer gör. Det kan den enskilde inte råda över, men han kan be som Ibrahim.
-
-För den muslimska läsaren är två förhållningssätt därmed uteslutna. Det ena är att göra senatorn till ett bevis för islam. Det andra är att skynda sig att ta avstånd från honom för att rentvå religionen, den dag han gör något man ogillar. I båda fallen blandas religionens anseende ihop med en politikers.
-
-## Rättvisan gäller också de egna
-
-Kravet på rättvisa gäller gentemot både vänner och motståndare:
-
-> TROENDE! Stå fasta på Guds sida som vittnen för rätt och rättvisa och låt inte avoghet mot människor förmå er att avvika från rättvisans väg. Gör rätt - det ligger gudsfruktan närmast; Gud är väl underrättad om vad ni gör.[^24]
-
-Ibn Kathīr sammanfattar: "använd rättvisan mot var och en, vare sig vän eller fiende".[^25] Mot motståndarna betyder det att förtal inte får besvaras med förtal. Mohamed är faktiskt hans namn, och det kritikerna reagerade mot var sättet att använda det. Förtalet bestod i ordet "jihadist" och de grundlösa påståendena om brödraskapet. Den som inte skiljer mellan de två sakerna är själv orättvis.
-
-Essän "[Muslimerna bad för en kristen kung](/sorgen-vid-nilen/)" har visat att väljaren ska låta sig vägledas av rättvisa och inte av samhörighet, utan undantag för de egna. Detsamma gäller när man bedömer en muslim som har blivit vald. Ibn Taymiyya påminner om att versen om avogheten uppenbarades med anledning av de troendes hat mot förnekarna, ett hat som var befallt, och att den ändå förbjöd orättvisan. Hans slutsats är:
-
-> Rättvisa är en plikt som var och en har mot var och en i varje läge, och orättvisa är förbjuden utan undantag och blir aldrig tillåten. […] Om den som hatar så som Gud befallt ändå förbjuds att vara orättvis mot den han hatar, hur är det då med den som hatar en muslim på grund av en tolkning, ett tvivel eller egen lust? Han har ännu större rätt att inte utsättas för orättvisa, utan att behandlas rättvist.[^26]
-
-Utan det kravet blir samme man en förebild den dag han gör det man väntar sig och en främling den dag han gör någon besviken. El-Sayed beskriver sig som progressiv demokrat med bakgrund i folkhälsoarbete. Han har gått till val på allmän, offentligt finansierad sjukvård, på högre skatt för de rikaste och på att få bort de stora pengarna ur politiken.[^27] Det programmet är hans eget, och religionen kan inte lastas eller berömmas för hur det går. "Var och en skall ställas till svars för vad han har gjort."[^28]
-
-## Bönen i stället för domen
-
-Mellan triumfen och avståndstagandet finns en tredje hållning med gamla anor. Al-Fuḍayl ibn ʿIyāḍ sade:
-
-> Om jag hade en bön som blev hörd skulle jag inte lägga den på någon annan än en ledare, för ledarens rättskaffenhet är ländernas och människornas rättskaffenhet.[^29]
-
-Ibn Taymiyya beskriver samma hållning hos de tidiga generationerna, bland dem al-Fuḍayl och Aḥmad ibn Ḥanbal: hade de haft en bön som blev hörd skulle de ha bett den för makthavaren.[^30] Den ledare de talade om var muslimernas härskare, och en senator i Washington är ingen sådan. Men skälet till bönen gäller också honom: den som har makt över andra har deras väl i sina händer.
-
-Här kan man fråga vad en annans bön tjänar till, om människan inte får annat än det hon själv har strävat efter. Svaret står i en hadith hos Muslim:
-
-> En muslims bön för sin broder i hans frånvaro blir hörd. Vid hans huvud står en ängel som har fått uppdraget, och varje gång han ber om gott för sin broder säger ängeln: Amen, och åt dig detsamma.[^31]
-
-Bönen för den frånvarande blir alltså hörd, och den som ber får del av samma goda. Att triumfera eller ta avstånd är bara att betrakta en annan människa. I bönen gör man däremot något själv, och det är en sådan strävan som versen talar om. Man behöver varken känna El-Sayeds hjärta eller ha godkänt hans program för att be om att han ska vara rättvis.
-
-## Var inte romarnas seger ett tecken?
-
-Mot detta kan man invända att Koranen själv låter de troende glädjas åt en seger. När perserna hade slagit romarna förutsade sura 30 att romarna skulle segra inom några få år: "Vid samma tid skall [även] de troende få glädjas åt Guds hjälp".[^32] Muslimerna ville att romarna skulle vinna, eftersom också de var skriftens folk, medan Quraysh, avgudadyrkarna i Mecka, stod på persernas sida.[^33] Några av dem slog vad med Abū Bakr om utgången, och det var innan vadslagning förbjöds. När romarna segrade antog många islam, enligt at-Tirmidhīs återgivning.[^34] Gud lovar också att ge "Våra sändebud och de troende [Vår] hjälp både i detta liv och den Dag då vittnena reser sig [för att vittna]".[^35] Är en seger då inget tecken?
-
-Inte i sig. Tecknet var att en förutsägelse i Koranen gick i uppfyllelse, och det var Guds ord Abū Bakr litade på när han slog vad. Mitt i samma vers står dessutom: "Avgörandet ligger hos Gud - så har det [alltid] varit och så skall det förbli."[^36] Om löftet i sura 40 ställer Ibn Kathīr, efter aṭ-Ṭabarī, frågan var hjälpen i detta liv fanns, när vissa profeter dödades och andra fick lämna sitt folk, som Ibrahim. Svaret är att löftet gäller somliga av dem, eller att hjälpen är vedergällningen mot förföljarna, i detta liv eller senare.[^37] Ibrahim, som bad bönen i sura 60, hörde själv till dem som fick lämna sitt folk.
-
-## Partiet, programmet och den privata tron
-
-En annan invändning kommer från motsatt håll. El-Sayed är vald för ett parti och på ett program, för att stifta lag i ett system som inte dömer efter det Gud har uppenbarat, och versen före Ibrahims bön handlar om att ta avstånd. Låter man då inte namnet betyda mer än det han faktiskt ska göra?
-
-![Senatens tomma plenisal i svartvitt, med bänkrader i halvcirkel kring talmansbordet.](../../apps/web/src/assets/images/inline/senatens-plenisal-1921.webp "Senatens plenisal, tom, i en bild publicerad 1921.")
-
-Så vore det om glädjen gällde programmet eller systemet. Men den gäller att väljarna avvisade förtalet och att den som kallade ett folkmord vid dess rätta namn vann. Vad han gör som senator återstår att se, och det får han själv svara för. Frågan om en muslim bör kandidera och stifta lag i ett sådant system är för stor för att avgöras här.
-
-Den sekulära invändningen är att det är identitetspolitik att kalla honom den förste muslimske senatorn, eftersom tron är en privatsak. Men det var inte hans anhängare som gjorde tron till en valfråga. Det gjorde de som upprepade hans mellannamn och kallade honom "jihadist", och de som sade att en muslim inte gick att välja. Att tiga om tron nu vore att låta deras bild stå oemotsagd. För den troende är religionen dessutom aldrig bara privat. Gud dömer människan efter hennes gärningar, de offentliga lika väl som de dolda.
-
-## En väljare i Hamtramck
-
-I Hamtramck sade väljaren Motahar Fadhel: "Jag är stolt över honom. Jag blir rörd."[^38] Det är ren glädje, och av den drar han inga slutsatser om islam.
+De flesta av hans väljare är inte muslimer. Jerrilyn Mathews, pensionär i Manton på landsbygden, hade haft sina tvivel. "Med tanke på vem motståndaren var tror jag att jag hade röstat på en konservburk", sade hon. Ethan Harbin, 21 år, hade röstat på Trump två år tidigare men kände sig lurad. Austin Haynes i Mason lade sin röst på Republikanerna, bland annat för att han var skeptisk till muslimer i politiken.[^16]
 
 ![Låga affärshus längs Joseph Campau Avenue i Hamtramck, med skylten Islamic Center of Hamtramck på en ljus fasad.](../../apps/web/src/assets/images/inline/hamtramck-jos-campau-2012.webp "Joseph Campau Avenue i Hamtramck, november 2012.")
 
-Den 3 januari tillträder El-Sayed. Bönen för honom är densamma som för var och en som får makt över andra: att han blir rättvis.
+## Det sjätte året
+
+Medan Profeten ﷺ ännu var kvar i Mecka blev bysantinerna besegrade av perserna. Avgudadyrkarna i staden höll på perserna, och muslimerna höll på bysantinerna, som liksom de själva hade fått en skrift. Då uppenbarades att de slagna skulle segra igen "inom några få år" och att de troende den dagen skulle "få glädjas åt Guds hjälp".[^17] Abū Bakr gick omkring i Mecka och ropade ut verserna, och några av avgudadyrkarna frågade om han ville slå vad. Det ville han, för det var innan vadslagning förbjöds. Ordet för "några få" kan på arabiska betyda allt från tre till nio, och de kom överens om sex.
+
+Sex år gick utan att något hände, och avgudadyrkarna tog hem insatsen. Under det sjunde året segrade bysantinerna. Muslimerna förebrådde Abū Bakr för att han hade nöjt sig med sex år när versen gav honom nio. Men nu hade löftet uppfyllts, och många blev muslimer.[^18]
+
+## Abrahams bön
+
+I sura 60 har Abraham just brutit med sitt folk och deras avgudar när han ber:
+
+> Herre! Gör oss inte till [Ditt redskap när] Du vill sätta förnekarna av sanningen på prov![^19]
+
+Om Gud lät förnekarna segra kunde de få för sig att det var för att de hade rätt. Så förklarades bönen av Qatāda, en lärd ur generationen efter Profetens ﷺ följeslagare.[^20] Moses folk bad med nästan samma ord när det var Farao som hade makten.[^21]
+
+Att segra är alltså inte att ha rätt, och en muslims valseger säger ingenting om vem som har rätt i tron. El-Sayed kan ställa upp igen om sex år, och skulle han förlora då är islam lika sann som förut.
+
+Ibn Taymiyya såg ännu en betydelse i bönen, att de troende inte ska göra något som får andra att gå vilse.[^22] Det kan en muslim med makt behöva be om. El-Sayed har gått till val på sjukvård åt alla och högre skatt för de rikaste, och på valnatten lovade han att också försvara reproduktiva rättigheter.[^23] Många muslimer som var stolta i november kommer att ogilla hur han röstar i vissa frågor. Andra gratulerar inte alls, eftersom en senator är med och stiftar lagar som inte utgår från det som Gud har uppenbarat. Vad det betyder för den som kandiderar, och för den som [röstar](/rosten-ar-ingen-beloning/), är de lärda oense om.
+
+![Senatens tomma plenisal i svartvitt, med bänkrader i halvcirkel kring talmansbordet.](../../apps/web/src/assets/images/inline/senatens-plenisal-1921.webp "Senatens plenisal, tom, i en bild publicerad 1921.")
+
+## En enda bön
+
+Al-Fuḍayl ibn ʿIyāḍ lär ha varit stråtrövare i sin ungdom och slutade som asket i Mecka. Kalifen Hārūn ar-Rashīd förundrade sig över hur mycket han försakade. Al-Fuḍayl svarade att kalifen försakade mer. Själv avstod han bara från det här livet, men kalifen avstod från nästa. Några pengar tog al-Fuḍayl inte emot av kalifen.[^24] Men han bad för dem som styr:
+
+> Om jag hade en bön som blev hörd skulle jag inte lägga den på någon annan än en ledare, för ledarens rättskaffenhet är ländernas och människornas rättskaffenhet.[^25]
+
+Al-Fuḍayl talade om muslimernas egna härskare, men de första muslimerna bad också för en kristen kung. De hade flytt till Abessinien, där ingen blev förtryckt, och när en annan man ville ta tronen [bad de för kungen](/sorgen-vid-nilen/).[^26]
+
+## Sidan 441
+
+Den 3 januari ska El-Sayed svära eden inför Vance, som under valrörelsen kallade honom "en mycket, mycket ond människa". "Han kan avsky mig, och ändå måste han svära in mig", säger El-Sayed.[^27]
+
+![Kapitoliums senatsflygel i Washington, en vit fasad med korintiska kolonner och en bred trappa under klarblå himmel.](../../apps/web/src/assets/images/inline/capitolium-senatsflygeln-2024.webp "Senatsflygeln på Kapitolium i Washington, september 2024. Här tillträder han den 3 januari.")
+
+Till ceremonin har han valt en Koran som tillhör University of Michigan, där han en gång höll sitt tal. Den trycktes i Springfield, Massachusetts, 1806 och hör till den första upplaga av Koranen som gavs ut i USA. År 1821 stod den i bokhyllan hos prästen John Monteith, universitetets förste rektor.[^28] Nättidskriften The Federalist har redan protesterat mot valet av bok och menar att landets grundare visste att islam var oförenlig med republiken. En av grundarna, John Adams, ägde samma upplaga.[^29]
+
+Texten är översatt till engelska från franska, och förordet är inte vänligt. Där kallas Koranen för Profetens ﷺ eget påhitt, och läsaren försäkras att kunskapen om vad som står i den "kommer att göra den lagen föraktlig".[^30] El-Sayed tycker om utgåvan just för att den är på engelska. Där står vad han tror på, säger han, "och vem som helst kan gå och titta".[^31]
+
+På sidan 441 finns ett stycke ur sura 53. I Bernströms översättning heter det att "på ingen bärare av bördor skall läggas en annans börda" och att "ingenting skall tillerkännas människan utom det som hon har eftersträvat".[^32]
 
 ---
 
-[^1]: Bridge Michigan, "Abdul El-Sayed beats Mike Rogers in US Senate race: 'Michigan, we did it'", 4 november 2026. Där återges också AP:s besked klockan 2.27 och att han ledde med nästan sex procentenheter när 85 procent av rösterna var räknade. På engelska: "Michigan, we did it." Översättningarna från engelska är gjorda för den här texten. Bilden överst: Conlan Houston, Michigan Technological University, [22 oktober 2025](https://commons.wikimedia.org/wiki/File:Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_3.jpg), licens [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilderna i texten: Kenneth C. Zirkel, [porträtt 2025](https://commons.wikimedia.org/wiki/File:Abdul_El-Sayed.jpg), licens [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); ʿAmr ibn Kulthūm, [Warren Avenue i Dearborn, 25 oktober 2012](https://commons.wikimedia.org/wiki/File:%D8%B4%D8%A7%D8%B1%D8%B9_%D9%88%D9%88%D8%B1%D9%86_%D9%81%D9%8A_%D8%AF%D9%8A%D8%B1%D8%A8%D9%88%D8%B1%D9%86.jpg), licens [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/); Andrew Jameson, [Joseph Campau Avenue i Hamtramck, 4 november 2012](https://commons.wikimedia.org/wiki/File:Jos_Campau_N_of_Caniff_-_Hamtramck_MI.JPG), licens [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); Bernini123, [senatsflygeln på Kapitolium, september 2024](https://commons.wikimedia.org/wiki/File:Facade_of_Senate_chamber.jpg), fri från upphovsrätt (CC0); Harris & Ewing, [senatens plenisal, publicerad 1921](https://commons.wikimedia.org/wiki/File:Collier%27s_1921_United_States_of_America_-_Senate_Chamber.jpg), fri från upphovsrätt. Samtliga via Wikimedia Commons; bilden överst och bilderna från 2025, Dearborn och 2024 är beskurna.
-[^2]: De preliminära siffrorna på morgonen den 4 november, när 91 procent av rösterna var räknade, var 53,9 mot 44,2 procent: Yahoo News, "Michigan voters reflect on historic El-Sayed win: 'A proud moment'", 4 november 2026. Att han är den förste muslim som har valts till senaten anger Associated Press enligt Time och Bridge Michigan. Att han aldrig har haft ett valt ämbete anger Bridge Michigan. Tillträdet den 3 januari 2027 anges av Al Jazeera, "'Rejecting hate': Abdul El-Sayed wins Senate seat despite racist attacks", 4 november 2026.
-[^3]: Time, "Abdul El-Sayed Wins Michigan Senate Race, Making History as First Muslim Senator", 3–4 november 2026. På engelska: "I don't know if you saw my name. It's not going to work out for me."
-[^4]: Time, samma artikel.
-[^5]: Al Jazeera, samma artikel.
-[^6]: Bridge Michigan; Time, som kallar både Rogers och Trumps anklagelser om band till brödraskapet grundlösa.
-[^7]: Yahoo News, samma artikel. På engelska: "There's been a lot blatant Islamophobia that is going around."
-[^8]: Time, utskrift av segertalet. På engelska: "They told us that someone with a name and my story, a Muslim, was unelectable". Meningen fortsätter: "let alone in a statewide Senate race in Michigan".
-[^9]: Valdeltagandet och köerna enligt Al Jazeera, de inofficiella siffrorna för Dearborn och Dearborn Heights enligt Yahoo News.
-[^10]: Al Jazeera. På engelska: "This change also includes a rejection of hate in politics, especially anti-Muslim hate."
-[^11]: Time. På engelska: "If you can't call it what it is, which is a genocide, then how are you going to stand up to Donald Trump?" Att Israel begår folkmord i Gaza har Amnesty International (5 december 2024), B'Tselem och Physicians for Human Rights Israel (28 juli 2025), International Association of Genocide Scholars (31 augusti 2025) och FN:s undersökningskommission (16 september 2025) var för sig slagit fast. Målet vid Internationella domstolen pågår.
-[^12]: JNS, "AIPAC super PAC spent almost $25 million to help Stevens beat El-Sayed in Michigan", 23 juli 2026, anger 24,7 miljoner dollar i oberoende utgifter fram till tisdagen samma vecka. Al Jazeera anger över 30 miljoner dollar.
-[^13]: Ṣaḥīḥ Muslim, Kitāb al-birr wa-ṣ-ṣila wa-l-ādāb, nr 2564, genom Abū Hurayra. Översättningarna från arabiska är gjorda för den här texten.
-[^14]: an-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 16:121, där det också sägs att Guds seende omfattar allt.
-[^15]: Ṣaḥīḥ Muslim, Kitāb adh-dhikr wa-d-duʿāʾ wa-t-tawba wa-l-istighfār, nr 2699, genom Abū Hurayra. Meningen avslutar en längre hadith.
-[^16]: an-Nawawī, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 17:21–22.
-[^17]: Koranen 6:164; 53:38–39.
-[^18]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 7:465.
-[^19]: Ibn al-Jawzī, *Talbīs Iblīs* 1:74. Samma ord finns hos al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 1:340.
-[^20]: Koranen 60:5.
-[^21]: Qatāda och Mujāhid återges hos Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 8:87–88. Han anger också att Ibn Jarīr (aṭ-Ṭabarī) valde Qatādas tolkning, att aḍ-Ḍaḥḥāk sade detsamma som Mujāhid och att Ibn ʿAbbās läste bönen som: ge dem inte makt över oss, så att de förleder oss. Aṭ-Ṭabarīs egen förklaring står i *Jāmiʿ al-bayān*, i kommentaren till 60:5, där han tillägger att tolkarna har sagt detsamma. Hos al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 18:57, står huvudläsningen utan namn: fienden ska inte få övertaget, så att de tror att de har rätt och förleds av det.
-[^22]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 4:288–289, om Koranen 10:85.
-[^23]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 14:306–307. Han anför bönen om att inte bli ett varnande exempel som en av de bästa böner, inte som en hadith. En parallell, där 60:5 inte anförs, finns i 8:210.
-[^24]: Koranen 5:8.
-[^25]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 3:62.
-[^26]: Ibn Taymiyya, *Minhāj as-sunna an-nabawiyya* 5:126–127.
-[^27]: Time; Bridge Michigan, 4 november 2026.
-[^28]: Koranen 74:38.
-[^29]: adh-Dhahabī, *Siyar aʿlām an-nubalāʾ* 7:400–401, efter ʿAbd aṣ-Ṣamad ibn Yazīd. Ordet *imām* betyder här den som styr. Ibn Kathīr återger yttrandet med en annan lydelse i *al-Bidāya wa-n-nihāya* 10:215: "Om jag hade en bön som blev hörd skulle jag lägga den på imamen, för genom honom blir folket rättskaffens. När han är rättskaffens är människorna och länderna trygga."
-[^30]: Ibn Taymiyya, *as-Siyāsa ash-sharʿiyya* 1:136–137. Ordet han använder är *as-sulṭān*, makthavaren.
-[^31]: Ṣaḥīḥ Muslim, Kitāb adh-dhikr wa-d-duʿāʾ wa-t-tawba wa-l-istighfār, nr 2733, genom Abū ad-Dardāʾ; jfr nr 2732. Bön betyder här *duʿāʾ*, åkallan. Ibn Kathīr skriver i kommentaren till 53:39 att det råder enighet om att åkallan och allmosan når fram (*Tafsīr* 7:465). Han talar där om de döda, och det som når en död når en levande så mycket mer.
-[^32]: Koranen 30:4–5.
-[^33]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 6:299. Jfr 6:304, där han skriver att de troende gladdes eftersom romarna "i stort sett är ett skriftens folk" och därför stod dem närmare än mazdaiterna.
-[^34]: at-Tirmidhī, *Sunan*, Kitāb tafsīr al-Qurʾān, nr 3194, genom Niyār ibn Mukram al-Aslamī. At-Tirmidhī graderar den: ḥasan ṣaḥīḥ gharīb. Där anmärks att vadet ingicks före förbudet mot vadslagning.
-[^35]: Koranen 40:51.
-[^36]: Koranen 30:4.
-[^37]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 7:150, efter Ibn Jarīr (aṭ-Ṭabarī).
-[^38]: Yahoo News, "Michigan voters reflect on historic El-Sayed win: 'A proud moment'", 4 november 2026. På engelska: "I feel proud of him. I feel emotional."
+[^1]: Time, "Abdul El-Sayed Wins Michigan Senate Race, Making History as First Muslim Senator", 3–4 november 2026. På engelska: "I don't know if you saw my name. It's not going to work out for me." Clintons fråga om läkarstudierna återges i Fortune, 5 november 2026.
+[^2]: Time, samma artikel.
+[^3]: Al Jazeera, "'Rejecting hate': Abdul El-Sayed wins Senate seat despite racist attacks", 4 november 2026.
+[^4]: Time, som kallar anklagelserna grundlösa, och Bridge Michigan, "Abdul El-Sayed beats Mike Rogers in US Senate race: 'Michigan, we did it'", 4 november 2026.
+[^5]: CBS News Detroit, "Asked about Muslim Brotherhood, Abdul El-Sayed tells man 'it's you who needs to understand the Constitution'", oktober 2026. På engelska: "I'm not running to be a Muslim senator. I'm running for U.S. Senate and happen to be Muslim."
+[^6]: Det fastställda resultatet enligt "El-Sayed Chooses 1806 Quran for Senate Swearing-In", Newsmax via Yahoo News, december 2026.
+[^7]: Bridge Michigan, 4 november 2026.
+[^8]: CBS News Detroit, "From 'inshallah' to 'alhamdulillah': Abdul El-Sayed celebrates historic Michigan Senate win in victory speech", 4 november 2026, med utskrift av talet. På engelska: "For the right-wing ops, that just means 'praise be to God,' OK?"
+[^9]: Så sade han i segertalet: "They told us that someone with a name and my story, a Muslim, was unelectable, let alone in a statewide Senate race in Michigan." Utskrift i Time.
+[^10]: Al Jazeera, "Abdul El-Sayed uses speech to talk about Muslim faith and American identity", 6 september 2026. På engelska: "Michiganders don't care how you pray. They care what you pray for and what you hope for."
+[^11]: Köerna enligt Al Jazeera, de inofficiella siffrorna enligt Yahoo News, 4 november 2026.
+[^12]: Al Jazeera, 4 november 2026.
+[^13]: Yahoo News, 4 november 2026. På engelska: "I feel proud of him. I feel emotional."
+[^14]: Time. På engelska: "If you can't call it what it is, which is a genocide, then how are you going to stand up to Donald Trump?" Att Israel begår folkmord i Gaza har Amnesty International (5 december 2024), B'Tselem och Physicians for Human Rights Israel (28 juli 2025), International Association of Genocide Scholars (31 augusti 2025) och FN:s undersökningskommission (16 september 2025) var för sig slagit fast. Målet vid Internationella domstolen pågår.
+[^15]: JNS, "AIPAC super PAC spent almost $25 million to help Stevens beat El-Sayed in Michigan", 23 juli 2026, anger 24,7 miljoner dollar i oberoende utgifter fram till tisdagen samma vecka. Al Jazeera anger över 30 miljoner dollar.
+[^16]: Lauren Gibbons i Bridge Michigan, 4 november 2026. På engelska säger Mathews: "Considering who the opposition was, I think I'd have voted for a tin can." Översättningarna från engelska är gjorda för den här texten. Bilden överst: Conlan Houston, Michigan Technological University, [22 oktober 2025](https://commons.wikimedia.org/wiki/File:Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_3.jpg), licens [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilderna i texten: Kenneth C. Zirkel, [porträtt 2025](https://commons.wikimedia.org/wiki/File:Abdul_El-Sayed.jpg), licens [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); ʿAmr ibn Kulthūm, [Warren Avenue i Dearborn, 25 oktober 2012](https://commons.wikimedia.org/wiki/File:%D8%B4%D8%A7%D8%B1%D8%B9_%D9%88%D9%88%D8%B1%D9%86_%D9%81%D9%8A_%D8%AF%D9%8A%D8%B1%D8%A8%D9%88%D8%B1%D9%86.jpg), licens [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/); Andrew Jameson, [Joseph Campau Avenue i Hamtramck, 4 november 2012](https://commons.wikimedia.org/wiki/File:Jos_Campau_N_of_Caniff_-_Hamtramck_MI.JPG), licens [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); Bernini123, [senatsflygeln på Kapitolium, september 2024](https://commons.wikimedia.org/wiki/File:Facade_of_Senate_chamber.jpg), fri från upphovsrätt (CC0); Harris & Ewing, [senatens plenisal, publicerad 1921](https://commons.wikimedia.org/wiki/File:Collier%27s_1921_United_States_of_America_-_Senate_Chamber.jpg), fri från upphovsrätt. Samtliga via Wikimedia Commons; bilden överst och bilderna från 2025, Dearborn och 2024 är beskurna.
+[^17]: Koranen, al-Rum 30:4–5.
+[^18]: al-Tirmidhī, *Sunan* 5:344–345, nr 3194, genom Niyār ibn Mukram al-Aslamī. Al-Tirmidhī graderar den: ḥasan ṣaḥīḥ gharīb. I andra versioner av berättelsen är årtalen och insatsen andra, se Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 6:298–300.
+[^19]: Koranen, al-Mumtahana 60:5.
+[^20]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 8:88. Han anger att al-Ṭabarī valde Qatādas förklaring. Mujāhid läste bönen som en bön om att inte straffas, "så att de säger: om dessa hade haft rätt hade detta inte drabbat dem".
+[^21]: Koranen, Yunus 10:85. Ibn Kathīr återger samma förklaring där, *Tafsīr al-Qurʾān al-ʿaẓīm* 4:288–289.
+[^22]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 14:307. Översättningarna från arabiska är gjorda för den här texten.
+[^23]: Programmet återges i Time och Bridge Michigan, 4 november 2026. De reproduktiva rättigheterna nämnde han i segertalet, enligt CBS News Detroits utskrift.
+[^24]: Ibn Kathīr, *al-Bidāya wa-l-Nihāya* 10:214–215.
+[^25]: al-Dhahabī, *Siyar aʿlām an-nubalāʾ* 7:400–401, efter ʿAbd aṣ-Ṣamad ibn Yazīd. Ordet *imām* betyder här den som styr. Ibn Kathīr återger yttrandet med en annan lydelse i *al-Bidāya wa-l-Nihāya* 10:215: "Om jag hade en bön som blev hörd skulle jag lägga den på imamen, för genom honom blir folket rättskaffens. När han är rättskaffens är människorna och länderna trygga."
+[^26]: Umm Salamas berättelse om flykten till Abessinien, efter Ibn Isḥāq, i Aḥmad ibn Ḥanbals *Musnad*.
+[^27]: "El-Sayed brushes off Vance attacks, says 'he has to swear me in' regardless of feud", Fox News via Yahoo News, december 2026. På engelska: "He can hate my guts, and he has to swear me in."
+[^28]: "Senator-elect Abdul El-Sayed to take oath on Michigan's oldest known Quran", Michigan Public, 7 december 2026.
+[^29]: Brianna Lyman, "El-Sayed Will Swear On Quran, Which Demands State-Enforced Religion", The Federalist, 22 december 2026. John Adams exemplar finns i Boston Public Library, inskannat hos Internet Archive.
+[^30]: "To the Reader", i *The Koran, commonly called the Alcoran of Mahomet* (Springfield 1806), s. iv. På engelska: "the knowledge of what is contained in this book, will render that law contemptible."
+[^31]: Fox 2 Detroit, "Abdul El-Sayed to be sworn in as first Muslim US Senator using Michigan's oldest Quran", december 2026. På engelska: "here are the set of beliefs that I have and anybody can go and take a look at it."
+[^32]: Koranen, al-Najm 53:38–39. Sidan är angiven efter upplagan från 1806.

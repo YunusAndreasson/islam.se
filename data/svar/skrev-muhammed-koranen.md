@@ -3,7 +3,7 @@ title: "Skrev Muhammed Koranen själv? Vad islam säger"
 question: "Skrev Muhammed Koranen själv?"
 description: "Kunde profeten Muhammed läsa och skriva, vilka tecknade ned verserna och när samlades Koranen till en bok? Så svarar islam."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-10-30T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "skrev Muhammed Koranen själv"
   - "vem skrev Koranen"
@@ -15,32 +15,45 @@ keywords:
   - "hur uppenbarades Koranen"
 faq:
   - q: "Kunde profeten Muhammed läsa och skriva?"
-    a: "Nej. Koranen kallar honom uttryckligen den olärde (ummī) profeten (7:157), och därför kan texten enligt islam inte vara hans eget verk."
+    a: "Nej. Koranen kallar honom den olärde Profeten (7:157), och i en annan vers står det att han aldrig hade läst ur någon helig skrift eller skrivit av den (29:48)."
   - q: "Vem skrev ner Koranen?"
-    a: "Särskilda skrivare, kuttāb al-waḥy, bland dem Zayd ibn Thābit, tecknade ned verserna. Materialet samlades till en bok under kaliferna Abu Bakr och Uthman."
+    a: "Skrivare som Muhammed hade utsett, bland dem Zayd ibn Thābit. De tecknade ned verserna efter hans diktamen, och efter hans död samlades bladen till en bok."
   - q: "När skrevs Koranen?"
-    a: "Koranen tecknades ned medan den uppenbarades, under omkring 23 år från år 610 till profetens död 632. Kalifen Abu Bakr lät samla materialet till en bok omkring år 633, och omkring år 650 lät kalifen Uthman fastställa den enhetliga text som läses i dag."
+    a: "Mellan år 610 och Muhammeds död 632. Kalifen Abu Bakr lät samla allt i en bok omkring år 633, och omkring år 650 lät kalifen Uthman göra de avskrifter som dagens Koraner följer."
   - q: "Hur tog profeten emot Koranen?"
-    a: "Genom ängeln Jibril (Gabriel), som under tjugotre år från omkring år 610 förmedlade Guds ord till honom, med början i grottan Hira utanför Mecka."
+    a: "Ängeln Jibrīl (Gabriel) läste upp orden för honom. Det började i grottan Hira utanför Mecka omkring år 610 och pågick i ungefär tjugotre år."
   - q: "Är Koranen Guds ord eller Muhammeds?"
-    a: "Enligt islam är den ordagrant Guds tal (kalām Allāh). Profeten var budbärare och mottagare av budskapet, inte dess författare."
+    a: "Enligt islam är varje ord Guds. Muhammed tog emot texten och förde den vidare utan att ändra något. Hans egna uttalanden finns samlade för sig och kallas hadither."
   - q: "Har Koranen ändrats sedan profetens tid?"
-    a: "Nej, enligt islam är texten oförändrad. Gud lovar själv att bevara den (15:9), och miljontals muslimer kan hela Koranen utantill."
+    a: "Nej, inte enligt muslimsk tro. Gud lovar i Koranen att själv vaka över texten (15:9), och i varje generation har många lärt sig den utantill."
 sources:
   - name: "Koranen 2:23"
     url: "https://quran.com/2/23?translations=48"
   - name: "Koranen 7:157"
     url: "https://quran.com/7/157?translations=48"
+  - name: "Koranen 10:15"
+    url: "https://quran.com/10/15?translations=48"
   - name: "Koranen 15:9"
     url: "https://quran.com/15/9?translations=48"
   - name: "Koranen 16:103"
     url: "https://quran.com/16/103?translations=48"
   - name: "Koranen 29:48"
     url: "https://quran.com/29/48?translations=48"
-  - name: "Koranen 53:3–4"
-    url: "https://quran.com/53/3-4?translations=48"
+  - name: "Koranen 80:1–10"
+    url: "https://quran.com/80/1-10?translations=48"
+  - name: "Sahīh al-Bukhārī 2"
+    url: "https://sunnah.com/bukhari:2"
   - name: "Sahīh al-Bukhārī 3"
     url: "https://sunnah.com/bukhari:3"
+  - name: "Sahīh al-Bukhārī 4998"
+    url: "https://sunnah.com/bukhari:4998"
+  - name: "Sahīh Muslim 1783"
+    url: "https://sunnah.com/muslim:1783"
+  - name: "Sahīh Muslim 3004"
+    url: "https://sunnah.com/muslim:3004"
+  - name: "Musnad Ahmad 399"
+  - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 4:603–604 (till 16:103)"
+  - name: "an-Nawawī, al-Minhāj (kommentaren till Sahīh Muslim) 18:130"
   - name: "al-ibadah.com – Sändebuden (troslära)"
     url: "https://al-ibadah.com/troslara/sandebuden/"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Vem skrev Koranen?"
@@ -58,39 +71,46 @@ essays:
   - "poesins-kapitulation"
 ---
 
-**Nej, profeten Muhammed skrev inte Koranen.** Enligt islam är Koranen Guds eget tal (*kalām Allāh*), ordagrant uppenbarat för Muhammed genom ängeln Jibril (Gabriel) under tjugotre år.
+**Nej, säger muslimer. Koranen är Guds ord, som ängeln Jibrīl (Gabriel) läste upp för Muhammed och som han förde vidare utan att ändra något.** Han skrev inte ned den heller. Det gjorde andra åt honom, eftersom han inte kunde läsa och skriva.
 
 ## Vem är då Koranens upphovsman enligt islam?
 
-Koranen (av arabiskans *qurʾān*, "recitation" eller "uppläsning") är enligt islam Guds oskapade tal. Den uppenbarades för profeten Muhammed genom ängeln Jibril, med början i grottan Hira utanför Mecka omkring år 610. Under tjugotre år tog profeten emot budskapet, *āya* för *āya*, och reciterade det för sina följeslagare. Texten omfattar 114 *suror* (kapitel). I den klassiska traditionen, *ahl as-sunna*, är detta en grundpelare: Koranen är *kalām Allāh*, Guds tal, och inget människoverk. Profetens uppgift var att förmedla ordet oförvanskat, utan att forma det, redigera det eller lägga till något eget.
+I Koranen är det Gud som talar, ofta i vi-form, och Muhammed är en av dem som blir tilltalade. Många verser börjar med uppmaningen "Säg", och också det ordet läste han upp för andra. Ordet *qurʾān* betyder just uppläsning.
+
+En av hans följeslagare undrade hur det gick till. Ibland kom ängeln till honom som en man och talade, svarade Muhammed. Andra gånger kom orden som klangen av en klocka, och det var svårast. Hans hustru Aisha såg hur svetten rann från hans panna, fast det var en kall dag (Sahīh al-Bukhārī 2).
 
 ## Kunde profeten Muhammed läsa och skriva?
 
-Nej. Koranen beskriver honom uttryckligen som *ummī*, "den olärde Profeten" (7:157), en man som varken kunde läsa eller skriva. Det bekräftas av den mest berömda berättelsen om uppenbarelsens början. När Jibril första gången kom till honom i grottan Hira befallde ängeln "Läs!" (*iqraʾ*), och Muhammed svarade: "Jag kan inte läsa" (Sahīh al-Bukhārī 3). Därför är det enligt islam ohållbart att påstå att han skulle ha skrivit boken själv. Koranen drar samma slutsats:
+Koranen kallar honom "den olärde Profeten" (7:157). När Jibrīl kom till honom första gången och sade åt honom att läsa svarade han att han inte kunde (Sahīh al-Bukhārī 3).
+
+Det märktes också långt senare, när muslimerna slöt fred med Mecka. ʿAlī, som skrev ned avtalet, kallade Muhammed för Guds sändebud i texten. Meckaborna ville ha bort de orden, men ʿAlī vägrade. Muhammed fick be honom peka på stället och suddade ut dem själv (Sahīh Muslim 1783).
+
+Redan då fanns det de som trodde att Muhammed hade skrivit Koranen själv. En vers som är riktad till honom svarar på det:
 
 > Du har aldrig läst upp [något ur en] uppenbarad Skrift innan denna [uppenbarades för dig]; inte heller har du egenhändigt skrivit ned något [ur en Skrift]; annars kunde de som ifrågasätter [uppenbarelsens sanning] haft fog för sina tvivel.
 > — Koranen 29:48
 
-Att en man som aldrig lärt sig skriva framförde arabiskans oöverträffade mästerverk räknas i islam som ett av bevisen för att texten kommer från Gud.
-
 ## Hittade inte profeten bara på Koranen själv?
 
-Invändningen är lika gammal som uppenbarelsen. Redan profetens motståndare i Mecka påstod att "det är bara en människa som lär honom denna [Koran]", vilket Koranen tillbakavisar (16:103). Koranen säger också att det Muhammed förkunnar inte är hans eget:
+Det trodde många i Mecka. Några påstod att Muhammed hade lärt sig allt av en ung kristen slav som sålde varor nära Kaba och som han brukade prata med. Koranen svarar att slaven talar ett främmande språk, medan texten är på ren arabiska (16:103; Ibn Kathir 4:603–604). Andra bad Muhammed att byta ut det som de inte tyckte om. Då fick han detta svar att ge dem:
 
-> och han talar inte av egen drift – nej, [det är] uppenbarelsens ord,
-> — Koranen 53:3–4
+> Det tillkommer inte mig att ändra denna [text] efter mitt huvud. Jag följer bara vad som uppenbaras för mig.
+> — Koranen 10:15
 
-Tvivlarna får dessutom en öppen utmaning, *tahaddī*: den som tror att en människa har författat Koranen uppmanas att frambringa en enda *sura* av samma slag (2:23). Profetens egna ord i *sunna* och hadith skiljer sig också märkbart i stil från Koranen, och de två har aldrig blandats samman. Om en människa hade hittat på Koranen skulle en annan ha kunnat göra likadant, men på fjorton sekler har ingen lyckats.
+Muslimer brukar också peka på att Muhammed själv får kritik i Koranen. En gång satt han och talade med en av stadens mäktiga män när en blind man kom fram och ville lära sig något. Muhammed vände sig bort från honom, och det förebrås han för i början av sura 80. Något sådant, menar de, skulle han knappast ha skrivit om sig själv.
+
+Koranen uppmanar själv den som tvivlar att försöka skriva en enda sura av samma slag (2:23), och enligt muslimer har ingen klarat det. Historiker som inte är muslimer utgår i allmänhet från att Koranen är skriven av människor.
 
 ## Hur bevarades Koranen om profeten inte skrev den?
 
-Den bevarades både i minnet och i skrift. Följeslagarna lärde sig verserna utantill allteftersom de uppenbarades. De som kan hela Koranen utantill kallas *huffāz* och räknas i dag i miljontal. Profeten utsåg också särskilda skrivare, *kuttāb al-wahy*, bland dem Zayd ibn Thābit, som tecknade ned orden på palmblad, läderbitar och ben och fick exakt besked om var varje vers hörde hemma. Efter profetens död samlades materialet till en bok under kalifen Abu Bakr, och under Uthman ibn Affan fastställdes texten i ett enhetligt exemplar, *mushaf*. I Koranen lovar Gud själv att vaka över den:
-
-> Det är Vi som har uppenbarat denna Koran steg för steg och Vi skall helt visst slå vakt om den!
-> — Koranen 15:9
+Koranens 114 suror, eller kapitel, kom bit för bit under omkring tjugotre år. När nya verser hade kommit kallade Muhammed på någon av sina skrivare och sade i vilken sura de skulle stå (Musnad Ahmad 399). En av dem var Zayd ibn Thābit. De skrev på palmblad, skinn och ben. Många lärde sig också verserna utantill, och varje ramadan gick Muhammed igenom hela texten med ängeln, det sista året två gånger (Sahīh al-Bukhārī 4998).
 
 ![Ett ljust, platt ben format som ett blad, med rader av handskriven arabisk text i svart bläck.](../../apps/web/src/assets/images/inline/al-fatiha-pa-kamelskulderblad.webp "Al-Fātiha skriven med svart bläck på skulderbladet av en kamel, 1800-talet. Ben var ett av de underlag som de första skrivarna använde när uppenbarelsen tecknades ned. Princeton University Library.")
 
+I svaret om [Koranen](/svar/vad-ar-koranen/) står det hur bladen samlades till en bok efter hans död.
+
 ## Varför spelar det någon roll vem som skrev Koranen?
 
-Frågan rör själva grunden för islam. För världens omkring två miljarder muslimer står och faller tron med att Koranen är Guds ord och inte en människas. Om den vore Muhammeds verk skulle den vara mänsklig litteratur och ingen uppenbarelse. Det hänger också ihop med *tawhīd*, Guds absoluta enhet. Vägledningen kommer bara från Gud, och profeten är hans tjänare och sändebud, inte medförfattare.
+Enligt den klassiska läran är Koranen Guds eget tal och inte något som har skapats. Ingen kan då ändra orden, och därför läser muslimer dem på arabiska i bönen var de än bor. En översättning räknas som en förklaring av Koranen.
+
+Vad Muhammed själv sade finns i andra böcker, hadithsamlingarna. En tid förbjöd han sina följeslagare att skriva ned något annat än Koranen (Sahīh Muslim 3004), enligt många lärda för att hans egna ord inte skulle blandas ihop med Koranens.

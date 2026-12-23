@@ -1,83 +1,76 @@
 ---
 title: "Swedenborg sökte själen med skalpell"
 publishedAt: "2026-03-14T12:00:00.000Z"
-wordCount: 1094
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1270
 qualityScore: 8.9
-description: "Swedenborg var hundra år före sin tid när han kartlade hjärnan, men själen hittade han aldrig. Koranen skiljer i en halv vers mellan skapelsen och befallningen, och själen hör till befallningen."
+description: "Han lät andra skära och räknade ändå ut hur hjärnbarken är ordnad. Närmast själen trodde sig Swedenborg ha kommit i en vätska. Ibn Qayyim al-Jawziyya hade beskrivit själen långt tidigare, ur andra källor."
 audioFile: "det-han-letade-efter.mp3"
 audioDuration: 452
 imageAlt: "Den åttkantiga anatomiska teatern sedd uppifrån. Branta läktare av trä med svarvade räcken sluter sig i ringar ned mot ett litet dissektionsbord, där en pojke i röd jacka står med händerna mot bordsskivan och ser rakt upp."
 imageCaption: "Anatomiska teatern i Gustavianum i Uppsala, byggd på 1660-talet för offentliga dissektioner. Illustration."
 category: "Livsfrågor"
 ---
-Snitten var felfria när Emanuel Swedenborg på 1740-talet böjde sig över öppnade skallar med en kartografs tålamod och en ingenjörs blick. Han betraktade hjärnan som hans samtida betraktade urverk. Varje del hade en uppgift, och uppgiften kunde avläsas ur formen. Med den principen lokaliserade han motoriska centra hundra år före sin tid, tillskrev cerebrospinalvätskan en roll som ingen annan anade och knöt hjärnbarkens regioner till bestämda förmågor med en precision som inte skulle överträffas förrän långt in på 1800-talet.[^1]
+En natt i oktober 1744 drömde Emanuel Swedenborg i London att en stor hund, som han trodde var bunden, flög på honom och bet honom i benet. Han skrev ned drömmen och visste genast vad den kom sig av. Dagen före hade han suttit i läkarnas kollegium och hört en oration, och i tankarna hade han förhävt sig och väntat att "de skulle nemna mig, som den som förstod anatomien betre".[^1] Han blev inte nämnd.
 
-Under varje lager fanns ett nytt. Hjärnhinnor, bark, vit substans och ventriklar gick att benämna, rita av och ordna i tabeller. Men det Swedenborg egentligen sökte var den punkt i vävnaden där materia övergår i upplevelse och kött blir medvetande. Den fann han aldrig.
+Det var ingen orimlig tanke. Swedenborg, som var assessor i Bergskollegiet, hade gett ut två band om blodet, hjärtat och hjärnan och var nu mitt uppe i ett verk som var planerat till sjutton delar. I förordet hade han talat om vart det skulle leda. Han tänkte inte unna sig någon vila, skrev han, förrän han hade tagit sig genom hela kroppens rike ända fram till själen.[^2]
 
-## Mekanikern bakom mekanismen
+## Andras skalpeller
 
-Ett och ett halvt sekel senare förde tvivlet Strindberg till samma gräns. I *Inferno* skriver han:
+Skalpellen fick för det mesta någon annan hålla i. I sitt första stora verk om kroppen, *Oeconomia regni animalis* (1740–41), förklarar Swedenborg varför. När han själv hade upptäckt något som ingen hade sett före honom blev han blind för vad andra hade funnit. Han byggde hela resonemanget på det egna fyndet och såg bekräftelser där det inte fanns några. Han misstänkte att det var egenkärleken. Därför lade han undan sina instrument och bestämde sig för att lita till andras undersökningar hellre än till sina egna.[^3]
 
-> Hemmastadd i naturvetenskaperna sedan barndomen, sedermera anhängare av Darwin, hade jag upptäckt det otillfredsställande i denna naturvetenskapliga metod, som erkände världsalltets förträffliga mekanism utan att medgiva tillvaron av mekanikern.[^2]
+Det gick förvånansvärt bra. Ur sjukdomsfall, obduktioner och en fransk anatoms beskrivningar av nervbanorna slöt han sig till att kroppens viljestyrda rörelser utgår från hjärnbarken, och att de är ordnade upp och ned: fotsulorna hör till de översta delarna, bålen till de mellersta och ansiktet till de nedersta.[^4] Det stämmer. De första försöken som visade att en retning på bestämda ställen i barken får bestämda muskler att röra sig gjordes 1870, på hundar,[^5] och då hade Swedenborgs handskrift om hjärnan legat otryckt i över hundra år.
 
-Swedenborg hade med sina snitt blottlagt mekanismen utan att finna mekanikern, och Strindberg satte ord på det under sin kris. Allt gick att beskriva utom det medvetande som gör beskrivningen. Varje kugghjul syntes, men inte handen som vrider dem.
+## Den finaste vätskan
 
-David Chalmers gav 1995 problemet namnet *the hard problem of consciousness*.[^3] Till *easy problems* räknade han hur hjärnan bearbetar sinnesintryck, reglerar känslor och lagrar minnen, uppgifter som är svåra men i grunden går att lösa med befintliga verktyg. Det svåra problemet är varför det över huvud taget känns på något sätt att vara den man är.
+Närmast själen trodde han sig ha kommit i en vätska. Tidens anatomer räknade med livsandar, *spiritus animales*, något oändligt fint som avskildes ur blodet i hjärnan och rann genom nervernas tunnaste trådar. De lärda kallar dem själens sändebud, påpekade Swedenborg, men ingen har vågat kalla dem själen. Han vågade nästan. Stämmer vätskans egenskaper med själens får man godta den som själen, skrev han, och annars får man förkasta den.[^6]
 
-Det går att i detalj beskriva vad som händer i synbarken när någon ser rött: vilka neuroner som aktiveras, vilka signaler som sänds och vilken region som svarar. Hela den fysiska kedjan kan beskrivas. Men den förklarar inte varför rött ser ut som rött, eller varför det alls känns som något att se det. Det inre perspektivet dyker aldrig upp bland data, hur fullständiga de än blir. Mer kunskap av samma slag hjälper inte, eftersom det är ett annat slags kunskap som saknas.
+En egenskap ville inte stämma. Hur skulle en vätska som bildas ur blodet, om än aldrig så fin, kunna vara odödlig? Han prövade det ena svaret efter det andra, medgav till slut att han hade haft för bråttom och bestämde sig för att gå igenom kroppen utifrån och in. Det blev buken, bröstet och huden, sedan känseln och smaken. Det tredje bandet av det nya verket kom 1745, och fler trycktes aldrig medan han levde.[^2]
 
-## Frågan om själen
+I dag går det att följa ljuset från en röd ros genom ögat till synbarken och tala om vilka nervceller som svarar. Varför det känns som något att se rött framgår inte av det. Filosofen David Chalmers kallade detta *the hard problem* 1995, och han menade att också en fullständig beskrivning av vad hjärnan gör skulle lämna frågan öppen.[^7] Något bevis för en själ såg han inte i det, och många av hans kolleger räknar med att problemet försvinner den dag hjärnan är färdigkartlagd.
 
-Fjorton sekler före Chalmers och elva före Swedenborg fick frågan ett svar i Koranen:
+## Vattnet i rosen
 
-> De frågar dig om *al-Rūḥ*. Säg: "*al-Rūḥ* är förbehållet min Herre." Av denna kunskap har ni endast fått en liten del.[^4]
+Fyrahundra år före Swedenborg skrev Ibn Qayyim al-Jawziyya (d. 1350) en hel bok om själen, *Kitāb al-Rūḥ*. Han går igenom vad filosofer och teologer har gissat på. En del trodde på blodet. Andra trodde på en fin ande som bildas i hjärtats vänstra sida och följer med ut i artärerna, eller stiger upp i hjärnan och gör den i stånd att minnas och tänka. Det är livsandarna i en äldre version, och Ibn Qayyim avfärdar dem med resten.
 
-Enligt Ibn Kathīr fick Profeten ﷺ en fråga om själen och teg tills uppenbarelsen kom med svaret.[^5] Korankommentatorerna har tolkat *al-Rūḥ* på flera sätt: som den mänskliga själen, som ängeln Jibrīl och som själva uppenbarelsen. Oavsett tolkning säger versen att det finns verkligheter som Gud har förbehållit sig den fulla kunskapen om.
+Själv håller han för riktigt att själen är något kroppsligt, fast av en helt annan natur än den kropp vi kan ta på. Den är lysande och lätt, den lever och rör sig, och den genomströmmar lemmarna som vattnet rosen, oljan oliven och elden kolet. Så länge organen duger till att ta emot dess verkningar ger den dem känsel och viljestyrd rörelse. När de förstörs skiljs den från dem.[^8]
 
-Svaret förklarar eller definierar inte själen, och det säger ingenting om vad den består av eller var den finns. Uppenbarelser brukar ge svar. Den här uppenbarelsen anger var svaren tar slut.
+Swedenborg kunde ha känt igen sig, men det är inte från något dissektionsbord Ibn Qayyim har fått veta det här. Han räknar upp över hundra bevis och numrerar dem. Listan börjar med en vers om vad som händer varje natt:
 
-En modern läsare invänder kanske att det är en undanflykt. Om Gud vet, varför berättar han det inte? Men invändningen förutsätter att all kunskap är av samma slag. Då vore själen bara ett svårare problem än hjärnbarkens anatomi, och gåtan skulle gå att lösa med bättre instrument och mer tid.
+> Då [människan] dör tar Gud själen till Sig, men om hon inte skall dö, [tar Han den] då hon sover. Han håller kvar den [själ] vars [bärare] skall dö enligt Hans beslut och Han friger de andra till en [av Honom] fastställd tidpunkt.[^9]
 
-Koranens svar avvisar den förutsättningen. *Al-Rūḥ* är inte något ännu olöst utan något av ett annat slag. Swedenborg såg det som ett tillfälligt hinder att själen saknades i hans preparat. Enligt Koranen är det frånvaron som är svaret.
+Det blir tre bevis på en gång, konstaterar han: själen tas, den hålls kvar och den släpps. Längre ned i listan sträcker änglar ut händerna efter den, och den stiger och återvänder, är nöjd eller plågas.[^10] Vad den består av framgår nästan i förbigående. Texterna handlar om vad som görs med den, och av vem.
 
-## Skapelse och befallning
+## Sparven på relingen
 
-Koranen drar gränsen i en halv vers:
+En vers brukar anföras som skäl för att inte fråga alls. Ibn Masʿūd berättar att han gick med Profeten ﷺ utanför Medina och mötte några judar. En av dem ville fråga om *al-rūḥ*, anden. Andra i sällskapet avrådde, för svaret kunde bli något de inte tyckte om. De frågade ändå. Profeten ﷺ stod tyst, stödd på en palmkvist, och Ibn Masʿūd förstod att en uppenbarelse var på väg:[^11]
 
-> Hans är skapelsen och befallningen.[^6]
+> Ingivelsens ande hör till det som är min Herre förbehållet – av [all] kunskap har bara en obetydlig del fallit på er [lott].[^12]
 
-*Al-khalq wa-l-amr*, skapelsen och befallningen, är två skilda ordningar. Kroppen hör till *khalq*. Den är formad av lera, lyder under naturlagarna och är fullt tillgänglig för Swedenborgs skalpell och Chalmers begreppsapparat. Själen hör till *amr*. Den är instiftad genom Guds direkta ord och är av ett helt annat slag.
+"Ingivelsens ande" är koranöversättaren Bernströms tolkning av ett ord som kommentatorerna har läst på flera sätt: som människans själ, som ängeln Gabriel och som en annan, väldig ängel.[^13] Ibn Qayyim höll på den siste. Människornas själar, skriver han, hör inte till det fördolda, och folk av alla slags trosriktningar har talat om dem.[^14] Hans yngre samtida Ibn Kathīr läste versen som att Gud har behållit kunskapen om anden för sig själv. Han påminner om Mose och den vise al-Khiḍr, som såg en sparv sätta sig på båtens reling och ta en näbb vatten ur havet. Vad du och jag och allt skapat vet är mot Guds kunskap, sade al-Khiḍr, inte mer än det som fågeln fick med sig.[^13]
 
-Ibn Qayyim (1292–1350) utvecklade åtskillnaden i *Kitāb al-Rūḥ*. Själen är varken identisk med kroppen eller bara en egenskap hos den. Den är en självständig skapad verklighet som bor i kroppen utan att uppgå i den.[^7] Den har också en egen sorts kunskap. I *Madārij al-Sālikīn* skriver han:
+Det finns de som har läst in mer i versen än så. *Al-rūḥ* hör enligt ordalydelsen till Guds *amr*, hans befallning, och av det drog somliga slutsatsen att själen står vid sidan av det skapade och är ett stycke av Gud själv. Ibn Qayyim ägnar flera sidor åt att vederlägga dem. *Amr* betyder här det som Gud har befallt fram, skriver han, och själen är lika skapad och lika beroende av sin Herre som kroppen är.[^14] Swedenborg letade bland det skapade, och dit hör själen. Han väntade sig bara att kroppen skulle kunna visa honom den.
 
-> Hjärtat har en kunskap, en insikt, en *firāsah* som sinnesorganen aldrig kan nå.[^8]
+## Domarens moster
 
-Det betyder inte att sinnena förkastas. Inom sin egen ordning vittnar de:
+Efter 1745 ägnade sig Swedenborg i stället åt vad han såg och hörde i andevärlden. Bara *Arcana Cœlestia* blev åtta band. Också i *Kitāb al-Rūḥ* hör döda av sig i drömmar, men de fattar sig kortare.
 
-> Skapelsen vittnar om Skaparen, och den som betraktar med sitt hjärta ser i varje skapat ting ett bevis.[^9]
-
-Ögat ser formen, örat hör tonen och skalpellen kartlägger vävnaden, men ingen av dem kommer över gränsen till *amr*. De arbetar med lera och når inte det som instiftades genom ord. Swedenborgs vetenskap är inte underkänd för det, men den har en gräns. Skalpellen ger sann kunskap om det den når, och den når inte allt.
-
-Koranen skildrar ögonblicket då de två ordningarna möts: "När Jag har fulländat honom och blåst in i honom av Min ande."[^10] Ordningsföljden är viktig. Kroppen fulländas först, med varje cell och varje organ på plats, men medvetandet saknas tills anden blåses in. Formandet kommer före medvetandet men frambringar det inte. Själen tillförs leran utifrån, från en ordning som skalpellen aldrig har tillträde till.
-
-## Skalpellens gräns
-
-Swedenborg övergav hjärnforskningen 1745. Den hade inte misslyckats. Kartläggningen var lysande och resultaten bestående, men det han sökte fanns ändå inte bland det kartlagda. Sina sista decennier ägnade han åt visioner, vandringar i andevärlden och beskrivningar av en osynlig verklighet.[^11] Det var ingen kapitulation utan den mest konsekventa slutsats han kunde dra, sedan hans egen skalpell hade visat var gränsen går.
-
-Trehundra år senare finns fMRI, optogenetik och artificiella neurala nätverk som kartlägger hjärnans arkitektur ned till enskilda synapser. Instrumenten blir bättre för varje generation, men medvetandet syns fortfarande inte i mätningarna. Det beror inte på att man mäter fel. Det man söker hör till en annan ordning.
-
-Koranen svarar inte på vad själen är. Den anger var frågan slutar: "*al-Rūḥ* är förbehållet min Herre." Att vetenskapen inte finner själen är därför inget misslyckande. Det bekräftar vad versen säger.
+En domare, Nūr al-Dīn ibn al-Ṣāʾigh, berättade för Ibn Qayyim om sin moster, en from kvinna som han satt hos under hennes sista sjukdom. Hon undrade vad själen ska säga till hälsning när den kommer inför Gud. Domaren fann frågan svår och tänkte efter. Till sist föreslog han de ord som muslimer säger när bönen är slut: Gud, Du är friden, och från Dig kommer friden. När hon var död såg han henne i en dröm. Hon tackade honom. Hon hade blivit så bestört att hon inte visste vad hon skulle säga, men så hade hon kommit ihåg hans ord och sagt dem.[^15]
 
 ---
 
-[^1]: Robert Gross, "Emanuel Swedenborg: A Cerebral Scientist in the 18th Century", *Journal of the American Medical Association* 238:7 (1977); se även Lars Bergquist, *Swedenborgs hemlighet* (2001).
-[^2]: August Strindberg, *Inferno* (1897).
-[^3]: David Chalmers, "Facing Up to the Problem of Consciousness", *Journal of Consciousness Studies* 2:3 (1995), s. 200–219.
-[^4]: Koranen, al-Isrāʾ 17:85.
-[^5]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till 17:85; se även al-Ṭabarī, *Jāmiʿ al-Bayān*, och Fakhr al-Dīn al-Rāzī, *Mafātīḥ al-Ghayb*, kommentar till 17:85.
-[^6]: Koranen, al-Aʿrāf 7:54.
-[^7]: Ibn Qayyim al-Jawziyyah, *Kitāb al-Rūḥ*, undersökningen av själens natur och dess förhållande till kroppen.
-[^8]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, avsnittet om hjärtats kunskap och *firāsah*.
-[^9]: Ibn Qayyim al-Jawziyyah, *Miftāḥ Dār al-Saʿādah*, avsnittet om skapelsens tecken som bevis.
-[^10]: Koranen, al-Ḥijr 15:29.
-[^11]: Swedenborg påbörjade sin andliga dagbok (*Diarium Spirituale*) 1747. Se Bergquist, *Swedenborgs hemlighet* (2001), del III.
+[^1]: *Swedenborgs drömmar 1744 jemte andra hans anteckningar*, utg. G. E. Klemming (Stockholm 1859), anteckningen för natten mellan 18 och 19 oktober.
+[^2]: Martin Ramström, *Emanuel Swedenborg's Investigations in Natural Science and the Basis for His Statements Concerning the Functions of the Brain* (Uppsala 1910), som citerar förordet till *Regnum animale* (1744) och redogör för verkets plan och för Swedenborgs försök att bestämma själens natur.
+[^3]: Emanuel Swedenborg, *The Economy of the Animal Kingdom*, övers. A. Clissold (London 1845), del I, inledningen, § 18.
+[^4]: Ramström, *Emanuel Swedenborg's Investigations in Natural Science* (1910), som visar vad Swedenborg hämtade hos Raymond Vieussens i Montpellier och ur äldre fallbeskrivningar. Handskriften om hjärnan utgavs på engelska 1882–87. Se även Charles G. Gross, "Emanuel Swedenborg: A Neuroscientist Before His Time", *The Neuroscientist* 3:2 (1997), s. 142–147.
+[^5]: Gustav Fritsch och Eduard Hitzig, "Ueber die elektrische Erregbarkeit des Grosshirns" (1870).
+[^6]: Swedenborg, *The Economy of the Animal Kingdom*, del II, kapitlet om människans själ, § 246.
+[^7]: David Chalmers, "Facing Up to the Problem of Consciousness", *Journal of Consciousness Studies* 2:3 (1995), s. 200–219.
+[^8]: Ibn Qayyim al-Jawziyya, *Kitāb al-Rūḥ* 1:178–179. Uppräkningen av andras meningar har han från Fakhr al-Dīn al-Rāzī.
+[^9]: Koranen, al-Zumar 39:42.
+[^10]: Ibn Qayyim al-Jawziyya, *Kitāb al-Rūḥ* 1:179–197.
+[^11]: Ṣaḥīḥ al-Bukhārī, nr 125, 4721 och 7297.
+[^12]: Koranen, al-Isrāʾ 17:85.
+[^13]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 5:115–116, kommentar till 17:85.
+[^14]: Ibn Qayyim al-Jawziyya, *Kitāb al-Rūḥ* 1:150–151.
+[^15]: Ibn Qayyim al-Jawziyya, *Kitāb al-Rūḥ* 1:188.

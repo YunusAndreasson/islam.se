@@ -1,9 +1,9 @@
 ---
 title: "Hur började uppenbarelsen av Koranen?"
 question: "Hur började uppenbarelsen av Koranen?"
-description: "Muhammed brukade dra sig undan till grottan Hira för att tillbe Gud. Där fick han en natt år 610 befallningen att läsa, och under de följande 23 åren uppenbarades hela Koranen."
+description: "Muhammed brukade vara ensam i en grotta på berget Hira för att tillbe Gud. Där kom ängeln Gabriel till honom en natt omkring år 610 och befallde honom att läsa."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-10-11T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "första uppenbarelsen"
   - "hur började uppenbarelsen av koranen"
@@ -14,28 +14,33 @@ keywords:
   - "laylat al-qadr"
 faq:
   - q: "Vilka var de första orden som uppenbarades i Koranen?"
-    a: "De första orden var \"Läs i din Herres namn, Han som har skapat\" (Koranen 96:1), inledningen till sura al-ʿAlaq. Det allra första ordet var befallningen iqra, 'läs'."
+    a: "\"LÄS I din Herres namn, Han som har skapat\", i Bernströms översättning. Orden inleder Koranens 96:e sura, och på arabiska är det första ordet iqra."
   - q: "Hur gammal var Muhammed vid den första uppenbarelsen?"
-    a: "Han var omkring fyrtio år gammal. Händelsen brukar dateras till år 610 i den kristna tideräkningen."
+    a: "Omkring fyrtio år. Händelsen brukar dateras till år 610."
   - q: "Var fick Muhammed den första uppenbarelsen?"
-    a: "I grottan Hira på berget Jabal an-Nur, några kilometer nordost om Mecka, dit han brukade dra sig undan för att tillbe Gud i ensamhet."
+    a: "I en grotta på berget Hira, några kilometer nordost om Mecka. Berget kallas i dag Jabal an-Nur, ljusets berg."
   - q: "Vem var ängeln som kom med uppenbarelsen?"
-    a: "Ängeln Jibril (Gabriel), enligt islam samma ängel som tidigare hade kommit med uppenbarelse till profeter som Mose."
+    a: "Gabriel, på arabiska Jibril. Enligt islam är det samma ängel som hade kommit till tidigare profeter, bland dem Mose."
   - q: "Hur länge pågick uppenbarelsen av Koranen?"
-    a: "I omkring tjugotre år, från den första natten i Hira år 610 fram till profeten Muhammeds död år 632. Koranen uppenbarades gradvis, vers för vers."
+    a: "I omkring tjugotre år, från natten på Hira omkring år 610 till strax före Muhammeds död år 632. Verserna kom då och då, ofta med anledning av något som hade hänt."
 sources:
-  - name: "Koranen 96:1–5"
-    url: "https://quran.com/96/1-5?translations=48"
   - name: "Koranen 2:185"
     url: "https://quran.com/2/185?translations=48"
-  - name: "Koranen 97:1"
-    url: "https://quran.com/97/1?translations=48"
-  - name: "Sahih al-Bukhari 3"
+  - name: "Koranen 74:1–2"
+    url: "https://quran.com/74/1-2?translations=48"
+  - name: "Koranen 96:1–5"
+    url: "https://quran.com/96/1-5?translations=48"
+  - name: "Koranen 97:1–3"
+    url: "https://quran.com/97/1-3?translations=48"
+  - name: "Sahih al-Bukhari 3 (Aishas berättelse)"
     url: "https://sunnah.com/bukhari:3"
+  - name: "Sahih al-Bukhari 4 (hur uppenbarelsen fortsatte)"
+    url: "https://sunnah.com/bukhari:4"
+  - name: "Sahih al-Bukhari 3851 (Muhammeds ålder)"
+    url: "https://sunnah.com/bukhari:3851"
+  - name: "Ibn Kathir, Tafsir al-Quran al-azim 8:436–441 (sura 96 och 97)"
   - name: "al-ibadah.com – Sändebuden"
     url: "https://al-ibadah.com/troslara/sandebuden"
-  - name: "Wikipedia – Muhammad (610 till 632)"
-    url: "https://en.wikipedia.org/wiki/Muhammad"
   - name: "Bild: koranblad med sura al-ʿAlaq, Egypten 1400-talet, Victoria and Albert Museum (fri från upphovsrätt)"
     url: "https://commons.wikimedia.org/wiki/File:2006AB2204_leaf_quarn_egypt-calligraphy-in-islamic-art-surah_al_alaq-iqra6inchx300dpi.jpg"
 related:
@@ -44,36 +49,47 @@ related:
   - "skrev-muhammed-koranen"
 ---
 
-**Uppenbarelsen av Koranen började en natt i månaden ramadan år 610, när ängeln Jibril visade sig för Muhammed i grottan Hira utanför Mecka och gav honom de fem första verserna i *sura* al-ʿAlaq, som börjar med befallningen *iqra* ("Läs").** Muhammed var då omkring fyrtio år gammal. Under omkring tjugotre år uppenbarades sedan hela Koranen, vers för vers.
+**Enligt islam började uppenbarelsen av Koranen en natt omkring år 610, då ängeln Gabriel kom till Muhammed i en grotta utanför Mecka.** Muhammed var omkring fyrtio år. Den natten fick han höra fem verser, och resten av Koranen kom under de drygt tjugo år han hade kvar att leva.
 
 ## Var och när började uppenbarelsen?
 
-Innan Muhammed kallades till profet brukade han dra sig undan till grottan *Hira* på berget Jabal an-Nur, några kilometer nordost om Mecka, för att tillbe Gud i ensamhet. Enligt profetens hustru Aisha (Sahih al-Bukhari 3) inleddes uppenbarelsen med sanna drömmar (*ruʾyā*): det han såg i sömnen besannades klart som gryningsljuset. Sedan, en natt under ramadan, kom sanningen plötsligt över honom medan han satt i grottan. Ängeln visade sig och befallde honom att läsa. Muhammed svarade att han inte kunde läsa, och ängeln tryckte honom hårt intill sig. Det upprepades tre gånger innan han till sist fick orden.
+Först kom drömmar som slog in, berättade Muhammeds hustru Aisha långt senare (Sahih al-Bukhari 3). Sedan ville Muhammed vara ensam. Han gick till en grotta på berget Hira och stannade där flera nätter i taget för att tillbe Gud. När maten tog slut gick han hem till sin hustru Khadija och hämtade mer.
+
+En natt i ramadan kom ängeln till grottan. "Läs!" sade han. "Jag kan inte läsa", svarade Muhammed. Då tryckte ängeln honom så hårt intill sig att han knappt stod ut. Sedan släppte ängeln honom och sade en gång till: "Läs!" Tre gånger tryckte ängeln honom så.
 
 ## Vilka var de första verserna som uppenbarades?
 
-Orden han fick av ängeln inleder Koranens 96:e sura, al-ʿAlaq:
+Efter den tredje gången läste ängeln verserna som inleder Koranens 96:e sura:
 
 > LÄS I din Herres namn, Han som har skapat – skapat människan av en grodd som sätter sig fast! Läs! Din Herre är den Främste Givaren, som har lärt [människan] pennans [bruk], lärt människan vad hon inte visste!
 > — Koranen 96:1–5
 
 ![Koranblad med surans rubrik i guld mot blått och rött och därunder rader av arabisk skrift i svart, med guldrosetter mellan verserna.](../../apps/web/src/assets/images/inline/sura-al-alaq-egyptisk-handskrift.webp "Sura al-ʿAlaq i en koranhandskrift från Egypten, 1400-talet. Victoria and Albert Museum, London.")
 
-Att den sista uppenbarelsen till mänskligheten börjar med ordet "Läs" har de lärda sedan länge tolkat som att kunskapen kommer först. Muhammed kunde själv varken läsa eller skriva; han var *ummī*, oläskunnig. Att det första han fick höra ändå var en befallning att läsa är för muslimer ett tecken på att Koranen aldrig kunde ha varit hans eget verk.
+Det arabiska ordet för "läs", *iqra*, betyder också "läs upp". Ordet Koranen kommer av samma verb. Muhammed kunde varken läsa eller skriva, och muslimer ser det som ett tecken på att han inte har författat Koranen själv.
 
 ## Hur reagerade Muhammed på mötet med ängeln?
 
-Mötet skakade honom djupt. Enligt Aisha återvände Muhammed till sin hustru Khadija med bävande hjärta och bad henne svepa in honom: "Hölj mig, hölj mig!" När rädslan hade lagt sig berättade han vad som hade hänt och sade att han hade fruktat för sitt liv. Khadija lugnade honom och försäkrade att Gud aldrig skulle låta honom komma till skam, eftersom han talade sanning, var gästfri och hjälpte de nödställda. Hon förde honom till sin släkting Waraqa ibn Nawfal, en åldrad man som blivit kristen och kände de tidigare skrifterna. Waraqa kände genast igen tecknen och förklarade att det var *an-nāmūs*, samma ängel Jibril som Gud en gång sänt till Mose.
+Muhammed kom hem till Khadija med bultande hjärta. "Hölj mig, hölj mig!" sade han, och han fick ligga insvept tills han lugnat sig. Han berättade alltsammans för henne och sade att han var rädd för sitt eget liv. "Nej, vid Gud", svarade Khadija. "Gud skulle aldrig förödmjuka dig. Du håller ihop släkten, bär de svagas bördor, ger åt den som ingenting har, tar väl emot gäster och hjälper den som drabbas av olycka."
+
+Khadija tog med honom till sin kusin Waraqa, en gammal blind man som var kristen och kunde evangeliet. När Waraqa fick höra berättelsen sade han att det var samma ängel som hade kommit till Mose. Han önskade att han var ung och fick leva tills Muhammed drevs bort av sitt eget folk. "Ska de driva bort mig?" frågade Muhammed. "Ja", sade Waraqa. Alla som hade kommit med ett sådant budskap hade fått fiender.
 
 ## Varför uppenbarades Koranen i månaden ramadan?
 
-Månaden anges i Koranen:
+Koranen säger att det var i ramadan men inte varför Gud valde just den månaden:
 
 > För att ge människorna vägledning [inleddes] i månaden Ramadan uppenbarelsen av Koranen
 > — Koranen 2:185
 
-Den natt då uppenbarelsen började kallas *Laylat al-Qadr*, Maktens natt, och beskrivs i en egen sura: "SE, VI har uppenbarat denna [heliga Skrift] under Maktens natt" (Koranen 97:1). Där står också att natten är mer värd än tusen månader. De lärda förklarar att hela Koranen den natten först sändes ned till den nedersta himlen, för att därifrån ges till profeten del för del under tjugotre år. På så sätt kunde Koranen sändas ned under ramadan och ändå uppenbaras gradvis. Muslimer vakar särskilt under ramadans sista tio nätter, i hopp om att få uppleva Maktens natt.
+I samma vers får muslimer befallningen att fasta under ramadan. Natten då Koranen sändes ned har fått en egen sura och kallas där Allmaktens natt, på arabiska *Laylat al-Qadr*. Den är "mera värd än tusen månader" (Koranen 97:3). Ingen vet säkert vilken natt det är, och därför ber många muslimer extra mycket under ramadans sista tio nätter.
+
+Enligt Ibn Abbas, Muhammeds kusin, sändes hela Koranen den natten ned till den nedersta himlen. Därifrån kom den till Muhammed del för del.
 
 ## Hur fortsatte uppenbarelsen efter den första natten?
 
-Efter mötet i Hira följde en tystnad, *fatra*, då ingen ny uppenbarelse kom och Muhammed väntade i ovisshet. Därefter kom *wahy*, den gudomliga ingivelsen, under resten av profetens liv. Koranen uppenbarades gradvis (*munajjam*), ofta som svar på konkreta händelser i det unga muslimska samfundet. Enligt islamisk troslära är det så Gud vägleder människan: genom sändebud som tar emot uppenbarelse och förmedlar den ordagrant. Den uppenbarelse som började i Hira var fullbordad först kort före profetens död år 632, då Koranens 114 suror stod färdiga.
+Det dröjde innan Muhammed fick höra något mer. En dag när han var ute och gick hörde han en röst från himlen. Han såg upp, och där satt samma ängel på en stol mellan himlen och jorden. Muhammed blev rädd, gick hem och bad att få bli insvept igen. Då fick han höra de här verserna (Sahih al-Bukhari 4):
+
+> DU SOM sveper in dig [i din ensamhet]! Stå upp och varna!
+> — Koranen 74:1–2
+
+Sedan kom uppenbarelserna tätt. De sista kom kort före Muhammeds död år 632.

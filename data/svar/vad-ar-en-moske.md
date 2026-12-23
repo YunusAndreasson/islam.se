@@ -1,9 +1,9 @@
 ---
 title: "Vad är en moské? Böneplats och samlingspunkt"
 question: "Vad är en moské?"
-description: "I moskén hålls bönerna, fredagspredikan och undervisningen. Men profeten sade också att hela jorden är en böneplats. Vad skiljer då moskén från andra platser?"
+description: "En moské kan ha kupol och minaret eller ligga i en källare. Vad som finns där inne, vad den används till och vem som får komma dit."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-10-17T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad är en moské"
   - "moské betydelse"
@@ -14,15 +14,15 @@ keywords:
   - "moské böneplats"
 faq:
   - q: "Får icke-muslimer besöka en moské?"
-    a: "Ja, de flesta moskéer välkomnar besökare. Man tar av sig skorna och klär sig anständigt, och kvinnor täcker håret. Undantaget är al-Masjid al-Harām i Mecka, som är stängd för icke-muslimer."
+    a: "Ja, i de flesta svenska moskéer. Man tar av sig skorna och klär sig så att armar och ben är täckta, och kvinnor brukar lägga en sjal över håret. Ring gärna före. Moskén i Mecka är stängd för den som inte är muslim."
   - q: "Vad är skillnaden mellan en moské och en bönelokal (musallā)?"
-    a: "En moské (masjid) är en permanent plats invigd åt bönen, ofta ändamålsbyggd. En musallā är ett enklare, tillfälligt bönerum – till exempel ett rum på en arbetsplats eller i en källare."
+    a: "En moské är avsedd för bön för all framtid och får inte användas till något annat. En musallā är ett rum där man ber tills vidare, till exempel på en arbetsplats. Till vardags kallas båda ofta moské."
   - q: "Måste man be i moskén?"
-    a: "De fem dagliga bönerna får förrättas var som helst där det är rent. Men församlingsbönen i moskén ger större belöning, och fredagsbönen, som är en plikt för männen, förrättas i moské."
+    a: "Nej, de dagliga bönerna kan man be var som helst där det är rent, men i moskén är de mer värda. Vissa lärda anser att män ska be dem där om de kan. Fredagsbönen är en plikt för män."
   - q: "Får kvinnor be i moskén?"
-    a: "Ja. Profeten förbjöd uttryckligen att man hindrar kvinnor från att gå till Guds moskéer. De ber i en avskild del av bönesalen. Samtidigt är en kvinnas bön i hemmet lika giltig och belönad."
+    a: "Ja. Muhammed förbjöd män att hindra dem (Sahīh al-Bukhārī 900). Kvinnorna ber bakom männen, på en läktare eller i ett eget rum. De är inte skyldiga att komma, och bönen hemma är lika giltig."
   - q: "Vad heter de viktigaste delarna i en moské?"
-    a: "Mihrāb är nischen som visar riktningen mot Mecka, minbar är predikstolen för fredagspredikan, och minareten är tornet där böneutropet traditionellt ropades ut."
+    a: "Mihrāb är nischen som visar riktningen mot Mecka. Minbar är predikstolen. Minareten är tornet som böneutropet ropades från."
 sources:
   - name: "Koranen 9:18"
     url: "https://quran.com/9/18?translations=48"
@@ -30,16 +30,20 @@ sources:
     url: "https://quran.com/62/9?translations=48"
   - name: "Koranen 72:18"
     url: "https://quran.com/72/18?translations=48"
-  - name: "Koranen 9:108"
-    url: "https://quran.com/9/108?translations=48"
   - name: "Sahīh al-Bukhārī 438"
     url: "https://sunnah.com/bukhari:438"
+  - name: "Sahīh al-Bukhārī 454 och 463"
+    url: "https://sunnah.com/bukhari:454"
   - name: "Sahīh al-Bukhārī 645"
     url: "https://sunnah.com/bukhari:645"
+  - name: "Sahīh al-Bukhārī 900"
+    url: "https://sunnah.com/bukhari:900"
   - name: "Sahīh al-Bukhārī 3366"
     url: "https://sunnah.com/bukhari:3366"
   - name: "Sahīh al-Bukhārī 1390"
     url: "https://sunnah.com/bukhari:1390"
+  - name: "Sahīh al-Bukhārī 3906"
+    url: "https://sunnah.com/bukhari:3906"
   - name: "al-ibadah.com – Moskén"
     url: "https://al-ibadah.com/bon/mosken"
   - name: "Bild: bönesalen i Fittja moské, oktober 2012. Foto Holger Ellgaard, Wikimedia Commons, licens CC BY-SA 3.0, beskuren"
@@ -52,40 +56,48 @@ essays:
   - "tyst-teologi"
 ---
 
-**En moské är en muslimsk böneplats, ett hus som har rests enbart för dyrkan av Gud och för den gemensamma bönen.** Det arabiska namnet *masjid* betyder ordagrant "platsen för nedfall". I moskén hålls de fem dagliga bönerna, fredagsbönen och undervisningen, och där möts församlingen.
+**En moské är platsen där muslimer samlas för att be tillsammans.** Den kan ha kupol och minaret, men i Sverige är den oftare en ombyggd lägenhet, källare eller industrilokal.
 
 ## Vad betyder ordet moské?
 
-Ordet *moské* kommer via spanskans *mezquita* från arabiskans *masjid*, bildat av roten *sajada*, "att falla ned i tillbedjan". En masjid är alltså bokstavligen "platsen där man faller ned", med pannan mot marken i *sujūd* (nedfall) under bönen. Ordet utgår från handlingen, inte från byggnaden. Profeten Muhammed sade: "Jorden har gjorts till en böneplats (*masjid*) och ett medel för rening för mig" (Sahīh al-Bukhārī 438). En muslim kan därför be var som helst där det är rent, men där bönen ska ha en fast plats bygger muslimer ett hus för den.
+På arabiska heter det *masjid*, "plats där man faller ned". Det syftar på den ställning i bönen då pannan vidrör golvet. Svenskan har fått ordet via spanskans *mezquita*.
+
+För att be behöver man egentligen ingen byggnad. Muhammed sade att hela jorden har gjorts till en böneplats, så att en muslim kan be där han är när det är dags (Sahīh al-Bukhārī 438). Moskéer bygger man för att många ska kunna be tillsammans.
 
 ## Vad används en moské till?
 
-I moskén hålls framför allt de fem dagliga bönerna (*salāt*), som leds av en imam och föregås av böneutropet (*adhān*). Profeten lärde att den gemensamma bönen ger tjugosju gånger större belöning än bön i ensamhet (Sahīh al-Bukhārī 645). En gång i veckan är männen skyldiga att samlas till fredagsbönen (*jumuʿa*):
+Framför allt till de fem dagliga bönerna. Man får be hemma, men att be tillsammans med andra är tjugosju gånger mer värt, sade Muhammed (Sahīh al-Bukhārī 645). På fredagen hålls också en predikan, och då är män skyldiga att komma:
 
 > TROENDE! När böneutroparen kallar till fredagsbönen, lämna då handel och köpenskap och skynda er dit där Guds namn åkallas; detta är för er det bästa – om ni [bara] visste!
 > — Koranen 62:9
 
-Men moskén har aldrig varit bara ett bönerum. Redan profetens moské i Medina var också skola, domstol och härbärge, och där fördelades allmosan (*zakāt*). I Sverige stöttar moskéerna dessutom nyanlända och håller samman sina församlingar.
+I moskén får man också läsa Koranen, studera eller bara sitta en stund. Muhammed tog emot besökare i sin moské och tittade på när några abessinier visade en dans med spjut. En sårad man fick ligga i ett tält där inne, så att Muhammed lätt kunde se till honom (Sahīh al-Bukhārī 454 och 463). Många svenska moskéer ordnar läxhjälp, middagar i ramadan och vigslar.
 
 ## Hur ser en moské ut?
 
-I bönesalen finns en nisch i väggen, *mihrāb*, som pekar ut *qibla*, riktningen mot Kaba i Mecka som varje muslim vänder sig mot. Bredvid står en predikstol, *minbar*, där imamen håller fredagspredikan (*khutba*). Många moskéer har en eller flera minareter, torn där böneutropet traditionellt ropades ut. Golvet täcks av mattor, väggarna pryds av kalligrafi men aldrig av bilder på levande varelser, och den som kommer för att be har först utfört tvagningen (*wudū*) och tagit av sig skorna.
+Skorna lämnar man vid ingången, och intill finns kranar där man tvättar sig före bönen. Själva bönesalen är nästan tom. Ett mönster i mattan visar ofta var man ska stå, för raderna ska vara raka och täta. En nisch i väggen, *mihrāb*, visar åt vilket håll Mecka ligger, och bredvid den står predikstolen, *minbar*. På väggarna kan det finnas verser ur Koranen men inga bilder av människor eller djur.
+
+Minareten är tornet där böneutroparen brukade stå. Muhammeds egen moské hade ingen minaret, och det är inget krav.
 
 ![En moskés bönesal med röd heltäckande matta i raka band, kaklade pelare och längst bort en nisch i väggen och en vit predikstol med trappa.](../../apps/web/src/assets/images/inline/fittja-moske-bonesalen-2012.webp "Bönesalen i Fittja moské i Botkyrka, oktober 2012. Mihraben i qiblaväggen, minbaren till höger om den.")
 
 ## Vilken var den första moskén?
 
-När en följeslagare frågade vilken moské som restes först på jorden svarade profeten att det var den heliga moskén (*al-Masjid al-Harām*) kring Kaba i Mecka och därefter, fyrtio år senare, al-Aqsa i Jerusalem (Sahīh al-Bukhārī 3366). Den första moské profeten själv lät bygga var Quba utanför Medina. Den grundades enligt Koranen "från första dagen" på gudsfruktan (Koranen 9:108). Strax därpå restes profetens moské (*al-Masjid an-Nabawī*) i Medina, som blev förebild för alla senare moskéer.
+Den frågan fick Muhammed, och han svarade att det var moskén i Mecka, den som ligger runt [Kaba](/svar/vad-ar-kaba/). Den näst äldsta är al-Aqsa i Jerusalem (Sahīh al-Bukhārī 3366).
 
-## Är en moské helig – och vad får ske där?
+Själv grundade han en moské i Quba utanför Medina när han kom dit år 622, och strax därefter en inne i staden. Hans kamel fick bestämma platsen. Där den lade sig ned brukade man torka dadlar, och marken tillhörde två föräldralösa pojkar. De ville ge bort den, men Muhammed köpte den av dem och bar sedan själv tegel till bygget (Sahīh al-Bukhārī 3906).
 
-En moské är invigd åt Gud och ska därför vårdas av dem som verkligen tillber honom:
+## Vad får man göra i en moské?
+
+Moskén är till för Gud, och där får ingen annan dyrkas: "All dyrkan tillkommer Gud; anropa därför ingen vid sidan av Honom!" (Koranen 72:18). En moské får därför inte byggas över en grav. Strax före sin död fördömde Muhammed dem som hade gjort sina profeters gravar till böneplatser (Sahīh al-Bukhārī 1390). Man ska inte heller köpa och sälja saker i moskén eller höja rösten så att andra blir störda.
+
+Koranen säger om dem som sköter moskéerna:
 
 > Ingen skall besöka moskéerna, Guds hus, utom de som tror på Gud och den Yttersta dagen och som regelbundet förrättar bönen och ger åt de behövande och som inte fruktar någon annan än Gud.
 > — Koranen 9:18
 
-Moskén är helgad åt dyrkan av Gud allena, och Koranen är otvetydig: "All dyrkan tillkommer Gud; anropa därför ingen vid sidan av Honom!" (Koranen 72:18). Av samma skäl fördömde profeten att man gör gravar till böneplatser: "Gud förbannade judarna och de kristna som tog sina profeters gravar till böneplatser" (Sahīh al-Bukhārī 1390). Den klassiska rättsläran förbjuder därför att man bygger en moské över en grav eller riktar bönen mot en grav.
+Versen handlar inte om vem som får komma på besök. Den uppenbarades när avgudadyrkarna i Mecka skröt med att de tog hand om stadens moské. I Sverige är besökare välkomna i de flesta moskéer.
 
 ## Hur många moskéer finns det i Sverige?
 
-Det finns ingen officiell räkning av moskéer i Sverige; Myndigheten för stöd till trossamfund för ingen sådan statistik. Egentliga, ändamålsbyggda moskéer med minaret och kupol är få – ett tiotal, beroende på hur man räknar. Betydligt fler är de enklare bönelokalerna (*musallā*), ofta inredda i källare, föreningslokaler eller industrifastigheter. Uppskattningarna av hur många de är varierar kraftigt, och alla är osäkra.
+Det vet ingen säkert, eftersom det inte förs något register. Ett tiotal byggnader har uppförts som moskéer eller byggts om från grunden, bland annat i Malmö, Trollhättan, Uppsala, Stockholm och Göteborg. De andra är lokaler som en förening hyr eller äger. Islam.se har hittat drygt 230 böneplatser, och de finns på vår [karta](/moskeer/). I fördjupningen om [moskén](/fordjupning/moske/) står mer om de svenska moskéernas historia.

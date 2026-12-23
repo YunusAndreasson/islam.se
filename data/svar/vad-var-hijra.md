@@ -1,9 +1,9 @@
 ---
 title: "Vad var hijra? Utvandringen till Medina"
 question: "Vad var hijra, utvandringen till Medina?"
-description: "År 622 lämnade profeten Muhammed Mecka i hemlighet för att undkomma en mordkomplott. Från det året räknas den islamiska kalendern, och i Medina växte det första muslimska samhället fram."
+description: "År 622 lämnade Muhammed Mecka i hemlighet, sedan stadens ledare hade planerat att döda honom. I Medina bildades det första muslimska samhället, och kalendern räknas från det året."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-10-17T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad var hijra"
   - "hijra utvandringen till Medina"
@@ -13,15 +13,15 @@ keywords:
   - "profeten Muhammeds flykt till Medina"
 faq:
   - q: "Vilket år ägde hijra rum?"
-    a: "Hijra ägde rum år 622 e.Kr. Det året blev år 1 i den islamiska tideräkningen, hijri-kalendern, och muslimer daterar än i dag sina år 'efter hijra' (AH)."
+    a: "År 622. Det blev år 1 i den islamiska kalendern. Det muslimska året följer månen och är omkring elva dagar kortare än vårt. Därför har det hunnit gå fler muslimska år sedan dess än vanliga: år 1448 började i juni 2026."
   - q: "Vad betyder ordet hijra?"
-    a: "Hijra (هجرة) betyder 'utvandring' eller 'att bryta upp'. Det syftar på att lämna en plats för Guds sak. Den som utvandrar kallas muhajir."
+    a: "Ordet är arabiska och betyder ungefär att bryta upp från en plats och lämna den. I islam används det framför allt om utvandringen från Mecka till Medina."
   - q: "Varför heter staden Medina?"
-    a: "Oasstaden hette tidigare Yathrib. Efter att profeten Muhammed bosatt sig där kallades den Madīnat an-Nabī, 'Profetens stad', vanligen förkortat al-Madina (Medina)."
+    a: "Den hette tidigare Yathrib. När Muhammed hade flyttat dit började den kallas Madinat an-Nabi, Profetens stad. Medina betyder alltså bara staden."
   - q: "Vilka var muhajirun och ansar?"
-    a: "Muhajirun ('utvandrarna') var de muslimer som lämnade Mecka; ansar ('hjälparna') var medinaborna som tog emot dem och delade sina hem. Koranen prisar båda grupperna."
+    a: "Muhajirun, utvandrarna, var muslimerna som hade lämnat Mecka. Ansar, hjälparna, var de muslimer i Medina som tog emot dem och delade med sig av det de ägde."
   - q: "Gäller hijra fortfarande i dag?"
-    a: "Den särskilda plikten att utvandra just från Mecka upphörde efter stadens erövring. Men principen kvarstår i klassisk rättslära: den som hindras från att utöva sin religion öppet är skyldig att utvandra dit det går, medan det för andra räknas som rekommenderat."
+    a: "Ingen behöver längre utvandra från Mecka, som har varit muslimskt sedan år 630. Enligt många klassiska rättslärda är en muslim ändå skyldig att flytta från en plats där det inte går att utöva religionen öppet, om det är möjligt."
 sources:
   - name: "Koranen 4:100"
     url: "https://quran.com/4/100?translations=48"
@@ -29,16 +29,21 @@ sources:
     url: "https://quran.com/8/72?translations=48"
   - name: "Koranen 9:40"
     url: "https://quran.com/9/40?translations=48"
-  - name: "Sahīh al-Bukhārī 1"
-    url: "https://sunnah.com/bukhari:1"
+  - name: "Sahīh al-Bukhārī 2049 (Abd ar-Rahman ibn Awf)"
+    url: "https://sunnah.com/bukhari:2049"
   - name: "Sahīh al-Bukhārī 2783"
     url: "https://sunnah.com/bukhari:2783"
+  - name: "Sahīh al-Bukhārī 3905 och 3906 (färden till Medina)"
+    url: "https://sunnah.com/bukhari:3905"
+  - name: "Ibn Hishām, as-Sīra an-nabawiyya 1:440–501"
+  - name: "Ibn Kathīr, al-Bidāya wa-n-nihāya 7:85 (kalendern)"
+  - name: "Ibn Qudāma, al-Mughnī 9:293–295 (plikten att utvandra)"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Är hijra obligatorisk i dag?"
     url: "https://islamqa.info/en/answers/47672"
-  - name: "Wikipedia – Hidjra"
-    url: "https://sv.wikipedia.org/wiki/Hidjra"
   - name: "Bild: Qubamoskén i Medina, december 2024. Foto Kaliper1, Wikimedia Commons, licens CC BY-SA 4.0, beskuren"
     url: "https://commons.wikimedia.org/wiki/File:Quba_Mosque_from_Afar_(2024).jpg"
+  - name: "Sahīh al-Bukhārī 10"
+    url: "https://sunnah.com/bukhari:10"
 related:
   - "vem-var-profeten-muhammed"
   - "vad-ar-kaba"
@@ -47,27 +52,33 @@ essays:
   - "silvertarnans-hijra"
 ---
 
-**Hijra var profeten Muhammeds och de första muslimernas utvandring från Mecka till Medina år 622, undan förföljelse i hemstaden. Den blev början på den islamiska tideräkningen och på det första muslimska samhället.** Ordet *hijra* (هجرة) betyder "utvandring" eller "att bryta upp", och den som utvandrar kallas *muhajir*. Uppbrottet var planerat och ingen flykt i panik. De troende lämnade sina hem för Guds sak och byggde en ny gemenskap kring tron på en enda Gud (*tawhid*).
+**Hijra var profeten Muhammeds och de första muslimernas utvandring från Mecka till Medina år 622.** I Mecka var de förföljda. I Medina kunde de leva som muslimer, och Muhammed blev stadens ledare. Ordet *hijra* betyder att lämna något eller bryta med det. Den islamiska kalendern räknas från det året, och ett årtal i den skrivs ofta med AH, "efter hijra".
 
 ## Varför var muslimerna tvungna att lämna Mecka?
 
-Mecka styrdes av storstammen Quraysh, och stadens Kaba var på den tiden omgiven av avgudabilder. När profeten Muhammed kallade till dyrkan av en enda Gud utmanade han både avgudakulten och den vallfärdshandel som levde på den. Under tretton år möttes de troende av hån, bojkott och tortyr, tills Qurayshs ledare enades om att en man ur varje klan skulle vara med och döda profeten, så att ingen klan ensam kunde drabbas av blodshämnd. Då kom befallningen att bryta upp. Den som lämnade Mecka lämnade också hem, släkt och egendom, men Koranen ger den som utvandrar ett löfte:
+I tretton år hade Muhammed sagt till invånarna i Mecka att det bara finns en Gud och att de skulle sluta dyrka gudabilderna vid Kaba. Quraysh, stammen som styrde staden, tjänade pengar på pilgrimerna som kom dit. De muslimer som saknade beskyddare misshandlades.
+
+I Medina, som då hette Yathrib, hade många blivit muslimer, och de lovade att skydda Muhammed. Han sade åt sina följeslagare att flytta dit. Alla kom inte i väg. En kvinna, Umm Salama, hölls kvar av sin släkt när hennes man reste, och mannens släkt tog deras lille son. Det dröjde omkring ett år innan hon fick tillbaka pojken och kunde resa efter. Koranen lovar den som utvandrar en fristad:
 
 > Och den som lämnar ondskans rike med dess förtryck för att kunna tjäna Gud skall på sin färd finna många vägar [till en säker tillflykt] ...
 > — Koranen 4:100
 
 ## Vad hände under flykten till Medina?
 
-Profeten Muhammed lämnade Mecka i hemlighet tillsammans med sin närmaste följeslagare *Abu Bakr*. I tre dygn gömde de sig i grottan Thawr medan Qurayshs spårfinnare letade alldeles utanför. Om den stunden säger Koranen:
+När nästan alla andra hade gett sig av beslöt Qurayshs ledare att döda Muhammed. Varje klan skulle skicka en ung man, och alla skulle hugga på samma gång. Muhammeds släkt kunde inte hämnas på så många. Men Muhammed blev varnad. Kusinen Ali lade sig i sängen, insvept i Muhammeds mantel. Under tiden gav Muhammed sig av med sin vän Abu Bakr.
+
+I tre nätter gömde de sig i en grotta på berget Thawr utanför Mecka medan förföljarna sökte efter dem. Koranen berättar vad Muhammed sade till Abu Bakr:
 
 > Ger ni inte [Sändebudet] ert stöd, [skall] Gud hjälpa honom [så som skedde] när förnekarna jagade bort honom. [Han var] den andre av de två [som tog skydd] i en grotta och han sade till sin följeslagare: "Var inte rädd – Gud är med oss!"
 > — Koranen 9:40
 
-Därefter färdades de drygt 30 mil norrut till oasstaden Yathrib, dit en första grupp meckanska troende redan hade utvandrat. Efter profetens ankomst fick staden namnet *Madinat an-Nabi*, profetens stad, förkortat al-Madina.
+Sedan red de över trettio mil norrut. Quraysh hade lovat en stor belöning för var och en av dem, död eller levande. En ryttare vid namn Suraqa var nära att hinna i kapp dem, men hästen sjönk ned i sanden till knäna, och han gav upp (Sahīh al-Bukhārī 3906).
 
 ## Vad förändrade hijra i Medina?
 
-I Medina blev profeten också statsledare. Vid framkomsten byggde han moskén i *Quba*, islams första moské. Sedan förenade han stadens grupper genom *Medinas konstitution*, ett avtal på ett fyrtiotal punkter som gjorde utvandrare, hjälpare och judiska stammar till en gemensam *umma*. Varje utvandrare (*muhajir*) fick en av hjälparna (*ansar*) till broder (*mu'akhah*), och medinaborna delade hem och ägodelar med de egendomslösa nykomlingarna. Koranen prisar båda grupperna:
+I Medina blev Muhammed domare och befälhavare för en hel stad. Han lät skriva ett avtal för utvandrarna, medinaborna och de judiska klanerna. Det brukar kallas Medinas konstitution. De skulle försvara staden tillsammans, och judarna fick behålla sin religion.
+
+Utvandrarna, *al-muhājirūn*, hade fått lämna det mesta hemma. Muhammed lät därför var och en av dem få en medinabo som broder. Medinaborna kallades *al-ansār*, hjälparna. Medinabon Saʿd erbjöd sin nye broder Abd ar-Rahman hälften av allt han ägde. Abd ar-Rahman tackade nej men undrade var marknaden låg. Där började han sälja ost och smör (Sahīh al-Bukhārī 2049). Koranen säger om de båda grupperna:
 
 > DE SOM har antagit tron och utvandrar från ondskans rike … och de som har gett [utvandrarna] husrum och hjälp – de är varandras [sanna] vänner och beskyddare.
 > — Koranen 8:72
@@ -76,8 +87,10 @@ I Medina blev profeten också statsledare. Vid framkomsten byggde han moskén i 
 
 ## Varför börjar den islamiska tideräkningen med hijra?
 
-Den islamiska kalendern, *hijri*-kalendern, räknar åren från hijra och inte från profetens födelse eller den första uppenbarelsen. Beslutet fattades omkring år 17 efter hijra av den andre kalifen *Umar ibn al-Khattab*, som lät år 622 bli år 1. Födelsen och den första uppenbarelsen var händelser i en enskild mans liv, medan de troende genom hijra blev ett folk med egen mark och egen lag. Muslimer världen över daterar än i dag sina år "efter hijra" (anno Hegirae, AH).
+Omkring år 637 fick Umar, den andre kalifen, se en skuldsedel som förföll i månaden shaʿban. Vilket års shaʿban, undrade han. Någon gemensam årtalsräkning fanns inte, och han frågade Muhammeds gamla följeslagare till råds. Några ville räkna från Muhammeds födelse, andra från den första uppenbarelsen. De enades om utvandringen, eftersom alla kände till den.
 
 ## Gäller hijra fortfarande i dag?
 
-Efter att Mecka erövrades år 8 sade profeten: "Det finns ingen hijra efter erövringen, men *jihad* och avsikt [kvarstår]" (Sahīh al-Bukhārī 2783). Den särskilda plikten att utvandra just från Mecka hade därmed upphört. Men principen lever kvar i den klassiska rättsläran: den muslim som inte kan utöva sin religion öppet är skyldig att utvandra till en plats där det går, medan utvandring räknas som rekommenderad för den som redan kan göra det fritt (Muhammad Sālih al-Munajjid). Till grund ligger den hadith som inleder al-Bukhārīs samling: "Handlingar bedöms efter avsikt ... den vars utvandring var för Gud och Hans sändebud, hans utvandring var för Gud och Hans sändebud" (Sahīh al-Bukhārī 1). Den yttre hijra kan ta slut, men den inre, att lämna synden och vända sig till Gud, tar aldrig slut.
+År 630 intog Muhammed Mecka, och staden blev muslimsk. "Det finns ingen hijra efter erövringen", sade han (Sahīh al-Bukhārī 2783). Ingen behövde längre flytta därifrån. Men han använde också ordet i en annan betydelse. En utvandrare är den som lämnar det som Gud har förbjudit, sade han (Sahīh al-Bukhārī 10).
+
+På andra håll kan plikten finnas kvar, enligt många klassiska rättslärda. En muslim som inte kan utöva sin religion öppet ska flytta till en plats där det går, om han har möjlighet. Den som redan kan be och fasta i fred har ingen plikt att flytta till ett muslimskt land, men flera lärda rekommenderar det.

@@ -20,14 +20,14 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 	// GSC, 5 August–2 November 2026: 15 471 impressions, 13 clicks (0,1 %) at position
 	// 7–9; the title above (2026-08-31) left the rate where it was. The old description
 	// listed all five, which is the whole answer to »islams fem pelare«, so the result
-	// page was enough – the halalslakt lesson. This one names the stakes and withholds the
-	// list; the list itself now opens the first section, where a snippet can take it.
+	// page was enough – the halalslakt lesson. This one says what the page covers and withholds the
+	// list (reworded 2026-12-23, same promise); the list itself now opens the first section, where a snippet can take it.
 	[
 		"islams-fem-pelare",
 		{
 			title: "Vilka är islams fem pelare?",
 			description:
-				"Islam är byggd på fem pelare. Faller den första rasar allt, och en av de andra kan enligt flera lärda inte överges utan att man lämnar islam. Här är alla fem.",
+				"Fem plikter bär upp livet som muslim. Här står vilka de är, vad var och en innebär i vardagen, vem den gäller och vad som händer om man struntar i dem.",
 		},
 	],
 	[
@@ -35,7 +35,7 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 		{
 			title: "Hajj – islams vallfärd till Mecka",
 			description:
-				"Hajj är islams vallfärd till Mecka och den femte pelaren. Se vem som måste resa, vilka riter som ingår och skillnaden mellan hajj och umra.",
+				"Hajj är vallfärden till Mecka och islams femte pelare. Här står vem som måste resa, vad man gör där dag för dag och hur hajj skiljer sig från umra.",
 		},
 	],
 	// GSC, 17–23 September 2026: the searches are »hur många fruar…«, not »får…«.
@@ -47,7 +47,7 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 		{
 			title: "Hur många fruar får en muslimsk man ha?",
 			description:
-				"Islam tillåter en man upp till fyra fruar – men bara på ett villkor som de flesta glömmer, och det avgör om äktenskapet är tillåtet eller en synd inför Gud.",
+				"Högst fyra, och bara om han klarar ett krav som står i samma vers i Koranen. Så förklarar de lärda kravet, och så ser svensk lag på månggifte.",
 		},
 	],
 	// GSC, 27 August–23 September 2026: »får muslimer dricka alkohol« converts 1 % at
@@ -57,7 +57,7 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 		{
 			title: "Får muslimer dricka alkohol?",
 			description:
-				"Koranen förbjöd rusdrycker i tre steg: först en varning, sedan förbud mot att be berusad, till sist budet att hålla sig borta. Det som skyddas är människans förnuft.",
+				"Koranen förbjöd rusdrycker i tre steg. Här står vad de tre verserna säger, om en muslim får sälja eller servera vin och vad som gäller för alkoholfri öl.",
 		},
 	],
 	// GSC, 27 August–23 September 2026: »vad är halal slakt« converts 0,8 % at position
@@ -68,7 +68,7 @@ const SVAR_SEO_OVERRIDES = new Map<string, SvarSeoMetadata>([
 		{
 			title: "Vad är halalslakt?",
 			description:
-				"Halalslakt är laglig i Sverige – men bara på ett villkor, och där går de lärda isär. Så går slakten till, vad Guds namn över djuret kräver och när köttet ändå blir haram.",
+				"Så går halalslakt till, från Guds namn till snittet över halsen. Här står också vad svensk lag kräver och varför de lärda är oense om bedövning.",
 		},
 	],
 ]);

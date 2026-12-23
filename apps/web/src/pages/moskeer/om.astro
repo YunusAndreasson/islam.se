@@ -42,79 +42,82 @@ const timelineItems = [
 	{
 		year: "1949",
 		label:
-			"Sveriges första muslimska församling grundas i Stockholm, sunnimuslimsk, med Osman Soukkan som förste imam.",
+			"Sveriges första muslimska församling bildas av tatarer och turkar i Stockholm.",
+	},
+	{
+		year: "1959",
+		label: "Björn Ismail Ericsson, som har konverterat till islam, öppnar en moské i en källare i Kärrtorp i Stockholm.",
 	},
 	{
 		year: "1984",
-		label:
-			"Malmö moské står klar vid Jägersro efter ett års bygge – en av landets första stora församlingsmoskéer.",
+		label: "Malmö moské invigs vid Jägersro efter ett års bygge.",
 	},
 	{
 		year: "1995",
-		label: "Uppsala moské uppförs på Kapellgärdet, en av de tidiga moskéerna utanför storstäderna.",
+		label: "Uppsala moské byggs på Kapellgärdet.",
 	},
 	{
 		year: "2000",
 		label:
-			"Stockholms moské invigs den 8 juni i Katarinastationen på Södermalm, ett elverk från 1903 ritat av Ferdinand Boberg.",
+			"Stockholms moské invigs den 8 juni i Katarinastationen på Södermalm, en ombyggd elstation.",
 	},
 	{
 		year: "2007",
 		label:
-			"Fittja moské står färdig i Botkyrka med en kupol klädd i björkträ och en minaret på 32,5 meter.",
+			"Fittja moské i Botkyrka står färdig efter tio års bygge.",
 	},
 	{
 		year: "2011",
 		label:
-			"Göteborgs moské invigs den 16 juni i Brämaregården på Hisingen, 2 000 kvadratmeter vid Ramberget.",
+			"Göteborgs moské invigs den 16 juni vid Ramberget på Hisingen.",
 	},
 	{
 		year: "2013",
 		label:
-			"Från Fittjas minaret hörs det första böneutropet från en minaret i Sverige, den 26 april.",
+			"Den 26 april ropas det till bön från minareten i Fittja, för första gången från en minaret i Sverige.",
 	},
 	{
 		year: "I dag",
-		label: `Omkring ${total} moskéer och församlingar finns runt om i Sverige.`,
+		label: `Det finns omkring ${total} moskéer och församlingar i landet.`,
 	},
 ];
 
 const faq = [
 	{
 		q: "Hur hittar jag närmaste moské?",
-		a: "Använd knappen »Nära mig« på kartsidan för att utgå från din position, eller sök på ortens namn. Välj en moské för adress, öppningsår och en vägbeskrivning som öppnas i din kartapp.",
+		a: "Tryck på »Nära mig« på kartsidan eller sök på ortens namn. När du har valt en moské ser du adressen och kan öppna en vägbeskrivning i din kartapp.",
 	},
 	{
 		q: "Vilket län har flest moskéer?",
-		a: `${biggestLan.lanLabel} har flest registrerade moskéer (${biggestLan.mosques.length} stycken). Du kan bläddra alla moskéer län för län på kartsidan.`,
+		a: `${biggestLan.lanLabel}, med ${biggestLan.mosques.length} moskéer på vår karta. Där finns också listor för varje län.`,
 	},
 	{
 		q: "När kom de första muslimerna till Sverige?",
-		a: "Den första bofasta muslimen brukar räknas vara den tatariske pälshandlaren Ebrahim Umerkajeff, som kom till Stockholm 1897. Sveriges första muslimska församling, som var sunnimuslimsk, bildades 1949.",
+		a: "Enstaka muslimer har bott i Sverige sedan 1600-talet. I slutet av 1890-talet kom den tatariske pälshandlaren Ebrahim Umerkajeff till Stockholm, och sedan dess har det alltid funnits muslimer här. Den första församlingen bildades 1949.",
 	},
 	{
 		q: "Vilka är Sveriges största moskéer?",
-		a: "Malmö moské vid Jägersro, uppförd 1983–84, Stockholms moské på Södermalm som invigdes 2000, Fittja moské i Botkyrka från 2007 och Göteborgs moské på Hisingen som invigdes 2011. De flesta av landets moskéer är betydligt mindre församlingslokaler.",
+		a: "Till de största hör Malmö moské, Stockholms moské, Fittja moské i Botkyrka och Göteborgs moské. De flesta andra är betydligt mindre.",
 	},
 	{
 		q: "Är alla moskéer byggda som moskéer?",
-		a: "Nej. De flesta moskéer i Sverige är församlingar som inrymts i befintliga lokaler, till exempel föreningslokaler eller ombyggda byggnader. Bara ett mindre antal är uppförda som moskébyggnader med kupol och minaret. Stockholms moské ligger i ett före detta elverk ritat av Ferdinand Boberg, medan Fittja moské och Göteborgs moské är byggda som moskéer från grunden.",
+		a: "Nej. De flesta ligger i vanliga lokaler som församlingen hyr eller har byggt om. Stockholms moské är en gammal elstation. Malmö, Fittja och Göteborgs moskéer är däremot byggda som moskéer från grunden.",
 	},
 	{
 		q: "Får man besöka en moské om man inte är muslim?",
-		a: "Ja. Moskéer tar emot besökare, och många ordnar öppet hus eller bokade studiebesök. Som besökare tar man av sig skorna, klär sig täckande och är tyst om en bön pågår. Man behöver varken vara muslim eller delta i bönen.",
+		a: "Ja, i de flesta. Många ordnar öppet hus eller tar emot studiebesök, men hör av dig i förväg. Ta av dig skorna, ha kläder som täcker armar och ben och var tyst medan bönen pågår. Du behöver inte delta i den.",
 	},
 	{
 		q: "Vad finns inuti en moské?",
-		a: "Framför allt en öppen, mattbelagd bönehall utan stolar eller bänkar, eftersom man ber på golvet. I väggen mot Mecka finns en nisch, mihrab, som visar böneriktningen, och bredvid den en predikstol, minbar. I stället för bilder och statyer pryds moskén av geometriska mönster och kalligrafi.",
+		a: "Det viktigaste är en stor sal med matta på golvet och inga bänkar, för man ber på golvet. En nisch i väggen, mihrab, visar åt vilket håll Mecka ligger. Bredvid står predikstolen, minbar. Bilder av människor och djur finns inte, men väggarna kan ha mönster och koranverser i kalligrafi.",
 	},
 	{
 		q: "Varför tar man av sig skorna i en moské?",
-		a: "För att hålla golvet rent, eftersom bönen sker direkt på mattan med pannan mot golvet. Det är samma omtanke om rena golv som när man tar av sig skorna i ett svenskt hem.",
+		a: "För att mattan ska vara ren. Under bönen sätter man pannan mot den.",
 	},
 	{
 		q: "Vad betyder ordet moské?",
-		a: "Det kommer från arabiskans masjid, som betyder ungefär plats där man böjer sig ner i bön. Via franskans mosquée är ordet belagt i svenskan sedan 1600-talet.",
+		a: "Det kommer av arabiskans masjid, platsen där man faller ned inför Gud. Till svenskan kom ordet på 1600-talet genom franskans mosquée.",
 	},
 ];
 const crumbs = [
@@ -128,9 +131,9 @@ const crumbs = [
   <Breadcrumb items={crumbs} />
   <h1>Om moskéer i Sverige</h1>
   <MosqueGallery />
-		<TitledSection class="mk-section mk-history" id="mk-history-h" title="Moskéernas långa historia i Sverige">
+		<TitledSection class="mk-section mk-history" id="mk-history-h" title="Moskéernas historia i Sverige">
 			<p class="mk-history-lead">
-				Islam har en längre historia i Sverige än moskébyggnaderna antyder.
+				Sveriges första moské öppnades 1959, i en källare i Kärrtorp i södra Stockholm.
 			</p>
 
 			<dl class="mk-stats">
@@ -167,22 +170,22 @@ const crumbs = [
 
 			<h3>De första muslimerna</h3>
 			<p>
-				Handeln mellan Norden och den muslimska världen är gammal. Arabiska silvermynt från vikingatiden
-				har hittats i svensk jord, och runstenar nämner Särkland. De första muslimska invandrarna kom
-				långt senare och var tatarer. Pälshandlaren
-				Ebrahim Umerkajeff kom till Stockholm 1897 och blev en av landets första bofasta muslimer.
+				Arabiska silvermynt från vikingatiden har hittats i svensk jord, och på runstenar nämns
+				Särkland, ett namn på de muslimska länderna. Men det dröjde länge innan muslimer slog sig ned
+				här för gott. Pälshandlaren Ebrahim Umerkajeff, som var tatar från Ryssland, kom till Stockholm
+				i slutet av 1890-talet. Runt honom samlades fler tatariska familjer, och 1949 bildade de landets
+				första muslimska församling tillsammans med några turkar.
 			</p>
 			<p>
-				År 1949 grundades Sveriges första muslimska församling i Stockholm, sunnimuslimsk och bildad av
-				tatarer och turkar, med Osman Soukkan som landets förste imam. Sedan dess har
-				moskéerna vuxit fram lokalt, ofta i hyrda eller ombyggda lokaler, ungefär som de svenska
-				frikyrkorna en gång gjorde.
+				Dess imam hette Osman Soukkan. Han hade vuxit upp i Izmir och gett sig ut på cykel vid 27 års
+				ålder för att se världen. Någon moské hade församlingen inte. Källaren i Kärrtorp öppnades tio år
+				senare av Björn Ismail Ericsson, som hade konverterat till islam. Mer om den tiden står i
+				fördjupningen om <a href="/fordjupning/islam-i-sverige/">islam i Sverige</a>.
 			</p>
 
 			<h3>Allt fler moskéer</h3>
 			<p>
-				Antalet moskéer har vuxit stadigt sedan 1970-talet, i takt med att församlingarna blivit fler
-				och större.
+				De flesta moskéer och församlingar i Sverige har kommit till efter 1990.
 			</p>
 			<figure class="mk-growth">
 				<div
@@ -226,27 +229,23 @@ const crumbs = [
 
 			<h3>De stora moskéerna</h3>
 			<p>
-				Några få moskéer är kända i hela landet. Malmö moské vid Jägersro, uppförd
-				1983–84, är en av landets äldsta moskébyggnader. En del av centret förstördes i en brand i
-				april 2003 och byggdes upp igen på mindre än ett år. I Göteborg invigdes Göteborgs moské i
-				Brämaregården på Hisingen den 16 juni 2011: 2 000 kvadratmeter vid Ramberget, ritad av Björn
-				Sahlqvist.
+				Malmö moské vid Jägersro invigdes 1984 och är en av landets äldsta moskébyggnader. En del av den
+				förstördes i en brand i april 2003, men på mindre än ett år var den återuppbyggd. Göteborgs moské
+				vid Ramberget på Hisingen är ritad av Björn Sahlqvist och invigdes den 16 juni 2011.
 			</p>
 			<p>
-				De flesta moskéer är däremot inte uppförda som moskéer, utan inrymda i lokaler som byggts om.
-				Stockholms moské på Södermalm är det tydligaste exemplet. Den invigdes den 8 juni 2000 i
-				elverkets Katarinastation från 1903, ritad av Ferdinand Boberg – samme arkitekt som gav
-				Sverige Rosenbad och varuhuset NK. Bönesalen ligger i den gamla maskinhallen och tegelfasaderna
-				mot Kapellgränd står kvar. Stadsmuseet har blåmärkt byggnadens äldsta del, den högsta klassen,
-				som betecknar synnerligen högt kulturhistoriskt värde.
+				Stockholms moské på Södermalm är en ombyggd elstation, som Ferdinand Boberg ritade i början av
+				1900-talet. Bönesalen ligger i den gamla maskinhallen, och tegelfasaden mot Kapellgränd står kvar.
+				Stadsmuseet har gett den äldsta delen sin högsta skyddsklass. Moskén invigdes den 8 juni 2000.
 			</p>
 			<p>
-				De moskéer som har byggts från grunden kan förena nordiska och islamiska drag. Fittja moské i Botkyrka, ritad
-				av den turkiske arkitekten Eray Ercan Aygün och klar 2007 efter tio års bygge, kröns av en
-				kupol klädd i björkträ och har en minaret på drygt trettio meter. Formen är osmansk och materialet svenskt. Stockholms läns museum för upp moskén bland länets besöksmål
-				och den tar emot studiebesök. Därifrån hördes den 26 april 2013 det första böneutropet
-				från en minaret i Sverige, framfört live av imamen och begränsat till några minuter i veckan.
-				Kartan över moskéer visar var Sveriges moskéer finns i dag.
+				Fittja moské i Botkyrka är ritad av den turkiske arkitekten Eray Ercan Aygün i osmansk stil, men
+				kupolen är klädd med björkträ. Den stod klar 2007 efter tio års bygge. Från minareten, som är drygt
+				trettio meter hög, ropade imamen den 26 april 2013 till bön. Det hade aldrig hänt från en minaret i
+				Sverige förut. Tillståndet gällde några minuter i veckan.
+			</p>
+			<p>
+				Vad som gäller för böneutrop och bygglov står i fördjupningen om <a href="/fordjupning/moske/">moskén</a>.
 			</p>
 		</TitledSection>
 

@@ -74,7 +74,7 @@ const faq = (data.faq ?? []).map(({ q, a }) => ({ q: swedishQuotes(q), a: swedis
 const { Content, headings } = await render(entry);
 const url = `${SITE_URL}/svar/${entry.id}/`;
 const sourceItems = (data.sources ?? []).map((s) => ({
-	label: s.name,
+	label: swedishQuotes(s.name),
 	...(s.url === undefined ? {} : { href: s.url }),
 }));
 const relatedItems = related.map((r) => ({ label: r.data.title, href: `/svar/${r.id}/` }));

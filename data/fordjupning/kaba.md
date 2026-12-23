@@ -1,11 +1,11 @@
 ---
 title: "Kaba – Guds hus i Mecka: källor, rätt och svensk praxis"
 term: "Kaba"
-description: "När en moské byggs i Sverige behöver arkitekten veta åt vilket håll Mecka ligger. Samma fråga uppstår när en muslim ska begravas. I båda fallen är Kaba riktmärket."
+description: "Kaba i Mecka: hur huset ser ut inuti, varför muslimer ber mot det, vad Svarta stenen är, vem som får komma dit och hur det har byggts om från Abraham till 1631."
 seoDescription: "Kaba är den kubformade byggnaden i Mecka som muslimer vänder sig mot i bön. Källorna, rättsskolornas oenighet, byggnadshistorien och vad Kaba betyder i Sverige."
 blurb: "Kaba i Mecka anger riktningen både för den som ska be och för den som ska anlägga en muslimsk grav."
 publishedAt: "2026-08-03T00:00:00Z"
-updatedAt: "2026-10-11T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "kaba"
   - "kaba mecka"
@@ -23,64 +23,57 @@ about:
     - "https://www.wikidata.org/wiki/Q29466"
 faq:
   - q: "Dyrkar muslimer Kaba eller Svarta stenen?"
-    a: "Nej. Bönen riktas mot Kaba men aldrig till den, och kalifen Umar b. al-Khattab sade uttryckligen vid Svarta stenen att den är en sten som varken kan skada eller gagna. Ibn Qayyim al-Jawziyya räknar det dessutom som avguderi att kyssa andra stenar eller vandra runt något annat hus."
+    a: "Nej. Bönen riktas till Gud, och Kaba anger åt vilket håll man står. Kalifen Umar sade när han kysste Svarta stenen: \"Jag vet att du är en sten som varken skadar eller gagnar.\""
   - q: "Åt vilket håll ligger Mecka från Sverige?"
-    a: "Sydost, inte söder. Storcirkelriktningen är omkring 139 grader från Malmö, 148 från Stockholm och 155 från Kiruna. Ju längre norrut man befinner sig, desto mer åt söder pekar riktningen."
+    a: "Åt sydost. Riktningen är omkring 139 grader från Malmö och Göteborg, 148 från Stockholm och 155 från Kiruna, räknat från geografiskt norr. Ju längre norrut man är, desto närmare rakt söder hamnar den."
   - q: "Får icke-muslimer besöka Kaba?"
-    a: "Nej. Saudisk lag stänger Mecka för icke-muslimer, med hänvisning till Koranen 9:28. Förbudet upprätthålls med böter, häktning och utvisning. Skyltar som hänvisade icke-muslimer till förbifartsvägar togs bort på vägen till Medina 2021, men tillträdesförbudet till Mecka består."
+    a: "Nej. Saudisk lag förbjuder icke-muslimer att resa in i Mecka, med stöd i Koranen 9:28. Bland rättsskolorna var Abu Hanifa mindre sträng och godtog besök men inte bosättning."
   - q: "Står byggnaden som finns i dag på Abrahams grund?"
-    a: "Nej, och det säger den islamiska traditionen själv. I en hadith hos Bukhari och Muslim konstaterar profeten att Quraysh stannade innanför Abrahams grunder när de byggde om Kaba. Ibn al-Zubayr rev byggnaden och reste den på den äldre grunden på 680-talet, men al-Hajjaj återställde Qurayshs planlösning på kalifen Abd al-Maliks order."
+    a: "Bara delvis. Stammen Quraysh byggde ett mindre hus omkring år 605, och en del av Abrahams grund ligger utanför väggen, i området al-hijr. Abdullah ibn al-Zubayr byggde ut huset på 680-talet, men tio år senare ändrades det tillbaka. Dagens murar är från 1631 och följer Qurayshs plan."
   - q: "Hur många reser från Sverige till Mecka varje år?"
-    a: "Folkhälsomyndigheten uppskattar att ett par tusen pilgrimer har rest från Sverige tidigare år. Någon exakt siffra finns inte, eftersom svensk statistik varken registrerar religiös tillhörighet eller resans ändamål."
+    a: "Ett par tusen personer per år har rest till den stora vallfärden, hajj, enligt Folkhälsomyndigheten. Någon exakt siffra finns inte."
 sources:
   - name: "Koranen 2:144 (Knut Bernströms tolkning)"
     url: "https://quran.com/2/144?translations=48"
   - name: "Koranen 3:96–97 (Knut Bernströms tolkning)"
     url: "https://quran.com/3/96?translations=48"
-  - name: "Koranen 5:97 (Knut Bernströms tolkning)"
-    url: "https://quran.com/5/97?translations=48"
+  - name: "Sahih al-Bukhari nr 40, 505, 1583–1586, 1597, 1611–1613, 4287–4288 och 4486; Sahih Muslim nr 525, 1218, 1270, 1329 och 1333"
   - name: "Umar vid Svarta stenen, Sahih al-Bukhari 1597 / Sahih Muslim 1270"
     url: "https://hadeethenc.com/en/browse/hadith/3024"
-  - name: "Ibn Rushd, Bidayat al-mujtahid wa-nihayat al-muqtasid, kitab al-hajj, avsnittet om tawaf"
-  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab, kitab al-salat (böneriktningen) och kitab al-hajj (tawafs villkor)"
-  - name: "Ibn Allan al-Bakri al-Siddiqi (död 1648), meckansk shafiit, invändningarna mot rivningen inför ombyggnaden 1630"
-  - name: "Muftiämbetet i Malaysias federala territorier, al-Kafi li al-Fatawi nr 1496 (shafiitisk fatwa om tawaf, Hijr Ismail och shadharwan)"
-    url: "https://muftiwp.gov.my/en/artikel/al-kafi-li-al-fatawi/3929-al-kafi-1496-the-ruing-of-touching-the-ka-aba-while-performing-tawaf-for-umrah"
+  - name: "Sunan al-Tirmidhi nr 877"
+  - name: "Ibn Hisham, al-Sira al-nabawiyya, band 1"
+  - name: "al-Azraqi, Akhbar Makka, band 1"
+  - name: "Ibn Kathir, al-Bidaya wa-l-nihaya, band 1 och 11"
+  - name: "al-Mawardi, al-Ahkam al-sultaniyya, band 1"
+  - name: "Ibn Rushd, Bidayat al-mujtahid, band 2"
+  - name: "Ibn Qudama, al-Mughni, band 1 och 9"
+  - name: "Ibn Taymiyya, Majmuʿ al-fatawa, band 22"
+  - name: "Ibn al-Qayyim, al-Daʾ wa-l-dawaʾ, band 1"
+  - name: "al-Nawawi, al-Minhaj sharh Sahih Muslim, band 9"
+  - name: "Abdullah Çakmak, The Rebuilding of the Kaʿba During the Period of Sultan Murad IV, Religions 16:7 (2025), 915"
+    url: "https://doi.org/10.3390/rel16070915"
+  - name: "Kaaba, engelskspråkiga Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Kaaba"
+  - name: "Gulf News: Saudi Arabia replaces Kaaba's Kiswa on Muharram 1 (2022)"
+    url: "https://gulfnews.com/world/gulf/saudi/for-first-time-in-history-saudi-arabia-replaces-kaabas-kiswa-on-muharram-1-1.89608481"
+  - name: "Black Stone, engelskspråkiga Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Black_Stone"
   - name: "Begravningslag (1990:1144), 2 kap. 2 §"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/begravningslag-19901144_sfs-1990-1144/"
   - name: "Lövestads församling, Svenska kyrkan: Särskilt gravkvarter"
     url: "https://www.svenskakyrkan.se/lovestad/sarskilt-gravkvarter"
-  - name: "Skolverket: Ledighet i skolan (7 kap. 18 § skollagen)"
-    url: "https://www.skolverket.se/regler-och-ansvar/ansvar-i-skolfragor/ledighet-i-skolan"
   - name: "Folkhälsomyndigheten, 23 april 2025: Viktigt med vaccination och försiktighet vid hajj"
     url: "https://www.folkhalsomyndigheten.se/nyheter-och-press/nyhetsarkiv/2025/april/viktigt-med-vaccination-och-forsiktighet-vid-hajj/"
-  - name: "Kyrkans Tidning om Kvistofta församling och Mark- och miljööverdomstolen"
-    url: "https://www.kyrkanstidning.se/nyhet/forsamling-gar-emot-domstolsbeslutet-att-anlagga-en-muslimsk-begravningsplats"
-  - name: "Pew Research Center, Europe's Growing Muslim Population (2017)"
-    url: "https://www.pewresearch.org/religion/2017/11/29/europes-growing-muslim-population/"
-  - name: "David A. King, The Petra Fallacy"
-    url: "https://muslimheritage.com/the-petra-fallacy/"
-  - name: "Journal of Travel Medicine: värmerelaterade dödsfall under hajj 2024"
-    url: "https://academic.oup.com/jtm/article/31/6/taae096/7712791"
-  - name: "TIME om Ziauddin Sardars kritik av ombyggnaden av Mecka"
   - name: "Middle East Eye: Saudiarabien slopar mahram-kravet för kvinnliga pilgrimer"
     url: "https://www.middleeasteye.net/news/saudi-arabia-hajj-umrah-women-no-male-guardian-required"
-  - name: "Michael Eneman (1676–1714) och kartan över Mecka"
-    url: "https://sv.wikipedia.org/wiki/Michael_Eneman"
-  - name: "Klas Grinell och Göran Larsson, Röster om hajj (2017), Göteborgs universitet"
-    url: "https://www.gu.se/nyheter/ny-bok-om-svenska-muslimers-vallfard-till-mecka"
-  - name: "Ockupationen av Stora moskén i Mecka 1979"
-    url: "https://en.wikipedia.org/wiki/Grand_Mosque_seizure"
-  - name: "Svarta stenen: qarmaternas bortförande och stenens nuvarande skick"
-    url: "https://en.wikipedia.org/wiki/Black_Stone"
-  - name: "Kaba, svenskspråkig uppslagsartikel"
-    url: "https://sv.wikipedia.org/wiki/Kaba"
-  - name: "Patricia Crone, Meccan Trade and the Rise of Islam (Princeton 1987)"
-  - name: "G. R. Hawting, The Idea of Idolatry and the Emergence of Islam (Cambridge 1999)"
+  - name: "Arab News (2022) om förbudet för icke-muslimer att resa in i Mecka"
+    url: "https://www.arabnews.pk/node/2127646"
   - name: "Bild: Kaba 1880. Foto Muhammad Sadiq Bey, Khalili Collections (fri från upphovsrätt)"
     url: "https://commons.wikimedia.org/wiki/File:Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_arc.pp_0211.04_CROP.jpg"
   - name: "Bild: plan över moskén i Mecka ur Christiaan Snouck Hurgronje, Mekka, Haag 1888 (fri från upphovsrätt), beskuren"
     url: "https://commons.wikimedia.org/wiki/File:Grundriss_der_Moschee_von_Mekka.jpg"
+  - name: "Skolverket: Ledighet i skolan (7 kap. 18 § skollagen)"
+    url: "https://www.skolverket.se/regler-och-ansvar/ansvar-i-skolfragor/ledighet-i-skolan"
 related:
   - "vad-ar-kaba"
   - "vad-ar-hajj"
@@ -95,217 +88,125 @@ essays:
 imageAlt: "På ett våningsplan av rå betong i ett moskébygge spänner en äldre man i virkad kalott och en byggarbetare i varselväst ett slagsnöre mellan sig, och en rak linje av blått kritdamm ligger över golvet. I förgrunden ligger en kompass och en planritning, och genom fönsteröppningarna syns en småstad."
 ---
 
-**Kaba** är den kubformade stenbyggnaden mitt i al-Masjid al-Haram i Mecka. Världens muslimer vänder sig mot den i den dagliga bönen och vandrar sju varv runt den under vallfärden. Byggnaden är knappt tretton meter lång, elva bred och drygt tretton hög.[^1] Den är täckt av en svart, guldbroderad duk som byts varje år, dörren sitter drygt två meter över marken, och i det östra hörnet är Svarta stenen infattad i silver. Nycklarna förvaltas av släkten Banu Shayba.
+**Kaba** är en kubformad stenbyggnad mitt på gården i den stora moskén i Mecka. Muslimer över hela världen vänder sig mot den när de ber, och under vallfärden går pilgrimerna sju varv runt den. Byggnaden är knappt tretton meter lång, elva meter bred och drygt tretton meter hög, ungefär som ett hyreshus på fyra våningar.[^1]
 
-När Kaba diskuteras gäller det nästan alltid vad byggnaden betyder. Islams mest grundläggande sats är att ingenting skapat har makt att gagna eller skada. Ändå står ett stenhus i religionens mitt, med en sten som kysses av miljoner människor varje år. Det var inte islams kritiker som först tog upp frågan. Kalifen Umar b. al-Khattab gjorde det när han stod vid stenen, och muslimska lärda hade bemött anklagelsen om stendyrkan långt innan någon europé hade sett Mecka.
+Inuti finns ett nästan tomt rum. Murarna är från 1631, men de står på en äldre grund. Huset har en gång varit större. På gården utanför visar en låg, halvcirkelformad mur hur långt det då sträckte sig.
 
-Den byggnad som står där i dag är inte den som traditionen tillskriver Abraham. Det säger traditionen själv, i en hadith som räknas till de säkraste. Murverket är dessutom yngre än planlösningen, och det som pilgrimen ser restes 1630.
+Enligt en gammal förklaring fick Kaba sitt namn för att huset är format som en kub. Enligt en annan betyder ordet något som höjer sig, och det är släkt med det arabiska ordet för ankelknöl.[^2]
 
 ![Sepiafotografi av Kaba klädd i mörkt tyg med ett broderat band, omgiven av pelargångar; bakom den klättrar Meckas hus uppför bergssluttningen.](../../apps/web/src/assets/images/inline/kaba-1880-sadiq-bey.webp "Kaba fotograferad av Muhammad Sadiq Bey 1880, bland de äldsta fotografierna av helgedomen.")
 
-## Vad ordet Kaba betyder: det som reser sig
+## Så ser huset ut, utanpå och inuti
 
-Ordet kommer av den arabiska roten k-ʿ-b, som har grundbetydelsen att skjuta upp, höja sig, vara framträdande. Av samma rot kommer *kaʿb*, ankelknölen. Enligt juristen al-Mawardi (död 1058) kallades byggnaden *kaʿba* därför att den reste sig, på samma sätt som ankelbenet har fått sitt namn av att det höjer sig ur foten.[^2]
+Väggarna täcks av *kiswa*, ett svart sidentyg med koranverser broderade i guld- och silvertråd. Det byts en gång om året. Förr skedde det under vallfärden, men sedan 2022 byts tyget på det [islamiska nyåret](/fordjupning/islamiskt-nyar/).[^3] Muhammed klädde huset i tyger från Jemen, och de följande kaliferna valde egyptisk väv och sidenbrokad.[^4]
 
-I Koranen är det vanligaste namnet inte Kaba utan *al-bayt*, "Huset", ofta med tillägget *al-haram*, "det helgade", eller *al-atiq*, "det uråldriga". En vers kallar platsen Bakka, ett av Meckas namn i traditionen. Ordet *al-kaʿba* förekommer bara två gånger i hela Koranen, båda gångerna i femte suran. Därför står namnet Kaba bara på två ställen i Knut Bernströms tolkning från 1998, i 5:95 och 5:97. Annars återger Bernström *al-bayt* med "Helgedomen" och *al-masjid al-haram* med "den heliga Moskén".
+Dörren sitter i den nordöstra väggen, drygt två meter över marken. Innanför bär tre träpelare taket. Lampor hänger mellan dem, och golv och väggar är klädda med marmor.[^1] En gång om året tvättas rummet med rosenvatten och vatten från Zamzamkällan. Vanliga pilgrimer kommer inte in. Nyckeln förvaltas av släkten Banu Shayba.
 
-Till byggnaden hör en rad arabiska termer. *Qibla* är böneriktningen, *tawaf* rundvandringen, *al-hajar al-aswad* Svarta stenen, *maqam Ibrahim* stenblocket där Abraham enligt traditionen stod när murarna restes, *kiswa* den svarta duken, *multazam* väggstycket mellan dörren och stenen, *al-rukn al-yamani* det jemenitiska hörnet, *mataf* den runda gården där vandringen sker. Norr om byggnaden ligger *al-hijr*, även kallad *al-hatim*, ett halvcirkelformat område innanför en låg mur av vit marmor.
+Bilder finns det inga. När Muhammed intog Mecka år 630 stod 360 avgudabilder runt huset. Han stötte till dem med en stav och läste ur Koranen: "Sanningen har kommit och då har lögnen vikit."[^5] Inne i huset fanns fler avgudabilder och en bild av Abraham och Ismael med spådomspilar i händerna. Muhammed vägrade gå in förrän allt var utburet.[^6] Bilal, hans böneutropare, följde med in och berättade efteråt att Muhammed hade bett mellan pelarna.[^7]
 
-Fyra olika platser kan gå under samma namn och förväxlas ofta. Med *al-masjid al-haram* kan källtexterna enligt al-Nawawi (död 1277) avse enbart Kaba, moskén runt Kaba, hela Mecka eller Mecka tillsammans med det helgade området, *haram*, som når långt utanför staden.[^3] Vilken av de fyra som avses avgör vad en vers eller en rättsregel faktiskt föreskriver.
+## Varför muslimer ber mot Mecka
 
-## Koranen om Huset: Abraham, Ismael och grundläggningen
+När Muhammed kom till Medina år 622 bad han mot Jerusalem, och så gjorde han i sexton eller sjutton månader. Själv hoppades han på en annan riktning.[^8] Så kom versen:
 
-Koranen knyter Huset till Abraham och Ismael. Andra suran berättar om uppdraget att rena platsen och om grundläggningen:
+> Ofta har Vi sett dig [Muhammad] vända ansiktet mot himlen [i väntan på ledning], och Vi skall låta dig vända dig i en böneriktning som skall göra dig nöjd. Vänd alltså nu ditt ansikte mot den heliga Moskén; ja, var ni än befinner er, vänd era ansikten mot denna [Moské].[^9]
 
-> Och när Abraham och Ismael lade grunden till Helgedomen [bad de:] "Herre! Tag nådigt emot vår [möda]! Du är den som hör allt, vet allt."[^4]
+Den första bön han ledde mot Kaba var en eftermiddagsbön. En av männen som hade varit med kom därefter förbi en moské där församlingen stod böjd i bön mot Jerusalem. Han vittnade inför dem om att han just hade bett mot Mecka tillsammans med Muhammed, och de vände sig om mitt i bönen.[^8] Sedan dess är Kaba den gemensamma riktningen. Själva bönen är riktad till Gud.
 
-Samma sura befaller de troende att göra Abrahams plats, *maqam Ibrahim*, till böneplats, och tredje suran räknar stenblocket till de klara tecknen där.[^5]
+På gården, där man ser huset, ska man stå vänd mot själva byggnaden. Längre bort räcker det att vända sig åt rätt håll. Ibn Taymiyya påminde om att en lång, rak bönerad är mycket bredare än Kaba, så att de som står ytterst egentligen är vända mot något bredvid. Ändå är alla lärda överens om att deras bön gäller.[^10]
 
-Om byggnadens ålder och ställning säger tredje suran:
+Om man inte vet åt vilket håll Mecka ligger får man bedöma det så gott det går. Visar det sig efteråt att man hade fel behöver bönen inte göras om, enligt Abu Hanifa, Malik och Ahmad ibn Hanbal. Från al-Shafiʿi finns två olika svar på den frågan.[^11]
 
-> Det första tempel som restes för människornas bruk var helt visst Helgedomen i Bakkah, en välsignelse och en ledstjärna för hela världen.[^6]
+## Böneriktningen från Sverige
 
-Nästa vers gör vallfärden till "en plikt gentemot Gud för var och en som har möjlighet att genomföra den" och kallar platsen en fristad: "den som stiger in där är i trygghet".[^7] I femte suran nämns Kaba vid namn som "ett stöd för människorna". I fjortonde suran ber Abraham för den avkomma han har lämnat i en dal utan odlingsmark nära Guds heliga hus, och i tjugoandra suran kommer befallningen att rena Huset och att vandra runt "den äldsta Helgedomen".[^8]
+Från Sverige ligger Mecka åt sydost, omkring 450 mil bort. Från Malmö och Göteborg är riktningen ungefär 139 grader, från Stockholm 148, från Umeå 153 och från Kiruna 155. Ju längre norrut man bor, desto närmare rakt söder ligger riktningen.[^12] Graderna är räknade från geografiskt norr. En kompassnål kan avvika några grader från det. Böneriktningen, *qibla*, är här räknad längs den kortaste vägen över jordklotet, precis som i telefonens appar.
 
-Den korta suran Quraysh binder samman stadens handel med tillbedjan av "Herren till denna Helgedom".[^9] Suran närmast före, al-Fil, berättar hur Gud lät ett angrepp på Huset slå tillbaka mot angriparna. Traditionen daterar händelsen till elefantens år, det år då Muhammed föddes. De två surorna läses sedan gammalt tillsammans, som en berättelse om hur Gud försvarade Huset och därmed gjorde stadens handel möjlig.[^10] En vers i nionde suran stänger den heliga moskén för dem som sätter medhjälpare vid Guds sida, och den ligger till grund för dagens tillträdesförbud.[^11]
+Också den döde [begravs](/fordjupning/muslimsk-begravning/) med ansiktet mot Mecka.[^13] Enligt begravningslagen ska den som sköter begravningarna på orten, oftast Svenska kyrkan, ordna särskilda gravplatser för dem som inte tillhör något kristet trossamfund.[^14] På Röddinge kyrkogård i Skåne har församlingen mätt ut riktningen i det muslimska kvarteret med kompass.
 
-Den mest omtalade passagen gäller böneriktningen. Efter utvandringen till Medina bad Muhammed och de troende i sexton eller sjutton månader mot Jerusalem, tills verserna i andra suran ändrade riktningen:
+## Svarta stenen
 
-> Ofta har Vi sett dig [Muhammad] vända ansiktet mot himlen [i väntan på ledning], och Vi skall låta dig vända dig i en böneriktning som skall göra dig nöjd. Vänd alltså nu ditt ansikte mot den heliga Moskén; ja, var ni än befinner er, vänd era ansikten mot denna [Moské].[^12]
+I husets östra hörn sitter Svarta stenen, infattad i en bred ram av silver. Det som syns är sju eller åtta bitar av en mörk sten, tillsammans ungefär 20 gånger 16 centimeter.[^15] Vad den består av är inte undersökt med moderna metoder. Enligt en hadith kom den från paradiset och var då vitare än mjölk, men människornas synder gjorde den svart.[^16]
 
-Enligt al-Bara b. Azib, återgiven hos Bukhari och Muslim, kom bytet mitt under en bönestund. En man som just hade bett med profeten gick vidare, passerade en annan grupp som bad och berättade vad som hade skett, och de vände sig om där de stod i böjning.[^13]
+Pilgrimerna börjar sina varv vid stenen. Muhammed kysste den, och när han gjorde rundvandringen på kamelrygg pekade han mot den i stället med något han hade i handen.[^17] I dag är trängseln så stor att de flesta nöjer sig med att lyfta handen mot den. Umar ibn al-Khattab, den andre kalifen, kysste stenen och sade: "Jag vet att du är en sten som varken skadar eller gagnar. Hade jag inte sett profeten kyssa dig skulle jag inte ha kysst dig."[^18] Ibn al-Qayyim räknade det som avguderi att kyssa andra stenar, att kyssa gravar och att gå runt något annat hus än Kaba.[^19]
 
-Större delen av den senare diskussionen utgår från två hadither. Den ena är Umar b. al-Khattabs ord vid Svarta stenen. Han kysste den och sade: "Jag vet att du bara är en sten som varken kan skada eller gagna. Hade jag inte sett profeten kyssa dig skulle jag inte ha kysst dig."[^14] Den andra är Aishas återgivning av profetens ord till henne: "Ser du inte att ditt folk, när de byggde Kaba, stannade innanför Abrahams grunder?" När hon frågade varför han då inte byggde upp den på dem igen svarade han: "Om inte ditt folk stod otron så nära, hade jag gjort det."[^15]
+Stenen har också varit bortrövad. I januari 930 stormade qarmaterna, en upprorsrörelse från östra Arabien, Mecka under vallfärden och dödade pilgrimer på gården. En av qarmaterna slog mot stenen och ropade: "Var är fåglarna? Var är stenarna?"[^20] Han hånade Koranens berättelse om Elefantens armé, som kom för att riva Kaba men gick under när Gud sände fåglar som lät stenar regna över den.[^21] Qarmaterna tog med sig stenen hem. Först 951 kom den tillbaka till Mecka, efter att en tid ha hängt på en pelare i moskén i Kufa.[^22]
 
-## Rättsskolorna om al-hijr, tawaf och böneriktningen
+## Tawaf, sju varv runt Kaba
 
-Rättsskolorna är ense om att byggnaden är helig men inte om vad heligheten kräver i praktiken.
-
-Den tyngsta tvisten gäller *al-hijr*. Quraysh byggde kortare än den äldre grunden, och därför ligger ett stycke av det ursprungliga Huset utanför Kabas väggar men innanför den låga marmormuren. Ibn Rushd (död 1198) sammanfattar läget i *Bidayat al-mujtahid*: majoriteten anser "att Hijr hör till Huset, och att den som vandrar runt Huset är skyldig att räkna in Hijr i kretsen, och att detta är ett villkor för att ifada-vandringen ska vara giltig. Abu Hanifa och hans lärjungar säger: det är sunna."[^16] Malik anför Aishas hadith om de sju alnar som lämnades utanför när medlen och timret tröt. Ibn Abbas anför versen om att vandra runt den uråldriga helgedomen tillsammans med iakttagelsen att profeten gick utanför Hijr. Hanafiterna håller sig till versens ordalydelse, som bara nämner Huset. Den pilgrim som genar innanför muren har enligt majoriteten inte fullgjort sin vallfärd. Ännu strängare är muftiämbetet i Malaysias federala territorier, som följer shafiitisk tradition. Det räknar även sockeln, *shadharwan*, till byggnaden, och den som stöder sig mot Kabas vägg under rundvandringen gör därmed vandringen ogiltig.[^17]
+Rundvandringen kallas *tawaf*. Man går sju varv motsols, med huset på vänster sida. Under sin sista vallfärd gick Muhammed de tre första varven i snabb takt och de fyra sista i vanlig. Därefter bad han två böneenheter bakom Abrahams plats, ett stenblock som Abraham enligt traditionen stod på när han byggde.[^23] Tawaf ingår både i den stora vallfärden, [hajj](/svar/vad-ar-hajj/), och i den mindre, umra, och utförs dygnet runt av pilgrimer och andra besökare.
 
 ![Tryckt planritning över moskén i Mecka: Kaba mitt i en oval gård, den halvcirkelformade al-hijr intill, och numrerade byggnader runt omkring.](../../apps/web/src/assets/images/inline/moskens-plan-mecka-1888.webp "Plan över moskén i Mecka ur Christiaan Snouck Hurgronjes bildatlas, 1888. Siffran 2 markerar al-hijr; vid 6, 8, 9 och 10 hade de fyra rättsskolorna var sin böneplats.")
 
-Oenighet råder också om den rituella renheten, och al-Nawawi redovisar båda ståndpunkterna. Abu Hanifa och de som följer honom stöder sig på att befallningen att vandra runt Huset är allmänt hållen och inte nämner något renhetskrav. De jämför med vistelsen på Arafa och de övriga momenten i vallfärden, som inte kräver tvagning. Shafiiterna hänvisar till Aishas uppgift att det första profeten gjorde när han kom till Mecka var att göra tvagning och därefter gå sin rundvandring, och till Jabirs återgivning av orden vid avskedsvallfärden: "Ta era riter efter mig."[^18] För hanafiterna är renheten därmed en plikt, och den som har försummat den kan gottgöra det. För de övriga är den ett villkor för att vandringen alls ska räknas.
+Innanför den halvcirkelformade muren vid den nordvästra väggen ligger *al-hijr*. Muhammeds hustru Aisha frågade honom om den platsen hörde till huset. Det gjorde den, svarade han. Då undrade hon varför man inte hade byggt in den. "Ditt folks pengar räckte inte."[^24] Därför går man utanför muren. Den som genar innanför har enligt de flesta lärda inte gått runt hela huset, och varvet räknas inte. Abu Hanifa och hans elever ansåg att det är sunna att gå utanför men inget villkor.
 
-Koranen gör *maqam Ibrahim* till böneplats, och pilgrimen ber två böneböjningar bakom stenblocket när rundvandringen är avslutad. Rättsskolorna är oense om huruvida dessa böjningar är en plikt eller en stark rekommendation. Hos hanafiterna är de bindande, och den som försummar dem måste gottgöra det. När trängseln på *mataf* växte under 1900-talets senare hälft flyttades och förminskades inhägnaden runt stenblocket, vilket väckte samma slags invändningar som ombyggnaderna av Kaba.
+Skolorna skiljer sig också i fråga om tvagning. Enligt Malik och al-Shafiʿi är en rundvandring utan tvagning ogiltig. Enligt Abu Hanifa räknas den, men man bör göra om den.[^25]
 
-En fråga som angår varje muslim utanför Mecka är om den som ber ska rikta sig mot själva byggnaden, *ayn al-kaʿba*, eller om det räcker med riktningen, *jiha*. Ibn Taymiyya (död 1328) menar att riktningen räcker och anför moskéerna som bevis:[^19]
+## Vem får komma till Kaba?
 
-> Gud befallde bara att man skulle vända sig mot den heliga moskéns håll [...] Därför är det inte känt om följeslagarna att de ålade folk att i bönen rätta sig efter Lilla björnen. Tvärtom har de moskéer där följeslagarna bad, som moskén i Damaskus och andra, en liten avvikelse från exakt linje mot Kabas kropp, och likaså de övriga. Häri ligger visheten: att man ska känna följeslagarnas och deras efterföljares samstämmighet om att den bedjande inte är skyldig att stå i linje med Kabas kropp, utan att det räcker med det håll som är den heliga moskéns riktning.
->
-> — Ibn Taymiyya, *al-Radd ala al-mantiqiyyin*
+Mecka är stängt för den som inte är muslim. Förbudet står i saudisk lag och går tillbaka på Koranens ord om att de som "sätter medhjälpare vid Guds sida" inte ska tillåtas "närma sig den heliga Moskén".[^26] Al-Shafiʿi och Ahmad ibn Hanbal läste versen så att hela det fredade området runt staden är stängt. Abu Hanifa ansåg att andra får komma dit men inte bosätta sig där.[^27]
 
-Gränsen mot avguderi drog redan de klassiska lärda. Ibn Qayyim al-Jawziyya (död 1350) räknar upp handlingar som är *shirk*: att buga sig för något annat än Gud, att vandra runt något annat hus än hans, att raka huvudet i underkastelse under någon annan, "att kyssa andra stenar än Svarta stenen", att kyssa och stryka över gravar.[^20] Undantaget för Svarta stenen är därmed lika snävt som i Umars ord. Ibland citeras en utsaga om att Svarta stenen är Guds högra hand på jorden. Ibn Qayyim återger den på ett annat ställe och läser den som en liknelse. Traderingskedjan är omdiskuterad, och utsagan har ingen rättslig betydelse.[^21]
+För muslimer är vallfärden "en plikt gentemot Gud för var och en som har möjlighet att genomföra den".[^28] Plikten gäller en gång i livet. Från Sverige har ett par tusen personer om året rest till hajj, enligt Folkhälsomyndigheten. För visum krävs vaccination mot meningokocker.[^29] Sedan 2022 behöver en kvinna inte längre ha med sig en manlig anhörig för att få göra vallfärden.[^30] Malik och al-Shafiʿi godtog att hon reser i ett tryggt sällskap, medan Abu Hanifa och Ahmad ibn Hanbal krävde en make eller nära släkting.[^31]
 
-Byggnaden borde helst lämnas som den är och inte rivas, ansåg al-Shafii (död 820) enligt al-Nawawi, eftersom rivningar skulle minska vördnaden för den och göra den till en leksak.[^22]
+Ett skolbarn som ska följa med måste få ledigt av rektorn. Kortare ledighet kan beviljas för enskilda angelägenheter. För längre krävs det synnerliga skäl, och rektorn ska pröva varje ansökan för sig.[^32]
 
-## Kabas historia: Mecka före islam och Huset därefter
+## Kabas historia och ombyggnader
 
-Före islam var Mecka en pilgrimsort med egna regler. Enligt al-Azraqi (död omkring 837) fick den som inte tillhörde *al-hums*, förbundet av meckabor och besläktade stammar som ansåg sig särskilt hängivna, inte vandra runt Huset i sina egna kläder. Den som gjorde sin första vallfärd fick låna eller hyra en dräkt av en hums, och den som blev utan vandrade naken. Vid Huset stod avgudarna Isaf och Naila, och vandringen inleddes med att pilgrimen strök över Isaf.[^23]
+Koranen kallar Kaba det första tempel som restes åt människorna och berättar vilka som byggde det:
 
-Hur en helgedom som traditionen tillskriver Abraham kunde bli en avgudaplats har muslimska historiker själva förklarat. Enligt Hisham b. al-Kalbi, som återges av Ibn al-Jawzi (död 1201), tog den som lämnade Mecka med sig en sten från det helgade området av vördnad för platsen, ställde ned den där han slog läger och vandrade runt den så som man vandrade runt Kaba. Med tiden dyrkade man det man fann tilltalande och glömde vad man hade kommit ifrån.[^24]
+> Och när Abraham och Ismael lade grunden till Helgedomen [bad de:] "Herre! Tag nådigt emot vår [möda]! Du är den som hör allt, vet allt."[^33]
 
-Byggnaden har rivits och rests på nytt flera gånger. Omkring år 605, några år före Muhammeds kallelse, rev Quraysh den efter en brand. I Ibn Ishaqs skildring, återgiven av Ibn Kathir, vågade ingen ta första hugget förrän al-Walid b. al-Mughira grep hackan och sade att de inte ville något ont. När de hade rivit ned till den äldre grunden stötte de på gröna stenar som hakade i varandra.[^25] Medlen räckte inte till hela ytan, och Hijr lämnades utanför murarna. År 8 efter utvandringen, 630 enligt vår tideräkning, intogs Mecka och avgudarna avlägsnades.
+Det finns också berättelser om att Adam skulle ha varit där före dem. Ibn Kathir hittade ingen säker uppgift om det.[^34]
 
-Ett halvsekel senare blev byggnaden en politisk stridsfråga. Abdallah b. al-Zubayr kontrollerade Mecka från 683. Sedan staden hade belägrats och Kaba skadats rev han byggnaden och murade upp den på nytt året därpå, 64 efter hijra. Ibn Khaldun berättar att Ibn al-Zubayr hänvisade till Aishas hadith, frilade den äldre grunden och kallade dit stadens ledande män, så att de fick se den med egna ögon. Därefter reste han murarna till tjugosju alnar, med två dörrar i marknivå. Efter segern över honom 692 rådfrågade al-Hajjaj kalifen Abd al-Malik, som 693 befallde att byggnaden skulle rivas ned till Qurayshs mått och återställas. Abd al-Malik ska senare ha ångrat beslutet när han förstod att hadithen var äkta.[^26]
+Omkring år 605, när Muhammed var trettiofem, stod där ett hus av lösa stenar, lite högre än en man och utan tak. Stammen Quraysh, som styrde Mecka, ville bygga nytt. Ett skepp hade förlist vid Jedda, och virket från det räckte till ett tak. Till bygget tog man bara emot hederligt förtjänade pengar. Inkomster från prostitution, ränta och orättfärdiga affärer godtogs inte.[^35] Pengarna tog slut, och huset blev mindre än Abrahams. Ingen vågade ta det första hugget. Till sist grep en av stammens ledare, al-Walid ibn al-Mughira, hackan. "Gud, vi vill bara väl", sade han och började riva. De andra väntade till nästa morgon för att se om han skulle drabbas av något.[^36]
 
-Kiswan har skänkts av makthavarna. Profeten själv lät enligt al-Mawardi klä byggnaden i jemenitiska tyger, Umar och Uthman valde egyptisk koptisk väv och Yazid b. Muawiya persisk brokad. Abbasidkalifen al-Mutawakkil förnyade marmorn och lade silver runt sockeln.[^27]
+När Svarta stenen skulle sättas på plats ville alla klaner ha äran, och det var nära att bli strid. De enades om att den förste som kom in genom porten skulle få avgöra. Det blev Muhammed. Han lade stenen på ett tygstycke och lät varje klan lyfta i en kant. Sedan satte han den på plats med egna händer.[^37]
 
-I januari 930 stormade qarmaterna Mecka under vallfärden och förde bort Svarta stenen till Hajar i östra Arabien. Den återlämnades först omkring 951. Under de drygt två decennierna däremellan fortsatte vallfärden och rundvandringen kring en Kaba utan sten. Stenen är i dag sprucken i sju eller åtta stycken som hålls samman av silverinfattningen.[^28]
+Efter erövringen av Mecka sade Muhammed till Aisha att han gärna hade rivit huset och byggt upp det på Abrahams grund, med två dörrar i marknivå. Men hennes folk hade så nyligen lämnat avgudadyrkan, och han var rädd att det skulle oroa dem.[^38] Ett halvsekel senare byggdes det om på det sättet av Aishas systerson, Abdullah ibn al-Zubayr. Han styrde Mecka och vägrade erkänna kalifen i Damaskus. År 683 belägrades staden av en syrisk här. Kaba brann, och Svarta stenen sprack i tre delar. När Ibn al-Zubayr bestämde att ruinen skulle rivas flydde Meckas invånare ut till Mina i tre dagar, av rädsla för Guds straff. Medan arbetet pågick lät han hänga tyger på en träställning där huset hade stått, så att folk kunde be och gå sina varv som vanligt.[^39]
 
-Den sista genomgripande ombyggnaden kom nästan tusen år efter al-Hajjaj. År 1629 trängde en störtflod in i moskén och rev omkull delar av Kabas murar. Den osmanske sultanen Murad IV lät resa dem på nytt året därpå efter samma plan. Också då var de lärda oense om rivningen. Den meckanske shafiiten Ibn Allan (död 1648) ansåg att byggnaden över huvud taget inte fick rivas och använde samma slags argument som al-Shafii, medan muftierna för de fyra rättsskolorna i Mecka gav utlåtanden som gjorde att arbetet kunde gå vidare. Planlösningen är Qurayshs, fastställd av Abd al-Malik 693. Murverket ovanför de nedersta skiften är osmanskt och restes 1630.[^29]
+Det nya huset stod i knappt tio år. Sedan besegrades och dödades Ibn al-Zubayr, och kalifen Abd al-Malik i Damaskus lät ändra tillbaka till Qurayshs mått. Den ena dörren murades igen och den andra höjdes. När Abd al-Malik senare fick bekräftat vad Muhammed hade sagt till Aisha ångrade han sig.[^40] Enligt en berättelse frågade kalifen Harun al-Rashid på 700-talet Malik ibn Anas om han borde bygga om huset en gång till. Malik bad honom låta bli. Annars skulle huset bli en leksak för kungar, sade han, och människor skulle förlora sin vördnad för det.[^41]
 
-Den 20 november 1979 ockuperade Juhayman al-Utaybi och flera hundra beväpnade män Stora moskén och utropade Muhammad b. Abdallah al-Qahtani till Mahdi inne i helgedomen. Belägringen varade i två veckor. Saudiska myndigheter uppgav efteråt omkring 270 dödsoffer, en siffra som i senare framställningar har kallats för låg. Den 9 januari 1980 halshöggs 63 av upprorsmännen offentligt i åtta saudiska städer.[^30]
-
-## Böneriktning, gravar och vallfärd från Sverige
-
-Från Sverige ligger Mecka i sydost, vilket överraskar många som väntar sig söder. Storcirkelberäkningen ger en utgångsriktning på ungefär 139 grader från Malmö och Göteborg, 148 grader från Stockholm och 155 grader från Kiruna.[^31] Ju längre norrut man befinner sig, desto sydligare blir riktningen. Siffrorna gäller storcirkeln, den kortaste vägen över jordklotet. En loxodrom, som håller konstant kompasskurs, ger på höga breddgrader en märkbart annan riktning. De qiblakompasser och appar som används i Sverige anger storcirkelriktningen. Den som inte litar på tekniken kan stödja sig på Ibn Taymiyyas argument att det räcker med hållet.
-
-Rättslig betydelse får riktningen i Sverige när muslimer ska begravas. Enligt 2 kap. 2 § begravningslagen ska huvudmannen för begravningsverksamheten, i praktiken Svenska kyrkans församlingar, "inom det egna förvaltningsområdet eller inom ett närbeläget förvaltningsområde, tillhandahålla särskilda gravplatser för dem som inte tillhör något kristet trossamfund". Församlingen bör enligt samma kapitel samråda med och informera företrädare för dem det gäller, och rätten till en sådan gravplats är inte beroende av medlemskap i något visst samfund.[^32] I sådana gravkvarter bestämmer böneriktningen hur gravarna är vända. Lövestads församling beskriver hur riktningen mäts ut med kompass före den första gravsättningen, så att den döde läggs vänd mot Mecka.[^33]
-
-Gravkvarteren har mött lokalt motstånd. I Kvistofta församling utanför Helsingborg överklagade närboende bygglovet för en ny begravningsplats avsedd för muslimer, med hänvisning till mark- och miljöpåverkan. Församlingen vann i Mark- och miljööverdomstolen men valde ändå att inte gå vidare med projektet.[^34] I den svenska debatten står två hållningar mot varandra. Den ena sidan menar att särskilda gravkvarter befäster åtskillnad och att ett offentligt organ inte bör förvalta religiöst bestämda gravriktningar. Den andra svarar att lagen kräver gravkvarteren och att alternativet i praktiken är att kistorna transporteras till ett annat land.
-
-Folkhälsomyndigheten uppskattar att "ett par tusen pilgrimer" har rest från Sverige till Mecka tidigare år och påminner om att vaccination mot meningokocksjukdom krävs för visum till hajj och umra.[^35] Eftersom vallfärden följer månkalendern infaller den ofta mitt i den svenska terminen. Skolverket hänvisar till 7 kap. 18 § skollagen. Kortare ledighet får beviljas för enskilda angelägenheter, medan längre ledighet kräver synnerliga skäl. Rektor beslutar, och beslut om mer än tio dagar får inte delegeras. Generella ledighetsförbud är inte tillåtna, utan varje ansökan ska bedömas för sig.[^36] För kvinnor har villkoren ändrats. Saudiarabien slopade 2022 kravet på en manlig anhörig, *mahram*, som ressällskap under hajj och umra. Hanbalitiska och hanafitiska jurister har traditionellt hållit fast vid kravet, medan malikiter och shafiiter har godtagit sällskap av betrodda medresenärer.[^37]
-
-Svenska muslimers egna berättelser om resan samlades först 2017, i *Röster om hajj*, redigerad av Klas Grinell och Göran Larsson i ett samarbete mellan Göteborgs universitet, Institutet för språk och folkminnen och Världskulturmuseet.[^38] Hur många muslimer som bor i Sverige går inte att veta exakt. Pew Research Center uppskattade andelen muslimer i Sveriges befolkning till omkring 8 procent 2016 och räknade i sitt mellanscenario med drygt 20 procent 2050. Det första talet är en uppskattning och det andra en projektion som bygger på migrationsantaganden, och någon officiell uppgift att jämföra dem med finns inte, eftersom svensk statistik inte registrerar religiös tillhörighet.[^39]
-
-## Medeltidens kyrkor vändes mot öster
-
-Medeltidens svenska kyrkor byggdes med koret mot öster, och de döda lades i öst-västlig riktning med ansiktet mot soluppgången, i väntan på uppståndelsen. Väderstrecket hade en teologisk innebörd, i kyrkobygget och på kyrkogården. Också resor till heliga platser ingick i svensk fromhet. Birgitta Birgersdotter vallfärdade till Santiago de Compostela på 1340-talet och till Jerusalem 1372, och Vadstena blev under senmedeltiden Nordens främsta pilgrimsmål vid sidan av Nidaros.
-
-Med reformationen upphörde vallfärderna. Helgondyrkan förbjöds vid riksdagen 1544 med några få undantag, och de heliga platserna förlorade sin ställning i svensk lutherdom. Någon sådan brytning har islam inte varit med om. De kristna vände sig dessutom mot ett väderstreck, som finns överallt, medan böneriktningen i islam gäller en enda punkt på jordklotet.
-
-I svenskt språkbruk blev bilden av huset kvar, men utan någon bestämd plats. Carl von Linné tog med Psaltarens ord i *Nemesis Divina* och gav dem den form som har blivit ett svenskt talesätt:
-
-> Man arbetar fåfängt, om ej Herren bygger huset.
->
-> — Carl von Linné, *Nemesis Divina*[^40]
-
-Det var lärda resenärer och översättare som förde kunskapen om Kaba till Sverige. Michael Eneman (1676–1714) reste på Karl XII:s uppdrag i Orienten 1711 och 1712. Enligt en uppgift som återkommer i svenska uppslagsverk, men som inte går att belägga i den vetenskapliga litteraturen, förde han hem en karta över Mecka och dess tempel som ska ha legat till grund för Adriaan Relands Meckakarta, utgiven i Utrecht. Enemans egna reseanteckningar trycktes i mer fullständig form först 1889, till orientalistkongressen i Stockholm.[^41] Den förste svenskspråkige som beskrev rundvandringen som ögonvittne var den finlandssvenske orientalisten Georg August Wallin, som 1845 nådde Mecka under namnet Abd al-Wali och genomförde vallfärden. Termerna kom in i svenskan genom koranöversättarna: Fredrik Crusenstolpe 1843, C. J. Tornberg på 1870-talet, K. V. Zetterstéen 1917, Åke Ohlmarks parafras 1961 och Mohammed Knut Bernströms *Koranens budskap* 1998, den första som gjordes av en muslim.
-
-## Tillber muslimer Kaba?
-
-Den vanligaste invändningen är att muslimer i praktiken dyrkar en byggnad och en sten. Det pilgrimen gör ser ut som något islam förbjuder i andra sammanhang. Han kysser stenen, pekar mot den vid varje varv och stryker över det jemenitiska hörnet, och traditionen har själv fått bevaka gränsen. Men bönen riktas mot Kaba och aldrig till den, och ingen bön ställs till stenen. Umars ord vid Svarta stenen är det tydligaste avståndstagandet i traditionens egna texter från tanken att stenen har egen makt. Ibn Qayyim drar samma gräns när han räknar det som avguderi att kyssa någon annan sten.
-
-Innanför murarna finns tre pelare, hängande lampor och inskrifter på väggarna, men ingen bild och ingen relik. Golv och väggar tvättas årligen med vatten, zamzam och rosenvatten i en ceremoni som Meckas guvernör leder. Pilgrimen kommer aldrig in.
-
-En annan invändning gäller tillträdesförbudet. Saudisk lag stänger Mecka för icke-muslimer med hänvisning till Koranen 9:28, och den som bryter mot förbudet kan bötfällas, häktas och utvisas. Skyltarna som hänvisade icke-muslimer till förbifartsvägar på vägen till Medina togs bort 2021, men förbudet mot Mecka består. Det har sin grund i versen och gäller tron, inte personen, och den som avlägger trosbekännelsen är välkommen samma dag. Heliga platser med tillträdesregler finns också på andra håll, men det ovanliga med Mecka är att regeln omfattar en hel stad.
-
-Dan Gibson har mätt orienteringen hos ett stort antal tidiga moskéer och hävdar att de riktades mot Petra och inte mot Mecka. Av det drar han slutsatsen att islam uppstod i Petra. David A. King riktar sin invändning mot metoden, inte mot mätningarna. Medeltida moskéer riktades astronomiskt, mot Kabas egna axlar, mot stjärnors uppgång och mot vindriktningar, och moderna geografiska bäringar mellan två punkter fanns att tillgå först från 1800-talet. Att jämföra en tidig moské med en storcirkelberäkning och kalla den felriktad är en anakronism.[^42] Detsamma gäller den folkliga föreställningen att tidiga moskéer "pekade fel".
-
-Andra revisionistiska teser är bättre underbyggda. Patricia Crone hävdade 1987 i *Meccan Trade and the Rise of Islam* att Meckas betydelse för handeln före islam är kraftigt överdriven i traditionen. Tesen fick mycket kritik men vände ändå upp och ned på forskningsläget. G. R. Hawting har argumenterat för att Koranens motståndare kan ha varit ofullkomliga monoteister och inte polyteister, vilket skulle undergräva den traditionella berättelsen om Kabas rening. Men också traditionen beskriver, i Ibn al-Jawzis förklaring, en urartning från en monoteistisk utgångspunkt.
-
-Den hårdaste kritiken av dagens Mecka kommer från muslimer. Ziauddin Sardar, författare till *Mecca: The Sacred City*, menar att ombyggnaden drivs av att oljan tar slut och att vallfärden ska ge så stora inkomster som möjligt. Till det som har rivits eller hotas av rivning hör osmanska pelargångar kring Kaba, Khadijas hus och den plats där Abu Bakrs bostad låg, i dag ett hotell. Officiellt motiveras ombyggnaden med att kapaciteten måste öka och, när det gäller vissa platser, med att de inte ska bli föremål för dyrkan.[^43] Kapacitetsproblemet är verkligt. Under hajj 2024 rapporterades 1 301 dödsfall i värmerelaterad sjukdom vid temperaturer upp mot 51 grader, och 83 procent av de omkomna var oregistrerade pilgrimer utan tillgång till skugga och boende.[^44]
-
-Ett utbrett missförstånd är att dagens byggnad skulle vara Abrahams. Traditionen säger motsatsen, och byggnadshistorien från Quraysh via Ibn al-Zubayr och al-Hajjaj till Murad IV är väl belagd i de muslimska källorna. Ett annat är att man från Sverige skulle be mot söder. Riktningen är sydostlig och skiljer sig med sexton grader mellan Malmö och Kiruna.
+I april 1630 föll ett skyfall över Mecka. Moskégården stod under vatten, omkring tusen människor dog och Kabas väggar rasade. Den osmanske sultanen Murad IV bekostade återuppbyggnaden. De fyra rättsskolornas muftier i Mecka gav tillstånd att riva det som fortfarande stod, trots att den lärde Ibn ʿAllan protesterade. Våren 1631 var huset färdigt, byggt efter samma plan som tidigare.[^42]
 
 ---
 
-[^1]: Måtten varierar mellan uppslagsverken; flera anger 12,86 × 11,03 × 13,10 meter. Jämför [Kaba, svensk uppslagsartikel](https://sv.wikipedia.org/wiki/Kaba) och [Kaaba, engelsk uppslagsartikel](https://en.wikipedia.org/wiki/Kaaba).
-
-[^2]: al-Mawardi, *al-Ahkam al-sultaniyya*, avsnittet om helgedomens ämbeten.
-
-[^3]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab*, kitab al-salat, kapitlet om böneriktningen.
-
-[^4]: Koranen, al-Baqara 2:127.
-
-[^5]: Koranen, al-Baqara 2:125 och Al Imran 3:97.
-
-[^6]: Koranen, Al Imran 3:96.
-
-[^7]: Koranen, Al Imran 3:97.
-
-[^8]: Koranen, al-Maida 5:95 och 5:97; Ibrahim 14:37; al-Hajj 22:26 och 22:29.
-
-[^9]: Koranen, Quraysh 106:3.
-
-[^10]: Koranen, al-Fil 105:1–5.
-
-[^11]: Koranen, al-Tawba 9:28.
-
-[^12]: Koranen, al-Baqara 2:144.
-
-[^13]: Sahih Muslim 525. Händelsen återges även av Bukhari, i kapitlet om böneriktningen.
-
-[^14]: Sahih al-Bukhari 1597, Sahih Muslim 1270.
-
-[^15]: Sahih al-Bukhari 1583 och 1586, Sahih Muslim 1333.
-
-[^16]: Ibn Rushd, *Bidayat al-mujtahid wa-nihayat al-muqtasid*, kitab al-hajj, avsnittet om tawaf. Egen översättning.
-
-[^17]: Muftiämbetet i Malaysias federala territorier, *al-Kafi li al-Fatawi* nr 1496.
-
-[^18]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab*, kitab al-hajj, avsnittet om tawafs villkor. Jabirs hadith: Sahih Muslim 1297.
-
-
-[^19]: Ibn Taymiyya, *al-Radd ala al-mantiqiyyin*. Egen översättning. Samma argument förs i hans fatwasamling *Majmu al-fatawa*, i avsnittet om böneriktningen.
-
-[^20]: Ibn Qayyim al-Jawziyya, *al-Da wa-l-dawa*, avsnittet om avguderi i handling.
-
-[^21]: Ibn Qayyim al-Jawziyya, *Uddat al-sabirin*.
-
-[^22]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab*, med hänvisning till al-Qadi Abu al-Tayyibs återgivning av al-Shafii.
-
-[^23]: al-Azraqi, *Akhbar Makka*.
-
-[^24]: Ibn al-Jawzi, *Talbis Iblis*, som återger Hisham b. al-Kalbi.
-
-[^25]: Ibn Kathir, *Tafsir al-Quran al-azim*, till 2:127, som återger Ibn Ishaq.
-
-[^26]: Ibn Khaldun, *Tarikh*, avsnittet om Kabas byggnadshistoria.
-
-[^27]: al-Mawardi, *al-Ahkam al-sultaniyya*, avsnittet om kiswan.
-
-[^28]: [Black Stone](https://en.wikipedia.org/wiki/Black_Stone).
-
-[^29]: Ombyggnaden under Murad IV 1630, efter översvämningen året innan. Händelsen skildras i den meckanska krönikelitteraturen från 1600- och 1700-talen. Jämför [Kaaba, engelsk uppslagsartikel](https://en.wikipedia.org/wiki/Kaaba).
-
-[^30]: [Grand Mosque seizure](https://en.wikipedia.org/wiki/Grand_Mosque_seizure).
-
-[^31]: Storcirkelberäkning av initial bäring mot Kabas koordinater 21,42° N, 39,83° Ö.
-
-[^32]: [Begravningslag (1990:1144)](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/begravningslag-19901144_sfs-1990-1144/), 2 kap. 2 §.
-
-[^33]: [Lövestads församling, Svenska kyrkan: Särskilt gravkvarter](https://www.svenskakyrkan.se/lovestad/sarskilt-gravkvarter).
-
-[^34]: [Kyrkans Tidning om Kvistofta församling](https://www.kyrkanstidning.se/nyhet/forsamling-gar-emot-domstolsbeslutet-att-anlagga-en-muslimsk-begravningsplats).
-
-[^35]: [Folkhälsomyndigheten, 23 april 2025](https://www.folkhalsomyndigheten.se/nyheter-och-press/nyhetsarkiv/2025/april/viktigt-med-vaccination-och-forsiktighet-vid-hajj/).
-
-[^36]: [Skolverket: Ledighet i skolan](https://www.skolverket.se/regler-och-ansvar/ansvar-i-skolfragor/ledighet-i-skolan).
-
-[^37]: [Middle East Eye om mahram-kravet](https://www.middleeasteye.net/news/saudi-arabia-hajj-umrah-women-no-male-guardian-required).
-
-[^38]: [Göteborgs universitet om *Röster om hajj*](https://www.gu.se/nyheter/ny-bok-om-svenska-muslimers-vallfard-till-mecka).
-
-[^39]: [Pew Research Center, Europe's Growing Muslim Population (2017)](https://www.pewresearch.org/religion/2017/11/29/europes-growing-muslim-population/).
-
-[^40]: Carl von Linné, *Nemesis Divina*. Formuleringen är Linnés återgivning av Psaltaren 127:1, inte hans egen tanke.
-
-[^41]: [Michael Eneman (1676–1714)](https://sv.wikipedia.org/wiki/Michael_Eneman). Uppgiften om kartan saknar belägg i Svenskt biografiskt lexikon.
-
-[^42]: [David A. King, The Petra Fallacy](https://muslimheritage.com/the-petra-fallacy/).
-
-[^43]: [TIME om Ziauddin Sardars kritik](https://time.com/3584585/saudi-arabia-bulldozes-over-its-heritage/).
-
-[^44]: [Journal of Travel Medicine om hajj 2024](https://academic.oup.com/jtm/article/31/6/taae096/7712791).
+[^1]: Kaaba, engelskspråkiga Wikipedia: 12,86 × 11,03 × 13,1 meter. Andra uppslagsverk har något avvikande mått.
+[^2]: al-Azraqi, Akhbar Makka 1:279; al-Mawardi, al-Ahkam al-sultaniyya 1:243.
+[^3]: Gulf News om bytet av kiswa 2022. Tidigare byttes tyget den 9 dhu al-hijja.
+[^4]: al-Mawardi, al-Ahkam al-sultaniyya 1:246.
+[^5]: Koranen, al-Isra 17:81. Versen är förkortad vid meningsgräns. Händelsen i Sahih al-Bukhari nr 4287, från Ibn Masʿud.
+[^6]: Sahih al-Bukhari nr 4288, från Ibn Abbas.
+[^7]: Sahih al-Bukhari nr 505 och Sahih Muslim nr 1329. Huset stod då på sex pelare. Ibn al-Zubayr minskade dem till tre, enligt al-Azraqi, Akhbar Makka 1:209.
+[^8]: Sahih al-Bukhari nr 40 och 4486, Sahih Muslim nr 525, från al-Baraʾ ibn ʿAzib.
+[^9]: Koranen, al-Baqara 2:144. Versen är förkortad vid meningsgräns.
+[^10]: Ibn Taymiyya, Majmuʿ al-fatawa 22:207–209.
+[^11]: Ibn Qudama, al-Mughni 1:322 och 1:325.
+[^12]: Egen beräkning av storcirkelns riktning mot Kaba, 21,42° N och 39,83° Ö. Från Malmö är avståndet omkring 440 mil och från Kiruna 530.
+[^13]: Lövestads församling, Svenska kyrkan, om det särskilda gravkvarteret på Röddinge kyrkogård.
+[^14]: Begravningslag (1990:1144), 2 kap. 2 §.
+[^15]: Black Stone, engelskspråkiga Wikipedia.
+[^16]: Sunan al-Tirmidhi nr 877, från Ibn Abbas. Al-Tirmidhi bedömde hadithen som god och sund.
+[^17]: Sahih al-Bukhari nr 1611 och 1613.
+[^18]: Sahih al-Bukhari nr 1597 och Sahih Muslim nr 1270.
+[^19]: Ibn al-Qayyim, al-Daʾ wa-l-dawaʾ 1:133.
+[^20]: Ibn Kathir, al-Bidaya wa-l-nihaya 11:182.
+[^21]: Koranen, al-Fil 105:1–5.
+[^22]: Ibn Kathir, al-Bidaya wa-l-nihaya 11:252.
+[^23]: Sahih Muslim nr 1218, Jabirs berättelse om avskedsvallfärden.
+[^24]: Sahih al-Bukhari nr 1584 och Sahih Muslim nr 1333.
+[^25]: Ibn Rushd, Bidayat al-mujtahid 2:108–109, om både al-hijr och tvagningen.
+[^26]: Koranen, al-Tawba 9:28. Om lagen, se Arab News 2022, när en person greps för att ha hjälpt en icke-muslim in i staden.
+[^27]: Ibn Qudama, al-Mughni 9:358.
+[^28]: Koranen, Al Imran 3:97.
+[^29]: Folkhälsomyndigheten, Viktigt med vaccination och försiktighet vid hajj, 23 april 2025. Uppgiften om antalet gäller tidigare år.
+[^30]: Middle East Eye om Saudiarabiens regler för hajj och umra, 2022.
+[^31]: Ibn Rushd, Bidayat al-mujtahid 2:86–87. Frågan där är om plikten att vallfärda gäller en kvinna som saknar sådant sällskap.
+[^32]: Skollag (2010:800) 7 kap. 18 §; Skolverket, Ledighet i skolan.
+[^33]: Koranen, al-Baqara 2:127. Det första templet nämns i Al Imran 3:96.
+[^34]: Ibn Kathir, al-Bidaya wa-l-nihaya 1:188.
+[^35]: Ibn Hisham, al-Sira al-nabawiyya 1:192–194, efter Ibn Ishaq.
+[^36]: Ibn Hisham, al-Sira al-nabawiyya 1:195.
+[^37]: Ibn Hisham, al-Sira al-nabawiyya 1:197.
+[^38]: Sahih al-Bukhari nr 1583–1586 och Sahih Muslim nr 1333.
+[^39]: al-Azraqi, Akhbar Makka 1:204–208.
+[^40]: Sahih Muslim nr 1333; al-Azraqi, Akhbar Makka 1:210–211.
+[^41]: al-Nawawi, al-Minhaj sharh Sahih Muslim 9:88–89.
+[^42]: Abdullah Çakmak, The Rebuilding of the Kaʿba During the Period of Sultan Murad IV, Religions 16:7 (2025). Översvämningen dateras där till den 19 shaʿban 1039, den 3 april 1630.

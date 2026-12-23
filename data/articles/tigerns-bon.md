@@ -1,74 +1,63 @@
 ---
 title: "Tigerns bön"
 publishedAt: "2026-03-10T12:00:00.000Z"
-wordCount: 1193
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 942
 qualityScore: 8.6
-description: "William Blake undrade om samme Gud kunde ha skapat både lammet och tigern. Enligt Koranen prisar allt som finns Gud, också rovdjuret, som inte har något val. Bara människan tog på sig det ansvar som himlarna och bergen vägrade att bära."
+description: "Blake frågade om den som skapade lammet också hade skapat tigern. I en hadith har vargen själv ett svar, och Abū Bakr, som hörde till de bästa bland människor, önskade att han vore en fågel."
 category: "Skapelsen"
 ---
-Tigern ber, i bokstavlig mening. "Det finns ingenting som inte prisar Hans lov", fastslår Koranen, "men ni förstår inte deras prisande."[^1] Varje andetag, varje språng och varje dödande bett är lovsång. Fåglarna "vet hur de skall be och lovprisa",[^2] och djuren bildar samfund som våra.[^3] Hela skapelsen prisar Gud utan avbrott och utan att ha valt det.
+William Blake gav sin mest kända dikt en ovanligt snäll tiger. Den står i profil längst ned på kopparplåten till "The Tyger" från 1794, med runda ögon och halvöppen mun, och ser mer förvånad ut än farlig. Texten ovanför frågar vilken odödlig hand som har vågat göra något så skräckinjagande, och i femte strofen kommer den till saken: "Did he who made the Lamb make thee?" Skapade han som skapade Lammet också dig?[^1] Något svar ger dikten inte.
 
-William Blake frågade 1794 tigern: "Skapade Han som skapade lammet även dig?"[^4] Det låter som om rovdjuret inte hörde hemma i den gudomliga planen. I Koranen har det sin plats där, och tigern visar hur dyrkan ser ut utan valfrihet. En svårare fråga än Blakes är vad tigerns fullkomliga, oavbrutna bön säger om den bön som går att vägra.
+I Aḥmad ibn Ḥanbals stora samling av hadither svarar rovdjuret självt. En varg hade tagit ett får, och herden hann ifatt den och tog det tillbaka. Då satte sig vargen på svansen och sade:
 
-## Bördan som bergen vägrade
+> Fruktar du inte Gud? Du tar ifrån mig en försörjning som Gud har sänt i min väg.[^2]
 
-Koranen berättar att Gud erbjöd himlarna, jorden och bergen *al-amana*, förtroendet: det moraliska ansvaret och den fria viljan. De bävade inför bördan och vägrade. Bara människan tog den på sig.[^5]
+Herden häpnade över att den kunde tala. Vargen svarade att det fanns ett större under än så, nämligen Muhammed ﷺ inne i Medina. Herden drev hela hjorden till staden, ställde den i ett hörn och gick till Profeten ﷺ för att berätta vad som hade hänt. "Han talar sanning", sade Profeten ﷺ. Hos al-Bukhārī finns en liknande berättelse om en varg, och där är det åhörarna som inte vet vad de ska tro. Profeten ﷺ säger att han tror på det, och att Abū Bakr och ʿUmar också gör det. Ingen av de två var där.[^3]
 
-Himlarna och jorden prisar redan sin Skapare oupphörligt,[^6] men de har inte valt det. Det de erbjöds var ansvaret för sitt prisande, att kunna välja det och därmed också kunna vägra. Det var den möjligheten de bävade för.
+Vargen har teologin på sin sida. "Det finns ingen levande varelse på jorden som Gud inte sörjer för", står det i Koranen,[^4] och den här gången hade vargen fått ett får. Herden gjorde ändå rätt i att vakta sin hjord. Det finns en svagare berättelse där rovdjuren skickar en varg till Medina för att förhandla. Profeten ﷺ lät invånarna välja mellan att avsätta en bestämd del åt den och att hålla ögonen på sina djur. Valde de det senare fick vargen leva på det som den kom över. De ville inte avstå någonting, och vargen gav sig av.[^5]
 
-Om människan, som ensam tog på sig bördan, tillägger Koranen: "Hon är ständigt beredd till synd och tanklöshet."[^5] Det är ingen heroisk bild. Den som tog emot den fria viljan beskrivs genast som benägen att missbruka den. Men utan den risken skulle hennes bön vara som bergets. Berget kan inte falla och kan därför inte heller resa sig. Den som har legat sömnlös och ändå går upp till gryningsbönen vet vad det kostar.
-
-## Den brutna bönens värde
-
-Ett djur som aldrig misslyckas med sin dyrkan kan inte heller lyckas med den. Tigerns bön är som vatten som faller utför en klippa, ständig och ofelbar men utan avsikt och utan val.
-
-I *Madārij al-Sālikīn* återger Ibn Qayyim en gudomlig tradition, en *ḥadīth qudsī*, där Gud själv talar:
-
-> Syndarnas klagan är kärare för Oss än de självbelåtnas lovprisning.[^7]
-
-Orden gäller syndaren och den självbelåtne, men de säger också något om berget och tigern. Med en bön av ånger kan bergets eviga, opersonliga prisande aldrig mäta sig, eftersom den som ber hade kunnat låta bli.[^8] Ännu i andetaget före hade hela kroppen kunnat vända sig om.
-
-I andra änden av skapelsen finns änglarna. De prisar Gud utan uppehåll och utan att tröttna, och de frestas aldrig att göra något annat.[^9] Men också deras lovsång saknar det som bara ett motstånd kan ge. Ingen ängel har behövt besegra sig själv för att falla ned i bön.
-
-Djuret skiljer av instinkt mellan det skadliga och det gagnande och väljer det gagnande, skriver Ibn Qayyim i *Rawḍat al-Muḥibbīn*, och människan fick förnuftet för samma syfte.[^10] Men med förnuftet kan hon också medvetet välja det skadliga, och det kan inte djuret. Instinkten uppfattar och svarar på en gång. Förnuftet lämnar en lucka mellan insikt och handling, och där finns allt som kunde ha valts i stället. Att ha den luckan och ändå falla ned i *sujud*, trots allt inom en som stretar emot, är något som inget berg kan göra.
-
-## Rovdjuret inuti
-
-Människan delar sina lägre funktioner med växterna och djuren, skriver al-Ghazālī i *Iḥyāʾ ʿUlūm al-Dīn*: hon tar upp näring, växer och har drifter. Det som skiljer henne från dem är kunskapen, förmågan att vara medveten om det gudomliga. Men den förmågan måste odlas, och den som låter bli "är inget bättre än ett grymtande svin, en morrande hund, en smygande varg eller en listig räv".[^11] Egentligen är han sämre, för djuret fyller åtminstone sin plats i skapelsen utan svek. Den människa som sviker sin uppgift sjunker inte tillbaka till djuret utan ned under det.[^12]
-
-Ibn Qayyim menade att hjärtat verkligen kan förvandlas och få samma väsen som det djur vars handlingar det har härmat.[^13] Den som går genom ett rum och bara ser vad som kan tas har en varg i bröstet. Mot det inre rovdjuret riktar sig fastan: "Fastan bryter den djuriska rovdjurssjälens häftighet och kuvar den."[^14]
-
-På 900-talet skrev lärdomsbröderna Ikhwān al-Ṣafāʾ en fabel där djuren ställer människan inför rätta hos djinnernas kung.[^15] De anklagar henne för grymhet, för övergrepp och för att ha misskött sitt förvaltarskap. Det enda som räddar hennes ställning inför domstolen är att hon kan dyrka Gud medvetet, vilket djuren inte kan. Hon kan falla ned i bön och veta att hon gör det, och höra sin egen andning mot mattan.
+Tigern är alltså inget misstag i skapelsen. Om fåglarna heter det på ett annat ställe i Koranen: "Var och en känner sin bön och sin lovsång."[^6] Då har tigern också en. Hur sådana verser har förståtts kan man läsa i essän "[Träden hade andakt](/traden-hade-andakt/)".
 
 ## Det högsta djuret
 
-I August Strindbergs roman *I Havsbandet* heter det att det moderna släktet hade "tagit sitt parti, funnit sig i att vara det högsta djuret".[^16] Människan är då naturens krona, det främsta däggdjuret, upplyst nog att acceptera sin plats i kedjan. Men också "det högsta djuret" är ett djur, och djuret ber utan att välja.
+Fiskeriintendenten Borg i Strindbergs roman *I havsbandet* sitter och ser ut över skärgården. Han läser av jordåldrarna i landskapet, från urberget och sillen till sälarna, och kommer till sist fram till sig själv, som är "den högsta i denna kedja". Förr hade människor hoppats på en himmel. Det släkte som nu lever, tänker han belåtet, har "tagit sitt parti, funnit sig i att vara det högsta djuret". Strindberg kallar stunden för en andaktsövning.[^7]
 
-Viktor Rydberg skilde "det typiskt mänskliga" från "det urartade, det som i förlusten av sitt mänskliga varder förskräckligare än det rysligaste djurvärlden har att uppvisa".[^17] Också för honom sjunker den förfallna människan till något värre än ett djur. Men då måste hon först ha stått över djuret, och den slutsatsen drog Rydberg inte. Hon kan inte bara ha varit ett mer förfinat djur. Hon måste ha burit något som djuret aldrig erbjöds, för annars går det inte att säga vad höjden bestod i.
+Den tanken hade djuren prövat i domstol redan på 900-talet. I en fabel av Ikhwān al-Ṣafāʾ, en krets anonyma författare i Basra vars teologi senare lärda hade mycket att invända mot, stämmer djuren människorna inför djinnernas kung. De är trötta på att behandlas som slavar. Människorna skickar fram den ene talesmannen efter den andre för att bevisa att de är förmer, och djuren har svar på det mesta. Till slut förklarar en man från Hijaz att det bara är människor som ska uppstå på Domens dag, och strax därefter avgörs målet till människornas fördel.[^8]
 
-Ellen Key såg ljusare på saken: "Genom otaliga små okända handlingar av godhet och rättfärdighet har släktets själ småningom höjt sig ur det djuriska tillståndet."[^18] Hon beskriver en gradvis stigning men inte vart den leder.
+Riktigt så står det inte i Koranen. Där sägs det om djuren att de "till sist" ska "samlas åter till sin Herre",[^9] och Profeten ﷺ sade att alla den dagen ska få sin rätt, ända till det hornlösa fåret som får upprättelse av det behornade.[^10] För djurens del är det sedan över. "Bli jord", får de höra, berättar Ibn ʿUmar, och det är när förnekaren ser det som han utropar: "Ack, om jag nu hade varit mull och jord!"[^11] För honom är det inte över.
 
-I den islamiska kosmologin har stigningen ett mål: *al-amana*, det förtroende som bergen vägrade ta emot och människan tog på sig. Att "höja sig ur det djuriska" är då att gå från bergets ofrivilliga lovsång till den bön som man väljer på nytt varje morgon.
+## I samma skinn
 
-Tigern jagar om natten, och dess bön är felfri, utan tvekan och utan kamp. Någon annanstans faller en människa på knä. Hon har tvivlat och felat, och hon hade kunnat ligga kvar i sängen.
+I varje människas skinn bor det fyra stycken, skriver al-Ghazālī: ett svin, en hund, en djävul och en vis man. Svinet är begäret. Hunden, som han också kallar rovdjuret, är vreden. Den vise ska hålla dem i schack med hjälp av varandra, men hos de flesta har djuren tagit befälet. Folk förundrar sig över att någon kan tillbe stenar, påpekar han. Lyfte man på täckelset skulle de få se sig själva på knä framför svinet, i väntan på nästa order.[^12]
+
+En tiger kan inte begå det misstaget, och inte änglarna heller. De prisar Gud natt och dag "utan att mattas".[^13] Man har därför menat att de står över människorna, och den saken tar Ibn Taymiyya upp till behandling. Han svarar att en handling räknas efter hur väl den görs och inte efter hur mycket det blir av den, och att en enda lovprisning från en människa kan vara värd mer än en hel jord full av andras gärningar. Till stöd anför han ett gammalt yttrande där det är Gud som talar: "Syndarnas jämmer är Mig kärare än de lovprisandes sång."[^14]
+
+## Fågeln
+
+Himlarna, jorden och bergen hade erbjudits ansvaret före människan och [tackat nej](/bergen-som-vagrade/), berättar Koranen.[^15] De som tog ansvaret på störst allvar tycks inte ha känt sig som det högsta djuret. Abū Bakr, han som trodde på vargen utan att ha varit där, sade en gång att han önskade att han vore ett träd som man fäller.[^16] Ibn al-Jawzī har samlat flera sådana uttalanden och menar att de kom av kunskap: ju mer man vet om Gud, desto mer fruktar man Honom.[^17]
+
+En annan gång satt Abū Bakr tillsammans med en man och fick syn på en fågel. "Lycklig du, fågel", sade han. "Du äter av träden och släpper din spillning, och sedan är du ingenting och har ingen räkenskap att avlägga. Jag önskar att jag vore i ditt ställe."
+
+"Säger du det", frågade mannen, "du som är Guds sändebuds vän?"[^18]
 
 ---
 
-[^1]: Koranen, al-Isrāʾ 17:44.
-[^2]: Koranen, al-Nūr 24:41.
-[^3]: Koranen, al-Anʿām 6:38.
-[^4]: William Blake, "The Tyger," *Songs of Innocence and of Experience* (1794). Översättning av författaren.
-[^5]: Koranen, al-Aḥzāb 33:72.
-[^6]: Koranen, al-Ḥadīd 57:1.
-[^7]: *Hadith qudsī* (gudomlig tradition), citerat i Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*. Översättning av författaren.
-[^8]: Den exakta innebörden av mänsklig vilja debatterades genom hela den islamiska teologins historia: muʿtaziliterna betonade mänsklig autonomi, ashʿariterna menade att Gud skapar varje handling. Distinktionen mellan människans ställning och bergets kvarstår dock i samtliga traditioner.
-[^9]: Koranen, al-Anbiyāʾ 21:20.
-[^10]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*. Översättning av författaren.
-[^11]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, Kitāb Sharḥ ʿAjāʾib al-Qalb. Svenskt återgivande av författaren.
-[^12]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, Kitāb Sharḥ ʿAjāʾib al-Qalb.
-[^13]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ*. Översättning av författaren.
-[^14]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*. Översättning av författaren.
-[^15]: Ikhwān al-Ṣafāʾ, *Rasāʾil Ikhwān al-Ṣafāʾ*, epistel 22.
-[^16]: August Strindberg, *I Havsbandet* (1890).
-[^17]: Viktor Rydberg, *Den siste Atenaren* (1859).
-[^18]: Ellen Key, *Lifslinjer*, tredje delen.
+[^1]: William Blake, "The Tyger", *Songs of Experience* (1794). Blake färglade avtrycken för hand, och tigern ser olika ut i olika exemplar. Beskrivningen här gäller exemplar Z i Library of Congress.
+[^2]: Musnad Aḥmad, nr 11792, efter Abū Saʿīd al-Khudrī. Enligt Ibn Kathīr (*al-Bidāya wa-l-Nihāya* 5:111) har även al-Tirmidhī den och bedömer den som god och autentisk.
+[^3]: Ṣaḥīḥ al-Bukhārī, nr 3471 och 3690.
+[^4]: Koranen, Hūd 11:6.
+[^5]: Ibn Kathīr, *al-Bidāya wa-l-Nihāya* 5:111, efter al-Wāqidī. Ibn Kathīr anmärker att det saknas en länk i berättarkedjan närmast Profeten ﷺ.
+[^6]: Koranen, al-Nūr 24:41.
+[^7]: August Strindberg, *I havsbandet* (1890).
+[^8]: Ikhwān al-Ṣafāʾ, *Rasāʾil*, epistel 22, skriven på 960-talet. På engelska som *The Case of the Animals versus Man Before the King of the Jinn*, övers. Lenn E. Goodman och Richard McGregor (Oxford University Press, 2009).
+[^9]: Koranen, al-Anʿām 6:38.
+[^10]: Ṣaḥīḥ Muslim, nr 2582.
+[^11]: Koranen, al-Nabaʾ 78:40. Ibn ʿUmars ord återges av al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 19:189, som nämner att samma sak har berättats av Abū Hurayra.
+[^12]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, boken om hjärtats under (Kitāb Sharḥ ʿAjāʾib al-Qalb).
+[^13]: Koranen, al-Anbiyāʾ 21:20.
+[^14]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 4:378–379. Han återger yttrandet med orden "det har berättats", utan att ange någon källa.
+[^15]: Koranen, al-Aḥzāb 33:72.
+[^16]: Ibn al-Jawzī, *Ṣifat al-Ṣafwa* 1:95.
+[^17]: Ibn al-Jawzī, *Talbīs Iblīs* 1:301.
+[^18]: Ibn Qayyim al-Jawziyya, *ʿUddat al-Ṣābirīn* 1:179.

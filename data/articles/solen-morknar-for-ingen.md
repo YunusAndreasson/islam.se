@@ -1,67 +1,79 @@
 ---
 title: "Linné läste Guds dom i andras olyckor"
 publishedAt: "2026-06-05T22:02:42.925Z"
-wordCount: 1106
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1289
 qualityScore: 8.8
-description: "En fogde lät hänga en bonde och slutade själv i samma galge. Linné såg Guds dom i det och samlade hundratals sådana öden. Den dag Profetens ﷺ lille son Ibrahim dog förmörkades solen, och folket sade att himlen sörjde. Profeten ﷺ rättade dem."
+description: "I ett psalmboksfodral samlade Linné berättelser om människor som hade fått vad de förtjänade. När solen förmörkades den dag Profetens ﷺ son dog läste folk himlen på samma sätt, och blev rättade."
 imageAlt: "Tre passagerare med solförmörkelseglasögon blickar upp genom ett spårvagnsfönster."
 imageCaption: "Från spårvagnen ser alla tre samma solförmörkelse. Vad läser de in i den?"
 category: "Skapelsen"
 ---
-Ingen har bringat världen i ordning så grundligt som Carl von Linné. Han gav arterna deras dubbla namn, delade in det levande i klasser och ordningar och lärde Europa att läsa naturen som ett register. Ändå ägnade han i det tysta sina sista årtionden åt något som var taxonomins raka motsats. I ett efterlämnat manuskript, som var skrivet för sonen och som han annars höll för sig själv, slutade han att sortera och började tyda.
+En dansk ridfogde köpte två hästar av en fattig bonde men betalade dem aldrig. När det gick rykten om att fogden skulle bli avsatt tog bonden hem hästarna igen en natt. Fogden fick emellertid nåd, lät lysa efter djuren och fann dem i bondens stall, och bonden hängdes för stöld av sina egna hästar. Några år senare köpte fogden två andra hästar, billigt, av en man han inte kände. De visade sig vara stulna. Säljaren gick inte att få tag på, och fogden dömdes som tjuv och blev "hängd i samma galga jemte sin bonde".[^1]
 
-Han hade länge sett en ordningsmakt verka också i det allra minsta: i lusen, i getingen som lägger sina ägg i den levande larven, i hela den hushållning av rovdjur och parasiter som höll naturen i schack. Nu letade han efter samma rättvisa bland människorna. Anteckningarna återkommer gång på gång till ett och samma slags händelse. En fogde lade beslag på en bondes hästar. Bonden tog igen det som var hans och hängdes som tjuv på fogdens ord. Åren gick, och till sist slutade fogden i samma galge. Linné fyllde sidorna med hundratals sådana öden, där brottet och straffet tycktes motsvara varandra nästan matematiskt. Han gav samlingen namnet *Nemesis divina*, den gudomliga vedergällningen.[^1]
+Historien står på en av de drygt tvåhundra lösa lappar som Carl von Linné förvarade i ett fodral, ett sådant som man annars hade till psalmboken. Han kallade samlingen *Nemesis divina*, den gudomliga vedergällningen, och skrev den för sin ende son, som skulle hålla den [hemlig](/guden-som-bokfor/). Någon enstaka gång fick en betrodd lärjunge se den. Sven Hedin, sedermera medicinalråd, fick på måfå dra två lappar ur fodralet när samtalet hade kommit in på en landsman som hade förfört en flicka med löfte om äktenskap. Hedin skulle överleva honom, sade Linné, och få se att mannen tog en ömklig ända. Tjugotvå år senare drogs mannen upp ur sin brunn, där han hade dränkt sig.[^2]
 
-## Mannen som läste Gud i fotspåren
+## Drygt tvåhundra fall
 
-Boken inleds med en av de vackraste meningar som någon svensk naturforskare har skrivit:
+I inledningen till *Systema naturae* skriver Linné att han har läst Guds fotspår i det skapade och funnit kraft, vishet och fullkomlighet i alltihop, också i det allra minsta.[^3] På lapparna går han till väga på samma sätt med sina grannar. "Tror du ej" den heliga skrift, skriver han till sonen, "så tro af Experiencen". Sedan följer fallen, med namn och ort, och namnen har han satt ut för "att öfwertyga dig".[^4]
 
-> Jag såg den evige Guden gå förbi och häpnade; jag följde hans fotspår över naturens fält och såg överallt en evig vishet och makt.[^2]
+En botaniker lägger även in exemplar som inte stämmer med beskrivningen i sitt herbarium. Så gjorde inte Linné här. Fogdar som fick behålla både hästarna och livet har ingen lapp, och när Elias Fries gav ut ett urval av anteckningarna lade han märke till att så gott som alla handlar om straff. Belöning hittade han på sin höjd en.[^5]
 
-Detta är inte vidskepelse. Den islamiska traditionen känner genast igen ett sådant sätt att se och prisar det. Koranen befaller det uttryckligen:
+Två lappar visar hur det gick till när bevis saknades. Hovkvartermästaren Asp var rik och en god lantbrukare, tills han välte med sin vagn och slog i huvudet. Fordringsägarna kom, båda svågrarna förlorade förståndet, dottern dog i kopporna efter en förlossning, och sonen gick med lungsot. "Hwad de giort, fick jag ej wetta", skriver Linné. "Gud dömer ej utan orsak, det wet jag."[^6]
 
-> Lär av detta, ni som har ögon att se med.[^3]
+Den andra lappen gäller bonden Jan Person i Morga, strax intill Alsike, som hade gift sina sju söner med sju systrar från en gård på andra sidan sjön. Till den yngstes hemkomstöl kom alla fjorton i samma båt. Fadern gick ned till stranden med dricka och brännvin för att möta dem och såg en stormby välta båten och dränka hela sällskapet. När han vände sig om stod gården i lågor.[^7] Linné nämner inte att bonden skulle ha gjort något. Men lappen ligger i fodralet.
 
-Orden avslutar berättelsen om hur en folkstam fördrevs från sina hem, och budet, *fa'tabirū*, har gett namn åt ett helt begrepp, *i'tibār*. I ordet finns bilden av en överfart. Att dra lärdom är att gå över från det synliga tecknet till den osynlige som tecknet pekar mot.[^4] Den överfarten gjorde också Linné. Bakom getingen, galgen och de öden som drabbade människor anade han en vilja. Det var alltså inget fel att läsa. Felet låg i vad han läste in.
+## Solen över Medina
 
-## Solförmörkelsen som inte sörjde
+Den dag Profetens ﷺ lille son Ibrahim dog förmörkades solen, och folk sade att det var för Ibrahims skull. De menade väl. I Mecka hade det låtit annorlunda. Där hade Profeten ﷺ redan mist sina söner, och al-ʿĀṣ ibn Wāʾil, som hörde till hans motståndare, brukade säga att man lugnt kunde låta honom hållas. Han var *abtar*, avskuren, en man utan efterkommande som skulle vara glömd så snart han var död.[^8] Koranen vände ordet mot dem som använde det: "Det är den som är full av hat mot dig, som är utestängd [från Guds nåd]."[^9]
 
-Den dag då Profetens ﷺ lille son Ibrahim dog förmörkades solen, och folket sade till varandra att himlen sörjde barnet. Det var ett samband lika lockande som något i Linnés bok. Ett dödsfall och en mörknande sol gav tillsammans sorgen kosmisk tyngd.
+Nu sörjde alltså himlen i stället. Profeten ﷺ godtog inte den tolkningen heller:
 
-Profeten ﷺ avvisade det på stället:
+> Solen och månen är två av Guds tecken; de förmörkas inte för någons död.[^10]
 
-> Solen och månen är två av Guds tecken; de förmörkas inte för någons död.[^5]
+Förmörkelsen blev inte betydelselös för det. Abū Mūsā berättar att Profeten ﷺ reste sig förskräckt när solen mörknade, rädd att det var den Yttersta stunden, och gick till moskén och bad längre än Abū Mūsā någonsin hade sett honom göra. Sådana tecken sänder Gud för att väcka fruktan hos sina tjänare, sade han efteråt, och den som ser ett ska skynda sig att minnas honom, åkalla honom och be om förlåtelse.[^11] Det var alltså de som stod och tittade upp som var tilltalade. Om pojken som hade dött sade solen ingenting.
 
-Han låter inte tecknet bli ett utslag över en enskild människa. Solen vittnar om sin Skapare, inte om Ibrahim. Linné stod inför samma slags tecken men försökte läsa namn i dem.
+Linné var inne på samma sak. "Spegla dig i dem och acta dig", skriver han till sonen om fallen på lapparna.[^4] Till det hade det inte behövts några namn.
 
-## Domen som sköts upp
+## Det som Gud förlåter
 
-Varför han avvisade det förstår man av en av Koranens mest hisnande verser:
+Nu står det saker i Koranen som Linné gärna hade klistrat på fodralet. ʿĀd, Thamūd och Farao gick under därför att de spred fördärv omkring sig.[^12] Och om motgångar i allmänhet heter det:
 
-> Om Gud skulle ställa människorna till svars för allt de gör, skulle Han inte lämna en enda levande varelse kvar på jorden. Men Han ger dem uppskov till en fastställd tid.[^6]
+> Ingen motgång drabbar er som inte är en följd av era egna händers verk; ändå är det mycket som Han förlåter.[^13]
 
-Att domen dröjer beror på ett beslut och inte på glömska. Räkenskapens dag har ett fastställt datum, och det är inte i dag. Uppskovet är en barmhärtighet, för tiden ges för att människan ska hinna vända om. Under den tiden kan fogden ännu lämna tillbaka hästarna. Den som tyder en bondes död eller en fogdes galge som det slutliga domslutet upphäver i tysthet detta uppskov. Han kräver att räkenskaperna ska gå jämnt ut redan nu, framför hans egna ögon, och avvisar utan att märka det den barmhärtighet som lät domen dröja.
+Om Farao är det Gud själv som berättar vad som hände och varför. Versen om motgångarna säger att de har en orsak, men också att mycket redan är struket, och därför kan den som står bredvid inte räkna baklänges. Att det går en människa väl är inte heller något frikännande. Om Gud genast straffade människorna som de förtjänar, heter det i en annan sura, "skulle Han inte lämna en enda levande varelse kvar på [jorden]; men Han ger dem uppskov".[^14] Och på frågan vilka som prövas hårdast svarade Profeten ﷺ: profeterna, och efter dem de bästa människorna i fallande ordning.[^15] Med den upplysningen blir det omöjligt att veta om det som drabbade hovkvartermästare Asp var ett straff eller en prövning.
 
-Här går i'tibār och Linnés räknekonst skilda vägar. I i'tibār går överfarten uppåt, från tecknet till Skaparen och ut mot det gränslösa. Linné vände den nedåt, till en bokföring efter mänskliga mått på rätt och orätt. Ett fotspår visar vart den som gick förbi är på väg, men Linné stannade vid avtrycket och försökte stava fram de dömdas namn i dammet.
+ʿImrān ibn Ḥuṣayn, en av Profetens följeslagare, hade drabbats av en svår sjukdom. När vännerna sade att det gjorde ont i dem att se honom svarade han med versen om motgångarna. Var inte ledsna för det ni ser, sade han, för det kommer av en synd, och det som Gud förlåter är mer.[^16] Han talade om sin egen kropp. Ingen av de andra i rummet hade haft rätt att säga det.
 
-## Men folken som gick under
+## Vid källan
 
-Nu läser ju Koranen själv katastrofer som straff. Gång på gång berättar den om hela samhällen som gick under för sina synders skull, bland dem 'Ād, Thamūd och Faraos folk.[^7] Det kan se ut som *Nemesis divina* i renaste form.
+Invändningen mot lapparna låg i själva fodralet. Enligt Fries hade Linné till och med satt den främst: en berättelse ur rabbinernas skrifter, där Mose på Sinai frågar hur Gud kan tillåta orättvisor. "I dömen efter skenet. Jag efter allvetandet", svarar Herren och ber honom titta ned mot en källa vid bergets fot. En ryttare stannar där, dricker och tappar sin börs. En trasig pojke hittar den och går glad sin väg. Sedan kommer en utmattad gubbe och lägger sig att vila. När ryttaren vänder tillbaka och inte får fram sina pengar dödar han gubben, och Mose är utom sig. Då får han veta att gubben åtta år tidigare hade strypt pojkens far i skogen för att komma åt hans pengar.[^17]
 
-Men de domarna är uppenbarade och inte uträknade. De gäller hela folk genom historien, medan åskådaren vid galgen fäller sin dom över en enskild själ, vars räkenskap är fördold för honom. De är också varningar som Gud själv har uttytt genom sina sändebud, medan åskådaren bara drar sina egna slutsatser. Till och med versen om i'tibār knyter lärdomen till en händelse som Gud just har förklarat för de troende, så att uppenbarelsen visar hur den ska läsas. Linné företrädde för övrigt ingen österländsk karmalära. Han hörde hemma i sin tids lutherska försynstro, övertygelsen att Gud styr också i historien. Men enligt den läran förblir försynens vägar fördolda, och Linné ville se räkenskapen gå jämnt ut framför sig. Om sin fogde hade han ingen uppenbarelse, bara sin egen visshet.
+Femhundra år före Linné hade al-Qazwīnī skrivit en bok som också skulle omfatta hela skapelsen, från stjärnorna till insekterna, *ʿAjāʾib al-makhlūqāt*. I förordet berättar han samma historia. Pojken är där en herde, gubben har dödat ryttarens far, och pengarna i börsen är precis så mycket som ryttarens far var skyldig herdens far.[^18] Al-Qazwīnī ställer den bredvid Koranens berättelse om hur Mose får följa med en vis man som slår hål på fattiga mäns båt och gör värre saker än så. "Skulle du kunna stå ut med det som ligger utanför din erfarenhet?" frågar den vise innan de ger sig av.[^19]
 
-## Det längre seendet
+Mose hade god utsikt över källan. Han såg börsen byta ägare och han såg mordet, och ändå måste han få det hela förklarat för sig. För Linné hade ingen förklarat vad som låg bakom familjen Asps olyckor, och det skriver han också.
 
-Linné såg mer av naturen än någon annan i sin samtid, men på den här punkten såg han mindre. Den som låter tecknet peka mot Skaparen vänder blicken mot det oändliga, medan den som låter det fälla en dom bara ser sin egen uträkning. För att läsa ut ett enda utslag ur en bondes död måste man göra anspråk på att överblicka hela den själens räkenskap, och en åskådare ser bara den lilla del som är synlig. När man avstår från att döma har man insett att räkenskapen fortsätter bortom det synliga, i det som är uppskjutet. I den meningen ser man längre än den som dömer.
-
-Linnés egen första mening var sann. Han såg den evige gå förbi. Övermodet började först när han böjde sig över fotspåret för att läsa ett utslag i det.
+Sonen fick lapparna. Han dog 1783, fem år efter fadern, ogift och fyrtiotvå år gammal, och namnet von Linné dog med honom.[^20] Lapparna tycks ha hållits undan av professor Acrel, som redde ut dödsboet. Först 1844 kom de fram i Kalmar, bland Acrels sons böcker, och Uppsala fick dem för hundra riksdaler.[^2] Lappen om huset Linné blev aldrig skriven.
 
 ---
 
-[^1]: Carl von Linné, *Nemesis Divina*. Manuskriptet utgavs postumt; Linné lät det aldrig tryckas under sin livstid.
-[^2]: Carl von Linné, *Nemesis Divina*, inledningen. Latinets original här i förkortning: "Deum sempiternum... transeuntem vidi et obstupui."
-[^3]: Koranen, al-Hashr 59:2.
-[^4]: Begreppet *i'tibār* härleds ur roten '-b-r, att gå över, korsa; jämför *'ibra*, lärdom. Se de klassiska kommentarerna till al-Hashr 59:2, bl.a. al-Qurtubi och Ibn Kathir.
-[^5]: Sahih al-Bukhari, no. 1043.
-[^6]: Koranen, Fatir 35:45.
-[^7]: Koranen, al-Fajr 89:6–14.
+[^1]: *Carl von Linnés anteckningar öfver Nemesis Divina*, utg. av Elias Fries och Th. M. Fries (Upsala 1878), blad 179, "Dansk ridfogde". Linnés stavning är behållen i citaten.
+[^2]: Fries' inledning till *Nemesis Divina* (1878), efter Sven Hedin, *Minne af von Linné, Fader och Son*, 2, s. 62. Samlingen bestod av 203 blad när den kom till Uppsala universitetsbibliotek.
+[^3]: Carl von Linné, *Systema naturae*, 12:e upplagan (1766), "Imperium naturae": *Legi aliquot Ejus vestigia per creata rerum, in quibus omnibus, etiam in minimis, ut fere nullis, quae Vis! quanta Sapientia! quam inextricabilis Perfectio!*
+[^4]: Linné, *Nemesis Divina* (1878), företalet till sonen, blad 2.
+[^5]: Fries' inledning till *Nemesis Divina* (1878). Undantaget är blad 192, om en svensk kornett som räddar en rysk kapten ur en brinnande lada och själv blir skonad som fånge.
+[^6]: Linné, *Nemesis Divina* (1878), blad 151, om hovkvartermästaren Asp.
+[^7]: Linné, *Nemesis Divina* (1878), blad 195.
+[^8]: Ibn Isḥāq hos Ibn Hishām, *al-Sīra al-nabawiyya* 1:393. Jfr Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 8:504, som också nämner andra namn än al-ʿĀṣ ibn Wāʾil.
+[^9]: Koranen, al-Kawthar 108:3.
+[^10]: Sahih al-Bukhari, no. 1043.
+[^11]: *Ṣaḥīḥ al-Bukhārī*, nr 1059. Översättningen är gjord för den här texten.
+[^12]: Koranen, al-Fajr 89:6–14.
+[^13]: Koranen, al-Shūrā 42:30.
+[^14]: Koranen, Fatir 35:45.
+[^15]: *Sunan al-Tirmidhī*, nr 2398, som al-Tirmidhī bedömer som *ḥasan ṣaḥīḥ*.
+[^16]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 7:208–209, till al-Shūrā 42:30.
+[^17]: Linné, *Nemesis Divina* (1878), blad 27, i Fries' översättning.
+[^18]: Zakariyyāʾ al-Qazwīnī (d. 1283), *ʿAjāʾib al-makhlūqāt wa-gharāʾib al-mawjūdāt*, förordet (s. 5 i utgåvan i al-Maktaba al-Shāmila).
+[^19]: Koranen, al-Kahf 18:68.
+[^20]: Uppsala universitet, *Linné on line*, "Linnés familjeliv".

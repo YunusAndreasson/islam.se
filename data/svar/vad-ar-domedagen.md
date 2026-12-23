@@ -1,9 +1,9 @@
 ---
 title: "Vad är domedagen (den yttersta dagen) i islam?"
 question: "Vad är domedagen (den yttersta dagen) i islam?"
-description: "Bara Gud vet när domedagen kommer, men enligt islam föregås den av både små och stora tecken. När den kommer vägs varje människas gärningar."
+description: "Bara Gud vet när domedagen kommer, men Muhammed räknade upp tecken som ska komma före den. Om tecknen, uppståndelsen, vågen och domen."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "domedagen islam"
   - "den yttersta dagen islam"
@@ -14,37 +14,47 @@ keywords:
   - "de stora tecknen"
 faq:
   - q: "Vad är de sex trosartiklarna i islam?"
-    a: "De sex trosartiklarna (arkān al-īmān) är tron på Gud, hans änglar, hans uppenbarade böcker, hans sändebud, den yttersta dagen samt ödet (qadar), det goda såväl som det onda. De räknas upp i hadithen om ängeln Jibrīl (Sahīh Muslim 8)."
+    a: "Tron på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen och ödet (qadar). Muhammed räknade upp dem när ängeln Jibrīl (Gabriel) frågade honom vad tro är (Sahīh Muslim 8)."
   - q: "Vilka är de stora tecknen på domedagen?"
-    a: "Profeten Muhammed nämnde tio stora tecken: röken, Dajjāl (Antikrist), vilddjuret, solens uppgång i väster, ʿĪsās (Jesu) återkomst, Gog och Magog, tre jordskred och en eld som driver människorna samman (Sahīh Muslim 2901)."
+    a: "Muhammed nämnde tio: röken, Dajjāl (Antikrist), vilddjuret, solens uppgång i väster, Jesu återkomst, Gog och Magog, tre jordskred och en eld som driver människorna samman (Sahīh Muslim 2901)."
   - q: "Vad är al-mīzān, vågen på domedagen?"
-    a: "Al-mīzān är vågen där människans gärningar vägs på Uppståndelsens dag. Enligt Koranen 21:47 ställs rättvisande vågar fram så att ingen lider den minsta orätt, inte ens vikten av ett senapskorn."
+    a: "Vågen där människans gärningar vägs på domedagen. Enligt Koranen 21:47 räknas till och med det som väger så lite som ett senapskorn, och ingen ska lida orätt."
   - q: "Vad händer med människan i graven enligt islam?"
-    a: "Mellan döden och uppståndelsen befinner sig den döde i barzakh, ett mellantillstånd. I graven förhörs den döde av änglarna Munkar och Nakīr om sin tro och får en föraning om sitt slutliga öde."
+    a: "Själen lever vidare i graven fram till uppståndelsen. Där frågar två änglar, Munkar och Nakīr, den döde om hans tro, och redan då får han en föraning om hur det ska gå för honom."
   - q: "Återvänder Jesus enligt islam?"
-    a: "Ja. Enligt klassisk islam blev ʿĪsā ibn Maryam (Jesus) inte korsfäst utan upphöjdes till Gud, och hans återkomst före domedagen är ett av de tio stora tecknen. Han återvänder som en rättvis ledare, dödar Dajjāl och dör sedan en naturlig död."
+    a: "Ja. Muslimer tror att Jesus inte korsfästes utan togs upp till Gud. Före domedagen kommer han tillbaka, dödar Dajjāl och styr rättvist, och sedan dör han som alla andra människor."
 sources:
+  - name: "Koranen 7:187"
+    url: "https://quran.com/7/187?translations=48"
+  - name: "Koranen 17:14"
+    url: "https://quran.com/17/14?translations=48"
   - name: "Koranen 21:47"
     url: "https://quran.com/21/47?translations=48"
   - name: "Koranen 39:68"
     url: "https://quran.com/39/68?translations=48"
   - name: "Koranen 81:1–3"
     url: "https://quran.com/81/1-3?translations=48"
-  - name: "Koranen 99:6–8"
-    url: "https://quran.com/99/6-8?translations=48"
+  - name: "Sahīh al-Bukhārī 3688"
+    url: "https://sunnah.com/bukhari:3688"
+  - name: "Sahīh al-Bukhārī 5673"
+    url: "https://sunnah.com/bukhari:5673"
+  - name: "Sahīh al-Bukhārī 6527"
+    url: "https://sunnah.com/bukhari:6527"
   - name: "Sahīh al-Bukhārī 7510"
     url: "https://sunnah.com/bukhari:7510"
   - name: "Sahīh Muslim 8"
     url: "https://sunnah.com/muslim:8"
+  - name: "Sahīh Muslim 157"
+    url: "https://sunnah.com/muslim:157"
   - name: "Sahīh Muslim 183"
     url: "https://sunnah.com/muslim:183"
   - name: "Sahīh Muslim 2577"
     url: "https://sunnah.com/muslim:2577"
   - name: "Sahīh Muslim 2901"
     url: "https://sunnah.com/muslim:2901"
+  - name: "Jāmiʿ at-Tirmidhī 2639"
+    url: "https://sunnah.com/tirmidhi:2639"
   - name: "Ibn al-Qayyim, al-Wābil as-sayyib"
-  - name: "Ibn al-Qayyim, Kitāb ar-Rūh"
-  - name: "Völuspá 57, ur Den poetiska Eddan"
   - name: "al-ibadah.com – Domedagen och dess tecken"
     url: "https://al-ibadah.com/troslara/domedagen-och-tecknen-infor-den/"
 related:
@@ -55,46 +65,57 @@ essays:
   - "stillheten-fore-slutet"
 ---
 
-**Domedagen (på arabiska *yawm al-qiyāma*, "Uppståndelsens dag") är den dag då Gud återuppväcker alla människor ur döden, ställer var och en till svars för sitt liv och dömer dem till paradiset eller helvetet.** I Koranen kallas den också *yawm ad-dīn*, "Domens dag", och tron på den är en av islams sex trosartiklar (*arkān al-īmān*). För muslimer är det en dag som verkligen ska komma, då ingenting har gått förlorat och ingen orätt lämnas utan upprättelse.
+**Domedagen är dagen då världen går under, de döda får liv igen och Gud dömer varje människa.** När den kommer vet bara Gud, men Muhammed berättade om tecken som ska komma före den.
 
 ## Vad betyder domedagen i islam?
 
-Med domedagen tar den nuvarande världsordningen slut, och det eviga livet börjar. I Koranen har dagen flera namn: *al-qiyāma* (uppståndelsen), *yawm ad-dīn* (domens dag), *as-sāʿa* (Stunden) och *al-qāriʿa* (det dånande slaget). Först förgås allt levande, därefter återuppväcks människorna kroppsligen för att möta sin Skapare.
+I Koranen har dagen många namn. De vanligaste är Uppståndelsens dag, *yawm al-qiyāma*, och Stunden. Den börjar med att allt människan är van vid upphör:
 
-Domedagen hör till det fördolda (*al-ghayb*), det som människan bara känner till genom uppenbarelsen. Den är en verklig, framtida händelse och ingen symbolisk bild av "yttersta tiden". Exakt när den kommer vet bara Gud. På Jibrīls fråga om när Stunden skulle infalla svarade profeten: "Den tillfrågade vet inte mer om saken än den som frågar" (Sahīh Muslim 8).
+> NÄR SOLEN lindas in [i mörker], och stjärnorna mister sitt sken, och bergen sätts i rörelse
+> — Koranen 81:1–3
 
-Också i Norden fanns föreställningen att världen en gång ska gå under. I *Völuspá*, völvans spådom, skildras slutet med samma slags bilder som Koranen använder om Stunden (81:1–3):
-
-> Solen svartnar, jorden sjunker i havet, de klara stjärnorna försvinner från himlen. Ånga och eld rasar, och den höga hettan leker mot själva himlavalvet.
-
-Men i Ragnarök går också gudarna under. Oden och Tor dör tillsammans med världen, och ur havet stiger efteråt en ny jord där livet börjar om. Enligt islam består Gud när allt annat förgås, och efter världens undergång följer räkenskapen.
+Gud finns kvar när allt annat är borta, och då väcker han de döda.
 
 ## Varför är tron på den yttersta dagen så viktig?
 
-Den räknas upp bland de sex trosartiklarna i den berömda hadithen där ängeln Jibrīl frågar profeten Muhammed vad *īmān* (tro) är: att tro på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen och ödet, det goda såväl som det onda (Sahīh Muslim 8). Utan denna tro är *īmān* inte giltig. Att domen blir rättvis har Gud själv lovat. I en helig hadith, *hadīth qudsī*, återger profeten Guds ord om att han har förbjudit sig själv orättvisan och gjort den förbjuden människor emellan (Sahīh Muslim 2577). På den yttersta dagen skipas rättvisa fullt ut, också mellan förtryckare och förtryckta.
+En man frågade Muhammed när Stunden skulle komma och fick en motfråga. Vad hade han förberett för den? Inte mycket, svarade mannen, men han älskade Gud och hans sändebud. "Du kommer att vara med dem du älskar", sade Muhammed då. Anas, som var med, berättade att ingenting hade gjort följeslagarna så glada som det svaret (Sahīh al-Bukhārī 3688).
+
+Tron på dagen är en av de sex trosartiklarna. Att vänta på domen är också att vänta på rättvisa. Muhammed återgav att Gud har förbjudit sig själv att göra någon orätt och att människor inte heller får göra varandra orätt (Sahīh Muslim 2577).
 
 ## Vilka är tecknen på att domedagen närmar sig?
 
-Klassiska lärda delar in tecknen i mindre och större. De mindre tecknen (*ʿalāmāt sughrā*) visar sig gradvis, och många av dem anses redan ha inträffat. Det första är att Muhammed sändes som profet; till de följande hör att kunskapen dras tillbaka, att omoralen breder ut sig och att tiden tycks gå allt fortare. De större tecknen (*ʿalāmāt kubrā*) följer tätt på varandra strax före Stunden. I en hadith räknar profeten upp tio: röken, *al-Masīh ad-Dajjāl* (Antikrist), vilddjuret, solens uppgång i väster, ʿĪsā ibn Maryams (Jesu) återkomst, *Yaʾjūj wa Maʾjūj* (Gog och Magog), tre jordskred samt en eld som driver människorna till samlingsplatsen (Sahīh Muslim 2901). När det första stora tecknet väl har visat sig följer enligt traditionen de övriga, som pärlor från ett band där tråden har brustit.
+I Koranen får Muhammed befallningen att svara dem som vill veta tidpunkten: "Min Herre ensam har kunskap om detta" (Koranen 7:187). Inte ens ängeln Jibrīl (Gabriel) fick något annat svar. "Den tillfrågade vet inte mer om saken än den som frågar", sade Muhammed till honom (Sahīh Muslim 8).
+
+Tecknen kan man däremot känna igen, och de lärda delar in dem i små och stora. De små kommer efter hand, och många anses redan ha inträffat. Ett är att Muhammed själv har kommit. Andra är att kunskapen minskar, att tiden tycks gå fortare och att många blir dödade (Sahīh Muslim 157).
+
+De stora kommer tätt på varandra strax före slutet. Muhammed räknade upp tio när han hörde några av sina följeslagare prata om saken (Sahīh Muslim 2901):
+
+- rök
+- *Dajjāl* (Antikrist)
+- vilddjuret
+- solen som går upp i väster
+- Jesus som kommer tillbaka
+- Gog och Magog
+- tre jordskred, i öster, i väster och på Arabiska halvön
+- en eld som driver människorna till den plats där de ska samlas
 
 ## Vad händer på själva domedagen?
 
-Det börjar med att ängeln blåser i basunen (*as-sūr*). Vid den första stöten förgås allt levande utom den Gud vill skona, och vid den andra reser sig alla och ser sig omkring (Koranen 39:68). Människorna samlas (*al-hashr*) barfota och nakna inför Gud. Enligt hadithen om den stora förbönen (*ash-shafāʿa*) vänder de sig i sin nöd till profet efter profet för att någon ska be Gud inleda domen, tills Muhammed med Guds tillstånd träder fram (Sahīh al-Bukhārī 7510). Därefter börjar *al-hisāb*, räkenskapen: var och en får boken över sina gärningar, de räddade i höger hand och de fördömda i vänster. Sedan ställs *al-mīzān*, vågen, upp:
+En ängel blåser i ett horn, och alla dör utom de som Gud vill skona. Vid nästa stöt vaknar de döda (Koranen 39:68). Människorna samlas barfota och nakna. Aisha, Muhammeds hustru, undrade om män och kvinnor då skulle se på varandra. Stunden är alltför allvarlig för att någon ska tänka på det, svarade han (Sahīh al-Bukhārī 6527).
+
+Väntan blir så svår att människorna går till den ene profeten efter den andre och ber honom tala med Gud, så att domen kan börja. Ingen av dem vågar, men till sist går människorna till Muhammed, och han gör det (Sahīh al-Bukhārī 7510). Sedan får varje människa en bok där det står allt som hon har gjort. "Läs nu din bok!" heter det (Koranen 17:14). Handlingarna vägs:
 
 > På Uppståndelsens dag skall Vi ställa fram rättvisande vågar och ingen skall då lida den minsta orätt. [Allt,] till och med det som väger så litet som ett senapskorn, skall Vi dra fram i ljuset.
 > — Koranen 21:47
 
-Till sist måste alla passera *as-sirāt*, bron som spänns över helvetet. Enligt följeslagaren Abū Saʿīd al-Khudrī är den tunnare än ett hårstrå och vassare än ett svärd (Sahīh Muslim 183).
+Till sist ska alla gå över en bro som ligger spänd över helvetet. Följeslagaren Abū Saʿīd al-Khudrī hade hört att den är tunnare än ett hårstrå och vassare än ett svärd (Sahīh Muslim 183).
 
 ## Vad avgör paradiset eller helvetet?
 
-På vågen prövas människans gärningar, och enligt Koranen är ingenting för obetydligt för att räknas:
+Det viktigaste är tron på en enda Gud. Muhammed berättade om en man som får se nittionio rullar fyllda med det onda han har gjort. Han har ingen ursäkt. Då tas en liten lapp fram där hans trosbekännelse står. Den läggs i den andra vågskålen, och rullarna far i väg uppåt (Jāmiʿ at-Tirmidhī 2639).
 
-> Den Dagen skall människorna stiga fram i spridda skaror för att se sina handlingar.  
-> Och den som har gjort så litet som ett stoftkorns vikt av gott skall se det,  
-> och den som har gjort så litet som ett stoftkorns vikt av ont skall se det.
-> — Koranen 99:6–8
-
-Det avgörande är ändå *tawhīd*, tron på en enda Gud, och inte mängden goda gärningar i sig. Redan i graven, i mellantillståndet *barzakh*, förhörs den döde av änglarna Munkar och Nakīr om sin tro. Klassiska lärda har skrivit hela verk om det som sker där, bland dem Ibn al-Qayyim i *Kitāb ar-Rūh*. På den yttersta dagen är det samma fråga som avgör slutmålet: det eviga paradiset (*al-janna*) eller elden (*an-nār*). Läran ger också hopp åt den som trott men syndat. Ibn al-Qayyim skriver i *al-Wābil as-sayyib*:
+Men också det man gör har betydelse. En troende kan straffas för sina synder, men straffet tar slut. Ibn al-Qayyim skriver:
 
 > Ingen av dem som bekänt Guds enhet men syndat blir kvar i helvetet, för när de har straffats i mån av sin skuld förs de ut ur elden och in i paradiset.
+
+Ingen kan heller räkna ihop sina goda gärningar och kräva att få komma in. Det gäller mig också, sade Muhammed. Bara Guds barmhärtighet kunde föra honom dit (Sahīh al-Bukhārī 5673). Hur det sedan är i paradiset och helvetet står i svaret om [livet efter döden](/svar/vad-sager-islam-om-livet-efter-doden/).

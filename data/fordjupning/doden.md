@@ -1,11 +1,11 @@
 ---
 title: "Döden i islam: källorna, riten och svensk praxis"
 term: "Döden"
-description: "I haditherna berättas det om två änglar som frågar ut den döde i graven. Muslimska teologer har länge varit oense om hur de koranverser som brukar anföras som stöd för berättelserna ska läsas."
-seoDescription: "Döden i islam: koranverserna, gravens mellantillstånd, rättsskolornas skillnader i begravningsriten och konflikterna med svensk begravnings- och obduktionslag."
+description: "Vad händer när en människa dör? Om själen och dödens ängel, frågorna i graven och domens dag, och om hur man sörjer, från Muhammeds tårar vid sonens död till änkans väntetid."
+seoDescription: "Vad händer efter döden enligt islam? Om själen, änglarnas frågor i graven och domens dag, om sorgen och om begravning och obduktion i Sverige."
 blurb: "I haditherna berättas det om två änglar som frågar ut den döde i graven."
 publishedAt: "2026-07-30T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "döden i islam"
   - "muslimsk begravning i Sverige"
@@ -24,28 +24,35 @@ about:
     - "https://www.wikidata.org/wiki/Q4"
 faq:
   - q: "Hur snabbt ska en muslim begravas enligt islamisk tradition?"
-    a: "Så snart som möjligt, och vanligen anges ett till två dygn efter dödsfallet. I Sverige är det i praktiken svårt. Från dödsfall till gravsättning eller kremering gick det 2023 i genomsnitt 25,4 dagar, en av de längsta väntetiderna i världen. Begravningslagen tillåter upp till en månad men kräver inte att man väntar. Dröjsmålet beror på administration, bårhusrutiner och tillgång till gravplats."
+    a: "Så snart som möjligt, helst inom ett dygn eller två. I Sverige tar det ofta längre tid. År 2023 gick det i genomsnitt 25,4 dagar från dödsfall till begravning eller kremering. Lagen kräver att det sker inom en månad men hindrar ingen från att göra det snabbare."
   - q: "Är kremering tillåten inom islam?"
-    a: "Nej. Alla fyra klassiska rättsskolor avvisar kremering och föreskriver jordbegravning. Det skiljer sig från vad som är vanligt i Sverige, där omkring 83 procent av de avlidna kremerades 2020. Muslimska familjer behöver i stället en kistgravplats i ett gravkvarter där den döde kan läggas vänd mot Mecka."
+    a: "Nej. Alla fyra rättsskolorna avvisar kremering, och den döde ska läggas i jorden, vänd mot Mecka. I Sverige kremerades 86 procent av de döda 2025, men ingen är skyldig att välja det."
   - q: "Får en muslimsk avliden obduceras i Sverige?"
-    a: "En rättsmedicinsk obduktion får enligt lagen (1995:832) göras även om den strider mot den avlidnes eller de anhörigas inställning. En klinisk obduktion kräver däremot i regel att ingen närstående motsätter sig den. Enligt Vårdhandboken undanber sig muslimska församlingar obduktion men kan godta den vid brottsmisstanke eller angelägen forskning, och organ ska återföras till kroppen."
+    a: "Ja. En rättsmedicinsk obduktion, till exempel vid misstanke om brott, får göras även om familjen säger nej. Också sjukhuset får obducera mot familjens vilja när det är särskilt viktigt att fastställa dödsorsaken. Görs obduktionen för att lära sig mer om sjukdomen kan en närstående säga nej. Muslimer vill oftast slippa obduktion när den inte är nödvändig, och organen ska läggas tillbaka i kroppen efteråt."
   - q: "Vad menas med barzakh?"
-    a: "Barzakh är den barriär eller det mellantillstånd som enligt Koranen 23:100 hindrar den döde från att återvända till det jordiska livet, och som varar fram till uppståndelsen. Koranen säger mycket lite om vad som sker där. De detaljerade skildringarna av förhör och straff i graven kommer från hadith och från senare teologisk litteratur."
+    a: "Barzakh är tiden mellan döden och uppståndelsen. Ordet betyder hinder och kommer från Koranen 23:100, där den döde inte kan återvända till livet. Koranen säger lite om vad som händer under den tiden. Det mesta man vet om änglarnas frågor och om graven kommer från haditherna."
   - q: "Accepterar muslimska lärda hjärndöd som dödskriterium?"
-    a: "Frågan är omstridd. Internationella islamiska fiqh-akademin godtog i en resolution från sessionen i Amman 1986 ett hjärnrelaterat dödsbegrepp på vissa villkor, men beslutet har aldrig blivit allmänt accepterat. Undersökningar bland muslimska läkare i västländer visar att en betydande andel inte anser att den hjärndöde är avliden så länge hjärtat slår."
+    a: "De är oense. Internationella islamiska fiqhakademin godtog 1986 att en människa är död när hjärnan oåterkalleligt har slutat fungera. Andra lärda, och många muslimska läkare, menar att människan inte är död så länge hjärtat slår."
 sources:
   - name: "Koranen 3:185"
     url: "https://quran.com/3/185?translations=48"
-  - name: "Koranen 67:2"
-    url: "https://quran.com/67/2?translations=48"
-  - name: "Koranen 39:42"
+  - name: "Koranen 39:42 och 39:68"
     url: "https://quran.com/39/42?translations=48"
+  - name: "Koranen 56:83-87"
+    url: "https://quran.com/56/83-87?translations=48"
   - name: "Koranen 23:100"
     url: "https://quran.com/23/100?translations=48"
-  - name: "Koranen 2:156"
-    url: "https://quran.com/2/156?translations=48"
-  - name: "Koranen 2:234"
-    url: "https://quran.com/2/234?translations=48"
+  - name: "Koranen 2:155-157 och 2:234"
+    url: "https://quran.com/2/155-157?translations=48"
+  - name: "Sahih al-Bukhari nr 22, 216, 653, 832, 1280, 1283, 1294, 1303, 1338, 1377, 1378, 1388, 1852, 2289, 3244, 3667, 3668, 4437, 4449, 4712, 5671, 6312, 6507 och 6527"
+  - name: "Sahih Muslim nr 116, 916, 918, 920, 970, 975, 976, 1631, 2752 och 2877"
+  - name: "Sunan Abi Dawud nr 3111, 3132 och 4753; Sunan al-Tirmidhi nr 983, 1021, 1071 och 2639"
+  - name: "Ahmad ibn Hanbal, al-Musnad nr 18534 (al-Bara ibn Azib)"
+  - name: "al-Nawawi, al-Minhaj sharh Sahih Muslim 1:90, 2:131 f., 6:219 och 7:47"
+  - name: "Ibn Abi al-Izz, Sharh al-Aqida al-tahawiyya 1:391–396"
+  - name: "Ibn al-Qayyim, Kitab al-ruh"
+  - name: "Ibn Qudama, al-Mughni 2:423, 8:154 och 8:163"
+  - name: "David Cook, Martyrdom in Islam (Cambridge University Press, 2007)"
   - name: "Begravningslag (1990:1144)"
     url: "https://lagen.nu/1990:1144"
   - name: "Lag (1995:832) om obduktion m.m."
@@ -54,28 +61,15 @@ sources:
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1987269-om-kriterier-for-bestammande-av_sfs-1987-269/"
   - name: "Lag (1995:831) om transplantation m.m."
     url: "https://lagen.nu/1995:831"
-  - name: "Simon Sorgenfrei, Muslimska begravningsseder och begravningsceremonier (SST 2021)"
-    url: "https://www.mucf.se/publikationer/muslimska-begravningsseder-och-begravningscermonier"
-  - name: "Interpellation 2024/25:297 Rätten till begravning"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/interpellation/ratten-till-begravning_hc10297/"
   - name: "Vårdhandboken – Obduktion: religiösa och etniska synpunkter"
     url: "https://www.vardhandboken.se/vard-och-behandling/dodsfall-och-vard-i-livets-slutskede/obduktion-rutiner-och-beslut/religiosa-och-etniska-synpunkter/"
-  - name: "SVT Nyheter: Muslimsk begravningsplats i Börringe väcker känslor"
-    url: "https://www.svt.se/nyheter/lokalt/skane/muslimsk-begravningsplats-i-borringe-vacker-kanslor"
-  - name: "SCB – Döda i Sverige"
-    url: "https://www.scb.se/hitta-statistik/sverige-i-siffror/manniskorna-i-sverige/doda-i-sverige/"
-  - name: "IIFA, resolution 26 (1/4) om organtransplantation"
+  - name: "Sveriges kyrkogårds- och krematorieförbund, tid från dödsfall till begravning eller kremering 2023, återgivet i Katolskt magasin 22 april 2024"
+  - name: "IIFA, resolution 17 (5/3) om livsuppehållande utrustning, Amman 1986"
+    url: "https://iifa-aifi.org/en/32257.html"
+  - name: "IIFA, resolution 26 (1/4) om organtransplantation, Jeddah 1988"
     url: "https://iifa-aifi.org/en/32287.html"
-  - name: "IslamWeb, fatwa 325312 om Kitab al-Ruh"
-    url: "https://www.islamweb.net/en/fatwa/325312/contents-of-kitaab-ar-rooh-by-ibn-al-qayyim"
-  - name: "Leor Halevi, Muhammad's Grave: Death Rites and the Making of Islamic Society"
-    url: "https://archive.org/details/muhammadsgravede0000hale"
-  - name: "Jane I. Smith & Yvonne Y. Haddad, The Islamic Understanding of Death and Resurrection"
-    url: "https://archive.org/details/islamicunderstan0000smit"
-  - name: "Polat mot Österrike, Europadomstolen 20 juli 2021"
-    url: "https://lawandreligionuk.com/2021/07/30/invasive-post-mortems-and-religious-sensibilities-polat-v-austria/"
-  - name: "Statens medicinsk-etiska råd, Smer 2024:4 Dödshjälp"
-    url: "https://smer.se/wp-content/uploads/2024/05/smer-2024_04_webb.pdf"
+  - name: "Mind, Självmordslinjen"
+    url: "https://mind.se/en/are-you-experiencing-suicidal-thoughts/"
 related:
   - "vad-sager-islam-om-livet-efter-doden"
   - "vad-ar-domedagen"
@@ -91,81 +85,105 @@ heroEssay: "stillheten-fore-slutet"
 imageAlt: "Närbild av män som bär en bår av ljust trä under ett grönt sammetstäcke över en kyrkogård i snöblandat regn. En äldre man med vitt skägg och stickad mössa håller handen mot bårens hörn, och en ung man har just tagit tag bredvid honom."
 ---
 
-**Döden** är i islam ögonblicket då Gud tar tillbaka själen. Kroppen återlämnas till jorden, och den avlidne träder in i ett mellantillstånd som varar fram till uppståndelsen. I tre nästan identiska verser säger Koranen att varje människa ska smaka döden, och den knyter genomgående döden till en räkenskap bortom graven. Döden framställs som något skapat: Gud har låtit både död och liv bli till för att pröva människorna.
+**Döden** är enligt islam inte slutet. Gud tar själen till sig, kroppen läggs i jorden, och själen väntar på den dag då alla döda ska uppstå och dömas. "Varje människa skall smaka döden", står det på tre ställen i Koranen.[^1]
 
-När ämnet beskrivs blandas ofta tre saker ihop. Vad Koranen säger om döden är förhållandevis knapphändigt och rör övergången, dödsängeln och den barriär som hindrar den döde från att återvända. Betydligt mer utbyggd är läran om graven, med de två änglarnas förhör, straffet och vederkvickelsen. Den bygger nästan uteslutande på hadith och på senare teologisk litteratur. Till det kommer reglerna för riten, där rättsskolorna skiljer sig åt i konkreta detaljer, från antalet hälsningsfraser i [begravningsbönen](/fordjupning/muslimsk-begravning/) till frågan om man får be över en frånvarande död.
+Profeten Muhammed grät när han höll sin döende son Ibrahim i famnen. "Du också, Guds sändebud?" sade en av hans vänner. "Ögat gråter och hjärtat sörjer", svarade Muhammed, "men vi säger bara det som vår Herre är nöjd med. Vi sörjer över att skiljas från dig, Ibrahim."[^2]
 
-Texten följer de fyra klassiska rättsskolorna hanafi, maliki, shafii och hanbali.
+## När någon ligger för döden
 
-I Sverige möter traditionen en lagstiftning med andra utgångspunkter. Begravningslagen kräver gravsättning snarast möjligt men medger en månad, och i genomsnitt dröjer det 25 dagar, medan traditionen talar om ett dygn. I Sverige är kremering det vanliga, i islam är jordbegravning ett krav. Huvudman för begravningsväsendet är i regel Svenska kyrkan, gravrätten upplåts på bestämd tid och rättsmedicinsk obduktion får utföras även mot de anhörigas uttryckliga vilja. I den svenska offentligheten gäller tvisten sällan teologin utan frågan var den ena ordningen ska ge vika för den andra.
+Tre dagar före sin död sade Muhammed: "Ingen av er får dö utan att tänka gott om Gud."[^3] Den döende ska alltså lita på att Gud är barmhärtig och hoppas på hans förlåtelse.[^4]
 
-## Mawt och hayat: Koranens ord för död och liv
+De som sitter hos den döende säger *la ilaha illa Allah*, "det finns ingen gud utom Gud", så att det kan bli det sista som han eller hon säger. Man säger det lugnt, utan att pressa. När den döende har sagt orden räcker det. Talar han eller hon sedan om något annat kan man säga dem en gång till.[^5]
 
-Det arabiska ordet för död, *mawt*, kommer av roten m-w-t och används i Koranen genomgående som motsats till *hayat*, liv. Till samma rot hör *mayyit* (den döde) och *mawta* (de döda). I bestämd form heter ordet *al-mawt*. Att döden är något skapat framgår av al-Mulk 67:2, där både död och liv är Guds verk och medel för prövning. Redan tidiga exegeter fäste sig vid formuleringen, eftersom den gör döden till något som existerar och inte bara till en brist på liv.
+Muhammed dog hemma hos sin hustru Aisha, lutad mot hennes bröst. Han doppade händerna i en skål med vatten och strök dem över ansiktet. "Det finns ingen gud utom Gud", sade han. "Döden har sina våndor." Till sist lyfte han handen och sade: "Bland de högsta vännerna." När Aisha hörde det förstod hon att han inte skulle stanna hos dem.[^6]
 
-Om dödsögonblicket använder Koranen däremot främst verbet *tawaffa*, inte *mata*. Det betyder att ta emot i sin helhet, att uppbära till fullo. Gud tar själen (39:42), och dödsängeln tar den (32:11). Ordvalet betonar mottagandet, att den döende hämtas.
+Koranen beskriver dem som sitter runt en döende och inget kan göra:
 
-Flera närliggande begrepp blandas ofta ihop. *Ruh* och *nafs* används båda om själen, ibland som synonymer och ibland i skilda betydelser. *Nafs* är då starkare knutet till personen och dess begär, *ruh* till livsanden. *Barzakh* är barriären eller mellantillståndet mellan död och uppståndelse. I den betydelsen förekommer ordet bara en gång i Koranen, i 23:100, men i teologin har det blivit namnet på ett helt skede av tillvaron. *Ajal* är den utsatta fristen, den fastställda livslängden. Dödens ängel heter i Koranen *malak al-mawt*. Namnet Azrail förekommer inte där utan i senare traditionsmaterial.
+> Varför - när det sista andetaget rosslar i [den döendes] strupe och ni bevittnar [hans dödskamp], medan Vi, fastän ni inte ser [Oss], är honom närmare än ni - varför, om ni inte skall ställas till svars [för era handlingar], kallar ni inte tillbaka [hans själ], om det som ni har sagt är sant[^7]
 
-Till begravningen hör termerna *ghusl* (den rituella tvagningen av kroppen), *kafan* (svepningen), *salat al-janaza* (begravningsbönen), *qabr* (graven), *talqin* (att viska trosbekännelsen för den döende eller den nyss begravde) och *idda* (änkans väntetid). Att förhöret i graven utförs av två änglar vid namn Munkar och Nakir berättas i hadithlitteraturen och har ingen motsvarighet i Koranen.
+När döden har kommit sluter man den dödes ögon och ber för honom. Muhammed gjorde så när hans vän Abu Salama hade dött. Han bad Gud förlåta Abu Salama, göra hans grav rymlig och ge honom ljus i den. De sörjande bad han att tänka på vad de sade, eftersom änglarna säger amen till det.[^8]
 
-## Vad Koranen säger om döden och räkenskapen
+## När själen lämnar kroppen
 
-Att döden drabbar alla sägs i tre nära nog identiska verser. I Al Imran knyts det till räkenskapen:
+Koranen jämför döden med sömnen:
 
-> Varje människa skall smaka döden. Men först på Uppståndelsens dag skall ni få er fulla lön. Den som då rycks bort från Elden och förs till paradiset har sannerligen vunnit en stor seger. Livet i denna värld [skänker] bara bedräglig glädje.[^1]
+> Då [människan] dör tar Gud själen till Sig, men om hon inte skall dö, [tar Han den] då hon sover. Han håller kvar den [själ] vars [bärare] skall dö enligt Hans beslut och Han friger de andra till en [av Honom] fastställd tidpunkt. I detta ligger sannerligen budskap till tänkande människor.[^9]
 
-Samma formulering finns i al-Anbiya 21:35, där den knyts till prövning genom både motgång och medgång, och i al-Ankabut 29:57.[^2] Att ingen kommer undan döden sägs uttryckligen i al-Nisa 4:78: den hinner ifatt människan även om hon skulle fly upp i höga torn.[^3] Människan kan inte veta var och när döden kommer. Till det som Gud ensam vet räknar Luqman 31:34 i vilket land en människa ska dö, jämte den yttersta stunden, regnet och vad som ligger gömt i moderlivet.[^4]
+När Muhammed gick och lade sig sade han: "I ditt namn dör jag och lever jag." När han vaknade sade han: "Lov och pris tillkommer Gud, som gav oss liv efter att ha låtit oss dö."[^10]
 
-När människan dör tar Gud tillbaka själen. Al-Zumar 39:42 knyter samman död och sömn:
+Vid en begravning i Medina var graven inte färdiggrävd när följet kom fram. Muhammed satte sig, och de andra satte sig tysta runt honom. Han ritade i marken med en pinne, tittade upp och berättade vad som händer när en människa dör.
 
-> Då [människan] dör tar Gud själen till Sig, men om hon inte skall dö, [tar Han den] då hon sover. Han håller kvar den [själ] vars [bärare] skall dö enligt Hans beslut och Han friger de andra till en [av Honom] fastställd tidpunkt. I detta ligger sannerligen budskap till tänkande människor.[^5]
+När en troende är på väg att lämna världen, sade han, kommer änglar med ansikten som solen. De har med sig ett svepetyg och vällukt från paradiset, och sätter sig runt honom så långt ögat når. Dödens ängel sätter sig vid den döendes huvud och säger: "Du goda själ, kom ut till Guds förlåtelse och välbehag." Då lämnar själen kroppen så lätt som en droppe rinner ur en vattensäck. Den doftar av mysk, och änglarna bär den från himmel till himmel och kallar den döde vid det vackraste namn han hade på jorden. Själen hos den som har förnekat Gud vill inte lämna kroppen utan dras ut som ett grillspett ur våt ull.[^11]
 
-På ett annat ställe är det en ängel som gör det. I al-Sajda 32:11 uppmanas Profeten att säga att dödens ängel, som har satts att vaka över människorna, ska samla in deras själar och att de sedan förs åter till sin Herre.[^6] Dödskampen skildras i al-Qiyama 75:26 och al-Waqia 56:83 med bilden av själen som når strupen, och i Qaf 50:19 som det ögonblick då sanningen inte längre går att skjuta ifrån sig.[^7] Al-Anam 6:93 skildrar de orättfärdigas dödsstund, då änglar sträcker ut händerna och befaller själen att fara.[^8]
+Att vara rädd för döden är inget fel. "Vi tycker ju alla illa om döden", sade Aisha en gång, när Muhammed hade talat om dem som längtar efter att möta Gud. Han svarade att längtan kommer först när döden är nära och den troende får höra hur nöjd Gud är med honom.[^12]
 
-Efter döden finns ingen väg tillbaka. I al-Muminun 23:99 ber den döende om att få återvända för att gottgöra det som har försummats, men bönen avvisas:
+## I graven
 
-> Ack nej! Vad han säger är ord [utan mening]. Bakom dem [som lämnar denna värld] reser sig ett oöverstigligt hinder fram till den dag då de kallas till nytt liv.[^9]
+Efter begravningen förs själen tillbaka till kroppen, berättade Muhammed. Den döde hör stegen när begravningsföljet går därifrån. Två änglar kommer, sätter honom upp och frågar: "Vem är din Herre? Vilken är din religion? Vem är mannen som sändes till er?" Den troende svarar att hans Herre är Gud, att hans religion är islam och att mannen är Guds sändebud. Då öppnas en dörr till paradiset, och graven blir stor och ljus. En man med vackert ansikte kommer till honom. "Vem är du?" frågar den döde. "Jag är dina goda gärningar." Hycklaren och den som har förnekat Gud vet inte vad de ska svara. "Jag sade det som folk sade", får de ur sig. För dem blir graven trång, och de får sällskap av sina onda gärningar.[^13] Änglarna brukar kallas Munkar och Nakir.[^14]
 
-Vid ett dödsbud säger den drabbade än i dag orden i al-Baqara 2:156: vi tillhör Gud och till honom ska vi återvända.[^10] Om dem som har fallit i kampen för Guds sak säger 3:169 att de inte ska betraktas som döda.[^11] Änkans väntetid på fyra månader och tio dagar fastställs i 2:234.[^12]
+Tiden fram till uppståndelsen kallas *barzakh*, "hinder". Ordet kommer från en vers om en människa som vid sin död ber att få komma tillbaka och göra det hon har försummat:
 
-Vad som händer i graven beskrivs däremot huvudsakligen i hadith. Till de mest citerade texterna hör al-Bara ibn Azibs långa berättelse om hur själen lämnar kroppen och tas emot av änglarna, återgiven hos Abu Dawud och i Ahmads Musnad. Dit hör också al-Bukharis och Muslims traditioner om straff i graven, om Profetens bön om skydd mot det och om uppmaningen att be om ståndaktighet för den nyss begravde.[^13] Det tydligaste uttryckliga stödet i Koranen för straff före uppståndelsen är Ghafir 40:46, där Faraos anhang morgon och afton förs fram till Elden. De klassiska exegeterna hänvisar också till flera andra verser, framför allt at-Tawba 9:101 om dem som ska straffas två gånger, en läsning som Ibn Kathir återger från as-Suddi, Mujahid, al-Hasan al-Basri och Qatada, men även Nuh 71:25 och as-Sajda 32:21.[^14]
+> Ack nej! Vad han säger är ord [utan mening]. Bakom dem [som lämnar denna värld] reser sig ett oöverstigligt hinder fram till den dag då de kallas till nytt liv.[^15]
 
-## Ibn Qayyim och de lärda om själens fortlevnad
+En gång gick Muhammed förbi två gravar och hörde hur de som låg där straffades. De två hade själva inte trott att det de gjorde var någon svår synd. Den ene hade inte skyddat sig mot stänk av urin, och den andre hade gått omkring och skvallrat. Muhammed bröt en palmkvist i två delar och lade en på varje grav. Kanske får de det lite lättare tills kvistarna torkar, sade han.[^16] I sina böner bad han Gud om skydd mot straffet i graven, och det gör muslimer fortfarande.[^17]
 
-Att själen lever vidare efter kroppens död är den klassiska huvudlinjen, men läran fick sin form i polemik mot andra uppfattningar. I *Kitab al-ruh* går Ibn Qayyim al-Jawziyya (d. 1350) systematiskt igenom de alternativ som han anser vara felaktiga. Om uppfattningen att själen helt upphör skriver han:
+Koranen säger inte mycket om graven. En vers berättar att Faraos folk förs fram till elden morgon och kväll redan före domens dag.[^18] Nästan allt annat som muslimer tror om graven kommer från hadither. Några tidiga teologer förnekade att det finns ett straff i graven,[^19] men enligt de klassiska sunnitiska trosbekännelserna hör både straffet och änglarnas frågor till det som en muslim tror på.[^20] Också den som har drunknat eller brunnit upp och aldrig fått någon grav får frågorna. Hur det går till kan ingen levande veta.[^21]
 
-> En grupp har sagt att dess vistelseort är det rena intet, och detta är åsikten hos den som menar att själen är en av kroppens egenskaper, likt dess liv och dess varseblivning, så att den förgås när kroppen dör på samma sätt som övriga egenskaper som är betingade av kroppens liv. Detta är en åsikt som strider mot Koranens och sunnas texter och mot följeslagarnas och efterföljarnas samstämmighet.[^15]
+## Domens dag
 
-I samma avsnitt avvisar han själavandringen, alltså att själen efter döden går över i djurkroppar som motsvarar dess förvärvade egenskaper. Den är enligt honom främmande för alla islamiska läror. Bland dem han vänder sig mot är den ashariske teologen al-Baqillani, som han anger som förespråkare för uppfattningen att själen är en accidens, en av kroppens tillfälliga egenskaper.[^16] En av bokens huvudinvändningar mot den ståndpunkten är att den döde då varken skulle kunna stiga upp, föras ned eller förnimma något.
+[Domens dag](/svar/vad-ar-domedagen/) börjar med att det stöts i en basun:
 
-Boken måste ändå läsas med källkritik. Nästan allt populärt material om själens tillstånd mellan död och uppståndelse går tillbaka på *Kitab al-ruh*, och innehållet i den är omtvistat. Att Ibn al-Qayyim har skrivit den räknas däremot som säkert. Han hänvisar själv till verket, eleven Ibn Rajab och senare Ibn Hajar tillskriver honom det, och Bakr Abu Zayd bekräftar det i sin genomgång av hans skrifter. Muhammed ibn Salih al-Uthaymin (d. 2001) menade att boken kan vara ett ungdomsverk, och att författaren där återgav drömberättelser utan att granska dem närmare eftersom de mjukar upp hjärtat.[^17] Den är en inflytelserik utläggning men får aldrig läsas som islams lära.
+> Och [Domens] basunstötar skall ljuda och alla i himlarna och på jorden - utom de som Gud vill [skona] - skall falla livlösa till marken. Ännu en basunstöt - och de reser sig och får skåda [den nya verkligheten].[^22]
 
-De fyra rättsskolornas klassiska ståndpunkt är att gravstraffet, *adhab al-qabr*, är verkligt. Ibn al-Qayyim beskriver systematiskt hur straffet motsvarar slaget av synd, beroende på om den hör till hjärtat, ögat, örat, munnen, tungan, magen, könet, handen, foten eller hela kroppen.[^18] Enskilda kalam-teologer förnekade gravstraffet, och oftast nämns Dirar ibn Amr och Bishr al-Marisi. I svenska framställningar sägs vanligen att mutaziliterna som skola gjorde det, men det är en förenkling. Ibn al-Qayyim noterar att somliga av dem godtog ett straff i graven, men ett som den döde inte förnimmer, och det räknar klassisk teologi som ett förnekande i sak.
+Människorna står barfota och nakna, som när de föddes. "Män och kvinnor tillsammans? Då ser de ju varandra", sade Aisha. "Den dagen är för svår för att någon ska tänka på det", svarade Muhammed.[^23]
 
-Om riten är skolorna oense i detaljer men inte i princip. Begravningsbönen är enligt alla fyra *fard kifaya*, en kollektiv plikt som faller bort när tillräckligt många har utfört den, och den saknar bugning och nedfallande. Enligt shafiiter och hanbaliter ska al-Fatiha läsas efter den första *takbir*, medan hanafiter i stället inleder med lovprisning. Hanafiter och de flesta shafiiter avslutar med två hälsningsfraser, malikiter och hanbaliter med en. Hanbaliter och shafiiter tillåter bön över en frånvarande död, hanafiter och malikiter avvisar den. Att viska trosbekännelsen för den nyss begravde, *talqin*, rekommenderas av shafiiter men betraktas av andra som en nyhet utan hållbar grund.[^19] Kvinnors gravbesök har bedömts som allt från förbjudna till rekommenderade, beroende på hur man har vägt de till synes motstridiga traditionerna.
+De får vänta länge under en sol som har kommit nära. Till slut går de till Adam och ber honom tala med Gud för dem, men Adam tänker på sin egen synd och skickar dem vidare till Noa. Noa skickar dem till Abraham, Abraham till Mose och Mose till Jesus. "Gå till Muhammed", säger Jesus. Muhammed faller ned inför Gud och ber för sitt folk, och hans bön blir hörd.[^24]
 
-Om hur man får sörja är källorna däremot samstämmiga. Tårar är tillåtna, och enligt al-Bukhari grät Profeten när sonen Ibrahim dog. Högljudd klagan, *niyaha*, avvisas. Ibn al-Qayyim räknar upp skälen: den innebär missnöje med Herren, den är motsatsen till tålamod och den skadar den egna kroppen, när man slår sig i ansiktet och river sig i håret.[^20]
+Sedan vägs allt som var och en har gjort. Enligt Koranen räknas till och med det som inte väger mer än ett senapskorn.[^25] Muhammed berättade om en man som får se nittionio långa rullar med sina synder. Han har inget att säga till sitt försvar. Men Gud säger att han har en god gärning också, och fram kommer en liten lapp där det står att det inte finns någon gud utom Gud och att Muhammed är hans tjänare och sändebud. "Vad är den lappen mot alla rullarna?" undrar mannen. Rullarna läggs i den ena vågskålen och lappen i den andra, och lappen väger tyngst.[^26]
 
-## Klagosed och gravkult: sorgens historia
+Därefter väntar [paradiset eller helvetet](/svar/vad-sager-islam-om-livet-efter-doden/). I paradiset har Gud förberett sådant som "inget öga har sett, inget öra har hört och ingen människa har kunnat föreställa sig".[^27] Muslimer kan också hamna i elden för sina synder, men ingen som har haft ens ett senapskorns tro i hjärtat blir kvar där för alltid.[^28] Av hundra delar barmhärtighet har Gud lagt en enda i världen, sade Muhammed. Det är den som får människor att hålla av varandra och djuren att vara rädda om sina ungar. De andra nittionio har han sparat till domens dag.[^29]
 
-I det förislamiska Arabien sörjde man med lejda gråterskor, rivna kläder och långa hämndkväden, en klagosed som källorna beskriver ingående. Att den tidiga islamiska litteraturen ägnar så mycket utrymme åt att förbjuda *niyaha* visar hur etablerad seden var. Också kulten vid stammens stora mäns gravar hör till bakgrunden till de senare förbuden mot praktfulla gravmonument.
+## Att sörja
 
-Forskarna är i huvudsak eniga om att riterna fick sin kända form efter hand under islams första århundraden. I *Muhammad's Grave* kartlägger Leor Halevi hur religiösa eliter formade begravningsriterna på 700- och 800-talen. Regler för gravstenar, gravbyggnader, likfölje, klagan, svepning och hur kroppen skulle göras i ordning drog en gräns mot judiska, kristna och zoroastriska bruk. Reglerna gav också de lärda auktoritet att avgöra vad som var korrekt.[^21] Halevi beskriver hur riterna uppstod. Om de är teologiskt giltiga är en annan fråga, och den kan historisk forskning inte besvara.
+När Muhammed hade dött vägrade Umar att tro på det. Han ställde sig inför folket och svor att Gud skulle sända Muhammed tillbaka. Abu Bakr gick in, lyfte undan tyget från Muhammeds ansikte och kysste honom. Sedan gick han ut till folket. "Om någon har dyrkat Muhammed, så är Muhammed död", sade han. "Om någon har dyrkat Gud, så lever Gud och dör aldrig." Då satte sig Umar ned, och alla grät.[^30]
 
-Samtidigt växte den teologiska litteraturen om graven. Jane Idleman Smith och Yvonne Yazbeck Haddad noterar i standardverket om islamisk eskatologi att Koranen säger påfallande lite om tiden i graven, medan trosbekännelserna, hadithsamlingarna och de teologiska kommentarerna ger utförliga och delvis motstridiga detaljer.[^22] Enligt dem fanns ordningsföljden tidigt: den enskildes död, mellantillstånd, uppståndelse, räkenskap och slutlig boning. De utförliga skildringarna av mellantillståndet kom senare.
+De ord som muslimer säger när någon har dött, "Vi tillhör Gud", står i Koranen:
 
-Under de följande seklen spreds också bruk som de lärda gång på gång försökte hejda. Gravmoskéer, helgongravar och besöksriter blev vanliga i det religiösa livet i stora delar av världen, och de kritiserades av Ibn Taymiyya (d. 1328) och hans efterföljare. Kritiken fick politisk form på 1700-talet, då en reformrörelse på Arabiska halvön rev gravmonument, och frågan skiljer riktningar inom islam åt än i dag.
+> Förkunna för de tålmodiga och uthålliga ett glatt budskap - för dem som när de drabbas av olycka och motgång säger: "Vi tillhör Gud och till Honom skall vi återvända" - [förkunna för dem] att deras Herre skall välsigna dem och innesluta dem i Sin nåd; det är de som är rätt vägledda.[^31]
 
-När hjärndöden infördes som dödskriterium i västländer från 1960-talet och framåt krävdes nya rättsutlåtanden. Internationella islamiska fiqh-akademin behandlade frågan vid sessionen i Amman 1986 och tog upp organtransplantation i Jeddah i februari 1988. Där tillät resolution 26 (1/4) att organ tas från en avliden när det krävs för att rädda liv eller återställa en grundläggande kroppsfunktion, men förbjöd ersättning och uttag av livsnödvändiga organ från levande.[^23]
+Muhammed lärde de sörjande att därefter be Gud om belöning i sorgen och om något bättre i stället för det de hade förlorat.[^32]
 
-I modern tid har också martyrskapet fått ny aktualitet. David Cook visar att kopplingen mellan martyrbegreppet och självmordsattentat är en konstruktion från tiden efter 1980. Den klassiska föreställningen förutsätter att martyren dör i rättmätig strid utan avsikt att själv orsaka sin död, och hadithlitteraturen innehåller uttryckliga förbud mot självmord.[^24]
+Man får gråta. Det är däremot förbjudet att skrika ut sin klagan, slå sig i ansiktet och riva sönder sina kläder.[^33] En kvinna satt och grät vid en grav när Muhammed gick förbi och bad henne ha tålamod. "Gå härifrån", sade hon. "Du har inte råkat ut för det som jag har." Först efteråt fick hon höra vem han var, och hon gick hem till honom för att be om ursäkt. Han svarade bara att det är i den första stunden som tålamodet prövas.[^34]
 
-## Döden i Sverige
+När en släkting har dött får en kvinna sörja genom att avstå från smycken, parfym och fina kläder, men inte längre än tre dagar. En änka gör det i fyra månader och tio dagar, och under den tiden gifter hon sig inte. Är hon gravid slutar väntetiden när barnet är fött. Hon bor kvar hemma men går ut på dagen när hon behöver.[^35] Under väntetiden visar det sig om hon väntar barn. Men det kan inte vara det enda skälet, för väntetiden gäller också änkor som är för gamla för att få barn.
 
-Omkring 92 000 personer dör i Sverige varje år. År 2024 var siffran omkring 91 300.[^25] Hur många av dem som är muslimer vet ingen, eftersom Sverige inte för statistik över religionstillhörighet. I en rapport från 2017 uppskattade Pew Research Center att muslimer 2016 utgjorde omkring åtta procent av befolkningen. Men måttet gäller kulturell tillhörighet och inte utövad religion, och gruppen är yngre än befolkningen i övrigt. Muslimernas andel av dödsfallen är därför lägre.[^26]
+När Muhammeds kusin Jafar hade stupat sade Muhammed: "Laga mat åt Jafars familj, för de har fått annat att tänka på."[^36] Än i dag kommer grannar och vänner med mat till ett hem där någon har dött.
 
-Den mest konkreta konflikten gäller tiden. Enligt islamisk norm ska den döde begravas skyndsamt, i svenskt informationsmaterial ofta angivet som inom 36 till 48 timmar.[^27] Begravningslagen kräver att stoftet kremeras eller gravsätts snarast möjligt och senast en månad efter dödsfallet. Den 1 maj 2012 kortades fristen från två månader till en.[^28] Men den faktiska väntetiden hör till de längsta i världen. Enligt Sveriges kyrkogårds- och krematorieförbund steg genomsnittstiden från dödsfall till begravning eller kremering från 21,6 dagar 2012 till 23,2 dagar 2019 och 25,4 dagar 2023.[^29] Lagen är alltså inte hindret. Det som tar tid är dödsbevis och intyg, bårhusrutiner, tillgången till lokal och personal och att anhöriga ska hinna samlas. För en muslimsk familj blir normen i praktiken omöjlig att följa, även när ingen motsätter sig den.
+Till föräldrar som förlorar ett barn finns ett särskilt löfte. Gud frågar änglarna som har hämtat barnet vad föräldern sade. "Han prisade dig och sade att vi tillhör Gud", svarar de. "Bygg ett hus åt min tjänare i paradiset", säger Gud då, "och kalla det Lovprisningens hus."[^37]
+
+## Plötslig död och självmord
+
+Som *martyr* räknas inte bara den som har stupat i strid. Enligt Muhammed är den också martyr som drunknar, brinner inne, dör i en epidemi eller begravs under ett hus som rasar. Detsamma gäller en kvinna som dör när hon ska föda.[^38]
+
+Att ta sitt liv är en svår synd i islam, men det gör inte en muslim till otrogen. En man hade utvandrat till Muhammed i Medina, men där blev han så sjuk att han inte stod ut. Han skadade sina händer och dog av det. Tufayl, som kom från samma stam, såg honom sedan i en dröm. Mannen såg ut att må bra, men händerna var övertäckta. Han berättade att Gud hade förlåtit honom men låtit händerna vara som de var, eftersom han själv hade skadat dem. Tufayl berättade drömmen för Muhammed, som bad: "Gud, förlåt hans händer också."[^39] Man kan inte säga att en människa som har tagit sitt liv är fördömd, skriver al-Nawawi, för det är Gud som avgör det. Enligt de flesta lärda ska man be begravningsbönen för honom som för alla andra.[^40] Den som dödar sig själv och andra i ett självmordsattentat är däremot ingen martyr.[^41]
+
+Muhammed förbjöd människor att önska sig döden för att de har det svårt. Man kan i stället be Gud om liv så länge livet är bäst för en.[^42] Har man själv tankar på att ta sitt liv kan man ringa Självmordslinjen på telefon 90101, dygnet runt, och vid akut fara 112.
+
+## Vad man kan göra för den döde
+
+När en människa dör kan hon inte längre göra gott, men tre saker fortsätter att räknas henne till godo. Det är gåvor som fortsätter att göra nytta, kunskap som andra har glädje av och ett gott barn som ber för henne.[^43] En man berättade att hans mor hade dött hastigt. Han trodde att hon skulle ha gett något till de fattiga om hon hade hunnit tala. Kunde han göra det åt henne? "Ja", svarade Muhammed.[^44] En kvinna fick på samma sätt göra den vallfärd som hennes mor hade lovat Gud men aldrig hunnit med. "Om din mor hade haft en skuld, skulle du då inte ha betalat den?" sade han.[^45]
+
+Också vanliga skulder ska betalas. En gång bar man fram en död som var skyldig tre dinarer och inte lämnade något efter sig, och Muhammed ville inte leda bönen över honom. Då tog Abu Qatada på sig skulden, och Muhammed bad.[^46]
+
+Alla lärda är ense om att den döde har nytta av böner, gåvor och betalda skulder. De är oense om huruvida man kan läsa Koranen och skänka belöningen till en död. Hanbaliterna säger ja, medan al-Shafiis kända svar är nej.[^47]
+
+Muhammed besökte sin mors grav och grät så att de som var med också grät. "Besök gravarna", sade han, "för de påminner om döden." Man hälsar de döda med fred och säger att man snart kommer efter.[^48] Att bygga något på graven förbjöd han.[^49]
+
+## Begravning, obduktion och hjärndöd i Sverige
+
+Vid en [muslimsk begravning](/fordjupning/muslimsk-begravning/) tvättas den döde, sveps i vitt tyg och får en begravningsbön, *salat al-janaza*, innan kroppen läggs i jorden med ansiktet mot Mecka. Det ska ske så snart som möjligt, helst inom ett dygn eller två. Kremering är förbjuden.
+
+Begravningslagen kräver att den döde begravs eller kremeras inom en månad, och lagen hindrar ingen från att göra det snabbare.[^50] Flera kyrkogårdsförvaltningar har egna rutiner för snabba begravningar. För alla som dör i Sverige dröjer det ändå i genomsnitt mer än tre veckor.
 
 ```chart
 type: bars
@@ -180,109 +198,63 @@ data:
   Islamisk norm: 2
 ```
 
-En betydande del av de muslimer som dör i Sverige sänds hem i stället för att begravas här. För att föra en avliden ut ur landet krävs en passersedel för lik, som utfärdas av Polismyndigheten, tillsammans med dödsbevis och handlingar från mottagarlandets beskickning. Kroppen balsameras för att uppfylla transportkraven. Hemsändningen gör att det dröjer ännu längre till gravsättningen, och balsameringen är ett ingrepp i kroppen som annars undviks. De lärda är dessutom oense om huruvida hemsändning är tillåten. En utbredd hållning är att den döde bör begravas där döden inträffade och inte transporteras utan starka skäl, medan andra godtar det när familjen och gravplatsen finns i ursprungslandet.[^30]
+Kroppen ska behandlas med respekt också efter döden, och därför vill muslimska familjer oftast slippa obduktion. Vill sjukhuset obducera för att lära sig mer om en sjukdom kan en nära släkting säga nej. Familjens nej räcker däremot inte om det är särskilt viktigt att få veta dödsorsaken eller om det kan ha skett ett brott. Efteråt ska organen läggas tillbaka i kroppen, om de inte måste sparas för längre undersökningar.[^51]
 
-Kremering är förbjuden enligt alla fyra rättsskolorna. I Sverige kremerades 82,8 procent av de avlidna 2020, och andelen fortsätter att stiga, men siffran gäller befolkningen i stort och omfattar i praktiken inga muslimska begravningar.[^31] För muslimer är frågan i stället om det finns tillräckligt många kistgravplatser i rätt riktning mot Mecka. Enligt 2 kap. 2 § begravningslagen ska huvudmannen tillhandahålla särskilda gravplatser för dem som inte tillhör något kristet samfund. Kapitlet föreskriver också samråd med företrädare för andra trossamfund när en begravningsplats anläggs eller ändras väsentligt.[^32]
-
-Muslimska gravkvarter har länge funnits på flera håll, bland annat vid Östra kyrkogården i Malmö, Berthåga i Uppsala, Pålsjö västra i Helsingborg och på begravningsplatser i Göteborg. Åtskilliga kyrkogårdsförvaltningar har egna rutiner för skyndsam gravsättning och har anlagt kvarteren på eget initiativ.[^33] Diskussionen gäller därför oftast om gravkvarteren räcker, om de kan byggas ut och hur långt en familj måste resa. När den muslimska delen av Östra kyrkogården i Malmö blev full och pastoratet sade upp avtalen med kringliggande församlingar planerades en ny begravningsplats i Börringe utanför Svedala. Ett sextiotal personer där skrev under en protestlista, och ett av de återgivna argumenten löd: "Varför ska vi ta hand om dem när de har avlidit. Det bor inga sådana här ute." Kyrkoherden Louise Wetterlund svarade: "Vi lever sida vid sida och ska också kunna begravas sida vid sida."[^34]
-
-I december 2024 nådde frågan riksdagen. I interpellation 2024/25:297 tog Ola Möller (S) upp Helsingborg, där långt framskridna planer på en muslimsk begravningsplats hade stoppats sedan kyrkan ändrat sig, bland annat med hänvisning till kvicksilver i tandfyllningar och planerade solpaneler. Han beskrev också en befintlig begravningsplats som är så full att familjemedlemmar begravs ovanpå varandra i djupare grävda gravar. Socialminister Jakob Forssmed svarade att regelverket fungerar och att länsstyrelsen kan ge ett trossamfund eller en stiftelse tillstånd att anordna en enskild begravningsplats. Han tillade: "Regeringen har förtroende för Svenska kyrkan som huvudman för begravningsväsendet i Sverige."[^35] Huvudman är ett kristet trossamfund, utom i Stockholm och Tranås, där kommunen svarar för uppgiften. Ordningen är inte avsedd att missgynna någon, men den gör att en minoritets begravningar beror på lokala beslut i majoritetens kyrka.
-
-Också gravrätten är ett problem. Den upplåts enligt 7 kap. 5 § begravningslagen för viss tid, minst 15 och högst 50 år, eller för alltid. Om ingen tid har angetts gäller upplåtelsen i 25 år. Rätten kan förnyas, men tidsgränsen förutsätter att graven kan återgå och användas på nytt, och det är främmande för den klassiska synen att en grav ska lämnas orörd.[^36]
-
-Obduktion är en annan svår punkt. Enligt lagen (1995:832) får en rättsmedicinsk undersökning utföras även om den strider mot den avlidnes eller de närståendes inställning, medan klinisk obduktion för andra ändamål än att fastställa dödsorsak kräver att ingen närstående motsätter sig.[^37] I Vårdhandboken heter det att "Muslimska församlingar undanber sig obduktion men kan göra undantag om det gäller medicinsk forskning som syftar till att minska lidandet för andra, när det gäller en mycket sällsynt sjukdom eller vid misstanke om brott". Organ ska enligt handboken återföras till kroppen.[^38]
-
-Andra frågor uppstår redan i livets slutskede. Hjärndöd blev dödskriterium genom lagen (1987:269), som innebär att en människa är död när hjärnans samtliga funktioner totalt och oåterkalleligt har fallit bort.[^39] Organdonation bygger enligt lagen (1995:831) på presumerat samtycke. Närstående ska underrättas före ingreppet, men sedan den 1 juli 2022 kan de inte längre stoppa det när den avlidnes egen inställning är okänd. Närståendevetot avskaffades genom lagen (2022:582).[^40] Beslut om att avstå från livsuppehållande behandling fattas enligt Socialstyrelsens föreskrifter av den fasta vårdkontakten och inte av anhöriga. Det krockar med förväntan att familjen ska besluta gemensamt, vilket en aktuell forskningsöversikt beskriver som en av tre återkommande konflikter i vården av muslimska patienter i livets slut.[^41] Översiktens viktigaste iakttagelse är att muslimska patienter och familjer inte har en enhetlig hållning i vårdfrågor. Aktiv dödshjälp avvisas med hänvisning till förbudet mot självmord.
-
-Närmast ett europeiskt prejudikat kommer Polat mot Österrike, som Europadomstolen avgjorde den 20 juli 2021. En för tidigt född pojke dog på sjukhus och obducerades trots att föräldrarna av religiösa skäl hade motsatt sig det, och organen behölls. Kroppen blev så förändrad att barnets kön inte gick att avgöra. Det gjorde den könsuppdelade tvagningen omöjlig, och familjen tvingades ställa in ceremonin. Domstolen fann att artikel 8 och artikel 9 hade kränkts, eftersom myndigheterna aldrig hade vägt det vetenskapliga intresset mot moderns intresse av kroppens integritet.[^43] Kritiker har invänt att domstolen nöjde sig med att konstatera att avvägningen saknades utan att själv göra den, och att den inte prövade om det finns effektiva rättsmedel för att stoppa en obduktion innan den genomförs.[^44]
-
-## Döden i svensk litteratur och kyrkosed
-
-Den svenska litteraturen och kyrkoseden har egna, väl utvecklade svar på döden. De beskrivs här för sin egen skull och säger ingenting om hållbarheten i de föreställningar som har behandlats ovan.
-
-De mest kända svenska orden om döden kommer från jordfästningen. "Av jord är du kommen, jord skall du åter varda", som läses när mullen kastas på kistan, återkommer i svensk skönlitteratur genom hela 1800-talet. August Strindberg återger dem oförändrade i *Hemsöborna* men parodierar dem i *Röda rummet*, där de blir "Av ande är du kommen, till ande skall du åter varda".[^45] Att formeln kunde parodieras visar hur inarbetad den var.
-
-Strindbergs begravningsscen i *Röda rummet*, där den lilla namnlösa hissas ned tre alnar i ett ödsligt sandfält, är skriven som samhällskritik och inte som andakt.[^46] Hjalmar Bergman skildrar i *Vi Bookar, Krokar och Rothar* hur döden gav en släkt dess ställning: det var deras barn som dog, det var deras barn som satte kyrkklockorna i rörelse.[^47] Den finlandssvenske Johan Ludvig Runeberg skriver om den hemlöshet som gravplatsen kan väcka: den som inte vet var han en gång ska få vila blir främling i dödens gård som i livets.[^48]
-
-I Esaias Tegnérs *Frithiofs saga* står raden
-
-> Det bästa ligger på hinsidan om gravhögen.
-
-Trots den fornnordiska inramningen har raden ett kristet innehåll. Dikten skrevs på 1820-talet, och gravhögen är ett litterärt rekvisit utan religiös verklighet bakom sig.[^49] Selma Lagerlöf låter i *Bannlyst* sorgen över en död framstå som lätt jämförd med sorgen över en levande.[^50]
-
-Psalmboken och husandakten hade gett färdiga formler för döden, men under 1900-talet blev den efter hand en privatsak. Allt fler dog på sjukhus i stället för hemma, och kremeringen gick från kontroversiell nyhet till det normala. De formler som Strindberg hade kunnat parodiera, eftersom varje läsare kände igen dem, var vid seklets slut inte längre allmänt kända.
-
-## Koranens stöd för läran om förhöret i graven
-
-Även inom islam har teologer invänt att de detaljerade skildringarna av förhör och straff i graven har ett tunt och till stor del indirekt stöd i Koranen. Ghafir 40:46 gäller Faraos anhang och inte människor i allmänhet, och de andra verser som exegeterna hänvisar till handlar om gravstraffet först genom uttolkningen. Smith och Haddads genomgång visar att materialet blir rikt först i hadith, trosbekännelser och kommentarlitteratur, och att uppgifterna där också säger emot varandra.[^51]
-
-Iakttagelsen är riktig men bevisar mindre än den ser ut att göra, eftersom den förutsätter att endast Koranen är bindande. Det antagandet delar klassisk islam inte. Sunnan är den andra av de två källorna, och gravstraffet hör inte till de frågor där överleveransen är knapp. Läran är rikligt belagd och upptagen i trosbekännelserna. Profeten sökte i varje bön skydd mot gravens straff, och den bönen återges av både al-Bukhari och Muslim och bes i dag av muslimer över hela världen. De enskilda teologer som förnekade läran ifrågasatte därmed en trossats. Skildringarna varierar i detaljerna, men inte i att förhöret och straffet är verkliga.
-
-Enligt 2:234 måste en änka vänta fyra månader och tio dagar innan hon gifter om sig. För en änkling finns ingen motsvarande skyldighet. Enligt klassisk fiqh gäller reglerna även när äktenskapet aldrig har fullbordats eller har varit destruktivt. Kritiker ser i detta en patriarkal skrifttolkning snarare än en sorgeordning. Men invändningen förutsätter att regeln är en slutsats som juristerna har dragit, och det är den inte, eftersom väntetiden står i versen. Att faderskapet klargörs och försörjningen tryggas under övergången är iakttagbara nyttor men inte hela skälet. En föreskriven handling upphör inte att gälla när en av dess nyttor saknas. Annars skulle bönen falla bort för den som redan känner sig samlad.
-
-Samma svar gäller det ensidiga i regeln: det är hustrun som kan bära den dödes barn, och det är henne texten talar till. Profeten förbjöd dessutom en kvinna att sörja (*ihdād*) längre än tre dagar över någon annan än sin make. Över maken är sorgetiden en plikt, och den består i att avstå från smycken och annan utsmyckning, inte i klagan.
-
-I svensk debatt kopplas läran om martyrens belöning ofta till självmordsattentat. Men klassisk fiqh förutsätter att martyren dör i rättmätig strid utan avsikt att själv orsaka sin död, och självmord är uttryckligen förbjudet. Enligt David Cook blev så kallade martyroperationer en normaliserad kategori först i jihadistiska rörelser efter 1980.[^52] I övrigt skönmålar han inte materialet. Föreställningarna om paradisets följeslagare har stöd i Koranen, och den ofta citerade uppgiften om ett bestämt antal står i en hadith som at-Tirmidhi återger (1663) och kallar *hasan sahīh*. Den gäller martyren som stupar i rättmätig strid, inte den som tar sitt eget liv.
-
-Två vanliga missförstånd är rena sakfel. Det ena är att mutaziliterna förnekade gravstraffet. Enskilda kalam-teologer gjorde det, men inte skolan som helhet. Det andra är att svensk lag skulle tvinga fram långa väntetider för muslimska begravningar. Lagens frist är en månad, och den faktiska väntetiden på ungefär 25 dagar beror på administration, kapacitet och, vid hemsändning, transporthandlingar.
-
-Även kistan missförstås ofta. Att de döda i Sverige normalt gravsätts i kista beror på arbetsmiljöskäl och huvudmännens föreskrifter snarare än på ett uttryckligt lagkrav. Praxis har blivit att den döde sveps i vitt tyg och läggs i en enkel kista, ibland med hål för att komma närmare traditionen.[^53]
-
-I vårdfrågor talas det ofta om "den muslimska hållningen", men så enkelt är det inte. Läran är densamma, men kunskapen om den och de praktiska önskemålen skiftar från familj till familj. Forskningsöversikter i ämnet betonar att det avgörande i mötet med en döende patient är att fråga just den familjen. Ett schema över vad muslimer antas tro leder fel oftare än det hjälper.[^54]
+Svensk lag räknar en människa som död när hjärnan helt och för alltid har slutat fungera, också om en maskin håller hjärtat i gång.[^52] Internationella islamiska fiqhakademin, ett råd av lärda från många länder, godtog samma gräns 1986 och tillåter att maskinerna då stängs av. Andra lärda menar att människan lever så länge hjärtat slår. Akademin har också tillåtit att organ tas från en död för att rädda liv, om den döde själv eller familjen har sagt ja.[^53] I Sverige får organ tas från den som inte har sagt nej, och sedan 2022 kan familjen inte längre stoppa donationen när den dödes vilja är okänd.[^54] Därför är det bra att ha talat om saken i familjen.
 
 ---
 
-[^1]: Koranen, Al Imran 3:185.
-[^2]: Koranen, al-Anbiya 21:35; al-Ankabut 29:57.
-[^3]: Koranen, al-Nisa 4:78.
-[^4]: Koranen, Luqman 31:34.
-[^5]: Koranen, al-Zumar 39:42.
-[^6]: Koranen, al-Sajda 32:11.
-[^7]: Koranen, al-Qiyama 75:26; al-Waqia 56:83; Qaf 50:19.
-[^8]: Koranen, al-Anam 6:93.
-[^9]: Koranen, al-Muminun 23:99–100.
-[^10]: Koranen, al-Baqara 2:156.
-[^11]: Koranen, Al Imran 3:169.
-[^12]: Koranen, al-Baqara 2:234.
-[^13]: Abu Dawud, *Sunan*, nr 4753 (al-Bara ibn Azib); Ahmad ibn Hanbal, *Musnad*, nr 17803; al-Bukhari, *Sahih*, nr 1222, 1377 och 1386; Muslim, *Sahih*, nr 115. Hadithnumreringen varierar mellan utgåvor.
-[^14]: Koranen, Ghafir 40:46.
-[^15]: Ibn Qayyim al-Jawziyya, *Kitab al-ruh*, avsnittet om själens vistelseort efter döden; svensk översättning ur den arabiska texten.
-[^16]: Ibn Qayyim al-Jawziyya, *Kitab al-ruh*, samma avsnitt, med hänvisning till al-Baqillani.
-[^17]: IslamWeb, fatwa 325312, om författarskapet till *Kitab al-ruh* och verkets tillförlitlighet, med hänvisning till Ibn Rajab, Ibn Hajar och Ibn Uthaymin.
-[^18]: Ibn Qayyim al-Jawziyya, *Kitab al-ruh*, avsnittet om gravens straff.
-[^19]: Om skillnaderna mellan rättsskolorna i begravningsbönen och gravriten, se Simon Sorgenfrei, *Muslimska begravningsseder och begravningsceremonier*, SST 2021.
-[^20]: Ibn Qayyim al-Jawziyya, *Uddat al-sabirin*, avsnittet om klagan över de döda; de där citerade traditionerna hör hemma i Ahmads *Musnad* (Abu Musa) respektive al-Bukharis *Sahih* (al-Numan ibn Bashir).
-[^21]: Leor Halevi, *Muhammad's Grave: Death Rites and the Making of Islamic Society*, Columbia University Press 2007.
-[^22]: Jane Idleman Smith & Yvonne Yazbeck Haddad, *The Islamic Understanding of Death and Resurrection*, SUNY Press 1981, rev. uppl. Oxford 2002.
-[^23]: Internationella islamiska fiqh-akademin, resolution 26 (1/4), fjärde sessionen, Jeddah 6–11 februari 1988. Resolutionen om hjärnrelaterat dödsbegrepp antogs vid sessionen i Amman 1986; numreringen anges olika i litteraturen.
-[^24]: David Cook, *Martyrdom in Islam*, Cambridge University Press 2007.
-[^25]: SCB, statistik över döda i Sverige.
-[^26]: Pew Research Center, *Europe's Growing Muslim Population*, 29 november 2017, med 2016 som mätår.
-[^27]: Klarahill, Muslimsk begravning i Sverige; Fonus informationsmaterial för vårdpersonal anger inom 48 timmar.
-[^28]: Begravningslag (1990:1144) 5 kap. 10 §; ändringen i kraft 1 maj 2012.
-[^29]: Sveriges kyrkogårds- och krematorieförbund, refererat i *Katolskt magasin* 22 april 2024.
-[^30]: Polismyndigheten, passersedel för lik vid transport av avliden till annat land; om de lärdas hållning till hemsändning, se Sorgenfrei, a.a.
-[^31]: SKKF, kremationsstatistik 2020.
-[^32]: Begravningslag (1990:1144) 2 kap. 2 § samt samrådsbestämmelserna i samma kapitel.
-[^33]: Uppgifter om befintliga muslimska gravkvarter hos respektive huvudman; jfr Sorgenfrei, a.a.
-[^34]: SVT Nyheter Skåne, "Muslimsk begravningsplats i Börringe väcker känslor", 23 maj 2021.
-[^35]: Interpellation 2024/25:297, inlämnad 19 december 2024, besvarad 17 januari 2025.
-[^36]: Begravningslag (1990:1144) 7 kap. 5 §.
-[^37]: Lag (1995:832) om obduktion m.m., 7, 9, 10 och 17 §§.
-[^38]: Vårdhandboken, Obduktion – religiösa och etniska synpunkter.
-[^39]: Lag (1987:269) om kriterier för bestämmande av människans död, 1 §; jfr SOSFS 2005:10.
-[^40]: Lag (1995:831) om transplantation m.m., 3 och 4 §§.
-[^41]: SOSFS 2011:7 om livsuppehållande behandling; Muishout m.fl., "Mapping potential cultural and religious tensions in end-of-life care for Muslim patients", *Palliative Medicine*.
-[^42]: Statens medicinsk-etiska råd, Smer 2024:4, *Dödshjälp*.
-[^43]: Polat mot Österrike, ansökan nr 12886/16, dom 20 juli 2021 (HUDOC).
-[^44]: Naoual El Yattouti, "Polat v. Austria: A Tale of Two Missed Opportunities", Strasbourg Observers, 14 december 2021.
-[^45]: August Strindberg, *Hemsöborna*; *Röda rummet*.
-[^46]: August Strindberg, *Röda rummet*, begravningsscenen.
-[^47]: Hjalmar Bergman, *Vi Bookar, Krokar och Rothar*.
-[^48]: Johan Ludvig Runeberg, *Samlade arbeten*.
-[^49]: Esaias Tegnér, *Frithiofs saga*; lydelsen återgiven i moderniserad stavning.
-[^50]: Selma Lagerlöf, *Bannlyst*.
-[^51]: Smith & Haddad, a.a.
-[^52]: Cook, a.a.
-[^53]: Klarahill, Muslimsk begravning i Sverige; jfr Sorgenfrei, a.a.
-[^54]: Muishout m.fl., a.a.
+[^1]: Koranen, Al Imran 3:185, al-Anbiya 21:35 och al-Ankabut 29:57.
+[^2]: Al-Bukhari nr 1303, från Anas ibn Malik. Vännen var Abd al-Rahman ibn Awf.
+[^3]: Muslim nr 2877, från Jabir ibn Abdullah.
+[^4]: Al-Nawawi, *al-Majmu* 5:98.
+[^5]: Muslim nr 916; al-Nawawi, *al-Minhaj sharh Sahih Muslim* 6:219.
+[^6]: Al-Bukhari nr 4437 och 4449, från Aisha. "De högsta vännerna" är de som är hos Gud, enligt Koranen 4:69 profeterna och andra rättfärdiga.
+[^7]: Koranen, al-Waqia 56:83–87.
+[^8]: Muslim nr 920, från Umm Salama.
+[^9]: Koranen, al-Zumar 39:42.
+[^10]: Al-Bukhari nr 6312, från Hudhayfa.
+[^11]: Ahmad ibn Hanbal, *al-Musnad* nr 18534 (al-Arnauts utgåva 30:499–503), från al-Bara ibn Azib; kortare hos Abu Dawud nr 4753.
+[^12]: Al-Bukhari nr 6507, från Ubada ibn al-Samit.
+[^13]: Ahmad ibn Hanbal, *al-Musnad* nr 18534; stegen och svaret "som folk sade" i al-Bukhari nr 1338, från Anas ibn Malik.
+[^14]: Al-Tirmidhi nr 1071, från Abu Hurayra. Namnen står inte i Koranen.
+[^15]: Koranen, al-Muminun 23:100. Versen är förkortad vid meningsgräns.
+[^16]: Al-Bukhari nr 216 och 1378, från Ibn Abbas; al-Nawawi, *al-Minhaj sharh Sahih Muslim* 3:201.
+[^17]: Al-Bukhari nr 832, från Aisha, och nr 1377, från Abu Hurayra.
+[^18]: Koranen, Ghafir 40:46.
+[^19]: Ibn al-Qayyim, *Kitab al-ruh*, s. 57 f., som nämner Dirar ibn Amr, Yahya ibn Kamil och Bishr al-Marisi.
+[^20]: Al-Tahawi (d. 933), *al-Aqida al-tahawiyya*, med Ibn Abi al-Izz kommentar 1:391.
+[^21]: Ibn Abi al-Izz, *Sharh al-Aqida al-tahawiyya* 1:395 f.
+[^22]: Koranen, al-Zumar 39:68.
+[^23]: Al-Bukhari nr 6527, från Aisha.
+[^24]: Al-Bukhari nr 4712, från Abu Hurayra.
+[^25]: Koranen, al-Anbiya 21:47.
+[^26]: Al-Tirmidhi nr 2639, från Abdullah ibn Amr.
+[^27]: Al-Bukhari nr 3244, från Abu Hurayra; jämför Koranen, al-Sajda 32:17.
+[^28]: Al-Bukhari nr 22, från Abu Said al-Khudri.
+[^29]: Muslim nr 2752, från Abu Hurayra.
+[^30]: Al-Bukhari nr 3667 och 3668, från Aisha.
+[^31]: Koranen, al-Baqara 2:155–157. Vers 155 är förkortad vid meningsgräns.
+[^32]: Muslim nr 918, från Umm Salama.
+[^33]: Al-Bukhari nr 1294, från Abdullah ibn Masud.
+[^34]: Al-Bukhari nr 1283, från Anas ibn Malik.
+[^35]: Koranen, al-Baqara 2:234 och al-Talaq 65:4; al-Bukhari nr 1280, från Umm Habiba; Ibn Qudama, *al-Mughni* 8:154 och 8:163.
+[^36]: Abu Dawud nr 3132, från Abdullah ibn Jafar.
+[^37]: Al-Tirmidhi nr 1021, från Abu Musa al-Ashari. Al-Tirmidhi kallar hadithen god.
+[^38]: Abu Dawud nr 3111, från Jabir ibn Atik; al-Bukhari nr 653, från Abu Hurayra.
+[^39]: Muslim nr 116, från Jabir ibn Abdullah.
+[^40]: Al-Nawawi, *al-Minhaj sharh Sahih Muslim* 2:131 f. och 7:47.
+[^41]: David Cook, *Martyrdom in Islam* (Cambridge University Press, 2007), daterar tanken på "martyroperationer" till tiden efter 1980.
+[^42]: Al-Bukhari nr 5671, från Anas ibn Malik.
+[^43]: Muslim nr 1631, från Abu Hurayra.
+[^44]: Al-Bukhari nr 1388, från Aisha.
+[^45]: Al-Bukhari nr 1852, från Ibn Abbas.
+[^46]: Al-Bukhari nr 2289, från Salama ibn al-Akwa.
+[^47]: Ibn Qudama, *al-Mughni* 2:423; al-Nawawi, *al-Minhaj sharh Sahih Muslim* 1:90.
+[^48]: Muslim nr 975 och 976.
+[^49]: Muslim nr 970, från Jabir ibn Abdullah.
+[^50]: Begravningslag (1990:1144) 5 kap. 10 §.
+[^51]: Lag (1995:832) om obduktion m.m., 5, 9, 10, 13 och 17 §§; Vårdhandboken, Obduktion – religiösa och etniska synpunkter.
+[^52]: Lag (1987:269) om kriterier för bestämmande av människans död, 1 §.
+[^53]: Internationella islamiska fiqhakademin, resolution 17 (5/3), Amman 1986, och resolution 26 (1/4), Jeddah 1988.
+[^54]: Lag (1995:831) om transplantation m.m., 3 och 4 §§, i lydelse enligt lag (2022:582).

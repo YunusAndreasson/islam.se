@@ -1,79 +1,75 @@
 ---
 title: "Koranen mellan pergament och minne"
 publishedAt: "2025-10-23T12:00:00.000Z"
-wordCount: 1485
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1434
 qualityScore: 8.6
-description: "I juli 2015 daterade universitetet i Birmingham ett koranfragment till tiden omkring Profeten Muḥammads ﷺ liv. Konsonanterna på fårskinnet är desamma som i dagens tryckta Koran, och vid sidan av handskrifterna har texten förts vidare i människors minne."
-imageAlt: "En äldre man med vitt skägg och vit kalott står med händerna på ryggen i en mörk museisal, framför en upplyst monter där ett gammalt pergamentblad ligger under glas."
-imageCaption: "Bladet ligger under glas. Det som står på det kan han utantill."
+description: "På ett koranblad i Birmingham har skrivaren satt två streck som ändrar ett ord. Vad de betyder vet bara den som har hört versen läsas, och så har skrift och minne rättat varandra sedan 600-talet."
+imageAlt: "En gammal blind man i vit kalott böjer sig fram så att örat nästan rör vid munnen på en pojke som läser utantill. Pojken ser upp medan han letar efter nästa ord. Mannens hand ligger på hans knä."
+imageCaption: "Läraren är blind och rättar efter gehör."
 category: "Koranen"
 ---
-Att allt försvinner är kanske det enda som antiken och moderniteten är överens om. Pergament murknar, hårddiskar havererar och bibliotek brinner, som i Alexandria, Bagdad och Sarajevo. Av de uppskattningsvis 7 000 språk som talas i dag beräknas hälften komma att tystna inom ett sekel.[^1] Texter som en gång ansågs odödliga finns kvar som brottstycken, rekonstruktioner och gissningar.
+Den 14 mars 1944 satt någon i Birmingham med nio pergamentblad och skrev en lapp om dem: "Fragment of a Cufic Qur'ān on parchment. 9 leaves. 8th century?" Lappen fick ligga kvar bland bladen, som var hopbundna i fel ordning.[^1] De hade köpts på 1930-talet för chokladfabrikören Edward Cadburys pengar. Omkring sjuttio år senare kom doktoranden Alba Fedeli fram till att två av de nio inte hörde ihop med de andra. Biblioteket skickade en bit av de två bladen till Oxford, och i juli 2015 meddelade universitetet att skinnet med 95 procents sannolikhet kom från ett djur som hade dött mellan 568 och 645.[^2] Profeten Muḥammad ﷺ dog 632.
 
-Så är det också i Sverige. Äldre Västgötalagen, landets äldsta bevarade text på svenska, härrör från 1220-talet och finns i en enda handskrift. Ingen kan med säkerhet säga hur originalet löd. Det vi har är en avskrift av en avskrift, med de förskjutningar som varje led medför.[^2] Riksarkivet, grundat 1618, har bevarat dokument i fyra sekler. Ändå har ingen svensk text överlevt oförändrad i mer än några hundra år, och varje generation ärver avskrifter, inte original.
+Nyheten gick världen runt som ett besked om hur gammal texten är, men laboratoriet hade daterat skinnet. Fedeli själv var försiktig. Den övade handen, den planerade sidan och den tomma raden mellan två suror tydde enligt henne snarare på årtiondena före 700, och hon ville se ett prov till innan man litade på siffrorna.[^3] François Déroche, som har daterat sexton blad i Paris av samma skrivares hand, sätter dem också till slutet av det första islamiska århundradet.
 
-Mot den bakgrunden låter ett påstående från 600-talets Arabien antingen storartat eller vanvettigt: "Det är Vi som har sänt ned Förmaningen och det är Vi som är dess bevarare."[^3] Koranen lovar här att den ska bevaras, och löftet går att pröva. Det hade räckt med ett enda tidigt manuskript med grundläggande avvikelser från den text som reciteras i dag för att påståendet skulle falla. Fjorton sekler senare står det kvar.
+Om det ena eller andra årtiondet kan experterna fortsätta att tvista. Det har talats mindre om vad som står på bladen.
 
-## Pergamentet i Birmingham
+## Två streck
 
-I juli 2015 meddelade universitetet i Birmingham att ett koranfragment i dess samlingar hade radiokoldaterats till perioden 568–645 e.Kr., inom eller mycket nära Profeten Muḥammads ﷺ egen livstid.[^4] Fragmentet innehåller delar av surorna 18–20, skrivna med bläck på fårskinn i en tidig hijazi-stil.
+Fedeli har jämfört de arton bladen i Birmingham och Paris ord för ord med den Koran som trycks i Medina. Texterna stämmer överens "to a large extent", skriver hon, i stor utsträckning.[^4] Det låter som en reservation och är en. Skrivaren stavar annorlunda, framför allt när han ska markera långt a. Ibland har han stannat mitt i ett ord, suddat och börjat om, vilket Fedeli tar som ett tecken på att han skrev av en förlaga. I så fall har det funnits ett ännu äldre exemplar, och det låg på hans bord.
 
-Viktigare än åldern var att texten stämde överens med den tryckta Koranen, bokstav för bokstav i det arabiska konsonantskelettet, *rasm*. Det är den Koran som i dag ligger på nattduksbord i Kairo, Kuala Lumpur och Malmö. François Déroche vid Collège de France bekräftar bilden: den tidiga koraniska texttraditionen är påfallande beständig.[^5]
+På några få ställen gäller skillnaden mer än stavningen. Ett av dem finns i Birmingham, på sjunde raden på baksidan av ett av bladen, i den artonde surans vers 26. I de flesta tryckta exemplar slutar versen med att Gud inte låter någon få del i sin makt. Verbet är *yushriku*. I den tidens skrift är första bokstaven bara en liten tand på raden, och samma tand kan läsas som b, t, th, n eller y. Streck över eller under avgör vilken det är, när någon har satt ut dem. Skrivaren har satt två små streck ovanför. Då blir det *tushrik*, och versen vänder sig till den som lyssnar: ge ingen del i hans makt.[^5]
 
-Dateringen är inte obestridd, eftersom radiokoldatering mäter djurhudens ålder och inte bläckets.[^6] Men invändningarna gäller hur exakt dateringen är, inte vad som står i texten. Fragmentet i Birmingham är inte heller ensamt. Topkapi-kodexen i Istanbul och Samarkand-kodexen i Tasjkent, båda daterade till det första islamiska seklet, visar samma bild. Redan 1860 slog Theodor Nöldeke (1836–1930) i *Geschichte des Qorâns* fast att den uthmaniska kodexen bevarar en text från Profetens ﷺ egen tid, en bedömning som de senaste decenniernas manuskriptfynd har styrkt.[^7]
+En läsare som har lärt sig sin Koran i Kairo eller Malmö tror lätt att skrivaren har tagit fel. Ibn ʿĀmir i Damaskus skulle inte ha reagerat. Han var en av de sju koranläsare vars läsarter räknas som kanoniska, och han läste *tushrik*.[^6] Hans läsart lärs fortfarande ut. Men skrivaren tog fel ibland också. På ett av bladen i Paris har han satt ett streck så att en mening om Profeten ﷺ, "varför kommer han inte med ett tecken till oss", blir "varför kommer vi inte med ett tecken till oss".[^7] Den ena gången blev det en läsart, den andra gången en tokighet, och på pergamentet ser strecken ungefär likadana ut. För att skilja dem åt måste man ha hört versen läsas av någon som i sin tur hade hört den.
 
-## Fyndet i Sana'a
+## Versen som fattades
 
-Ett fynd tycks tala emot tesen. I Jemens huvudstad Sana'a upptäcktes 1972 ett manuskript med ett undre textlager, en äldre text som hade skrapats bort och skrivits över. I det undre lagret är suraordningen en annan, och enskilda formuleringar skiljer sig från den text vi har.[^8]
+När många av dem som kunde Koranen utantill hade stupat i slaget vid al-Yamāma, året efter Profetens ﷺ död, fick den unge Zayd ibn Thābit i uppdrag att samla den i skrift. Hade man bett honom flytta ett berg hade det inte varit tyngre, sade han efteråt. Han letade fram verserna på palmblad och flata stenar och i människors bröst. De sista raderna i den nionde suran hittade han bara hos en enda man, Abū Khuzayma.[^8]
 
-Men att det undre lagret skrevs över med en text som stämmer med den standardiserade Koranen är i sig ett belägg för att standardiseringen var medveten och tidig. Någon tog sig mödan att rätta. Att varianter saknas kan bero på slumpen, men en variant som har rättats vittnar om en gemenskap som vakade över sin text. Som bevis är det starkare än ett felfritt manuskript, för det visar hur det gick till och inte bara hur det slutade. Den rättade versionen är den vi har i dag.
+Det är en egendomlig uppgift, för Zayd kunde själv sin Koran. Abū Shāma, som undervisade i Damaskus på 1200-talet, förklarar att Zayd inte hittade raderna *skrivna* hos någon annan. Att de satt i minnet räckte inte. Han ville se dem på något som hade skrivits i Profetens ﷺ närvaro.[^9]
 
-## Det levande arkivet
+Knappt tjugo år senare fattades något igen. Kalifen ʿUthmān hade låtit hämta samlingen för att den skulle skrivas av, och Zayd var med igen. Den här gången var det den skrivna samlingen som var ofullständig. "Jag saknade en vers ur al-Aḥzāb som jag brukade höra Guds sändebud ﷺ läsa", berättar han. De letade tills de fann den hos Khuzayma ibn Thābit och satte in den på dess plats.[^10]
 
-Manuskript kan förstöras. Svårare är det att förstöra en text som hundratusentals människor har i minnet.
+## Mer än tvåhundra djur
 
-Traditionen att lära sig hela Koranen utantill, *ḥifẓ*, saknar motsvarighet i omfång. En *ḥāfiẓ* kan samtliga 6 236 verser, med varje vokal och varje paus. Profeten Muḥammad ﷺ sade: "Den bäste bland er är den som lär sig Koranen och lär ut den."[^9] Så förs verserna vidare ur minnet från lärare till elev, generation efter generation.
+Avskrifterna skickades ut till provinserna, och ʿUthmān befallde att allt annat som fanns skrivet av Koranen skulle brännas.[^10] Men i Sanaa i Jemen har en Koran bevarats som inte brändes utan skrapades bort, och varför vet ingen.
 
-Under sina resor i Västafrika på 1300-talet såg den marockanske reseskildraren Ibn Battuta hur barnen kedjades vid sina platser tills de hade lärt sig sina avsnitt, en metod som han skildrade med förundran och respekt.[^10] På 1840-talet mötte Georg August Wallin (1811–1852), den finlandssvenske orientalisten som reste genom Arabien, traditionen i Egypten. De som kunde Koranen utantill hade en särskild hållning och vaggade på ett igenkännligt sätt när de reciterade. De fick titeln *sheikh*.[^11] Texten satt i kroppen och i rytmen och gick i arv.
+När stadens stora moské renoverades 1972 hittades omkring fyrtiotusen fragment av gamla koranhandskrifter i ett förråd. En av handskrifterna är skriven två gånger på samma skinn. Överst står den vanliga texten. Under den går det med ultraviolett ljus att se en bortskrapad Koran där surorna kommer i annan ordning och en del ord är utbytta eller saknas.[^11] I den nionde surans vers 125 talar den tryckta texten om dem som har en sjukdom i hjärtat, medan den undre i stället för sjukdom har ordet för orenhet, som i den tryckta kommer strax efteråt i samma vers. Till en Koran i det formatet gick det åt mer än tvåhundra djur, så det var naturligt att använda skinnen igen.[^12]
 
-Inget arkiv har en liknande motståndskraft. Om alla tryckta exemplar av Koranen förstördes i dag, liksom alla digitala kopior, skulle texten kunna återställas fullständigt inom några timmar, enbart ur levande människors minne. Varken Riksarkivet, Library of Congress eller något digitalt molnlager kan ge den garantin för en enda av sina texter.
+Handskriften har ibland framställts som besvärande för muslimer. Men att sådana exemplar hade funnits stod redan i böckerna. Al-Suyūṭī, som dog 1505, räknar upp surornas ordning i två av följeslagarnas egna exemplar, sura för sura, och ingen av listorna följer den vanliga.[^13] Bukhārī berättar hur ʿUmar en gång hörde en man vid namn Hishām läsa den tjugofemte suran i bönen med ord som ʿUmar inte kände igen. Han behärskade sig tills bönen var över, grep Hishām i manteln och förde honom till Profeten ﷺ. Profeten bad först den ene läsa och sedan den andre. "Så har den sänts ned", sade han båda gångerna.[^14]
 
-## Vad andra texter förlorade
+Gick då något förlorat när ʿUthmān lät bränna? Enligt de flesta lärde finns hela Koranen i hans avskrifter, så som Profeten ﷺ gick igenom den med Gabriel den sista gången. Det hade varit tillåtet att läsa på flera sätt, inte påbjudet, och av de sätten finns de kvar som får plats i avskrifternas bokstäver.[^15] I en tand utan streck får både *yushriku* och *tushrik* plats.
 
-Nya testamentets textöverföring är bland de bäst dokumenterade i den antika världen. Ändå har textkritiker katalogiserat över 400 000 varianter i de bevarade manuskripten.[^12] De flesta är obetydliga: stavningsalternativ, omkastad ordföljd, synonymer. Ingen seriös forskare hävdar att de undergräver kristendomens kärnlära. Men de visar vad som händer med en text som kopieras för hand utan att samtidigt leva i minnet. Varje kopist för in sina avvikelser, och med seklerna blir de fler och fler.
+## Elva öppna t
 
-Vedaerna överfördes i årtusenden muntligt med utarbetade recitationstekniker men skrevs inte ned förrän kring det sista årtusendet före vår tideräkning.[^13] Buddhas ord skrevs ned århundraden efter hans död, och texttraditionerna förgrenade sig tidigt och bildade skilda kanoner. Homeros finns kvar som rekonstruktion, och manuskripten skiljer sig åt i tusentals detaljer.
+Al-Qurṭubī återger en historia från början av 800-talet. En judisk kalligraf hade fått stora löften av den blivande kalifen al-Maʾmūn om han blev muslim, och tackat nej. Ett år senare kom han tillbaka och hade konverterat. Han förklarade att han hade gjort ett prov. Han hade skrivit av Toran, Evangeliet och Koranen i tre exemplar vardera, lagt till och dragit ifrån och gått ut för att sälja dem. Toran och Evangeliet blev han av med. Med Koranen gick han till bokhandlarna, som bläddrade, hittade tilläggen och luckorna och kastade böckerna ifrån sig. En lärd som fick höra historien svarade med en vers: "Det är Vi som har uppenbarat denna Koran steg för steg och Vi skall helt visst slå vakt om den!"[^16][^17]
 
-Koranen har bevarats både muntligt och skriftligt. Skyddet är dubbelt eftersom de två sätten har olika svagheter: vid avskrift uppstår skrivfel, och i muntlig överföring glider uttalet. Varje generation av *ḥuffāẓ* kontrolleras mot den skrivna texten, och varje manuskript mot den levande recitationstraditionen.
+Det är en omvändelseberättelse och låter som en. Men bokhandlarna i den gör något som går att kontrollera. På 23 ställen i Koranen står det "Guds nåd" eller "din Herres nåd" med en konstruktion där ordet för nåd, *niʿma*, kan stavas på två sätt, med slutet eller öppet t. Det öppna står på elva av dem. Någon regel finns inte, och skillnaden hörs bara om läsaren tappar andan mitt i uttrycket och måste stanna på ordet. Språkforskaren Marijn van Putten har slagit upp ställena i fjorton tidiga handskrifter, däribland de sju andra bladen i den gamla bunten från Birmingham. Så långt bladen är bevarade har de samma stavning på samma ställen, med ett par undantag. Det kan inte ha gått till så att folk skrev efter diktamen, konstaterar han. Alla måste gå tillbaka på ett enda skrivet exemplar, och det är svårt att tänka sig att det skrevs efter ʿUthmāns tid.[^18]
 
-Beständigheten gäller konsonanterna, *rasm*. Den tidiga arabiska skriften saknade vokaltecken, vilket öppnade för *qirāʾāt*, varierande läsningar inom det fasta konsonantskelettet. Inom islamisk tradition räknas de som giltiga, ett avsiktligt spelrum inom en fast ram.[^14]
+De elva öppna t:na står kvar i dagens tryck. Omkring år 1400 satte Ibn al-Jazarī dem på vers i sin lärodikt om hur Koranen ska läsas: ett i den andra suran, tre i den sextonde, två i den fjortonde och så vidare till elva.[^19] Dikten är på 107 rader, och elever lär sig den fortfarande utantill.
 
-## Ett löfte som går att pröva
-
-Ibn Khaldūn (1332–1406) skrev att "Koranen är i sig själv både beviset och det som skall bevisas".[^15] Det låter som ett cirkelresonemang, men påståendet går att pröva mot pergamenten. Koranen säger att den ska bevaras, och fjorton seklers handskrifter bekräftar att den har blivit det. Om sig själv säger den:
-
-> Falskhet kan inte påverka den, varken framifrån eller bakifrån. Den är nedsänd av en vis, prisad Herre.[^16]
-
-Ingen behöver tro på bevarandet utan att se efter. Varje manuskriptfynd, varje radiokoldatering och varje paleografisk granskning prövar löftet på nytt.
-
-Den svenske historikern Erik Gustaf Geijer (1783–1847) hävdade: "Utan fornforskning kan aldrig någon historia finnas."[^17] I det här fallet har fornforskningen undersökt fyndet i Sana'a, daterat pergamentet i Birmingham och digitaliserat handskrifterna i Istanbul. Texten är densamma som den som Profeten ﷺ lärde sina följeslagare att recitera i Medina på 600-talet.
+Två rader nedanför de båda strecken på bladet i Birmingham är skrivaren inne i nästa vers. Den uppmanar Profeten ﷺ att läsa upp det han har fått ur sin Herres Skrift, och handstilen är där så tydlig att orden går att läsa på universitetets fotografi: "Ingen kan rubba eller tumma på Hans ord."[^20]
 
 ---
 
-[^1]: UNESCO, *Atlas of the World's Languages in Danger*, 3:e upplagan, 2010.
-[^2]: Elias Wessén, *Svenskt lagspråk*, Institutet för rättshistorisk forskning, 1965.
-[^3]: Koranen, al-Ḥijr 15:9.
-[^4]: University of Birmingham, "Birmingham Qur'an manuscript dated among the oldest in the world", pressmeddelande, 22 juli 2015.
-[^5]: François Déroche, *Qur'ans of the Umayyads: A First Overview*, Brill, 2014, kap. 4.
-[^6]: Joseph E. B. Lumbard, "New Light on the History of the Quranic Text?", *Huffington Post*, 2015; Alba Fedeli, *Early Qurʾānic Manuscripts, their Text, and the Alphonse Mingana Papers*, University of Birmingham, 2015.
-[^7]: Theodor Nöldeke, *Geschichte des Qorâns*, Dieterich'sche Buchhandlung, 1860; reviderad och utvidgad av Friedrich Schwally, Gotthelf Bergsträsser och Otto Pretzl, 1909–1938.
-[^8]: Behnam Sadeghi och Mohsen Goudarzi, "Ṣanʿāʾ 1 and the Origins of the Qurʾān", *Der Islam*, vol. 87, nr. 1–2, 2012, s. 1–129.
-[^9]: Ṣaḥīḥ al-Bukhārī, Kitāb Faḍāʾil al-Qurʾān, nr. 5027.
-[^10]: Ibn Battuta, *al-Riḥlah*, del 4.
-[^11]: Georg August Wallin, *Första resa från Cairo till Arabiska öknen*, 1845.
-[^12]: Bart D. Ehrman, *Misquoting Jesus: The Story Behind Who Changed the Bible and Why*, HarperOne, 2005, s. 89–90.
-[^13]: Michael Witzel, "Vedas and Upaniṣads" i *The Blackwell Companion to Hinduism*, Blackwell, 2003, s. 68–71.
-[^14]: Ibn al-Jazarī, *al-Nashr fī al-Qirāʾāt al-ʿAshr*, kap. 1.
-[^15]: Ibn Khaldūn, *al-Muqaddimah*, kap. 6, avsnitt om Koranens vetenskaper.
-[^16]: Koranen, Fuṣṣilat 41:42.
-[^17]: Erik Gustaf Geijer, *Svea Rikes Hävder*, inledning, 1825.
+[^1]: Alba Fedeli, *Early Qurʾānic Manuscripts, their Text, and the Alphonse Mingana Papers*, doktorsavhandling, University of Birmingham, 2015, s. 47.
+[^2]: University of Birmingham, "Birmingham Qur'an manuscript dated among the oldest in the world", pressmeddelande, 22 juli 2015. Uppgifterna om köpet och provet finns på universitetsbibliotekets sida om handskriften.
+[^3]: Fedeli, *Early Qurʾānic Manuscripts*, s. 182–185, där också Déroches datering återges.
+[^4]: Fedeli, *Early Qurʾānic Manuscripts*, s. 147. Om förlagan, s. 53 och 182.
+[^5]: Koranen, al-Kahf 18:26. Bernströms översättning följer den vanligare läsarten. Bladets läsart finns hos Fedeli, *Early Qurʾānic Manuscripts*, s. 171.
+[^6]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* (10:388). Samma läsning tillskrivs där bland andra al-Ḥasan al-Baṣrī och Qatāda.
+[^7]: Koranen, Ṭā Hā 20:133. Fedeli, *Early Qurʾānic Manuscripts*, s. 164.
+[^8]: *Ṣaḥīḥ al-Bukhārī*, nr 4986.
+[^9]: al-Suyūṭī, *al-Itqān fī ʿUlūm al-Qurʾān* (1:205–206).
+[^10]: *Ṣaḥīḥ al-Bukhārī*, nr 4987–4988.
+[^11]: Behnam Sadeghi och Mohsen Goudarzi, "Ṣanʿāʾ 1 and the Origins of the Qurʾān", *Der Islam*, vol. 87, nr 1–2, 2012, s. 1–129.
+[^12]: Hadiya Gurtmann, "A Qur'an written over the Qur'an – why making the effort?", Centre for the Study of Manuscript Cultures, Universität Hamburg.
+[^13]: al-Suyūṭī, *al-Itqān* (1:222–223). Exemplaren tillhörde Ubayy ibn Kaʿb och Ibn Masʿūd.
+[^14]: *Ṣaḥīḥ al-Bukhārī*, nr 4992.
+[^15]: al-Suyūṭī, *al-Itqān* (1:176–177).
+[^16]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* (10:5–6).
+[^17]: Koranen, al-Ḥijr 15:9.
+[^18]: Marijn van Putten, "'The Grace of God' as Evidence for a Written Uthmanic Archetype", *Bulletin of the School of Oriental and African Studies*, vol. 82, nr 2, 2019, s. 271–288.
+[^19]: Ibn al-Jazarī, *al-Muqaddima al-Jazariyya*, kapitlet om bokstaven t (s. 21).
+[^20]: Koranen, al-Kahf 18:27.

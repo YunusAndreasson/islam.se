@@ -1,11 +1,11 @@
 ---
 title: "Jihad: källorna, rättsläran och den svenska debatten"
 term: "Jihad"
-description: "Ordet används både om den enskildes kamp mot sitt eget begär och om den reglerade väpnade striden. Båda betydelserna finns i källorna, och båda har använts som slagträ. Sedan den 1 januari 2023 tillåter svensk grundlag att föreningsfriheten inskränks för dem som understöder terrorism."
+description: "Jihad betyder ansträngning för Guds sak, i Koranen både en inre kamp och väpnad strid. När är strid tillåten, vem får utlysa den, vem får inte dödas och vad säger svensk lag?"
 seoDescription: "Jihad i islam: koranverserna, rättsskolornas gränser för vem som får dödas och vem som får utlysa strid, samt svensk terroristlagstiftning."
 blurb: "I de islamiska källorna kan jihad syfta på både kampen mot egna begär och väpnad strid."
 publishedAt: "2026-09-03T00:00:00Z"
-updatedAt: "2026-10-17T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "jihad"
   - "jihad i svensk rätt"
@@ -23,15 +23,15 @@ about:
     - "https://www.wikidata.org/wiki/Q44311"
 faq:
   - q: "Finns uttrycket heligt krig i de islamiska källorna?"
-    a: "Nej, det har ingen motsvarighet i de klassiska arabiska källorna. Vändningen harb muqaddasa är en modern återöversättning från europeiska språk. Koranen har ett eget ord för väpnad strid, qitāl, och använder jihad också om kallelse och om själens kamp."
+    a: "Uttrycket finns varken i Koranen eller i haditherna. Jihad betyder ansträngning, och för väpnad strid har Koranen dessutom ett eget ord, qital. Jihad kan vara krig, men också att tala sanning inför en orättfärdig härskare eller att kämpa mot sina egna begär."
   - q: "Är hadithen om den större jihad autentisk?"
-    a: "Den mest citerade varianten är det inte. Ibn Rajab al-Hanbalī skriver att Jābir-varianten återberättas med svag kedja. Den inre läsningen bygger däremot inte på den, utan på en stark hadith om den som kämpar mot sin egen själ och på al-Hasan al-Basrīs svar på 700-talet."
+    a: "Orden \"vi har återvänt från den mindre jihad till den större\" är svagt belagda. Ibn Taymiyya skriver att de saknar grund, och Ibn Rajab kallar kedjan svag. Att man ska kämpa mot sig själv har däremot stöd i en hadith som at-Tirmidhi bedömer som god och säker."
   - q: "Vem har rätt att förklara jihad enligt islamisk rätt?"
-    a: "Den muslimska statsmakten, aldrig en enskild grupp och aldrig en enskild person. Ibn Taymiyya skriver att jihad blir bindande för de personer som imamen utser. Ett undantag finns för det fall att muslimskt område angrips, men det är inte den som åberopar undantaget som får avgöra om läget har inträtt. Den luckan har de moderna väpnade rörelserna utnyttjat."
+    a: "Den som styr landet. Enskilda och grupper får inte göra det på egen hand. Bara vid ett plötsligt anfall får människor försvara sig utan att vänta på order."
   - q: "Upphävde svärdsversen förbudet mot tvång i religionen?"
-    a: "Ibn Kathīr återger båda hållningarna. Men enligt hans egen kommentar till 9:5 gäller al-Dahhāks uttalande om upphävande fördragen och inte förbudet mot tvång. Nästa vers, 9:6, befaller att en avgudadyrkare som söker skydd ska få det och föras i trygghet."
+    a: "De lärda har varit oense. Många menade att förbudet i 2:256 gäller judar, kristna och andra som lever under muslimskt styre, medan andra ansåg att det hade upphävts av verserna om strid. Kalifen Umar läste versen för sin kristne slav när denne sade nej till islam."
   - q: "Är det brottsligt i Sverige att åberopa jihad?"
-    a: "Nej. Terroristbrottslagen använder aldrig ordet och är religiöst neutral; det avgörande är gärningen och terroristsyftet. Europadomstolen drar gränsen vid uppvigling till våld."
+    a: "Ordet nämns inte i terroristbrottslagen, och åsikter är inte straffbara. Brottsligt är bland annat att delta i en terroristorganisation, att offentligt uppmana till terrorism och att rekrytera, samla in pengar eller resa för terrorism."
 sources:
   - name: "Koranen 2:190 (Knut Bernströms översättning)"
     url: "https://quran.com/2/190?translations=48"
@@ -41,49 +41,53 @@ sources:
     url: "https://quran.com/9/5?translations=48"
   - name: "Koranen 22:39"
     url: "https://quran.com/22/39?translations=48"
-  - name: "Burhān al-Dīn al-Marghīnānī, al-Hidāya fī sharh Bidāyat al-mubtadiʾ, Kitāb al-siyar"
-  - name: "Ibn Qudāma al-Maqdisī, al-Mughnī, Kitāb al-jihād"
-  - name: "al-Shāfiʿī, al-Umm, Kitāb al-jizya"
-  - name: "Ibn Taymiyya, al-Siyāsa al-sharʿiyya, kapitlet om jihad"
-  - name: "Ibn Qayyim al-Jawziyya, Zād al-maʿād, kapitlet om jihad"
-  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān, kommentarerna till 2:216 och 22:40"
-  - name: "Ibn Rajab al-Hanbalī, Jāmiʿ al-ʿulūm wa-l-hikam"
-  - name: "Terroristbrottslag (2022:666), Sveriges riksdag"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/terroristbrottslag-2022666_sfs-2022-666/"
-  - name: "SOU 2021:15, Föreningsfrihet och terroristorganisationer"
-    url: "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2021/03/sou-202115/"
-  - name: "Regeringen: Grundlagsändring ger stärkta möjligheter att bekämpa terrorism (december 2022)"
-    url: "https://www.regeringen.se/pressmeddelanden/2022/12/grundlagsandring-ger-starkta-mojligheter-att-bekampa-terrorism/"
-  - name: "Attunda tingsrätt, mål B 6548-24, 14 februari 2025"
-    url: "https://www.domstol.se/nyheter/2025/02/en-man-fran-vimmerby-doms-for-bland-annat-deltagande-i-terroristorganisation/"
-  - name: "Nacka tingsrätt, mål B 1886-24, 17 februari 2025"
-    url: "https://www.domstol.se/nyheter/2025/02/dom-om-deltagande-i-terroristorganisation/"
-  - name: "SVT Nyheter: Hovrätten fastställer terroristbrottdom, 30 mars 2016"
-    url: "https://www.svt.se/nyheter/lokalt/vast/dom-terrordomda-goteborgare"
-  - name: "SVT Nyheter: Svensk fatwa mot terrordådet, 15 december 2010"
-    url: "https://www.svt.se/nyheter/inrikes/svensk-fatwa-mot-terrordadet"
-  - name: "Försvarshögskolan för CVE: Swedish Foreign Fighters in Syria and Iraq (2017)"
-    url: "https://cve.se/publikationer/swedishforeignfightersinsyriaandiraqananalysisofopensourceintelligenceandstatisticaldata.5.50aefefc1884c4074a4b74d9.html"
-  - name: "MUCF: Trossamfund, antal betjänade"
-    url: "https://www.mucf.se/rapporter-och-statistik/trossamfund-antal-betjanade"
-  - name: "Ilya Sobol, Glorification of Terrorist Violence at the European Court of Human Rights, Human Rights Law Review 24:3 (2024)"
-    url: "https://academic.oup.com/hrlr/article/24/3/ngae017/7696469"
-  - name: "David Cook, Understanding Jihad, andra upplagan (University of California Press, 2015)"
-    url: "https://www.ucpress.edu/books/understanding-jihad/paper"
+  - name: "Koranen 25:52"
+    url: "https://quran.com/25/52?translations=48"
+  - name: "Sahih al-Bukhari 3004, 2784, 3014, 3166 och 6606"
+    url: "https://sunnah.com/bukhari:3004"
+  - name: "Sunan at-Tirmidhi 1621"
+    url: "https://sunnah.com/tirmidhi:1621"
+  - name: "Malik, al-Muwatta, boken om jihad"
+  - name: "Ibn Kathir, Tafsir al-Quran al-azim, till 2:190, 2:256 och 9:5"
+  - name: "al-Qurtubi, al-Jamiʿ li-ahkam al-Quran, till 25:52"
+  - name: "Ibn Qudama, al-Mughni, Kitab al-jihad"
+  - name: "an-Nawawi, al-Minhaj, kommentaren till Sahih Muslim"
+  - name: "Ibn Taymiyya, Majmuʿ al-fatawa"
+  - name: "Ibn al-Qayyim, Zad al-maʿad, kapitlet om jihad"
+  - name: "Ibn Rajab, Jamiʿ al-ʿulum wa-l-hikam"
+  - name: "Ibn Khaldun, Muqaddima, kapitlet om krig"
+  - name: "Öppet brev till al-Baghdadi (2014), avsnitt 8 om jihad"
+    url: "https://www.livingislam.org/m/_olb/olb06_e.html"
+  - name: "Wikipedia: 1914 Ottoman jihad proclamation"
+    url: "https://en.wikipedia.org/wiki/1914_Ottoman_jihad_proclamation"
+  - name: "Wikipedia: Emir Abdelkader"
+    url: "https://en.wikipedia.org/wiki/Emir_Abdelkader"
+  - name: "Wikipedia: Muhammad abd-al-Salam Faraj"
+    url: "https://en.wikipedia.org/wiki/Muhammad_abd-al-Salam_Faraj"
   - name: "Abdullah Azzam, Defence of the Muslim Lands"
     url: "https://english.religion.info/2002/02/01/document-defence-of-the-muslim-lands/"
-  - name: "Öppna brevet till al-Baghdadi (2014) och kritiken mot det"
-    url: "https://en.wikipedia.org/wiki/Letter_to_Baghdadi"
-  - name: "MSB-rapporten Muslimska Brödraskapet i Sverige (2017) och forskarkritiken"
-    url: "https://sv.wikipedia.org/wiki/Muslimska_Br%C3%B6draskapet_i_Sverige_(rapport)"
-  - name: "Jan Hjärpe, professor emeritus i islamologi vid Lunds universitet"
-    url: "https://en.wikipedia.org/wiki/Jan_Hj%C3%A4rpe"
-  - name: "Klas Pontus Arnoldson"
-    url: "https://sv.wikipedia.org/wiki/Klas_Pontus_Arnoldson"
-  - name: "Nathan Söderblom"
-    url: "https://sv.wikipedia.org/wiki/Nathan_S%C3%B6derblom"
+  - name: "Wikipedia: Fatāwā of Osama bin Laden"
+    url: "https://en.wikipedia.org/wiki/Fataw%C4%81_of_Osama_bin_Laden"
+  - name: "Terroristbrottslag (2022:666)"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/terroristbrottslag-2022666_sfs-2022-666/"
+  - name: "Center mot våldsbejakande extremism: Terroristbrottslagen, februari 2026"
+    url: "https://cve.se/download/18.4c2a6f5b19c47c510ba3350/1771842335251/Extremism%20i%20fokus,%20Terroristbrottslagen,%20CVE%202026.pdf"
+  - name: "SVT Nyheter: 20-åring dömd för deltagande i Maniac Murder Cult, 26 juni 2026"
+    url: "https://svt.se/nyheter/lokalt/stockholm/20-aring-ska-ha-planerat-terrordad-at-maniac-murder-cult-idag-kommer-domen"
+  - name: "SVT Nyheter: 83 svenska IS-återvändare, 26 november 2023"
+    url: "https://www.svt.se/nyheter/inrikes/83-svenska-is-atervandare-sa-gick-det-efter-tiden-i-terrorsekten--ofje3m"
+  - name: "SVT Nyheter: Svensk fatwa mot terrordådet, 15 december 2010"
+    url: "https://www.svt.se/nyheter/inrikes/svensk-fatwa-mot-terrordadet"
+  - name: "SVT Nyheter: Terrordådet på Bryggargatan"
+    url: "https://www.svt.se/nyheter/lokalt/stockholm/terrordadet-pa-bryggargatan"
+  - name: "SVT Nyheter: Rakhmat Akilov sentenced to life imprisonment, 7 juni 2018"
+    url: "https://svt.se/nyheter/inrikes/in-english-rakhmat-akilov-sentenced-to-life-imprisonment-for-terror-attack-in-stockholm"
   - name: "Bild: Ibn Khaldūns anteckning i Muqaddiman, Süleymaniyebiblioteket, Istanbul, Atıf Efendi 1936 (fri från upphovsrätt)"
     url: "https://commons.wikimedia.org/wiki/File:Handwriting_of_Ibn_Khald%C5%ABn,_al-Muqaddima,_MS_At%C4%B1f_Efendi_1936,_f._7a.png"
+  - name: "Koranen 9:29"
+    url: "https://quran.com/9/29?translations=48"
+  - name: "Koranen 8:61"
+    url: "https://quran.com/8/61?translations=48"
 related:
   - "vad-ar-jihad"
   - "vad-ar-sharia"
@@ -100,179 +104,148 @@ essays:
   - "den-starkaste-tjanaren"
 ---
 
-**Jihad** är det arabiska ordet för ansträngning och kamp för Guds sak. I islamisk rätt används det både om den enskilda människans strid mot sitt eget begär och om den reglerade väpnade strid som en muslimsk statsmakt kan påbjuda. Båda betydelserna finns i Koranen och i de klassiska rättsböckerna. Vilken av dem som har betonats har genom historien berott på vem som haft tolkningsföreträde.
+**Jihad** är ett arabiskt ord som betyder ansträngning, i islam en ansträngning för Guds sak. I Koranen används det ibland om väpnad strid och ibland om att anstränga sig utan vapen, till exempel genom att tala, ge pengar eller stå emot sina begär. Sammanhanget visar vilket som menas.
 
-I Sverige tvistar man oftast om vad ordet jihad egentligen betyder, och svaret stannar vid en formel som inte tål granskning. Den apologetiska svenska standardversionen bygger helt på en enda hadith, den om "den mindre" och "den större jihad". Den bedömdes som svag långt före någon svensk debatt. Ibn Rajab al-Hanbalī noterar i sin kommentar till al-Nawawīs fyrtio hadither att Jābir-varianten återberättas med svag kedja. Den inre kampen har starkare stöd än så, i Koranen och i en säker sunna.
+Bara den som styr landet får besluta om krig. Kvinnor och barn får inte dödas, och enligt de flesta lärda inte heller andra som inte strider. Den kända hadithen om "den större jihad", kampen mot jaget, är svagt belagd, och det har muslimska lärda påpekat i sjuhundra år.
 
-Den motsatta hållningen, att jihad i grunden är erövringskrig, förutsätter en enighet bland de klassiska juristerna som inte fanns. Enligt hanafiterna är det stridbarheten och inte otron som gör det tillåtet att döda, medan al-Shāfiʿī i ett av sina uttalanden angav otron som grund. Sufyān al-Thawrī kallade jihad frivillig, men Ibn ʿAtiyya rapporterade senare enighet om att den är en kollektiv plikt.
+## Vad ordet jihad betyder i Koranen
 
-## Vad ordet jihad betyder
+Muhammed predikade i Mecka i tretton år, och under den tiden fick muslimerna inte slå tillbaka när de blev misshandlade. Redan då talar Koranen om jihad:
 
-Roten är j-h-d, som ger substantivet juhd, "ansträngning" eller "möda". Verbet jāhada betyder att anstränga sig mot ett motstånd, och verbalsubstantivet mujāhada används i den islamiska fromhetslitteraturen om själens arbete mot sig själv. Av samma rot kommer ijtihād, den rättslärdes självständiga slutledning, och mujtahid, den jurist som behärskar den. Ordet säger i sig ingenting om vapen, bara om kraftansträngning.
+> Men lyssna inte till vad förnekarna säger utan kämpa oförtröttligt mot dem med [Koranens hjälp].[^1]
 
-Koranen har ett eget ord för väpnad strid: qitāl, med verbet qātala, "att strida mot". Där en vers befaller strid med vapen står som regel qitāl eller imperativen qātilū, och där jihad förekommer är betydelsen ofta vidare. Tydligast är det i 25:52, en meckansk vers som uppenbarades innan strid var tillåten. Där befalls Muhammed att med Koranen föra "en stor jihad", jihādan kabīran, mot förnekarna.[^1] Ibn Taymiyya kommenterar versen med att denna jihad utfördes med kunskapen, hjärtat, förklaringen och kallelsen, utan strid.[^2]
+På arabiska står det att han ska föra "en stor jihad" mot dem med Koranen. Koranförklararen al-Qurtubi nämner att någon hade tolkat versen som en uppmaning att ta till svärdet. Han tycker att det är osannolikt, eftersom suran är äldre än tillåtelsen att strida.[^2] För väpnad strid har Koranen dessutom ett eget ord, *qitāl*. I verserna från Medina kan jihad betyda samma sak.
 
-Till ordet hör en rad andra begrepp. Harb är krig som tillstånd. Siyar är den del av rätten som handlar om krigföring, fördrag och främmande makter. Al-Bukhārī kallar sitt kapitel Kitāb al-jihād wa-l-siyar.[^3] Ribāt är vakttjänst vid de utsatta gränserna och räknades som en fromhetsgärning i sig. Ghazw är razzia och plundringståg, det förislamiska ordet för de arabiska stammarnas krigföring. Amān är löftet om säkerhet som ges en fiende, hudna är vapenvila, jizya den skyddsskatt de skriftbesittande betalade och dhimma det skyddsförhållande skatten skapade. Den stupade kallas shahīd, "vittne", och den som utför jihad mujāhid.
+Haditherna använder ordet lika brett. En man kom till Muhammed och ville ut i strid. "Lever dina föräldrar?" frågade Muhammed. Det gjorde de. "Gör då din jihad genom att ta hand om dem", svarade han.[^3] Muhammeds hustru Aisha tyckte att jihad var den bästa av alla gärningar och undrade om inte kvinnorna också skulle ut. Han svarade att den bästa jihad är en vallfärd som Gud tar emot.[^4] Vid ett annat tillfälle sade Muhammed att den bästa jihad är "ett rättvist ord inför en orättfärdig härskare".[^5]
 
-Uttrycket "heligt krig" hör inte dit. Vändningen harb muqaddasa är en modern återöversättning från europeiska språk och saknas i Koranen, i hadithsamlingarna och i rättsböckernas kapitelrubriker.
+På svenska översätts jihad ofta med "heligt krig". Det uttrycket finns varken i Koranen eller i haditherna.
 
-## Koranens verser om jihad och strid
+## När muslimerna fick tillåtelse att strida
 
-I Zād al-maʿād delar Ibn al-Qayyim in utvecklingen i fyra steg: strid var först förbjuden, sedan tillåten, därefter påbjuden mot dem som inlett den, och till sist påbjuden mot avgudadyrkarna i allmänhet.[^4]
+År 622 [utvandrade muslimerna till Medina](/svar/vad-var-hijra/) och lämnade hus och egendom efter sig i Mecka. I Medina kom den vers som de flesta räknar som den första om strid:[^6]
 
-De meckanska verserna befaller kallelse och tålamod. I 16:125 befalls Profeten att kalla människorna "med kloka och goda ord" och att lägga fram argumenten "på ett måttfullt och försynt sätt".[^5] Vers 29:69 lovar vägledning åt dem som "strävar och kämpar för Vår sak", utan att nämna vapen.[^6] Först i Medina ges tillåtelse att slå tillbaka:
+> TILLÅTELSE [att kämpa] har de mot vilka ett orättfärdigt krig förs - och Gud har makt att ge dem stöd -
+>
+> de som i strid mot all rätt jagas bort från sina hem därför att de säger: "Gud är vår Herre!"[^7]
 
-> TILLÅTELSE [att kämpa] har de mot vilka ett orättfärdigt krig förs - och Gud har makt att ge dem stöd -[^7]
-
-Nästa vers anger grunden. Det gäller dem som "i strid mot all rätt jagas bort från sina hem därför att de säger: Gud är vår Herre!"[^8] Tillåtelsen är alltså från början knuten till en bestämd orätt. Inskränkningen står i 2:190:
+Versen fortsätter med att kloster, kyrkor, synagogor och moskéer skulle ha rivits om Gud inte hade låtit människor försvara sig mot varandra. Därefter blev det en plikt att strida mot angripare:[^8]
 
 > KÄMPA för Guds sak mot dem som för krig mot er, men var inte de första som griper till vapen; Gud älskar sannerligen inte angripare.[^9]
 
-Bernströms "var inte de första som griper till vapen" återger arabiskans wa-lā taʿtadū, som mer ordagrant betyder "överskrid inte", alltså ett förbud mot att gå över gränserna i striden. Skillnaden har betydelse för hela debatten om huruvida anfallskrig är tillåtet. Vers 2:216 gör striden till en plikt och kallar den samtidigt förhatlig för dem som åläggs den.[^10] Vers 8:61 befaller fred när fienden söker den, och enligt 60:8 är det inte förbjudet att visa godhet och rättvisa mot dem som inte bekämpar de troende för deras tro.[^11]
+Där Bernström skriver "var inte de första som griper till vapen" står det på arabiska ungefär "överskrid inte gränserna". Ibn Kathir räknar upp vad som är att gå för långt: att stympa de döda, att döda kvinnor, barn, åldringar och munkar, att bränna träd och att döda djur utan nytta.[^10]
 
-Mest omtvistad är 9:5, som Ibn Kathīr kallar svärdsversen, āyat al-sayf. I rättslitteraturen läses den aldrig ensam, utan tillsammans med versen närmast efter:
+Under de följande åren utkämpades flera slag mellan Medina och Mecka. År 628 slöt Muhammed tio års vapenvila med meckanerna. Meckanerna bröt den, och 630 [intog han staden](/svar/erovringen-av-mecka/) nästan utan strid. Året därpå lästes början av den nionde suran upp för pilgrimerna. Där står den vers som brukar kallas svärdsversen, 9:5. Den lyder, tillsammans med versen efter:
 
-> När de helgade månaderna gått till ända skall ni döda avgudadyrkarna, var ni än träffar på dem; tag dem till fånga och omringa dem och lägg er i försåt för dem. Men om de visar ånger och [villighet att] förrätta bönen och betala allmoseskatten, lämna dem då i fred - Gud är ständigt förlåtande, barmhärtig.[^12]
+> När de helgade månaderna gått till ända skall ni döda avgudadyrkarna, var ni än träffar på dem; tag dem till fånga och omringa dem och lägg er i försåt för dem. Men om de visar ånger och [villighet att] förrätta bönen och betala allmoseskatten, lämna dem då i fred - Gud är ständigt förlåtande, barmhärtig.
 >
-> Om någon bland avgudadyrkarna söker skydd hos dig, ge honom då ditt beskydd, så att han får höra Guds ord; för honom sedan till en plats där han är i trygghet. De är nämligen människor som inte vet [vad Islam innebär].[^13]
+> Om någon bland avgudadyrkarna söker skydd hos dig, ge honom då ditt beskydd, så att han får höra Guds ord; för honom sedan till en plats där han är i trygghet. De är nämligen människor som inte vet [vad Islam innebär].[^11]
 
-Skyddet i den senare versen hör till befallningen i den förra. Vers 9:29 föreskriver strid mot skriftbesittarna till dess de erkänner sig besegrade och frivilligt betalar skyddsskatten. Därefter upphör striden mot dem. Vers 47:4 ger regler för slagfältet och fångarna.[^14] Oberoende av allt detta kvarstår 2:256:
+Enligt Muhammeds kusin Ali gäller versen de araber som dyrkade gudabilder. I versen före undantas de stammar som hade hållit sina fördrag med muslimerna.[^12] Några av de tidiga lärda menade att svärdsversen upphävde äldre och mildare verser, bland dem 2:190. Ibn Kathir höll inte med om det.[^10]
 
-> TVÅNG skall inte förekomma i trosfrågor. Vad som är rätt handlande är nu klart skilt från fel och synd. Den som förnekar de onda makterna och som tror på Gud, har sannerligen vunnit ett säkert fäste som aldrig ger vika. Gud hör allt, vet allt.[^15]
+En annan vers i samma sura, 9:29, gäller judar och kristna. Muslimerna ska strida mot dem till dess att de underkastar sig och betalar en särskild skatt, *jizya*. När de har gjort det är det förbjudet att strida mot dem, och de får behålla sin religion.[^13] Detsamma gällde zoroastrierna. Rättsskolorna var oense om folk med andra religioner. Enligt Abu Hanifa och Malik kunde de flesta av dem också få betala skatten och behålla sin tro, men ash-Shafiʿi sade nej.[^14] "TVÅNG skall inte förekomma i trosfrågor", står det i Koranen.[^15] Många lärda menade att det gäller judar, kristna och andra som betalar skatten. Andra ansåg att verserna om strid hade upphävt förbudet.[^16] Kalifen Umar hade en kristen slav som hette Asaq. Umar brukade be honom bli muslim, och när Asaq sade nej läste Umar versen om tvång.[^16]
 
-Haditherna, den andra källan, anger i detalj var gränserna för striden går. Ibn ʿUmar berättar att en kvinna hittades dödad under ett av Profetens fälttåg och att Profeten då förbjöd dödandet av kvinnor och barn.[^16] Ibn Qudāma återger hans motivering i form av en fråga: hur kommer det sig att hon dödades, när hon inte stred?[^17] I Buraydas hadith i Sahīh Muslim får hären instruktionen att inte handla svekfullt, inte vanställa de döda och inte döda ett barn. En parallell hadith från Ibn ʿAbbās lägger till att inte heller munkarna i sina celler får dödas.[^18]
+## Vem får utlysa jihad?
 
-Haditherna sätter inte heller entydigt striden på slagfältet främst. Muʿādh ibn Jabal får höra att islams huvud är trosbekännelsen, dess bärande pelare bönen och "dess puckels topp jihad".[^19] Men på frågan om vilken jihad som är den bästa lyder ett välkänt svar "ett rättvist ord inför en orättfärdig härskare",[^20] och när ʿĀʾisha undrar om kvinnor ska delta i jihad svarar Profeten att den främsta jihad är en godtagen vallfärd.[^21] Enligt en tredje hadith, som Ibn Rajab själv bedömer som stark, är den som verkligen kämpar den som kämpar mot sin egen själ för Guds skull.[^22]
+Härskaren avgör om det ska bli krig, och undersåtarna ska rätta sig efter hans beslut, skriver den rättslärde Ibn Qudama, som dog 1223.[^17] Nästan alla lärda har räknat striden som *fard kifāya*, en plikt som muslimerna har gemensamt. När tillräckligt många har ställt upp är de andra fria från den.
 
-Den mest konkreta gränsen framgår av mötet med en man som kom och sade att han ville ut i strid. Profeten frågade om hans mor levde, och när mannen svarade ja fick han beskedet att vända om och tjäna henne. En annan version lyder: "håll dig vid hennes fot, där är paradiset".[^23]
+I tre fall blir den *fard ʿayn*, en plikt för var och en. Det gäller soldater som redan står öga mot öga med fienden, invånarna på en plats som anfalls och dem som härskaren kallar in.[^18] Också när en plats anfalls ska invånarna vänta på befälhavarens order, om de hinner. När rövare drev bort Muhammeds kameler utanför Medina tog Salama ibn al-Akwaʿ ensam upp jakten på rövarna utan att ha frågat någon, och Muhammed berömde honom för det.[^19] En son som vill ge sig ut frivilligt måste ha lov av sina föräldrar.[^20]
 
-## Rättsskolorna om jihad som plikt och dess gränser
+De äldre rättsböckerna räknar inte bara med försvar. Härskaren fick också inleda ett krig för att utvidga det muslimska väldet, och enligt Ibn Qudama borde en här skickas ut minst en gång om året. Om det fanns skäl kunde härskaren sluta vapenvila i stället, som Muhammed hade gjort. Är fienden beredd till fred ska muslimerna enligt Koranen också vara det (8:61).[^21] I ett öppet brev till ledaren för terrorgruppen IS skrev 126 muslimska lärda 2014 att jihad är försvarskrig och att en annan religion inte är skäl att anfalla någon.[^22] Den uppfattningen är vanlig i dag men står inte i de äldre böckerna.
 
-Juristerna frågar först vem plikten gäller. Al-Qurtubī redovisar tre hållningar sida vid sida. Ibn ʿAtiyya rapporterar att de lärda till sist har enats om att jihad är fard kifāya, en kollektiv plikt. När tillräckligt många muslimer fullgör den faller den från de övriga, utom när fienden angriper islams område. Då blir den fard ʿayn och åligger var och en. Al-Māwardī uppges ha ansett att den är fard ʿayn, och Sufyān al-Thawrī citeras för den motsatta ytterligheten, att jihad är tatawwuʿ, frivillig.[^24]
-
-Ibn al-Qayyim löser motsättningen genom att skilja handlingens slag från dess form. Jihad som sådan, skriver han, är en individuell plikt, antingen med hjärtat, med tungan, med förmögenheten eller med handen, och varje muslim är skyldig att utöva någon av dessa former. Att själv delta i striden är däremot fard kifāya.[^4] Ibn Taymiyya skiljer i sin statsrättsliga skrift mellan anfall och försvar. Den påbjudna striden mot dem som vägrar underkasta sig är en kollektiv plikt när muslimerna inleder den. Vill fienden däremot anfalla muslimerna är det en bindande plikt att avvärja angreppet, både för dem det riktas mot och för alla andra, som då ska hjälpa dem.[^25] Rätten att sända ut hären ligger hos statsmakten. Om imamen utser bestämda personer till jihad blir den bindande för just dem.[^26]
-
-Den egentliga oenigheten mellan skolorna gäller vem som får dödas. Al-Marghīnānī skriver i den hanafitiska handboken al-Hidāya att man inte får döda en kvinna, ett barn, en orkeslös gammal man, en förlamad eller en blind, "eftersom det som hos oss gör dödandet tillåtet är stridbarheten, och den föreligger inte hos dem". Han tillägger att al-Shāfiʿī avviker när det gäller den orkeslöse, den förlamade och den blinde, "eftersom det som gör dödandet tillåtet hos honom är otron".[^27] Flertalet av de lärda följde den hanafitiska motiveringen.
-
-Ibn Qudāma redovisar samma oenighet och namnger dem som står på vardera sidan. Kvinnor och orkeslösa gamla får inte dödas, och det säger också Mālik och de irakiska juristerna. De hänvisar till Abū Bakr och ʿUmar, som båda instruerade sina härförare att inte döda barn, kvinnor eller ålderstigna. Men al-Shāfiʿī, i ett av sina uttalanden, och Ibn al-Mundhir tillåter att gamla män dödas. Ibn al-Mundhir invänder att han inte känner till något belägg för att undanta dem från den allmänna lydelsen i 9:5.[^17] Ibn Taymiyya skriver att flertalet av de lärda anser att den som inte hör till dem som gör motstånd och deltar i striden inte ska dödas, om han inte strider med ord eller handling. Han nämner kvinnorna, barnen, munken, den gamle mannen, den blinde och den orörlige. Att enbart otron skulle göra dödandet tillåtet avvisar han uttryckligen, med hänvisning till 2:190.[^25]
-
-Också den enskilde som vill ut i strid är bunden av rättsliga villkor. Enligt Ibn Qudāma är godhet mot föräldrarna fard ʿayn medan jihad är fard kifāya, och den individuella plikten går före. Sonen får därför inte ge sig av utan deras tillstånd.[^17] På motsvarande sätt behövde hustrun makens tillstånd och den skuldsatte borgenärens. Kvinnor räknades inte till dem som har en personlig plikt att strida, och när ʿĀʾisha frågade hänvisade Profeten henne till vallfärden.
-
-Det är också tillåtet att sluta fördrag med fienden. Hudna, vapenvila, ingås med stöd av 8:61 och av Profetens tioåriga fördrag vid Hudaybiyya, och Ibn Qudāma anger uttryckligen svaghet hos muslimerna som ett godtagbart skäl. Fördraget får däremot inte gälla på obestämd tid, eftersom det då skulle innebära att jihad övergavs helt.[^17] När jizya har betalats upphör både striden och varje religiöst tvång. Al-Shāfiʿī skriver att muslimerna därefter varken får döda de skattskyldiga eller tvinga dem bort från deras religion.[^28]
-
-Varför striden är påbjuden förklarar al-Qurtubī i sin kommentar till 22:40. Om Gud inte hade påbjudit den, skriver han, skulle avgudadyrkarna ha tagit makten och rivit de gudstjänstplatser som religionernas folk hade upprättat: synagogorna på Moses tid, kyrkorna och klostren på Jesu tid och moskéerna på Muhammeds tid.[^29]
-
-## Jihad från Medina till 1900-talets ideologer
-
-Före islam bestod krigföringen på Arabiska halvön av razzior: ghazw mellan stammar, blodsfejd och de återkommande stridsdagar som kallas ayyām al-ʿarab, avbrutna av de helgade månaderna då vapnen skulle vila. I sin Muqaddima räknar Ibn Khaldūn upp fyra slags krig: stridigheter mellan grannstammar, de vilda folkens övergrepp, det krig som "i lagen kallas jihad" och statens krigföring mot dem som vägrar lydnad. De två första klassar han som uppror och oordning, de två senare som jihad och rättvisa.[^30]
+Historikern Ibn Khaldun delade på 1300-talet in krigen i fyra slag. Fejder mellan grannstammar och rövartåg räknade han som orätt. Till de rättvisa krigen räknade han jihad och en stats krig mot upprorsmän.[^23]
 
 ![Närbild av en inramad anteckning i kraftig svart arabisk handskrift, med mindre skrift i marginalen till höger.](../../apps/web/src/assets/images/inline/ibn-khalduns-egen-hand-muqaddiman.webp "Ibn Khaldūns egen anteckning i en avskrift av Muqaddiman, Süleymaniyebiblioteket i Istanbul (Atıf Efendi 1936). Han intygar att ingen riktigare avskrift finns och skriver sitt namn under; i marginalen har en senare hand noterat att detta är författarens handstil.")
 
-Under Medinaåren kom händelserna tätt: Badr 624, det tioåriga fördraget vid Hudaybiyya 628, intagandet av Mecka 630. Under Abū Bakr och ʿUmar följde erövringarna av Syrien, Irak och Egypten på 630- och 640-talen, och det var dhimma-ordningen med jizya som gjorde dem administrativt möjliga utan massomvändelse. Därefter befästes en gränszon mot Bysans, thughūr, där ribāt utvecklades till en fromhetsövning med egen litteratur, och abbasiderna sände regelbundet ut sommarfälttåg.
+## Vem får inte dödas?
 
-Med korstågen blev förhållandet det omvända. Efter frankernas intagande av Jerusalem 1099 följde ett par generationer av politisk splittring innan Nūr al-Dīn och därefter Salāh al-Dīn samlade muslimerna till jihad, och staden återtogs 1187. Nästa gång läran åberopades på samma sätt gällde det mongolerna. Bagdad föll 1258, mamlukerna vann vid ʿAyn Jālūt 1260, och Ibn Taymiyya, som dog 1328, skrev sina texter om jihad i en situation som hans egen rättslära klassade som försvar. Det sammanhanget bör man minnas när texterna citeras i dag.
+Vid Hunayn år 630 stod en grupp soldater och såg på en dödad kvinna. Muhammed kom ridande och stannade. "Hon var inte en som stred", sade han och skickade bud till befälhavaren Khalid att inte döda barn eller lejda arbetare.[^24] Vid ett annat fälttåg förbjöd han uttryckligen sina män att döda kvinnor och barn.[^25]
 
-Under 1800-talet blev jihad först och främst antikolonial. ʿAbd al-Qādir ledde motståndet i Algeriet från 1832 och imam Shamil i Kaukasus. I Sudan började 1881 den mahdistiska resningen, som fyra år senare hade blivit en stat. Den osmanske sultanen förklarade jihad i november 1914, med tysk uppmuntran och i den uttalade förhoppningen att folken i de brittiska och franska kolonierna skulle resa sig. Det gjorde de i stort sett inte.
+Några år senare sände hans efterträdare Abu Bakr en här mot Syrien. Han följde den en bit på väg och gick till fots bredvid befälhavaren Yazid, som red. Yazid erbjöd sig att stiga av, men det ville Abu Bakr inte. Yazid skulle få möta människor som hade vigt sitt liv åt Gud, sade han, och dem måste han lämna i fred. Sedan fortsatte han:
 
-Den moderna politiseringen skedde i tre steg. Sayyid Qutb, avrättad i Egypten 1966, omformulerade förhållandet mellan muslimer och stat. Muhammad ʿAbd al-Salām Faraj spred 1981 al-Farīda al-ghāʾiba, "den försummade plikten", inom den egna gruppen, och Sadat mördades den 6 oktober samma år. Polisen hittade skriften först under utredningen. Den skrift som fick genomslag var Difāʿ ʿan arādī al-muslimīn, som Abdullah Azzam skrev under Afghanistankriget på 1980-talet.
+> Jag ger dig tio regler. Döda inte någon kvinna, något barn eller någon ålderstigen. Hugg inte ner träd som bär frukt. Förstör inte bebodda platser. Slakta inte får och kameler annat än för att äta dem. Bränn inte palmer […] och stjäl inte av bytet, och var inte feg.[^26]
 
-Azzam behöll rättslärans ordalydelse men ändrade tillämpningen. Han hämtade två satser ur rättsböckerna och lade fram dem som något de fyra skolorna var eniga om. Enligt den ena sprider sig försvarsplikten i ringar från de närmaste till de därnäst närmaste, en lydelse han citerar från hanafiten Ibn ʿĀbidīn. Enligt den andra behöver hustrun inte längre makens tillstånd när plikten väl har blivit individuell, och inte heller barnet förälderns eller den skuldsatte borgenärens. Den satsen belägger han hos al-Dasūqī, al-Ramlī, Ibn Qudāma och Ibn Taymiyya.[^31]
+Alla rättslärda är eniga om att kvinnor och barn som inte själva strider inte får dödas.[^27] Om någon av dem träffades av misstag vid ett nattligt anfall räknades det inte som ett brott.[^28] Om gamla män och munkar var de rättslärda oense. Malik, Abu Hanifa och de flesta andra förbjöd att de dödades. I den shafiitiska skolan blev den vanligaste åsikten att det var tillåtet. Oenigheten gäller varför man över huvud taget krigar: för att fienden angriper eller för att han inte tror. Ibn Taymiyya svarade som de flesta att striden gäller "dem som strider mot oss".[^29]
 
-I rättsböckerna är satsen om tillstånd ett undantag som förutsätter att någon annan har fastställt läget. Azzam förklarar utan vidare att Afghanistan 1980 är det fall där plikten redan har blivit individuell. Det avgör han på egen hand, och den befogenheten lade den klassiska rätten aldrig hos den enskilde.
+Löften till fienden måste hållas. En muslim som har fått lov att vistas i ett främmande land får inte svika folket där, inte ens om landet är i krig med muslimerna. Tillståndet gavs på det villkoret, även om ingen sade det högt, skriver Ibn Qudama, och svek "passar sig inte i vår religion".[^30] Muhammed sade att en muslim som dödar någon som skyddas av ett fördrag inte ska känna paradisets doft.[^31] Också att ta sitt eget liv är förbjudet, även i krig. När en man som hade stridit tappert på muslimernas sida gjorde det sade Muhammed att han hörde till Elden.[^32]
 
-## Jihad i svensk rätt och svensk debatt
+## Hadithen om den större jihad
 
-Svensk lag reglerar gärningar, och terroristbrottslagen använder aldrig ordet jihad. Terroristbrott ger fängelse i fyra till arton år eller livstid. Deltagande i en terroristorganisation ger högst fyra år, vid grovt brott två till åtta år och, om gärningsmannen har lett organisationen, två till arton år eller livstid. För samröre är straffet högst fyra år, för finansiering, rekrytering och utbildning för terrorism högst tre år vardera och för resa för terrorism högst två år. Samma bestämmelser gäller högerextrem, vänsterextrem och islamistisk terrorism, och det avgörande rekvisitet är terroristsyftet.[^32]
+"Vi har återvänt från den mindre jihad till den större jihad." Det ska Muhammed ha sagt efter fälttåget mot Tabuk, och den större jihad skulle vara kampen mot det egna jaget. I svensk debatt citeras orden ofta som bevis för att jihad egentligen är något fredligt. Ibn Taymiyya, som dog 1328, skriver att de saknar grund och att ingen som kan haditherna har fört dem vidare.[^33] Ibn Rajab, som levde senare på 1300-talet, känner till en version men kallar den svag. Han återger också en berättelse där det i stället är en tidig lärd som säger så till några män som kommer hem från krig. "Vad är den större jihad?" undrar de. "Hjärtats jihad", svarar han.[^34]
 
-För att deltagandebrottet skulle kunna införas krävdes en ändring av regeringsformen. När regeringen 2019 hävdade att en kriminalisering av deltagande inte inskränkte föreningsfriheten invände Lagrådet att övervägande skäl talade för motsatsen. Lagrådet kunde inte tillstyrka förslaget, eftersom lagrådsremissen aldrig hade tagit upp frågan om det över huvud taget fanns författningsmässiga förutsättningar för en sådan inskränkning. En parlamentarisk kommitté föreslog därför i SOU 2021:15 en ny begränsningsgrund i regeringsformen för sammanslutningar som ägnar sig åt eller understöder terrorism, vid sidan av de befintliga, militär verksamhet och förföljelse av folkgrupp.[^33] Eftersom en grundlagsändring kräver två likalydande riksdagsbeslut med ett val emellan trädde ändringen i kraft först den 1 januari 2023, och deltagandebrottet den 1 juni samma år.[^34]
+Tanken har bättre stöd än citatet. "Den som för jihad är den som kämpar mot sig själv", sade Muhammed enligt en hadith som at-Tirmidhi bedömer som god och säker.[^35] När någon frågade al-Hasan al-Basri, en av de mest kända lärda på 700-talet, vilken jihad som är den bästa svarade han: "Den mot ditt begär."[^36]
 
-Praxis är begränsad men tydlig. Hovrätten för Västra Sverige fastställde den 30 mars 2016 livstidsdomarna mot Al Amin Sultan och Hassan Mostafa Al-Mandlawi för terroristbrott genom mord i Syrien 2013, med motiveringen att avsikten med morden hade varit att injaga allvarlig fruktan hos dem som inte delade gärningsmännens åsikt. Bevisningen byggde på beslagtaget videomaterial.[^35] I februari 2025 dömdes fem personer i två mål enligt den nya bestämmelsen. Attunda tingsrätt dömde en 22-årig man till tre år och tre månaders fängelse för deltagande, finansiering och tre fall av resa för terrorism. Nacka tingsrätt dömde fyra män till mellan tre och sex och ett halvt års fängelse för grovt deltagande genom rekrytering, propagandaspridning, vapenträning och rådgivning, men friade dem från förberedelse till terroristbrott, eftersom planen inte var tillräckligt konkretiserad.[^36]
+Ibn al-Qayyim, Ibn Taymiyyas elev, räknar upp jihad mot jaget, mot djävulen, mot förnekarna och mot hycklarna.[^37] Kampen mot jaget kommer först. Han påpekar att ingen kan ge sig av mot en fiende utan att först ha tvingat sig själv att gå.[^38] Var och en är skyldig att föra någon form av jihad, med hjärtat, tungan, pengarna eller handen, men att själv dra ut i strid är en gemensam plikt.[^8] Varken han eller Ibn Taymiyya menade att den inre kampen ersätter den väpnade.
 
-Hur många som har rest är känt i grova drag. Omkring 300 personer reste från Sverige till Syrien och Irak mellan 2012 och 2016, och Försvarshögskolan kunde med tidigare hemligstämplat material från Säkerhetspolisen kartlägga 267 av dem. Av dessa kom 80 procent från Västra Götaland, Stockholm, Skåne och Örebro.[^37] Siffrorna säger ingenting om hur Sveriges muslimer läser ordet jihad. Till bilden hör att de sex muslimska riksorganisationer som får statsbidrag tillsammans betjänade 203 663 personer 2024, av 844 694 i samtliga trossamfund. Begreppet betjänade omfattar både medlemmar och personer som regelbundet deltar i verksamheten, och MUCF skriver ned samfundens egna tal när underlaget inte bedöms tillförlitligt.[^38]
+## Från Saladin till IS
 
-Den tydligaste officiella markeringen från svenskt muslimskt håll kom efter självmordsattentatet i Stockholm i december 2010. Hassan Moussa, ordförande i Sveriges imamråd, utfärdade en fatwa där dådet kallades förbjudet, brottsligt och en terrorhandling, och där han slog fast att den som godkänner eller rättfärdigar det är lika skyldig som gärningsmannen. Han uppmanade samtidigt övriga imamer att fastställa att Sverige ska betraktas som ett fredligt land, vilket rättsligt motsvarar den klassiska kategorin dār al-ʿahd.[^39] Något motsvarande samlat uttalande om jihad har inte kommit sedan dess, och en enskild fatwa från 2010 säger därför mer om hur just det dådet bedömdes än om hur begreppet lärs ut i svenska moskéer i dag.
+Under 630- och 640-talen erövrade muslimerna Syrien, Irak och Egypten. [Kaliferna](/fordjupning/kalifatet/) i Damaskus och Bagdad fortsatte att föra krig, ofta mot det bysantinska riket. När korsfararna intog Jerusalem 1099 var de muslimska furstarna splittrade. Saladin samlade dem till jihad och återtog staden 1187.
 
-För Europadomstolen går gränsen vid uppvigling, inte vid ordet jihad. I Z.B. mot Frankrike, avgjort den 2 september 2021, fann domstolen ingen kränkning av artikel 10 när en man dömdes för att ha gett en treåring en t-shirt med texten "Jihad, född den 11 september". Barnet hette Jihad och var fött den dagen. I Erkizia Almandoz mot Spanien blev utgången den motsatta, eftersom talet inte uppmanade till våld. Ilya Sobol kritiserar i Human Rights Law Review det franska fallet för att domstolen godtog statens påstående om närhet i tid till terrordåd i stället för att pröva yttrandets faktiska förmåga att egga till våld.[^40]
+På 1800-talet utropades jihad mot flera av de europeiska kolonialmakterna. Abd al-Qadir ledde motståndet mot fransmännen i Algeriet 1832–1847. Som gammal levde han i Damaskus, och när en folkmassa 1860 gav sig på stadens kristna tog han emot dem i sitt hem och räddade tusentals människor.[^39] I november 1914 utropade den osmanske sultanen Mehmed V, som också var kalif, jihad mot Storbritannien, Frankrike och Ryssland. Själv var han allierad med Tyskland och Österrike-Ungern. I kolonierna var det få som följde honom.[^40]
 
-Hur laddad frågan är inom svensk forskning visade reaktionerna på förstudien Muslimska Brödraskapet i Sverige, som Magnus Norell, Aje Carlbom och Pierre Durrani gav ut 2017 för Myndigheten för samhällsskydd och beredskap. Emin Poljarevic tog initiativ till ett upprop som skrevs under av ett tjugotal forskare, bland dem Mattias Gardell och Mohammad Fazlhashemi. Där kritiserades rapporten för bristande empiri, otillräckliga källhänvisningar och konspiratorisk språkdräkt. MSB beslutade i juni 2017 att inte gå vidare med den och avslutade samarbetet med Norell.[^41] Den mest anlitade uttolkaren av begreppet i svensk offentlighet var länge Jan Hjärpe, professor emeritus i islamologi vid Lunds universitet och länge innehavare av landets enda professur i ämnet.[^42]
+Mot slutet av 1900-talet utlyste flera små väpnade grupper jihad på egen hand. Elektroingenjören Muhammad Abd as-Salam Faraj i Kairo skrev att jihad är en plikt för var och en och att den först ska riktas mot de egna ledarna. Hans grupp mördade Egyptens president Anwar Sadat den 6 oktober 1981. Jad al-Haqq vid al-Azhar i Kairo svarade att Faraj hade missförstått Koranen, bland annat svärdsversen.[^41]
 
-## Uttrycket "heligt krig" i svensk historia
+Under kriget i Afghanistan på 1980-talet hävdade palestiniern Abdullah Azzam att varje muslim i världen var skyldig att hjälpa till att driva ut de sovjetiska soldaterna. Ingen behövde be sina föräldrar om lov.[^42] Enligt den gamla regeln var det invånarna på den anfallna platsen som måste strida, men Azzam lät den gälla alla muslimer. Usama bin Ladin, som hade arbetat med honom, gick ännu längre. År 1998 skrev han under ett uttalande om att det var varje muslims plikt att döda amerikaner, "civila och militärer", i vilket land som helst.[^43]
 
-Att jihad på svenska ofta återges som heligt krig är ett arv från europeisk och inte från islamisk begreppshistoria, och den europeiska historien ger inget stöd åt någon islamisk hållning.
+Faraj och bin Ladin styrde inget land och hade enligt de äldre reglerna ingen rätt att utlysa jihad. Bin Ladin uppmanade dessutom till att döda människor som inte strider. IS utropade 2014 ett eget kalifat och menade att det gav dem rätt att utlysa jihad. De 126 lärda svarade att jihad utan rättmätig orsak och rättmätiga metoder inte är jihad. De skrev att IS ägnade sig åt krigshets och brott.[^44]
 
-Den medeltida kyrkan i Sverige ärvde Augustinus lära om det rättfärdiga kriget, och reformationen lade svärdet hos den världsliga makten och gjorde lydnaden mot den till en kristen plikt. Kyrkohandboken innehöll böner för hären. Gustav II Adolfs ingripande i trettioåriga kriget 1630 motiverades offentligt som ett försvar för den evangeliska tron, och historikerna är fortfarande oense om hur mycket trosskälen vägde mot maktpolitiken.
+## Jihad i svensk rätt
 
-Under 1800-talet såg den nationella romantiken den svenska forntiden som en krigisk tidsålder, och Erik Gustaf Geijer skrev om ett släkte som sökte kriget från Europas ena ände till den andra och för vilket faran var ett element också i freden. Viktor Rydberg slog samma århundrade an en annan ton: "Tålamod och mildhet segra över vrede."[^43]
+Terroristbrottslagen nämner varken jihad eller islam. Ett terroristbrott är ett brott som kan skada ett land allvarligt och som begås för att skrämma befolkningen, tvinga myndigheter till något eller rasera samhällets grunder. Straffet är fängelse i fyra till arton år eller på livstid. Offentlig uppmaning till terrorism, värvning, insamling av pengar och terroristutbildning kan i normalfallet ge högst tre års fängelse. För att resa utomlands i terroristsyfte är straffet högst två år.[^45]
 
-Inom ett par generationer slog det om, och argumenten var religiösa. Klas Pontus Arnoldson, frikyrklig och radikal från ungdomen, bildade 1883 Svenska freds- och skiljedomsföreningen och fick Nobels fredspris 1908 tillsammans med Fredrik Bajer. Hans fredstanke var en trossats, vad han själv kallade ljusets religion.[^44] Ellen Key skrev i *Lifslinjer* om ett folk där fredsviljan har släckt den nedärvda krigslidelsen. I samma bok finns den mest kända formuleringen av hennes hopp:[^45]
+Sedan den 1 juni 2023 är det också ett brott att delta i en terroristorganisation. Straffet är högst fyra år, eller två till åtta år om brottet är grovt. För att lagen skulle bli möjlig ändrades grundlagens skydd för föreningsfriheten den 1 januari samma år. Lagrådet varnade för att bestämmelsen gav stort utrymme för tolkning. Domstolarna har hittills tillämpat den försiktigt. Att ha svurit trohetsed till IS har räckt för en fällande dom. Men i juni 2025 friade Svea hovrätt tre män som hade dömts i tingsrätten. Det är inte straffbart att uttrycka åsikter eller sympatier för en terroristorganisation, skrev hovrätten, om det inte är fråga om propaganda.[^46] Lagen används inte bara mot islamister. I juni 2026 dömdes en 20-årig man i Attunda tingsrätt för att ha gått med i en högerextrem terrorgrupp och försökt bygga upp den i Sverige.[^47]
 
-> Men skönare människor skola strida skönare strider.
-> — Ellen Key, *Lifslinjer*
-
-Nathan Söderblom, ärkebiskop från 1914 till 1931, byggde upp sitt ekumeniska arbete som ett svar på världskriget och samlade 1925 nästan alla kristna samfund till det stora mötet i Stockholm. Han tilldelades Nobels fredspris 1930, året före sin död.[^46]
-
-Mellan Gustav II Adolf och Söderblom ändrades hållningen i Sverige under tryck från en reformrörelse på 1800-talet, och förändringen syns i två fredspris. De gränser som den klassiska islamiska rätten drar kring striden, att inte handla svekfullt, inte vanställa de döda, inte döda ett barn och inte döda munkarna i deras celler, stod däremot i rättsböckerna från början. De tillkom utan någon fredsrörelse.
-
-## Striden om hur jihad ska tolkas
-
-**Hur gammal är läran om den större jihad?** David Cook hävdar i Understanding Jihad att läran om den större jihad saknar historiskt djup, är svagt belagd i hadithlitteraturen och har få praktiska exempel, och att jihad genom islams historia i första hand förståtts som fysisk strid. Han går längre och menar att islamforskare inte bör åberopa den som bevis för att ickevåld har gamla rötter i islam.[^47] Om den enskilda hadithen har han rätt, vilket Ibn Rajab konstaterade långt före honom. Men den inre läsningen är inte beroende av den hadithen. Den bygger på 25:52, där en stor jihad med Koranen befalls i Mecka innan strid var tillåten, på den starka traditionen om den som kämpar mot sin egen själ, och på al-Hasan al-Basrī, död 728, som på frågan vilken jihad som är bäst svarade: "din kamp mot ditt eget begär".[^48] Att de två läsningarna inte utesluter varandra visar Ibn al-Qayyim. Han skrev den utförligaste klassiska framställningen av väpnad jihad, men också att "själen som befaller det onda strider mot dig vid varje god gärning" och att kampen mot den är den största jihad.[^49]
-
-**Svärdsversen och förbudet mot tvång.** Ibn Kathīr ställer de båda hållningarna mot varandra: en grupp lärda läser 2:256 som gällande för skriftbesittare som betalar jizya, andra menar att versen är upphävd av stridsversen.[^50] Men i den form som invändningen kräver har tanken att versen är upphävd inget stöd. När 9:5 sägs upphäva andra verser är den klassiska hänvisningen ett uttalande av al-Dahhāk. Enligt Ibn Kathīrs egen kommentar till 9:5 gäller det fördragen: versen upphävde varje fördrag och varje tidsfrist mellan Profeten och avgudadyrkarna, alltså avtalen och inte förbudet mot tvång. Versen därefter påbjuder att den avgudadyrkare som söker skydd ska få det, höra Guds ord och föras i trygghet, vilket inte går ihop med en befallning att döda vid första möte. Al-Shāfiʿī säger det tydligt: när skatten är betald får muslimerna varken döda skriftbesittarna eller tvinga dem från deras religion.[^28]
-
-**Brevet till IS ledare.** Det öppna brevet till al-Baghdadi, undertecknat i september 2014 av över 120 lärda, slår fast att jihad i islam är försvarskrig och otillåten utan rätt sak, rätt syfte och rätt uppförandekod. Manfred Sing invänder att brevet aldrig förklarar skillnaden mellan rättmätigt och orättmätigt politiskt våld, att det saknar en systematisk behandling av begreppen våld och terrorism och att det inte anger vilka institutioner som skulle utkräva ansvar.[^51] När det gäller brevets centrala sats är invändningen riktig. Att jihad är försvarskrig är en modern sammanfattning utan motsvarighet i den klassiska rätten, eftersom furūʿ-litteraturen också räknade med anfallskrig, en fard kifāya som utlystes av en kalif. Brevets egentliga ärende var däremot hur striden får föras, och där är den klassiska rätten utförlig. Den förbjuder att icke-stridande dödas, att fördrag bryts, att lik vanställs och att en muslim utan grund förklaras otrogen. Ibn Taymiyya avvisar uttryckligen att otron i sig gör dödandet tillåtet.[^25] De väpnade rörelserna bryter alltså mot rätten på de punkter där den är som mest utarbetad.
-
-**Vad är straffbart i Sverige?** Terroristbrottslagen nämner varken islam eller jihad, och Europadomstolens gräns går vid uppvigling. Problemet är snarare att institutionerna saknas. Den klassiska rätten lade befogenheten att utlysa jihad hos den muslimska statsmakten och tolkningen hos en domarkår med tvångsmakt. En organisation utan stat kan inte uppfylla det villkoret, och den kan inte heller själv förklara att undantaget vid angrepp har inträtt. En imam i Sverige kan inte utkräva lydnad, och Hassan Moussas fatwa har moralisk tyngd men ingen tvångsmakt bakom sig. Den luckan har de moderna ideologerna utnyttjat, och därför saknar deras anspråk den auktoritet de utger sig för att ha.
+Omkring 300 personer reste från Sverige till Syrien och Irak för att ansluta sig till IS.[^48] I Stockholm har det skett två attentat med islamistiska motiv. Den 11 december 2010 sprängde en man sig själv i julhandeln, och han var den ende som dog.[^49] Den 7 april 2017 körde en IS-anhängare en kapad lastbil längs Drottninggatan. Fem människor dog, och mannen dömdes till livstids fängelse.[^50] Efter det första dådet utfärdade Hassan Moussa, som då var ordförande för Sveriges imamråd, en fatwa. Han kallade dådet förbjudet och brottsligt och bad andra imamer att ställa sig bakom honom. "De som accepterar det eller rättfärdigar detta är lika skyldiga som gärningsmannen själv", sade han.[^51]
 
 ---
 
-[^1]: Koranen, al-Furqān 25:52.
-[^2]: Ibn Taymiyya, Minhāj al-sunna al-nabawiyya, kommentaren till 25:52, där han även återger Ibn Hazms tredelning av jihad i kallelse med tungan, krigsledning genom omdöme och strid med handen.
-[^3]: Sahīh al-Bukhārī, kapitelrubriken Kitāb al-jihād wa-l-siyar.
-[^4]: Ibn Qayyim al-Jawziyya, Zād al-maʿād, kapitlet om jihad.
-[^5]: Koranen, al-Nahl 16:125.
-[^6]: Koranen, al-ʿAnkabūt 29:69.
-[^7]: Koranen, al-Hajj 22:39.
-[^8]: Koranen, al-Hajj 22:40.
+[^1]: Koranen, al-Furqan 25:52.
+[^2]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 13:58.
+[^3]: Sahih al-Bukhari nr 3004.
+[^4]: Sahih al-Bukhari nr 2784.
+[^5]: Sunan at-Tirmidhi nr 2174; Sunan Abi Dawud nr 4346.
+[^6]: Ibn Kathir, Tafsir al-Quran al-azim 1:523. En annan uppgift är att 2:190 var den första.
+[^7]: Koranen, al-Hajj 22:39–40. Versen är förkortad vid meningsgräns.
+[^8]: Ibn al-Qayyim, Zad al-maʿad 3:64.
 [^9]: Koranen, al-Baqara 2:190.
-[^10]: Koranen, al-Baqara 2:216.
-[^11]: Koranen, al-Anfāl 8:61 och al-Mumtahana 60:8.
-[^12]: Koranen, al-Tawba 9:5.
-[^13]: Koranen, al-Tawba 9:6.
-[^14]: Koranen, al-Tawba 9:29 och Muhammad 47:4.
-[^15]: Koranen, al-Baqara 2:256.
-[^16]: Sahīh Muslim 1744, Kitāb al-jihād wa-l-siyar, med parallell i Sahīh al-Bukhārī, Kitāb al-jihād, kapitlet om dödandet av kvinnor i krig.
-[^17]: Ibn Qudāma al-Maqdisī, al-Mughnī, Kitāb al-jihād.
-[^18]: Sahīh Muslim, Kitāb al-jihād wa-l-siyar, återgiven av Ibn Kathīr i Tafsīr al-Qurʾān al-ʿazīm, kommentaren till 2:190, tillsammans med en parallell tradition från Ibn ʿAbbās i Musnad Ahmad.
-[^19]: al-Nawawī, al-Arbaʿūn al-Nawawiyya, hadith 29, med ursprung i Sunan al-Tirmidhī. Traditionen citeras av Ibn Taymiyya i al-Siyāsa al-sharʿiyya.
-[^20]: al-Nawawī, Riyād al-sālihīn; traditionen återfinns i Sunan Abī Dāwūd och Sunan al-Tirmidhī.
-[^21]: al-Nawawī, Riyād al-sālihīn; svaret till ʿĀʾisha återfinns i Sahīh al-Bukhārī, Kitāb al-hajj.
-[^22]: Ibn Rajab al-Hanbalī, Jāmiʿ al-ʿulūm wa-l-hikam, där han ställer den starka varianten mot den svaga Jābir-traditionen och även återger ʿAlī ibn Abī Tālibs gradering av jihad i hand, tunga och hjärta.
-[^23]: Sunan Ibn Māja, Kitāb al-jihād, nr 2781, traditionen om Jāhima al-Sulamī.
-[^24]: al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān, kommentaren till 2:216.
-[^25]: Ibn Taymiyya, al-Siyāsa al-sharʿiyya, kapitlet om jihad.
-[^26]: Ibn Taymiyya, al-Hisba fī l-islām.
-[^27]: Burhān al-Dīn al-Marghīnānī, al-Hidāya fī sharh Bidāyat al-mubtadiʾ, Kitāb al-siyar.
-[^28]: al-Shāfiʿī, al-Umm, Kitāb al-jizya.
-[^29]: al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān, kommentaren till 22:40.
-[^30]: Ibn Khaldūn, Muqaddima, kapitlet om krigen och folkens sätt att ordna dem.
-[^31]: Abdullah Azzam, Difāʿ ʿan arādī al-muslimīn, i engelsk översättning Defence of the Muslim Lands. Skriften åberopar stöd från samtida saudiska lärda; det är dokumentets eget påstående.
-[^32]: Terroristbrottslag (2022:666), 4, 4 a, 5, 6, 8, 9 och 10 §§.
-[^33]: SOU 2021:15, Föreningsfrihet och terroristorganisationer, inklusive redogörelsen för Lagrådets invändning 2019.
-[^34]: Regeringens pressmeddelande, december 2022, om grundlagsändringen och dess ikraftträdande.
-[^35]: SVT Nyheter, 30 mars 2016, om Hovrätten för Västra Sveriges dom.
-[^36]: Attunda tingsrätt, mål B 6548-24, dom 14 februari 2025, och Nacka tingsrätt, mål B 1886-24, dom 17 februari 2025.
-[^37]: Försvarshögskolan för Center mot våldsbejakande extremism, Swedish Foreign Fighters in Syria and Iraq: An Analysis of open-source intelligence and statistical data, 2017.
-[^38]: MUCF, Trossamfund, antal betjänade, uppgifter för 2024.
-[^39]: SVT Nyheter, 15 december 2010.
-[^40]: Ilya Sobol, "Glorification of Terrorist Violence at the European Court of Human Rights", Human Rights Law Review 24:3 (2024). Z.B. mot Frankrike, ansökan nr 46883/15.
-[^41]: Sammanställning av MSB-förstudien Muslimska Brödraskapet i Sverige och forskarkritiken mot den.
-[^42]: Jan Hjärpe, professor emeritus i islamologi vid Centrum för teologi och religionsvetenskap, Lunds universitet.
-[^43]: Viktor Rydberg, Singoalla.
-[^44]: Klas Pontus Arnoldson, född i Göteborg 1844, och Svenska freds- och skiljedomsföreningen, grundad 1883.
-[^45]: Ellen Key, *Lifslinjer*, tredje delen (1906).
-[^46]: Nathan Söderblom, ärkebiskop av Uppsala, Nobels fredspris 1930 för hans ekumeniska fredsarbete.
-[^47]: David Cook, Understanding Jihad, andra upplagan, University of California Press, 2015.
-[^48]: al-Hasan al-Basrī, återgiven av Ibn Qayyim al-Jawziyya i Rawdat al-muhibbīn och av al-Māwardī i Adab al-dunyā wa-l-dīn.
-[^49]: Ibn Qayyim al-Jawziyya, Madārij al-sālikīn.
-[^50]: Ibn Kathīr, Tafsīr al-Qurʾān al-ʿazīm, kommentarerna till 2:256 och 9:5.
-[^51]: Det öppna brevet till al-Baghdadi, september 2014, och Manfred Sings kritik av det.
+[^10]: Ibn Kathir, Tafsir al-Quran al-azim 1:523–524.
+[^11]: Koranen, at-Tawba 9:5–6.
+[^12]: Koranen, at-Tawba 9:4; Alis ord hos Ibn Kathir, Tafsir al-Quran al-azim 4:112.
+[^13]: Koranen, al-Tawba 9:29; Ibn Qudama, al-Mughni 9:211 och 9:313.
+[^14]: Ibn Qudama, al-Mughni 9:212.
+[^15]: Koranen, al-Baqara 2:256. Versen är förkortad vid meningsgräns.
+[^16]: Ibn Kathir, Tafsir al-Quran al-azim 1:683.
+[^17]: Ibn Qudama, al-Mughni 9:202.
+[^18]: Ibn Qudama, al-Mughni 9:196–197.
+[^19]: Ibn Qudama, al-Mughni 9:213–214.
+[^20]: Ibn Qudama, al-Mughni 9:208.
+[^21]: Ibn Qudama, al-Mughni 9:198.
+[^22]: Öppet brev till al-Baghdadi, 19 september 2014, sammanfattningen och avsnitt 8.
+[^23]: Ibn Khaldun, Muqaddima (Tarikh Ibn Khaldun 1:271).
+[^24]: Ibn Kathir, al-Bidaya wa-l-nihaya 4:386, efter Abu Dawud, an-Nasai och Ibn Maja.
+[^25]: Sahih al-Bukhari nr 3014 och 3015.
+[^26]: Malik, al-Muwatta, boken om jihad, Abu Bakrs ord till Yazid ibn Abi Sufyan.
+[^27]: an-Nawawi, al-Minhaj 12:48.
+[^28]: Sahih Muslim nr 1745; Ibn Qudama, al-Mughni 9:289–290.
+[^29]: Ibn Taymiyya, Majmuʿ al-fatawa 28:354; om gamla män och munkar även an-Nawawi, al-Minhaj 12:48, och Ibn Qudama, al-Mughni 9:311–312.
+[^30]: Ibn Qudama, al-Mughni 9:295–296.
+[^31]: Sahih al-Bukhari nr 3166.
+[^32]: Sahih al-Bukhari nr 6606.
+[^33]: Ibn Taymiyya, Majmuʿ al-fatawa 11:197.
+[^34]: Ibn Rajab, Jamiʿ al-ʿulum wa-l-hikam 1:489.
+[^35]: Sunan at-Tirmidhi nr 1621.
+[^36]: Ibn al-Qayyim, Rawdat al-muhibbin 1:478.
+[^37]: Ibn al-Qayyim, Zad al-maʿad 3:9.
+[^38]: Ibn al-Qayyim, Zad al-maʿad 3:6.
+[^39]: Emir Abdelkader, engelskspråkiga Wikipedia.
+[^40]: 1914 Ottoman jihad proclamation, engelskspråkiga Wikipedia.
+[^41]: Muhammad abd-al-Salam Faraj, engelskspråkiga Wikipedia.
+[^42]: Abdullah Azzam, Defence of the Muslim Lands.
+[^43]: Fatāwā of Osama bin Laden, engelskspråkiga Wikipedia.
+[^44]: Öppet brev till al-Baghdadi, avsnitt 8.
+[^45]: Terroristbrottslagen (2022:666), 4 och 6–10 §§.
+[^46]: Center mot våldsbejakande extremism, Terroristbrottslagen, februari 2026, s. 10–13; Svea hovrätt, mål B 3053-25.
+[^47]: SVT Nyheter, 26 juni 2026.
+[^48]: SVT Nyheter, 26 november 2023, efter Försvarshögskolan och Säkerhetspolisen.
+[^49]: SVT Nyheter, 22 oktober 2014, när förundersökningen lades ner.
+[^50]: SVT Nyheter, 7 juni 2018, om Stockholms tingsrätts dom.
+[^51]: SVT Nyheter, 15 december 2010.

@@ -1,114 +1,85 @@
 ---
 title: "Rättigheterna utan grund"
 publishedAt: "2025-09-29T12:00:00.000Z"
-wordCount: 1841
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1269
 qualityScore: 8.6
-description: "Varför har människan okränkbara rättigheter? När FN:s allmänna förklaring skrevs lät man frågan vara. Söderberg, Kant och Nietzsche ger var sitt svar, och Koranen ett helt annat."
+description: "Kvällen innan FN antog förklaringen om de mänskliga rättigheterna saknade en delegat något i texten. En jurist från Fergana hade skrivit ned det på 1100-talet."
 imageAlt: "En nyfödd sover inlindad i en vit filt i en genomskinlig sjukhusvagga, och en fars hand vilar lätt på barnets bröst. Morgonljus faller in i ränder genom en persienn."
 imageCaption: "Morgon på BB. Värdigheten fanns där före varje deklaration."
 category: "Rättvisa"
 ---
-När FN:s allmänna förklaring om de mänskliga rättigheterna skrevs 1948 kunde delegaterna enas om att människan har okränkbara rättigheter men inte om varför. Jacques Maritain (1882–1973), den katolske filosofen som deltog i arbetet, dolde inte motsägelsen: man enades om rättigheterna under förutsättning att ingen frågade på vilken grund de vilade.[^1]
+Kvällen den 9 december 1948 gick Nederländernas ombud van Roijen upp i talarstolen i Palais de Chaillot i Paris. Dagen därpå skulle FN:s generalförsamling rösta om den allmänna förklaringen om de mänskliga rättigheterna, och hans land tänkte rösta ja. Men han beklagade att texten teg om varifrån rättigheterna kom. Det var nästan, sade han, som att skilja en växt från dess rötter eller bygga ett hus och glömma grunden.[^1]
 
-Upplysningen hade förvisat Gud ur filosofin och lovat att förnuftet ensamt kunde bära det som teologin hade burit i tusen år. Människans okränkbara värdighet skulle bestå, men utan den grund som den hade vilat på.
+Ingen hade glömt den. Tredje utskottet, som beredde texten, hade ägnat flera dagar i oktober åt saken. I utkastet stod det att människorna "av naturen" är utrustade med förnuft och samvete, och Brasilien ville i stället skriva att de är skapade till Guds avbild. Den sovjetiske delegaten invände att de två formuleringarna låg lika långt från varandra som himmel och jord. Belgien föreslog att man skulle stryka orden "av naturen", som bara kunde leda till långa filosofiska diskussioner. Brasilien drog tillbaka sitt förslag, och med 26 röster mot 4 ströks naturen. Kinas delegat Chang hade förklarat vad man vann på det. De som tror på Gud kan ändå finna honom i artikelns inledning, sade han, och de som tror något annat kan också godta den.[^2]
 
-## Brottstyckena utan helheten
+På svenska lyder meningen: "De äro utrustade med förnuft och samvete och böra handla gentemot varandra i en anda av broderskap."[^3] Vem som har utrustat dem framgår inte. Filosofen Jacques Maritain berättade senare om ett möte i en av Unescos nationalkommissioner, där någon häpnade över att anhängare av så oförsonliga läror hade kunnat enas om samma lista. Ja, blev svaret, vi är överens om rättigheterna, på villkor att ingen frågar oss varför.[^4]
 
-Några rader i Hjalmar Söderbergs *Doktor Glas* sammanfattar den sekulära hållningen:
+Det var god diplomati, och utan den hade det knappast blivit någon förklaring. Svårigheten kommer när någon vill göra ett undantag.
 
-> Moral kommer af mores, seder; den hvilar helt och hållet på seden, bruket; den har ingen annan grund.[^2]
+## Kritcirkeln kring hönan
 
-För Söderberg var det en befrielse att moralen inte är något mer än konvention. Men om han har rätt har de mänskliga rättigheterna ingen annan auktoritet än den som den rådande enigheten ger dem, och enigheten skiftar.
+I Hjalmar Söderbergs roman är det doktor Glas som vill göra ett undantag. En natt i augusti går han av och an i sin våning och håller förhör med sig själv om pastor Gregorius, som tvingar sig på sin hustru och som Glas därför tänker döda. En röst i honom säger "jag vill" och en annan "jag vill icke". Den andra rösten frågar om moralen. Moralen är bara "den berömda kritcirkeln kring hönan", svarar den första, "den binder den som tror på den". Och en stund senare:
 
-Upplysningsfilosofin försökte finna en ny grund. Kant förankrade värdigheten i människans förnuft, men då är det oklart vad som gäller för den vars förnuft är outvecklat eller skadat och för den som ännu inte är född.[^3] Senare försökte Rawls klara sig utan gemensam grund genom *overlapping consensus*, där olika livsåskådningar kommer fram till samma slutsatser.[^4] Varför de gör det är en fråga som bara skjuts upp. Den mest obekväma slutsatsen drog Alasdair MacIntyre: vi har ärvt ett moraliskt ordförråd men glömt dess grammatik.[^5]
+> Och moral kommer af mores, seder; den hvilar helt och hållet på seden, bruket; den har ingen annan grund. Och att jag genom att döda den där prästen begår en handling som strider mot bruket behöfver du inte undervisa mig om.[^5]
 
-## Den medfödda riktningen
+Utan den sista meningen låter det som en lugn iakttagelse om etikens historia. Femton dagar senare bjuder Glas pastorn på ett av sina cyankaliumpiller vid en vattenbutik i Stockholm. När pastorn har svalt det kommer en poliskonstapel gående över torget, stannar, knäpper bort ett dammkorn från rocken och fortsätter sin rond.[^5]
 
-Det islamiska begreppet *fiṭrah* gör anspråk på att ge den grund som den sekulära filosofin inte har kunnat ge. I Koranen står det:
+Man kan tänka sig att makten är grunden i stället. Det gör furst Potemkin i Runebergs versberättelse *Nadeschda* från 1841. En parad har gått illa och han läxar upp den unge general Kutusoff, men felet är större än dålig exercis. Vilda läror från Genève har spritt sitt gift ända till Ryssland:
 
-> Vänd dig till den rena, ursprungliga tron, Guds skapelseplan enligt vilken Han skapade människan. Det finns ingen förändring i Guds skapelse. Detta är den rätta tron, men de flesta människor vet inte.[^6]
+> Man lär sig tala om ett mänskovärde,  
+> Som är ett annat än en mänsklig lydnad  
+> För maktens bud.[^6]
 
-*Fiṭrah*, människans medfödda moraliska och andliga riktning, är den ordning enligt vilken hon är skapad. Ibn Kathīr (ca. 1300–1373) förklarar att Gud har gjort alla sina skapelser lika i *fiṭrah*, den raka grundnaturen. Ingen föds i något annat tillstånd, och i det avseendet är det ingen skillnad på människor. Profeten Muḥammad ﷺ sade: "Varje barn föds i rätt tillstånd (*fiṭrah*), men dess föräldrar gör det till jude, kristen eller magier."[^7]
+Potemkin tycker att det är ett sjukdomstecken. Har rättigheterna inget annat bakom sig än att 48 regeringar röstade för dem en decemberkväll i Paris är det svårt att säga emot honom.
 
-Nutida utvecklingspsykologi stöder bilden. Spädbarn föredrar den som hjälper framför den som hindrar redan innan språk och kultur har format dem.[^8] Också bland dem som samhället trycker ned finns moralen kvar. August Blanche skrev: "Där finns heder och samvete även bland dem som samhället förkastar."[^9]
+## Ansvarets bördor
 
-*Fiṭrah* är inget argument för att människan bör vara moralisk. Begreppet säger att moralen redan är inskriven i skapelsens ordning.
+I utskottet hade van Roijens landsman Beaufort, som var dominikan, försökt med ett argument. Människan har skyldigheter mot sin Skapare, sina medmänniskor och samhället, sade han den 29 november, och det är just för att hon ska kunna fullgöra dem som hon har okränkbara rättigheter. Han såg att majoriteten var emot honom och begärde ingen omröstning.[^7]
 
-Koranen knyter detta till ett ursprungligt förbund:
+Ungefär sjuhundrafemtio år tidigare hade samma argument skrivits ned på arabiska. Al-Marghīnānī (d. 1197), en hanafitisk jurist från Ferganadalen, behandlar i handboken *al-Hidāya* fallet med en man som har blivit muslim i fiendens land och dödats där av en annan muslim. Juristerna var oense om vad dråparen då skulle betala. Enligt al-Shāfiʿī var det mannens islam som gjorde hans liv okränkbart. Al-Marghīnānī skiljer på skadestånd och synd. Skadeståndet är en fråga om var mannen befann sig. Men det skydd som gör det till en synd att döda honom har han som människa, "eftersom människan är skapad till att bära ansvarets bördor, och hon kan bara fullgöra dem om det är förbjudet att angripa henne".[^8]
 
-> Och minns att din Herre tog fram alla Adams barns avkomlingar ur ryggen på dem och lät dem vittna om sig själva. "Är Jag inte er Herre?" De sade: "Jo, vi vittnar!"[^10]
+I kapitlet om köp frågar han varför man inte får sälja människohår. Svaret är kortare: människan är hedrad och ingen bruksvara.[^9]
 
-Genom förbundet, *mīthāq*, är *fiṭrah* mer än en beskrivning av människan. Den förpliktar henne också. Humes giljotin, invändningen att man inte kan sluta sig från hur människan är till vad hon bör göra, förutsätter att den mänskliga naturen är ett blott faktum. I Koranen är den ett löfte, för människan är skapad för att känna Gud och vittna om sanningen. Ibn Qayyim al-Jawziyyah (1292–1350) skriver att hjärtat bär på en längtan efter sin Herre som ingenting annat kan stilla, "ty det är skapat för Honom".[^11] Plikten har inte lagts till i efterhand utan hör till människan så som seendet hör till ögat.
+Det här är ett svar på frågan varför, och det leder inte till riktigt samma lista som den från 1948. När förklaringen antogs lade Saudiarabien ned sin röst. Egyptens ombud Raafat röstade ja men anmälde först förbehåll på två punkter, giftermål mellan muslimska kvinnor och män av annan tro och rätten att byta religion. Han kunde ha låtit bli att säga något, förklarade han, men hans land tänkte tillämpa texten i all ärlighet.[^10] Kommer rättigheterna från Gud är det inte FN:s tredje utskott som avgör hur långt de räcker.
 
-Mot detta kan man invända att den klassiska islamiska rättstraditionen inskränkte vissa av de rättigheter som den allmänna förklaringen bekräftar. Hur går det ihop med att *fiṭrah* är grunden för universella rättigheter? Spänningen finns, men den gäller tillämpningen, hur juristerna tolkade *fiṭrah* i sina rättsordningar, och inte principen. Ibn Kathīr återger en profettradition om hur Profeten ﷺ efter ett fälttåg fördömde dem som hade angripit fiendens barn. När en man invände att de var barn till avgudadyrkare svarade han: "De bästa bland er är barn till avgudadyrkare! Ingen själ föds utan att den föds i *fiṭrah*." Som universell grund kan *fiṭrah* ställa krav som går utöver varje historisk rättsordning, också den islamiska. Det följer av argumentet och är ingen svaghet i det.
+## Någon eller något
 
-## Rädslan att undgå upptäckt
+Man kan naturligtvis försvara människor hela livet utan att veta vem som har gett dem deras rätt. Dag Hammarskjöld blev FN:s generalsekreterare 1953. Pingsten 1961, några månader innan han omkom, skrev han i sina anteckningar om en fråga som han en gång hade fått. Han visste inte vem "eller vad" som hade ställt den och mindes inte heller att han hade svarat:
 
-Människor lever som om det fanns en moralisk ordning, även när de inte kan säga vad den grundar sig på. De låter bli det orättfärdiga också när ingen ser dem, och de kan känna skuld för en tanke som ingen har hört. Den sekulära moralfilosofin kan bara konstatera detta, medan begreppet *fiṭrah* ger det ett namn. En biologisk förklaring kan beskriva benägenheten men inte det drag av svek som finns i skulden.
+> Men en gång svarade jag ja till någon – eller något. Från den stunden härrör vissheten att tillvaron är meningsfylld och att mitt liv därför, i underkastelse, har ett mål.[^11]
 
-Hjalmar Bergman (1883–1931) skriver om samvetet i *Eros' begravning*:
+Några rader längre ned talar han om "evangeliets hjälte", så riktningen går att ana. För en muslim är det inte konstigt att ett sådant svar kan komma före kunskapen om vem som frågade. Koranen talar om den tro "som Gud vid skapelsen lade ned som en naturens norm i människan".[^12] Ordet är *fiṭrah*, och Ibn Kathīr (d. 1373) skriver att Gud har gett den lika åt alla. Ingen föds i något annat tillstånd.[^13] Då fanns den också hos doktor Glas, och kanske var det den som sade "jag vill icke".
 
-> Medgiv att samvetet är en besynnerlig inrättning! Somliga ense, att samvetet är rädsla för straff, men det tror jag inte mycket på. Snarare är det rädsla att undgå upptäckt.[^12]
+## Efter Ḥunayn
 
-Den som är rädd att undgå upptäckt längtar efter att bli sedd och genomskådad. Om människan bara är materia, varifrån kommer då driften att ställas inför ett vittne?
+Profeten ﷺ använde ordet *fiṭrah* efter ett slag där också barn hade dödats. Vid Ḥunayn år 630 hade han skickat ut en styrka, och det var den som hade gjort det. När männen kom tillbaka frågade han vad som hade fått dem att göra det. De var ju bara barn till avgudadyrkare, svarade de.
 
-Enligt Ibn Qayyim består människans fullkomlighet i att kunna skilja sanning från lögn och välja sanningen.[^13] Uppfostran, kultur och vanor kan fördunkla den förmågan men inte utplåna den, för den tillhör skapelsen och inte den enskilde.
+"Är de bästa bland er något annat än barn till avgudadyrkare?" sade han. "Vid Honom som har Muḥammads själ i Sin hand, ingen själ föds utan att den föds i *fiṭrah*, och så är det tills dess egen tunga talar för den." I en annan version säger han dessutom två gånger: "Döda inte barn."[^14]
 
-Erik Gustaf Geijer (1783–1847) gjorde personligheten till samhällets början och slut:
+De flesta av männen hade själva haft föräldrar som tillbad avgudar. I Paris klagade Iraks delegat på att det inte gick att avgöra om artikel 1 slog fast ett faktum eller en rättighet.[^2] I Profetens ﷺ svar är faktumet skälet. Så är barnen födda, och därför får de inte dödas.
 
-> Personligheten med dess rätt är både det första och det sista i samhället; att den utgör grunden för rättigheter, lärer ej kunna nekas.[^14]
+Al-Ḥasan al-Baṣrī (d. 728) förde berättelsen vidare. När han hade kommit till slutet lade han till: "Vid Gud, det har Gud sagt i Sin bok", och läste versen där Gud ställer en fråga till Adams söner:
 
-Runeberg skilde människovärdet från lydnaden mot makten:
+> […] "Är Jag inte er Herre?" [Då] svarar de: "Jo, vi vittnar [att Du är vår Herre]!"[^15]
 
-> Man lär sig tala om ett mänskovärde, som är ett annat än en mänsklig lydnad för maktens bud.[^15]
-
-Med *fiṭrah* går det att säga varifrån rätten kommer. Personligheten har den därför att den bär ett gudomligt vittnesbörd.
-
-I *Vägmärken* skriver Dag Hammarskjöld om något liknande, utan att säga vem han svarade:
-
-> Jag vet ej vem – eller vad – som ställde frågan. Jag vet ej när den ställdes. Jag minns ej att jag svarade. Men en gång svarade jag ja till någon – eller något. Från den stunden härrör vissheten att tillvaron är meningsfylld och att mitt liv därför, i underkastelse, har ett mål.[^16]
-
-Som i Koranens förbund kommer svaret före medvetenheten om frågan, och hela livet bygger sedan på detta ja. Hammarskjöld ledde den organisation vars förklaring inte kunde säga vad rättigheterna grundar sig på, och ändå vittnade han om det. Det visar att *fiṭrah* verkar vare sig den erkänns eller inte. I Pär Lagerkvists *Aftonland* är längtan äldre än den som längtar: "Min längtan är inte min. Den är gammal så som stjärnorna."[^17]
-
-## Det tysta lånet
-
-Det moderna rättighetsspråket lever på ett lån som det inte erkänner. Varje människa har en okränkbar värdighet, tortyr är fel oavsett omständigheterna och barn har rättigheter vilken stat de än föds i. Det är absoluta anspråk. Varifrån de kommer kan språket inte redovisa utan att i tysthet förutsätta en sådan grund som det officiellt har avvisat.
-
-Habermas har halvvägs erkänt skulden. Det sekulära samhället bör enligt honom översätta religiösa moraliska insikter till argument som är begripliga för alla.[^18] Men en översättning förutsätter ett original, och om originalet är oumbärligt är det därifrån kraften kommer.
-
-Nietzsche var ärligare. Han insåg att moralen måste omvärderas från grunden om Gud är borta, och att gott och ont då är maktmedel.[^19] De flesta moderna tänkare vill ha Nietzsches förutsättning men slippa hans slutsats. De vill behålla rättigheterna utan att betala för dem.
-
-## Frågan som inte fick ställas
-
-Den stora uppgiften inom den politiska moralen var enligt Ellen Key:
-
-> Att rädda de enskilda samvetenas verkningsförmåga – men ändå för de stora stunderna bevara det samfällda samvetets makt.[^20]
-
-Hon sökte en moral som var stark nog att binda samvetena utan att krossa dem, men någon fast grund för den fann hon aldrig.
-
-Enligt Koranen har människan rättigheter därför att hon är skapad med en natur som vittnar om sin Skapare. Hennes värdighet bygger inte på avtal eller röstetal. Den skrevs in i henne före både kultur och språk, i den stund då hennes själ svarade ja.
-
-Frågan som delegaterna 1948 kom överens om att inte ställa finns kvar. Den som inte godtar Koranens världsbild kan ändå gå tillbaka till Söderbergs rader och fråga varför moralen, om den bara vilar på sed och bruk, inte beter sig så.
+Al-Ḥasan hade hört alltsammans av al-Aswad ibn Sarīʿ, som var med i fält den dagen och som sedan blev den förste berättaren i Basras stora moské.[^16]
 
 ---
 
-[^1]: Jacques Maritain, introduktion till *Human Rights: Comments and Interpretations*, UNESCO, 1948. Se även Mary Ann Glendon, *A World Made New: Eleanor Roosevelt and the Universal Declaration of Human Rights*, Random House, 2001.
-[^2]: Hjalmar Söderberg, *Doktor Glas*, Albert Bonniers Förlag, 1905.
-[^3]: Immanuel Kant, *Grundläggning av sedernas metafysik* (*Grundlegung zur Metaphysik der Sitten*), 1785, andra avsnittet.
-[^4]: John Rawls, *Political Liberalism*, Columbia University Press, 1993, föreläsning IV.
-[^5]: Alasdair MacIntyre, *After Virtue: A Study in Moral Theory*, University of Notre Dame Press, 1981, kap. 1–5.
-[^6]: Koranen, al-Rūm 30:30.
-[^7]: Ṣaḥīḥ al-Bukhārī, nr 1358; Ṣaḥīḥ Muslim, nr 2658.
-[^8]: J. Kiley Hamlin, Karen Wynn & Paul Bloom, "Social evaluation by preverbal infants", *Nature* 450, 2007, s. 557–559; Paul Bloom, *Just Babies: The Origins of Good and Evil*, Crown, 2013.
-[^9]: August Blanche, *Sonen af söder och nord*, Albert Bonniers Förlag, 1851.
-[^10]: Koranen, al-Aʿrāf 7:172.
-[^11]: Ibn Qayyim al-Jawziyyah, *al-Wābil al-Ṣayyib min al-Kalim al-Ṭayyib*.
-[^12]: Hjalmar Bergman, *Eros' begravning*, Albert Bonniers Förlag, 1922.
-[^13]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ*.
-[^14]: Erik Gustaf Geijer, *Samlade skrifter*.
-[^15]: Johan Ludvig Runeberg, samlade verk.
-[^16]: Dag Hammarskjöld, *Vägmärken*, Albert Bonniers Förlag, 1963.
-[^17]: Pär Lagerkvist, *Aftonland*, Albert Bonniers Förlag, 1953.
-[^18]: Jürgen Habermas, "Religion in the Public Sphere", *European Journal of Philosophy* 14:1, 2006.
-[^19]: Friedrich Nietzsche, *Zur Genealogie der Moral*, 1887, första avhandlingen.
-[^20]: Ellen Key, *Lifslinjer, Första delen*, Albert Bonniers Förlag, 1903.
+[^1]: FN:s generalförsamling, protokoll från det 180:e plenarmötet, 9 december 1948, s. 873–874. Protokollen återger inläggen i sammandrag.
+[^2]: FN:s generalförsamling, tredje utskottet, protokoll från mötena 96–99 (A/C.3/SR.96–99), 7–11 oktober 1948, s. 96–124. Brasiliens förslag har nummer A/C.3/215.
+[^3]: Den allmänna förklaringen om de mänskliga rättigheterna, artikel 1, i den äldre officiella svenska översättningen.
+[^4]: Jacques Maritain, *Man and the State*, University of Chicago Press, 1951, kapitlet om människans rättigheter.
+[^5]: Hjalmar Söderberg, *Doktor Glas* (1905), anteckningarna för den 7 och den 22 augusti.
+[^6]: Johan Ludvig Runeberg, *Nadeschda* (1841), sjunde sången, efter *Samlade arbeten* II, 1903. Raderna är Potemkins och inte Runebergs egen mening.
+[^7]: FN:s generalförsamling, tredje utskottet, protokoll från mötena 164 och 166 (A/C.3/SR.164 och 166), 29–30 november 1948, s. 755–756 och 776–777.
+[^8]: al-Marghīnānī, *al-Hidāya*, 2:397–398.
+[^9]: al-Marghīnānī, *al-Hidāya*, 3:46. Hanafiterna motiverar förbudet med människans värdighet; jämför Koranen, al-Isrāʾ 17:70.
+[^10]: FN:s generalförsamling, protokoll från det 183:e plenarmötet, 10 december 1948, s. 912–913 och 933.
+[^11]: Dag Hammarskjöld, *Vägmärken*, Albert Bonniers förlag, 1963, anteckningen för pingstdagen 1961.
+[^12]: Koranen, al-Rūm 30:30.
+[^13]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, 6:313–314.
+[^14]: *Musnad Aḥmad*, nr 15588, 15589 och 16303. Förbudet att döda kvinnor och barn i krig står också i Ṣaḥīḥ Muslim, nr 1744, och al-Nawawī skriver i *al-Minhāj* (12:48) att de lärda är eniga om det så länge de inte deltar i striden.
+[^15]: Koranen, al-Aʿrāf 7:172.
+[^16]: *Musnad Aḥmad*, nr 16303. Al-Ḥasans tillägg återges av Ibn Kathīr, 3:500–501, efter al-Ṭabarī.

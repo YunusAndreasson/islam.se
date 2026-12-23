@@ -3,7 +3,7 @@ title: "Hur blir man muslim? Shahada steg för steg"
 question: "Hur blir man muslim?"
 description: "Du blir muslim när du uttalar trosbekännelsen och menar det du säger. Du kan göra det på egen hand utan vittnen."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "hur blir man muslim"
   - "konvertera till islam"
@@ -14,64 +14,73 @@ keywords:
   - "konvertit islam"
 faq:
   - q: "Måste man säga shahada på arabiska?"
-    a: "Arabiska är det traditionella och rekommenderade, men det avgörande är att man förstår och menar orden. Den som inte kan uttala dem på arabiska får säga dem på sitt eget språk."
+    a: "Nej, orden gäller också på svenska. De flesta säger dem på arabiska, gärna med hjälp av någon som kan uttalet, och lär sig dem utantill eftersom de ingår i bönen."
   - q: "Behöver man vittnen eller ett intyg för att bli muslim?"
-    a: "Nej. Inga vittnen, inget intyg och ingen anmälan krävs – shahada gäller mellan människan och Gud. Vittnen kan ändå ge stöd och underlätta praktiska ärenden."
+    a: "Nej, inte för att bekännelsen ska gälla. Ett intyg från en moské kan ändå behövas i praktiska ärenden, till exempel när man söker visum för vallfärden."
   - q: "Måste man byta namn när man blir muslim?"
-    a: "Nej, namnbyte krävs inte. Man behåller sitt namn, så länge det inte syftar på en avgud eller har en direkt stötande betydelse."
+    a: "Nej. Muhammed bad människor att byta namn bara när namnet betydde något olämpligt, till exempel att man var slav åt en sten. Vanliga svenska namn går bra."
   - q: "Är det obligatoriskt att göra ghusl efter shahada?"
-    a: "Ghusl är starkt rekommenderat och hör till profetens sunna, men det är inte ett villkor för att man ska räknas som muslim. Bekännelsen i hjärtat är det avgörande."
+    a: "Rättsskolorna har olika svar. Enligt malikiter och de flesta hanbaliter är det en plikt, enligt hanafiter och shafiiter är det rekommenderat. Man är muslim redan innan man har tvättat sig."
   - q: "Förlåts ens tidigare synder när man konverterar?"
-    a: "Ja. Profeten sade att islam utplånar det som föregick det (Sahīh Muslim 121); en ny muslim får börja om från början."
+    a: "Ja. Muhammed sade att islam utplånar det som var före (Sahīh Muslim 121). Det goda som man har gjort tidigare räknas däremot fortfarande (Sahīh Muslim 123)."
 sources:
   - name: "Koranen 3:19"
     url: "https://quran.com/3/19?translations=48"
-  - name: "Koranen 2:208"
-    url: "https://quran.com/2/208?translations=48"
-  - name: "Sahīh al-Bukhārī 1"
-    url: "https://sunnah.com/bukhari:1"
-  - name: "Sahīh Muslim 121"
+  - name: "Sahīh Muslim 121 och 123"
     url: "https://sunnah.com/muslim:121"
+  - name: "an-Nawawi, al-Minhāj (kommentar till Sahīh Muslim) 1:149 och 2:140"
+  - name: "an-Nawawi, al-Majmūʿ 2:171"
+  - name: "Ibn Qudāma, al-Mughnī 1:152"
+  - name: "Ibn al-Qayyim, Tuhfat al-mawdūd, s. 113"
   - name: "al-ibadah.com – Trosbekännelsen"
     url: "https://al-ibadah.com/troslara/trosbekannelsen"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Hur man blir muslim"
     url: "https://islamqa.info/en/answers/11819"
-  - name: "Wikipedia – Islam i Sverige"
-    url: "https://sv.wikipedia.org/wiki/Islam_i_Sverige"
+  - name: "Simon Sorgenfrei, Islam i Sverige – de första 1300 åren"
+  - name: "Jonas Otterbeck, Islam på svenska (2000)"
 related:
   - "trosbekannelsen-shahada"
   - "vad-ar-ghusl"
   - "sa-ber-man-steg-for-steg"
 ---
 
-**Man blir muslim genom att uppriktigt uttala trosbekännelsen, *shahāda*, och mena orden av hela sitt hjärta: "Jag vittnar om att ingen har rätt att dyrkas utom Gud, och jag vittnar om att Muhammed är Guds sändebud".** Mer än så krävs inte, varken ceremoni, vittnen eller intyg.
+**Man blir muslim genom att säga trosbekännelsen, *shahada*, och mena det: "Jag vittnar om att ingen har rätt att dyrkas utom Gud, och jag vittnar om att Muhammed är Guds sändebud".** Det går bra att göra det ensam hemma, utan vittnen.
 
 ## Vad krävs egentligen för att bli muslim?
 
-Det enda villkoret för att bli muslim är att man bekänner *shahāda* med förståelse och övertygelse. På arabiska lyder den *ash-hadu allā ilāha illā Allāh, wa ash-hadu anna Muhammadan rasūl Allāh*. Många tror felaktigt att man måste anmäla sig hos en lärd, registrera sig hos en myndighet eller få ett diplom, men enligt Muhammad Sālih al-Munajjid krävs inget av detta. Trosbekännelsen är ett vittnesbörd mellan människan och Gud. Att uttala den i en moské eller inför vittnen kan skapa gemenskap och underlätta praktiska ärenden som vallfärd, men det är aldrig ett krav för att den ska gälla. Man behöver inte heller tillhöra ett visst folk eller klara något prov; islam står öppen för alla.
+På arabiska lyder orden *ash-hadu allā ilāha illā Allāh, wa ash-hadu anna Muhammadan rasūl Allāh*. Man kan också säga dem på svenska. En av 1200-talets främsta rättslärda, an-Nawawi, ansåg att bekännelsen gäller på vilket språk som helst, till och med för en människa som kan arabiska.
+
+Ingen lärd eller myndighet behöver godkänna konversionen. Många väljer ändå att säga orden i en moské. Där får de hjälp med uttalet och träffar folk som kan svara på frågor, och moskén kan skriva ett intyg. Ett sådant behövs inte inför Gud, men det kan behövas för den som söker visum till [vallfärden](/svar/vad-ar-hajj/), eftersom bara muslimer släpps in i Mecka.
 
 ## Vad betyder shahada och vad innebär orden?
 
-*Shahāda* består av två led, och båda måste bekräftas. Det första, *lā ilāha illā Allāh* ("ingen gud utom Gud"), är kärnan i *tawhīd*, tron på Guds absoluta enhet. Meningen är både en förnekelse och en bekräftelse: den avvisar *shirk* (avgudadyrkan), all dyrkan av något annat än Skaparen, och riktar all tillbedjan till Gud ensam. Det andra ledet, att Muhammed är Guds sändebud, innebär att man tar emot hans budskap som vägledning och följer hans väg framför varje annan. Att bli muslim är alltså främst att underkasta hela sitt liv Guds vilja. Ordet *islām* betyder underkastelse. Koranen sammanfattar det:
+Med de första orden säger man att man tror på [en enda Gud](/svar/vad-ar-tawhid/) och inte ber till någon annan, vare sig en människa, ett helgon eller en bild. Med de följande säger man att Muhammed var sänd av Gud och att man vill leva som han lärde. Han lärde att också Abraham, Mose och Jesus var profeter, och en muslim tror på dem alla.
+
+Ordet *islam* betyder att överlämna sig åt Gud. I Bernströms svenska översättning av Koranen är det återgivet så här:
 
 > För Gud är [den sanna] religionen underkastelse under Hans vilja
 > — Koranen 3:19
 
 ## Räcker det att bara säga orden?
 
-Nej. Att rabbla bekännelsen utan tro gör ingen till muslim. Det avgörande är övertygelsen i hjärtat. De klassiska lärda (*ahl as-sunna*) räknar upp flera villkor för att *shahāda* ska vara giltig, bland dem kunskap om vad orden betyder, full visshet utan tvivel, uppriktig avsikt och kärlek till det man bekänner. Koranen skiljer själv mellan yttre underkastelse (*islām*) och verklig tro i hjärtat (*īmān*). Profeten Muhammed sade: "Handlingarna bedöms efter avsikterna" (Sahīh al-Bukhārī 1). Utan ärlig avsikt är orden tomma. Man måste därför mena bekännelsen, förstå den och vara beredd att leva efter den. En *shahāda* som uttalas på skämt, under tvång eller utan en tanke på dess innebörd förändrar ingenting.
+Man måste mena vad man säger. En skådespelare som säger dem i en film har inte blivit muslim, och inte heller en människa som någon har tvingat. Man ska veta vad orden betyder, tro att de är sanna och ha för avsikt att leva efter dem. Däremot behöver man inte kunna mycket om islam, och ingen annan kan avgöra om man är tillräckligt säker.
 
 ## Vad gör man direkt efter att man blivit muslim?
 
-Efter bekännelsen följer några steg som inte är villkor för att den ska gälla. Det första är *ghusl*, den fullständiga tvagningen av hela kroppen. Därefter lär man sig den lilla tvagningen (*wudūʾ*) och hur man förrättar de fem dagliga bönerna (*salāt*), den pelare som kommer närmast efter trosbekännelsen. Man tar avstånd från *shirk* och från det som är förbjudet (*harām*) och tillägnar sig islams grunder steg för steg. Ingen förväntar sig att allt ska sitta på en gång. Kunskapen växer med tiden, och det räcker att börja där man står. Bekännelsen gör människan till muslim på ett ögonblick, men att lära sig leva som muslim tar hela livet.
+Först brukar man tvätta hela kroppen, vilket kallas [*ghusl*](/svar/vad-ar-ghusl/). Malikiter och de flesta hanbaliter räknar det som en plikt för den som har blivit muslim, medan hanafiter och shafiiter rekommenderar det. En vanlig dusch räcker, om man har avsikten att det ska vara ghusl.
+
+Sedan lär man sig bönen, som är en plikt fem gånger om dagen. Före bönen tvättar man händer, ansikte, armar och fötter och stryker med blöta händer över håret. Att lära sig orden på arabiska tar några veckor för de flesta, och under tiden ber man så gott man kan. Fläskkött och alkohol slutar man med. Fastan börjar man med när nästa ramadan kommer.
+
+Man får behålla sitt namn. Muhammed gav en man som hette "Stenens slav" ett nytt namn, men de flesta som blev muslimer hette samma sak efteråt som förut.
 
 ## Förlåts tidigare synder när man blir muslim?
 
-Ja, och det är ett av islams mest tröstande löften till den som konverterar. När följeslagaren ʿAmr ibn al-ʿĀs ville bli muslim på villkor att hans tidigare synder förläts, svarade profeten att "islam utplånar det som föregick det" (Sahīh Muslim 121). För den nya muslimen stryks alltså de gamla synderna. Koranen uppmanar de troende att gå in i islam helhjärtat:
+ʿAmr ibn al-ʿĀs hade länge varit en av Muhammeds motståndare. Till slut kom han för att bli muslim. Muhammed räckte fram handen, men ʿAmr drog tillbaka sin. Han ville ställa ett villkor, sade han, och det var att bli förlåten. "Vet du inte att islam utplånar det som var före?" svarade Muhammed.
 
-> Troende! Ge er hän åt Gud i hel och full underkastelse [under Hans vilja]
-> — Koranen 2:208
+En annan nybliven muslim, Hakim ibn Hizam, undrade över det goda han hade gjort tidigare. Han hade frigett slavar och gett till fattiga. Skulle han få något för det? "Du blev muslim med det goda som du redan har gjort", fick han till svar. Hans goda gärningar räknades honom alltså till godo.
 
 ## Hur många svenska konvertiter finns det?
 
-Sverige för ingen officiell statistik över religiös tillhörighet, så alla siffror är uppskattningar. Forskning och sammanställningar om islam i Sverige brukar ange antalet svenska konvertiter till några tusen, ofta 5 000, bland landets flera hundra tusen muslimer. Konvertiter har funnits här sedan åtminstone 1950-talet. Det har aldrig krävts någon viss bakgrund eller något visst modersmål. Mohammed Knut Bernström, som översatte Koranen till svenska och vars tolkning har godkänts av al-Azhar, var själv konvertit.
+Ingen vet säkert, eftersom Sverige inte för statistik över vad folk tror på. På 1990-talet uppskattade forskaren Åke Sander antalet till två till tre tusen, medan muslimska ledare talade om upp till fem eller sex tusen. Nyare siffror som går att lita på saknas.
+
+Johan Hjulhammar, som hade varit kommendant i holländarnas Batavia, det nuvarande Jakarta, blev muslim i det osmanska riket redan i slutet av 1600-talet. Konstnären Ivan Aguéli från Sala bytte tro i Egypten 1897, och Mohammed Knut Bernström, som har översatt Koranen till svenska, var diplomat innan han blev muslim.

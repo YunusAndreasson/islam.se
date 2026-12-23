@@ -1,89 +1,67 @@
 ---
 title: "Vem ser till att vi har mat?"
 publishedAt: "2025-12-22T12:00:00.000Z"
-wordCount: 1720
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 953
 qualityScore: 8.6
-description: "Under kalla kriget hade Sverige beredskapslager för månader av isolering. I dag är de avvecklade, och ingen myndighet har ett utpekat ansvar för maten i en kris. Koranens berättelse om Josef och Ibn Taymiyyahs rättslära ger staten det ansvaret."
+description: "Josef bad själv att få sköta Egyptens förråd. I norra Sverige har staten åter lagt upp vete för en kris, men där finns ingen industriell kvarn som kan mala det."
 category: "Samhälle"
 ---
-Stockholm har mat för tre dagar. Sedan är hyllorna tomma och kylkedjan bruten, och invånarna får klara sig på det de har i skafferiet.
+Helt vete behöver koka i 65 minuter om vattnet stormkokar och i 90 om det bara sjuder. Livsmedelsverkets provkök har prövat, och resultatet blev "ett ätbart korn med visst tuggmotstånd".[^1]
 
-Uppgiften kommer från en myndighet. MSB konstaterade 2025 att svensk krisberedskap är "otillräcklig" och att landet behöver 32 miljarder kronor om året för att nå en rimlig nivå.[^1] Under kalla kriget hade Sverige beredskapslager för månader av isolering och en självförsörjningsgrad på nära hundra procent. I dag finns inte ens en myndighet med utpekat ansvar för livsmedelsförsörjningen i en kris.[^2] Självförsörjningen har halverats, lagren är avvecklade och ansvaret är utspritt.
+Försöket hade en praktisk orsak. Sedan juni 2026 har staten beredskapslager av vete i Norrbotten, Västerbotten, Jämtland och Västernorrland. Det är den första mat som staten har lagt upp på ett kvarts sekel.[^2] I de fyra länen finns ingen industriell kvarn som kan mala vetet.[^1]
 
-Vem som skulle se till att folket hade mat var en fråga redan för mer än tre tusen år sedan, vid Nilens stränder.
+## Kaffe för försvarsviljan
 
-## Förrådshusens förvaltare
+Den 1 juli 2026 fick Sverige åter en lag om beredskapslager av mat. Staten ska äga varorna, och regeringen bestämmer vad som ska lagras, hur mycket och var. Jordbruksverket har hand om spannmålen och Livsmedelsverket om det som kommer senare i kedjan.[^3] Hur mycket vete som ligger i norr får man inte veta, men för hela landet är målet tre till sex månaders förbrukning.[^2] Lagen talar också om livsmedel "som har avgörande betydelse för försvarsviljan". Därmed menas sådant som ingen behöver för att överleva men som folk har svårt att försvara landet utan. "Ett exempel kan vara kaffe", står det i propositionen.[^4]
 
-I sura *Yūsuf* tolkar Josef den egyptiske kungens dröm om sju feta kor som slukas av sju magra, en dröm som ingen av hovets rådgivare förstår:
+## Otröskat
 
-> Ni skall under sju år få odla som vanligt. Det ni skördar bör ni sedan lämna i sina ax, utom lite grann som ni kan ha att äta.[^3]
+I Koranen börjar ett liknande projekt i ett fängelse. Kungen av Egypten hade drömt om sju magra kor som åt upp sju feta, och hans rådgivare kunde inte säga vad det betydde.[^5] Det kunde en av fångarna, profeten Josef. Kungens budbärare fick en tydning med sig tillbaka, och dessutom en arbetsinstruktion:
 
-Sedan ber Josef själv om uppdraget: "Gör mig ansvarig för landets förrådshus; jag är sannerligen en kunnig förvaltare."[^4] Ordet han använder om sig själv, *ḥāfiẓ*, betyder både den som bevarar och den som håller räkning. Det är en väktare som går genom förrådshuset varje dag, känner på säckarna och räknar vad som finns kvar. Ibn Kathīr (ca. 1300–1373) citerar Shayba ibn Naʿāma, som förtydligar: "*ḥafīẓ* – väktare över det som anförtrotts mig; *ʿalīm* – kunnig om torråren."
+> Ni skall så som ni brukar under sju år men lämna allt det ni skördar otröskat utom en mindre mängd, som ni använder till föda.[^6]
 
-Av Josefs svar går det att utläsa en modell med samlade lager, ransonering under de goda åren och statlig kontroll över fördelningen. Den som ser överflödet utan att lägga undan för kommande brist sviker sitt uppdrag.
+Otröskat vete sitter kvar i axet. Då går det inte mal i det och det håller längre, förklarar korankommentatorn al-Qurṭubī (d. 1273), och tillägger att det är så man gör i Egypten.[^7]
 
-Koranen avslutar episoden med orden: "På så vis etablerade Vi Josef i landet och han kunde slå sig ned var än han behagade."[^5]
+När kungen sedan ville knyta Josef till sig svarade Josef med att be om ett arbete: "Anförtro mig tillsynen över landets förrådshus; jag kommer att vara en god och kunnig förvaltare."[^8] Det gav de lärda något att tänka på. Profeten Muhammed ﷺ hade ju avrått sina följeslagare från att söka ämbeten, och han ville inte ge dem till folk som bad om dem. Al-Qurṭubī svarar att Josef visste att ingen annan i landet kunde sköta saken, och att det då var hans plikt att be om uppdraget. Al-Qurṭubī har också lagt märke till vad Josef lät bli att säga. Josef nämnde varken sin släkt, fast han härstammade från Abraham, eller sitt utseende, som var omtalat. Han sade att han var pålitlig och att han kunde det här.[^9]
 
-## När staten får tvinga fram försäljning
+## Arton hammarkvarnar
 
-Hos den rättslärde Ibn Taymiyyah (1263–1328) har Josefs grundsats blivit juridik. I *al-Ḥisbah fī al-Islām* driver han en tes som provocerar än i dag: om någon hamstrar mat medan folket svälter har staten rätt att tvinga fram försäljning till marknadspris.[^6]
+Under hela efterkrigstiden lagrade den svenska staten brödsäd, gula ärtor, socker och kaffe. Ett tag räknade man med att lagren skulle räcka i två månader.[^10] I Norrlands inland byggdes magasin längs järnvägarna, och till dem köptes arton hammarkvarnar som gick att driva med en traktor om strömmen försvann. År 1994 fanns det drygt sjuttio lager i Norrland.[^11]
 
-Han bemötte själv den uppenbara invändningen, hadithen där Profeten ﷺ vägrar att sätta priser.[^7] Den gäller ett läge där ingen vägrade att sälja och ingen medvetet drev upp priserna. När handelsmän avsiktligt håller tillbaka varor under en bristperiod gäller i stället plikten att skydda allmänintresset.[^8] Den som i nödtid monopoliserar livsnödvändigheter "påtvingar människor den svårighet och trångmål som är förbjuden".[^9]
+Skälen till att lagren avskaffades var inte dumma. De kostade ungefär 175 miljoner kronor om året, kalla kriget var slut, och som medlem i EU räknade Sverige med att kunna köpa mat utomlands även i en kris. År 2001 var allt sålt. Det gav 1,1 miljarder till statskassan.[^10]
 
-Att mätta den hungrige är, skriver han i *al-Īmān*, "en kollektiv skyldighet enligt alla muslimska lärda".[^10] En sådan plikt, *farḍ ʿalā al-kifāyah*, åligger samhället som helhet. Om ingen fullgör den bär alla skulden.
+Men redan medan lagren fanns var det något som fattades. År 1990 konstaterade Jordbruksnämnden att det inte var klarlagt vem som i en kris hade ansvaret för de norrländska kvarnarna, och inte heller vem som kunde hantera dem.[^11] Ansvar och kunnande var precis vad Josef hade erbjudit.
 
-Sjuhundra år senare kom Amartya Sen fram till samma sak på empirisk väg: svält orsakas inte av absolut brist utan av att fördelningen bryter samman.[^11] Sen stödde sig på Bengalens hungersnöd och årtionden av fältdata, Ibn Taymiyyah på läran om vilka plikter ett samhälle har.
+## Bondens betalning
 
-## Avvecklingens ordning
+Människor måste ha mat, skriver Ibn Taymiyya (1263–1328) i sin bok om marknadstillsynen, och antingen hämtas den utifrån eller så odlas den hemma. Därför räknar han, liksom al-Ghazālī före honom, jordbruket till samma sorts plikter som att begrava de döda. Det räcker att några gör det, men någon måste. Finns det bara en enda som kan, är det hans personliga skyldighet, och härskaren får tvinga honom om han vägrar. Men han ska ha ordentligt betalt. Bonden får inte ta ut mer än arbetet är värt, och ingen får ge honom mindre.[^12]
 
-Under efterkrigstiden byggde Sverige upp ett av världens mest ambitiösa beredskapssystem. Olja, livsmedel, utsäde och mediciner lagrades för den dag då importvägarna stängdes.[^12] Sedan föll Berlinmuren, och med den föreställningen att beredskap behövdes.
+Med köpmännen är det likadant. En handlare som har mat han inte behöver medan folk svälter får tvingas att sälja till normalt pris. Har priserna däremot stigit bara för att varan är knapp eller köparna många ska staten inte lägga sig i. Under en dyrtid i Medina bad folk Profeten ﷺ att bestämma priserna. Han svarade att det är Gud som gör det, och att han hoppades få möta Gud utan att någon kunde kräva upprättelse av honom för en orätt.[^13]
 
-Bakom avvecklingen låg en ekonomisk trossats. Med just-in-time-leveranser, nollager och ständigt optimerade flöden blev varje kvadratmeter förrådsutrymme ett slöseri, så länge lastbilarna kom. Tankarna hämtades från Hayek och Friedman, som hävdade att statliga reserver snedvrider prissignaler och hämmar effektiviteten. Sverige lyssnade. Under 1990- och 2000-talen avvecklades beredskapslagren systematiskt, och ansvaret för livsmedelsförsörjningen i en kris föll mellan stolarna.[^13]
+## Kungens måltid
 
-På papperet gick resonemanget ihop. Men det var fel, för marknaden räknar i månader och magen i timmar.
+Men en stat som har hand om brödet får också makt över dem som är hungriga. Invändningen är gammal. Koranen tar inte upp den, men den finns i de berättelser om Josef som al-Qurṭubī samlar när han kommenterar suran. Första svältåret betalade egyptierna säden med pengar, det andra med smycken. Sedan gick boskapen, slavarna, jorden och barnen, och det sjunde året sålde de sig själva, tills det inte fanns en fri människa kvar i landet. Första Moseboken berättar något liknande, och där slutar det så. Jorden är faraos och folket betalar en femtedel av varje skörd.[^14] Hos al-Qurṭubī friger Josef allihop och ger dem tillbaka vad de har ägt. "Jag befriade dem inte från hungern för att göra dem till slavar", säger han till kungen.[^15]
 
-Det hade kunnat gå annorlunda. Finland och Schweiz, två länder med jämförbara ekonomier, behöll sina strategiska livsmedelsreserver.[^14] Finland lagrar spannmål, bränsle och mediciner, och i Schweiz kräver federal lag obligatoriska lager av baslivsmedel. Att Sverige valde en annan väg var ett politiskt beslut och ingen ekonomisk nödvändighet.
+Själv sägs han aldrig ha ätit sig mätt under de sju åren, av rädsla för att glömma dem som var hungriga. Han lät också kungens kock vänta med maten till mitt på dagen, så att även kungen skulle hinna bli hungrig. Det är därför, heter det, som kungar äter vid den tiden.[^15]
 
-SOU 2024:8, *Livsmedelsberedskap för en ny tid*, medger hur stort problemet är men når inte den ambitionsnivå som Sverige en gång hade.[^15] Tre dagars marginal är ingen beredskap.
-
-## De magra åren har redan börjat
-
-Berättelsen om Josef förutsätter en värld som går i cykler, med sju feta år, sju magra och sedan återhämtning. Klimatförändringarna går inte i cykler utan tilltar.
-
-Under 2024 och 2025 steg det globala kaffepriset med över fyrtio procent efter torka i Brasilien och Vietnam, medan kakaoproduktionen i Västafrika föll med fjorton procent. Bara under första halvåret 2025 orsakade naturkatastrofer ekonomiska förluster på 162 miljarder dollar.[^16] Siffrorna mäter inte svält, men de visar att systemet nätt och jämnt håller ihop.
-
-I dag motsvaras de sju magra åren av en försörjningskedja som bryts tusen mil bort och vars följder når en svensk matbutik inom några dagar. Det som förr var missväxt i ett land är nu torka på tre världsdelar samtidigt, och marginalen mellan normalitet och svält har krympt till veckor.[^17] Ny teknik kan mildra slagen: torktåliga grödor, vertikal odling, andra proteinkällor. Men ingen uppfinning ersätter den politiska viljan att lagra. Torktåligt vete är till liten hjälp om det inte finns i ett svenskt förråd när fartygstrafiken på Östersjön upphör.
-
-När maten hotar att ta slut visar det sig hur en stat är ordnad. Verner von Heidenstam (1859–1940) skrev i *Folkungaträdet*: "Dålig skörd följer dålig konung."[^18] Historikern Ibn Khaldūn (1332–1406) beskrev sambandet som en kedja: "Soldater behålls genom pengar. Pengar är försörjning som samlas genom folk. Folk är tjänare som skyddas genom rättvisa."[^19] En kedja brister i den svagaste länken, och i dagens Sverige är det ansvaret: ingen är satt att se till att det finns mat.
-
-## Ḥisbah för en ny tid
-
-*Ḥisbah*, statens tillsyn över marknad och allmännytta, är mer än "marknadskontroll". Ibn Taymiyyah skriver att de verksamheter som är nödvändiga för folkets välfärd, som livsmedelsproduktion, fördelning och lagerhållning, är en gemensam plikt.[^20] Om den privata sektorn sviktar faller ansvaret på staten.
-
-Hur en modern *ḥisbah* för svensk livsmedelsberedskap kunde se ut visar redan den finska modellen, med reserver av baslivsmedel, ett tydligt myndighetsansvar och regelbunden omsättning av lagren.
-
-I sura *al-Balad* påminner Koranen om den handling som väger tyngst: "Eller ge mat i tider av hungersnöd."[^21] I en kris är det viktigare än allt annat att den som hungrar kan få äta. Josef hade sju år på sig att fylla förråden.
+I november 2026 började Livsmedelsverket upphandla den första flyttbara kvarnen till Norrland. Våren 2027 ska det bli fyra till, av en enklare sort.[^16] Vad som har hänt med de gamla hammarkvarnarna är okänt, skriver myndigheten.[^11]
 
 ---
 
-[^1]: MSB, citerad i "MSB varnar: Sverige är inte rustat för kris", *Tidningen Näringslivet*, 2025.
-[^2]: SOU 2024:8, *Livsmedelsberedskap för en ny tid*, Regeringskansliet, 2024.
-[^3]: Koranen, Yūsuf 12:47.
-[^4]: Koranen, Yūsuf 12:55.
-[^5]: Koranen, Yūsuf 12:56.
-[^6]: Ibn Taymiyyah, *al-Ḥisbah fī al-Islām* (Marknadstillsynen i islam), avsnitt om statlig prisreglering och tvångsförsäljning vid nöd.
-[^7]: Ḥadīth återgiven i Abū Dāwūd och al-Tirmidhī; Ibn Taymiyyah citerar och diskuterar den i *al-Ḥisbah fī al-Islām*.
-[^8]: Ibn Taymiyyah, *al-Ḥisbah fī al-Islām*.
-[^9]: Ibn Taymiyyah, *al-Qawāʿid al-Nūrāniyyah* (De upplysta principerna).
-[^10]: Ibn Taymiyyah, *al-Īmān* (Tron).
-[^11]: Amartya Sen, *Poverty and Famines: An Essay on Entitlement and Deprivation*, Oxford University Press, 1981.
-[^12]: MSB, "Beredskapslager", samt Försvarsdepartementets historiska dokumentation om civilförsvaret.
-[^13]: Riksdagens dokumentation om avvecklingen av det svenska totalförsvaret efter kalla kriget; jfr Försvarsberedningens rapporter 1995–2004.
-[^14]: Finlands nationella försörjningsberedskapscenter (Huoltovarmuuskeskus); Schweiz federala lag om nationell ekonomisk försörjning (Landesversorgungsgesetz).
-[^15]: SOU 2024:8, *Livsmedelsberedskap för en ny tid*, Regeringskansliet, 2024.
-[^16]: "Commodity supply crisis grows as climate change takes hold", *FoodNavigator*, 28 juli 2025; jfr Munich Re, *Natural Catastrophe Review*, första halvåret 2025.
-[^17]: "How Climate Change Is Disrupting the Global Supply Chain", *Yale Environment 360*, 2025.
-[^18]: Verner von Heidenstam, *Folkungaträdet*, Albert Bonniers Förlag, 1905–1907.
-[^19]: Ibn Khaldūn, *al-Muqaddimah* (Inledningen), kap. 3.
-[^20]: Ibn Taymiyyah, *al-Ḥisbah fī al-Islām*.
-[^21]: Koranen, al-Balad 90:14.
+[^1]: Livsmedelsverket, *Från spannmålslager till livsmedel* (dnr 2025/04261), 2026, sammanfattningen och avsnitt 2.7.
+[^2]: Jordbruksverket, "Beredskapslager av spannmål och insatsvaror", jordbruksverket.se, läst i december 2026.
+[^3]: Lag (2026:837) och förordning (2026:1390) om beredskapslager av varor i livsmedelskedjan.
+[^4]: Prop. 2025/26:205, *Beredskapslager i livsmedelskedjan*, författningskommentaren till 1 §.
+[^5]: Koranen, Yūsuf 12:43–44.
+[^6]: Koranen, Yūsuf 12:47.
+[^7]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, till 12:47 (9:203).
+[^8]: Koranen, Yūsuf 12:55.
+[^9]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, till 12:55 (9:216–217). Haditherna om ämbeten hämtar han från Ṣaḥīḥ Muslim.
+[^10]: SOU 2024:8, *Livsmedelsberedskap för en ny tid*, s. 116–117.
+[^11]: Livsmedelsverket, *Från spannmålslager till livsmedel*, avsnitt 2.5, som bygger på Statens jordbruksnämnds utredningar från 1968 och 1990.
+[^12]: Ibn Taymiyya, *al-Ḥisbah*, i *Majmūʿ al-Fatāwā* 28:79–82.
+[^13]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 28:75–76. Hadithen finns hos Abū Dāwūd och al-Tirmidhī.
+[^14]: Första Moseboken 47:13–26.
+[^15]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, till 12:56 (9:218–219), där berättelsen återges efter bland andra Wahb ibn Munabbih och al-Suddī.
+[^16]: Livsmedelsverket, "Livsmedelsverket upphandlar flyttbara kvarnar för bättre beredskap i de nordligaste länen", pressmeddelande, november 2026.

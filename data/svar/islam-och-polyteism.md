@@ -3,7 +3,7 @@ title: "Vad säger islam om månggudadyrkan (shirk)?"
 question: "Vad säger islam om månggudadyrkan?"
 description: "När kan shirk förlåtas, vad skiljer stor från liten shirk, och hur ser islam på hinduismens gudar och den kristna treenigheten?"
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "månggudadyrkan islam"
   - "vad är shirk"
@@ -14,28 +14,51 @@ keywords:
   - "islams syn på hinduismens gudar"
 faq:
   - q: "Är shirk en oförlåtlig synd i islam?"
-    a: "Den som dör utan att ha ångrat sin shirk får inte förlåtelse (Koranen 4:48). Men den som överger månggudadyrkan och vänder om till tawhīd förlåts. Den möjligheten finns så länge livet varar."
+    a: "Bara om man dör utan att ha ångrat den (Koranen 4:48). Den som slutar dyrka andra än Gud medan han eller hon lever får förlåtelse."
   - q: "Vad är skillnaden mellan stor och liten shirk?"
-    a: "Större shirk, att dyrka någon vid sidan av Gud, ställer en människa utanför islam. Mindre shirk, som skrymteri (riyāʾ), upphäver inte tron men räknas som en svår synd."
+    a: "Stor shirk är att dyrka någon annan än Gud, och då är man inte längre muslim. Liten shirk, till exempel att be för att bli sedd (riyāʾ), är en svår synd men upphäver inte tron."
   - q: "Räknas kristendomens treenighet som shirk?"
-    a: "Klassisk islam betraktar tron på att Jesus är gudomlig som en form av shirk, eftersom den ger en skapad varelse del i Guds gudomlighet. Jesus vördas däremot som en av de största profeterna."
+    a: "Tron att Jesus är Gud eller Guds son räknas som shirk. Jesus själv är för muslimer en av de största profeterna, och Koranen behandlar kristna som en egen grupp, skild från avgudadyrkarna."
   - q: "Trodde araberna före islam på Gud?"
-    a: "Ja. Meckas månggudadyrkare erkände Allāh som skapare men tillbad samtidigt idoler vid sidan av honom, och den uppdelningen av dyrkan kallar islam shirk."
+    a: "Ja. De trodde att Gud hade skapat världen men bad samtidigt till andra gudar, som de menade kunde föra dem närmare honom (Koranen 39:3)."
   - q: "Hur skyddar man sig mot shirk?"
-    a: "Genom trosbekännelsen, shahāda, som förnekar alla andra gudar och bekräftar en enda, och genom att rikta all dyrkan uppriktigt till Gud ensam."
+    a: "Genom att bara be till Gud och att fråga sig för vems skull man gör det goda man gör. Det finns också en bön där man ber Gud om skydd mot shirk och om förlåtelse för den man inte vet om."
 sources:
   - name: "Koranen 4:48"
     url: "https://quran.com/4/48?translations=48"
-  - name: "Koranen 21:22"
-    url: "https://quran.com/21/22?translations=48"
+  - name: "Koranen 5:5"
+    url: "https://quran.com/5/5?translations=48"
+  - name: "Koranen 5:72"
+    url: "https://quran.com/5/72?translations=48"
+  - name: "Koranen 6:108"
+    url: "https://quran.com/6/108?translations=48"
+  - name: "Koranen 17:15"
+    url: "https://quran.com/17/15?translations=48"
   - name: "Koranen 31:13"
     url: "https://quran.com/31/13?translations=48"
+  - name: "Koranen 39:3"
+    url: "https://quran.com/39/3?translations=48"
+  - name: "Koranen 60:8"
+    url: "https://quran.com/60/8?translations=48"
+  - name: "Sahīh al-Bukhārī 4920"
+    url: "https://sunnah.com/bukhari:4920"
+  - name: "Sahīh al-Bukhārī 6937"
+    url: "https://sunnah.com/bukhari:6937"
   - name: "Sahīh al-Bukhārī 4477"
     url: "https://sunnah.com/bukhari:4477"
+  - name: "Sahīh al-Bukhārī 6646"
+    url: "https://sunnah.com/bukhari:6646"
   - name: "Sahīh al-Bukhārī 4287"
     url: "https://sunnah.com/bukhari:4287"
+  - name: "Sunan Ibn Māja 4204"
+    url: "https://sunnah.com/ibnmajah:4204"
+  - name: "Musnad Ahmad 19606 och 23630"
+  - name: "Pew Research Center, Religion in India (2021): Beliefs about God"
+    url: "https://www.pewresearch.org/religion/2021/06/29/beliefs-about-god-in-india/"
   - name: "al-ibadah.com – Avgudadyrkan (shirk)"
     url: "https://al-ibadah.com/troslara/shirk"
+  - name: "Wikipedia – Murti (hinduiska gudabilder)"
+    url: "https://en.wikipedia.org/wiki/Murti"
   - name: "Wikipedia – Conquest of Mecca (år 630)"
     url: "https://en.wikipedia.org/wiki/Conquest_of_Mecca"
 related:
@@ -47,37 +70,51 @@ essays:
   - "odins-blinda-flack"
 ---
 
-**Månggudadyrkan, på arabiska *shirk*, är att ge någon eller något del i det som tillhör Gud ensam, och i islam är det den enda synd som aldrig förlåts den som dör utan att ha ångrat sig.** *Shirk* är raka motsatsen till *tawhīd*, tron på Guds absoluta enhet. Det är religionens allvarligaste överträdelse, eftersom den angriper grunden för allt annat i islam.
+**Månggudadyrkan, *shirk* på arabiska, är den svåraste synden i islam och den enda som aldrig förlåts om man dör utan att ha ångrat sig.** Ordet täcker mer än dyrkan av flera gudar. Också en muslim som ber för att bli beundrad begår en mindre form av shirk.
 
 ## Vad är shirk och vad är dess motsats?
 
-*Shirk* betyder ordagrant att "göra någon till delägare", det vill säga att ge en skapad varelse, en avgud, ett helgon eller en idé del i Guds gudomlighet. I klassisk teologi, så som Ibn Taymiyya och Ibn al-Qayyim formulerar den, delas motsatsen, *tawhīd*, in i tre slag: *rubūbiyya* (Gud ensam är skapare och upprätthållare), *ulūhiyya* (Gud ensam ska dyrkas) och *al-asmāʾ wa-s-sifāt* (Guds namn och egenskaper bekräftas utan förvanskning). Att ge någon annan del i något av detta är *shirk*. Första ledet i trosbekännelsen, *shahāda*, lyder *lā ilāha illā-llāh*, "ingen gud utom Gud". Orden förnekar först varje gudom och bekräftar sedan en enda. I Koranen förmanar den vise Luqmān sin son:
+*Shirk* betyder ordagrant att ge någon del i något. I islam används ordet när man ger någon annan det som bara tillkommer Gud, framför allt dyrkan. Man kan alltså göra sig skyldig till shirk också genom att be till en ängel, en profet eller ett helgon. Motsatsen heter [*tawhīd*](/svar/vad-ar-tawhid/), tron att Gud är en. Den sammanfattas i trosbekännelsens första led, "ingen gud utom Gud".
+
+Ibn ʿAbbās, Muhammeds kusin, berättade hur månggudadyrkan började. Bland Noas folk fanns några fromma män, och när de dog ställde man upp stoder till minne av dem. Ingen bad till stoderna så länge de som hade rest dem levde. Senare glömde folk vad de var till för och började dyrka dem (Sahīh al-Bukhārī 4920).
+
+Inte heller araberna i Mecka ansåg att de hade övergett Gud. "Vi tillber dem just för att de skall föra oss närmare Gud", säger de i Koranen om sina andra gudar (39:3).
+
+## Varför är månggudadyrkan den värsta synden?
+
+En vers i Koranen lovar trygghet åt dem som inte har fläckat sin tro med någon orätt. Muhammeds följeslagare blev oroliga. Vem har aldrig gjort orätt? Men med orätt menas här shirk, förklarade Muhammed, och han påminde om vad den vise Luqmān sade till sin son (Sahīh al-Bukhārī 6937):
 
 > Sätt inte medhjälpare vid Guds sida; att sätta medhjälpare vid Hans sida är att begå en svår orätt!
 > — Koranen 31:13
 
-## Varför är månggudadyrkan den värsta synden?
+En annan gång frågade en av dem vilken synd som är den största. "Att du sätter upp en like vid Guds sida, fastän Han har skapat dig", svarade Muhammed (Sahīh al-Bukhārī 4477). Om förlåtelsen säger Koranen:
 
-Koranen gör *shirk* till en synd i särklass. I sura an-Nisāʾ heter det:
+> GUD förlåter inte dem som sätter medhjälpare vid Hans sida, men Han förlåter den Han vill hans mindre synder [...]
+> — Koranen 4:48
 
-> GUD förlåter inte dem som sätter medhjälpare vid Hans sida, men Han förlåter den Han vill hans mindre synder; den som sätter medhjälpare vid Guds sida har sannerligen gjort sig skyldig till en oerhörd synd.
-> — Koranen 4:48 (Bernströms översättning)
-
-När en följeslagare frågade profeten Muhammed vilken synd som är störst svarade han: "Att du sätter upp en like vid Guds sida, fastän Han har skapat dig" (Sahīh al-Bukhārī 4477). Men synden är oförlåtlig bara för den som dör i den. Den som överger sin *shirk* och omvänder sig före döden får förlåtelse.
+Versen handlar om dem som dör utan att ha ångrat sig. Många av de första muslimerna hade själva dyrkat avgudar tidigare, och det fick de förlåtelse för. Om dem som aldrig har nåtts av budskapet säger Koranen att Gud inte straffar något folk förrän han har sänt dit ett sändebud (17:15).
 
 ## Vad skiljer stor från liten shirk?
 
-Klassiska lärda delar in *shirk* i två grader. Större *shirk* (*ash-shirk al-akbar*) är att rikta dyrkan (bön, offer, åkallan, tillit) till någon annan än Gud, och det ställer en människa utanför islam. Mindre *shirk* (*ash-shirk al-asghar*) upphäver inte tron men räknas som en svår synd. Dit hör framför allt *riyāʾ*, att utföra fromma handlingar för människors skull i stället för Guds, men också att svära vid något annat än Gud. Farligast är den dolda *shirk*, *riyāʾ* hos den som ber, fastar och ger allmosa för att andra ska se det.
+Stor shirk är att dyrka någon annan än Gud, till exempel genom att be till en avgud eller offra åt den. Den som gör det är inte längre muslim.
+
+Liten shirk är också en svår synd, men man är fortfarande muslim. Det var den som oroade Muhammed mest när han tänkte på sina följeslagare (Musnad Ahmad 23630). Han menade *riyāʾ*, att göra något fromt för att andra ska se det. Som exempel tog han en man som ber lite vackrare när han märker att någon tittar (Sunan Ibn Māja 4204). Att skänka pengar för att få beröm är samma sak. Hit räknas också att svära vid något annat än Gud. ʿUmar, som senare blev kalif, svor en gång vid sin far. Muhammed sade åt honom att svära vid Gud eller tiga (Sahīh al-Bukhārī 6646).
+
+Man kan begå liten shirk utan att märka det. Enligt en hadith lärde Muhammed därför ut en bön. I den ber man Gud om skydd mot den shirk man känner till och om förlåtelse för den man inte har märkt (Musnad Ahmad 19606).
 
 ## Vad säger islam om hinduismens och antikens många gudar?
 
-Islam betraktar all dyrkan av flera gudar som *shirk*, oavsett om det gäller antikens gudavärld, hinduismens många gudomar eller de förislamiska arabernas idoler. Dyrkan tillkommer Skaparen ensam. Koranen påpekar gång på gång att månggudadyrkarna, *mushrikūn*, själva erkände en högste skapare men ändå tillbad andra vid sidan av honom. Deras fel var att de delade upp dyrkan, inte att de förnekade Gud. Ordningen i skapelsen är för Koranen ett tecken på en enda vilja:
+De flesta hinduer skulle inte säga att de tror på många gudar. I en stor indisk undersökning från 2021 svarade 61 procent av hinduerna att det finns en enda Gud med många gestalter, och bara 7 procent att det finns många gudar. För somliga är bilderna i templen symboler. Andra menar att guden verkligen finns i bilden när den har invigts.
 
-> Men om det i himlen eller på jorden hade funnits gudar vid sidan av Gud skulle världsalltets ordning ha brutit samman!
-> — Koranen 21:22
+I islam räknas det ändå som shirk att be till Krishna eller Ganesha, även om man tror att det ytterst finns en enda Gud. Också folket i Mecka trodde på en högste Gud. Antikens dyrkan av Zeus och andra gudar är också shirk.
 
-När profeten erövrade Mecka år 630 fann han 360 avgudabilder kring Kaʿba och stötte omkull dem med staven i sin hand (Sahīh al-Bukhārī 4287). Helgedomen var därmed åter vigd åt den ende Guden, för vars skull *hanīfen* Abraham en gång hade rest den.
+När Muhammed intog Mecka år 630 stod det 360 avgudabilder runt Kaba, som Abraham en gång hade byggt för dyrkan av Gud ensam. Muhammed stötte till dem med en stav och läste en vers om att sanningen har kommit (Sahīh al-Bukhārī 4287). Mot människor med en annan tro ska muslimer ändå uppträda väl. De får inte förolämpa det som andra ber till (Koranen 6:108), och Gud förbjuder dem inte att vara goda och rättvisa mot alla som lever i fred med dem (Koranen 60:8).
 
 ## Räknas treenigheten som shirk?
 
-Att tillskriva Gud en son eller kalla Jesus gudomlig är i klassisk islam *shirk*, eftersom det ger en skapad varelse del i Guds gudomlighet. Koranen fördömer detta utan att förminska Jesus: han föddes av jungfrun Maria, stärktes av Guds ande och räknas till de största sändebuden.
+Att säga att Jesus är Gud eller Guds son är shirk enligt islam. Kristna ser det inte så. De tror på en enda Gud, som är Fadern, Sonen och den heliga Ande, och menar att Gud själv blev människa i Jesus. Enligt Koranen var Jesus en människa, född av jungfrun Maria, och ett av Guds största sändebud. I en vers säger han till sitt folk:
+
+> Israeliter! Dyrka Gud, min Herre och er Herre.
+> — Koranen 5:72
+
+Koranen skiljer ändå mellan kristna och judar, som har fått heliga skrifter av Gud, och dem som dyrkar avgudar. En muslim får äta kött från djur som kristna och judar har slaktat, och en muslimsk man får gifta sig med en kristen eller judisk kvinna (Koranen 5:5).

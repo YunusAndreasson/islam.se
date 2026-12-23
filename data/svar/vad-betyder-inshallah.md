@@ -1,9 +1,9 @@
 ---
 title: "Vad betyder inshallah? Innebörd och rätt bruk"
 question: "Vad betyder inshallah?"
-description: "Inshallah betyder \"om Gud vill\". I Koranen uppmanas den som berättar vad han tänker göra nästa dag att lägga till de orden."
+description: "Inshallah betyder \"om Gud vill\". Muslimer säger det när de talar om framtiden, och Koranen uppmanar dem till det. Men många använder ordet som ett artigt nej."
 publishedAt: "2026-09-24T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad betyder inshallah"
   - "inshallah betydelse"
@@ -16,19 +16,19 @@ keywords:
   - "inshallah på arabiska"
 faq:
   - q: "Är det obligatoriskt att säga inshallah?"
-    a: "Nej, men det är rekommenderat. Enligt an-Nawawī är det mustahabb att säga inshallah om det man tänker göra, med stöd i Koranen 18:23–24 och hadithen om Salomo. Den som glömmer orden kan säga dem när han kommer ihåg dem, som versen anvisar (18:24)."
+    a: "Nej, men det är rekommenderat, eftersom Koranen uppmanar till det (18:23–24). Den som glömmer orden kan säga dem när han kommer på det."
   - q: "Vad är skillnaden mellan inshallah och mashallah?"
-    a: "Inshallah (\"om Gud vill\") sägs om det som ännu inte har hänt. Mashallah, mā shāʾa llāh (\"det Gud har velat\"), sägs om det som redan finns och tillskriver det goda Gud, ofta som uttryck för beundran. Uttrycket kommer från Koranen 18:39, där en man förebrås av sin vän för att inte ha sagt det när han steg in i sin vingård."
+    a: "Inshallah, \"om Gud vill\", säger man om det som ännu inte har hänt. Mashallah, \"det Gud har velat\", säger man om något fint som redan finns, till exempel ett nyfött barn."
   - q: "Betyder inshallah nej?"
-    a: "Nej. Inshallah betyder \"om Gud vill\" och förutsätter enligt Ibn Kathīr och Ibn Taymiyya en verklig avsikt att göra saken. Att säga orden och mena nej är att lova något man inte tänker hålla, och profeten räknade brutna löften till hycklarens kännetecken (Sahīh al-Bukhārī 33)."
+    a: "Nej, även om många använder det så. Ordet betyder \"om Gud vill\" och ska sägas om det som man verkligen tänker göra. Den som säger inshallah men menar nej ljuger."
   - q: "Säger muslimer inshallah även om sådant som är säkert?"
-    a: "Ja. När profeten hälsade de döda på gravplatsen sade han \"och vi ska, om Gud vill, förenas med er\" (Sahīh Muslim 249), trots att döden är säker. Enligt an-Nawawī uttryckte förbehållet i det fallet inget tvivel; det sades för välsignelsens skull och i lydnad mot Koranen 18:23. Gud själv använder frasen om ett löfte han visste skulle infrias (48:27)."
+    a: "Ja, det händer. När Muhammed besökte en gravplats hälsade han de döda med orden \"Vi ska, om Gud vill, förena oss med er\" (Sahīh Muslim 249). I Koranen använder Gud själv orden i ett löfte (48:27)."
   - q: "Får en muslim säga \"jag är troende, inshallah\"?"
-    a: "Ja. Ahmad ibn Hanbal sade: \"Jag säger: jag är troende, om Gud vill. Jag gör undantaget i visshet, inte i tvivel\", och hänvisade till Koranen 48:27. Enligt Ibn Taymiyya gäller förbehållet oron för att inte ha uppfyllt trons alla plikter. Tvivel på själva trosartiklarna är däremot otro (kufr), och därför får förbehållet aldrig uttrycka tvivel."
+    a: "Ja, enligt många lärda, bland dem Ahmad ibn Hanbal, så länge man inte tvivlar på det man tror på. Man menar då att man hoppas leva upp till sin tro. Andra lärda förbjöd det, eftersom det låter som tvivel."
   - q: "Vad svarar man på inshallah?"
-    a: "Det finns inget fastställt svar i sunnan. Man kan själv säga inshallah, säga āmīn eller be Gud om att saken ska bli av. Det viktiga är att båda menar det orden säger, nämligen att avsikten är verklig och att utfallet lämnas åt Gud."
+    a: "Det finns inget bestämt svar. Man kan själv säga inshallah."
   - q: "Hur skrivs inshallah på arabiska?"
-    a: "إن شاء الله, tre ord: in (\"om\"), shāʾa (\"vill\") och Allāh (\"Gud\"). Frasen står så i Koranen, till exempel i 37:102 och 48:27. Orden skrivs isär: ihopskrivet blir det إنشاء, inshāʾ, ett annat ord som betyder \"skapande\". Med latinska bokstäver förekommer både inshallah och in sha Allah."
+    a: "إن شاء الله. Det är tre ord: in (\"om\"), shāʾa (\"har velat, vill\") och Allāh (\"Gud\"). Därför skriver en del in sha Allah. Med svenska bokstäver är inshallah vanligast."
 sources:
   - name: "Koranen 18:23–24, 18:39 och 18:69"
   - name: "Koranen 21:81 och 34:12"
@@ -57,46 +57,41 @@ related:
   - "vad-ar-tawhid"
 ---
 
-**Inshallah är arabiska för "om Gud vill", إن شاء الله, *in shāʾa llāh*: tre ord som en muslim fogar till sina planer för morgondagen.** Den som säger dem står för planen men lämnar utfallet åt Gud. Bruket kommer direkt från Koranen, och i rättsläran heter formeln *istithnāʾ*, "undantag", eftersom det man lovar då gäller med ett enda undantag: att Gud vill annat.
+**Inshallah betyder "om Gud vill".** Muslimer säger det när de talar om framtiden: "Vi ses i morgon, inshallah." Man lovar något men medger att man inte själv bestämmer över morgondagen.
 
 ## Var i Koranen står inshallah?
 
-Grunden är två verser i den artonde suran, Grottan (*al-Kahf*):
+I sura 18 uppmanas Muhammed att aldrig lova något utan att lägga till orden:
 
 > SÄG ALDRIG under några omständigheter: "Detta skall jag göra i morgon" utan [att lägga till:] "om Gud vill". Och skulle du glömma [men senare påminna dig] detta, vänd dig då till din Herre och säg: "Jag hoppas att min Herre skall leda mig närmare den rätta vägen än [jag nu var]!"
 > — Koranen 18:23–24
 
-Koranexegeten Ibn Kathīr skriver i *Tafsīr al-Qurʾān al-ʿazīm* att versen lär profeten Muhammed att överlämna det han bestämt sig för åt Gud, som vet "vad som har varit och vad som kommer att vara, och hur det som inte blev hade blivit om det hade blivit". Bakgrunden är, enligt den berättelse Ibn Kathīr återger, att profeten hade fått en fråga om grottans folk och lovat ett svar "i morgon". Uppenbarelsen dröjde sedan i femton nätter.
+Enligt korankommentaren av Ibn Kathīr hade Muhammeds motståndare ställt några frågor till honom, och han hade lovat att svara dagen därpå. Sedan fick han vänta i femton dagar på uppenbarelsen.
 
-Profeterna i Koranen talar på samma sätt. Ismael svarar sin far: "Om Gud vill, skall du se att jag är tålig" (37:102), och Mose lovar sin läromästare tålamod med samma förbehåll (18:69). I sura 48 säger Gud till de troende: "i enlighet med Guds vilja skall ni helt visst stiga in i den heliga Moskén" (48:27). Året därpå gick de in i Mecka. Gud själv använde orden om ett löfte som han visste skulle infrias.
+Flera av profeterna säger inshallah i Koranen. När Abraham berättar att han i en dröm har sett sig offra sin son svarar sonen: "Om Gud vill, skall du se att jag är tålig" (37:102).
+
+## När säger man inshallah?
+
+Man säger det om allt som ännu inte har hänt: en resa, en middag, ett prov, ett barn som ska födas. An-Nawawī räknar det som rekommenderat men inte som en plikt. Den som har glömt orden kan säga dem när han kommer på det.
+
+Om det som redan finns eller har hänt säger man [mashallah](/svar/vad-betyder-mashallah/), "det Gud har velat", eller [alhamdulillah](/svar/vad-betyder-alhamdulillah/), som är ett tack.
+
+Det går också att säga inshallah om sådant som är säkert. När Muhammed besökte en gravplats hälsade han de döda med orden: "Vi ska, om Gud vill, förena oss med er" (Sahīh Muslim 249).
 
 ## Vad säger inshallah om Guds vilja och människans?
 
-Inshallah är en kort bekännelse till tron på ödet, *qadar*. Människan vill och väljer på riktigt, men hennes vilja är underordnad Guds:
+Muslimer tror att ingenting händer utan att Gud vill det. Det kallas [*qadar*](/svar/vad-ar-odet-qadar/), ödet. Människan har ändå en egen vilja och ansvarar för vad hon gör. Därför räcker det inte att säga inshallah och sedan vänta. Den som har ett prov i morgon får läsa på som vanligt.
 
-> Men ni kan bara vilja [det] i den mån Gud, världarnas Herre, vill [att ni följer denna väg].
-> — Koranen 81:29
-
-Den saudiske lärde al-ʿUthaymīn (död 2001) skriver i en text som al-ibadah.com har publicerat att det en människa gör med avsikt sker genom hennes eget val, och att ingenting inträffar i himlarna eller på jorden utom genom Guds vilja. Frasen är alltså ingen ursäkt för lättja. Den troende planerar och arbetar samtidigt som han säger inshallah.
-
-I *Minhāj as-sunna* skiljer Ibn Taymiyya mellan Guds skapande vilja, *mashīʾa*, som omfattar allt som sker, och det Gud älskar och befaller. Den skapande viljan sammanfattar muslimerna med orden "det Gud vill sker, och det han inte vill sker inte". Därför är juristerna eniga om att den som svär "vid Gud, jag ska göra det, om Gud vill" inte bryter sin ed om handlingen uteblir, inte ens när den var en plikt. Hade han sagt "om Gud älskar det" hade eden varit bruten.
-
-## Vad hände när profeten Salomo glömde att säga inshallah?
-
-Profeten Muhammed berättade om Davids son Salomo (*Sulaymān*). En kväll sade Salomo att han under natten skulle gå till hundra av sina hustrur, och att var och en skulle föda en son, en blivande kämpe på Guds väg. En ängel uppmanade honom att säga "om Gud vill", men han glömde det. Bara en av kvinnorna födde, och barnet var "en halv människa" (Sahīh al-Bukhārī 5242). I Sahīh Muslim 1654 avslutar profeten berättelsen med orden: "Om han hade sagt ’om Gud vill’ hade han inte brutit [sin ed], och det hade låtit honom nå det han önskade."
-
-I sin kommentar till Sahīh Muslim, *al-Minhāj*, drar an-Nawawī slutsatsen att det är rekommenderat, *mustahabb*, att säga inshallah när man säger "jag ska göra det och det". Han stöder sig både på versen i Grottan och på denna hadith. Vinden och djinnerna lydde Salomo (Koranen 21:81 och 34:12), men över morgondagen rådde han inte.
+Muhammed berättade om profeten Salomo, som var säker på att han skulle få en hel skara söner. En ängel påminde Salomo om att säga "om Gud vill", men han glömde det. Han fick bara ett enda barn, och det föddes som "en halv människa", alltså svårt missbildat. Hade Salomo sagt orden hade han haft större hopp om att få det han önskade, sade Muhammed (Sahīh al-Bukhārī 5242).
 
 ## Påverkar inshallah ett löfte eller en ed?
 
-Ja, det har en rättslig verkan. Profeten sade: "Den som svär och gör undantag kan fullfölja eller avstå utan att ha brutit eden" (Sunan an-Nasāʾī 3793). I *Majmūʿ al-fatāwā* förklarar Ibn Taymiyya varför. Blir handlingen av, så ville Gud den. Blir den inte av, har den som svor aldrig åtagit sig något utöver det Gud ville.
+Om man svär vid Gud att göra något och i samma andetag säger "om Gud vill", bryter man inte sin ed om det inte blir av. Det är de lärda överens om. De flesta kräver att orden sägs direkt efter eden och att man menar dem. Kunde man lägga till dem senare skulle ingen någonsin behöva hålla en ed.
 
-Förbehållet gäller på vissa villkor. Enligt Qādī ʿIyād, som an-Nawawī citerar, är muslimerna eniga om att "om Gud vill" hindrar en ed från att bli bindande, förutsatt att orden sägs i direkt anslutning till eden. Avsikten att säga dem ska dessutom finnas innan eden är avslutad (an-Nawawī), och ett inshallah som sägs av ren vana, utan avsikt, räknas inte. Så återger Ibn Qudāma i *al-Mughnī* den hanbalitiske domaren Abū Yaʿlās villkor och noterar att det också är shafiiternas hållning. När någon säger orden bara för att bekräfta sin föresats är de lärda oense om verkan. Enligt al-ʿUthaymīn, i ett svar som islamqa.info återger, har den som svär då inte gjort något undantag, och eden binder. Ibn Taymiyya ansåg det riktigare att undantaget gäller i alla lägen, eftersom den som svor aldrig band sig vid mer än det Gud vill (*Majmūʿ al-fatāwā* 7:457–458).
-
-Ibn ʿAbbās lät den som glömt orden lägga till dem upp till ett år senare. Ibn Kathīr förstår det så att ett sent inshallah fullgör sunnan men upphäver varken en bruten ed eller dess gottgörelse, *kaffāra*. Hade förbehållet fått läggas till när som helst, konstaterar Qādī ʿIyād, skulle ingen människa någonsin ha brutit en ed.
+Ett vanligt löfte är något annat. Har man lovat en vän att komma och sagt inshallah ska man göra vad man kan för att komma.
 
 ## Är det fel att använda inshallah som ett artigt nej?
 
-I vardagsspråket har frasen fått en lösare betydelse. Enligt Wikipedia uttrycker den ofta osäkerhet eller ett vagt löfte, och även arabisktalande kristna använder den i betydelsen "förhoppningsvis". Spanskans *ojalá* och portugisiskans *oxalá* går tillbaka på ett närbesläktat andalusiskt uttryck, *law shāʾa llāh*, "om Gud ville". När Donald Trump i en presidentvalsdebatt 2020 sade att hans skattedeklarationer skulle visas när de var klara, flikade Joe Biden enligt The Washington Post in: "When? Inshallah?" Underförstått: aldrig.
+Ja. Många gör det, även arabisktalande kristna. Då betyder ordet ungefär "vi får väl se". Joe Biden använde det på det sättet i en presidentvalsdebatt 2020. Donald Trump sade att väljarna skulle få se hans skattedeklarationer när de var klara. "When? Inshallah?" frågade Biden.
 
-Den klassiska läran ger frasen motsatt innehåll. Enligt Ibn Kathīr gäller versen den som har bestämt sig för att göra något, och Ibn Taymiyya skriver att orden sägs med full vilja att saken ska bli av, för att söka Guds hjälp och inte av tvivel. Profeten räknade dessutom brutna löften till hycklarens kännetecken: "Hycklarens tecken är tre: när han talar ljuger han, när han lovar bryter han löftet och när han får något anförtrott sviker han" (Sahīh al-Bukhārī 33). Den som säger inshallah och redan har bestämt sig för nej har satt Guds namn på en lögn.
+Men enligt de lärda ska man säga inshallah bara om det som man faktiskt tänker göra. Har man redan bestämt sig för att låta bli är det en lögn. Att bryta sina löften räknade Muhammed till hycklarens kännetecken (Sahīh al-Bukhārī 33).

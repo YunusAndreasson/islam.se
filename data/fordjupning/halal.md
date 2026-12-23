@@ -1,11 +1,11 @@
 ---
 title: "Halal och haram: vad som är tillåtet – och vem som avgör det"
 term: "Halal och haram"
-description: "På köttförpackningen står det halal. Vad märkningen säger om bedövning före slakt beror på vem som har utfärdat intyget. Muslimska organisationer ställer olika krav."
-seoDescription: "Halal betyder tillåtet. Vad Koranen faktiskt förbjuder, hur rättsskolorna skiljer sig åt, och vad svensk lag säger om halalslakt, skolmat och import."
+description: "Rovdjur, skaldjur, bedövat kött, löpe i osten och vin i såsen: vad som är halal och haram, vad de lärda är oense om och vad halalmärket på förpackningen betyder i Sverige."
+seoDescription: "Halal betyder tillåtet och haram förbjudet. Vilken mat som är vilket, hur djuret ska slaktas, vad lagen säger om bedövning och vad halalmärket betyder."
 blurb: "Vad säger halalmärket på köttförpackningen om hur djuret slaktades?"
 publishedAt: "2026-08-02T00:00:00Z"
-updatedAt: "2026-11-06T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad betyder halal"
   - "halal och haram"
@@ -23,59 +23,77 @@ about:
     - "https://www.wikidata.org/wiki/Q170208"
 faq:
   - q: "Är kött från svenska butiker halal?"
-    a: "Det beror på vilken lärd uppfattning man följer. Den som läser Koranen 5:5 så att kristnas och judars mat är tillåten kan äta vanligt svenskt kött. Den som med Ibn Kathir menar att versen förutsätter att skriftfolken åkallar Gud vid slakten, och som anser att de inte längre gör det, avstår. Redan SOU 1999:9 dokumenterade minst tre olika hållningar bland svenska muslimer."
+    a: "Bara en del av det är märkt halal, men många lärda tillåter också annat kött. Koranen 5:5 säger att mat från judar och kristna är tillåten. Muslimer är oense om versen gäller svenska slakterier, där slaktaren kanske inte är troende och där nötkreatur bedövas med bultpistol."
   - q: "Varför är halalslakt tillåten i Sverige men inte koscherslakt?"
-    a: "Svensk lag kräver bedövning före avblodning. Judisk skäktning förutsätter ett obedövat djur och är därför omöjlig, medan en stor del av halaltraditionen godtar reversibel bedövning som lämnar djuret levande vid snittet. Jordbruksverket beskriver själv skillnaden på det sättet."
+    a: "Svensk lag kräver att djuret är bedövat när blodet tappas av. Judisk koscherslakt görs på obedövade djur och är därför förbjuden här. Halalslakt är tillåten om djuret har bedövats, och många muslimska lärda godtar det så länge djuret lever när halsen skärs av."
   - q: "Är gelatin och E-nummer halal?"
-    a: "De lärda är oense. Det avgörande är om man godtar istihala, principen att en förbjuden substans blir tillåten när den omvandlas kemiskt. Den är klassisk och diskuteras redan i al-Mughni och al-Majmu, med vinet som blir vinäger som skolexempel. Hanafitisk och malikitisk tradition ger den större räckvidd än shafiitisk och hanbalitisk. Mer restriktiva certifieringsorgan tillämpar den inte alls och betraktar svingelatin som fortsatt förbjudet."
+    a: "Det beror på ingrediensen. Gelatin från rätt slaktade nötkreatur eller fisk är halal, medan de lärda är oense om gelatin från gris. E 120 är rött färgämne av insekter, och också där går meningarna isär. E 471 kan komma från både växter och gris, så där får man fråga tillverkaren."
   - q: "Vad betyder det att något är makruh?"
-    a: "Makruh är en av islams fem rättsliga kategorier och betyder ogillat men inte förbjudet. Till kategorierna hör, utöver halal och haram, också mandub (rekommenderat) och wajib (obligatoriskt). Att kalla något halal är alltså inte att kalla det gott, bara tillåtet."
+    a: "Makruh är det som är ogillat men inte förbjudet. Den som låter bli blir belönad, men den som gör det blir inte straffad. Abu Hanifa och Malik räknade till exempel hästkött dit, medan de flesta andra lärda tillåter det."
   - q: "Måste Guds namn uttalas över varje djur?"
-    a: "Enligt hanafitisk, malikitisk och hanbalitisk rätt är tasmiya ett villkor, och utelämnas den avsiktligt blir köttet förbjudet. Enligt shafiitisk rätt är den en stark rekommendation men inte ett villkor. Al-Nawawi skriver uttryckligen att köttet inte blir förbjudet om den utelämnas."
+    a: "Hanafiter, malikiter och hanbaliter kräver det, men köttet är tillåtet om slaktaren bara glömde. Shafiiterna ser orden som rekommenderade. När fjäderfä slaktas med maskin räcker det enligt Islamiska fiqhrådet i Jidda att Guds namn sägs en gång för en serie utan avbrott."
 sources:
-  - name: "Koranen 2:173"
+  - name: "Koranen 2:173 (Knut Bernströms översättning)"
     url: "https://quran.com/2/173?translations=48"
-  - name: "Koranen 5:3"
+  - name: "Koranen 5:3 (Knut Bernströms översättning)"
     url: "https://quran.com/5/3?translations=48"
-  - name: "Koranen 5:5"
+  - name: "Koranen 5:5 (Knut Bernströms översättning)"
     url: "https://quran.com/5/5?translations=48"
-  - name: "Koranen 5:90"
+  - name: "Koranen 5:90 (Knut Bernströms översättning)"
     url: "https://quran.com/5/90?translations=48"
-  - name: "Koranen 22:37"
-    url: "https://quran.com/22/37?translations=48"
-  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab, kitab al-dhabaih (om tasmiya och slaktens utförande)"
-  - name: "al-Marghinani, al-Hidaya fi sharh Bidayat al-mubtadi, kitab al-dhabaih (om överflödigt lidande som makruh)"
-  - name: "Ibn Qudama, al-Mughni, kitab al-dhabaih (om skriftfolkens slakt och tasmiya)"
-  - name: "Ibn Rushd, Bidayat al-mujtahid, kitab al-dhabaih (om vad de lärda är eniga och oeniga om)"
-  - name: "Ibn Kathir, Tafsir al-Quran al-azim, till 5:5"
-  - name: "Jordbruksverket: Religiös slakt"
-    url: "https://jordbruksverket.se/djur/djurtransportorer-och-slakterier/religios-slakt"
-  - name: "SOU 1999:9, Att slakta ett får i Guds namn (Göran Gunner)"
-    url: "https://riksdagen.se/sv/dokument-lagar/dokument/statens-offentliga-utredningar/sou-1999-9-_GNB39/html"
-  - name: "Kungl. Maj:ts proposition nr 188 år 1937 med förslag till lag angående slakt av husdjur"
-    url: "https://lagen.nu/prop/1937:188"
-  - name: "DO: Anmälningarna om skolmaten i Uddevalla utreds inte (10 oktober 2024)"
-    url: "https://www.do.se/om-do/pressrum/aktuellt/2024/2024-10-10-anmalningarna-om-skolmaten-i-uddevalla-utreds-inte"
-  - name: "Livsmedelsverket: Specialkost och anpassade måltider i vård, skola och omsorg"
-    url: "https://www.livsmedelsverket.se/matvanor-halsa--miljo/maltider-i-vard-skola-och-omsorg/specialkost-och-anpassade-maltider-i-vard-skola-och-omsorg/"
-  - name: "Upphandlingsmyndigheten: Halalkött i offentlig upphandling"
-    url: "https://www.upphandlingsmyndigheten.se/frageportalen/2801328/halalkott-i-offentlig-upphandling/"
-  - name: "Svensk Fågel: Frågor och svar"
-    url: "https://svenskfagel.se/fragor-och-svar/"
-  - name: "Djurens Rätt: Slakt utan bedövning"
-    url: "https://www.djurensratt.se/djur-i-livsmedelsindustrin/slakt-utan-bedovning"
-  - name: "EFSA, Welfare aspects of the main systems of stunning and killing (2004)"
-    url: "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2004.45"
-  - name: "Riaz m.fl., Pros and cons of different stunning methods from a Halal perspective, Translational Animal Science 5:4 (2021)"
-    url: "https://academic.oup.com/tas/article/5/4/txab154/6387877"
+  - name: "Sahih al-Bukhari 5478 och 5498 (om jakt och om vad man får slakta med)"
+    url: "https://sunnah.com/bukhari:5498"
+  - name: "Sahih Muslim 1934 och 1935 (om rovdjur och om havsdjuret på stranden)"
+    url: "https://sunnah.com/muslim:1935"
+  - name: "Jami al-Tirmidhi 2801 (om bord där det serveras vin)"
+    url: "https://sunnah.com/tirmidhi:2801"
+  - name: "Ibn Qudama, al-Mughni 9:402–430 (om slakt av judar och kristna, häst, havsdjur och ost)"
+  - name: "al-Marghinani, al-Hidaya 4:349–353 (om slaktens utförande, häst och fisk)"
+  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab 8:303 och 9:4–15 (om Guds namn, häst och insekter)"
+  - name: "Ibn Rushd, Bidayat al-mujtahid 2:210 (om Guds namn vid slakten)"
+  - name: "Ibn Kathir, Tafsir al-Quran al-azim 3:39–40 (till Koranen 5:5)"
+  - name: "al-Qurtubi, al-Jami li-ahkam al-Quran 6:294 (om berusande drycker)"
+  - name: "Ibn Taymiyya, Majmu al-fatawa 21:535 och 35:240"
+  - name: "Islamiska fiqhrådet i Jidda (International Islamic Fiqh Academy): beslut 1985–2024, nr 23, 95 och 210"
+    url: "https://iifa-aifi.org/wp-content/uploads/2024/07/IIFA-Resolutions-Ebook-2024.pdf"
+  - name: "IslamQA: Kött från djur som har bedövats före slakt"
+    url: "https://islamqa.info/en/answers/83362"
   - name: "Halal Monitoring Committee: Issues of Mechanical Slaughter and Stunning"
     url: "https://halalhmc.org/resources/issues-of-mechanical-slaughter-and-stunning/"
-  - name: "European Papers: Centraal Israëlitisch Consistorie van België (C-336/19)"
+  - name: "LPPOM MUI: Affirming the Halalness of Carmine"
+    url: "https://halalmui.org/?p=27068"
+  - name: "Food Standards Agency: Results of the 2013 animal welfare survey in Great Britain (2015)"
+    url: "https://web.archive.org/web/2016/http://www.food.gov.uk/sites/default/files/2013-animal-welfare-survey.pdf"
+  - name: "M. Riaz m.fl., Pros and cons of different stunning methods from a Halal perspective, Translational Animal Science 5:4 (2021)"
+    url: "https://academic.oup.com/tas/article/5/4/txab154/6387877"
+  - name: "Djurskyddslag (2018:1192), 5 kap. 1 §"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/djurskyddslag-20181192_sfs-2018-1192/"
+  - name: "Jordbruksverket: Religiös slakt"
+    url: "https://jordbruksverket.se/djur/djurtransportorer-och-slakterier/religios-slakt"
+  - name: "Kungl. Maj:ts proposition nr 188 år 1937 med förslag till lag angående slakt av husdjur"
+    url: "https://lagen.nu/prop/1937:188"
+  - name: "Neele Doose, Halal slaughter in Sweden, examensarbete, Sveriges lantbruksuniversitet (2019)"
+    url: "https://stud.epsilon.slu.se/14597/17/doose_n_190323.pdf"
+  - name: "Svensk Fågel: Frågor och svar"
+    url: "https://svenskfagel.se/fragor-och-svar/"
+  - name: "SOU 1999:9, Att slakta ett får i Guds namn (Göran Gunner)"
+    url: "https://riksdagen.se/sv/dokument-lagar/dokument/statens-offentliga-utredningar/sou-1999-9-_GNB39/html"
+  - name: "Djurens Rätt: Slakt utan bedövning"
+    url: "https://www.djurensratt.se/djur-i-livsmedelsindustrin/slakt-utan-bedovning"
+  - name: "EU-domstolen, mål C-336/19, Centraal Israëlitisch Consistorie van België (17 december 2020), kommentar i European Papers"
     url: "https://www.europeanpapers.eu/europeanforum/religious-slaughtering-stunning-matter-centraal-israelitisch-consistorie-van-belgie"
-  - name: "Motion 2024/25:234 Förbud mot halal- och koscherslakt"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/motion/forbud-mot-halal-och-koscherslakt_hc02234/"
-  - name: "Pew Research Center, Europe's Growing Muslim Population (2017)"
-    url: "https://www.pewresearch.org/religion/2017/11/29/europes-growing-muslim-population/"
+  - name: "Europadomstolen, Executief van de Moslims van België m.fl. mot Belgien (13 februari 2024)"
+    url: "https://hudoc.echr.coe.int/eng?i=001-230858"
+  - name: "Livsmedelsverket: Ursprungsmärkning av nötkött"
+    url: "https://kontrollwiki.livsmedelsverket.se/artikel/447/ursprungsmarkning-notkott"
+  - name: "Livsmedelsverket: Animaliska tillsatser"
+    url: "https://www.livsmedelsverket.se/livsmedel-och-innehall/tillsatser-e-nummer/animaliska"
+  - name: "Regeringen: Nu blir det lättare att veta var köttbiten kommer ifrån (februari 2025)"
+    url: "https://regeringen.se/pressmeddelanden/2025/02/nu-blir-det-lattare-att-veta-var-kottbiten-kommer-ifran/"
+  - name: "Upphandlingsmyndigheten: Halalkött i offentlig upphandling"
+    url: "https://www.upphandlingsmyndigheten.se/frageportalen/2801328/halalkott-i-offentlig-upphandling/"
+  - name: "DO: Anmälningarna om skolmaten i Uddevalla utreds inte (10 oktober 2024)"
+    url: "https://www.do.se/om-do/pressrum/aktuellt/2024/2024-10-10-anmalningarna-om-skolmaten-i-uddevalla-utreds-inte"
 related:
   - "vad-ar-halalslakt"
   - "vad-betyder-halal"
@@ -90,157 +108,147 @@ essays:
 imageAlt: "Bakom disken i en köttbutik slår en slaktare i vit rock in en köttbit i papper. På andra sidan pekar en äldre kvinna i svart hijab bestämt på en bit i disken och håller upp två fingrar, medan kön väntar bakom henne: en man med ett barn på armen och en tonåring med mobilen."
 ---
 
-**Halal** är den islamiska rättens ord för det som är tillåtet. Det är en av de fem kategorier som varje mänsklig handling kan sorteras in i, och dess motsats är *haram*, det förbjudna. Begreppet gäller långt mer än mat: handel, avtal, klädsel, äktenskap och underhållning bedöms med samma begreppspar. På svenska har ordet ändå kommit att betyda ungefär "muslimskt tillåten mat", och särskilt kött från djur som slaktats på föreskrivet sätt.
+**Halal** kallas det som en muslim får göra, äta och använda. Motsatsen är [*haram*](/svar/vad-betyder-halal/), det som är förbjudet. I affären står ordet halal oftast på kött från djur som har slaktats enligt islams regler.
 
-Grundregeln i klassisk rättsvetenskap är att allt är tillåtet så länge inget förbud är belagt. Koranens uttryckliga matförbud är fem: kött av självdöda djur, blod, svinkött, det som slaktats i ett annat namn än Guds, och rusdrycker. Allt annat som i dag diskuteras under rubriken halal, från gelatin och E-nummer till bedövningsmetoder och maskinslakt, är juridisk härledning ur dessa få texter.
+Halalmärken ges ut av privata organisationer som ställer olika krav, framför allt på bedövning. Två paket som båda är märkta halal kan därför innehålla kött från djur som har slaktats på olika sätt. I Sverige kräver lagen bedövning.
 
-Muslimer är sinsemellan oense om huruvida elbedövning före snittet är förenlig med kravet att djuret ska leva när blodet börjar rinna, och om Koranen 5:5 gör vanligt europeiskt kött tillåtet. I svensk debatt handlar det i stället om förbudet mot obedövad slakt, som infördes 1937, och om vad kommuner är skyldiga att servera i skolan. Bedövad halalslakt är laglig här, men de största köttproducenterna avstår från att certifiera sig, och importerat kött omfattas inte av det svenska bedövningskravet.
+## Det mesta är tillåtet
 
-## Halal och haram: vad rötterna h-l-l och h-r-m betyder
+En vara är halal så länge varken Koranen eller Muhammed har förbjudit den.[^1] Koranens lista är kort: kött av självdöda djur, blod (och därmed blodpudding), [svinkött](/fordjupning/griskott/), det som har offrats åt någon annan än Gud och drycker som berusar. Den som svälter och inte har något annat får äta också sådant som är förbjudet.[^2]
 
-Roten *h-l-l* betyder i klassisk arabiska att lösa upp, att knyta upp en knut, att slå läger. Därifrån kommer det juridiska bruket: det tillåtna är det som är löst, inte bundet av något förbud. Motsatsen *harām* kommer från roten *h-r-m*, som betyder att avskilja eller helga. Den finns också i *haram*, det invigda området kring Kaba, och i *ihrām*, pilgrimens helgade tillstånd. Det förbjudna är alltså språkligt sett det avskilda, inte det smutsiga.
+**Rovdjur och rovfåglar.** Muhammed förbjöd köttet av rovdjur med huggtänder och av fåglar som jagar med klorna.[^3]
 
-[Halal](/svar/vad-betyder-halal/) är en av fem kategorier i den islamiska rättens handlingslära, *al-ahkām al-khamsa*: det obligatoriska (*wājib*), det rekommenderade (*mandūb*), det tillåtna (*mubāh* eller halal), det ogillade (*makrūh*) och det förbjudna (*harām*). Att något är halal säger därför inte om det är gott eller berömvärt, bara att den som gör det varken belönas eller straffas för handlingen som sådan. Skalan har praktisk betydelse. När klassiska jurister kallar hästkött makrūh menar de att det ogillas utan att därför vara otillåtet, och de är oense om hur starkt ogillandet är.[^1]
+**Hästkött.** Rökt hästkött säljs i Sverige som smörgåspålägg. De flesta lärda säger att det får ätas, eftersom Muhammed tillät hästkött i Khaybar. Abu Hanifa och Malik ogillade det.[^4]
 
-I Koranen står halal ofta tillsammans med *tayyib*, det goda och hälsosamma. Båda orden finns i 2:168, som riktar sig till hela mänskligheten, och paret har blivit ett stående uttryck i den moderna litteraturen om islamisk kosthållning. Halal gäller om något är tillåtet, tayyib vilken kvalitet det har. Andra termer är *dhakāt*, den rituella slakten, och *tasmiya*, uttalandet av Guds namn över djuret. Inom certifieringen har dessutom *mashbūh*, "det tvivelaktiga", fått fäste. Tanken har rötter i hadithen om de tvivelaktiga ting (*mushtabihāt*) som ligger mellan det tillåtna och det förbjudna. Som märkningskategori är den däremot ny, och den används när ingrediensförteckningen inte går att tyda.
+**Älg och annat vilt.** Jägaren säger Guds namn när han skjuter. Lever djuret när han kommer fram ska det slaktas på vanligt sätt. Han får också jaga med en dresserad [hund](/svar/far-muslimer-ha-hund/).[^5]
 
-## Koranens matregler och den korta förbudslistan
+**Fisk och skaldjur.** Trehundra män som Muhammed hade skickat ut led en gång brist på mat och fick en dadel var om dagen. På en strand hittade de ett jättelikt havsdjur. Det var redan dött, men deras ledare lät dem äta, och de levde på köttet i flera veckor. När de reste ett av revbenen kunde en kamel gå under det. Hemma i Medina bad Muhammed att få smaka.[^6] Djur från havet behöver inte slaktas. Hanafiterna tillåter bara fisk, medan de andra tre skolorna också tillåter räkor, musslor och nästan allt annat ur havet.[^7]
 
-Koranens matregler är förvånansvärt kortfattade. Den kortaste listan står i al-Baqara:
+## Slakten
 
-> Vad Han har förbjudit er är kött av självdöda djur, blod och svinkött och sådant som offrats åt en annan än Gud. Men den som [av hunger] tvingas [att äta sådant] – inte den som av trots överträder [förbuden] eller som går längre [än hungern driver honom] – begår ingen synd. Gud är ständigt förlåtande, barmhärtig.[^2]
+Vid [halalslakt](/svar/vad-ar-halalslakt/) ska slaktaren vara muslim, jude eller kristen, och djuret ska leva när snittet läggs. Kniven skär genom luftstrupen, matstrupen och de stora blodkärlen i halsen, och blodet ska rinna ut.[^8] Rafi ibn Khadij frågade en gång om man fick slakta med ett avbrutet vasstrå när ingen hade kniv med sig. Allt som får blodet att flöda duger om man säger Guds namn, svarade Muhammed, men inte tänder och naglar.[^9]
 
-De fyra punkterna återkommer i al-Anʿām 6:145 och i an-Nahl 16:115, båda gångerna med undantaget för den som är i nöd. Den utförligaste versionen finns i al-Māʾida, som lägger till en rad djur som dött på annat sätt än genom slakt: strypta, ihjälslagna, nedstörtade, stångade, rivna av rovdjur. Mitt i uppräkningen står de ord som den rättsliga debatten om bedövning gäller: "om ni inte har slaktat djuret på föreskrivet sätt", alltså om man hinner fram medan djuret ännu lever.[^3]
+Djuret ska plågas så lite som möjligt. En man hade lagt ned ett får och stod och vässade kniven bredvid det. "Du tänker låta det dö flera gånger", sade Muhammed. "Varför vässade du den inte innan du lade ned djuret?" Al-Marghinani, en hanafitisk jurist på 1100-talet, drar slutsatsen att all smärta utöver vad slakten kräver är fel.[^10]
 
-Rusdryckerna behandlas för sig. Al-Māʾida 5:90 räknar dem tillsammans med hasardspel och spådomskonst till "Djävulens skamliga påfund" och befaller de troende att hålla sig borta från dem.[^4] Fler verser handlar om det tillåtna än om det förbjudna: 5:4 förklarar all god föda tillåten och därtill det som [dresserade jaktdjur](/svar/far-muslimer-ha-hund/) fångar, 5:96 undantar havets fångst från slaktkravet och 16:114 uppmanar till tacksamhet för det tillåtna och goda.
+Hanafiter, malikiter och hanbaliter kräver att slaktaren säger Guds namn. Glömmer han det är köttet ändå tillåtet. Enligt shafiiterna är det bra att säga orden men inget krav.[^11]
 
-Två verser handlar om Guds namn vid slakten. Al-Anʿām 6:118 säger att man ska äta av det som Guds namn uttalats över, och 6:121 förbjuder det som Guds namn inte har uttalats över. Mot dem står al-Māʾida 5:5, versen som gör den europeiska diskussionen svår: "födan hos dem som fick del av uppenbarelsen [i äldre tid] är tillåten för er och er föda är tillåten för dem".[^5] Enligt Abū Dāwūd uppfattade Ibn ʿAbbās 5:5 som ett undantag, som upphävde eller inskränkte förbudet i 6:121.[^6]
+## Oenigheten om bedövning
 
-Två hadither är avgörande. Shaddād b. Aws återger Profetens ord om att Gud har föreskrivit *ihsān*, gott handlande, mot allt: "När ni dödar, döda väl; när ni slaktar, slakta väl. Låt var och en av er vässa sin kniv och skona sitt slaktdjur." Rāfiʿ b. Khadīj återger svaret på frågan om man får slakta med vassa rörstrån när kniv saknas: "Det som får blodet att flöda och över vilket Guds namn uttalats, ät av det; dock inte med tand eller klo."[^7] Den första hadithen åberopas i dag av båda sidor i bedövningsfrågan. Den andra ställer ett krav på redskapet: det ska skära, och det gör varken tand eller klo.
+Koranen förbjuder kött av djur som har strypts, slagits ihjäl eller störtat utför ett stup, "om ni inte har slaktat djuret på föreskrivet sätt [medan det var vid liv]".[^12] Därför måste ett bedövat djur fortfarande leva när snittet läggs.
 
-Om offerdjuren heter det i 22:37 att deras kött och blod aldrig når Gud, men att gudsfruktan gör det.[^8] Köttet i sig har alltså ingen verkan inför Gud.
+Islamiska fiqhrådet, som har sitt säte i Jidda och består av lärda från många länder, tog ställning 1997. Helst ska djuret inte bedövas alls. Görs det ändå är köttet tillåtet, om det är säkert att djuret inte dog av bedövningen. Ström genom huvudet på får och nötkreatur godtas om den håller sig inom de gränser som rådet anger. Däremot säger rådet nej till bultpistoler där bulten går in i skallen och till elbedövning av kyckling, eftersom många fåglar dör av den.[^8] Saudiarabiens fatwakommitté godtar också köttet om djuret levde när snittet lades, men kallar slag och elstötar djurplågeri.[^13]
 
-## Ibn Rushd om slakt: det man är enig om och det man tvistar om
-
-Ibn Rushd, domaren i Córdoba som i Europa är känd som Averroës, skiljer i sitt kapitel om slakt mellan det som de lärda är eniga om och det som de tvistar om. De är eniga, skriver han, om att slakt krävs för "landdjuret med flytande blod, som varken är förbjudet eller redan dödligt sårat". Därefter går meningarna isär.[^9]
-
-I praktiken betyder oenigheten om Guds namn mest. För hanafiter, malikiter och hanbaliter är tasmiya ett villkor för att köttet ska vara tillåtet, och utelämnas den avsiktligt blir djuret förbjudet. Minoritetens uppfattning formuleras av al-Nawawī, shafiiternas store systematiker: "Det är rekommenderat att uttala Guds namn vid slakten … men om tasmiya utelämnas blir köttet inte förbjudet." Rekommenderat är enligt honom också att skära av luftstrupen, matstrupen och båda halsvenerna, "eftersom det är snabbare och skonsammare för djuret".[^10] Att Guds namn inte uttalas i svensk industrislakt gör därför inte i sig köttet förbjudet enligt en shafiitisk läsning, men det gör det enligt de tre andra skolorna.
-
-Al-Marghīnānī preciserar vad förbudet mot "det som slaktats i ett annat namn än Guds" omfattar. Säger slaktaren "i Guds namn och NN:s namn" är djuret förbjudet, "eftersom det då offrats åt annan än Gud". Villkoret är, med Ibn Masʿūds ord, "den rena, oblandade åkallelsen".[^11] Förbudet gäller alltså att ett annat namn nämns vid sidan av Guds, och tystnad faller utanför det.
-
-Från al-Marghīnānī kommer också den regel som moderna förespråkare för bedövning bygger på. Det är förkastligt, skriver han, att lägga ned djuret och först därefter vässa kniven. Profeten frågade en man som gjorde så: "Vill du döda henne många dödar? Varför vässade du inte kniven innan du lade ned henne?" Slutsatsen är allmän: "allt som tillfogar ytterligare smärta utöver vad slakten kräver är förkastligt".[^12]
-
-När det gäller skriftfolkens slakt redovisar de klassiska auktoriteterna själva motsatta läsningar. Ibn Qudāma slår fast den hanbalitiska huvudlinjen, att tasmiya krävs av varje slaktare, vare sig han är muslim, kristen eller jude, men citerar direkt efteråt äldre lärda som ansåg motsatsen: "ʿAtāʾ, Mujāhid och Makhūl sade: om en kristen slaktar i Messias namn är det tillåtet, ty Gud förklarade deras föda tillåten för oss samtidigt som han visste att de skulle säga så."[^13] Ibn Kathīr utgår i sin tafsīr från att skriftfolkens slakt är tillåten, men vänder sig mot Makhūls slutsats med ett argument som återkommer i varje europeisk halaldebatt. Tillåtelsen i 5:5 förutsätter att skriftfolken faktiskt åkallar Gud över sina slaktdjur och är religiöst förpliktade till det, till skillnad från avgudadyrkarna, "som till och med äter självdött".[^14] Då återstår frågan vad som gäller när slaktaren varken åkallar något namn eller tillhör en tradition som kräver det, som i sekulariserad industrislakt.
-
-Om berusningsmedlen återger al-Qurtubī vad den nordafrikanske juristen al-Māzarī skriver. De flesta lärda ansåg att allt vars slag berusar är förbjudet, "litet som mycket, rått som kokt", medan kufaborna, alltså den hanafitiska traditionen, hade en annan uppfattning om små mängder av annat än druvvin.[^15] Ibn Taymiyya utvidgade senare kategorin genom analogi när han behandlade hashish. Eftersom den är fast föda och ingen dryck tvistade juristerna om dess orenhet, men den omfattas ändå av förbudet "antingen ordagrant eller till innebörden".[^16] Så resonerar man i dag också om etanol i aromämnen.
-
-Ibn al-Qayyim ger en klassisk förklaring till att reglerna inte uppfattas som godtyckliga lydnadsprov. Den som umgås med ett slags djur tillägnar sig något av dess natur, skriver han, och äter han dess kött blir likheten starkare, "ty det som ger näring liknar den som näres". Därför förbjöds enligt honom köttet av rovdjur och rovfåglar.[^17] Förklaringen är teologisk och gör inte anspråk på att vara empirisk, men den visar varför maten i den islamiska traditionen behandlas som en fråga om karaktär.
-
-## Halalreglernas historia: från förislamiska matregler till reform
-
-Det förislamiska Arabien hade omfattande matregler, och Koranen polemiserar mot dem. Slaktdjuren tillägnades gudomar, blod ströks på stenaltare, och vissa slags boskap belades med tabun som Koranen avvisar som människopåfund. Med islam blev förbudslistan kort, och offret fick bara tillägnas Gud. Kravet att blodet ska rinna ut var däremot inte nytt. Det finns också i judisk rätt, och båda traditionerna motiverar det med att blodet bär livet.
-
-Under de första islamiska århundradena systematiserades reglerna i de rättsskolor som än i dag förvaltar tolkningen. Redan hos al-Shāfiʿī och i den hanafitiska litteraturen är slakten ett eget kapitel med detaljerade villkor om redskap, slaktare, avsikt och snitt. Ibn Rushds *Bidāyat al-mujtahid* från 1100-talet är i praktiken en jämförelse av var skolorna går isär. Gränsfallen var många redan då: fostret i moderlivet, det dresserade jaktdjurets byte, ostlöpe från icke rituellt slaktade djur, hästkött och *jallāla*, djur som har ätit orenlighet och måste utfodras rent före slakt.
-
-I det moderna Europa blev slakten en politisk fråga, och det började med den judiska. Schweiz förbjöd bedövningslös slakt 1893 efter en folkomröstning, Norge 1929, Nazityskland i april 1933. Sverige följde 1937. Redan 1934 hade en motion i riksdagen krävt humanitära slaktbestämmelser med uttryckligt förbud mot judisk slakt. Det är omtvistat hur mycket av argumentationen som drevs av antisemitiska föreställningar. Ett examensarbete vid Lunds universitet har spårat sådana inslag i riksdagsdebatten, där skäktningen framställdes som ett barbari som måste anpassas till majoritetens rättsmedvetande. Andra läser förbudets tillkomst främst som ett utslag av samtidens djurskyddsrörelse. Den säkraste källan är regeringens egen proposition. Där medges uttryckligen att en betydande del av de judiska troende skulle uppfatta ett förbud som ett upphävande av tidigare rättigheter och ett ingrepp i religiöst grundade traditioner.[^18] Lagstiftaren såg alltså invändningen men valde djurskyddet. Den omstridda tillkomsthistorien upphäver inte djurskyddsskälet, men den bör finnas med i beskrivningen.
-
-Halalcertifieringen är däremot ung. Den växte fram från 1970-talet och framåt, driven av köttexporten till Mellanöstern och Sydostasien och av statliga standarder i Malaysia och Indonesien, där det malaysiska organet JAKIM tidigt blev normgivande. Sedan 2010-talet arbetar Islamiska samarbetsorganisationens standardiseringsinstitut SMIIC och Gulfstaternas standardiseringsorganisation GSO med att harmonisera regelverken, men något gemensamt och bindande system finns inte.[^19] I dag certifieras också kosmetika, läkemedel, förpackningsmaterial och finansiella tjänster. Ingen central instans definierar begreppet, och certifikaten utfärdas av privata organ med olika teologiska hållningar. Bakom två märkta produkter kan det därför finnas fatwor som är oförenliga.
-
-Att branschen alls finns har ändå en praktisk orsak. Felmärkt kött har gång på gång lett till skandaler i Europa, och hästköttsskandalen 2013 visade hur svårt det är att kontrollera ursprunget i en lång leverantörskedja.[^20] Certifieringen svarar alltså mot ett verkligt konsumentproblem, men utan gemensam standard ger den inget entydigt besked.
-
-## Halal i Sverige
-
-Alla djur som slaktas i Sverige måste bedövas före avblodning, och religiös slakt är tillåten endast om djuret är helt bedövat. Reglerna följer av djurskyddslagen (2018:1192), djurskyddsförordningen (2019:66), EU-förordning (EG) nr 1099/2009 och Jordbruksverkets föreskrifter. Myndigheten drar själv slutsatsen att halalslakt är möjlig i Sverige men inte koscherslakt, eftersom den senare förutsätter ett obedövat djur.[^21]
-
-Därför drabbas den judiska minoriteten hårdare än den muslimska. Judiska företrädare har återkommande framhållit att förbudet gör svenska judar helt beroende av import för att kunna äta kött enligt sin tradition, och att en religionsutövning som i praktiken bara kan äga rum utomlands utövas på villkor.[^22] En del muslimska företrädare säger detsamma, men för judar gäller invändningen utan reservation, eftersom judisk rätt inte har någon motsvarighet till den bedövade halalslakten.
-
-Landsbygdsministern upprepade principen i riksdagen 2025 med anledning av en interpellation om illegal slakt. En man i Jönköpings län hade dömts för grovt djurplågeri efter att ha slaktat fyra får i en källare med en insektsstickssalva som påstådd bedövning.[^23]
-
-Konflikten märks i valet av bedövningsmetod. Jordbruksverket tillåter elbedövning för fjäderfä och får, men kräver bultpistol eller motsvarande för nötkreatur. En översikt i *Translational Animal Science* från 2021 bedömer att elektrisk huvudbedövning är den lämpligaste metoden ur halalsynpunkt, eftersom den är reversibel, och avråder uttryckligen från penetrerande bultbedövning, som orsakar irreversibel hjärnskada.[^24] För nötkreatur kräver svensk lag alltså den metod som översikten avråder från. I världens halalslakt bedövas enligt översikten omkring 84 procent av fjäderfäna, 75 procent av nötkreaturen och 63 procent av fåren och getterna.
+I Storbritannien får muslimer slakta utan bedövning. Halal Monitoring Committee, som kontrollerar och märker kött där, godtar ingen bedövning alls. Djuret kan hinna dö, och organisationen menar att blodet inte rinner ut ordentligt.[^14] Ändå var de flesta djur som halalslaktades bedövade när den brittiska livsmedelsmyndigheten räknade under en vecka 2013:
 
 ```chart
 type: bars
 unit: procent
-caption: Andel av halalslakten som sker med bedövning, globalt.
-source: M. Riaz m.fl., "Pros and cons of different stunning methods from a Halal perspective: a review", Translational Animal Science 5:4, 2021
-note: Siffrorna gäller halalslakt i världen, inte i Sverige – här för ingen myndighet statistik över halalcertifierad slakt. Nötkreatur är framhävt därför att svensk lag för just dem kräver den metod översikten avråder från.
-emphasis: Nötkreatur
+caption: Andel av de halalslaktade djuren som var bedövade i Storbritannien, en vecka i september 2013.
+source: Food Standards Agency, "Results of the 2013 animal welfare survey in Great Britain", januari 2015
+sourceUrl: https://web.archive.org/web/2016/http://www.food.gov.uk/sites/default/files/2013-animal-welfare-survey.pdf
+note: Undersökningen gäller slakterier i England, Skottland och Wales. Nötkreaturen var få, bara 1 437 halalslaktade djur under veckan. För Sverige finns ingen motsvarande statistik, men här måste alla djur bedövas.
 data:
   Fjäderfä: 84
   Nötkreatur: 75
   Får och getter: 63
 ```
 
-Hur stor halalslakten i Sverige är går inte att säga säkert, eftersom ingen myndighet för statistik över halalcertifierad slakt. Branschorganisationen Svensk Fågel uppger att inget av dess slakterier utför halalslakt, och framhåller det som ett försäljningsargument.[^25] Bedövad halalslakt förekommer men i liten skala. SVT rapporterade 2012 om Qibbla Halal Kött utanför Stockholm, med slakt i Scans anläggningar under myndighetstillsyn, och idéhistorikern Mohammad Fazlhashemi uppskattade då att omkring 100 000 muslimer i Sverige godtog den formen av slakt. Importerat kött omfattas däremot inte av det svenska bedövningskravet. Djurens Rätt drar slutsatsen att allt kött som importeras från länder där obedövad slakt förekommer kan komma från djur som inte bedövats.[^26]
+## Halalslakt i Sverige
 
-EU:s informationsförordning (EU) nr 1169/2011 kräver ingen uppgift om slaktmetod på förpackningen.[^27] En svensk kund kan därför inte se om importerat kött kommer från ett bedövat eller obedövat djur. Det är den luckan som ett återkommande riksdagsyrkande om varningsmärkning gäller.
+Djurskyddslagen kräver att djur som slaktas är bedövade när blodet tappas av, och den gör inget undantag för religiös slakt. Får och fjäderfän bedövas ofta med el. För nötkreatur krävs bultpistol eller något motsvarande.[^15] Eftersom fiqhrådet säger nej till bultpistol tvekar en del muslimer inför svenskt nötkött men inte inför svenskt lamm. Judisk koscherslakt görs på obedövade djur och är helt förbjuden.
 
-Vid offentlig upphandling kan en kommun både efterfråga halalkött och kräva bedövning. Upphandlingsmyndigheten bekräftar det förra och har ett frivilligt hållbarhetskriterium för det senare.[^28] Det är lagligt att kombinera kraven, och i praktiken väljer kommunen då bort importerat kött från obedövade djur.
+Kravet infördes 1937. Tio år tidigare hade ett utskott i riksdagen avrått från att förbjuda den judiska slakten och påpekat att många svenska judar skulle känna att de förlorade en rättighet.[^16] EU:s regler tillåter obedövad slakt av religiösa skäl, men ett land får vara strängare. När delar av Belgien förbjöd obedövad slakt godtogs det av både EU-domstolen och Europadomstolen.[^17]
 
-Den fråga som berör flest familjer är skolmaten. Enligt Livsmedelsverket innebär religiös anpassning normalt att man byter köttslag eller erbjuder ett vegetariskt alternativ, och kommunerna har ingen skyldighet att tillmötesgå önskemål om religiöst betingad kost.[^29] Diskrimineringsombudsmannen prövade saken efter ett tjugotal anmälningar mot tre kommuner, däribland Uddevalla och Varberg, och beslutade den 10 oktober 2024 att inte inleda tillsyn. Juridikchefen Karin Ahlstrand Oxhamre förklarade beslutet: "Under förutsättning att den vegetariska kost som erbjuds av kommunen lever upp till kraven på att vara näringsriktig och kostnadsfri kan detta inte i det här fallet anses utgöra diskriminering i diskrimineringslagens mening."[^30]
+Halalslakt är ovanlig i Sverige. En student vid Sveriges lantbruksuniversitet kontaktade 122 slakterier, och sex av dem slaktade halal. Ofta var det en muslimsk handlare som köpte djuren och kom till slakteriet för att själv lägga snittet. Sammanlagt rörde det sig om åtminstone 21 000 lamm om året.[^18] De slakterier som är med i Svensk Fågel halalslaktar inte alls, uppger organisationen.[^19] Mycket av halalköttet i svenska butiker är därför troligen importerat.
 
-Att svenska muslimer är oeniga om bedövningen är belagt, men underlaget är över ett kvartssekel gammalt. Demokratiutredningens skrift *Att slakta ett får i Guds namn* från 1999 beskrev minst tre hållningar: de som avvisar all bedövning och bara accepterar importerat kött, de som godtar lätt bedövning om slaktaren är muslim, och de som med stöd av 5:5 äter vanligt svenskt butikskött.[^31] Någon motsvarande kartläggning från 2010- eller 2020-talet finns inte, så fördelningen i dag är okänd. Hur många det gäller är också osäkert. Pew Research Center uppskattade 2016 att 8,1 procent av Sveriges befolkning hade muslimsk bakgrund. Samarbetsnämnden för statsbidrag till trossamfund räknar i stället så kallade betjänade, alltså medlemmar och regelbundna deltagare, och når betydligt lägre tal. Siffrorna mäter olika saker, och ingen av dem säger hur många som köper halalkött.
+## Vanligt kött från en svensk butik
 
-I riksdagen har Sverigedemokraterna under en följd av år återkommit med i stort sett samma motion om förbud mot halal- och koscherslakt. För riksmötet 2024/25 yrkade partiet bland annat på varningsmärkning av kött från obedövad slakt och på ett förbud inom EU. Samtliga yrkanden avslogs.[^32] Till stora delar gäller motionen en slaktform som redan är förbjuden i Sverige.
+De lärda utgår från en vers om judar och kristna:
 
-## Den svenska djurskyddsrörelsen och slakten
+> Denna dag har all god, hälsosam föda blivit tillåten för er; och födan hos dem som fick del av uppenbarelsen [i äldre tid] är tillåten för er och er föda är tillåten för dem.[^20]
 
-Sverige har egna, i huvudsak sekulära regler för hur djur får dödas, och de har en historia som är äldre än den moderna invandringen. Långt in på 1900-talet slaktade bönderna själva till husbehov. Det var ett vardagligt och blodigt arbete med egna normer för skicklighet och snabbhet. Ester Blenda Nordström, som 1914 tog anställning som piga för att kunna skildra lantarbetet inifrån, skriver i *En piga bland pigor* om motviljan mot att leda ett djur man skött till slakt. Obehaget är inte teologiskt utan moraliskt och kommer av att samma händer föder upp och dödar.
+Med deras föda menas de djur som de har slaktat. Det är alla lärda eniga om, skrev Ibn Kathir på 1300-talet. Han förutsatte att judar och kristna säger Guds namn när de slaktar.[^21] På ett svenskt slakteri är det sällan någon som gör det. Slaktaren kan vara kristen, muslim eller ateist, och det får kunden i affären inte veta.
 
-Den svenska djurskyddsrörelsen växte fram ur 1800-talets filantropi. Nordiska samfundet mot plågsamma djurförsök grundades 1882, och vid sidan av det bildades en lång rad lokala djurskyddsföreningar. I Strindbergs *Götiska rummen* får kritikerna en replik: "Barmhärtighet mot djuren! Men först mot människan!" Rörelsen uppfattades både som moraliskt högtstående och som ett tecken på att medkänslan flyttades bort från de fattiga.
+Vet man inte om Guds namn nämndes är köttet tillåtet, menade Ibn Qudama. Vet man däremot att en kristen slaktare med flit har låtit bli att säga Guds namn är köttet förbjudet enligt honom.[^22] Fiqhrådet i Jidda har svarat muslimer i länder som Sverige att de får äta kött som judar och kristna har slaktat. Det gäller inte om man vet att djuret dog av något annat än slakten. Köttet får däremot inte komma från en slaktare som är ateist.[^8]
 
-Sverige har också haft religiöst motiverade matförbud. I Verner von Heidenstams *Folkungaträdet* varnar en av gestalterna för jarlen som förbjudit bönderna att äta hästkött, och det har en verklig bakgrund. Den kristna kyrkan bekämpade hästköttsätandet i Norden som ett hedniskt bruk kopplat till offermåltiderna, och motviljan levde kvar i folkliga föreställningar långt efter att kyrkorätten hade slutat intressera sig för saken. Först på 1870-talet drev föreningar och läkare kampanj för att göra hästkött till accepterad folkföda igen.
+En statlig utredning beskrev 1999 hur svenska muslimer gjorde när de köpte kött. En del åt inget nötkött eller lamm som var slaktat i Sverige, på grund av bedövningen. Andra åt det om bedövningen var lätt och en muslim hade slaktat. En tredje grupp åt allt svenskt nötkött och lamm, eftersom de räknade slaktaren som kristen.[^23] Hur många som gör på det ena eller andra sättet i dag är inte känt.
 
-Svenska lagstiftare vägde alltså tidigt djurskydd mot religionsutövning, och i 1937 års proposition gjorde de det uttryckligen. Avvägningen är inhemsk och äldre än den muslimska närvaron i landet. Att svensk historia har egna religiöst grundade matregler säger däremot ingenting om huruvida de islamiska är riktiga.
+## Vad halalmärket betyder
 
-## Oenigheten om bedövning vid halalslakt
+Ingen central instans i islam avgör vad som är halal. Det finns inte heller något gemensamt märke. I Malaysia sköter staten halalcertifieringen, i Europa gör privata organisationer det. En av dem kan kräva att djuret är obedövat, medan en annan godtar el. Vill man veta vad ett märke betyder får man fråga den som har utfärdat det:
 
-Utan bedövning kan det hos nötkreatur dröja upp till omkring två minuter från snittet tills djuret är medvetslöst, enligt vad EFSA:s panel för djurhälsa och djurvälfärd angav 2004. Hos får och gris är tiden kortare.[^33] Senare yttranden från EFSA och systematiska översikter ger inget entydigt svar om tidsförloppet.
+- Bedövas djuren, och hur?
+- Är slaktaren muslim?
+- Läggs snittet för hand eller med maskin? Fiqhrådet godtar maskin för fjäderfä.[^8]
 
-Också islamisk rätt kräver att djurets lidande begränsas. Shaddād b. Aws hadith gör *ihsān* till en plikt i slaktögonblicket, kniven ska vara vässad utom synhåll för djuret, och al-Marghīnānī kallar motsatsen förkastlig. Av hänsyn till djurens välfärd har sex europeiska länder (Sverige, Norge, Danmark, Island, Schweiz och Slovenien) infört krav på bedövning även vid religiös slakt. Danmark avskaffade den sista undantagsmöjligheten 2014 och fick en debatt som i huvuddrag liknar den svenska. Sverige är alltså inte ensamt om sin hållning.
+På förpackningar med rått kött av nöt, gris, lamm, get och fågel ska det alltid stå i vilket land djuret är uppfött och slaktat.[^24] I flera andra EU-länder får man slakta utan bedövning av religiösa skäl. Sådant kött får säljas här, och det behöver inte stå på paketet att djuret var obedövat.[^25]
 
-EU-domstolen slog i december 2020 fast att en medlemsstat får kräva reversibel bedövning vid rituell slakt utan att kränka rättighetsstadgan, och konstaterade samtidigt att sådan lagstiftning är ett ingrepp i religionsfriheten enligt artikel 10.[^34] Domstolen förnekade alltså inte att religionsfriheten inskränks, men fann inskränkningen berättigad. Generaladvokaten hade förordat motsatt utgång.
+## Ost, godis och vin i maten
 
-Även kött från ett bedövat djur kan vara halal, men muslimer är inte eniga om det. Den brittiska Halal Monitoring Committee avvisar bedövning i varje form och anför två skäl: osäkerheten om djuret verkligen levde vid snittet, och risken att felaktig strömstyrka orsakar hjärtstillestånd så att blodet stannar kvar i kroppen.[^35] Den senare risken diskuteras även i den vetenskapliga litteraturen, i samband med vattenbadsbedövning av fjäderfä. Andra organ gör en annan bedömning. Brittiska Halal Food Authority godtar reversibel elbedövning, och en betydande del av den globala halalslakten sker med bedövning.
+```table
+source: Livsmedelsverket, "Animaliska tillsatser"; Islamiska fiqhrådet i Jidda, beslut nr 210, 2015
+sourceUrl: https://www.livsmedelsverket.se/livsmedel-och-innehall/tillsatser-e-nummer/animaliska
+caption: Ingredienser som muslimer ofta frågar om.
+note: Gelatin, E 471 och annat som kan komma från gris står i fördjupningen om griskött.
+columns: Ingrediens | Vad det är | Hur det bedöms
+data:
+  Löpe i ost: enzym, traditionellt från kalvmage | Tillåtet från rätt slaktade djur och när det görs med genteknik. Från andra kalvar är de lärda oense.
+  E 120, karmin: rött färgämne av torkade insekter | De lärda är oense.
+  E 904, shellack: ytbehandling som utsöndras av en insekt | De lärda är oense. Somliga jämför med honung.
+  E 920, L-cystein: mjölbehandlingsmedel, kan göras av djurs hår och horn | Beror på djuret. Fråga tillverkaren.
+  Vin eller sprit i sås, choklad och glass: smaksättning | Förbjudet, även i små mängder.
+  Alkohol som löser upp färg och konservering: hjälpämne, det mesta dunstar | Tillåtet enligt fiqhrådet.
+  Vinäger: vin eller annat som har blivit ättika | Tillåtet enligt de flesta.
+```
 
-Ett vanligt missförstånd i svensk debatt är att halal skulle vara detsamma som "en bön över maten", och att märkningen därför innebär att icke-muslimer tvingas äta rituellt vigd föda. Koranen 22:37 säger uttryckligen att köttet och blodet inte når Gud. Slakten är en reglerad handling, och köttet förändras inte av den. Ett annat missförstånd är att muslimer i Sverige skulle vara förhindrade att äta svenskt kött. Enligt en läsning av 5:5 som har stöd hos klassiska auktoriteter är kött slaktat av kristna tillåtet, och SOU 1999:9 visar att svenska muslimer i praktiken är delade i den frågan. Halal är inte heller ett enhetligt regelverk, som debatten ofta förutsätter. Rättsskolorna går isär om tasmiya, om hästkött, om fostret i moderlivet och om vilka havsdjur som är tillåtna, och även certifieringsorganen gör olika bedömningar.
+Ost kan göras med löpe från magen på en kalv. Umar, den andre kalifen, fick höra att löpen i en ost kunde komma från djur som inte var rätt slaktade. "Säg Guds namn och ät", svarade han.[^26] Fiqhrådets medlemmar var 2015 fortfarande oense om sådan löpe, och de flesta sade nej.[^27]
 
-Två problem är fortfarande olösta. Halalcertifieringen saknar gemensam standard, och så länge privata organ med oförenliga fatwor utfärdar intygen lovar den konsumenten mer säkerhet än den kan ge. Det svenska förbudet omfattar inte importen, och eftersom slaktmetoden inte behöver anges på förpackningen märks förbudet inte i butikshyllan.
+Karmin är ett rött färgämne som görs av sköldlöss, en sorts insekter. Det finns i en del godis, yoghurt och drycker. Hanafiter, shafiiter och hanbaliter förbjuder alla insekter utom gräshoppor, medan Malik tillät att man äter insekter.[^28] Indonesiens ulamaråd beslutade 2011 att karmin är tillåtet så länge det inte är skadligt.[^29]
+
+Vin i grytan blir inte tillåtet av att det kokar. De flesta lärda säger att en dryck som berusar är förbjuden i varje mängd, också när den har kokat.[^30] Fiqhrådet säger uttryckligen nej till choklad och glass med vin i. Ett färgämne som har lösts upp i lite alkohol är däremot tillåtet, eftersom alkoholen nästan helt är borta när varan är färdig.[^27] De flesta lärda tillåter också [vinäger](/svar/ar-vinager-halal/).
+
+## Halal på restaurang och i skolan
+
+Restauranger måste sedan mars 2025 kunna svara på var nötkött, fläsk, lamm och fågel kommer ifrån.[^31] Vill man veta om köttet är halal får man fråga. Det är också bra att fråga om det är vin i såsen och om maten steks på samma häll som fläsket.
+
+Många muslimer sätter sig inte vid ett bord där det dricks alkohol. Al-Tirmidhi återger en hadith om att den som tror på Gud och den yttersta dagen inte ska göra det. Han kallar hadithen godtagbar men nämner att Ahmad ibn Hanbal inte litade på en av återberättarna.[^32] På frågan om tillställningar där det serveras alkohol svarade fiqhrådet att en muslim ska hålla sig borta, även om han själv inte dricker.[^33]
+
+En skola är inte skyldig att servera halalkött. Diskrimineringsombudsmannen har godtagit att elever som [inte äter fläsk](/fordjupning/griskott/) får vegetarisk mat, om den är näringsriktig och gratis.[^34] En kommun får köpa in halalkött och samtidigt kräva att djuren har varit bedövade.[^35]
 
 ---
 
-[^1]: al-Marghīnānī, *al-Hidāya fī sharh Bidāyat al-mubtadiʾ*, kitāb al-dhabāʾih, om hästkött: hanafitiska auktoriteter delar sig om ogillandet är förbudsgrundande eller mildare.
-[^2]: Koranen, al-Baqara 2:173, i Knut Bernströms tolkning *Koranens budskap*. Hakparenteserna och versaliseringen av gudspronomenet är översättarens.
-[^3]: Koranen, al-Māʾida 5:3.
-[^4]: Koranen, al-Māʾida 5:90.
-[^5]: Koranen, al-Māʾida 5:5.
-[^6]: Abū Dāwūd al-Sijistānī, *Sunan*, kitāb al-dahāyā, återgivande av Ibn ʿAbbās om förhållandet mellan 6:121 och 5:5.
-[^7]: al-Nawawī, *al-Majmūʿ sharh al-Muhadhdhab*, kitāb al-dhabāʾih, med hänvisning till Muslim (Shaddād b. Aws) respektive al-Bukhārī och Muslim (Rāfiʿ b. Khadīj).
-[^8]: Koranen, al-Hajj 22:37.
-[^9]: Ibn Rushd, *Bidāyat al-mujtahid wa-nihāyat al-muqtasid*, kitāb al-dhabāʾih.
-[^10]: al-Nawawī, *al-Majmūʿ sharh al-Muhadhdhab*, kitāb al-dhabāʾih.
-[^11]: al-Marghīnānī, *al-Hidāya*, kitāb al-dhabāʾih.
-[^12]: Samma verk, samma kapitel.
-[^13]: Ibn Qudāma al-Maqdisī, *al-Mughnī*, kitāb al-dhabāʾih.
-[^14]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿazīm*, till al-Māʾida 5:5.
-[^15]: al-Qurtubī, *al-Jāmiʿ li-ahkām al-Qurʾān*, med referat av al-Māzarī.
-[^16]: Ibn Taymiyya, *al-Siyāsa al-sharʿiyya fī islāh al-rāʿī wa-l-raʿiyya*.
-[^17]: Ibn Qayyim al-Jawziyya, *Madārij al-sālikīn*.
-[^18]: Kungl. Maj:ts proposition nr 188 år 1937 med förslag till lag angående slakt av husdjur; för en läsning av riksdagsdebattens retorik se examensarbetet *Gränsdragningen mellan barbari och religionsutövning*, Lunds universitet.
-[^19]: JAKIM (Jabatan Kemajuan Islam Malaysia) och den malaysiska standarden MS 1500; OIC/SMIIC 1, utfärdad av Standards and Metrology Institute for Islamic Countries; GSO 2055-1, utfärdad av Gulfstaternas standardiseringsorganisation.
-[^20]: Om felmärkning och bedrägeri i europeiska livsmedelskedjor, se kommissionens rekommendation 2013/99/EU om en samordnad kontrollplan avseende bedrägliga förfaranden vid marknadsföring av vissa livsmedel, antagen efter hästköttsskandalen 2013.
-[^21]: Jordbruksverket, "Religiös slakt".
-[^22]: Judiska Centralrådet i Sverige har återkommande framfört denna invändning i svensk debatt om slaktförbudet.
-[^23]: Interpellationsdebatt i riksdagen 2025 med anledning av illegal slakt; domen avsåg grovt djurplågeri i Jönköpings län.
-[^24]: M. Riaz m.fl., "Pros and cons of different stunning methods from a Halal perspective: a review", *Translational Animal Science* 5:4 (2021).
-[^25]: Svensk Fågel, "Frågor och svar".
-[^26]: Djurens Rätt, "Slakt utan bedövning".
-[^27]: Europaparlamentets och rådets förordning (EU) nr 1169/2011 om tillhandahållande av livsmedelsinformation till konsumenterna; förordningen innehåller inget krav på uppgift om slaktmetod.
-[^28]: Upphandlingsmyndigheten, frågeportalen, "Halalkött i offentlig upphandling".
-[^29]: Livsmedelsverket, "Specialkost och anpassade måltider i vård, skola och omsorg".
-[^30]: Diskrimineringsombudsmannen, "Anmälningarna om skolmaten i Uddevalla utreds inte", 10 oktober 2024.
-[^31]: Göran Gunner, *Att slakta ett får i Guds namn: om religionsfrihet och demokrati*, SOU 1999:9, Demokratiutredningens skrift nr 14.
-[^32]: Motion 2024/25:234, *Förbud mot halal- och koscherslakt*, inlämnad 23 september 2024; samtliga yrkanden avslogs.
-[^33]: EFSA, "Opinion of the Scientific Panel on Animal Health and Welfare on welfare aspects of the main systems of stunning and killing the main commercial species of animals", *EFSA Journal* (2004) 45.
-[^34]: EU-domstolen, mål C-336/19, *Centraal Israëlitisch Consistorie van België m.fl.*, dom av den 17 december 2020.
-[^35]: Halal Monitoring Committee, "Issues of Mechanical Slaughter and Stunning".
+[^1]: Ibn Taymiyya, *Majmu al-fatawa* 21:535.
+[^2]: Koranen, al-Baqara 2:173 och al-Māʾida 5:90.
+[^3]: Sahih Muslim 1934.
+[^4]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:4; al-Marghinani, *al-Hidaya* 4:352. Abu Hanifas två främsta elever tillät hästkött. Ibn Qudama skriver att Abu Hanifa förbjöd det (*al-Mughni* 9:411).
+[^5]: Sahih al-Bukhari 5478; Islamiska fiqhrådet i Jidda, beslut nr 95 (3/10), 1997.
+[^6]: Sahih Muslim 1935. I en version stannade männen en månad, i en annan två veckor.
+[^7]: al-Marghinani, *al-Hidaya* 4:353; Ibn Qudama, *al-Mughni* 9:425, som undantar grodan.
+[^8]: Islamiska fiqhrådet i Jidda (International Islamic Fiqh Academy), beslut nr 95 (3/10), juli 1997.
+[^9]: Sahih al-Bukhari 5498.
+[^10]: al-Marghinani, *al-Hidaya* 4:350.
+[^11]: Ibn Rushd, *Bidayat al-mujtahid* 2:210; al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 8:303; Ibn Qudama, *al-Mughni* 9:402.
+[^12]: Koranen, al-Māʾida 5:3.
+[^13]: IslamQA 83362, som återger kommittén.
+[^14]: Halal Monitoring Committee, "Issues of Mechanical Slaughter and Stunning".
+[^15]: Jordbruksverket, "Religiös slakt"; djurskyddslagen (2018:1192), 5 kap. 1 §.
+[^16]: Första lagutskottets utlåtande nr 31 år 1927, återgivet i proposition 1937:188.
+[^17]: EU-domstolen, mål C-336/19, 17 december 2020; Europadomstolen, *Executief van de Moslims van België m.fl. mot Belgien*, 13 februari 2024.
+[^18]: Neele Doose, *Halal slaughter in Sweden*, examensarbete, SLU 2019. Fem av de sex slakterierna lät sig intervjuas. Lammen är författarens försiktiga uppskattning.
+[^19]: Svensk Fågel, "Frågor och svar".
+[^20]: Koranen, al-Māʾida 5:5. Versen är förkortad vid meningsgräns.
+[^21]: Ibn Kathir, *Tafsir al-Quran al-azim* 3:39–40, till 5:5.
+[^22]: Ibn Qudama, *al-Mughni* 9:402–403. Ibn Taymiyya säger samma sak (*Majmu al-fatawa* 35:240).
+[^23]: Göran Gunner, *Att slakta ett får i Guds namn*, SOU 1999:9.
+[^24]: Livsmedelsverket, "Ursprungsmärkning nötkött"; förordning (EU) nr 1337/2013 om gris, får, get och fjäderfä.
+[^25]: Djurens Rätt, "Slakt utan bedövning"; Upphandlingsmyndigheten, "Halalkött i offentlig upphandling".
+[^26]: Ibn Qudama, *al-Mughni* 9:430.
+[^27]: Islamiska fiqhrådet i Jidda, beslut nr 210 (6/22), mars 2015.
+[^28]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:15.
+[^29]: LPPOM MUI, "Affirming the Halalness of Carmine", om fatwa nr 33 från 2011.
+[^30]: al-Qurtubi, *al-Jami li-ahkam al-Quran* 6:294, som återger al-Mazari. Hanafiterna i Kufa tillät små mängder av andra drycker än druvvin.
+[^31]: Regeringen, pressmeddelande i februari 2025. Kravet gäller inte färdiga produkter som korv och köttbullar.
+[^32]: Jami al-Tirmidhi 2801. Abu Dawud återger en liknande hadith (3776) och underkänner den.
+[^33]: Islamiska fiqhrådet i Jidda, beslut nr 23 (11/3), oktober 1986, fråga 21.
+[^34]: DO, "Anmälningarna om skolmaten i Uddevalla utreds inte", 10 oktober 2024.
+[^35]: Upphandlingsmyndigheten, "Halalkött i offentlig upphandling".

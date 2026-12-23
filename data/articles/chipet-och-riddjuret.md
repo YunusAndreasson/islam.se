@@ -1,93 +1,61 @@
 ---
 title: "Att uppgradera en människa"
 publishedAt: "2025-10-17T12:00:00.000Z"
-wordCount: 1840
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1068
 qualityScore: 8.7
-description: "Över femtusen svenskar bär mikrochip under huden. I Karin Boyes Kallocain från 1940 är kroppen ett råmaterial som staten förfogar över. För Ibn al-Jawzī, som levde i Bagdad på 1100-talet, var den ett riddjur som människan har fått låna."
+description: "Ibn al-Jawzī åt för att tänka snabbare, delade in dygnet och tog medel för minnet. Han skrev också att kroppen är ett riddjur, och i en hadith har den en rätt som ägaren måste respektera."
 category: "Samhälle"
 ---
-Karin Boye skrev sin sista roman 1940, i ett Europa som höll på att sluta sig. I *Kallocain* har staten lagt under sig det sista som ännu var fritt, den enskildes kropp. Medborgarna i Världsstaten tillhör inte sig själva. Deras kroppar är statens egendom och kan granskas, uppgraderas och avläsas på kemisk väg. Berättaren, kemisten Leo Kall, uppfinner ett sanningsserum som sprutas in i blodet och tvingar fram de innersta tankarna. Serumet förutsätter att kroppen är en behållare som går att öppna och tömma.
+När Ibn al-Jawzī dog i Bagdad år 1201 var hans skägg mycket kort och färgat svart. Han hade druckit *balādhur*, saften av en indisk frukt som ansågs stärka minnet, och skägget hade fallit av. Uppgiften finns hos historikern al-Dhahabī, som också berättar om två hadithlärda i Basra som hade provat samma medel på 700-talet. Den ene fick spetälska och den andre vita fläckar på huden.[^1] På svenska har frukten kallats elefantlus.[^2]
 
-"Staten är allt, den enskilde intet", konstaterar Boye torrt genom sin berättare.[^1] Varningen mot fascism och stalinism är uppenbar. Men romanen bygger också på ett antagande om människan, att hennes kropp tjänar ett syfte utanför sig själv. Åttio år senare lever det antagandet vidare på annat håll.
+I dag kallas sådant biohacking. År 2022 uppgavs över sextusen svenskar ha ett mikrochip stort som ett riskorn i handen, oftast i mjukdelen mellan tummen och pekfingret.[^3] Det kan låsa upp en dörr, och från 2017 gick det att visa upp sin tågbiljett för konduktören med det.[^4] Företaget som hade gjort en affärsidé av ingreppet lades ned under pandemin. Grundaren hade kvar sitt chip. "Jag har rfid-chipp i handen som så många andra transhumanister, men det är mest som en kul grej", sade han.[^3]
 
-## Chipet under huden
+En predikant från 1100-talet borde ha en hel del att invända. Ibn al-Jawzī skrev att kroppen är ett riddjur, *maṭiyyah*, som människan har för att ta sig fram. Men han hörde själv till dem som försökte få djuret att gå fortare.
 
-I Sverige har över femtusen personer satt in mikrochip under huden.[^2] Chipen öppnar dörrar, ersätter passerkort och lagrar kontaktuppgifter. Ingreppet tar några sekunder, görs ofta på teknikkonferenser och framställs som ett naturligt steg. Kring detta har biohackingen vuxit fram, konsten att behandla den egna kroppen som hårdvara att uppgradera.
+## Riddjuret
 
-Synen på kroppen som råmaterial är densamma som i Boyes dystopi. Sömnen mäts, kosten finjusteras och prestationshöjande preparat doseras efter schema.
+"Kroppen är som ett riddjur, och riddjuret måste fodras och tas om hand", står det i *Ṣayd al-Khāṭir*, hans samling av infall och iakttagelser.[^5] Försummar man det blir man stående på vägen. Raden står i ett kapitel om asketer som ger bort allt de äger för att förlita sig på Gud och sedan sitter hemma med hjärtat i halsgropen: så fort någon rör vid dörren tror de att maten har kommit. I ett annat kapitel är det hans egen själ som vill dra ut i öknen och leva på grov kost. Han svarar henne att djuret då skulle vara slut inom två dagar, och han har sett hur det brukar gå. En del äter så dåligt att de inte känner någon hunger på tre dygn och tror att det är en nåd från Gud, när det i själva verket är matsmältningen som har stannat av. Andra börjar se gestalter och tar dem för änglar.[^6]
 
-Skillnaden är att det sker frivilligt. I *Kallocain* injiceras serumet under tvång, medan chipet i Stockholm sätts in med ett leende. Ändå behandlar både Världsstatens medborgare och biohackaren kroppen som en resurs att bruka för ett ändamål. Att tvånget har ersatts av samtycke ändrar formen men inte förutsättningen. Byung-Chul Han kallar mönstret *självexploatering*: den som förbättrar sig frivilligt utnyttjar sig själv utan yttre tvång och förväxlar underkastelse med frihet.[^3] Dit hör den som går upp klockan fem för att meditera, inte av egen längtan utan för att alla framgångsrika människor gör det.
+Själv skötte han sin hälsa med omsorg, berättar läkaren ʿAbd al-Laṭīf al-Baghdādī, och lade sig vinn om allt som gjorde tanken stark och snabb. Han åt mest kyckling och lätta rätter, och i stället för frukt tog han sirap och kryddade röror.[^1] Dygnet delade han in. Utantilläsningen hörde till morgonen och kvällen, resten gick åt till att skriva och läsa, och kroppen skulle få sin vila.[^7] När han fick besök av folk som inte ville gå hem satt han och skar till papper, vässade pennor och band ihop häften medan de pratade, för att tiden inte skulle vara förlorad.[^8]
 
-Leo Kall har gjort den livsåskådningen till sin, men ond är han inte. Han gör det som systemet belönar: förbättrar, snabbar på och förenklar. Att uppfinningen sliter sönder människors inre liv ser han som en biverkning.
+I fråga om metoden är det svårt att hitta någon gräns mellan honom och en biohackare. Han visste åtminstone vad han skulle ha tiden till, men det räcker inte för att skilja dem åt. Också den som har ett gott mål kan rida ihjäl djuret.
 
-## Riddjuret och hjärtat
+## "Jag orkar mer än så"
 
-Ibn al-Jawzī (d. 1201), en av de lärda i Bagdad, beskrev kroppen som ett riddjur, *maṭiyyah*, som människan har anförtrotts att färdas med. "Kroppen är som ett riddjur", skriver han, "och riddjuret måste fodras och tas om hand."[^4] Den som har fått ett riddjur anförtrott äger det inte. Han får rida det men inte rida ihjäl det, och han får vårda det men inte göra det till något annat än vad det är. Gränserna har varken ryttaren eller riddjuret satt.
+I Medina var en ung man en gång på väg att göra det. ʿAbdallāh ibn ʿAmr var ung och hade svurit att fasta varje dag och be varje natt så länge han levde. Profeten ﷺ fick höra det och sade att tre dagars fasta i månaden var nog. Jag orkar mer än så, svarade ʿAbdallāh. Fasta då en dag och låt bli i två, sade Profeten ﷺ. Jag orkar mer än så. Varannan dag då, som David, det är den bästa fastan. Jag orkar mer än så, sade ʿAbdallāh. "Det finns inget bättre än så", sade Profeten ﷺ.[^9]
 
-Biohackaren frågar hur kroppen kan förbättras. Ibn al-Jawzī frågar vilka villkor som gäller för lånet.
+I en annan version får ʿAbdallāh veta varför:
 
-Hos Ibn Qayyim al-Jawziyyah (1292–1350) är det hjärtat som styr kroppen:
+> Din kropp har en rätt som du är skyldig den, dina ögon har en rätt som du är skyldig dem, och din hustru har en rätt som du är skyldig henne.[^10]
 
-> Hjärtat är kungen över lemmarna, och lemmarna är dess soldater; om kungen är rättfärdig, är hans soldater rättfärdiga, och om kungen är fördärvad, är hans soldater fördärvade.[^5]
+Ordet är *ḥaqq*, som också används om en fordran. Ingen hade tvingat ʿAbdallāh till något. Han ville själv, han var stark nog, och bättre mål än hans går knappast att ha. Ändå fick han inte bestämma ensam, för både kroppen och hustrun hade fordringar på honom. När han hade blivit gammal brukade han säga att han önskade att han hade tagit emot lättnaden medan den erbjöds.[^10]
 
-Kroppen tjänar hjärtat, inte tvärtom. I hjärtat, *qalb*, finns det som inget instrument kan mäta, förmågan att vända sig till sin Skapare i tro, lydnad och uppenbarad kunskap.
+## N:r 135
 
-I biohackingens värld är kroppen ett slutet kretslopp av data, kemikalier och mekanik. I den islamiska traditionen är den öppen och riktad mot något utanför sig själv. Ibn Qayyim jämförde kroppens behov med hjärtats:
+Den förste som får kallocain insprutat i Karin Boyes roman från 1940 är inte heller tvingad. Han kommer från Frivilliga offertjänsten, kallas n:r 135 och beklagar att Staten ännu inte kräver större offer av honom. Sedan börjar sanningsserumet verka. "Nog trodde jag det var att lida", säger han, "men på ett annat sätt, ett högtidligare sätt – och att dö – men på en gång, och i hänförelse. Inte dag och natt tum för tum."[^11] Kemisten Leo Kall, som har uppfunnit serumet, påpekar irriterat att det heter Frivilliga offertjänsten och att mannen måste ha anmält sig utan tvång. När verkan har gått över ber n:r 135 om ursäkt och hoppas få utstå de svåraste experiment för Statens skull.
 
-> Liksom kroppen inte kan vara frisk utan näring som bevarar dess kraft och utrensning av skadliga ämnen, så kan inte heller hjärtat fullborda sitt liv utan näring av tro och goda handlingar.[^6]
+Filosofen Byung-Chul Han kallar det självexploatering när den som driver på och den som drivs är samma person.[^12] N:r 135 är ett renodlat fall. Leo Kall har alltså rätt i att mannen gick med på det. Man kan bara invända att det inte borde ha räckt.
 
-Kroppen är varken föraktad eller oväsentlig, men den fullbordas först genom det som den är skapad för.
+Men om kroppen inte tillhör den som bor i den, vems är den då? I Världsstaten finns svaret färdigt. "Staten är allt, den enskilde intet", säger Leo Kall vid ett annat tillfälle,[^13] och efter en sådan replik vill man gärna ha sin kropp för sig själv. I hadithen gör ingen stat anspråk på kroppen. Den är Guds och har fått sin rätt av honom, och ʿAbdallāh är den som ska svara för hur den blir behandlad. Koranens ord för det som är lämnat i människans vård är *amānah*, något anförtrott. Himlarna, jorden och bergen blev erbjudna det och avböjde, "men människan – alltid beredd till synd och dårskap – tog det på sig".[^14] Hon hade också anmält sig frivilligt.
 
-## Det anförtrodda
+## Vid vattendraget
 
-Koranen beskriver kroppens förhållande till sin Skapare med ett ord som saknar direkt svensk motsvarighet: *amānah*.
-
-> Vi erbjöd himlarna och jorden och bergen förtroendet, men de vägrade att åta sig det och bävade för det, men människan åtog sig det.[^7]
-
-Det som erbjöds var ett ansvar, inte ett ägande. I den klassiska korantolkningen innebär *amānah* att människan har anförtrotts sig själv. Kropp, intellekt, tid och relationer är lån med villkor, ingen egendom som hon fritt får råda över.[^8]
-
-Profeten Muḥammad ﷺ sade: "Fullgör det anförtrodda mot den som anförtrott dig det, och svik inte den som sviker dig."[^9]
-
-Både i Boyes roman och i biohackingen saknas *amānah*. Kroppen tillhör staten i det ena fallet och individen i det andra, men i inget av dem bär den ansvar inför den som har skapat den. Ju mer makt människan får över sin biologi, desto svårare blir det för henne att svara på vad kroppen är till för.
-
-Data kan visa hur kroppen fungerar men aldrig varför den finns. Koranen säger om de troende: "Deras kroppar reser sig från sina bäddar för att tillbe sin Herre med fruktan och längtan."[^10]
-
-## Det osynliga organet
-
-I en berömd *ḥadīth* om hjärtat sammanfattar Profeten ﷺ hela den islamiska synen på kroppen:
-
-> I kroppen finns sannerligen en köttbit: om den är frisk, är hela kroppen frisk, och om den är sjuk, är hela kroppen sjuk. Det är hjärtat.[^11]
-
-Hadithen ger kroppen ett centrum som biohackaren inte når med något av sina verktyg. Ibn Taymiyyah (1263–1328) beskrev hjärtats liv som villkoret för allt annat:
-
-> Hjärtats liv är inte blott sinnesförnimmelse och viljemässig rörelse, inte heller blott kunskap och förmåga, utan livet är en egenskap som är villkoret för kunskap, vilja och förmåga till fritt handlande.[^12]
-
-Hjärtfrekvens, pulsvariationer och blodflöde går att mäta. Men det hjärta, *qalb*, som i den islamiska traditionen är människans mitt kan ingen sensor läsa av, och det är det som avgör vad som är värt att mäta. Ibn Qayyim skriver: "Ödmjukheten har sin plats i hjärtat och dess frukt visar sig på kroppen."[^13] Vägen går inifrån och ut, medan biohackaren arbetar utifrån och in.
-
-## Varken dystopi eller utopi
-
-Leo Kall får ett ögonblick av klarhet. Mot slutet av romanen, när hans uppfinning redan har slitit sönder familjer och dömt oskyldiga, skriver han:
-
-> Rädsla var det inte. Jag hade varit rädd nästan hela mitt liv, jag hade varit feg – men just då var jag inte rädd.[^14]
-
-Han anar att något har gått förlorat men saknar ord för det. I den islamiska traditionen har orden funnits sedan 600-talet: kroppen som riddjur, hjärtat som kunskapens säte och tillvaron som lån.
-
-Ibn Rajab al-Ḥanbalī (d. 1393) skrev: "Min kropp är med mig, men min ande är hos er – kroppen lever i främlingskap, anden i sin hemort."[^15]
+Om Ibn al-Jawzī grälade på sin själ före eller efter elefantlusen vet man inte. Att rätta till kroppen är ett sätt att rätta till sin tro, säger han till henne, och till sist ger han henne ett råd: ta på dig det du orkar. Alla kroppar tål inte lika mycket, skriver han. Ett djur som kommer till en å och får stryk för att det ska hoppa över gör det inte förrän det har mätt sina krafter. Känner det att de räcker, så hoppar det. Känner det att de inte räcker låter det bli, om man så slår ihjäl det.[^6]
 
 ---
 
-[^1]: Karin Boye, *Kallocain* (Albert Bonniers Förlag, 1940).
-[^2]: "Thousands of Swedes are inserting microchips under their skin", World Economic Forum, maj 2018. Se även Minna Nyman, "Fler hackar kroppen – för ett bekvämare liv", forskning.se, februari 2019.
-[^3]: Byung-Chul Han, *Psychopolitik: Neoliberalismus und die neuen Machttechniken* (Matthes & Seitz Berlin, 2014).
-[^4]: Ibn al-Jawzī, *Ṣayd al-Khāṭir* (Tankens fångst).
-[^5]: Ibn Qayyim al-Jawziyyah, *Ighāthat al-Lahfān min Maṣāʾid al-Shayṭān* (Räddningen för den bedrövade ur Satans fällor).
-[^6]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ* (Sjukdomen och boten).
-[^7]: Koranen, al-Aḥzāb 33:72.
-[^8]: Ibn Taymiyyah, *al-Siyāsah al-Sharʿiyyah*.
-[^9]: Ḥadīth återgiven i Abū Dāwūds och al-Tirmidhīs samlingar; citerad i Ibn al-Jawzī, *Ṣifat al-Ṣafwah*.
-[^10]: Koranen, al-Sajdah 32:16.
-[^11]: al-Nawawī, *al-Arbaʿīn al-Nawawiyyah*, *ḥadīth* nr 6; ursprungligen i Ṣaḥīḥ al-Bukhārī och Ṣaḥīḥ Muslim.
-[^12]: Ibn Taymiyyah, *Amrāḍ al-Qulūb wa-Shifāʾuhā* (Hjärtats sjukdomar och deras bot).
-[^13]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn* (De vandrandes stationer).
-[^14]: Karin Boye, *Kallocain*.
-[^15]: Ibn Rajab al-Ḥanbalī, *Jāmiʿ al-ʿUlūm wa-l-Ḥikam* (Samling av vetenskaper och visdomsord).
+[^1]: al-Dhahabī, *Siyar Aʿlām al-Nubalāʾ* (15:462), där uppgifterna om Ibn al-Jawzīs kost går tillbaka på ʿAbd al-Laṭīf al-Baghdādī. De två i Basra var Abū Dāwūd al-Ṭayālisī och ʿAbd al-Raḥmān ibn Mahdī (8:111).
+[^2]: *Svenska Akademiens ordbok*, under "elefantlus". Frukten kommer från trädet *Semecarpus anacardium* och är belagd under det namnet från 1688.
+[^3]: Hasse Nilsson, "Biohacking: De förbättrar kroppen med teknik", *M3*, 1 juli 2022. Citatet är av Jowan Österlund, som grundade Biohax International.
+[^4]: SJ, "SJ world premieres the microchip ticket", pressmeddelande, 22 maj 2017.
+[^5]: Ibn al-Jawzī, *Ṣayd al-Khāṭir* (Tankens fångst), 1:75–76.
+[^6]: Ibn al-Jawzī, *Ṣayd al-Khāṭir* (1:96–98).
+[^7]: Ibn al-Jawzī, *Ṣayd al-Khāṭir* (1:219).
+[^8]: Ibn al-Jawzī, *Ṣayd al-Khāṭir* (1:240–241).
+[^9]: *Ṣaḥīḥ al-Bukhārī*, nr 1976.
+[^10]: *Ṣaḥīḥ al-Bukhārī*, nr 1975.
+[^11]: Karin Boye, *Kallocain*. Scenen finns i början av romanen, när serumet prövas för första gången.
+[^12]: Byung-Chul Han, *Psychopolitik: Neoliberalismus und die neuen Machttechniken* (Matthes & Seitz Berlin, 2014).
+[^13]: Karin Boye, *Kallocain* (Albert Bonniers Förlag, 1940).
+[^14]: Koranen, al-Aḥzāb 33:72.

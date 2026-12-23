@@ -1,92 +1,64 @@
 ---
 title: "Den starkaste tjänaren"
 publishedAt: "2025-11-01T12:00:00.000Z"
-wordCount: 1586
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1141
 qualityScore: 8.4
-description: "Enligt Ibn Taymiyyah kräver varje ämbete både styrka och pålitlighet. Försäkringskassans algoritm, som markerade kvinnor mer än dubbelt så ofta som män, hade bara det ena."
-imageAlt: "En städare i grå arbetsjacka har stannat med sin städvagn i en korridor och ser in genom en glasvägg mot rader av serverskåp med små blå och gröna lampor. Hans spegelbild i glaset ligger över maskinerna."
-imageCaption: "Natt i korridoren. Bakom glaset arbetar maskinen som avgör vem som misstänks."
+description: "Försäkringskassans modell hittade fler fel än slumpen och pekade ut kvinnor oftare än män. Ibn Taymiyya krävde både styrka och pålitlighet av den som anställs, och bara det ena går att räkna ut."
+imageAlt: "En kvinna i blågrå sjal sitter i ett väntrum med en liten pojke sovande tvärs över knäna. Hon trycker kinden mot hans rygg och letar med den fria handen i en överfull väska på golvet."
+imageCaption: "Pappret ligger i väskan någonstans."
 category: "Rättvisa"
 ---
-Den andre kalifen, ʿUmar ibn al-Khaṭṭāb, var känd för att vandra genom Medinas gränder om natten för att med egna ögon se hur undersåtarna levde. Till Gud vände han sig med orden: "Jag beklagar inför Dig den lastbares djärvhet och den pålitliges svaghet."[^1] Den som har förmågan vill inte rätt, och den som vill rätt saknar förmågan.
+När Mose hade dragit upp vatten åt två systrar vid en brunn i Madyan ville den ena att deras far skulle ge honom arbete. "Du kan inte få en bättre man [än han]; han är både stark och pålitlig", säger hon i Koranen.[^1] I en berättelse som förs tillbaka till Ibn ʿAbbās blev fadern misstänksam. Hur visste hon att främlingen var stark? Och hur visste hon att han var pålitlig?
 
-Fjorton sekel senare kan samma klagan riktas mot våra algoritmer.
+Det första var lätt att svara på. Hon hade sett honom vid brunnen och aldrig sett någon få upp så mycket vatten. Det andra hade hon fått räkna ut själv. När hon kom för att hämta honom hade han tittat upp, men så fort han såg att det var en kvinna sänkte han huvudet och höll det sänkt tills hon hade framfört sitt ärende. Sedan bad han henne gå bakom honom och säga vilken väg de skulle ta.[^2] Då var fadern nöjd, och Mose fick stanna i minst åtta år.
 
-## Svärdet och slidan
+## Den syndige befälhavaren
 
-Ibn Taymiyyah (1263–1328) gjorde ʿUmars klagan till utgångspunkt för ett politiskt system. I *al-Siyāsah al-Sharʿiyyah*, hans avhandling om rättvis styrning, hävdar han att varje ämbete kräver två egenskaper. Den ena är *quwwah*: styrka, duglighet och förmåga att verkställa. Den andra är *amānah*: pålitlighet och trovärdighet, det samvete som håller makten i styr.[^2]
+På systerns två ord byggde Ibn Taymiyya i början av 1300-talet en lära om hur man tillsätter ämbeten. Varje uppdrag kräver styrka, *quwwah*, och pålitlighet, *amānah*, skriver han i *al-Siyāsah al-Sharʿiyyah*, och det är ont om människor som har bådadera. ʿUmar ibn al-Khaṭṭāb lär ha klagat inför Gud över den lastbares kraft och den pålitliges oförmåga.[^3]
 
-> Att styrka och pålitlighet förenas i samma person är sällsynt bland människor.[^3]
+Man väntar sig att en teolog efter det ska ta parti för den pålitlige. Ibn Taymiyya återger i stället ett svar av Aḥmad ibn Ḥanbal, som hade fått frågan om vilken befälhavare man helst ska dra i fält med, en stark syndare eller en from och svag. Med den starke, svarade Aḥmad. Hans styrka kommer muslimerna till godo och hans synder drabbar honom själv, medan den frommes fromhet är hans egen och hans svaghet går ut över alla andra.[^4] Om Abū Dharr hette det att himlen aldrig hade skuggat någon mer sannfärdig. Ändå rådde Profeten ﷺ honom att aldrig ta befälet ens över två personer och aldrig förvalta pengar åt ett föräldralöst barn. "Jag ser att du är svag", sade han, "och jag önskar dig det som jag önskar mig själv."[^5]
 
-Härskaren måste avgöra vilken av egenskaperna som väger tyngst i det enskilda ämbetet. I militärt befäl går styrkan först. En befälhavare som har moraliska brister men vars tapperhet skyddar samfundet är att föredra framför en from men svag ledare vars rättskaffenhet bara gagnar honom själv.[^4] I ekonomisk förvaltning, där andras tillgångar ska bevaras, går pålitligheten först. När ingen enskild person har båda egenskaperna får man kombinera flera: en stark uppbördsman som driver in medlen och en pålitlig skrivare som bevakar dem.[^5]
+När det är pengar som ska vaktas blir ordningen den omvända, och pålitligheten går först. Ska pengarna både drivas in och bevaras räcker det sällan med en person. Då behövs en stark uppbördsman som får in dem och en pålitlig skrivare som håller reda på dem.[^6]
 
-Koranen uttrycker grundsatsen i få ord. När Mose söker arbete hos den gamle mannen i Midjan säger en av döttrarna till sin far: "Den bästa du kan ta i din tjänst är en som är stark och pålitlig."[^6] När Josef erbjuder sig att förvalta Egyptens förråd inför hungersnöden säger han: "Jag är sannerligen en kunnig förvaltare."[^7]
+## 2 277 föräldrar
 
-## Misstankens maskin
+Hösten 2013 prövade Försäkringskassan i Jönköping en modell som räknade ut vilka ansökningar om ersättning för vård av sjukt barn som troligen innehöll fel. Försöket gick så bra att metoden infördes i den vanliga handläggningen. Hur stark den var framgår av en granskning som Inspektionen för socialförsäkringen, ISF, gjorde av 2017 års kontroller. Av de ansökningar som hade plockats ut på måfå var det något fel i 34 procent. Det kunde räcka med att en förälder hade räknat in lunchrasten i arbetstiden. Bland dem som modellen hade pekat ut var det fel i 55 procent.[^7]
 
-I november 2024 avslöjade Lighthouse Reports och Svenska Dagbladet hur Försäkringskassans maskininlärningsmodell arbetade. Den var byggd för att upptäcka felaktiga ansökningar om tillfällig föräldrapenning men markerade systematiskt kvinnor mer än dubbelt så ofta som män, trots att andelen felaktiga ansökningar var något högre bland män. Utlandsfödda, låginkomsttagare och personer utan högskoleutbildning drabbades oproportionerligt hårt.[^8] Amnesty International fördömde systemet som "avhumaniserande".[^9]
+ISF undersökte också vilka modellen hade pekat ut. Kvinnor och män gjorde fel lika ofta, men 56 procent av de slumpvis utvalda var kvinnor och 68 procent av dem som modellen valde. Bland föräldrar med utländsk bakgrund var fel något vanligare, men inte så mycket vanligare som modellen fick det till. De stod för 28 procent av de felaktiga ansökningarna i slumpurvalet och 48 procent av dem som modellen hittade. Den klarade inte inspektionens test för likabehandling, och vad snedheten berodde på gick inte att avgöra. ISF bedömde att snedheten hade liten praktisk betydelse så länge kontrollerna var få, men att det kunde ändras om de blev fler.[^8] Av de 5 086 föräldrar som modellen hade valt ut hade 2 277 gjort allting rätt.
 
-Försäkringskassan hade infört modellen redan 2013. År 2018 konstaterade Inspektionen för socialförsäkringen att algoritmen "i sin nuvarande utformning inte uppfyller kravet på likabehandling".[^10] Försäkringskassan avfärdade slutsatserna. Först sex år senare, efter internationell granskning och offentlig skandal, drogs systemet tillbaka.
+Den ansvarige chefen på Försäkringskassan har sagt att det inte är någon nackdel att bli utvald, eftersom det alltid är en människa som fattar beslutet.[^9] Så långt stämmer det att modellen inte avslog någons ansökan. Men från hösten 2016 gjordes kontrollen innan pengarna betalades ut, och myndigheten förklarade själv för ISF vad man vann på det: "då ligger bevisbördan på den försäkrade".[^10] Den förälder som hade varit hemma med ett febrigt barn fick vänta på pengarna och visa att barnet hade varit sjukt.
 
-Algoritmens *quwwah* kunde ingen tvivla på. Det som fattades var, med Ibn Taymiyyahs ord, *amānah*. Styrka utan samvete är som ett svärd utan slida: ju vassare det är, desto farligare är det för den som bär det. Utan insyn förstärkte systemet de ojämlikheter som det var tänkt att rätta till.
+## En betrodd granskare
 
-Norbert Wiener (1894–1964) beskrev faran redan 1960:
+Det ligger nära till hands att säga att modellen hade *quwwah* och saknade *amānah*, men Ibn Taymiyya skulle knappast ha använt det senare ordet om ett datorprogram. Pålitlighet kommer enligt honom av att man fruktar Gud, inte är rädd för människor och inte låter sig köpas.[^11] Ett program har ingen att vara rädd för, och det är inte mycket till förtjänst. Matematikern Norbert Wiener varnade 1960 för en annan svårighet. Vi vill att en slav ska vara intelligent, så att han kan hjälpa oss, och samtidigt lydig, skrev han, och fullständig lydnad går inte ihop med fullständig intelligens.[^12]
 
-> Maskinens fara ligger inte i olydnad utan i absolut trohet – den förverkligar sina instruktioner med en bokstavlighet som förvandlar varje oreflekterat antagande till system.[^11]
+Pålitligheten får man söka hos någon annan än maskinen. ISF föreslog att modellerna skulle prövas av "en betrodd granskare" utanför myndigheten.[^13] Uppbördsmannen skulle med andra ord få sin skrivare. Försäkringskassan tillbakavisade kritiken och tog fram ett eget test för likabehandling. Resultaten av det ville den inte lämna ut. Journalister från Lighthouse Reports och Svenska Dagbladet begärde i tre år att få veta hur modellen fungerade. De fick nej, eftersom fuskare kunde ha nytta av svaren. Till sist bad de, för att pröva myndigheten, om uppgifter som den redan hade tryckt i sina årsredovisningar. De fick nej till det också. På frågan om Försäkringskassan inte borde vara öppnare svarade chefen att han inte tyckte att den behövde det.[^9]
 
-En sådan maskin skickar hundra påminnelsebrev till en avliden person därför att instruktionen "skicka påminnelse" aldrig kompletterades med "kontrollera om mottagaren lever".
+Fadern i Madyan ställde två frågor. På den första hade myndigheten ett utmärkt svar, 55 procent mot 34, och på den andra svarade den med sekretess.
 
-## Ett äldre avtal
+## Den lejde
 
-En medborgare som vänder sig till en myndighet ingår ett förtroendeavtal som är äldre än någon lag. Hon lämnar ut uppgifter om sitt liv och litar på att de hanteras rättvist. Koranen nämner det anförtrodda och den rättvisa domen i en och samma vers:
+Strax före kapitlet om styrka och pålitlighet berättar Ibn Taymiyya om Abū Muslim al-Khawlānī, som gick in till härskaren Muʿāwiyah och hälsade: "Fred över dig, du lejde man." Säg *amīr*, rättade de som stod omkring. Han sade samma sak igen, och de rättade honom igen. Låt honom vara, sade Muʿāwiyah, han vet vad han säger. Du är en herde, lejd av den som äger fåren, förklarade Abū Muslim då. Om du smörjer de skabbiga, botar de sjuka och håller tillbaka de främsta så att de sista hinner med får du din lön av ägaren. Annars straffar han dig.[^14]
 
-> Allah ﷻ befaller er att återlämna allt ni anförtrotts till dess rättmätiga ägare och att, när ni dömer mellan människor, döma med rättvisa.[^12]
+De styrande är enligt Ibn Taymiyya också folkets ombud, och ett ombud som anlitar en sämre medhjälpare när det finns en bättre har svikit sin uppdragsgivare.[^14]
 
-Ibn Kathīr (ca. 1300–1373) anför en hadith: "Fullgör förtroendeuppdraget gentemot den som anförtrott dig det, och förråd inte den som förråder dig." En algoritm som beslutar rätt i sjuttio procent av fallen men inte kan redogöra för något av dem uppfyller möjligen ett krav på träffsäkerhet, men inte kravet på *amānah*.
-
-Tom Tyler har visat att människors tillit till institutioner beror mindre på om besluten är korrekta än på om processen upplevs som rättvis.[^13] Ett system som beslutar rätt utan att kunna visa det förlorar sin auktoritet snabbare än ett som gör fel inför allas ögon.
-
-Arbetsförmedlingens AI-system för matchning har samma brist. Det kartlägger arbetsmarknadsdata långt bättre än någon människa kan, men det går inte att spåra vad besluten grundas på.[^14]
-
-## Vågen utan visare
-
-I Sverige diskuteras ansvaret för algoritmer i ISF:s granskningar och i anslutning till EU:s AI-förordning, som klassar automation inom välfärden som "högrisk".[^15] Men det sker nästan alltid i tekniska och rättsliga termer. Det som saknas är ett moraliskt språk som förklarar varför kraven gäller och vilket mänskligt förtroende som sviks när reglerna bryts.
-
-Ibn Taymiyyahs lösning var att bygga inrättningar som förenar *quwwah* och *amānah*.[^16] När inget enskilt system har båda egenskaperna kräver rättvisan att de fördelas på flera händer: den starke uppbördsmannen och den pålitlige skrivaren, algoritmen och den mänskliga handläggaren.
-
-Ibn al-Jawzī (d. 1201) talar om en våg i människans inre:
-
-> Prisad vare Den som välsignat folk som, varje gång en njutning lockar dem, ställer upp förståndets våg och betraktar vad den kan kosta, och väger det klokaste valet tyngst.[^17]
-
-En algoritm som inte kan granskas är som en våg utan visare. Den väger, men ingen kan läsa av resultatet.
-
-## Orättvisan som inte syns
-
-Hos Selma Lagerlöf heter det: "Riket är bättre betjänt med människor än med pengar."[^18] Ellen Key skrev 1900 att "människorna äro till för industriens skull, icke industrien för människornas".[^19] I dag har algoritmen tagit industrins plats.
-
-Men industrins orättvisor syntes i fabriksrök, barnarbete och söndertrasade kroppar. Algoritmens är osynliga. En kvinna vars ansökan om föräldrapenning markeras av en maskininlärningsmodell vet varken att hon har markerats eller varför. Industrins orättvisor rättades till utifrån, genom den samlade vrede som det synliga lidandet väckte. Den algoritmiska orättvisan väcker ingen sådan vrede, eftersom den inte syns, och därför måste ansvaret byggas in i systemet.
-
-Koranen beskriver *al-amānah* som så tung att himlarna, jorden och bergen vägrade att bära den. Människan tog den på sig,[^20] och sedan glömde hon vad hon bar.
+I juni 2025 inledde Integritetsskyddsmyndigheten tillsyn och bad Försäkringskassan beskriva modellen: hur den fungerade, vilka uppgifter den använde och när den hade börjat användas. Svaret kom i september. Modellen hade tagits ur bruk en dryg månad tidigare, och det fanns för närvarande inga planer på att använda den igen. I november avskrevs ärendet, eftersom det inte längre fanns något att granska.[^15] Vad modellen hade gått efter när den valde ut de 2 277 föräldrarna står det ingenting om i beslutet.
 
 ---
 
-[^1]: Citerat av Ibn Taymiyyah, *al-Siyāsah al-Sharʿiyyah*, kapitlet om ämbetsmannautnämningar.
-[^2]: Ibn Taymiyyah, *al-Siyāsah al-Sharʿiyyah*, avsnittet om *al-wilāyah*.
-[^3]: Ibn Taymiyyah, *al-Siyāsah al-Sharʿiyyah*.
-[^4]: Ibn Taymiyyah, *al-Siyāsah al-Sharʿiyyah*; jfr Imām Aḥmads utlåtande om fälttåg under en stark men syndig ledare respektive en svag men rättfärdig, återgivet via Ibn Taymiyyah.
-[^5]: Ibn Taymiyyah, *al-Siyāsah al-Sharʿiyyah*, avsnittet om att kombinera flera ämbetsmän.
-[^6]: Koranen, al-Qaṣaṣ 28:26.
-[^7]: Koranen, Yūsuf 12:55.
-[^8]: Lighthouse Reports och Svenska Dagbladet, "Sweden's Suspicion Machine", november 2024; jfr Amnesty International, pressmeddelande, november 2024.
-[^9]: Amnesty International, pressmeddelande, 27 november 2024.
-[^10]: Inspektionen för socialförsäkringen (ISF), rapport 2018, om Försäkringskassans riskprofilering.
-[^11]: Norbert Wiener, "Some Moral and Technical Consequences of Automation", *Science* 131, nr 3410 (1960).
-[^12]: Koranen, al-Nisāʾ 4:58.
-[^13]: Tom R. Tyler, *Why People Obey the Law* (Yale University Press, 1990; Princeton University Press, 2006).
-[^14]: Dagens Arena, "Kritik mot automatiserad arbetsförmedling"; jfr *Technology in Society* 76 (2024), "Trustworthy AI in the public sector: An empirical analysis of a Swedish labor market decision-support system".
-[^15]: Europaparlamentets och rådets förordning om artificiell intelligens (EU AI Act), bilaga III.
-[^16]: Ibn Taymiyyah, *al-Siyāsah al-Sharʿiyyah*, avsnittet om att kombinera ämbetsmän.
-[^17]: Ibn al-Jawzī, *Ṣayd al-Khāṭir*.
-[^18]: Selma Lagerlöf, *Valda Berättelser*.
-[^19]: Ellen Key, *Barnets århundrade* (1900).
-[^20]: Koranen, al-Aḥzāb 33:72.
+[^1]: Koranen, al-Qaṣaṣ 28:26.
+[^2]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* (5:288), efter Saʿīd ibn Jubayr från Ibn ʿAbbās.
+[^3]: Ibn Taymiyya, *al-Siyāsah al-Sharʿiyyah* (1:15–17).
+[^4]: Ibn Taymiyya, *al-Siyāsah al-Sharʿiyyah* (1:17).
+[^5]: *Ṣaḥīḥ Muslim*, nr 1826. Ibn Taymiyya anför hadithen i *al-Siyāsah al-Sharʿiyyah* (1:17–18).
+[^6]: Ibn Taymiyya, *al-Siyāsah al-Sharʿiyyah* (1:19).
+[^7]: Inspektionen för socialförsäkringen, *Profilering som urvalsmetod för riktade kontroller*, rapport 2018:5, s. 47 och 109–110. Lunchrasten nämns i sammanfattningen.
+[^8]: ISF, rapport 2018:5, s. 111–117. Inspektionen tog inte ställning till om urvalet var diskriminerande i lagens mening.
+[^9]: Lighthouse Reports, "Sweden's Suspicion Machine" och "How we investigated Sweden's suspicion machine", 27 november 2024, publicerade i samarbete med Svenska Dagbladet.
+[^10]: ISF, rapport 2018:5, s. 48.
+[^11]: Ibn Taymiyya, *al-Siyāsah al-Sharʿiyyah* (1:16).
+[^12]: Norbert Wiener, "Some Moral and Technical Consequences of Automation", *Science* 131, nr 3410 (1960).
+[^13]: ISF, rapport 2018:5, s. 16.
+[^14]: Ibn Taymiyya, *al-Siyāsah al-Sharʿiyyah* (1:13–14).
+[^15]: Integritetsskyddsmyndigheten, beslut efter tillsyn, IMY-2025-11828, 18 november 2025.

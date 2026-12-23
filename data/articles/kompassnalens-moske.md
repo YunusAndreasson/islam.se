@@ -1,106 +1,82 @@
 ---
 title: "Kompassnålens moské"
 publishedAt: "2026-03-08T12:00:00.000Z"
-wordCount: 1504
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1049
 qualityScore: 8.9
-description: "I Strindbergs skildring av socknen går vägen till kyrkan. En muslim på resa kan stanna vid vägkanten när det är dags att be. Där gäller det att hitta riktningen mot Mecka."
-imageAlt: "En man i mörk jacka står och ber på en liten matta vid vägkanten bredvid sin bil med öppen dörr, högt ovanför en rund dal i skymningen. Nere i dalen ligger byn med en vit kyrka i mitten."
-imageCaption: "Kyrkan ligger mitt i dalen, som hos Strindberg. Den som ber är vänd åt ett annat håll."
+description: "I hundratrettiotvå år var det olagligt i Sverige att samlas till bön utan präst. I islam kan nästan vilken markbit som helst bli böneplats, bara man vet åt vilket håll man ska vända sig."
+imageAlt: "En man i blå sjukhuskläder sitter på knä i bön på sin utbredda jacka på ett trapplan. Träskorna står bredvid honom, och strumpan har ett hål."
+imageCaption: "En jacka på ett trapplan räcker."
 category: "Samhälle"
 ---
-Landsvägen stiger i två kilometer. Från höjden ser man en rund dal, och mitt i tratten ligger byn med sin kyrka.[^1] Så tecknar Strindberg ett landskap som också säger något om hur livet i socknen var ordnat. Till kyrkan bars barnet för att döpas. Dit gick bonden med sitt tionde.
+En kompassnål i Malmö pekar mot norr, som alla andra kompassnålar. Den som ska be får räkna vidare därifrån, ungefär 140 grader åt höger, tills ansiktet är vänt mot sydost. I Kiruna blir det 155.[^1] Sedan behövs en ren fläck att stå på i några minuter. Någon byggnad ingår inte i kraven.
 
-Man föddes i socknen, döptes i kyrkan och växte upp i dess skugga. Där konfirmerades man, gifte sig vid altaret och begravde sina föräldrar, och till slut lades man själv i samma jord. Hela livet kretsade kring byggnaden, och utanför socknen bredde den stora ödemarken ut sig. Den som inte hörde till en kyrka hörde inte hemma någonstans. Sockensystemet bar upp det svenska samhället från medeltiden till 1800-talet och är en av de mest varaktiga sociala ordningarna i Europas historia.
+Profeten ﷺ nämnde detta bland de gåvor som ingen före honom hade fått: "Hela jorden har gjorts till en plats för bön och till ett reningsmedel."[^2] Kommer bönetiden när man är på väg någonstans ber man där man är. Några undantag finns, bland dem gravplatser, badhus och ställen där kameler brukar lägga sig vid vattnet.[^3] På en parkeringsplats går det bra.
 
-Erik Gustaf Geijer skrev 1845:
+## Mitt i byn
 
-> Kyrkan blef ensamt det heliga, verlden förblef det oheliga samhället.[^2]
+I Sverige är man van vid att det är platsen som är given. Kyrkan syns på långt håll. I *Inferno* åker Strindberg uppför en två kilometer lång backe och ser ut över en rund dal med höjder omkring, och "i mitten av denna tratt ligger byn med sin kyrka".[^4] Byn låg i Österrike, nära Donau, men en svensk läsare hade inga svårigheter att se den framför sig. Karin Boye började ett kapitel i *Astarte* med orden "Det fanns en tid, då Riltuna kyrka låg mitt i byn", och runt den trängdes små hus "som kycklingar".[^5]
 
-Gränsen mellan heligt och vardagligt går här runt en byggnad. Den europeiska fromheten kräver en plats som katedralen, sockenkyrkan eller det murade kapellet, där arkitekturen skiljer det invigda från det oinvigda. Mircea Eliade gjorde den fasta heliga punkten till något allmänmänskligt: utan ett centrum, en *axis mundi*, faller all religiös upplevelse av rummet samman.[^3] Det antagandet sitter djupt i den svenska kulturen. Det märks i kyrkogårdarna, i nationalromantikens stavkyrkor och i hela det svenska sättet att se byggnader som bärare av andlighet. Islam har aldrig godtagit det.
+Också andakten hade sin bestämda ordning, och den stod i lagen. Från 1726 var det förbjudet att samlas till andakt utan en präst som kyrkan hade godkänt. Förbudet riktades mot pietisterna, som träffades hemma hos varandra för att be och läsa Bibeln, och de kunde hänvisa till Luther själv, som hade lärt att alla troende är präster. Det hjälpte dem inte. Ett bönemöte i en stuga utan präst var ett brott mot konventikelplakatet i hundratrettiotvå år, och flera av väckelsens ledare fängslades eller landsförvisades.[^6]
 
-## En riktning, inte en punkt
+Med tiden miste kyrkan sin plats mitt i byn. I Riltuna är det affärerna som tar över platsen, och i stadens nya centrum strålar en modefirma med jättefönster.
 
-Profeten Muḥammad ﷺ sade:
+## Brevet till Damaskus
 
-> Hela jorden har gjorts till en plats för bön och till ett reningsmedel – den som drabbas av bönetid kan be var han än befinner sig.[^4]
+Islam har också sina heliga platser. En bön i Profetens ﷺ moské i Medina är enligt honom själv bättre än tusen böner någon annanstans, utom i den heliga moskén i Mecka.[^7] Frågan är vad man ska ha heliga platser till.
 
-Varje punkt på jordens yta kan vara böneplats, även en parkeringsplats, en skolkorridor eller en åkerfåra. Ingen behöver inviga den eller bygga något där. Den blir böneplats genom att den bedjande vänder sig åt rätt håll, sätter pannan mot marken och överlåter sig åt Gud.
+Abū al-Dardāʾ hade slagit sig ned i Damaskus och skrev till sin vän Salmān al-Fārisī, som bodde i Irak: kom hit till det heliga landet. Salmān var perser, uppvuxen som zoroastrier, och hade tjänat den ene kristne läraren efter den andre innan han till slut fann Profeten ﷺ i Medina. Om någon visste vad det är att resa för sin tro var det han. Han svarade:
 
-Han behöver varken tak över huvudet eller golv under knäna, och inte heller en präst som förmedlar eller ett rum som har renats med ritualer. Det han behöver veta är åt vilket håll han ska vända sig.
+> Jorden helgar ingen – det är människans handlingar som helgar henne.[^8]
 
-I Koranen heter det:
+Därefter övergick han till vännens nya arbete som domare. Jag hör att du har blivit läkare, skrev han och menade domare. Gör du folk friska är det gott och väl, men är du en kvacksalvare får du akta dig så att du inte tar livet av någon och hamnar i Elden. Det berättas att Abū al-Dardāʾ efter det brevet ibland ropade tillbaka två parter som redan hade gått. "En kvacksalvare, vid Gud!" sade han om sig själv. "Kom och berätta om er sak en gång till."[^9]
 
-> Till Allah ﷻ hör både öst och väst. Ja, vart ni än vänder er finns där Allahs ﷻ ansikte.[^5]
+## Ett halvt varv
 
-Enligt Ibn Kathīr uppenbarades versen som tröst åt Profeten ﷺ och hans följeslagare, som hade fördrivits från Mecka och tvingats lämna sin moské och sin böneplats.[^6] Platsen hade de förlorat, men riktningen kunde ingen ta ifrån dem. Förlusten visade det som annars hade förblivit dolt, att det heliga aldrig hade suttit i byggnaden.
+Under de första sexton eller sjutton månaderna i Medina var muslimerna vända mot Jerusalem när de bad.[^10] Från Medina ligger Jerusalem i norr och Mecka i söder. När befallningen kom att de skulle vända sig mot "den heliga Moskén"[^11] innebar det alltså ett halvt varv, och på flera håll nådde den församlingarna medan de bad.
 
-Skillnaden kan verka obetydlig men får stora teologiska följder. Den europeiska kyrkoarkitekturen samlar det heliga kring en fast punkt: katedralen, klostret där man söker sin tillflykt, den heliga källan dit man vallfärdar. Därmed blir den troende beroende av platsen. Islam ger den bedjande en kompassriktning i stället för en adress. Den som söker en riktning bär det heliga med sig och är därför aldrig i exil, inte ens i landsflykt eller i fängelse. Vet man åt vilket håll man ska vända sig kan man alltid be.
+Nuwayla bint Muslim var med i en av församlingarna. De hade gjort två *rakʿa* av fyra när någon kom med beskedet. Alla vände sig om, och då stod kvinnorna, som hade bett bakom männen, plötsligt framför dem. Kvinnorna gick till männens plats och männen till kvinnornas, och sedan bad de färdigt.[^12]
 
-En troende i Mecka och en troende i Malmö befinner sig inte på samma plats, men de har en gemensam riktning. Ur den uppstår en gemenskap som inte kräver att man är nära varandra.
+Den gamla riktningen hade varit ett prov, säger Koranen, för att skilja dem som följer Sändebudet "från dem som vänder honom ryggen".[^13] Det kan låta som om riktningen i sig var likgiltig, men så är det inte. I Mecka restes det första templet "för människornas bruk",[^14] och utan en fast punkt har en kompass inget att visa. Däremot är det inte väderstrecket som gör människan from. Några sidor längre fram i samma sura står det:
 
-## Bönen som vändes
+> Fromheten består inte i att ni vänder ansiktet mot öster eller väster.[^15]
 
-Under de första åren i Medina bad muslimerna mot Jerusalem, åt samma håll som judarna. Sedan kom en ny befallning:
+Versen fortsätter med vad den består i. Där nämns tron och bönen, och däremellan pengar till anhöriga, faderlösa, behövande, vandringsmän och tiggare.
 
-> Vi ser hur ditt ansikte gång på gång vänts mot himlen, så Vi skall vända dig mot en böneriktning som du blir nöjd med. Vänd ditt ansikte mot den Helgade moskén; ja, var ni än befinner er skall ni vända era ansikten mot den.[^7]
+## Fyrtio morgnar
 
-Bytet från Jerusalem till Mecka visade vad som håller samman den muslimska gemenskapen. Det är inte en delad plats utan en delad riktning, ett eget förbund med Gud. Koranen säger också varför bytet gjordes: "Vi gjorde endast bytet av den böneriktning du iakttog för att utskilja den som följer Sändebudet från den som vänder på klacken."[^8] Gud, bönen och de som bad var desamma som förut. Bara riktningen var ny, och den avgjorde allt.
+År 2024 rapporterade Alingsås Tidning att muslimska elever på Alströmergymnasiet ville ha någonstans att be.[^16] Sådant brukar hanteras som en lokalfråga, och en sådan är det också. Det gäller några kvadratmeter golv, några minuter i taget. När bönen är klar är korridoren en korridor igen, och ingen har vigt den till något.
 
-Bytet av *qiblah*, böneriktningen, var ett trohetsprov. De som vände sig visade sin lydnad. De som inte kunde göra det hamnade utanför, eftersom de inte förmådde skilja det heliga från den plats de hade vant sig vid.
+Spårlös är bönen ändå inte. Om Faraos folk säger Koranen att himlen och jorden inte fällde några tårar över dem,[^17] och en man frågade Ibn Abbas om himlen och jorden brukar gråta över någon. Ja, svarade han. När en troende dör saknar marken honom på den plats där han brukade be, och den gråter. Det sades att den gör det i fyrtio morgnar. När Mujāhid, som hade studerat för Ibn Abbas, förde det vidare fick han en misstrogen fråga: gråter jorden? "Förvånar det dig?" sade han. "Varför skulle jorden inte gråta över en människa som fyllde den med sina bugningar och nedfallanden?"[^18]
 
-Ibn Kathīr berättar att den första bönen i den nya riktningen var eftermiddagsbönen. En man som hade bett med Profeten ﷺ lämnade moskén och kom förbi en annan församling, som just då bad mot Jerusalem. Han ropade: "Jag svär vid Gud – jag har just bett med Profeten ﷺ vänd mot Mecka!" Då vände de sig mitt i bönen.[^9] Ingen tvekade och ingen rådgjorde med de andra.
+## Strecken
 
-Befallningen hade kommit, och lydnaden vägde tyngre än vanan. Den nya riktningen var inte "heligare" än den gamla, och Gud fanns inte mer i Mecka än i Jerusalem. En kompassnål gör inte det den pekar mot heligt. Att den bedjande följer den visar att han underkastar sig den som bestämmer riktningen.
+Man kan ta miste på riktningen. Jābir ibn ʿAbdallāh berättade om en trupp som överraskades av mörkret och inte kunde avgöra var Mecka låg. Några var säkra på sin sak. De bad åt det håll de trodde var det rätta och drog streck i marken, och när solen gick upp visade det sig att strecken pekade fel. Väl hemma igen frågade de Profeten ﷺ. Han teg, och sedan kom versen:
 
-Hade det heliga suttit i platsen hade bytet varit en förlust. Då hade man övergett Jerusalem, det äldsta centrumet, den stad där profeter hade bett i generationer. Men ingenting gick förlorat. Riktningen byttes och bönen fortsatte. Det som såg ut som ett geografiskt byte var ett prov, och det avgjordes av åt vilket håll man vände sig och inte av var man stod.
+> Öst och väst tillhör Gud och vart ni än vänder er [finner ni] Guds anlete. Gud når överallt och Han vet allt.[^19]
 
-## Handlingen helgar marken
-
-Bytet av *qiblah* säger också något om förhållandet mellan människan och marken. Om det heliga inte sitter i den vägg man vänder sig mot måste det finnas någon annanstans. Salmān al-Fārisī, persern som hade gått från zoroastrismen till kristendomen innan han kom till Profeten ﷺ i Medina, sade:
-
-> Jorden helgar ingen – det är människans handlingar som helgar henne.[^10]
-
-Det är den enskilda människans handlingar han talar om, inte prästens eller ritualens.
-
-I det svenska sockensystemet helgar platsen handlingen. Dopet, vigseln och begravningen får sin sakramentala kraft av att de sker i kyrkan. Utan vigd mark finns inget sakrament, och utan rätt rum ingen giltig rit. Därför saknar den som inte har någon kyrka också tillgång till det heliga.
-
-I islam är ordningen den omvända. Marken under en människas fötter blir böneplats därför att hon ber där. Industrilokalen där en arbetare sätter pannan mot golvet i *sujūd* är i det ögonblicket lika giltig som den äldsta moskén.[^11] Det hörs redan i ordet *moské*, som kommer av arabiskans *masjid*, platsen där pannan rör vid marken. Byggnaden har fått sitt namn efter handlingen.
-
-Om handlingen skapar böneplatsen kan varje kvadratmeter av den sekulära världen helgas. Det enda som behövs är en människa som faller ned.
-
-Profeten ﷺ sade: "Närmast sin Herre är tjänaren när han befinner sig i *sujūd*."[^12] Närheten hör till ögonblicket och inte till rummet, och den varar bara så länge som bönen. När pannan lyfts från golvet är marken åter vanlig mark. Det heliga sätter spår i den bedjande men inte i golvet.
-
-Skillnaden mot den europeiska ordningen är genomgripande. I sockensystemet växer helgden med tiden. Kyrkan blir heligare med varje generation, varje dop och varje begravning i den vigda jorden. I islam börjar varje bön från noll, och marken minns inte gårdagens *sujūd*. Fem gånger om dagen måste den bedjande själv skapa helgden på nytt.
-
-Det är en krävande ordning. Sockenkyrkan är beständig, och helgden finns kvar där även när bänkarna är tomma. Den islamiska böneplatsen har ingen sådan beständighet. Utan den bedjande är den bara mark. Det kan se ut som en fattigdom men är en frihet, eftersom den bedjande inte är beroende av någon annan plats än marken under sina fötter.
-
-## Där kompassnålen pekar
-
-Det moderna Sverige har ärvt sockenkyrkans sätt att ordna rummet men inte behållit dess teologi. Kyrkorna står kvar som kulturminnen, landmärken och vackra byggnader, men i bänkraderna sitter turister och ingen församling. Kvar är det som Geijer beskrev, världen som det oheliga samhället, men nu utan kyrkan som motvikt.
-
-I det tomrummet kommer islam med ett anspråk som det sekulära Sverige saknar språk för. När gymnasieelever ber om en böneplats i skolan är det inget praktiskt krav de ställer.[^13] De begär ingen ny byggnad, ingen invigning och ingen ändrad planlösning. De utgår från att rummet de redan befinner sig i kan helgas av att någon vänder sig åt rätt håll och ber där. Skolan uppfattar det som en lokalfråga, men eleverna gör ett metafysiskt anspråk: det heliga kräver ingen särskild plats, bara en riktning.
-
-Bönestunden varar fem minuter. Sedan är korridoren en korridor igen. Inget rum har invigts och ingen mark har välsignats. Men den bedjande har hävdat en princip som det sekulära samhället inte kan bemöta på sitt eget språk.
-
-Karin Boye skrev 1931:
-
-> Det finns en tid, då Riltuna kyrka låg mitt i byn.[^14]
-
-Den tiden är förbi. Kyrkan som en gång låg mitt i Strindbergs dal och höll samman den har förlorat sin dragningskraft. Skogsbryn och ängsmark pekar inte längre mot ett centrum, men den som ber vet fortfarande åt vilket håll han ska vända sig.
+Berättelsen finns i flera versioner, och ingen av dem är starkt belagd, medger Ibn Kathīr, som tror att de kan stödja varandra.[^20] De flesta rättslärda har också dömt i enlighet med berättelsen. Har man gjort sitt bästa för att ta reda på riktningen och ändå vänt sig fel behöver bönen inte göras om.[^21]
 
 ---
 
-[^1]: August Strindberg, *Inferno* (1897).
-[^2]: Erik Gustaf Geijer, *Om slafveriet* (1845).
-[^3]: Mircea Eliade, *Det heliga och det profana* (1957), om *axis mundi* som grundstruktur för religiös rumserfarenhet.
-[^4]: Ṣaḥīḥ al-Bukhārī, nr. 335; Ṣaḥīḥ Muslim, nr. 521.
-[^5]: Koranen, al-Baqarah 2:115.
-[^6]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Baqarah 2:115.
-[^7]: Koranen, al-Baqarah 2:144.
-[^8]: Koranen, al-Baqarah 2:143.
-[^9]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Baqarah 2:144.
-[^10]: Salmān al-Fārisī, citerad i Ibn al-Jawzī, *Ṣifat al-Ṣafwah*; jfr Mālik, *al-Muwaṭṭaʾ*.
-[^11]: Jfr Ṣaḥīḥ al-Bukhārī, nr. 1190: bön i Profetens ﷺ moské räknas som tusen böner – men den enskilda bönen på vilken plats som helst förblir fullt giltig.
-[^12]: Ṣaḥīḥ Muslim, nr. 482.
-[^13]: Alingsås Tidning, "Muslimska elever kämpar för böneplats på Alströmergymnasiet" (2024).
-[^14]: Karin Boye, *Astarte* (1931).
+[^1]: Räknat längs storcirkeln från geografiskt norr: 139 grader i Malmö, 148 i Stockholm, 155 i Kiruna. En kompassnål avviker dessutom några grader från geografiskt norr.
+[^2]: Ṣaḥīḥ al-Bukhārī, nr. 335; Ṣaḥīḥ Muslim, nr. 521.
+[^3]: Sunan Ibn Mājah, nr 745, om gravplatser och badhus; Ibn Taymiyya, *Majmūʿ al-Fatāwā* 22:158, som också nämner kamelernas viloplatser.
+[^4]: August Strindberg, *Inferno* (1897). Byn är Klam i Oberösterreich, där Strindberg bodde hos sin hustrus släktingar.
+[^5]: Karin Boye, *Astarte* (1931), kapitlet "Riltuna växer".
+[^6]: SOU 2018:18, *Statens stöd till trossamfund i ett mångreligiöst Sverige*, avsnittet om religionsmonopolet och väckelserörelsen; Simon Sorgenfrei, *Islam i Sverige*, om konventikelplakatet 1726–1858.
+[^7]: Ṣaḥīḥ al-Bukhārī, nr 1190.
+[^8]: Mālik, *al-Muwaṭṭaʾ*, i boken om domar.
+[^9]: Mālik, *al-Muwaṭṭaʾ*, i boken om domar; även i al-Dhahabī, *Siyar Aʿlām al-Nubalāʾ* 3:336. Att "läkare" här står för domare framgår av fortsättningen.
+[^10]: Ṣaḥīḥ al-Bukhārī, nr 7252.
+[^11]: Koranen, al-Baqarah 2:144.
+[^12]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Baqarah 2:144 (1:460). Hos al-Bukhārī, nr 403, vänder sig församlingen i Qubāʾ på samma sätt under gryningsbönen.
+[^13]: Koranen, al-Baqarah 2:143.
+[^14]: Koranen, Āl ʿImrān 3:96.
+[^15]: Koranen, al-Baqarah 2:177.
+[^16]: Alingsås Tidning, "Muslimska elever kämpar för böneplats på Alströmergymnasiet" (2024).
+[^17]: Koranen, al-Dukhān 44:29.
+[^18]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Dukhān 44:29 (7:253–254).
+[^19]: Koranen, al-Baqarah 2:115.
+[^20]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Baqarah 2:115 (1:392–394).
+[^21]: Ibn Qudāma, *al-Mughnī* 1:325, som återger Abū Ḥanīfas, Māliks och Aḥmads ståndpunkt. Från al-Shāfiʿī finns två uttalanden, varav det ena kräver att bönen görs om.

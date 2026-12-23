@@ -1,9 +1,9 @@
 ---
 title: "Vad säger islam om kvinnlig omskärelse?"
 question: "Vad säger islam om kvinnlig omskärelse?"
-description: "Varifrån seden kommer, vad de klassiska lärda menade med khafd och varför könsstympning är förbjuden enligt både islam och svensk lag."
+description: "Varifrån seden kommer, vad äldre rättslärda tillät och varför könsstympning är förbjuden både enligt islam och enligt svensk lag."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "kvinnlig omskärelse islam"
   - "könsstympning islam"
@@ -13,18 +13,20 @@ keywords:
   - "FGM och islam"
 faq:
   - q: "Står kvinnlig omskärelse i Koranen?"
-    a: "Nej. Koranen nämner inte kvinnlig omskärelse, varken uttryckligen eller antydningsvis."
+    a: "Nej. Koranen säger ingenting om omskärelse, varken av flickor eller av pojkar."
   - q: "Är könsstympning förbjudet i islam?"
-    a: "Ja. De skärande, skadliga formerna (WHO:s typ I–III) är förbjudna (harām) eftersom islam förbjuder att tillfoga skada. Egyptens Dar al-Iftaʾ och al-Azhar har slagit fast detta."
+    a: "Ja. Egyptens fatwaämbete, Dar al-Iftaʾ, har förklarat könsstympning förbjuden (harām), eftersom den skadar och saknar stöd i både Koranen och sunnan. Lärda vid al-Azhar i Kairo har sagt samma sak."
   - q: "Vad är skillnaden mellan khitān och könsstympning?"
-    a: "Klassisk fiqh diskuterade khafd, en symbolisk handling utan stympning. Det WHO kallar könsstympning – bortskärande av klitoris och blygdläppar – är något helt annat och saknar grund i sharia."
+    a: "Khitān är det arabiska ordet för omskärelse. När äldre rättslärda talade om khitān på flickor menade de att ett litet stycke av ett hudveck skars bort, och de varnade för att skära djupare. WHO räknar också det som könsstympning, och det är straffbart i Sverige."
   - q: "Praktiserar de flesta muslimer kvinnlig omskärelse?"
-    a: "Nej. Seden är förislamisk och koncentrerad till ett trettiotal länder. I länder med stor muslimsk befolkning, som Turkiet och Iran, är den knappt känd."
+    a: "Nej. Seden är äldre än islam och förekommer främst i ett trettiotal länder. I andra länder med stor muslimsk befolkning, som Turkiet och Marocko, är den knappt känd."
   - q: "Lät profeten Muhammed omskära sina döttrar?"
-    a: "Nej. Det finns inget belägg för att profeten lät någon av sina fyra döttrar genomgå ingreppet, vilket anförs som ett tungt argument mot seden."
+    a: "Det finns inget belägg för att han lät omskära någon av sina fyra döttrar, och det brukar anföras som ett tungt argument mot seden."
 sources:
   - name: "Koranen 4:119"
     url: "https://quran.com/4/119?translations=48"
+  - name: "Sahīh al-Bukhārī 5516"
+    url: "https://sunnah.com/bukhari:5516"
   - name: "Sahīh al-Bukhārī 5889"
     url: "https://sunnah.com/bukhari:5889"
   - name: "Sahīh Muslim 257"
@@ -33,40 +35,57 @@ sources:
     url: "https://sunnah.com/abudawud:5271"
   - name: "Sunan Ibn Mājah 2341"
     url: "https://sunnah.com/ibnmajah:2341"
+  - name: "Ibn Kathīr, Tafsīr al-Qurʾān al-ʿazīm 2:415 (till 4:119)"
+  - name: "an-Nawawī, al-Majmūʿ 1:366–367"
+  - name: "Ibn Qudāma, al-Mughnī 1:64"
   - name: "Dar al-Iftaʾ (Egypten) – Könsstympning är förbjuden"
     url: "https://www.dar-alifta.org/en/article/details/40/female-genital-mutilation"
   - name: "UNICEF – global databas om kvinnlig könsstympning (SDMX)"
     url: "https://sdmx.data.unicef.org/"
   - name: "WHO – Female genital mutilation (faktablad)"
     url: "https://www.who.int/news-room/fact-sheets/detail/female-genital-mutilation"
+  - name: "Lag (1982:316) om förbud mot könsstympning av kvinnor och oskuldsingrepp på kvinnor"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1982316-med-forbud-mot-konsstympning-av_sfs-1982-316/"
+  - name: "Socialstyrelsen – 68 000 kvinnor och flickor kan ha varit utsatta för könsstympning (2023)"
+    url: "https://www.socialstyrelsen.se/om-socialstyrelsen/pressrum/press/ny-uppskattning-68-000-kvinnor-och-flickor-kan-ha-varit-utsatta-for-konsstympning/"
+  - name: "1177 – Könsstympning"
+    url: "https://www.1177.se/sjukdomar--besvar/konsorgan/konsstympning--omskarelse-av-flickors-underliv/"
 related:
   - "islams-syn-pa-kvinnan"
   - "vad-sager-islam-om-hedersmord"
   - "vad-ar-sharia"
 ---
 
-**Islam påbjuder inte kvinnlig könsstympning. Koranen nämner den inte med ett enda ord, och de skärande, skadliga formerna är förbjudna (*harām*).** Det som klassisk islamisk rättslära (*fiqh*) diskuterade under namnet *khitān al-nisāʾ* eller *khafd* var en symbolisk handling utan stympning, något helt annat än den könsstympning som Världshälsoorganisationen (WHO) beskriver. Nästan all förvirring i frågan kommer av att de två förväxlas.
+**Könsstympning av flickor och kvinnor är förbjuden (*harām*) i islam, och Koranen nämner den inte.** Äldre rättslärda godtog ett litet ingrepp på flickor, och de som försvarar seden brukar hänvisa till dem. I dag tar lärda vid bland annat al-Azhar i Kairo avstånd från seden. I Sverige är alla former av könsstympning straffbara.
 
 ## Står kvinnlig omskärelse i Koranen?
 
-Nej. Koranen tar inte upp kvinnlig omskärelse någonstans, varken uttryckligen eller antydningsvis. Seden är dessutom förislamisk: den fanns i Nildalen och på den arabiska halvön långt före profeten Muhammeds tid och har aldrig hört till trosbekännelsen. Den enda koranvers som brukar åberopas talar tvärtom emot seden, eftersom den fördömer att människans skapnad fördärvas. Det är Djävulen som talar:
+Koranen säger ingenting om omskärelse, varken av flickor eller av pojkar. Seden är äldre än islam och fanns i Nildalen och på den arabiska halvön långt före Muhammeds tid.
+
+Motståndare till könsstympning brukar däremot hänvisa till en vers där Djävulen berättar för Gud hur han ska förleda människorna:
 
 > och jag skall befalla dem att skära öronen av boskapen och jag skall befalla dem att förvanska [och fördärva] Guds skapelse.
 > — Koranen 4:119
 
-Att lemlästa en frisk kropp hör alltså till det som Djävulen befaller.
+Före islam skar araberna upp öronen på djur som de hade helgat åt sina gudar. Det är den seden versen syftar på. Många tidiga kommentatorer trodde att "förvanska" här betyder att kastrera djur, andra att det gäller tatueringar (Ibn Kathīr, *Tafsīr* 2:415). Könsstympning nämner de inte. I dag används versen ändå mot könsstympning, med argumentet att en frisk kropp skadas utan nytta.
 
 ## Vad menade de klassiska lärda med khitān al-nisāʾ?
 
-De fyra klassiska rättsskolorna behandlade en mild form, *khafd*, och var oeniga om hur den skulle bedömas. Hanafiyya och Malikiyya såg den som en hedrande men frivillig handling (*makruma*), medan äldre texter inom Shafiʿiyya och Hanbaliyya bedömde den strängare. Stödet hämtades dels ur *fitra*-hadithen, där omskärelse räknas till det som hör till den naturliga läggningen (Sahīh al-Bukhārī 5889; Sahīh Muslim 257), dels ur en berättelse om Umm ʿAtiyya, där profeten ska ha sagt till en kvinna som utförde ingreppet: "skär inte djupt", *ashimmī wa lā tunhikī* (Sunan Abī Dāwūd 5271). Berättarkedjan är omdiskuterad bland hadithlärda. Berättelsen manar till återhållsamhet. Även de som tillät handlingen avsåg ett minimalt ingrepp och aldrig bortskärande av klitoris eller blygdläppar.
+*Khitān al-nisāʾ* betyder omskärelse av kvinnor. De gamla rättsböckerna beskriver hur man skär i ett hudveck ovanför urinröret. An-Nawawī, som dog 1277, skriver att bara ett litet stycke bör tas bort (*al-Majmūʿ* 1:367). Rättsskolorna hade olika syn på hur viktigt det var. Hanafiterna och malikiterna såg det som något hedrande men frivilligt. Hanbaliten Ibn Qudāma skriver att det inte är någon plikt för kvinnor (*al-Mughnī* 1:64), medan shafiiterna räknade det som en plikt.
+
+Stödet hämtade de bland annat ur två hadither. I den ena räknar Muhammed upp fem saker som hör till människans naturliga läggning, och omskärelse är en av dem (Sahīh al-Bukhārī 5889; Sahīh Muslim 257). Om kvinnor säger den ingenting särskilt. I den andra ska han ha uppmanat en kvinna i Medina som omskar flickor: "skär inte djupt" (Sunan Abī Dāwūd 5271). Abū Dāwūd, som tog med berättelsen i sin samling, skriver själv att den är svag och att en av berättarna är okänd.
+
+Världshälsoorganisationen (WHO) räknar också det lilla ingreppet som könsstympning.
 
 ## Är könsstympning (FGM) förbjudet i islam?
 
-Ja. Ingrepp där frisk vävnad skärs bort omfattas av entydiga förbud. Profeten förbjöd *muthla*, lemlästning, och fastställde grundsatsen *lā darar wa lā dirār*, "ingen skada får tillfogas och ingen besvaras med skada" (Sunan Ibn Mājah 2341). WHO konstaterar att könsstympning inte har några hälsofördelar och bara medför skada. En handling som enbart skadar kan varken vara påbjuden eller tillåten, och samtida auktoriteter har också uttalat förbudet i klartext. Egyptens Dar al-Iftaʾ förklarar att könsstympning är förbjuden och "saknar grund i islams källor, Koranen och profetens sunna". Vid en konferens vid al-Azhar 2006 och i en fatwa av stormuftin Ali Gomaa 2007 slogs samma sak fast.
+Ja, svarar Egyptens fatwaämbete, Dar al-Iftaʾ. Ali Gomaa, som var landets stormufti, skriver att det rör sig om en social sedvänja och ingen religiös plikt. När man nu vet hur mycket den skadar flickorna måste den förbjudas, menar han. En internationell konferens vid al-Azhar i november 2006 kom fram till att könsstympning varken har stöd i Koranen eller i sunnan, och 2007 upprepade Gomaa förbudet i en fatwa.
+
+Förbudet grundas på Muhammeds ord "ingen skada får tillfogas och ingen besvaras med skada" (Sunan Ibn Mājah 2341). Han förbjöd också lemlästning, *muthla* (Sahīh al-Bukhārī 5516). Enligt WHO har könsstympning inga hälsofördelar, bara skadeverkningar, både på kort och på lång sikt. Gomaa påminner dessutom om att Muhammed inte lät omskära sina egna döttrar.
 
 ## Hur vanlig är seden, och var praktiseras den?
 
-Könsstympning är geografiskt koncentrerad. WHO uppskattar att mer än 230 miljoner nu levande flickor och kvinnor har utsatts, nästan uteslutande i ett trettiotal länder i Afrika, Mellanöstern och Asien, och ingreppet sker oftast före femton års ålder. I samma regioner förekommer seden även bland kristna och anhängare av traditionella religioner, ett tydligt tecken på att den följer geografi och kultur, inte tro. I länder med stor muslimsk befolkning, som Turkiet, Iran och Marocko, är den knappt känd. Det finns inget belägg för att profeten Muhammed lät någon av sina fyra döttrar genomgå något sådant.
+WHO uppskattar att mer än 230 miljoner nu levande flickor och kvinnor har könsstympats, nästan alla i ett trettiotal länder i Afrika, Mellanöstern och Asien. De flesta var yngre än femton år när det skedde. I samma områden finns seden också bland kristna och bland anhängare av traditionella religioner. Skillnaderna mellan muslimska länder är stora:
 
 ```chart
 type: bars
@@ -87,6 +106,10 @@ data:
   Niger: 2,0
 ```
 
+I Turkiet och Marocko förekommer den knappast alls. I Sverige kan omkring 68 000 flickor och kvinnor ha varit utsatta, enligt Socialstyrelsens uppskattning från 2023. Siffran är osäker och bygger bland annat på hur många som är födda i länder där seden finns.
+
 ## Vad gäller i Sverige?
 
-I Sverige är varje form av kvinnlig könsstympning förbjuden enligt lagen (1982:316) med förbud mot könsstympning av kvinnor. Sverige var det första landet i västvärlden som kriminaliserade ingreppet. Sedan kravet på dubbel straffbarhet togs bort den 1 juli 1999 är handlingen straffbar även när den utförs utomlands, om gärningspersonen har hemvist i Sverige. Straffet är fängelse i lägst två och högst sex år, och för grovt brott upp till tio. I den här frågan säger svensk lag och en korrekt läsning av islam samma sak.
+Lagen (1982:316) förbjuder alla ingrepp som görs för att stympa de yttre könsorganen eller förändra dem för gott. Det gäller även om flickan eller kvinnan själv har samtyckt. Straffet är fängelse i lägst två och högst sex år, och för grovt brott i lägst fem och högst tio år. Den som bor här kan sedan den 1 juli 1999 dömas även för ingrepp i ett land där det är tillåtet. När lagen kom 1982 var Sverige först i västvärlden med att kriminalisera könsstympning.
+
+Flickor och kvinnor som har könsstympats kan få både vård och samtalsstöd. Det finns särskilda mottagningar i Stockholm, Uppsala och Göteborg, och på telefonnummer 1177 får man veta vart man kan vända sig. Vid oro för att en flicka ska könsstympas går det att kontakta socialtjänsten eller polisen.

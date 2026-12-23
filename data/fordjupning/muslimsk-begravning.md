@@ -1,11 +1,11 @@
 ---
 title: "Muslimsk begravning: riter, rättsskolor och svensk lag"
 term: "Muslimsk begravning"
-description: "Före begravningsbönen tvättas den döda kroppen och sveps i tyg. I Sverige har en av de stora tvisterna om muslimska begravningar gällt vem som ska betala för särskilda gravplatser."
+description: "Vad de närmaste gör från dödsfallet till graven: tvagning, svepning, bön och gravläggning. Och vad som gäller i Sverige om tid, gravplats, kista och kostnader."
 seoDescription: "Vad muslimsk begravning kräver, hur rättsskolorna skiljer sig åt och hur riten möter svensk begravningslag, kremering och gravrätt."
 blurb: "Så går det till när den döde tvättas, sveps i tyg och läggs i graven."
 publishedAt: "2026-09-02T00:00:00Z"
-updatedAt: "2026-10-17T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "muslimsk begravning"
   - "islamisk begravning i Sverige"
@@ -22,60 +22,60 @@ about:
     - "https://www.wikidata.org/wiki/Q3595838"
 faq:
   - q: "Får en muslim kremeras i Sverige?"
-    a: "Svensk lag tillåter kremering men kräver den inte. Islamisk rätt förbjuder den, eftersom kroppens helgd anses bestå efter döden. Begravningslagen 5 kap. 10 § behandlar kremering och gravsättning som två likvärdiga alternativ, så en muslimsk jordbegravning är fullt möjlig inom lagen."
+    a: "Svensk lag tillåter kremering men kräver den inte. En muslim kan alltså begravas i jord. Enligt islamisk rätt är kremering förbjuden, eftersom kroppen ska behandlas lika varsamt efter döden som före. En muslim vars släktingar inte känner till det bör skriva ned sin önskan."
   - q: "Hur snabbt måste en muslimsk begravning ske enligt svensk lag?"
-    a: "Begravningslagen kräver gravsättning \"snarast möjligt och senast en månad efter dödsfallet\". Det muslimska idealet är omkring ett dygn. Lagen hindrar alltså inte en snabb begravning, men dödsbevis, gravförberedelser och lediga tider i ceremonilokal gör att den faktiska väntetiden ofta blir längre."
+    a: "Lagen säger \"snarast möjligt och senast en månad efter dödsfallet\". Muslimer vill helst begrava inom ett dygn eller två. Det går ibland, men det beror på när intygen från läkaren och Skatteverket är klara och när kyrkogården har tid. Ofta tar det några dagar."
   - q: "Kan en muslim begravas utan kista i Sverige?"
-    a: "I praktiken används kista, eftersom hantering, förvaring och transport förutsätter det. Begravningslagen innehåller ingen bestämmelse om kista. Klassisk rätt avråder från kista men gör uttryckligt undantag för lös eller fuktig mark, och svensk mark är ofta sådan."
+    a: "Ja, på vissa platser. Lagen kräver ingen kista, men varje kyrkogård bestämmer själv, och många kräver kista för de anställdas säkerhet. Det är bäst att fråga kyrkogården eller begravningsbyrån tidigt. Klassiska lärda avråder från kista men godtar den där jorden är lös eller fuktig."
   - q: "Vem betalar för en muslimsk gravplats?"
-    a: "Alla folkbokförda betalar begravningsavgift, och huvudmannen är enligt 2 kap. 2 § skyldig att tillhandahålla särskilda gravplatser för dem som inte tillhör något kristet trossamfund. Mest omstritt i den svenska debatten är att avgiften bekostar särskilda gravkvarter."
+    a: "Gravplatsen är betald i 25 år genom begravningsavgiften, som alla folkbokförda betalar över skatten. Avgiften täcker också att graven öppnas och fylls, förvaring av den döde och en lokal utan religiösa symboler. Familjen betalar själv för bland annat kista, tvagning, svepning, begravningsbyrå och gravsten."
   - q: "Får kvinnor följa med till graven?"
-    a: "Umm ʿAtiyya berättar att kvinnor avråddes från att följa båren, \"men det ålades oss inte strängt\". Al-Nawawī påpekar att avrådan aldrig fick den stränghet som ett förbud mot det otillåtna har. Praxis skiljer sig därför mellan länder och församlingar."
+    a: "Umm Atiyya, en av kvinnorna kring Muhammed, berättade att kvinnor förbjöds att följa begravningståget, \"men det ålades oss inte strängt\". De flesta lärda avråder därför från det men kallar det inte förbjudet, och Malik avrådde bara unga kvinnor. I Sverige gör församlingar och familjer olika. Begravningsbönen får kvinnor delta i."
   - q: "Kan en muslim tvätta och begrava en anhörig som inte var muslim?"
-    a: "Al-Shāfiʿī skriver i Kitāb al-Umm att det inte är något fel att en muslim tvättar sin icke-muslimske anhörige, följer båren och begraver honom, men att han inte ber begravningsbönen över honom. Han tillägger att en muslim också får ta emot kondoleanser vid en sådan död."
+    a: "Enligt al-Shafii och Abu Hanifa får en muslim tvätta en sådan anhörig, följa med till graven och begrava honom eller henne. Malik och de flesta hanbaliter menar att andra ska göra det om det finns några. Alla är överens om att man inte ber den muslimska begravningsbönen. Kondoleanser får man ta emot."
 sources:
-  - name: "Koranen, al-Māʾida 5:31 (Knut Bernströms översättning)"
+  - name: "Koranen, al-Maida 5:31 (Knut Bernströms översättning)"
     url: "https://quran.com/5/31?translations=48"
-  - name: "Koranen, al-Mursalāt 77:25–26 (Knut Bernströms översättning)"
-    url: "https://quran.com/77/26?translations=48"
-  - name: "Koranen, Ṭā Hā 20:55 (Knut Bernströms översättning)"
+  - name: "Koranen, Ta Ha 20:55 (Knut Bernströms översättning)"
     url: "https://quran.com/20/55?translations=48"
   - name: "Koranen, al-Baqara 2:156 (Knut Bernströms översättning)"
     url: "https://quran.com/2/156?translations=48"
+  - name: "Koranen, al-Baqara 2:234 (Knut Bernströms översättning)"
+    url: "https://quran.com/2/234?translations=48"
+  - name: "Sahih al-Bukhari nr 1254, 1264, 1278, 1281, 1291–1292, 1303 och 1315"
+  - name: "Sahih Muslim nr 920, 939, 963, 966, 970, 973, 975 och 977"
+  - name: "Sunan Abi Dawud nr 3206, 3207 och 3221; Sunan al-Tirmidhi nr 998 och 1079; Sunan al-Nasai nr 2006; Sunan Ibn Maja nr 1444–1445 och 1550"
+  - name: "Ibn Qudama, al-Mughni, band 2, boken om begravningar"
+  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab, band 5; al-Minhaj sharh Sahih Muslim, band 6 och 7; Riyad al-salihin"
+  - name: "Ibn Rushd, Bidayat al-mujtahid, band 1, boken om den dödes rätt"
+  - name: "al-Shafii, al-Umm, band 1, boken om begravningar"
+  - name: "al-Qurtubi, al-Jami li-ahkam al-Quran, band 6 och 10"
   - name: "Begravningslag (1990:1144), Sveriges riksdag"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/begravningslag-19901144_sfs-1990-1144/"
-  - name: "Proposition 2011/12:51 \"Några begravningsfrågor\""
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nagra-begravningsfragor_gz0351/html/"
-  - name: "Motion 1990/91:K622 \"Begravningslagen m.m.\" av Lars Ahlmark (m)"
-    url: "https://data.riksdagen.se/dokument/GE02K622"
-  - name: "Interpellation 2024/25:297 \"Rätten till begravning\" av Ola Möller (S)"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/interpellation/ratten-till-begravning_hc10297/"
-  - name: "Motion 2025/26:710 \"Begravningsavgift\" av Fredrik Malm (L)"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/motion/begravningsavgift_hd02710/"
-  - name: "Dan Korn, \"Muslimsk begravning – en ansvarsfråga\", Bulletin"
-    url: "https://bulletin.nu/korn-muslimsk-begravning-en-ansvarsfraga"
-  - name: "\"Religionsforskaren: Integration kan fungera även på en begravningsplats\", SVT Nyheter Skåne, 24 maj 2021"
-    url: "https://www.svt.se/nyheter/lokalt/skane/integration-kan-fungerar-aven-pa-en-begravningsplats"
-  - name: "\"Dyrt och krångligt att begravas i annat land\", SVT Nyheter Väst, 6 december 2016"
-    url: "https://www.svt.se/nyheter/lokalt/vast/dyrt-och-krangligt-att-begravas-i-annat-land"
+  - name: "Lag (1995:832) om obduktion m.m., Sveriges riksdag"
+    url: "https://data.riksdagen.se/dokument/sfs-1995-832.html"
+  - name: "1177: När någon har dött"
+    url: "https://www.1177.se/Regler-och-rattigheter/Dodsfall/"
+  - name: "Skatteverket: Begravning"
+    url: "https://www.skatteverket.se/privat/folkbokforing/narenanhorigdor/begravning"
+  - name: "Svenska kyrkan i Varberg: Jordbegravning eller kremering"
+    url: "https://www.svenskakyrkan.se/varberg/jordbegravning-eller-kremering"
   - name: "\"Religiösa och etniska synpunkter\" (obduktion), Vårdhandboken"
     url: "https://www.vardhandboken.se/vard-och-behandling/dodsfall-och-vard-i-livets-slutskede/obduktion-rutiner-och-beslut/religiosa-och-etniska-synpunkter/"
-  - name: "\"Invasive post-mortems and religious sensibilities: Polat v Austria\", Law & Religion UK, 30 juli 2021"
-    url: "https://lawandreligionuk.com/2021/07/30/invasive-post-mortems-and-religious-sensibilities-polat-v-austria/"
-  - name: "\"Evig gravfrid ifrågasätts – ny studie granskar framtidens kyrkogårdar\", Kyrkans Tidning, 21 juli 2025"
-    url: "https://www.kyrkanstidning.se/nyhet/evig-gravfrid-ifragasatts-ny-studie-granskar-framtidens-kyrkogardar"
-  - name: "\"Kremationsfrekvensen 2020 – 82,8 %\", Sveriges kyrkogårds- och krematorieförbund"
-    url: "https://skkf.se/aktuellt/kremationsstatistik-2020-828/"
   - name: "Simon Sorgenfrei, \"Muslimska begravningsseder och begravningsceremonier\", Myndigheten för stöd till trossamfund, 2021"
     url: "https://www.mucf.se/publikationer/muslimska-begravningsseder-och-begravningscermonier"
-  - name: "\"Ruling on burying the deceased in a coffin\", IslamQA, fatwa 34511"
-    url: "https://islamqa.info/en/answers/34511"
-  - name: "al-Nawawī, al-Majmūʿ sharh al-Muhadhdhab, Kitāb al-janāʾiz (kapitlen om svepning, gravläggning och kondoleans)"
-  - name: "Ibn Rushd, Bidāyat al-mujtahid wa-nihāyat al-muqtasid, Kitāb al-janāʾiz"
-  - name: "al-Marghīnānī, al-Hidāya fī sharh Bidāyat al-mubtadī, Kitāb al-janāʾiz"
-  - name: "Ibn Qudāma al-Maqdisī, al-Mughnī, Kitāb al-janāʾiz"
-  - name: "al-Shāfiʿī, Kitāb al-Umm, Kitāb al-janāʾiz"
-  - name: "Ibn al-Qayyim al-Jawziyya, Zād al-maʿād fī hady khayr al-ʿibād, avsnittet om profetens vägledning vid dödsfall"
+  - name: "Svenska kyrkan, Handbok för begravningsverksamheten (2013)"
+    url: "https://www.svenskakyrkan.se/Sve/Bin%C3%A4rfiler/Filer/Handbok%20f%C3%B6r%20begravningsverksamhet%202013.pdf"
+  - name: "Skogskyrkogården: A Multiconfessional Cemetery"
+    url: "https://skogskyrkogarden.stockholm/in-english/100-years/16"
+  - name: "Göteborgs begravningssamfällighet: Kvibergs muslimska begravningsplats"
+    url: "https://www.svenskakyrkan.se/gbs/kvibergs-muslimska-begravningsplats"
+  - name: "Kyrkogårdsförvaltningen i Partille: Kvastekulla utökar med muslimsk gravplats"
+    url: "https://www.svenskakyrkan.se/partillekyrkogardsforvaltning/kvastekulla-utokar-med-muslimsk-gravplats"
+  - name: "Kremationsstatistik 2025, Sveriges kyrkogårds- och krematorieförbund"
+    url: "https://skkf.se/wp-content/uploads/2026/04/SKKF-Krem-statistik-2025__.pdf"
+  - name: "\"Dyrt och krångligt att begravas i annat land\", SVT Nyheter Väst, 6 december 2016"
+    url: "https://www.svt.se/nyheter/lokalt/vast/dyrt-och-krangligt-att-begravas-i-annat-land"
   - name: "Bild: al-Baqīʿ i Medina, mars 2023. Foto Indonesiagood, Wikimedia Commons, licens CC BY 4.0, beskuren"
     url: "https://commons.wikimedia.org/wiki/File:Makam_Al-Baqi_(Umroh_Ramadhan_2023)-7.jpg"
   - name: "Bild: den muslimska begravningsplatsen i Bobigny, april 2025. Foto Hypsibius, Wikimedia Commons, licens CC BY-SA 4.0, beskuren"
@@ -93,181 +93,170 @@ essays:
   - "skogen-ar-inte-min-kyrka"
 ---
 
-**Muslimsk begravning** följer en ordning som islamisk rätt föreskriver: kroppen tvättas rituellt (ghusl), sveps i enkelt vitt tyg (kafan), bärs fram för begravningsbönen (salat al-janaza) och läggs i jorden vänd mot Mecka, helst inom ett dygn. Kremering är förbjuden, kista anses olämplig och graven är avsedd att ligga kvar.
+**Muslimsk begravning** innebär att den döde tvättas och sveps i enkelt tyg, att man ber en gemensam bön och att den döde läggs i jorden med ansiktet mot Mecka, helst inom ett dygn eller två. Kremering är förbjuden. Ansvaret ligger först hos de närmaste, sedan hos grannarna och till sist hos alla muslimer.[^1] Därför kan även den som står ensam be en moské om hjälp.
 
-Ordningen är påfallande enkel men noggrant reglerad. När det uppstår friktion gäller den därför sällan tron och nästan alltid det praktiska. I Sverige kremeras drygt fyra femtedelar av de döda. Begravningslagen tillåter att gravrätt upplåts på femton till femtio år, hanteringen av de döda förutsätter i praktiken kista, och huvudman för verksamheten är i regel Svenska kyrkan. På varje punkt krockar den svenska ordningen med en muslimsk regel.
+Allt detta går att göra i Sverige. De som sköter kyrkogårdarna är skyldiga att ordna särskilda gravplatser för dem som inte tillhör ett kristet samfund, och platsen ingår i begravningsavgiften i 25 år. Lagen kräver ingen kista, men det kan kyrkogården göra. Shafiitiska och hanafitiska lärda godtog kista på platser där jorden är lös.
 
-Den svenska tvisten gäller mindre riten än vem som ska betala för den, hur länge en grav ska få ligga i fred och om ett trossamfund kan vara huvudman för ett obligatoriskt system för alla folkbokförda. Invändningarna kommer från flera håll. Den äldsta restes 1991, långt innan frågan var särskilt laddad, och de starkaste rör jämlikheten. Riten är inte heller enhetlig. De klassiska rättsskolorna är oense om tvagningens rättsliga status, om vem som får tvätta en avliden av motsatt kön, om kroppen ska föras in i graven från sidan eller på längden och om begravningsbönen alls får bes inne i en moské.
+## De första timmarna
 
-## Orden bakom den muslimska begravningen: janāza, ghusl och kafan
+När någon ligger för döden brukar en anhörig stillsamt säga första ledet i trosbekännelsen, "det finns ingen gud utom Gud", så att den döende hör det och kan säga det själv. Muhammed bad de sina att göra så.[^2]
 
-Roten *j-n-z* betyder att täcka eller dölja. Al-Nawawī noterar i al-Majmūʿ att ordet *janāza* uttalas med både kasra och fatha, alltså med i eller a i första stavelsen. Somliga låter det ena uttalet stå för den döde och det andra för båren han bärs på. För härledningen hänvisar han till språkmannen Ibn Fāris.[^1]
+När Abu Salama dog i Medina kom Muhammed hem till familjen. Han slöt den dödes ögon. De anhöriga brast i högljudd gråt, och då bad han dem att bara önska gott, för änglarna säger amen till det som sägs i den stunden. Sedan bad han Gud att förlåta Abu Salama, göra hans grav rymlig och ljus och ta hand om dem som var kvar. Det var änkan, Umm Salama, som berättade om det efteråt.[^3]
 
-Begravningen består av fyra handlingar som har var sitt namn. *Ghusl* är den fullständiga tvagningen; ordet används också om den levandes rituella bad. *Kafan* är svepningen, osytt tyg utan skjorta och turban. *Salāt al-janāza* är begravningsbönen. Den saknar bugning och nedfall, och somliga tidiga lärda räknade den därför inte som bön i egentlig mening. *Dafn* är gravläggningen, i en *qabr*, grav, på en *maqbara*, begravningsplats.
+De ord som muslimer säger vid ett dödsbud kommer ur Koranen: "Vi tillhör Gud och till Honom skall vi återvända".[^4]
 
-Det finns två slags gravar. *Lahd* är en nisch som grävs ut i gravens sida, i riktning mot Mecka, och *shaqq* är en ränna i gravens botten. Att nischen föredras går tillbaka på ett yttrande av profeten.
+Om någon dör hemma och det var väntat ringer man den vårdgivare som hade ansvaret, till exempel hemsjukvården. En läkare konstaterar dödsfallet och skriver ett dödsbevis, som går till Skatteverket. På sjukhus och vårdhem ordnar personalen detta. Finns det misstanke om en olycka eller ett brott ska polisen kontaktas.[^5]
 
-*Barzakh* är den skiljelinje eller det mellantillstånd som enligt Koranen 23:100 finns mellan döden och uppståndelsen. *Istirjāʿ* är att uttala formeln "Vi tillhör Gud och till Honom skall vi återvända". *Taʿziya* är kondoleansen, ett ord som hänger samman med *ʿazāʾ*, tålamod. *Niyāha* är den rituella klagan, som islamisk rätt uttryckligen bröt med.
+Sedan ringer man en begravningsbyrå och sin moské. Kyrkogården får inte begrava den döde utan ett intyg från Skatteverket, och det beställer byrån. Anlitar familjen ingen byrå får den själv vända sig till Skatteverket. Moskén kan hjälpa till med tvagningen och bönen. Det finns också byråer som är inriktade på muslimska begravningar och som sköter allt, även papperen.[^6]
 
-De fyra handlingarna räknas som *fard kifāya*, kollektiv plikt. Om några av de närvarande uppfyller den faller den bort för de övriga, men om ingen gör det är alla ansvariga. Al-Nawawī motiverar plikten med att det kränker kroppens helgd att lämna den ovan jord.[^2]
+Många muslimer vill undvika obduktion, eftersom kroppen ska lämnas hel. Läkaren bör få veta det tidigt. Om de närmaste säger nej får sjukhuset i regel obducera bara när det är särskilt viktigt att få veta dödsorsaken. En rättsmedicinsk undersökning, som polisen beslutar om, görs däremot även mot familjens vilja.[^7] Enligt Vårdhandboken godtar muslimska församlingar obduktion i vissa fall, till exempel vid misstanke om brott, och efteråt ska alla organ läggas tillbaka i kroppen.[^8]
 
-## Koranen och haditherna om att begrava de döda
+Under tiden kan någon i familjen ta reda på om den döde hade skulder. Muhammed sade att den troendes själ hålls kvar av skulden tills den är betald. Räcker inte den dödes pengar kan en anhörig ta på sig att betala.[^9]
 
-Koranen berättar om den första gravläggningen utan att formulera den som ett bud. Efter det första mordet vet Kain inte vad han ska göra med kroppen:
+## Tvagningen och svepningen
 
-> Och Gud sände en korp, som krafsade i jorden och visade honom hur han kunde dölja broderns nakna kropp. [Och] han utropade: "Har jag, eländige stackare, blivit så svag att jag inte kan göra som denna korp och dölja min broders lik?" Och han greps av ånger.[^3]
+När Muhammeds dotter Zaynab dog tvättades hon av några kvinnor, bland dem Umm Atiyya. Han sade åt dem att tvätta henne tre gånger, fem gånger eller fler om de såg att det behövdes, med vatten och krossade blad av sidrträdet, som löddrar, och att ta kamfer i det sista vattnet. De började från höger och flätade hennes hår i tre flätor. När de var färdiga gav han dem sitt eget höftkläde och bad dem att svepa det närmast hennes kropp.[^10]
 
-Att begrava sina döda framställs här som något människan fick lära sig. Den rättsliga grunden hämtar Ibn Rushd i Bidāyat al-mujtahid från två ställen i Koranen, dels det nyss citerade, dels en fråga i sura al-Mursalāt:
+Så går tvagningen, *ghusl*, till än i dag. Den görs oftast i ett särskilt rum på sjukhuset eller bårhuset, och på några orter i moskén. Den dödes underliv är täckt hela tiden. Man tvättar från huvudet till fötterna, ett udda antal gånger.[^11] Det man ser under tvagningen talar man inte om efteråt. Enligt en hadith sade Muhammed att den som tvättar en död och tiger om vad han har sett blir förlåten fyrtio gånger.[^12]
 
-> Har Vi inte gjort jorden till en behållare [som rymmer] / levande och döda?[^4]
+Män tvättar män och kvinnor tvättar kvinnor. De lärda är eniga om att en hustru också får tvätta sin man. Abu Bakr, den förste kalifen, hade bett att hans hustru Asma skulle göra det, och det gjorde hon. En man får tvätta sin hustru enligt tre av de fyra rättsskolorna, malikiter, shafiiter och hanbaliter, men inte enligt hanafiterna.[^13] Finns det ingen som får göra det stryker man enligt de flesta lärda över den dödes ansikte och händer med ren jord i stället. Så gör man också när kroppen är för skadad för att tvättas.[^14]
 
-Läst så är jorden anvisad åt både de levande och de döda, och gravläggningen är därmed föreskriven och inte enbart en sedvänja. I sura Tā Hā uttrycks tanken som ett kretslopp:
+Sedan sveps kroppen i *kafan*, vitt och enkelt tyg. Muhammed sveptes i tre vita tygstycken av bomull, utan skjorta och turban, och tre stycken är det vanliga för män. För kvinnor rekommenderar de flesta lärda fem delar, bland dem en skjorta och en huvudduk.[^15]
 
-> Av denna [jord] har Vi skapat er och till den låter Vi er vända tillbaka och ur den skall Vi [kalla] er att stiga fram ännu en gång.[^5]
+Vill de närmaste se den döde en sista gång ska de få göra det. När Muhammed hade dött drog Abu Bakr undan tyget från hans ansikte, böjde sig ned, kysste honom och grät.[^16]
 
-I sura ʿAbasa räknas begravningen till det som Gud gör med människan: "Till sist låter Han henne dö och begravas", och nästa vers tillägger att han ska väcka henne till nytt liv när han vill.[^6] Att alla ska dö står i 3:185, "Varje människa skall smaka döden", och de ord som de sörjande uppmanas att säga finns i 2:156.[^7]
+## Begravningsbönen
 
-Detaljerna kommer från sunnan. ʿĀʾisha berättar att profeten sveptes i tre vita bomullstyger från Sahūl, utan skjorta och utan turban, och därför är tre vita tygstycken norm för en man.[^8] Belägget för nischgraven är utsagan "Nischen är för oss och rännan för andra än oss", som står i al-Tirmidhīs kapitel om gravar.[^9] Om begravningsföljet säger Abū Hurayra att den som följer båren tills bönen har betts får en *qīrāt* i lön och den som stannar tills gravläggningen är klar två, och att dessa två är "som två väldiga berg".[^10]
+Bönen för den döde, *salat al-janaza*, beds stående, utan bugningar och utan att pannan sätts i marken. Den döde ligger framför imamen och de andra står i rader bakom. Imamen säger "Gud är större" fyra gånger. Efter den första gången läser shafiiter och hanbaliter Koranens första sura, medan malikiter och hanafiter lovprisar Gud utan att läsa ur Koranen. Efter den andra gången ber man om välsignelse över Muhammed, och efter den tredje ber man för den döde. Bönen slutar med en fredshälsning.[^17]
 
-Två utsagor visar var gränsen för sorgen går. Enligt den ena, från ʿUmar via Ibn ʿUmar, straffas den döde i sin grav för klagan över honom.[^11] I samma kapitel återger al-Bukhārī vad ʿUmar själv sade: låt dem gråta över Abū Sulaymān så länge det inte blir *naqʿ* eller *laqlaqa*, jord på huvudet eller högljutt skrik. Tårarna är alltså tillåtna, men inte den rituella klagan. ʿĀʾisha bestred uttryckligen att den första utsagan var rätt återgiven. Hon menade att profeten hade talat om en judisk kvinna som begråtits, inte om troende i allmänhet, en invändning som både al-Nawawī och al-Tirmidhī tar upp.[^12] Om gravbesök berättar Burayda att profeten upphävde ett tidigare förbud: "Jag förbjöd er att besöka gravarna, men besök dem nu."[^13]
+Awf ibn Malik stod en gång bakom Muhammed vid en begravning och lade orden på minnet:
 
-## Rättsskolorna om tvagning, svepning och gravläggning
+> Gud, förlåt honom och förbarma dig över honom, skona honom och överse med honom, gör hans ankomst ärofull och vidga hans ingång, tvätta honom med vatten, snö och hagel, och rena honom från felen som den vita klädnaden renas från smuts.[^18]
 
-Ibn Rushd inleder sitt kapitel om tvagningen med att konstatera att de lärda är oense om dess rättsliga status. Somliga kallar den kollektiv plikt, andra kollektiv sunna, och båda åsikterna finns inom samma rättsskola. Han förklarar det med att regeln har förts vidare genom handling och inte genom ord, och av en handling framgår inte om den är påbjuden.[^14]
+När han hörde bönen, berättade Awf, önskade han att det var han själv som låg där.
 
-I praktiken märks oenigheten när ingen av samma kön finns till hands. Att män tvättar män och kvinnor kvinnor är alla eniga om. Men om en kvinna dör bland män eller en man bland kvinnor, och de inte är gifta, finns det enligt Ibn Rushd tre ståndpunkter. Enligt den första tvättas den döde genom kläderna. Enligt den andra, som är al-Shāfiʿīs, Abū Hanīfas och flertalets, förrättas i stället *tayammum*, torr rening, på den döde. Enligt den tredje görs ingetdera, och den döde begravs utan tvagning. Orsaken till oenigheten anger han själv: budet att tvätta står mot förbudet att se.[^15]
+Bönen hålls i moskén eller vid graven. När Sad ibn Abi Waqqas hade dött ville Aisha och Muhammeds andra änkor be för honom, och de lät bära in båren i moskén. Folk tyckte att det var fel. Aisha svarade att Muhammed själv hade bett för Suhayl ibn Bayda där inne.[^19] De flesta lärda följer henne. Abu Hanifa och en del malikiter vill att båren står utanför.
 
-Rättsskolorna är också oense om hur graven ska se ut. Al-Marghīnānī föreskriver nischgrav och att kroppen förs in från den sida som vetter mot Mecka, uttryckligen "till skillnad från al-Shāfiʿī", som låter kroppen skjutas in på längden. Över en kvinnas grav, men inte över en mans, hålls ett tygstycke medan tegelstenarna läggs på plats; bränt tegel och trä i graven bör undvikas.[^16] Mālik och al-Shāfiʿī avrådde från att putsa gravens yta, medan Abū Hanīfa tillät det.[^17]
+Ett barn som har levt, om så bara en kort stund, tvättas och får sin begravningsbön. Det är alla eniga om. Om man ska be också för ett dödfött barn är de lärda oense. Hanbaliterna tvättar det och ber begravningsbönen, om graviditeten hade varat i mer än fyra månader. Malikiter och hanafiter ber bara om barnet har visat livstecken, och bland shafiiterna finns båda uppfattningarna. Ett foster som är yngre än fyra månader sveps in och begravs utan bön.[^20] Enligt svensk lag har ett dödfött barn rätt till en gravplats. Har fostret dött före utgången av vecka 22 krävs det att modern ber om det och att det finns ett läkarintyg.[^21]
 
-Mest omstritt är var bönen får bes. Al-Marghīnānī förbjuder begravningsbön inne i församlingsmoskén av tre skäl: enligt en utsaga uteblir lönen, moskén är byggd för de föreskrivna bönerna, och den riskerar att orenas.[^18] Al-Nawawī hävdar motsatsen med stöd av en berättelse i Sahīh Muslim. ʿĀʾisha lät bära in Saʿd b. Abī Waqqās bår i moskén, och när folk invände svarade hon att profeten hade bett över Suhayl b. Baydāʾ just där.[^19] Beläggen väger dock inte lika tungt, vilket de åberopade lärda själva påpekar. Ibn Qudāma noterar att den hanafitiska utsagan har förts vidare genom Sālih mawlā al-Tawʾama, och han återger Ibn ʿAbd al-Barrs uppgift att somliga lärda förkastar honom helt sedan hans minne försämrats. Al-Nawawī bemöter utsagan med förbehållet *law thabata*, om den vore fastställd. Ordalydelsen varierar också: al-Hidāya har *fa-lā ajra lahu*, ingen lön, medan al-Mughnī återger *fa-lā shayʾa lahu*, ingenting alls. Ibn al-Qayyim kommer fram till att det är bättre att be utanför moskén men att båda formerna är tillåtna.[^20] Frågan har praktisk betydelse i Sverige, där många moskéer saknar egen ceremonilokal.
+## Vid graven
 
-Ibn Qudāma räknar upp det som är obligatoriskt i bönen: avsikten, takbīrerna, att stå, al-Fātiha, välsignelsen över profeten, minst en bön för den döde och en fredshälsning. I övrigt gäller samma villkor som för den föreskrivna bönen, utom i fråga om tiden.[^21] Begravningsbönen är alltså inte bunden till bönetiderna. Syftet är enligt Ibn al-Qayyim förbönen, vars mest kända ordalydelse är: "Gud, förlåt honom och förbarma dig över honom, skona honom och överse med honom, gör hans ankomst ärofull och vidga hans ingång, tvätta honom med vatten, snö och hagel, och rena honom från felen som den vita klädnaden renas från smuts."[^22]
+Enligt Koranen var det en korp som lärde människan att begrava sina döda. Adams son hade dödat sin bror och visste inte vad han skulle göra med kroppen:
 
-Riten har erkända undantag. Martyrerna på slagfältet begravdes i sina egna kläder, utan tvagning, svepning och bön.[^23] Al-Shāfiʿī skriver i Kitāb al-Umm att det inte är något fel att en muslim tvättar en anhörig som inte var muslim, följer båren och begraver honom, men att han inte ber begravningsbönen över honom. Som belägg anför han att profeten befallde ʿAlī att tvätta Abū Tālib. I samma stycke tillåter han en muslim att ta emot kondoleanser när en icke-muslimsk förälder dör.[^24]
+> Och Gud sände en korp, som krafsade i jorden och visade honom hur han kunde dölja broderns nakna kropp. [Och] han utropade: "Har jag, eländige stackare, blivit så svag att jag inte kan göra som denna korp och dölja min broders lik?" Och han greps av ånger.[^22]
 
-## Den muslimska begravningens historia från Uhud till Europas gravkvarter
+Den döde läggs på höger sida med ansiktet mot Mecka. Sad ibn Abi Waqqas hade före sin död bett om en nisch i gravens sida, med soltorkat tegel framför, "som man gjorde för Guds sändebud".[^23] Där jorden är för lös för en nisch gräver man en ränna i botten av graven, och det är också tillåtet. De närmaste tar emot kroppen och säger "i Guds namn och enligt Guds sändebuds sed".[^24]
 
-De islamiska reglerna bröt uttryckligen med rådande sed. På Arabiska halvön före islam var den rituella klagan en institution. Klagokvinnor, *nāʾiha*, ledde mot betalning sorgen med rivna kläder, slag mot kinderna och avklippt hår, och till seden hörde också en utvecklad sorgediktning, däribland al-Khansāʾs elegier. Utsagan "Den hör inte till oss som slår kinderna och river upp kläderna och åkallar med hedendomens rop" riktar sig mot den ordningen, och Ibn ʿAbd al-Barr ansåg att de lärda var eniga om förbudet.[^25]
+Många av dem som är med kastar tre nävar jord i graven. Ahmad ibn Hanbal, som gett hanbaliterna deras namn, gjorde så på en begravning. Men han sade också att det inte gör något om man låter bli.[^25] Ofta läser man en vers ur Koranen:
 
-Regeln om var de döda ska begravas går tillbaka på slaget vid Uhud år 625. Jābir berättar att man höll på att föra bort de stupade för att gravlägga dem på annat håll när en utropare kom med profetens order att begrava dem där de hade fallit, och att man då förde tillbaka dem. För al-Nawawī är händelsen ett argument mot att alls flytta en död.[^26] Följeslagarna fick sina gravar på Medinas begravningsplats al-Baqīʿ, medan profeten själv begravdes i ʿĀʾishas kammare. Ibn Qudāma återger hennes egen förklaring: graven skulle inte göras till en moské.[^27]
+> Av denna [jord] har Vi skapat er och till den låter Vi er vända tillbaka och ur den skall Vi [kalla] er att stiga fram ännu en gång.[^26]
+
+När graven var fylld brukade Muhammed stanna kvar en stund. "Be om förlåtelse för er broder", sade han till de andra, "och be att han får stå fast, för nu blir han utfrågad."[^27] Han menade [änglarnas frågor i graven](/svar/vad-sager-islam-om-livet-efter-doden/): vem den dödes Herre är, vilken religion han har och vem som är hans profet.
+
+Umm Atiyya, som hade tvättat Zaynab, berättade om kvinnorna: "Vi förbjöds att följa begravningståget, men det ålades oss inte strängt." De flesta lärda avråder därför kvinnor från att gå med till graven men kallar det inte förbjudet. Malik avrådde bara unga kvinnor.[^28] I Sverige gör församlingar och familjer olika. Vill en dotter eller hustru vara med är det bäst att tala med imamen i förväg.
+
+Graven får en låg kulle eller en sten, så att ingen går på den. När Uthman ibn Mazun hade begravts lade Muhammed en stor sten vid huvudet. "Med den känner jag igen min brors grav", sade han, "och hos honom begraver jag dem i min familj som dör."[^29] Muhammed förbjöd folk att putsa gravar, bygga på dem och sitta på dem.[^30] På al-Baqi i Medina, där han begravde sina följeslagare, är gravarna låga jordkullar.[^31]
 
 ![Låga jordkullar med en mörk sten vid huvudändan på ett sandfält i morgonsol; duvor flyger över, bakom en lång mur med gallerfönster.](../../apps/web/src/assets/images/inline/al-baqi-medina-gryning-2023.webp "Gravkullar på al-Baqīʿ i Medina tidigt på morgonen den 31 mars 2023.")
 
-Trots detta restes mausoleer över helgongravar i stora delar av den islamiska världen, och Ibn Taymiyya polemiserade hårt mot bruket. Med stöd av Mālik hävdar han att det är en nyhet att ställa sig och åkalla vid profetens grav, något som varken följeslagarna eller nästa generation gjorde.[^28] Enligt Ibn al-Qayyim är det sunna att be till Gud för den döde men avgudadyrkan att åkalla den döde själv.[^29] Med den motiveringen revs mausoleerna på al-Baqīʿ 1806 och på nytt 1925–26. Rivningen hör till de bittraste stridsfrågorna i förhållande till shiamuslimerna, som räknar flera imamer bland de begravda. Den klassiska hållningen stöder sig på ʿĀʾishas hadith och på Ibn Qudāmas slutsats att gravmonument ska avvisas därför att de leder till åkallan av de döda. Plikten mot den döde är uppfylld med bönen för honom.
+## Kista eller inte
 
-I Europa var muslimska gravkvarter till en början en diplomatisk och militär fråga. Berlins turkiska begravningsplats vid Columbiadamm invigdes den 29 december 1866, sedan marken upplåtits åt stadens turkar, och är Tysklands äldsta. Frankrike anlade 1937 en egen muslimsk begravningsplats i Bobigny utanför Paris, intill det fransk-muslimska sjukhuset. Den har omkring sjutusen gravar, de flesta för nordafrikanska invandrare.
+Begravningslagen säger ingenting om kista. Det är kyrkogården som bestämmer. År 2020 gick det att begravas utan kista på Östra kyrkogården i Malmö men inte i Limhamn i samma stad. Skälet är oftast de anställdas säkerhet, eftersom kistan håller emot jorden så att gravens väggar inte rasar.[^32] Lokalerna är också byggda för kistor. En familj som vill begrava utan kista kan behöva köra den döde till graven själv eller använda en kista bara under transporten.[^33]
+
+De klassiska lärda avråder från kista, eftersom varken Muhammed eller hans följeslagare begravdes så. Den shafiitiske juristen al-Nawawi trodde att alla var överens om det, men han gjorde undantag för jord som är lös eller fuktig.[^34] Al-Qurtubi, som dog 1273, berättar om en hanafitisk lärd som tillät kista i sina trakter av just det skälet. Han rådde folk att strö jord i kistan och ställa lätta tegelstenar på båda sidor om den döde, så att kistan liknade en gravnisch.[^35] En familj som måste använda kista har alltså stöd hos dessa lärda.
+
+## Tid, gravplats och kostnad i Sverige
+
+"Skynda er med den döde", sade Muhammed. Var det en god människa är det något gott man för henne till, förklarade han.[^36] Den svenska lagen säger att begravningen ska ske "snarast möjligt och senast en månad efter dödsfallet".[^37] Hur fort det går beror på när intygen blir klara och när kyrkogården har tid. En begravningsentreprenör berättade 2020 att det tog ett dygn i Värnamo, fyra dagar i Göteborg och fem i Eskilstuna.[^38] Vid helger kan det dröja längre. Ahmad ibn Hanbal ansåg att man gärna får vänta så att folk hinner samlas till bönen, så länge kroppen inte tar skada.[^39]
+
+Svenska kyrkan har hand om de allmänna begravningsplatserna, utom i Stockholm och Tranås där kommunen gör det. Muslimska gravkvarter finns på många håll. På Skogskyrkogården i Stockholm har muslimer begravts sedan 1950-talet. Saknar den egna orten ett sådant kvarter ska den döde få plats i ett närbeläget område.[^40] Platserna räcker inte alltid. På Kvibergs kyrkogård i Göteborg anlades 400 nya gravar 2018. De blev snabbt upptagna, och några år senare anlades 400 till. Partille anlägger ett eget kvarter hösten 2026, sedan grannen Mölndal har fått ont om plats.[^41]
 
 ![Enkla gravstenar i rader på en gräsmatta med vårblommor, kala träd och en vit byggnad med kupol i bakgrunden.](../../apps/web/src/assets/images/inline/bobigny-muslimska-begravningsplatsen-2025.webp "Den muslimska begravningsplatsen i Bobigny utanför Paris, april 2025, med bönesalen i bakgrunden.")
 
-Turk-Islam Föreningen grundades i Stockholm 1949, och redan på 1950-talet köptes de första gravplatserna för muslimer vid Skogskyrkogården. Gravkvarteret kom alltså nästan omedelbart efter församlingen. Det stöder religionsvetaren Simon Sorgenfreis iakttagelse att en egen gravplats är ett tecken på att en grupp har blivit bofast i landet.[^30]
+Begravningsavgiften betalas över skatten av alla som är folkbokförda i Sverige, vilken tro de än har. Den täcker gravplatsen i 25 år, att graven öppnas och fylls, förvaring och visning av den döde och en lokal utan religiösa symboler. Den täcker också transporten från det att kyrkogården har tagit över ansvaret. Avgiften täcker också en grav i ett muslimskt gravkvarter på en annan ort, om de två kyrkogårdarna har avtal.[^42] Familjen betalar själv för kistan, tvagningen och svepningen, transporten från bårhuset, begravningsbyrån och gravstenen. Saknar dödsboet pengar kan kommunen ge bidrag, och socialkontoret vet vad som gäller.[^43]
 
-## Muslimsk begravning i svensk rätt och svensk praxis
+Efter 25 år har familjen i regel rätt att behålla graven, om den är väl vårdad och man har anmält det i tid. Ibland får man betala en avgift.[^44] Enligt islamisk rätt ska en grav vara i fred så länge något finns kvar av kroppen. Först när allt har blivit till jord får någon annan begravas där. Hittar man ben när man gräver ska de täckas igen, och man får gräva på ett annat ställe.[^45]
 
-Enligt begravningslagen 2 kap. 2 § ska huvudmannen "inom det egna förvaltningsområdet eller inom ett närbeläget förvaltningsområde" tillhandahålla särskilda gravplatser för dem som inte tillhör något kristet trossamfund.[^31] Skyldigheten omfattar alltså alla som står utanför de kristna samfunden, och den får fullgöras i ett grannområde. Därför kan det vara långt till närmaste muslimska gravkvarter utan att det strider mot lagen.
+Få låter föra den döde till ett annat land. År 2016 trodde Göteborgs moské att kanske en halv procent gjorde det. Fonus angav då priset till omkring 25 000 kronor till Island och 53 000 till Uganda.[^46] Muhammeds hustru Aisha tyckte att de döda skulle begravas där de dog. Hennes bror Abd al-Rahman dog på en annan ort och bars till Mecka. När hon stod vid hans grav sade hon att han skulle ha begravts där han dog om hon hade varit med. Bland shafiiterna anser al-Nawawi att flytten är förbjuden, eftersom den fördröjer begravningen. Ahmad ibn Hanbal såg inget fel i den.[^47]
 
-Tre andra paragrafer sätter ramarna. I 5 kap. 10 § står att stoftet "ska kremeras eller gravsättas snarast möjligt och senast en månad efter dödsfallet". Gravrätt får enligt 7 kap. 5 § upplåtas "för viss tid, minst 15 och högst 50 år, eller för alltid". Enligt 6 kap. 1 § får gravsatt stoft inte flyttas, men tillstånd kan ges vid särskilda skäl. Lagen nämner däremot ingenstans kista. Det kravet följer av regler om hantering, förvaring, transport och arbetsmiljö.
+## Kremering och familjer med olika tro
 
-Enmånadsfristen är relativt ny. Tidigare var den två månader, men i mars 2012 biföll riksdagen förslaget i proposition 2011/12:51 om att korta den. Motiven var inte religiösa. Regeringen ville korta hanteringstiden och minska behovet av balsamering och åberopade dessutom miljö- och arbetsmiljöskäl. Underlaget visade att den genomsnittliga väntetiden i november 2008 hade stigit till 18,8 dagar i riket, 27,8 dagar i Stockholms län och 30,5 dagar i Stockholms kommun.[^32] Att lagen därmed kom närmare det muslimska idealet om ett dygn var en bieffekt.
+Av dem som dog i Sverige 2025 kremerades 86 procent.[^48] För muslimer är det förbjudet, eftersom kroppen ska behandlas lika varsamt efter döden som före. "Att bryta en död människas ben är som att bryta det på en levande", sade Muhammed.[^49] En muslim med släktingar som inte känner till detta, till exempel någon som [har konverterat](/fordjupning/konvertering/), gör klokt i att skriva ned hur begravningen ska gå till och lämna papperet till någon. Enligt lagen bör den dödes önskan följas så långt det är möjligt. Blir de anhöriga oense medlar kyrkogårdens huvudman, och i sista hand bestämmer länsstyrelsen vem som får avgöra saken.[^50]
 
-Störst är avståndet när det gäller kremeringen. Sveriges kyrkogårds- och krematorieförbund redovisade en kremationsfrekvens på 82,8 procent för riket år 2020 och 82,9 procent för 2022, vilket var 1,4 procentenheter lägre än året innan.[^33] Andelen är hög och i stort sett stabil, utan den stadiga uppgång som ibland förutsätts. Krematorier, urngravar och minneslundar är alla till för en praktik som islam förbjuder, och jordbegravningen blir ett undantag i ett system byggt för något annat.
+En muslim kan också förlora en mor eller far som inte var muslim. När Muhammeds farbror Abu Talib hade dött utan att bli muslim kom sonen Ali och frågade vad han skulle göra. "Gå och begrav din far", svarade Muhammed.[^51] Al-Shafii och Abu Hanifa ansåg att en muslim får tvätta en sådan anhörig, följa med till graven och begrava honom eller henne. Malik och de flesta hanbaliter menade att en muslim ska överlåta det åt andra, om det finns några. Ahmad ibn Hanbal rådde en son med judisk eller kristen far att rida framför liktåget och vända när kroppen skulle läggas i graven.[^52] Den muslimska begravningsbönen ber man bara för muslimer. Däremot får man ta emot kondoleanser när ens icke-muslimska mor eller far har dött, skriver al-Shafii.
 
-För kistan finns en klassisk lösning som sällan uppmärksammas. Al-Nawawī avråder från kista. En testamentarisk önskan om en sådan verkställs inte, och när kista undantagsvis används tas kostnaden ur boets huvudkapital. Han tillägger att detta "är vår rättsskolas hållning och alla de lärdas hållning, och jag menar att det är enighet". Men avrådan gäller bara när kista går att undvika. Går det inte, *fa-in taʿadhdhara*, får den användas, och ett undantag anges uttryckligen: när marken är lös eller fuktig.[^34] Samtida fatwaorgan drar samma gräns och nämner också risken att djur gräver upp graven.[^35] Svensk mark är ofta lös eller fuktig, och i svensk hantering går kistan i praktiken inte att undvika. Den vanligaste svenska avvikelsen ryms därför i den klassiska regeln.
+## Sorgen
 
-Nöd, *darūra*, och behov, *hāja*, mildrar eller upphäver ett förbud som annars blir omöjligt att efterleva. Till fikhens grundsatser hör också maximen *al-mashaqqa tajlib al-taysīr*, att svårighet påkallar lättnad. De principerna har muslimska lärda i Europa använt när de behandlat begravning i länder där ingen del av systemet är byggd för ändamålet. Europeiska fatwa- och forskningsrådet, bildat i London 1997, har tagit upp begravning i icke-muslimska länder och närliggande frågor om kista, obduktion och dröjsmål. Rådets allmänna linje är att en muslim får begravas där han dör, och att föreskrifter som är praktiskt omöjliga att följa faller bort utan att riten anses bruten.[^36] Den som hoppar över det ledet och läser de klassiska texterna direkt mot begravningslagen får konflikten att se betydligt svårare ut än den är för dem som lever med den.
+När Muhammeds lille son Ibrahim låg för döden grät Muhammed. En av vännerna blev förvånad. "Det är barmhärtighet", svarade han, och sedan: "Ögat tåras och hjärtat sörjer, men vi säger bara det som vår Herre tycker om. Vi sörjer över att skiljas från dig, Ibrahim."[^53]
 
-Det är ovanligt att den döde förs till hemlandet. Kalssom Kaleem vid Göteborgs moské uppgav 2016 att "det är kanske 0,5 procent som skickar kroppen till hemlandet", och att de flesta ändrar sig eftersom det rör sig om stora summor: omkring 25 000 kronor till Island och 53 000 till Uganda, med minst 150 kilo att frakta och över hundra kronor per kilo.[^37] Kostnaden slår hårdare mot muslimska familjer än mot andra, eftersom det billiga alternativet, att kremera och skicka urnan, inte är möjligt för dem. Huvudlinjen i den klassiska rätten talar dessutom emot hemtransport. Al-Nawawī redovisar fyra hållningar, från al-Shāfiʿī, som avråder med undantag för Mecka, Medina och Jerusalem, till al-Qādī Husayn, al-Dārimī och al-Mutawallī, som bedömer att det är förbjudet. Den senare hållningen räknar han som den starkare.[^38]
+Det han förbjöd var den gamla seden att skrika, slå sig i ansiktet och riva sönder sina kläder. När kvinnor grät över fältherren Khalid ibn al-Walid sade kalifen Umar åt folk att låta dem vara, så länge de inte kastade jord på huvudet eller skrek.[^54] En del har hört att den döde straffas för de efterlevandes gråt, och det finns en hadith som säger så. Aisha menade att den hade återgetts fel, för i Koranen står det att ingen bär en annans börda. De flesta lärda har förklarat att den gäller någon som själv har bett om att bli begråten på det viset.[^55]
 
-Frågan om obduktion har prövats i domstol. Enligt Vårdhandboken undanber sig muslimska församlingar obduktion men kan medge undantag vid medicinsk forskning som minskar lidande, mycket sällsynt sjukdom eller brottsmisstanke. Alla organ ska efteråt återföras till kroppen.[^39] Europadomstolen fällde 2021 Österrike i målet Polat, där föräldrarna av religiösa skäl hade motsatt sig att deras nyfödda barn obducerades. När organen hade tagits ut gick barnets kön inte längre att bestämma. Eftersom riterna är olika för män och kvinnor kunde den rituella tvagningen inte utföras, och begravningen ställdes in. Domstolen fann att både artikel 8 och artikel 9 hade kränkts, eftersom myndigheterna aldrig vägde det vetenskapliga intresset mot moderns religiösa.[^40] Domen förbjuder alltså inte obduktion mot anhörigas vilja, men den kräver att avvägningen görs.
+När Jafar ibn Abi Talib hade stupat sade Muhammed åt folk att laga mat till hans familj, "för de har fått annat att tänka på".[^56] Släkt och grannar kommer med mat, och familjen ska inte behöva bjuda gästerna. Man kondolerar fram till begravningen och under tre dagar efter den. Har någon varit bortrest går det bra att göra det senare.[^57] Al-Shafii tyckte inte om sorgesamlingar, eftersom de river upp sorgen igen och kostar pengar.[^58]
 
-Mest akut är bristen på plats. När den muslimska gravplatsen på Östra kyrkogården i Malmö hade fyllts kom frågan upp på mindre orter. Vid Börringe kyrka i Svedala kommun fick kyrkorådet ta emot en namninsamling mot ett muslimskt gravkvarter intill den kristna kyrkogården. I Helsingborg har det gått längre. Enligt Ola Möllers interpellation från december 2024 stoppades långt gångna planer på en ny gravplats, med följden att "man nu begraver familjemedlemmar ovanpå varandra i djupare grävda gravar. Det är väldigt ovärdigt". Mot ersättningsplatsen invändes bland annat att de begravda skulle ha för mycket amalgam i tänderna. Socialminister Jakob Forssmed försvarade i sitt svar den gällande ordningen.[^41]
+En änka har sorg efter sin man i fyra månader och tio dagar, och under den tiden får hon inte gifta om sig. För andra anhöriga bär en kvinna sorg i högst tre dagar.[^59]
 
-Det är inte bara i muslimska kvarter som platsen tar slut. Helena Nordh, professor i landskapsarkitektur vid Sveriges lantbruksuniversitet, konstaterar att gravrätten går att förlänga men att en återlämnad grav får återanvändas, och att det inom kanske tio år blir brist på gravplatser, särskilt kistgravplatser.[^42] Det drabbar muslimska församlingar hårdare än andra, eftersom urngrav och minneslund inte är något alternativ för dem. I praktiken är det huvudmannens kyrkogårdsförvaltning som avgör om ett kvarter ska utvidgas, hur snabbt en grav kan öppnas och om undantag kan medges.
-
-## Orden vid graven i svensk begravningstradition
-
-Den svenska jordfästningsformeln säger nästan detsamma som Koranen 20:55. "Av jord är du kommen, jord skall du åter varda" går tillbaka på Första Mosebok 3:19 och har lästs över svenska gravar i århundraden. August Strindberg har med den i Hemsöborna.[^43] Likheten gäller ordalydelsen och är inget belägg i någon riktning.
-
-I Hjalmar Söderbergs Förvillelser stannar en gestalt framför en grav och förbryllas över det enkla faktum som den döljer:
-
-> Där under hade man alltså grävt ner någon som hade levat, och som nu var död. Besynnerligt...
-
-> — Hjalmar Söderberg, *Förvillelser* (1895)
-
-Hos Hjalmar Bergman handlar begravningen i stället om rang. Om en släkt i Vi Bookar, Krokar och Rothar heter det att "döden hade givit dem en stor, dyster betydelse i samhället. Det var deras barn, som dogo, det var deras barn, som satte kyrkklockorna i rörelse."[^44] Kyrkklockorna är i romanen ett mått på familjens ställning i staden.
-
-Det svenska gravskicket har också ändrats på ett par generationer, och förändringen var omstridd. Svenska likbränningsföreningen bildades i Stockholm den 31 maj 1882, den första kremeringen i landet utfördes i en provisorisk anläggning i Hagalund den 15 oktober 1887, och kremering blev laglig 1888. Genombrottet dröjde ändå över femtio år. De tidigaste krematorierna byggdes av kremationsföreningar och på enskilt initiativ. Först 1930 uppfördes ett krematorium med kyrkliga medel, i Luleå, och därefter växte allmänhetens intresse successivt. Det tog ytterligare några decennier innan kremering blev det vanliga.
-
-## Invändningar mot gravkvarter och begravningsregler
-
-Den äldsta och mest principiella invändningen gäller jämlikheten. Lars Ahlmark skrev i en motion 1991 att "inom vissa andra religioner krävs att gravar inte återanvänds" och såg framför sig att icke-kristna skulle få bättre gravskydd än kristna. Samtidigt påpekade han att omkring 800 000 avtal om evig gravrätt redan ingåtts i landet, och föreslog att kommunerna skulle hålla allmän begravningsplats i kyrkans ställe.[^45] Invändningen är inte fientlig. Men 7 kap. 5 § tillåter att gravrätt upplåts för alltid åt vem som helst, så den ojämlikhet Ahlmark fruktade beror på huvudmannens val och inte på lagens ordalydelse. Det egentliga problemet är kapaciteten, och det gäller enligt Nordhs studie alla gravskick lika.
-
-Dan Korns invändning gäller finansieringen. Han vill inte att muslimer ska nekas gravplats: "Begravningsavgiften täcker en begravning lika för alla. Vill du ha mer än det kostar det pengar." Han pekar på att medlemmar i judiska församlingar betalar församlingsavgift och därför kan räkna med judisk begravning, och menar att den som blir medborgare får skyldigheter och inte bara rättigheter.[^46] Det stämmer att begravningslagens 3 kap. låter trossamfund och stiftelser anordna enskilda begravningsplatser efter tillstånd, och den vägen står öppen för en muslimsk församling precis som den historiskt gjort för en judisk.[^31] Men Korn förbigår att den är ett tillägg till lagens minimum och inte ett alternativ till det. Enligt 2 kap. 2 § ska huvudmannen tillhandahålla särskilda gravplatser åt alla folkbokförda som inte tillhör ett kristet trossamfund, och begravningsavgiften betalas av alla oavsett samfundstillhörighet. Skyldigheten följer alltså av folkbokföringen, medan det judiska exemplet gäller en frivillig medlemsavgift utöver begravningsavgiften. Den församling som vill ha mer än minimum får som Korn säger bekosta det själv, men minimum är inte förhandlingsbart.
-
-Jan-Olof Aggedal, docent i teologi, framhåller i stället att viljan att hålla fast vid traditioner kring döden är allmänmänsklig. "Det är förståeligt att människor reagerar. Samtidigt gör vi allt i livet för att integreras med varandra."[^47] Systemet kritiseras också på andra grunder än religiösa. Fredrik Malm hävdar att "begravningsavgiften är ingen avgift – det är en skatt" och vill göra den till en del av skatteuttaget. Motionen avslogs av kammaren.[^48]
-
-En annan invändning är att egna gravkvarter skulle befästa åtskillnad. Den förutsätter att de ligger avskilt, men i regel är de kvarter inom den allmänna begravningsplatsen. Al-Nawawī rekommenderar dessutom uttryckligen att släktingar samlas på samma plats, vilket också är tanken bakom familjegraven.[^49]
-
-Synen på kvinnor vid graven tas ofta som exempel på uteslutning. Belägget är Umm ʿAtiyyas ord: "Vi förbjöds att följa begravningståget, men det ålades oss inte strängt."[^50] Al-Nawawī tolkar den avslutande satsen så att avrådan aldrig fick den stränghet som ett förbud mot det otillåtna har. Därför varierar praxis mellan länder och församlingar utan att någon bryter mot en fast regel.
-
-Att begravningen ska ske snabbt kan komma i konflikt med rättssäkerheten, men den klassiska rätten har redan ett undantag. Enligt Ibn Rushd bör gravläggningen av en drunknad fördröjas av rädsla för skendöd, och han citerar al-Qādī, som tillägger att läkarna ansåg att medvetslösa inte borde begravas förrän efter tre dagar.[^51] Regeln om skyndsamhet var alltså aldrig absolut, och den avvägning som Vårdhandboken gör vid brottsmisstanke är inte främmande för traditionen.
-
-Den vanligaste missuppfattningen är att sorgen i islam skulle vara känslokall. Hadithsamlingarna visar något annat. Ibn al-Qayyim skiljer noga mellan klagan, som är förbjuden, och gråt och sorg, som inte strider mot tålamodet. Han påminner om vad profeten sade när hans son Ibrāhīm dog: att ögat tåras och hjärtat sörjer medan tungan bara säger det som behagar Herren.[^52] Al-Bukhārī har ʿUmars ord om *naqʿ* och *laqlaqa* i samma kapitel som utsagan om klagan. Kondoleansen är sunna, och tiden för den löper enligt al-Nawawī från dödsfallet till gravläggningen och därefter i tre dagar, en frist som al-Juwaynī kallar ungefärlig.[^53] Strängheten gäller något annat än kritiken antar. Al-Shāfiʿī avrådde inte bara från klagan utan från sorgesamlingen som sådan, även utan gråt, eftersom den återuppväcker sorgen och medför kostnader.[^54]
-
-I diasporan finns ingen islamisk domstol som kan avgöra vilken rättsskolas hållning som ska gälla när kista, väntetid och gravrättstid ska förhandlas, och de europeiska fatwaorganens besked är rådgivande. Varje moské och begravningsförening får därför förhandla sak för sak med sin kyrkogårdsförvaltning. Väntetiderna är fortfarande långt över det dygn som är traditionens ideal, och i storstäderna är bristen på gravplatser reell. Om själva ordningen är källorna däremot klara. Kroppen tvättas, sveps i vitt, bärs fram för förbön och läggs i jorden. De efterlevandes plikt mot den döde är uppfylld med förbönen, inte med något som byggs ovanpå graven.
+Gravbesök förbjöd Muhammed först, men sedan bad han folk att gå dit, eftersom graven påminner om livet efter detta. Han lärde dem att önska de döda frid och be för dem.[^60] Om kvinnor får göra det är de lärda oense. Aisha kom en dag från sin bror Abd al-Rahmans grav, och någon frågade om inte Muhammed hade förbjudit sådana besök. Jo, svarade hon, han förbjöd dem, men sedan uppmanade han till dem.[^61]
 
 ---
 
-[^1]: al-Nawawī, al-Majmūʿ sharh al-Muhadhdhab, Kitāb al-janāʾiz, inledningen ("bāb mā yufʿal bi'l-mayyit").
-[^2]: al-Nawawī, al-Majmūʿ sharh al-Muhadhdhab, Kitāb al-janāʾiz, kapitlet om gravläggning.
-[^3]: Koranen, al-Māʾida 5:31. Samtliga korancitat i artikeln följer Knut Bernströms översättning, Koranens budskap.
-[^4]: Koranen, al-Mursalāt 77:25–26. Ibn Rushd anför versen i Bidāyat al-mujtahid som belägg för att gravläggning är kollektiv plikt; beviset hänger på ordet *kifātan*, vilket gör översättningsvalet betydelsebärande.
-[^5]: Koranen, Tā Hā 20:55.
-[^6]: Koranen, ʿAbasa 80:21–22.
-[^7]: Koranen, Āl ʿImrān 3:185 respektive al-Baqara 2:156.
-[^8]: Sahīh al-Bukhārī 1264, Kitāb al-janāʾiz, kapitlet om vitt tyg till svepningen.
-[^9]: Jāmiʿ al-Tirmidhī 1045, Kitāb al-janāʾiz. Utsagan anförs av al-Marghīnānī i al-Hidāya.
-[^10]: Sahīh al-Bukhārī 1325, Kitāb al-janāʾiz. al-Nawawī tar upp den i Riyād al-sālihīn, kapitlet om begravningsföljet.
-[^11]: Sahīh al-Bukhārī 1292, Kitāb al-janāʾiz.
-[^12]: al-Nawawī, al-Majmūʿ, Kitāb al-janāʾiz, kapitlet om kondoleans och gråt; Jāmiʿ al-Tirmidhī, Kitāb al-janāʾiz, samma kapitel.
-[^13]: Sahīh Muslim 977a, Kitāb al-janāʾiz. Samma utsaga hos al-Nasāʾī, Sunan, Kitāb al-janāʾiz, tillsammans med berättelsen om profetens besök vid sin mors grav.
-[^14]: Ibn Rushd, Bidāyat al-mujtahid, Kitāb al-janāʾiz, kapitel två, första avsnittet.
-[^15]: Ibn Rushd, Bidāyat al-mujtahid, Kitāb al-janāʾiz, kapitel två, tredje avsnittet. Den tredje ståndpunkten tillskrivs i vissa återgivningar al-Layth b. Saʿd; attributionen har inte kunnat bekräftas mot en fullständig utgåva och namnet utelämnas därför i brödtexten.
-[^16]: al-Marghīnānī, al-Hidāya fī sharh Bidāyat al-mubtadī, Kitāb al-janāʾiz, avsnittet om gravläggning.
-[^17]: Ibn Rushd, Bidāyat al-mujtahid, Kitāb al-janāʾiz, avsnittet om gravläggningens obligatorium.
-[^18]: al-Marghīnānī, al-Hidāya, Kitāb al-janāʾiz, avsnittet om begravningsbönen. Utsagan om utebliven lön återfinns hos Abū Dāwūd, Kitāb al-janāʾiz. Ibn Qudāma redovisar i al-Mughnī både kedjans svaghet genom Sālih mawlā al-Tawʾama, med hänvisning till Ibn ʿAbd al-Barr, och ordalydelsen *fa-lā shayʾa lahu* mot al-Hidāyas *fa-lā ajra lahu*.
-[^19]: Sahīh Muslim 973, Kitāb al-janāʾiz; anförd av al-Nawawī i al-Majmūʿ, Kitāb al-janāʾiz, där han också bemöter motparten med förbehållet *law thabata*.
-[^20]: Ibn al-Qayyim, Zād al-maʿād, avsnittet om profetens vägledning vid begravningsbönen.
-[^21]: Ibn Qudāma, al-Mughnī, Kitāb al-janāʾiz, avsnittet om begravningsbönens obligatoriska delar.
-[^22]: Ibn al-Qayyim, Zād al-maʿād, avsnittet om begravningsbönen. Översättningen är gjord för denna artikel.
-[^23]: Ibn al-Qayyim, Zād al-maʿād, avsnittet om profetens vägledning vid dödsfall.
-[^24]: al-Shāfiʿī, Kitāb al-Umm, Kitāb al-janāʾiz, avsnittet om tvagning och svepning.
-[^25]: Ibn al-Qayyim, ʿUddat al-sābirīn, kapitlet om vad som strider mot tålamodet, där Ibn ʿAbd al-Barrs konsensuspåstående återges. Utsagan står i Sahīh al-Bukhārī och Sahīh Muslim, Kitāb al-janāʾiz.
-[^26]: al-Nawawī, al-Majmūʿ, Kitāb al-janāʾiz, avsnittet om att flytta en död från en ort till en annan.
-[^27]: Ibn Qudāma, al-Mughnī, Kitāb al-janāʾiz, avsnittet om var den döde bör begravas. ʿĀʾishas utsaga står hos al-Bukhārī.
-[^28]: Ibn Taymiyya, al-Istighātha ("al-Radd ʿalā al-Bakrī"), avsnittet om gravbesök och böner vid gravar.
-[^29]: Ibn al-Qayyim, Zād al-maʿād, avsnittet om profetens vägledning vid gravbesök.
-[^30]: Simon Sorgenfrei, "Muslimska begravningsseder och begravningsceremonier", Myndigheten för stöd till trossamfund, 4 februari 2021.
-[^31]: Begravningslag (1990:1144), 2 kap. 2 §, 3 kap. om enskilda begravningsplatser, 5 kap. 10 §, 6 kap. 1 § och 7 kap. 5 §.
-[^32]: Proposition 2011/12:51 "Några begravningsfrågor", framlagd 15 december 2011.
-[^33]: Sveriges kyrkogårds- och krematorieförbund, kremationsstatistik för 2020 respektive 2022.
-[^34]: al-Nawawī, al-Majmūʿ, Kitāb al-janāʾiz, avsnittet om gravläggning i kista, där både enighetspåståendet, villkoret *fa-in taʿadhdhara ittukhidha al-tābūt* och undantaget för lös eller fuktig mark står. Översättningen är gjord för denna artikel.
-[^35]: IslamQA, fatwa 34511, "Ruling on burying the deceased in a coffin", med hänvisningar till Ibn Qudāma och al-Sharbīnī.
-[^36]: Rättsmaximerna *al-darūrāt tubīh al-mahzūrāt* och *al-mashaqqa tajlib al-taysīr* hör till fikhens klassiska grundsatser. Europeiska fatwa- och forskningsrådet (European Council for Fatwa and Research), bildat i London 1997, har behandlat begravning i icke-muslimska länder i sina samlade beslut.
-[^37]: "Dyrt och krångligt att begravas i annat land", SVT Nyheter Väst, 6 december 2016. Andelen är en uppskattning från Göteborgs moské, inte registerdata.
-[^38]: al-Nawawī, al-Majmūʿ, Kitāb al-janāʾiz, avsnittet om att föra den döde till en annan ort före gravläggningen.
-[^39]: "Religiösa och etniska synpunkter", Vårdhandboken, avsnittet om obduktion.
-[^40]: Polat mot Österrike, Europadomstolen, ansökan nr 12886/16, dom 20 juli 2021, refererad i Law & Religion UK 30 juli 2021.
-[^41]: Interpellation 2024/25:297 "Rätten till begravning" av Ola Möller (S), 19 december 2024, ställd till socialminister Jakob Forssmed, jämte statsrådets svar.
-[^42]: "Evig gravfrid ifrågasätts – ny studie granskar framtidens kyrkogårdar", Kyrkans Tidning, 21 juli 2025, om projektet "Härifrån till evigheten".
-[^43]: Formeln går tillbaka på Första Mosebok 3:19 och återges i August Strindbergs Hemsöborna (1887); den är den svenska kyrkliga jordfästningens ord, inte Strindbergs egna.
-[^44]: Hjalmar Bergman, Vi Bookar, Krokar och Rothar (1912).
-[^45]: Motion 1990/91:K622 "Begravningslagen m.m." av Lars Ahlmark (m).
-[^46]: Dan Korn, "Muslimsk begravning – en ansvarsfråga", Bulletin.
-[^47]: "Religionsforskaren: Integration kan fungera även på en begravningsplats", SVT Nyheter Skåne, 24 maj 2021.
-[^48]: Motion 2025/26:710 "Begravningsavgift" av Fredrik Malm (L), 1 oktober 2025, avslagen av kammaren.
-[^49]: al-Nawawī, al-Majmūʿ, Kitāb al-janāʾiz, avsnittet om gravläggningens plats.
-[^50]: Sahīh al-Bukhārī 1278, Kitāb al-janāʾiz; kommenterad av al-Nawawī i Riyād al-sālihīn.
-[^51]: Ibn Rushd, Bidāyat al-mujtahid, Kitāb al-janāʾiz, avsnittet före kapitlet om tvagning.
-[^52]: Ibn al-Qayyim, ʿUddat al-sābirīn, kapitlet om gråt och klagan. Utsagan om Ibrāhīm står i Sahīh al-Bukhārī, Kitāb al-janāʾiz.
-[^53]: al-Nawawī, al-Majmūʿ, Kitāb al-janāʾiz, kapitlet om kondoleans.
-[^54]: al-Shāfiʿī, Kitāb al-Umm, Kitāb al-janāʾiz, avsnittet om klagan och sorgesamlingar.
+[^1]: al-Qurtubi, al-Jami li-ahkam al-Quran 6:143, till Koranen 5:31. Tiden: Simon Sorgenfrei, Muslimska begravningsseder och begravningsceremonier (2021), s. 13.
+[^2]: Sunan Ibn Maja nr 1444–1445; Ibn Rushd, Bidayat al-mujtahid 1:238.
+[^3]: Sahih Muslim nr 920.
+[^4]: Koranen, al-Baqara 2:156. Versen är förkortad.
+[^5]: 1177, När någon har dött.
+[^6]: Begravningslagen 5 kap. 9 §; Skatteverket, Begravning (telefon 0771-567 567); Svenska kyrkan i Varberg, Jordbegravning eller kremering; Sorgenfrei, s. 25–26 och 29.
+[^7]: Obduktionslagen (1995:832) 7–10, 13–14 och 17 §§. Har den döde själv gått med på obduktion får den göras.
+[^8]: Vårdhandboken, Religiösa och etniska synpunkter.
+[^9]: Sunan al-Tirmidhi nr 1079; Ibn Qudama, al-Mughni 2:337.
+[^10]: Sahih al-Bukhari nr 1254; Sahih Muslim nr 939, där det står att dottern var Zaynab.
+[^11]: Sorgenfrei, s. 13 och 29.
+[^12]: al-Nawawi, Riyad al-salihin nr 928, efter al-Hakim.
+[^13]: Ibn Qudama, al-Mughni 2:390.
+[^14]: Ibn Rushd, Bidayat al-mujtahid 1:240–241; al-Nawawi, al-Majmu 5:128. Några lärda ville hellre att man tvättar utanpå kläderna.
+[^15]: Sahih al-Bukhari nr 1264. Kvinnans svepning: Ibn Qudama, al-Mughni 2:350.
+[^16]: Ibn Qudama, al-Mughni 2:350.
+[^17]: Ibn Rushd, Bidayat al-mujtahid 1:249; Ibn Qudama, al-Mughni 2:367.
+[^18]: Sahih Muslim nr 963. Bönen är förkortad och översatt för islam.se.
+[^19]: Sahih Muslim nr 973; Ibn Rushd, Bidayat al-mujtahid 1:256.
+[^20]: Ibn Qudama, al-Mughni 2:388–389.
+[^21]: Begravningslagen 2 kap. 3 § och 9 kap. 8 §.
+[^22]: Koranen, al-Maida 5:31.
+[^23]: Sahih Muslim nr 966. Att både nisch och ränna är tillåtna: al-Nawawi, al-Minhaj 7:34.
+[^24]: Sunan Ibn Maja nr 1550; vilka som ska ta emot kroppen: al-Nawawi, al-Majmu 5:247.
+[^25]: Ibn Qudama, al-Mughni 2:372.
+[^26]: Koranen, Ta Ha 20:55. Seden att läsa versen: Sorgenfrei, s. 15.
+[^27]: Sunan Abi Dawud nr 3221.
+[^28]: Sahih al-Bukhari nr 1278; al-Nawawi, al-Majmu 5:231–232. Enligt en annan uppgift gällde Maliks undantag när den döde var kvinnans barn, förälder eller man.
+[^29]: Sunan Abi Dawud nr 3206.
+[^30]: Sahih Muslim nr 970. Malik och al-Shafii avrådde från att putsa graven, men Abu Hanifa tillät det: Ibn Rushd, Bidayat al-mujtahid 1:258.
+[^31]: al-Nawawi, al-Majmu 5:238.
+[^32]: Begravningslagen; Sorgenfrei, s. 9 och 18.
+[^33]: Svenska kyrkan, Handbok för begravningsverksamheten (2013), avsnitt 8.13.6.2.
+[^34]: al-Nawawi, al-Majmu 5:246; Ibn Qudama, al-Mughni 2:376.
+[^35]: al-Qurtubi, al-Jami li-ahkam al-Quran 10:381–382. Den lärde var Abu Bakr Muhammad ibn al-Fadl.
+[^36]: Sahih al-Bukhari nr 1315.
+[^37]: Begravningslagen (1990:1144) 5 kap. 10 §.
+[^38]: Esmin Nukic, intervjuad i Sorgenfrei, s. 26.
+[^39]: Ibn Qudama, al-Mughni 2:337.
+[^40]: Begravningslagen 2 kap. 1–2 §§; Sorgenfrei, s. 8–9; Skogskyrkogården, A Multiconfessional Cemetery.
+[^41]: Göteborgs begravningssamfällighet, Kvibergs muslimska begravningsplats; Kyrkogårdsförvaltningen i Partille, Kvastekulla utökar med muslimsk gravplats.
+[^42]: Begravningslagen 9 kap. 1 och 6 §§.
+[^43]: Sorgenfrei, s. 10.
+[^44]: Begravningslagen 7 kap. 5–6 och 9 §§ och 9 kap. 9 §. Gravrätt kan upplåtas på 15 till 50 år eller för alltid.
+[^45]: Ibn Qudama, al-Mughni 2:381; al-Nawawi, al-Majmu 5:265. Två i samma grav begravs bara när det är nödvändigt, och då med jord emellan: al-Mughni 2:420.
+[^46]: SVT Nyheter Väst, 6 december 2016.
+[^47]: Ibn Qudama, al-Mughni 2:380; al-Nawawi, al-Majmu 5:265. Al-Shafii själv ogillade flytten, utom till Mecka, Medina eller Jerusalem om de låg nära.
+[^48]: Sveriges kyrkogårds- och krematorieförbund, Kremationsstatistik 2025.
+[^49]: Sunan Abi Dawud nr 3207.
+[^50]: Begravningslagen 5 kap. 1 och 3–4 §§.
+[^51]: Sunan al-Nasai nr 2006.
+[^52]: al-Shafii, al-Umm 1:303; Ibn Rushd, Bidayat al-mujtahid 1:240; Ibn Qudama, al-Mughni 2:393–394.
+[^53]: Sahih al-Bukhari nr 1303.
+[^54]: Sahih al-Bukhari, rubriken före nr 1291; Ibn Qudama, al-Mughni 2:407.
+[^55]: Sahih al-Bukhari nr 1292; al-Nawawi, al-Minhaj 6:228.
+[^56]: Sunan al-Tirmidhi nr 998; Ibn Qudama, al-Mughni 2:410.
+[^57]: al-Nawawi, al-Majmu 5:270.
+[^58]: al-Shafii, al-Umm 1:318.
+[^59]: Koranen, al-Baqara 2:234; Sahih al-Bukhari nr 1281. Är hon gravid varar väntetiden till förlossningen, Koranen 65:4.
+[^60]: Sahih Muslim nr 975 och 977; al-Nawawi, Riyad al-salihin nr 581–583.
+[^61]: Ibn Qudama, al-Mughni 2:424–425.

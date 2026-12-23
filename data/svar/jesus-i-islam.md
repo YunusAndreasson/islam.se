@@ -1,9 +1,9 @@
 ---
 title: "Vad säger islam om Jesus (Isa)? En av Guds sändebud"
 question: "Vad säger islam om Jesus (Isa)?"
-description: "Muslimer vördar Jesus som en av Guds främsta profeter. Enligt Koranen är han inte Guds son och blev heller inte korsfäst."
+description: "Muslimer tror att Jesus var en av Guds största profeter och att Maria var jungfru. Men de tror inte att han är Guds son eller dog på korset."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "jesus i islam"
   - "vad säger islam om jesus"
@@ -14,15 +14,15 @@ keywords:
   - "jesus profet i islam"
 faq:
   - q: "Tror muslimer på Jesus?"
-    a: "Ja. Tron på Jesus (Isa) som profet och sändebud är en del av den islamiska tron, och att förneka honom är att förneka islam."
+    a: "Ja, på Jesus som profet och sändebud. Man kan inte vara muslim och förneka honom."
   - q: "Dog Jesus på korset enligt islam?"
-    a: "Nej. Koranen 4:157–158 säger att han varken dödades eller korsfästes, utan att Gud upphöjde honom till sig."
+    a: "Nej. Koranen säger att han varken dödades eller korsfästes utan att Gud upphöjde honom till sig (4:157–158)."
   - q: "Är Jesus Guds son i islam?"
-    a: "Nej. Islam avvisar bestämt att Gud har en son; Jesus var en skapad människa och profet, inte gudomlig."
+    a: "Nej. Enligt Koranen har Gud ingen son (4:171). Jesus var en människa som Gud skapade utan far."
   - q: "Kommer Jesus tillbaka enligt islam?"
-    a: "Ja. Enligt klassisk islamisk lära stiger Isa ned före domedagen, dödar al-Masīh ad-Dajjāl och bryter korset."
+    a: "Ja. Före domedagen ska han komma ned från himlen, döda den falske Messias och styra rättvist. Sedan dör han som andra människor."
   - q: "Vad heter Jesus på arabiska?"
-    a: "ʿĪsā ibn Maryam – Jesus, Marias son. I Koranen bär han även hederstiteln al-Masīh, Messias."
+    a: "ʿĪsā ibn Maryam, Jesus, Marias son. Koranen kallar honom också al-Masīh, Messias."
 sources:
   - name: "Koranen 19:30"
     url: "https://quran.com/19/30?translations=48"
@@ -36,6 +36,22 @@ sources:
     url: "https://quran.com/61/6?translations=48"
   - name: "Sahīh al-Bukhārī 3448"
     url: "https://sunnah.com/bukhari:3448"
+  - name: "Koranen 2:136"
+    url: "https://quran.com/2/136?translations=48"
+  - name: "Koranen 3:59"
+    url: "https://quran.com/3/59?translations=48"
+  - name: "Koranen 5:110 och 5:116"
+    url: "https://quran.com/5/110?translations=48"
+  - name: "Koranen 6:164"
+    url: "https://quran.com/6/164?translations=48"
+  - name: "Sahīh al-Bukhārī 3443 (profeterna som bröder)"
+    url: "https://sunnah.com/bukhari:3443"
+  - name: "Sahīh Muslim 2937 (Jesus stiger ned i Damaskus)"
+    url: "https://sunnah.com/muslim:2937a"
+  - name: "Sunan Abī Dāwūd 4324 (fyrtio år)"
+    url: "https://sunnah.com/abudawud:4324"
+  - name: "Ibn Kathīr, Tafsīr al-Qurʾān al-ʿazīm 2:448–449 (om 4:157) och 7:305 (om de fem främsta profeterna)"
+  - name: "an-Nawawī, al-Minhāj sharh Sahīh Muslim 2:189–190 (om korset)"
   - name: "al-ibadah.com – Domedagen och dess tecken (Jesus stiger ned vid tidens ände)"
     url: "https://al-ibadah.com/troslara/domedagen-och-tecknen-infor-den/"
 related:
@@ -44,39 +60,45 @@ related:
   - "vad-sager-islam-om-livet-efter-doden"
 ---
 
-**Jesus, på arabiska *ʿĪsā ibn Maryam*, är i islam en av Guds största profeter och sändebud, men varken Gud eller Guds son.** Muslimer älskar och vördar honom, tror på jungfrufödseln och på hans under och väntar på hans återkomst före domedagen, men avvisar bestämt att han korsfästes eller var gudomlig. Att tro på Jesus är ett villkor för att vara muslim; att tillbe honom vore *shirk*, avgudadyrkan.
+**Muslimer tror att Jesus var en av Guds största profeter och att han föddes av en jungfru, men inte att han är Guds son.** De tror inte heller att han dog på korset. Gud tog honom till sig, och före domedagen ska han komma tillbaka.
 
 ## Vem är Jesus (Isa) i islam?
 
-Jesus räknas till de fem mest framstående sändebuden (*ulū al-ʿazm*) vid sidan av Noa, Abraham, Mose och Muhammed. Han sändes till Israels barn (*Banū Isrāʾīl*) med en uppenbarad skrift, *Injīl* (evangeliet), och bär i Koranen hederstiteln *al-Masīh*, Messias. Hans namn nämns där omkring tjugofem gånger. Hans mor Maria (*Maryam*) är den enda kvinna som nämns vid namn i Koranen och den enda som har gett namn åt en hel sura (sura 19). Jesus föddes utan far, enbart genom Guds befallning, och talade redan som spädbarn i vaggan:
+På arabiska heter han *ʿĪsā ibn Maryam*, Jesus, Marias son. Koranen nämner honom omkring tjugofem gånger. Hans mor är den enda kvinna som nämns vid namn i Koranen, och sura 19 är uppkallad efter henne. Där står det hur hon kommer hem med sitt nyfödda barn och blir beskylld för att ha varit med en man. Hon säger ingenting utan pekar på barnet, och då svarar det:
 
-> [Då talade] han [till dem]: "Jag är Guds tjänare. Han har gett mig uppenbarelsen och kallat mig till profet."
+> "Jag är Guds tjänare. Han har gett mig uppenbarelsen och kallat mig till profet."
 > — Koranen 19:30
 
-Med Guds tillåtelse botade han blinda och väckte döda. Koranen upprepar orden *med Guds tillåtelse* vid vart och ett av undren. Det som andra har sett som bevis för hans gudomlighet visar enligt islam att kraften kom från Gud.
+Jesus sändes till israeliterna med evangeliet, på arabiska *Injīl*. Han botade blinda och spetälska och väckte döda till liv, och Koranen tillägger om vart och ett av undren att det skedde med Guds tillstånd (5:110). Muslimer brukar räkna honom till de fem främsta profeterna, tillsammans med Noa, Abraham, Mose och Muhammed.
 
 ## Är Jesus Guds son enligt islam?
 
-Nej, och här skiljer sig islams gudsbild från kristendomens. Islams grund är *tawhīd*, Guds absoluta enhet, och tanken att Gud skulle ha en son förkastas som *shirk*, att sätta något vid Guds sida. Koranen vänder sig direkt till bokens folk (*ahl al-kitāb*):
+Kristna tror att Gud är en i tre personer och att en av dem, Sonen, blev människa i Jesus. Koranen vänder sig direkt till dem:
 
-> Kristus, Jesus, Marias son, var Guds Sändebud och Hans ord förkunnat för Maria och ande av Hans [ande] … säg inte: "[Gud är] tre."
+> Kristus Jesus, Marias son, var Guds Sändebud och Hans ord förkunnat för Maria och ande av Hans [ande]. Tro därför på Gud och Hans sändebud och säg inte: "[Gud är] tre."
 > — Koranen 4:171
 
-Både treenigheten och tanken på en gudomlig Jesus avvisas uttryckligen. Jesus tillbad själv Gud och åt som andra människor: "Ett sändebud, varken mer eller mindre, var Kristus, Marias son … Båda åt [jordisk] föda" (Koranen 5:75). Att upphöja en skapad människa till Gud är enligt islam den synd som Jesus sändes för att utplåna.
+Koranen jämför Jesus med Adam, som Gud skapade genom att säga "Var!" (3:59) och som varken hade far eller mor. Den påpekar också att Jesus och Maria åt mat (5:75), vilket Gud inte gör. Att be till Jesus är *shirk*, att dyrka något annat än Gud. På domens dag ska Gud fråga Jesus om han har sagt åt människorna att dyrka honom och hans mor. "Hur skulle jag kunna säga vad jag inte hade rätt att säga?" svarar han då (5:116).
 
 ## Korsfästes Jesus enligt islam?
 
-Nej. Enligt Koranen blev Jesus varken dödad eller korsfäst:
+Nej. Enligt Koranen såg det bara så ut:
 
 > Men de dödade honom inte och inte heller korsfäste de honom, fastän det för dem tedde sig så.
 > — Koranen 4:157
 
-I stället upphöjde Gud honom levande till sig. Den klassiska tolkningen, hos exegeter som Ibn Kathir, är att en annan människa gjordes lik Jesus och korsfästes i hans ställe, medan Jesus själv räddades undan. Därmed faller också den kristna frälsningsläran, som bygger på försoningsdöden och uppståndelsen.
+I nästa vers står det att Gud upphöjde honom till sig. Enligt Muhammeds kusin Ibn ʿAbbās frågade Jesus sina lärjungar, när han skulle gripas, vem av dem som ville göras lik honom och dö i hans ställe. En av de yngsta reste sig. Han blev korsfäst, och Jesus lyftes upp till himlen genom en öppning i taket.
+
+Kristna tror att människan kan få förlåtelse tack vare att Jesus dog på korset. Enligt Koranen bär ingen någon annans synder (6:164).
 
 ## Kommer Jesus tillbaka enligt islam?
 
-Ja. Att Isa återvänder före domedagen hör till den klassiska islamiska trosläran. Vid tidens ände stiger han ned (*nuzūl ʿĪsā*), dödar den falske Messias *al-Masīh ad-Dajjāl*, bryter korset och styr en tid i rättvisa innan han dör en naturlig död och begravs som vilken människa som helst. Profeten Muhammed sade att Marias son ska stiga ned, "bryta korset och döda svinet" (Sahīh al-Bukhārī 3448). Den permanenta fatwakommittén (*al-Lajna ad-Dāʾima*) räknar hans nedstigande till domedagens stora tecken.
+Ja, strax före domedagen. Då ska en bedragare som kallas *Dajjāl*, den falske Messias, ha fått många att tro att han är Gud. Muhammed berättade att Jesus stiger ned vid en vit minaret i östra Damaskus med händerna på två änglars vingar, hinner upp Dajjāl och dödar honom (Sahīh Muslim 2937).
+
+Sedan ska Jesus styra rättvist och "bryta korset och döda svinet" (Sahīh al-Bukhārī 3448). Att bryta korset betyder att göra slut på vördnaden för det. Efter fyrtio år dör Jesus, och muslimerna ber begravningsbönen för honom (Sunan Abī Dāwūd 4324).
 
 ## Varför vördar muslimer Jesus?
 
-Därför att alla profeter, från Adam till Muhammed, hade ett och samma budskap: dyrka Gud allena. Jesus förkunnade Guds enhet, och enligt Koranen förebådade han dessutom Muhammed med orden "ett sändebud skall komma efter mig vars namn skall vara Ahmad" (Koranen 61:6). Tron på Jesus är därför inte valfri för en muslim: att förneka honom är att förneka islam, och att smäda honom är förbjudet. En muslim och en kristen kan båda säga att de älskar Jesus, men de är oense om huruvida han får tillbes.
+Alla profeter kom enligt islam med samma budskap, att bara Gud ska dyrkas, och i Koranen står det att "vi gör ingen åtskillnad mellan dem" (2:136). Man kan inte vara muslim och förneka Jesus, och det är förbjudet att tala illa om honom.
+
+Muhammed kallade profeterna bröder och sade att ingen människa stod Jesus närmare än han själv (Sahīh al-Bukhārī 3443). Enligt Koranen hade Jesus förutsagt honom med orden "ett sändebud skall komma efter mig vars namn skall vara Ahmad" (61:6). Ahmad är ett av Muhammeds namn.

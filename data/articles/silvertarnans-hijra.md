@@ -1,91 +1,83 @@
 ---
 title: "Silvertärnans hijra"
 publishedAt: "2026-03-17T12:00:00.000Z"
-wordCount: 1335
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1024
 qualityScore: 8.9
-description: "Sverige har byggt ett samhälle där varje risk ska försäkras bort, och tilliten har krympt i samma takt. Profeten ﷺ pekade på fåglarna, som ger sig av hungriga på morgonen och kommer hem mätta. Om silvertärnans långa resa och om tawakkul, att göra allt man kan och överlåta utgången åt Gud."
+description: "Silvertärnan flyger från Grönland till Antarktis och hem igen, men mitt på Atlanten stannar den i nästan en månad och äter. Om att lita till Gud, och om vad man behöver packa."
 audioFile: "silvertarnans-hijra.mp3"
 audioDuration: 566
 imageAlt: "En silvertärna med svart hätta och röd näbb hålls stilla i en ringmärkares väderbitna hand, medan den andra handen klämmer åt en liten metallring runt fågelns ben med en tång. I bakgrunden syns grått hav och en anteckningsbok på klippan."
 imageCaption: "Den väger hundra gram och hålls fast i en halv minut. Sedan fortsätter resan."
 category: "Skapelsen"
 ---
-Silvertärnan väger hundra gram och har en hjärna stor som en ärta. Varje höst lämnar den Arktis och flyger till Antarktis. Det blir 70 000 kilometer om året, den längsta kända flyttningen i djurriket.[^1] Under resan sover den troligen med halva hjärnan i taget, det ena ögat öppet mot horisonten och det andra slutet.[^2] Sedan vänder den och flyger hela vägen tillbaka. Ingen försäkring täcker resan och ingen garanterar att den går väl. Fågeln flyger ändå.
+I juli 2007 fick femtio silvertärnor på en ö vid Grönlands nordöstra kust var sin ljusmätare fäst vid benet. Mätaren vägde 1,4 gram och fågeln drygt hundra. Sommaren därpå gick tio av dem att fånga in igen. Mätarna hade noterat när det ljusnade och mörknade, dygn efter dygn i ett år, och av det kunde forskarna räkna ut var på jorden varje fågel hade varit. I medeltal hade de flugit 71 000 kilometer, från Grönland till isen utanför Antarktis och hem igen. Tidigare hade man gissat på 40 000.[^1]
 
-## Medel utan garanti
+En annan uppgift i samma undersökning fick mindre uppmärksamhet. Tärnorna gör uppehåll. Mitt ute på Nordatlanten, på en plats där kallt och näringsrikt vatten möter varmare, låg de kvar i nästan en månad innan de fortsatte söderut, och ingen hade vetat om det.[^1]
 
-För det moderna samhället är en sådan resa otänkbar. Ulrich Beck talade om *Risikogesellschaft*, risksamhället, som ordnar sig efter sannolikheten för ett dåligt liv i stället för efter möjligheterna till ett gott.[^3] Sverige har gått längre än de flesta. Sjukdom, arbetslöshet, ålderdom, barns födelse och barns tandvård kan alla försäkras, och de ska försäkras. Det svenska trygghetssystemet bygger på tron att varje risk kan pekas ut, beräknas och fördelas. Men ju fler risker vi hanterar, desto fler nya ger vi upphov till, och desto mer urholkar vi den tillit som systemet skulle skapa.
+"Den som vill stanna här och där på vägen och njuta en smula af lifvet innan han har nått målet, han når det aldrig", tänker Martin Birck i Hjalmar Söderbergs roman. Han har dem i åtanke som vill bli rika men också sova middag.[^2] Tärnan sover väl knappast middag. Men den äter sig mätt på vägen, och den kommer fram.
 
-Silvertärnan beräknar inga risker, men den ger sig inte av oförberedd. Den styr efter jordens magnetfält, solens vinkel och stjärnornas mönster, med en precision som forskare vid Lunds universitet fortfarande kartlägger.[^4] Inför avfärden lagrar kroppen fett, fjäderdräkten byts och den biologiska klockan ställs om efter breddgraden. Allt som kan förberedas blir förberett. Medel har fågeln, men ingen försäkring.
+Fåglarnas flyttning heter *hijra* på arabiska, samma ord som för Profetens ﷺ utvandring från Mecka till Medina. Och det var fåglar han pekade på när han skulle förklara *tawakkul*, att lita till Gud:
 
-Skillnaden kan verka hårfin, men den påverkar allt. Fågeln förbereder sig för sin resa, med medel som tjänar ett bestämt mål. Försäkringssamhället förbereder sig mot det som kan gå fel och vill ha skydd mot alla tänkbara utfall. Den ena förberedelsen för framåt, den andra bakåt, även om den kallas framsteg.
+> Om ni förlitade er på Gud med sann förlitan, skulle Han försörja er som Han försörjer fåglarna: de flyger ut hungriga på morgonen och återvänder mätta på kvällen.[^3]
 
-Vi har börjat förväxla förberedelse med garanti och medel med trygghet. Försäkringen skulle befria oss från rädslan men har bundit oss vid sig. Om man inte kan ge sig i väg förrän försäkringsbrevet är granskat har man bytt bort sin rörelsefrihet och kan inte längre lyfta utan löfte om att få landa.
+## Vägkost
 
-## Ansträngningens vila
+Somliga har hört detta som ett löfte om att man inte behöver packa. På 600-talet brukade pilgrimer från Jemen komma till Mecka utan vägkost. De kallade sig *al-mutawakkilūn*, de som förlitar sig, och väl framme gick de runt och tiggde. Då uppenbarades en vers om vallfärden:[^4]
 
-På arabiska finns ett ord för det som silvertärnan gör utan att veta om det, *tawakkul*. Det är släkt med *wakālah*, som betyder att lägga sin sak i någon annans hand. *Tawakkul* är mer än en känsla, för den visar sig i vad man gör. Man går ut genom dörren utan att veta vad som väntar, men man vet vem som väntar.
+> För med er det som ni kan ha behov av, men den bästa vägkosten är gudsfruktan.[^5]
 
-Ibn Qayyim (1292–1350) definierar det kort: "Hemligheten med *tawakkul*, dess verkliga natur, är hjärtats förlitan på Gud allena."[^5]
+Ett par hundra år senare kom en man till Aḥmad ibn Ḥanbal i Bagdad och sade att han ville göra vallfärden på tillit allena. Res ensam då, svarade Aḥmad. Nej, mannen tänkte resa med de andra. Då är det deras matsäckar du litar till, sade Aḥmad.[^6]
 
-I *Madārij al-Sālikīn* varnar han för en förväxling som ständigt hotar det andliga livet, den mellan tillit och lättja:
+Han hade läst hadithen rätt. Det är ungarna som sitter kvar i boet och väntar på mat. Ibn Kathīr stannar vid de två verben i texten, flyger ut och återvänder. Fåglarna letar efter sin föda, skriver han, och litar till Gud medan de gör det.[^7]
 
-> Ofta förväxlas det berömvärda och fullkomliga med det klandervärda och bristfälliga. Tjänaren slösar bort sin andel i tron att det är *tawakkul*. Men det är slöseri, inte överlämnande. Tecknet på äkta *tawakkul* är att den som förlitar sig anstränger sig till det yttersta i de medel som är föreskrivna – och finner vila just genom den ansträngningen.[^6]
+## Zamzam
 
-Det finns alltså tre hållningar, och den moderna människan känner bara till två av dem. Den som säger "jag förlitar mig på Gud" och lägger sig ned saknar *tawakkul* och är bara lat i religiös förklädnad. Den som arbetar sig utmattad men inte kan släppa oron saknar det också, för han har inget att förankra sin ansträngning i. Det moderna livet pendlar mellan de två, mellan kontroll och ångest, försäkring och förlamning.
+Det motsatta misstaget är svårare att upptäcka, eftersom det ser ut som ordning och reda. Ibn Qayyim al-Jawziyya (1292–1350) berättar om en man i Mecka som hade slutat äta och bara drack ur källan Zamzam. När det hade gått några dagar fick han frågan av asketen Abū Sulaymān al-Dārānī vad han skulle dricka om Zamzam sinade. Mannen reste sig och kysste honom på huvudet. Gud löne dig, sade han, jag har dyrkat Zamzam i flera dagar.[^8]
 
-Den tredje hållningen är *tawakkul*, där full ansträngning och full vila förutsätter varandra. Så är det för kirurgen som opererar med allt sitt kunnande och sedan går hem och sover, och fågeln som använder allt den har fått för att hitta rätt och som aldrig har oroat sig för om den kommer fram.
+Vattnet var det inget fel på. Men de flesta som tror att de litar till Gud vilar i själva verket i det som de vet att de har, skriver Ibn Qayyim, och det märks den dag förrådet tar slut. Då kommer oron.[^8]
 
-Ibn Qayyim säger inte att vilan är en belöning, att den som har arbetat hårt har rätt att slappna av. Han säger att den finns i ansträngningen. Kirurgens händer är stadiga därför att de vet vems de är. Det ständiga malandet av *tänk om*, som vi förväxlar med ansvar, är ingen omtanke. Det tyder på att förberedelsen har förlorat sin grund.
+Den som bor i Sverige har mer än en källa att lita till. Det finns sjukpenning, bostadsbidrag och hemförsäkring, och det är gott att en familj inte behöver gå från huset för att någon blir sjuk. Tillit till Gud hör inte bättre hemma hos den som saknar allt detta. Al-Dārānīs fråga går ändå att ställa om sjukpenningen lika väl som om källan.
 
-Ibn al-Jawzī (d. 1201) skriver:
+## Såningsmannen
 
-> Den som berövar sig själv det nödvändiga i *tawakkuls* namn har brutit mot profetens ﷺ väg.[^7]
+Hur ska man veta vad man litar till? I *Madārij al-Sālikīn* går Ibn Qayyim igenom sådant som är lätt att förväxla. Den som försummar att göra sitt tror att han överlåter saken åt Gud, och bekvämlighet tas gärna för sinnesro. Den äkta tilliten känns igen på hur arbetet blir gjort:
 
-Passivitet är alltså inte tillit. Men det moderna samhället lider av den motsatta sjukan, en rastlös rörelse utan förankring. Fågeln har ingen teologi och känner inte ordet *tawakkul*, men den lever som ordet beskriver. Förberedelsen är dess egen sak, men utgången är någon annans.
+> Den som förlitar sig anstränger sig till det yttersta med de medel som är föreskrivna, och eftersom det är med dem han tröttar ut sig får han vila från allt annat.[^9]
 
-## Vem håller dem uppe?
+Den bekväme gör precis så mycket att ingen kan klandra honom. Sedan jämför Ibn Qayyim den förlitande med en man som planterar ett träd eller sår en åker. Han har gjort sitt, och i fråga om skörden litar han till Gud. "Förtröstan är giltig först när ansträngningen är gjord", skriver Ibn Qayyim.[^9]
 
-Profeten Muhammad ﷺ tog fåglarna som exempel:
+Ibn al-Jawzī (d. 1201), som inte hade något tålamod med asketer som väntade på att bli matade, svarade med exempel. Profeten ﷺ bar två brynjor på en gång, han rådfrågade två läkare och han gömde sig i grottan.[^10]
 
-> Om ni förlitade er på Gud med sann förlitan, skulle Han försörja er som Han försörjer fåglarna: de flyger ut hungriga på morgonen och återvänder mätta på kvällen.[^8]
+## Fyra månader
 
-Det är inte för sin fromhet som fåglarna hålls fram i hadithen, utan för att de ger sig i väg. Det har vi glömt bort att göra. Varje morgon flyger de ut med bara hunger och vingar, utan budget, lager eller sparkapital, och de kommer tillbaka mätta.
+Grottan hör till utvandringen år 622, och hur den gick till har ʿĀʾisha berättat, nästan dag för dag. Hennes far Abū Bakr hade två kameler som han stallfodrade med blad i fyra månader, i väntan på att han och Profeten ﷺ skulle få ge sig av. När stunden kom packade familjen mat i en skinnsäck, och hennes syster Asmāʾ rev av en bit av sitt bälte och knöt igen säcken med. Profeten ﷺ och Abū Bakr lejde en vägvisare som kunde öknen. Han var inte muslim, men de litade på honom, lämnade kamelerna i hans vård och stämde möte tre dygn senare. Under tiden låg de gömda i grottan. Abū Bakrs son gick omkring i Mecka om dagarna, lyssnade på vad folk sade och kom med nyheter om kvällen. En herde drev sin hjord förbi när det hade mörknat, så att de fick mjölk.[^11]
 
-Också Koranen riktar blicken mot fåglarna:
+Och sedan stod förföljarna utanför. Om någon av dem ser ned på sina fötter får han syn på oss, sade Abū Bakr.[^12] Det fanns ingenting mer att förbereda. Vad Profeten ﷺ svarade står i Koranen:
 
-> Har de inte fäst avseende vid fåglarna ovan dem, hur de sträcker ut vingarna och fäller in dem? Ingen annan än den Nåderike håller dem uppe. Han ser sannerligen allt.[^9]
+> Var inte rädd - Gud är med oss![^13]
 
-Frågan är ställd till den som ser på. Aerodynamiken beskriver lyftkraften och ornitologin kartlägger flygrutten, men versen frågar vem det är som håller fåglarna uppe. Att veta hur de flyger ger kunskap. Att veta vem som bär dem ger tillit.
+## Sandön
 
-De sista orden, "Han ser sannerligen allt", vänder på perspektivet. Vi ser fåglarna, men de är också sedda. Vi kan följa silvertärnans rutt med geolokatorer och mäta hur väl den hittar, men att mäta är inte att ha omsorg. Versen talar om en blick som bär det den ser.
+Också Koranen ber folk att titta på fåglar:
 
-Ibn Qayyim använder fågeln som bild för tron, där rädslan och hoppet är de två vingarna.[^10] När de är i jämvikt bär de hjärtat framåt, som vingarna bär fågelns kropp. Hopp utan rädsla leder till sorglöshet och rädsla utan hopp till förtvivlan. *Tawakkul* är jämvikten, då hjärtat varken lutar åt övermod eller åt hopplöshet.
+> Har de aldrig sett på fåglarna över deras [huvuden], hur de under flykten sträcker vingarna och sedan fäller in dem [mot sidorna]? Ingen utom den Nåderike håller dem uppe; Han ser allt.[^14]
 
-## Fågel Jag
+Tio av tärnorna från Grönland gick alltså att fånga in sommaren 2008. Forskarna hade sett minst elva till på ön med mätaren kvar på benet, men dem fick de inte tag i. Vart de övriga tjugonio hade tagit vägen vet man inte.[^1]
 
-Dan Andersson lät vandraren David Ramm fråga:
+---
 
-> Låt oss antaga att jag har en själ... när jag dör flyger det likt en fågel ur kroppen. Vart skall han då ta vägen, den konstiga Fågel Jag?[^11]
-
-Det är en fråga som inget försäkringsbolag tar emot. Ramm vet att han inte kan försäkra sin själ, men han frågar ändå, och att fråga är redan att ge sig av.
-
-I *Martin Bircks ungdom* skrev Hjalmar Söderberg:
-
-> den som vill stanna här och där på vägen och njuta en smula af lifvet innan han har nått målet, han når det aldrig.[^12]
-
-Silvertärnan stannar inte. Den förbereder sig med allt den har, men något avtal med tillvaron har den aldrig slutit, och ingen har garanterat att den kommer fram.[^13] Ändå ger den sig av varje höst.
-
-[^1]: C. Egevang m.fl., "Tracking of Arctic terns *Sterna paradisaea* reveals longest animal migration", *PNAS* 107/5 (2010), s. 2078–2081.
-[^2]: Unihemisfärisk sömn under flygning är dokumenterad hos flera fågelarter; se N. C. Rattenborg m.fl., "Evidence that birds sleep in mid-flight", *Nature Communications* 7 (2016). Beteendet har inte bekräftats direkt hos silvertärnan men antas förekomma under artens extrema migration.
-[^3]: Ulrich Beck, *Risikogesellschaft: Auf dem Weg in eine andere Moderne* (Suhrkamp, 1986).
-[^4]: S. Åkesson m.fl., "Hypotheses and tracking results about the longest migration: The case of the arctic tern", *Ecology and Evolution* 9/17 (2019), CAnMove, Lunds universitet.
-[^5]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid* (ca. 1340-talet).
-[^6]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn* (ca. 1340-talet), avsnittet om *tawakkul*. Översättningen från arabiska är gjord för den här texten.
-[^7]: Ibn al-Jawzī, *Talbīs Iblīs* (1100-talet).
-[^8]: Hadith, al-Tirmidhī (nr 2344) och Ahmad. Klassificerad som *ḥasan* av al-Tirmidhī, *ṣaḥīḥ* av al-Albānī.
-[^9]: Koranen, al-Mulk 67:19.
-[^10]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*.
-[^11]: Dan Andersson, *David Ramms arv* (1919).
-[^12]: Hjalmar Söderberg, *Martin Bircks ungdom* (1901).
-[^13]: Titeln anspelar på *hijrah*, Profetens ﷺ utvandring från Mecka till Medina år 622 – den händelse som inleder den islamiska tideräkningen. Han lämnade sitt hem under dödshot, utan garanti om ankomst, med tillit till Allah ﷻ som enda försäkring.
+[^1]: C. Egevang m.fl., "Tracking of Arctic terns *Sterna paradisaea* reveals longest animal migration", *PNAS* 107:5 (2010), s. 2078–2081. Medeltalet, 70 900 kilometer, gäller tio fåglar från Grönland och en från Island. Uppehållet på Nordatlanten varade i genomsnitt 24,6 dygn.
+[^2]: Hjalmar Söderberg, *Martin Bircks ungdom* (1901).
+[^3]: Hadith från ʿUmar ibn al-Khaṭṭāb, *Sunan al-Tirmidhī*, nr 2344, *ḥasan ṣaḥīḥ* enligt al-Tirmidhī; även i *Musnad Aḥmad*.
+[^4]: Ibn ʿAbbās i Ṣaḥīḥ al-Bukhārī, nr 1523.
+[^5]: Koranen, al-Baqarah 2:197.
+[^6]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 13:16; även hos Ibn al-Jawzī, *Talbīs Iblīs* 1:130–131.
+[^7]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 8:179, kommentar till 67:15.
+[^8]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn* 2:124.
+[^9]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn* 2:123–124, avsnittet om *tawakkul*. Översättningen från arabiska är gjord för den här texten.
+[^10]: Ibn al-Jawzī, *Talbīs Iblīs* 1:247.
+[^11]: Ṣaḥīḥ al-Bukhārī, nr 3905; jfr nr 2263 och 5807.
+[^12]: Ṣaḥīḥ al-Bukhārī, nr 3653.
+[^13]: Koranen, al-Tawbah 9:40.
+[^14]: Koranen, al-Mulk 67:19.

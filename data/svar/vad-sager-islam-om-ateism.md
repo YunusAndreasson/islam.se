@@ -1,9 +1,9 @@
 ---
 title: "Vad säger islam om ateism? Koranens svar"
 question: "Vad säger islam om ateism?"
-description: "Redan på Profetens tid fanns de som hävdade att bara materien och tiden finns. Så svarar Koranen dem, och så bör en muslim bemöta en ateist i dag."
+description: "Att förneka Gud räknas som otro i islam. Om hur muslimska lärda har diskuterat med ateister, hur en muslim bör bemöta dem och hur många svenskar som tror på Gud."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad säger islam om ateism"
   - "ateism islam"
@@ -14,20 +14,24 @@ keywords:
   - "tror muslimer på gud"
 faq:
   - q: "Är ateism en synd i islam?"
-    a: "Ja. Att förneka Guds existens räknas som *kufr*, den allvarligaste formen av otro, eftersom det står i direkt strid med *tawḥīd*, bekännelsen att det bara finns en Gud."
+    a: "Ja. Den som förnekar att Gud finns förnekar det första i den muslimska trosbekännelsen, och det räknas som otro, kufr."
   - q: "Vad är skillnaden mellan ateism och agnosticism i islam?"
-    a: "Ateisten förnekar att Gud finns, medan agnostikern menar att frågan inte kan avgöras. Båda räknas som avsteg från *fitra*, men agnostikerns tvivel ligger närmare ett öppet sökande än ateistens slutna förnekelse."
+    a: "Ateisten tror inte att Gud finns, medan agnostikern menar att man inte kan veta det. Ingen av dem har den tro som islam kräver, men agnostikern lämnar frågan öppen."
   - q: "Föds alla människor som muslimer?"
-    a: "Enligt en känd hadith föds varje barn i enlighet med *fitra*, en naturlig läggning mot tron på en Gud; det är uppväxten som sedan formar barnet åt ett visst håll (Sahīh al-Bukhārī 1385)."
+    a: "Enligt en känd hadith föds varje barn i enlighet med fitra, en medfödd läggning att tro på en enda Gud, och formas sedan av sina föräldrar (Sahīh al-Bukhārī 1385). Barnet kan ingenting om islam när det föds. Det måste det lära sig."
   - q: "Hur bevisar islam att Gud finns?"
-    a: "Koranen argumenterar främst utifrån skapelsen: ordningen i himlarna och i människan själv förutsätter en Skapare (Koranen 52:35–36). Tron räknas dessutom som medfödd, så Koranen behandlar Guds existens som självklar snarare än som ett påstående som först måste bevisas."
+    a: "Koranen hänvisar främst till skapelsen och frågar om människorna har kommit till av en slump eller skapat sig själva (Koranen 52:35–36). Den räknar med att de flesta i grunden redan tror på en Skapare."
 sources:
   - name: "Koranen 16:125"
     url: "https://quran.com/16/125?translations=48"
+  - name: "Koranen 20:43–44"
+    url: "https://quran.com/20/43-44?translations=48"
+  - name: "Koranen 26:23"
+    url: "https://quran.com/26/23?translations=48"
   - name: "Koranen 30:30"
     url: "https://quran.com/30/30?translations=48"
-  - name: "Koranen 41:53"
-    url: "https://quran.com/41/53?translations=48"
+  - name: "Koranen 31:15"
+    url: "https://quran.com/31/15?translations=48"
   - name: "Koranen 45:24"
     url: "https://quran.com/45/24?translations=48"
   - name: "Koranen 52:35–36"
@@ -36,11 +40,14 @@ sources:
     url: "https://sunnah.com/bukhari:1385"
   - name: "Sahīh Muslim 2658"
     url: "https://sunnah.com/muslim:2658"
+  - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 1:197 (Abū Hanīfa och skeppet) och 7:268–269 (till 45:24)"
+  - name: "Ibn Abī al-ʿIzz, Sharh al-ʿAqīda at-Tahāwiyya 1:29 och 1:35"
+  - name: "Ibn Rajab, Jāmiʿ al-ʿulūm wa-l-hikam 2:39"
   - name: "al-ibadah.com – Monoteism (tawhīd)"
     url: "https://al-ibadah.com/troslara/tawhid"
-  - name: "Special Eurobarometer 225 – Social values, Science and Technology (2005)"
-    url: "https://europa.eu/eurobarometer/surveys/detail/448"
-  - name: "Religion in the European Union (Wikipedia)"
+  - name: "Magnus Hagevi, SOM-institutet, Göteborgs universitet (2026): tro på Gud 2010–2025"
+    url: "https://www.gu.se/sites/default/files/2026-05/355-372%20Magnus%20Hagevi.pdf"
+  - name: "Religion in the European Union (Wikipedia), Eurobarometern 2010"
     url: "https://en.wikipedia.org/wiki/Religion_in_the_European_Union"
 related:
   - "vad-sager-islam-om-agnosticism"
@@ -50,44 +57,49 @@ essays:
   - "fragan-levertin-aldrig-stallde"
 ---
 
-**Ateism, förnekandet av att Gud finns, räknas i islam som otro (*kufr*) och beskrivs framför allt som ett avsteg från *fitra*, det gudsmedvetande som varje människa enligt Koranen föds med.** För islam är ateismen därför ingen neutral utgångspunkt utan ett aktivt avvisande av något som själen redan känner igen. Och eftersom tron börjar med *tawhīd*, bekännelsen att Gud är en, är ingen avvikelse allvarligare än att förneka Gud.
+**Att förneka att Gud finns räknas i islam som otro, *kufr*.** Hur en muslim ska uppföra sig mot dem som inte tror är en annan fråga. Koranen kräver vänlighet när man talar med dem om Gud.
 
 ## Vad menar islam med ateism?
 
-I klassiskt islamiskt språkbruk kallas förnekandet av Skaparen *ilhād*, ordagrant "att avvika", och den som gör det en *mulhid*. De som redan på Profetens tid hävdade att bara materien och tiden finns kallades *dahriyya*, efter *dahr*, "tiden". Deras hållning återges nästan ordagrant i Koranen:
+Många ateister säger att de inte förnekar något. De har bara ingen gudstro. I den islamiska trosläran gör det ingen större skillnad, eftersom frågan där är om man bekänner sig till Gud eller inte.
+
+Bland de araber som först hörde Koranen var det ovanligt att helt sakna gudstro. De flesta trodde på Gud men dyrkade andra gudar också. Däremot fanns det många som inte trodde på ett liv efter döden, och dem citerar Koranen:
 
 > Och de säger: "Det finns inget liv utom livet på jorden. Några [av oss] dör och några lever [vidare] och enbart tiden förintar oss."
 > — Koranen 45:24
 
-Att förneka en skapande Gud är alltid *kufr*, otro, och raka motsatsen till *tawhīd*. Den som säger att det är tiden som "förintar oss" sätter en blind, opersonlig kraft på Skaparens plats. Klassiska lärda skrev utförliga vederläggningar av *dahriyya* långt före vår tid.
+Senare muslimer mötte filosofer som gick längre och menade att världen inte har någon skapare. De kallades *dahriyya*, efter det arabiska ordet för tid i versen. Några av dem trodde, skriver Ibn Kathir på 1300-talet, att allt i världen börjar om på nytt vart 36 000:e år.
 
 ## Varför säger Koranen att tron är medfödd?
 
-Enligt Koranen är människan inget oskrivet blad från början. Hon föds med *fitra*, en naturlig läggning att känna igen sin Skapare:
+I Koranen beskrivs gudstron som en del av människans natur:
 
-> GE DIG hän med hela din själ ... åt den rena, ursprungliga tron, den tro som Gud vid skapelsen lade ned som en naturens norm i människan.
+> GE DIG hän med hela din själ, [du som söker sanningen,] åt den rena, ursprungliga tron, den tro som Gud vid skapelsen lade ned som en naturens norm i människan [...]
 > — Koranen 30:30
 
-Profeten Muhammed uttryckte samma sak: "Inget barn föds annat än i enlighet med *fitra*; det är dess föräldrar som gör det till jude, kristen eller zoroastrier" (Sahīh al-Bukhārī 1385; Sahīh Muslim 2658, berättad av Abū Hurayra). Ibn Taymiyya och Ibn al-Qayyim drog slutsatsen att gudsmedvetandet är nedlagt i själen. Om själen lämnas ostörd söker den sig till sin Herre.
+Muhammed uttryckte det så här: "Inget barn föds annat än i enlighet med *fitra*; det är dess föräldrar som gör det till jude, kristen eller zoroastrier" (Sahīh al-Bukhārī 1385; Sahīh Muslim 2658, berättad av Abū Hurayra). Han jämförde med en kamelunge som föds med hela öron. Det är människor som sedan skär i dem.
+
+En ateist kan invända att barnet är utan tro tills någon lär det att tro. Delvis håller de lärda med. Barnet vet ingenting när det föds, skriver Ibn Rajab, och måste få lära sig vad islam är. Det medfödda är en läggning som gör att människan har lätt att tro på Gud om inget kommer i vägen.
 
 ## Hur bemöter Koranen ateismens argument?
 
-Eftersom tron räknas som medfödd argumenterar Koranen sällan utförligt för Guds existens. Där den gör det pekar den på skapelsen och ställer frågor som lyssnaren själv får besvara:
+Mest genom frågor om hur världen har blivit till. De tas upp i svaret om [bevis för Guds existens](/svar/finns-bevis-for-gud/). Muslimska lärda har använt samma metod, och det mest kända samtalet tillskrivs Abū Hanīfa, som den hanafitiska rättsskolan är uppkallad efter.
 
-> Skapades de kanske av en slump? Eller är de själva skaparna? Har de [också] skapat himlarna och jorden? Nej, de är inte säkra på något!
-> — Koranen 52:35–36
+Några som förnekade Gud ville diskutera med honom. Han bad dem vänta, för han tänkte på något märkligt som han hade fått höra. Det fanns ett skepp, berättade han, som seglade fullastat fram och tillbaka över havet och klarade sig genom höga vågor utan en enda människa ombord. Så kan ingen förnuftig människa tala, svarade de. Då undrade han hur de kunde tro att hela världen klarade sig utan någon som hade gjort den. Samma historia berättas också om andra lärda, så den är kanske mer en undervisningsberättelse än ett referat.
 
-Samma tanke återkommer i löftet "Vi skall visa dem Våra tecken vid horisonten och inom dem själva, ända till dess [uppenbarelsens] sanning står klar för dem" (Koranen 41:53). Slutledningen brukar sammanfattas så: konstverket förutsätter en konstnär, ordningen en ordnare. Påståendet att allt uppstod ur ingenting bemöter Koranen med en motfråga, och bevisbördan hamnar hos den som menar att ordningen har uppstått av sig själv.
+I dag skulle en ateist invända att levande varelser inte är byggda som skepp, eftersom det naturliga urvalet förklarar hur de har fått sin form. En muslim kan svara att urvalet förutsätter en värld med lagar och liv, och att frågan om varför den finns återstår.
 
 ## Hur ska en muslim bemöta ateister?
 
-Den klassiska hållningen är att möta ateisten med förnuftsskäl och gott uppträdande, inte med tvång, eftersom en övertygelse inte kan tvingas fram. Koranen anger själv tonen:
+Den mest kände förnekaren i Koranen är farao. "Världarnas Herre?" säger han hånfullt när Moses kommer till honom (Koranen 26:23). Ändå får Moses och hans bror denna uppmaning: "tala till honom i försonliga ordalag; kanske förmås han då till eftertanke" (Koranen 20:44). Muhammed får en liknande:
 
-> KALLA [människorna, Muhammad] med kloka och goda ord att följa din Herres väg, och lägg fram argumenten på ett måttfullt och försynt sätt.
+> KALLA [människorna, Muhammad] med kloka och goda ord att följa din Herres väg, och lägg fram argumenten på ett måttfullt och försynt sätt [...]
 > — Koranen 16:125
 
-En muslim kan vädja till *fitra* genom att peka på tecknen i skapelsen och låta frågan om ursprunget tala för sig själv. Samtidigt skiljer islam mellan övertygelsen och människan. Hadithen om barnet och föräldrarna tyder på att många är ateister på grund av miljö och uppfostran snarare än för att de själva har prövat saken. I *daʿwa* till en ateist kommer därför tonen före argumentet, som inte biter på den som har blivit illa bemött.
+Ingen kan tvingas att tro. Har man föräldrar som inte är troende ska man ta väl hand om dem, men man ska inte lyda dem om de vill få en att dyrka något annat än Gud (Koranen 31:15).
 
 ## Hur vanligt är ateism i Sverige?
 
-I Sverige är tron på en Gud snarare undantag än norm. I Special Eurobarometer 225 (2005) uppgav bara 23 procent av svenskarna att de tror på en Gud, en av de lägsta andelarna i hela Europa, och i World Values Survey hör Sverige återkommande till världens mest sekulariserade länder. Samtidigt sade sig 53 procent i Eurobarometern tro på "någon form av ande eller livskraft". Ur islamisk synvinkel är det *fitra* som söker ett namn. Att andelen uttalat troende sjunker betyder därför inte att gudsmedvetandet har slocknat.
+Svaret beror på hur man frågar. SOM-institutet vid Göteborgs universitet frågar varje år "Tror du på Gud?", och man kan bara svara ja eller nej. År 2010 svarade 47 procent ja. År 2025 var det 36 procent, och 64 procent svarade nej.
+
+Alla som svarar nej är inte ateister. I en EU-undersökning från 2010 fanns ett tredje svar. Då sade 18 procent av svenskarna att de trodde på en Gud, medan 45 procent trodde på "någon form av ande eller livskraft" och 34 procent varken på det ena eller det andra. En muslim kan se den stora mellangruppen som ett tecken på att gudstron är medfödd och svår att bli av med.

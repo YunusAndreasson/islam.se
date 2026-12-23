@@ -1,92 +1,69 @@
 ---
 title: "Själens infärgning"
 publishedAt: "2025-09-23T12:00:00.000Z"
-wordCount: 1286
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1156
 qualityScore: 8.9
-description: "Ibn Khaldūn liknade den som lär sig ett språk vid ett tyg som doppas i färg. För varje dopp fäster färgen lite bättre. Bilden säger något om varför det kan vara mödan värt att läsa samma sida för tionde gången."
+description: "Ibn Khaldūn skyllde sina svaga verser på läroböckerna han kunde utantill. Själen tar färg av det den upprepar, menade han, och därför är det inte likgiltigt vad det är."
 category: "Själen"
 ---
-Barnet sitter böjt över boken. Läpparna rör sig och pekfingret följer raden. Vid ett ord stannar fingret. Så börjar barnet om från början.
+Ibn Khaldūn (1332–1406) hade svårt att få till en dikt. En dag tog han upp saken med sin vän Ibn al-Khaṭīb, som var vesir i Granada och ansågs främst i sin tid på både vers och prosa. Själv hade han ju öra för vers, sade Ibn Khaldūn, och han kunde mycket av det bästa utantill, ur Koranen, ur hadith och ur den äldre litteraturen. Ändå tog det emot varje gång. Felet måste ligga i det andra som han hade lärt sig. Han räknade upp det: två långa lärodikter om hur Koranen ska läsas, Ibn al-Ḥājibs böcker i juridik, al-Khūnajī om logik och delar av en grammatik. Allt detta hade fyllt minnet och skadat den förmåga som han hade försökt skaffa sig.
 
-Hur mycket av det lästa har barnet förstått? Det är en rimlig fråga att ställa efter den första genomläsningen. Efter den tionde går det också att fråga vilka av orden barnet nu kan använda på egen hand.
+Ibn al-Khaṭīb betraktade honom en stund. "Vem mer än du skulle kunna säga något sådant?" sade han sedan.[^1]
 
-För den som lär sig ett språk kan det dröja mellan att förstå vad ett uttryck betyder och att själv komma på det mitt i ett samtal.
+Samtalet står i *Muqaddimah*, inledningen till Ibn Khaldūns världshistoria. Den skrevs på fem månader 1377, och kapitlet där samtalet står handlar om att man inte skriver bättre än det man har i minnet.[^2]
 
-## Tyget och färgen
+## Skrivet av en jurist
 
-Ibn Khaldūn (1332–1406) skrev sitt livsverk *Muqaddimah* som en inledning till sin världshistoria, men inledningen blev viktigare än verket. Arnold Toynbee kallade den det mest betydande verk i sitt slag som en enskild människa åstadkommit.[^1] I det sjätte kapitlet utgår Ibn Khaldūn från en enkel iakttagelse: "Kunskap om språk erhålls genom mycket memorering och god minnesövning."[^2] Sedan inför han ett begrepp som saknar motsvarighet på svenska och som hela hans pedagogiska teori bygger på, *malakah*.
+I samma kapitel läser en hovman upp första raden i en dikt för en av sultanens sekreterare, utan att tala om vem som har skrivit den. Diktaren har stannat vid en övergiven boplats och säger att han inte såg "vad skillnaden var" mellan det nya och det nedslitna. Det där är skrivet av en jurist, säger sekreteraren genast. Hur kan du veta det? Jo, bara jurister talar om "vad skillnaden var".[^1] Han hade rätt.
 
-*Malakah* betyder ungefär 'bemästrande' eller 'varaktig intellektuell läggning'. Det är det tillstånd som uppstår när kunskap har upprepats så många gånger att den inte längre är information utan en del av personen. Ibn Khaldūn jämför med ett tyg som färgas.[^3] Det första doppet ger en antydan av kulör och det andra fördjupar den. Till sist sitter färgen kvar tills tyget förstörs och går inte att skilja från det. På det sättet kan cyklisten hålla balansen utan att tänka på den. Pianistens fingrar hittar tangenterna utan hjälp av ögonen, och modersmålet talar man utan att leta efter ord.
+Ibn Khaldūn tar den sortens iakttagelser på stort allvar. Gör man något en gång lämnar det ett spår som snart försvinner. Gör man det om och om igen sitter det till slut fast, och då kallar han det *malakah*. Så lär sig barn sitt modersmål, av alla som pratar omkring dem, tills de pratar likadant.[^3] Han jämför med färg. Städerna i al-Andalus hade förlorat mycket folk på hans tid, men de som var kvar byggde, lagade mat och musicerade bättre än man gjorde i större städer på andra sidan sundet. Skickligheten satt som färgen i ett tyg och skulle inte gå ur förrän tyget var utslitet.[^4] Med en enskild människa är det likadant. En riktigt skicklig skräddare blir sällan en bra snickare också, eftersom själen redan har tagit färg.[^5]
 
-Förloppet har tre stadier, och alla tre måste få ta sin tid. Först möter eleven ämnet och uppfattar det i grova drag, som de första konturerna på en karta över okänt land. Kunskapen är bräcklig, och eleven kan återge orden utan att behärska dem. Sedan följer upprepningen, som kräver tålamod av både lärare och elev. Det abstrakta börjar kännas bekant, och mönster framträder som inte syntes vid det första mötet. Handen vet vart den ska innan tanken har hunnit ge den order. Det sista steget går inte att forcera. När det väl är taget har eleven och kunskapen blivit ett. Ibn Khaldūn skriver:
+Själen blir inte tillfrågad innan den färgas. De flesta av oss kan en reklamramsa från barndomen lika säkert som multiplikationstabellen, och den kom dit på samma sätt.
 
-> Genom att intellektualisera formerna gång på gång blir perception och tankens fullbordan själens faktiska väsen.[^4]
+## Att glömma igen
 
-I den svenska skoldebatten ställs korvstoppning mot kreativitet, och det har gjort den steril och förutsägbar. Hos Ibn Khaldūn är de båda stadier i samma förlopp. Upprepningen är ingen fiende till förståelsen utan ger den form och låter den fästa i kroppen, i det Ibn Khaldūn kallar själens färg.
+För att kunna skriva dikt ska man först fylla sig med andras, säger Ibn Khaldūn, och välja de bästa. Har man inget i minnet är det klokast att låta bli. Sedan återger han ett råd som förvånar i ett kapitel om att lära sig utantill, nämligen att glömma alltihop. Så länge orden sitter kvar bokstav för bokstav är det just de orden man kommer att använda. När de har suddats ut har själen redan formats efter dem, och mönstret står kvar som en vävstol att väva nytt på.[^6]
 
-Men han var hård mot dem som stannade vid det första stadiet. Elever som slaviskt memorerade formuleringar utan att utveckla *malakah ʿilmiyyah*, den vetenskapliga läggningen, kom aldrig längre än till ytkunskap.[^5] Att memorera utan att nå fram till *malakah* var ofruktbart, men utan att memorera gick det inte att nå dit.
+Med Koranen är det annorlunda. Där får inte ett ord bytas ut, och därför kan ingen lära sig att skriva genom att ta efter den, menar han. I Maghreb får barnen inte läsa något annat förrän de är färdiga med Koranen, ingen hadith, ingen juridik och ingen poesi. De blir bättre än alla andra på att återge texten och dess stavning. Men eget språk får de inte, för Koranen kan ingen människa ta efter, och något annat att ta efter har de aldrig fått. I al-Andalus blandar man in dikter, brev och grammatik från början. Där skriver folk bra men kan mindre av Koranen och hadith.[^7] Ändå är det Koranen som har lyft den arabiska dikten, tror Ibn Khaldūn. De som fick växa upp med den i öronen skrev bättre än de gamla mästarna från tiden före islam, som aldrig hade hört den.[^8]
 
-## Ellen Key och vanetvånget
+## Ungdomens vindar
 
-Ellen Key förstod detta bättre än hennes efterföljare medger. I *Barnets århundrade* (1900) kallade hon den samtida skolan för ett "själamord", ett maskineri som slipade ned barns nyfikenhet till slö lydnad.[^6] Boken översattes till ett drygt dussin språk och lade grunden för en ny syn på barnet. I hennes senare skrifter är tonen en annan:
+Domaren Abū Bakr ibn al-ʿArabī från Sevilla (d. 1148) ville vända på ordningen. Först skulle barnet lära sig språket och dikten, sedan räkna, och Koranen fick komma när det var moget att förstå den. Hur kan våra landsmän vara så tanklösa, klagade han, att de låter en pojke läsa sådant som han inte begriper?
 
-> Barnet är lyckligt – och individuellt – när det genom visligt vanetvång befrias från egen råhet och nyck.[^7]
+Det är den invändning som utantilläsning alltid får, och Ibn Khaldūn tycker att den är god. Kunde man vara säker på att barnet fortsatte att studera skulle domarens ordning vara den bästa av alla. Men det kan man inte. Barn lyder så länge de är barn. Sedan kan ungdomens vindar gripa tag i dem och kasta upp dem på sysslolöshetens strand, och då ska de åtminstone ha fått Koranen med sig.[^7]
 
-Med "visligt vanetvång" menade Key varken prygel eller korvstoppning, men inte heller formlöshet. Hon sökte en ordning som växte fram inifrån snarare än tvingades på utifrån, och som fostrade barnet utan att bryta ned det. Det hon bekämpade var prygeln, inte upprepningen.
+Att de lyder ger ingen rätt att vara hård. Nästa kapitel handlar om det. Den som har fått kunskapen inpiskad lär sig ljuga, skriver Ibn Khaldūn, och visar upp något annat än det han har inom sig, av rädsla för handen som är lyft. Som ett bättre exempel återger han vad kalifen Hārūn al-Rashīd sade till sin sons lärare. Låt ingen timme gå utan att pojken får med sig något av värde, säger kalifen, men gör honom inte ledsen, för då dör hans förstånd. Var inte heller så eftergiven att han får smak för att göra ingenting. Stränghet är till för när allt annat har misslyckats.[^9]
 
-Det svenska skolsystemet ärvde en förenklad bild av henne. Prygel och upprepning blandades ihop till ett enda förtryck, och reformpedagogiken vände Keys vision mot det som Ibn Khaldūn hade pekat ut som kunskapens förutsättning, den tålmodiga och ordnade upprepningen. Det såg ut som tilltro till barnet men var en underskattning av de krav som verklig förståelse ställer. Skolan övergav färgbadet och kallade det frigörelse.
+Ellen Key, som avskydde all aga, önskade barnen något som inte är så olikt detta:
 
-Mellan 2000 och 2012 sjönk Sveriges PISA-resultat under OECD-genomsnittet i samtliga tre områden.[^8] Fallet var brantast i matematik och naturvetenskap, de ämnen som mest kräver den stegvisa uppbyggnad som Ibn Khaldūn beskrev. I och med läroplansreformen Lgr22 svängde pendeln. Kunskapskraven höjdes, och fonetisk läsinlärning och tryckta läroböcker kom tillbaka i klassrummet.[^9] Ingen nämnde Ibn Khaldūn, men kursändringen stämmer med det som den tunisiske historikern slog fast sexhundra år tidigare.
+> Barnet är lyckligt – och individuellt – när det genom visligt vanetvång befrias från egen råhet och nyck; när det kan leka och lära, iakttaga och arbeta, skapa och drömma […].[^10]
 
-## Åminnelsens kretslopp
+## En enda vers
 
-I den islamiska traditionen är memorering aldrig enbart en tankeövning. Den är *dhikr*, åminnelse, en andlig handling av högsta rang. Koranen förbinder kunskap med nåd redan i öppningen av den femtiofemte suran:
+Den som bara vill få ett bättre språk kan alltså hitta genare vägar än att läsa Koranen om och om igen. Den läses av andra skäl. Ibn Masʿūd, som hade lärt sig den av Profeten ﷺ själv, hade inget tålamod med folk som ville bli klara med den:
 
-> Den Nåderike har lärt er Koranen.[^10]
+> Strö den inte omkring er som man strör dåliga dadlar, och rabbla den inte som man rabblar poesi. Stanna vid det förunderliga i den och sätt hjärtat i rörelse med den, och låt ingen av er tänka på när suran är slut.[^11]
 
-Av verbet *ʿallama*, lärde, framgår att kunskapen kommer utifrån, som en gåva. Men den stannar inte utanför. När någon lär sig Koranen utantill och blir *ḥāfiẓ* blir den heliga texten steg för steg en del av kroppen, andningen och rytmen. Den som bär Koranen i minnet vaknar med dess ord, har dess ton med sig under dagen och somnar med dess verser som det sista i medvetandet. Då är Koranen inte längre bara en text för honom. Den har blivit en hållning, *malakah* i ordets fulla mening.
+Ibn Qayyim al-Jawziyya (1292–1350) beskriver läsningen som en vandring fram och tillbaka. Det man minns ger något att tänka på, och tanken skickar en tillbaka till det man minns, tills låset till hjärtat öppnas.[^12] Läser man så är det tionde varvet inte detsamma som det nionde.
 
-På liknande sätt beskriver Koranen hur den själv sändes ned:
+En natt ställde sig Profeten ﷺ i bön och kom inte längre än till en enda vers. Han läste den om och om igen, bugade med den och föll ned med den, tills det blev morgon. Han kunde den ju redan. Abū Dharr, som hade hört honom, frågade varför, och han svarade att han hade bett om att få gå i förbön för sitt folk och att det hade beviljats honom.[^13] Versen är en av dem där Jesus står inför Gud på den yttersta dagen och ska svara för sina:
 
-> Vi har klarlagt Koranen för att du skall recitera den för människorna i lugn takt. Och Vi sänder ned den steg för steg.[^11]
-
-Uppenbarelsen kom under tjugotre år och inte på en gång, för att stärka Profetens ﷺ hjärta och ge kunskapen tid att fästa hos honom. Enligt Ibn ʿAbbās, som Ibn Kathīr (ca. 1300–1373) anför, sändes den ned anpassad efter händelsernas gång.[^12] Mötet, förtrogenheten och förvandlingen, Ibn Khaldūns tre stadier, finns i grunden redan i hur Koranen gavs.
-
-Hur minnet och tanken hör ihop beskriver Ibn Qayyim al-Jawziyyah i *Madārij al-Sālikīn*:
-
-> Ihågkomst och eftertanke är två stationer som bär frukt i alla sorters kunskap. Den kunnige upphör aldrig att återvända med sin eftertanke till sin ihågkomst, och med sin ihågkomst till sin eftertanke, tills hans hjärtas lås öppnas.[^13]
-
-Ihågkomsten väcker eftertanke, och eftertanken fördjupar ihågkomsten. Det arabiska ordet för hjärta, *qalb*, har samma rot som ordet för förändring, *taqallub*. Det ligger i hjärtats natur att vända sig, och det formas alltid av något, också när man inte märker det. Något upprepar människan ju alltid. Den som inte medvetet väljer bön, recitation och åminnelse formas ändå, av tomheten och förströelsen i skärmflödet, bakgrundsbruset och väntrummets döda tid. Tyget kan inte förbli ofärgat.
-
-## Plöjaren
-
-Ibn Masʿūd, en av Profetens ﷺ närmaste följeslagare, hämtade en bild från jordbruket: "Den som läser utan att förstå är som den som plöjer utan att så frö."[^14]
-
-Utan frö blir det ingen skörd, men inte heller utan plöjning. Ibn Masʿūd säger att det är ofruktbart att memorera utan att förstå. Ibn Khaldūn säger att förståelsen saknar jordmån när ingenting har memorerats. Och tukten behöver aldrig vara brutal: "att straffas hårt skadar elevernas utveckling."[^15] Barnet formas av den tålmodiga ordningen, inte av tvånget.
-
-Långt norrut, i *Hávamál*, heter det:
-
-> Med gott minne och färdig i talet; vill man besitta mycket vetande, skall man ofta tala om det som är gott.[^16]
-
-Att öva minnet hörde en gång självklart till dygderna, i den nordiska traditionen liksom i den islamiska. Med det menades ingen mekanisk drill utan ett tålmodigt arbete, genom vilket kunskapen till slut blir en del av människan.
-
-Barnet böjt över boken läser samma sida för tionde gången. Det ser ut som ren upprepning, men tyget har börjat ta färg.
+> Om Du straffar dem är de ju Dina tjänare; och om Du förlåter dem är Du den Allsmäktige, den Vise.[^14]
 
 ---
 
-[^1]: Ibn Khaldūn, *Muqaddimah* (1377). Toynbees omdöme i A. J. Toynbee, *A Study of History*, vol. 3 (Oxford University Press, 1934).
-[^2]: Ibn Khaldūn, *Muqaddimah*, kapitel 6, avsnittet om språkinlärning.
-[^3]: Ibn Khaldūn, *Muqaddimah*, kapitel 6. Franz Rosenthals engelska översättning återger *malakah* som "habit" men noterar ordets bredare semantiska fält.
-[^4]: Ibn Khaldūn, *Muqaddimah*, kapitel 6, avsnittet om intellektets natur.
-[^5]: Ibn Khaldūn, *Muqaddimah*, kapitel 6, avsnittet om vetenskaplig disposition (*malakah ʿilmiyyah*).
-[^6]: Ellen Key, *Barnets århundrade* (Albert Bonniers Förlag, 1900).
-[^7]: Ellen Key, *Lifslinjer*, tredje delen.
-[^8]: Skolverket, "PISA – internationell studie om 15-åringars kunskaper" (2023). Se även OECD, *PISA 2022 Results*, vol. I–II.
-[^9]: Skolverket, *Läroplan för grundskolan, förskoleklassen och fritidshemmet: Lgr22* (2022).
-[^10]: Koranen, al-Raḥmān 55:1–2.
-[^11]: Koranen, al-Isrāʾ 17:106.
-[^12]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till 17:106, med hänvisning till Ibn ʿAbbās.
-[^13]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*, avsnittet om *tadhakkur* och *tafakkur*.
-[^14]: Ibn Masʿūd, citerad i al-Suyūṭī, *al-Itqān fī ʿUlūm al-Qurʾān*.
-[^15]: Ibn Khaldūn, *Muqaddimah*, kapitel 6, avsnittet om barnuppfostran.
-[^16]: *Hávamál*, den poetiska Eddan, strof 103.
+[^1]: Ibn Khaldūn, *Muqaddimah* 1:578–579.
+[^2]: Ibn Khaldūn, *Muqaddimah* 1:588, slutorden: den första versionen skrevs på fem månader och var färdig vid mitten av år 779 efter hijra, alltså i november 1377.
+[^3]: Ibn Khaldūn, *Muqaddimah* (*Tārīkh Ibn Khaldūn* 1:554–555), kapitlet om att språket är en förvärvad färdighet.
+[^4]: Ibn Khaldūn, *Muqaddimah* 1:401–403, kapitlet om hur hantverken slår rot i städerna.
+[^5]: Ibn Khaldūn, *Muqaddimah* 1:405, kapitlet om att den som behärskar ett hantverk sällan blir skicklig i ett till.
+[^6]: Ibn Khaldūn, *Muqaddimah* 1:574, kapitlet om hur poesi görs.
+[^7]: Ibn Khaldūn, *Muqaddimah* 1:537–540, kapitlet om barnens undervisning i olika länder.
+[^8]: Ibn Khaldūn, *Muqaddimah* 1:579–580.
+[^9]: Ibn Khaldūn, *Muqaddimah* 1:540–541, kapitlet om att stränghet skadar eleverna.
+[^10]: Ellen Key, *Lifslinjer*, tredje delen (Albert Bonniers förlag, 1906), s. 69–70.
+[^11]: Återgivet av al-Ājurrī, i al-Suyūṭī, *al-Itqān fī ʿUlūm al-Qurʾān* 1:367.
+[^12]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn* 1:440, avsnittet om *tadhakkur* och *tafakkur*.
+[^13]: Musnad Aḥmad, nr 21328; kortare i Sunan Ibn Mājah, nr 1350.
+[^14]: Koranen, al-Māʾidah 5:118.

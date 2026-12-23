@@ -5,7 +5,7 @@ description: "Under ramadan börjar fastan i gryningen och bryts vid solnedgång
 seoDescription: "Vad Koranen och hadith säger om ramadan, hur rättsskolorna skiljer sig, och hur svenska moskéer, domstolar och vård hanterar fastan."
 blurb: "I Gällivare kan det gå veckor mellan två solnedgångar. När bryter man då fastan?"
 publishedAt: "2026-07-31T00:00:00Z"
-updatedAt: "2026-11-07T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "ramadan"
   - "fasta islam"
@@ -23,17 +23,17 @@ about:
     - "https://www.wikidata.org/wiki/Q41067"
 faq:
   - q: "Varför börjar ramadan olika dagar i olika svenska moskéer?"
-    a: "Därför att månadens början fastställs på olika sätt. Vissa församlingar följer Saudiarabiens tillkännagivande, andra den turkiska religionsmyndighetens beräknade kalender, andra Marocko eller Europeiska fatwarådets förhandsbestämda datum. Skillnaden är juridisk och institutionell, inte astronomisk. Redan de klassiska juristerna var oense om en siktning på en plats binder muslimer på en annan."
+    a: "Därför att månadens början fastställs på olika sätt. Vissa församlingar följer Saudiarabiens tillkännagivande, andra den turkiska religionsmyndighetens beräknade kalender, andra Marocko eller Europeiska fatwarådets förhandsbestämda datum. Redan de tidiga juristerna var oense om huruvida en nymåne som har setts på en plats gäller också på en annan."
   - q: "Måste man fasta 22 timmar i Norrbotten?"
-    a: "Nej, inte enligt någon av de auktoriteter svenska muslimer i praktiken följer. Muslimska världsligans fiqhråd, vars zoner Europeiska fatwarådet har bekräftat, låter orter norr om 66:e breddgraden följa tiderna på 45:e breddgraden, och Sveriges imamråd lät i sin fatwa 2014 orter från Boden och norrut följa Malmös tidtabell. I praktiken förekommer fler lösningar."
+    a: "Nej. Sveriges imamråd lät 2014 orter från Boden och norrut följa Malmös tidtabell och rådde 2016 församlingarna att använda den turkiska kalendern, där fastedagen blir kortare. I praktiken förekommer fler lösningar."
   - q: "Vid vilken ålder blir fastan obligatorisk?"
-    a: "Vid puberteten, bulūgh, enligt samtliga rättsskolor – inte vid en fast ålder. Grunden är hadithen om att pennan är lyft från tre, däribland barnet tills det når puberteten. Barn uppmuntras traditionellt att fasta delar av dagar som vana, men den som inte har nått puberteten har ingen plikt att fasta."
+    a: "Vid puberteten, enligt alla fyra rättsskolorna. Många barn vill prova att fasta en del av dagen, men de är inte skyldiga att göra det."
   - q: "Får en arbetsgivare i Sverige förbjuda en anställd att fasta?"
-    a: "Nej. Religiös fasta omfattas av religionsfriheten i regeringsformen och Europakonventionen, och en arbetsgivare kan inte kräva att den avbryts. Arbetsgivaren behåller däremot arbetsledningsrätten och kan vid säkerhetsrisk omplacera eller bevilja ledighet. Europadomstolen har samtidigt slagit fast att artikel 9 inte i sig ger rätt till ledighet på religiösa högtider."
+    a: "Nej, fastan skyddas av religionsfriheten. Arbetsgivaren leder ändå arbetet och kan ge den som fastar andra uppgifter om det annars blir farligt. Rätt till ledighet på religiösa högtider följer inte av Europakonventionen."
   - q: "Bryter en astmainhalator eller en insulinspruta fastan?"
-    a: "Det beror på vilken sorts inhalator det är. Internationella islamiska fiqhakademien slog i Medina 2018 fast (resolution 219) att den vanliga sprejinhalatorn inte bryter fastan, medan nebulisator och inhalator med torrt pulver gör det, eftersom mängden som når magen är större. Näringsinjektioner, blodtransfusion och båda formerna av dialys bryter fastan. Insulin utan näringsinnehåll räknas av flertalet samtida lärda till samma kategori som andra icke-närande injektioner. Akademien rekommenderar uttryckligen att den som har obotlig njursvikt inte fastar."
+    a: "En vanlig sprejinhalator bryter inte fastan enligt Internationella islamiska fiqhakademien (2018), men det gör en nebulisator och en inhalator med pulver. Insulin bryter inte fastan enligt de flesta lärda i dag. Näringsdropp, blodtransfusion och dialys bryter den."
   - q: "Vad är Laylat al-Qadr och när infaller den?"
-    a: "Natten då Koranens uppenbarelse inleddes. Koranen kallar den bättre än tusen månader. Den är enligt haditherna en av de udda nätterna bland ramadans tio sista, men vilken av dem har avsiktligt lämnats oklart. Den 27:e natten är den vanligaste förmodan, men den är inte fastslagen."
+    a: "Natten då Koranen började uppenbaras. Enligt Koranen är den mer värd än tusen månader. Den är en av de udda nätterna bland ramadans tio sista, men ingen vet säkert vilken. Många håller den 27:e för den troligaste."
 sources:
   - name: "islam.se: Iftar- och suhūr-tider för svenska orter (egen beräkning)"
     url: "https://islam.se/bonetider/ramadan/"
@@ -41,8 +41,10 @@ sources:
     url: "https://quran.com/2/183-187?translations=48"
   - name: "Koranen 97 (al-Qadr)"
     url: "https://quran.com/97?translations=48"
-  - name: "al-Nawawī, al-Majmūʿ sharḥ al-Muhadhdhab (fastans regler, shafiitisk fiqh)"
+  - name: "al-Bukhārī, Sahīh, boken om fastan, nr 1903–2017"
   - name: "Ibn Qudāma, al-Mughnī (hanbalitisk fiqh, kitāb al-ṣiyām)"
+  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 22:272 och 23:112"
+  - name: "al-Ghazālī, Ihyāʾ ʿulūm al-dīn, boken om fastans hemligheter"
   - name: "al-Nawawi, al-Majmūʿ sharh al-Muhadhdhab 6:269 – rättsskolorna om den gravida och den ammande"
   - name: "Internationella islamiska fiqhakademien, resolution 219 (23/3), Medina 2018: vad som bryter fastan vid medicinsk behandling"
     url: "https://iifa-aifi.org/ar/33138.html"
@@ -50,8 +52,6 @@ sources:
     url: "https://www.islamiskaforbundet.se/fatwa-om-boenetiderna-och-fastan-i-nordiska-laender/"
   - name: "Större tydlighet om fasta i norr – Ibn Rushd studieförbund"
     url: "https://www.ibnrushd.se/storre-tydlighet-om-fasta-norr/"
-  - name: "Förvaltningsrätten i Malmö, mål 7680-19 (Bromölla kommun, bön på arbetstid)"
-    url: "https://www.domstol.se/nyheter/2020/09/forvaltningsratten-upphaver-bromolla-kommuns-beslut-om-forbud-mot-bon-pa-arbetstid/"
   - name: "Skola ber om ursäkt efter sms om att ramadan inte var tillåtet – SVT Nyheter"
     url: "https://www.svt.se/nyheter/lokalt/vastmanland/skola-ber-om-ursakt-efter-sms-om-att-ramadan-inte-var-tillatet"
   - name: "Interpellation 2024/25:472 Fasta för barn i skolan under ramadan – Sveriges riksdag"
@@ -60,18 +60,15 @@ sources:
     url: "https://lakartidningen.se/vetenskap/handlaggning-och-behandling-av-diabetes-under-ramadan/"
   - name: "Does fasting increase rates of trauma in Ramadan? En systematisk översikt, Heliyon 2024"
     url: "https://pubmed.ncbi.nlm.nih.gov/39290287/"
-  - name: "Campante & Yanagizawa-Drott, Does Religion Affect Economic Growth and Happiness? Evidence from Ramadan"
-    url: "https://www.nber.org/papers/w19768"
   - name: "Guide on Article 9 of the Convention – Europadomstolen (Kosteski mot Nordmakedonien)"
     url: "https://ks.echr.coe.int/documents/d/echr-ks/guide_art_9_eng"
   - name: "Islam och muslimer i Sverige – Forum för levande historia"
     url: "https://www.levandehistoria.se/for-skola/kompetensutveckling-for-dig-som-arbetar-med-utbildning/att-forebygga-och-motverka-islamofobi-i-skolan/stark-era-kunskaper/islam-och-muslimer-i-sverige"
-  - name: "Ramadan och Eid al-fitr 2024 – Svensk Handel"
-    url: "https://www.svenskhandel.se/rapporter/ramadan-och-eid-al-fitr-2024/"
   - name: "Morocco: End Police Actions Against Persons Accused of Breaking Ramadan Fast – Human Rights Watch"
     url: "https://www.hrw.org/news/2009/09/19/morocco-end-police-actions-against-persons-accused-breaking-ramadan-fast"
   - name: "Böndag – svenska Wikipedia"
     url: "https://sv.wikipedia.org/wiki/B%C3%B6ndag"
+  - name: "al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 2:290–291 (om månadens namn)"
 related:
   - "vad-ar-ramadan"
   - "islams-fem-pelare"
@@ -87,15 +84,21 @@ imageAlt: "Ett kök där fönstret är täckt med aluminiumfolie. En man lyfter 
 imageCaption: "Nära midnatt en sommar norr om polcirkeln, och solen är fortfarande uppe. De närmaste två decennierna infaller ramadan i Sverige i vinterhalvåret, när fastedagen är kortare här än i Mecka."
 ---
 
-**Ramadan** är den nionde månaden i den islamiska månkalendern. Under den avstår vuxna muslimer från mat, dryck och sexuellt umgänge från gryningen till solnedgången. Fastan är en av islams fem pelare, föreskriven i Koranens andra sura och bindande för världens omkring två miljarder muslimer.
+**Ramadan** är den nionde månaden i den muslimska kalendern och den månad då muslimer fastar. Från gryningen till solnedgången äter och dricker man inte, röker inte och har inte sex. Fastan är en av islams fem pelare. Namnet är släkt med ett ord för brännande hetta, eftersom månaden ska ha infallit mitt i sommaren när den fick sitt namn.[^1] Kalendern följer månen, och därför börjar ramadan omkring elva dagar tidigare varje år. År 2027 väntas månaden infalla mellan den 8 februari och den 8 mars.
 
-Av pelarna är fastan den mest detaljreglerade, och i detaljerna har rättsskolorna varit oense i tolv sekler. Det gäller när månaden börjar, när dygnet börjar och slutar, vem som är befriad, vad som bryter fastan, hur många *rakaʿāt* nattbönen omfattar och vilken natt som är Laylat al-Qadr. I varje enskild fråga finns flera hållningar, alla med textstöd och namngivna företrädare.
+I Sverige gör årstiden stor skillnad. I Stockholm varar fastan mindre än nio timmar i december men över nitton i juni. När ramadan infaller mitt i sommaren går solen inte ned alls norr om polcirkeln, och då måste man bestämma på något annat sätt när man får äta.
 
-Till detta kommer att Koranen låter himlen avgöra både när fastedygnet börjar och slutar och när månaden börjar. Man äter och dricker tills den vita strimman kan skiljas från den svarta, och man fastar när man ser nymånen. Båda reglerna förutsätter en himmel som ser ut ungefär som den över Hijaz, och det gör den inte i Sverige. Norr om polcirkeln finns under delar av sommaren varken gryning eller solnedgång, och i det svenska klimatet går nymånen i praktiken inte att se. De rättsliga frågorna blir därför tydligare i Sverige än nästan någon annanstans. Den svenska diskussionen har lett till konkreta beslut, och i dag kan det i en och samma stad finnas flera tidtabeller för fastan.
+## Hur en dag i ramadan går till
 
-## Vad ordet ramadan betyder: den brännheta sanden
+Man stiger upp före gryningen och äter *suhur*, en måltid som Muhammed uppmanade alla att inte hoppa över.[^2] Man slutar äta och dricka när tiden för gryningsbönen, *fajr*, är inne. Vid solnedgången, *maghrib*, bryter man fastan med *iftar*, efter Muhammeds exempel gärna med dadlar och vatten. På kvällen samlas många i moskén till *tarawih*, en bön som bara hör till ramadan.
 
-Ordet *ramadān* kommer av roten r-m-d, som har att göra med stark hetta, förbränd mark och solstekta stenar. *Al-Ramdāʾ* är den brännheta sanden. Månaden fick sitt namn i förislamisk tid, då den arabiska kalendern ännu justerades mot solåret och månaden därför inföll under sommarhettan. När Koranen förbjöd bruket att skjuta in skottmånader, *al-nasīʾ*, och kallade det ett tillägg till otron, blev kalendern en ren månkalender. Sedan dess vandrar ramadan varje år elva dagar bakåt genom solåret.
+Man ska också ha bestämt sig för att fasta. Enligt shafiiter och hanbaliter ska beslutet fattas på nytt varje natt, medan malikiterna nöjer sig med ett för hela månaden. Hanafiterna godtar att den som har försovit sig bestämmer sig på förmiddagen.
+
+Fastans gränser anges i Koranen:
+
+> ni får äta och dricka till dess den vita strimman av gryningsljuset kan urskiljas mot nattens mörker. Återuppta då fastan och håll den tills natten faller på.[^3]
+
+På arabiska talar versen om en vit och en svart tråd. Adi ibn Hatim, som nyligen hade blivit muslim, tog det bokstavligt. Han lade ett vitt och ett svart rep under kudden och tittade på dem under natten, men i mörkret såg de likadana ut. På morgonen gick han till Muhammed, som förklarade att det var nattens mörker och dagens ljus som avsågs.[^4]
 
 ```chart
 type: line
@@ -103,7 +106,7 @@ unit: timmar
 caption: Fastedygnets längd i Stockholm den femtonde i varje månad, räknat från fajr till maghrib.
 source: islam.se, iftar- och suhūr-tider för svenska orter, egen beräkning 2027
 sourceUrl: https://islam.se/bonetider/ramadan/
-note: Samma stad, samma regel, tio timmars skillnad. Vilken av kurvans punkter en fastande möter avgörs av var i solåret ramadan råkar ligga det året, och ingenting annat.
+note: Ramadan flyttar sig omkring elva dagar bakåt varje år och hinner på drygt trettio år infalla under alla årstider.
 data:
   Januari: 9,3
   Februari: 11,4
@@ -119,59 +122,57 @@ data:
   December: 8,7
 ```
 
-Fastan heter på arabiska *sawm* eller *siyām*, av en rot som betyder att hålla inne, avstå och hålla stilla. Grundbetydelsen är vidare än att avstå från mat: en häst som står stilla kallas *sāʾim*, och den *sawm* som Maria i sura 19 har lovat den Nåderike gäller tystnad, inte hunger. Som rättslig term är ordet snävare och betyder att med avsikt avstå från det som bryter fastan, från gryning till solnedgång.
+Det räcker inte med att vara hungrig. Om man inte slutar ljuga, sade Muhammed, har Gud inget behov av att man avstår från mat och dryck.[^5] Al-Ghazali skrev på 1000-talet att de flesta fastar med magen, medan andra också låter ögonen, öronen, tungan och händerna fasta.[^6]
 
-Några termer återkommer i varje diskussion om fastan. *Niyya* är avsikten, som ska finnas för varje fastedag. *Suhūr* är måltiden före gryningen, *iftār* den som bryter fastan. *Imsāk* är avhållsamheten som sådan och, i vissa kalendrar, en säkerhetsmarginal före den egentliga gryningen. *Qadāʾ* är att ta igen missade dagar, *fidya* den kompensation i mat som ges av den som aldrig kan ta igen dem, och *kaffāra* den tyngre gottgörelse som krävs av den som medvetet har brutit fastan. *Iʿtikāf* är att dra sig tillbaka i moskén, traditionellt under månadens sista tio dagar. *Tarāwīh* är nattbönen under ramadan, och *laylat al-qadr* den natt som teologiskt är månadens viktigaste.
+## När börjar ramadan i Sverige?
 
-## Fastans fem verser i al-Baqara
+"Fasta när ni ser den och bryt fastan när ni ser den", sade Muhammed om nymånen. Är himlen för molnig ska den månad som pågår räknas till trettio dagar.[^7] I Sverige är det ofta molnigt på vintern, och de flesta församlingar tittar inte själva efter månen. En del väntar på att myndigheterna i Saudiarabien eller Marocko ska meddela att nymånen har setts. Andra följer en kalender som är uträknad i förväg, till exempel den turkiska religionsmyndighetens eller Europeiska fatwarådets. Därför kan muslimer i samma stad börja fasta på olika dagar.
 
-Föreskriften står i sura al-Baqara, i en passage om fem verser som är fastans hela grund i Koranen. Den inleds med en plikt och en jämförelse:
+Redan de tidiga juristerna var oense om huruvida det räcker att nymånen har setts på en annan plats. På den tiden hann nyheten sällan fram före gryningen. I dag når beskedet från Mecka hela världen samma kväll.
 
-> TROENDE! Det är en plikt för er att fasta, liksom det var en plikt för dem som levde före er – kanske skall ni frukta Gud.[^1]
+## Vem behöver inte fasta?
 
-De klassiska korankommentatorerna förstår "dem som levde före er" som bokens folk, judar och kristna.[^2] Versen ger fastan ett syfte som inte är fysiologiskt: *laʿallakum tattaqūn*, kanske skall ni frukta Gud. Nästa vers begränsar den till ett antal dagar och gör samtidigt de första undantagen, för den sjuke, den resande och den som förmår ge en nödställd att äta.[^3]
+Plikten gäller vuxna, friska muslimer. Barn behöver inte fasta. Många vill ändå prova en halv dag eller några dagar, men plikten börjar med puberteten.[^8] Den gräns på nio år för flickor som har nämnts i svensk debatt kommer från shiitisk rätt.[^9]
 
-Månaden nämns vid namn en enda gång i Koranen, i den vers som också anger fastans mest citerade rättsprincip:
+Den som är sjuk eller på resa får vänta, och Koranen säger varför:
 
-> För att ge människorna vägledning [inleddes] i månaden Ramadan uppenbarelsen av Koranen i vilken vägledningen klargörs och en måttstock ges med vilken rätt kan mätas och skiljas från orätt. Den av er som ser månens nytändning skall fasta månaden ut. Men den som är sjuk eller [stadd] på resa [skall fasta därefter] under motsvarande antal dagar. Gud vill göra det lätt – inte tungt – för er.[^4]
+> Men den som är sjuk eller [stadd] på resa [skall fasta därefter] under motsvarande antal dagar. Gud vill göra det lätt – inte tungt – för er.[^10]
 
-Orden om att Gud vill göra det lätt, *yurīd Allāh bikum al-yusr*, är det centrala argumentet i praktiskt taget varje modern fatwa om dispens, medicinsk behandling och nordliga breddgrader. Två verser senare anges dygnets gränser efter vad ögat ser:
+En kvinna som har mens eller nyss har fött barn ska inte fasta. Hon tar igen dagarna senare.[^11] En kvinna [som är gravid eller ammar](/svar/maste-gravida-fasta/) får låta bli om hon är rädd för sin egen eller barnets hälsa, men hon ska ta igen dagarna. Skolorna är oense om huruvida hon dessutom ska ge mat åt en fattig för varje dag. Hanafiterna säger nej, malikiterna kräver det bara av den som ammar, och shafiiter och hanbaliter kräver det om det var för barnets skull hon avstod.[^12]
 
-> ni får äta och dricka till dess den vita strimman av gryningsljuset kan urskiljas mot nattens mörker. Återuppta då fastan och håll den tills natten faller på.[^5]
+Den som är för gammal för att orka eller har en sjukdom som inte går över behöver inte fasta alls. I stället ger man en fattig mat för varje dag, vilket kallas *fidya*.
 
-Mellan de rättsliga verserna står en av Koranens mest citerade rader om bön: när tjänarna frågar om Gud, är han nära och besvarar den bedjandes bön.[^6] Att den står mitt i passagen om fastan är grunden till att månaden så starkt förknippas med *duʿāʾ*. Månadens teologiska höjdpunkt har en egen sura, där natten då uppenbarelsen inleddes sägs vara mer värd än tusen månader, en natt av frid till dess dagen gryr.[^7]
+## Vad bryter fastan?
 
-Haditherna fastställer det som Koranen lämnar öppet. Månadens början knyts till siktningen av nymånen: fasta när ni ser den och bryt fastan när ni ser den, och är den skymd för er, fullborda trettio dagar av shaʿbān.[^8] Laylat al-Qadr förläggs till en av de udda nätterna bland de tio sista.[^9] Måltiden före gryningen förklaras välsignad, och för den obligatoriska fastan ska avsikten ha fattats innan gryningen bryter in.[^10] Den som glömmer sig och äter under fastan har enligt en hadith hos al-Bukhārī och Muslim fått maten av Gud och ska fullfölja dagen.[^11] En annan hadith, som ofta citeras i svenska predikningar, säger att Gud inte har något behov av att någon avstår från mat och dryck om han inte också avstår från falskt tal och från att handla därefter.[^12]
+Fastan bryts om man med flit äter, dricker eller har samlag. Den som äter av glömska har däremot fått maten av Gud, sade Muhammed, och fortsätter att fasta resten av dagen.[^13]
 
-## Juristerna om avsikten, niyya, och fastans villkor
+Internationella islamiska fiqhakademien gick 2018 igenom vilka moderna läkemedel och behandlingar som bryter fastan. En vanlig sprejinhalator bryter enligt akademien inte fastan, men det gör en nebulisator och en inhalator med pulver, eftersom mer av medicinen når magen. Näringsdropp, blodtransfusion och dialys bryter den också. Människor med obotlig njursvikt får rådet att inte fasta.[^14] Insulin bryter inte fastan enligt de flesta lärda i dag.
 
-Oenigheten börjar redan vid avsikten. Shafiiter och hanbaliter kräver att *niyya* förnyas varje natt före gryningen för varje obligatorisk fastedag. Malikiterna godtar en enda avsikt för hela månaden, eftersom fastan i deras ögon är en sammanhängande handling. Hanafiterna intar en mellanställning och tillåter att avsikten att fasta under ramadan fattas ända fram till strax före middagstid, eftersom månaden i sig är entydigt bestämd. Skillnaden märks hos den som vaknar sent och först vid frukostbordet bestämmer sig för att inte äta.
+En missad dag tar man igen efter ramadan. Den som har brutit fastan med flit genom samlag måste dessutom fasta två månader i följd eller, om det är omöjligt, ge mat åt sextio fattiga. Hanafiter och malikiter kräver detsamma av den som har ätit med flit.[^15] Regeln går tillbaka på en man som kom till Muhammed och sade att det var ute med honom. Han hade legat med sin hustru under fastan. Muhammed frågade om han kunde frige en slav, fasta två månader i följd eller mätta sextio fattiga. Mannen kunde inget av det. Muhammed gav honom då en korg dadlar att skänka bort. "Till någon som är fattigare än jag?" undrade mannen, för en fattigare familj än hans fanns inte i Medina. Muhammed skrattade så att tänderna syntes och bad honom ta hem dadlarna till de sina.[^16]
 
-Al-Nawawī redovisar i *al-Majmūʿ* den shafiitiska hållningen att *kaffāra* endast krävs efter samlag under fastedagen. Gottgörelsen består i att frige en slav, om det inte går i att fasta två månader i följd och i sista hand i att ge sextio behövande mat, en skala som Koranen anger i ett helt annat sammanhang. Hanafiter och malikiter kräver *kaffāra* också av den som avsiktligt äter eller dricker.[^13] Ibn Qudāma går i *al-Mughnī* igenom den hanbalitiska diskussionen om vad som räknas som att föra något in i kroppen och skiljer noggrant mellan det avsiktliga och det oavsiktliga, en skillnad som blir avgörande när samma resonemang åtta sekler senare tillämpas på inhalatorer och dialys.
+Att bryta fastan är en sak mellan människan och Gud, och Koranen nämner inget straff för det. Domare kunde förr ändå straffa den som åt helt öppet. I Marocko och i delar av Malaysia står det i dag i lagen att muslimer kan bötfällas eller fängslas för det.[^17]
 
-I praktiken märks skillnaderna tydligast för gravida och ammande. Al-Nawawi sammanställer skolornas ståndpunkter i *al-Majmūʿ*. Malikiterna kräver *fidya* av den ammande men inte av den gravida. Hanbaliter och shafiiter kräver *fidya* endast om kvinnan fruktar för barnet. Fruktar hon också för sig själv räcker det med *qadāʾ*. Hanafiterna kräver ingen *fidya* alls, bara att dagarna tas igen.[^14] Skolorna är också oense om *imsāk*, i det här fallet om den vars hinder upphör mitt på dagen ska avstå från mat och dryck resten av dagen. Hanbaliter och hanafiter anser att det är obligatoriskt, shafiiter att det är rekommenderat och malikiter att det är varken det ena eller det andra.
+## Nätterna i ramadan
 
-Den som är på resa tycks enligt Koranen kunna välja, medan haditherna drar åt olika håll. Flertalet lärda anser att den resande får välja, med hänvisning till att Profeten både fastade och avstod på resa. Zahiriterna anser att man måste avstå på en resa som når upp till det juridiska avståndet, och att en fasta som ändå hålls då inte räknas.
+Bönen räknas i *rakat*, böneenheter. I många moskéer omfattar tarawih tjugo sådana, i andra åtta. Muhammeds hustru Aisha berättade att han själv bad elva eller tretton böneenheter under en natt, men de var långa. När Umar som kalif samlade alla bakom en och samma böneledare blev det i stället tjugo böneenheter, och de var kortare. Ibn Taymiyya ansåg att båda sätten är rätt och att antalet beror på hur länge de som ber orkar stå. Muhammed fastställde aldrig något bestämt antal, påpekade han.[^18]
 
-Också om nattbönen har de lärda olika meningar. Ibn Taymiyya redovisar tre bruk: tjugo, trettiosex eller fyrtio, och elva eller åtta *rakaʿāt*. Han förklarar dem alla giltiga, eftersom både den som ber långa böner med få böjningar och den som ber korta med många gör rätt. Vilket som är bäst beror på hur mycket de bedjande orkar.[^15] Eftersom Ubayy ibn Kaʿb ledde följeslagarna i tjugo under ʿUmars kalifat utan att någon invände, godtar de fyra skolorna traditionellt tjugo. Al-Albānī hävdade på 1900-talet att fler än elva är en otillåten nyhet. Båda uppfattningarna finns i svenska moskéer, ibland i samma stad.
+En av de sista nätterna är viktigare än de andra. Då började Koranen uppenbaras, och den natten är enligt sura 97 "mera värd än tusen månader".[^19] På arabiska heter den *Laylat al-Qadr*, i Bernströms översättning Allmaktens Natt. Ingen vet säkert vilken den är. Muhammed berättade att han hade fått veta vilken natt det var men sedan glömt det. Man ska söka den, sade han, bland de udda nätterna av de tio sista.[^20] Många håller den 27:e för den troligaste. En del tillbringar de sista tio dygnen i moskén, vilket kallas *iʿtikaf*.
 
-## Fastans historia: ashura, Medina och böneriktningens vändning
+När nästa nymåne syns är månaden slut, och då firar man [eid al-fitr](/svar/eid-al-fitr-och-eid-al-adha/).
 
-Fastan föreskrevs enligt den traditionella kronologin under det andra året efter utvandringen till Medina, kort efter att böneriktningen hade vänts från Jerusalem mot Kaba. Före det hade muslimerna enligt flera överleveranser fastat den tionde dagen i månaden muharram, ʿāshūrāʾ, en dag som också judarna i staden höll. Det ger Koranens formulering om "dem som levde före er" ett konkret sammanhang. När ramadanfastan föreskrevs blev fastan på ʿāshūrāʾ frivillig.
+## Varför muslimer fastar
 
-Judendomens Yom Kippur är en enda dygnslång fasta om året, utan mat och dryck, med grund i Tredje Mosebok.[^16] Den kristna fastan före påsk omfattar fyrtio dagar men innebär i regel avhållsamhet från vissa födoämnen, inte från all mat och dryck under dagtid, och dess innebörd varierar starkt mellan kyrkorna. Ramadan skiljer sig från båda genom att fastan varar en hel månad och är fullständig varje dag. Därför väcker den rättsliga frågor som de två andra aldrig ger upphov till.
+Fastan föreskrevs andra året efter utvandringen till Medina, alltså omkring 624. Tidigare hade muslimerna fastat på ashura, den tionde i månaden muharram, liksom judarna i staden.[^21] Koranen påminner muslimerna om att också andra före dem har fastat:
 
-Fastan var aldrig tänkt som en tid av tillbakadragenhet från världen, vilket senare tiders fromhetslitteratur ibland har glömt. Det andra året efter utvandringen stod slaget vid Badr under ramadan, och år 8 intogs Mecka under samma månad. Al-Ghazālī lägger däremot tyngdpunkten på det inre och delar i *Ihyāʾ ʿulūm al-dīn* fastan i tre grader. Mängdens fasta gäller magen och könet. De utvaldas fasta omfattar också öga, öra, tunga och hand. De främsta bland de utvalda fastar med hjärtat, från allt utom Gud. Uppdelningen hör till det mest citerade som har skrivits om månadens inre innebörd. Den har också en polemisk udd, eftersom den som bara avstår från mat enligt Ghazālī har fullgjort sin plikt men knappast mer. Han skrev detta sedan han själv hade lämnat sin lärostol i Bagdad och levt flera år i tillbakadragenhet.
+> TROENDE! Det är en plikt för er att fasta, liksom det var en plikt för dem som levde före er – kanske skall ni frukta Gud.[^22]
 
-Rättsligt var fastan under de klassiska seklen i första hand en fråga om plikt och gottgörelse. Den klassiska rätten känner inget *hadd*-straff för att bryta fastan, och *kaffāra* är en gottgörelse inför Gud. Däremot erkände de klassiska juristerna *taʿzīr*, straff som domaren eller härskaren utdömer efter eget skön, och att bryta fastan offentligt hörde till det som kunde bestraffas på det sättet. De moderna strafflagsparagrafer som kriminaliserar handlingen har ändå en annan karaktär. Artikel 222 i Marockos strafflag föreskriver fängelse i en till sex månader för den som är känd som muslim och öppet bryter fastan. Marockanska kritiker, bland dem Ahmed Assid, hävdar att paragrafen har sitt ursprung i det franska protektoratet och ursprungligen riktades mot bosättare som åt offentligt. Den uppgiften är omtvistad och stöds inte av den människorättsrapportering som dokumenterar hur paragrafen tillämpas.[^17] Frågan om vad staten får framtvinga har i hög grad kommit med 1900-talets nationalstat, oavsett hur artikel 222 en gång kom till.
+"De som levde före er" är enligt kommentatorerna judar och kristna. Judar fastar ett helt dygn på Yom Kippur, och kristna har fastan före påsk, då man brukar avstå från viss mat.
 
-Nymånefrågan politiserades under samma århundrade. När telegrafen och senare radion gjorde det möjligt att omedelbart sprida ett tillkännagivande från Mecka blev den klassiska oenigheten om *ikhtilāf al-matāliʿ*, om en siktning på en plats binder muslimer på en annan, plötsligt en praktisk fråga. Den som följer Saudiarabiens tillkännagivande kan stödja sig på klassiska auktoriteter, liksom den som följer sitt eget lands religionsmyndighet eller en beräknad kalender, och skillnaden syns varje år som olika första fastedag i samma stad.
+Meningen med fastan är enligt versens sista ord att frukta Gud. Det arabiska ordet är *taqwa*, som betyder ungefär att leva med Gud i tankarna. Ingen annan än Gud märker om man i smyg dricker ett glas vatten i köket.
 
-## Ramadan i Sverige
+## Fasta när solen inte går ned
 
-Hur många i Sverige som fastar är oklart, och de siffror som finns mäter helt olika saker. Pew Research Center uppskattar antalet personer med muslimsk bakgrund till omkring en miljon. De statsbidragsberättigade muslimska riksorganisationerna hade drygt 200 000 medlemmar 2021 enligt Myndigheten för stöd till trossamfund. SOM-institutets undersökningar ger den snävaste siffran: omkring 90 000 personer är både medlemmar i en muslimsk församling och har besökt en moské under det gångna året.[^18] Svensk Handel lät i februari 2024 fråga tusen svenskar, och åtta procent svarade att de avsåg att delta i ramadan och nio procent att de skulle fira eid al-fitr. Källorna reserverar sig själva för att allt beror på hur muslim definieras. Åtta procent ligger dessutom i överkant av alla uppskattningar av hur stor andel av befolkningen som är muslimer, och skulle betyda att i stort sett alla med muslimsk bakgrund i landet deltar. Någon undersökning som direkt mäter hur många som faktiskt fastar hela månaden finns inte.[^19]
-
-Den särskilt svenska frågan gäller dygnet. I Gällivare, tio mil norr om polcirkeln, var solen under vissa år mellan 2012 och 2020 nere bara mellan 23.40 och 01.20, vilket lämnade knappt två timmar för mat och dryck. Middagen fick ätas strax efter midnatt, och frukosten skulle hinnas med före två. Andra år hade fastan varat i tjugotvå timmar om den hade räknats efter solen.[^20]
+I Gällivare, norr om polcirkeln, var solen vissa ramadannätter på 2010-talet nere bara mellan 23.40 och 01.20. På knappt två timmar skulle man hinna äta både iftar och suhur.[^23] Andra nätter gick solen inte ned alls.
 
 ```chart
 type: bars
@@ -179,7 +180,7 @@ unit: timmar
 caption: Fastedygnets längd från fajr till maghrib vid midsommar, räknat efter solen.
 source: islam.se, iftar- och suhūr-tider för svenska orter, egen beräkning för midsommardagen 2027
 sourceUrl: https://islam.se/bonetider/ramadan/
-note: Ramadan vandrar genom solåret och inföll senast vid midsommar 2016. Norr om polcirkeln har beräkningen ingen lösning – solen sjunker aldrig tillräckligt djupt för att gryningen ska infalla – och de orterna står därför tomma. Det är inte ett fel i tabellen utan själva saken.
+note: Ramadan inföll senast vid midsommar 2016. För Gällivare och Kiruna går det inte att räkna ut någon tid, eftersom solen inte går ned där vid midsommar.
 data:
   Luleå: 23,2
   Umeå: 21,3
@@ -191,76 +192,50 @@ data:
   Kiruna: -
 ```
 
-Muslimska världsligans fiqhråd delade 1986 in breddgraderna från den 45:e och uppåt i tre zoner, och Europeiska fatwarådet har bekräftat indelningen. Sveriges imamråd tillämpade den i en fatwa 2014. I zon 2, från Trelleborg till Boden, får ishāʾ och fajr enligt den arabiska texten räknas efter breddgrad 45 när tecknen saknas, och från Boden och norrut får man följa Malmös tidtabell för maghrib, ishāʾ, fajr och fastan.[^21]
+Sveriges imamråd gav 2014 ut en fatwa om saken. Den bygger på en modell från Muslimska världsligan, som delar in jordklotet i zoner. Under en del av sommaren blir natten aldrig helt mörk. Då får orter söder om Boden räkna ut tiderna för nattbön och gryning efter 45:e breddgraden, som går genom norra Italien. Från Boden och norrut får man följa Malmös tidtabell.[^24] Två år senare rådde imamrådet i stället församlingarna att följa den turkiska kalendern, där gryningen kommer senare och fastedagen blir kortare.[^25] I Norrland följer församlingarna olika tabeller. Det förekommer att man använder Malmös tider, Stockholms, Istanbuls eller Meckas. På islam.se finns [tider för iftar och suhur](/bonetider/ramadan/) på varje ort.
 
-Enligt Ibn Rushd studieförbund beslutade Sveriges imamråd dock i maj 2016, med Stockholmsmoskéns imam Mahmoud Khalfi som ordförande, att i stället följa den turkiska hanafitiska kalendern, som lägger gryningen senare och därmed i praktiken förkortar fastedagen.[^22] Hur länge beslutet har följts framgår inte av tillgängliga källor. Khalfi har dessutom medverkat i båda processerna, så gränsen mellan två rivaliserande läger är inte så tydlig som den ibland framställs. Att praxis varierar är däremot väl dokumenterat. I Norrland förekommer minst sju parallella lösningar: saudisk tidtabell, Istanbultidtabell, Stockholmstider, lokala tider, naturligt dagsljus, zonmodellen och Meckas tider. Någon allmän regel finns fortfarande inte. Vad den astronomiska beräkningen ger, ort för ort, står i [iftar- och suhūr-tiderna för svenska orter](/bonetider/ramadan/); vilken tidtabell en församling följer är en annan fråga.
+De närmaste tio åren infaller ramadan i Sverige under höst och vinter, och då är fastan kortare i Kiruna än i Mecka.
 
-De svenska källorna säger påfallande lite om hur gravida, ammande och menstruerande kvinnor faktiskt gör. De klassiska ståndpunkterna refereras i moskéernas vägledning, men någon anvisning från svensk mödravård eller svenska barnmorskor om fasta under graviditet har inte gått att finna, och kvinnornas egna avvägningar är inte dokumenterade i något av underlagen till den här artikeln. Det är märkligt, eftersom debatten utifrån så ofta förs med kön som utgångspunkt.
+## Skolan, arbetet och vården
 
-Sverige har inga särskilda lagregler om fasta. Skolverkets besked är att "det finns inga regleringar kring fasta i skollagen och Skolverket har inte heller meddelat några särskilda riktlinjer kring fasta".[^23] Frågan har ställts i riksdagen minst fem gånger sedan 2021, senast genom Rashid Farivars interpellation i mars 2025, och regeringen har varje gång hänvisat till de lagar som redan finns, skollagen, diskrimineringslagen och socialtjänstlagen, och till skolpersonalens skyldighet att göra en anmälan om ett barn far illa.[^24] I arbetslivet är utgångspunkten att religiös fasta är grundlagsskyddad och att en arbetsgivare inte kan kräva att den avbryts. Arbetsgivaren kan däremot omplacera eller bevilja ledighet och, vid påtaglig säkerhetsfara, hålla inne lönen.[^25] Något prejudikat från Arbetsdomstolen om just ramadanfasta finns inte. Närmast kommer Förvaltningsrätten i Malmö, som i mål 7680-19 upphävde Bromölla kommuns generella förbud mot bön på arbetstid. Religionsfriheten ger inte en anställd rätt att låta bli sina arbetsuppgifter, men en kommun måste pröva det enskilda fallet och får inte förbjuda religionsutövning generellt.[^26] Europadomstolen har samtidigt i Kosteski mot Nordmakedonien slagit fast att artikel 9 i Europakonventionen inte som sådan ger en arbetstagare rätt till ledighet på religiösa högtider.[^27]
+Hur många som fastar i Sverige vet ingen. Omkring en miljon människor har muslimsk bakgrund enligt Pew Research Center, men bara omkring 90 000 är medlemmar i en församling och har besökt en moské under det senaste året.[^26]
 
-Den mest konkreta vägledningen finns i vården. Wathik Alsalim vid Skånes universitetssjukhus konstaterar i Läkartidningen att svenska riktlinjer fortfarande är begränsade och återger den internationella diabetesfederationens indelning i fyra risknivåer. Till den högsta räknas personer med typ 1-diabetes, gravida med diabetes, personer med uttalade komplikationer och personer över 75 år, som alla bör avrådas bestämt från att fasta.[^28] Omkring 43 procent av dem som har typ 1-diabetes fastar ändå minst femton dagar. Alsalim påpekar samtidigt att de religiösa bestämmelserna om fastan inte ingår i läkarens arbetsuppgifter.
+**Skolan.** Skollagen säger ingenting om fasta, och Skolverket har inga riktlinjer.[^27] Regeringen har svarat på flera frågor om saken i riksdagen och varje gång hänvisat till de lagar som redan finns, också till skolans skyldighet att göra en anmälan om ett barn far illa.[^28]
 
-I den svenska vägledningen saknas den bredare forskningen om periodisk fasta. Där är resultaten om effekterna på ämnesomsättning, hjärta och kärl blandade och inte entydigt varnande, och riskindelningen ger därför ensam en skev bild av forskningsläget. Inte heller ätstörningar tas upp.
+**Arbetet.** En arbetsgivare får inte förbjuda någon att fasta, för fastan skyddas av religionsfriheten. Arbetsgivaren leder ändå arbetet och kan ge den som fastar andra uppgifter eller ledigt om det annars blir farligt. Är faran påtaglig kan arbetsgivaren också hålla inne lönen.[^29] Rätt till ledighet på religiösa högtider följer inte av Europakonventionen, enligt Europadomstolen.[^30]
 
-## När svenska kungar utlyste fastedagar
-
-Sverige har en egen fastehistoria, som skiljer sig från den islamiska på nästan varje väsentlig punkt. Landet hade faste- och botdagar som påbjöds av staten ända in på 1900-talet. Magnus Ladulås påbjöd allmän fasta och bot 1280 och 1289 under farsoter. Gustav Vasa utlyste 1544 åtta bönedagar i följd mot missväxt och landsplågor och fastställde därefter fyra årliga. År 1676 lades fyra stora böndagar fast, till en början på fredagar, från 1773 på lördagar och från 1807 på söndagar. Den sista försvann ur almanackan 1984, sedan de hade avskaffats i 1983 års evangeliebok.[^29] Böndagarna utlystes genom kungligt böndagsplakat, det vill säga av statsmakten och inte av kyrkan ensam. Den ordningen har ingen motsvarighet i den islamiska rätten, där fastan är en plikt för den enskilde och inte utlyses av någon furste.
-
-Reformationen avvisade tanken att fastan är en förtjänstfull gärning inför Gud. Enligt den lutherska bekännelsen blir människan rättfärdig genom tron allena, och fastan är bara en yttre ordning för att tukta kroppen, som var och en kan använda efter behov. Svensk luthersk teologi tog uttryckligen bort den funktion som fastan har i islam, där den är en föreskriven handling som utförs därför att den är befalld och som räknas inför Gud. Böndagarna var därför ingen svensk parallell till ramadan.
-
-I svensk litteratur återkommer hungern som en fråga om kunskap och värde. Ellen Key skriver i *Lifslinjer* att törsten efter sanning och skönhet vaknar först när hungern är någorlunda stillad, tvärt emot vad den asketiska traditionen menar.[^30] Karin Boye vänder på det i *Astarte*, där den yttersta makten, makten att ge tingen värde, sägs vara hungerns.[^31] Ingen av dem skriver om religiös fasta.
-
-## Invändningar mot fastan
-
-Rashid Farivar och Sara Gille har i Bulletin hävdat att fastan skadar barns hälsa och skolresultat, att elever har svimmat under skoldagen och att flickor drabbas hårdare eftersom fastan blir obligatorisk vid nio års ålder för dem mot femton för pojkar.[^32] Invändningen är befogad i den mån den beskriver socialt tryck på barn som inte har nått puberteten. Sådant förekommer, och den svenska skolan har ingen vägledning att luta sig mot. Men artikeln hänvisar till "många muslimska teologer" och "olika forskningsrapporter" utan en enda källhänvisning. Åldersuppgiften är inte påhittad, men den kommer från tolvshiitisk rätt, där plikten inträder vid nio fullbordade månår för flickor och femton för pojkar. Rättsskolorna knyter plikten till puberteten, *bulūgh*, med hadithen om att pennan är lyft från tre som klassisk grund.[^33] Eftersom flickor i genomsnitt når puberteten tidigare än pojkar uppstår även då en könsskillnad i praktiken, men den följer av biologin och inte av en fast åldersgräns. Felet i invändningen är att en shiitisk regel presenteras som islams.
-
-Invändningen om olycksrisk har bättre empiriskt stöd. En systematisk översikt i Heliyon 2024 med sjutton studier och närmare en miljon personer fann att sex av nio studier om trafikolyckor rapporterade en högre olycksfrekvens under ramadan, och att både trafikolyckor och arbetsplatsskador är som vanligast kring solnedgången, när fastan bryts.[^34] Författarna uppger själva att risken för snedvridning är hög och evidensnivån låg, och studierna är nästan uteslutande gjorda utanför Europa. Resultatet pekar ändå på att det är tiden strax före iftār som är riskabel, inte fastedagen som helhet.
-
-En invändning som sällan förs fram i den svenska debatten gäller ätstörningar. En månad då ätandet styrs av regler och alla märker vem som äter och när är en känd risk för den som har eller har haft en ätstörning. Frågan tas inte upp i någon av de svenska vägledningar som finns, varken de medicinska eller de religiösa.
-
-Den ekonomiska invändningen är den mest citerade, men underlaget är inte entydigt. Filipe Campante och David Yanagizawa-Drott utnyttjade i Quarterly Journal of Economics 2015 att fastan blir olika lång på olika breddgrader när ramadan vandrar genom året. De fann att längre fasta sänker den ekonomiska tillväxten i muslimska länder och samtidigt höjer det självupplevda välbefinnandet bland muslimer.[^35] Enligt författarna beror det inte främst på att fastan direkt sänker produktiviteten, utan på att människor prioriterar om mellan arbete och religion, med följder också utanför månaden.
-
-I vissa länder är det straffbart att bryta fastan offentligt. Malaysiska delstater bötfäller muslimer som äter offentligt under fastetid med upp till 1 000 ringgit, och Malacka registrerade nära hundra gripanden 2023 mot 41 året innan.[^36] I Marocko föreskriver artikel 222 fängelse.[^37] Den klassiska rätten känner däremot inget *hadd*-straff för att bryta fastan. Den föreskrivna påföljden är *qadāʾ* och i grova fall *kaffāra*, båda handlingar som den enskilde utför inför Gud. Visserligen kunde offentliga brott mot fastan straffas genom *taʿzīr*, och dagens paragrafer går därför inte att helt frikoppla från traditionen. Men *taʿzīr* utdömdes lokalt och efter eget skön, medan de moderna paragraferna är generella och nationella och har fasta straffskalor.
-
-Två missförstånd om fastan är vanliga. Det ena är att den skulle innebära svält. I regel äter den fastande två måltider per dygn, och för kroppen är vätska och sömn en större fråga än kalorier. Det andra är att ramadan alltid skulle infalla vid samma tid på året. Med månkalendern flyttar sig månaden elva dagar per år, och därför hinner en svensk muslim under en livstid fasta både under korta decemberdagar och under junidygn då natten aldrig blir mörk.
+**Vården.** Vid diabetes ska man tala med sin läkare i god tid före ramadan. Internationella riktlinjer avråder bestämt den som har typ 1-diabetes, diabetes under graviditet eller svåra komplikationer från att fasta, liksom alla diabetiker över 75 år. Många fastar ändå. I internationella undersökningar har omkring 43 procent av dem med typ 1-diabetes fastat minst femton dagar.[^31] För den som har haft en ätstörning kan en månad då alla ser vem som äter vara svår.
 
 ---
 
-[^1]: Koranen, al-Baqara 2:183.
-[^2]: Se al-Tabarī, *Jāmiʿ al-bayān*, samt Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿazīm*, till 2:183.
-[^3]: Koranen, al-Baqara 2:184.
-[^4]: Koranen, al-Baqara 2:185.
-[^5]: Koranen, al-Baqara 2:187.
-[^6]: Koranen, al-Baqara 2:186.
-[^7]: Koranen, al-Qadr 97:1–5. Knut Bernström översätter *laylat al-qadr* som "Allmaktens Natt".
-[^8]: al-Bukhārī, *Sahīh*, nr 1909; Muslim, *Sahīh*, nr 1081.
-[^9]: al-Bukhārī, *Sahīh*, nr 2017.
-[^10]: al-Bukhārī, *Sahīh*, nr 1923 (om *suhūr*); Abū Dāwūd, *Sunan*, nr 2454, och al-Nasāʾī, nr 2331 (om avsikten före gryningen).
-[^11]: al-Bukhārī, *Sahīh*, nr 1933; Muslim, *Sahīh*, nr 1155.
-[^12]: al-Bukhārī, *Sahīh*, nr 1903.
-[^13]: Koranen, al-Mujādala 58:3–4, där skalan ges för *zihār*; jämför al-Nawawī, *al-Majmūʿ sharh al-Muhadhdhab*, kitāb al-siyām.
-[^14]: al-Nawawi, *al-Majmūʿ sharh al-Muhadhdhab* 6:269, avsnittet om den gravida och den ammande, där han återger Ibn al-Mundhirs sammanställning av de lärdas hållningar.
-[^15]: Ibn Taymiyya, *Majmūʿ al-fatāwā*, om nattbönens antal *rakaʿāt*.
-[^16]: Tredje Mosebok 16:29–31 och 23:27–32.
-[^17]: Human Rights Watch, "Morocco: End Police Actions Against Persons Accused of Breaking Ramadan Fast", 19 september 2009, dokumenterar tillämpningen av artikel 222 men uttalar sig inte om paragrafens ursprung. Tesen om koloniala rötter förs fram av marockanska debattörer, bland dem Ahmed Assid, och har i denna artikel inte kunnat verifieras mot primärkälla. Den redovisas därför som en omtvistad ståndpunkt.
-[^18]: Forum för levande historia, "Islam och muslimer i Sverige", med hänvisning till Pew Research Center, Myndigheten för stöd till trossamfund och SOM-institutet.
-[^19]: Svensk Handel, "Ramadan och Eid al-fitr 2024", undersökning februari 2024, urval 1 000 personer. Undersökningen är gjord i kommersiellt syfte och mäter avsikt att delta, inte genomförd fasta.
-[^20]: Reportage från Norrland i Hyphen, 11 mars 2024.
-[^21]: "Fatwa om bönetiderna och fastan i nordiska länder", Islamiska Förbundet i Sverige, publicerad 24 juni 2014 efter flera möten, det sista i Göteborg 11–12 maj 2013.
-[^22]: Ibn Rushd studieförbund, "Större tydlighet om fasta i norr".
-[^23]: Skolverkets ställningstagande återgivet i SVT Nyheter Västmanland om Bjurhovdaskolan i Västerås.
-[^24]: Interpellation 2024/25:472, besvarad av skolminister Lotta Edholm 18 mars 2025; jämför skriftlig fråga 2023/24:705, besvarad 13 mars 2024.
-[^25]: Ambjörn Wahlberg, arbetsrättsexpert, i Trä- och Möbelföretagens genomgång februari 2026; se även Arbetarskydds redogörelse för arbetsmiljöaspekten.
-[^26]: Förvaltningsrätten i Malmö, mål 7680-19, dom 11 september 2020.
-[^27]: Kosteski mot Nordmakedonien, ansökan nr 55170/00, dom 13 april 2006, laga kraft 13 juli 2006. Staten hette vid domstillfället f.d. jugoslaviska republiken Makedonien. Se Europadomstolens *Guide on Article 9*.
-[^28]: Wathik Alsalim, "Handläggning och behandling av diabetes under ramadan", Läkartidningen 2022, med hänvisning till EPIDIAR-studien och IDF-DAR:s riskstratifiering.
-[^29]: Uppgifterna om böndagarnas historia följer svensk kyrkohistorisk standardframställning; böndagsplakaten utfärdades av kungen fram till 1900-talet.
-[^30]: Ellen Key, *Lifslinjer*, tredje delen.
-[^31]: Karin Boye, *Astarte*.
-[^32]: Rashid Farivar och Sara Gille, "Fastan påverkar muslimska barn och ungdomar negativt", Bulletin 2023.
-[^33]: Abū Dāwūd, *Sunan*, nr 4403.
-[^34]: Abelleyra Lastoria m.fl., "Does fasting increase rates of trauma in Ramadan? A systematic review", Heliyon 2024.
-[^35]: Filipe R. Campante och David Yanagizawa-Drott, "Does Religion Affect Economic Growth and Happiness? Evidence from Ramadan", *Quarterly Journal of Economics* 130:2 (2015), s. 615–658.
-[^36]: CNN, 8 april 2024, om böter och tillslag i malaysiska delstater.
-[^37]: Marockos strafflag, artikel 222.
+[^1]: al-Qurtubi, *al-Jamiʿ li-ahkam al-Quran* 2:290–291.
+[^2]: al-Bukhārī, *Sahīh*, nr 1923.
+[^3]: Koranen, al-Baqara 2:187.
+[^4]: al-Bukhārī, *Sahīh*, nr 1916.
+[^5]: al-Bukhārī, *Sahīh*, nr 1903.
+[^6]: al-Ghazālī, *Ihyāʾ ʿulūm al-dīn*, boken om fastans hemligheter. Han räknar med tre grader; den högsta är att hjärtat fastar från allt utom Gud.
+[^7]: al-Bukhārī, *Sahīh*, nr 1909; Muslim, *Sahīh*, nr 1081.
+[^8]: Abū Dāwūd, *Sunan*, nr 4403, om att pennan är lyft från barnet tills det når puberteten.
+[^9]: Rashid Farivar och Sara Gille, "Fastan påverkar muslimska barn och ungdomar negativt", Bulletin 2023.
+[^10]: Koranen, al-Baqara 2:185. Versen är förkortad vid meningsgräns.
+[^11]: Muslim, *Sahīh*, nr 335; Ibn Qudāma, *al-Mughnī* 3:151–152.
+[^12]: al-Nawawī, *al-Majmūʿ sharh al-Muhadhdhab* 6:267–269.
+[^13]: al-Bukhārī, *Sahīh*, nr 1933; Muslim, *Sahīh*, nr 1155.
+[^14]: Internationella islamiska fiqhakademien, resolution 219 (23/3), Medina 2018.
+[^15]: Ibn Qudāma, *al-Mughnī* 3:130, där skolornas ståndpunkter jämförs.
+[^16]: al-Bukhārī, *Sahīh*, nr 1936.
+[^17]: Marockos strafflag, artikel 222, fängelse i en till sex månader; Human Rights Watch, 19 september 2009. Om böter i malaysiska delstater: CNN, 8 april 2024.
+[^18]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 22:272 och 23:112.
+[^19]: Koranen, al-Qadr 97:3.
+[^20]: al-Bukhārī, *Sahīh*, nr 2016 och 2017.
+[^21]: al-Bukhārī, *Sahīh*, nr 2002 och 2004.
+[^22]: Koranen, al-Baqara 2:183.
+[^23]: Reportage från Norrland i Hyphen, 11 mars 2024.
+[^24]: "Fatwa om bönetiderna och fastan i nordiska länder", Islamiska Förbundet i Sverige, publicerad 24 juni 2014.
+[^25]: Ibn Rushd studieförbund, "Större tydlighet om fasta i norr", om beslutet i maj 2016.
+[^26]: Forum för levande historia, "Islam och muslimer i Sverige", med hänvisning till Pew Research Center och SOM-institutet.
+[^27]: Skolverkets besked återgivet i SVT Nyheter Västmanland om Bjurhovdaskolan i Västerås.
+[^28]: Interpellation 2024/25:472, besvarad av skolminister Lotta Edholm 18 mars 2025; jämför skriftlig fråga 2023/24:705, besvarad 13 mars 2024.
+[^29]: Ambjörn Wahlberg, arbetsrättsexpert, i Trä- och Möbelföretagens genomgång februari 2026.
+[^30]: Kosteski mot Nordmakedonien, ansökan nr 55170/00, dom 13 april 2006. Se Europadomstolens *Guide on Article 9*.
+[^31]: Wathik Alsalim, "Handläggning och behandling av diabetes under ramadan", Läkartidningen 2022, med hänvisning till EPIDIAR-studien och IDF-DAR:s riskindelning.

@@ -1,9 +1,9 @@
 ---
 title: "Vad är Koranen? Islams heliga skrift förklarad"
 question: "Vad är Koranen?"
-description: "Om hur Koranen började uppenbaras i grottan Hira år 610, hur den blev en bok med 114 suror och varför muslimer menar att ingen kan efterlikna den."
+description: "Hur Koranen kom till mellan 610 och 632, hur Zayd ibn Thabit samlade den från palmblad och stenskivor och vad de 114 surorna handlar om."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-10-17T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad är koranen"
   - "koranen islam"
@@ -14,13 +14,13 @@ keywords:
   - "guds ord islam"
 faq:
   - q: "Hur många suror och verser har Koranen?"
-    a: "Koranen består av 114 kapitel (suror) och drygt 6 000 verser (āyāt), traditionellt räknade till 6 236. För recitation delas den in i 30 lika stora delar (juz)."
+    a: "Koranen har 114 kapitel, suror, och 6 236 verser enligt det vanligaste sättet att räkna. Den är också indelad i 30 ungefär lika långa delar, så att man kan läsa en om dagen under ramadan."
   - q: "Vem skrev Koranen?"
-    a: "Ingen människa anses ha författat Koranen. Muslimer tror att den är Guds eget tal, uppenbarat för profeten Muhammed genom ärkeängeln Jibrīl och nedtecknat av hans följeslagare; den standardiserades till en gemensam text under kalifen Uthman ibn Affan."
+    a: "Muslimer tror att orden är Guds egna och att ängeln Jibrīl förmedlade dem till Muhammed. De skrevs ned av hans följeslagare, samlades under kalifen Abu Bakr och kopierades till en gemensam text under kalifen Uthman."
   - q: "På vilket språk är Koranen skriven?"
-    a: "Koranen uppenbarades på arabiska. Översättningar, som Bernströms svenska, räknas i islam som tolkningar av innebörden – inte som Koranen själv."
+    a: "Arabiska. En översättning återger vad verserna betyder men räknas inte som Koranen, och i bönen läser man på arabiska."
   - q: "Vad är skillnaden mellan Koranen och sunna?"
-    a: "Koranen är Guds tal, medan sunna är profeten Muhammeds vägledande exempel. Sunnan förklarar och tillämpar Koranen; de två läses alltid tillsammans."
+    a: "Koranen är Guds ord. Sunna är vad Muhammed själv sade, gjorde och godkände. Koranen säger till exempel att man ska be, och av sunnan framgår hur bönen går till."
   - q: "När uppenbarades Koranen första gången?"
     a: "Den första uppenbarelsen kom år 610 e.Kr. i grottan Hira utanför Mecka, med orden 'Läs!' (Koranen 96:1)."
 sources:
@@ -30,6 +30,8 @@ sources:
     url: "https://quran.com/2/185?translations=48"
   - name: "Koranen 4:82"
     url: "https://quran.com/4/82?translations=48"
+  - name: "Koranen 10:38"
+    url: "https://quran.com/10/38?translations=48"
   - name: "Koranen 15:9"
     url: "https://quran.com/15/9?translations=48"
   - name: "Koranen 17:88"
@@ -40,8 +42,10 @@ sources:
     url: "https://sunnah.com/bukhari:5027"
   - name: "al-ibadah.com – Tawhīd"
     url: "https://al-ibadah.com/troslara/tawhid/definitionen-av-tawhid-och-dess-olika-typer"
-  - name: "Wikipedia – History of the Quran (sammanställningen under Abu Bakr och Uthman)"
-    url: "https://en.wikipedia.org/wiki/History_of_the_Quran"
+  - name: "Sahīh al-Bukhārī 3 (den första uppenbarelsen)"
+    url: "https://sunnah.com/bukhari:3"
+  - name: "Sahīh al-Bukhārī 4986–4987 (insamlingen under Abu Bakr och avskrifterna under Uthman)"
+    url: "https://sunnah.com/bukhari:4986"
   - name: "Bild: al-Fātiha och början av al-Baqara i kufisk skrift, Iran, sent 1000-tal, Khalili Collections (fri från upphovsrätt)"
     url: "https://commons.wikimedia.org/wiki/File:Al-Fatihah_Later_11th_century_Iran_Kufic_script_Khalili_Collection6inchx300dpi.jpg"
 related:
@@ -54,63 +58,64 @@ essays:
   - "poesins-kapitulation"
 ---
 
-**Koranen är islams heliga skrift: Guds eget tal (*kalām Allāh*), uppenbarat på arabiska för profeten Muhammed genom ärkeängeln Jibrīl (Gabriel) under cirka 23 år.** Den består av 114 kapitel (*suror*) och drygt 6 000 verser (*āyāt*), och är för muslimer den slutgiltiga vägledningen från Gud till mänskligheten.
+**Koranen är muslimernas heliga skrift. Muslimer tror att den är Guds egna ord, som ängeln Jibrīl (Gabriel) förmedlade till profeten Muhammed på arabiska mellan år 610 och hans död 632.** Den har 114 kapitel, *suror*, och är något kortare än Nya testamentet.
 
 ## Vad betyder ordet Koranen?
 
-Ordet *qurʾān* kommer från det arabiska verbet *qaraʾa*, "att läsa" eller "att recitera". Det allra första ord som uppenbarades var befallningen att läsa:
+*Qurʾān* betyder läsning, och då menas högläsning. Texten är gjord för att höras. Den har rytm och rim, och en van läsare följer särskilda regler för hur länge en vokal ska hållas ut och var man får andas. Också det första ordet som Muhammed fick höra var en uppmaning att läsa:
 
 > LÄS I din Herres namn, Han som har skapat -
 > — Koranen 96:1
 
-För de klassiska lärda är Koranen Guds eget, oskapade tal, nedsänt till både ordalydelse och innebörd. Den andra suran inleds med ett anspråk som få andra skrifter reser:
-
-> DENNA Skrift - här råder inget tvivel - är en vägledning för dem som fruktar Gud och ständigt har Honom för ögonen
-> — Koranen 2:2
+Den längsta suran har 286 verser och den kortaste tre. Först i boken står ett kort kapitel som ingår i varje bön. Sedan kommer surorna i stort sett efter längd, med de längsta först, och inte i den ordning som de uppenbarades.
 
 ![Uppslag ur en handskrift med stor svart kufisk skrift på ljust papper, med guldornament i marginalerna och guldfält med rubriker överst på båda sidorna.](../../apps/web/src/assets/images/inline/koranhandskrift-al-fatiha-al-baqara-kufisk.webp "Uppslag ur en koranhandskrift i kufisk skrift från Iran, sent 1000-tal. Till höger al-Fātiha, till vänster början av den andra suran: Denna Skrift – här råder inget tvivel. Khalili Collections.")
 
 ## Hur uppenbarades Koranen för Muhammed?
 
-Uppenbarelsen började år 610 e.Kr., när Muhammed hade dragit sig undan till grottan Hira utanför Mecka och Jibrīl kom till honom med de första verserna. Koranen sändes sedan ned steg för steg under omkring 23 år, först i Mecka och därefter i Medina, i takt med de frågor och händelser som det unga samfundet ställdes inför. Nedsändningen knyts särskilt till ramadan och *Laylat al-Qadr* (Maktens natt):
+Muhammed var omkring fyrtio år och hade dragit sig undan till en grotta på berget Hira utanför Mecka när [Jibrīl kom till honom](/svar/forsta-uppenbarelsen/). Det var under ramadan, och därför är det den månaden som muslimer fastar:
 
 > För att ge människorna vägledning [inleddes] i månaden Ramadan uppenbarelsen av Koranen i vilken vägledningen klargörs och en måttstock ges med vilken rätt kan mätas och skiljas från orätt.
 > — Koranen 2:185
 
-Att uppenbarelsen kom i delar var ingen brist. Människorna fick vägledning av Gud allteftersom situationerna uppstod, i stället för en färdig lagbok på en gång.
+Fortsättningen kom lite i taget, ibland några verser och ibland en hel sura. Surorna från åren i Mecka är oftast korta och handlar om Gud, om tidigare profeter och om livet efter döden. År 622 flyttade muslimerna till Medina och bildade ett eget samhälle, och där kom de flesta verserna om lag, krig, äktenskap och arv. En del svarade på frågor som någon just hade ställt.
 
 ## Hur blev Koranen den bok vi har i dag?
 
-Redan under profetens livstid memorerades varje uppenbarelse av *huffāz* (de som kan Koranen utantill) och nedtecknades av skrivare. Efter hans död samlades materialet under den förste kalifen Abu Bakr. Under den tredje kalifen Uthman ibn Affan fastställdes på 650-talet en enda standardiserad text, *mushaf*, som skickades till provinserna, och avvikande avskrifter drogs in. I Koranen lovar Gud att själv bevara den:
+Muhammed kunde själv varken läsa eller skriva. Han lät skrivare anteckna verserna på det som fanns till hands, och många lärde sig dem utantill. Någon samlad bok fanns inte när han dog.
+
+Kort därefter dödades många av dem som kunde Koranen utantill i slaget vid Yamama, och kalifen Abu Bakr blev orolig. Han gav Zayd ibn Thabit, en ung man som hade varit Muhammeds skrivare, i uppdrag att samla allt. Zayd sade att det hade varit lättare att få order om att flytta ett berg. Han gick igenom palmblad, tunna stenskivor och "människors bröst", det vill säga vad de mindes, och skrev samman alltihop.
+
+Omkring tjugo år efter Muhammeds död hade muslimerna spritt sig över stora områden, och de började gräla om hur verser skulle läsas. Kalifen Uthman lät då Zayd och tre andra göra avskrifter av samlingen. En skickades till varje provins, och andra uppteckningar brändes. De Koraner som trycks i dag följer Uthmans text. Enligt muslimsk tro är det Gud som har sett till att den finns kvar:
 
 > Det är Vi som har uppenbarat denna Koran steg för steg och Vi skall helt visst slå vakt om den!
 > — Koranen 15:9
 
-Den *mushaf* som en muslim öppnar i dag innehåller ord för ord den text som reciterades i Medina.
-
 ## Vad handlar Koranen om?
 
-Koranens huvudtema är *tawhīd*, Guds absoluta enhet, och allt annat knyter an till det: berättelser om Maria och om tidigare profeter som Abraham, Mose och Jesus, lagar om bön, fasta och rättvisa, skildringar av domedagen och livet efter detta, samt uppmaningar till tålamod och tacksamhet. Koranen kallar sig själv *hudā* (vägledning) och *furqān* (det som skiljer rätt från orätt). Den klassiska traditionen betonar att hela bokens syfte är att kalla människan från att dyrka det skapade till att dyrka enbart Skaparen.
+Mest av allt handlar den om Gud: att han är en, att han har skapat allt och att människor ska dyrka honom och ingen annan. Många av berättelserna känner man igen från Bibeln. Mose är den som nämns oftast, och Jesu mor Maria har gett namn åt en hel sura. Långa avsnitt beskriver domedagen, paradiset och helvetet. En mindre del, främst i surorna från Medina, är regler för hur man ber, fastar, gifter sig, ärver och gör affärer.
+
+Berättelserna är sällan samlade på ett ställe. Om Moses liv berättar flera olika suror, och ingen av dem berättar allt. Undantaget är Josef, som har fått sin historia berättad från början till slut i sura 12.
 
 ## Varför kallas Koranen ett mirakel som inte kan efterliknas?
 
-Det främsta beviset för att Koranen kommer från Gud är enligt islam dess *iʿjāz*, dess oöverträffbarhet. Boken utmanar öppet sina kritiker att framställa något likvärdigt:
+Araberna på Muhammeds tid satte stort värde på poesi. Hans motståndare sade att han själv hade hittat på Koranen. Skriv då en enda sura av samma slag, svarar Koranen (10:38). En annan vers säger att det aldrig kommer att lyckas:
 
 > Om människor och osynliga väsen i samarbete försökte åstadkomma något som skulle kunna jämföras med denna Koran, skulle de misslyckas, även om de gav varandra all hjälp!
 > — Koranen 17:88
 
-Till den språkliga utmaningen kommer ett argument om innehållet: en skrift som vuxit fram bit för bit under mer än två decennier borde rimligen innehålla motsägelser.
+Muslimer menar att ingen har klarat det sedan dess heller, och ser språket som det främsta tecknet på att orden kommer från Gud. Ett annat tecken är att texten hänger ihop, fast den kom till under mer än tjugo år:
 
 > Ägnar de ingen eftertanke åt det som Koranen [innehåller]? De skulle säkert ha funnit många motsägelser i den, om den inte varit från Gud.
 > — Koranen 4:82
 
-Att den ändå hänger samman, utan motsägelser i innehållet och med samma skönhet i formen, är för muslimer ett tecken på att den är nedsänd och inte skriven av en människa.
-
 ## Hur förhåller sig muslimer till Koranen i praktiken?
 
-Koranen reciteras dagligen i bönen, memoreras i sin helhet av *huffāz* och studeras alltid tillsammans med profetens *sunna*, hans ord och handlingar, som förklarar och tillämpar den. De som håller fast vid båda kallas *ahl as-sunna*. Profeten Muhammed satte själv studiet av Koranen högt:
+I alla de fem dagliga bönerna läser man ur Koranen, på arabiska oavsett vilket språk man talar hemma. Därför kan nästan alla muslimer några suror utantill. De som kan hela Koranen utantill kallas *hafiz*, och många av dem är barn eller tonåringar när de blir klara. Muhammed sade:
 
 > De bästa av er är de som lär sig Koranen och lär ut den.
 > — Sahīh al-Bukhārī 5027
 
-Att tro på Koranen innebär att läsa den, förstå den och handla efter den.
+För att veta vad en vers innebär i praktiken går man till Muhammeds eget exempel, [*sunna*](/svar/vad-ar-sunna/), och till de lärda som har förklarat texten. Den tryckta boken behandlar man med respekt. De flesta lärda anser att man ska ha tvättat sig som inför bönen innan man rör vid den arabiska texten.
+
+På svenska har hela Koranen översatts från arabiskan fem gånger, första gången 1843. Mest läst är Mohammed Knut Bernströms översättning från 1998, som också citeras här. Mer om bokens historia finns i fördjupningen om [Koranen](/fordjupning/koranen/).

@@ -1,9 +1,9 @@
 ---
 title: "Vad är ramadan? Fastan och fastemånaden i islam"
 question: "Vad är ramadan och fastan i islam?"
-description: "Under ramadan fastar muslimer från gryning till solnedgång. Den som är sjuk eller på resa kan under vissa förutsättningar ta igen fastedagarna senare."
+description: "Ramadan är muslimernas fastemånad. Här står när den infaller, vad man avstår från, vem som inte behöver fasta och hur månaden slutar."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "vad är ramadan"
   - "ramadan"
@@ -15,13 +15,13 @@ keywords:
   - "islams fem pelare"
 faq:
   - q: "När är ramadan 2027?"
-    a: "Ramadan 2027 infaller ungefär 8 februari–8 mars, beroende på månobservationen, och Eid al-Fitr firas den 9 mars. Eftersom månkalendern är kortare än solåret vandrar månaden bakåt med tio till elva dagar varje år."
+    a: "Ungefär 8 februari till 8 mars. Därefter firas Eid al-Fitr, omkring den 9 mars. Datumen kan flytta sig en dag, eftersom månaden börjar när nymånen syns."
   - q: "Måste barn fasta under ramadan?"
-    a: "Nej. Fastan blir en plikt först vid puberteten. Barn vänjs gradvis vid den genom att fasta enstaka eller halva dagar, men omfattas inte av kravet."
+    a: "Nej, plikten börjar med puberteten. Många barn vill ändå prova att fasta en halv dag eller några dagar."
   - q: "Vad bryter fastan?"
-    a: "Att avsiktligt äta, dricka, röka eller ha sexuellt umgänge mellan gryning och solnedgång bryter fastan, liksom menstruation. Att äta av glömska gör det däremot inte."
+    a: "Att med flit äta, dricka, röka eller ha samlag mellan gryning och solnedgång. Får en kvinna mens är fastan också bruten. Glömmer man sig och äter gäller den däremot fortfarande."
   - q: "Vad händer om man missar en fastedag?"
-    a: "Den som är sjuk eller på resa tar igen (qadāʾ) dagarna senare. Den som av kronisk sjukdom eller hög ålder aldrig kan ta igen dem ger i stället fidya – mat till en behövande."
+    a: "Man fastar en annan dag i stället, efter ramadan. Är man för gammal eller har en sjukdom som inte går över ger man en fattig mat för varje dag."
 sources:
   - name: "Koranen 2:183"
     url: "https://quran.com/2/183?translations=48"
@@ -41,33 +41,43 @@ sources:
     url: "https://sunnah.com/bukhari:2026"
   - name: "Sahīh Muslim 1164"
     url: "https://sunnah.com/muslim:1164a"
-  - name: "Ibn al-Qayyim, al-Fawāʾid"
   - name: "al-ibadah.com – Fasta"
     url: "https://al-ibadah.com/fasta/"
-  - name: "Pew Research Center – Global Religious Landscape 2010–2020"
-    url: "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
+  - name: "Sahīh al-Bukhārī 1903 (den som fortsätter att ljuga)"
+    url: "https://sunnah.com/bukhari:1903"
+  - name: "Sahīh al-Bukhārī 1933 (om man äter av glömska)"
+    url: "https://sunnah.com/bukhari:1933"
+  - name: "Sahīh al-Bukhārī 2017 (de udda nätterna)"
+    url: "https://sunnah.com/bukhari:2017"
+  - name: "Sunan Abī Dāwūd 2356 (dadlar eller vatten)"
+    url: "https://sunnah.com/abudawud:2356"
 related:
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-hajj"
   - "trosbekannelsen-shahada"
 ---
 
-**Ramadan är den nionde månaden i den islamiska månkalendern: fastemånaden, då världens muslimer avstår från mat, dryck och samliv från gryning till solnedgång. Fastan, *sawm*, är en av islams fem pelare.**
+**Ramadan är den nionde månaden i den islamiska kalendern och den månad då muslimer fastar. Från gryningen till solnedgången äter och dricker man ingenting.** Fastan, på arabiska *sawm*, är en av islams fem pelare (Sahīh al-Bukhārī 8). År 2027 väntas ramadan infalla mellan den 8 februari och den 8 mars. Kalendern följer månen, och därför kommer ramadan omkring elva dagar tidigare för varje år.
 
 ## Varför är ramadan en helig månad?
 
-Ramadan följer månkalendern och vandrar därför bakåt med tio till elva dagar varje år i den svenska almanackan. År 2027 infaller den ungefär 8 februari–8 mars. Månaden är helig därför att uppenbarelsen av Koranen inleddes då. Det står i den andra suran, *al-Baqara*:
+Därför att Koranen började uppenbaras då:
 
 > För att ge människorna vägledning [inleddes] i månaden Ramadan uppenbarelsen av Koranen i vilken vägledningen klargörs och en måttstock ges med vilken rätt kan mätas och skiljas från orätt.
 > — Koranen 2:185
 
-Under ramadan infaller också *Laylat al-Qadr*, "Maktens natt", som har en egen sura i Koranen och är mer värd än tusen månader (97:3). Den söks under de udda nätterna i månadens sista tredjedel och knyts i traditionen ofta till den 27:e. Av islams fem pelare (Sahīh al-Bukhārī 8) är fastan den enda som fyller en hel månad. Omkring två miljarder människor – 25,6 procent av jordens befolkning år 2020, enligt Pew Research Center – har samma fastemånad.
+Natten då det hände heter *Laylat al-Qadr*, i Bernströms översättning Allmaktens Natt, och är enligt Koranen "mera värd än tusen månader" (97:3). Muhammed sade att man ska söka den under ramadans tio sista nätter, bland dem med udda nummer (Sahīh al-Bukhārī 2017). Då stannar många uppe och ber. Särskilt många gör det den 27:e natten, men ingen vet säkert vilken som är den rätta.
 
 ## Vad innebär det att fasta under ramadan?
 
-Att fasta (*sawm*) är att helt avstå från mat, dryck, rökning och sexuellt umgänge mellan gryningen (*fajr*) och solnedgången (*maghrib*). Man äter en måltid före gryningen, *suhūr*, och en när solen har gått ner, *iftār*. Efter profetens sed (*sunna*) bryter man gärna fastan med dadlar och vatten.
+Förutom mat och dryck avstår man från att röka och ha sex. Man äter *suhūr* innan det börjar ljusna och bryter fastan med *iftār* när solen har gått ned. Muhammed åt några dadlar, och om det inte fanns några drack han vatten (Sunan Abī Dāwūd 2356). Så gör många fortfarande. På kvällen ber många *tarāwīh*, en lång bön som bara hör till ramadan och där stora delar av Koranen läses högt under månadens gång.
 
-I Sverige varierar fastedagens längd kraftigt med årstiden. En vinterramadan ger korta fastedagar, medan en högsommarramadan i norr kan närma sig tjugo timmar. Var gränserna går i dag visar [dagens Fajr- och Maghrib-tider för orten](/bonetider/), och [iftar och suhūr ort för ort](/bonetider/ramadan/) ger klockslagen för hela månaden.
+> […] ni får äta och dricka till dess den vita strimman av gryningsljuset kan urskiljas mot nattens mörker. Återuppta då fastan och håll den tills natten faller på.
+> — Koranen 2:187
+
+Man bestämmer sig för att fasta redan kvällen innan. Om man sedan glömmer sig och äter något är fastan inte bruten. Maten var en gåva från Gud, sade Muhammed, och man ska fortsätta att fasta (Sahīh al-Bukhārī 1933). Mot den som ljuger var han strängare. Gud har inget behov av att en lögnare låter bli att äta och dricka, sade han (Sahīh al-Bukhārī 1903).
+
+I Sverige beror fastans längd på årstiden. I Stockholm varar den knappt nio timmar när ramadan infaller i december 2031 och nästan nitton och en halv när den infaller i juni 2049. År 2030 blir det ramadan två gånger, i januari och i december. Tiderna för varje dag finns bland [bönetiderna](/bonetider/) och på sidan med [iftar och suhūr ort för ort](/bonetider/ramadan/).
 
 ```chart
 type: line
@@ -116,32 +126,27 @@ data:
   feb 2060: 11,6
 ```
 
-Fastan är mer än yttre avhållsamhet. Den kräver en *niyya*, en uppriktig avsikt som fattas i förväg, och den fastande ska också tygla sin tunga och sitt humör. Tidsgränserna anges i Koranen:
-
-> ...ni får äta och dricka till dess den vita strimman av gryningsljuset kan urskiljas mot nattens mörker. Återuppta då fastan och håll den tills natten faller på.
-> — Koranen 2:187
-
-Att äta eller dricka av ren glömska bryter däremot inte fastan, och dagen fullföljs som vanligt. Skälet är att det är avsikten som räknas, och den upphävs inte av ett ögonblicks glömska.
-
 ## Vem måste fasta och vem är undantagen?
 
-Fastan är en plikt (*fard*) för varje muslim som har nått puberteten, är vid sina sinnens fulla bruk och klarar den fysiskt. Barn omfattas inte men vänjs gradvis vid den. Koranen undantar uttryckligen den sjuke och den resande, som i stället tar igen (*qadāʾ*) motsvarande antal dagar senare. I samma vers (2:185) heter det att "Gud vill göra det lätt – inte tungt – för er". Menstruerande och nyförlösta kvinnor fastar inte heller och tar igen dagarna i efterhand, medan gravida och ammande får skjuta upp fastan. Den som av kronisk sjukdom eller hög ålder aldrig kan ta igen dagarna ger i stället *fidya*, mat till en behövande för varje missad dag.
+Alla vuxna muslimer som är vid sina sinnens fulla bruk och klarar det ska fasta. Barn behöver inte.
+
+Om man är sjuk eller på resa fastar man lika många dagar vid ett senare tillfälle. "Gud vill göra det lätt – inte tungt – för er", står det i Koranen (2:185). Kvinnor som har mens eller nyss har fött barn fastar inte utan tar igen dagarna efteråt. [Gravida och ammande](/svar/maste-gravida-fasta/) får också vänta, om de är rädda för sin egen eller barnets hälsa.
+
+Den som är för gammal för att orka, eller har en sjukdom som inte går över, behöver inte fasta alls. I stället ger man en fattig mat för varje dag, vilket kallas *fidya*.
 
 ## Varför fastar muslimer?
-
-Syftet är *taqwā*, gudsmedvetenhet. Det framgår av slutet på den vers som påbjuder fastan:
 
 > TROENDE! Det är en plikt för er att fasta, liksom det var en plikt för dem som levde före er – kanske skall ni frukta Gud.
 > — Koranen 2:183
 
-Versen påminner också om att fastan föreskrevs redan för tidigare troende. Genom att under dagen avstå från sådant som annars är tillåtet tränar den troende viljan, lär sig känna med de hungriga och får mer tid och uppmärksamhet över till bönen och Koranen. Ibn al-Qayyim liknar i *al-Fawāʾid* hjärtat vid en kropp:
+"Dem som levde före er" är judar och kristna, som också har sina fastedagar. Man fastar enligt versen för att få *taqwā*, som betyder ungefär att leva med Gud i tankarna. När man är ensam är det bara Gud som vet om man håller fastan. En dag utan mat påminner också om hur de har det som ofta går hungriga.
 
-> Hjärtat blottas liksom kroppen blottas, och dess klädnad är gudsfruktan. Det hungrar och törstar liksom kroppen hungrar, och dess mat och dryck är kunskapen om Gud, kärleken till honom, förtröstan, ånger och tjänst.
-
-Många ber också de frivilliga *tarāwīh*-bönerna om nätterna, och i dem reciteras stora delar av Koranen högt under månadens lopp. Belöningen förutsätter uppriktighet: profeten Muhammed sade att den som fastar ramadan "av tro och i hopp om belöning får sina tidigare synder förlåtna" (Sahīh al-Bukhārī 38). I paradiset finns dessutom en port, *ar-Rayyān*, som bara de fastande går in genom (Sahīh al-Bukhārī 1896).
+Till den som fastar "av tro och i hopp om belöning" lovade Muhammed förlåtelse för tidigare synder (Sahīh al-Bukhārī 38). I paradiset finns en port, *ar-Rayyān*, som bara de som har fastat får gå in genom (Sahīh al-Bukhārī 1896).
 
 ## Hur avslutas ramadan?
 
-Under de sista tio nätterna ägnar sig många mer åt bön. En del följer profetens sed att dra sig tillbaka i moskén för *iʿtikāf*, en sammanhängande vistelse helgad åt bön och recitation, i hopp om att vaka just under *Laylat al-Qadr*. ʿĀʾisha berättar att profeten höll *iʿtikāf* de sista tio dagarna varje ramadan ända till sin död (Sahīh al-Bukhārī 2026).
+De sista tio dagarna flyttar en del in i moskén för att be och läsa Koranen i lugn och ro. Det kallas *iʿtikāf*, och Muhammed gjorde det varje ramadan tills han dog, berättade hans hustru ʿĀʾisha (Sahīh al-Bukhārī 2026).
 
-När månaden är till ända firas *Eid al-Fitr*, fastebrytandets högtid. På högtidsmorgonen samlas församlingen till Eid-bönen, som följs av en predikan. I Sverige hålls bönen ofta i hyrda hallar eller utomhus, eftersom moskéerna sällan rymmer alla. Dagen präglas av festmåltider, nya kläder och besök hos släkt och vänner. Före bönen ska varje hushåll ge *zakāt al-fitr*, en mindre matallmosa, så att också de fattiga kan delta i festen. Många fortsätter därefter med sex frivilliga fastedagar under den följande månaden *Shawwāl*. Enligt profeten är belöningen stor: den som fastar ramadan och därefter sex dagar i Shawwāl är som den som har fastat hela året (Sahīh Muslim 1164).
+När månaden är slut firar man [Eid al-Fitr](/svar/eid-al-fitr-och-eid-al-adha/). På morgonen samlas alla till en gemensam bön, i Sverige ofta i en hyrd hall eller utomhus, eftersom moskéerna sällan rymmer så många. Sedan äter man, har på sig nya kläder och hälsar på släkt och vänner. Före bönen ska varje hushåll ha gett *zakāt al-fitr*, mat till fattiga så att de också kan fira.
+
+Under nästa månad, *shawwāl*, fastar en del sex dagar till. Tillsammans med ramadan räknas det som att ha fastat hela året, sade Muhammed (Sahīh Muslim 1164).

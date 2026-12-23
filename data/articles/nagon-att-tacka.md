@@ -1,85 +1,69 @@
 ---
 title: "Någon att tacka"
 publishedAt: "2026-06-01T21:56:42.948Z"
-wordCount: 1767
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1004
 qualityScore: 8.7
-description: "Lyckoforskningen talar om ett hedonistiskt löpband, där varje förbättring snart blir en självklarhet. Koranens ord för otacksamhet, kufr, betydde från början att täcka över, som bonden täcker sitt utsäde med jord. Botemedlet är tacksamhet, och den behöver någon att tacka."
+description: "Vem tackar man för att man vaknade i morse? Om en lista från Kalifornien, om Strindberg som ville tacka för samma hustru två gånger och om kungen som avundades en tjänare hans vatten."
 category: "Själen"
 ---
-En telefon som man har väntat på i månader är ett under den första dagen. Efter en vecka är den bara en telefon, och efter en månad ser man reporna i glaset och bilderna på nästa modell. Telefonen har inte förändrats på den tiden, men det har sättet att se på den.
+Varje måndag i nio veckor lämnade ett sextiotal studenter vid University of California i Davis in en lista på upp till fem saker som de var tacksamma för. "Att jag vaknade i morse", skrev någon. Andra nämnde sina vänners generositet och sina underbara föräldrar, eller tackade Gud för viljestyrkan. En tackade Rolling Stones. En lika stor grupp fick i stället skriva upp vad som hade irriterat dem. De skrev att det var svårt att hitta parkering, att ingen ville städa köket och att man hade gjort en kompis en tjänst som han inte uppskattade.
 
-Så går det med det mesta vi skaffar oss. Vi äger mer än något släktled före oss och märker det mindre. Det vi har längtat efter blir självklart nästan så fort vi har fått det, och blicken går vidare till det som ännu fattas. Lyckoforskningen talar om det hedonistiska löpbandet: varje förbättring höjer förväntningarna i samma takt, och vinsten äts upp så fort den är gjord.[^1] Om ett helt samhälle blir nöjdare när det blir rikare tvistar forskarna fortfarande om. Där belåtenheten uteblir beror det på att vi jämför oss med grannens överflöd och inte med gårdagens knapphet.[^2] Till grannen har algoritmerna lagt det mest polerade ur miljoner andra liv, och spåren syns redan hos tolvåringar.[^3] Flickan som lägger ifrån sig telefonen tycker plötsligt att hennes eget liv ser blekt ut.
+När veckorna hade gått var tacksamhetsgruppen inte på bättre humör än den som hade skrivit om irritationer. Däremot var de nöjdare med sina liv, hade färre krämpor och motionerade nästan en och en halv timme mer i veckan.[^1]
 
-Känslan av att inte ha nog går inte att bota genom att lägga till mer, eftersom varje tillägg snart blir den nya nivå som bristen mäts från. Den handlar om hur vi ser på det vi har, och vi är hemmablinda inför vår egen rikedom. Forskningen kan mäta företeelsen, ge den ett namn och beskriva hur den fungerar, men inte förklara varför mer alltid ger mindre. En äldre tradition börjar med att se efter vad ett ord betyder.
+Listan är underlig på en punkt. Vännerna går att tacka, och föräldrarna, och med lite tur Rolling Stones. Men vem tackar man för att man vaknade?
 
-## Ett ord som betyder att begrava
+## Flera hundra tusen
 
-Koranens ord för otacksamhet är *kufr*. Innan det kom att beteckna förnekelse hade roten en handgriplig betydelse, att täcka över eller gömma undan. I en av Koranens liknelser kallas bonden för *kāfir*, inte för att han förnekar något utan för att han myllar ned sitt utsäde i jorden.[^4] I ordets äldsta betydelse är den otacksamme den som skottar jord över gåvan tills den inte längre syns.
+Att man slutar märka det man har är väl känt. Två amerikanska psykologer, Philip Brickman och Donald Campbell, talade 1971 om ett hedonistiskt löpband.[^2] Några år senare intervjuade Brickman och ett par kolleger 22 personer som hade vunnit stora belopp på lotteri. De var inte lyckligare än andra, och de hade mindre glädje än andra av att prata med en vän, höra en rolig historia eller äta frukost.[^3]
 
-Motsatsen heter *shukr*, tacksamhet. Somliga lärda härleder ordet ur *kashr*, att blotta eller dra undan höljet.[^5] Ibn al-Qayyim hör en annan bild i roten: om ett träd som skjuter nya skott kring sin rot säger man *shakara*. Han uppmanar läsaren att begrunda härledningen och se att det i allt finns en innebörd av ökning och växt.[^6] Tacksamhet är med de härledningarna en handling snarare än en känsla. Man tar fram gåvan ur jorden och låter den gro.
+Koranen vänder sig till alla på en gång:
 
-Också den moderna otillräckligheten kan beskrivas så. Vi jämför, kräver och tar för givet tills hälsan, hemmet och det dagliga brödet ligger begravda under allt som vi ännu saknar. Koranen konstaterade det för fjorton sekel sedan: "Vi har gett er en fast plats på jorden och där sörjt för ert uppehälle. Men sällan visar ni tacksamhet."[^7]
+> […] Vi har gett er jorden som boplats och där har Vi sörjt för ert uppehälle; men ni visar ringa tacksamhet.[^4]
 
-Att gräva fram gåvorna igen är ett arbete, och Ibn al-Qayyim delar in det i tre led. Hjärtat erkänner att gåvan kommer från en Givare, tungan nämner den och prisar, och lemmarna använder den så som Givaren vill.[^6] Så gör den som ser brödet på bordet, nämner Givaren och bryter det utan brådska. Så länge man talar om gåvan är den synlig, men när man förtiger den har man börjat mylla över den igen. Tacksamhet blir på så vis en övning i uppmärksamhet. Dagens lyckoforskning säger något liknande, att avtrubbningen bromsas om man medvetet lägger märke till det man har. Vem man ska tacka säger den ingenting om.
+Ordet för otacksamhet är *kufr*, som också är ordet för otro. Från början betydde det att täcka över. I en av Koranens liknelser kallas bönderna *kuffār*, enligt al-Qurṭubī därför att de täcker sådden med jord.[^5] Sådden finns alltså kvar, fast den inte syns.
 
-## Hjärtats rikedom
+Till Yūnus ibn ʿUbayd, som levde i Basra på 700-talet, kom en man och beklagade sig över hur dåligt ställt han hade det. "Skulle du vilja ha hundra tusen dirham för din syn?" frågade Yūnus. Nej, sade mannen. För händerna då? Nej. För fötterna? Nej. "Jag ser att du äger flera hundra tusen", sade Yūnus, "och du klagar över att du är behövande."[^6]
 
-Boten mot otillräckligheten är en förmögenhet som inte mäts i ägodelar. Profeten ﷺ sade: "Rikedom är inte mängden ägodelar – sann rikedom är själens rikedom."[^8] Ibn Taymiyya kallade den *ghina al-nafs*, själens förnöjsamhet, och menade en själ som inte behöver äga mer för att vara hel.[^9] En sådan själ "sörjer inte över det den gått miste om och jublar inte över det den fått".[^10] Den har klivit av löpbandet.
+## Samma hustru
 
-Med girigheten är det tvärtom: ju mer den får, desto hungrigare blir den. Enligt Ibn Abbas förvandlar den rikedom till fattigdom i hjärtat.[^11] Tacksamheten gör det vi redan har till rikedom, och girigheten gör all rikedom till brist. Mitt i sitt guld är den girige fattigast av alla, för det han äger har han skrapat ihop och aldrig tagit emot. Därför kan mer ge mindre. Det hopskrapade går att stapla hur högt som helst utan att någon blir mätt.
+I november 1894 följde August Strindberg sin hustru till tåget i Paris. Hon skulle resa till deras sjuka barn, och han anade att de inte skulle ses mer. Han gick därifrån med "en känsla av vild glädje". Den natten låg han ensam i sin säng och mådde förträffligt, så när som på en sak. Med åren hade han blivit ateist, och nu saknade han någon "till vilken jag kan frambära min tacksamhet för befrielsen".[^7]
 
-## Ett tack utan mottagare
+Två månader senare låg han på sjukhus med händerna förstörda av svavel efter sina kemiska försök. På födelsedagen kom det ett brev från hustrun, som ville resa tillbaka och ta hand om honom, och då var det dags igen. "Lyckan att vara älskad trots allt framkallar ett behov att rikta min tack till någon … vilken? Till den okände, som i så långa år hade dolt sig?"[^7]
 
-En modern läsare kan med fog invända att det inte behövs någon Gud för detta. Man kan tacka sina föräldrar, sina vänner, den lyckliga slumpen eller livet självt. Till hälften håller islam med. Profeten ﷺ sade att den som inte tackar människorna inte tackar Gud,[^12] så tacksamhet mot människor är påbjuden.
+Först ville han alltså tacka för att han hade blivit av med henne och sedan för att hon ville komma tillbaka. Anledningen hade blivit den motsatta, men en mottagare fattades honom båda gångerna. Det bevisar naturligtvis inte att det fanns någon. Strindberg själv blev så småningom säker på saken. Lite längre fram i *Inferno* är den okände "en personlig bekantskap, som jag talar till och tackar".[^7] Hur det gick till berättas i essän "[Strindbergs enda steg](/strindbergs-enda-steg/)".
 
-Men den är ofullständig. Föräldrar ger sina barn mycket, men inte ögonen, inte andetagen och inte förmågan att känna tacksamhet. För varje givare går det att fråga vem som gav oss honom. Ett tack till "livet" eller "universum" har ingen mottagare, och därför rinner tacksamheten bort lika fort som den kom.
+## Vi väntar inget tack
 
-Det går att dra en slutsats till, men då lämnar man det belagda för en tolkning: överflödet i ett sekulärt samhälle botar inte otillräckligheten utan skapar den, eftersom det har avskaffat den som tacket kunde riktas till. En gåva förutsätter en givare. Utan givaren blir den en ägodel, och av ägodelar kan man samla hur många som helst utan att ha tagit emot en enda. Bara det man har tagit emot mättar.
+På sjukhuset blev han också ursinnig. En nunna delade ut medicin, han fick arsenik i en bägare, och det skulle man tacka för. "Behöva vara tacksam för en så ringa och därtill så obehaglig sak!"[^7] De flesta som har varit beroende av andra vet vad han menar. Fattiga har i alla tider fått höra att de borde vara tacksamma, och den som har flyttat till Sverige kan få höra det ännu efter trettio år.
 
-Ateisten Strindberg har beskrivit hur det känns. I *Inferno* ligger han ensam i sin säng, plötsligt till freds och lättad, och har ingen att tacka:
+Al-Ghazālī diskuterar saken i sin bok om allmosan. Den som får något ska tacka för det. Men om givaren hör till dem som vill bli tackade, då ska man låta bli, för det är orätt av honom att begära det och man ska inte hjälpa någon att göra orätt.[^8] I Koranen säger de rättfärdiga till dem som de ger mat:
 
-> jag är ledsen att ej äga någon, till vilken jag kan frambära min tacksamhet för befrielsen ... Någon att tacka! Det finnes ingen tillstädes, och min tvungna otacksamhet trycker mig som en börda![^13]
+> […] Det är för Guds skull vi ger er att äta och vi väntar ingen gengåva och inget tack från er;[^9]
 
-Både lättnaden och tacksamheten är verkliga, men tacksamheten har ingenstans att ta vägen. Det är också det som tynger den som aldrig tycker sig ha nog.
+Gud själv begär däremot tack, gång på gång. Luqmān får veta vem som har nytta av det: "Den tacksamme har själv gott av sin tacksamhet", medan Gud är "Sig själv nog".[^10] Så långt kom man också i Davis.
 
-Hos Ibn al-Qayyim finns det någon att tacka till och med för tacksamheten:
+## Tack vare
 
-> Han är ju Givaren som skapar tacksamheten, den tacksamme och det man tackar för. Själva tacksamheten är alltså en gåva från Gud som man måste tacka för på nytt – och så vidare i oändlighet.[^14]
+Qārūn var omåttligt rik. Redan hans skattkistor skulle ha känts tunga för tio starka män. När folk sade åt honom att göra gott, så som Gud hade gjort gott mot honom, svarade han: "Det [jag äger] har jag fått tack vare mina kunskaper [och min klokhet]."[^11] Han hade med andra ord också någon att tacka.
 
-Frågan "men vem gav mig det?" går att ställa om och om igen, och den kan bara sluta hos en outtömlig Givare. Honom tackar man för gåvan, för sig själv och för att man kan tacka. Mot den bakgrunden är Koranens löfte inget fromt önsketänkande:
+Det svaret är inte ovanligt ens bland troende. I en amerikansk undersökning från 2023 fick hinduer, muslimer, judar och kristna berätta om något som de hade lyckats med och sedan uttrycka sin tacksamhet. Sexton procent nämnde Gud och femton procent sig själva. Muslimerna nämnde Gud oftast, men även bland dem var det mindre än en tredjedel som gjorde det. Hälften av alla tackade andra människor,[^12] och det ska man göra. "Den som inte tackar människor tackar inte Gud", sade Profeten ﷺ.[^13]
 
-> Om ni visar tacksamhet skall Jag förvisso ge er än mer.[^15]
-
-Ökningen kommer enligt Ibn al-Qayyim genom tacksamheten. Av sin fullkomliga godhet låter Gud nyttan av den tillfalla människan och gör den till orsaken till att gåvorna består och växer.[^14] Den ökningen behöver inte bestå i fler ägodelar. Tacksamheten knyter människan till en källa som aldrig sinar, och den tacksamme blir rikare också genom att han till sist ser det han redan har och tar emot det.
-
-## Det oroliga hjärtat
-
-Augustinus skrev att hjärtat är skapat för Gud och förblir oroligt tills det finner vila i honom. Raden återkommer hos Ellen Key, den svenska reformivraren som stod långt från all renlärighet.[^16] Det oroliga hjärtat har den moderna människan kvar. Hon lägger sig mätt och trygg och sträcker sig ändå efter telefonen i mörkret. Men vad hjärtat skulle kunna vila i har hon inte längre något namn på.
-
-Det namnet finns i Koranen:
-
-> de som tror och vars hjärtan finner ro i åminnelsen av Gud – ja, i åminnelsen av Gud finner hjärtat ro.[^17]
-
-Otillräckligheten handlade aldrig om att ha för lite. Den var oron hos ett hjärta som begravde gåvan därför att det inte hade någon att tacka. När gåvan grävs fram syns också Givaren, och när han får sitt tack växer den. Hjärtat som letade genom hela världen efter mer hade svultit en armslängd från det dukade bordet.
-
-Färdig med att tacka blir man inte. Tacksamhetens fullhet, skrev Ibn al-Qayyim, är att inse att man aldrig kan tacka nog.[^6]
+Återstår sådant som ingen människa har gett. Al-Ḥasan al-Baṣrī talade en gång om vatten, hur gott det är att få i sig och hur lätt det lämnar kroppen igen. Han berättade om en kung i trakten som brukade se en av sina unga tjänare komma till vattenkrukan, ösa upp och stå där och dricka i djupa klunkar. "Om jag ändå vore som du", sade kungen. Själv drack han inte förrän törsten höll på att ta livet av honom, och när han till sist gjorde det dog han flera gånger för varje klunk.[^14]
 
 ---
 
-[^1]: Begreppet *hedonic treadmill* myntades av Philip Brickman och Donald Campbell, "Hedonic Relativism and Planning the Good Society" (1971); den vana vid förbättrade villkor det beskriver kallas hedonistisk anpassning.
-[^2]: Richard Easterlin, "Does Economic Growth Improve the Human Lot?" (1974). Tesen är omtvistad: Betsey Stevenson och Justin Wolfers visade 2008 att subjektivt välbefinnande mycket väl kan fortsätta stiga med inkomsten – men tvisten gäller hela tiden mängden, och det är den utgångspunkten som essän ifrågasätter.
-[^3]: Mediemyndigheten, rapport om samband mellan psykiska besvär och användning av sociala medier (2022), med särskilt utslag bland flickor i åldern 9–12 år.
-[^4]: Koranen, Järnet (al-Hadid) 57:20, där *al-kuffār* betecknar odlarna/såningsmännen; klassiska exegeter (al-Tabari, al-Qurtubi) noterar att roten k-f-r grundbetyder "att täcka över", varav både bondens och förnekarens benämning.
-[^5]: al-Raghib al-Isfahani, *al-Mufradat fi Gharib al-Qur'an*, uppslaget sh-k-r: somliga håller *shukr* för en omkastning av *kashr* (att avtäcka), motsatsen till *kufr*, som är att glömma och täcka över gåvan.
-[^6]: Ibn al-Qayyim, *Uddat al-Sabirin wa Dhakhirat al-Shakirin* (om härledningen ur växt och nya skott; om tacksamhetens tre led – hjärta, tunga, lem; och om att dess fullhet är insikten om den egna oförmågan).
-[^7]: Koranen, Höjderna (al-A'raf) 7:10.
-[^8]: Sahih al-Bukhari, nr 6446; Sahih Muslim, nr 1051.
-[^9]: Ibn Taymiyya, *al-'Ubudiyya*.
-[^10]: Koranen, Järnet (al-Hadid) 57:23.
-[^11]: Tillskriven Ibn Abbas i tafsirtraditionen.
-[^12]: Sunan Abi Dawud, nr 4811; Jami' al-Tirmidhi, nr 1954 (hasan sahih).
-[^13]: August Strindberg, *Inferno*; partiet om den ofrivilliga otacksamheten.
-[^14]: Ibn al-Qayyim, *Madarij al-Salikin* (att Givaren skapar gåvan, den tacksamme och tacksamheten; och att han låter nyttan av tacket bli orsak till gåvornas fortbestånd och ökning).
-[^15]: Koranen, Abraham (Ibrahim) 14:7.
-[^16]: Augustinus, *Bekännelser* I:1 ("oroligt är vårt hjärta tills det finner ro i Dig"); jfr Ellen Key, *Livslinjer II*, som ger samma formulering svensk röst.
-[^17]: Koranen, Åskan (al-Ra'd) 13:28.
+[^1]: Robert A. Emmons och Michael E. McCullough, "Counting Blessings Versus Burdens", *Journal of Personality and Social Psychology* 84:2 (2003), s. 377–389, den första av tre undersökningar. I artikeln återges ett urval av vad studenterna skrev.
+[^2]: Philip Brickman och Donald Campbell, "Hedonic Relativism and Planning the Good Society", i M. H. Appley (red.), *Adaptation-Level Theory* (1971).
+[^3]: Philip Brickman, Dan Coates och Ronnie Janoff-Bulman, "Lottery Winners and Accident Victims: Is Happiness Relative?", *Journal of Personality and Social Psychology* 36:8 (1978), s. 917–927.
+[^4]: Koranen, al-Aʿrāf 7:10.
+[^5]: Koranen, al-Ḥadīd 57:20, och al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 17:255. Al-Qurṭubī nämner även tolkningen att det är de otrogna som avses.
+[^6]: Ibn Rajab, *Jāmiʿ al-ʿulūm wa-l-ḥikam* 2:75–76.
+[^7]: August Strindberg, *Inferno* (1897).
+[^8]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, *Kitāb Asrār al-Zakāh*, om den som tar emot allmosan.
+[^9]: Koranen, al-Insān 76:9.
+[^10]: Koranen, Luqmān 31:12.
+[^11]: Koranen, al-Qaṣaṣ 28:76–78.
+[^12]: Patty Van Cappellen, Abbie R. Clapp och Sara B. Algoe, "God of the good gaps", *The Journal of Positive Psychology* 19:1 (2024), s. 66–82, publicerad på nätet 2023. Siffrorna gäller de deltagare som inte i förväg hade fått frågor om Gud.
+[^13]: *Sunan al-Tirmidhī*, nr 1954; jfr *Sunan Abī Dāwūd*, nr 4811.
+[^14]: Ibn Qayyim al-Jawziyya, *ʿUddat al-Ṣābirīn* 1:118–119.
