@@ -1,7 +1,17 @@
 import { EventEmitter } from "node:events";
-import { describe, expect, it, vi } from "vitest";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { getModelId } from "@islam-se/quotes";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { buildClaudeArgs, ClaudeRunner, pickProseOutput, terminate } from "./claude-runner.js";
+import {
+	buildClaudeArgs,
+	ClaudeRunner,
+	type ClaudeRunOptions,
+	pickProseOutput,
+	terminate,
+} from "./claude-runner.js";
 
 describe("ClaudeRunner", () => {
 	const runner = new ClaudeRunner();
@@ -496,5 +506,31 @@ describe("terminate", () => {
 		vi.advanceTimersByTime(500);
 		expect(signals).toEqual(["SIGTERM"]);
 		vi.useRealTimers();
+	});
+});
+
+describe("an error the CLI reports with exit code 1", () => {
+	const said = "You've hit your session limit · resets 11:45pm (Europe/Stockholm)";
+	let dir = "";
+	const path = process.env.PATH;
+
+	beforeAll(() => {
+		dir = mkdtempSync(join(tmpdir(), "fake-claude-"));
+		const envelope = JSON.stringify({ type: "result", is_error: true, result: said });
+		writeFileSync(join(dir, "envelope"), `${envelope}\n`);
+		const script = `#!/bin/sh\ncat >/dev/null\ncat "${join(dir, "envelope")}"\nexit 1\n`;
+		writeFileSync(join(dir, "claude"), script, { mode: 0o755 });
+		process.env.PATH = `${dir}:${path}`;
+	});
+	afterAll(() => {
+		process.env.PATH = path;
+		rmSync(dir, { recursive: true, force: true });
+	});
+
+	it("is passed on word for word, so that a caller can wait for the reset", async () => {
+		const runner = new ClaudeRunner();
+		const ask: ClaudeRunOptions = { prompt: "Hej", model: getModelId("opus"), timeout: 10_000 };
+		expect((await runner.run(ask)).error).toBe(said);
+		expect((await runner.runWithStreaming(ask)).error).toBe(said);
 	});
 });

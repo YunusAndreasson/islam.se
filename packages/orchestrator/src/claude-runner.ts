@@ -345,6 +345,7 @@ export class ClaudeRunner extends EventEmitter {
 				systemPromptFile?.remove();
 				const envelope = resultEnvelope(stdout);
 				const meta = runMetaFrom(envelope);
+				// A usage limit comes here with exit code 1, and only the envelope says what it is.
 				const cliError = envelope ? cliErrorFrom(envelope) : undefined;
 				if (code === 0 && cliError) {
 					resolve({ success: false, error: cliError, exitCode: code, meta });
@@ -358,11 +359,12 @@ export class ClaudeRunner extends EventEmitter {
 				} else {
 					const error = timedOut
 						? `Subprocess timed out after ${timeoutMs / 1000}s`
-						: stderr || `Process exited with code ${code}`;
+						: cliError || stderr || `Process exited with code ${code}`;
 					resolve({
 						success: false,
 						error,
 						exitCode: code ?? undefined,
+						meta,
 					});
 				}
 			});
@@ -517,7 +519,7 @@ export class ClaudeRunner extends EventEmitter {
 				} else {
 					const error = timedOut
 						? `Subprocess timed out after ${timeoutMs / 1000}s`
-						: stderr || `Process exited with code ${code}`;
+						: cliError || stderr || `Process exited with code ${code}`;
 					resolve({
 						success: false,
 						error,
