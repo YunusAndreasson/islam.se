@@ -1,0 +1,650 @@
+/**
+ * What the owner can do, as functions over the database. The server functions check the
+ * input and call these; the tests call them directly.
+ */
+import { createHash } from "node:crypto";
+import { applyTextPatches } from "@islam-se/orchestrator/dist/text-patches.js";
+import { and, desc, eq, inArray, ne } from "drizzle-orm";
+import type { Db } from "../db/client.ts";
+import {
+	angles,
+	cases,
+	choices,
+	covers,
+	essays,
+	ideas,
+	jobs,
+	messages,
+	patches,
+	readings,
+	versions,
+} from "../db/schema.ts";
+import { type Anchor, enclosingBlocks, locate } from "./anchor.ts";
+import type { CommentKind, EssayType } from "./contracts.ts";
+import { enqueue, PRIORITY, stamp } from "./queue.ts";
+
+export type Essay = typeof essays.$inferSelect;
+export type Version = typeof versions.$inferSelect;
+
+/** A request the page should show as a sentence, not as a crash. */
+export class Refused extends Error {}
+
+export function essayById(db: Db, id: number): Essay {
+	const row = db.select().from(essays).where(eq(essays.id, id)).get();
+	if (!row) throw new Refused("That essay is not here.");
+	return row;
+}
+
+export const latest = (db: Db, essayId: number): Version | undefined =>
+	db
+		.select()
+		.from(versions)
+		.where(eq(versions.essayId, essayId))
+		.orderBy(desc(versions.n))
+		.limit(1)
+		.get();
+
+const update = (db: Db, id: number, values: Partial<typeof essays.$inferInsert>) =>
+	db
+		.update(essays)
+		.set({ ...values, updatedAt: stamp() })
+		.where(eq(essays.id, id))
+		.run();
+
+/** What a version says, as one mark. The page sends back the mark of the text it showed. */
+export const digest = (v: Pick<Version, "title" | "description" | "body">) =>
+	createHash("sha256")
+		.update(JSON.stringify([v.title, v.description, v.body]))
+		.digest("hex");
+
+// ─── Ideas ───────────────────────────────────────────────────────────────────
+
+export function answerIdea(
+	db: Db,
+	id: number,
+	answer: "take" | "maybe" | "no" | "board",
+	reason: string,
+): { essayId: number | null } {
+	const idea = db.select().from(ideas).where(eq(ideas.id, id)).get();
+	if (!idea) throw new Refused("That idea is not here.");
+	if (idea.status === "taken") throw new Refused("You have already taken that idea.");
+	return db.transaction(() => {
+		const status = answer === "take" ? "taken" : answer;
+		db.update(ideas)
+			.set({ status, ownerNote: reason, decidedAt: stamp() })
+			.where(eq(ideas.id, id))
+			.run();
+		if (answer === "take" || answer === "no")
+			db.insert(choices)
+				.values({
+					kind: "idea",
+					option: `${idea.title}: ${idea.claim}`,
+					taken: answer === "take",
+					reason,
+				})
+				.run();
+		const prepared = db
+			.select()
+			.from(essays)
+			.where(and(eq(essays.ideaId, id), eq(essays.state, "prepared")))
+			.get();
+		if (answer === "no" && prepared) {
+			update(db, prepared.id, { state: "dropped" });
+			db.update(jobs)
+				.set({ status: "cancelled", finishedAt: stamp() })
+				.where(and(eq(jobs.essayId, prepared.id), inArray(jobs.status, ["queued", "waiting"])))
+				.run();
+		}
+		if (answer !== "take") return { essayId: null };
+		return { essayId: beginEssay(db, idea, reason, prepared) };
+	});
+}
+
+function beginEssay(
+	db: Db,
+	idea: typeof ideas.$inferSelect,
+	reason: string,
+	prepared?: Essay,
+): number {
+	const essay =
+		prepared ??
+		db
+			.insert(essays)
+			.values({ ideaId: idea.id, workingTitle: idea.title, type: idea.type })
+			.returning()
+			.get();
+	update(db, essay.id, { state: "angles" });
+	const round = db.select().from(angles).where(eq(angles.essayId, essay.id)).all().length ? 1 : 0;
+	if (reason)
+		db.insert(messages).values({ essayId: essay.id, round, author: "owner", text: reason }).run();
+	// Angles made ahead are ready to read. If the owner had something to say, they are redone.
+	if (round === 0 || reason)
+		enqueue(db, "angles", { essayId: essay.id, priority: PRIORITY.waited });
+	return essay.id;
+}
+
+/** The owner's own idea skips the ranking and goes straight to angles. */
+export function ownIdea(
+	db: Db,
+	input: { title: string; text: string; type: EssayType },
+): { essayId: number } {
+	return db.transaction(() => {
+		const idea = db
+			.insert(ideas)
+			.values({
+				batch: stamp().slice(0, 16),
+				direction: "owner",
+				title: input.title,
+				claim: input.text,
+				seedKind: "news",
+				seedText: input.text,
+				seedWhere: "The owner",
+				whyNew: "",
+				whoObjects: "",
+				challenges: "",
+				standing: "",
+				type: input.type,
+				touches: [],
+				slot: "owner",
+				status: "taken",
+				decidedAt: stamp(),
+			})
+			.returning()
+			.get();
+		db.insert(choices)
+			.values({
+				kind: "idea",
+				option: `${input.title}: ${input.text}`,
+				taken: true,
+				reason: "The owner's own idea",
+			})
+			.run();
+		return { essayId: beginEssay(db, idea, "") };
+	});
+}
+
+// ─── The approach ────────────────────────────────────────────────────────────
+
+const roundOf = (db: Db, essayId: number) =>
+	db
+		.select()
+		.from(angles)
+		.where(eq(angles.essayId, essayId))
+		.orderBy(desc(angles.round))
+		.limit(1)
+		.get()?.round ?? 0;
+
+export function commentOnAngles(db: Db, essayId: number, text: string): void {
+	const essay = essayById(db, essayId);
+	if (essay.state !== "angles") throw new Refused("The approach is already settled.");
+	db.transaction(() => {
+		db.insert(messages)
+			.values({ essayId, round: roundOf(db, essayId), author: "owner", text })
+			.run();
+		enqueue(db, "angles", { essayId, priority: PRIORITY.waited });
+	});
+}
+
+export function chooseAngle(
+	db: Db,
+	essayId: number,
+	angleId: number,
+	note: string,
+	hasInterview: boolean,
+): void {
+	const essay = essayById(db, essayId);
+	if (essay.state !== "angles") throw new Refused("The approach is already settled.");
+	const all = db.select().from(angles).where(eq(angles.essayId, essayId)).all();
+	const angle = all.find((a) => a.id === angleId);
+	if (!angle) throw new Refused("That angle is not here.");
+	if (angle.type === "portratt" && !hasInterview)
+		throw new Refused("A portrait needs a conversation. Add your interview below first.");
+	db.transaction(() => {
+		if (note)
+			db.insert(messages)
+				.values({ essayId, round: angle.round, author: "owner", text: note })
+				.run();
+		for (const a of all.filter((x) => x.round === angle.round))
+			db.insert(choices)
+				.values({
+					kind: "angle",
+					essayId,
+					option: `${a.name}: ${a.claim}`,
+					taken: a.id === angleId,
+					reason: a.id === angleId ? note : "",
+				})
+				.run();
+		// Angles that were being redone are not needed any more.
+		db.update(jobs)
+			.set({ status: "cancelled", finishedAt: stamp() })
+			.where(
+				and(
+					eq(jobs.essayId, essayId),
+					eq(jobs.kind, "angles"),
+					inArray(jobs.status, ["queued", "waiting"]),
+				),
+			)
+			.run();
+		update(db, essayId, {
+			angleId,
+			type: angle.type,
+			state: "evidence",
+			assignment: null,
+			evidence: null,
+		});
+		enqueue(db, "evidence", { essayId, priority: PRIORITY.waited });
+	});
+}
+
+export function answerEvidence(
+	db: Db,
+	essayId: number,
+	answer: "go" | "change" | "drop",
+	note: string,
+): void {
+	const essay = essayById(db, essayId);
+	if (essay.state !== "evidence-ready")
+		throw new Refused("There is no evidence page waiting for an answer.");
+	if (answer === "drop") {
+		dropEssay(db, essayId, note);
+		return;
+	}
+	db.transaction(() => {
+		if (note)
+			db.insert(messages)
+				.values({ essayId, round: roundOf(db, essayId), author: "owner", text: note })
+				.run();
+		if (answer === "go") {
+			update(db, essayId, { state: "writing" });
+			enqueue(db, "write", { essayId, priority: PRIORITY.waited });
+			return;
+		}
+		// The evidence says the approach should change, so the talk about angles opens again.
+		const page = essay.evidence;
+		if (page)
+			db.insert(messages)
+				.values({
+					essayId,
+					round: roundOf(db, essayId),
+					author: "desk",
+					text: `The evidence check found: ${page.summary}${page.proposedChange ? ` Proposed change: ${page.proposedChange}` : ""}`,
+				})
+				.run();
+		update(db, essayId, { state: "angles", angleId: null });
+		enqueue(db, "angles", { essayId, priority: PRIORITY.waited });
+	});
+}
+
+export function dropEssay(db: Db, essayId: number, reason: string): void {
+	const essay = essayById(db, essayId);
+	if (["published", "publishing"].includes(essay.state))
+		throw new Refused("A published essay is not dropped here.");
+	db.transaction(() => {
+		update(db, essayId, { state: "dropped" });
+		if (reason)
+			db.insert(choices)
+				.values({
+					kind: "angle",
+					essayId,
+					option: `Dropped: ${essay.assignment?.thesis ?? essay.workingTitle}`,
+					taken: false,
+					reason,
+				})
+				.run();
+		db.update(jobs)
+			.set({ status: "cancelled", finishedAt: stamp() })
+			.where(and(eq(jobs.essayId, essayId), inArray(jobs.status, ["queued", "waiting", "failed"])))
+			.run();
+	});
+}
+
+// ─── Reading ─────────────────────────────────────────────────────────────────
+
+export function addComment(
+	db: Db,
+	essayId: number,
+	input: Anchor & { versionId: number; kind: CommentKind; comment: string },
+): number {
+	const essay = essayById(db, essayId);
+	const version = latest(db, essayId);
+	if (!version || version.id !== input.versionId)
+		throw new Refused("The text has changed since you opened it. Reload the page, then comment.");
+	const spot = input.quote ? locate(version.body, input) : null;
+	if (input.quote && !spot)
+		throw new Refused("That passage could not be found in the text. Select a little less.");
+	if (!(input.comment || input.kind === "good")) throw new Refused("Write what is wrong with it.");
+	return db
+		.insert(cases)
+		.values({
+			source: "comment",
+			essayId,
+			versionId: version.id,
+			essayType: essay.type,
+			kind: input.kind,
+			quote: input.quote,
+			prefix: input.prefix,
+			suffix: input.suffix,
+			comment: input.comment,
+			before: spot ? version.body.slice(spot.start, spot.end) : "",
+			status: input.kind === "good" ? "accepted" : "open",
+		})
+		.returning()
+		.get().id;
+}
+
+export function withdrawComment(db: Db, caseId: number): void {
+	const row = db.select().from(cases).where(eq(cases.id, caseId)).get();
+	if (row?.source !== "comment") throw new Refused("That comment is not here.");
+	if (row.status === "answered")
+		throw new Refused("That comment has been answered. Refuse the change instead.");
+	db.update(cases).set({ status: "withdrawn" }).where(eq(cases.id, caseId)).run();
+}
+
+export function sendComments(db: Db, essayId: number): void {
+	const essay = essayById(db, essayId);
+	if (!["reading", "cover", "ready", "published"].includes(essay.state))
+		throw new Refused("The text is being worked on already.");
+	const open = db
+		.select()
+		.from(cases)
+		.where(and(eq(cases.essayId, essayId), eq(cases.status, "open")))
+		.all();
+	if (open.length === 0) throw new Refused("There is nothing to send yet.");
+	db.transaction(() => {
+		update(db, essayId, { state: "revising" });
+		enqueue(db, "revise", { essayId, priority: PRIORITY.waited });
+	});
+}
+
+/** The owner rewrites a paragraph by hand. The pair is the best kind of lesson there is. */
+export function rewrite(
+	db: Db,
+	essayId: number,
+	input: Anchor & { versionId: number; replacement: string; comment: string },
+): void {
+	const essay = essayById(db, essayId);
+	const version = latest(db, essayId);
+	if (!version || version.id !== input.versionId)
+		throw new Refused("The text has changed since you opened it. Reload the page, then edit.");
+	const spot = locate(version.body, input);
+	if (!spot) throw new Refused("That passage could not be found in the text.");
+	const block = enclosingBlocks(version.body, spot);
+	const before = version.body.slice(block.start, block.end);
+	const after = input.replacement.trim();
+	if (before === after) return;
+	db.transaction(() => {
+		db.insert(versions)
+			.values({
+				essayId,
+				n: version.n + 1,
+				title: version.title,
+				description: version.description,
+				body: version.body.slice(0, block.start) + after + version.body.slice(block.end),
+				origin: "hand",
+			})
+			.run();
+		db.insert(cases)
+			.values({
+				source: "comment",
+				essayId,
+				versionId: version.id,
+				essayType: essay.type,
+				kind: "swedish",
+				quote: input.quote,
+				prefix: input.prefix,
+				suffix: input.suffix,
+				comment: input.comment,
+				before,
+				after,
+				status: "accepted",
+			})
+			.run();
+		enqueue(db, "checks", { essayId, priority: PRIORITY.waited });
+	});
+}
+
+/** The Markdown of the paragraph a passage stands in, for the hand edit. */
+export function sourceOf(db: Db, essayId: number, anchor: Anchor): string {
+	const version = latest(db, essayId);
+	const spot = version && locate(version.body, anchor);
+	if (!spot) throw new Refused("That passage could not be found in the text.");
+	const block = enclosingBlocks(version.body, spot);
+	return version.body.slice(block.start, block.end);
+}
+
+export function saveDetails(
+	db: Db,
+	essayId: number,
+	input: { title: string; description: string; category: string },
+): void {
+	const version = latest(db, essayId);
+	if (!version) throw new Refused("There is no text yet.");
+	db.transaction(() => {
+		if (version.title !== input.title || version.description !== input.description) {
+			db.insert(versions)
+				.values({
+					essayId,
+					n: version.n + 1,
+					title: input.title,
+					description: input.description,
+					body: version.body,
+					origin: "hand",
+				})
+				.run();
+			enqueue(db, "checks", { essayId, priority: PRIORITY.waited });
+		}
+		update(db, essayId, { category: input.category || null, workingTitle: input.title });
+	});
+}
+
+export interface PatchAnswer {
+	id: number;
+	take: boolean;
+	/** What is wrong with a refused change. It opens a new comment on the same passage. */
+	comment: string;
+}
+
+/** Settle a round of proposed changes. The taken ones make one new version. */
+export function answerPatches(
+	db: Db,
+	essayId: number,
+	answers: PatchAnswer[],
+): { refused: string[] } {
+	const essay = essayById(db, essayId);
+	const version = latest(db, essayId);
+	if (essay.state !== "revising" || !version)
+		throw new Refused("There are no changes waiting for you.");
+	const proposed = db
+		.select()
+		.from(patches)
+		.where(and(eq(patches.essayId, essayId), eq(patches.status, "proposed")))
+		.orderBy(patches.id)
+		.all();
+	const byId = new Map(answers.map((a) => [a.id, a]));
+	const unanswered = proposed.filter((p) => !byId.has(p.id));
+	if (unanswered.length)
+		throw new Refused(`${unanswered.length} changes are still without an answer.`);
+	const taken = proposed.filter((p) => byId.get(p.id)?.take);
+	const facts = new Set(
+		db
+			.select()
+			.from(cases)
+			.where(and(eq(cases.essayId, essayId), eq(cases.kind, "fact")))
+			.all()
+			.map((c) => c.id),
+	);
+
+	return db.transaction(() => {
+		let body = version.body;
+		const refused: string[] = [];
+		const reopened = new Set<number>();
+		for (const p of taken) {
+			const done = applyTextPatches(body, [p], {
+				protectHeadings: false,
+				sourceEdits: p.caseId !== null && facts.has(p.caseId),
+			});
+			body = done.body;
+			const reason = done.rejected[0]?.reason;
+			if (reason) {
+				refused.push(reason);
+				// Taken but not made: the comment stands open again instead of passing for solved.
+				if (p.caseId !== null) reopened.add(p.caseId);
+			}
+			db.update(patches)
+				.set({ status: reason ? "blocked" : "accepted", blockedFor: reason ?? "" })
+				.where(eq(patches.id, p.id))
+				.run();
+			if (!reason && p.caseId !== null)
+				db.update(cases)
+					.set({ before: p.original, after: p.replacement, meaningChanged: p.meaningChanged })
+					.where(eq(cases.id, p.caseId))
+					.run();
+		}
+		for (const p of proposed.filter((x) => !byId.get(x.id)?.take)) {
+			db.update(patches).set({ status: "refused" }).where(eq(patches.id, p.id)).run();
+			const comment = byId.get(p.id)?.comment.trim();
+			const from =
+				p.caseId === null ? undefined : db.select().from(cases).where(eq(cases.id, p.caseId)).get();
+			if (!comment) continue;
+			db.insert(cases)
+				.values({
+					source: "comment",
+					essayId,
+					versionId: version.id,
+					essayType: essay.type,
+					kind: from?.kind ?? "swedish",
+					quote: from?.quote ?? p.original,
+					prefix: from?.prefix ?? "",
+					suffix: from?.suffix ?? "",
+					comment: `${from ? `${from.comment}\n` : ""}Your change was »${p.replacement}«. ${comment}`,
+					before: from?.before ?? p.original,
+				})
+				.run();
+		}
+		db.update(cases)
+			.set({ status: "accepted" })
+			.where(and(eq(cases.essayId, essayId), eq(cases.status, "answered")))
+			.run();
+		if (reopened.size)
+			db.update(cases)
+				.set({ status: "open" })
+				.where(inArray(cases.id, [...reopened]))
+				.run();
+		if (body !== version.body) {
+			db.insert(versions)
+				.values({
+					essayId,
+					n: version.n + 1,
+					title: version.title,
+					description: version.description,
+					body,
+					origin: "revision",
+				})
+				.run();
+			enqueue(db, "checks", { essayId, priority: PRIORITY.waited });
+		}
+		update(db, essayId, { state: "reading" });
+		return { refused };
+	});
+}
+
+/** The owner has read to the end and is content. Cover and lessons can start. */
+export function finishReading(db: Db, essayId: number, versionId: number, seconds: number): void {
+	const essay = essayById(db, essayId);
+	const version = latest(db, essayId);
+	if (essay.state !== "reading") throw new Refused("There is no text waiting to be read.");
+	if (version?.id !== versionId)
+		throw new Refused("The text has changed since you opened it. Reload the page.");
+	const open = db
+		.select()
+		.from(cases)
+		.where(and(eq(cases.essayId, essayId), eq(cases.status, "open")))
+		.all();
+	if (open.length)
+		throw new Refused("You have comments that are not sent. Send them or take them back first.");
+	db.transaction(() => {
+		db.insert(readings).values({ essayId, versionId, seconds }).run();
+		// A corrected essay keeps its picture.
+		update(db, essayId, { state: essay.coverId ? "ready" : "cover" });
+		if (
+			!(
+				essay.coverId ||
+				db
+					.select()
+					.from(covers)
+					.where(and(eq(covers.essayId, essayId), ne(covers.status, "failed")))
+					.get()
+			)
+		)
+			enqueue(db, "cover", { essayId, priority: PRIORITY.waited });
+		enqueue(db, "lessons", { essayId });
+	});
+}
+
+// ─── Covers ──────────────────────────────────────────────────────────────────
+
+export function changeCover(db: Db, coverId: number, change: string): void {
+	const cover = db.select().from(covers).where(eq(covers.id, coverId)).get();
+	if (!cover?.file) throw new Refused("That picture is not here.");
+	db.transaction(() => {
+		const { essayId, idea, alt, caption } = cover;
+		db.insert(covers)
+			.values({
+				essayId,
+				parentId: cover.id,
+				idea: `${idea} Changed: ${change}`,
+				brief: `Edit the attached picture. Change only this: ${change}\n\nKeep everything else exactly as it is: the people, their faces and clothes, the light, the framing and the grain. Return one picture in the same format, without text.`,
+				alt,
+				caption,
+			})
+			.run();
+		db.insert(choices)
+			.values({ kind: "cover", essayId, option: idea, taken: false, reason: change })
+			.run();
+		enqueue(db, "cover-edit", {
+			essayId,
+			priority: PRIORITY.waited,
+			payload: { from: coverId, change },
+		});
+	});
+}
+
+/** Neither picture will do. The reasons go to the next plan. */
+export function newCovers(db: Db, essayId: number, reason: string): void {
+	db.transaction(() => {
+		const shown = db
+			.select()
+			.from(covers)
+			.where(and(eq(covers.essayId, essayId), inArray(covers.status, ["ready", "failed"])))
+			.all();
+		for (const c of shown) {
+			if (c.status === "ready")
+				db.insert(choices)
+					.values({ kind: "cover", essayId, option: c.idea, taken: false, reason })
+					.run();
+			db.update(covers).set({ status: "refused" }).where(eq(covers.id, c.id)).run();
+		}
+		enqueue(db, "cover", { essayId, priority: PRIORITY.waited });
+	});
+}
+
+export function pickCover(db: Db, coverId: number, words: { alt: string; caption: string }): void {
+	const cover = db.select().from(covers).where(eq(covers.id, coverId)).get();
+	if (!cover?.file) throw new Refused("That picture is not here.");
+	const essay = essayById(db, cover.essayId);
+	db.transaction(() => {
+		db.update(covers)
+			.set({ status: "ready" })
+			.where(and(eq(covers.essayId, essay.id), eq(covers.status, "picked")))
+			.run();
+		db.update(covers)
+			.set({ status: "picked", ...words })
+			.where(eq(covers.id, coverId))
+			.run();
+		if (essay.coverId !== coverId)
+			db.insert(choices)
+				.values({ kind: "cover", essayId: essay.id, option: cover.idea, taken: true })
+				.run();
+		update(db, essay.id, { coverId, state: essay.state === "cover" ? "ready" : essay.state });
+	});
+}

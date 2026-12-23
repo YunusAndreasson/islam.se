@@ -92,3 +92,6 @@ apps/web/src/data/moskeer-sverige.full.csv
 # Gradle output from the mobile app's local Expo modules
 /apps/mobile/modules/*/android/build/
 /apps/mobile/modules/*/android/.gradle/
+
+# The essay desk's database, drafts and pictures. Private: this repository is public.
+apps/redaktion/.data/

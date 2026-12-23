@@ -73,6 +73,7 @@
 			"!**/data",
 			"!**/output",
 			"!**/.astro",
+			"!**/routeTree.gen.ts",
 			"!**/*.astro",
 			"!**/.wrangler",
 			"!**/.cloudflare",

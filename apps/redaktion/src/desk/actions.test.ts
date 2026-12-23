@@ -1,0 +1,254 @@
+import { eq } from "drizzle-orm";
+import { beforeEach, describe, expect, it } from "vitest";
+import { type Db, migrateDb, openDb } from "../db/client.ts";
+import { angles, cases, choices, essays, ideas, jobs, patches, versions } from "../db/schema.ts";
+import {
+	addComment,
+	answerEvidence,
+	answerIdea,
+	answerPatches,
+	chooseAngle,
+	digest,
+	finishReading,
+	latest,
+	Refused,
+	rewrite,
+	sendComments,
+	withdrawComment,
+} from "./actions.ts";
+
+let db: Db;
+const queued = () =>
+	db
+		.select()
+		.from(jobs)
+		.all()
+		.filter((j) => j.status === "queued")
+		.map((j) => j.kind);
+const state = (id: number) => db.select().from(essays).where(eq(essays.id, id)).get()?.state;
+
+const idea = () =>
+	db
+		.insert(ideas)
+		.values({
+			batch: "b",
+			direction: "sources",
+			title: "En lånad gryta",
+			claim: "Lån är en plikt.",
+			seedKind: "passage",
+			seedText: "s",
+			seedWhere: "w",
+			whyNew: "n",
+			whoObjects: "o",
+			challenges: "c",
+			standing: "agreed",
+			type: "arkivfynd",
+			touches: [],
+			status: "board",
+		})
+		.returning()
+		.get();
+const angle = (essayId: number, type: "arkivfynd" | "portratt" = "arkivfynd") =>
+	db
+		.insert(angles)
+		.values({
+			essayId,
+			round: 1,
+			name: "Grytan",
+			claim: "c",
+			objection: "o",
+			opening: "o",
+			type,
+			buildsOn: [],
+			sources: ["s"],
+			leavesOut: "l",
+		})
+		.returning()
+		.get();
+
+const BODY =
+	"Första stycket säger en sak.\n\nAndra stycket är *lite* för långt och trögt.\n\nTredje stycket slutar här.";
+function reading(): { essayId: number; versionId: number } {
+	const e = db
+		.insert(essays)
+		.values({ workingTitle: "t", type: "arkivfynd", state: "reading" })
+		.returning()
+		.get();
+	const v = db
+		.insert(versions)
+		.values({ essayId: e.id, n: 1, title: "t", description: "d", body: BODY, origin: "pipeline" })
+		.returning()
+		.get();
+	return { essayId: e.id, versionId: v.id };
+}
+const passage = { quote: "är lite för långt", prefix: "Andra stycket ", suffix: " och trögt." };
+
+beforeEach(() => {
+	db = openDb(":memory:");
+	migrateDb(db);
+});
+
+describe("from idea to go-ahead", () => {
+	it("never queues writing before the owner has said go to the evidence", () => {
+		const { essayId } = answerIdea(db, idea().id, "take", "Ta den.");
+		if (essayId === null) throw new Error("no essay");
+		expect(queued()).toEqual(["angles"]);
+		chooseAngle(db, essayId, angle(essayId).id, "Börja i köket.", false);
+		expect(state(essayId)).toBe("evidence");
+		expect(queued()).toEqual(["evidence"]);
+		expect(() => answerEvidence(db, essayId, "go", "")).toThrow(Refused);
+		db.update(essays).set({ state: "evidence-ready" }).where(eq(essays.id, essayId)).run();
+		answerEvidence(db, essayId, "go", "");
+		expect(queued()).toContain("write");
+	});
+	it("shows angles made ahead without running them again, and drops them with the idea", () => {
+		const one = idea();
+		const e = db
+			.insert(essays)
+			.values({ ideaId: one.id, workingTitle: "t", type: "natur", state: "prepared" })
+			.returning()
+			.get();
+		angle(e.id);
+		expect(answerIdea(db, one.id, "take", "").essayId).toBe(e.id);
+		expect(queued()).toEqual([]);
+		const two = idea();
+		const f = db
+			.insert(essays)
+			.values({ ideaId: two.id, workingTitle: "t", type: "natur", state: "prepared" })
+			.returning()
+			.get();
+		answerIdea(db, two.id, "no", "Tråkig.");
+		expect(state(f.id)).toBe("dropped");
+		expect(
+			db
+				.select()
+				.from(choices)
+				.all()
+				.map((c) => c.taken),
+		).toEqual([true, false]);
+	});
+	it("refuses a portrait without a conversation", () => {
+		const { essayId } = answerIdea(db, idea().id, "take", "");
+		if (essayId === null) throw new Error("no essay");
+		const a = angle(essayId, "portratt");
+		expect(() => chooseAngle(db, essayId, a.id, "", false)).toThrow(/conversation/);
+		chooseAngle(db, essayId, a.id, "", true);
+		expect(state(essayId)).toBe("evidence");
+	});
+});
+
+describe("reading and revising", () => {
+	it("keeps a comment word for word, and lets it be taken back but not deleted", () => {
+		const { essayId, versionId } = reading();
+		const id = addComment(db, essayId, {
+			...passage,
+			versionId,
+			kind: "swedish",
+			comment: "Tungt.",
+		});
+		const row = db.select().from(cases).where(eq(cases.id, id)).get();
+		expect(row?.before).toBe("är *lite* för långt");
+		expect(() =>
+			db.update(cases).set({ comment: "Annat" }).where(eq(cases.id, id)).run(),
+		).toThrow();
+		expect(() => db.delete(cases).where(eq(cases.id, id)).run()).toThrow();
+		withdrawComment(db, id);
+		expect(() => sendComments(db, essayId)).toThrow(/nothing to send/);
+	});
+	it("refuses comments on a text that has changed, and on words that are not there", () => {
+		const { essayId, versionId } = reading();
+		expect(() =>
+			addComment(db, essayId, {
+				...passage,
+				quote: "finns inte",
+				versionId,
+				kind: "fact",
+				comment: "x",
+			}),
+		).toThrow(Refused);
+		rewrite(db, essayId, {
+			...passage,
+			versionId,
+			replacement: "Andra stycket är kortare.",
+			comment: "",
+		});
+		expect(latest(db, essayId)?.body).toBe(
+			"Första stycket säger en sak.\n\nAndra stycket är kortare.\n\nTredje stycket slutar här.",
+		);
+		expect(() =>
+			addComment(db, essayId, { ...passage, versionId, kind: "swedish", comment: "x" }),
+		).toThrow(/changed/);
+		expect(db.select().from(cases).get()?.after).toBe("Andra stycket är kortare.");
+	});
+	it("puts accepted changes in one new version and turns a refused one into a new comment", () => {
+		const { essayId, versionId } = reading();
+		const a = addComment(db, essayId, {
+			...passage,
+			versionId,
+			kind: "swedish",
+			comment: "Tungt.",
+		});
+		sendComments(db, essayId);
+		const patch = (caseId: number | null, original: string, replacement: string) =>
+			db
+				.insert(patches)
+				.values({ essayId, versionId, caseId, original, replacement, reason: "r" })
+				.returning()
+				.get().id;
+		const p = patch(a, "för långt och trögt", "för långt");
+		const q = patch(null, "slutar här", "är slut");
+		db.update(cases).set({ status: "answered" }).where(eq(cases.id, a)).run();
+		expect(() => answerPatches(db, essayId, [{ id: p, take: true, comment: "" }])).toThrow(
+			/without an answer/,
+		);
+		answerPatches(db, essayId, [
+			{ id: p, take: true, comment: "" },
+			{ id: q, take: false, comment: "Den var bra som den var." },
+		]);
+		const v = latest(db, essayId);
+		expect([v?.n, v?.origin]).toEqual([2, "revision"]);
+		expect(v?.body).toContain("*lite* för långt.\n\nTredje stycket slutar här.");
+		const open = db.select().from(cases).where(eq(cases.status, "open")).all();
+		expect(open.map((c) => c.quote)).toEqual(["slutar här"]);
+		expect(() => finishReading(db, essayId, v?.id ?? 0, 60)).toThrow(/not sent/);
+		expect(db.select().from(cases).where(eq(cases.id, a)).get()?.after).toBe("för långt");
+	});
+	it("opens a comment again when the change that answered it could not be made", () => {
+		const { essayId, versionId } = reading();
+		const a = addComment(db, essayId, {
+			...passage,
+			versionId,
+			kind: "swedish",
+			comment: "Tungt.",
+		});
+		sendComments(db, essayId);
+		db.update(cases).set({ status: "answered" }).where(eq(cases.id, a)).run();
+		const patch = (original: string, replacement: string) =>
+			db
+				.insert(patches)
+				.values({ essayId, versionId, caseId: a, original, replacement, reason: "r" })
+				.returning()
+				.get().id;
+		// The first change takes away the words the second one needs.
+		const ids = [patch("lite* för långt", "lite* långt"), patch("för långt och trögt", "tungt")];
+		const { refused } = answerPatches(
+			db,
+			essayId,
+			ids.map((id) => ({ id, take: true, comment: "" })),
+		);
+		expect(refused).toHaveLength(1);
+		expect(db.select().from(cases).where(eq(cases.id, a)).get()?.status).toBe("open");
+	});
+	it("moves on to cover and lessons only for the text that was read", () => {
+		const { essayId, versionId } = reading();
+		expect(() => finishReading(db, essayId, versionId + 1, 60)).toThrow(/changed/);
+		finishReading(db, essayId, versionId, 60);
+		expect(state(essayId)).toBe("cover");
+		expect(queued().sort()).toEqual(["cover", "lessons"]);
+	});
+	it("gives another mark to any other text", () => {
+		const v = { title: "a", description: "b", body: "c" };
+		expect(digest(v)).not.toBe(digest({ ...v, title: "ab", description: "" }));
+		expect(digest(v)).toBe(digest({ ...v }));
+	});
+});

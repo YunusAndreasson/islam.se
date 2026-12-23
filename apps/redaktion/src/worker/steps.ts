@@ -1,0 +1,920 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+	applyTextPatches,
+	ContentOrchestrator,
+	type FactCheckOutput,
+	loadSourceDocs,
+	newMisspellings,
+	RESEARCH_ALLOWED_TOOLS,
+	type ResearchOutput,
+	slugify as runSlug,
+	type TextPatch,
+} from "@islam-se/orchestrator";
+import { generateLocalEmbedding } from "@islam-se/quotes";
+import { and, asc, desc, eq, inArray, isNull, ne } from "drizzle-orm";
+import { type Db, dataDir } from "../db/client.ts";
+import {
+	angles,
+	cases,
+	choices,
+	covers,
+	essays,
+	ideas,
+	messages,
+	patches,
+	positions,
+	rules,
+	versions,
+} from "../db/schema.ts";
+import { enclosingBlocks, locate } from "../desk/anchor.ts";
+import { pairs, pickBoard, ranked } from "../desk/board.ts";
+import {
+	AngleRound,
+	Assignment,
+	CoverPlan,
+	type EssayType,
+	EvidencePage,
+	IdeaBatch,
+	type IdeaDraft,
+	LessonProposal,
+	PairVerdict,
+	Revision,
+	RuleCheck,
+} from "../desk/contracts.ts";
+import {
+	codeHits,
+	describeCase,
+	describeRule,
+	fileProposals,
+	goodCases,
+	isClean,
+	lessonBlocks,
+	rulesFor,
+	similarCases,
+	sourcesOf,
+	toBlob,
+} from "../desk/lessons.ts";
+import { enqueue, type Job, note, PRIORITY, stamp } from "../desk/queue.ts";
+import { runChecks } from "./checks.ts";
+import { makeCover } from "./cover.ts";
+import { askAstra, askClaude, inParallel, raise, UsageLimit } from "./models.ts";
+import { articlesDir, newPrompts, runsDir } from "./paths.ts";
+import { directions, essayIndex, essaysInFull } from "./seeds.ts";
+
+type Essay = typeof essays.$inferSelect;
+type Step = (db: Db, job: Job) => Promise<void>;
+
+const essayOf = (db: Db, job: Job): Essay => {
+	const row = job.essayId
+		? db.select().from(essays).where(eq(essays.id, job.essayId)).get()
+		: undefined;
+	if (!row) throw new Error(`Job ${job.id} names no essay.`);
+	return row;
+};
+const setEssay = (db: Db, id: number, values: Partial<typeof essays.$inferInsert>) =>
+	db
+		.update(essays)
+		.set({ ...values, updatedAt: stamp() })
+		.where(eq(essays.id, id))
+		.run();
+const latestVersion = (db: Db, essayId: number) =>
+	db
+		.select()
+		.from(versions)
+		.where(eq(versions.essayId, essayId))
+		.orderBy(desc(versions.n))
+		.limit(1)
+		.get();
+const recipe = (type: EssayType): string => {
+	const path = join(newPrompts, "recept", `${type}.md`);
+	return existsSync(path) ? readFileSync(path, "utf8").trim() : "";
+};
+const positionsText = (db: Db): string =>
+	db
+		.select()
+		.from(positions)
+		.where(eq(positions.status, "active"))
+		.all()
+		.map((p) => `- ${p.topic}: ${p.position} (${p.reason})`)
+		.join("\n");
+const choicesText = (db: Db, kind: "idea" | "angle" | "cover", max = 40): string =>
+	db
+		.select()
+		.from(choices)
+		.where(eq(choices.kind, kind))
+		.orderBy(desc(choices.id))
+		.limit(max)
+		.all()
+		.map(
+			(c) =>
+				`- ${c.taken ? "TAKEN" : "PASSED OVER"}: ${c.option}${c.reason ? `\n  The owner: ${c.reason}` : ""}`,
+		)
+		.join("\n");
+
+/** Add a version and make it the one the owner reads. */
+function addVersion(
+	db: Db,
+	essayId: number,
+	text: { title: string; description: string; body: string },
+	origin: (typeof versions.$inferInsert)["origin"],
+): number {
+	const n = (latestVersion(db, essayId)?.n ?? 0) + 1;
+	return db
+		.insert(versions)
+		.values({ essayId, n, origin, ...text })
+		.returning()
+		.get().id;
+}
+
+// ─── Ideas ───────────────────────────────────────────────────────────────────
+
+const ideaCard = (i: typeof ideas.$inferSelect) =>
+	`Claim: ${i.claim}\nStarts from: ${i.seedText} (${i.seedWhere})\nWhat is new: ${i.whyNew}\nChallenges: ${i.challenges}\nWho objects: ${i.whoObjects}`;
+
+const proposeIdeas: Step = async (db, job) => {
+	const batch = stamp(Date.parse(job.createdAt)).slice(0, 16);
+	const shared = {
+		published_essays: essayIndex(),
+		positions: positionsText(db),
+		past_choices: choicesText(db, "idea"),
+	};
+	// Each direction is stored as it comes in, so a job that is parked keeps what it has.
+	const done = new Set(
+		db
+			.select({ d: ideas.direction })
+			.from(ideas)
+			.where(eq(ideas.batch, batch))
+			.all()
+			.map((r) => r.d),
+	);
+	await inParallel(
+		directions().filter((d) => !done.has(d.key)),
+		2,
+		async (d) => {
+			note(db, job.id, "Finding ideas", d.key);
+			const ask = {
+				what: `Ideas (${d.key})`,
+				prompt: "ideer.md",
+				inputs: { direction: d.brief, seeds: d.seeds(), ...shared },
+				schema: IdeaBatch,
+			};
+			const found =
+				d.by === "astra"
+					? await askAstra({ ...ask, effort: "high" })
+					: await askClaude({ ...ask, tools: RESEARCH_ALLOWED_TOOLS, timeout: 40 * 60_000 });
+			db.transaction(() => {
+				for (const i of found.ideas)
+					db.insert(ideas)
+						.values(ideaRow(i, batch, d.key))
+						.run();
+			});
+		},
+	);
+
+	let field = db
+		.select()
+		.from(ideas)
+		.where(and(eq(ideas.batch, batch), eq(ideas.status, "unranked")))
+		.all();
+	const rounds = 3;
+	for (let round = 1; round <= rounds && field.length > 6; round++) {
+		note(db, job.id, "Comparing ideas", `Round ${round} of ${rounds}, ${field.length} ideas`);
+		await inParallel(pairs(field), 3, async ([a, b]) => {
+			const input = (first: typeof a, second: typeof a) => ({
+				idea: `A\n${ideaCard(first)}\n\nB\n${ideaCard(second)}`,
+				published_essays: shared.published_essays,
+				past_choices: shared.past_choices,
+			});
+			const ask = { what: "Comparing ideas", prompt: "ideer-par.md", schema: PairVerdict };
+			const [one, two] = await Promise.all([
+				askAstra({ ...ask, inputs: input(a, b), effort: "medium" }),
+				askClaude({ ...ask, inputs: input(b, a), effort: "medium" }),
+			]);
+			const first = one.winner === "A" ? a : b;
+			const second = two.winner === "A" ? b : a;
+			const add = (id: number, key: "wins" | "losses" | "splits") => {
+				const row = db.select().from(ideas).where(eq(ideas.id, id)).get();
+				if (row)
+					db.update(ideas)
+						.set({ [key]: row[key] + 1 })
+						.where(eq(ideas.id, id))
+						.run();
+			};
+			if (first === second) {
+				add(first.id, "wins");
+				add(first === a ? b.id : a.id, "losses");
+			} else {
+				add(a.id, "splits");
+				add(b.id, "splits");
+			}
+		});
+		const ids = field.map((i) => i.id);
+		field = ranked(db.select().from(ideas).where(inArray(ideas.id, ids)).all());
+		if (round < rounds) field = field.slice(0, Math.max(12, Math.ceil(field.length / 2)));
+	}
+
+	const all = db
+		.select()
+		.from(ideas)
+		.where(and(eq(ideas.batch, batch), eq(ideas.status, "unranked")))
+		.all();
+	const { top, wild, split } = pickBoard(all);
+	db.transaction(() => {
+		// The last board's unanswered ideas step back; nothing is thrown away.
+		db.update(ideas)
+			.set({ status: "reserve" })
+			.where(and(eq(ideas.status, "board"), ne(ideas.batch, batch)))
+			.run();
+		for (const i of all) {
+			const slot = top.includes(i.id)
+				? "top"
+				: i.id === wild
+					? "wild"
+					: i.id === split
+						? "split"
+						: null;
+			db.update(ideas)
+				.set({ slot, status: slot ? "board" : "reserve" })
+				.where(eq(ideas.id, i.id))
+				.run();
+		}
+	});
+};
+
+const ideaRow = (i: IdeaDraft, batch: string, direction: string): typeof ideas.$inferInsert => ({
+	batch,
+	direction,
+	title: i.title,
+	claim: i.claim,
+	seedKind: i.seed.kind,
+	seedText: i.seed.text,
+	seedWhere: i.seed.where,
+	whyNew: i.whyNew,
+	whoObjects: i.whoObjects,
+	challenges: i.challenges,
+	standing: i.standing,
+	type: i.type,
+	touches: i.touches,
+});
+
+// ─── Angles ──────────────────────────────────────────────────────────────────
+
+const angleText = (a: typeof angles.$inferSelect) =>
+	[
+		`${a.name}: ${a.claim}`,
+		`Hardest objection: ${a.objection}`,
+		`Leaves out: ${a.leavesOut}`,
+		`Builds on: ${a.buildsOn.map((b) => `${b.slug} (${b.how})`).join("; ") || "nothing earlier"}`,
+		`Sources: ${a.sources.join("; ")}`,
+		`Opening: ${a.opening}`,
+	].join("\n");
+
+const proposeAngles: Step = async (db, job) => {
+	const essay = essayOf(db, job);
+	const idea = essay.ideaId
+		? db.select().from(ideas).where(eq(ideas.id, essay.ideaId)).get()
+		: undefined;
+	const earlier = db
+		.select()
+		.from(angles)
+		.where(eq(angles.essayId, essay.id))
+		.orderBy(asc(angles.id))
+		.all();
+	const talk = db
+		.select()
+		.from(messages)
+		.where(eq(messages.essayId, essay.id))
+		.orderBy(asc(messages.id))
+		.all();
+	const round = (earlier.at(-1)?.round ?? 0) + 1;
+	note(db, job.id, "Developing angles", `Round ${round}`);
+	const found = await askClaude({
+		what: "Angles",
+		prompt: "vinklar.md",
+		inputs: {
+			idea: idea
+				? `${idea.title}\n${ideaCard(idea)}\nStanding: ${idea.standing}\nOwner's note: ${idea.ownerNote || "none"}`
+				: essay.workingTitle,
+			previous_round: earlier
+				.filter((a) => a.round === round - 1)
+				.map((a) => `[${a.id}] ${angleText(a)}`)
+				.join("\n\n"),
+			owner_comments: talk
+				.map((m) => `${m.author === "owner" ? "Owner" : "Desk"}: ${m.text}`)
+				.join("\n\n"),
+			recipe: recipe(essay.type),
+			positions: positionsText(db),
+			past_choices: choicesText(db, "angle", 20),
+			earlier_essays: essaysInFull(idea?.touches.map((t) => t.slug) ?? []),
+			published_essays: essayIndex(),
+		},
+		schema: AngleRound,
+		tools: RESEARCH_ALLOWED_TOOLS,
+		effort: "xhigh",
+		timeout: 40 * 60_000,
+	});
+	db.transaction(() => {
+		for (const a of found.angles)
+			db.insert(angles)
+				.values({ essayId: essay.id, round, ...a })
+				.run();
+		if (found.reply.trim())
+			db.insert(messages)
+				.values({ essayId: essay.id, round, author: "desk", text: found.reply })
+				.run();
+	});
+};
+
+// ─── Evidence and writing ────────────────────────────────────────────────────
+
+/** The run's fixed topic: it names the run folder, and `resume` needs the same one. */
+const topicOf = (essay: Essay) => `essa-${essay.id}-${essay.angleId ?? 0}`;
+
+async function probesFor(texts: string[]): Promise<Float32Array[]> {
+	const out: Float32Array[] = [];
+	for (const text of texts.filter((t) => t.trim()).slice(0, 12))
+		out.push(await generateLocalEmbedding(text.slice(0, 1500), "query"));
+	return out;
+}
+
+async function pipeline(
+	db: Db,
+	job: Job,
+	essay: Essay,
+	brief: Assignment,
+): Promise<ContentOrchestrator> {
+	const lessons = lessonBlocks(
+		db,
+		essay,
+		await probesFor([brief.thesis, brief.angle.slice(0, 1200)]),
+	);
+	const own = (name: string) => join(newPrompts, name);
+	const sources = join(dataDir(), "sources", String(essay.id));
+	const supplied = existsSync(sources)
+		? loadSourceDocs(
+				["interview.md", "briefing.md"].map((f) => join(sources, f)).filter((f) => existsSync(f)),
+			)
+		: [];
+	return new ContentOrchestrator({
+		outputDir: runsDir(),
+		publish: false,
+		quiet: true,
+		// Without Astra the run would go on alone and say so only in a log. Here it stops,
+		// waits out a usage limit and resumes.
+		codex: { required: true },
+		recipe: recipe(brief.type),
+		lessons,
+		sourceDocs: supplied,
+		promptOverrides:
+			essay.promptSet === "new"
+				? {
+						"author.md": own("author.md"),
+						"swedish-voice.md": own("swedish-voice.md"),
+						"polish.md": own("polish.md"),
+						"reviewer.md": own("reviewer.md"),
+					}
+				: undefined,
+		onStageChange: (p) => {
+			if (p.status === "running") note(db, job.id, p.stage, p.summary ?? "started");
+			else
+				note(
+					db,
+					job.id,
+					p.stage,
+					`${p.status}${p.summary ? `: ${p.summary}` : ""}${p.error ? `: ${p.error}` : ""}`,
+				);
+		},
+	});
+}
+
+const readRun = <T>(essay: Essay, file: string): T | null => {
+	const path = join(runsDir(), runSlug(topicOf(essay)), file);
+	return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as T) : null;
+};
+
+const gatherEvidence: Step = async (db, job) => {
+	let essay = essayOf(db, job);
+	const angle = essay.angleId
+		? db.select().from(angles).where(eq(angles.id, essay.angleId)).get()
+		: undefined;
+	if (!angle) throw new Error("No angle has been chosen.");
+	if (
+		angle.type === "portratt" &&
+		!existsSync(join(dataDir(), "sources", String(essay.id), "interview.md"))
+	)
+		throw new Error(
+			"A portrait needs a conversation. Add the interview to the essay, then try again.",
+		);
+	if (!essay.assignment) {
+		note(db, job.id, "Writing the brief", "From the angle and what you said about it");
+		const idea = essay.ideaId
+			? db.select().from(ideas).where(eq(ideas.id, essay.ideaId)).get()
+			: undefined;
+		const talk = db
+			.select()
+			.from(messages)
+			.where(eq(messages.essayId, essay.id))
+			.orderBy(asc(messages.id))
+			.all();
+		const assignment = await askClaude({
+			what: "The brief",
+			prompt: "uppdrag.md",
+			inputs: {
+				idea: idea ? ideaCard(idea) : essay.workingTitle,
+				angle: angleText(angle),
+				previous_round: db
+					.select()
+					.from(angles)
+					.where(and(eq(angles.essayId, essay.id), ne(angles.id, angle.id)))
+					.all()
+					.map(angleText)
+					.join("\n\n"),
+				earlier_essays: essaysInFull(angle.buildsOn.map((b) => b.slug)),
+				owner_comments: talk
+					.map((m) => `${m.author === "owner" ? "Owner" : "Desk"}: ${m.text}`)
+					.join("\n\n"),
+				recipe: recipe(angle.type),
+				positions: positionsText(db),
+			},
+			schema: Assignment,
+		});
+		setEssay(db, essay.id, { assignment, type: assignment.type, workingTitle: assignment.title });
+		essay = essayOf(db, job);
+	}
+	const brief = essay.assignment;
+	if (!brief) throw new Error("The brief was not saved.");
+
+	const run = await (await pipeline(db, job, essay, brief)).produce(
+		topicOf(essay),
+		undefined,
+		brief,
+		{
+			resume: true,
+			stopAfter: "factCheck",
+		},
+	);
+	setEssay(db, essay.id, { runDir: run.outputDir });
+	const research = run.stages.research?.data ?? readRun<ResearchOutput>(essay, "research.json");
+	const factCheck =
+		run.stages.factCheck?.data ?? readRun<FactCheckOutput>(essay, "fact-check.json");
+	// A fact-check that says no is an answer for the owner. Anything else that failed is not.
+	if (!(research && factCheck))
+		raise(run.stages.research?.error ?? run.stages.factCheck?.error, "Research");
+
+	note(db, job.id, "Asking the opponent", "Astra argues against the claim");
+	const page = await askAstra({
+		what: "The opponent's memo",
+		prompt: "motpart.md",
+		inputs: {
+			angle: `${brief.thesis}\n\n${brief.angle}`,
+			research: JSON.stringify(research),
+			fact_check: JSON.stringify(factCheck),
+			positions: positionsText(db),
+			earlier_essays: essaysInFull(angle.buildsOn.map((b) => b.slug)),
+		},
+		schema: EvidencePage,
+		effort: "high",
+	});
+	const evidence: EvidencePage = run.success
+		? page
+		: {
+				...page,
+				verdict: page.verdict === "holds" ? "holds-with-changes" : page.verdict,
+				weakSpots: [`The fact-check did not pass: ${factCheck.summary}`, ...page.weakSpots],
+			};
+	setEssay(db, essay.id, { evidence, state: "evidence-ready" });
+};
+
+const writeEssay: Step = async (db, job) => {
+	const essay = essayOf(db, job);
+	const brief = essay.assignment;
+	if (!brief) throw new Error("The essay has no brief.");
+	let version = latestVersion(db, essay.id);
+	if (!version) {
+		const run = await (await pipeline(db, job, essay, brief)).produce(
+			topicOf(essay),
+			undefined,
+			brief,
+			{ resume: true },
+		);
+		if (!(run.success && run.finalArticle)) {
+			const failed = Object.values(run.stages).find((s) => s && !s.success);
+			raise(
+				failed?.error ?? run.codexRuns?.find((r) => r.status === "failed")?.error,
+				"Writing stopped",
+			);
+		}
+		const meta = readRun<{ title: string; description?: string }>(essay, "metadata.json");
+		addVersion(
+			db,
+			essay.id,
+			{
+				title: meta?.title ?? brief.title,
+				description: meta?.description ?? "",
+				body: run.finalArticle,
+			},
+			"pipeline",
+		);
+		version = latestVersion(db, essay.id);
+	}
+	if (!version) throw new Error("The finished essay was not saved.");
+	if (version.origin === "pipeline") {
+		note(db, job.id, "Checking your rules", "Each rule against each sentence");
+		await applyRules(db, essay, version);
+	}
+	const last = latestVersion(db, essay.id) ?? version;
+	note(db, job.id, "Running the checks", "Quran, house style, sources, language");
+	runChecks(db, last.id);
+	setEssay(db, essay.id, { state: "reading", workingTitle: last.title });
+};
+
+/** The pass before the owner reads: every active rule against the text, hits fixed. */
+async function applyRules(
+	db: Db,
+	essay: Essay,
+	version: typeof versions.$inferSelect,
+): Promise<void> {
+	const active = rulesFor(db, essay);
+	if (active.length === 0) return;
+	const hits = codeHits(version.body, active);
+	const checked = active.filter((r) => r.check !== "guidance");
+	if (checked.length === 0) return;
+	const answer = await askClaude({
+		what: "Checking the rules",
+		prompt: "regelkontroll.md",
+		inputs: {
+			rules: checked.map(describeRule).join("\n"),
+			cases: checked
+				.flatMap((r) =>
+					sourcesOf(db, r.id)
+						.slice(0, 2)
+						.map((c) => `Rule ${r.id}: ${describeCase(c).slice(2)}`),
+				)
+				.join("\n"),
+			code_hits: hits.map((h) => `[${h.rule.id}] »${h.words}« in: ${h.sentence}`).join("\n"),
+			essay: version.body,
+		},
+		schema: RuleCheck,
+	});
+	const known = new Set(checked.map((r) => r.id));
+	const wanted = answer.hits.filter((h) => known.has(h.ruleId));
+	const done = applyTextPatches(version.body, wanted, { protectHeadings: false, vet: unknownWord });
+	db.transaction(() => {
+		for (const hit of wanted) {
+			const refused = done.rejected.find((r) => r.patch === hit);
+			db.insert(patches)
+				.values({
+					essayId: essay.id,
+					versionId: version.id,
+					ruleId: hit.ruleId,
+					original: hit.original,
+					replacement: hit.replacement,
+					reason: hit.reason,
+					status: refused ? "blocked" : "accepted",
+					blockedFor: refused?.reason ?? "",
+				})
+				.run();
+			const rule = db.select().from(rules).where(eq(rules.id, hit.ruleId)).get();
+			if (rule)
+				db.update(rules)
+					.set({ hits: rule.hits + 1 })
+					.where(eq(rules.id, rule.id))
+					.run();
+		}
+		if (done.applied.length > 0)
+			addVersion(
+				db,
+				essay.id,
+				{ title: version.title, description: version.description, body: done.body },
+				"rules",
+			);
+	});
+}
+
+const unknownWord = (patch: TextPatch) => {
+	const bad = newMisspellings(patch.original, patch.replacement);
+	return bad?.length ? `unknown word: ${bad.join(", ")}` : undefined;
+};
+
+// ─── Revision ────────────────────────────────────────────────────────────────
+
+const reviseEssay: Step = async (db, job) => {
+	const essay = essayOf(db, job);
+	const version = latestVersion(db, essay.id);
+	if (!version) throw new Error("There is no text to revise.");
+	const open = db
+		.select()
+		.from(cases)
+		.where(and(eq(cases.essayId, essay.id), eq(cases.status, "open"), ne(cases.kind, "good")))
+		.all();
+	if (open.length === 0) {
+		setEssay(db, essay.id, { state: "reading" });
+		return;
+	}
+	note(db, job.id, "Answering your comments", `${open.length} comments`);
+	const near = similarCases(db, await probesFor(open.map((c) => `${c.quote} ${c.comment}`)), {
+		kinds: ["swedish", "structure", "fact", "position"],
+		notEssay: essay.id,
+	});
+	const answer = await askClaude({
+		what: "The revision",
+		prompt: "revidera.md",
+		inputs: {
+			essay: version.body,
+			title: version.title,
+			description: version.description,
+			comments: open
+				.map(
+					(c) =>
+						`[${c.id}] ${c.kind}\nPassage: ${c.prefix}⟦${c.quote}⟧${c.suffix}\nComment: ${c.comment}`,
+				)
+				.join("\n\n"),
+			rules: rulesFor(db, essay).map(describeRule).join("\n"),
+			cases: near.map(describeCase).join("\n"),
+			positions: positionsText(db),
+			research: JSON.stringify(readRun<ResearchOutput>(essay, "research.json") ?? ""),
+			fact_check: JSON.stringify(readRun<FactCheckOutput>(essay, "fact-check.json") ?? ""),
+			recipe: recipe(essay.type),
+		},
+		schema: Revision,
+		tools: RESEARCH_ALLOWED_TOOLS,
+		effort: "xhigh",
+		timeout: 40 * 60_000,
+	});
+
+	const byId = new Map(open.map((c) => [c.id, c]));
+	db.transaction(() => {
+		db.delete(patches)
+			.where(and(eq(patches.essayId, essay.id), eq(patches.status, "proposed")))
+			.run();
+		for (const p of answer.patches) {
+			const owner = p.commentId === null ? undefined : byId.get(p.commentId);
+			// The guards protect quotations, notes and figures. A comment on a fact may touch them.
+			const trial = applyTextPatches(version.body, [p], {
+				protectHeadings: false,
+				sourceEdits: owner?.kind === "fact",
+				vet: unknownWord,
+			});
+			// A patch outside the paragraph the comment stands in is a change nobody asked for
+			// there, so it is shown as a sister fault instead of as the answer.
+			const spot = owner && locate(version.body, owner);
+			const block = spot && enclosingBlocks(version.body, spot);
+			const at = version.body.indexOf(p.original);
+			const inside = !block || (at >= block.start && at < block.end);
+			db.insert(patches)
+				.values({
+					essayId: essay.id,
+					versionId: version.id,
+					caseId: inside ? (owner?.id ?? null) : null,
+					original: p.original,
+					replacement: p.replacement,
+					reason: p.reason,
+					meaningChanged: p.meaningChanged,
+					status: trial.applied.length ? "proposed" : "blocked",
+					blockedFor: trial.rejected[0]?.reason ?? "",
+				})
+				.run();
+		}
+		for (const r of answer.replies)
+			if (byId.has(r.commentId))
+				db.update(cases)
+					.set({ reply: r.reply, status: "answered" })
+					.where(eq(cases.id, r.commentId))
+					.run();
+	});
+	setEssay(db, essay.id, { state: "revising" });
+};
+
+const checkVersion: Step = async (db, job) => {
+	const version = latestVersion(db, essayOf(db, job).id);
+	if (version) runChecks(db, version.id);
+};
+
+// ─── Covers ──────────────────────────────────────────────────────────────────
+
+const coverContext = (db: Db, essay: Essay) => {
+	const v = latestVersion(db, essay.id);
+	return {
+		essay: `${v?.title ?? essay.workingTitle}\n${v?.description ?? ""}\n\n${v?.body ?? ""}`,
+		neighbours: coverNeighbours(),
+	};
+};
+
+/** Draw every picture that is planned and not made. One that fails doesn't stop the other. */
+async function drawPending(db: Db, job: Job, essay: Essay): Promise<void> {
+	const pending = db
+		.select()
+		.from(covers)
+		.where(and(eq(covers.essayId, essay.id), isNull(covers.file), eq(covers.status, "making")))
+		.all();
+	const context = coverContext(db, essay);
+	for (const c of pending) {
+		note(db, job.id, "Making the cover", c.idea);
+		try {
+			await makeCover(db, c.id, context);
+		} catch (error) {
+			if (error instanceof UsageLimit) throw error;
+			db.update(covers)
+				.set({
+					status: "failed",
+					error: error instanceof Error ? error.message.slice(0, 500) : String(error),
+				})
+				.where(eq(covers.id, c.id))
+				.run();
+		}
+	}
+}
+
+const planCovers: Step = async (db, job) => {
+	const essay = essayOf(db, job);
+	const waiting = db
+		.select()
+		.from(covers)
+		.where(and(eq(covers.essayId, essay.id), eq(covers.status, "making")))
+		.all();
+	if (waiting.length === 0) {
+		note(db, job.id, "Planning the cover", "Two scenes");
+		const plan = await askClaude({
+			what: "The cover plan",
+			prompt: "omslag.md",
+			inputs: {
+				essay: coverContext(db, essay).essay,
+				neighbour_covers: coverContext(db, essay).neighbours,
+				past_choices: choicesText(db, "cover"),
+				owner_comments: db
+					.select()
+					.from(choices)
+					.where(and(eq(choices.kind, "cover"), eq(choices.essayId, essay.id)))
+					.all()
+					.map((c) => `- Turned down: ${c.option}${c.reason ? `\n  The owner: ${c.reason}` : ""}`)
+					.join("\n"),
+			},
+			schema: CoverPlan,
+		});
+		for (const s of plan.scenes)
+			db.insert(covers)
+				.values({ essayId: essay.id, ...s })
+				.run();
+	}
+	await drawPending(db, job, essay);
+};
+
+/** What the latest covers show, from their alt texts: a new one should not look like them. */
+function coverNeighbours(): string {
+	const all = essayIndex()
+		.split("\n")
+		.slice(0, 12)
+		.flatMap((line) => /^- (\S+) /.exec(line)?.[1] ?? []);
+	return all
+		.flatMap((slug) => {
+			const path = join(articlesDir(), `${slug}.md`);
+			const alt = existsSync(path) && /^imageAlt:\s*"(.*)"$/m.exec(readFileSync(path, "utf8"))?.[1];
+			return alt ? [`- ${slug}: ${alt}`] : [];
+		})
+		.join("\n");
+}
+
+const editCover: Step = async (db, job) => drawPending(db, job, essayOf(db, job));
+
+// ─── Lessons ─────────────────────────────────────────────────────────────────
+
+const embedCases: Step = async (db, job) => {
+	const bare = db.select().from(cases).where(isNull(cases.embedding)).all();
+	note(db, job.id, "Indexing your comments", `${bare.length} new`);
+	for (const c of bare) {
+		const v = await generateLocalEmbedding(
+			`${c.before || c.quote} ${c.comment}`.slice(0, 1500),
+			"passage",
+		);
+		db.update(cases)
+			.set({ embedding: toBlob(v) })
+			.where(eq(cases.id, c.id))
+			.run();
+	}
+};
+
+const learn: Step = async (db, job) => {
+	const essay = essayOf(db, job);
+	await embedCases(db, job);
+	const own = db
+		.select()
+		.from(cases)
+		.where(
+			and(eq(cases.essayId, essay.id), isNull(cases.repeatsRuleId), ne(cases.status, "withdrawn")),
+		)
+		.all();
+	const filed = new Set(
+		db
+			.select({ e: rules.essayId })
+			.from(rules)
+			.where(eq(rules.essayId, essay.id))
+			.all()
+			.map((r) => r.e),
+	);
+	if (own.length === 0 || filed.size > 0) return;
+	note(db, job.id, "Drawing the lessons", `${own.length} comments`);
+	const live = db
+		.select()
+		.from(rules)
+		.where(inArray(rules.status, ["active", "waiting"]))
+		.all();
+	const proposal = await askClaude({
+		what: "The lessons",
+		prompt: "regel.md",
+		inputs: {
+			comments: own
+				.map(
+					(c) =>
+						`[${c.id}] ${c.kind}\nPassage: ${c.prefix}⟦${c.quote}⟧${c.suffix}\nComment: ${c.comment || "(none)"}${c.after ? `\nBecame: ${c.after}` : ""}`,
+				)
+				.join("\n\n"),
+			rules: live.map((r) => `[${r.id}] (${r.kind}, ${r.scope}, ${r.status}) ${r.rule}`).join("\n"),
+			positions: positionsText(db),
+			essay: latestVersion(db, essay.id)?.body,
+		},
+		schema: LessonProposal,
+	});
+	fileProposals(db, essay, proposal);
+};
+
+/**
+ * Try a rule that only a model can check on what has already been said. A rule that misses
+ * its own source, or strikes at a passage marked good, goes back to the owner.
+ */
+const replayRule: Step = async (db, job) => {
+	const rule = db
+		.select()
+		.from(rules)
+		.where(eq(rules.id, Number(job.payload.ruleId)))
+		.get();
+	if (rule?.status !== "active") return;
+	const sources = sourcesOf(db, rule.id);
+	const good = goodCases(db).slice(-30);
+	note(db, job.id, "Trying the rule on earlier comments", rule.rule);
+	const text = (c: (typeof sources)[number]) => c.before || `${c.prefix}${c.quote}${c.suffix}`;
+	const answer = await askClaude({
+		what: "The replay",
+		prompt: "regelkontroll.md",
+		inputs: {
+			rules: describeRule(rule),
+			essay: [...sources, ...good].map((c) => text(c)).join("\n\n"),
+		},
+		schema: RuleCheck,
+		effort: "medium",
+	});
+	const struck = (c: (typeof sources)[number]) =>
+		answer.hits.some((h) => text(c).includes(h.original) || h.original.includes(c.quote));
+	const replay = {
+		caught: sources.filter(struck).map((c) => c.id),
+		missed: sources.filter((c) => !struck(c)).map((c) => c.id),
+		falseAlarms: good.filter(struck).map((c) => c.id),
+	};
+	db.update(rules)
+		.set({ replay, status: isClean(replay) ? "active" : "proposed" })
+		.where(eq(rules.id, rule.id))
+		.run();
+};
+
+export const STEPS: Record<Job["kind"], Step> = {
+	ideas: proposeIdeas,
+	angles: proposeAngles,
+	evidence: gatherEvidence,
+	write: writeEssay,
+	revise: reviseEssay,
+	checks: checkVersion,
+	cover: planCovers,
+	"cover-edit": editCover,
+	lessons: learn,
+	embed: embedCases,
+	replay: replayRule,
+};
+
+/** What the desk prepares on its own: a full board, and angles for the two best ideas. */
+export function prepareAhead(db: Db, now = Date.now()): void {
+	const board = db.select().from(ideas).where(eq(ideas.status, "board")).all();
+	const newest = db.select().from(ideas).orderBy(desc(ideas.id)).limit(1).get();
+	const age = newest ? now - Date.parse(newest.createdAt) : Number.POSITIVE_INFINITY;
+	if ((board.length < 3 && age > 12 * 3_600_000) || age > 7 * 86_400_000)
+		enqueue(db, "ideas", { priority: PRIORITY.ahead });
+
+	const started = new Set(
+		db
+			.select({ id: essays.ideaId })
+			.from(essays)
+			.all()
+			.map((e) => e.id),
+	);
+	const prepared = db.select().from(essays).where(eq(essays.state, "prepared")).all();
+	const waiting = prepared.filter((e) => board.some((i) => i.id === e.ideaId)).length;
+	for (const idea of ranked(board)
+		.filter((i) => !started.has(i.id))
+		.slice(0, Math.max(0, 2 - waiting))) {
+		const essay = db
+			.insert(essays)
+			.values({ ideaId: idea.id, workingTitle: idea.title, type: idea.type, state: "prepared" })
+			.returning()
+			.get();
+		enqueue(db, "angles", { essayId: essay.id, priority: PRIORITY.ahead });
+	}
+}

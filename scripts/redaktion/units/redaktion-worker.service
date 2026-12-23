@@ -1,0 +1,39 @@
+[Unit]
+Description=Redaktionen: ideas, angles, essays, covers and lessons
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=redaktion
+Group=redaktion
+UMask=0007
+WorkingDirectory=/opt/redaktion/app/apps/redaktion
+Environment=NODE_ENV=production
+Environment=HOME=/opt/redaktion/home
+Environment=PATH=/opt/redaktion/node/bin:/opt/redaktion/bin:/usr/bin:/bin
+Environment=REDAKTION_DATA=/opt/redaktion/data
+Environment=REDAKTION_ROOT=/opt/redaktion/app
+Environment=REDAKTION_RUNS=/opt/redaktion/runs
+Environment=REDAKTION_BUILD_UNIT=islam-se-deploy.service
+Environment=REDAKTION_PULL=1
+Environment=ISLAM_DATA_DIR=/opt/redaktion/repo/data
+Environment=DISABLE_AUTOUPDATER=1
+EnvironmentFile=/etc/redaktion/worker.env
+ExecStart=/opt/redaktion/node/bin/node src/worker/main.ts
+Restart=always
+RestartSec=10
+
+# It reads web pages with a model, so it can write to its own folders and nowhere else.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/redaktion/data /opt/redaktion/runs /opt/redaktion/home /opt/redaktion/repo /opt/redaktion/library
+InaccessiblePaths=/opt/redaktion/publish /opt/redaktion/backups
+# The nightly site build peaks near 7 GB of 7.6. Above this the kernel slows us, not the build.
+MemoryHigh=2500M
+MemoryMax=4G
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
