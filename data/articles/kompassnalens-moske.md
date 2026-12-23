@@ -5,7 +5,7 @@ updatedAt: "2026-12-23T12:00:00.000Z"
 wordCount: 1049
 qualityScore: 8.9
 description: "I hundratrettiotvå år var det olagligt i Sverige att samlas till bön utan präst. I islam kan nästan vilken markbit som helst bli böneplats, bara man vet åt vilket håll man ska vända sig."
-imageAlt: "En man i blå sjukhuskläder sitter på knä i bön på sin utbredda jacka på ett trapplan. Träskorna står bredvid honom, och strumpan har ett hål."
+imageAlt: "En man i blå sjukhuskläder sitter på knä i bön på sin utbredda jacka på ett trapplan. Ett par foppatofflor står bredvid honom, och strumpan har ett hål."
 imageCaption: "En jacka på ett trapplan räcker."
 category: "Samhälle"
 ---
