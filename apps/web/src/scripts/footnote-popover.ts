@@ -23,6 +23,7 @@ export function initFootnotePopovers(signal: AbortSignal): (() => void) | undefi
 	let hideTimer: ReturnType<typeof setTimeout> | null = null;
 	let describedRef: HTMLElement | null = null;
 	const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+	const card = isTouch ? noteCard() : undefined;
 
 	function positionPopover(anchor: Element) {
 		const rect = anchor.getBoundingClientRect();
@@ -194,6 +195,7 @@ export function initFootnotePopovers(signal: AbortSignal): (() => void) | undefi
 			const ref = target.closest<HTMLAnchorElement>("a[data-footnote-ref]");
 			if (ref) {
 				e.preventDefault();
+				if (card?.toggle(ref)) return;
 				if (isTouch || e.detail === 0) {
 					const fnId = ref.getAttribute("href")?.replace("#", "");
 					if (
@@ -242,5 +244,68 @@ export function initFootnotePopovers(signal: AbortSignal): (() => void) | undefi
 		if (hideTimer) clearTimeout(hideTimer);
 		dismissPopover();
 		popover.remove();
+		card?.remove();
+	};
+}
+
+/**
+ * THE NOTE ON A PHONE: a card at the foot of the screen. The small popover over the marker
+ * lay on the very sentence the note belongs to, in type cut for a margin.
+ *
+ * A `popover`, so the browser owns what closes it: a tap beside it, and on Android the back
+ * gesture, which would otherwise have left the essay. The page behind it can be read and
+ * scrolled on.
+ */
+function noteCard() {
+	const card = document.createElement("div");
+	card.className = "fn-card";
+	card.popover = "auto";
+	card.tabIndex = -1;
+	card.setAttribute("role", "dialog");
+	const text = document.createElement("div");
+	text.className = "fn-card-text";
+	const close = document.createElement("button");
+	close.type = "button";
+	close.className = "fn-card-close";
+	close.setAttribute("aria-label", "Stäng noten");
+	close.innerHTML =
+		'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+	close.addEventListener("click", () => card.hidePopover());
+	card.append(text, close);
+	document.body.append(card);
+
+	let marker: HTMLAnchorElement | undefined;
+	/** The marker whose note the present tap has just closed: a tap on it is »close«. */
+	let closedByTap: HTMLAnchorElement | undefined;
+	card.addEventListener("beforetoggle", (event) => {
+		if ((event as ToggleEvent).newState === "open") return;
+		marker?.removeAttribute("data-note-open");
+		closedByTap = marker;
+		marker = undefined;
+		setTimeout(() => {
+			closedByTap = undefined;
+		}, 350);
+	});
+
+	return {
+		/** Shows a marker's note, or leaves it closed. False if the page has no such note. */
+		toggle(ref: HTMLAnchorElement): boolean {
+			const note = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
+			if (!note) return false;
+			if (closedByTap === ref) return true;
+			const clone = note.cloneNode(true) as HTMLElement;
+			for (const back of clone.querySelectorAll(".data-footnote-backref")) back.remove();
+			text.replaceChildren(...clone.childNodes);
+			card.setAttribute("aria-label", `Not ${ref.textContent?.trim() ?? ""}`);
+			card.showPopover();
+			card.focus({ preventScroll: true });
+			marker = ref;
+			ref.setAttribute("data-note-open", "");
+			// The sentence stays in sight, over the card.
+			const under = ref.getBoundingClientRect().bottom + 32 - (innerHeight - card.offsetHeight);
+			if (under > 0) scrollBy({ top: under });
+			return true;
+		},
+		remove: () => card.remove(),
 	};
 }

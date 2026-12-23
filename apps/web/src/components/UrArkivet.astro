@@ -38,7 +38,7 @@ const picks = [first, second].filter((a): a is Article => Boolean(a));
 		<ul class="ur-arkivet-par" role="list">
 			{picks.map((a) => (
 				<li>
-					<a href={`/${a.slug}/`} data-astro-prefetch="viewport">
+					<a href={`/${a.slug}/`} data-page-ahead>
 						<div class="ur-arkivet-media media-frame">
 							<EssayImage article={a} widths={PAGE_HERO_WIDTHS} sizes="(width >= 79rem) 36.5rem, (width >= 48rem) 47vw, 100vw" />
 						</div>

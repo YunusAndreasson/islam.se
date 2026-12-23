@@ -141,6 +141,7 @@ const description =
 	// Progressive enhancement: highlight the category chip whose section is in view.
 	// Plain anchors already work without this (jump + scroll-margin handle landing).
 	import { fold, searchWords } from "../../lib/search-text";
+	import { keepInEntry } from "../../scripts/entry-state";
 	import { revealInRow } from "../../scripts/reveal-in-row";
 	import { onPage } from "../../scripts/page";
 
@@ -215,6 +216,10 @@ const description =
 			input.addEventListener("input", filter, { signal });
 			window.addEventListener("pageshow", filter, { signal });
 			filter();
+			keepInEntry("search", () => input.value || undefined, (words) => {
+				input.value = words;
+				filter();
+			}, signal);
 		}
 
 		return bindSvarNav(sections.map(({ section }) => section), nav);
@@ -249,26 +254,7 @@ const description =
 		aspect-ratio: 16 / 9;
 	}
 
-	/* A swipeable row keeps each photograph large on phones. */
-	@media (width < 60rem) {
-		.svar-pelare :global(.card-list) {
-			grid-template-columns: none;
-			grid-auto-flow: column;
-			grid-auto-columns: min(80%, 22rem);
-			column-gap: var(--space-group);
-			overflow-x: auto;
-			scroll-snap-type: x proximity;
-			padding-block-end: var(--space-control);
-		}
-
-		.svar-pelare :global(.card-list-item) {
-			scroll-snap-align: start;
-		}
-
-		.svar-pelare :global(.card-list a:focus-visible) {
-			--focus-offset: -2px;
-		}
-	}
+	/* Under 60rem it is a row that scrolls sideways (editorial.css, »A row of cards«). */
 
 	.svar-search-status {
 		margin: var(--space-control) 0;
@@ -337,12 +323,21 @@ const description =
 	   the viewport. One scrolling row instead — the no-horizontal-scroll rule this
 	   reverses was written for a row that stood still. */
 	@media (width <= 34rem) {
+		/* Out to the screen's edges, as every row that scrolls sideways on the site: a chip
+		   that does not fit leaves the screen and is not cut at an invisible margin. */
+		.svar-nav {
+			margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
+		}
 
 		.svar-nav ul {
+			position: relative;
 			flex-wrap: nowrap;
 			overflow-x: auto;
+			overscroll-behavior-x: contain;
 			scrollbar-width: none;
 			scroll-snap-type: x proximity;
+			padding-inline: var(--safe-left) var(--safe-right);
+			scroll-padding-inline: var(--safe-left) var(--safe-right);
 		}
 		.svar-nav .filter-chip { --focus-offset: -2px; }
 		.svar-nav li {

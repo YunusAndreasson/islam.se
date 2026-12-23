@@ -27,7 +27,7 @@ const deck = article.description ? inlineMarkdown(article.description) : undefin
 <a
 	class:list={["lead-package", { "lead-package--pictured": article.heroImage }]}
 	href={`/${article.slug}/`}
-	data-astro-prefetch="viewport"
+	data-page-ahead
 >
 	{article.heroImage && (
 		<div class="lead-package-media media-frame">

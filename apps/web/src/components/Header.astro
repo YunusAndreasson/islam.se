@@ -161,7 +161,10 @@ const mastIsDay =
 		window.addEventListener(
 			"scroll",
 			() => {
-				const y = window.scrollY;
+				// Safari on a phone lets the page be pulled past its end and springs back, which
+				// is not the reader turning round: at the foot of an essay it brought the mast in.
+				const end = root.scrollHeight - window.innerHeight;
+				const y = Math.min(Math.max(window.scrollY, 0), Math.max(end, 0));
 				const dy = y - lastY;
 				setScrolled(y > 4);
 				if (y < threshold) {

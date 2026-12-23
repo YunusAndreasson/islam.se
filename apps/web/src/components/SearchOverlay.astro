@@ -69,7 +69,7 @@ const here = (href: string) => href === currentHref;
     can be opened without the caret landing in the search field (see the script:
     on touch that would raise the keyboard over the menu it just opened). */}
 <dialog
-	class="palette fullscreen-dialog"
+	class="palette sheet fullscreen-dialog"
 	id="search-overlay"
 	aria-label="Sök och bläddra"
 	tabindex="-1"
@@ -78,13 +78,16 @@ const here = (href: string) => href === currentHref;
 	{/* The open menu covers the mast, and with it the only way home. The wordmark
 	    is repeated here, in the same corner it occupies underneath, so the overlay
 	    reads as the mast expanded rather than as a screen that replaced it. */}
+	{/* The page's own line lies under an open dialog. */}
+	<div class="page-progress motion-safe" aria-hidden="true"></div>
+	<div class="sheet-body">
 	<div class="palette-topbar">
-	<a class="palette-home" href="/" aria-current={path === "/" ? "page" : undefined}>
-		<Wordmark />
-	</a>
-	<button class="palette-close" type="button" aria-label="Stäng">
-		<X size={18} stroke-width={1.75} />
-	</button>
+		<a class="palette-home" href="/" aria-current={path === "/" ? "page" : undefined}>
+			<Wordmark />
+		</a>
+		<button class="palette-close" type="button" aria-label="Stäng">
+			<X size={18} stroke-width={1.75} />
+		</button>
 	</div>
 	<div class="palette-inner">
 		<div class="palette-field">
@@ -131,7 +134,7 @@ const here = (href: string) => href === currentHref;
 					<ul class="palette-dests">
 						{section.links.map((d) => (
 							<li>
-								<a class="palette-dest" href={d.href} aria-current={here(d.href) ? "page" : undefined} data-astro-prefetch="tap">
+								<a class="palette-dest" href={d.href} aria-current={here(d.href) ? "page" : undefined}>
 									<span class="palette-dest-label">{d.label}</span>
 									<span class="palette-dest-sub">{d.sub}</span>
 								</a>
@@ -146,7 +149,7 @@ const here = (href: string) => href === currentHref;
 					<h2 class="palette-group-head label">{section.heading}</h2>
 					<div class="palette-chips">
 						{section.links.map((e) => (
-							<a class="palette-chip" href={e.href} aria-current={here(e.href) ? "page" : undefined} data-astro-prefetch="tap">{e.label}</a>
+							<a class="palette-chip" href={e.href} aria-current={here(e.href) ? "page" : undefined}>{e.label}</a>
 						))}
 					</div>
 				</section>
@@ -166,7 +169,7 @@ const here = (href: string) => href === currentHref;
 							<p class="palette-group-head label">{group.heading}</p>
 							<div class="palette-chips">
 								{group.links.map((e) => (
-									<a class="palette-chip" href={e.href} aria-current={here(e.href) ? "page" : undefined} data-astro-prefetch="tap">{e.label}</a>
+									<a class="palette-chip" href={e.href} aria-current={here(e.href) ? "page" : undefined}>{e.label}</a>
 								))}
 							</div>
 						</>
@@ -185,6 +188,7 @@ const here = (href: string) => href === currentHref;
 			</div>
 		</nav>
 	</div>
+	</div>
 </dialog>
 
 <!-- Global, not scoped: the result rows are built at runtime via innerHTML, so
@@ -192,7 +196,8 @@ const here = (href: string) => href === currentHref;
      .palette*-namespaced, so there is no collision risk. -->
 <style is:global>
 	/* One scroll container: the title bar and the search field stick at its top, so
-	   both stay in reach however far the menu scrolls. */
+	   both stay in reach however far the menu scrolls. On a phone it is a sheet
+	   (dialog.css), as tall as the screen however few the results are. */
 	.palette {
 		background: var(--color-bg);
 		/* Keep keyboard-selected results below the sticky title and search bars. */
@@ -292,7 +297,6 @@ const here = (href: string) => href === currentHref;
 	}
 
 	.palette-clear { flex-shrink: 0; min-inline-size: var(--tap-target); min-block-size: var(--tap-target); display: grid; place-items: center; background: transparent; border: 0; color: var(--color-muted); cursor: pointer; }
-	.palette-clear[hidden] { display: none; }
 	/* The site's pills (layout.css): the browser's own buttons until 2026-11-20. */
 	.palette-more, .palette-retry { margin-block: 1rem; }
 
@@ -314,10 +318,6 @@ const here = (href: string) => href === currentHref;
 		margin: 0;
 		min-block-size: 0;
 	}
-
-	.palette-results[hidden],
-	.palette-start[hidden],
-	.palette-browse[hidden] { display: none; }
 
 	.palette-start { margin-block-start: var(--space-group); }
 	.palette-start-help {
@@ -379,6 +379,11 @@ const here = (href: string) => href === currentHref;
 	.palette-dest:hover,
 	.palette-dest:focus-visible {
 		background: var(--wash-hover);
+	}
+
+	/* Under the finger, and until its page is there (layout.css, »Pressed«). */
+	:is(.palette-dest, .palette-row, .palette-chip):is(:active, [data-pending]) {
+		background: var(--wash-selected);
 	}
 
 	/* The page you are on: the selection wash, not the hover's (one chosen look). */
@@ -622,6 +627,34 @@ const here = (href: string) => href === currentHref;
 		.palette-foot { grid-column: 1 / -1; }
 	}
 
+	@media (width <= 56.25rem) {
+		/* The room for the sticky bars is on the rows here: as scroll padding it would also
+		   be where the sheet snaps. */
+		.palette { scroll-padding-block: 0; }
+
+		.palette-opt { scroll-margin-block: 10rem 1rem; }
+
+		.palette .sheet-body {
+			min-block-size: calc(100% - var(--sheet-gap));
+			padding-block-end: env(safe-area-inset-bottom, 0px);
+		}
+
+		/* The cross on the margin, under the mast's own button. */
+		.palette-close { margin-inline-end: -0.8rem; }
+
+		.palette-clear { margin-inline-end: -0.8rem; }
+
+		/* A row's wash reaches past the margin, and showed on both sides of the field it
+		   passes under. */
+		.palette-field::before {
+			content: "";
+			position: absolute;
+			inset: 0 -0.75rem;
+			z-index: -1;
+			background: var(--color-bg);
+		}
+	}
+
 	@media (width < 48rem) {
 		.palette-row-type { display: none; }
 
@@ -658,6 +691,8 @@ const here = (href: string) => href === currentHref;
 	import { escapeXml } from "../lib/xml";
 	import { leadSentences } from "../lib/format";
 	import { createPaletteSearch, isPaletteIndex, type PaletteEntry } from "../lib/palette-search";
+	import { pageLink } from "../scripts/page-loader";
+	import { bindSheet, openSheet, restSheet } from "../scripts/sheet";
 
 	function initPalette() {
 		// The dialog persists across view transitions (transition:persist), so
@@ -731,7 +766,7 @@ const here = (href: string) => href === currentHref;
 		let n = 0;
 		function row(e: PaletteEntry): string {
 			const i = n++;
-			return `<a class="palette-opt palette-row" role="option" id="palette-opt-${i}" data-i="${i}" href="${escapeXml(e.href)}" data-astro-prefetch="tap"><span class="palette-row-main"><span class="palette-row-label">${escapeXml(e.label)}</span><span class="palette-row-sub">${escapeXml(leadSentences(e.sub, 170))}</span></span><span class="palette-row-type label">${escapeXml(e.type)}</span></a>`;
+			return `<a class="palette-opt palette-row" role="option" id="palette-opt-${i}" data-i="${i}" href="${escapeXml(e.href)}"><span class="palette-row-main"><span class="palette-row-label">${escapeXml(e.label)}</span><span class="palette-row-sub">${escapeXml(leadSentences(e.sub, 170))}</span></span><span class="palette-row-type label">${escapeXml(e.type)}</span></a>`;
 		}
 
 		function renderSearch(q: string): { html: string; count: number; total: number; loose: boolean } {
@@ -816,14 +851,9 @@ const here = (href: string) => href === currentHref;
 			menuMode = !focusField;
 			if (menuMode) input.value = "";
 			if (focusField) void loadIndex();
-			dialog.showModal();
 			render();
-			if (focusField) {
-				input.focus();
-				input.select();
-			} else {
-				dialog.focus();
-			}
+			openSheet(dialog, focusField ? input : dialog);
+			if (focusField) input.select();
 		}
 
 		function close() {
@@ -832,15 +862,27 @@ const here = (href: string) => href === currentHref;
 
 		function go(target: HTMLAnchorElement | undefined) {
 			if (!target) return;
-			const href = target.getAttribute("href") || "/";
-			close();
-			navigate(href);
+			leaveFor(target);
+			navigate(target.href, { sourceElement: target });
+		}
+
+		// The menu stays, with the pressed row lit, until the page it leads to is there, and
+		// goes with the swap (below). It used to close first, which put the old page back on
+		// the screen for as long as the new one took. A link the router does not follow to
+		// another page (this page, another site) closes it at once.
+		function leaveFor(link: Element) {
+			if (!pageLink(link, new URL(location.href))) close();
 		}
 
 		// --- wiring (once) -------------------------------------------------
 		// Nothing to do on close: the browser restores focus to whatever opened the
 		// dialog, and the scroll lock is CSS reading [open]. The query stays intact.
-		input.addEventListener("input", () => { expanded = false; render(); });
+		input.addEventListener("input", () => {
+			expanded = false;
+			render();
+			// Another word, another list: from its top, wherever the last one was scrolled to.
+			restSheet(dialog);
+		});
 		browseBtn.addEventListener("click", () => {
 			menuMode = true;
 			input.value = "";
@@ -864,11 +906,13 @@ const here = (href: string) => href === currentHref;
 			const o = (e.target as HTMLElement).closest<HTMLElement>(".palette-opt");
 			if (o?.dataset.i && +o.dataset.i !== active) setActive(+o.dataset.i, false);
 		});
-		// Clicks on a link: let the router navigate it; just close behind us.
+		// Clicks on a link: the router navigates it.
 		dialog.addEventListener("click", (e) => {
-			if ((e.target as HTMLElement).closest("a[href]")) close();
+			const link = (e.target as HTMLElement).closest("a[href]");
+			if (link) leaveFor(link);
 		});
 		closeBtn.addEventListener("click", close);
+		bindSheet(dialog, close);
 
 		// Escape is the dialog's own — it only has to be kept from reaching the
 		// footnote popovers and the map's callout. Arrows and

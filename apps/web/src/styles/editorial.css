@@ -152,8 +152,9 @@
    (the negative margin undoes the canvas padding; the padding and the scroll-padding
    put the first card back on the page's left line), so the card that shows leaves the
    screen and does not stop short at an invisible margin.
-   One rule for every such row: the two on the front page and »Läs vidare« at the end of
-   an essay (EssayConnections.astro, since 2026-11-07). Each had its own, in its own file, and they had come apart:
+   One rule for every such row: the two on the front page, »Läs vidare« at the end of an
+   essay (EssayConnections.astro, since 2026-11-07) and the fördjupningar under the
+   questions (/svar/, since 2026-12-23: its row was cut at the margin). Each had its own, in its own file, and they had come apart:
    a card 85% and 78% of the row, a scrollbar drawn and hidden, a focus ring clipped in
    one and held inside the card in the other (measured 2026-10-11). Unlayered, because
    CardList's own grid is scoped and unlayered. */
@@ -167,7 +168,8 @@
 	:is(
 		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
-		.essay-connections .ec-cards
+		.essay-connections .ec-cards,
+		.home .svar-pelare .card-list
 	) {
 		grid-template-columns: none;
 		grid-auto-flow: column;
@@ -187,7 +189,8 @@
 	:is(
 			.front .home .tradar-home .home-cards,
 			.front .home .fordjupning-home .card-list,
-			.essay-connections .ec-cards
+			.essay-connections .ec-cards,
+			.home .svar-pelare .card-list
 		)
 		> li {
 		scroll-snap-align: start;
@@ -197,7 +200,8 @@
 	:is(
 			.front .home .tradar-home .home-cards,
 			.front .home .fordjupning-home .card-list,
-			.essay-connections .ec-cards
+			.essay-connections .ec-cards,
+			.home .svar-pelare .card-list
 		)
 		> li
 		> a:focus-visible {
@@ -212,7 +216,8 @@
 	:is(
 		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
-		.essay-connections .ec-cards
+		.essay-connections .ec-cards,
+		.home .svar-pelare .card-list
 	) {
 		grid-auto-columns: 86%;
 		column-gap: 1rem;
@@ -223,7 +228,8 @@
 	:is(
 		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
-		.essay-connections .ec-cards
+		.essay-connections .ec-cards,
+		.home .svar-pelare .card-list
 	) {
 		scroll-behavior: smooth;
 	}

@@ -11,8 +11,17 @@ const { id, placeholder, controls, class: className } = Astro.props;
 ---
 <div class:list={["finder-input", "field", className]}>
  <Search size={20} aria-hidden="true" />
- <input id={id} type="search" placeholder={placeholder} autocomplete="off" spellcheck="false" aria-controls={controls} />
+ <input id={id} type="search" placeholder={placeholder} autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls={controls} />
 </div>
+<script>
+	// The list is filtered as the reader types, so »Sök« on a phone's keyboard has one thing
+	// left to do: put the keyboard away and show it. A finder that does something else with
+	// Enter prevents the default.
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Enter" || event.defaultPrevented || !matchMedia("(hover: none)").matches) return;
+		if (event.target instanceof HTMLInputElement && event.target.closest(".finder-input")) event.target.blur();
+	});
+</script>
 <style>
  .finder-input { display: flex; flex: 1 1 20rem; align-items: center; gap: .65rem; min-inline-size: 0; padding-inline: 1rem; border: var(--border-rule); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-muted); }
  /* The ring is the site's, on the wrapper (`.field`, layout.css), and on keyboard focus only:

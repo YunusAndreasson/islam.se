@@ -12,6 +12,7 @@ import { SITE_URL } from "./src/lib/config";
 import { inlineHashes, widenPolicy } from "./src/lib/csp-site-wide";
 import { variantsOf } from "./src/lib/fonts";
 import { MOSKEER_DATA_DATE } from "./src/lib/moskeer/meta";
+import { hoverWhereItHovers } from "./src/plugins/postcss-hover";
 import { rehypeChart } from "./src/plugins/rehype-chart";
 import { rehypeHeadingAnchor } from "./src/plugins/rehype-heading-anchor";
 import { rehypeHonorific } from "./src/plugins/rehype-honorific";
@@ -752,14 +753,11 @@ const MODERN_BROWSERS = ["chrome125", "edge125", "firefox128", "safari17.5", "io
 export default defineConfig({
 	site: SITE_URL,
 	output: "static",
-	// ⚠️ "hover", not "tap". The strategies REPLACE each other — "tap" does not widen
-	// "hover", it removes it — and a pointer user always hovers before clicking, so hover
-	// is a strict superset there, with hundreds of ms of head start instead of the tens
-	// "tap" gets from mousedown. It is also the only strategy `clientPrerender` below has
-	// room to finish a real Speculation-Rules prerender in. Touch is not left empty either:
-	// mobile browsers fire mouseover on tap ahead of click, and Astro already downgrades on
-	// saveData/2g.
-	prefetch: { defaultStrategy: "hover" },
+	// Off: scripts/page-loader.ts fetches ahead, for the router that uses what it fetches.
+	// Astro's strategies suit a browser navigation. Under <ClientRouter /> on a phone, "hover"
+	// asked for the page a second time 80 ms after the tap, and `experimental.clientPrerender`
+	// readied whole pages in the background that a document swap can never show.
+	prefetch: false,
 	// inlineStylesheets stays "always": it costs ~5 s of build and buys the
 	// render-blocking-request-free FCP the Lighthouse pass depends on.
 	// `concurrency` controls simultaneous pages WITHIN one thread. Measured before
@@ -840,12 +838,6 @@ export default defineConfig({
 		// City routes supply date/prayer-aware keys; unkeyed routes still render every build.
 		incrementalBuild: true,
 		contentIntellisense: true,
-		// Upgrades the `prefetch` hover strategy from "fetch the HTML" to a real Speculation
-		// Rules prerender in supporting browsers (Chrome), falling back to plain prefetch
-		// elsewhere. Worth it on a densely cross-linked prose site. The usual objection —
-		// prerendered pages inflating analytics — does not apply: the Cloudflare Web
-		// Analytics beacon waits for `prerenderingchange` before it counts a page.
-		clientPrerender: true,
 	},
 	vite: {
 		// THE BROWSER FLOOR: every engine's release from mid-2024 on (MODERN_BROWSERS, above).
@@ -859,6 +851,8 @@ export default defineConfig({
 		// root's scheme. It does NOT reach the browser's JavaScript: Astro 7 pins its client
 		// environment to "esnext" (core/build/vite-build-config.js).
 		build: { target: MODERN_BROWSERS },
+		// A phone keeps `:hover` on whatever was tapped last; see the plugin.
+		css: { postcss: { plugins: [hoverWhereItHovers()] } },
 		// dist-check is where a verification build goes while `dev:bg` is up (a build into
 		// dist/ fights the dev server over dist/.prerender). Unwatched, every such build had
 		// the dev server process each of its ~2 500 pages and assets as a source change.

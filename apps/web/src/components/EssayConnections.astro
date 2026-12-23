@@ -77,7 +77,7 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 				{article ? (
 					<LeadPackage article={article} label={`Del ${series.part + 1} av ${series.parts} · ${series.title}`} />
 				) : (
-					<a class="ec-next-link" href={`/${next.slug}/`} data-astro-prefetch="viewport">
+					<a class="ec-next-link" href={`/${next.slug}/`} data-page-ahead>
 						<span class="part-ordinal">Del {series.part + 1} av {series.parts} · {series.title}</span>
 						<span class="ec-next-title">{next.title}</span>
 					</a>

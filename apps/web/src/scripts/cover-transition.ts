@@ -79,6 +79,9 @@ export function initCoverTransition(): void {
 					(wasCover ? findCard(from.pathname) : null);
 				if (!(arriving && onScreen(arriving))) return;
 				arriving.style.setProperty("view-transition-name", "cover");
+				// The picture is the motion; the page under it does not move too (layout.css).
+				const root = document.documentElement;
+				root.dataset.cover = "";
 				// The larger file is still on its way: the one the reader was looking at
 				// stands in the frame until it lands.
 				const img = arriving.querySelector("img");
@@ -92,9 +95,10 @@ export function initCoverTransition(): void {
 						once: true,
 					});
 				}
-				viewTransition.finished.finally(() =>
-					arriving.style.removeProperty("view-transition-name"),
-				);
+				viewTransition.finished.finally(() => {
+					arriving.style.removeProperty("view-transition-name");
+					delete root.dataset.cover;
+				});
 			},
 			{ once: true },
 		);

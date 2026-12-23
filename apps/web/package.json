@@ -61,6 +61,7 @@
 		"fontkitten": "1.0.3",
 		"node-html-markdown": "^2.0.0",
 		"playwright": "^1.66.0",
+		"postcss": "^8.5.35",
 		"remark-gfm": "^4.0.1",
 		"remark-parse": "^11.0.0",
 		"tsx": "^4.23.16",

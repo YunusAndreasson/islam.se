@@ -1239,6 +1239,55 @@
 		animation: 180ms cubic-bezier(0.76, 0, 0.24, 1) both mast-fade-in;
 	}
 
+	/* ON A PHONE THE NEXT PAGE COMES FROM THE SIDE IT LIES ON: a page gone to moves in a
+	   little from the right, the one gone back to from the left, as screens do in the
+	   phone's own apps. The mast and the player stand still. A mouse has the page swap in
+	   place, and so does the browser's own swipe back, which is a motion already (the
+	   router asks `hasUAVisualTransition`). Where the photograph travels it is the motion,
+	   and the page under it keeps still (`data-cover`, scripts/cover-transition.ts). */
+	@media (hover: none) and (width < 48rem) and (prefers-reduced-motion: no-preference) {
+		:root:not([data-cover])::view-transition {
+			background: var(--color-bg);
+		}
+
+		:root:not([data-cover])::view-transition-new(root) {
+			animation: page-from-end 260ms cubic-bezier(0.2, 0, 0.1, 1) both;
+		}
+
+		:root[data-astro-transition="back"]:not([data-cover])::view-transition-new(root) {
+			animation-name: page-from-start;
+		}
+	}
+
+	@keyframes page-from-end {
+		from {
+			opacity: 0;
+			translate: 1.75rem 0;
+		}
+	}
+
+	@keyframes page-from-start {
+		from {
+			opacity: 0;
+			translate: -1.75rem 0;
+		}
+	}
+
+	/* The player goes on playing across pages (transition:persist) and does not move. */
+	::view-transition-old(player) {
+		animation: none;
+		opacity: 0;
+	}
+
+	::view-transition-new(player),
+	::view-transition-group(player) {
+		animation: none;
+	}
+
+	::view-transition-group(player) {
+		z-index: 1;
+	}
+
 	/* THE PHOTOGRAPH TRAVELS. The picture a reader pressed grows into the essay's cover, and
 	   goes back to its card on the way out: it is the same picture, so it is not drawn
 	   twice. scripts/cover-transition.ts names the two frames, through the CSSOM, which the
@@ -1831,10 +1880,25 @@
 		}
 	}
 
-	/* Pressed feedback — touch has no hover, so a tap must answer immediately.
-   One restrained shared rule for every pill/circle/play control; the scale
-   snaps (no transition) like a native pressed state. (.resume-pill excluded —
-   it owns a translateX transform.) */
+	/* PRESSED. A finger does not hover (plugins/postcss-hover.ts keeps the hover rules from
+	   it), so the press itself has to answer. A link, a card or a row dims while it is held,
+	   and stays dimmed until its page is there (`data-pending`, scripts/page-loader.ts).
+	   A drawing is blended with the page, which a dimmed link would cut it off from. */
+	@media (hover: none) {
+		:where(a[href]:not(:has(.ritning)), button, summary):where(:active, [data-pending]) {
+			opacity: 0.55;
+		}
+
+		/* A row in the menu or a search is as wide as the screen: it lights, as a chosen row
+		   does, and its words stay readable while the page is fetched. */
+		:is(.palette-dest, .palette-row):is(:active, [data-pending]) {
+			opacity: 1;
+		}
+	}
+
+	/* A control with a shape of its own gives way instead, on every device. The scale snaps
+	   (no transition) like a native pressed state. (.resume-pill excluded — it owns a
+	   translateX transform.) */
 	.search-trigger:active,
 	.palette-chip:active,
 	.pill:active,
@@ -1843,6 +1907,7 @@
 	.btn-circle:active,
 	.share-btn:active {
 		scale: 0.97;
+		opacity: 1;
 	}
 
 	/* ============================================================
@@ -1865,6 +1930,51 @@
 		}
 	}
 
+	/* A PAGE ON ITS WAY. The router fetches the next page itself, and the browser's own
+	   spinner does not turn for a fetch: on a slow line a tap looked like a miss. After a
+	   quarter of a second, which most pages need less than, a line sets out over the top of
+	   the screen. It slows as it goes and never arrives: the page does. Under reduced motion
+	   it stands there whole (`.motion-safe`: the delay is the point of it). Drawn twice, in
+	   the page and in the menu, which lies over the page. */
+	.page-progress {
+		position: fixed;
+		inset-block-start: env(safe-area-inset-top, 0px);
+		inset-inline: 0;
+		z-index: 30;
+		block-size: 2px;
+		background: var(--color-accent);
+		transform-origin: left;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	[data-loading] .page-progress {
+		animation: page-progress 12s cubic-bezier(0.05, 0.75, 0.2, 1) 250ms both;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-loading] .page-progress {
+			animation: page-progress-still 1ms 250ms both;
+		}
+	}
+
+	@keyframes page-progress {
+		from {
+			opacity: 1;
+			scale: 0 1;
+		}
+		to {
+			opacity: 1;
+			scale: 0.94 1;
+		}
+	}
+
+	@keyframes page-progress-still {
+		to {
+			opacity: 1;
+		}
+	}
+
 	/* Reading progress bar */
 	/* The root scroll timeline drives the bar; JS supplies the unsupported-browser fallback. */
 	.reading-progress {
@@ -1879,6 +1989,12 @@
 		transform-origin: left;
 		transition: none;
 		pointer-events: none;
+
+		/* One line at a time over the page. */
+		[data-loading] & {
+			visibility: hidden;
+			transition: visibility 0s 250ms;
+		}
 	}
 
 	@supports (animation-timeline: scroll(root y)) {
@@ -1921,9 +2037,19 @@
 		}
 	}
 
-	/* Shift up when floating audio player is visible */
+	/* What stands at the foot of the screen steps up for the player. On a phone the player's
+	   own seek line takes a finger's height over its edge (FloatingPlayer.astro), and a
+	   button inside that would seek instead. */
+	html[data-player-visible] {
+		--player-room: 3.5rem;
+
+		@media (width < 48rem) {
+			--player-room: 5rem;
+		}
+	}
+
 	html[data-player-visible] .fixed-actions {
-		inset-block-end: calc(var(--safe-bottom) + 3.5rem);
+		inset-block-end: calc(var(--safe-bottom) + var(--player-room));
 	}
 
 	/* On a phone the essay's resume pill ([...slug].astro) stands centred at the foot of
@@ -1935,7 +2061,7 @@
 		}
 
 		html[data-player-visible]:has(.resume-pill[data-visible]) .fixed-actions {
-			inset-block-end: calc(var(--safe-bottom) + 8rem);
+			inset-block-end: calc(var(--safe-bottom) + 4.5rem + var(--player-room));
 		}
 	}
 

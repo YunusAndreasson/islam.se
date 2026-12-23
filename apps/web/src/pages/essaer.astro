@@ -149,7 +149,8 @@ const lengthFilterItems = [
 	</div>
 
 	{/* ---- Quiet filter overlay (one element, panels swapped by JS) ---- */}
-	<dialog slot="after-main" class="overlay fullscreen-dialog" id="filter-overlay" aria-label="Filter">
+	<dialog slot="after-main" class="overlay sheet fullscreen-dialog" id="filter-overlay" aria-label="Filter">
+		<div class="sheet-body">
 		<button class="overlay-close" type="button" aria-label="Stäng">
 			<X size={18} stroke-width={1.75} />
 		</button>
@@ -173,6 +174,7 @@ const lengthFilterItems = [
 				<p class="label overlay-heading">Längd</p>
 				<FilterOverlayList items={lengthFilterItems} />
 			</div>
+		</div>
 		</div>
 	</dialog>
 </CollectionIndexPage>
@@ -237,19 +239,40 @@ const lengthFilterItems = [
 
 	.filter-status:empty { margin: 0; }
 
-	/* ---- Quiet filter overlay ---- */
-	.overlay {
-		background: var(--glass);
-		/* No hand-written -webkit- twin: Lightning CSS treats the pair as duplicates
-	   and keeps only the later one, so the standard property is dropped from the
-	   build — and current Chrome no longer honours -webkit-backdrop-filter. It
-	   adds the prefix itself where a target still needs it. */
-		backdrop-filter: blur(8px);
-		align-items: center;
-		justify-content: center;
+	/* ---- Quiet filter overlay: a veil over the page, and on a phone a sheet as tall as
+	   its list (dialog.css), so a choice of three lies at the thumb and not mid-screen. ---- */
+	@media (width > 56.25rem) {
+		.overlay {
+			background: var(--glass);
+			/* No hand-written -webkit- twin: Lightning CSS treats the pair as duplicates
+		   and keeps only the later one, so the standard property is dropped from the
+		   build — and current Chrome no longer honours -webkit-backdrop-filter. It
+		   adds the prefix itself where a target still needs it. */
+			backdrop-filter: blur(8px);
+			align-items: center;
+			justify-content: center;
+		}
+
+		.overlay[open] { display: flex; }
+
+		.overlay .sheet-body { display: contents; }
 	}
 
-	.overlay[open] { display: flex; }
+	@media (width <= 56.25rem) {
+		/* The sheet scrolls, not the list in it. */
+		.overlay .overlay-inner {
+			max-block-size: none;
+			overflow: visible;
+			margin-inline: auto;
+			padding-block: var(--space-group) calc(var(--space-group) + env(safe-area-inset-bottom, 0px));
+		}
+
+		/* Its cross on the margin the headings and the mast stand on. */
+		.overlay .overlay-close {
+			inset-block-start: 0.75rem;
+			inset-inline-end: calc(var(--safe-right) - 0.75rem);
+		}
+	}
 
 	.overlay-close {
 		position: absolute;
@@ -302,8 +325,10 @@ const lengthFilterItems = [
 </style>
 
 <script>
+	import { keepInEntry } from "../scripts/entry-state";
 	import { onPage } from "../scripts/page";
 	import { markReadEssays, onReadMarks } from "../scripts/read-state";
+	import { bindSheet, openSheet } from "../scripts/sheet";
 
 	/** Read essays step back in place, muted with »· läst« (scripts/read-state.ts), and the
 	 *  ring at the end of the filter row says how many. */
@@ -366,9 +391,8 @@ const lengthFilterItems = [
 		function openOverlay(panel: string, btn: HTMLButtonElement | null) {
 			for (const p of overlay.querySelectorAll<HTMLElement>(".overlay-panel"))
 				p.hidden = p.dataset.panel !== panel;
-			overlay.showModal();
+			openSheet(overlay, overlay.querySelector<HTMLElement>(".overlay-close") ?? overlay);
 			overlay.querySelector<HTMLElement>(".overlay-inner")?.scrollTo(0, 0);
-			overlay.querySelector<HTMLElement>(".overlay-close")?.focus();
 			opener = btn;
 			btn?.setAttribute("aria-expanded", "true");
 		}
@@ -385,7 +409,7 @@ const lengthFilterItems = [
 			btn.addEventListener("click", () => openOverlay(btn.dataset.overlay || "", btn), { signal });
 
 		overlay.querySelector(".overlay-close")?.addEventListener("click", closeOverlay, { signal });
-		overlay.addEventListener("click", (e) => { if (e.target === overlay) closeOverlay(); }, { signal });
+		bindSheet(overlay, closeOverlay, { signal });
 		overlay.addEventListener("cancel", (e) => {
 			e.preventDefault();
 			closeOverlay();
@@ -400,20 +424,33 @@ const lengthFilterItems = [
 			}, { signal });
 
 		// Längd buckets.
-		for (const btn of overlay.querySelectorAll<HTMLButtonElement>(".overlay-length"))
+		const lengths = Array.from(overlay.querySelectorAll<HTMLButtonElement>(".overlay-length"));
+		function setLength(btn: HTMLButtonElement) {
+			lengthMin = +(btn.dataset.min || 0);
+			lengthMax = +(btn.dataset.max || 999);
+			// The length in force is marked in the list and on its chip.
+			for (const b of lengths) b.setAttribute("aria-pressed", String(b === btn));
+			document
+				.querySelector('[data-overlay="langd"]')
+				?.classList.toggle("is-active", !(lengthMin === 0 && lengthMax === 999));
+			applyLength();
+		}
+		for (const btn of lengths)
 			btn.addEventListener("click", () => {
-				lengthMin = +(btn.dataset.min || 0);
-				lengthMax = +(btn.dataset.max || 999);
-				// The length in force is marked in the list and on its chip.
-				for (const b of overlay.querySelectorAll<HTMLButtonElement>(".overlay-length"))
-					b.setAttribute("aria-pressed", String(b === btn));
-				document
-					.querySelector('[data-overlay="langd"]')
-					?.classList.toggle("is-active", !(lengthMin === 0 && lengthMax === 999));
-				applyLength();
+				setLength(btn);
 				closeOverlay();
 			}, { signal });
 
+		keepInEntry(
+			"archive",
+			() => ({ chronological, length: lengths.findIndex((b) => b.getAttribute("aria-pressed") === "true") }),
+			(kept) => {
+				setView(kept.chronological);
+				const btn = lengths[kept.length];
+				if (btn) setLength(btn);
+			},
+			signal,
+		);
 	});
 
 	// The read marks are refreshed on their own after a back/forward-cache restore; binding

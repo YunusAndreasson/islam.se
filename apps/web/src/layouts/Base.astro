@@ -298,7 +298,10 @@ if (articleMeta) {
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		{/* `default`: the status bar keeps its own strip, in ink that can be read on it. It was
+		    `black-translucent`, which lays white figures over the page, and here over the
+		    mast's cream (2026-12-23). */}
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		{/* Native iOS Smart App Banner — a subtle, dismissible nudge in Safari on every
 		    page; the strong in-page promo stays on the prayer surfaces. */}
 		<meta name="apple-itunes-app" content={SMART_APP_BANNER_CONTENT} />
@@ -378,8 +381,7 @@ if (articleMeta) {
 		    hand because Cloudflare's automatic injection does not reach this site. The
 		    token is public by design. The head is identical on every page, so a
 		    ClientRouter swap keeps this element and the beacon counts each navigation
-		    itself through the History API. It also waits out a Speculation Rules
-		    prerender, so a hovered link is not a visit. */}
+		    itself through the History API. */}
 		<script>
 			// A local preview or a branch build must never report visits as production.
 			if (location.hostname === "islam.se" || location.hostname === "www.islam.se") {
@@ -399,6 +401,7 @@ if (articleMeta) {
 		<a href="#main" class="skip-link">Hoppa till innehållet</a>
 		{/* Reading progress is an essay metaphor — browse pages get no bar. */}
 		{articleMeta && <div class="reading-progress" aria-hidden="true" data-slug={articleMeta.slug} />}
+		<div class="page-progress motion-safe" aria-hidden="true"></div>
 		<Header mastLocation={Astro.props.mastLocation} {...(mastSectionHref === undefined ? {} : { activeHref: mastSectionHref })} />
 		<slot />
 		<Footer {...(essaySectionHref === undefined ? {} : { activeHref: essaySectionHref })} />
@@ -412,7 +415,9 @@ if (articleMeta) {
 		</div>
 		<script>
 			import { initCoverTransition } from "../scripts/cover-transition";
+			import { initPageLoader } from "../scripts/page-loader";
 
+			initPageLoader();
 			initCoverTransition();
 		</script>
 		<script>

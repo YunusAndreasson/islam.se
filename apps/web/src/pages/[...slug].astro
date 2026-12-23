@@ -379,7 +379,7 @@ const figureBlocks = await figureJsonLd(
 
 	/* Same lift as .fixed-actions: the player owns the bottom edge and shares this z-index. */
 	html[data-player-visible] .resume-pill {
-		inset-block-end: calc(var(--safe-bottom) + 1.25rem + 3.5rem);
+		inset-block-end: calc(var(--safe-bottom) + 1.25rem + var(--player-room));
 	}
 
 	.resume-pill:hover {
@@ -400,7 +400,7 @@ const figureBlocks = await figureJsonLd(
 </style>
 
 <script>
-	import { navigate } from "astro:transitions/client";
+	import { navigate, type TransitionBeforePreparationEvent } from "astro:transitions/client";
 	import { onPage } from "../scripts/page";
 	import {
 		proseProgress,
@@ -510,6 +510,13 @@ const figureBlocks = await figureJsonLd(
 				}
 				return false;
 			};
+			// The next page comes from the side the finger pulled it in from.
+			const turnTo = (href: string, direction: "forward" | "back") => {
+				document.addEventListener("astro:before-preparation", (event) => {
+					(event as TransitionBeforePreparationEvent).direction = direction;
+				}, { once: true });
+				navigate(href);
+			};
 			document.addEventListener("touchstart", (e) => {
 				const touch = e.touches[0];
 				if (!touch) return;
@@ -532,8 +539,8 @@ const figureBlocks = await figureJsonLd(
 				const dx = touch.clientX - startX;
 				const dy = touch.clientY - startY;
 				if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 2) {
-					if (dx > 0 && prevLink) navigate(prevLink.href);
-					else if (dx < 0 && nextLink) navigate(nextLink.href);
+					if (dx > 0 && prevLink) turnTo(prevLink.href, "back");
+					else if (dx < 0 && nextLink) turnTo(nextLink.href, "forward");
 				}
 			}, { passive: true, signal });
 		}

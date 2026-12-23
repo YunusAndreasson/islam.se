@@ -2,11 +2,19 @@
 	"name": "islam.se",
 	"short_name": "islam.se",
 	"description": "Essäer om islamisk intellektuell tradition och svenskt kulturarv.",
+	"id": "/",
 	"start_url": "/",
+	"scope": "/",
 	"display": "standalone",
 	"background_color": "#fff6e8",
 	"theme_color": "#fff6e8",
 	"lang": "sv",
+	"shortcuts": [
+		{ "name": "Bönetider", "url": "/bonetider/" },
+		{ "name": "Essäer", "url": "/essaer/" },
+		{ "name": "Frågor och svar", "url": "/svar/" },
+		{ "name": "Moskéer", "url": "/moskeer/" }
+	],
 	"related_applications": [
 		{
 			"platform": "itunes",

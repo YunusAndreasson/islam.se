@@ -12,6 +12,15 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		<span class="fp-title label"></span>
 		<input class="fp-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Position" />
 		<span class="fp-time label">0:00</span>
+		{/* What a listener reaches for most, after a sentence missed. On a phone only: beside
+		    a keyboard the arrow keys do it on the slider. */}
+		<button class="fp-back" type="button" aria-label="Tillbaka 15 sekunder">
+			<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+				<path d="M3 3v5h5" />
+				<text x="12" y="15" text-anchor="middle" font-size="8" font-weight="600" fill="currentColor" stroke="none">15</text>
+			</svg>
+		</button>
 		<button class="fp-speed label" type="button" aria-label="Uppspelningshastighet">1×</button>
 		<PodcastSubscribeLinks
 			class="fp-subscribe"
@@ -39,6 +48,8 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 
 	.fp[data-visible] {
 		translate: 0 0;
+		/* Its own group, so it stands still while the page changes (layout.css). */
+		view-transition-name: player;
 	}
 
 	.fp:not([hidden]) {
@@ -189,14 +200,6 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		color: var(--color-accent);
 	}
 
-	/* Tablets and below hide the subscribe row to keep the player compact;
-	   on phones the title is also hidden (see .fp-title rule further down). */
-	@media (width <= 30rem) {
-		.fp-subscribe {
-			display: none;
-		}
-	}
-
 	.fp-close {
 		display: flex;
 		align-items: center;
@@ -222,15 +225,100 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 			--focus-offset: 4px;
 		}
 
-	@media (width < 48rem) {
-		.fp-title {
-			display: none;
-		}
+	.fp-back {
+		display: none;
+		place-items: center;
+		inline-size: var(--tap-target);
+		block-size: var(--tap-target);
+		border: 0;
+		background: transparent;
+		color: var(--color-accent);
+		cursor: pointer;
 	}
 
-	@media (width < 24rem) {
-		.fp-inner { gap: 0.35rem; }
-		.fp-speed { padding-inline: var(--space-control); }
+	/* ON A PHONE the player is a bar at the thumb, as in a music app: what is playing and how
+	   far, and the controls beside it. The line it is sought by is the bar's own top edge. In
+	   one row with a slider the title had no room and was left out, so a reader who had gone
+	   on to another page could not see what was talking (2026-12-23). */
+	@media (width < 48rem) {
+		.fp {
+			border-block-start: 0;
+			padding-block-start: 0;
+			/* Chrome's toolbar slides away from under the bar as the page scrolls. The bar is
+			   built for the tallest inset and moved by the rest, so nothing is laid out again
+			   for each frame of it. */
+			--foot-max: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));
+			padding-block-end: calc(0.5rem + var(--foot-max));
+			inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--foot-max));
+		}
+
+		.fp-inner {
+			display: grid;
+			grid-template:
+				"line line line line line" 1rem
+				"play title back speed close"
+				"play time back speed close" / auto minmax(0, 1fr) auto auto auto;
+			align-items: center;
+			gap: 0;
+			column-gap: 0.25rem;
+		}
+
+		/* A finger's height, half of it over the edge. */
+		.fp-progress {
+			grid-area: line;
+			align-self: start;
+			z-index: 1;
+			margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
+			margin-block-start: calc(var(--tap-target) / -2);
+			border-radius: 0;
+		}
+
+		.fp-play {
+			grid-area: play;
+			margin-inline-end: 0.5rem;
+		}
+
+		.fp-title,
+		.fp-time {
+			line-height: 1.35;
+			text-align: start;
+		}
+
+		.fp-title {
+			grid-area: title;
+			align-self: end;
+			color: var(--color-text);
+			letter-spacing: 0;
+			text-transform: none;
+		}
+
+		.fp-time {
+			grid-area: time;
+			align-self: start;
+		}
+
+		.fp-back {
+			display: grid;
+			grid-area: back;
+		}
+
+		.fp-speed {
+			grid-area: speed;
+			min-inline-size: var(--tap-target);
+			padding-inline: 0.25rem;
+			border: 0;
+		}
+
+		.fp-subscribe {
+			display: none;
+		}
+
+		.fp-close {
+			grid-area: close;
+			inline-size: var(--tap-target);
+			block-size: var(--tap-target);
+			margin-inline-end: -0.75rem;
+		}
 	}
 
 	@media print {
@@ -443,6 +531,12 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 				audio.currentTime = (Number(progress.value) / 100) * audio.duration;
 				fillBar(Number(progress.value));
 			}
+		}, { signal: sig });
+
+		p.querySelector(".fp-back")?.addEventListener("click", () => {
+			if (!audio?.duration) return;
+			audio.currentTime = Math.max(0, audio.currentTime - 15);
+			posState();
 		}, { signal: sig });
 
 		speedBtn.addEventListener("click", () => {

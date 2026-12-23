@@ -1,5 +1,6 @@
 /* Native modals share sizing, scroll locking and reduced-motion behavior.
-   The browser owns focus containment, background inertness and Escape. */
+   The browser owns focus containment, background inertness and Escape, and on Android the
+   back gesture, which closes the dialog and not the page. */
 .fullscreen-dialog {
 	position: fixed;
 	inset: 0;
@@ -32,4 +33,128 @@
 }
 html:has(.fullscreen-dialog[open]) {
 	overflow: hidden;
+}
+
+/* A SHEET, up to the width where the mast unfolds. It rises from the foot of the screen,
+   follows the finger down again and is gone when it is let go.
+
+   The drag is ordinary scrolling. The dialog is the scroller: first an empty screen
+   (::before), then the sheet, and it snaps to one or the other. Pulling the sheet down is
+   scrolling back to the empty screen, so the finger moves it on the compositor with the
+   platform's own friction, and a sheet longer than the screen scrolls on in the same
+   movement. scripts/sheet.ts opens it at the sheet, closes the dialog at the empty screen,
+   and takes that screen away while the reader is further down in the sheet.
+
+   It is the dialog that rises, not the sheet in it: a snap position is measured where a
+   transform has put the box, and a sheet on its way up would be snapped to from below. */
+@media (width <= 56.25rem) {
+	.sheet.fullscreen-dialog {
+		/* The strip of page left over the sheet at rest: enough to say what it lies on. */
+		--sheet-gap: calc(0.625rem + env(safe-area-inset-top, 0px));
+
+		background: transparent;
+		scroll-snap-type: y mandatory;
+		scrollbar-width: none;
+		/* The script moves the scroll itself when the empty screen comes and goes. */
+		overflow-anchor: none;
+		timeline-scope: --sheet;
+		opacity: 1;
+		translate: 0 100%;
+		transition:
+			translate var(--dur-sheet) var(--ease-out),
+			display var(--dur-sheet) allow-discrete,
+			overlay var(--dur-sheet) allow-discrete;
+	}
+
+	.sheet.fullscreen-dialog[open] {
+		translate: none;
+	}
+
+	.sheet::before {
+		content: "";
+		display: block;
+		/* The tallest the window gets: Chrome's toolbar comes and goes as the list is scrolled,
+		   and an empty screen that followed it moved the list under the finger. */
+		block-size: 100lvh;
+		scroll-snap-align: start;
+	}
+
+	/* Scrolled down in, the sheet has no empty screen over it to be flicked into: its top is
+	   the end of the scroll (scripts/sheet.ts). */
+	.sheet[data-held] {
+		scroll-snap-type: none;
+	}
+
+	.sheet[data-held]::before {
+		block-size: var(--sheet-gap);
+	}
+
+	.sheet-body {
+		position: relative;
+		/* A flick through a long menu stops at its top and does not run on into closing it. */
+		scroll-snap-align: start;
+		scroll-snap-stop: always;
+		scroll-margin-block-start: var(--sheet-gap);
+		view-timeline: --sheet y;
+		/* Clipped, so the bars that stick in it can be square: at rest they take the sheet's
+		   corners, and scrolled to the top of the screen they fill it. */
+		overflow: clip;
+		/* Its edge, which on a dark page the dimming alone does not draw. */
+		border-block-start: var(--border-row);
+		border-start-start-radius: var(--radius-sheet);
+		border-start-end-radius: var(--radius-sheet);
+		background: var(--color-bg);
+	}
+
+	/* The grip: this can be pulled. */
+	.sheet-body::before {
+		content: "";
+		position: absolute;
+		inset-block-start: 0.4rem;
+		inset-inline: 0;
+		z-index: 5;
+		inline-size: 2.25rem;
+		block-size: 0.25rem;
+		margin-inline: auto;
+		border-radius: var(--radius-pill);
+		background: var(--color-divider);
+	}
+
+	/* The page dims under the sheet as far as the sheet is up, also under the finger. */
+	.sheet.fullscreen-dialog::backdrop {
+		transition:
+			background-color var(--dur-sheet) var(--ease-out),
+			display var(--dur-sheet) allow-discrete,
+			overlay var(--dur-sheet) allow-discrete;
+	}
+
+	.sheet.fullscreen-dialog[open]::backdrop {
+		background: var(--scrim);
+	}
+
+	@starting-style {
+		.sheet.fullscreen-dialog[open] {
+			translate: 0 100%;
+		}
+
+		.sheet.fullscreen-dialog[open]::backdrop {
+			background: transparent;
+		}
+	}
+
+	@supports (timeline-scope: --sheet) {
+		@media (prefers-reduced-motion: no-preference) {
+			.sheet.fullscreen-dialog::backdrop {
+				animation: sheet-scrim linear both;
+				animation-timeline: --sheet;
+				animation-range: entry 0% entry 100%;
+			}
+		}
+	}
+}
+
+@keyframes sheet-scrim {
+	from {
+		opacity: 0;
+	}
 }

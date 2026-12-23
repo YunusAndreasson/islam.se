@@ -134,6 +134,7 @@ const answer = (cell: ScaleCell) => (cell.state === "split" ? "Splittrade svar" 
 								id={`barometer-panel-${i + 1}`}
 								data-tab-panel={cases.length > 1 ? "" : undefined}
 								hidden={i !== 0}
+								data-keeps-place
 							>
 								<table class:list={["barometer-svar", f.rows.length === 2 && "barometer-svar--par"]}>
 									<caption class="sr-only">

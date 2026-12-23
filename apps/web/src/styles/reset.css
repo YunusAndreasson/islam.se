@@ -27,6 +27,27 @@
 		scrollbar-gutter: stable;
 	}
 
+	/* `hidden` hides. The browsers' own rule for it is the weakest there is, so any
+	   `display` a component sets puts the element back: the search's »Visa fler« and
+	   »Försök igen« are pills (inline-flex), and both stood in every opened menu from the
+	   day they became so, 2026-11-20. Important in the first layer, so no later rule has to
+	   remember it. A panel that keeps its place while another is shown says so
+	   (BarometerRail.astro). */
+	[hidden]:where(:not([hidden="until-found"], [data-keeps-place])) {
+		display: none !important;
+	}
+
+	/* A finger on a control works the control. Rapid taps on »1×« or a map's plus are not a
+	   double-tap to zoom, and a long press on a label does not select it as text. Links and
+	   text keep both: a reader copies from them. */
+	:is(button, summary, label, select, input:is([type="checkbox"], [type="radio"])) {
+		touch-action: manipulation;
+	}
+
+	:is(button, summary) {
+		user-select: none;
+	}
+
 	img {
 		display: block;
 		max-inline-size: 100%;

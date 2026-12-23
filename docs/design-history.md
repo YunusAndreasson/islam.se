@@ -359,6 +359,22 @@ Asked to make the best use of the libraries and fonts the site already has. Ever
 - *The photograph travels.* The picture a reader presses grows into the essay's cover, and returns to its card on the way back (`scripts/cover-transition.ts`, 360 ms). This changes the earlier rule that the mast is the only thing seen to move between pages; everything else still swaps in place. A frame off screen, a rail title beside another essay's picture, and reduced motion get the plain swap.
 - *A share card's title takes one line when it fits at 64px or more*, measured in the font: a second line climbed over the picture's subject.
 
+## The phone: what a press, a pull and a way back do (2026-12-23)
+
+The pages read well on a phone; what they did under a finger was still a mouse's. Measured on production at 150 ms and 1.6 Mbit/s: a tap took two requests (three in the menu), Back took 450–571 ms because it fetched the page again, and nothing on the screen said a tap had been heard.
+
+- **One place fetches the next page** (`scripts/page-loader.ts`), through the router's documented `loader`. It starts when the finger lands, drops the request if the finger scrolls, and keeps the last ten pages for the way back. A tap is one request, and Back is 62–201 ms once the page is in hand (359 ms the first time). Astro's own prefetch and `clientPrerender` are off: both asked for pages the router never used. A list goes back as it was left (`scripts/entry-state.ts`: the search on /svar/, the length and order on /essaer/).
+- **A page on its way** keeps its link lit, and after 250 ms a line sets out over the top of the screen. The menu stays until the page it leads to is there; it used to close first and show the old page again.
+- **Hover is for what hovers.** `plugins/postcss-hover.ts` moves every `:hover` rule under `@media (hover: hover)` at build time: on a phone each one stuck to whatever was tapped last. A press dims a link and gives way under a control.
+- **The menu and the archive's filters are sheets** up to 56.25rem (`dialog.css`, `scripts/sheet.ts`). The pull is ordinary scrolling with a snap, so the platform moves it. The dialog is what rises, not the sheet inside it: a snap position is measured after transforms, and a rising sheet was snapped to from below and closed itself. Chrome on Android showed three things more. A quick flick up a long menu ran past its top and closed it, so a list that has come to rest further down is *held*: the empty screen over it is taken away until it is back at the top, and only a pull from there closes. That screen is `100lvh`, as one that followed Chrome's toolbar moved the list under the finger. And the keyboard makes the window lower, which put the first results in under the search field; the sheet is held where it stood.
+- **A note opens at the foot of the screen**, in reading size, and the sentence it belongs to stays in sight. It lay over that sentence. It is a `popover`, so Android's back gesture closes the note and not the essay.
+- **The player** shows what is playing, seeks along its own top edge and goes back 15 seconds. It had left the title out on a phone.
+- **The next page comes from the side it lies on**, 28px and 260 ms, on phones only and never under reduced motion. The rule that a page swaps in place holds for a mouse. The mast and the player stand still, and where the photograph travels it is the only motion.
+- **`hidden` hides** (reset.css). »Visa fler« and »Försök igen« had stood in every opened menu since they became pills on 2026-11-20. The barometer's panels keep their place by saying so (`data-keeps-place`).
+- On the home screen: the status bar is `default` (it was white figures on the mast's cream), and the manifest has four shortcuts.
+
+Checked in Chrome with real touch input, in Firefox, in WebKit through its driver, and on an Android 15 emulator in release Chrome 124 and Chromium 162: Back and the edge gesture close the menu, the filter and the note before they leave the page. Not on an iPhone or a physical phone. This machine's WebKit crashes on any view transition, on the old production build too, so the page motion is unseen there.
+
 ## Summary of Constraints
 
 | Element | Constraint |

@@ -315,7 +315,7 @@
 	     --shadow-float   something small over the page (a note's popover, the »fortsätt
 	                      läsa« pill)
 	     --shadow-sheet   the one dialog (search and menu)
-	   --scrim is the same ink as a veil: the page behind the dialog (its ::backdrop,
+	   --scrim is the same ink as a veil: the page behind a dialog (its ::backdrop,
 	   which has read inherited custom properties in every engine since 2024). The ink is
 	   mirrored in lib/og.ts, where it darkens a photograph under the share card's title. */
 	--shadow-ink: #14120e;
@@ -441,6 +441,9 @@
 	   image blur-up) keep their own timings — they are choreography, not feedback. */
 	--dur-fast: 150ms;
 	--dur-base: 250ms;
+	/* A sheet crossing the whole screen on a phone (dialog.css): the one distance that
+	   needs longer than a base step to be followed. */
+	--dur-sheet: 380ms;
 	--ease-out: cubic-bezier(0.2, 0, 0.1, 1); /* the house deceleration */
 	--ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 	/* The mast hiding and showing, and what is stuck under it and follows it (the
@@ -465,6 +468,7 @@
 	--radius-sm: 0.5rem; /* inputs, small controls */
 	--radius-md: 10px; /* panels and the art-directed image corner (.media-frame) */
 	--radius-lg: 0.75rem; /* cards, popovers */
+	--radius-sheet: 1.125rem; /* a phone's sheet, near the curve of the screen it lies in */
 	--radius-pill: 999px;
 
 	/* Shared UI rhythm; editorial prose keeps its existing larger spacing. */
