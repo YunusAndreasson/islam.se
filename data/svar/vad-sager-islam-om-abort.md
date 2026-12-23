@@ -50,6 +50,8 @@ related:
   - "vad-ar-sharia"
   - "vad-ar-sunna"
   - "trosbekannelsen-shahada"
+essays:
+  - "lagen-ingen-skrev"
 ---
 
 **Abort är i grunden förbjuden (*harām*) i islam. Efter 120 dagar är den tillåten bara om moderns liv är i fara, eftersom fostret då anses ha fått sin själ.** Rättsskolorna är oense om vad som gäller dessförinnan. Flera av dem kan godta en tidig abort när det finns starka skäl.

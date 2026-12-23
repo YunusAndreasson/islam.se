@@ -59,6 +59,10 @@ related:
   - "islams-gudssyn"
   - "vad-ar-tawhid"
   - "tro-och-handling-i-islam"
+essays:
+  - "samma-stjarnhimmel"
+  - "skapad-ur-ingenting"
+  - "skogen-ar-inte-min-kyrka"
 ---
 
 **Enligt islam kan människan veta att Gud finns, och därför kan en muslim inte vara agnostiker.** Att drabbas av tvivel är något annat. Muhammeds egna följeslagare kunde få tankar som skrämde dem, och han lugnade dem.

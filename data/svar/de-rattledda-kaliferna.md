@@ -56,6 +56,9 @@ related:
   - "vem-var-profeten-muhammed"
   - "sunni-och-shia"
   - "vad-ar-sunna"
+essays:
+  - "lagen-ingen-skrev"
+  - "forlatelsens-pris"
 ---
 
 **De fyra rättledda kaliferna var Abu Bakr, Umar, Uthman och Ali, som i tur och ordning ledde muslimerna efter profeten Muhammeds död.** Abu Bakr valdes år 632, och Ali mördades 661. Under de tjugonio åren tog muslimerna makten över Syrien, Irak, Egypten och större delen av Persien.

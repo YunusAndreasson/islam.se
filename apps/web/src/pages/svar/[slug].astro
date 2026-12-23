@@ -6,18 +6,18 @@ import ArticleBody from "../../components/ArticleBody.astro";
 import ArticleMeta from "../../components/ArticleMeta.astro";
 import ArticleSection from "../../components/ArticleSection.astro";
 import DefinitionList from "../../components/DefinitionList.astro";
-import EssayList from "../../components/EssayList.astro";
+import LasVidare from "../../components/LasVidare.astro";
 import LinkList from "../../components/LinkList.astro";
 import EssayImage from "../../components/EssayImage.astro";
 import Kicker from "../../components/Kicker.astro";
 import Rattelse from "../../components/Rattelse.astro";
 import SectionLink from "../../components/SectionLink.astro";
 import Base from "../../layouts/Base.astro";
-import { getArticles } from "../../lib/articles";
 import { requireBySlug } from "../../lib/content-refs";
-import { FAKTA_ART, FAKTA_IMAGE_BY_SVAR, FAKTA_SLUGS } from "../../lib/fakta";
+import { FAKTA_SLUGS } from "../../lib/fakta";
 import { readingMinutes, swedishQuotes } from "../../lib/format";
 import { answerSection, svarSeoMetadata } from "../../lib/svar";
+import { svarBild } from "../../lib/svar-bild";
 import { pillarBySvar } from "../../lib/svar-fordjupning";
 import { figureJsonLd } from "../../lib/inline-images";
 import { articleJsonLd, breadcrumbList, faqPageJsonLd, imageObject } from "../../lib/jsonld";
@@ -28,7 +28,6 @@ import { SITE_URL } from "../../lib/config";
 export async function getStaticPaths() {
 	const entries = await getCollection("svar");
 	const bySlug = new Map(entries.map((e) => [e.id, e]));
-	const essayBySlug = new Map((await getArticles()).map((a) => [a.slug, a]));
 	// Reverse index of the pillar pages: whichever /fordjupning/ page ranks this answer
 	// highest in its `related` is this answer's fördjupning. Derived rather than declared
 	// on both sides, so the pair can never drift apart.
@@ -45,20 +44,12 @@ export async function getStaticPaths() {
 			entry,
 			pillar: pillars.get(entry.id) ?? null,
 			// A stale `related` slug used to be dropped silently. That is the one place
-			// this page under-guarded compared to its `essays` field and to fördjupning's
-			// own `related` — a reader-facing link should fail the build, not vanish.
+			// this page under-guarded compared to its `essays` field (LasVidare.astro) and to
+			// fördjupning's own `related` — a reader-facing link should fail the build, not vanish.
 			related: requireBySlug(bySlug, entry.data.related ?? [], {
 				sourceFile: `svar/${entry.id}.md`,
 				field: "related",
 				dataDir: "data/svar/",
-			}),
-			// Curated cross-silo links into the essay corpus. A stale slug fails the
-			// build (we never want a dead "Läs vidare" link), the same guarantee the
-			// tänkare/tråd derivations give.
-			essays: requireBySlug(essayBySlug, entry.data.essays ?? [], {
-				sourceFile: `svar/${entry.id}.md`,
-				field: "essays",
-				dataDir: "data/articles/",
 			}),
 		},
 	}));
@@ -66,7 +57,7 @@ export async function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { entry, related, essays, pillar } = Astro.props;
+const { entry, related, pillar } = Astro.props;
 const { data } = entry;
 const seo = svarSeoMetadata(entry.id, { title: data.title, description: swedishQuotes(data.description) });
 // Frontmatter never passes through smartypants; see swedishQuotes.
@@ -80,37 +71,28 @@ const sourceItems = (data.sources ?? []).map((s) => ({
 const relatedItems = related.map((r) => ({ label: r.data.title, href: `/svar/${r.id}/` }));
 
 // Cornerstone answers (the Five Pillars + six Articles of Faith) belong to the
-// FAKTA hub: they get a hero image so the page reads as an article, and they
-// breadcrumb / link back to /vad-ar-islam/. Ordinary questions belong to the
-// /svar/ index.
-//
-// The hero is the same two-tier art as the hub card, so a pillar looks like
-// itself in both places: bespoke FAKTA photography when this answer has it,
-// otherwise the essay hero it borrows. Resolving the essay is skipped entirely
-// when bespoke art exists — getArticles() is the expensive half.
+// FAKTA hub and breadcrumb / link back to /vad-ar-islam/. Ordinary questions belong to
+// the /svar/ index.
 const isFakta = FAKTA_SLUGS.has(entry.id);
-const heroArt = FAKTA_ART.get(entry.id);
-const heroEssaySlug = heroArt ? undefined : FAKTA_IMAGE_BY_SVAR.get(entry.id);
-const heroArticle = heroEssaySlug
-	? (await getArticles()).find((a) => a.slug === heroEssaySlug)
-	: undefined;
 
-// The hero is the Article's representative image, as on the essays and fördjupning
-// pages. Without it Google has no image to show for these answers in Discover or as a
-// thumbnail; the OG title card below is the fallback for the ~55 answers with no hero.
-const heroSource = heroArt ?? heroArticle?.heroImage;
+// The same photograph as the answer's card, on the hub or on the index. It is the
+// Article's representative image, as on the essays and fördjupning pages. Without it
+// Google has no image to show for these answers in Discover or as a thumbnail; the OG
+// title card below is the fallback for the answers with no picture.
+const hero = await svarBild(entry.id);
 // Bespoke art has no phone crop; a borrowed essay hero may (EssayImage decides the same way).
-const heroPreload = await pageHeroPreload(heroSource, heroArt ? undefined : heroArticle?.mobileHeroImage);
-const heroAlt = heroArticle?.imageAlt ?? data.title;
+const heroPreload = await pageHeroPreload(hero?.image, hero?.article?.mobileHeroImage);
+const heroAlt = hero?.alt || data.title;
 let heroImageObject: Record<string, unknown> | undefined;
-if (heroSource) {
-	const rendition = await getImage({ src: heroSource, width: 1200, format: "webp" });
+if (hero) {
+	const rendition = await getImage({ src: hero.image, width: 1200, format: "webp" });
 	heroImageObject = imageObject({
 		contentUrl: new URL(rendition.src, Astro.site).href,
 		url,
 		name: heroAlt,
+		...(hero.caption === undefined ? {} : { caption: hero.caption }),
 		width: 1200,
-		height: Math.round((1200 * heroSource.height) / heroSource.width),
+		height: Math.round((1200 * hero.image.height) / hero.image.width),
 	});
 }
 const ogImage = `/svar/${entry.id}/og.png`;
@@ -164,6 +146,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	{...heroPreload}
 	preloadFonts={["body", "sans", "display"]}
 >
+	<div class="reading-shell">
 	<main id="main" class="svar-page reading">
 		<article>
 			<header class="svar-header">
@@ -193,18 +176,21 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 				/>
 			</header>
 
-			{(heroArt ?? heroArticle?.heroImage) && (
-				<div class="svar-hero media-frame">
-					<EssayImage
-						{...(heroArt === undefined ? {} : { src: heroArt })}
-						{...(heroArticle === undefined ? {} : { article: heroArticle })}
-						alt={heroArticle?.imageAlt ?? ""}
-						widths={PAGE_HERO_WIDTHS}
-						sizes={PAGE_HERO_SIZES}
-						loading="eager"
-						fetchpriority="high"
-					/>
-				</div>
+			{hero && (
+				<figure class="svar-hero">
+					<div class="svar-hero-frame media-frame">
+						<EssayImage
+							{...(hero.src === undefined ? {} : { src: hero.src })}
+							{...(hero.article === undefined ? {} : { article: hero.article })}
+							alt={hero.alt}
+							widths={PAGE_HERO_WIDTHS}
+							sizes={PAGE_HERO_SIZES}
+							loading="eager"
+							fetchpriority="high"
+						/>
+					</div>
+					{hero.caption && <figcaption class="hero-caption">{hero.caption}</figcaption>}
+				</figure>
 			)}
 
 			<ArticleBody headings={headings}>
@@ -234,17 +220,11 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 				</ArticleSection>
 			)}
 
+			<LasVidare id={entry.id} essays={data.essays ?? []} />
+
 			{related.length > 0 && (
 				<ArticleSection class="svar-related" id="svar-relaterat" title={relatedHeading}>
 					<LinkList variant="diamond" items={relatedItems} nav />
-				</ArticleSection>
-			)}
-
-			{essays.length > 0 && (
-				<ArticleSection class="svar-essays" id="svar-essaer" title="Essäer om ämnet">
-					{/* Essays are listed as every list of essays is: the title, the deck's
-					    opening sentence and the meta line (EssayList), not bare titles. */}
-					<EssayList articles={essays} />
 				</ArticleSection>
 			)}
 
@@ -259,9 +239,16 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 			<Rattelse />
 		</article>
 	</main>
+	</div>
 </Base>
 
 <style>
+	/* The window »Läs vidare« measures to step out onto the canvas, as round an essay
+	   ([...slug].astro). */
+	.reading-shell {
+		container-type: inline-size;
+	}
+
 	.svar-page {
 		margin-block: var(--space-phi);
 	}
@@ -288,15 +275,13 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	/* The kicker is Kicker.astro's, the same one the essay's ämne wears, so an answer
 	   and an essay open the same way; its margin is in layout.css (`.svar-kicker`). */
 
-	/* Cornerstone (FAKTA) answers carry a borrowed hero so the page reads as an
-	   article. It spans the reading frame, above the body. */
 	/* The hero breaks out past the 42rem text column to the full 64rem frame, so
 	   it needs a real gap above it — at --space-unit it sat almost flush under the
 	   h1 and read as though the title were a caption for the photo. φ above, φ
 	   below, the same rhythm the essay hero uses. */
 	.svar-hero {
 		/* Top gap comes from .svar-header; this is the gap down to the prose. */
-		margin-block: 0 var(--space-phi);
+		margin: 0 0 var(--space-phi);
 	}
 	/* No aspect-ratio pin — this was the worst of the three reading pages: a 16/9 band
 	   cut 25 % off the 4:3 FAKTA artworks and 15.7 % off a borrowed 3:2 essay hero. */

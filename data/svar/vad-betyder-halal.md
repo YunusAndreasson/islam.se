@@ -55,6 +55,9 @@ related:
   - "vad-ar-halalslakt"
   - "vad-ar-sharia"
   - "varfor-ater-muslimer-inte-griskott"
+essays:
+  - "kaffet-infor-ratta"
+  - "tid-till-salu"
 ---
 
 **Halal betyder tillåtet och haram betyder förbjudet.** Orden hörs mest när det gäller mat, men de används om allt man gör, till exempel hur man tjänar sina pengar och hur man talar om andra.

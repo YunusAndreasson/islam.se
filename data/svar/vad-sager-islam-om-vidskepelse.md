@@ -71,6 +71,9 @@ related:
   - "vad-ar-tawhid"
   - "vad-ar-odet-qadar"
   - "islams-gudssyn"
+essays:
+  - "solen-morknar-for-ingen"
+  - "skapad-ur-ingenting"
 ---
 
 **Enligt islam har svarta katter, olyckstal och amuletter ingen makt över vad som händer, och att tro att de har det räknas som en form av *shirk*, att ge något annat Guds plats.** Det onda ögat är däremot verkligt enligt Muhammed. Mot det skyddar man sig med böner och läsning ur Koranen.

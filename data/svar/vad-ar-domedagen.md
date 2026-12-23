@@ -63,6 +63,7 @@ related:
   - "vem-var-profeten-muhammed"
 essays:
   - "stillheten-fore-slutet"
+  - "singulariteten-har-ett-artal-men-inget-innehall"
 ---
 
 **Domedagen är dagen då världen går under, de döda får liv igen och Gud dömer varje människa.** När den kommer vet bara Gud, men Muhammed berättade om tecken som ska komma före den.

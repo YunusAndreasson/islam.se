@@ -57,6 +57,8 @@ related:
   - "vad-ar-tawhid"
   - "hur-blir-man-muslim"
   - "vem-var-profeten-muhammed"
+essays:
+  - "rosten-over-taken"
 ---
 
 **"Det finns ingen gud utom Gud, och Muhammed är Guds sändebud."** Så lyder islams trosbekännelse, som på arabiska heter *shahada*. Den som säger orden och tror på dem är muslim.

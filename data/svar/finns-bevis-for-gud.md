@@ -48,6 +48,10 @@ related:
   - "vad-ar-tawhid"
   - "islams-gudssyn"
   - "vad-sager-islam-om-ateism"
+essays:
+  - "samma-stjarnhimmel"
+  - "fragan-levertin-aldrig-stallde"
+  - "strindbergs-enda-steg"
 ---
 
 **Ja, enligt islam finns det bevis för Gud både i naturen och i människan själv**, men det är inte bevis av det slag som förs i matematiken. Koranen kallar dem *āyāt*, "tecken". Samma ord används om Koranens egna verser.

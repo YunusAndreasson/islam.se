@@ -58,6 +58,9 @@ related:
   - "vem-var-profeten-muhammed"
   - "vad-ar-tawhid"
   - "vad-sager-islam-om-livet-efter-doden"
+essays:
+  - "sorgen-vid-nilen"
+  - "goliat-var-ocksa-ett-barn"
 ---
 
 **Muslimer tror att Jesus var en av Guds största profeter och att han föddes av en jungfru, men inte att han är Guds son.** De tror inte heller att han dog på korset. Gud tog honom till sig, och före domedagen ska han komma tillbaka.

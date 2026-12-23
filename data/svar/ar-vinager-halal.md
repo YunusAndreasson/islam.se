@@ -42,6 +42,9 @@ related:
   - "far-muslimer-dricka-alkohol"
   - "vad-ar-halalslakt"
   - "vad-ar-sunna"
+essays:
+  - "kaffet-infor-ratta"
+  - "forradshusens-vaktare"
 ---
 
 **Vinäger är halal, även om den från början var vin och har surnat av sig själv. De lärda är oense om vinäger som någon med flit har gjort av vin.** Ättika är också tillåten.

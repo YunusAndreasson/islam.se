@@ -51,6 +51,9 @@ related:
   - "vad-ar-kaba"
   - "vem-var-profeten-muhammed"
   - "vad-var-hijra"
+essays:
+  - "resenaren-som-sitter-still"
+  - "poesins-kapitulation"
 ---
 
 **Mecka erövrades i januari 630, då profeten Muhammed tågade in i staden med omkring tio tusen man.** Åtta år tidigare hade han tvingats fly därifrån. Nu gav sig staden nästan utan strid. Gudabilderna vid Kaba togs bort, och invånarna fick gå fria.

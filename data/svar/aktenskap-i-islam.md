@@ -50,6 +50,8 @@ related:
   - "islams-syn-pa-kvinnan"
   - "far-muslimska-man-ha-flera-fruar"
   - "vad-ar-sunna"
+essays:
+  - "passionens-klangvaxt"
 ---
 
 **I islam är äktenskapet (*nikāh*) ett avtal mellan en man och en kvinna, och Muhammed uppmanade alla som kan att gifta sig.** Båda måste gå med på det, och bruden har rätt till en brudgåva som blir hennes egen.

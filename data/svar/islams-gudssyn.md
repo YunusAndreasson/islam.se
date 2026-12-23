@@ -50,6 +50,9 @@ related:
   - "vad-ar-tawhid"
   - "trosbekannelsen-shahada"
   - "vad-ar-koranen"
+essays:
+  - "det-tungan-inte-nar"
+  - "tigerns-bon"
 ---
 
 **Muslimer tror på en enda Gud, som har skapat allt och inte liknar något av det han har skapat, men som ändå är nära den som ber till honom.** Den tron delar omkring två miljarder människor, en dryg fjärdedel av alla på jorden, enligt Pew Research Center.

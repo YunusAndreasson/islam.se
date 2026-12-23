@@ -56,6 +56,9 @@ related:
   - "vad-ar-kaba"
   - "eid-al-fitr-och-eid-al-adha"
   - "trosbekannelsen-shahada"
+essays:
+  - "silvertarnans-hijra"
+  - "kompassnalens-moske"
 ---
 
 **Hajj är vallfärden till Mecka, som varje vuxen muslim ska göra en gång i livet om han eller hon har råd och orkar.** Den pågår under några dagar i den islamiska kalenderns sista månad. År 2026 deltog drygt 1,7 miljoner människor.

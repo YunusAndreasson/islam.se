@@ -67,6 +67,9 @@ related:
   - "vad-ar-tawhid"
   - "trosbekannelsen-shahada"
   - "vad-ar-koranen"
+essays:
+  - "en-handsbredd-over-marken"
+  - "vem-ar-gravljuset-till-for"
 ---
 
 **Muslimer tror att själen lever vidare när kroppen dör och att alla människor en dag ska få liv igen för att dömas av Gud.** Efter domen väntar paradiset eller helvetet. Livet efter detta heter på arabiska *al-ākhira*.

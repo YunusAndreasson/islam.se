@@ -50,6 +50,7 @@ related:
   - "vad-ar-tawhid"
 essays:
   - "silvertarnans-hijra"
+  - "resenaren-som-sitter-still"
 ---
 
 **Hijra var profeten Muhammeds och de första muslimernas utvandring från Mecka till Medina år 622.** I Mecka var de förföljda. I Medina kunde de leva som muslimer, och Muhammed blev stadens ledare. Ordet *hijra* betyder att lämna något eller bryta med det. Den islamiska kalendern räknas från det året, och ett årtal i den skrivs ofta med AH, "efter hijra".

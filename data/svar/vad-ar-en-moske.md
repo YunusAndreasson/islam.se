@@ -54,6 +54,7 @@ related:
   - "tvagning-wudu"
 essays:
   - "tyst-teologi"
+  - "rosten-over-taken"
 ---
 
 **En moské är platsen där muslimer samlas för att be tillsammans.** Den kan ha kupol och minaret, men i Sverige är den oftare en ombyggd lägenhet, källare eller industrilokal.

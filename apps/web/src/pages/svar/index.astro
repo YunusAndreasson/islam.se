@@ -1,58 +1,69 @@
 ---
 import { publication } from "../../lib/editorial";
 import { getCollection } from "astro:content";
+import CardList from "../../components/CardList.astro";
 import CollectionIndexPage from "../../components/CollectionIndexPage.astro";
 import FordjupningCards from "../../components/FordjupningCards.astro";
 import SearchInput from "../../components/finder/SearchInput.astro";
 import HomeHead from "../../components/HomeHead.astro";
-import Kicker from "../../components/Kicker.astro";
+import LeadPackage from "../../components/LeadPackage.astro";
+import SectionNav from "../../components/SectionNav.astro";
 import TextRowList from "../../components/TextRowList.astro";
 import { getSortedFordjupning, resolveHero } from "../../lib/fordjupning";
-import { leadSentences, swedishQuotes } from "../../lib/format";
 import { breadcrumbList, collectionPageJsonLd } from "../../lib/jsonld";
-import { groupSvar } from "../../lib/svar";
+import { requireBySlug } from "../../lib/content-refs";
+import { groupSvar, kortSvar, SVAR_FORDJUPNINGAR, svarIngress, VANLIGA_FRAGOR } from "../../lib/svar";
+import { svarBild } from "../../lib/svar-bild";
 
-// FRÅGOR & SVAR — the full, browsable question list. `groupSvar` arranges the
-// corpus into themed sections and drops the cornerstone Five Pillars + six Articles
-// of Faith (they live in the FAKTA hub at /vad-ar-islam/), so this index and the
-// hub never duplicate each other. A category jump-nav lets a reader go straight
-// to a theme, and an observer marks which one they are currently in.
+// FRÅGOR & SVAR: three common questions with their photographs, then the whole corpus by
+// theme, each theme opening on one question with a large photograph and its answer, then
+// three fördjupningar. `groupSvar` arranges the themes and drops the cornerstone Five
+// Pillars + six Articles of Faith (they live in the FAKTA hub at /vad-ar-islam/), so this
+// index and the hub never duplicate each other. No photograph stands twice on the page
+// (lib/svar.test.ts). Until 2026-12-23 the page was 58 questions at one size, with six
+// pictures under the last of them.
 const entries = await getCollection("svar");
-
-// Keep the curated order independent of the alphabetical reference index.
-const fordjupningar = await getSortedFordjupning();
-const PELAR_KORT = [
-	"islam-i-sverige",
-	"hijab",
-	"halal",
-	"koranen",
-	"sharia",
-	"muhammed",
-];
-const pelarKort = await Promise.all(
-	PELAR_KORT.map(async (id) => {
-		const found = fordjupningar.find((entry) => entry.id === id);
-		if (!found) {
-			throw new Error(
-				`svar/index.astro: PELAR_KORT names "${id}", which is not a page in data/fordjupning/. ` +
-					"Use a filename without .md, or drop it from the list.",
-			);
-		}
-		return { entry: found, hero: await resolveHero(found) };
-	}),
+const groups = await Promise.all(
+	groupSvar(entries).map(async (g) => ({
+		...g,
+		lead: g.entries.find((e) => e.id === g.category.lead),
+		bild: g.category.lead ? await svarBild(g.category.lead) : null,
+	})),
 );
-
-const groups = groupSvar(entries);
 const listed = groups.flatMap((g) => g.entries);
 
-const svarRows = (items: typeof listed) =>
+const vanliga = await Promise.all(
+	requireBySlug(new Map(entries.map((e) => [e.id, e])), VANLIGA_FRAGOR, {
+		sourceFile: "lib/svar.ts",
+		field: "VANLIGA_FRAGOR",
+		dataDir: "data/svar/",
+	}).map(async (e) => ({
+		href: `/svar/${e.id}/`,
+		title: e.data.title,
+		description: kortSvar(e.id, e.data.description),
+		image: await svarBild(e.id),
+	})),
+);
+
+const pelarKort = await Promise.all(
+	requireBySlug(new Map((await getSortedFordjupning()).map((f) => [f.id, f])), SVAR_FORDJUPNINGAR, {
+		sourceFile: "lib/svar.ts",
+		field: "SVAR_FORDJUPNINGAR",
+		dataDir: "data/fordjupning/",
+	}).map(async (entry) => ({ entry, hero: await resolveHero(entry) })),
+);
+
+// A theme's lead keeps its line among the others, hidden until a search needs it: a hit is
+// a line, and one photograph 400px tall among them would rank it over the rest.
+const svarRows = (items: typeof listed, lead?: string) =>
 	items.map((e) => ({
 		href: `/svar/${e.id}/`,
 		title: e.data.title,
-		// The first sentence alone (a max of 0 keeps exactly one): with a second, the
-		// list grew 41 % and most items to four lines.
-		...(e.data.description ? { description: swedishQuotes(leadSentences(e.data.description, 0)) } : {}),
+		description: kortSvar(e.id, e.data.description),
+		...(e.id === lead ? { attrs: { "data-lead-row": "" } } : {}),
 	}));
+
+const CARD_SIZES = "(width >= 79rem) 24rem, (width >= 60rem) 31vw, (width >= 40rem) 42vw, 86vw";
 
 const description =
 	"Svar på vanliga frågor om islam, från tro och bön till mat och familjeliv. Med hänvisningar till Koranen, sunna och klassiska islamiska lärda.";
@@ -90,29 +101,40 @@ const description =
 
 	{groups.length > 0 ? (
 		<>
-			<nav class="svar-nav" aria-label="Kategorier">
-				<ul>
-					{groups.map((g) => (
-						<li data-cat-item={g.category.slug}>
-							<a href={`#${g.category.slug}`} data-cat={g.category.slug} class="filter-chip label">{g.category.short ?? g.category.name}</a>
-						</li>
-					))}
-				</ul>
-			</nav>
+			<SectionNav
+				label="Kategorier"
+				items={groups.map((g) => ({ id: g.category.slug, label: g.category.short ?? g.category.name }))}
+			/>
+
+			<section class="svar-vanliga svar-kort page-section page-section--first" aria-labelledby="svar-vanliga-rubrik">
+				<HomeHead label="Vanliga frågor" id="svar-vanliga-rubrik" />
+				<CardList items={vanliga} headingLevel={3} compact sizes={CARD_SIZES} eager />
+			</section>
 
 			<div id="svar-results">
-				{groups.map((g, i) => (
+				{groups.map((g) => (
 					<section
-						class:list={["svar-section", "page-section", i === 0 && "page-section--first"]}
+						class="svar-section page-section section-nav-target"
 						id={g.category.slug}
 						aria-labelledby={`sc-${g.category.slug}`}
 					>
-						<Kicker as="h2" id={`sc-${g.category.slug}`}>{g.category.name}</Kicker>
+						<HomeHead label={g.category.name} id={`sc-${g.category.slug}`} rank="title" />
 						{g.category.intro && <p class="home-tab-framing">{g.category.intro}</p>}
+						{g.lead && g.bild && (
+							<LeadPackage
+								item={{
+									href: `/svar/${g.lead.id}/`,
+									title: g.lead.data.title,
+									text: svarIngress(g.lead.body ?? ""),
+									image: g.bild.image,
+									alt: g.bild.alt,
+								}}
+							/>
+						)}
 						<TextRowList
 							class="svar-list"
 							variant="question"
-							items={svarRows(g.entries)}
+							items={svarRows(g.entries, g.bild ? g.lead?.id : undefined)}
 						/>
 					</section>
 				))}
@@ -122,7 +144,7 @@ const description =
 		<p>Inga frågor publicerade ännu.</p>
 	)}
 
-	<section class="svar-pelare page-section" aria-labelledby="svar-pelare-rubrik">
+	<section class="svar-pelare svar-kort page-section" aria-labelledby="svar-pelare-rubrik">
 		<HomeHead
 			label={publication.feature}
 			id="svar-pelare-rubrik"
@@ -132,58 +154,24 @@ const description =
 		<FordjupningCards
 			entries={pelarKort}
 			headingLevel={3}
-			sizes="(width >= 79rem) 24rem, (width >= 60rem) 31vw, (width >= 31rem) 22rem, 76vw"
+			sizes={CARD_SIZES}
 		/>
 	</section>
 </CollectionIndexPage>
 
 <script>
-	// Progressive enhancement: highlight the category chip whose section is in view.
-	// Plain anchors already work without this (jump + scroll-margin handle landing).
 	import { fold, searchWords } from "../../lib/search-text";
 	import { keepInEntry } from "../../scripts/entry-state";
-	import { revealInRow } from "../../scripts/reveal-in-row";
 	import { onPage } from "../../scripts/page";
-
-	function bindSvarNav(sections: HTMLElement[], nav: HTMLElement): (() => void) | undefined {
-		const row = nav.querySelector("ul");
-		const chips = new Map(
-			Array.from(nav.querySelectorAll<HTMLAnchorElement>("a")).map((a) => [
-				a.dataset.cat ?? "",
-				a,
-			]),
-		);
-		if (!sections.length || !chips.size) return;
-
-		let current: HTMLAnchorElement | undefined;
-		const obs = new IntersectionObserver(
-			(items) => {
-				for (const it of items) {
-					if (!it.isIntersecting) continue;
-					const id = (it.target as HTMLElement).id;
-					const chip = chips.get(id);
-					if (!chip || chip === current) continue;
-					current?.removeAttribute("aria-current");
-					current = chip;
-					chip.setAttribute("aria-current", "true");
-					if (row && !nav.hidden && !nav.matches(":focus-within")) revealInRow(row, chip);
-				}
-			},
-			// Trip when a heading reaches the upper third of the viewport.
-			{ rootMargin: "-30% 0px -65% 0px" },
-		);
-		for (const s of sections) obs.observe(s);
-		// The observer holds the sections it watches: let go of them with the page.
-		return () => obs.disconnect();
-	}
 
 	onPage((signal) => {
 		const search = document.querySelector<HTMLElement>(".svar-search");
 		const input = search?.querySelector<HTMLInputElement>("input");
 		const status = search?.querySelector<HTMLElement>("[role=status]");
-		const nav = document.querySelector<HTMLElement>(".svar-nav");
+		const nav = document.querySelector<HTMLElement>(".section-nav");
 		if (!nav) return;
-		const features = document.querySelector<HTMLElement>(".svar-pelare");
+		const features = document.querySelectorAll<HTMLElement>(".svar-kort");
+		const results = document.querySelector<HTMLElement>("#svar-results");
 		const sections = Array.from(document.querySelectorAll<HTMLElement>(".svar-section"), (section) => ({
 			section,
 			rows: Array.from(section.querySelectorAll<HTMLLIElement>(".svar-list > li"), (row) => ({
@@ -208,7 +196,8 @@ const description =
 					matches += visible;
 				}
 				nav.hidden = terms.length > 0;
-				if (features) features.hidden = nav.hidden;
+				for (const feature of features) feature.hidden = nav.hidden;
+				results?.classList.toggle("is-searching", nav.hidden);
 				status.textContent = terms.length === 0 ? "" :
 					matches === 0 ? "Inga träffar. Prova ett annat sökord eller rensa sökfältet." :
 					matches === 1 ? "1 fråga hittades." : `${matches} frågor hittades.`;
@@ -221,8 +210,6 @@ const description =
 				filter();
 			}, signal);
 		}
-
-		return bindSvarNav(sections.map(({ section }) => section), nav);
 	});
 </script>
 
@@ -241,17 +228,13 @@ const description =
 		.svar-search { display: none; }
 	}
 
-	.svar-pelare :global(.card-list) {
+	.svar-kort :global(.card-list) {
 		margin: 0;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.svar-pelare :global(.card-list-framing) {
+	.svar-kort :global(.card-list-framing) {
 		text-wrap: balance;
-	}
-
-	.svar-pelare :global(.card-list-thumb img) {
-		aspect-ratio: 16 / 9;
 	}
 
 	/* Under 60rem it is a row that scrolls sideways (editorial.css, »A row of cards«). */
@@ -266,94 +249,13 @@ const description =
 		margin: 0;
 	}
 
-	.svar-nav[hidden],
+	.svar-kort[hidden],
 	.svar-section[hidden],
-	.svar-list :global(li[hidden]) {
+	.svar-list :global(li[hidden]),
+	#svar-results:not(.is-searching) :global([data-lead-row]),
+	.is-searching :global(.lead-package),
+	.is-searching .home-tab-framing {
 		display: none;
-	}
-
-	/* Category jump-nav: a wrapping pill row borrowed from Essäer's filter row so the
-	   two index pages divide their content the same way — but sticky here, because
-	   this page is nine sections deep and the row is its table of contents.
-	   (A sticky section nav was turned down once as too much chrome, against a list
-	   half this many sections that had no way back to the top.) */
-	.svar-nav {
-		/* Published by Header.astro; the fallback is one line of mast plus padding. */
-		--top: var(--mast-height);
-		position: sticky;
-		inset-block-start: var(--top);
-		/* Under the mast (z-index 10), over the rows. */
-		z-index: 9;
-		background: var(--color-bg);
-		margin: 0 0 var(--space-unit);
-		padding-block: 0.55rem;
-
-		/* The mast’s fade separates the pinned row from questions passing under it. */
-		&::after {
-			content: "";
-			position: absolute;
-			inset: 100% 0 auto;
-			block-size: 1.25rem;
-			background: linear-gradient(to bottom, var(--color-bg), transparent);
-			pointer-events: none;
-			opacity: 0;
-			transition: opacity var(--dur-fast) var(--ease-standard);
-		}
-	}
-
-	:global(html.page-scrolled) .svar-nav::after {
-		opacity: 1;
-	}
-
-	/* The mast slides away on scroll-down, so the row would otherwise pin below a
-	   strip of nothing. */
-	:global(html.mast-hidden) .svar-nav {
-		--top: 0px;
-	}
-
-	.svar-nav ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0;
-	}
-
-	/* Phones: eight chips wrap to three rows, and three sticky rows eat a quarter of
-	   the viewport. One scrolling row instead — the no-horizontal-scroll rule this
-	   reverses was written for a row that stood still. */
-	@media (width <= 34rem) {
-		/* Out to the screen's edges, as every row that scrolls sideways on the site: a chip
-		   that does not fit leaves the screen and is not cut at an invisible margin. */
-		.svar-nav {
-			margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
-		}
-
-		.svar-nav ul {
-			position: relative;
-			flex-wrap: nowrap;
-			overflow-x: auto;
-			overscroll-behavior-x: contain;
-			scrollbar-width: none;
-			scroll-snap-type: x proximity;
-			padding-inline: var(--safe-left) var(--safe-right);
-			scroll-padding-inline: var(--safe-left) var(--safe-right);
-		}
-		.svar-nav .filter-chip { --focus-offset: -2px; }
-		.svar-nav li {
-			flex: 0 0 auto;
-			scroll-snap-align: start;
-		}
-	}
-
-	/* The pill itself is the shared global `.filter-chip` (+ `.label`), identical to
-	   Essäer's filter row. */
-
-	/* Only the anchor offset is the page's: it clears the mast AND the sticky category
-	   row, so a jump doesn't drop the kicker underneath either. A margin or a heading
-	   size here would outrank the shared `.page-section` (this block is unlayered). */
-	.svar-section {
-		scroll-margin-block-start: 3.5rem;
 	}
 
 	.svar-list {
@@ -365,6 +267,20 @@ const description =
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-unit) var(--grid-gutter);
+	}
+
+	/* The hairline under a lead (editorial.css, »A lead over its row«), here at every width:
+	   the lead ends in words and the list begins with words. */
+	:global(.lead-package) + .svar-list {
+		--text-row-list-margin: var(--space-group) 0 0;
+		padding-block-start: var(--space-group);
+		border-block-start: var(--border-row);
+	}
+
+	.is-searching .svar-list {
+		--text-row-list-margin: var(--space-unit) 0 0;
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 
 	/* Halves from 48rem, the page's thirds from 60rem, as every list of items on the

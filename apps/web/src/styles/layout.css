@@ -919,6 +919,28 @@
 		margin-block-end: 0;
 	}
 
+	/* A SUBJECT IN TITLE RANK, on the two index pages: an ämne on /essaer/, a theme on
+	   /svar/ (HomeHead, `rank="title"`). In the display cut at --step-3, over everything in
+	   its section and under the page's title. Its framing line is its second line, so the
+	   two stand half a step apart and the content one group-space under them. */
+	.home-head--title :is(h2, h3) {
+		margin: 0;
+		font-family: var(--font-headline);
+		font-size: var(--step-3);
+		font-weight: var(--weight-display);
+		line-height: 1.12;
+		letter-spacing: -0.012em;
+		text-wrap: balance;
+	}
+
+	.home-head--title:has(+ .home-tab-framing) {
+		margin-block-end: 0.4rem;
+	}
+
+	.home-head--title + .home-tab-framing {
+		margin-block-start: 0;
+	}
+
 	/* Tabs follow their head closely: they are its second line, and their own padding
 	   is the other half of the step. Said once here; the essays by ämne and the
 	   essäserier each said it in their own file. */
@@ -2280,12 +2302,12 @@
 	   sets `data-read`): its title goes to muted and its meta line says »· läst«. Not a
 	   section of its own (DESIGN.md, »The Essäer Page«). Muted, not --color-warm: the flag
 	   is words, and the warm tier is the 3:1 one for marks. Was /essaer/'s alone. */
-	.archive-item .read-flag {
+	:is(.archive-item, .lead-package) .read-flag {
 		display: none;
 		color: var(--color-muted);
 	}
 
-	.archive-item[data-read] .read-flag {
+	:is(.archive-item, .lead-package)[data-read] .read-flag {
 		display: inline;
 	}
 
@@ -2513,6 +2535,41 @@
 
 	.essay-card .archive-meta {
 		margin-block-start: 0.5rem;
+	}
+
+	/* AN INDEX OF TITLES: every essay as its title and one line of what it is, on the page's
+	   thirds. The body's size, under every card on the page: a line to look something up in
+	   and not one that competes with what was picked. No hairlines; the row gap parts them,
+	   as it does the questions on /svar/. */
+	.title-index {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-half) var(--grid-gutter);
+		margin: 0;
+		padding: 0;
+	}
+
+	@media (width >= 48rem) {
+		.title-index {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: var(--space-group);
+		}
+	}
+
+	@media (width >= 60rem) {
+		.title-index {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.title-index > .archive-item {
+		padding-block: 0;
+		border-block-end: none;
+	}
+
+	.title-index > .archive-item .archive-title {
+		font-size: var(--step-0);
+		line-height: var(--card-title-leading);
 	}
 
 	/* Filter / category chip — a small pill shared by Essäer's filter row and the

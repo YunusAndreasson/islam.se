@@ -46,6 +46,9 @@ sources:
 related:
   - "vad-ar-hajj"
   - "sa-ber-man-steg-for-steg"
+essays:
+  - "kompassnalens-moske"
+  - "resenaren-som-sitter-still"
 ---
 
 **Kaba är en kubformad byggnad i Mecka som muslimer vänder sig mot när de ber.** Den står mitt på gården i stadens stora moské och är klädd i svart siden. Ordet *kaʿba* betyder ungefär "kub".

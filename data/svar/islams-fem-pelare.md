@@ -59,6 +59,9 @@ related:
   - "trosbekannelsen-shahada"
   - "vad-ar-hajj"
   - "tro-och-handling-i-islam"
+essays:
+  - "kompassnalens-moske"
+  - "vintern-ar-den-troendes-var"
 ---
 
 **Islams fem pelare är trosbekännelsen, bönen, allmosan, fastan under ramadan och vallfärden till Mecka.** De räknas som en muslims viktigaste plikter och är desamma i alla länder och rättsskolor.

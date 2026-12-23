@@ -50,6 +50,9 @@ related:
   - "islams-syn-pa-kvinnan"
   - "vad-ar-sharia"
   - "vad-sager-islam-om-hedersmord"
+essays:
+  - "domaren-utan-svard"
+  - "lagen-ingen-skrev"
 ---
 
 **Nej. Koranens krav på fyra vittnen gäller den som anklagar någon annan för otukt, alltså sex utanför äktenskapet.** Den som har blivit våldtagen behöver inte skaffa fram fyra vittnen, och de lärda är eniga om att den som har blivit tvingad inte ska straffas.

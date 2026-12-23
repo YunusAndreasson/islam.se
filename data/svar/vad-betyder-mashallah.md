@@ -49,6 +49,9 @@ related:
   - "vad-betyder-inshallah"
   - "vad-betyder-alhamdulillah"
   - "vad-ar-tawhid"
+essays:
+  - "ormboet-i-hjartat"
+  - "nattbonens-ansikte"
 ---
 
 **Mashallah (*mā shāʾa llāh*, ما شاء الله) är arabiska och betyder "det Gud har velat". Muslimer säger det när de ser något vackert eller får höra något glädjande, för att påminna om att det kommer från Gud.** Många säger det också som skydd mot det onda ögat.

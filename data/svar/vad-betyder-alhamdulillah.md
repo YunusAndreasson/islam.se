@@ -37,6 +37,9 @@ related:
   - "vad-ar-tawhid"
   - "trosbekannelsen-shahada"
   - "sa-ber-man-steg-for-steg"
+essays:
+  - "nagon-att-tacka"
+  - "strindbergs-enda-steg"
 ---
 
 **Alhamdulillah är arabiska och betyder ungefär "Gud ske lov". Muslimer säger det när något har gått bra, när de har ätit och när de har nyst.** Det stavas också al-hamdu lillah, hamdulillah och elhamdulillah.

@@ -61,6 +61,9 @@ related:
   - "vad-ar-sharia"
   - "den-islamiska-guldaldern"
   - "det-muslimska-spanien-al-andalus"
+essays:
+  - "domaren-utan-svard"
+  - "bergen-som-vagrade"
 ---
 
 **En kadi är en domare som dömer efter islamisk rätt.** Han får sitt uppdrag av den som styr landet, och båda parter måste följa hans dom. Förr dömde kadier i nästan alla slags mål i den muslimska världen. I dag finns kadier bland annat i Saudiarabien, Kenya och Israel.

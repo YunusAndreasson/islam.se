@@ -9,7 +9,8 @@ import EssayImage from "./EssayImage.astro";
 
 type Props = HTMLAttributes<"li"> & {
 	article: Article;
-	variant?: "row" | "card";
+	/** `line`: a title and what it is, one entry in the index of every essay. */
+	variant?: "row" | "card" | "line";
 	showReadFlag?: boolean;
 	showMinutesAttr?: boolean;
 	/** `sizes` for the card picture. The caller owns the grid, so it owns the painted
@@ -32,6 +33,7 @@ const {
 } = Astro.props;
 
 const isCard = variant === "card";
+const isLine = variant === "line";
 ---
 
 <li
@@ -48,12 +50,12 @@ const isCard = variant === "card";
 		)}
 		<span class:list={["archive-title", isCard && "essay-card-title"]}>{article.title}</span>
 		{!isCard && (
-			<ArticleMeta class="label archive-meta" publishedAt={article.publishedAt} readingTime={article.readingTime} showReadFlag={showReadFlag} />
+			<ArticleMeta class="label archive-meta" {...(isLine && article.category ? { kind: article.category } : {})} publishedAt={article.publishedAt} readingTime={article.readingTime} showReadFlag={showReadFlag} />
 		)}
 		{/* The deck's opening sentence in a row as on a card (DESIGN.md, »Decks in lists«).
 		    Rows stand two abreast on /essaer/ and the ämne pages, and the full decks ran
 		    them three to five lines each, side by side at uneven heights. */}
-		{article.description && (
+		{article.description && !isLine && (
 			<p class:list={["archive-description", isCard && "essay-card-desc"]} set:html={inlineMarkdown(leadSentences(article.description, 170))} />
 		)}
 		{isCard && (

@@ -36,6 +36,9 @@ sources:
 related:
   - "vad-ar-ramadan"
   - "islams-syn-pa-kvinnan"
+essays:
+  - "vintern-ar-den-troendes-var"
+  - "chipet-och-riddjuret"
 ---
 
 **Gravida kvinnor ska fasta under ramadan om de är friska, men de får låta bli om de är rädda att de själva eller barnet tar skada.** De dagar man inte har fastat tar man igen senare. De lärda är oense om huruvida man dessutom ska ge mat åt fattiga.

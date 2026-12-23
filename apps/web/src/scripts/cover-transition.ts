@@ -1,6 +1,6 @@
 /**
- * The photograph a reader presses becomes the essay's cover, and returns to its card on
- * the way back. The motion is CSS (layout.css, »The photograph travels«); this names the
+ * The photograph a reader presses becomes the essay's cover or the answer's picture, and
+ * returns to its card on the way back. The motion is CSS (layout.css, »The photograph travels«); this names the
  * two frames for the browser's view transition. Names are set through the CSSOM because
  * the CSP refuses the inline styles `transition:name` emits.
  *
@@ -12,7 +12,7 @@ import type {
 	TransitionBeforeSwapEvent,
 } from "astro:transitions/client";
 
-const COVER = ".article-hero-frame";
+const COVER = ".article-hero-frame, .svar-hero-frame";
 const FRAME = ".media-frame";
 
 const pathOf = (link: Element | null | undefined): string | undefined =>

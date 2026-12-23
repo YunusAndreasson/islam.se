@@ -5,7 +5,7 @@ import EssayArchiveItem from "./EssayArchiveItem.astro";
 
 type Props = HTMLAttributes<"ul"> & {
 	articles: Article[];
-	itemVariant?: "row" | "card";
+	itemVariant?: "row" | "card" | "line";
 	showReadFlag?: boolean;
 	showMinutesAttr?: boolean;
 	/** Passed to every item — see EssayArchiveItem. */
@@ -22,10 +22,9 @@ const {
 	...attrs
 } = Astro.props;
 
-const isCardList = itemVariant === "card";
 ---
 
-<ul {...attrs} class:list={[!isCardList && "archive-list", className]}>
+<ul {...attrs} class:list={[itemVariant === "row" && "archive-list", itemVariant === "line" && "title-index", className]}>
 	{articles.map((article) => (
 		<EssayArchiveItem
 			article={article}

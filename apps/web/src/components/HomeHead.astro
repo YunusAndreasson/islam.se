@@ -1,24 +1,32 @@
 ---
-// A section's head row (DESIGN.md, »Every section opens the same way«): the kicker
-// and on its baseline the quiet way on, »Alla …«. The styling lives with the
-// rest of the home vocabulary in styles/layout.css (.home-head / .home-head-all).
+// A section's head row (DESIGN.md, »Every section opens the same way«): what the section
+// is and on its baseline the quiet way on, »Alla …«. The styling lives with the rest of
+// the home vocabulary in styles/layout.css (.home-head / .home-head-all).
+//
+// Two ranks. A KICKER names a department (Essäserier, Fördjupning, Tänkare). A TITLE names
+// a subject on the two index pages, an ämne on /essaer/ and a theme on /svar/: there the
+// subjects are what the reader looks for, and as 13px capitals they stood under the
+// essays they gathered (2026-12-23).
 import Kicker from "./Kicker.astro";
 import SectionLink from "./SectionLink.astro";
 
 interface Props {
 	label: string;
-	/** Kicker element id, referenced by the owning section's aria-labelledby. */
+	/** The heading's id, referenced by the owning section's aria-labelledby. */
 	id: string;
-	href: string;
-	linkLabel: string;
+	href?: string;
+	linkLabel?: string;
 	headingLevel?: 2 | 3;
+	rank?: "kicker" | "title";
 }
 
-const { label, id, href, linkLabel, headingLevel = 2 } = Astro.props;
+const { label, id, href, linkLabel, headingLevel = 2, rank = "kicker" } = Astro.props;
 const Heading = headingLevel === 3 ? "h3" : "h2";
 ---
 
-<div class="home-head">
-	<Kicker as={Heading} id={id}>{label}</Kicker>
-	<SectionLink class="label home-head-all" href={href}>{linkLabel}</SectionLink>
+<div class:list={["home-head", rank === "title" && "home-head--title"]}>
+	{rank === "title"
+		? <Heading id={id}>{label}</Heading>
+		: <Kicker as={Heading} id={id}>{label}</Kicker>}
+	{href && linkLabel && <SectionLink class="label home-head-all" href={href}>{linkLabel}</SectionLink>}
 </div>

@@ -57,6 +57,9 @@ related:
   - "trosbekannelsen-shahada"
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-sunna"
+essays:
+  - "spegeln-som-blev-fonster"
+  - "forsta-dagen-i-shawwal"
 ---
 
 **Halvmånen med stjärnan fanns på Osmanska rikets flagga, och det är främst därför den har blivit ett tecken för islam.** I Koranen har månen en annan uppgift. Den visar när en ny månad börjar.

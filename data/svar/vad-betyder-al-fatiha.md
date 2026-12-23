@@ -57,6 +57,8 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "vad-betyder-alhamdulillah"
   - "vad-betyder-bismillah"
+essays:
+  - "sjalens-infargning"
 ---
 
 **Al-Fatiha betyder "Öppningen" och är Koranens första sura.** I den prisar man Gud och ber om vägledning. Muslimer läser den i de fem dagliga bönerna, sammanlagt minst sjutton gånger om dygnet.

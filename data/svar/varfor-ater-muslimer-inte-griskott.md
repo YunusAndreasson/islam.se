@@ -49,6 +49,9 @@ related:
   - "vad-ar-halalslakt"
   - "far-muslimer-dricka-alkohol"
   - "far-muslimer-roka"
+essays:
+  - "ater-ni-var-for-sig"
+  - "chipet-och-riddjuret"
 ---
 
 **Muslimer äter inte griskött eftersom Koranen förbjuder det.** Svinkött (*lahm al-khinzir*) är [*harām*](/svar/vad-betyder-halal/), otillåtet, och i en av verserna står det att köttet är orent. Någon annan förklaring ger Koranen inte.

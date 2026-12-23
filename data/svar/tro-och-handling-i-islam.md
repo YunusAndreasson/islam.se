@@ -50,6 +50,9 @@ related:
   - "vad-ar-tawhid"
   - "trosbekannelsen-shahada"
   - "hur-blir-man-muslim"
+essays:
+  - "bannlyst-och-renad"
+  - "traden-hade-andakt"
 ---
 
 **De flesta muslimska lärda räknar tre saker till tron: det man är övertygad om, det man bekänner med ord och det man gör.** En muslim som begår synder eller slarvar med sina plikter är ändå muslim, men tron blir svagare.

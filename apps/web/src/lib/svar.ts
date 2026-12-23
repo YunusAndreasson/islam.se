@@ -1,5 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import { FAKTA_CLUSTERS, FAKTA_SLUGS } from "./fakta";
+import { leadSentences, swedishQuotes } from "./format";
 
 type SvarEntry = CollectionEntry<"svar">;
 
@@ -91,6 +92,8 @@ export interface SvarCategory {
 	short?: string;
 	/** One-sentence framing shown under the section heading. */
 	intro: string;
+	/** The question the section opens on, under its photograph (SVAR_BILD). */
+	lead?: string;
 	ids: string[];
 }
 
@@ -107,6 +110,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		name: "Tro och tänkande",
 		short: "Tro",
 		intro: "Guds enhet (tawhid), meningen med skapelsen, bevisen för Gud och livet efter döden.",
+		lead: "finns-bevis-for-gud",
 		ids: [
 			"vad-ar-tawhid",
 			"vad-sager-islam-om-livet-efter-doden",
@@ -121,6 +125,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		short: "Koranen",
 		intro:
 			"Var uppenbarelsen kommer ifrån, hur profetens liv såg ut och vad hans exempel (sunna) betyder.",
+		lead: "vad-ar-koranen",
 		ids: [
 			"vad-ar-koranen",
 			"vad-betyder-al-fatiha",
@@ -135,6 +140,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		name: "Dyrkan i praktiken",
 		short: "Dyrkan",
 		intro: "Att bli muslim, rening före bön, moskén och de två högtiderna.",
+		lead: "hur-blir-man-muslim",
 		ids: [
 			"hur-blir-man-muslim",
 			"tvagning-wudu",
@@ -151,6 +157,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		short: "Mat",
 		intro:
 			"Vad som är tillåtet och förbjudet (halal och haram) i mat och vardag, och skillnaden mellan sedvänja och religiösa regler.",
+		lead: "vad-ar-halalslakt",
 		ids: [
 			"varfor-ater-muslimer-inte-griskott",
 			"vad-ar-halalslakt",
@@ -173,6 +180,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		name: "Familj och samhälle",
 		short: "Familj",
 		intro: "Om äktenskap, kvinnans ställning, klädsel och familjeliv.",
+		lead: "aktenskap-i-islam",
 		ids: [
 			"aktenskap-i-islam",
 			"far-muslimska-man-ha-flera-fruar",
@@ -190,6 +198,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		name: "Begrepp och inriktningar",
 		short: "Begrepp",
 		intro: "Vad betyder sharia, jihad och sufism? Vad skiljer sunni från shia?",
+		lead: "vad-ar-jihad",
 		// The kadi, sharia's judge, joined from the trailing »Övriga frågor«, where it stood
 		// alone as the index's last section (2026-11-20).
 		ids: ["vad-ar-sharia", "vad-ar-en-kadi", "vad-ar-jihad", "vad-ar-sufism", "sunni-och-shia"],
@@ -200,6 +209,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		short: "Jämförelse",
 		intro:
 			"Hur islam förhåller sig till kristendomen, ateismen och andra sätt att se på Gud, skapelsen och världen.",
+		lead: "islam-och-big-bang",
 		ids: [
 			"jesus-i-islam",
 			"vad-sager-islam-om-ateism",
@@ -215,6 +225,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		name: "Historia",
 		short: "Historia",
 		intro: "Om utvandringen till Medina, de första kaliferna och det muslimska Spanien.",
+		lead: "de-rattledda-kaliferna",
 		ids: [
 			"vad-var-hijra",
 			"de-rattledda-kaliferna",
@@ -224,6 +235,145 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		],
 	},
 ];
+
+/** The three questions /svar/ opens on, among the most read of those it lists (Search
+ *  Console, November 2026). Each keeps its line in its own section too. */
+export const VANLIGA_FRAGOR = [
+	"varfor-ater-muslimer-inte-griskott",
+	"vad-ar-hijab",
+	"vad-sager-islam-om-livet-efter-doden",
+] as const;
+
+/** The photograph a question shares with a fördjupning or an essay on the same subject:
+ *  on the index and at the top of the answer (lib/svar-bild.ts). No photograph is named
+ *  twice, so none can stand twice on the index. The cornerstone answers have their own
+ *  art in lib/fakta.ts. */
+export const SVAR_BILD: ReadonlyMap<string, { fordjupning: string } | { essay: string }> = new Map<
+	string,
+	{ fordjupning: string } | { essay: string }
+>([
+	["varfor-ater-muslimer-inte-griskott", { fordjupning: "griskott" }],
+	["vad-ar-hijab", { fordjupning: "hijab" }],
+	["vad-sager-islam-om-livet-efter-doden", { fordjupning: "doden" }],
+	["finns-bevis-for-gud", { essay: "skogen-ar-inte-min-kyrka" }],
+	["vad-ar-koranen", { fordjupning: "koranen" }],
+	["hur-blir-man-muslim", { fordjupning: "konvertering" }],
+	["vad-ar-halalslakt", { fordjupning: "halal" }],
+	["aktenskap-i-islam", { fordjupning: "aktenskap" }],
+	["vad-ar-jihad", { fordjupning: "jihad" }],
+	["islam-och-big-bang", { essay: "samma-stjarnhimmel" }],
+	["de-rattledda-kaliferna", { fordjupning: "kalifatet" }],
+]);
+
+/** The fördjupningar /svar/ closes on: three whose photographs stand nowhere above them. */
+export const SVAR_FORDJUPNINGAR = ["islam-i-sverige", "sharia", "muhammed"] as const;
+
+/** The answer in one sentence, for the index. A line there is the description's first
+ *  sentence, and for these it promised an answer instead of giving one (»Vad händer när
+ *  man dör enligt islam?«) or gave half of it (»Nej.«). Each says only what the answer's
+ *  own text says; the descriptions stay as they are, since search results show them. */
+const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
+	[
+		"vad-sager-islam-om-livet-efter-doden",
+		"Själen lever vidare, och en dag får alla människor liv igen för att dömas av Gud.",
+	],
+	["finns-bevis-for-gud", "Ja, enligt islam finns bevisen både i naturen och i människan själv."],
+	[
+		"vad-ar-koranen",
+		"Koranen är islams heliga skrift, och muslimer tror att den är Guds egna ord.",
+	],
+	[
+		"koranen-och-embryologi",
+		"Koranen beskriver hur en droppe säd steg för steg blir ett färdigt barn.",
+	],
+	[
+		"forsta-uppenbarelsen",
+		"Ängeln Gabriel kom till Muhammed en natt omkring år 610, i en grotta utanför Mecka.",
+	],
+	["skrev-muhammed-koranen", "Nej, muslimer tror att ängeln Gabriel läste upp Guds ord för honom."],
+	[
+		"tvagning-wudu",
+		"Man tvättar ansikte, armar och fötter och stryker vatten över huvudet, och efter sömn eller toalettbesök gör man om det.",
+	],
+	[
+		"vad-ar-kaba",
+		"Kaba i Mecka är enligt Koranen det första hus som byggdes för att människor skulle dyrka Gud.",
+	],
+	["vad-ar-en-moske", "En moské är platsen där muslimer samlas för att be tillsammans."],
+	[
+		"varfor-ater-muslimer-inte-griskott",
+		"Koranen förbjuder det, och i en av verserna står det att köttet är orent.",
+	],
+	[
+		"far-muslimer-dricka-alkohol",
+		"Koranen förbjuder det som berusar, och förbudet gäller också små mängder.",
+	],
+	[
+		"vad-betyder-mashallah",
+		"När man ser något vackert eller får höra något glädjande, för att påminna om att det kommer från Gud.",
+	],
+	[
+		"aktenskap-i-islam",
+		"Båda ska säga ja, mannen ger en brudgåva och de flesta lärda kräver också vittnen och en målsman för bruden.",
+	],
+	["far-muslimska-man-ha-flera-fruar", "Upp till fyra, men bara om han kan behandla dem rättvist."],
+	[
+		"islams-syn-pa-kvinnan",
+		"Kvinnan och mannen har samma värde inför Gud men delvis olika plikter i familjen.",
+	],
+	[
+		"vad-ar-hijab",
+		"Hijab är den huvudduk som många muslimska kvinnor bär, och enligt alla fyra rättsskolorna är den en plikt.",
+	],
+	[
+		"vad-sager-islam-om-abort",
+		"Abort är i grunden förbjuden, och efter 120 dagar är den tillåten bara om moderns liv är i fara.",
+	],
+	[
+		"manlig-omskarelse-i-islam",
+		"Pojkar ska omskäras enligt alla fyra rättsskolorna, som en plikt eller som en stark rekommendation.",
+	],
+	[
+		"vad-sager-islam-om-kvinnlig-omskarelse",
+		"Könsstympning är förbjuden i islam, och Koranen nämner den inte.",
+	],
+	[
+		"vad-sager-islam-om-hedersmord",
+		"Islam förbjuder hedersmord, och att döda en oskyldig är en av de svåraste synderna.",
+	],
+	[
+		"fyra-vittnen-och-valdtakt",
+		"Nej, kravet på fyra vittnen gäller den som anklagar någon annan för otukt.",
+	],
+	[
+		"vad-sager-islam-om-agnosticism",
+		"Enligt islam kan människan veta att Gud finns, och därför kan en muslim inte vara agnostiker.",
+	],
+	[
+		"islam-deism-och-sekularism",
+		"En muslim kan leva i ett sekulärt land, men deismen går inte att förena med islam.",
+	],
+	[
+		"islam-och-polyteism",
+		"Månggudadyrkan är den svåraste synden i islam och förlåts aldrig den som dör utan att ha ångrat sig.",
+	],
+]);
+
+/** An answer's one line on the index: its own short answer, else the description's first
+ *  sentence (a max of 0 keeps exactly one; with a second the list grew 41 %). */
+export function kortSvar(id: string, description: string): string {
+	return KORTA_SVAR.get(id) ?? swedishQuotes(leadSentences(description, 0));
+}
+
+/** The opening paragraph of an answer, which is the answer itself, for the question a
+ *  section opens on. Bold and links go; italics stay, for `inlineMarkdown`. */
+export function svarIngress(body: string): string {
+	const paragraph = body
+		.split(/\n\s*\n/)
+		.map((block) => block.trim())
+		.find((block) => block && !/^(?:#|!\[|>|-|\d+\.|`)/.test(block));
+	return (paragraph ?? "").replaceAll("**", "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+}
 
 /** The section an answer belongs to, for the kicker over its title (Kicker.astro, as an
  *  essay's ämne): a cornerstone answer's cluster on /vad-ar-islam/, whether it is one of

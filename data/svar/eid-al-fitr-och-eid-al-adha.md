@@ -53,6 +53,8 @@ related:
   - "vad-ar-ramadan"
   - "vad-ar-hajj"
   - "vad-ar-zakat"
+essays:
+  - "forsta-dagen-i-shawwal"
 ---
 
 **Eid al-Fitr och Eid al-Adha är islams två högtider. Eid al-Fitr firas när fastemånaden ramadan är slut, och Eid al-Adha drygt två månader senare, under dagarna för vallfärden till Mecka.** År 2027 infaller de omkring den 9 mars och den 16 maj. Varje år kommer de ungefär elva dagar tidigare än året innan, och här finns [datum för flera år framåt](/det-islamiska-aret/). På bosniska heter de *bajram* och på turkiska *bayram*.

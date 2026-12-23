@@ -17,10 +17,13 @@ import SectionLink from "./SectionLink.astro";
 //              (the front page's essäserier), when every part has a picture; otherwise
 //              rows in the same numbering, never a half-pictured row of parts. Two of six
 //              parts of »Hjärtats anatomi« have one.
-//   an ämne,   the first three with pictures as cards, in the order the page is given,
-//   a tänkare  then the rest as rows, newest first. An ämne is given its essays newest
-//              first; a tänkare the ones most about the thinker first (lib/tankare.ts), so
-//              its cards are where to start with that person and its rows the archive.
+//   an ämne    every essay with a picture as a card, newest first, then any without as
+//              rows (`allCards`). It showed three until 2026-12-23, when nearly every
+//              essay had a cover and an ämne of seventeen kept fourteen of them back.
+//   a tänkare  the first three with pictures as cards, in the order the page is given,
+//              then the rest as rows, newest first. It is given the essays most about the
+//              thinker first (lib/tankare.ts), so its cards are where to start with that
+//              person and its rows the archive.
 //
 // NO LEAD ESSAY. For one day (2026-11-07) an ämne or a tänkare opened on its newest
 // pictured essay set as the front page's lead. It ranked by date on a page that is not
@@ -47,6 +50,8 @@ interface Props {
 	backLabel: string;
 	/** An essäserie: the list is a reading order, and each part says which it is. */
 	numbered?: boolean;
+	/** An ämne: every essay with a picture is a card, not the first three. */
+	allCards?: boolean;
 	/** A series' own picture (lib/tradar.ts, threadArt), beside its words. */
 	cover?: { src: ImageMetadata; alt: string } | undefined;
 	ogImage?: string;
@@ -63,13 +68,16 @@ const {
 	backHref,
 	backLabel,
 	numbered = false,
+	allCards = false,
 	cover,
 	ogImage,
 	jsonLd,
 } = Astro.props;
 
 const pictured = essays.filter((essay) => essay.heroImage);
-const cards = numbered ? (pictured.length === essays.length ? essays : []) : pictured.slice(0, 3);
+const cards = numbered
+	? (pictured.length === essays.length ? essays : [])
+	: allCards ? pictured : pictured.slice(0, 3);
 const shown = new Set(cards.map((essay) => essay.slug));
 const rest = essays.filter((essay) => !shown.has(essay.slug));
 // A series' rows keep its reading order; any other collection's are its archive, newest

@@ -75,6 +75,9 @@ related:
   - "vad-ar-hijab"
   - "vad-ar-sharia"
   - "vad-ar-tawhid"
+essays:
+  - "spegeln-som-blev-fonster"
+  - "den-starkaste-tjanaren"
 ---
 
 **Enligt Koranen har mannen och kvinnan samma värde inför Gud och får samma lön för det goda de gör, men i familjen har de delvis olika plikter.** Mannen ska försörja familjen och har huvudansvaret för den. Kvinnan äger själv sina pengar, har rätt till arv och ska tillfrågas innan hon gifts bort.

@@ -6,6 +6,8 @@ import { formatDate } from "../lib/articles";
 type Props = HTMLAttributes<"p"> & {
 	byline?: boolean;
 	topic?: { name: string; slug: string } | undefined;
+	/** The ämne as plain words, where the whole entry is already a link. */
+	kind?: string;
 	publishedAt: string;
 	updatedAt?: string | null;
 	readingTime?: number;
@@ -16,6 +18,7 @@ const {
 	class: className = "label",
 	byline,
 	topic,
+	kind,
 	publishedAt,
 	updatedAt,
 	readingTime,
@@ -31,6 +34,7 @@ const updated =
 
 <p {...attrs} class:list={[className, "article-meta"]}>
 	{topic && <><a href={`/amnen/${topic.slug}/`}>{topic.name}</a> &middot; </>}
+	{kind && <>{kind} &middot; </>}
 	{byline && <><a href="/om/redaktion/" rel="author">islam.se</a> &middot; </>}
 	<time datetime={publishedAt.slice(0, 10)}>{formatDate(publishedAt)}</time>
 	{typeof readingTime === "number" && <> &middot; {readingTimeLabel(readingTime)}</>}

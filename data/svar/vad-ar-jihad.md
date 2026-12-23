@@ -59,6 +59,9 @@ related:
   - "vad-ar-tawhid"
   - "vad-ar-sharia"
   - "vad-ar-hajj"
+essays:
+  - "ingen-flyende-forfoljs"
+  - "langtan-heter-angest"
 ---
 
 **Jihad betyder ansträngning eller kamp för Guds sak.** Ordet används om att kämpa mot sina egna brister, om att säga ifrån mot orätt och om krig, som enligt islam bara får föras efter bestämda regler.

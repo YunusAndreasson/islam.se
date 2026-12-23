@@ -55,6 +55,8 @@ related:
   - "vad-ar-tawhid"
 essays:
   - "fragan-levertin-aldrig-stallde"
+  - "strindbergs-enda-steg"
+  - "guden-som-gick-sonder"
 ---
 
 **Att förneka att Gud finns räknas i islam som otro, *kufr*.** Hur en muslim ska uppföra sig mot dem som inte tror är en annan fråga. Koranen kräver vänlighet när man talar med dem om Gud.

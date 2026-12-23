@@ -49,6 +49,9 @@ sources:
 related:
   - trosbekannelsen-shahada
   - sa-ber-man-steg-for-steg
+essays:
+  - "somnens-lilla-dod"
+  - "slit-den-och-not-ut-den"
 ---
 
 **Sunna är det som profeten Muhammed sade, gjorde och godkände.** Ordet betyder ungefär "sed" eller "väg att följa". Efter Koranen är sunna den viktigaste källan till vad en muslim ska tro och göra.

@@ -133,13 +133,14 @@ async function checkPage(page, path, width, dir) {
 		await page.locator("#svar-search").fill("zzzzzzzzzz");
 		assert.equal(await page.locator(".svar-section:visible").count(), 0);
 		await page.locator("#svar-search").clear();
-		assert.ok(await page.locator(".svar-nav").isVisible());
+		assert.ok(await page.locator(".section-nav").isVisible());
 	}
 	if (path === "essaer") {
-		await page.locator('[data-overlay="langd"]').click();
-		await page.locator("#filter-overlay[open]").waitFor();
-		await page.keyboard.press("Escape");
-		await page.locator("#filter-overlay").waitFor({ state: "hidden" });
+		const essays = page.locator("#alla-essaer .archive-item");
+		const all = await essays.count();
+		await page.locator("#alla-essaer button[data-min]").last().click();
+		const shown = await essays.filter({ visible: true }).count();
+		assert.ok(shown > 0 && shown < all, "A length must narrow the index");
 	}
 	if (path === "podcast" && width === 320) {
 		await page.locator(".audio-trigger").first().click();

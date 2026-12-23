@@ -42,6 +42,9 @@ related:
   - "trosbekannelsen-shahada"
   - "vad-ar-ghusl"
   - "sa-ber-man-steg-for-steg"
+essays:
+  - "vid-samma-bord"
+  - "guds-vagar"
 ---
 
 **Man blir muslim genom att säga trosbekännelsen, *shahada*, och mena det: "Jag vittnar om att ingen har rätt att dyrkas utom Gud, och jag vittnar om att Muhammed är Guds sändebud".** Det går bra att göra det ensam hemma, utan vittnen.

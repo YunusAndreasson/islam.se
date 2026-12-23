@@ -52,6 +52,9 @@ related:
   - "varfor-ater-muslimer-inte-griskott"
   - "vad-ar-sharia"
   - "vad-ar-halalslakt"
+essays:
+  - "chipet-och-riddjuret"
+  - "kaffet-infor-ratta"
 ---
 
 **De allra flesta nutida lärda anser att muslimer inte får röka.** Tobak skadar bevisligen den som använder den, och en muslim får inte skada sig själv. Koranen säger ingenting om tobak, som var okänd i Arabien på Muhammeds tid.

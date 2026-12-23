@@ -54,6 +54,8 @@ related:
   - "vad-betyder-al-fatiha"
   - "vad-betyder-alhamdulillah"
   - "vad-ar-halalslakt"
+essays:
+  - "ater-ni-var-for-sig"
 ---
 
 **Bismillah betyder "i Guds namn".** Muslimer säger det när de ska börja med något, till exempel innan de äter. Det är en förkortning av *bismillāhi r-rahmāni r-rahīm*, "i Guds, den Nåderikes, den Barmhärtiges namn", som brukar kallas *basmala*. Med de orden börjar alla suror i Koranen utom en.

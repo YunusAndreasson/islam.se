@@ -58,6 +58,10 @@ related:
   - "vad-sager-islam-om-livet-efter-doden"
   - "vad-ar-odet-qadar"
   - "vad-ar-domedagen"
+essays:
+  - "guden-som-bokfor"
+  - "solen-morknar-for-ingen"
+  - "lognens-bokforing"
 ---
 
 **Nej, muslimer tror inte på karma.** De tror att det är Gud som belönar och straffar människan för det hon gör, och att hon bara lever en gång på jorden.

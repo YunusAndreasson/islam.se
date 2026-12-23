@@ -49,6 +49,9 @@ related:
   - "islam-och-big-bang"
   - "vad-sager-islam-om-abort"
   - "vad-ar-odet-qadar"
+essays:
+  - "det-han-letade-efter"
+  - "rattigheterna-utan-grund"
 ---
 
 **Koranen beskriver hur människan blir till i moderlivet, från en droppe säd till ett färdigt barn.** Verserna är skrivna för att visa Guds makt. Att de också skulle innehålla modern vetenskap är en tanke från 1980-talet, och den är omstridd.

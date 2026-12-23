@@ -47,6 +47,8 @@ related:
   - "vad-sager-islam-om-kvinnlig-omskarelse"
   - "vad-ar-ghusl"
   - "vad-ar-sunna"
+essays:
+  - "vid-samma-bord"
 ---
 
 **Alla fyra rättsskolorna anser att pojkar ska omskäras, men de är oense om det är en plikt eller en stark rekommendation.** Seden går tillbaka på Abraham och finns också bland judar. I Sverige är den tillåten, och en särskild lag bestämmer vem som får göra ingreppet och hur.

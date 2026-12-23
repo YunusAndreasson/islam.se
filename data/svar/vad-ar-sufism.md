@@ -49,6 +49,7 @@ related:
   - "vad-ar-sunna"
   - "sunni-och-shia"
 essays:
+  - "kaffet-kom-fran-nattbonen"
   - "langtan-heter-angest"
   - "ormboet-i-hjartat"
 ---

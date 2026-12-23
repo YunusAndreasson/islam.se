@@ -62,6 +62,10 @@ related:
   - "vad-ar-sunna"
   - "vad-ar-sharia"
   - "sa-ber-man-steg-for-steg"
+essays:
+  - "spegeln-som-blev-fonster"
+  - "det-enogda-begaret"
+  - "vid-samma-bord"
 ---
 
 **Hijab är den huvudduk som många muslimska kvinnor bär, och i vidare mening all klädsel som täcker håret och kroppen inför män utanför den närmaste familjen.** Enligt alla fyra rättsskolorna är slöjan en plikt från puberteten. Kravet bygger på två verser i Koranen.

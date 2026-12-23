@@ -48,6 +48,8 @@ related:
   - "vad-ar-en-moske"
   - "vad-ar-sharia"
   - "vad-ar-koranen"
+essays:
+  - "sjalens-infargning"
 ---
 
 **Det muslimska Spanien, på arabiska *al-Andalus*, var de delar av Iberiska halvön som styrdes av muslimer mellan åren 711 och 1492.** Till en början var det nästan hela dagens Spanien och Portugal. Från 1000-talet krympte området, och från mitten av 1200-talet var bara Granada kvar. De kristna kallade muslimerna där för *morer*.

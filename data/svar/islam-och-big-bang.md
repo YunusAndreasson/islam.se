@@ -56,7 +56,9 @@ related:
   - "vad-ar-tawhid"
   - "vad-ar-koranen"
 essays:
-  - "samma-stjarnhimmel"
+  - "vintergatan-vi-slackte"
+  - "kottet-och-tecknet"
+  - "miman-tystnar"
 ---
 
 **En muslim kan godta Big Bang och samtidigt tro att det är Gud som har skapat universum.** Ibland påstås det också att Koranen förutsade teorin, men det bygger på en modern tolkning av ett par verser.

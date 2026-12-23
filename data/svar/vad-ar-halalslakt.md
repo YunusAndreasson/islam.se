@@ -51,6 +51,9 @@ related:
   - "varfor-ater-muslimer-inte-griskott"
   - "far-muslimer-dricka-alkohol"
   - "eid-al-fitr-och-eid-al-adha"
+essays:
+  - "ater-ni-var-for-sig"
+  - "forradshusens-vaktare"
 ---
 
 **Vid halalslakt skär slaktaren upp djurets hals med ett enda snabbt snitt och uttalar samtidigt Guds namn. Sedan ska blodet få rinna ut.** På arabiska heter det *dhabīha*. I Sverige är halalslakt tillåten om djuret bedövas först.

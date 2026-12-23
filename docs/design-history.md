@@ -145,9 +145,17 @@ The footer groups real links under Läs, Praktiskt, and Om islam.se, from 60rem 
 
 ### The Essäer Page
 
-The essay archive at `/essaer` lists every published essay — title, date, reading time, and description. Use the existing editorial card and row variants; titles, imagery, and metadata have a consistent hierarchy. By default the list is grouped by **ämne** in the canonical order (each heading links to its ämne page); one quiet toggle re-groups it **chronologically** by year. A filter row (ämnen / trådar / tänkare / längd) opens a calm overlay for jumping to a section or narrowing by length — none of it required to read the list. Essays the reader has finished shift value in place (a muted title and a "läst" mark) rather than splitting off into a separate section, and a small ring at the end of the filter row shows how much of the archive is read. All of this is `localStorage`, no account, and one script for every list (`scripts/read-state.ts`). »Läst« means the prose was read: progress is measured on the essay's body, not the page (`proseProgress`), because the notes and onward links below the last line kept a reader who had finished at 0.71–0.76 of a phone's page, under the 0.85 that counts as read (measured 2026-10-16).
+`/essaer` is two pages in one (since 2026-12-23): first what is worth reading, picked by hand and shown by its pictures, then the whole archive as an index with the tools that act on it.
 
-Before the shelves stand the two ways in that are not shelves: three essäserier as picture cards, and under them, behind a rule, **Tänkare** (since 2026-10-10, moved from the front page): its own words in the first third and the dialogue's drawing across the other two. It stood last on this page until then, as a head row over a centred figure 11 000px down.
+1. **The head**, with one sticky row under it that names the seven ämnen directly, then Essäserier, Tänkare and Alla essäer (`SectionNav.astro`, the same row as on /svar/).
+2. **Dagens urval**: one large picture with its words beside it, a hairline, three cards. Seven sets picked by hand (`lib/urval.ts`), one a day by the Stockholm calendar; the nightly build turns the page, nothing runs in the browser.
+3. **Tänkare** (the drawing), then **Essäserier** (three cards), so that a photograph, a drawing and photographs follow one another. Neither is a shelf, and they stand high because at the foot of the page almost nobody reached them.
+4. **The seven ämnen** in the canonical order, each a title, its framing line, a lead essay and three cards, in an order picked by hand. An ämne skips what stands in the day's set and takes the next in its order, so no essay is pictured twice above the archive.
+5. **Alla essäer**: every essay as one line, newest first by year, in three columns. The length chips and the read count stand here, beside what they act on.
+
+Essays the reader has finished shift value in place (a muted title and a "läst" mark) rather than splitting off into a separate section. All of this is `localStorage`, no account, and one script for every list (`scripts/read-state.ts`). »Läst« means the prose was read: progress is measured on the essay's body, not the page (`proseProgress`), because the notes and onward links below the last line kept a reader who had finished at 0.71–0.76 of a phone's page, under the 0.85 that counts as read (measured 2026-10-16).
+
+An **ämne's own page** shows every essay with a picture as a card. A tänkare's shows three and then rows, and a series its numbered parts.
 
 ### Within an Essay
 
@@ -155,7 +163,9 @@ Keep the text column at its current comfortable measure. Essays, answers and dee
 
 ### Reference and Practical Pages
 
-Frågor och svar opens with its category row (sticky, in sentence case) and then the question groups, each a section under its rule and kicker, its sentence as the framing line. Its six illustrated deep dives follow the questions, in the front page's Fördjupning form (2026-10-16; they stood first for a while, 1 100px of pictures before the first question at 1440). The palette (⌘K) is the search. Keep query URLs and filtering behavior.
+Frågor och svar opens on search and the theme row (sticky, in sentence case), then **Vanliga frågor**: three much-read questions as picture cards. Each theme has its title, its framing line and one lead question with a large photograph and its answer, then the rest on thirds, each with one sentence that answers it. Three fördjupningar close the page. No photograph stands there twice (`lib/svar.test.ts`), and none is made for it: they are the fördjupningar's own and two essays' (`SVAR_BILD`, `lib/svar.ts`).
+
+An answer whose question has a photograph opens on the same one. Every answer ends in **Läs vidare**: three picture cards on the canvas, after the sources, essays chosen by hand (`essays` in `data/svar/`) and then fördjupningar (`lib/las-vidare.ts`). A row is three or nothing, and a test holds every answer to three. The palette (⌘K) is the search. Keep query URLs and filtering behavior.
 
 ## Principle 7: Color and Contrast
 
@@ -363,10 +373,10 @@ Asked to make the best use of the libraries and fonts the site already has. Ever
 
 The pages read well on a phone; what they did under a finger was still a mouse's. Measured on production at 150 ms and 1.6 Mbit/s: a tap took two requests (three in the menu), Back took 450–571 ms because it fetched the page again, and nothing on the screen said a tap had been heard.
 
-- **One place fetches the next page** (`scripts/page-loader.ts`), through the router's documented `loader`. It starts when the finger lands, drops the request if the finger scrolls, and keeps the last ten pages for the way back. A tap is one request, and Back is 62–201 ms once the page is in hand (359 ms the first time). Astro's own prefetch and `clientPrerender` are off: both asked for pages the router never used. A list goes back as it was left (`scripts/entry-state.ts`: the search on /svar/, the length and order on /essaer/).
+- **One place fetches the next page** (`scripts/page-loader.ts`), through the router's documented `loader`. It starts when the finger lands, drops the request if the finger scrolls, and keeps the last ten pages for the way back. A tap is one request, and Back is 62–201 ms once the page is in hand (359 ms the first time). Astro's own prefetch and `clientPrerender` are off: both asked for pages the router never used. A list goes back as it was left (`scripts/entry-state.ts`: the search on /svar/, the length on /essaer/).
 - **A page on its way** keeps its link lit, and after 250 ms a line sets out over the top of the screen. The menu stays until the page it leads to is there; it used to close first and show the old page again.
 - **Hover is for what hovers.** `plugins/postcss-hover.ts` moves every `:hover` rule under `@media (hover: hover)` at build time: on a phone each one stuck to whatever was tapped last. A press dims a link and gives way under a control.
-- **The menu and the archive's filters are sheets** up to 56.25rem (`dialog.css`, `scripts/sheet.ts`). The pull is ordinary scrolling with a snap, so the platform moves it. The dialog is what rises, not the sheet inside it: a snap position is measured after transforms, and a rising sheet was snapped to from below and closed itself. Chrome on Android showed three things more. A quick flick up a long menu ran past its top and closed it, so a list that has come to rest further down is *held*: the empty screen over it is taken away until it is back at the top, and only a pull from there closes. That screen is `100lvh`, as one that followed Chrome's toolbar moved the list under the finger. And the keyboard makes the window lower, which put the first results in under the search field; the sheet is held where it stood.
+- **The menu is a sheet** up to 56.25rem (the archive's filters were one until they went on 2026-12-23) (`dialog.css`, `scripts/sheet.ts`). The pull is ordinary scrolling with a snap, so the platform moves it. The dialog is what rises, not the sheet inside it: a snap position is measured after transforms, and a rising sheet was snapped to from below and closed itself. Chrome on Android showed three things more. A quick flick up a long menu ran past its top and closed it, so a list that has come to rest further down is *held*: the empty screen over it is taken away until it is back at the top, and only a pull from there closes. That screen is `100lvh`, as one that followed Chrome's toolbar moved the list under the finger. And the keyboard makes the window lower, which put the first results in under the search field; the sheet is held where it stood.
 - **A note opens at the foot of the screen**, in reading size, and the sentence it belongs to stays in sight. It lay over that sentence. It is a `popover`, so Android's back gesture closes the note and not the essay.
 - **The player** shows what is playing, seeks along its own top edge and goes back 15 seconds. It had left the title out on a phone.
 - **The next page comes from the side it lies on**, 28px and 260 ms, on phones only and never under reduced motion. The rule that a page swaps in place holds for a mouse. The mast and the player stand still, and where the photograph travels it is the only motion.
@@ -374,6 +384,26 @@ The pages read well on a phone; what they did under a finger was still a mouse's
 - On the home screen: the status bar is `default` (it was white figures on the mast's cream), and the manifest has four shortcuts.
 
 Checked in Chrome with real touch input, in Firefox, in WebKit through its driver, and on an Android 15 emulator in release Chrome 124 and Chromium 162: Back and the edge gesture close the menu, the filter and the note before they leave the page. Not on an iPhone or a physical phone. This machine's WebKit crashes on any view transition, on the old production build too, so the page motion is unseen there.
+
+## Two indexes worth browsing: /essaer/ and /svar/ (2026-12-23)
+
+The brief: present the two sections »in an inspirational way so it is easy to find what is interesting to read«, and make the most of the texts and the pictures. Measured first:
+
+- The first screen of /essaer/ showed no essay, only filter buttons and three series; the first essays began about 1 350px down.
+- 41 of the 62 covers never appeared outside their own essay.
+- Every one of 80 essay titles was 22.8px and every question 19px, while the ämnen they were sorted under were named in 13px, smaller than anything in them.
+- In 28 days Google sent about 1 217 clicks to answers, 14 to all essays and none to /essaer/. 54 of 70 answers linked to no essay, 11 of the 12 most visited among them.
+
+What was decided, and where the rule lives now (»The Essäer Page«, »Reference and Practical Pages«):
+
+- **A kicker names a department, a title names a subject.** Sections open on a kicker everywhere on the site, and still do where the name is ours (Essäserier, Tänkare, Fördjupning, Dagens urval). On an index an ämne or a theme is what the reader steers by, so it is set as a title in the display cut (`HomeHead`, the title rank).
+- **One ladder on both pages:** the opening `--step-4`, an ämne or theme `--step-3`, its lead `--step-2`, a card `--step-1`, a line in a list `--step-0`. No new sizes.
+- **An editor chooses, not a rule.** Newest first made the opening of /essaer/ a copy of the front page's. The daily sets, each ämne's order and the essays under an answer are lists written by hand. Word matching is not used for any of them: it once set tasteless links beside questions on violence and loss. The most sensitive answers (abortion, circumcision, honour killing, rape) get essays on law and restraint and no picture of a child.
+- **The opening is one package, not a picture with a row after it.** The first version set the three cards 30px under the photograph, less than the 48px gutter between them, and pushed the lead's date to the foot of the column, level with the third card's picture. The user felt it (»feels 90% but not 100%«) before anyone measured it. The date stands under its text again, and a hairline with a group's space on each side divides the two ranks.
+- **A short answer answers.** 24 lines on /svar/ said »Nej.«, or described the page instead; they are written out in `KORTA_SVAR` from what the reviewed answer already says. The search descriptions in `data/svar/` are untouched. The words must fit the title that is shown, which is not always the manuscript's.
+- **The filter dialog is gone** (`FilterOverlayList`): what it hid is now the row under the title. »Kronologiskt« went with it, as the archive is chronological.
+
+Heights: /essaer/ 11 744 → 12 601px at 1440 and 24 577 → 15 789px at 390, both over the targets set beforehand (no longer than before, and under 15 000). /svar/ 5 354 → 8 880 and 8 753 → 12 510: it was a glossary and now carries fourteen photographs. ft.com could not be opened beside it. Compare Search Console, and the visits essays get from answers, four weeks after it ships.
 
 ## Summary of Constraints
 

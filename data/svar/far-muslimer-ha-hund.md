@@ -58,6 +58,9 @@ related:
   - "vad-betyder-halal"
   - "tvagning-wudu"
   - "tror-muslimer-pa-anglar"
+essays:
+  - "tigerns-bon"
+  - "silvertarnans-hijra"
 ---
 
 **Muslimer får ha hund om de behöver den, till exempel för jakt eller för att vakta djur. De flesta lärda anser däremot att det är förbjudet att ha hund bara för sällskaps skull.** Hundar ska ändå behandlas väl. Muhammed berättade om en man som fick sina synder förlåtna för att han hade gett en törstig hund vatten.

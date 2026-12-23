@@ -78,6 +78,9 @@ related:
   - "trosbekannelsen-shahada"
   - "vad-ar-sunna"
   - "vad-ar-tawhid"
+essays:
+  - "slit-den-och-not-ut-den"
+  - "resenaren-som-sitter-still"
 ---
 
 **Muhammed (omkring 570–632) var köpman i Mecka och enligt islam den siste av Guds profeter.** Från fyrtio års ålder tog han emot det som blev Koranen. Under sina sista tio år levde han i Medina och ledde det första muslimska samhället.

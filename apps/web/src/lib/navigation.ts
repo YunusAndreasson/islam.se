@@ -65,7 +65,7 @@ const pages = {
 	// alltså redan föräldralöst från sina egna barn; bara menyerna höll det vid liv.
 	//
 	// /essaer/ ÄR ämnesindexet: det grupperar efter ämne, sätter varje amne.framing
-	// som ingress, ankrar varje grupp på #amne-{slug} och har ett Ämnen-filter.
+	// som ingress, ankrar varje grupp på #amne-{slug} och räknar upp dem i raden överst.
 	// /amnen/{slug} står kvar och nås från de rubrikerna, från varje essäs kicker,
 	// från FeatureEssay, från EssayConnections och som sju egna rader i paletten.
 	// /amnen 301:ar till /essaer/ (se customRedirects i astro.config.ts).

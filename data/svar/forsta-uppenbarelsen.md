@@ -47,6 +47,9 @@ related:
   - "vem-var-profeten-muhammed"
   - "vad-ar-koranen"
   - "skrev-muhammed-koranen"
+essays:
+  - "poesins-kapitulation"
+  - "skelettet-som-holl"
 ---
 
 **Enligt islam började uppenbarelsen av Koranen en natt omkring år 610, då ängeln Gabriel kom till Muhammed i en grotta utanför Mecka.** Muhammed var omkring fyrtio år. Den natten fick han höra fem verser, och resten av Koranen kom under de drygt tjugo år han hade kvar att leva.

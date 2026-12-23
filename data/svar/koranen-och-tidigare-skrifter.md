@@ -62,6 +62,9 @@ related:
   - "vad-ar-koranen"
   - "skrev-muhammed-koranen"
   - "jesus-i-islam"
+essays:
+  - "goliat-var-ocksa-ett-barn"
+  - "det-tungan-inte-nar"
 ---
 
 **Muslimer tror att Gud gav Toran till Mose och Evangeliet till Jesus men att människor har ändrat i texterna sedan dess.** Koranen är enligt islam den sista av Guds skrifter och den enda som finns kvar ord för ord.

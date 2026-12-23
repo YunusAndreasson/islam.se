@@ -24,8 +24,10 @@ interface Props {
 	ids?: readonly string[];
 	variant?: "routes" | "cards";
 	nested?: boolean;
+	/** For the page's section row (SectionNav). */
+	id?: string;
 }
-const { limit, ids, variant = "routes", nested = false } = Astro.props;
+const { limit, ids, variant = "routes", nested = false, id } = Astro.props;
 /** As many cards as a tab of the essays by ämne shows. */
 const DELAR = 3;
 
@@ -62,11 +64,12 @@ const routes = await Promise.all(threads.map(async (thread) => {
 }));
 ---
 
-{/* On the front page a movement; on /essaer/ (`cards`) the index's first section, which
-    never takes `.home-movement`: its content-visibility placeholder throws the ämnen's
-    anchor jumps (DESIGN.md, »One grammar off the front page«). */}
+{/* On the front page a movement; on /essaer/ (`cards`) a page section, which never takes
+    `.home-movement`: its content-visibility placeholder throws the ämnen's anchor jumps
+    (DESIGN.md, »One grammar off the front page«). */}
 <section
-	class:list={["tradar-home", variant === "cards" ? "page-section page-section--first" : "home-movement"]}
+	class:list={["tradar-home", variant === "cards" ? "page-section" : "home-movement", { "section-nav-target": id }]}
+	id={id}
 	aria-labelledby="tradar-kicker"
 	data-home-tabs={variant === "cards" ? undefined : ""}
 >

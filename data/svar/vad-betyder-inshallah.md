@@ -55,6 +55,9 @@ related:
   - "vad-ar-odet-qadar"
   - "vad-betyder-alhamdulillah"
   - "vad-ar-tawhid"
+essays:
+  - "silvertarnans-hijra"
+  - "plantan-vid-stunden"
 ---
 
 **Inshallah betyder "om Gud vill".** Muslimer säger det när de talar om framtiden: "Vi ses i morgon, inshallah." Man lovar något men medger att man inte själv bestämmer över morgondagen.

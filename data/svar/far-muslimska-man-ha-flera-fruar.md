@@ -62,6 +62,8 @@ related:
   - "vad-ar-sharia"
   - "vad-ar-sunna"
   - "vad-ar-hijab"
+essays:
+  - "passionens-klangvaxt"
 ---
 
 **Ja, enligt islam får en man vara gift med upp till fyra kvinnor samtidigt, om han kan behandla dem rättvist.** Det är ovanligt i de flesta muslimska länder, och i Sverige är månggifte förbjudet.

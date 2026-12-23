@@ -40,6 +40,10 @@ related:
   - "vad-ar-tawhid"
   - "islams-gudssyn"
   - "tro-och-handling-i-islam"
+essays:
+  - "bergen-som-vagrade"
+  - "traden-hade-andakt"
+  - "nagon-att-tacka"
 ---
 
 **Enligt Koranen skapade Gud människan för att hon skulle dyrka honom.** Det står i sura 51, vers 56. Med dyrkan menas inte bara bön utan allt gott som en människa gör för Guds skull.

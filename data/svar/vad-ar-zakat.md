@@ -67,6 +67,9 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-hajj"
+essays:
+  - "tid-till-salu"
+  - "forlatelsens-pris"
 ---
 
 **Zakat är den allmosa som en muslim är skyldig att ge varje år, vanligen 2,5 procent av det man har sparat.** Skyldigheten gäller bara om man har ägt mer än ett visst belopp i ett helt år. Pengarna går till fattiga och till några andra grupper som Koranen räknar upp.

@@ -59,6 +59,9 @@ related:
   - "islams-syn-pa-kvinnan"
   - "vad-ar-sharia"
   - "vad-sager-islam-om-abort"
+essays:
+  - "domaren-utan-svard"
+  - "lagen-ingen-skrev"
 ---
 
 **Islam förbjuder hedersmord, och att döda en oskyldig är en av de svåraste synderna.** Ingen far, bror eller make har rätt att döda en kvinna i familjen, vad hon än anklagas för.

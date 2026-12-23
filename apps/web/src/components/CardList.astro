@@ -42,6 +42,8 @@ interface Props {
 	 *  one full-width track below ~60rem. It said `26rem` — the track's MINIMUM,
 	 *  not its width — and at 728px on a tablet the browser was fetching for 416. */
 	sizes?: string;
+	/** The row stands on the page's first screen: fetch its pictures at once. */
+	eager?: boolean;
 }
 
 const {
@@ -49,6 +51,7 @@ const {
 	headingLevel = 2,
 	compact = false,
 	sizes = "(width >= 67rem) 29rem, (width >= 60rem) 45vw, 100vw",
+	eager = false,
 } = Astro.props;
 
 const Heading = `h${headingLevel}` as const;
@@ -66,7 +69,7 @@ const Heading = `h${headingLevel}` as const;
 							alt={item.image.alt ?? ""}
 							widths={CARD_LIST_WIDTHS}
 							sizes={sizes}
-							loading="lazy"
+							loading={eager ? "eager" : "lazy"}
 						/>
 					</span>
 				)}

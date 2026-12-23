@@ -14,13 +14,15 @@ import SectionLink from "./SectionLink.astro";
 // `opening` is the composition on /essaer/: the section's own words in the first third
 // of the canvas and the drawing across the other two, instead of a head row over a
 // figure centred in the page. It was made for the front page (2026-10-10) and moved to
-// the archive the same evening, where it stands under the essäserier, before the
-// shelves. Without it the glimpse is the head row and the centred figure.
+// the archive the same evening, where it stands after the day's opening (2026-12-23)
+// and before the essäserier. Without it the glimpse is the head row and the centred figure.
 interface Props {
 	limit?: number;
 	opening?: boolean;
+	/** For the page's section row (SectionNav). */
+	id?: string;
 }
-const { limit, opening = false } = Astro.props;
+const { limit, opening = false, id } = Astro.props;
 
 const thinkers = await getTankare();
 const { sunni, western } = byTradition(thinkers, (t) => t.tradition);
@@ -74,8 +76,9 @@ const STROKE = { 1: 1, 2: 1.75, 3: 2.75 } as const;
 			// A section of /essaer/ under its rule, not a front-page movement: the
 			// movement's content-visibility placeholder threw the ämnen's anchor jumps.
 			"page-section",
-			{ "tankare-med-oppning": opening },
+			{ "tankare-med-oppning": opening, "section-nav-target": id },
 		]}
+		id={id}
 		aria-labelledby="tankare-home-kicker"
 	>
 		{opening ? (

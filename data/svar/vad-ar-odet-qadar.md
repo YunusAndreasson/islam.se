@@ -61,8 +61,8 @@ related:
   - "vad-ar-koranen"
   - "vad-betyder-inshallah"
 essays:
-  - "bergen-som-vagrade"
   - "vikingarna-hade-inte-angest"
+  - "bergen-som-vagrade"
 ---
 
 **Ödet heter *qadar* på arabiska. Med det menas i islam att Gud i förväg både känner till och har bestämt allt som händer.** Människan väljer ändå själv vad hon gör och får svara för det.

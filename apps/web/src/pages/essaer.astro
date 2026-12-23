@@ -1,51 +1,38 @@
 ---
-import { X } from "@lucide/astro";
-import { getCollection } from "astro:content";
 import CollectionIndexPage from "../components/CollectionIndexPage.astro";
 import EssayList from "../components/EssayList.astro";
-import FilterOverlayList from "../components/FilterOverlayList.astro";
 import HomeHead from "../components/HomeHead.astro";
 import Kicker from "../components/Kicker.astro";
+import LeadPackage from "../components/LeadPackage.astro";
+import SectionNav from "../components/SectionNav.astro";
 import TankareGroups from "../components/TankareGroups.astro";
 import TradarHome from "../components/TradarHome.astro";
-import { AMNEN, amnenWithEssays } from "../lib/amnen";
 import { getArticles } from "../lib/articles";
 import { breadcrumbList, webPageJsonLd } from "../lib/jsonld";
-import { byTradition } from "../lib/traditions";
+import { essaerUrval } from "../lib/urval";
 
+// ESSÄER, in two halves. First what is worth reading, picked by hand and shown by its
+// pictures (lib/urval.ts): the day's opening, the two other ways in (tänkare, essäserier)
+// and the seven ämnen, each with a lead and three cards. Then the whole archive as an
+// index of titles, with the tools that act on it. Until 2026-12-23 the page was one long
+// archive under a row of filter buttons: no essay on the first screen, eighty titles at
+// one size, and 41 of 62 covers never shown.
 const articles = await getArticles();
-const amneGroups = amnenWithEssays(articles);
+const { lead, cards, amnen } = essaerUrval(articles, new Date());
 
-// Chronological view — essays by year, newest first.
 const byYear = Map.groupBy(articles, (a) => new Date(a.publishedAt).getUTCFullYear());
 const yearGroups = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
 
-const threads = await getCollection("tradar");
-const thinkers = await getCollection("tankare");
-const { sunni, western } = byTradition(thinkers, (t) => t.data.tradition);
-const amneFilterItems = AMNEN.map((a) => ({
-	label: a.name,
-	buttonClass: "overlay-jump" as const,
-	target: `amne-${a.slug}`,
-}));
-const threadFilterItems = threads.map((t) => ({
-	label: t.data.title,
-	href: `/tradar/${t.id}/`,
-}));
-const sunniFilterItems = sunni.map((t) => ({
-	label: t.data.name,
-	href: `/tankare/${t.data.slug}/`,
-}));
-const westernFilterItems = western.map((t) => ({
-	label: t.data.name,
-	href: `/tankare/${t.data.slug}/`,
-}));
-const lengthFilterItems = [
-	{ label: "Alla längder", buttonClass: "overlay-length" as const, min: 0, max: 999 },
-	{ label: "Kort · under 5 min", buttonClass: "overlay-length" as const, min: 0, max: 4 },
-	{ label: "Medel · 5–9 min", buttonClass: "overlay-length" as const, min: 5, max: 9 },
-	{ label: "Lång · 10 min och mer", buttonClass: "overlay-length" as const, min: 10, max: 999 },
+// Half, a third and a tenth of the archive (December 2026). The three before them began
+// with »under 5 min«, which no essay is.
+const lengths = [
+	{ label: "Alla längder", min: 0, max: 999 },
+	{ label: "Högst 6 min", min: 0, max: 6 },
+	{ label: "7–8 min", min: 7, max: 8 },
+	{ label: "9 min och mer", min: 9, max: 999 },
 ];
+
+const CARD_SIZES = "(width >= 79rem) 24rem, (width >= 60rem) 30vw, (width >= 40rem) 42vw, 86vw";
 ---
 
 <CollectionIndexPage
@@ -65,262 +52,100 @@ const lengthFilterItems = [
 		]),
 	]}
 >
-	<div class="archive-controls">
-		<nav class="filter-row" aria-label="Bläddra bland essäer">
-			<button class="filter-chip label" type="button" data-overlay="amnen" aria-haspopup="dialog" aria-expanded="false">Ämnen</button>
-			<button class="filter-chip label" type="button" data-overlay="tradar" aria-haspopup="dialog" aria-expanded="false">Essäserier</button>
-			<button class="filter-chip label" type="button" data-overlay="tankare" aria-haspopup="dialog" aria-expanded="false">Tänkare</button>
-		</nav>
-		<div class="filter-row" role="group" aria-label="Filtrera och sortera">
-			<button class="filter-chip label" type="button" data-overlay="langd" aria-haspopup="dialog" aria-expanded="false">Längd</button>
-			<button class="filter-chip label" type="button" data-sort-toggle aria-pressed="false">Kronologiskt</button>
-			{/* How much of the archive this reader has read: a ring and a count (DESIGN.md,
-			    »The Essäer Page«), from localStorage, so written by the script below and
-			    hidden until the first essay is read. Its CSS (layout.css, .archive-stats)
-			    stood without markup from e9d511d until 2026-10-16. */}
-			<p class="label article-meta archive-stats" data-read-ring hidden></p>
-		</div>
-	</div>
-	<p class="filter-status" role="status" data-length-status></p>
+	<SectionNav
+		label="På sidan"
+		items={[
+			...amnen.map(({ amne }) => ({ id: `amne-${amne.slug}`, label: amne.name })),
+			{ id: "essaserier", label: "Essäserier" },
+			{ id: "tankare", label: "Tänkare" },
+			{ id: "alla-essaer", label: "Alla essäer" },
+		]}
+	/>
 
-	{/* Curated reading paths first — an inviting way in before the topical
-	    archive below; the /tradar index holds the rest. */}
-	<TradarHome limit={3} variant="cards" />
+	<section class="dagens-urval" aria-labelledby="dagens-urval-rubrik">
+		<Kicker as="h2" id="dagens-urval-rubrik">Dagens urval</Kicker>
+		<LeadPackage article={lead} rank="opening" showReadFlag />
+		<EssayList articles={cards} itemVariant="card" class="home-cards card-row" cardSizes={CARD_SIZES} showReadFlag />
+	</section>
 
-	{/* Then the voices the essays return to: the other way into the archive that is
-	    not its shelves. Here since 2026-10-10, moved from the front page with the form
-	    it had there (its own words in the first third, the drawing across the other
-	    two). Until then this page had the same glimpse as a head row over a centred
-	    figure, last of all, 11 000px down, under some sixty essays: the one drawing
-	    that shows what the essays do stood where almost no reader reached it. */}
-	<TankareGroups limit={6} opening />
+	{/* The two ways in that are not ämnen. They stand high because at the foot of the page,
+	    11 000px down, almost no reader reached them (moved up 2026-10-10); the drawing goes
+	    first so that a photograph, a drawing and photographs follow one another. */}
+	<TankareGroups limit={6} opening id="tankare" />
+	<TradarHome limit={3} variant="cards" id="essaserier" />
 
-	{/* ---- Default view: grouped by ämne, da'wah order. Each ämne opens with up to
-	    three image cards (like the start page), then the rest as the 2-col index.
-	    Every essay stays an .archive-item[data-slug][data-minutes] so the read /
-	    length-filter / sort JS below keeps working unchanged. ---- */}
+	{/* `by-amne` is linked to from the front page (UrArkivet.astro). */}
 	<div id="by-amne">
-		{amneGroups.map(({ amne, essays }) => {
-			// Up to the three most recent essays with art open the ämne as image cards
-			// (the start-page welcome); the rest follow as the 2-col text index.
-			const cards = essays.filter((e) => e.heroImage).slice(0, 3);
-			const cardSlugs = new Set(cards.map((e) => e.slug));
-			const rest = essays.filter((e) => !cardSlugs.has(e.slug));
-			return (
-				<section class="archive-section page-section" id={`amne-${amne.slug}`} aria-labelledby={`amne-${amne.slug}-kicker`}>
-					{/* Opened like the front page's sections: the ämne as the kicker, the way
-					    to its own page on the same line, then its framing line in the front
-					    page's tab-panel ink. */}
-					<HomeHead
-						label={amne.name}
-						id={`amne-${amne.slug}-kicker`}
-						href={`/amnen/${amne.slug}/`}
-						linkLabel={`Alla essäer om ${amne.omForm}`}
-					/>
-					<p class="home-tab-framing">{amne.framing}</p>
-
-					{cards.length > 0 && (
-						<EssayList
-							articles={cards}
-							class="essay-cards essay-cards--thirds"
-							itemVariant="card"
-							cardSizes="(width >= 79rem) 24rem, (width >= 64rem) 30vw, (width >= 37rem) 45vw, 100vw"
-							showReadFlag
-							showMinutesAttr
-						/>
-					)}
-
-					{rest.length > 0 && (
-						<EssayList articles={rest} class="essay-rest" showReadFlag showMinutesAttr />
-					)}
-				</section>
-			);
-		})}
-	</div>
-
-	{/* ---- Chronological view: grouped by year (hidden until toggled) ---- */}
-	<div id="by-year" hidden>
-		{yearGroups.map(([year, essays]) => (
-			<section class="archive-section page-section" id={`essay-year-${year}`} aria-labelledby={`essay-year-${year}-kicker`}>
-				<Kicker as="h2" id={`essay-year-${year}-kicker`}>{year}</Kicker>
-				<EssayList articles={essays} showReadFlag showMinutesAttr />
+		{amnen.map(({ amne, lead: first, cards: row }) => (
+			<section class="amne-sektion page-section section-nav-target" id={`amne-${amne.slug}`} aria-labelledby={`amne-${amne.slug}-rubrik`}>
+				<HomeHead
+					label={amne.name}
+					id={`amne-${amne.slug}-rubrik`}
+					href={`/amnen/${amne.slug}/`}
+					linkLabel={`Alla essäer om ${amne.omForm}`}
+					rank="title"
+				/>
+				<p class="home-tab-framing">{amne.framing}</p>
+				{first && <LeadPackage article={first} showReadFlag />}
+				<EssayList articles={row} itemVariant="card" class="home-cards card-row" cardSizes={CARD_SIZES} showReadFlag />
 			</section>
 		))}
 	</div>
 
-	{/* ---- Quiet filter overlay (one element, panels swapped by JS) ---- */}
-	<dialog slot="after-main" class="overlay sheet fullscreen-dialog" id="filter-overlay" aria-label="Filter">
-		<div class="sheet-body">
-		<button class="overlay-close" type="button" aria-label="Stäng">
-			<X size={18} stroke-width={1.75} />
-		</button>
-		<div class="overlay-inner">
-			<div class="overlay-panel" data-panel="amnen" hidden>
-				<p class="label overlay-heading">Ämnen</p>
-				<FilterOverlayList items={amneFilterItems} />
-			</div>
-			<div class="overlay-panel" data-panel="tradar" hidden>
-				<p class="label overlay-heading">Essäserier</p>
-				<FilterOverlayList items={threadFilterItems} />
-			</div>
-			<div class="overlay-panel" data-panel="tankare" hidden>
-				<p class="label overlay-heading">Tänkare</p>
-				<div class="overlay-cols">
-					<FilterOverlayList items={sunniFilterItems} />
-					<FilterOverlayList items={westernFilterItems} />
-				</div>
-			</div>
-			<div class="overlay-panel" data-panel="langd" hidden>
-				<p class="label overlay-heading">Längd</p>
-				<FilterOverlayList items={lengthFilterItems} />
-			</div>
+	<section class="page-section section-nav-target" id="alla-essaer" aria-labelledby="alla-essaer-rubrik">
+		<HomeHead label="Alla essäer" id="alla-essaer-rubrik" rank="title" />
+		<div class="archive-tools" role="group" aria-label="Filtrera efter längd">
+			{lengths.map(({ label, min, max }, i) => (
+				<button class="filter-chip label" type="button" data-min={min} data-max={max} aria-pressed={i === 0 ? "true" : "false"}>{label}</button>
+			))}
+			{/* How much of the archive this reader has read: a ring and a count, from
+			    localStorage, so written by the script below and hidden until the first essay
+			    is read. */}
+			<p class="label article-meta archive-stats" data-read-ring hidden></p>
 		</div>
-		</div>
-	</dialog>
+		<p class="archive-status" role="status"></p>
+		{yearGroups.map(([year, essays]) => (
+			<section class="archive-year" aria-labelledby={`essaer-${year}`}>
+				<Kicker as="h3" id={`essaer-${year}`}>{year}</Kicker>
+				<EssayList articles={essays} itemVariant="line" showReadFlag showMinutesAttr />
+			</section>
+		))}
+	</section>
 </CollectionIndexPage>
 
 <style>
-	/* The two-column archive grid + cell fixups live globally on
-	   `.home .archive-list` (layout.css). The rest of an ämne keeps that 2-col
-	   index; the styles below add the image-led chrome (section frame, framing
-	   line, and the lead feature) so Essäer reads like the start page. */
-
-	/* Each ämne and each year is a `.page-section` (layout.css): a rule, its kicker and
-	   the way on, one group-space each. The first ämne opens under its rule like the
-	   rest: the archive begins there, after the two ways in that are not its shelves. */
-
-	/* Up to three of the most recent essays with art open each ämne as image cards —
-	   the same warm welcome as the start page — then the rest follows as the 2-col
-	   text index. Cards stay .archive-item for the read/length/sort JS; the reset of
-	   the global .archive-item border/padding lives in EssayArchiveItem.astro. */
-	/* .essay-cards and the card itself are global — see styles/layout.css. */
-
-	.archive-controls {
-		margin-block-end: var(--space-unit);
-	}
-
-	.archive-controls,
-	.filter-row {
+	.archive-tools {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-control);
+		gap: 0.5rem;
 	}
 
 	@media (scripting: none) {
-		.archive-controls { display: none; }
+		.archive-tools { display: none; }
 	}
 
 	/* The read ring stands after the chips, a little apart: a statement, not a control. */
-	.filter-row .archive-stats {
+	.archive-tools .archive-stats {
 		margin-block: 0;
 		margin-inline: var(--space-half) 0;
 	}
 
-	/* The filter pills are the shared global `.filter-chip` (+ `.label`), identical to
-	   the Frågor & svar category nav. */
-
-	/* These elements belong to EssayList/ArticleMeta/TitledSection. Global selectors
-	   rooted in this page reach them across Astro component scopes. */
-
-	/* A read essay's value-shift is shared with the ämne, series and tänkare pages
-	   (layout.css, »A read essay«; scripts/read-state.ts). */
-
-	/* Both archive views follow the same item state, including empty years and topics. */
-	:global(.essaer-page .archive-item[hidden]),
-	:global(.essaer-page :is(.archive-section, .essay-cards, .archive-list):not(:has(.archive-item:not([hidden])))) {
-		display: none;
-	}
-
-	.filter-status {
+	.archive-status {
+		margin: var(--space-control) 0 0;
 		color: var(--color-muted);
 		font-size: var(--step--1);
 	}
 
-	.filter-status:empty { margin: 0; }
+	.archive-status:empty { margin: 0; }
 
-	/* ---- Quiet filter overlay: a veil over the page, and on a phone a sheet as tall as
-	   its list (dialog.css), so a choice of three lies at the thumb and not mid-screen. ---- */
-	@media (width > 56.25rem) {
-		.overlay {
-			background: var(--glass);
-			/* No hand-written -webkit- twin: Lightning CSS treats the pair as duplicates
-		   and keeps only the later one, so the standard property is dropped from the
-		   build — and current Chrome no longer honours -webkit-backdrop-filter. It
-		   adds the prefix itself where a target still needs it. */
-			backdrop-filter: blur(8px);
-			align-items: center;
-			justify-content: center;
-		}
-
-		.overlay[open] { display: flex; }
-
-		.overlay .sheet-body { display: contents; }
+	.archive-year {
+		margin-block-start: var(--space-unit);
 	}
 
-	@media (width <= 56.25rem) {
-		/* The sheet scrolls, not the list in it. */
-		.overlay .overlay-inner {
-			max-block-size: none;
-			overflow: visible;
-			margin-inline: auto;
-			padding-block: var(--space-group) calc(var(--space-group) + env(safe-area-inset-bottom, 0px));
-		}
-
-		/* Its cross on the margin the headings and the mast stand on. */
-		.overlay .overlay-close {
-			inset-block-start: 0.75rem;
-			inset-inline-end: calc(var(--safe-right) - 0.75rem);
-		}
-	}
-
-	.overlay-close {
-		position: absolute;
-		inset-block-start: var(--safe-top);
-		inset-inline-end: var(--safe-right);
-		z-index: 1;
-		display: flex;
-		padding: 0.75rem;
-		border: none;
-		/* A tall panel scrolls underneath, so the glyph needs its own ground. */
-		background: var(--color-bg);
-		border-radius: var(--radius-pill);
-		color: var(--color-muted);
-		cursor: pointer;
-
-		&:hover {
-			color: var(--color-accent);
-		}
-
-	}
-
-	.overlay-inner {
-		max-inline-size: var(--content-width);
-		inline-size: 100%;
-		/* The Tänkare panel is ~915px tall; on a 667px phone it would overflow a
-	   fixed overlay at both ends with nothing to scroll. */
-		max-block-size: 100%;
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		padding: var(--space-unit) var(--padding-inline);
-	}
-
-	.overlay-heading {
-		margin-block-end: var(--space-unit);
-		color: var(--color-muted);
-	}
-
-	.overlay-cols {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: clamp(1.5rem, 5vw, 4rem);
-	}
-
-	@media (width < 48rem) {
-		.overlay-cols {
-			grid-template-columns: 1fr;
-			gap: var(--space-unit);
-		}
+	.archive-year:not(:has(:global(.archive-item:not([hidden])))),
+	.archive-year :global(.archive-item[hidden]) {
+		display: none;
 	}
 </style>
 
@@ -328,133 +153,54 @@ const lengthFilterItems = [
 	import { keepInEntry } from "../scripts/entry-state";
 	import { onPage } from "../scripts/page";
 	import { markReadEssays, onReadMarks } from "../scripts/read-state";
-	import { bindSheet, openSheet } from "../scripts/sheet";
-
-	/** Read essays step back in place, muted with »· läst« (scripts/read-state.ts), and the
-	 *  ring at the end of the filter row says how many. */
-	function markRead(): void {
-		const byAmne = document.getElementById("by-amne");
-		const byYear = document.getElementById("by-year");
-		if (!(byAmne && byYear)) return;
-		const { read, total } = markReadEssays(byAmne);
-		markReadEssays(byYear);
-		const ring = document.querySelector<HTMLElement>("[data-read-ring]");
-		if (ring && total > 0) {
-			ring.hidden = read === 0;
-			ring.style.setProperty("--progress", String(read / total));
-			ring.textContent = read === total ? "Hela arkivet läst" : `${read} av ${total} lästa`;
-		}
-	}
 
 	onPage((signal) => {
-		// Bail on non-archive pages (this runs on every navigation).
-		const root = document.getElementById("by-amne");
-		const yearRoot = document.getElementById("by-year");
-		const dialog = document.getElementById("filter-overlay");
-		if (!(root && yearRoot && dialog instanceof HTMLDialogElement)) return;
-		// Re-bind to non-null-typed locals so the closures below keep the type
-		// (TS drops flow-narrowing across function boundaries).
-		const byAmne: HTMLElement = root;
-		const byYear: HTMLElement = yearRoot;
-		const overlay: HTMLDialogElement = dialog;
+		const archive = document.getElementById("alla-essaer");
+		const status = archive?.querySelector<HTMLElement>(".archive-status");
+		if (!(archive && status)) return;
+		const items = Array.from(archive.querySelectorAll<HTMLElement>(".archive-item[data-minutes]"));
+		const chips = Array.from(archive.querySelectorAll<HTMLButtonElement>("button[data-min]"));
 
-		// ---- Length filter (applied to both views) ----
-		let lengthMin = 0;
-		let lengthMax = 999;
-		function applyLength() {
-			for (const item of document.querySelectorAll<HTMLElement>(".archive-item[data-minutes]")) {
-				const m = +(item.dataset.minutes || 0);
-				item.hidden = m < lengthMin || m > lengthMax;
+		const choose = (chosen: HTMLButtonElement) => {
+			const min = Number(chosen.dataset.min);
+			const max = Number(chosen.dataset.max);
+			for (const chip of chips) chip.setAttribute("aria-pressed", String(chip === chosen));
+			let count = 0;
+			for (const item of items) {
+				const minutes = Number(item.dataset.minutes);
+				item.hidden = minutes < min || minutes > max;
+				if (!item.hidden) count++;
 			}
-			const status = document.querySelector<HTMLElement>("[data-length-status]");
-			const count = byAmne.querySelectorAll(".archive-item:not([hidden])").length;
-			if (status) status.textContent = lengthMin === 0 && lengthMax === 999 ? "" : count
-				? `${count} ${count === 1 ? "essä matchar" : "essäer matchar"} den valda längden.`
-				: "Inga essäer matchar den valda längden. Välj en annan längd eller Alla längder.";
-		}
-
-		// ---- Chronological toggle ----
-		const sortBtn = document.querySelector<HTMLButtonElement>("[data-sort-toggle]");
-		let chronological = false;
-		function setView(chrono: boolean) {
-			chronological = chrono;
-			byYear.hidden = !chrono;
-			byAmne.hidden = chrono;
-			// The chip keeps its word and shows the state by being pressed; it also
-			// renamed itself »Efter ämne« while pressed, two signals that contradicted.
-			sortBtn?.setAttribute("aria-pressed", String(chrono));
-		}
-		sortBtn?.addEventListener("click", () => setView(!chronological), { signal });
-
-		// ---- Overlay ----
-		let opener: HTMLButtonElement | null = null;
-		function openOverlay(panel: string, btn: HTMLButtonElement | null) {
-			for (const p of overlay.querySelectorAll<HTMLElement>(".overlay-panel"))
-				p.hidden = p.dataset.panel !== panel;
-			openSheet(overlay, overlay.querySelector<HTMLElement>(".overlay-close") ?? overlay);
-			overlay.querySelector<HTMLElement>(".overlay-inner")?.scrollTo(0, 0);
-			opener = btn;
-			btn?.setAttribute("aria-expanded", "true");
-		}
-		function closeOverlay() {
-			if (overlay.open) overlay.close();
-			opener?.setAttribute("aria-expanded", "false");
-			// preventScroll: a jump handler closes the overlay and then scrolls to the
-			// target — returning focus must not fight that.
-			opener?.focus({ preventScroll: true });
-			opener = null;
-		}
-
-		for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-overlay]"))
-			btn.addEventListener("click", () => openOverlay(btn.dataset.overlay || "", btn), { signal });
-
-		overlay.querySelector(".overlay-close")?.addEventListener("click", closeOverlay, { signal });
-		bindSheet(overlay, closeOverlay, { signal });
-		overlay.addEventListener("cancel", (e) => {
-			e.preventDefault();
-			closeOverlay();
-		}, { signal });
-
-		// Ämnen jump → scroll to the section (switching back to ämne view first).
-		for (const btn of overlay.querySelectorAll<HTMLButtonElement>(".overlay-jump"))
-			btn.addEventListener("click", () => {
-				if (chronological) setView(false);
-				closeOverlay();
-				document.getElementById(btn.dataset.target || "")?.scrollIntoView({ block: "start" });
-			}, { signal });
-
-		// Längd buckets.
-		const lengths = Array.from(overlay.querySelectorAll<HTMLButtonElement>(".overlay-length"));
-		function setLength(btn: HTMLButtonElement) {
-			lengthMin = +(btn.dataset.min || 0);
-			lengthMax = +(btn.dataset.max || 999);
-			// The length in force is marked in the list and on its chip.
-			for (const b of lengths) b.setAttribute("aria-pressed", String(b === btn));
-			document
-				.querySelector('[data-overlay="langd"]')
-				?.classList.toggle("is-active", !(lengthMin === 0 && lengthMax === 999));
-			applyLength();
-		}
-		for (const btn of lengths)
-			btn.addEventListener("click", () => {
-				setLength(btn);
-				closeOverlay();
-			}, { signal });
+			status.textContent =
+				count === items.length ? ""
+				: count === 0 ? "Inga essäer har den längden."
+				: count === 1 ? "1 essä har den längden."
+				: `${count} essäer har den längden.`;
+		};
+		for (const chip of chips) chip.addEventListener("click", () => choose(chip), { signal });
 
 		keepInEntry(
 			"archive",
-			() => ({ chronological, length: lengths.findIndex((b) => b.getAttribute("aria-pressed") === "true") }),
+			() => ({ length: chips.findIndex((chip) => chip.getAttribute("aria-pressed") === "true") }),
 			(kept) => {
-				setView(kept.chronological);
-				const btn = lengths[kept.length];
-				if (btn) setLength(btn);
+				const chip = chips[kept.length];
+				if (chip) choose(chip);
 			},
 			signal,
 		);
 	});
 
-	// The read marks are refreshed on their own after a back/forward-cache restore; binding
-	// the handlers again there stacked a second set, and the second »Kronologiskt« handler
-	// flipped the view straight back.
-	onReadMarks(markRead);
+	// Read essays step back in place, muted with »· läst« (scripts/read-state.ts). The ring
+	// counts the index alone: the pictures above show some of the same essays again.
+	onReadMarks(() => {
+		const page = document.querySelector<HTMLElement>(".essaer-page");
+		const archive = page?.querySelector<HTMLElement>("#alla-essaer");
+		const ring = archive?.querySelector<HTMLElement>("[data-read-ring]");
+		if (!(page && archive && ring)) return;
+		markReadEssays(page);
+		const { read, total } = markReadEssays(archive);
+		ring.hidden = read === 0;
+		ring.style.setProperty("--progress", String(read / total));
+		ring.textContent = read === total ? "Hela arkivet läst" : `${read} av ${total} lästa`;
+	});
 </script>

@@ -60,7 +60,9 @@ related:
   - "eid-al-fitr-och-eid-al-adha"
   - "aktenskap-i-islam"
 essays:
-  - "forsta-dagen-i-shawwal"
+  - "goliat-var-ocksa-ett-barn"
+  - "eld-mot-en-rost"
+  - "kaffet-infor-ratta"
 ---
 
 **Enligt alla fyra rättsskolorna är det *haram*, förbjudet, att spela och lyssna på musikinstrument.** Undantaget är ramtrumman *daff*, som är tillåten vid bröllop och högtider. Sång utan instrument är i grunden också tillåten, om orden är anständiga. När utbildade sångare framför konstfulla melodier går de lärdas meningar isär.

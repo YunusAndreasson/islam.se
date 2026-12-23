@@ -1,0 +1,98 @@
+---
+// »LÄS VIDARE« under an answer: three picture cards on the canvas, essays and fördjupningar
+// in one row (lib/las-vidare.ts chooses them). Each says which it is on its last line. A
+// row is three or nothing: two cards and a hole say the page ran out.
+import { getCollection } from "astro:content";
+import { getArticles } from "../lib/articles";
+import { requireBySlug } from "../lib/content-refs";
+import { resolveHero } from "../lib/fordjupning";
+import { leadSentences, readingMinutes, swedishQuotes } from "../lib/format";
+import { LAS_VIDARE_ANTAL, lasVidare } from "../lib/las-vidare";
+import { SVAR_BILD } from "../lib/svar";
+import CardList, { type CardItem } from "./CardList.astro";
+import HomeHead from "./HomeHead.astro";
+
+interface Props {
+	id: string;
+	essays: readonly string[];
+}
+
+const { id, essays } = Astro.props;
+const pages = await Promise.all(
+	(await getCollection("fordjupning")).map(async (page) => ({ page, hero: await resolveHero(page) })),
+);
+const borrowed = SVAR_BILD.get(id);
+const chosen = lasVidare(
+	{ id, essays },
+	pages.map(({ page }) => ({ id: page.id, related: page.data.related })),
+	{
+		pictured: new Set(pages.filter(({ hero }) => hero).map(({ page }) => page.id)),
+		shown: borrowed && ("essay" in borrowed ? borrowed.essay : borrowed.fordjupning),
+	},
+);
+
+// A stale slug fails the build: the reader never meets a dead »Läs vidare«.
+const source = { sourceFile: `svar/${id}.md`, field: "essays", dataDir: "data/articles/" };
+const cards: CardItem[] = [
+	...requireBySlug(new Map((await getArticles()).map((a) => [a.slug, a])), chosen.essays, source).map(
+		(article) => ({
+			href: `/${article.slug}/`,
+			title: article.title,
+			description: swedishQuotes(leadSentences(article.description, 110)).replaceAll("*", ""),
+			meta: `Essä · lästid ${article.readingTime} min`,
+			image: { article },
+		}),
+	),
+	...requireBySlug(new Map(pages.map((p) => [p.page.id, p])), chosen.fordjupningar, {
+		sourceFile: "apps/web/src/lib/las-vidare.ts",
+		field: id,
+		dataDir: "data/fordjupning/",
+	}).map(
+		({ page, hero }) => ({
+			href: `/fordjupning/${page.id}/`,
+			title: page.data.term,
+			description: page.data.blurb ?? page.data.description,
+			meta: `Fördjupning · lästid ${readingMinutes(page.body ?? "")} min`,
+			image: hero,
+		}),
+	),
+];
+---
+
+{cards.length === LAS_VIDARE_ANTAL && (
+	<section class="las-vidare" aria-labelledby="las-vidare-rubrik">
+		<HomeHead label="Läs vidare" id="las-vidare-rubrik" href="/essaer/" linkLabel="Alla essäer" />
+		<CardList
+			items={cards}
+			headingLevel={3}
+			compact
+			sizes="(width >= 79rem) 24rem, (width >= 60rem) 30vw, (width >= 40rem) 42vw, 86vw"
+		/>
+	</section>
+)}
+
+<style>
+	/* Out onto the canvas, as an essay's end matter steps out (EssayConnections.astro);
+	   `.reading-shell` round the page is what 100cqi measures. No rule under it: the
+	   related questions open on their own. */
+	.las-vidare {
+		--cover-width: min(var(--art-width), 100cqi - 2 * var(--padding-inline));
+		inline-size: var(--cover-width);
+		margin-inline: calc((100% - var(--cover-width)) / 2);
+		margin-block-start: var(--space-section);
+		padding-block-start: var(--space-group);
+		border-block-start: var(--border-rule);
+	}
+
+	/* Thirds from 60rem; under that one row that scrolls sideways (editorial.css, »A row
+	   of cards«). */
+	.las-vidare :global(.card-list) {
+		margin: 0;
+	}
+
+	@media (width >= 60rem) {
+		.las-vidare :global(.card-list) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

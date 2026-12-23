@@ -54,6 +54,9 @@ related:
   - "islams-syn-pa-kvinnan"
   - "vad-sager-islam-om-hedersmord"
   - "vad-ar-sharia"
+essays:
+  - "lagen-ingen-skrev"
+  - "domaren-utan-svard"
 ---
 
 **Könsstympning av flickor och kvinnor är förbjuden (*harām*) i islam, och Koranen nämner den inte.** Äldre rättslärda godtog ett litet ingrepp på flickor, och de som försvarar seden brukar hänvisa till dem. I dag tar lärda vid bland annat al-Azhar i Kairo avstånd från seden. I Sverige är alla former av könsstympning straffbara.

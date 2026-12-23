@@ -50,6 +50,9 @@ related:
   - "varfor-ater-muslimer-inte-griskott"
   - "vad-ar-halalslakt"
   - "vad-ar-sharia"
+essays:
+  - "kaffet-kom-fran-nattbonen"
+  - "kaffet-infor-ratta"
 ---
 
 **Nej, muslimer får inte dricka alkohol, eftersom Koranen förbjuder det som berusar.** Förbudet gäller också små mängder, och en muslim ska inte heller sälja eller servera alkohol.

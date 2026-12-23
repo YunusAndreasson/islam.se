@@ -1,7 +1,16 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FAKTA_SLUGS } from "./fakta";
-import { answerSection, SVAR_CATEGORIES, svarSeoMetadata } from "./svar";
+import {
+	answerSection,
+	kortSvar,
+	SVAR_BILD,
+	SVAR_CATEGORIES,
+	SVAR_FORDJUPNINGAR,
+	svarIngress,
+	svarSeoMetadata,
+	VANLIGA_FRAGOR,
+} from "./svar";
 
 const ANSWERS = readdirSync(new URL("../../../../data/svar/", import.meta.url))
 	.filter((name) => name.endsWith(".md"))
@@ -27,6 +36,48 @@ describe("svar sections", () => {
 			unlisted,
 			"these answers fall into the trailing »Övriga frågor«: add them to a category in lib/svar.ts",
 		).toEqual([]);
+	});
+});
+
+describe("the question index", () => {
+	const leads = SVAR_CATEGORIES.map((c) => c.lead);
+	const manuscript = (id: string) =>
+		readFileSync(new URL(`../../../../data/svar/${id}.md`, import.meta.url), "utf8");
+	const body = (id: string) => manuscript(id).split(/^---$/m).slice(2).join("---");
+
+	it("opens every theme on one of its own questions", () => {
+		for (const { slug, lead, ids } of SVAR_CATEGORIES) expect(ids, slug).toContain(lead);
+	});
+
+	it("shows no photograph twice", () => {
+		const shown = [...VANLIGA_FRAGOR, ...leads].map((id) => {
+			const bild = SVAR_BILD.get(id ?? "");
+			expect(bild, `${id} stands with a photograph on /svar/ and has none`).toBeDefined();
+			return JSON.stringify(bild);
+		});
+		shown.push(...SVAR_FORDJUPNINGAR.map((fordjupning) => JSON.stringify({ fordjupning })));
+		expect(new Set(shown).size).toBe(shown.length);
+	});
+
+	it("sets a lead question over its answer, in plain prose", () => {
+		for (const id of leads) {
+			const answer = svarIngress(body(id ?? ""));
+			expect(answer.length, id).toBeGreaterThan(120);
+			expect(answer.length, id).toBeLessThan(420);
+			expect(answer, id).not.toMatch(/\*\*|\]\(|^#/);
+		}
+	});
+
+	it("gives every question one line that says something", () => {
+		for (const id of SVAR_CATEGORIES.flatMap((c) => c.ids)) {
+			const description = /^description: "(.*)"$/m.exec(manuscript(id))?.[1];
+			const line = kortSvar(id, (description ?? "").replaceAll('\\"', '"'));
+			expect(line.length, `${id}: »${line}«`).toBeGreaterThan(25);
+			expect(line, `${id} answers with a question`).not.toMatch(/\?$/);
+			expect(line, `${id} describes the page instead of answering`).not.toMatch(
+				/^(?:Så |Vad |Hur |Varför |Varifrån |När kan )/,
+			);
+		}
 	});
 });
 

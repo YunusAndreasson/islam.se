@@ -55,6 +55,9 @@ related:
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-hajj"
   - "trosbekannelsen-shahada"
+essays:
+  - "vintern-ar-den-troendes-var"
+  - "forsta-dagen-i-shawwal"
 ---
 
 **Ramadan är den nionde månaden i den islamiska kalendern och den månad då muslimer fastar. Från gryningen till solnedgången äter och dricker man ingenting.** Fastan, på arabiska *sawm*, är en av islams fem pelare (Sahīh al-Bukhārī 8). År 2027 väntas ramadan infalla mellan den 8 februari och den 8 mars. Kalendern följer månen, och därför kommer ramadan omkring elva dagar tidigare för varje år.
