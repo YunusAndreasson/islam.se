@@ -10,7 +10,7 @@ UMask=0007
 WorkingDirectory=/opt/redaktion/app/apps/redaktion
 Environment=NODE_ENV=production
 Environment=HOME=/opt/redaktion/home
-Environment=PATH=/opt/redaktion/node/bin:/opt/redaktion/bin:/usr/bin:/bin
+Environment=PATH=/opt/redaktion/bin:/opt/redaktion/node/bin:/usr/bin:/bin
 Environment=REDAKTION_DATA=/opt/redaktion/data
 Environment=REDAKTION_ROOT=/opt/redaktion/app
 Environment=REDAKTION_RUNS=/opt/redaktion/runs

@@ -63,4 +63,25 @@ if [ ${#missing[@]} -gt 0 ]; then
 		{ tail -20 /tmp/redaktion-apt.log; exit 1; }
 fi
 
+# Codex runs its commands in a bubblewrap sandbox, and Ubuntu lets no ordinary program make
+# one. The desk gets its own copy of bubblewrap, for its own user only, and AppArmor lets
+# that one file do it. /usr/bin/bwrap keeps Ubuntu's rule.
+if ! cmp -s /usr/bin/bwrap $ROOT/bin/bwrap; then
+	install -m 750 -o root -g redaktion /usr/bin/bwrap $ROOT/bin/bwrap
+fi
+profile=$(mktemp)
+cat >"$profile" <<'PROFILE'
+abi <abi/4.0>,
+include <tunables/global>
+
+profile redaktion-bwrap /opt/redaktion/bin/bwrap flags=(unconfined) {
+	userns,
+}
+PROFILE
+if ! cmp -s "$profile" /etc/apparmor.d/redaktion-bwrap; then
+	install -m 644 "$profile" /etc/apparmor.d/redaktion-bwrap
+	apparmor_parser -r /etc/apparmor.d/redaktion-bwrap
+fi
+rm -f "$profile"
+
 echo "node $($ROOT/node/bin/node -v), claude $($ROOT/bin/claude --version), $(PATH=$ROOT/node/bin:$PATH $ROOT/bin/codex --version)"
