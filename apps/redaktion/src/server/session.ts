@@ -32,8 +32,6 @@ export function sessionCookie(secret: string, now = Date.now()): string {
 	return `${COOKIE}=${until}.${sign(until, secret)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${DAYS * 86_400}`;
 }
 
-export const endSession = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
-
 export function hasSession(cookieHeader: string | null, secret: string, now = Date.now()): boolean {
 	const value = cookieHeader
 		?.split(/;\s*/)

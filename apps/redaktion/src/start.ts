@@ -3,7 +3,15 @@ import { hasSession, lock } from "./server/session.ts";
 
 /** Everything but the login page needs a session: pages, server functions, pictures, status. */
 const session = createMiddleware({ type: "request" }).server(({ request, pathname, next }) => {
-	const door = lock();
+	let door: ReturnType<typeof lock>;
+	try {
+		door = lock();
+	} catch {
+		return new Response(
+			"The desk has no password yet, so it stays closed. Run scripts/redaktion/set-password.sh on the server.\n",
+			{ status: 503, headers: { "content-type": "text/plain; charset=utf-8" } },
+		);
+	}
 	if (!door || pathname === "/login" || hasSession(request.headers.get("cookie"), door.secret))
 		return next();
 	const wantsPage =

@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 
 /** The checkout this code runs from: prompts, checkers and the MCP server. */
 export const appRoot = resolve(process.env.REDAKTION_ROOT ?? join(here, "../../../.."));
-export const promptsDir = join(appRoot, "packages/orchestrator/prompts");
+const promptsDir = join(appRoot, "packages/orchestrator/prompts");
 export const newPrompts = join(promptsDir, "redaktion");
 export const mcpConfig = join(appRoot, ".mcp.json");
 

@@ -59,7 +59,7 @@ export function plainText(markdown: string): PlainText {
 	return { text: chars.join(""), offsets };
 }
 
-export const squeeze = (text: string) => text.replace(/\s+/g, " ").trim();
+const squeeze = (text: string) => text.replace(/\s+/g, " ").trim();
 
 /** The page sets straight quotes as »…« and ’, sign for sign, so positions still agree. */
 const sameQuotes = (text: string) => text.replace(/[»«“”„]/g, '"').replace(/[’‘]/g, "'");

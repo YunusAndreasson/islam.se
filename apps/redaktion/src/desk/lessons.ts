@@ -95,7 +95,7 @@ export interface Replay {
  * Try a coded rule on what has already been said: it must match the passages it came from
  * and spare every passage the owner marked as good.
  */
-export function replayCode(
+function replayCode(
 	pattern: string,
 	sources: Array<Pick<Case, "id" | "quote" | "prefix" | "suffix" | "before">>,
 	good: Array<Pick<Case, "id" | "quote">>,
@@ -258,7 +258,7 @@ export function decideRule(
 	return set({ rule, scope: answer.scope, replay, status: waits ? "waiting" : "active" });
 }
 
-export function cosine(a: Float32Array, b: Float32Array): number {
+function cosine(a: Float32Array, b: Float32Array): number {
 	let dot = 0;
 	let na = 0;
 	let nb = 0;
@@ -274,7 +274,7 @@ export function cosine(a: Float32Array, b: Float32Array): number {
 
 export const toBlob = (v: Float32Array): Buffer =>
 	Buffer.from(v.buffer, v.byteOffset, v.byteLength);
-export const fromBlob = (b: Buffer): Float32Array =>
+const fromBlob = (b: Buffer): Float32Array =>
 	new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer);
 
 /** The stored cases closest to any part of a text, most similar first, one per wording. */

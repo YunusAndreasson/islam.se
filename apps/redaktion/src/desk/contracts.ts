@@ -40,7 +40,7 @@ export const ESSAY_TYPE_LABELS: Record<EssayType, string> = {
 export const STEPS = ["Angle", "Evidence", "Writing", "Reading", "Cover", "Publishing"] as const;
 
 /** Where an idea starts. Never a theme: something that can be opened and read. */
-export const SeedKind = z.enum([
+const SeedKind = z.enum([
 	"passage",
 	"archive",
 	"dataset",
@@ -50,7 +50,6 @@ export const SeedKind = z.enum([
 	"search-query",
 	"open-thread",
 ]);
-export type SeedKind = z.infer<typeof SeedKind>;
 
 const Seed = z.object({
 	kind: SeedKind,
@@ -88,7 +87,7 @@ export const PairVerdict = z.object({
 });
 
 /** vinklar.md: three angles on one approved idea, or a new round after the owner's comment. */
-export const AngleDraft = z.object({
+const AngleDraft = z.object({
 	name: z.string().min(1),
 	claim: z.string().min(1),
 	/** The strongest objection, and who has made it. */
@@ -102,7 +101,6 @@ export const AngleDraft = z.object({
 	/** What this angle leaves out. */
 	leavesOut: z.string().min(1),
 });
-export type AngleDraft = z.infer<typeof AngleDraft>;
 export const AngleRound = z.object({
 	angles: z.array(AngleDraft).min(1).max(4),
 	/** Answers the owner's last comment in one to three English sentences. "" in the first round. */

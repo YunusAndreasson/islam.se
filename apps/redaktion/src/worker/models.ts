@@ -17,7 +17,7 @@ export function raise(error: string | undefined, what: string): never {
 }
 
 /** Inputs as tagged blocks, in the order given. Empty ones are left out. */
-export function tagged(inputs: Record<string, string | undefined>): string {
+function tagged(inputs: Record<string, string | undefined>): string {
 	return Object.entries(inputs)
 		.filter(([, value]) => value?.trim())
 		.map(([tag, value]) => `<${tag}>\n${value?.trim()}\n</${tag}>`)
@@ -28,7 +28,7 @@ export function tagged(inputs: Record<string, string | undefined>): string {
  * JSON Schema both CLIs accept. OpenAI's strict mode refuses length limits, so they are
  * left to zod, which checks the answer anyway.
  */
-export function jsonSchema(schema: z.ZodType): object {
+function jsonSchema(schema: z.ZodType): object {
 	const drop = new Set([
 		"$schema",
 		"minLength",

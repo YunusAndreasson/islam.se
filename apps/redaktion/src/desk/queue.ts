@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, isNull, lte, notInArray, or, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, lte, notInArray, or } from "drizzle-orm";
 import type { Db } from "../db/client.ts";
 import { type JobKind, jobEvents, jobs } from "../db/schema.ts";
 
@@ -44,7 +44,7 @@ export function enqueue(
 
 /** A run of these takes one to three hours. They get a lane of their own, so that a comment
  *  is answered while an essay is being written. */
-export const LONG: JobKind[] = ["evidence", "write", "ideas"];
+const LONG: JobKind[] = ["evidence", "write", "ideas"];
 
 /** Take the next job that may run now, from one lane or from both. */
 export function claim(db: Db, now = Date.now(), lane?: "long" | "short"): Job | undefined {
@@ -132,13 +132,4 @@ export function retry(db: Db, id: number): void {
 		.set({ status: "queued", notBefore: null, finishedAt: null, error: "" })
 		.where(and(eq(jobs.id, id), inArray(jobs.status, ["failed", "waiting"])))
 		.run();
-}
-
-export function counts(db: Db): Record<string, number> {
-	const rows = db
-		.select({ status: jobs.status, n: sql<number>`count(*)` })
-		.from(jobs)
-		.groupBy(jobs.status)
-		.all();
-	return Object.fromEntries(rows.map((r) => [r.status, r.n]));
 }

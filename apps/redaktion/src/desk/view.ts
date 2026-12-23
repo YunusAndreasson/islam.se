@@ -199,7 +199,7 @@ export function todayView(db: Db) {
 	};
 }
 
-export type IdeasView = ReturnType<typeof ideasView>;
+type IdeasView = ReturnType<typeof ideasView>;
 export type IdeaView = IdeasView["board"][number];
 export function ideasView(db: Db) {
 	const of = (...status: Array<(typeof ideas.$inferSelect)["status"]>) =>
@@ -225,7 +225,6 @@ export function ideasView(db: Db) {
 	};
 }
 
-export type EssayView = ReturnType<typeof essayView>;
 export function essayView(db: Db, id: number) {
 	const essay = essayById(db, id);
 	const version = latest(db, id);

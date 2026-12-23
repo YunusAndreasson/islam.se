@@ -8,210 +8,216 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root";
-import { Route as DeskRouteImport } from "./routes/_desk";
-import { Route as DeskEssaysIdRouteImport } from "./routes/_desk.essays.$id";
-import { Route as DeskIdeasRouteImport } from "./routes/_desk.ideas";
-import { Route as DeskIndexRouteImport } from "./routes/_desk.index";
-import { Route as DeskLessonsRouteImport } from "./routes/_desk.lessons";
-import { Route as ApiCoverIdRouteImport } from "./routes/api.cover.$id";
-import { Route as ApiEventsRouteImport } from "./routes/api.events";
-import { Route as LoginRouteImport } from "./routes/login";
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as DeskRouteImport } from './routes/_desk'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as DeskIndexRouteImport } from './routes/_desk.index'
+import { Route as DeskIdeasRouteImport } from './routes/_desk.ideas'
+import { Route as DeskLessonsRouteImport } from './routes/_desk.lessons'
+import { Route as ApiEventsRouteImport } from './routes/api.events'
+import { Route as DeskEssaysIdRouteImport } from './routes/_desk.essays.$id'
+import { Route as ApiCoverIdRouteImport } from './routes/api.cover.$id'
 
 const DeskRoute = DeskRouteImport.update({
-	id: "/_desk",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/_desk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
-	id: "/login",
-	path: "/login",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeskIndexRoute = DeskIndexRouteImport.update({
-	id: "/",
-	path: "/",
-	getParentRoute: () => DeskRoute,
-} as any);
+  id: '/',
+  path: '/',
+  getParentRoute: () => DeskRoute,
+} as any)
 const DeskIdeasRoute = DeskIdeasRouteImport.update({
-	id: "/ideas",
-	path: "/ideas",
-	getParentRoute: () => DeskRoute,
-} as any);
+  id: '/ideas',
+  path: '/ideas',
+  getParentRoute: () => DeskRoute,
+} as any)
 const DeskLessonsRoute = DeskLessonsRouteImport.update({
-	id: "/lessons",
-	path: "/lessons",
-	getParentRoute: () => DeskRoute,
-} as any);
+  id: '/lessons',
+  path: '/lessons',
+  getParentRoute: () => DeskRoute,
+} as any)
 const ApiEventsRoute = ApiEventsRouteImport.update({
-	id: "/api/events",
-	path: "/api/events",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/api/events',
+  path: '/api/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeskEssaysIdRoute = DeskEssaysIdRouteImport.update({
-	id: "/essays/$id",
-	path: "/essays/$id",
-	getParentRoute: () => DeskRoute,
-} as any);
+  id: '/essays/$id',
+  path: '/essays/$id',
+  getParentRoute: () => DeskRoute,
+} as any)
 const ApiCoverIdRoute = ApiCoverIdRouteImport.update({
-	id: "/api/cover/$id",
-	path: "/api/cover/$id",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/api/cover/$id',
+  path: '/api/cover/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-	"/": typeof DeskIndexRoute;
-	"/login": typeof LoginRoute;
-	"/ideas": typeof DeskIdeasRoute;
-	"/lessons": typeof DeskLessonsRoute;
-	"/api/events": typeof ApiEventsRoute;
-	"/essays/$id": typeof DeskEssaysIdRoute;
-	"/api/cover/$id": typeof ApiCoverIdRoute;
+  '/': typeof DeskIndexRoute
+  '/login': typeof LoginRoute
+  '/ideas': typeof DeskIdeasRoute
+  '/lessons': typeof DeskLessonsRoute
+  '/api/events': typeof ApiEventsRoute
+  '/essays/$id': typeof DeskEssaysIdRoute
+  '/api/cover/$id': typeof ApiCoverIdRoute
 }
 export interface FileRoutesByTo {
-	"/login": typeof LoginRoute;
-	"/ideas": typeof DeskIdeasRoute;
-	"/lessons": typeof DeskLessonsRoute;
-	"/api/events": typeof ApiEventsRoute;
-	"/": typeof DeskIndexRoute;
-	"/essays/$id": typeof DeskEssaysIdRoute;
-	"/api/cover/$id": typeof ApiCoverIdRoute;
+  '/login': typeof LoginRoute
+  '/ideas': typeof DeskIdeasRoute
+  '/lessons': typeof DeskLessonsRoute
+  '/api/events': typeof ApiEventsRoute
+  '/': typeof DeskIndexRoute
+  '/essays/$id': typeof DeskEssaysIdRoute
+  '/api/cover/$id': typeof ApiCoverIdRoute
 }
 export interface FileRoutesById {
-	__root__: typeof rootRouteImport;
-	"/_desk": typeof DeskRouteWithChildren;
-	"/login": typeof LoginRoute;
-	"/_desk/ideas": typeof DeskIdeasRoute;
-	"/_desk/lessons": typeof DeskLessonsRoute;
-	"/api/events": typeof ApiEventsRoute;
-	"/_desk/": typeof DeskIndexRoute;
-	"/_desk/essays/$id": typeof DeskEssaysIdRoute;
-	"/api/cover/$id": typeof ApiCoverIdRoute;
+  __root__: typeof rootRouteImport
+  '/_desk': typeof DeskRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_desk/ideas': typeof DeskIdeasRoute
+  '/_desk/lessons': typeof DeskLessonsRoute
+  '/api/events': typeof ApiEventsRoute
+  '/_desk/': typeof DeskIndexRoute
+  '/_desk/essays/$id': typeof DeskEssaysIdRoute
+  '/api/cover/$id': typeof ApiCoverIdRoute
 }
 export interface FileRouteTypes {
-	fileRoutesByFullPath: FileRoutesByFullPath;
-	fullPaths:
-		| "/"
-		| "/login"
-		| "/ideas"
-		| "/lessons"
-		| "/api/events"
-		| "/essays/$id"
-		| "/api/cover/$id";
-	fileRoutesByTo: FileRoutesByTo;
-	to: "/login" | "/ideas" | "/lessons" | "/api/events" | "/" | "/essays/$id" | "/api/cover/$id";
-	id:
-		| "__root__"
-		| "/_desk"
-		| "/login"
-		| "/_desk/ideas"
-		| "/_desk/lessons"
-		| "/api/events"
-		| "/_desk/"
-		| "/_desk/essays/$id"
-		| "/api/cover/$id";
-	fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/ideas'
+    | '/lessons'
+    | '/api/events'
+    | '/essays/$id'
+    | '/api/cover/$id'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/login'
+    | '/ideas'
+    | '/lessons'
+    | '/api/events'
+    | '/'
+    | '/essays/$id'
+    | '/api/cover/$id'
+  id:
+    | '__root__'
+    | '/_desk'
+    | '/login'
+    | '/_desk/ideas'
+    | '/_desk/lessons'
+    | '/api/events'
+    | '/_desk/'
+    | '/_desk/essays/$id'
+    | '/api/cover/$id'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-	DeskRoute: typeof DeskRouteWithChildren;
-	LoginRoute: typeof LoginRoute;
-	ApiEventsRoute: typeof ApiEventsRoute;
-	ApiCoverIdRoute: typeof ApiCoverIdRoute;
+  DeskRoute: typeof DeskRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  ApiEventsRoute: typeof ApiEventsRoute
+  ApiCoverIdRoute: typeof ApiCoverIdRoute
 }
 
-declare module "@tanstack/react-router" {
-	interface FileRoutesByPath {
-		"/_desk": {
-			id: "/_desk";
-			path: "";
-			fullPath: "/";
-			preLoaderRoute: typeof DeskRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/login": {
-			id: "/login";
-			path: "/login";
-			fullPath: "/login";
-			preLoaderRoute: typeof LoginRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/_desk/": {
-			id: "/_desk/";
-			path: "/";
-			fullPath: "/";
-			preLoaderRoute: typeof DeskIndexRouteImport;
-			parentRoute: typeof DeskRoute;
-		};
-		"/_desk/ideas": {
-			id: "/_desk/ideas";
-			path: "/ideas";
-			fullPath: "/ideas";
-			preLoaderRoute: typeof DeskIdeasRouteImport;
-			parentRoute: typeof DeskRoute;
-		};
-		"/_desk/lessons": {
-			id: "/_desk/lessons";
-			path: "/lessons";
-			fullPath: "/lessons";
-			preLoaderRoute: typeof DeskLessonsRouteImport;
-			parentRoute: typeof DeskRoute;
-		};
-		"/api/events": {
-			id: "/api/events";
-			path: "/api/events";
-			fullPath: "/api/events";
-			preLoaderRoute: typeof ApiEventsRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/_desk/essays/$id": {
-			id: "/_desk/essays/$id";
-			path: "/essays/$id";
-			fullPath: "/essays/$id";
-			preLoaderRoute: typeof DeskEssaysIdRouteImport;
-			parentRoute: typeof DeskRoute;
-		};
-		"/api/cover/$id": {
-			id: "/api/cover/$id";
-			path: "/api/cover/$id";
-			fullPath: "/api/cover/$id";
-			preLoaderRoute: typeof ApiCoverIdRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-	}
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/_desk': {
+      id: '/_desk'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof DeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_desk/': {
+      id: '/_desk/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof DeskIndexRouteImport
+      parentRoute: typeof DeskRoute
+    }
+    '/_desk/ideas': {
+      id: '/_desk/ideas'
+      path: '/ideas'
+      fullPath: '/ideas'
+      preLoaderRoute: typeof DeskIdeasRouteImport
+      parentRoute: typeof DeskRoute
+    }
+    '/_desk/lessons': {
+      id: '/_desk/lessons'
+      path: '/lessons'
+      fullPath: '/lessons'
+      preLoaderRoute: typeof DeskLessonsRouteImport
+      parentRoute: typeof DeskRoute
+    }
+    '/api/events': {
+      id: '/api/events'
+      path: '/api/events'
+      fullPath: '/api/events'
+      preLoaderRoute: typeof ApiEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_desk/essays/$id': {
+      id: '/_desk/essays/$id'
+      path: '/essays/$id'
+      fullPath: '/essays/$id'
+      preLoaderRoute: typeof DeskEssaysIdRouteImport
+      parentRoute: typeof DeskRoute
+    }
+    '/api/cover/$id': {
+      id: '/api/cover/$id'
+      path: '/api/cover/$id'
+      fullPath: '/api/cover/$id'
+      preLoaderRoute: typeof ApiCoverIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
 }
 
 interface DeskRouteChildren {
-	DeskIdeasRoute: typeof DeskIdeasRoute;
-	DeskLessonsRoute: typeof DeskLessonsRoute;
-	DeskIndexRoute: typeof DeskIndexRoute;
-	DeskEssaysIdRoute: typeof DeskEssaysIdRoute;
+  DeskIdeasRoute: typeof DeskIdeasRoute
+  DeskLessonsRoute: typeof DeskLessonsRoute
+  DeskIndexRoute: typeof DeskIndexRoute
+  DeskEssaysIdRoute: typeof DeskEssaysIdRoute
 }
 
 const DeskRouteChildren: DeskRouteChildren = {
-	DeskIdeasRoute: DeskIdeasRoute,
-	DeskLessonsRoute: DeskLessonsRoute,
-	DeskIndexRoute: DeskIndexRoute,
-	DeskEssaysIdRoute: DeskEssaysIdRoute,
-};
+  DeskIdeasRoute: DeskIdeasRoute,
+  DeskLessonsRoute: DeskLessonsRoute,
+  DeskIndexRoute: DeskIndexRoute,
+  DeskEssaysIdRoute: DeskEssaysIdRoute,
+}
 
-const DeskRouteWithChildren = DeskRoute._addFileChildren(DeskRouteChildren);
+const DeskRouteWithChildren = DeskRoute._addFileChildren(DeskRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-	DeskRoute: DeskRouteWithChildren,
-	LoginRoute: LoginRoute,
-	ApiEventsRoute: ApiEventsRoute,
-	ApiCoverIdRoute: ApiCoverIdRoute,
-};
+  DeskRoute: DeskRouteWithChildren,
+  LoginRoute: LoginRoute,
+  ApiEventsRoute: ApiEventsRoute,
+  ApiCoverIdRoute: ApiCoverIdRoute,
+}
 export const routeTree = rootRouteImport
-	._addFileChildren(rootRouteChildren)
-	._addFileTypes<FileRouteTypes>();
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from "./router.tsx";
-import type { startInstance } from "./start.ts";
-
-declare module "@tanstack/react-start" {
-	interface Register {
-		ssr: true;
-		router: Awaited<ReturnType<typeof getRouter>>;
-		config: Awaited<ReturnType<typeof startInstance.getOptions>>;
-	}
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
 }

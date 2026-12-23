@@ -21,7 +21,7 @@ interface Passage {
  * Passages drawn by book and not by page, so that a thirty-volume work has the same chance
  * as a short treatise.
  */
-export function randomPassages(count: number, languages: string[]): string[] {
+function randomPassages(count: number, languages: string[]): string[] {
 	const path = join(appRoot, "data/books.db");
 	if (!existsSync(path)) return [];
 	const books = new Database(path, { readonly: true });

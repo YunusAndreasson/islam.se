@@ -75,7 +75,8 @@ async function work(job: Job): Promise<void> {
 
 async function lane(name: "long" | "short"): Promise<void> {
 	while (!stopping) {
-		const wait = building() || (name === "long" && nightBuildNear(Date.now()));
+		const night = Boolean(process.env.REDAKTION_BUILD_UNIT) && nightBuildNear(Date.now());
+		const wait = building() || (name === "long" && night);
 		const job = wait ? undefined : claim(db, Date.now(), name);
 		if (!job) {
 			await sleep(3000);

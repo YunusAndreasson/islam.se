@@ -25,7 +25,7 @@ export interface ArticleParts {
 }
 
 /** Running words as ArticlePublisher counts them: no notes, fences, marks or link addresses. */
-export function countWords(body: string): number {
+function countWords(body: string): number {
 	return (
 		body
 			.replace(/```[\s\S]*?```/g, "")
@@ -51,7 +51,7 @@ export function slugify(title: string): string {
 }
 
 /** Straight quotes in a frontmatter string never meet the site's typography, so set »…« here. */
-export const swedishQuotes = (text: string) => text.replace(/["“”]([^"“”]*)["“”]/g, "»$1«");
+const swedishQuotes = (text: string) => text.replace(/["“”]([^"“”]*)["“”]/g, "»$1«");
 
 export function buildArticle(parts: ArticleParts): string {
 	const field = (key: string, value: string) => `${key}: ${JSON.stringify(value)}`;

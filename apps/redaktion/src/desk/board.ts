@@ -17,7 +17,7 @@ export interface Contender {
 
 export type Rng = () => number;
 
-export function shuffle<T>(items: T[], rng: Rng = Math.random): T[] {
+function shuffle<T>(items: T[], rng: Rng = Math.random): T[] {
 	const out = [...items];
 	for (let i = out.length - 1; i > 0; i--) {
 		const j = Math.floor(rng() * (i + 1));
@@ -35,7 +35,7 @@ export function pairs<T>(items: T[], rng: Rng = Math.random): Array<[T, T]> {
 }
 
 /** A win counts one, a split half, over the pairs it was in. */
-export const strength = (c: Contender) =>
+const strength = (c: Contender) =>
 	(c.wins + c.splits / 2 + 0.5) / (c.wins + c.losses + c.splits + 1);
 
 export function ranked<T extends Contender>(items: T[]): T[] {

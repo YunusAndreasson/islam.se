@@ -19,6 +19,12 @@
 		"apps/mcp-articles": {
 			"project": ["src/**/*.ts", "scripts/**/*.ts"]
 		},
+		"apps/redaktion": {
+			"entry": ["src/{router,start}.{ts,tsx}!", "src/routes/**/*.{ts,tsx}!"],
+			"project": ["src/**/*.{ts,tsx}"],
+			"ignoreDependencies": ["@fontsource-variable/schibsted-grotesk"],
+			"ignoreBinaries": ["codex"]
+		},
 		"apps/web": {
 			"entry": ["functions/api/{rattelse,moske-rattelse}.js!", "scripts/*.{ts,mjs}"],
 			"project": [
