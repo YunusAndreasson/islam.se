@@ -16,6 +16,17 @@ describe("absoluteSiteLinks", () => {
 		);
 	});
 
+	it("spells out a picture's files, every size of them", () => {
+		expect(
+			absoluteSiteLinks(
+				'<img alt="Karta" src="/_astro/a.webp" srcset="/_astro/a1.webp 480w, /_astro/a2.webp 720w">',
+				"https://islam.se",
+			),
+		).toBe(
+			'<img alt="Karta" src="https://islam.se/_astro/a.webp" srcset="https://islam.se/_astro/a1.webp 480w, https://islam.se/_astro/a2.webp 720w">',
+		);
+	});
+
 	it("leaves outside links, protocol-relative links and note anchors as they are", () => {
 		const html =
 			'<a href="https://www.svt.se/kultur/x">SVT</a> <a href="//cdn.example/x">x</a> <a id="fnref-1" href="#fn-1">1</a>';

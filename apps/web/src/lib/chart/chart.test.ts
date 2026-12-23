@@ -228,6 +228,19 @@ describe("rendering", () => {
 		});
 	}
 
+	it("draws line and slope a second time for the phone, on the web only", () => {
+		for (const type of ["line", "slope"] as const) {
+			const web = renderChartMarkup(specFor(type), "web");
+			expect(web.match(/<svg/g)).toHaveLength(2);
+			expect(web).toMatch(/class="chart-svg is-phone" viewBox="0 0 350 /);
+			expect(renderChartMarkup(specFor(type), "print").match(/<svg/g)).toHaveLength(1);
+		}
+		// The slope's right end, dot and number, stays inside the narrow drawing.
+		const phone = renderChartMarkup(specFor("slope")).split("is-phone")[1] ?? "";
+		const xs = [...phone.matchAll(/ (?:x|cx|x2)="([\d.]+)"/g)].map((m) => Number(m[1]));
+		expect(Math.max(...xs)).toBeLessThan(350 - 24);
+	});
+
 	it("never draws a mark past the plot", () => {
 		const spec = parseChartSpec("type: bars\nsource: X\ndata:\n  A: 10\n  B: 100\n");
 		const widths = [...renderChartMarkup(spec).matchAll(/width:([\d.]+)%/g)].map((m) =>

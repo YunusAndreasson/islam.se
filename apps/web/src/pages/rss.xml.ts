@@ -5,6 +5,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { getArticles } from "../lib/articles";
 import { absoluteSiteLinks, siteOrigin } from "../lib/config";
 import { stripSidenotes } from "../lib/sidenotes";
+import { stripPhoneDrawings } from "../plugins/rehype-photo-figure";
 import { stripPullQuote } from "../plugins/rehype-pull-quote";
 
 export async function GET(context: APIContext) {
@@ -23,8 +24,12 @@ export async function GET(context: APIContext) {
 				link: `/${article.slug}/`,
 				// Without the strips a feed reader gets every note twice — the margin copy
 				// mid-sentence and the original at the foot — and the pull quote's sentence
-				// twice, because nothing outside the essay stylesheet hides the copies.
-				content: absoluteSiteLinks(stripPullQuote(stripSidenotes(html)), origin),
+				// twice, because nothing outside the essay stylesheet hides the copies. The phone's
+				// drawing of a plate or a chart is a third such copy.
+				content: absoluteSiteLinks(
+					stripPhoneDrawings(stripPullQuote(stripSidenotes(html))),
+					origin,
+				),
 			};
 		}),
 	);

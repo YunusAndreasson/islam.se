@@ -29,6 +29,18 @@
 		block-size: auto;
 	}
 
+	/* The markup asks for »Literata« by name, which is right in the EPUB and the PDF. On the
+	   web the build gives the family a name of its own, and the labels fell back to Times. */
+	.chart-svg text {
+		font-family: var(--font-body);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+
+	/* Two drawings of the same chart: this one is for the narrow phone, below. */
+	.chart-svg.is-phone {
+		display: none;
+	}
+
 	/* SVG text does not reflow, so below a floor the chart scrolls inside its own box
 	   rather than shrinking its labels into illegibility. The PAGE never scrolls
 	   sideways — only this container does, and only on a narrow phone. */
@@ -535,8 +547,22 @@
 	   label and value on top, the full-width track beneath. Nothing rotates, nothing
 	   scrolls sideways, and the labels stay real wrapping text. */
 	@media (width <= 30rem) {
-		/* Thin the axis out and hand the series names to the legend: at this width the
-		   chart is already scrolling, and a crowded axis is worse than a sparse one. */
+		/* The phone drawing takes over, whole and unscrolled. */
+		.chart--line .chart-svg,
+		.chart--slope .chart-svg {
+			min-inline-size: 0;
+		}
+
+		.chart-svg:has(~ .is-phone) {
+			display: none;
+		}
+
+		.chart-svg.is-phone {
+			display: block;
+		}
+
+		/* Thin the axis out and hand the series names to the legend: a crowded axis is
+		   worse than a sparse one. */
 		.chart-tick.is-minor,
 		.chart-endlabel {
 			display: none;

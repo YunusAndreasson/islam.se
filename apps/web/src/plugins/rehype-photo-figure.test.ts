@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rehypePhotoFigure } from "./rehype-photo-figure";
+import { rehypePhotoFigure, stripPhoneDrawings } from "./rehype-photo-figure";
 
 // Minimal hAST builders — the plugin only reads type/tagName/properties/children.
 // biome-ignore lint/suspicious/noExplicitAny: hand-built hAST, not the full hast types
@@ -40,6 +40,35 @@ describe("rehypePhotoFigure", () => {
 		const figure = run(root(el("p", img()))).children[0];
 		expect(figure.tagName).toBe("figure");
 		expect(figure.children).toHaveLength(1);
+	});
+
+	it("sets a plate's phone drawing beside the wide one, and tells Astro of it", () => {
+		const src = "../../apps/web/src/assets/images/egna/karta.webp";
+		const plate = img("Bildtext.");
+		plate.properties.src = src;
+		const photo = img("Bildtext.");
+		photo.properties.src = "../../apps/web/src/assets/images/inline/foto.webp";
+		const tree = root(el("p", plate), el("p", photo));
+		const page = { data: { astro: { localImagePaths: [src] } } };
+		rehypePhotoFigure({ hasPhoneDrawing: () => true })(tree, page);
+		const [wide, phone, caption] = tree.children[0].children;
+		expect(wide.properties.className).toEqual(["is-wide"]);
+		expect(phone.properties.className).toEqual(["is-phone"]);
+		expect(phone.properties.src).toBe(src.replace(".webp", "-telefon.webp"));
+		expect(phone.properties.alt).toBe(wide.properties.alt);
+		expect(caption.tagName).toBe("figcaption");
+		expect(page.data.astro.localImagePaths).toEqual([src, phone.properties.src]);
+		// A photograph carries no labels and has one file.
+		expect(tree.children[1].children).toHaveLength(2);
+	});
+
+	it("leaves one drawing of each for a reader without the site's stylesheet", () => {
+		const wide = '<img class="is-wide" alt="Karta" src="/a.webp">';
+		const chart = '<svg class="chart-svg" viewBox="0 0 640 300"><path d="M0 0"/></svg>';
+		const html =
+			`<figure>${wide}<img class="is-phone" alt="Karta" src="/b.webp"></figure>` +
+			`<div>${chart}<svg class="chart-svg is-phone" viewBox="0 0 350 260"><path d="M0 0"/></svg></div>`;
+		expect(stripPhoneDrawings(html)).toBe(`<figure>${wide}</figure><div>${chart}</div>`);
 	});
 
 	// An image inside a sentence must stay in the sentence: a <figure> cannot live inside

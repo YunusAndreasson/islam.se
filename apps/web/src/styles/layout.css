@@ -2712,6 +2712,22 @@
 		border-radius: var(--radius-xs);
 	}
 
+	/* A labelled plate comes in two drawings (rehype-photo-figure.ts): the wide one, and
+	   one laid out for a phone with its labels at reading size. */
+	.prose-figure img.is-phone {
+		display: none;
+	}
+
+	@media (width <= 30rem) {
+		.prose-figure img.is-wide {
+			display: none;
+		}
+
+		.prose-figure img.is-phone {
+			display: block;
+		}
+	}
+
 	/* AN UPRIGHT IN TWO THIRDS OF THE COLUMN, its caption beside it at its foot, as a
 	   plate is labelled in a catalogue (2026-11-07; rehype-photo-figure.ts marks it). Across
 	   the whole measure a portrait stood 806px tall and a manuscript leaf 1 060px, a
