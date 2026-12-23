@@ -1,5 +1,5 @@
 import { useRouter } from "@tanstack/react-router";
-import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { Fragment, type ReactNode, useCallback, useEffect, useState } from "react";
 import type { Answer } from "../server/desk.ts";
 
 /** Run a change, show what the desk says if it refuses, and load the page's data again. */
@@ -90,6 +90,22 @@ export const clock = (at: string | null) =>
 				timeZone: "Europe/Stockholm",
 			})
 		: "";
+
+/** Text with its web addresses as short links. Percent-encoded Arabic runs over a whole card. */
+export const Linked = ({ text }: { text: string }) =>
+	text.split(/(https?:\/\/[^\s»«]+)/).map((part, i) => {
+		if (i % 2 === 0) return part;
+		const url = part.replace(/[.,;:)]+$/, "");
+		return (
+			// biome-ignore lint/suspicious/noArrayIndexKey: the text never changes under us.
+			<Fragment key={i}>
+				<a href={url} target="_blank" rel="noreferrer">
+					{URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, "") : url}
+				</a>
+				{part.slice(url.length)}
+			</Fragment>
+		);
+	});
 
 export const EssayLinks = ({ to }: { to: Array<{ slug: string; how: string }> }) => (
 	<ul className="plain">

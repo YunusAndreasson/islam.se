@@ -16,7 +16,7 @@ import {
 	publish,
 	saveDetails,
 } from "../server/desk.ts";
-import { EssayLinks, Problem, useAct } from "./ui.tsx";
+import { EssayLinks, Linked, Problem, useAct } from "./ui.tsx";
 
 type Props = { essay: EssayPage };
 
@@ -33,7 +33,7 @@ export function Angles({ essay }: Props) {
 				<section className="from-idea">
 					<p className="claim">{essay.idea.claim}</p>
 					<p className="quiet">
-						Starts from: {essay.idea.seedText}{" "}
+						{essay.idea.seedText !== essay.idea.claim && `Starts from: ${essay.idea.seedText} `}
 						{essay.idea.standing && `In the tradition: ${essay.idea.standing}`}
 					</p>
 				</section>
@@ -84,7 +84,9 @@ function Angle({
 				<dd>
 					<ul className="plain">
 						{angle.sources.map((s) => (
-							<li key={s}>{s}</li>
+							<li key={s}>
+								<Linked text={s} />
+							</li>
 						))}
 					</ul>
 				</dd>
@@ -240,7 +242,10 @@ export function Evidence({ essay }: Props) {
 				<ul className="finds">
 					{page.finds.map((f) => (
 						<li key={f.what}>
-							<strong>{f.what}</strong> {f.why} <span className="quiet">{f.source}</span>
+							<strong>{f.what}</strong> {f.why}{" "}
+							<span className="quiet">
+								<Linked text={f.source} />
+							</span>
 						</li>
 					))}
 				</ul>

@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { Job } from "../components/jobs.tsx";
-import { EssayLinks, Problem, useAct } from "../components/ui.tsx";
+import { EssayLinks, Linked, Problem, useAct } from "../components/ui.tsx";
 import { ESSAY_TYPE_LABELS, ESSAY_TYPES, EssayType } from "../desk/contracts.ts";
 import type { IdeaView } from "../desk/view.ts";
 import { answerIdea, fetchIdeas, moreIdeas, ownIdea } from "../server/desk.ts";
@@ -85,7 +85,10 @@ function Idea({ idea }: { idea: IdeaView }) {
 			<dl>
 				<dt>Starts from</dt>
 				<dd>
-					{idea.seedText} <Where at={idea.seedWhere} />
+					{idea.seedText}{" "}
+					<span className="quiet">
+						(<Linked text={idea.seedWhere} />)
+					</span>
 				</dd>
 				<dt>What is new</dt>
 				<dd>{idea.whyNew}</dd>
@@ -130,15 +133,6 @@ function Idea({ idea }: { idea: IdeaView }) {
 		</article>
 	);
 }
-
-const Where = ({ at }: { at: string }) =>
-	/^https?:\/\//.test(at) ? (
-		<a href={at} target="_blank" rel="noreferrer">
-			{new URL(at).hostname.replace(/^www\./, "")}
-		</a>
-	) : (
-		<span className="quiet">({at})</span>
-	);
 
 function Reserve({ idea }: { idea: IdeaView }) {
 	const { run, busy } = useAct();

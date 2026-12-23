@@ -60,7 +60,7 @@ import { runChecks } from "./checks.ts";
 import { makeCover } from "./cover.ts";
 import { askAstra, askClaude, inParallel, raise, UsageLimit } from "./models.ts";
 import { articlesDir, newPrompts, runsDir } from "./paths.ts";
-import { directions, essayIndex, essaysInFull } from "./seeds.ts";
+import { type Direction, directions, essayIndex, essaysInFull } from "./seeds.ts";
 
 type Essay = typeof essays.$inferSelect;
 type Step = (db: Db, job: Job) => Promise<void>;
@@ -148,27 +148,36 @@ const proposeIdeas: Step = async (db, job) => {
 			.all()
 			.map((r) => r.d),
 	);
+	const search = async (d: Direction): Promise<void> => {
+		const ask = {
+			what: `Ideas (${d.key})`,
+			prompt: "ideer.md",
+			inputs: { direction: d.brief, seeds: d.seeds(), ...shared },
+			schema: IdeaBatch,
+		};
+		const found =
+			d.by === "astra"
+				? await askAstra({ ...ask, effort: "high" })
+				: await askClaude({ ...ask, tools: RESEARCH_ALLOWED_TOOLS, timeout: 40 * 60_000 });
+		db.transaction(() => {
+			for (const i of found.ideas)
+				db.insert(ideas)
+					.values(ideaRow(i, batch, d.key))
+					.run();
+		});
+	};
 	await inParallel(
 		directions().filter((d) => !done.has(d.key)),
 		2,
 		async (d) => {
 			note(db, job.id, "Finding ideas", d.key);
-			const ask = {
-				what: `Ideas (${d.key})`,
-				prompt: "ideer.md",
-				inputs: { direction: d.brief, seeds: d.seeds(), ...shared },
-				schema: IdeaBatch,
-			};
-			const found =
-				d.by === "astra"
-					? await askAstra({ ...ask, effort: "high" })
-					: await askClaude({ ...ask, tools: RESEARCH_ALLOWED_TOOLS, timeout: 40 * 60_000 });
-			db.transaction(() => {
-				for (const i of found.ideas)
-					db.insert(ideas)
-						.values(ideaRow(i, batch, d.key))
-						.run();
-			});
+			try {
+				await search(d);
+			} catch (error) {
+				if (error instanceof UsageLimit) throw error;
+				// One direction that fails costs its eight ideas, not the other thirty.
+				note(db, job.id, "One direction failed", `${d.key}: ${error}`);
+			}
 		},
 	);
 
@@ -177,6 +186,7 @@ const proposeIdeas: Step = async (db, job) => {
 		.from(ideas)
 		.where(and(eq(ideas.batch, batch), eq(ideas.status, "unranked")))
 		.all();
+	if (field.length === 0) throw new Error("No direction gave any ideas. The log says why.");
 	const rounds = 3;
 	for (let round = 1; round <= rounds && field.length > 6; round++) {
 		note(db, job.id, "Comparing ideas", `Round ${round} of ${rounds}, ${field.length} ideas`);

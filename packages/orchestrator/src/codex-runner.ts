@@ -44,7 +44,9 @@ function diagnostic(stderr: string, code: number | null) {
 		return "Codex model unavailable. Check --codex-model and account access.";
 	if (/429|usage limit|rate limit/i.test(tail)) return "Codex rate or usage limit reached";
 	if (/invalid.*schema/i.test(tail)) return "Codex rejected the output schema";
-	return `Codex exited with code ${code}. Check codex login status and CLI configuration.`;
+	// The CLI's own errors stand on lines of their own; the prompt never starts one like this.
+	const said = /^(?:Error|error|ERROR): (.{1,200})/m.exec(tail)?.[1];
+	return `Codex exited with code ${code}. ${said ?? "Check codex login status and CLI configuration."}`;
 }
 
 export function digest(value: unknown) {
@@ -110,6 +112,9 @@ export async function runCodex<T>(input: CodexRequest<T>): Promise<CodexResult<T
 		"--ephemeral",
 		"--ignore-user-config",
 		"--ignore-rules",
+		// Read-only, so there is nothing for a repository to protect, and the essay desk runs
+		// it in an empty folder.
+		"--skip-git-repo-check",
 		"--sandbox",
 		"read-only",
 		"--cd",
