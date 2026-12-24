@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getBernstromRange, getQuote, type ModelTier, resolveSurahNumber } from "@islam-se/quotes";
@@ -219,6 +219,49 @@ export function isDatabaseQuoteId(id: string): boolean {
  * `datasetChecks: []` and every dataset was dropped before the figures stage (»Sorgen vid
  * Nilen« lost four: SCB, Kvartal, SVT, Järva).
  */
+/**
+ * What the fact-checker is told when it reads the same research a second time. Without it
+ * every re-check began from nothing: a quarter of an hour on claims already confirmed, and
+ * the score measured how much new material the correction had brought in (7.4, then 6.7, on
+ * the desk's first trial) instead of whether the faults were gone.
+ */
+export function recheckBlock(
+	before: ResearchOutput,
+	now: ResearchOutput,
+	findings: FactCheckOutput,
+): string {
+	const items = (r: ResearchOutput) => [
+		...r.quranReferences.map((x) => [`Quran ${x.verseKey ?? `${x.surah} ${x.ayah}`}`, x.text]),
+		...r.quotes.map((x) => [`${x.id} (${x.author})`, `${x.text} ${x.textSv ?? ""}`]),
+		...r.bookPassages.map((x) => [`Passage ${x.id} (${x.author}, ${x.bookTitle})`, x.text]),
+		...r.sources.flatMap((x) => x.keyFindings.map((finding) => [x.title, finding])),
+		...(r.datasets ?? []).map((x) => [x.id, `${x.question}: ${JSON.stringify(x.rows)}`]),
+		["The developed angle", r.summary],
+	];
+	const old = new Set(items(before).map(([, text]) => text));
+	const changed = items(now)
+		.filter(([, text]) => !old.has(text))
+		.map(([name, text]) => `- ${name}: ${text}`);
+	return `
+
+<earlier_check>
+You have checked this research once, and it has been corrected since then.
+
+Flagged then. See for each one whether it is now right or gone:
+${(findings.unverifiedClaims ?? []).map((c) => `- ${c.claim}\n  PROBLEM: ${c.reason}`).join("\n") || "(nothing)"}
+
+Confirmed then:
+${findings.verifiedClaims.map((c) => `- ${c.claim}${c.notes ? `\n  NOTES: ${c.notes}` : ""}`).join("\n") || "(nothing)"}
+
+New or reworded since then. Nobody has checked these, so this is where the work is:
+${changed.join("\n") || "(nothing)"}
+
+What was confirmed and has not changed stands. Open it again only when something you read now makes you doubt it. If you do find a fault in the old material, report it like any other. Material the correction took from your own findings, with the source you gave, needs only a look to see that it was copied right.
+
+Score the research as it stands now. In \`verifiedClaims\`, carry over the confirmed claims that still stand, with their notes: the author sees only this answer and cites from the notes.
+</earlier_check>`;
+}
+
 export function formatResearchForFactCheck(research: ResearchOutput): string {
 	const sections: string[] = [];
 
@@ -781,6 +824,14 @@ const GROUND_FORMULA = /^(det är|den som|det vet|som när|så ser det ut)\b/i;
 function vetMisspelling(patch: TextPatch): string | undefined {
 	const bad = newMisspellings(patch.original, patch.replacement);
 	return bad && bad.length > 0 ? `introduces unknown word(s): ${bad.join(", ")}` : undefined;
+}
+
+function isNewer(file: string, than: string): boolean {
+	try {
+		return statSync(file).mtimeMs > statSync(than).mtimeMs;
+	} catch {
+		return false;
+	}
 }
 
 /** A numeric score never overrides the fact-checker's explicit safety verdict. */
@@ -1728,7 +1779,10 @@ IMPORTANT WebFetch limitations:
 	/**
 	 * Run the fact-checking stage
 	 */
-	async runFactCheck(research: ResearchOutput): Promise<StageResult<FactCheckOutput>> {
+	async runFactCheck(
+		research: ResearchOutput,
+		earlier?: { checked: ResearchOutput; findings: FactCheckOutput },
+	): Promise<StageResult<FactCheckOutput>> {
 		// Build domain reputation context for source credibility assessment
 		const sourceUrls = (research.sources || []).map((s) => s.url);
 		const reputation = formatDomainReputation(loadDomainTracker(), sourceUrls);
@@ -1745,7 +1799,7 @@ Score what you find, on the scoring guide — not toward the pass mark:
 - In verifiedClaims, put in \`notes\` what the author will need to cite: the exact wording you confirmed, edition and number, volume:page, the URL you read. The author sees these notes; nobody else will find them again
 - Recommendations and missing perspectives must respect the house rules and any hard requirements below: never recommend shia, sufi or modernist "balance", or material a requirement excludes. If a requirement leaves a factual risk, name the risk instead
 - WebFetch cannot read PDFs (.pdf) or JS-rendered sites (litteraturbanken.se)${this.briefingNote()}
-</review_guidance>${reputation}${this.houseRules()}${this.requirementsBlock()}`;
+</review_guidance>${earlier ? recheckBlock(earlier.checked, research, earlier.findings) : ""}${reputation}${this.houseRules()}${this.requirementsBlock()}`;
 
 		const mcpConfigPath = join(__dirname, "../../..", ".mcp.json");
 		const result = await this.executeClaudeStage<FactCheckOutput>({
@@ -3100,9 +3154,23 @@ ${JSON.stringify(opts.independent.findings)}
 			});
 		} else {
 			this.options.onStageChange?.({ stage: "factCheck", status: "running" });
-			factCheckResult = await this.runFactCheck(researchResult.data);
-			if (factCheckResult.data) {
-				saveOutput(outputDir, "fact-check.json", factCheckResult.data);
+			// A run resumed after a failed gate has its findings already. They are about this
+			// research only if the file is the newer of the two: a run cut off between the
+			// correction and its re-check leaves findings about the text before it.
+			const findings =
+				cachedFactCheck &&
+				FactCheckOutputSchema.safeParse(cachedFactCheck).success &&
+				isNewer(join(outputDir, "fact-check.json"), join(outputDir, "research.json"))
+					? cachedFactCheck
+					: null;
+			if (findings) {
+				this.logger.log("🔍 Stage 2: Quality Review — correcting what the last check flagged");
+				factCheckResult = { success: true, data: findings, duration: 0 };
+			} else {
+				factCheckResult = await this.runFactCheck(researchResult.data);
+				if (factCheckResult.data) {
+					saveOutput(outputDir, "fact-check.json", factCheckResult.data);
+				}
 			}
 
 			// verdict "revise" means specific, fixable claims — not fabrication or
@@ -3131,12 +3199,16 @@ ${JSON.stringify(opts.independent.findings)}
 					this.logger.warn("   ⚠️  Research-revidering misslyckades — avbryter revideringar");
 					break;
 				}
+				const checked = researchResult.data;
 				researchResult = { ...researchResult, data: this.attachBernstrom(revision.result.data) };
 				saveOutput(outputDir, "research.json", researchResult.data);
 				researchRevisionCount++;
 
 				this.options.onStageChange?.({ stage: "factCheck", status: "running" });
-				factCheckResult = await this.runFactCheck(researchResult.data);
+				factCheckResult = await this.runFactCheck(researchResult.data, {
+					checked,
+					findings: fc,
+				});
 				if (factCheckResult.data) {
 					saveOutput(outputDir, "fact-check.json", factCheckResult.data);
 				}

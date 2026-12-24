@@ -92,6 +92,8 @@ For web sources, prefer:
 
 The quote database contains curated scholarly material, so prioritize it for Islamic theological content. Web sources work best for contemporary context and Swedish perspectives.
 
+**Quote to the end of the thought.** The fault the fact-checker finds most often is a true quotation cut too early. A fatwa was quoted without the condition that followed it; a woman's "I felt it was my duty" without her next words, "however, at one point it became too much"; an encyclopedia's "without disagreement" was tied to the wrong rule. Before you write down a passage, read the sentence before it and the sentence after. Take the whole sentence, note who is speaking when a source quotes somebody, and include what limits or reverses it. A quotation that no longer fits the angle in full is telling you something about the angle.
+
 Important: Only include URLs that come from your WebSearch results. This ensures all links are real and verifiable.
 </source_quality>
 

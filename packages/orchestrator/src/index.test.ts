@@ -6,6 +6,7 @@ import {
 	isDatabaseQuoteId,
 	proseCorrectionAcceptable,
 	type ResearchOutput,
+	recheckBlock,
 	reviewPassed,
 	splitBriefRequirements,
 	trackResearchReferences,
@@ -77,6 +78,25 @@ describe("fact-check input", () => {
 		);
 		expect(text).toContain("[ds-2] Valdeltagande per grupp (procent)");
 		expect(text).toContain("Utrikes födda: 72,1 | 68,4");
+	});
+
+	it("sends a re-check to what was flagged and to what is new, and lets the rest stand", () => {
+		const quote = (id: string, text: string) => ({ id, text, author: "al-Nawawī" });
+		const before = research({ quotes: [quote("quote-1", "kept"), quote("quote-2", "cut sho")] });
+		const now = research({ quotes: [quote("quote-1", "kept"), quote("quote-2", "cut short")] });
+		const block = recheckBlock(before, now, {
+			overallCredibility: 7,
+			verdict: "revise",
+			summary: "",
+			verifiedClaims: [{ claim: "He said it", status: "verified", notes: "14:164" }],
+			unverifiedClaims: [{ claim: "Quote 2", status: "unverified", reason: "Cut too early" }],
+			sourceAssessment: { totalSources: 1, highCredibility: 1 },
+		});
+		const fresh = block.slice(block.indexOf("New or reworded"));
+		expect(fresh).toContain("quote-2 (al-Nawawī): cut short");
+		expect(fresh, "an unchanged quote is not work").not.toContain("quote-1");
+		expect(block).toContain("PROBLEM: Cut too early");
+		expect(block, "the author cites from the notes").toContain("NOTES: 14:164");
 	});
 
 	it("shows web and primary-text quotes in full, and only database ids as lookups", () => {
