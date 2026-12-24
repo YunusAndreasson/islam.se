@@ -215,7 +215,7 @@ describe("reading and revising", () => {
 			.run();
 		pickOpening(db, essayId, { versionId, pick: "second", reason: "Den vill jag läsa." });
 		expect(latest(db, essayId)?.body).toBe(
-			"Ny öppning.[^1]\n\n## Rubrik\n\nResten.[^2]\n\n[^1]: Ny källa.\n\n[^2]: Två.",
+			"Ny öppning.[^1]\n\n## Rubrik\n\nResten.[^2]\n\n[^1]: Ny källa.\n[^2]: Två.",
 		);
 		const said = db.select().from(choices).where(eq(choices.kind, "opening")).all();
 		expect(said.map((c) => [c.madeBy, c.taken])).toEqual([

@@ -66,7 +66,7 @@ import {
 import { misfit, splitOpening, unfit, withOpening } from "../desk/opening.ts";
 import { enqueue, type Job, note, PRIORITY, stamp } from "../desk/queue.ts";
 import { tidy } from "../desk/tidy.ts";
-import { houseWords, stillUnknown } from "../desk/words.ts";
+import { houseWords, stillUnknown, swedishPart } from "../desk/words.ts";
 import { runChecks } from "./checks.ts";
 import { makeCover } from "./cover.ts";
 import { askAstra, askClaude, inParallel, raise, UsageLimit } from "./models.ts";
@@ -880,7 +880,7 @@ async function applyRules(
 
 let house: Set<string> | undefined;
 const unknownWord = (patch: TextPatch) => {
-	const found = newMisspellings(patch.original, patch.replacement);
+	const found = newMisspellings(swedishPart(patch.original), swedishPart(patch.replacement));
 	if (!found?.length) return undefined;
 	house ??= houseWords(
 		["articles", "svar", "fordjupning"].flatMap((folder) =>

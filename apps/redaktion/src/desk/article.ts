@@ -81,6 +81,7 @@ export function cleanBody(body: string): string {
 	return text
 		.join("")
 		.replace(/^# [^\n]*\n+/, "")
+		.replace(/^(\[\^[^\]]+\]:.*)\n\s*\n(?=\[\^[^\]]+\]:)/gm, "$1\n")
 		.trim();
 }
 

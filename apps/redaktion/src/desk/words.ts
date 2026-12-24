@@ -26,3 +26,12 @@ export function stillUnknown(
 		return true;
 	});
 }
+
+/**
+ * The words that are meant to be Swedish. A note names works in other languages, in italics
+ * or between quotation marks. In the running text a quotation is Swedish and is checked.
+ */
+export const swedishPart = (text: string): string =>
+	text
+		.replace(/\*[^*\n]+\*/g, " ")
+		.replace(/^\[\^[^\]]+\]:.*$/gm, (note) => note.replace(/["”“][^"”“\n]*["”“]/g, " "));

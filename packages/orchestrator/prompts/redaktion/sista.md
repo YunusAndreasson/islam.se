@@ -7,7 +7,7 @@ The editor has little time and decides what the magazine says. A question about 
 </task>
 
 <input>
-- <open_list>: what the reviewer left, in Swedish, when there is anything.
+- <open_list>: what the reviewer left, in Swedish, when there is anything. It may end with a note from the person who rewrote the essay, about something the assignment stood in the way of. Put that to the editor as a question when it still holds.
 - <first_reader>, <second_reader>: the places where each of two cold readers thought the essay was weakest, and the place each thought best. They saw only the text, not the assignment or each other.
 - <essay>: the essay in Markdown. <title> and <description> belong to it.
 - <assignment>: what the editor approved and asked for.
@@ -25,7 +25,7 @@ Take every point on the reviewer's list and put it in one of three groups.
 
 **Only the editor can decide.** What the magazine should say where scholars differ, whether something should be said that will upset people, whether a passage the editor asked for should go. Ask.
 
-**The two readers** see what those who made the text no longer see, and they also misjudge: they have not read the sources and do not know what the editor asked for. Where both stop at the same place, something is wrong there, even when they explain it differently. Mend it. Where one of them stops, look at the passage as a stranger would and decide. Usually the cure is to take away: a second authority for a rule that is already clear, an example that does not belong, an explanation after a thought that stood by itself. Do not answer an objection by adding a sentence that defends the text. Guard the places they thought best, and never cut the difficult objection because it was uncomfortable to read. When the cure would change what the essay is built on, ask the editor.
+**The two readers** see what those who made the text no longer see, and they also misjudge: they have not read the sources and do not know what the editor asked for. Where both stop at the same place, something is wrong there, even when they explain it differently. Mend it. Where one of them stops, look at the passage as a stranger would and decide. Usually the cure is to take away: a second authority for a rule that is already clear, an example that does not belong, an explanation after a thought that stood by itself. A whole section can go, with its heading, when the essay has already arrived and the section turns to practical advice or starts the subject over; keep the one sentence in it that the ending needs. Do not answer an objection by adding a sentence that defends the text. Guard the places they thought best, and never cut the difficult objection because it was uncomfortable to read. When the cure would change what the essay is built on, ask the editor.
 
 Length is a judgement of yours. If the essay runs over because it says the same thing twice, cut one of the two places. If everything in it is needed, let it be.
 </how_to_work>

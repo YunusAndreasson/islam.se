@@ -36,6 +36,11 @@ describe("cleanBody", () => {
 			"Första.\n\nAndra.\n\n## Rubrik\n\n```chart\na\n\n\nb\n```\n\nSist.",
 		);
 	});
+	it("closes the gap between two notes, and only there", () => {
+		expect(cleanBody("Ett.[^1]\n\nTvå.[^2]\n\n[^1]: Källa.\n\n[^2]: Bok.\n\n[^3]: Bok.")).toBe(
+			"Ett.[^1]\n\nTvå.[^2]\n\n[^1]: Källa.\n[^2]: Bok.\n[^3]: Bok.",
+		);
+	});
 	it("leaves a text without a headline alone", () => {
 		expect(cleanBody("Första.\n\n## Rubrik\n\nAndra.")).toBe("Första.\n\n## Rubrik\n\nAndra.");
 	});

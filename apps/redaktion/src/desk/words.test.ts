@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { houseWords, stillUnknown } from "./words.ts";
+import { houseWords, stillUnknown, swedishPart } from "./words.ts";
 
 const house = houseWords([
 	"En fatwa, två fatwa. Fatwa! Den hanafitiska skolan, hanafitiska lärda och hanafitiska böcker.",
@@ -18,4 +18,11 @@ it("still stops two words run together, and a word printed once", () => {
 		"felstafat",
 		"fatwaxyzq",
 	]);
+});
+it("leaves titles in notes alone, and checks a quotation in the text", () => {
+	const text =
+		'Han sade "felstafat".[^1]\n\n[^1]: Smith, "Family typology", *Journal of Law*, s. 3.';
+	expect(swedishPart(text)).toContain("felstafat");
+	expect(swedishPart(text)).toContain("s. 3");
+	expect(swedishPart(text)).not.toMatch(/typology|Journal/);
 });
