@@ -209,11 +209,16 @@ export const RuleCheck = z.object({
 });
 export type RuleCheck = z.infer<typeof RuleCheck>;
 
-/** sista.md: the reviewer's open list, worked through before the owner reads. */
-export const LastLook = z.object({
+/** hinder.md: what the checks that stop publishing stopped at, put right. */
+export const Mended = z.object({
 	patches: z.array(
 		z.object({ original: z.string().min(1), replacement: z.string(), reason: z.string().min(1) }),
 	),
+});
+export type Mended = z.infer<typeof Mended>;
+
+/** sista.md: the reviewer's open list, worked through before the owner reads. */
+export const LastLook = Mended.extend({
 	questions: z
 		.array(
 			z.object({

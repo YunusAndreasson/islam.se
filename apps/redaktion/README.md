@@ -28,7 +28,8 @@ A comment is a *case*: stored word for word, never edited (a trigger in the data
 When an essay is done, a model proposes *rules* from its cases. The owner confirms them.
 `lessons.ts` does the rest in code: a rule with a pattern is first tried on old cases, »this
 kind« waits for a second essay with the same fault, and no model ever rewrites the list.
-Before the owner sees a draft, every rule in force is checked against it. The score that
+Before the owner sees a draft, anything that would stop it from being published is put right
+(`hinder.md`), and every rule in force is checked against it. The score that
 matters is on the Lessons page: how often something had to be said twice.
 
 ## Every essay is written twice

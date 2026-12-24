@@ -44,6 +44,7 @@ import {
 	type IdeaDraft,
 	LastLook,
 	LessonProposal,
+	Mended,
 	OtherOpening,
 	PairVerdict,
 	Revision,
@@ -645,6 +646,8 @@ const writeEssay: Step = async (db, job) => {
 		version = latestVersion(db, essay.id) ?? version;
 	}
 	if (version.origin === "pipeline" || version.origin === "settled") {
+		await clearTheWay(db, job, essay, version);
+		version = latestVersion(db, essay.id) ?? version;
 		note(db, job.id, "Checking your rules", "Each rule against each sentence");
 		await applyRules(db, essay, version);
 	}
@@ -795,13 +798,51 @@ async function lastLook(db: Db, job: Job, essay: Essay, version: Version): Promi
 		effort: "high",
 		timeout: 40 * 60_000,
 	});
-	const done = applyTextPatches(version.body, answer.patches, {
+	db.transaction(() => {
+		const body = settle(db, essay, version, answer.patches);
+		setEssay(db, essay.id, {
+			questions: answer.questions.map((q, i) => {
+				const quote = plainText(q.quote).text;
+				const there = quote && locate(body, { quote, prefix: "", suffix: "" });
+				return { ...q, quote: there ? quote : "", id: i + 1, answer: null };
+			}),
+		});
+	});
+}
+
+/**
+ * A check that stops the publishing is put right before the owner reads. Otherwise the owner
+ * would approve a text and learn afterwards that it cannot go out.
+ */
+async function clearTheWay(db: Db, job: Job, essay: Essay, version: Version): Promise<void> {
+	const stopped = runChecks(db, version.id).filter((c) => c.blocking && !c.ok);
+	if (stopped.length === 0) return;
+	note(db, job.id, "Putting right what stops it", stopped.map((c) => c.name).join(", "));
+	const answer = await askClaude({
+		what: "Putting right what stops it",
+		prompt: "hinder.md",
+		inputs: {
+			stopped: stopped.map((c) => `${c.name}:\n${c.detail}`).join("\n\n"),
+			essay: version.body,
+			research: JSON.stringify(readRun<ResearchOutput>(essay, "research.json") ?? ""),
+			fact_check: JSON.stringify(readRun<FactCheckOutput>(essay, "fact-check.json") ?? ""),
+		},
+		schema: Mended,
+		tools: RESEARCH_ALLOWED_TOOLS,
+		timeout: 20 * 60_000,
+	});
+	settle(db, essay, version, answer.patches);
+}
+
+/** Changes the desk makes on its own: kept beside the text, and refused where a guard says so. */
+function settle(db: Db, essay: Essay, version: Version, wanted: Mended["patches"]): string {
+	const done = applyTextPatches(version.body, wanted, {
 		protectHeadings: false,
 		sourceEdits: true,
 		vet: unknownWord,
 	});
 	db.transaction(() => {
-		for (const patch of answer.patches) {
+		for (const patch of wanted) {
 			const refused = done.rejected.find((r) => r.patch === patch);
 			db.insert(patches)
 				.values({
@@ -820,17 +861,10 @@ async function lastLook(db: Db, job: Job, essay: Essay, version: Version): Promi
 				{ title: version.title, description: version.description, body: done.body },
 				"settled",
 			);
-		setEssay(db, essay.id, {
-			questions: answer.questions.map((q, i) => {
-				const quote = plainText(q.quote).text;
-				const there = quote && locate(done.body, { quote, prefix: "", suffix: "" });
-				return { ...q, quote: there ? quote : "", id: i + 1, answer: null };
-			}),
-		});
 	});
+	return done.body;
 }
 
-/** The pass before the owner reads: every active rule against the text, hits fixed. */
 /**
  * Every other essay comes with a second opening, written by Astra. It is offered only when it
  * fits and its facts hold, and an essay never waits or fails for want of one.
@@ -895,6 +929,7 @@ async function otherOpening(db: Db, job: Job, essay: Essay): Promise<void> {
 	}
 }
 
+/** The pass before the owner reads: every active rule against the text, hits fixed. */
 async function applyRules(db: Db, essay: Essay, version: Version): Promise<void> {
 	const active = rulesFor(db, essay);
 	if (active.length === 0) return;
