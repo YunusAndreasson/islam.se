@@ -37,7 +37,7 @@ const STEP_OF: Record<EssayState, number> = {
 	reading: 3,
 	revising: 3,
 	cover: 4,
-	ready: 4,
+	ready: 5,
 	publishing: 5,
 	published: 6,
 	dropped: 0,
