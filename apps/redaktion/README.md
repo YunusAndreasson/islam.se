@@ -31,6 +31,17 @@ kind« waits for a second essay with the same fault, and no model ever rewrites 
 Before the owner sees a draft, every rule in force is checked against it. The score that
 matters is on the Lessons page: how often something had to be said twice.
 
+## Every essay is written twice
+
+The first draft holds the material and is rarely the essay. Two strangers (`kall.md`, Claude
+and Astra) read it without knowing the assignment and say where it lost them, and the author
+starts over from that (`omtag.md`), before the pipeline's checks. In the blind trials of
+December 2026 nothing else lifted a text as much, neither more checks nor changed passages.
+
+The owner can ask for the same from the reading room: »Write the essay again«. The brief is
+then rewritten from the comments first. The reviewers see the brief and never the comments, and
+one that still asks for what the owner has refused gets it put back.
+
 ## Between the finished draft and the owner
 
 The pipeline's reviewer knows the assignment and forgives too much, so the draft goes on

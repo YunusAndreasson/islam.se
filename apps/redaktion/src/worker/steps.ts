@@ -698,8 +698,8 @@ async function coldReadings(db: Db, job: Job, text: Draft) {
 
 /**
  * The first draft holds the material and rarely the essay. The author reads what two
- * strangers stopped at and writes it once more, with all the sources at hand. In the blind
- * trial of 24 December 2026 this lifted the same essay from 5 and 5 to 8 and 6.5.
+ * strangers stopped at, and what the owner has said when there is anything, and writes it
+ * once more with all the sources at hand.
  */
 async function rework(
 	db: Db,
