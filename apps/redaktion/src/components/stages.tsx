@@ -11,6 +11,7 @@ import {
 	chooseAngle,
 	commentOnAngles,
 	type EssayPage,
+	lookBack,
 	newCovers,
 	pickCover,
 	publish,
@@ -648,6 +649,46 @@ export function Checks({ essay }: Props) {
 				<p className="quiet">Passed: {passed.map((c) => c.name).join(", ")}.</p>
 			)}
 		</div>
+	);
+}
+
+/** A month later: what is worth going on with. */
+export function LookBack({ essay }: Props) {
+	const { run, busy, problem } = useAct();
+	const [text, setText] = useState("");
+	return (
+		<section className="look-back">
+			<h2>A month has passed</h2>
+			<p>
+				Read it once more. What did readers write, what did it leave open, and is there a next essay
+				in it?
+			</p>
+			<textarea
+				rows={4}
+				value={text}
+				aria-label="What the next essay would be about"
+				placeholder="What the next essay would be about"
+				onChange={(e) => setText(e.target.value)}
+			/>
+			<p className="actions">
+				<button
+					type="button"
+					disabled={busy || !text.trim()}
+					onClick={() => run(() => lookBack({ data: { essayId: essay.id, text: text.trim() } }))}
+				>
+					Start a follow-up
+				</button>
+				<button
+					type="button"
+					className="bare"
+					disabled={busy}
+					onClick={() => run(() => lookBack({ data: { essayId: essay.id, text: "" } }))}
+				>
+					Nothing to add
+				</button>
+			</p>
+			<Problem>{problem}</Problem>
+		</section>
 	);
 }
 

@@ -140,6 +140,9 @@ export const pickOpening = createServerFn({ method: "POST" })
 		}),
 	)
 	.handler(({ data }) => done((d) => act.pickOpening(d, data.essayId, data)));
+export const lookBack = createServerFn({ method: "POST" })
+	.validator(z.object({ essayId: id, text }))
+	.handler(({ data }) => answer((d) => act.lookBack(d, data.essayId, data.text)));
 export const withdrawComment = createServerFn({ method: "POST" })
 	.validator(z.object({ id }))
 	.handler(({ data }) => done((d) => act.withdrawComment(d, data.id)));

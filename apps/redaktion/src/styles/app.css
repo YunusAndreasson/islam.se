@@ -987,6 +987,13 @@ ins {
 	}
 }
 
+.look-back {
+	display: grid;
+	gap: 0.75rem;
+	max-width: 44rem;
+	margin-bottom: 2.5rem;
+}
+
 /* Publishing and checks */
 .publish {
 	display: grid;

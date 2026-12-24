@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, lte } from "drizzle-orm";
 import { type Db, dataDir } from "../db/client.ts";
 import {
 	angles,
@@ -25,6 +25,7 @@ import { digest, essayById, latest } from "./actions.ts";
 import { minutes, sent, slugify } from "./article.ts";
 import { ranked } from "./board.ts";
 import { repeatRate, sourcesOf } from "./lessons.ts";
+import { stamp } from "./queue.ts";
 import { renderEssay } from "./render.ts";
 
 /** What each page shows, as plain data. */
@@ -180,8 +181,14 @@ export function todayView(db: Db) {
 		};
 	};
 	const all = live.map(card);
+	const due = db
+		.select()
+		.from(essays)
+		.where(and(eq(essays.state, "published"), lte(essays.lookBackAt, stamp())))
+		.all()
+		.map((e) => ({ ...card(e), next: "Look back" }));
 	return {
-		waiting: all.filter((e) => e.next !== null),
+		waiting: [...all.filter((e) => e.next !== null), ...due],
 		working: all.filter((e) => e.next === null),
 		board: db.select().from(ideas).where(eq(ideas.status, "board")).all().length,
 		lessons:
@@ -262,6 +269,7 @@ export function essayView(db: Db, id: number) {
 		slug: essay.slug ?? (version ? slugify(version.title) : ""),
 		category: essay.category ?? "",
 		publishedAt: essay.publishedAt,
+		lookBack: essay.lookBackAt !== null && essay.lookBackAt <= stamp(),
 		busy: jobViews(db, [...ACTIVE], id),
 		failed: jobViews(db, ["failed"], id),
 		log: db

@@ -8,6 +8,7 @@ import {
 	Checks,
 	Covers,
 	Evidence,
+	LookBack,
 	Publish,
 	Settled,
 } from "../components/stages.tsx";
@@ -81,6 +82,7 @@ function Essay() {
 				))}
 			</header>
 			{essay.state === "dropped" && <p>You dropped this essay. Nothing is deleted.</p>}
+			{essay.lookBack && <LookBack essay={essay} />}
 			{step === 0 && <Angles essay={essay} />}
 			{step === 1 && <Evidence essay={essay} />}
 			{step === 2 && <Log essay={essay} />}

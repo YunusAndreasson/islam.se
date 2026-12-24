@@ -136,7 +136,9 @@ export function readAnswers(db: Db): void {
 					state: "published",
 					publishedAt: essay.publishedAt ?? p.createdAt,
 					publishedCommit: result.commit,
-					lookBackAt: essay.lookBackAt ?? stamp(Date.parse(p.createdAt) + 30 * 86_400_000),
+					lookBackAt: essay.publishedAt
+						? essay.lookBackAt
+						: stamp(Date.parse(p.createdAt) + 30 * 86_400_000),
 				});
 		});
 	}

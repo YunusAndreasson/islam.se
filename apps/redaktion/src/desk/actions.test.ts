@@ -22,12 +22,14 @@ import {
 	digest,
 	finishReading,
 	latest,
+	lookBack,
 	pickOpening,
 	Refused,
 	rewrite,
 	sendComments,
 	withdrawComment,
 } from "./actions.ts";
+import { todayView } from "./view.ts";
 
 let db: Db;
 const queued = () =>
@@ -224,6 +226,22 @@ describe("reading and revising", () => {
 		expect(() => pickOpening(db, essayId, { versionId, pick: "first", reason: "" })).toThrow(
 			Refused,
 		);
+	});
+
+	it("looks back once, and turns an answer into a new essay that knows what it follows", () => {
+		const { essayId } = reading();
+		expect(() => lookBack(db, essayId, "Mer om nyckeln.")).toThrow(Refused);
+		db.update(essays)
+			.set({ state: "published", slug: "nyckeln", lookBackAt: "2026-01-01T00:00:00.000Z" })
+			.where(eq(essays.id, essayId))
+			.run();
+		expect(todayView(db).waiting.map((e) => e.next)).toContain("Look back");
+		const { next } = lookBack(db, essayId, "Mer om nyckeln.");
+		const idea = db.select().from(ideas).orderBy(desc(ideas.id)).get();
+		expect(idea?.touches[0]?.slug).toBe("nyckeln");
+		expect(next).toBeGreaterThan(essayId);
+		expect(todayView(db).waiting.map((e) => e.next)).not.toContain("Look back");
+		expect(() => lookBack(db, essayId, "")).toThrow(Refused);
 	});
 
 	it("leaves no comment when the owner lets the text stand, and survives a lost passage", () => {

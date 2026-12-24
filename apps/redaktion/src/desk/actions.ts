@@ -129,7 +129,7 @@ function beginEssay(
 /** The owner's own idea skips the ranking and goes straight to angles. */
 export function ownIdea(
 	db: Db,
-	input: { title: string; text: string; type: EssayType },
+	input: { title: string; text: string; type: EssayType; follows?: string },
 ): { essayId: number } {
 	return db.transaction(() => {
 		const idea = db
@@ -147,7 +147,9 @@ export function ownIdea(
 				challenges: "",
 				standing: "",
 				type: input.type,
-				touches: [],
+				touches: input.follows
+					? [{ slug: input.follows, how: "The essay this one follows up" }]
+					: [],
 				slot: "owner",
 				status: "taken",
 				decidedAt: stamp(),
@@ -418,6 +420,23 @@ export function pickOpening(
 			enqueue(db, "checks", { essayId, priority: PRIORITY.waited });
 		}
 		update(db, essayId, { openings: { ...two, picked } });
+	});
+}
+
+/**
+ * A month after publishing the owner looks at the essay once more. What is worth going on
+ * with becomes a new essay; an empty text says that there is nothing to add.
+ */
+export function lookBack(db: Db, essayId: number, text: string): { next: number | null } {
+	const essay = essayById(db, essayId);
+	if (!essay.lookBackAt || essay.state !== "published")
+		throw new Refused("There is nothing to look back on yet.");
+	return db.transaction(() => {
+		update(db, essayId, { lookBackAt: null });
+		if (!text) return { next: null };
+		const title = `Follow-up to ${essay.workingTitle}`;
+		const follows = essay.slug ?? undefined;
+		return { next: ownIdea(db, { title, text, type: essay.type, follows }).essayId };
 	});
 }
 
