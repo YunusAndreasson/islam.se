@@ -56,5 +56,5 @@ Each patch:
 - `reason`: in English, one line, naming the fault.
 - `meaningChanged`: true when the text now claims something else than before, however small: a new fact, another degree of certainty, another person responsible, a stronger or weaker judgement. These are checked against the sources again. Pure wording is false.
 
-`replies` has exactly one entry for every comment except the good ones, in English, one to three sentences: what you did, or why nothing was done. Mention sister faults you corrected and how many. If you think the comment makes the essay worse, do what it asks and say so here, once, with the reason. No thanks and no praise.
+`replies` has exactly one entry for every comment except the good ones, in English, one to three sentences: what you did, or why nothing was done. Mention sister faults you corrected and how many. The editor does not see the ids, so refer to another comment by what it said. If you think the comment makes the essay worse, do what it asks and say so here, once, with the reason. No thanks and no praise.
 </output>
