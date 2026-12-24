@@ -768,7 +768,7 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 				<InputGroup className={WAITING}>
 					<InputGroupInput
 						aria-label="Change something"
-						placeholder="Remove the lamp"
+						placeholder="What to change in it"
 						value={change}
 						onChange={(e) => setChange(e.target.value)}
 						onKeyDown={(e) => e.key === "Enter" && alter()}
