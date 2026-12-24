@@ -636,6 +636,8 @@ const writeEssay: Step = async (db, job) => {
 	if (!version || version.id === job.payload.again) {
 		await produce(db, job, essay, brief, version);
 		version = latestVersion(db, essay.id);
+		// Written from the comments, the essay also has a new brief.
+		essay = essayOf(db, job);
 	}
 	if (!version) throw new Error("The finished essay was not saved.");
 	if (version.origin === "pipeline" && essay.questions === null) {
