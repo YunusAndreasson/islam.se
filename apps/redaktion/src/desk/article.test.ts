@@ -1,5 +1,5 @@
-import { expect, it } from "vitest";
-import { buildArticle, rawHtml, slugify } from "./article.ts";
+import { describe, expect, it } from "vitest";
+import { buildArticle, cleanBody, rawHtml, slugify } from "./article.ts";
 
 it("builds the file the site's schema reads", () => {
 	const file = buildArticle({
@@ -26,4 +26,17 @@ it("finds markup and script links, and leaves web addresses in angle brackets", 
 		rawHtml("Text <script>x</script> och [länk](javascript:alert(1)) men <https://a.se> går."),
 	).toEqual(["<script>", "</script>", "javascript:alert(1"]);
 	expect(rawHtml("Ett tal < 5 och > 3.")).toEqual([]);
+});
+
+describe("cleanBody", () => {
+	it("drops the headline and the gap a cut leaves, and nothing else", () => {
+		const body =
+			"# Titel\n\nFörsta.\n\n\n\nAndra.\n\n## Rubrik\n\n```chart\na\n\n\nb\n```\n\nSist.\n";
+		expect(cleanBody(body)).toBe(
+			"Första.\n\nAndra.\n\n## Rubrik\n\n```chart\na\n\n\nb\n```\n\nSist.",
+		);
+	});
+	it("leaves a text without a headline alone", () => {
+		expect(cleanBody("Första.\n\n## Rubrik\n\nAndra.")).toBe("Första.\n\n## Rubrik\n\nAndra.");
+	});
 });

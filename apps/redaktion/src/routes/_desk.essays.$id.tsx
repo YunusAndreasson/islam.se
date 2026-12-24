@@ -2,7 +2,15 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Job } from "../components/jobs.tsx";
 import { ReadingRoom } from "../components/reading.tsx";
-import { Angles, Changes, Checks, Covers, Evidence, Publish } from "../components/stages.tsx";
+import {
+	Angles,
+	Changes,
+	Checks,
+	Covers,
+	Evidence,
+	Publish,
+	Settled,
+} from "../components/stages.tsx";
 import { clock, Problem, useAct } from "../components/ui.tsx";
 import { ESSAY_TYPE_LABELS, STEPS } from "../desk/contracts.ts";
 import { dropEssay, type EssayPage, fetchEssay } from "../server/desk.ts";
@@ -118,6 +126,7 @@ function Read({ essay }: { essay: EssayPage }) {
 					<Checks essay={essay} />
 				</details>
 			)}
+			{essay.state === "reading" && <Settled essay={essay} />}
 			<Problem>{notice}</Problem>
 			<ReadingRoom
 				key={essay.text?.versionId}

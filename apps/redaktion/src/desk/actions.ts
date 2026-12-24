@@ -340,6 +340,37 @@ export function addComment(
 		.get().id;
 }
 
+/**
+ * The desk asked and the owner answered. The answer becomes a comment on the passage, so it
+ * is carried out and remembered like any other. An empty answer leaves the text as it is.
+ */
+export function answerQuestion(
+	db: Db,
+	essayId: number,
+	input: { versionId: number; questionId: number; answer: string },
+): void {
+	const essay = essayById(db, essayId);
+	const asked = essay.questions?.find((q) => q.id === input.questionId);
+	if (!asked || asked.answer !== null) throw new Refused("That question has been answered.");
+	db.transaction(() => {
+		if (input.answer) {
+			const version = latest(db, essayId);
+			const anchor = { quote: asked.quote, prefix: "", suffix: "" };
+			const there = version && asked.quote && locate(version.body, anchor);
+			addComment(db, essayId, {
+				...anchor,
+				quote: there ? asked.quote : "",
+				versionId: input.versionId,
+				kind: asked.kind,
+				comment: `The desk asked: ${asked.question}\nIt suggested: ${asked.suggestion}\nAnswer: ${input.answer}`,
+			});
+		}
+		update(db, essayId, {
+			questions: essay.questions?.map((q) => (q === asked ? { ...q, answer: input.answer } : q)),
+		});
+	});
+}
+
 export function withdrawComment(db: Db, caseId: number): void {
 	const row = db.select().from(cases).where(eq(cases.id, caseId)).get();
 	if (row?.source !== "comment") throw new Refused("That comment is not here.");

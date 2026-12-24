@@ -205,6 +205,27 @@ export const RuleCheck = z.object({
 });
 export type RuleCheck = z.infer<typeof RuleCheck>;
 
+/** sista.md: the reviewer's open list, worked through before the owner reads. */
+export const LastLook = z.object({
+	patches: z.array(
+		z.object({ original: z.string().min(1), replacement: z.string(), reason: z.string().min(1) }),
+	),
+	questions: z
+		.array(
+			z.object({
+				question: z.string().min(1),
+				suggestion: z.string().min(1),
+				kind: z.enum(["position", "fact", "structure"]),
+				/** The sentence it concerns, or "" for the whole text. */
+				quote: z.string(),
+			}),
+		)
+		.max(4),
+});
+export type LastLook = z.infer<typeof LastLook>;
+/** A question as the desk keeps it. `answer` is null until the owner has dealt with it. */
+export type OwnerQuestion = LastLook["questions"][number] & { id: number; answer: string | null };
+
 /** omslag.md: two scenes for the cover. */
 export const CoverPlan = z.object({
 	scenes: z

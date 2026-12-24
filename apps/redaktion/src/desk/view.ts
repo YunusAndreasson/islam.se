@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { type Db, dataDir } from "../db/client.ts";
 import {
 	angles,
@@ -317,6 +317,27 @@ export function essayView(db: Db, id: number) {
 			.map(strip),
 		answered: ownCases.filter((c) => c.status === "answered").map(strip),
 		patches: proposed,
+		questions: (essay.questions ?? []).filter((q) => q.answer === null),
+		// What was changed after the pipeline finished and before the owner read it.
+		settled: db
+			.select({
+				id: patches.id,
+				original: patches.original,
+				replacement: patches.replacement,
+				reason: patches.reason,
+			})
+			.from(patches)
+			.innerJoin(versions, eq(versions.id, patches.versionId))
+			.where(
+				and(
+					eq(patches.essayId, id),
+					eq(patches.status, "accepted"),
+					inArray(versions.origin, ["pipeline", "settled"]),
+					isNull(patches.caseId),
+				),
+			)
+			.orderBy(asc(patches.id))
+			.all(),
 		covers: db.select().from(covers).where(eq(covers.essayId, id)).orderBy(desc(covers.id)).all(),
 		coverId: essay.coverId,
 		checks: version ? db.select().from(checks).where(eq(checks.versionId, version.id)).all() : [],

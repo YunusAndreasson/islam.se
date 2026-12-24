@@ -721,7 +721,8 @@ main {
 .kind-good {
 	--pencil: var(--ochre);
 }
-.kind-rewrite {
+.kind-rewrite,
+.asked {
 	--pencil: var(--ink);
 }
 ::highlight(mark-swedish) {
@@ -738,6 +739,9 @@ main {
 }
 ::highlight(mark-good) {
 	background-color: light-dark(#ffe9a3, #4d3f12);
+}
+::highlight(mark-asked) {
+	text-decoration: underline dotted 2px;
 }
 ::highlight(mark-draft) {
 	background-color: light-dark(#dbe4ea, #35424a);

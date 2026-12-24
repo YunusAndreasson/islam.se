@@ -17,6 +17,7 @@ import {
 	answerEvidence,
 	answerIdea,
 	answerPatches,
+	answerQuestion,
 	chooseAngle,
 	digest,
 	finishReading,
@@ -152,6 +153,60 @@ describe("from idea to go-ahead", () => {
 });
 
 describe("reading and revising", () => {
+	const ask = (essayId: number, quote: string) =>
+		db
+			.update(essays)
+			.set({
+				questions: [
+					{
+						id: 1,
+						question: "Ta bort?",
+						suggestion: "Ja.",
+						kind: "structure",
+						quote,
+						answer: null,
+					},
+				],
+			})
+			.where(eq(essays.id, essayId))
+			.run();
+	const asked = (essayId: number) =>
+		db.select().from(essays).where(eq(essays.id, essayId)).get()?.questions?.[0]?.answer;
+
+	it("turns an answered question into a comment on its passage, once", () => {
+		const { essayId, versionId } = reading();
+		ask(essayId, "är lite för långt");
+		answerQuestion(db, essayId, { versionId, questionId: 1, answer: "Ja, stryk." });
+		const row = db.select().from(cases).get();
+		expect(row).toMatchObject({
+			kind: "structure",
+			quote: "är lite för långt",
+			before: "är *lite* för långt",
+			status: "open",
+		});
+		expect(row?.comment).toContain("Answer: Ja, stryk.");
+		expect(asked(essayId)).toBe("Ja, stryk.");
+		expect(() => answerQuestion(db, essayId, { versionId, questionId: 1, answer: "x" })).toThrow(
+			Refused,
+		);
+	});
+
+	it("leaves no comment when the owner lets the text stand, and survives a lost passage", () => {
+		const first = reading();
+		ask(first.essayId, "är lite för långt");
+		answerQuestion(db, first.essayId, { versionId: first.versionId, questionId: 1, answer: "" });
+		expect(db.select().from(cases).all()).toHaveLength(0);
+		expect(asked(first.essayId)).toBe("");
+		const second = reading();
+		ask(second.essayId, "ord som inte finns kvar");
+		answerQuestion(db, second.essayId, {
+			versionId: second.versionId,
+			questionId: 1,
+			answer: "Ja.",
+		});
+		expect(db.select().from(cases).get()?.quote).toBe("");
+	});
+
 	it("keeps a comment word for word, and lets it be taken back but not deleted", () => {
 		const { essayId, versionId } = reading();
 		const id = addComment(db, essayId, {

@@ -1,6 +1,12 @@
 import { sql } from "drizzle-orm";
 import { blob, index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
-import type { Assignment, CoverCheck, EssayType, EvidencePage } from "../desk/contracts.ts";
+import type {
+	Assignment,
+	CoverCheck,
+	EssayType,
+	EvidencePage,
+	OwnerQuestion,
+} from "../desk/contracts.ts";
 
 /**
  * Everything the desk knows. This database is private: it holds the owner's comments,
@@ -75,6 +81,8 @@ export const essays = sqliteTable(
 		angleId: integer("angle_id"),
 		assignment: text("assignment", { mode: "json" }).$type<Assignment>(),
 		evidence: text("evidence", { mode: "json" }).$type<EvidencePage>(),
+		/** What only the owner can decide about the finished text. Null until it was looked for. */
+		questions: text("questions", { mode: "json" }).$type<OwnerQuestion[]>(),
 		runDir: text("run_dir"),
 		slug: text("slug"),
 		category: text("category"),
@@ -142,7 +150,9 @@ export const versions = sqliteTable(
 		description: text("description").notNull(),
 		body: text("body").notNull(),
 		/** What made this version: the pipeline, a round of comments, a hand edit. */
-		origin: text("origin").$type<"pipeline" | "rules" | "revision" | "hand">().notNull(),
+		origin: text("origin")
+			.$type<"pipeline" | "settled" | "rules" | "revision" | "hand">()
+			.notNull(),
 		createdAt: createdAt(),
 	},
 	(t) => [index("versions_essay").on(t.essayId, t.n)],

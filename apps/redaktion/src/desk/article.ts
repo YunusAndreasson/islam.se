@@ -70,6 +70,16 @@ export function buildArticle(parts: ArticleParts): string {
 	].join("\n");
 }
 
+/** The text without its headline, which the page sets itself, and without gaps left by a cut. */
+export function cleanBody(body: string): string {
+	const parts = body.trim().split(/(^```[\s\S]*?^```$)/m);
+	const text = parts.map((p, i) => (i % 2 ? p : p.replace(/\n[ \t]*(?:\n[ \t]*){2,}/g, "\n\n")));
+	return text
+		.join("")
+		.replace(/^# [^\n]*\n+/, "")
+		.trim();
+}
+
 /** Markup the site would pass straight through to readers. Essays are plain Markdown. */
 export function rawHtml(body: string): string[] {
 	const text = body.replace(/```[\s\S]*?```/g, "").replace(/`[^`]*`/g, "");

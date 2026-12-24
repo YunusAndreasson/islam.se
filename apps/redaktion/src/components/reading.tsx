@@ -12,6 +12,7 @@ import { type Anchor, find } from "../desk/anchor.ts";
 import { COMMENT_KINDS, type CommentKind } from "../desk/contracts.ts";
 import {
 	addComment,
+	answerQuestion,
 	type EssayPage,
 	fetchSource,
 	finishReading,
@@ -42,6 +43,7 @@ const HINT: Record<CommentKind, string> = {
 };
 
 type Comment = EssayPage["comments"][number];
+type Question = EssayPage["questions"][number];
 type Draft = { anchor: Anchor; kind: CommentKind | "rewrite"; range: Range | null };
 
 /** The sheet's words with single spaces, and where each one stands on the page. */
@@ -166,6 +168,12 @@ export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: b
 			const el = margin.current.querySelector<HTMLElement>(`[data-comment="${c.id}"]`);
 			if (el) wanted.push({ el, y: range ? range.getBoundingClientRect().top - top : 0 });
 		}
+		for (const q of editable ? essay.questions : []) {
+			const range = q.quote ? toRange(index, { ...q, prefix: "", suffix: "" }) : null;
+			if (range) painted.set("asked", [...(painted.get("asked") ?? []), range]);
+			const el = margin.current.querySelector<HTMLElement>(`[data-question="${q.id}"]`);
+			if (el) wanted.push({ el, y: range ? range.getBoundingClientRect().top - top : 0 });
+		}
 		const composer = margin.current.querySelector<HTMLElement>("[data-composer]");
 		if (composer && draft) {
 			const range = draft.range ?? toRange(index, draft.anchor);
@@ -173,7 +181,7 @@ export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: b
 			if (range) painted.set("draft", [range]);
 		}
 		if ("highlights" in CSS) {
-			for (const kind of [...COMMENT_KINDS, "draft"]) {
+			for (const kind of [...COMMENT_KINDS, "draft", "asked"]) {
 				const ranges = painted.get(kind);
 				if (ranges) CSS.highlights.set(`mark-${kind}`, new Highlight(...ranges));
 				else CSS.highlights.delete(`mark-${kind}`);
@@ -188,7 +196,7 @@ export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: b
 		}
 		margin.current.style.minHeight = beside ? `${free}px` : "";
 		setLost((old) => (old.join() === missing.join() ? old : missing));
-	}, [comments, draft]);
+	}, [comments, draft, editable, essay.questions]);
 
 	useLayoutEffect(place);
 	useEffect(() => {
@@ -197,7 +205,8 @@ export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: b
 		return () => {
 			window.removeEventListener("resize", place);
 			if ("highlights" in CSS)
-				for (const kind of [...COMMENT_KINDS, "draft"]) CSS.highlights.delete(`mark-${kind}`);
+				for (const kind of [...COMMENT_KINDS, "draft", "asked"])
+					CSS.highlights.delete(`mark-${kind}`);
 		};
 	}, [place]);
 
@@ -271,6 +280,10 @@ export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: b
 				{editable && <Finish essay={essay} versionId={text.versionId} />}
 			</article>
 			<aside className="margin" ref={margin} aria-label="Your comments">
+				{editable &&
+					essay.questions.map((q) => (
+						<Asked key={q.id} question={q} essayId={essay.id} versionId={text.versionId} />
+					))}
 				{comments.map((c) => (
 					<Mark key={c.id} comment={c} lost={lost.includes(c.id)} editable={editable} />
 				))}
@@ -338,6 +351,52 @@ function Mark({ comment, lost, editable }: { comment: Comment; lost: boolean; ed
 			)}
 			<Problem>{problem}</Problem>
 		</div>
+	);
+}
+
+/** Something only the owner can decide, beside the sentence it is about. */
+function Asked(props: { question: Question; essayId: number; versionId: number }) {
+	const { question, essayId, versionId } = props;
+	const { run, busy, problem } = useAct();
+	const [answer, setAnswer] = useState("");
+	const send = (words: string) =>
+		run(() =>
+			answerQuestion({ data: { essayId, versionId, questionId: question.id, answer: words } }),
+		);
+	return (
+		<form
+			className="mark asked"
+			data-question={question.id}
+			onSubmit={(e) => {
+				e.preventDefault();
+				send(answer);
+			}}
+		>
+			<p className="mark-kind">A question for you</p>
+			<p>{question.question}</p>
+			<p className="quiet">Suggestion: {question.suggestion}</p>
+			<textarea
+				aria-label="Your answer"
+				rows={2}
+				value={answer}
+				onChange={(e) => setAnswer(e.target.value)}
+			/>
+			<p className="actions">
+				{answer.trim() ? (
+					<button type="submit" disabled={busy}>
+						Answer
+					</button>
+				) : (
+					<button type="button" disabled={busy} onClick={() => send("Do as you suggest.")}>
+						Do as you suggest
+					</button>
+				)}
+				<button type="button" className="bare" disabled={busy} onClick={() => send("")}>
+					Leave the text as it is
+				</button>
+			</p>
+			<Problem>{problem}</Problem>
+		</form>
 	);
 }
 

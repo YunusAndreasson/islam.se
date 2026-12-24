@@ -127,6 +127,9 @@ export const dropEssay = createServerFn({ method: "POST" })
 export const addComment = createServerFn({ method: "POST" })
 	.validator(z.object({ essayId: id, versionId: id, kind: CommentKind, comment: text, ...anchor }))
 	.handler(({ data }) => answer((d) => ({ id: act.addComment(d, data.essayId, data) })));
+export const answerQuestion = createServerFn({ method: "POST" })
+	.validator(z.object({ essayId: id, versionId: id, questionId: id, answer: text }))
+	.handler(({ data }) => done((d) => act.answerQuestion(d, data.essayId, data)));
 export const withdrawComment = createServerFn({ method: "POST" })
 	.validator(z.object({ id }))
 	.handler(({ data }) => done((d) => act.withdrawComment(d, data.id)));

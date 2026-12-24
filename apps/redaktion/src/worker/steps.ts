@@ -27,7 +27,8 @@ import {
 	rules,
 	versions,
 } from "../db/schema.ts";
-import { enclosingBlocks, locate } from "../desk/anchor.ts";
+import { enclosingBlocks, locate, plainText } from "../desk/anchor.ts";
+import { cleanBody } from "../desk/article.ts";
 import { pairs, pickBoard, ranked } from "../desk/board.ts";
 import {
 	AngleRound,
@@ -37,6 +38,7 @@ import {
 	EvidencePage,
 	IdeaBatch,
 	type IdeaDraft,
+	LastLook,
 	LessonProposal,
 	PairVerdict,
 	Revision,
@@ -122,7 +124,7 @@ function addVersion(
 	const n = (latestVersion(db, essayId)?.n ?? 0) + 1;
 	return db
 		.insert(versions)
-		.values({ essayId, n, origin, ...text })
+		.values({ essayId, n, origin, ...text, body: cleanBody(text.body) })
 		.returning()
 		.get().id;
 }
@@ -398,9 +400,13 @@ async function pipeline(
 	});
 }
 
-const readRun = <T>(essay: Essay, file: string): T | null => {
+const readRunText = (essay: Essay, file: string): string | null => {
 	const path = join(runsDir(), runSlug(topicOf(essay)), file);
-	return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as T) : null;
+	return existsSync(path) ? readFileSync(path, "utf8") : null;
+};
+const readRun = <T>(essay: Essay, file: string): T | null => {
+	const text = readRunText(essay, file);
+	return text === null ? null : (JSON.parse(text) as T);
 };
 
 /** The brief that every later step works from. Written twice: before the research, and again
@@ -555,7 +561,11 @@ const writeEssay: Step = async (db, job) => {
 		version = latestVersion(db, essay.id);
 	}
 	if (!version) throw new Error("The finished essay was not saved.");
-	if (version.origin === "pipeline") {
+	if (version.origin === "pipeline" && essay.questions === null) {
+		await lastLook(db, job, essay, version);
+		version = latestVersion(db, essay.id) ?? version;
+	}
+	if (version.origin === "pipeline" || version.origin === "settled") {
 		note(db, job.id, "Checking your rules", "Each rule against each sentence");
 		await applyRules(db, essay, version);
 	}
@@ -564,6 +574,76 @@ const writeEssay: Step = async (db, job) => {
 	runChecks(db, last.id);
 	setEssay(db, essay.id, { state: "reading", workingTitle: last.title });
 };
+
+/**
+ * What the reviewer could not settle is looked up here, so that the owner meets a finished
+ * text and only the questions that are the owner's to answer.
+ */
+async function lastLook(
+	db: Db,
+	job: Job,
+	essay: Essay,
+	version: typeof versions.$inferSelect,
+): Promise<void> {
+	const open = readRunText(essay, "open-issues.md");
+	if (!open) {
+		setEssay(db, essay.id, { questions: [] });
+		return;
+	}
+	note(db, job.id, "Settling what the reviewer left open", "Sources are opened again");
+	const answer = await askClaude({
+		what: "The last look",
+		prompt: "sista.md",
+		inputs: {
+			open_list: open,
+			title: version.title,
+			description: version.description,
+			essay: version.body,
+			assignment: JSON.stringify(essay.assignment),
+			positions: positionsText(db),
+			rules: rulesFor(db, essay).map(describeRule).join("\n"),
+			research: JSON.stringify(readRun<ResearchOutput>(essay, "research.json") ?? ""),
+			fact_check: JSON.stringify(readRun<FactCheckOutput>(essay, "fact-check.json") ?? ""),
+		},
+		schema: LastLook,
+		tools: RESEARCH_ALLOWED_TOOLS,
+		effort: "high",
+		timeout: 40 * 60_000,
+	});
+	const done = applyTextPatches(version.body, answer.patches, {
+		protectHeadings: false,
+		sourceEdits: true,
+		vet: unknownWord,
+	});
+	db.transaction(() => {
+		for (const patch of answer.patches) {
+			const refused = done.rejected.find((r) => r.patch === patch);
+			db.insert(patches)
+				.values({
+					essayId: essay.id,
+					versionId: version.id,
+					...patch,
+					status: refused ? "blocked" : "accepted",
+					blockedFor: refused?.reason ?? "",
+				})
+				.run();
+		}
+		if (done.applied.length > 0)
+			addVersion(
+				db,
+				essay.id,
+				{ title: version.title, description: version.description, body: done.body },
+				"settled",
+			);
+		setEssay(db, essay.id, {
+			questions: answer.questions.map((q, i) => {
+				const quote = plainText(q.quote).text;
+				const there = quote && locate(done.body, { quote, prefix: "", suffix: "" });
+				return { ...q, quote: there ? quote : "", id: i + 1, answer: null };
+			}),
+		});
+	});
+}
 
 /** The pass before the owner reads: every active rule against the text, hits fixed. */
 async function applyRules(

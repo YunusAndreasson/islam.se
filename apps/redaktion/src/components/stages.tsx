@@ -343,6 +343,15 @@ export function Evidence({ essay }: Props) {
 // ─── Changes ─────────────────────────────────────────────────────────────────
 
 const PIECE = { same: "span", gone: "del", new: "ins" } as const;
+const Proof = ({ before, after }: { before: string; after: string }) => (
+	<p className="proof" lang="sv">
+		{diffWords(before, after).map((piece, i) => {
+			const Tag = PIECE[piece.kind];
+			// biome-ignore lint/suspicious/noArrayIndexKey: the pieces never move; their place is their name.
+			return <Tag key={i}>{piece.text}</Tag>;
+		})}
+	</p>
+);
 
 export function Changes({ essay, told }: Props & { told: (notice: string) => void }) {
 	const { run, busy, problem } = useAct();
@@ -356,13 +365,7 @@ export function Changes({ essay, told }: Props & { told: (notice: string) => voi
 		const no = refused[p.id];
 		return (
 			<div className={`change ${no === undefined ? "" : "refused"}`} key={p.id}>
-				<p className="proof" lang="sv">
-					{diffWords(p.original, p.replacement).map((piece, i) => {
-						const Tag = PIECE[piece.kind];
-						// biome-ignore lint/suspicious/noArrayIndexKey: the pieces never move; their place is their name.
-						return <Tag key={i}>{piece.text}</Tag>;
-					})}
-				</p>
+				<Proof before={p.original} after={p.replacement} />
 				<p className="quiet">
 					{p.reason}{" "}
 					{p.meaningChanged && <strong>The sentence now says something else than before.</strong>}
@@ -587,6 +590,26 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 }
 
 // ─── Publishing ──────────────────────────────────────────────────────────────
+
+/** What the desk changed after the last review. Shown so that nothing is done in silence. */
+export function Settled({ essay }: Props) {
+	if (essay.settled.length === 0) return null;
+	return (
+		<details className="under-head">
+			<summary>
+				{essay.settled.length === 1
+					? "One change after the last review"
+					: `${essay.settled.length} changes after the last review`}
+			</summary>
+			{essay.settled.map((p) => (
+				<div className="change" key={p.id}>
+					<Proof before={p.original} after={p.replacement} />
+					<p className="quiet">{p.reason}</p>
+				</div>
+			))}
+		</details>
+	);
+}
 
 export function Checks({ essay }: Props) {
 	if (essay.checks.length === 0)
