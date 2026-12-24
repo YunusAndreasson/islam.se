@@ -8,6 +8,7 @@ import {
 	newMisspellings,
 	RESEARCH_ALLOWED_TOOLS,
 	type ResearchOutput,
+	readPublishedEssays,
 	slugify as runSlug,
 	type TextPatch,
 } from "@islam-se/orchestrator";
@@ -58,10 +59,11 @@ import {
 	toBlob,
 } from "../desk/lessons.ts";
 import { enqueue, type Job, note, PRIORITY, stamp } from "../desk/queue.ts";
+import { houseWords, stillUnknown } from "../desk/words.ts";
 import { runChecks } from "./checks.ts";
 import { makeCover } from "./cover.ts";
 import { askAstra, askClaude, inParallel, raise, UsageLimit } from "./models.ts";
-import { articlesDir, newPrompts, runsDir } from "./paths.ts";
+import { articlesDir, newPrompts, publicRepo, runsDir } from "./paths.ts";
 import { type Direction, directions, essayIndex, essaysInFull } from "./seeds.ts";
 
 type Essay = typeof essays.$inferSelect;
@@ -708,9 +710,17 @@ async function applyRules(
 	});
 }
 
+let house: Set<string> | undefined;
 const unknownWord = (patch: TextPatch) => {
-	const bad = newMisspellings(patch.original, patch.replacement);
-	return bad?.length ? `unknown word: ${bad.join(", ")}` : undefined;
+	const found = newMisspellings(patch.original, patch.replacement);
+	if (!found?.length) return undefined;
+	house ??= houseWords(
+		["articles", "svar", "fordjupning"].flatMap((folder) =>
+			readPublishedEssays(join(publicRepo(), "data", folder)).map((e) => e.text),
+		),
+	);
+	const bad = stillUnknown(found, house, (word) => newMisspellings("", word)?.length !== 0);
+	return bad.length ? `unknown word: ${bad.join(", ")}` : undefined;
 };
 
 // ─── Revision ────────────────────────────────────────────────────────────────

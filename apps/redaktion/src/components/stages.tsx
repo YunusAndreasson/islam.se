@@ -400,7 +400,7 @@ export function Changes({ essay, told }: Props & { told: (notice: string) => voi
 				.filter((c) => !silent.includes(c))
 				.map((c) => (
 					<section key={c.id} className={`answered kind-${c.kind}`}>
-						<p className="said">{c.comment}</p>
+						<p className="said lines">{c.comment}</p>
 						<p>{c.reply}</p>
 						{proposed.filter((p) => p.caseId === c.id).map(item)}
 					</section>
@@ -410,7 +410,7 @@ export function Changes({ essay, told }: Props & { told: (notice: string) => voi
 					<h2>Answered without a change</h2>
 					{silent.map((c) => (
 						<div key={c.id} className={`answered kind-${c.kind}`}>
-							<p className="said">{c.comment}</p>
+							<p className="said lines">{c.comment}</p>
 							<p>{c.reply}</p>
 						</div>
 					))}
@@ -594,17 +594,20 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 /** What the desk changed after the last review. Shown so that nothing is done in silence. */
 export function Settled({ essay }: Props) {
 	if (essay.settled.length === 0) return null;
+	const made = essay.settled.filter((p) => !p.blockedFor).length;
 	return (
 		<details className="under-head">
 			<summary>
-				{essay.settled.length === 1
-					? "One change after the last review"
-					: `${essay.settled.length} changes after the last review`}
+				{made === 1 ? "One change after the last review" : `${made} changes after the last review`}
+				{made < essay.settled.length && `, ${essay.settled.length - made} stopped by the guards`}
 			</summary>
 			{essay.settled.map((p) => (
-				<div className="change" key={p.id}>
+				<div className={p.blockedFor ? "change refused" : "change"} key={p.id}>
 					<Proof before={p.original} after={p.replacement} />
-					<p className="quiet">{p.reason}</p>
+					<p className="quiet">
+						{p.reason}
+						{p.blockedFor && ` Not made because: ${p.blockedFor}.`}
+					</p>
 				</div>
 			))}
 		</details>

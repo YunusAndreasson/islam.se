@@ -325,13 +325,14 @@ export function essayView(db: Db, id: number) {
 				original: patches.original,
 				replacement: patches.replacement,
 				reason: patches.reason,
+				blockedFor: patches.blockedFor,
 			})
 			.from(patches)
 			.innerJoin(versions, eq(versions.id, patches.versionId))
 			.where(
 				and(
 					eq(patches.essayId, id),
-					eq(patches.status, "accepted"),
+					inArray(patches.status, ["accepted", "blocked"]),
 					inArray(versions.origin, ["pipeline", "settled"]),
 					isNull(patches.caseId),
 				),

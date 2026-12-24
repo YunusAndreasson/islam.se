@@ -32,6 +32,7 @@ Length is a judgement of yours. If the essay runs over because it says the same 
 - Quran stands in Bernström's wording.
 - No Swedish mosque, organisation or living Muslim criticised by name.
 - New sentences are plain Swedish in the tone of the text around them: definite subjects, active verbs, no first person, no »hen«, no »skarp«, no »rakt ut«, no closing maxim. Do not tell the reader what you looked for and did not find.
+- No dividers. The essays are parted by headings alone; an abrupt jump is mended with a sentence or by moving the passage.
 - At most four questions, the most important first. None is a good answer.
 </limits>
 

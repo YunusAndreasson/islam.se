@@ -336,7 +336,7 @@ function Mark({ comment, lost, editable }: { comment: Comment; lost: boolean; ed
 	return (
 		<div className={`mark kind-${comment.kind}`} data-comment={comment.id}>
 			<p className="mark-kind">{KIND[comment.kind]}</p>
-			{comment.comment && <p>{comment.comment}</p>}
+			{comment.comment && <p className="lines">{comment.comment}</p>}
 			{!comment.quote && <p className="quiet">About the whole text</p>}
 			{lost && <p className="quiet">The passage has changed since: {comment.quote}</p>}
 			{editable && comment.status !== "answered" && (

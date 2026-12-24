@@ -107,6 +107,9 @@ a {
 	outline: 2px solid var(--blue);
 	outline-offset: 2px;
 }
+.lines {
+	white-space: pre-line;
+}
 .quiet {
 	color: var(--quiet);
 	font-size: 0.9rem;
