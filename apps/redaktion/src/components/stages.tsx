@@ -291,7 +291,7 @@ export function Evidence({ essay }: Props) {
 				<section>
 					<h2>Someone to talk to</h2>
 					<p>
-						<strong>{page.interview.who}.</strong> {page.interview.why}
+						<strong>{page.interview.who.replace(/\.$/, "")}.</strong> {page.interview.why}
 					</p>
 					<ol lang="sv">
 						{page.interview.questions.map((q) => (
