@@ -517,6 +517,18 @@ export function Covers({ essay }: Props) {
 	);
 }
 
+type Fault = NonNullable<EssayPage["covers"][number]["check"]>["problems"][number];
+const Faults = ({ of }: { of: Fault[] }) =>
+	of.length > 0 && (
+		<ul className="problems">
+			{of.map((p) => (
+				<li key={p.what + p.detail}>
+					<strong>{FAULT[p.what]}.</strong> {p.detail}
+				</li>
+			))}
+		</ul>
+	);
+
 function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: boolean }) {
 	const { run, busy, problem } = useAct();
 	const [alt, setAlt] = useState(cover.alt);
@@ -530,6 +542,8 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 			</p>
 		);
 	const source = `/api/cover/${cover.id}`;
+	const faults = cover.check?.problems ?? [];
+	const small = faults.filter((p) => !p.serious);
 	return (
 		<figure className={picked ? "cover picked" : "cover"}>
 			<img src={source} alt={cover.alt} width={1536} height={1024} />
@@ -539,14 +553,14 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 			</div>
 			<figcaption>
 				<p>{cover.idea}</p>
-				{cover.check && cover.check.problems.length > 0 && (
-					<ul className="problems">
-						{cover.check.problems.map((p) => (
-							<li key={p.what + p.detail}>
-								<strong>{FAULT[p.what]}.</strong> {p.detail}
-							</li>
-						))}
-					</ul>
+				<Faults of={faults.filter((p) => p.serious)} />
+				{small.length > 0 && (
+					<details className="remarks">
+						<summary>
+							{small.length === 1 ? "One small remark" : `${small.length} small remarks`}
+						</summary>
+						<Faults of={small} />
+					</details>
 				)}
 				<label>
 					Change something

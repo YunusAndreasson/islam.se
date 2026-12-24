@@ -139,13 +139,14 @@ export async function makeCover(
 		});
 	let seen = await look(png);
 	// Faults that can be named are corrected once before the owner sees the picture. The
-	// first one is kept beside it, and stays if the correction made nothing better.
-	if (seen.problems.length > 0) {
+	// first one is kept beside it, and stays in use if the correction did more harm than good.
+	const serious = (check: CoverCheck) => check.problems.filter((p) => p.serious).length;
+	if (serious(seen) > 0) {
 		const second = join(dir, `${coverId}-2.png`);
 		if (!existsSync(second))
 			await draw(editBrief(seen.problems.map((p) => `- ${p.detail}`).join("\n")), [png], second);
 		const again = await look(second);
-		if (again.problems.length < seen.problems.length) {
+		if (serious(again) <= serious(seen)) {
 			renameSync(png, join(dir, `${coverId}-1.png`));
 			renameSync(second, png);
 			seen = again;

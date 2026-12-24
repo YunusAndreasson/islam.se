@@ -949,6 +949,14 @@ ins {
 		padding-inline-start: 1.1rem;
 		color: var(--red);
 	}
+	& .remarks {
+		color: var(--quiet);
+		font-size: 0.95rem;
+
+		& .problems {
+			color: inherit;
+		}
+	}
 }
 
 /* Publishing and checks */

@@ -28,10 +28,12 @@ Go over the picture slowly, in this order: the people one at a time, their hands
 Write `detail` so that it can be handed to the image model as a correction: in English, one fault per entry, saying where it is and what should be there instead. For example: "On the wall to the right of the lamp there is a small dark cross. The wall should be bare plaster." The rest of the picture is to be kept, so ask for nothing that is not needed.
 
 A picture without faults gets an empty list. Taste, mood and possible improvements do not belong here.
+
+`serious` is true when readers would notice the fault or be offended by it, so that the picture could not be published as it is: a missing limb, visible hair, a cross that people will see as one, writing, shoes in a home or on a mat, a face cut off by the crop. It is false for what only a careful examiner finds: a faint pattern that could be read as something, a wall that is a little too smooth. A serious fault makes the tool redraw the picture, and a redrawing can cost something that was good, so be sure of it.
 </detail>
 
 <output>
-Return one JSON object: {"problems": [{"what", "detail"}], "alt": "…"}.
+Return one JSON object: {"problems": [{"what", "serious", "detail"}], "alt": "…"}.
 
 `alt` is one Swedish sentence that says what this picture shows, for someone who cannot see it: who, doing what, where, in what light. Describe the picture as it is, not as the brief wanted it. No interpretation, no »hen«, and no quotation marks of any kind.
 </output>

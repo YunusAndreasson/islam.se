@@ -272,6 +272,8 @@ export const CoverCheck = z.object({
 				"looks-like-prophet-or-companion",
 				"other",
 			]),
+			/** True when the picture could not be published with it. */
+			serious: z.boolean(),
 			detail: z.string().min(1),
 		}),
 	),
