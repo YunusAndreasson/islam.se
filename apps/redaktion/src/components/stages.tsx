@@ -208,11 +208,31 @@ const VERDICT = {
 	"does-not-hold": "The claim does not hold",
 } as const;
 
+/** How the desk understood the angle and the comments, so a mistake shows before the research. */
+function Brief({ essay }: Props) {
+	const brief = essay.assignment;
+	if (!brief) return null;
+	return (
+		<div className="brief" lang="sv">
+			{brief.thesis.split(/\n\s*\n/).map((p) => (
+				<p key={p}>{setQuotes(p)}</p>
+			))}
+			{brief.requirements && (
+				<ul>
+					{brief.requirements.split("\n").map((r) => (
+						<li key={r}>{setQuotes(r)}</li>
+					))}
+				</ul>
+			)}
+		</div>
+	);
+}
+
 export function Evidence({ essay }: Props) {
 	const { run, busy, problem } = useAct();
 	const [note, setNote] = useState("");
 	const page = essay.evidence;
-	if (!page) return null;
+	if (!page) return <Brief essay={essay} />;
 	const say = (answer: "go" | "change" | "drop") =>
 		run(() => answerEvidence({ data: { essayId: essay.id, answer, note } }));
 	return (
@@ -225,11 +245,10 @@ export function Evidence({ essay }: Props) {
 						<strong>Proposed change.</strong> {page.proposedChange}
 					</p>
 				)}
-				{essay.assignment && (
-					<p className="claim" lang="sv">
-						{essay.assignment.thesis}
-					</p>
-				)}
+				<details className="own">
+					<summary>The brief it was checked against</summary>
+					<Brief essay={essay} />
+				</details>
 			</section>
 			<section className="opponent">
 				<h2>What an opponent would say</h2>

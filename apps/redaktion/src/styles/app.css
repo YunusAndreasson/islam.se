@@ -544,6 +544,20 @@ main {
 }
 
 /* Evidence */
+/* The brief in Swedish, in the reading face: it is text to read through, not a form. */
+.brief {
+	display: grid;
+	gap: 0.8rem;
+	max-width: 42rem;
+	font: 400 1.05rem / 1.5 var(--read);
+
+	& ul {
+		display: grid;
+		gap: 0.4rem;
+		padding-inline-start: 1.1rem;
+	}
+}
+
 .evidence {
 	display: grid;
 	gap: 2.5rem clamp(2rem, 5vw, 5rem);
