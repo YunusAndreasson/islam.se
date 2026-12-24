@@ -239,7 +239,7 @@ export function chooseAngle(
 export function answerEvidence(
 	db: Db,
 	essayId: number,
-	answer: "go" | "change" | "drop",
+	answer: "go" | "go-changed" | "change" | "drop",
 	note: string,
 ): void {
 	const essay = essayById(db, essayId);
@@ -250,11 +250,19 @@ export function answerEvidence(
 		return;
 	}
 	db.transaction(() => {
-		if (note)
+		// The brief is rewritten from this before the author starts, so the answer itself is
+		// said in words and not only the note.
+		const said = {
+			go: "Write it, with the claim as it stands.",
+			"go-changed": "Write it, with the change the evidence check proposed.",
+			change: "",
+		}[answer];
+		const text = [said, note.trim()].filter(Boolean).join(" ");
+		if (text)
 			db.insert(messages)
-				.values({ essayId, round: roundOf(db, essayId), author: "owner", text: note })
+				.values({ essayId, round: roundOf(db, essayId), author: "owner", text })
 				.run();
-		if (answer === "go") {
+		if (answer !== "change") {
 			update(db, essayId, { state: "writing" });
 			enqueue(db, "write", { essayId, priority: PRIORITY.waited });
 			return;

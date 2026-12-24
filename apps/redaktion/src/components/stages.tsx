@@ -233,7 +233,7 @@ export function Evidence({ essay }: Props) {
 	const [note, setNote] = useState("");
 	const page = essay.evidence;
 	if (!page) return <Brief essay={essay} />;
-	const say = (answer: "go" | "change" | "drop") =>
+	const say = (answer: "go" | "go-changed" | "change" | "drop") =>
 		run(() => answerEvidence({ data: { essayId: essay.id, answer, note } }));
 	return (
 		<div className="evidence">
@@ -246,7 +246,11 @@ export function Evidence({ essay }: Props) {
 					</p>
 				)}
 				<details className="own">
-					<summary>The brief it was checked against</summary>
+					<summary>
+						{essay.assignment?.afterEvidence
+							? "The brief the writer got"
+							: "The brief it was checked against"}
+					</summary>
 					<Brief essay={essay} />
 				</details>
 			</section>
@@ -298,16 +302,31 @@ export function Evidence({ essay }: Props) {
 					<textarea
 						rows={3}
 						aria-label="Comment on the evidence"
-						placeholder="What to change, or why you drop it"
+						placeholder="What the writer should know, or why you drop it"
 						value={note}
 						onChange={(e) => setNote(e.target.value)}
 					/>
 					<p className="actions">
-						<button type="button" className="do" disabled={busy} onClick={() => say("go")}>
-							Write it
+						{page.proposedChange && (
+							<button
+								type="button"
+								className="do"
+								disabled={busy}
+								onClick={() => say("go-changed")}
+							>
+								Write it with the change
+							</button>
+						)}
+						<button
+							type="button"
+							className={page.proposedChange ? undefined : "do"}
+							disabled={busy}
+							onClick={() => say("go")}
+						>
+							{page.proposedChange ? "Write it as it was" : "Write it"}
 						</button>
 						<button type="button" disabled={busy} onClick={() => say("change")}>
-							Change the approach
+							Back to the angles
 						</button>
 						<button type="button" className="bare" disabled={busy} onClick={() => say("drop")}>
 							Drop it

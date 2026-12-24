@@ -1,7 +1,17 @@
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { type Db, migrateDb, openDb } from "../db/client.ts";
-import { angles, cases, choices, essays, ideas, jobs, patches, versions } from "../db/schema.ts";
+import {
+	angles,
+	cases,
+	choices,
+	essays,
+	ideas,
+	jobs,
+	messages,
+	patches,
+	versions,
+} from "../db/schema.ts";
 import {
 	addComment,
 	answerEvidence,
@@ -98,8 +108,12 @@ describe("from idea to go-ahead", () => {
 		expect(queued()).toEqual(["evidence"]);
 		expect(() => answerEvidence(db, essayId, "go", "")).toThrow(Refused);
 		db.update(essays).set({ state: "evidence-ready" }).where(eq(essays.id, essayId)).run();
-		answerEvidence(db, essayId, "go", "");
+		answerEvidence(db, essayId, "go-changed", "Name nobody.");
 		expect(queued()).toContain("write");
+		const last = db.select().from(messages).orderBy(desc(messages.id)).get();
+		expect(last?.text, "the author's brief is rewritten from the owner's answer").toBe(
+			"Write it, with the change the evidence check proposed. Name nobody.",
+		);
 	});
 	it("shows angles made ahead without running them again, and drops them with the idea", () => {
 		const one = idea();

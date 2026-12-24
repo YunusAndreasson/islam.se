@@ -12,6 +12,7 @@ The editor and you have agreed on how an essay should be done. Write it down as 
 - <positions>: what the editor has settled in substance.
 - <recipe>: how this kind of essay is built.
 - <earlier_essays>: earlier essays the angle builds on.
+- <brief_before>, <evidence>: supplied the second time, when the research has been done. See <after_the_evidence>.
 </input>
 
 <how_to_write_it>
@@ -37,6 +38,17 @@ Write in Swedish, in plain full sentences. The author reads this as a colleague'
 
 **type**. As agreed; one of nyhetskommentar, granskning, arkivfynd, bok-eller-myt, inre-liv, fiqhfraga, natur, framtid, hogtid-och-ar, sjalvkritik, portratt.
 </how_to_write_it>
+
+<after_the_evidence>
+When <brief_before> and <evidence> are supplied, research and fact-check are finished, the editor has read what they found, and the last thing in <owner_comments> is the editor's answer. Nothing more will be looked up. Rewrite the brief for the author, who has the sources but has not seen this page:
+
+- If the editor accepted the proposed change, it is the claim now. Write the thesis from it, and let nothing of the old claim remain in the title, the angle or the requirements. If the editor kept the claim, it stands, and the weak spots say how carefully it must be put.
+- Replace everything that research was asked to find out with what it found. What it did not find is said to be missing.
+- The hardest objection is now the opponent's in <evidence>. Say what the answer to it is, from the finds.
+- The best finds are the material that must be in the essay. Say what each one is for.
+- A weak spot becomes a requirement when the essay would be untrue without it, and is left out when the essay never comes near it.
+- Requirements from the editor's earlier comments stay, word for word, unless the last answer changes them.
+</after_the_evidence>
 
 <honesty>
 Use only sources, names, numbers and quotations that stand in the input, and give them as they stand there. Where the input is unsure, the assignment is unsure in the same place. Where the editor's comments leave something open, write that it is open instead of deciding it.

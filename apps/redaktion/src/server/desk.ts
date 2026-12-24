@@ -110,7 +110,13 @@ export const addSource = createServerFn({ method: "POST" })
 		}),
 	);
 export const answerEvidence = createServerFn({ method: "POST" })
-	.validator(z.object({ essayId: id, answer: z.enum(["go", "change", "drop"]), note: text }))
+	.validator(
+		z.object({
+			essayId: id,
+			answer: z.enum(["go", "go-changed", "change", "drop"]),
+			note: text,
+		}),
+	)
 	.handler(({ data }) => done((d) => act.answerEvidence(d, data.essayId, data.answer, data.note)));
 export const dropEssay = createServerFn({ method: "POST" })
 	.validator(z.object({ essayId: id, reason: text }))

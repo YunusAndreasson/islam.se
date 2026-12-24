@@ -403,6 +403,49 @@ const readRun = <T>(essay: Essay, file: string): T | null => {
 	return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as T) : null;
 };
 
+/** The brief that every later step works from. Written twice: before the research, and again
+ *  from what it found and what the owner answered. */
+async function askForBrief(
+	db: Db,
+	essay: Essay,
+	angle: typeof angles.$inferSelect,
+	evidence?: EvidencePage,
+): Promise<Assignment> {
+	const idea = essay.ideaId
+		? db.select().from(ideas).where(eq(ideas.id, essay.ideaId)).get()
+		: undefined;
+	const talk = db
+		.select()
+		.from(messages)
+		.where(eq(messages.essayId, essay.id))
+		.orderBy(asc(messages.id))
+		.all();
+	return askClaude({
+		what: "The brief",
+		prompt: "uppdrag.md",
+		inputs: {
+			idea: idea ? ideaCard(idea) : essay.workingTitle,
+			angle: angleText(angle),
+			previous_round: db
+				.select()
+				.from(angles)
+				.where(and(eq(angles.essayId, essay.id), ne(angles.id, angle.id)))
+				.all()
+				.map(angleText)
+				.join("\n\n"),
+			earlier_essays: essaysInFull(angle.buildsOn.map((b) => b.slug)),
+			owner_comments: talk
+				.map((m) => `${m.author === "owner" ? "Owner" : "Desk"}: ${m.text}`)
+				.join("\n\n"),
+			recipe: recipe(angle.type),
+			positions: positionsText(db),
+			brief_before: evidence ? JSON.stringify(essay.assignment, null, 1) : undefined,
+			evidence: evidence ? JSON.stringify(evidence, null, 1) : undefined,
+		},
+		schema: Assignment,
+	});
+}
+
 const gatherEvidence: Step = async (db, job) => {
 	let essay = essayOf(db, job);
 	const angle = essay.angleId
@@ -418,37 +461,7 @@ const gatherEvidence: Step = async (db, job) => {
 		);
 	if (!essay.assignment) {
 		note(db, job.id, "Writing the brief", "From the angle and what you said about it");
-		const idea = essay.ideaId
-			? db.select().from(ideas).where(eq(ideas.id, essay.ideaId)).get()
-			: undefined;
-		const talk = db
-			.select()
-			.from(messages)
-			.where(eq(messages.essayId, essay.id))
-			.orderBy(asc(messages.id))
-			.all();
-		const assignment = await askClaude({
-			what: "The brief",
-			prompt: "uppdrag.md",
-			inputs: {
-				idea: idea ? ideaCard(idea) : essay.workingTitle,
-				angle: angleText(angle),
-				previous_round: db
-					.select()
-					.from(angles)
-					.where(and(eq(angles.essayId, essay.id), ne(angles.id, angle.id)))
-					.all()
-					.map(angleText)
-					.join("\n\n"),
-				earlier_essays: essaysInFull(angle.buildsOn.map((b) => b.slug)),
-				owner_comments: talk
-					.map((m) => `${m.author === "owner" ? "Owner" : "Desk"}: ${m.text}`)
-					.join("\n\n"),
-				recipe: recipe(angle.type),
-				positions: positionsText(db),
-			},
-			schema: Assignment,
-		});
+		const assignment = await askForBrief(db, essay, angle);
 		setEssay(db, essay.id, { assignment, type: assignment.type, workingTitle: assignment.title });
 		essay = essayOf(db, job);
 	}
@@ -497,10 +510,23 @@ const gatherEvidence: Step = async (db, job) => {
 };
 
 const writeEssay: Step = async (db, job) => {
-	const essay = essayOf(db, job);
-	const brief = essay.assignment;
-	if (!brief) throw new Error("The essay has no brief.");
+	let essay = essayOf(db, job);
+	if (!essay.assignment) throw new Error("The essay has no brief.");
 	let version = latestVersion(db, essay.id);
+	const angle = essay.angleId
+		? db.select().from(angles).where(eq(angles.id, essay.angleId)).get()
+		: undefined;
+	if (!version && angle && essay.evidence && !essay.assignment.afterEvidence) {
+		note(db, job.id, "Rewriting the brief", "From the evidence and your answer");
+		const settled = await askForBrief(db, essay, angle, essay.evidence);
+		setEssay(db, essay.id, {
+			assignment: { ...settled, type: essay.type, afterEvidence: true },
+			workingTitle: settled.title,
+		});
+		essay = essayOf(db, job);
+	}
+	const brief = essay.assignment;
+	if (!brief) throw new Error("The brief was not saved.");
 	if (!version) {
 		const run = await (await pipeline(db, job, essay, brief)).produce(
 			topicOf(essay),
