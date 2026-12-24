@@ -308,6 +308,32 @@ describe("reading and revising", () => {
 		expect(refused).toHaveLength(1);
 		expect(db.select().from(cases).where(eq(cases.id, a)).get()?.status).toBe("open");
 	});
+	it("takes the note away with the passage it belonged to, and numbers the rest again", () => {
+		const { essayId } = reading();
+		const body = "Ett.[^1] Två.[^2]\n\nTre.[^3]\n\n[^1]: A.\n[^2]: B.\n[^3]: C.";
+		const v = db
+			.insert(versions)
+			.values({ essayId, n: 2, title: "t", description: "d", body, origin: "hand" })
+			.returning()
+			.get();
+		db.update(essays).set({ state: "revising" }).where(eq(essays.id, essayId)).run();
+		const cut = db
+			.insert(patches)
+			.values({
+				essayId,
+				versionId: v.id,
+				original: " Två.[^2]",
+				replacement: "",
+				reason: "r",
+				meaningChanged: true,
+			})
+			.returning()
+			.get();
+		expect(answerPatches(db, essayId, [{ id: cut.id, take: true, comment: "" }]).refused).toEqual(
+			[],
+		);
+		expect(latest(db, essayId)?.body).toBe("Ett.[^1]\n\nTre.[^2]\n\n[^1]: A.\n[^2]: C.");
+	});
 	it("moves on to cover and lessons only for the text that was read", () => {
 		const { essayId, versionId } = reading();
 		expect(() => finishReading(db, essayId, versionId + 1, 60)).toThrow(/changed/);

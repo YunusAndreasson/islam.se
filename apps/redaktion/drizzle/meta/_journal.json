@@ -15,6 +15,13 @@
       "when": 1798081248493,
       "tag": "0001_questions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798081917458,
+      "tag": "0002_checked_claims",
+      "breakpoints": true
     }
   ]
 }

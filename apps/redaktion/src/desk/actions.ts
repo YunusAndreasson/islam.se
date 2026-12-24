@@ -22,6 +22,7 @@ import {
 import { type Anchor, enclosingBlocks, locate } from "./anchor.ts";
 import type { CommentKind, EssayType } from "./contracts.ts";
 import { enqueue, PRIORITY, stamp } from "./queue.ts";
+import { tidy } from "./tidy.ts";
 
 export type Essay = typeof essays.$inferSelect;
 export type Version = typeof versions.$inferSelect;
@@ -504,24 +505,13 @@ export function answerPatches(
 	if (unanswered.length)
 		throw new Refused(`${unanswered.length} changes are still without an answer.`);
 	const taken = proposed.filter((p) => byId.get(p.id)?.take);
-	const facts = new Set(
-		db
-			.select()
-			.from(cases)
-			.where(and(eq(cases.essayId, essayId), eq(cases.kind, "fact")))
-			.all()
-			.map((c) => c.id),
-	);
-
 	return db.transaction(() => {
 		let body = version.body;
 		const refused: string[] = [];
 		const reopened = new Set<number>();
 		for (const p of taken) {
-			const done = applyTextPatches(body, [p], {
-				protectHeadings: false,
-				sourceEdits: p.caseId !== null && facts.has(p.caseId),
-			});
+			// The guards ran when the change was proposed, and the owner has seen it since.
+			const done = applyTextPatches(body, [p], { protectHeadings: false, sourceEdits: true });
 			body = done.body;
 			const reason = done.rejected[0]?.reason;
 			if (reason) {
@@ -576,7 +566,7 @@ export function answerPatches(
 					n: version.n + 1,
 					title: version.title,
 					description: version.description,
-					body,
+					body: tidy(body),
 					origin: "revision",
 				})
 				.run();

@@ -3,9 +3,10 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkHouseRules, readPublishedEssays } from "@islam-se/orchestrator";
-import { eq } from "drizzle-orm";
+import { renumberFootnotes } from "@islam-se/orchestrator/dist/text-patches.js";
+import { and, eq } from "drizzle-orm";
 import type { Db } from "../db/client.ts";
-import { checks, essays, versions } from "../db/schema.ts";
+import { checks, essays, patches, versions } from "../db/schema.ts";
 import { rawHtml } from "../desk/article.ts";
 import { codeHits, rulesFor } from "../desk/lessons.ts";
 import { overlapNotes } from "../desk/overlap.ts";
@@ -62,6 +63,29 @@ export function runChecks(db: Db, versionId: number): Result[] {
 		add("Figures and their sources", charts.ok, true, charts.ok ? "" : charts.out);
 		const html = rawHtml(version.body);
 		add("No HTML in the text", html.length === 0, true, html.join("\n"));
+
+		const { dangling } = renumberFootnotes(version.body);
+		add(
+			"Every note has its source",
+			dangling.length === 0,
+			true,
+			dangling.map((n) => `The mark ${n} has no note.`).join("\n"),
+		);
+
+		const doubts = db
+			.select()
+			.from(patches)
+			.where(and(eq(patches.essayId, essay.id), eq(patches.status, "accepted")))
+			.all()
+			.filter((p) => p.checked && p.checked !== "holds" && version.body.includes(p.replacement));
+		add(
+			"What was changed after the sources were checked",
+			doubts.length === 0,
+			false,
+			doubts
+				.map((p) => `${p.checked}\n  ${p.replacement || `Taken out: ${p.original}`}`)
+				.join("\n"),
+		);
 
 		const tics = script("check-language-tics.py", file);
 		add("Language tics", tics.ok, false, tics.ok ? "" : tics.out);

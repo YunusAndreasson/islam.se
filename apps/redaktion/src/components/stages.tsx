@@ -427,7 +427,7 @@ export function Changes({ essay, told }: Props & { told: (notice: string) => voi
 					<h2>Stopped by the guards</h2>
 					{blocked.map((p) => (
 						<div key={p.id} className="change refused">
-							<p lang="sv">{p.replacement}</p>
+							<Proof before={p.original} after={p.replacement} />
 							<p className="quiet">
 								{comments.get(p.caseId ?? 0)?.comment} Not offered because: {p.blockedFor}
 							</p>

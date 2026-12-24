@@ -217,6 +217,8 @@ export const patches = sqliteTable(
 			.default("proposed"),
 		/** Why the guards stopped it, when they did. */
 		blockedFor: text("blocked_for").notNull().default(""),
+		/** Once a changed claim has been held against the sources: "holds", or what is wrong. */
+		checked: text("checked").notNull().default(""),
 		createdAt: createdAt(),
 	},
 	(t) => [index("patches_essay").on(t.essayId, t.status)],

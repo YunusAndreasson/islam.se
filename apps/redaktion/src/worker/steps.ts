@@ -29,11 +29,11 @@ import {
 	versions,
 } from "../db/schema.ts";
 import { enclosingBlocks, locate, plainText } from "../desk/anchor.ts";
-import { cleanBody } from "../desk/article.ts";
 import { pairs, pickBoard, ranked } from "../desk/board.ts";
 import {
 	AngleRound,
 	Assignment,
+	ChangedClaims,
 	CoverPlan,
 	type EssayType,
 	EvidencePage,
@@ -59,6 +59,7 @@ import {
 	toBlob,
 } from "../desk/lessons.ts";
 import { enqueue, type Job, note, PRIORITY, stamp } from "../desk/queue.ts";
+import { tidy } from "../desk/tidy.ts";
 import { houseWords, stillUnknown } from "../desk/words.ts";
 import { runChecks } from "./checks.ts";
 import { makeCover } from "./cover.ts";
@@ -126,7 +127,7 @@ function addVersion(
 	const n = (latestVersion(db, essayId)?.n ?? 0) + 1;
 	return db
 		.insert(versions)
-		.values({ essayId, n, origin, ...text, body: cleanBody(text.body) })
+		.values({ essayId, n, origin, ...text, body: tidy(text.body) })
 		.returning()
 		.get().id;
 }
@@ -738,7 +739,18 @@ const reviseEssay: Step = async (db, job) => {
 		setEssay(db, essay.id, { state: "reading" });
 		return;
 	}
-	note(db, job.id, "Answering your comments", `${open.length} comments`);
+	note(
+		db,
+		job.id,
+		"Answering your comments",
+		open.length === 1 ? "One comment" : `${open.length} comments`,
+	);
+	const liked = db
+		.select()
+		.from(cases)
+		.where(and(eq(cases.essayId, essay.id), eq(cases.kind, "good"), ne(cases.status, "withdrawn")))
+		.all()
+		.filter((c) => c.source === "comment" && c.quote && locate(version.body, c));
 	const near = similarCases(db, await probesFor(open.map((c) => `${c.quote} ${c.comment}`)), {
 		kinds: ["swedish", "structure", "fact", "position"],
 		notEssay: essay.id,
@@ -750,7 +762,7 @@ const reviseEssay: Step = async (db, job) => {
 			essay: version.body,
 			title: version.title,
 			description: version.description,
-			comments: open
+			comments: [...open, ...liked]
 				.map(
 					(c) =>
 						`[${c.id}] ${c.kind}\nPassage: ${c.prefix}⟦${c.quote}⟧${c.suffix}\nComment: ${c.comment}`,
@@ -776,10 +788,11 @@ const reviseEssay: Step = async (db, job) => {
 			.run();
 		for (const p of answer.patches) {
 			const owner = p.commentId === null ? undefined : byId.get(p.commentId);
-			// The guards protect quotations, notes and figures. A comment on a fact may touch them.
+			// The guards protect quotations, notes and figures. A comment on what the text says may
+			// touch them, or a passage with a note could never be cut. One on the Swedish may not.
 			const trial = applyTextPatches(version.body, [p], {
 				protectHeadings: false,
-				sourceEdits: owner?.kind === "fact",
+				sourceEdits: owner !== undefined && owner.kind !== "swedish",
 				vet: unknownWord,
 			});
 			// A patch outside the paragraph the comment stands in is a change nobody asked for
@@ -813,8 +826,50 @@ const reviseEssay: Step = async (db, job) => {
 };
 
 const checkVersion: Step = async (db, job) => {
-	const version = latestVersion(db, essayOf(db, job).id);
-	if (version) runChecks(db, version.id);
+	const essay = essayOf(db, job);
+	const version = latestVersion(db, essay.id);
+	if (!version) return;
+	runChecks(db, version.id);
+	const changed = db
+		.select()
+		.from(patches)
+		.where(
+			and(
+				eq(patches.essayId, essay.id),
+				eq(patches.status, "accepted"),
+				eq(patches.meaningChanged, true),
+				eq(patches.checked, ""),
+			),
+		)
+		.all();
+	if (changed.length === 0) return;
+	note(db, job.id, "Checking what now says something else", "Against the sources");
+	const answer = await askClaude({
+		what: "The check of changed claims",
+		prompt: "andrat.md",
+		inputs: {
+			changes: changed
+				.map(
+					(p) =>
+						`[${p.id}]\nBefore: ${p.original}\nNow: ${p.replacement || "(taken out)"}\nWhy: ${p.reason}`,
+				)
+				.join("\n\n"),
+			essay: version.body,
+			research: JSON.stringify(readRun<ResearchOutput>(essay, "research.json") ?? ""),
+			fact_check: JSON.stringify(readRun<FactCheckOutput>(essay, "fact-check.json") ?? ""),
+		},
+		schema: ChangedClaims,
+		tools: RESEARCH_ALLOWED_TOOLS,
+		timeout: 20 * 60_000,
+	});
+	const known = new Set(changed.map((p) => p.id));
+	for (const v of answer.verdicts)
+		if (known.has(v.id))
+			db.update(patches)
+				.set({ checked: v.verdict === "holds" ? "holds" : v.note || v.verdict })
+				.where(eq(patches.id, v.id))
+				.run();
+	runChecks(db, version.id);
 };
 
 // ─── Covers ──────────────────────────────────────────────────────────────────

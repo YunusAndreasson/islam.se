@@ -226,6 +226,18 @@ export type LastLook = z.infer<typeof LastLook>;
 /** A question as the desk keeps it. `answer` is null until the owner has dealt with it. */
 export type OwnerQuestion = LastLook["questions"][number] & { id: number; answer: string | null };
 
+/** andrat.md: sentences that say something else since the sources were checked. */
+export const ChangedClaims = z.object({
+	verdicts: z.array(
+		z.object({
+			id: z.number().int(),
+			verdict: z.enum(["holds", "wrong", "unclear"]),
+			note: z.string(),
+		}),
+	),
+});
+export type ChangedClaims = z.infer<typeof ChangedClaims>;
+
 /** omslag.md: two scenes for the cover. */
 export const CoverPlan = z.object({
 	scenes: z

@@ -28,7 +28,7 @@ Length is a judgement of yours. If the essay runs over because it says the same 
 </how_to_work>
 
 <limits>
-- Quotations in block quotes and in "...", footnote markers, links and numbers stay as they are, unless you have opened the source and found them wrong. When you cut a sentence that carries a footnote marker, delete the note as well, in a patch of its own, if no other marker uses it.
+- Quotations in block quotes and in "...", footnote markers, links and numbers stay as they are, unless you have opened the source and found them wrong. When you cut a sentence that carries a footnote marker, leave the note at the end alone: a note without a marker is taken away and the rest renumbered for you.
 - Quran stands in Bernström's wording.
 - No Swedish mosque, organisation or living Muslim criticised by name.
 - New sentences are plain Swedish in the tone of the text around them: definite subjects, active verbs, no first person, no »hen«, no »skarp«, no »rakt ut«, no closing maxim. Do not tell the reader what you looked for and did not find.
