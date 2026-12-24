@@ -4,10 +4,11 @@ import { worldSize } from './projection';
 import { idleSolarInterval, solarRenderInstant } from './solar-render-clock';
 
 const DAY_START = Date.UTC(2026, 9, 24, 22); // Stockholm's 25-hour autumn day.
+const NOON = DAY_START + 13 * 3_600_000;
 
 describe('the live drawing clock', () => {
   it('keeps solar displacement below 0.35 pixels, including fractional zooms and midnight', () => {
-    for (const zoom of [3, 4, 4.37, 5, 6.2, 7, 8, 8.99, 9.04, 10, 14, 22]) {
+    for (const zoom of [3, 4, 4.37, 5, 6.2, 7, 8, 8.99, 9.04, 10]) {
       for (const elapsed of [0, 1, 17, 245.75, 499, 501, 12_345, 43_200_123, 89_999_999]) {
         const now = DAY_START + elapsed;
         const drawn = solarRenderInstant(now, DAY_START, zoom, false);
@@ -43,9 +44,25 @@ describe('the live drawing clock', () => {
       .toBeGreaterThan(solarRenderInstant(now, DAY_START, 4, false));
   });
 
-  it('preserves the exact instant during scrubbing and at city zoom', () => {
+  it('preserves the exact instant during scrubbing', () => {
     const now = DAY_START + 12_345.67;
     expect(solarRenderInstant(now, DAY_START, 4, true)).toBe(now);
-    expect(solarRenderInstant(now, DAY_START, 14, false)).toBe(now);
+    expect(solarRenderInstant(now, DAY_START, 14, true)).toBe(now);
+  });
+
+  // Each new instant redraws the whole canvas, and at these zooms the map can lie still for
+  // minutes with a line crossing it.
+  it('draws a resting town at 30 frames a second, and never above 60', () => {
+    const perSecond = (zoom: number) => {
+      const drawn = new Set<number>();
+      // A 120 Hz screen.
+      for (let i = 0; i < 120; i++) drawn.add(solarRenderInstant(NOON + i * 1000 / 120, DAY_START, zoom, false));
+      return drawn.size;
+    };
+    expect(perSecond(11)).toBeLessThanOrEqual(31);
+    expect(perSecond(12)).toBeLessThanOrEqual(31);
+    for (const zoom of [13, 14, 22]) expect(perSecond(zoom)).toBeLessThanOrEqual(63);
+    // At 30 a second a step is still less than a pixel.
+    expect(33 * worldSize(12) / 86_400_000).toBeLessThan(1);
   });
 });

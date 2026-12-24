@@ -208,6 +208,20 @@ describe('the map leaning toward a prayer', () => {
     expect(camera().easeTo.mock.calls[1]![0].zoom).toBeCloseTo(first, 2);
   });
 
+  // The same two events the other way around, both before the lean could be sent again: seen
+  // six minutes after Ẓuhr, as a map at zoom 5.98 where 4.95 was meant.
+  it('does not take a lean that lands after a re-fit for the new home', async () => {
+    pinTo(TEN_BEFORE_MAGHRIB);
+    await launchMap();
+    const first = camera().easeTo.mock.calls[0]![0].zoom;
+    // One act, so no effect runs between them.
+    await act(async () => {
+      await settle(HOME_ZOOM + 0.02, false);
+      await settle(first, false);
+    });
+    expect(camera().easeTo.mock.lastCall![0].zoom).toBeCloseTo(first + 0.02, 6);
+  });
+
   it('never moves the camera once the reader has', async () => {
     pinTo(TEN_BEFORE_MAGHRIB);
     await launchMap();

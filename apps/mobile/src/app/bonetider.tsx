@@ -112,6 +112,7 @@ import { createTroubleBurst, watchResourceFailures } from '@/lib/map/map-diagnos
 import { ensureBasemapCache } from '@/lib/map/offline';
 import { lineAnswer, pointOnLine, timeNearest } from '@/lib/map/line-answer';
 import { contourDistanceKm, driftedCamera, solarDrift } from '@/lib/map/line-geometry';
+import { mapMotion } from '@/lib/map/map-motion';
 import { reportProjectionDrift } from '@/lib/map/projection-guard';
 import { solarRenderInstant } from '@/lib/map/solar-render-clock';
 import { exposeMapDevHooks } from '@/lib/map/dev-hooks';
@@ -292,6 +293,9 @@ export default function Bonetider() {
   // while it is non-zero the app is holding a leaned pose, and a settle it did not cause
   // is whichever of the two it lands nearer.
   const appliedLean = useRef(0);
+  // Where the camera was last sent to lean. Outlives `appliedLean`, which a new home sets to
+  // zero while that lean can still be on its way.
+  const leanAim = useRef<Frame | undefined>(undefined);
   // After Återställ ("visa hela Sverige") during a lean: the reader asked for the whole
   // country, so the map stays whole until this prayer's window has run out.
   const leanSuspendedUntil = useRef(0);
@@ -1325,6 +1329,7 @@ export default function Bonetider() {
     }
     appliedLean.current = delta;
     restFrame.current = { lon: target.lon, lat: target.lat, zoom: target.zoom };
+    leanAim.current = delta === 0 ? undefined : restFrame.current;
     // v11's `center` is the PADDED target, so hand it the point that belongs above the
     // dock padding — see paddedCentre and viewportCentreFromBounds.
     const centre = paddedCentre(target, fitPadding.bottom);
@@ -1364,14 +1369,25 @@ export default function Bonetider() {
   // value and re-project on the UI thread, so no React render happens per frame.
   // The camera has started moving — see `mapMoving`. Fires for gestures and for our own
   // fitBounds animations alike, and both are moments where a field rebuild is unwelcome.
-  const onRegionWillChange = useCallback(() => {
+  const onMapMove = useCallback(() => {
     mapMoving.current = true;
     liveFraction.current?.moving();
     tapSequence.current += 1;
   }, []);
+  // It stopped without saying so: a touch ended a move the app was making (see lib/map/map-motion).
+  // The reader has not chosen this view, so nothing is measured or re-anchored against it.
+  const onMapQuiet = useCallback(() => {
+    mapMoving.current = false;
+    resetPending.current = false;
+    flushClock();
+    liveFraction.current?.resting(cam.get());
+  }, [flushClock, cam]);
+  const [travel] = useState(mapMotion);
+  useEffect(() => travel.listen(onMapMove, onMapQuiet), [travel, onMapMove, onMapQuiet]);
 
   const onRegionIsChanging = useCallback(
     (e: NativeSyntheticEvent<ViewStateChangeEvent>) => {
+      travel.frame();
       const { zoom, bounds } = e.nativeEvent;
       if (zoom > 1) {
         const [west, south, east, north] = bounds;
@@ -1387,7 +1403,7 @@ export default function Bonetider() {
         });
       }
     },
-    [publishCamera, viewportSize.width, viewportSize.height],
+    [travel, publishCamera, viewportSize.width, viewportSize.height],
   );
 
   const settleCityPreview = cityPreview.settle;
@@ -1397,6 +1413,7 @@ export default function Bonetider() {
       // a legitimate settle, and a tick held back during the gesture must be collected on
       // all of them or the clock waits for the next 30 s boundary. `flush` is a no-op when
       // nothing was held back, so an ordinary pan does not rebuild the field on settle.
+      travel.end();
       mapMoving.current = false;
       flushClock();
       // The reader has moved the map. Offline, whatever is now in view may be tiles the
@@ -1471,6 +1488,7 @@ export default function Bonetider() {
             initialFrame.current = frame;
             restFrame.current = frame;
             appliedLean.current = 0;
+            leanAim.current = undefined;
             // The reader asked for the whole country; don't lean back in on the next tick.
             // Nothing to suspend outside a window: this is then simply `now`.
             leanSuspendedUntil.current = approachWindowEnd(Date.now(), approachInstants);
@@ -1512,15 +1530,18 @@ export default function Bonetider() {
       // landing, home was never re-anchored to the real framing, and every lean after that
       // (and the return to home when the prayer had passed) aimed at the frame WITHOUT the
       // dock clearance, Malmö under the card.
+      //
+      // The two can also arrive the other way around: the re-fit first, and then the landing of
+      // the lean sent before it. No lean is applied by then, so it was taken for home, and the
+      // map leaned in a second time on top of it (seen six minutes after Ẓuhr: zoom 5.98 where
+      // 4.95 was meant). Where the lean was AIMED still tells it apart, and the effect that
+      // `homeEpoch` starts sends the camera on from the real home.
       if (!e.nativeEvent.userInteraction) {
         if (moved || zoom <= 1) return;
-        const rest = restFrame.current;
-        if (
-          appliedLean.current !== 0 &&
-          rest !== undefined &&
-          frameDistance(frame, rest) <= frameDistance(frame, initialFrame.current)
-        ) {
-          restFrame.current = frame;
+        const leaning = appliedLean.current !== 0;
+        const aim = leaning ? restFrame.current : leanAim.current;
+        if (aim && frameDistance(frame, aim) <= frameDistance(frame, initialFrame.current)) {
+          if (leaning) restFrame.current = frame;
           return;
         }
         if (appliedLean.current === 0 && frameDistance(frame, initialFrame.current) <= 0.01) return;
@@ -1545,6 +1566,7 @@ export default function Bonetider() {
       viewportSize.height,
       cameraReady,
       moved,
+      travel,
       flushClock,
       offline,
       approachInstants,
@@ -1858,7 +1880,7 @@ export default function Bonetider() {
         // Keep camera gestures in sync with Skia on high-refresh displays.
         preferredFramesPerSecond={120}
         onPress={onMapPress}
-        onRegionWillChange={onRegionWillChange}
+        onRegionWillChange={travel.begin}
         onRegionIsChanging={onRegionIsChanging}
         onRegionDidChange={onRegionDidChange}
         // Recovery is automatic: MapLibre keeps retrying tiles, so a style that comes

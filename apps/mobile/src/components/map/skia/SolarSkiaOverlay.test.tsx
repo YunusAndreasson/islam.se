@@ -170,7 +170,7 @@ it('breathes in steps the screen can show, not in every frame', async () => {
   const { nextGlow, pulse } = PRAYER_STROKES.light;
   expect(Math.min(...seen)).toBeCloseTo(nextGlow, 2);
   expect(Math.max(...seen)).toBeCloseTo(nextGlow + pulse, 2);
-  expect(seen.length).toBeLessThanOrEqual(65);
+  expect(seen.length).toBeLessThanOrEqual(33);
 });
 
 it.each(['light', 'dark'] as const)('keeps the %s edge under the ink and reserves the wake and the glow for the next prayer', async (scheme) => {

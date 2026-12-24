@@ -20,6 +20,8 @@ it.each([
     /== "prayer-times"\) \{\s+builder\.setCategory\(NotificationCompat\.CATEGORY_REMINDER\)/],
   ['one day of the Sun is computed once (cjs)', 'adhan/lib/cjs/SolarTime.js', /this\.solar = solarDay\(julianDay\)/],
   ['one day of the Sun is computed once (esm)', 'adhan/lib/esm/SolarTime.js', /this\.solar = solarDay\(julianDay\)/],
+  ['the widget countdown carries its own colour', '@expo/ui/ios/TextView.swift',
+    /\.applyTextModifiers\(ownStyle, appContext: props\.appContext\)\s+\.textVariant\(\.sizeDependent\)/],
   ['an icon is drawn at once when its font is there', 'expo-symbols/build/SymbolView.js', /useState\(\(\)=>isLoaded\(font\.name\)\)/],
 ])('%s', (_what, path, line) => {
   expect(installed(path)).toMatch(line);

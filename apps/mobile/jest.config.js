@@ -117,6 +117,7 @@ module.exports = {
     // drawing clock samples, where a label and the visible stretch of a line fall, the dust
     // curves, the lean-in, camera travel and the scrubber's grab.
     'src/lib/map/path-precision.ts',
+    'src/lib/map/map-motion.ts',
     'src/lib/map/solar-render-clock.ts',
     'src/lib/map/visible-line.ts',
     'src/lib/map/visible-line-label.ts',

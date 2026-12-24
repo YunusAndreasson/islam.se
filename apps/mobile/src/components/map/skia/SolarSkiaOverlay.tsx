@@ -991,9 +991,9 @@ const PrayerLine = memo(function PrayerLine({
     }
   }, [visible, isNext, imminent, breath]);
   const { edge, edgeOpacity, nextGlow, pulse, wake } = PRAYER_STROKES[scheme];
-  // In steps of the screen's own 8 bits. Every new value redraws the whole canvas, wash
-  // included, and at display rate most of the breath's frames differ by less than one step.
-  const haloOpacity = useDerivedValue(() => Math.round((nextGlow + breath.get() * pulse) * 255) / 255);
+  // In steps too small to see: at the glow's brightest one of them is a single step of the
+  // screen's own 8 bits. Every new value redraws the whole canvas, wash included.
+  const haloOpacity = useDerivedValue(() => Math.round((nextGlow + breath.get() * pulse) * 128) / 128);
   const coreWidth = isNext ? 3.4 : 2;
 
   // The comet tip leading the sweep-in: a short, bright trim window riding just behind
