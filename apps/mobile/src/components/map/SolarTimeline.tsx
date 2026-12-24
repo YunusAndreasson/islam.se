@@ -149,9 +149,10 @@ export function SolarTimeline({
   // goes back as soon as JS has TAKEN the position, not after a commit: a position that
   // changes nothing commits nothing, and an ack waiting for that commit would leave the
   // mailbox in flight for good, freezing the scrub.
-  const lastDragTrack = useRef<number | null>(null);
+  /** Dragged positions JS has taken and not yet seen come back as the clock's time. */
+  const sentTracks = useRef<number[]>([]);
   function scrubToTrack(x: number): void {
-    lastDragTrack.current = x;
+    sentTracks.current.push(x);
     onScrub(warp.toTime(x));
     scheduleOnUI(ackScrubStep);
   }
@@ -218,13 +219,21 @@ export function SolarTimeline({
   // stale, pre-drag value for several frames at drag-release and snap the thumb back
   // before the committed time lands. Written only here, so no worklet mutates it.
   useEffect(() => {
-    // The gesture already positioned the thumb and hands it to follow on
-    // release. Avoid starting an invisible timing animation for every echo.
-    const sent = lastDragTrack.current;
-    lastDragTrack.current = null;
-    if (sent !== null && Math.abs(sent - trackFraction) < 1e-8) return;
+    // The gesture already positioned the thumb and hands it to follow on release, so a
+    // dragged position coming back must not move it. Commits arrive in order: everything
+    // sent before this one is settled too, and anything after it is still on its way.
+    // Only the newest used to be recognised. Behind a slow field rebuild an older one
+    // landed after the release and pulled the thumb back, and the newest, skipped as known,
+    // left it there: the headline said 08:48 with the thumb at 16.
+    const sent = sentTracks.current;
+    const echo = sent.findIndex((x) => Math.abs(x - trackFraction) < 1e-8);
+    if (echo >= 0) {
+      sentTracks.current = sent.slice(echo + 1);
+      if (echo === sent.length - 1) scheduleOnUI(settleThumb, trackFraction, follow, dragging);
+      return;
+    }
     follow.set(withTiming(trackFraction, { duration: motion.base }));
-  }, [trackFraction, follow]);
+  }, [trackFraction, follow, dragging]);
 
   // The compiler memoises this config on what the worklets read (`trackW`, `markTracks`, the
   // shared values), so RNGH re-sends it to native only when the track itself changes — not on
@@ -423,6 +432,7 @@ export function SolarTimeline({
               then takes over and drives the drag. Without it the thumb flashes at 0. */}
           {trackW > 0 && (
             <Animated.View
+              testID="timeline-thumb"
               pointerEvents="none"
               style={[
                 styles.thumb,
@@ -461,6 +471,14 @@ export function SolarTimeline({
       </View>
     </GestureDetector>
   );
+}
+
+/** The clock has caught up with the finger. The thumb is normally there already; setting it
+ *  outright also stops whatever an earlier commit had started towards an older time. */
+function settleThumb(x: number, follow: SharedValue<number>, dragging: SharedValue<boolean>): void {
+  'worklet';
+  if (dragging.get()) return;
+  follow.set(Math.abs(follow.get() - x) < 1e-8 ? x : withTiming(x, { duration: motion.base }));
 }
 
 /** Where »nu« is while the thumb is somewhere else, so the way back can be seen. The clock of a

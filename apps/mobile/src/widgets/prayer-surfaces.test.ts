@@ -234,7 +234,7 @@ describe('serialized prayer surface layouts', () => {
 
   it('labels only what is out of the ordinary', () => {
     const small = { widgetFamily: 'systemSmall' };
-    expect(texts(render(PrayerTimesWidget, december('09:00'), small))).toEqual(['Ẓuhr', '11:52', 'om', '', 'Stockholm']);
+    expect(texts(render(PrayerTimesWidget, december('09:00'), small))).toEqual(['Ẓuhr', '11:52', '', 'Stockholm']);
     expect(texts(render(PrayerTimesWidget, december('17:40'), small))[0]).toBe('I morgon');
   });
   it('shows tomorrow’s table under »I morgon« after ʿIshāʾ', () => {
@@ -274,6 +274,19 @@ describe('serialized prayer surface layouts', () => {
       expect(lines.filter(n => !n.props.countsDown && smallest(n) !== 0.5).map(n => texts(n)[0])).toEqual([]);
       // iOS may draw live text at its smallest allowed size, so the countdown is not let down to half.
       expect(lines.filter(n => n.props.countsDown && smallest(n) !== 0.75)).toEqual([]);
+    }
+  });
+  // »om 11 timmar, 42 minuter« was cut in the small widget on every iPhone (1.3.42).
+  it('gives the countdown the whole line in the small widget', () => {
+    const line = (widgetFamily: string) => {
+      const tree = render(PrayerTimesWidget, december('17:40'), { widgetFamily });
+      const timer = nodes(tree).find(n => n.props.countsDown)!;
+      return { om: texts(tree).includes('om'), size: (timer.props.modifiers as { modifier: string; args: unknown[] }[])
+        .find(m => m.modifier === 'dynamicTypeSize')?.args[0] };
+    };
+    expect(line('systemSmall')).toEqual({ om: false, size: { max: 'large' } });
+    for (const family of ['systemMedium', 'systemLarge', 'accessoryRectangular']) {
+      expect(line(family)).toEqual({ om: true, size: undefined });
     }
   });
   it('follows the reader’s text size within what each frame has room for', () => {

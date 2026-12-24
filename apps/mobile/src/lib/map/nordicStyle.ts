@@ -527,6 +527,63 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
         paint: { 'text-color': c.WATER_INK, 'text-halo-color': c.HALO, 'text-halo-width': 1 },
       },
 
+      // MapLibre places symbols from the TOP layer down, so the last label layer here gets
+      // first pick of the room: peaks, countries, towns, cities. With peaks on top,
+      // »Stockholm« and »Göteborg« lost their names to the hills around them at z7–z10.
+
+      // Mountain peaks — Kebnekaise, Sarektjåkkå, Helagsfjället and the other named
+      // summits along the Scandes. Filtered by `rank` so only the biggest appear at
+      // country zoom (otherwise the high-mountain region went to symbol-soup); more
+      // peaks unlock as you zoom in. The label is name + elevation in metres, so a
+      // user can read the spine of the country instead of an empty Norrland.
+      //
+      // `text-field` joins the name and an elevation suffix. `ele` is the integer
+      // height in metres (OpenMapTiles schema). The optional MaterialIcons-style
+      // triangle isn't available without a sprite, so we use a Unicode glyph (▲)
+      // as a tiny ink mark in front of the name — keeps the layer sprite-free.
+      {
+        id: 'mountain_peak',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'mountain_peak',
+        minzoom: 5,
+        filter: [
+          'all',
+          ['==', ['geometry-type'], 'Point'],
+          ['<=', ['coalesce', ['get', 'rank'], 99],
+            ['interpolate', ['linear'], ['zoom'], 5, 1, 8, 4, 11, 10, 13, 99],
+          ],
+          // `rank` is only relative to the neighbours, so in flat country a 45 m hill came
+          // first: Stockholm was full of them. Kinnekulle (306 m) stays; hills wait for z11–13.
+          ['>=', ['to-number', ['get', 'ele'], 0],
+            ['interpolate', ['linear'], ['zoom'], 11, 300, 13, 0],
+          ],
+        ],
+        layout: {
+          'text-field': [
+            'format',
+            '▲  ', { 'font-scale': 0.7 },
+            ['coalesce', ['get', 'name:sv'], ['get', 'name:latin'], ['get', 'name'], ''], {},
+            ['case', ['has', 'ele'], ['concat', '\n', ['get', 'ele'], ' m'], ''],
+            { 'font-scale': 0.78, 'text-color': c.FAINT_INK },
+          ],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 5, 10, 9, 12, 13, 13],
+          'text-max-width': 8,
+          'text-anchor': 'left',
+          'text-offset': [0.4, 0],
+          'symbol-sort-key': ['coalesce', ['get', 'rank'], 99],
+        },
+        paint: {
+          'text-color': c.PEAK,
+          'text-halo-color': c.HALO,
+          'text-halo-width': 1.4,
+          // The triangle is the icon-equivalent here, kept opacity-modulated to
+          // recede at country zoom and lift in as you zoom into the mountains.
+          'text-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.7, 9, 0.95],
+        },
+      },
+
       // Neighbouring countries (Norge, Finland, Danmark…): quiet uppercase, fade out
       // as you zoom into Sweden so they never compete with Swedish places.
       {
@@ -549,58 +606,6 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
           'text-halo-color': c.HALO,
           'text-halo-width': 1,
           'text-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 7, 0.3],
-        },
-      },
-
-      // City labels from the tiles — Stockholm / Göteborg / Malmö + the regional
-      // capitals (Uppsala, Linköping, Örebro …). Drawn from country zoom so the big
-      // three are always visible. Replaces an earlier RN-overlay of curated city
-      // dots/names that duplicated these same labels against the basemap. Body
-      // weight a touch heavier than the towns layer so the hierarchy reads.
-      {
-        id: 'label_city',
-        type: 'symbol',
-        source: 'openmaptiles',
-        'source-layer': 'place',
-        filter: CITY_FILTER,
-        minzoom: 3,
-        layout: {
-          'text-field': SV_LABEL,
-          'text-font': ['Noto Sans Bold'],
-          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 6, 13, 10, 16, 14, 19],
-          'text-max-width': 8,
-          'symbol-sort-key': [
-            'match',
-            SV_LABEL,
-            PRIMARY_SWEDISH_CITIES,
-            0,
-            FEATURED_SWEDISH_CITIES,
-            1,
-            ['+', 10, ['coalesce', ['get', 'rank'], 99]],
-          ],
-          // Name sits OFF the place point (atlas-style), never centred on it: LocationLayer
-          // draws the user's dot AT the chosen city's coordinates, and a circle layer
-          // can't join the basemap's symbol collision — a centred label put the
-          // dot mid-word ("Stoc●holm"). Every anchor listed here holds the point clear
-          // at `text-radial-offset` ems, so that invariant survives whichever one wins.
-          // `center` must never appear in this list; it is the bug.
-          //
-          // Variable rather than a single fixed anchor: with one hard-coded side, two
-          // labels that collide mean MapLibre drops one outright. Given four candidates
-          // it slides the loser to another side of its own point and keeps both. Order
-          // is preference — 'bottom' anchors the text box's bottom edge to the point, so
-          // the name still reads ABOVE it exactly as before wherever there is room, and
-          // the alternatives only come into play where the label would otherwise vanish.
-          'text-variable-anchor': ['bottom', 'top', 'left', 'right'],
-          // Replaces the old fixed `text-offset: [0, -0.5]` — same 0.5 em gap, now
-          // applied along whichever direction the chosen anchor points. (`text-offset`
-          // is ignored once a radial offset is set, so the two must not both be here.)
-          'text-radial-offset': 0.5,
-        },
-        paint: {
-          'text-color': c.PLACE_INK,
-          'text-halo-color': c.HALO,
-          'text-halo-width': 1.4,
         },
       },
 
@@ -644,51 +649,60 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
         },
       },
 
-      // Mountain peaks — Kebnekaise, Sarektjåkkå, Helagsfjället and the other named
-      // summits along the Scandes. Filtered by `rank` so only the biggest appear at
-      // country zoom (otherwise the high-mountain region went to symbol-soup); more
-      // peaks unlock as you zoom in. The label is name + elevation in metres, so a
-      // user can read the spine of the country instead of an empty Norrland.
-      //
-      // `text-field` joins the name and an elevation suffix. `ele` is the integer
-      // height in metres (OpenMapTiles schema). The optional MaterialIcons-style
-      // triangle isn't available without a sprite, so we use a Unicode glyph (▲)
-      // as a tiny ink mark in front of the name — keeps the layer sprite-free.
+      // City labels from the tiles — Stockholm / Göteborg / Malmö + the regional
+      // capitals (Uppsala, Linköping, Örebro …). Drawn from country zoom so the big
+      // three are always visible. Replaces an earlier RN-overlay of curated city
+      // dots/names that duplicated these same labels against the basemap. Body
+      // weight a touch heavier than the towns layer so the hierarchy reads.
       {
-        id: 'mountain_peak',
+        id: 'label_city',
         type: 'symbol',
         source: 'openmaptiles',
-        'source-layer': 'mountain_peak',
-        minzoom: 5,
-        filter: [
-          'all',
-          ['==', ['geometry-type'], 'Point'],
-          ['<=', ['coalesce', ['get', 'rank'], 99],
-            ['interpolate', ['linear'], ['zoom'], 5, 1, 8, 4, 11, 10, 13, 99],
-          ],
-        ],
+        'source-layer': 'place',
+        filter: CITY_FILTER,
+        minzoom: 3,
         layout: {
-          'text-field': [
-            'format',
-            '▲  ', { 'font-scale': 0.7 },
-            ['coalesce', ['get', 'name:sv'], ['get', 'name:latin'], ['get', 'name'], ''], {},
-            ['case', ['has', 'ele'], ['concat', '\n', ['get', 'ele'], ' m'], ''],
-            { 'font-scale': 0.78, 'text-color': c.FAINT_INK },
-          ],
-          'text-font': ['Noto Sans Regular'],
-          'text-size': ['interpolate', ['linear'], ['zoom'], 5, 10, 9, 12, 13, 13],
+          'text-field': SV_LABEL,
+          'text-font': ['Noto Sans Bold'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 6, 13, 10, 16, 14, 19],
           'text-max-width': 8,
-          'text-anchor': 'left',
-          'text-offset': [0.4, 0],
-          'symbol-sort-key': ['coalesce', ['get', 'rank'], 99],
+          'symbol-sort-key': [
+            'match',
+            SV_LABEL,
+            PRIMARY_SWEDISH_CITIES,
+            0,
+            FEATURED_SWEDISH_CITIES,
+            1,
+            ['+', 10, ['coalesce', ['get', 'rank'], 99]],
+          ],
+          // Name sits OFF the place point (atlas-style), never centred on it: LocationLayer
+          // draws the user's dot AT the chosen city's coordinates, and a circle layer
+          // can't join the basemap's symbol collision — a centred label put the
+          // dot mid-word ("Stoc●holm"). Every anchor listed here holds the point clear
+          // at `text-radial-offset` ems, so that invariant survives whichever one wins.
+          // `center` must never appear in this list; it is the bug.
+          //
+          // Variable rather than a single fixed anchor: with one hard-coded side, two
+          // labels that collide mean MapLibre drops one outright. Given four candidates
+          // it slides the loser to another side of its own point and keeps both. Order
+          // is preference — 'bottom' anchors the text box's bottom edge to the point, so
+          // the name still reads ABOVE it exactly as before wherever there is room, and
+          // the alternatives only come into play where the label would otherwise vanish.
+          // The corners are for the metros, where mosque glyphs (placed before every name)
+          // often hold all four sides.
+          'text-variable-anchor': ['bottom', 'top', 'left', 'right', 'bottom-left', 'bottom-right', 'top-left', 'top-right'],
+          // Replaces the old fixed `text-offset: [0, -0.5]` — same 0.5 em gap, now
+          // applied along whichever direction the chosen anchor points. (`text-offset`
+          // is ignored once a radial offset is set, so the two must not both be here.)
+          // From z7 the glyphs arrive, and 0.5 em is less than half a glyph: a mosque in the
+          // middle of the city would leave its name no side at all. (A step: MapLibre reads
+          // this once per whole tile zoom.)
+          'text-radial-offset': ['step', ['zoom'], 0.5, 7, 1.3, 9, 0.9],
         },
         paint: {
-          'text-color': c.PEAK,
+          'text-color': c.PLACE_INK,
           'text-halo-color': c.HALO,
           'text-halo-width': 1.4,
-          // The triangle is the icon-equivalent here, kept opacity-modulated to
-          // recede at country zoom and lift in as you zoom into the mountains.
-          'text-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.7, 9, 0.95],
         },
       },
 

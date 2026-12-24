@@ -75,7 +75,19 @@ describe.each([
   it('does not introduce a curated place source or extra place-label layer', () => {
     expect(Object.keys(style.sources)).toEqual(['openmaptiles', 'terrain']);
     expect(style.layers.filter((candidate) => candidate.id.startsWith('label_')).map((candidate) => candidate.id))
-      .toEqual(['label_country', 'label_city', 'label_town']);
+      .toEqual(['label_country', 'label_town', 'label_city']);
+  });
+
+  // The top symbol layer is placed first. Peaks used to be on top, and Stockholm and
+  // Göteborg went nameless between z7 and z10 while 45 m hills around them were labelled.
+  it('lets cities win the room over towns, and towns over summits', () => {
+    const ids = style.layers.map(l => l.id);
+    const order = ['mountain_peak', 'label_town', 'label_city'].map(id => ids.indexOf(id));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    const shows = (zoom: number, ele: number | undefined) => featureFilter(layer(style, 'mountain_peak').filter as never, 'mountain_peak').filter(
+      { zoom }, { type: 'Point', properties: { rank: 1, ele }, geometry: [[{ x: 0, y: 0 }]] }, { z: 0, x: 0, y: 0 } as ICanonicalTileID);
+    expect([shows(6, 2097), shows(9, 306), shows(9, 72), shows(9, undefined), shows(14, 72), shows(14, undefined)])
+      .toEqual([true, true, false, false, true, true]);
   });
 
   // buildStyle() ends in `as unknown as StyleSpecification`, so TypeScript checks
@@ -129,7 +141,10 @@ describe.each([
 
     expect(layout['text-variable-anchor']).not.toContain('center');
     expect(layout['text-variable-anchor']).toContain('bottom');
-    expect(layout['text-radial-offset']).toBeGreaterThan(0);
+    // A number, or a step from one offset to a wider one as the mosque glyphs arrive.
+    const offsets = [layout['text-radial-offset']].flat().filter(v => typeof v === 'number');
+    expect(offsets.length).toBeGreaterThan(0);
+    expect(Math.min(...offsets)).toBeGreaterThan(0);
     // `text-offset` is ignored once a radial offset is set; having both is a sign
     // someone re-added the old fixed anchoring on top of the variable one.
     expect(layout['text-offset']).toBeUndefined();

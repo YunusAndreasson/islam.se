@@ -1,4 +1,4 @@
-# iPhone checks for 1.3.42
+# iPhone checks for 1.3.43
 
 Use a native build with the widget extension, from TestFlight. An older install receiving only a JavaScript update does not get the Swift code. Open the app once to store the schedule.
 
@@ -18,7 +18,7 @@ Add the small, medium and large widgets, and on the Lock Screen the circle, the 
 - After ʿIshāʾ the timetable holds tomorrow's times.
 - The prayer whose time it is has a visible grey ground. The next one is bold and brown (gold in dark mode).
 - In Ramaḍān, “Fastan bryts” stands above Maghrib and “Fastan börjar” above Fajr.
-- Read the countdown with more than an hour left, in the small widget above all. It should be gold in dark mode and brown in light mode, in the same typeface as the rest. In the small widget a long one, “om 8 timmar 53 minuter”, gets a little smaller, and may be cut on the smallest iPhones. The same goes for “Därefter Maghrib 14:56” in a prayer's first 10 minutes.
+- Read the countdown with more than an hour left, in the small widget above all. It should be gold in dark mode and brown in light mode, in the same typeface as the rest. The small widget leaves out “om”, and a long one, “11 timmar, 42 minuter”, gets a little smaller there. Never cut with “…”. The same goes for “Därefter Maghrib 14:56” in a prayer's first 10 minutes.
 - Set the rectangle to “Bara tider” (hold the Lock Screen, Anpassa, tap the widget). All five times should fit in two columns.
 
 ## Appearance

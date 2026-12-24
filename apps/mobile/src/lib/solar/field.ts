@@ -272,10 +272,10 @@ export interface SolarLines {
 }
 
 // Label clearance around `avoid` (the user's dot), in screen-equivalent latitude
-// degrees (see representativePoint). ~0.9° ≈ 55 dp at the whole-Sweden zoom — the
-// pill's half-width plus the dot's glow, so the pill clears the dot and the city
-// name above it without sliding further along the line than it has to.
-const LABEL_AVOID_RADIUS = 0.9;
+// degrees (see representativePoint). A degree is about 45 dp at the whole-Sweden zoom, so
+// this is some 62 dp: half the widest pill and half the city's name beside it, with a gap.
+// At 0.9 the pill covered »Stockholm« just as Maghrib began there.
+const LABEL_AVOID_RADIUS = 1.4;
 
 const DAY_MS = 86_400_000;
 const HALF_DAY_MS = DAY_MS / 2;

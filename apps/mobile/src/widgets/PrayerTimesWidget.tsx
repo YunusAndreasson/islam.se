@@ -81,16 +81,26 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
   const minutePrecision = !p.showSeconds;
   // Just begun, there is nothing to count down to: the line says what follows instead.
   const simplified = env.levelOfDetail === 'simplified';
-  const countdown = (textStyle: Style, color = brass) => arrived && hero.then && !simplified ? caption(hero.then, textStyle)
-    : target == null || simplified || env.isLuminanceReduced ? null : (
+  const small = family === 'systemSmall';
+  const countdown = (textStyle: Style, color = brass) => {
+    if (arrived && hero.then && !simplified) return caption(hero.then, textStyle);
+    if (target == null || simplified || env.isLuminanceReduced) return null;
+    // Not `fit`: some iOS versions draw live text in a widget at its smallest allowed size,
+    // whatever room there is. No .textVariant either: with it the line lost its font and colour.
+    const left = (
+      <Text countsDown minutePrecision={minutePrecision} timerInterval={{ lower: new Date(previous != null && previous < target ? previous : target - 172_800_000), upper: new Date(target) }}
+        modifiers={[environment('locale', 'sv_SE'), font({ textStyle, weight: 'medium' }), tabular, foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.75),
+          ...(small ? [dynamicTypeSize({ max: 'large' })] : [])]} />
+    );
+    // »11 timmar, 42 minuter« is as wide as the small widget. With »om« before it, or at a
+    // larger text size, it is cut on every iPhone.
+    return small ? left : (
       <HStack spacing={3} alignment="firstTextBaseline">
         <Text modifiers={[font({ textStyle, weight: 'medium' }), foregroundStyle(color)]}>om</Text>
-        {/* Not `fit`: some iOS versions draw live text in a widget at its smallest allowed size,
-            whatever room there is. This line stays as it was in 1.3.35, the last one seen to work. */}
-        <Text countsDown minutePrecision={minutePrecision} timerInterval={{ lower: new Date(previous != null && previous < target ? previous : target - 172_800_000), upper: new Date(target) }}
-          modifiers={[environment('locale', 'sv_SE'), font({ textStyle, weight: 'medium' }), tabular, foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.75)]} />
+        {left}
       </HStack>
     );
+  };
   // The headline as one phrase, for the surfaces with a single line and for VoiceOver.
   const phrase = hero ? `${arrived ? hero.label + ' ' : ''}${hero.title}${hero.day ? ' ' + hero.day : ''}` : '';
   if (family === 'accessoryInline') {
@@ -165,7 +175,6 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
       </VStack>
     );
   }
-  const small = family === 'systemSmall';
   const large = family === 'systemLarge';
   const location = detail === 'times' || detail === 'hijri' ? '' : p.location;
   const hijri = detail === 'times' || detail === 'city' ? '' : p.hijri;

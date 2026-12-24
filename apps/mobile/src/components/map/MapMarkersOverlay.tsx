@@ -153,6 +153,9 @@ export function MapMarkersOverlay({
   );
 }
 
+/** The polar caption's margin to the screen's sides. Declared before the worklet that reads it. */
+const CAPTION_SIDE = 16;
+
 /** A whisper-quiet annotation sitting just above the polar boundary line: a tiny name +
  *  one-line reason, no chip/background, so it reads as a faint caption on the map rather
  *  than a UI element. Tells the user WHY the prayer lines stop at this latitude. */
@@ -178,17 +181,19 @@ function PolarBoundaryLabel({
   const name = midnight ? 'Midnattssol' : 'Polarnatt';
   const why = midnight ? 'solen går inte ner' : 'solen går inte upp';
   // Anchored over central Sweden (lon ~16), away from the prayer pills that cluster on
-  // the sweeping lines further south. Sits just above the line (small upward nudge).
+  // the sweeping lines further south.
   // A translate, not `left`/`top` — see `anchor` in the styles for why.
   const posStyle = useAnimatedStyle(() => {
     const cam = camera.get();
     const p = project(16, boundary.lat, cam);
     const { width, height } = size.get();
-    const left = p.x - width / 2;
-    const bottom = p.y - 18;
-    const top = bottom - height;
-    const fits = width > 0 && height > 0 && top >= headerBottom && bottom <= cam.height - bottomInset - (dockTravel?.get() ?? 0)
-      && left >= 0 && left + width <= cam.width;
+    // Beside the line wherever the map is, also when lon 16 is off screen (Kiruna, zoomed in).
+    const left = Math.max(CAPTION_SIDE, Math.min(cam.width - width - CAPTION_SIDE, p.x - width / 2));
+    // Below the line where the header leaves no room above it: all of Sweden, in midwinter.
+    const above = p.y - 18 - height;
+    const top = above >= headerBottom ? above : p.y + 10;
+    const fits = width > 0 && height > 0 && p.y >= headerBottom
+      && top + height <= cam.height - bottomInset - (dockTravel?.get() ?? 0);
     // Off screen as well as clear, or a screen reader still reads the hidden caption.
     return { opacity: fits ? 1 : 0, transform: [{ translateX: left }, { translateY: fits ? top : OFF_SCREEN }] };
   });

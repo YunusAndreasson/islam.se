@@ -138,7 +138,7 @@ describe('a prayer pill whose line misses the label band', () => {
 
 // Polarnatt used to sit under Android's status icons. Its two-line caption
 // grows with system text, so visibility depends on the measured text height.
-it('shows the polar caption only when its full height clears the top inset', async () => {
+it('sets the polar caption below its line where the header leaves no room above', async () => {
   jest.useFakeTimers();
   const overlay = (lineY: number) => <MapMarkersOverlay camera={shared({ ...CITY, lon: 16 })} dayStart={DAY_START}
     dayLength={DAY_MS} nowFraction={shared(0.5)} geometryNow={NOW} labels={[]} lines={[]}
@@ -147,12 +147,14 @@ it('shows the polar caption only when its full height clears the top inset', asy
   const view = await render(overlay(80));
   const wrap = () => screen.getByText('Polarnatt', { includeHiddenElements: true }).parent!;
   await fireEvent(wrap(), 'layout', { nativeEvent: { layout: { width: 85, height: 35 } } });
-  await view.rerender(overlay(81));
-  await nextFrame();
-  expect(animatedStyle(wrap().parent!).opacity).toBe(0);
-  await view.rerender(overlay(110));
-  await nextFrame();
-  expect(animatedStyle(wrap().parent!).opacity).toBe(1);
+  // Above the line at 110, below it at 81, and gone with the line under the header.
+  for (const [lineY, opacity, top] of [[110, 1, 57], [81, 1, 91], [39, 0, null]] as const) {
+    await view.rerender(overlay(lineY));
+    await nextFrame();
+    const box = animatedStyle(wrap().parent!);
+    expect(box.opacity).toBe(opacity);
+    if (top != null) expect(box.transform[1].translateY).toBeCloseTo(top);
+  }
 });
 
 // The old text painted a second point and a white rectangle over the native pin.
@@ -194,6 +196,23 @@ it.each([
 
 // During the flyover a caption could be above the status inset yet overlap the
 // title, or sit inside the reading sheet. Check the entire measured caption.
+it('keeps the polar caption on screen when central Sweden is not', async () => {
+  jest.useFakeTimers();
+  const cam = { ...CITY, lon: 20.2, zoom: 8 };
+  const overlay = () => <MapMarkersOverlay camera={shared(cam)} dayStart={DAY_START}
+    dayLength={DAY_MS} nowFraction={shared(0.5)} geometryNow={NOW} labels={[]} lines={[]}
+    headerBottom={40} topInset={150} bottomInset={0} nextKey={null}
+    polarBoundary={{ kind: 'polar-night', lat: unproject(195, 300, cam).lat }} />;
+  const view = await render(overlay());
+  const wrap = () => screen.getByText('Polarnatt', { includeHiddenElements: true }).parent!;
+  await fireEvent(wrap(), 'layout', { nativeEvent: { layout: { width: 100, height: 35 } } });
+  await view.rerender(overlay());
+  await nextFrame();
+  const box = animatedStyle(wrap().parent!);
+  expect(box.opacity).toBe(1);
+  expect(box.transform[0].translateX).toBe(16);
+});
+
 it('hides the polar caption as either edge crosses the visible map band', async () => {
   jest.useFakeTimers();
   const cam = { ...CITY, lon: 16 };
@@ -204,7 +223,7 @@ it('hides the polar caption as either edge crosses the visible map band', async 
   const view = await render(overlay(260));
   const wrap = () => screen.getByText('Polarnatt', { includeHiddenElements: true }).parent!;
   await fireEvent(wrap(), 'layout', { nativeEvent: { layout: { width: 100, height: 50 } } });
-  for (const [bottom, travel, opacity] of [[180, 0, 0], [260, 200, 1], [260, 230, 0], [481, 0, 0]] as const) {
+  for (const [bottom, travel, opacity] of [[141, 0, 0], [180, 0, 1], [260, 200, 1], [260, 230, 0], [481, 0, 0]] as const) {
     await view.rerender(overlay(bottom, travel));
     await nextFrame();
     expect(animatedStyle(wrap().parent!).opacity).toBe(opacity);

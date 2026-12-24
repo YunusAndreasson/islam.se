@@ -1012,7 +1012,10 @@ describe('the scrubber gesture', () => {
       nativeEvent: { layout: { x: 0, y: 0, width: 348, height: 60 } },
     });
     if (!config) throw new Error('no scrub pan was built');
-    return { pan: config as PanConfig, setFraction: props.clock.setFraction as jest.Mock };
+    const setFraction = props.clock.setFraction as jest.Mock<(f: number) => void>;
+    /** The clock's time reaching the dock, as React commits it. */
+    const commit = (f: number) => screen.rerender(<PrayerDock {...props} clock={{ ...props.clock, fraction: f, mode: 'scrub' }} />);
+    return { pan: config as PanConfig, setFraction, commit };
   }
 
   it('keeps time live on a thumb tap, a vertical brush and an interrupted tap', async () => {
@@ -1055,14 +1058,14 @@ describe('the scrubber gesture', () => {
   // JS busy (no ack yet), the steps in between are coalesced: the clock gets the first
   // position, then the newest one once JS answers — never the ones between.
   it('hands JS only the newest position while it is busy', async () => {
-    const worklets = jest.requireMock<{ scheduleOnUI: (fn: () => void) => void }>('react-native-worklets');
+    const worklets = jest.requireMock<{ scheduleOnUI: (fn: (...args: unknown[]) => void, ...args: unknown[]) => void }>('react-native-worklets');
     const acks: (() => void)[] = [];
     // Hold back ONLY the scrubber's own acknowledgement. Reanimated schedules its own work
     // through this same function, and swallowing that would stall the library under test.
     const deliver = worklets.scheduleOnUI;
-    jest.spyOn(worklets, 'scheduleOnUI').mockImplementation((fn: () => void) => {
+    jest.spyOn(worklets, 'scheduleOnUI').mockImplementation((fn, ...args) => {
       if (fn.name === 'ackScrubStep') acks.push(fn);
-      else deliver(fn);
+      else deliver(fn, ...args);
     });
     const { pan, setFraction } = await scrubber();
     setFraction.mockClear();
@@ -1103,6 +1106,38 @@ describe('the scrubber gesture', () => {
     pan.onFinalize();
     await crossToJs();
     expect(setFraction.mock.calls.length).toBeGreaterThan(afterFirst);
+  });
+
+  // THE BUG THIS PINS: the headline said 08:48 with the thumb at 16. An older position's
+  // commit landed after the release and pulled the thumb back; the last one's commit was
+  // recognised as the finger's own and skipped, so nothing ever brought it forward again.
+  it('leaves the thumb where the finger let go when older positions commit late', async () => {
+    jest.useFakeTimers({ doNotFake: ['queueMicrotask'] });
+    const { pan, setFraction, commit } = await scrubber();
+    const thumbX = () => animatedStyle(screen.getByTestId('timeline-thumb', { includeHiddenElements: true })).transform[0].translateX;
+    setFraction.mockClear();
+    pan.onBegin({ x: 24 + 200 });
+    for (const x of [260, 290]) {
+      pan.onUpdate({ x });
+      await crossToJs();
+      await nextFrame();
+    }
+    pan.onUpdate({ x: 100 });
+    pan.onFinalize();
+    await crossToJs();
+    await nextFrame();
+    const released = thumbX();
+    const times = setFraction.mock.calls.map(([f]) => f);
+    expect(times.length).toBeGreaterThanOrEqual(3);
+    for (const f of times) {
+      await commit(f);
+      for (let i = 0; i < 30; i++) await nextFrame();
+      expect(thumbX()).toBeCloseTo(released, 3);
+    }
+    // Any other move of the clock still takes the thumb along.
+    await commit(0.9);
+    for (let i = 0; i < 30; i++) await nextFrame();
+    expect(thumbX()).toBeGreaterThan(released + 50);
   });
 
   it('ignores jitter around a prayer, re-arms after travel and skips a cancelled release', async () => {
