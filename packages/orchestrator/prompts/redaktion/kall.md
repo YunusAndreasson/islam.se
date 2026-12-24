@@ -9,6 +9,7 @@ Leta efter det som en välvillig kollega inte skulle säga:
 - Var säger texten mer än den visar, eller drar en större slutsats än uppgiften bär?
 - Var stör skribenten sin egen bästa tanke: med en hänvisning, en förklaring efteråt eller en påhittad person som får bära resonemanget?
 - Vad borde en vaken läsare ha frågat, som texten går förbi?
+- Vilken är den starkaste invändningen mot det som texten kommer fram till, och får den ett svar? Att beskriva hur något fungerar eller hänvisa till en auktoritet är inget svar till den som inte redan håller med.
 - Vilka meningar låter översatta, byråkratiska eller maskinskrivna?
 
 Ta de fem ställen som skadar texten mest, det värsta först. Småfel hör inte hit. Är färre än fem värda att nämna nämner du färre. En text av yrkesfolk har också svaga ställen, så säg vad du ser utan att överdriva det.

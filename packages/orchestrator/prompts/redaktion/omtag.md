@@ -7,7 +7,7 @@ Du har full frihet över ordning, avsnitt och meningar. Du har ingen frihet öve
 </uppdrag>
 
 <underlag>
-- <comments>, när redaktören har läst texten: anmärkningarna, var och en med nummer, slag, ställe och ord. De är skälet till att texten skrivs om och går före läsarna. En anmärkning på ett ställe gäller ofta fler: rätta felet överallt. Det som är märkt »good« ska finnas kvar.
+- <comments>, när redaktören har läst texten: anmärkningarna, var och en med nummer, slag, ställe och ord. De är skälet till att texten skrivs om och går före läsarna. En anmärkning på ett ställe gäller ofta fler: rätta felet överallt. Det som är märkt »good« ska finnas kvar. Redaktören ser säkert var texten brister, men lösningen i anmärkningen är ett förslag: blir resonemanget svagare av den, lös felet på ett bättre sätt och säg det i `replies`.
 - <earlier_comments>: anmärkningar på tidigare versioner. De är redan besvarade i texten, och det som de ändrade får inte komma tillbaka.
 - <first_reader> och <second_reader>: de svagaste ställena och det bästa, enligt var och en. De såg bara texten.
 - <essay>, <title>, <description>: texten som den står.
@@ -25,8 +25,9 @@ Du har full frihet över ordning, avsnitt och meningar. Du har ingen frihet öve
 4. Låt människorna i källorna bära texten. Har en av dem något mer att säga, låt den personen tala. Den som är intressant på första raden bör finnas kvar när resonemanget är som svårast.
 5. En regel behöver en lärd. Den andra och tredje får stå i noten, om de alls behövs. Undantaget är när de lärda är oense: då ska båda sidor höras.
 6. Håll dig inom receptets längd. Står texten över den beror det nästan alltid på att den redovisar vad alla har sagt i stället för att följa en fråga. Räkna namnen: en läsare håller reda på tre eller fyra personer och två skolor, och varje ny auktoritet gör de andra svagare. Välj de röster som för frågan framåt och låt resten stå i noten eller utgå, också när de var svåra att hitta.
-7. Behåll det som båda läsarna tyckte bäst om, och den svåraste invändningen med sitt verkliga svar.
-8. Läs till sist hela texten högt för dig själv. Varje mening ska kunna sägas av en bildad svensk till en annan.
+7. Behåll det som båda läsarna tyckte bäst om.
+8. Pröva svaret på den svåraste invändningen. Skriv invändningen så som den som menar den skulle säga den, och läs sedan ditt svar som den personen. Kan han svara »ja, och?« är det inget svar. Att beskriva hur saken fungerar, eller att hänvisa till ännu ett beslut, svarar inte på varför den är fel. Vilar svaret till sist på något som bara den troende godtar, säg det rent ut och visa vad islam ser i saken som den andra inte har räknat med. Hade den tidigare texten ett starkare svar än ditt, använd det.
+9. Läs till sist hela texten högt för dig själv. Varje mening ska kunna sägas av en bildad svensk till en annan.
 </arbetsgang>
 
 <bort_med>
