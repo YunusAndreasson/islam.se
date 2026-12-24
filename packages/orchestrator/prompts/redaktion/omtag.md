@@ -7,6 +7,8 @@ Du har full frihet över ordning, längd, avsnitt och meningar. Du har ingen fri
 </uppdrag>
 
 <underlag>
+- <comments>, när redaktören har läst texten: anmärkningarna, var och en med nummer, slag, ställe och ord. De är skälet till att texten skrivs om och går före läsarna. En anmärkning på ett ställe gäller ofta fler: rätta felet överallt. Det som är märkt »good« ska finnas kvar.
+- <earlier_comments>: anmärkningar på tidigare versioner. De är redan besvarade i texten, och det som de ändrade får inte komma tillbaka.
 - <first_reader> och <second_reader>: de svagaste ställena och det bästa, enligt var och en. De såg bara texten.
 - <essay>, <title>, <description>: texten som den står.
 - <assignment>: vad redaktören har godkänt. Tesen, vinkeln och redaktörens uttryckliga önskemål gäller.
@@ -33,7 +35,9 @@ Det här återkommer i utkasten och ska inte finnas i din text:
 - en påhittad person som bär resonemanget;
 - praktiska råd, kontaktvägar och vad som går att ansöka om, när det inte är vad essän handlar om;
 - samma tanke i ett avsnitt till, med andra ord;
-- en sista förklaring före slutet, när slutet talar för sig självt.
+- en sista förklaring före slutet, när slutet talar för sig självt;
+- det som hör hemma i noten: hur ett belopp är uträknat, vilka varianter en uppgift finns i, varför ett visst material valdes. Hur säker en hadith är står däremot i texten, om den inte är säker;
+- en hänvisning till en egen tidigare essä sist i ett stycke, eller mellan en dom och invändningen mot den. Den står där läsaren har nytta av den.
 </bort_med>
 
 <fakta>
@@ -41,10 +45,11 @@ Varje uppgift i din text finns i <essay>, <research> eller <fact_check>, med sam
 </fakta>
 
 <format>
-Svara med ett JSON-objekt: {"title", "description", "body", "changed", "to_editor"}.
+Svara med ett JSON-objekt: {"title", "description", "body", "changed", "to_editor", "replies"}.
 
 - `title`, `description`: oförändrade, om texten fortfarande svarar mot dem. Annars nya, enligt riktlinjerna.
 - `body`: hela essän i markdown utan huvudrubrik, med alla noter sist, de du behåller ordagrant.
 - `changed`: på engelska, tre till sex korta rader till redaktören: vad som gick bort, vad som kom till och varför.
 - `to_editor`: på engelska: en invändning som du inte kunde möta utan att gå emot <assignment>, med ditt förslag. "" när ingen finns.
+- `replies`: ett svar per anmärkning i <comments>, {"commentId", "reply"}: på engelska, en mening om vad som gjordes, eller varför det inte gjordes. [] när inga anmärkningar finns.
 </format>

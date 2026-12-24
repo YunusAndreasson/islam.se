@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { and, asc, desc, eq, inArray, isNull, lte } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNull, lt, lte } from "drizzle-orm";
 import { type Db, dataDir } from "../db/client.ts";
 import {
 	angles,
@@ -236,6 +236,20 @@ export function ideasView(db: Db) {
 export function essayView(db: Db, id: number) {
 	const essay = essayById(db, id);
 	const version = latest(db, id);
+	const written = db
+		.select({ id: versions.id })
+		.from(versions)
+		.where(and(eq(versions.essayId, id), eq(versions.origin, "pipeline")))
+		.orderBy(desc(versions.id))
+		.get();
+	const before = written
+		? db
+				.select({ id: versions.id })
+				.from(versions)
+				.where(and(eq(versions.essayId, id), lt(versions.id, written.id)))
+				.orderBy(desc(versions.id))
+				.get()
+		: undefined;
 	const idea = essay.ideaId
 		? db.select().from(ideas).where(eq(ideas.id, essay.ideaId)).get()
 		: undefined;
@@ -332,6 +346,10 @@ export function essayView(db: Db, id: number) {
 			.filter((c) => c.status === "open" || (c.kind === "good" && c.status !== "withdrawn"))
 			.map(strip),
 		answered: ownCases.filter((c) => c.status === "answered").map(strip),
+		/** What came of the comments the essay was last written again from. */
+		rewrittenFrom: ownCases
+			.filter((c) => c.reply && c.status === "accepted" && !c.after && c.versionId === before?.id)
+			.map(strip),
 		patches: proposed,
 		questions: (essay.questions ?? []).filter((q) => q.answer === null),
 		openings:
@@ -359,6 +377,7 @@ export function essayView(db: Db, id: number) {
 					eq(patches.essayId, id),
 					inArray(patches.status, ["accepted", "blocked"]),
 					inArray(versions.origin, ["pipeline", "settled"]),
+					gte(versions.id, written?.id ?? 0),
 					isNull(patches.caseId),
 				),
 			)

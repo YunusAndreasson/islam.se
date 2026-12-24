@@ -242,6 +242,8 @@ export const Rework = z.object({
 	changed: z.string(),
 	/** An objection the assignment stood in the way of, or "". */
 	to_editor: z.string(),
+	/** What was done about each comment, when the owner had read the text. */
+	replies: z.array(z.object({ commentId: z.number().int(), reply: z.string().min(1) })),
 });
 export type Rework = z.infer<typeof Rework>;
 

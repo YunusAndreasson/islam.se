@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
 	applyTextPatches,
@@ -350,6 +350,7 @@ const proposeAngles: Step = async (db, job) => {
 // ─── Evidence and writing ────────────────────────────────────────────────────
 
 /** The run's fixed topic: it names the run folder, and `resume` needs the same one. */
+type Version = typeof versions.$inferSelect;
 const topicOf = (essay: Essay) => `essa-${essay.id}-${essay.angleId ?? 0}`;
 
 async function probesFor(texts: string[]): Promise<Float32Array[]> {
@@ -377,6 +378,7 @@ async function pipeline(
 	job: Job,
 	essay: Essay,
 	brief: Assignment,
+	again?: Version,
 ): Promise<ContentOrchestrator> {
 	const lessons = lessonBlocks(
 		db,
@@ -403,9 +405,9 @@ async function pipeline(
 		recipe: recipe(brief.type),
 		lessons,
 		rework:
-			essay.promptSet === "new"
+			essay.promptSet === "new" || again
 				? (draft) =>
-						rework(db, job, essay, brief, draft, `${lessons.writing}\n\n${lessons.language}`)
+						rework(db, job, essay, brief, draft, `${lessons.writing}\n\n${lessons.language}`, again)
 				: undefined,
 		sourceDocs: supplied,
 		promptOverrides:
@@ -546,6 +548,47 @@ const gatherEvidence: Step = async (db, job) => {
 	setEssay(db, essay.id, { evidence, state: "evidence-ready" });
 };
 
+/** The edits are done over from the start; the research and the first draft are kept. */
+function startOver(essay: Essay, versionId: number): void {
+	const dir = join(runsDir(), runSlug(topicOf(essay)));
+	const kept = join(dir, `edit-checkpoint-before-${versionId}.json`);
+	// The kept file also says that this was done, when the job resumes after a stop.
+	if (existsSync(kept)) return;
+	mkdirSync(dir, { recursive: true });
+	const now = join(dir, "edit-checkpoint.json");
+	if (existsSync(now)) renameSync(now, kept);
+	else writeFileSync(kept, "");
+}
+
+/** The pipeline from the first draft to the finished text, or once more from `again`. */
+async function produce(db: Db, job: Job, essay: Essay, brief: Assignment, again?: Version) {
+	if (again) startOver(essay, again.id);
+	const run = await (await pipeline(db, job, essay, brief, again)).produce(
+		topicOf(essay),
+		undefined,
+		brief,
+		{ resume: true },
+	);
+	if (!(run.success && run.finalArticle)) {
+		const failed = Object.values(run.stages).find((s) => s && !s.success);
+		raise(
+			failed?.error ?? run.codexRuns?.find((r) => r.status === "failed")?.error,
+			"Writing stopped",
+		);
+	}
+	const meta = readRun<{ title: string; description?: string }>(essay, "metadata.json");
+	addVersion(
+		db,
+		essay.id,
+		{
+			title: meta?.title ?? brief.title,
+			description: meta?.description ?? "",
+			body: run.finalArticle,
+		},
+		"pipeline",
+	);
+}
+
 const writeEssay: Step = async (db, job) => {
 	let essay = essayOf(db, job);
 	if (!essay.assignment) throw new Error("The essay has no brief.");
@@ -564,31 +607,8 @@ const writeEssay: Step = async (db, job) => {
 	}
 	const brief = essay.assignment;
 	if (!brief) throw new Error("The brief was not saved.");
-	if (!version) {
-		const run = await (await pipeline(db, job, essay, brief)).produce(
-			topicOf(essay),
-			undefined,
-			brief,
-			{ resume: true },
-		);
-		if (!(run.success && run.finalArticle)) {
-			const failed = Object.values(run.stages).find((s) => s && !s.success);
-			raise(
-				failed?.error ?? run.codexRuns?.find((r) => r.status === "failed")?.error,
-				"Writing stopped",
-			);
-		}
-		const meta = readRun<{ title: string; description?: string }>(essay, "metadata.json");
-		addVersion(
-			db,
-			essay.id,
-			{
-				title: meta?.title ?? brief.title,
-				description: meta?.description ?? "",
-				body: run.finalArticle,
-			},
-			"pipeline",
-		);
+	if (!version || version.id === job.payload.again) {
+		await produce(db, job, essay, brief, version);
 		version = latestVersion(db, essay.id);
 	}
 	if (!version) throw new Error("The finished essay was not saved.");
@@ -617,6 +637,9 @@ const describeReading = (r: ColdReading) =>
 		"\n",
 	);
 
+const describeComment = (c: typeof cases.$inferSelect) =>
+	`[${c.id}] ${c.kind}\nPassage: ${c.quote ? `${c.prefix}⟦${c.quote}⟧${c.suffix}` : "(the whole text)"}\nComment: ${c.comment}`;
+
 /** Two strangers read the text and nothing else. They say where it lost them. */
 async function coldReadings(db: Db, job: Job, text: Draft) {
 	note(db, job.id, "Two cold readings", "By Claude and Astra, who see only the text");
@@ -643,16 +666,36 @@ async function rework(
 	job: Job,
 	essay: Essay,
 	brief: Assignment,
-	draft: Draft,
+	first: Draft,
 	rules: string,
+	again?: Version,
 ): Promise<Draft> {
+	const draft = again ?? first;
+	const said = again
+		? db
+				.select()
+				.from(cases)
+				.where(and(eq(cases.essayId, essay.id), ne(cases.status, "withdrawn")))
+				.all()
+		: [];
+	const now = said.filter((c) => c.versionId === again?.id);
 	const cold = await coldReadings(db, job, draft);
-	note(db, job.id, "Writing it once more", "From what the two readers stopped at");
+	note(
+		db,
+		job.id,
+		"Writing it once more",
+		again ? "From your comments and two cold readings" : "From what the two readers stopped at",
+	);
 	const prompts = join(newPrompts, "..");
 	const next = await askClaude({
 		what: "The rewrite",
 		prompt: "omtag.md",
 		inputs: {
+			comments: now.map(describeComment).join("\n\n"),
+			earlier_comments: said
+				.filter((c) => c.versionId !== again?.id)
+				.map(describeComment)
+				.join("\n\n"),
 			...cold,
 			title: draft.title,
 			description: draft.description,
@@ -673,10 +716,20 @@ async function rework(
 	const body = tidy(next.body);
 	const wrong = misfit(body);
 	if (wrong) {
+		if (again) throw new Error(`The new text could not be used: ${wrong}`);
 		note(db, job.id, "The first draft stays", wrong);
 		return draft;
 	}
 	note(db, job.id, "Written once more", next.changed);
+	const mine = new Set(now.filter((c) => c.kind !== "good").map((c) => c.id));
+	for (const r of next.replies)
+		if (mine.delete(r.commentId))
+			db.update(cases)
+				.set({ reply: r.reply, status: "accepted" })
+				.where(eq(cases.id, r.commentId))
+				.run();
+	// A comment without a reply is still open when the owner reads the new text.
+	if (mine.size) note(db, job.id, "Not answered", `${mine.size} of your comments`);
 	return { ...next, body };
 }
 
@@ -684,12 +737,7 @@ async function rework(
  * What the reviewer could not settle is looked up here, so that the owner meets a finished
  * text and only the questions that are the owner's to answer.
  */
-async function lastLook(
-	db: Db,
-	job: Job,
-	essay: Essay,
-	version: typeof versions.$inferSelect,
-): Promise<void> {
+async function lastLook(db: Db, job: Job, essay: Essay, version: Version): Promise<void> {
 	const open = readRunText(essay, "open-issues.md");
 	const toEditor = readRun<Partial<Rework>>(essay, "rework.json")?.to_editor;
 	const cold = await coldReadings(db, job, version);
@@ -816,11 +864,7 @@ async function otherOpening(db: Db, job: Job, essay: Essay): Promise<void> {
 	}
 }
 
-async function applyRules(
-	db: Db,
-	essay: Essay,
-	version: typeof versions.$inferSelect,
-): Promise<void> {
+async function applyRules(db: Db, essay: Essay, version: Version): Promise<void> {
 	const active = rulesFor(db, essay);
 	if (active.length === 0) return;
 	const hits = codeHits(version.body, active);
@@ -929,12 +973,7 @@ const reviseEssay: Step = async (db, job) => {
 			essay: version.body,
 			title: version.title,
 			description: version.description,
-			comments: [...open, ...liked]
-				.map(
-					(c) =>
-						`[${c.id}] ${c.kind}\nPassage: ${c.prefix}⟦${c.quote}⟧${c.suffix}\nComment: ${c.comment}`,
-				)
-				.join("\n\n"),
+			comments: [...open, ...liked].map(describeComment).join("\n\n"),
 			rules: rulesFor(db, essay).map(describeRule).join("\n"),
 			cases: near.map(describeCase).join("\n"),
 			positions: positionsText(db),

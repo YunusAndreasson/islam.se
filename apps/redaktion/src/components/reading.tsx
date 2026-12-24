@@ -20,6 +20,7 @@ import {
 	rewrite,
 	sendComments,
 	withdrawComment,
+	writeAgain,
 } from "../server/desk.ts";
 import { Problem, useAct } from "./ui.tsx";
 
@@ -529,14 +530,21 @@ function Finish({ essay, versionId }: { essay: EssayPage; versionId: number }) {
 			)}
 			<p className="actions">
 				{open > 0 ? (
-					<button
-						type="button"
-						className="do"
-						disabled={busy}
-						onClick={() => run(() => sendComments({ data }))}
-					>
-						Send {open} {open === 1 ? "comment" : "comments"}
-					</button>
+					<>
+						<button
+							type="button"
+							className="do"
+							disabled={busy}
+							onClick={() => run(() => sendComments({ data }))}
+						>
+							Send {open} {open === 1 ? "comment" : "comments"}
+						</button>
+						{essay.state !== "published" && (
+							<button type="button" disabled={busy} onClick={() => run(() => writeAgain({ data }))}>
+								Write the essay again
+							</button>
+						)}
+					</>
 				) : (
 					essay.state === "reading" && (
 						<button
@@ -552,6 +560,12 @@ function Finish({ essay, versionId }: { essay: EssayPage; versionId: number }) {
 					)
 				)}
 			</p>
+			{open > 0 && essay.state !== "published" && (
+				<p className="quiet">
+					Sending changes the passages you marked, in a few minutes. Writing again starts the whole
+					text over from your comments and takes about an hour.
+				</p>
+			)}
 			<Problem>{problem}</Problem>
 		</footer>
 	);

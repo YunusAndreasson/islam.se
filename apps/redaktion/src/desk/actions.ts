@@ -464,6 +464,28 @@ export function sendComments(db: Db, essayId: number): void {
 	});
 }
 
+/**
+ * When the whole is wrong, changing passages does not help. The essay is written again from
+ * the comments, with the sources it already has, and goes through every check once more.
+ */
+export function writeAgain(db: Db, essayId: number): void {
+	const essay = essayById(db, essayId);
+	const version = latest(db, essayId);
+	if (!(version && ["reading", "cover", "ready"].includes(essay.state)))
+		throw new Refused("The text is being worked on already.");
+	const said = db
+		.select()
+		.from(cases)
+		.where(and(eq(cases.essayId, essayId), eq(cases.status, "open")))
+		.all();
+	if (said.length === 0)
+		throw new Refused("Say first what is wrong, about a passage or about the whole text.");
+	db.transaction(() => {
+		update(db, essayId, { state: "writing", questions: null, openings: null });
+		enqueue(db, "write", { essayId, payload: { again: version.id }, priority: PRIORITY.waited });
+	});
+}
+
 /** The owner rewrites a paragraph by hand. The pair is the best kind of lesson there is. */
 export function rewrite(
 	db: Db,

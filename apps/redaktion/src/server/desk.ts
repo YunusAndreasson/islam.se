@@ -149,6 +149,9 @@ export const withdrawComment = createServerFn({ method: "POST" })
 export const sendComments = createServerFn({ method: "POST" })
 	.validator(z.object({ essayId: id }))
 	.handler(({ data }) => done((d) => act.sendComments(d, data.essayId)));
+export const writeAgain = createServerFn({ method: "POST" })
+	.validator(z.object({ essayId: id }))
+	.handler(({ data }) => done((d) => act.writeAgain(d, data.essayId)));
 export const fetchSource = createServerFn({ method: "POST" })
 	.validator(z.object({ essayId: id, ...anchor }))
 	.handler(({ data }) => answer((d) => ({ markdown: act.sourceOf(d, data.essayId, data) })));

@@ -28,6 +28,7 @@ import {
 	rewrite,
 	sendComments,
 	withdrawComment,
+	writeAgain,
 } from "./actions.ts";
 import { todayView } from "./view.ts";
 
@@ -334,6 +335,20 @@ describe("reading and revising", () => {
 		expect(open.map((c) => c.quote)).toEqual(["slutar här"]);
 		expect(() => finishReading(db, essayId, v?.id ?? 0, 60)).toThrow(/not sent/);
 		expect(db.select().from(cases).where(eq(cases.id, a)).get()?.after).toBe("för långt");
+	});
+	it("writes the whole essay again, but only when something has been said", () => {
+		const { essayId, versionId } = reading();
+		expect(() => writeAgain(db, essayId)).toThrow(/what is wrong/);
+		const whole = { quote: "", prefix: "", suffix: "" };
+		addComment(db, essayId, { ...whole, versionId, kind: "structure", comment: "Börja om." });
+		db.update(essays).set({ questions: [] }).where(eq(essays.id, essayId)).run();
+		writeAgain(db, essayId);
+		expect(state(essayId)).toBe("writing");
+		const row = db.select().from(essays).where(eq(essays.id, essayId)).get();
+		expect(row?.questions).toBeNull();
+		const job = db.select().from(jobs).where(eq(jobs.kind, "write")).get();
+		expect(job?.payload).toEqual({ again: versionId });
+		expect(() => writeAgain(db, essayId)).toThrow(/already/);
 	});
 	it("opens a comment again when the change that answered it could not be made", () => {
 		const { essayId, versionId } = reading();

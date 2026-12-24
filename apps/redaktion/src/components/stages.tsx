@@ -607,6 +607,25 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 // ─── Publishing ──────────────────────────────────────────────────────────────
 
 /** What the desk changed after the last review. Shown so that nothing is done in silence. */
+/** What came of each comment, when the whole essay was written again from them. */
+export function Replies({ essay }: Props) {
+	if (essay.rewrittenFrom.length === 0) return null;
+	return (
+		<details className="under-head" open>
+			<summary>Written again from your comments</summary>
+			{essay.rewrittenFrom.map((c) => (
+				<div className="change" key={c.id}>
+					<p>
+						{c.quote && <span className="quiet">»{c.quote}« </span>}
+						{c.comment}
+					</p>
+					<p className="quiet">{c.reply}</p>
+				</div>
+			))}
+		</details>
+	);
+}
+
 export function Settled({ essay }: Props) {
 	if (essay.settled.length === 0) return null;
 	const made = essay.settled.filter((p) => !p.blockedFor).length;

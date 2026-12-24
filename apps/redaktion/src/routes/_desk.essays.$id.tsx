@@ -10,6 +10,7 @@ import {
 	Evidence,
 	LookBack,
 	Publish,
+	Replies,
 	Settled,
 } from "../components/stages.tsx";
 import { clock, Problem, useAct } from "../components/ui.tsx";
@@ -129,6 +130,7 @@ function Read({ essay }: { essay: EssayPage }) {
 					<Checks essay={essay} />
 				</details>
 			)}
+			{essay.state === "reading" && <Replies essay={essay} />}
 			{essay.state === "reading" && <Settled essay={essay} />}
 			<Problem>{notice}</Problem>
 			<ReadingRoom
