@@ -730,6 +730,7 @@ async function rework(
 			title: draft.title,
 			description: draft.description,
 			essay: cleanBody(draft.body),
+			words: String(withoutNotes(draft.body).split(/\s+/).length),
 			assignment: JSON.stringify(brief),
 			recipe: recipe(brief.type),
 			positions: positionsText(db),

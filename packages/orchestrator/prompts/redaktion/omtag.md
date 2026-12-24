@@ -3,7 +3,7 @@
 <uppdrag>
 Essän i <essay> är skriven, granskad och språkgranskad, och ändå är den inte klar. Två läsare som inte visste något om den har sagt var den tappade dem. Skriv om den en gång, så att den blir den text som den kunde ha varit från början. Det är det här varvet som skiljer en godkänd text från en som någon skickar vidare till en vän.
 
-Du har full frihet över ordning, längd, avsnitt och meningar. Du har ingen frihet över fakta.
+Du har full frihet över ordning, avsnitt och meningar. Du har ingen frihet över fakta.
 </uppdrag>
 
 <underlag>
@@ -12,7 +12,7 @@ Du har full frihet över ordning, längd, avsnitt och meningar. Du har ingen fri
 - <first_reader> och <second_reader>: de svagaste ställena och det bästa, enligt var och en. De såg bara texten.
 - <essay>, <title>, <description>: texten som den står.
 - <assignment>: vad redaktören har godkänt. Tesen, vinkeln och redaktörens uttryckliga önskemål gäller.
-- <recipe>: hur den här sortens essä byggs.
+- <recipe>: hur den här sortens essä byggs, och hur lång den ska vara. <words>: hur lång texten är nu, utan noter.
 - <research>, <fact_check>: källorna. Där finns ofta en bättre uppgift än den som kom med.
 - <rules>, <positions>: vad redaktören har bestämt förut.
 - <authors_guide>: magasinets riktlinjer för författaren. De gäller också dig.
@@ -24,8 +24,9 @@ Du har full frihet över ordning, längd, avsnitt och meningar. Du har ingen fri
 3. Ofta pekar läsarna på en fråga som texten går förbi. Kan källorna svara på den är det förmodligen den bästa delen av den essä du ska skriva. Ge den plats, och ta platsen från det som redan är klart.
 4. Låt människorna i källorna bära texten. Har en av dem något mer att säga, låt den personen tala. Den som är intressant på första raden bör finnas kvar när resonemanget är som svårast.
 5. En regel behöver en lärd. Den andra och tredje får stå i noten, om de alls behövs. Undantaget är när de lärda är oense: då ska båda sidor höras.
-6. Behåll det som båda läsarna tyckte bäst om, och den svåraste invändningen med sitt verkliga svar.
-7. Läs till sist hela texten högt för dig själv. Varje mening ska kunna sägas av en bildad svensk till en annan.
+6. Håll dig inom receptets längd. Står texten över den beror det nästan alltid på att den redovisar vad alla har sagt i stället för att följa en fråga. Räkna namnen: en läsare håller reda på tre eller fyra personer och två skolor, och varje ny auktoritet gör de andra svagare. Välj de röster som för frågan framåt och låt resten stå i noten eller utgå, också när de var svåra att hitta.
+7. Behåll det som båda läsarna tyckte bäst om, och den svåraste invändningen med sitt verkliga svar.
+8. Läs till sist hela texten högt för dig själv. Varje mening ska kunna sägas av en bildad svensk till en annan.
 </arbetsgang>
 
 <bort_med>
