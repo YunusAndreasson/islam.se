@@ -6,6 +6,7 @@ Look at the attached picture. It was made by an image model to open an essay on 
 
 <input>
 - <picture>: the path of the picture. Open it with the Read tool and look at it before anything else.
+- <front_page_crop>: the path of the part of it that the front page shows. Open it too. A reader meets the essay there first, so a face or the thing the picture is about must not be cut away.
 - <essay>: title and description, and the brief the picture was made from when supplied.
 - <neighbour_covers>: what the covers around it show, when supplied.
 </input>
@@ -21,7 +22,7 @@ Go over the picture slowly, in this order: the people one at a time, their hands
 - **staged**: people posing, objects arranged to be decoded, theatrical costume, skin like plastic, a glow without a source, colours of a film poster. Say what in the picture gives the impression.
 - **mark-in-corner**: a star, a signature, a watermark, a border.
 - **looks-like-prophet-or-companion**: a figure in ancient dress who, given the essay, could be taken for a prophet or a Companion.
-- **other**: a weapon, blood, a recognisable real person, an identifiable mosque, a detail that contradicts the essay, a head or hand cut by the edge or lost when the frame is cropped to its middle band, or a scene that nearly repeats one in <neighbour_covers>.
+- **other**: a weapon, blood, a recognisable real person, an identifiable mosque, a detail that contradicts the essay, a head or hand cut by the edge, a face or the main thing lost in <front_page_crop>, or a scene that nearly repeats one in <neighbour_covers>.
 </how_to_look>
 
 <detail>

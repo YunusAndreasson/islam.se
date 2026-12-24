@@ -124,12 +124,16 @@ export async function makeCover(
 			await draw(cover.brief, files, png);
 		}
 	}
-	const look = (picture: string) =>
-		askClaude({
+	const look = (picture: string) => {
+		// What the front page shows of it: the middle, five wide and two high.
+		const crop = join(dir, "crop.png");
+		magick([picture, "-resize", "1500x", "-gravity", "center", "-crop", "1500x600+0+0", crop]);
+		return askClaude({
 			what: "Looking at the cover",
 			prompt: "omslag-kontroll.md",
 			inputs: {
 				picture,
+				front_page_crop: crop,
 				essay: `${context.essay}\n\nThe brief:\n${cover.brief}`,
 				neighbour_covers: context.neighbours,
 			},
@@ -137,6 +141,7 @@ export async function makeCover(
 			tools: ["Read"],
 			effort: "medium",
 		});
+	};
 	let seen = await look(png);
 	// Faults that can be named are corrected once before the owner sees the picture. The
 	// first one is kept beside it, and stays in use if the correction did more harm than good.
