@@ -22,15 +22,15 @@
 // reflows nothing at all.
 import { touchTarget } from '@/theme/touch';
 import { useCardInsets } from '@/theme/window-layout';
-import { useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useEffect, useMemo, useRef } from 'react';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, type TextInstance, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MoonNoteRow } from '@/components/moon/MoonNoteRow';
 import { useMoonInk } from '@/components/moon/moonInk';
 import { GlassSurface } from '@/components/ui/GlassSurface';
-import type { MoonNote } from '@/lib/moon/readout';
+import { MOON_SECTIONS, type MoonNote } from '@/lib/moon/readout';
 import { mono, motion, type Palette, radius, shadow, space, type } from '@/theme/tokens';
 
 export function MoonAlmanacSheet({
@@ -41,7 +41,7 @@ export function MoonAlmanacSheet({
   c,
 }: {
   notes: readonly MoonNote[];
-  /** "73 % belyst · 9 dygn" — the numbers behind the phase name the screen prints. */
+  /** "73 % belyst · 9 dygn gammal" — the numbers behind the phase name the screen prints. */
   facts: string;
   onAction: () => void;
   onClose: () => void;
@@ -53,28 +53,20 @@ export function MoonAlmanacSheet({
   const insets = useSafeAreaInsets();
   const ink = useMoonInk();
   const reduceMotion = useReducedMotion();
-  const sections = useMemo(() => {
-    const order = ['I natt', 'Nymåne', 'Kommande', 'Förmörkelser', 'Kalender'] as const;
-    const grouped = new Map<(typeof order)[number], MoonNote[]>();
-    for (const note of notes) {
-      const title = note.tier === 'tonight'
-        ? 'I natt'
-        : note.action
-          ? 'Kalender'
-          : /nymåne/i.test(note.text)
-            ? 'Nymåne'
-            : /förmörkelse/i.test(note.text)
-              ? 'Förmörkelser'
-              : 'Kommande';
-      const list = grouped.get(title) ?? [];
-      list.push(note);
-      grouped.set(title, list);
-    }
-    return order.flatMap((title) => {
-      const sectionNotes = grouped.get(title);
-      return sectionNotes?.length ? [{ title, notes: sectionNotes }] : [];
+  const sections = MOON_SECTIONS.flatMap((title) => {
+    const own = notes.filter((note) => note.section === title);
+    return own.length ? [{ title, notes: own }] : [];
+  });
+
+  // The button that opened this card is hidden in the same moment, so a screen reader would
+  // otherwise be left on nothing.
+  const heading = useRef<TextInstance>(null);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (heading.current) AccessibilityInfo.sendAccessibilityEvent(heading.current, 'focus');
     });
-  }, [notes]);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   // ⚠️ THE CARD IS BOTTOM-ANCHORED AND SIZED BY ITS CONTENT, WHICH IS ONLY SAFE WITH A CEILING.
   // With `bottom` set and no `top`, an over-tall card grows UPWARD past the top of the
@@ -94,6 +86,7 @@ export function MoonAlmanacSheet({
       exiting={reduceMotion ? undefined : FadeOut.duration(motion.quick)}
       style={StyleSheet.absoluteFill}
       accessibilityViewIsModal
+      onAccessibilityEscape={onClose}
     >
       {/* Tap-outside-to-close, for a thumb. Hidden from assistive tech: a full-screen
           invisible button ahead of the rows is a trap for a screen reader, and the explicit
@@ -111,14 +104,16 @@ export function MoonAlmanacSheet({
         borderRadius={radius.xl}
         tint={c.surface}
       >
-        <Text style={styles.title}>Månens detaljer</Text>
-        <Text style={styles.factsLabel}>Månens fas</Text>
-        <Text style={styles.facts}>{facts}</Text>
+        <Text ref={heading} accessibilityRole="header" style={styles.title}>Månens detaljer</Text>
         {/* The title and the way out stay put; only the rows move. */}
         <ScrollView style={styles.rows} contentContainerStyle={styles.rowsContent}>
+          <View style={styles.section}>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Fas</Text>
+            <Text style={styles.facts}>{facts}</Text>
+          </View>
           {sections.map((section) => (
             <View key={section.title} style={styles.section}>
-              <Text style={styles.sectionTitle}>{section.title}</Text>
+              <Text accessibilityRole="header" style={styles.sectionTitle}>{section.title}</Text>
               <View style={styles.sectionRows}>
                 {section.notes.map((note) => (
                   <MoonNoteRow
@@ -126,6 +121,7 @@ export function MoonAlmanacSheet({
                     note={note}
                     ink={ink}
                     c={c}
+                    listed
                     // Only the drift row is a door in here. The tonight row IS a door on the
                     // screen — it is what opened this — and repeating that would send the reader
                     // in a circle.
@@ -171,15 +167,14 @@ function makeStyles(c: Palette) {
       overflow: 'hidden',
       ...shadow.card,
     },
-    title: { ...type.label, color: c.inkMuted },
-    factsLabel: { ...type.caption, color: c.inkMuted, marginTop: space.md },
-    facts: { ...type.callout, color: c.ink, marginTop: 2, ...mono },
+    title: { ...type.subhead, color: c.ink },
+    facts: { ...type.caption, color: c.inkMuted, ...mono },
     // `flexShrink` is what lets the ceiling above bite: without it the ScrollView reports
     // its full content height and pushes the card open again, ceiling or no ceiling.
     rows: { flexShrink: 1, marginTop: space.md, marginBottom: space.sm },
     rowsContent: { gap: space.md, paddingBottom: space.xs },
     section: { gap: space.xs },
-    sectionTitle: { ...type.label, color: c.inkMuted },
+    sectionTitle: { ...type.label, color: c.ink },
     sectionRows: { gap: space.xs },
     close: { alignSelf: 'center', minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: space.lg, marginTop: space.xs },
     closeText: { ...type.bodyStrong, color: c.accent },

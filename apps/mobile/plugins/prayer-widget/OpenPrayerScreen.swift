@@ -4,16 +4,16 @@ import Foundation
 // Compiled into both targets. The control and shortcuts use the same handoff.
 enum PrayerScreen: String, AppEnum {
   case qibla, times
-  static var typeDisplayRepresentation: TypeDisplayRepresentation = "Vy"
+  static var typeDisplayRepresentation: TypeDisplayRepresentation = "Sida"
   static var caseDisplayRepresentations: [PrayerScreen: DisplayRepresentation] = [
     .qibla: "Qibla", .times: "Bönetider"
   ]
 }
 
 struct OpenPrayerScreen: OpenIntent {
-  static var title: LocalizedStringResource = "Öppna vy"
+  static var title: LocalizedStringResource = "Öppna i islam.se"
   static var openAppWhenRun: Bool { true }
-  @Parameter(title: "Vy") var target: PrayerScreen
+  @Parameter(title: "Sida") var target: PrayerScreen
 
   init() {}
   init(_ screen: PrayerScreen) { target = screen }

@@ -422,4 +422,22 @@ describe('closing the month sheet', () => {
       jest.useRealTimers();
     }
   });
+
+  it('opens afresh, and stays, when it is opened again in the middle of the fade', async () => {
+    jest.useFakeTimers();
+    try {
+      const props = { dayStart: day(2026, 9, 14), todayStart: day(2026, 9, 14), onPick: jest.fn(), onClose: jest.fn() };
+      const view = await render(<DayPicker open {...props} />);
+      await fireEvent.press(screen.getByRole('button', { name: 'Nästa månad' }));
+      expect(screen.getByText('Oktober 2026')).toBeTruthy();
+      await view.rerender(<DayPicker open={false} {...props} />);
+      await act(async () => { jest.advanceTimersByTime(50); });
+      await view.rerender(<DayPicker open {...props} />);
+      await act(async () => { jest.advanceTimersByTime(1_000); });
+      expect(hostsOfType('Modal')).toHaveLength(1);
+      expect(screen.getByText('September 2026')).toBeTruthy();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
 });

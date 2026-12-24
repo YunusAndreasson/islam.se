@@ -19,7 +19,14 @@ const HILAL_TAIL_DAYS = 3;
  *  one nearest that edge, on either side of it. */
 const HALF_LUNATION_DAYS = 14;
 
-export type HilalWatch = { day: Date; evening: DecisiveEvening; when: 'coming' | 'past' };
+export type HilalWatch = {
+  day: Date;
+  evening: DecisiveEvening;
+  when: 'coming' | 'past';
+  /** Whether that evening decides anything. No month has a 31st day: from the 30th on the new
+   *  one begins whatever is seen, so the crescent can be seen then but is not looked FOR. */
+  sought: boolean;
+};
 
 /**
  * The crescent evening that is live on this civil day, or null in the middle of a month.
@@ -32,7 +39,8 @@ export type HilalWatch = { day: Date; evening: DecisiveEvening; when: 'coming' |
  *
  * At the end of a month the evening is a forecast (`coming`), unless the crescent has run
  * ahead of the calendar and that evening is already behind us. At the start of one it is
- * `past`, though on the first days of a month it can still be tonight.
+ * `past`, though on the first days of a month it can still be tonight. So `when` tells which
+ * end of the month is asking; what is over and what is ahead comes from the clock.
  */
 export function hilalWatch(coords: LatLng, dayStart: number, hijriOffset: number): HilalWatch | null {
   const hijri = toHijri(zonePrayerDate(dayStart), hijriOffset);
@@ -43,5 +51,11 @@ export function hilalWatch(coords: LatLng, dayStart: number, hijriOffset: number
   const edge = addZoneDays(dayStart, (when === 'coming' ? monthLength : 0) + 1 - hijri.day);
   const conjunction = lastNewMoon(new Date(addZoneDays(edge, HALF_LUNATION_DAYS)));
   const found = firstVisibleEvening(coords, conjunction);
-  return found ? { ...found, when: found.day.getTime() < dayStart ? 'past' : when } : null;
+  if (!found) return null;
+  const on = toHijri(zonePrayerDate(found.day.getTime()), hijriOffset);
+  return {
+    ...found,
+    when: found.day.getTime() < dayStart ? 'past' : when,
+    sought: when === 'coming' && on.month === hijri.month && on.day < 30,
+  };
 }

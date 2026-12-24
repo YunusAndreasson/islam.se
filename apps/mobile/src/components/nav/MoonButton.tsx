@@ -48,11 +48,10 @@ export function MoonButton({ active, gpuReady }: { active: boolean; gpuReady: bo
   const white = dayMark(hijri.month, hijri.day)?.kind === 'white';
   const ink = useMoonInk(white);
 
-  // The same hook the compass runs on, aimed at the Moon's own azimuth. `request: false` —
-  // passive chrome on the home screen never raises a permission dialog; the Månen screen is
-  // where that question is asked. The lock carries the calibration gate with it, so a
+  // The same hook the compass runs on, aimed at the Moon's own azimuth. It only reads the
+  // permission; the Månen screen is where that question is asked. The lock carries the calibration gate with it, so a
   // warming-up magnetometer cannot light this disc at the wrong orientation.
-  const { status } = useAim({ active, request: false, bearing: sky.azimuth, output: 'status' });
+  const { status } = useAim({ active, bearing: sky.azimuth, output: 'status' });
   const aimed = status.aligned && sky.altitude > 0;
 
   const { lockScale, glass } = useAimButton(aimed, c);

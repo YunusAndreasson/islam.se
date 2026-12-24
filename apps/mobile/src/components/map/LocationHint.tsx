@@ -1,7 +1,9 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback } from 'react';
 
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { useLocation, useLocationStatus } from '@/lib/location/context';
+import { getLocationPermissionState } from '@/lib/location/permission';
 import { noteLocationResolved } from '@/lib/location-hint';
 import { locationDeniedMessage } from '@/lib/system-settings';
 import { type HintProps, PermissionCard } from './PermissionCard';
@@ -11,8 +13,15 @@ export function LocationHint({ top, onClose }: HintProps) {
   const { refresh } = useLocationStatus();
   const { locationIsCached, label } = useLocation();
 
+  // The same question stands in the place picker. Answered there, it is not asked again here.
+  useFocusEffect(useCallback(() => {
+    let focused = true;
+    void getLocationPermissionState().then(state => { if (focused && state === 'granted') onClose(); });
+    return () => { focused = false; };
+  }, [onClose]));
+
   const pickCity = () => {
-    router.push({ pathname: '/(settings)/byt-plats', params: { from: 'map_card' } });
+    router.navigate({ pathname: '/(settings)/byt-plats', params: { from: 'map_card' } });
     onClose();
   };
 
@@ -22,11 +31,12 @@ export function LocationHint({ top, onClose }: HintProps) {
       onClose={onClose}
       permission="location"
       title="Visa tider för din plats"
-      explanation="Din plats lämnar aldrig enheten."
+      explanation="Din plats lämnar aldrig telefonen."
       action="Använd min plats"
       actionLabel="Använd min plats för bönetider"
       deniedMessage={locationDeniedMessage(locationIsCached ? label : undefined)}
       pickCity={pickCity}
+      recheck={getLocationPermissionState}
       request={async () => {
         const outcome = await refresh('map_card');
         if (outcome === 'busy') return 'ignore';

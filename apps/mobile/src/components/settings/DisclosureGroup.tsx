@@ -25,7 +25,7 @@ import { useCompactLayout } from './useCompactLayout';
 // first open.
 //
 // ⚠️ INSIDE A SettingSection IT IS A ROW, NOT A CARD. Every group on Påminnelser sits in a
-// section's card ("Varje bön", "Inte bönetider"), and each used to draw its own bordered,
+// section's card ("Bön för bön", "Övriga påminnelser"), and each used to draw its own bordered,
 // rounded card in there too, with a section's worth of margin under it: five cards in a
 // card, their edges doubling the outer one's a pixel apart, and 24 dp stripes of the outer
 // card showing between them. In a card it now drops its own chrome and separates from the
@@ -59,6 +59,9 @@ export function DisclosureGroup({
    * When it is off there is no chevron and the header does not expand — a fold whose
    * body renders nothing for an off alert is a dead affordance. Switch it on and the
    * chevron appears with the detail behind it.
+   *
+   * `disabled` dims the whole row, as on Toggle: a bright switch reads as an alert that
+   * will arrive, and a disabled one belongs to a list where none will.
    */
   toggle?: {
     disabled?: boolean;
@@ -81,9 +84,9 @@ export function DisclosureGroup({
   const [expanded, setExpanded] = useState(defaultExpanded);
   const isExpanded = expanded && expandable;
   const reveal = useReveal(isExpanded);
-  // Seed with a one-line estimate (paddingTop 3 + callout lineHeight 21) so the value
+  // Seed with a one-line estimate (paddingTop 2 + caption lineHeight 18) so the value
   // shows immediately on mount; onLayout then snaps it to the true height (e.g. two lines).
-  const [summaryHeight, setSummaryHeight] = useState(24);
+  const [summaryHeight, setSummaryHeight] = useState(20);
 
   const chevronStyle = {
     transform: [{ rotate: isExpanded ? '180deg' : '0deg' }],
@@ -112,7 +115,7 @@ export function DisclosureGroup({
   return (
     <View style={inCard ? null : styles.wrap}>
       <View style={[inCard ? styles.rowGroup : styles.card, inCard && divider && styles.divider]}>
-        <View style={styles.headerRow}>
+        <View style={[styles.headerRow, toggle?.disabled && styles.dim]}>
         <Pressable
           // No haptic: expanding a section is a content reveal, treated like navigation —
           // the animated open/close is the feedback. See the lib/haptics policy.
@@ -150,11 +153,11 @@ export function DisclosureGroup({
           </View>
           {/* A DOWN chevron (rotating to up), not the right-pointing one: › is the
               app-wide "pushes a screen" glyph (muted, 22), so an inline reveal needs
-              its own form — same accent colour still marks it interactive. One glyph
-              family per behaviour keeps the affordances predictable. */}
+              its own form. The same glyph, size and ink as ChoiceRow and the FAQ: one
+              sign in the app for "there is more here". */}
           {expandable ? (
             <Animated.View style={chevronStyle}>
-              <Icon name="chevronDown" size={22} color={colors.accent} />
+              <Icon name="chevronDown" size={20} color={colors.textMuted} />
             </Animated.View>
           ) : null}
         </Pressable>
@@ -203,6 +206,7 @@ function makeStyles(colors: SettingsColors) {
     rowGroup: { overflow: 'hidden' },
     divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
     headerRow: { flexDirection: 'row', alignItems: 'center' },
+    dim: { opacity: 0.5 },
     headerGrow: { flex: 1 },
     // Holds the switch off the card's right edge by the same inset the header uses, and
     // keeps the 56 dp row height when the switch is the tallest thing in it.
@@ -219,9 +223,9 @@ function makeStyles(colors: SettingsColors) {
     // The title + its value subtitle, stacked; takes the row's flexible width so the
     // chevron stays pinned right and the value can run the full card width.
     headerText: { flex: 1 },
-    // Mirrors SettingSection's title (type.label) — same design token across both
-    // header types so titled cards visually rhyme.
-    title: { ...type.label, color: colors.textMuted },
+    // A row, not a card header: the name is what the reader scans for, so it is set like
+    // every other row's label and the value under it steps back.
+    title: { ...type.body, color: colors.text },
     summaryWrap: { overflow: 'hidden' },
     // The value preview, left-aligned beneath the title (a subtitle). paddingTop is the
     // title→value gap and rides inside the measured height, so collapsing on open leaves
@@ -229,8 +233,8 @@ function makeStyles(colors: SettingsColors) {
     // Absolutely positioned so its onLayout reports the true natural height regardless of
     // the wrap's animated clip (see the comment at the call-site). paddingTop is the
     // title→value gap (kept literal so the seeded summaryHeight estimate above stays
-    // valid); the rest is type.callout.
-    summary: { ...type.callout, position: 'absolute', left: 0, right: 0, top: 0, paddingTop: 3, color: colors.text },
+    // valid); the rest is type.caption.
+    summary: { ...type.caption, position: 'absolute', left: 0, right: 0, top: 0, paddingTop: 2, color: colors.textMuted },
     body: { overflow: 'hidden' },
     // Absolute so the children's natural height is reported via onLayout without
     // forcing the (transitioning) body open. A hairline divides header from content.

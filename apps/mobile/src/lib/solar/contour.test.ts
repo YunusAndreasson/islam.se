@@ -430,6 +430,89 @@ describe('catmullRom', () => {
     for (const p of a) expect(onCurve(p, b)).toBe(true);
     for (const p of b) expect(onCurve(p, a)).toBe(true);
   });
+
+  describe('with a tolerance', () => {
+    type Point = [number, number];
+    const TOLERANCE = 3e-5;
+    /** The point count of each segment: how far apart the control points sit in the output. */
+    const counts = (line: Point[], out: Point[]): number[] => {
+      const found: number[] = [];
+      let from = 0;
+      for (const p of line.slice(1)) {
+        let k = from + 1;
+        while (k < out.length - 1 && Math.hypot(at(out, k)[0] - p[0], at(out, k)[1] - p[1]) > 1e-9) k++;
+        found.push(k - from);
+        from = k;
+      }
+      expect(from).toBe(out.length - 1);
+      return found;
+    };
+    const awayFrom = (p: Point, line: Point[]): number => {
+      let nearest = Infinity;
+      for (let i = 1; i < line.length; i++) {
+        const a = at(line, i - 1), b = at(line, i);
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)));
+        nearest = Math.min(nearest, Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]));
+      }
+      return nearest;
+    };
+
+    it('spends two points on a straight segment and all of them on a sharp one', () => {
+      // South-westward, where an open end's missing direction would read as a full reversal.
+      const straight: Point[] = [[2, 2], [1.7, 1.7], [1.4, 1.4], [1.1, 1.1]];
+      expect(counts(straight, catmullRom(straight, 12, TOLERANCE))).toEqual([2, 2, 2]);
+      const bent: Point[] = [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1]];
+      expect(counts(bent, catmullRom(bent, 12, TOLERANCE))).toEqual([2, 2, 12, 12]);
+      // `samples` stays the ceiling, even below the two a straight segment asks for.
+      expect(catmullRom(straight, 1, TOLERANCE)).toEqual(straight);
+    });
+
+    it('leaves no chord long enough for Mercator to bend it', () => {
+      const far: Point[] = [[0, 0], [4, 0], [8, 0], [16, 0]];
+      expect(counts(far, catmullRom(far, 12, TOLERANCE))).toEqual([8, 8, 12]);
+    });
+
+    it('stays about that close to the full curve', () => {
+      for (const radius of [3, 20]) {
+        const arc: Point[] = Array.from({ length: 24 }, (_, i) => {
+          const a = (i * 0.4) / radius;
+          return [radius * Math.cos(a), radius * Math.sin(a)];
+        });
+        const out = catmullRom(arc, 20, TOLERANCE);
+        expect(out.length).toBeLessThan((arc.length - 1) * 20);
+        const away = catmullRom(arc, 20).map((p) => awayFrom(p, out));
+        expect(Math.max(...away.slice(20, -20))).toBeLessThan(TOLERANCE * 1.05);
+        // The two outermost segments bend unevenly, their open ends being clamped.
+        expect(Math.max(...away)).toBeLessThan(TOLERANCE * 2.5);
+      }
+    });
+
+    it('keeps a closed loop closed, and the same wherever it was cut', () => {
+      const base: Point[] = [[0, 0], [2, 0.4], [2.6, 2], [2.5, 2.4], [1, 3], [-0.5, 1.5]];
+      const loop = (cut: number): Point[] => [...base.slice(cut), ...base.slice(0, cut), at(base, cut)];
+      const whole = catmullRom(loop(0), 12, 1e-2);
+      for (let cut = 0; cut < base.length; cut++) {
+        const out = catmullRom(loop(cut), 12, 1e-2);
+        expect(out[0]).toEqual(at(base, cut));
+        expect(out[out.length - 1]).toEqual(out[0]);
+        expect(out).toHaveLength(whole.length);
+        for (const p of out) expect(whole.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-9)).toBe(true);
+      }
+    });
+
+    it('takes coincident points and coordinates that are not numbers', () => {
+      const doubled: Point[] = [[0, 0], [0, 0], [1, 1], [1, 1], [2, 0]];
+      const out = catmullRom(doubled, 12, TOLERANCE);
+      expect(out.flat().every(Number.isFinite)).toBe(true);
+      expect(out[0]).toEqual([0, 0]);
+      expect(out[out.length - 1]).toEqual([2, 0]);
+      for (const bad of [Number.NaN, Infinity]) {
+        const line: Point[] = [[0, 0], [1, bad], [2, 0]];
+        expect(catmullRom(line, 12, TOLERANCE)).toEqual(catmullRom(line, 12));
+      }
+    });
+  });
 });
 
 // smoothChain de-noises the grid-scale waviness that makes a coarse-lattice contour

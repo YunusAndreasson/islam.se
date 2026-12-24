@@ -27,6 +27,7 @@ import { hapticSuccess } from '@/lib/haptics';
 import { useIntro } from '@/lib/intro-context';
 import { useLocation } from '@/lib/location/context';
 import { useNotificationPermission } from '@/lib/notifications-permission';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { alarmKit, useAlarmStatus } from '@/lib/fajr-alarm';
 import { formatShortDate } from '@/lib/hijri';
 import { formatTime } from '@/lib/prayer-times';
@@ -41,24 +42,25 @@ import {
 import {
   calculationSummary,
   notificationSummary,
+  signedDays,
   THEME_OPTIONS,
 } from '@/lib/settings/options';
 import {
   openNotificationSettings,
+  openNotificationSettingsLabel,
   openSystemSettings,
   openSystemSettingsA11yLabel,
   openSystemSettingsLabel,
+  systemNotifications,
 } from '@/lib/system-settings';
 import { radius, space, type } from '@/theme/tokens';
 
 // A download can report progress several times. Only this line subscribes.
 function PendingUpdateNotice({ style }: { style: TextStyle }) {
   const { isUpdatePending } = useUpdates();
-  return isUpdatePending ? (
-    <Text style={style} accessibilityLiveRegion="polite">
-      En uppdatering är klar och används nästa gång appen startar.
-    </Text>
-  ) : null;
+  const notice = isUpdatePending ? 'En uppdatering är klar och används nästa gång appen startar.' : null;
+  useAnnouncement(notice);
+  return notice && <Text style={style} accessibilityLiveRegion="polite">{notice}</Text>;
 }
 
 export default function Installningar() {
@@ -106,8 +108,8 @@ export default function Installningar() {
 
   const confirmReset = (): void => {
     Alert.alert(
-      'Återställ inställningar?',
-      'Alla inställningar återgår till appens standardvärden.',
+      'Återställ inställningarna?',
+      `Vald ort, beräkning och alla andra val återgår till det ursprungliga. Påminnelser${alarmKit ? ' och Fajr-larm' : ''} stängs av.`,
       [
         { text: 'Avbryt', style: 'cancel' },
         {
@@ -151,34 +153,34 @@ export default function Installningar() {
       <SettingsHeader title="Inställningar" root />
       <ScrollView ref={scroller} contentContainerStyle={styles.content}>
         <SettingSection title="Påminnelser">
-          <Toggle label="Notiser" description={notifications.blocked ? 'Blockerade av systemet' : undefined}
+          <Toggle label="Påminn om bönetider"
+            description={notifications.blocked ? `${systemNotifications()} är avstängda för islam.se` : undefined}
             value={settings.notifications.enabled}
             disabled={notifications.blocked && !settings.notifications.enabled}
             onValueChange={onNotificationsToggle} />
           {notifications.blocked && (
-            <NavRow divider variant="external" label={openSystemSettingsLabel()}
+            <NavRow divider variant="external" label={openNotificationSettingsLabel()}
               onPress={openNotificationSettings}
               accessibilityLabel={openSystemSettingsA11yLabel('notiser')} />
           )}
           <NavRow divider label="Tider och ljud" value={reminderValue}
-            accessibilityLabel={reminderValue ? undefined : notifications.blocked
-              ? 'Tider och ljud: Notiser blockerade' : 'Tider och ljud: Av'}
-            onPress={() => router.push('/(settings)/notiser')} />
+            accessibilityLabel={reminderValue ? undefined : 'Tider och ljud: Av'}
+            onPress={() => router.navigate('/(settings)/notiser')} />
           {alarmKit && <NavRow divider label="Fajr-larm" value={alarmValue}
-            onPress={() => router.push('/(settings)/fajr')} />}
+            onPress={() => router.navigate('/(settings)/fajr')} />}
         </SettingSection>
 
         <SettingSection title="Bönetider">
           <NavRow label="Plats" value={place}
-            description={denied ? 'Platsåtkomst nekad' : undefined}
-            onPress={() => router.push('/(settings)/byt-plats')} />
+            description={denied ? 'Appen får inte använda din plats.' : undefined}
+            onPress={() => router.navigate('/(settings)/byt-plats')} />
           {denied && permissionBlocked && (
             <NavRow divider variant="external" label={openSystemSettingsLabel()}
               onPress={openSystemSettings}
               accessibilityLabel={openSystemSettingsA11yLabel('plats')} />
           )}
           <NavRow divider label="Beräkning" value={calculationSummary(settings)}
-            onPress={() => router.push('/(settings)/berakning')} />
+            onPress={() => router.navigate('/(settings)/berakning')} />
           <PreviewStrip preview={preview} inline />
           <Toggle divider label="Nattens tider" value={settings.showNightTimes}
             onValueChange={(showNightTimes) => update({ showNightTimes })} />
@@ -196,7 +198,7 @@ export default function Installningar() {
               onValueChange={(haptics) => update({ haptics })} />
             <Stepper divider label="Hijri-datum" detail={preview.hijri} value={settings.hijriOffset}
               min={HIJRI_OFFSET_MIN} max={HIJRI_OFFSET_MAX}
-              format={(v) => `${v > 0 ? '+' : ''}${v} d`}
+              format={signedDays}
               onChange={(hijriOffset) => update({ hijriOffset })} />
           </SettingSection>
         </View>
@@ -206,18 +208,18 @@ export default function Installningar() {
             onValueChange={(showMosques) => update({ showMosques })} />
           <Toggle divider label="Gravkvarter" value={settings.showBurialGrounds}
             onValueChange={(showBurialGrounds) => update({ showBurialGrounds })} />
-          <Toggle divider label="Qibla-riktning" value={settings.showQibla}
+          <Toggle divider label="Qiblalinje" value={settings.showQibla}
             onValueChange={(showQibla) => update({ showQibla })} />
-          <Toggle divider label="Månkalender" value={settings.showMoon}
+          <Toggle divider label="Månen" value={settings.showMoon}
             onValueChange={(showMoon) => update({ showMoon })} />
           <Toggle divider label="Väder" value={settings.showWeather}
             onValueChange={(showWeather) => update({ showWeather })} />
         </SettingSection>
 
         <SettingSection title="Hjälp och information">
-          <NavRow label="Vanliga frågor" onPress={() => router.push('/(settings)/vanliga-fragor')} />
-          <NavRow divider label="Skicka e-post" variant="external" onPress={emailSupport} />
-          <NavRow divider label="Om appen" onPress={() => router.push('/om')} />
+          <NavRow label="Vanliga frågor" onPress={() => router.navigate('/(settings)/vanliga-fragor')} />
+          <NavRow divider label="Mejla oss" variant="external" onPress={emailSupport} />
+          <NavRow divider label="Om appen" onPress={() => router.navigate('/om')} />
           <NavRow divider label="Visa introduktionen igen" onPress={() => {
             replay();
             if (router.canDismiss()) router.dismissAll();
@@ -229,15 +231,15 @@ export default function Installningar() {
           <Pressable
             onPress={confirmReset}
             accessibilityRole="button"
-            accessibilityLabel="Återställ alla inställningar till appens standard"
+            accessibilityLabel="Återställ inställningarna"
             style={({ pressed }) => [styles.resetButton, pressed && styles.rowPressed]}
           >
             <Icon name="settingsRestore" size={18} color={colors.textMuted} />
-            <Text style={styles.resetLabel}>Återställ appens standard</Text>
+            <Text style={styles.resetLabel}>Återställ inställningarna</Text>
           </Pressable>
         )}
 
-        <Text style={styles.colophon}>islam.se · Version {APP_VERSION} · © 2026</Text>
+        <Text style={styles.colophon}>islam.se · Version {APP_VERSION}</Text>
         <PendingUpdateNotice style={styles.updateNotice} />
         {storeLabel && <Text style={styles.colophonSub}>{storeLabel}</Text>}
       </ScrollView>

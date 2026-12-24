@@ -1,12 +1,19 @@
 <resources>
-    <color name="islam_widget_ink">#1a1712</color>
-    <color name="islam_widget_muted">#6f6456</color>
-    <color name="islam_widget_brass">#805b1f</color>
+    <!-- For what the launcher draws without us: the picker and the first moment on the Home Screen.
+         sky.test.ts keeps them equal to the widget's own colours. -->
+    <color name="islam_widget_ink">#191821</color>
+    <color name="islam_widget_muted">#403743</color>
+    <color name="islam_widget_preview_top">#f5bc9b</color>
+    <color name="islam_widget_preview_bottom">#ffefce</color>
+    <color name="islam_widget_preview_sun">#d75728</color>
+    <color name="islam_widget_preview_glow">#72d75728</color>
     <string name="islam_widget_name">Bönetider</string>
     <string name="islam_widget_description">Följ nästa bön, dagens tider och himlen där du är.</string>
     <string name="islam_widget_loading">Läser in bönetider…</string>
     <string name="widget_qibla">Qibla</string>
     <string name="widget_calendar">Kalender</string>
+    <string name="widget_sample_city">Stockholm</string>
     <string name="widget_sample">Maghrib</string>
     <string name="widget_time">18:42</string>
+    <string name="widget_sample_then">Därefter ʿIshāʾ 20:14</string>
 </resources>

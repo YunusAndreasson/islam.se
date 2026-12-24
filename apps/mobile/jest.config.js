@@ -50,8 +50,12 @@ module.exports = {
     'src/lib/first-run.ts',
     'src/lib/first-run-flow.ts',
     'src/lib/night-times.ts',
+    'src/lib/settings/high-latitude.ts',
+    'src/lib/map/home-frame.ts',
     // What every alert says, shared with the Live Activity's stale view.
     'src/lib/alert-copy.ts',
+    'src/lib/day-line.ts',
+    'src/lib/useAnnouncement.ts',
     'src/lib/hijri.ts',
     // The Moon. Every one of these is pure and deterministic — the phase bands, the day
     // marks, the crescent geometry, Odeh's criterion and the sentences built from them —
@@ -107,6 +111,8 @@ module.exports = {
     'src/lib/map/segment-bounds.ts',
     'src/lib/map/layer-slots.ts',
     'src/lib/map/scrub-pipeline.ts',
+    // What a tap on a prayer line says, and which town and which day it may say it about.
+    'src/lib/map/line-answer.ts',
     // The rest of the map's pure core: where a line may be drawn in float32, how often the
     // drawing clock samples, where a label and the visible stretch of a line fall, the dust
     // curves, the lean-in, camera travel and the scrubber's grab.
@@ -122,6 +128,7 @@ module.exports = {
     'src/lib/solar/field.ts',
     'src/lib/solar/contour.ts',
     'src/lib/solar/palette.ts',
+    'src/lib/solar/sky-track.ts',
     'src/lib/solar/useSolarClock.ts',
     'src/lib/useDayStepper.ts',
     'src/lib/useHapticFeedback.ts',

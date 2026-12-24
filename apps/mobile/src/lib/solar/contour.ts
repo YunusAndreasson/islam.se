@@ -343,6 +343,22 @@ export function smoothChain(line: LonLat[], iterations = 3): LonLat[] {
   return closed && seam ? [...pts, seam] : pts;
 }
 
+/** How far the direction changes at `b` on the way a→b→c, in radians (0…π). */
+function turnAt(a: LonLat | undefined, b: LonLat, c: LonLat | undefined): number {
+  if (!a || !c) return 0;
+  const ux = b[0] - a[0], uy = b[1] - a[1];
+  const vx = c[0] - b[0], vy = c[1] - b[1];
+  const cross = Math.abs(ux * vy - uy * vx);
+  const dot = ux * vx + uy * vy;
+  // A step of no length has no direction to change: the clamped end of an open line, or two
+  // coincident crossings. Asked anyway, atan2(0, −0) answers π, a full reversal.
+  return cross === 0 && dot === 0 ? 0 : Math.atan2(cross, dot);
+}
+
+/** The longest chord a tolerance may leave, in degrees. Mercator bends a long chord however
+ *  straight it is in degrees, and far from Sweden the lattice's cells are up to 8° wide. */
+const MAX_CHORD_DEG = 0.5;
+
 /**
  * Resample a polyline as a smooth curve that PASSES THROUGH its points, via a
  * centripetal Catmull-Rom spline.
@@ -373,8 +389,14 @@ export function smoothChain(line: LonLat[], iterations = 3): LonLat[] {
  * the number of points generated per source segment (curve resolution) — the source
  * vertices stay ~35 km apart, so 12 keeps each rendered arc well under a pixel of chord
  * error at the country zoom.
+ *
+ * `tolerance` (in the line's own units; 0 = off) makes `samples` a ceiling: a segment gets
+ * only as many points as its length and bend need to stay about that close to the curve,
+ * and never fewer than two. The points are then unevenly spaced, so a reader of the result
+ * must measure along it, never count vertices. The closeness is in those units alone, so no
+ * chord is longer than MAX_CHORD_DEG either (see there).
  */
-export function catmullRom(line: LonLat[], samples = 12): LonLat[] {
+export function catmullRom(line: LonLat[], samples = 12, tolerance = 0): LonLat[] {
   if (samples < 1) return line;
   // A loop arrives with its first vertex duplicated at the end (see chainSegments). Drop
   // that duplicate and treat the spline as cyclic so the seam is smoothed like any knot.
@@ -402,6 +424,8 @@ export function catmullRom(line: LonLat[], samples = 12): LonLat[] {
   if (!start) return line;
   const out: LonLat[] = [start];
   const segs = closed ? m : m - 1;
+  const adaptive = tolerance > 0;
+  let bend = adaptive ? turnAt(at(-1), start, at(1)) : 0;
   for (let i = 0; i < segs; i++) {
     // Four control points around the segment p1→p2 (wrapped or clamped via `at`).
     const p0 = at(i - 1);
@@ -415,10 +439,23 @@ export function catmullRom(line: LonLat[], samples = 12): LonLat[] {
     const t2 = t1 + knot(p1, p2);
     const t3 = t2 + knot(p2, p3);
 
-    // Sample the Barry–Goldman pyramid across [t1, t2]; s=samples lands exactly on p2,
+    let n = samples;
+    if (adaptive) {
+      // An arc of length L turning by θ strays L·θ/8 from its chord, and n chords cut that
+      // by n². The sharper of the two ends stands for the whole segment.
+      const nextBend = turnAt(p1, p2, p3);
+      const length = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+      const needed = Math.ceil(Math.sqrt((length * Math.max(bend, nextBend)) / (8 * tolerance)));
+      const forLength = Math.ceil(length / MAX_CHORD_DEG);
+      // A coordinate that is not a number cannot be measured; it keeps the full count.
+      if (Number.isFinite(needed)) n = Math.min(samples, Math.max(2, needed, forLength));
+      bend = nextBend;
+    }
+
+    // Sample the Barry–Goldman pyramid across [t1, t2]; s=n lands exactly on p2,
     // so consecutive segments join without duplicating the shared vertex.
-    for (let s = 1; s <= samples; s++) {
-      const t = t1 + ((t2 - t1) * s) / samples;
+    for (let s = 1; s <= n; s++) {
+      const t = t1 + ((t2 - t1) * s) / n;
       // Keep the Barry–Goldman arithmetic in scalars. The five intermediate points
       // used to allocate arrays (and a lerp closure) for every sample; only the final
       // point belongs in the curve. Operation order and sampling stay unchanged.

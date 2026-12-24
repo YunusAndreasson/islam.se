@@ -430,7 +430,7 @@ describe('tab screens', () => {
       await fireEvent(map, 'touchStart', down);
       const remote = { nativeEvent: { point: [340, 42], lngLat: [35, 75] } };
       await fireEvent(map, 'longPress', remote);
-      expect(dock().locationLabel).toBe('75.00°, 35.00°');
+      expect(dock().locationLabel).toBe('75,00° N, 35,00° O');
       await fireEvent(screen.getByLabelText('Inställningar'), 'touchStartCapture', down);
       await fireEvent(map, 'longPress', remote);
       expect(dock().locationLabel).toBe(initial.locationLabel);
@@ -465,7 +465,7 @@ describe('tab screens', () => {
   });
 
   async function openSearch() {
-    await fireEvent.press(screen.getByLabelText('Sök bönetider på annan plats'));
+    await fireEvent.press(screen.getByLabelText('Sök bönetider på en annan ort'));
     expect(router.navigate).toHaveBeenLastCalledWith('/sok-plats');
     mapFocus ??= focus();
     mapFocus.mockReturnValue(false);
@@ -484,7 +484,7 @@ describe('tab screens', () => {
     const initial = dock();
     const stored = await AsyncStorage.getItem(SETTINGS_KEY);
     await openSearch();
-    await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
+    await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'umea');
     await fireEvent.press(screen.getByRole('button', { name: /^Umeå,/ }));
     expect(dock().locationLabel).toBe(initial.locationLabel);
     await returnFromSearch();
@@ -506,7 +506,7 @@ describe('tab screens', () => {
       const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
       const home = dock().times.dhuhr.getTime();
       await openSearch();
-      await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'Göteborg');
+      await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'Göteborg');
       await fireEvent.press(screen.getByRole('button', { name: /^Göteborg,/ }));
       await returnFromSearch();
       await waitFor(() => expect(dock().locationLabel).toBe('Göteborg'), { timeout: 3000 });
@@ -525,14 +525,14 @@ describe('tab screens', () => {
   it('returns from the iOS city sheet without selecting a city', async () => {
     await withPlatform('ios', async () => {
       await renderSettled(withProviders(<Bonetider />));
-      const search = 'Sök bönetider på annan plats';
+      const search = 'Sök bönetider på en annan ort';
       const button = screen.getByRole('button', { name: search });
       expect(button.props.accessibilityShowsLargeContentViewer).toBe(true);
       expect(button.props.accessibilityLargeContentTitle).toBe(search);
       const moon = screen.getByRole('button', { name: /^Månen –/ });
       expect(moon.props.accessibilityLargeContentTitle).toBe('Månen');
       await openSearch();
-      expect(screen.getByRole('header', { name: 'Sök plats' })).toBeTruthy();
+      expect(screen.getByRole('header', { name: 'Sök ort' })).toBeTruthy();
       const close = screen.getByRole('button', { name: 'Stäng' });
       expect(StyleSheet.flatten(close.props.style)).toMatchObject({ height: 56, paddingHorizontal: 16 });
       await fireEvent.press(close);
@@ -591,7 +591,7 @@ describe('tab screens', () => {
     const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
     const local = dock().locationLabel;
     await openSearch();
-    await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
+    await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'umea');
     await fireEvent.press(screen.getByRole('button', { name: /^Umeå,/ }));
     expect(dock().locationLabel).toBe(local);
     await returnFromSearch();
@@ -604,7 +604,7 @@ describe('tab screens', () => {
     await fireEvent(screen.getByLabelText('Visa alla bönetider'), 'accessibilityTap');
     await fireEvent.press(screen.getByLabelText('Nästa dag'));
     expect(dock().clock.dayOffset).toBe(1);
-    await fireEvent.press(screen.getByLabelText('Återgå till min plats och aktuell tid'));
+    await fireEvent.press(screen.getByLabelText('Här och nu. Tillbaka till din plats.'));
     expect(dock().locationLabel).toBe(local);
     expect(dock().clock.mode).toBe('live');
     expect(dock().clock.dayOffset).toBe(0);
@@ -617,7 +617,7 @@ describe('tab screens', () => {
     const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
     const local = dock().locationLabel;
     await openSearch();
-    await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
+    await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'umea');
     await fireEvent.press(screen.getByRole('button', { name: /^Umeå,/ }));
     expect(dock().locationLabel).toBe(local);
     await returnFromSearch();
@@ -642,9 +642,9 @@ describe('tab screens', () => {
   it('gives the search and the city preview independent accessibility controls', async () => {
     await withPlatform('android', async () => {
       await renderSettled(withProviders(<Bonetider />));
-      const search = 'Sök bönetider på annan plats';
+      const search = 'Sök bönetider på en annan ort';
       await openSearch();
-      await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'Göteborg');
+      await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'Göteborg');
       await fireEvent.press(screen.getByRole('button', { name: /^Göteborg,/ }));
       await returnFromSearch();
       await waitFor(() => expect(screen.getByLabelText(/^Visar Göteborg, Fajr /)).toBeTruthy(), { timeout: 3000 });
@@ -663,7 +663,7 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Bonetider />));
       expect(listen).not.toHaveBeenCalled();
       await openSearch();
-      await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
+      await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'umea');
       await fireEvent.press(screen.getByRole('button', { name: /^Umeå,/ }));
       await returnFromSearch();
       await waitFor(() => expect(screen.getByTestId('city-preview-status')).toBeTruthy());
@@ -709,10 +709,12 @@ describe('tab screens', () => {
     const appState = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
     Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });
     jest.useFakeTimers({ now: at - 1000 });
-    const selection = jest.spyOn(prayerTimes, 'selectNextPrayer')
-      .mockImplementation((_today, _tomorrow, now) => now <= at
-        ? { key: 'isha', at, previousDay: true, nextDay: false }
-        : { key: 'fajr', at: at + 3_600_000, nextDay: false });
+    // Yesterday's timetable, with its ʿIshāʾ after midnight.
+    const compute = prayerTimes.computePrayerTimes;
+    const timetable = jest.spyOn(prayerTimes, 'computePrayerTimes').mockImplementation((place, date, settings) => {
+      const times = compute(place, date, settings);
+      return date.getDate() === 14 ? Object.assign(Object.create(Object.getPrototypeOf(times)), times, { isha: new Date(at) }) : times;
+    });
     try {
       await renderSettled(withProviders(<Bonetider />));
       const map = screen.getByTestId('sweden-map');
@@ -726,11 +728,18 @@ describe('tab screens', () => {
       expect(screen.getByLabelText('om mindre än 1 min')).toBeTruthy();
       await act(async () => { jest.advanceTimersByTime(1000); });
       expect(props().arrival).toEqual({ prayer: 'isha', id: at });
+      // It has just begun, and keeps the headline and its line for ten minutes.
+      expect(props().nextKey).toBe('isha');
+      expect(screen.getByLabelText('nu')).toBeTruthy();
+      await act(async () => { jest.advanceTimersByTime(6 * 60_000); });
+      expect(props().arrival).toBeNull();
+      expect(props().nextKey).toBe('isha');
+      await act(async () => { jest.advanceTimersByTime(4 * 60_000); });
       expect(props().nextKey).toBe('fajr');
-      expect(screen.getByLabelText('om 1 tim')).toBeTruthy();
+      expect(screen.getByLabelText('om 1 tim 59 min')).toBeTruthy();
     } finally {
       Object.defineProperty(AppState, 'currentState', appState);
-      selection.mockRestore();
+      timetable.mockRestore();
       jest.useRealTimers();
     }
   });
@@ -769,7 +778,7 @@ describe('tab screens', () => {
       const prayerPoint = project(coordinate[0], coordinate[1], props.camera.value);
       await fireEvent.press(map, { nativeEvent: { point: [prayerPoint.x, prayerPoint.y], lngLat: coordinate } });
       await flushFrame();
-      expect(screen.getByText(/Linjen visar var.*vid kartans valda tid/)).toBeTruthy();
+      expect(screen.getByText(/(börjar|går upp) nu (vid|längs) .*\d/)).toBeTruthy();
     } finally {
       jest.useRealTimers();
       __resetGridCache();
@@ -1182,7 +1191,7 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Bonetider />));
 
       await waitFor(() =>
-        expect(screen.getByLabelText('Ingen plats vald – tryck för att välja stad')).toBeTruthy(),
+        expect(screen.getByLabelText('Välj ort. Tiderna gäller Stockholm.')).toBeTruthy(),
       );
       expect(screen.queryByText('Stockholm')).toBeNull();
     },
@@ -1308,7 +1317,7 @@ describe('tab screens', () => {
     // Two ways forward, not a dead end: fix the permission, or read the direction off the
     // map's great-circle arc, which needs no magnetometer at all.
     expect(screen.getByRole('button', { name: /^Öppna/ })).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Se qibla-riktningen på kartan' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Se qiblalinjen på kartan' }));
     expect(router.dismissTo).toHaveBeenCalledWith('/bonetider');
   });
 
@@ -1358,7 +1367,7 @@ describe('tab screens', () => {
     jest.mocked(Location.getForegroundPermissionsAsync)
       .mockResolvedValue({ status: 'denied', granted: false, canAskAgain: false } as never);
     await renderSettled(withProviders(<Installningar />));
-    expect(screen.getByLabelText('Plats: Göteborg · senast känd. Platsåtkomst nekad')).toBeTruthy();
+    expect(screen.getByLabelText('Plats: Göteborg · senast känd. Appen får inte använda din plats.')).toBeTruthy();
     expect(screen.queryByLabelText('Uppdatera plats')).toBeNull();
     expect(screen.getByLabelText(/Öppna .* för plats/)).toBeTruthy();
     expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
@@ -1380,7 +1389,7 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Installningar />));
       await waitFor(() =>
         expect(
-          screen.getByLabelText('Plats: Stockholm · standard. Platsåtkomst nekad'),
+          screen.getByLabelText('Plats: Stockholm · standard. Appen får inte använda din plats.'),
         ).toBeTruthy(),
       );
     });
@@ -1402,10 +1411,10 @@ describe('tab screens', () => {
       await renderSettled(withProviders(<Installningar />));
       await waitFor(() =>
         expect(
-          screen.getByRole('switch', { name: 'Notiser. Blockerade av systemet' }),
+          screen.getByRole('switch', { name: 'Påminn om bönetider. Notiser är avstängda för islam.se' }),
         ).toBeTruthy(),
       );
-      expect(screen.getByRole('button', { name: 'Öppna iOS-inställningar för notiser' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Öppna telefonens inställningar för notiser' })).toBeTruthy();
     });
   });
 
@@ -1428,14 +1437,14 @@ describe('tab screens', () => {
       .mockResolvedValue({ granted: true, canAskAgain: true, status: 'granted' } as never);
 
     await renderSettled(withProviders(<Installningar />));
-    await waitFor(() => expect(screen.getByLabelText(/Blockerade av systemet/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByLabelText(/avstängda för islam.se/)).toBeTruthy());
 
     await act(async () => {
       for (const listener of appStateListeners) listener('active');
     });
 
     await waitFor(() =>
-      expect(screen.queryByLabelText(/Blockerade av systemet/)).toBeNull(),
+      expect(screen.queryByLabelText(/avstängda för islam.se/)).toBeNull(),
     );
   });
 
@@ -1455,7 +1464,7 @@ describe('tab screens', () => {
       screen.getByLabelText(/^Tider och ljud: Alla böner · vid bönetid$/),
     );
     await fireEvent.press(row);
-    expect(router.push).toHaveBeenCalledWith('/(settings)/notiser');
+    expect(router.navigate).toHaveBeenCalledWith('/(settings)/notiser');
   });
 
   it('shows the master switch off instead of blaming prayer-time calculation', async () => {
@@ -1466,7 +1475,7 @@ describe('tab screens', () => {
         screen.getByRole('switch', { name: 'Påminn om bönetider', checked: false }),
       ).toBeTruthy(),
     );
-    expect(screen.queryByText(/Ingen beräknad tid/)).toBeNull();
+    expect(screen.queryByText(/Ingen bönetid går att räkna ut/)).toBeNull();
   });
 
   it('keeps the master switch available when reminders are enabled', async () => {
@@ -1488,7 +1497,7 @@ describe('tab screens', () => {
     try {
       await renderSettled(withProviders(<Notiser />));
       expect(await screen.findByText('Notiser är avstängda för islam.se.')).toBeTruthy();
-      expect(screen.getByRole('button', { name: 'Öppna appinställningar' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Öppna telefonens inställningar' })).toBeTruthy();
       expect(screen.getAllByRole('switch', { name: /^Påminnelse för/, checked: false, disabled: true })).toHaveLength(5);
       expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
     } finally {
@@ -1498,9 +1507,9 @@ describe('tab screens', () => {
 
   it('lets readers configure reminders without enabling delivery first', async () => {
     await renderSettled(withProviders(<Installningar />));
-    expect(screen.getByRole('switch', { name: 'Notiser', checked: false })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: 'Påminn om bönetider', checked: false })).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Tider och ljud: Av'));
-    expect(router.push).toHaveBeenCalledWith('/(settings)/notiser');
+    expect(router.navigate).toHaveBeenCalledWith('/(settings)/notiser');
     expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
   });
 
@@ -1522,7 +1531,7 @@ describe('tab screens', () => {
 
     await fireEvent.press(screen.getByRole('radio', { name: /^5\smin innan/ }));
     await fireEvent.press(screen.getByLabelText('Ljud: Olika per bön'));
-    await fireEvent.press(screen.getByRole('radio', { name: /^Systemets standardljud/ }));
+    await fireEvent.press(screen.getByRole('radio', { name: /^Standardljud/ }));
 
     await waitFor(async () => {
       const saved = JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY)) ?? '{}');
@@ -1536,7 +1545,7 @@ describe('tab screens', () => {
       expect(saved.notifications.enabled).toBe(false);
     });
     expect(screen.queryByText('Olika per bön')).toBeNull();
-    expect(screen.getByLabelText('Ljud: Systemets standardljud')).toBeTruthy();
+    expect(screen.getByLabelText('Ljud: Standardljud')).toBeTruthy();
   });
 
   // The saved settings can be unreadable for a moment at launch. An edit made then is held and
@@ -1559,12 +1568,15 @@ describe('tab screens', () => {
     });
     try {
       await renderSettled(withProviders(<Notiser />));
-      await fireEvent(screen.getByRole('switch', { name: 'Påminnelse för Fajr. Gryningsbönen' }), 'valueChange', false);
+      await fireEvent.press(screen.getByLabelText('Tid: Vid bönetid'));
+      await fireEvent.press(screen.getByRole('radio', { name: /^5\smin innan/ }));
       failing = false;
       await act(async () => { for (const listener of [...listeners]) listener('active'); });
       await waitFor(async () => {
         const saved = JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY))!);
-        expect(saved.notifications).toEqual({ ...own, prayers: { ...own.prayers, fajr: false } });
+        expect(saved.notifications).toEqual({
+          ...own, lead: { ...own.lead, fajr: 5, dhuhr: 5, asr: 5, maghrib: 5, isha: 5 },
+        });
       });
     } finally {
       // Not mockRestore: react-native's own stub is a mock too, and would lose its return value.
@@ -1630,9 +1642,9 @@ describe('tab screens', () => {
       }),
     );
     await renderSettled(withProviders(<Notiser />));
-    const disclosure = screen.getByRole('button', { name: /^Fajr,/ });
+    const disclosure = screen.getByRole('button', { name: 'Fajr' });
     await fireEvent.press(disclosure);
-    expect(screen.getByRole('button', { name: /^Fajr,/ }).props.accessibilityState.expanded).toBe(true);
+    expect(screen.getByRole('button', { name: 'Fajr' }).props.accessibilityState.expanded).toBe(true);
 
     await fireEvent(
       screen.getByRole('switch', { name: 'Påminnelse för Fajr. Gryningsbönen' }),
@@ -1653,7 +1665,7 @@ describe('tab screens', () => {
     it('offers alarm-clock delivery as an opt-in switch, off until turned on', async () => {
       await withPlatform('android', async () => {
         await renderSettled(withProviders(<Notiser />));
-        const alarm = await waitFor(() => screen.getByRole('switch', { name: /^Schemalägg som alarm/ }));
+        const alarm = await waitFor(() => screen.getByRole('switch', { name: /^Skicka påminnelser som alarm/ }));
         expect(alarm.props.accessibilityState.checked).toBe(false);
         expect(screen.queryByRole('button', { name: /alarm och påminnelser/ })).toBeNull();
 
@@ -1676,15 +1688,15 @@ describe('tab screens', () => {
             screen.getByRole('button', { name: 'Öppna Androids inställning för alarm och påminnelser' }),
           ).toBeTruthy(),
         );
-        expect(screen.queryByRole('switch', { name: /^Schemalägg som alarm/ })).toBeNull();
-        expect(screen.getByText(/Utan exakta alarm/)).toBeTruthy();
+        expect(screen.queryByRole('switch', { name: /^Skicka påminnelser som alarm/ })).toBeNull();
+        expect(screen.getByText(/Utan tillåtelse för alarm/)).toBeTruthy();
       });
     });
 
     it('shows neither on iOS, which has no such settings', async () => {
       await withPlatform('ios', async () => {
         await renderSettled(withProviders(<Notiser />));
-        expect(screen.queryByRole('switch', { name: /^Schemalägg som alarm/ })).toBeNull();
+        expect(screen.queryByRole('switch', { name: /^Skicka påminnelser som alarm/ })).toBeNull();
         expect(screen.queryByRole('button', { name: /alarm och påminnelser/ })).toBeNull();
       });
     });
@@ -1699,7 +1711,7 @@ describe('tab screens', () => {
     await renderSettled(withProviders(<BytPlats />));
     expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByLabelText('Använd min plats'));
-    expect(await screen.findByText(/Kunde inte hämta platsen/)).toBeTruthy();
+    expect(await screen.findByText(/Det gick inte att hämta din plats/)).toBeTruthy();
     expect(router.dismissTo).not.toHaveBeenCalled();
     const read = async () => JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY))!);
     expect(await read()).toMatchObject({ locationMode: 'manual', manualLocation });
@@ -1711,7 +1723,7 @@ describe('tab screens', () => {
   it('searches the city picker diacritic-insensitively', async () => {
     await renderSettled(withProviders(<BytPlats />));
 
-    await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
+    await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'umea');
 
     expect(screen.getByText('1 träff')).toBeTruthy();
     expect(screen.getByText('Umeå')).toBeTruthy();
@@ -1735,7 +1747,7 @@ describe('tab screens', () => {
     jest.clearAllMocks();
     await renderSettled(withProviders(<BytPlats />));
 
-    await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'umea');
+    await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'umea');
     const city = screen.getByRole('button', { name: /^Umeå,/ });
     await act(async () => {
       await fireEvent.press(city);
@@ -1763,7 +1775,7 @@ describe('tab screens', () => {
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
 
     // On by default — the arc is a feature, not an opt-in.
-    const toggle = screen.getByRole('switch', { name: /Qibla-riktning/ });
+    const toggle = screen.getByRole('switch', { name: /Qiblalinje/ });
     expect(toggle.props.accessibilityState.checked).toBe(true);
 
     await fireEvent.press(toggle);
@@ -1805,7 +1817,7 @@ describe('tab screens', () => {
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
 
     expect(screen.getByRole('switch', { name: /Moskéer/ })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: /Qibla-riktning/ })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: /Qiblalinje/ })).toBeTruthy();
     expect(screen.getByRole('switch', { name: /Nattens tider/ })).toBeTruthy();
     expect(screen.getByRole('switch', { name: /Haptik/ })).toBeTruthy();
     // The theme picker and the Hijri stepper likewise — both were behind the same fold.
@@ -1813,7 +1825,7 @@ describe('tab screens', () => {
     // that they are on screen, not which heading they sit under. The stepper is
     // "Hijri-dagar" since that merge: its section title used to supply the "Hijri", and a
     // row called "Dagar" among a theme picker and a haptics switch names nothing.
-    expect(screen.getByRole('radio', { name: /Följ system/ })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /Automatiskt/ })).toBeTruthy();
     expect(screen.getByLabelText(/^Hijri-datum/)).toBeTruthy();
   });
 
@@ -1823,9 +1835,9 @@ describe('tab screens', () => {
       const readValue = () =>
         screen.getByRole('adjustable', { name: 'Hijri-datum' }).props.accessibilityValue.text;
       const before = readValue();
-      expect(before).toMatch(/^0 d, .+/);
+      expect(before).toMatch(/^0\sdagar, .+/);
       await fireEvent.press(screen.getByLabelText('Öka Hijri-datum'));
-      await waitFor(() => expect(readValue()).toMatch(/^[+]1 d, .+/));
+      await waitFor(() => expect(readValue()).toMatch(/^[+]1\sdag, .+/));
       expect(readValue().split(', ')[1]).not.toBe(before.split(', ')[1]);
     });
   });
@@ -1867,7 +1879,7 @@ describe('tab screens', () => {
       screen.queryByText('Ändrar alla böner på en gång. Du kan finjustera varje bön nedan.'),
     ).toBeNull();
 
-    // Fajr-fönstret spent five strings on one boolean, three of them saying that sunrise
+    // The end of Fajr spent five strings on one boolean, three of them saying that sunrise
     // ends Fajr. The two non-prayer alerts now share one section and one footnote.
     expect(screen.queryByText('Påminn vid Shurūq')).toBeNull();
     expect(screen.queryByText('Soluppgång – slutet på Fajr-tiden')).toBeNull();
@@ -1889,7 +1901,7 @@ describe('tab screens', () => {
     const asrBefore = screen.getByTestId('preview-time-asr').props.children as string;
     expect(asrBefore).toMatch(/^\d{2}:\d{2}$/);
 
-    await fireEvent.press(screen.getByLabelText(/^Asr:/));
+    await fireEvent.press(screen.getByLabelText(/^ʿAṣr:/));
     await fireEvent.press(screen.getByRole('radio', { name: /^Hanafi/ }));
 
     await waitFor(() => {
@@ -1904,13 +1916,13 @@ describe('tab screens', () => {
     try {
       await renderSettled(withProviders(<Berakning />));
       const change = () => screen.queryByLabelText(/ʿAṣr .*minuter senare/);
-      await fireEvent.press(screen.getByLabelText(/^Asr:/));
+      await fireEvent.press(screen.getByLabelText(/^ʿAṣr:/));
       await fireEvent.press(screen.getByRole('radio', { name: /^Hanafi/ }));
       expect(change()).toBeTruthy();
-      await fireEvent.press(screen.getByLabelText(/^Asr:/));
+      await fireEvent.press(screen.getByLabelText(/^ʿAṣr:/));
       await fireEvent.press(screen.getByRole('radio', { name: /^Shafi/ }));
       expect(change()).toBeNull();
-      await fireEvent.press(screen.getByLabelText(/^Asr:/));
+      await fireEvent.press(screen.getByLabelText(/^ʿAṣr:/));
       await fireEvent.press(screen.getByRole('radio', { name: /^Hanafi/ }));
       await act(() => { jest.advanceTimersByTime(3999); });
       expect(change()).toBeTruthy();
@@ -1943,7 +1955,7 @@ describe('tab screens', () => {
     await render(<Om />);
     expect(screen.getByText('islam.se')).toBeTruthy(); // masthead wordmark
     expect(screen.getByText(/En karta över Sveriges bönetider/)).toBeTruthy();
-    expect(screen.getByText(/Bönetider och qibla beräknas på din enhet/)).toBeTruthy();
+    expect(screen.getByText(/Bönetider och qibla räknas ut på din telefon/)).toBeTruthy();
     expect(screen.getByText(/Version /)).toBeTruthy();
     // The required map attribution is present, but as fine print — not a prominent card.
     expect(screen.getByText(/Kartdata/)).toBeTruthy();
@@ -1975,7 +1987,7 @@ describe('tab screens', () => {
     await renderSettled(withProviders(<Installningar />));
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Skicka e-post' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Mejla oss' }));
     await waitFor(() =>
       expect(MailComposer.composeAsync).toHaveBeenCalledWith({ recipients: ['support@islam.se'] }),
     );

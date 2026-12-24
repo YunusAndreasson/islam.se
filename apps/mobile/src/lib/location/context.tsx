@@ -284,19 +284,26 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     let retry: ReturnType<typeof AppState.addEventListener> | undefined;
+    // Until this is ready nothing is scheduled, so what the phone already holds stays as it is.
+    const seedWhenOpened = () => {
+      retry = AppState.addEventListener('change', state => {
+        if (state !== 'active') return;
+        retry?.remove();
+        void seed();
+      });
+    };
     async function seed() {
       try {
         const cached = await readStoredFix();
         if (!active) return;
+        // A damaged position is the open app's to replace. iOS mounts this tree in the
+        // background too, and there it would move every reminder to the default place unseen.
+        if (cached === undefined && AppState.currentState === 'background') return seedWhenOpened();
         if (cached) setReading(prev => prev ?? { coords: cached, confirmedAt: null });
         setCacheReady(true);
       } catch {
         // Preserve the installed schedule if the database is temporarily locked.
-        if (active) retry = AppState.addEventListener('change', state => {
-          if (state !== 'active') return;
-          retry?.remove();
-          void seed();
-        });
+        if (active) seedWhenOpened();
       }
     }
     void seed();

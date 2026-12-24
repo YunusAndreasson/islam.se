@@ -40,48 +40,49 @@ export const METHOD_OPTIONS: readonly Option<CalculationMethodKey>[] = [
   {
     value: 'Turkey',
     label: 'Turkiet (Diyanet)',
-    description: 'Fajr 18°, Isha 17° · några minuters säkerhetsmarginal',
+    description: 'Fajr 18°, ʿIshāʾ 17° · några minuters säkerhetsmarginal',
   },
   {
     value: 'MuslimWorldLeague',
     label: 'Muslim World League',
-    description: 'Fajr 18°, Isha 17° · utan Diyanets marginal',
+    description: 'Fajr 18°, ʿIshāʾ 17° · utan Diyanets marginal',
   },
-  { value: 'UmmAlQura', label: 'Umm al-Qura (Mecka)', description: 'Fajr 18,5°, Isha 90 min efter Maghrib' },
-  { value: 'Egyptian', label: 'Egyptiska myndigheten', description: 'Fajr 19,5°, Isha 17,5°' },
+  { value: 'UmmAlQura', label: 'Umm al-Qura (Mecka)', description: 'Fajr 18,5°, ʿIshāʾ 90 min efter Maghrib' },
+  { value: 'Egyptian', label: 'Egypten', description: 'Fajr 19,5°, ʿIshāʾ 17,5°' },
   {
     value: 'MoonsightingCommittee',
     label: 'Moonsighting Committee',
-    description: 'Fajr 18°, Isha 18° (shafaq)',
+    description: 'Fajr 18°, ʿIshāʾ 18° (shafaq)',
   },
-  { value: 'NorthAmerica', label: 'Nordamerika (ISNA)', description: 'Fajr 15°, Isha 15°' },
+  { value: 'NorthAmerica', label: 'Nordamerika (ISNA)', description: 'Fajr 15°, ʿIshāʾ 15°' },
 ];
 
 // Named by school, both of them. The first row used to be LABELLED "Standard", which on
 // the same screen as the method list's "Standard" tag made the word mean two things — and
 // cast one of the four madhabs as the deviation from a norm rather than as a school.
 export const MADHAB_OPTIONS: readonly Option<Madhab>[] = [
-  { value: 'shafi', label: 'Shafiʿi, Maliki, Hanbali', description: 'Tidigare Asr' },
-  { value: 'hanafi', label: 'Hanafi', description: 'Senare Asr' },
+  { value: 'shafi', label: 'Shafiʿi, Maliki, Hanbali', description: 'Tidigare ʿAṣr' },
+  { value: 'hanafi', label: 'Hanafi', description: 'Senare ʿAṣr' },
 ];
 
 export const HIGHLAT_OPTIONS: readonly Option<HighLatitudeRuleKey>[] = [
-  { value: 'auto', label: 'Automatisk', description: 'Väljs efter platsens latitud' },
+  // Beräkning adds which rule this picks for the reader's own place (autoRule).
+  { value: 'auto', label: 'Automatiskt' },
   { value: 'middleOfTheNight', label: 'Nattens mitt' },
-  { value: 'seventhOfTheNight', label: 'Sjundedel av natten' },
+  { value: 'seventhOfTheNight', label: 'En sjundedel av natten' },
   { value: 'twilightAngle', label: 'Skymningsvinkel' },
 ];
 
 export const POLAR_OPTIONS: readonly Option<PolarCircleResolutionKey>[] = [
-  { value: 'aqrabBalad', label: 'Närmaste lämpliga plats', description: 'Aqrab al-Balad' },
-  { value: 'aqrabYaum', label: 'Närmaste lämpliga dag', description: 'Aqrab al-Yaum' },
+  { value: 'aqrabBalad', label: 'Närmaste lämpliga plats', description: 'Aqrab al-balad' },
+  { value: 'aqrabYaum', label: 'Närmaste lämpliga dag', description: 'Aqrab al-yawm' },
   { value: 'unresolved', label: 'Ingen tid', description: 'Visa ingen tid när den inte kan beräknas' },
 ];
 
 export const SHAFAQ_OPTIONS: readonly Option<Shafaq>[] = [
   { value: 'general', label: 'Allmän', description: 'Röd och vit skymning' },
-  { value: 'ahmer', label: 'Ahmer (röd)', description: 'Tidigare Isha' },
-  { value: 'abyad', label: 'Abyad (vit)', description: 'Senare Isha' },
+  { value: 'ahmer', label: 'Aḥmar (röd)', description: 'Tidigare ʿIshāʾ' },
+  { value: 'abyad', label: 'Abyaḍ (vit)', description: 'Senare ʿIshāʾ' },
 ];
 
 export const ROUNDING_OPTIONS: readonly Option<Rounding>[] = [
@@ -100,22 +101,25 @@ export const ROUNDING_OPTIONS: readonly Option<Rounding>[] = [
 // for users who keep their phone on the other mode (a dark-phone reader who
 // still wants the warm parchment basemap for the daytime map, or vice versa).
 export const THEME_OPTIONS: readonly Option<ThemePreference>[] = [
-  { value: 'system', label: 'Följ system' },
+  { value: 'system', label: 'Automatiskt' },
   { value: 'light', label: 'Ljust' },
   { value: 'dark', label: 'Mörkt' },
 ];
 
-/** Stepper display formatter: a signed minute offset, e.g. "+5 min" / "−3 min".
- *  NBSP before the unit so the number and "min" stay on one line. */
-export const signedMinutes = (v: number) => `${v > 0 ? '+' : ''}${v} min`;
-
-// --- Notification alerts: sounds, lead times, and the bulk ("gäller alla") helpers. ---
-
 // The non-breaking space (U+00A0) the app's unit labels use, so a numeral can never wrap
 // away from its unit. Named here because these labels are assembled from fragments;
-// elsewhere the character is written inline (see signedMinutes below, and the literal
-// NBSPs the notification tests assert on).
+// elsewhere the character is written inline (see the literal NBSPs the notification tests
+// assert on).
 const NBSP = ' ';
+
+/** U+2212, the minus sign Swedish typography asks for: a hyphen is lower and shorter than the plus. */
+const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}`;
+
+/** Stepper display formatters: "+5 min" / "−3 min", "+1 dag" / "−2 dagar". */
+export const signedMinutes = (v: number) => `${signed(v)}${NBSP}min`;
+export const signedDays = (v: number) => `${signed(v)}${NBSP}${Math.abs(v) === 1 ? 'dag' : 'dagar'}`;
+
+// --- Notification alerts: sounds, lead times, and the bulk ("gäller alla") helpers. ---
 
 /** The sound choices, mirroring the METHOD_OPTIONS pattern: the TYPE carries every key
  *  ever offered, this list only the ones THIS BUILD can play. "Adhan" appears solely
@@ -123,7 +127,7 @@ const NBSP = ' ';
 export const SOUND_OPTIONS: readonly Option<NotificationSoundKey>[] = [
   {
     value: 'default',
-    label: 'Systemets standardljud',
+    label: 'Standardljud',
     description: 'Samma ton som dina andra notiser',
   },
   { value: 'silent', label: 'Tyst', description: 'Visas utan ljud' },
@@ -173,7 +177,7 @@ export const sunriseLeadOptions = (current: number): readonly Option<string>[] =
   );
 
 export const soundLabel = (key: NotificationSoundKey): string =>
-  SOUND_OPTIONS.find((o) => o.value === key)?.label ?? 'Systemets standardljud';
+  SOUND_OPTIONS.find((o) => o.value === key)?.label ?? 'Standardljud';
 
 /** Do the five obligatory prayers disagree about their heads-up? Drives the bulk
  *  stepper's "Blandat" display. Sunrise is excluded — it is the Fajr-window marker with
@@ -187,7 +191,7 @@ export const commonPrayerLead = (n: NotificationSettings): number =>
   Math.min(...NOTIFY_PRAYERS.map((k) => n.lead[k]));
 
 /** Write one heads-up across all five prayers, leaving the sunrise marker's own lead
- *  alone (it is configured separately, under "Fajr-fönstret"). */
+ *  alone (it is configured separately, under "Fajr-tiden slutar"). */
 export const setAllPrayerLeads = (
   lead: PerPrayerSlot<number>,
   minutes: number,
@@ -220,7 +224,7 @@ export const notificationSummary = (s: PrayerSettings): string => {
   const active = NOTIFY_PRAYERS.filter((k) => n.prayers[k]);
   if (n.fajrWindowEnd || n.lastThird) {
     const count = alertsPerDay(n);
-    if (count === 1) return n.lastThird ? 'Nattens sista tredjedel' : 'Fajr-fönstrets slut';
+    if (count === 1) return n.lastThird ? 'Nattens sista tredjedel' : 'Fajr-tidens slut';
     return `${count} påminnelser`;
   }
   const first = active[0];

@@ -1,5 +1,5 @@
 import { useIsFocused } from 'expo-router';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { DisclosureGroup } from '@/components/settings/DisclosureGroup';
@@ -14,8 +14,16 @@ import { HAS_ADHAN_AUDIO, useAdhanPreview } from '@/lib/adhan-audio';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { notificationSettingChanges } from '@/lib/analytics/properties';
 import { useAlarmStatus } from '@/lib/fajr-alarm';
+import { formatShortDate } from '@/lib/hijri';
 import { useLocation } from '@/lib/location/context';
-import { alertsPerDay, nextAlertAt, NOTIFY_PRAYERS, type NotifyPrayerKey } from '@/lib/notifications';
+import {
+  alertsPerDay,
+  lastScheduledReminder,
+  nextAlertAt,
+  NOTIFY_PRAYERS,
+  type NotifyPrayerKey,
+  reminderChannelBlocked,
+} from '@/lib/notifications';
 import { useExactAlarmPermission, useNotificationPermission } from '@/lib/notifications-permission';
 import { formatTime, PRAYER_LABELS, PRAYER_SWEDISH_NAMES } from '@/lib/prayer-times';
 import { relativeDayLabel } from '@/lib/relative-day';
@@ -35,11 +43,13 @@ import {
   sunriseLeadOptions as SUNRISE_LEAD_OPTIONS,
 } from '@/lib/settings/options';
 import type { NotificationSettings, NotificationSoundKey } from '@/lib/settings/types';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { startOfZoneDay } from '@/lib/zone-time';
 import {
   openBatteryOptimizationSettings,
   openExactAlarmSettings,
   openNotificationSettings,
+  systemNotifications,
 } from '@/lib/system-settings';
 import { space, type } from '@/theme/tokens';
 
@@ -87,9 +97,29 @@ export default function Notiser() {
   const { blocked, setEnabled } = useNotificationPermission(isFocused, true);
   const now = useSettingsClock(isFocused).getTime();
   const { confirmed, remaining, issue } = useAlarmStatus();
+  // Two answers only the OS has: whether Android's own settings silence the reminders, and
+  // how far ahead iOS holds them. Read again whenever the clock ticks, which also covers
+  // coming back from those settings, and once more a moment after a change, because the
+  // scheduling pass it starts in the root has not landed yet on the first read.
+  const [muted, setMuted] = useState(false);
+  const [until, setUntil] = useState<Date | null>(null);
+  useEffect(() => {
+    if (!isFocused) return;
+    let alive = true;
+    const read = async () => {
+      const [channel, last] = await Promise.all([reminderChannelBlocked(settings), lastScheduledReminder()]);
+      if (!alive) return;
+      setMuted(channel);
+      setUntil(last);
+    };
+    void read();
+    const settled = setTimeout(() => void read(), 1000);
+    return () => { alive = false; clearTimeout(settled); };
+  }, [isFocused, now, settings]);
   const nextReminder = useMemo(() => {
-    if (blocked) return 'Notiser är avstängda för islam.se.';
+    if (blocked) return `${systemNotifications()} är avstängda för islam.se.`;
     if (!n.enabled) return null;
+    if (muted) return 'Påminnelser stoppas av telefonens inställningar.';
     // Two different silences, told apart before they are described. Every slot switched
     // off is a choice the reader made and can see in the toggles below; no COMPUTABLE
     // time (Kiruna in June with polarCircleResolution 'unresolved', where Fajr and ʿIshāʾ
@@ -99,26 +129,28 @@ export default function Notiser() {
       return 'Inga påminnelser valda';
     }
     if (n.prayers.fajr && (issue === 'unknown' || remaining?.length)) {
-      return 'Kontrollera Fajr-larmet. Påminnelsen kan inte bekräftas.';
+      return 'Kontrollera Fajr-larmet. Tills dess kan påminnelsen om Fajr utebli.';
     }
     const next = nextAlertAt(coords, settings, now, confirmed);
     if (!next && confirmed.some(a => a.at > now && n.prayers.fajr && a.at === a.fajr - n.lead.fajr * 60000)) return 'Fajr-larmet ersätter påminnelsen vid samma tid.';
-    if (!next) return 'Ingen beräknad tid nästa dygn.';
-    const label =
-      next.key === 'lastThird'
-        ? 'Nattens sista tredjedel'
-        : // NOT PRAYER_LABELS['sunrise'] — that is "Shurūq", a word this screen never uses:
-          // the section controlling it is titled "Fajr-fönstret" and the alert the OS will
-          // show reads "Fajr-tiden slutar". A status line naming something the reader
-          // cannot map back to a control is not closing the loop.
-          next.key === 'sunrise'
-          ? 'Fajr-fönstret'
-          : PRAYER_LABELS[next.key];
+    if (!next) return 'Ingen bönetid går att räkna ut för det närmaste dygnet.';
+    // The clock time is the REMINDER's, so the sentence says so and names what it is for:
+    // "Fajr 06:02" with a ten-minute lead reads as the time of Fajr. Sunrise is named as the
+    // row that controls it and the alert itself are, never as "Shurūq".
+    const what =
+      next.key === 'lastThird' ? 'när nattens sista tredjedel börjar'
+        : next.key === 'sunrise' ? (n.lead.sunrise > 0 ? 'innan Fajr-tiden slutar' : 'när Fajr-tiden slutar')
+          : `för ${PRAYER_LABELS[next.key]}`;
     const days = Math.round(
       (startOfZoneDay(next.fireAt.getTime()) - startOfZoneDay(now)) / 86_400_000,
     );
-    return `Nästa · ${label} ${formatTime(next.fireAt)} ${relativeDayLabel(days)}`;
-  }, [blocked, coords, settings, now, confirmed, remaining, issue, n]);
+    return `Nästa påminnelse ${relativeDayLabel(days)} ${formatTime(next.fireAt)}, ${what}`;
+  }, [blocked, muted, coords, settings, now, confirmed, remaining, issue, n]);
+
+  useAnnouncement(isFocused ? nextReminder : null);
+  // With no reminders coming, a row that stands on promises one. The rows are only drawn off:
+  // the reader's own choices are kept, and come back with the main switch.
+  const inactive = blocked || !n.enabled;
 
   return (
     <View style={styles.screen}>
@@ -131,10 +163,15 @@ export default function Notiser() {
           {nextReminder && (
             <Text style={styles.status} accessibilityLiveRegion="polite">{nextReminder}</Text>
           )}
-          {isFocused && settingsReady && <ReminderRecovery now={now} blocked={blocked} />}
+          {n.enabled && !blocked && until && (
+            <Text style={styles.until}>
+              Påminnelserna är inställda till och med {formatShortDate(until)} och fylls på när du öppnar appen.
+            </Text>
+          )}
+          {isFocused && settingsReady && <ReminderRecovery now={now} blocked={blocked || (n.enabled && muted)} />}
         </SettingSection>
 
-        {!blocked && <SettingSection title="Gäller alla fem böner">
+        {!blocked && <SettingSection title="Alla fem bönerna">
           <ChoiceRow label="Tid" options={LEAD_OPTIONS(commonPrayerLead(n))}
             value={mixedLead ? null : String(commonPrayerLead(n))}
             onChange={(minutes) => patch((prev) => ({ lead: setAllPrayerLeads(prev.lead, Number(minutes)) }))} />
@@ -143,12 +180,12 @@ export default function Notiser() {
           {HAS_ADHAN_AUDIO ? <AdhanPreviewRow styles={styles} colors={colors} /> : null}
         </SettingSection>}
 
-        <SettingSection title="Varje bön">
+        <SettingSection title="Bön för bön">
           {NOTIFY_PRAYERS.map((key, index) => (
             <PrayerAlertGroup
               divider={index > 0}
               key={key}
-              blocked={blocked}
+              inactive={inactive}
               prayerKey={key}
               notifications={n}
               onPatch={patch}
@@ -158,18 +195,20 @@ export default function Notiser() {
 
         {!blocked && <SettingSection
           title="Övriga påminnelser"
-          footnote="Fajr slutar vid soluppgången (Shurūq). Fler påminnelser kan förkorta schemat."
+          // iOS holds a fixed number of notifications, so there every extra one costs days.
+          footnote={'Fajr-tiden slutar vid soluppgången (Shurūq).' + (Platform.OS === 'ios'
+            ? ' Ju fler påminnelser du har, desto färre dagar framåt får de plats.' : '')}
         >
           <DisclosureGroup
-            title="Fajr-fönstret slutar"
+            title="Fajr-tiden slutar"
             summary={
-              n.fajrWindowEnd
+              n.fajrWindowEnd && !inactive
                 ? `${sunriseLeadLabel(n.lead.sunrise)}\u00a0· ${soundLabel(n.sound.sunrise)}`
                 : ''
             }
             toggle={{
-              disabled: blocked, value: n.fajrWindowEnd,
-              label: 'Påminnelse när Fajr-fönstret slutar. Vid soluppgången',
+              disabled: inactive, value: !inactive && n.fajrWindowEnd,
+              label: 'Påminnelse om att Fajr-tiden slutar',
               onValueChange: (fajrWindowEnd) => patch(() => ({ fajrWindowEnd })),
             }}
           >
@@ -190,9 +229,9 @@ export default function Notiser() {
             divider
             title="Nattens sista tredjedel"
             // No lead list: this one fires exactly when the time comes in. See types.ts.
-            summary={n.lastThird ? soundLabel(n.lastThirdSound) : ''}
+            summary={n.lastThird && !inactive ? soundLabel(n.lastThirdSound) : ''}
             toggle={{
-              disabled: blocked, value: n.lastThird,
+              disabled: inactive, value: !inactive && n.lastThird,
               label: 'Påminnelse när nattens sista tredjedel börjar',
               onValueChange: (lastThird) => patch(() => ({ lastThird })),
             }}
@@ -225,7 +264,7 @@ export default function Notiser() {
  * could not: the reader chose a NAME and found out what it meant days later, at Fajr, in
  * the dark. Auditioning it is the smallest thing that closes that loop.
  *
- * Placed once, under the "Gäller alla" sound list rather than beside each of the four
+ * Placed once, under the "Alla fem bönerna" sound list rather than beside each of the four
  * pickers: there is one adhan file in the build, so four buttons would offer the same
  * thirty seconds four times.
  *
@@ -292,20 +331,20 @@ function DeliveryTroubleshooting({
   const denied = exact === 'denied';
   return (
     <SettingSection
-      title="Leverans"
+      title="Om påminnelser uteblir"
       footnote={
         denied
-          ? 'Utan exakta alarm kan påminnelser bli flera minuter sena.'
+          ? 'Utan tillåtelse för alarm kan påminnelserna komma flera minuter för sent.'
           : undefined
       }
     >
       <Pressable
         onPress={openNotificationSettings}
         accessibilityRole="button"
-        accessibilityLabel="Öppna Androids notisinställningar för appen"
+        accessibilityLabel="Öppna telefonens aviseringar för islam.se"
         style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       >
-        <Text style={styles.rowAction}>Notiskanaler</Text>
+        <Text style={styles.rowAction}>Aviseringar</Text>
         <Icon name="externalLink" size={18} color={colors.accent} />
       </Pressable>
       <Pressable
@@ -330,8 +369,8 @@ function DeliveryTroubleshooting({
       ) : (
         // Opt-in because its price lands outside this app: see NotificationSettings.alarmClock.
         <Toggle
-          label="Schemalägg som alarm"
-          description="Visas som nästa alarm och kan avsluta Stör ej."
+          label="Skicka påminnelser som alarm"
+          description="Säkrare om telefonen håller inne dem. De visas då som nästa alarm och kan avsluta Stör ej."
           value={alarmClock}
           onValueChange={onAlarmClockChange}
           divider
@@ -348,24 +387,29 @@ function DeliveryTroubleshooting({
  *  ("Gryningsbönen") was that inner toggle's description; it now rides on the switch's own
  *  spoken label, which is the only place it was ever doing work. */
 function PrayerAlertGroup({
-  blocked, divider, prayerKey,
+  inactive, divider, prayerKey,
   notifications: n,
   onPatch,
 }: {
-  blocked: boolean; divider: boolean; prayerKey: NotifyPrayerKey;
+  inactive: boolean; divider: boolean; prayerKey: NotifyPrayerKey;
   notifications: NotificationSettings;
   onPatch: PatchNotifications;
 }) {
-  const on = n.prayers[prayerKey];
+  const on = !inactive && n.prayers[prayerKey];
+  // Only what sets the prayers apart: a shared time or sound stands once, in the card above.
+  const detail = [
+    mixedPrayerLead(n) && leadLabel(n.lead[prayerKey]),
+    commonSound(n) === null && soundLabel(n.sound[prayerKey]),
+  ].filter(Boolean).join('\u00a0· ');
   return (
     <DisclosureGroup
       divider={divider}
       title={PRAYER_LABELS[prayerKey]}
       // Nothing to say when it is off: the switch beside it already says so, and "Av"
       // under a visibly-off switch is the same word twice.
-      summary={on && !blocked ? `${leadLabel(n.lead[prayerKey])}\u00a0· ${soundLabel(n.sound[prayerKey])}` : ''}
+      summary={on ? detail : ''}
       toggle={{
-        disabled: blocked, value: !blocked && on,
+        disabled: inactive, value: on,
         label: `Påminnelse för ${PRAYER_LABELS[prayerKey]}. ${PRAYER_SWEDISH_NAMES[prayerKey]}`,
         onValueChange: (value) => onPatch((prev) => ({ prayers: { ...prev.prayers, [prayerKey]: value } })),
       }}
@@ -393,6 +437,7 @@ function makeStyles(colors: SettingsColors) {
     screen: { flex: 1, backgroundColor: colors.bg },
     content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
     status: { ...type.callout, color: colors.textMuted, paddingHorizontal: space.lg, paddingBottom: space.md },
+    until: { ...type.caption, color: colors.textMuted, paddingHorizontal: space.lg, paddingBottom: space.md },
     // Same metrics as the action rows on Inställningar — these lead out of the app in
     // exactly the same way, and should not look like a different kind of control.
     row: {

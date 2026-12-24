@@ -57,9 +57,7 @@
 //    rest. If one comes back, know first that Material Symbols has no sunrise or sunset
 //    glyph at all (only `wb_twilight`), so Shurūq and Maghrib would collapse into ONE glyph
 //    on Android.
-import { loadAsync } from 'expo-font';
 import { SymbolView, type AndroidSymbol } from 'expo-symbols';
-import materialSymbolsRegular from 'expo-symbols/androidWeights/regular';
 import type { SFSymbols4_2 } from 'sf-symbols-typescript';
 import {
   Platform,
@@ -72,18 +70,9 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-const IOS = Platform.OS === 'ios';
+import './icon-font';
 
-// Android renders the symbol as a glyph in a font that has to load before it can draw
-// anything — SymbolView shows an empty box until then, so without this the chrome pops in
-// a frame or two after the first screen. Kicking the load off at MODULE scope means it
-// starts when this file is first imported, which is well before the splash gate lets the
-// real screen through (lib/splash). expo-font dedupes by family name and shares the
-// in-flight promise, so SymbolView's own load resolves against this one rather than
-// racing it. Fire-and-forget: a failed icon font is a blank glyph, never a blank app.
-if (!IOS) {
-  void loadAsync({ [materialSymbolsRegular.name]: materialSymbolsRegular.font }).catch(() => {});
-}
+const IOS = Platform.OS === 'ios';
 
 /**
  * Semantic name → the platform pair. Every entry is validated against both vendor sets

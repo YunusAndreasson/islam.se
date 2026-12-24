@@ -55,22 +55,24 @@ public final class FajrAlarmModule: Module {
       guard let uuid = UUID(uuidString: id) else { throw CocoaError(.coderInvalidValue) }
       try AlarmManager.shared.cancel(id: uuid)
     }
-    AsyncFunction("schedule") { (id: String, at: Double) async throws -> String in
+    AsyncFunction("schedule") { (id: String, at: Double, title: String) async throws -> String in
       guard #available(iOS 26.0, *) else { return "unavailable" }
       let date = Date(timeIntervalSince1970: at / 1000)
       guard let uuid = UUID(uuidString: id), date > Date() else { return "expired" }
+      // Worded in src/lib/fajr-alarm.ts: an alarm before Fajr must not say that Fajr is here.
+      let title = LocalizedStringResource(stringLiteral: title)
       let snooze = AlarmButton(text: "Snooza", textColor: .white, systemImageName: "zzz")
       let alert: AlarmPresentation.Alert
       if #available(iOS 26.1, *) {
-        alert = .init(title: "Fajr", secondaryButton: snooze, secondaryButtonBehavior: .countdown)
+        alert = .init(title: title, secondaryButton: snooze, secondaryButtonBehavior: .countdown)
       } else {
-        alert = .init(title: "Fajr",
+        alert = .init(title: title,
           stopButton: AlarmButton(text: "Stäng av", textColor: .white, systemImageName: "stop.fill"),
           secondaryButton: snooze, secondaryButtonBehavior: .countdown)
       }
       let attributes = AlarmAttributes<FajrMetadata>(
-        presentation: AlarmPresentation(alert: alert, countdown: .init(title: "Fajr · Snooze")),
-        metadata: FajrMetadata(), tintColor: .teal)
+        presentation: AlarmPresentation(alert: alert, countdown: .init(title: "Fajr · Snoozar")),
+        metadata: FajrMetadata(), tintColor: Color(red: 42 / 255, green: 85 / 255, blue: 127 / 255))
       let config = AlarmManager.AlarmConfiguration<FajrMetadata>(
         countdownDuration: .init(preAlert: nil, postAlert: 300),
         schedule: .fixed(date), attributes: attributes, sound: .default)

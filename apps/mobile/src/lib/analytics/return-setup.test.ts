@@ -36,6 +36,24 @@ it('leaves the gallery branch unknown on late return and keeps the independent r
   expect(events('Return Setup Checkpoint')).toEqual([expect.objectContaining({ cutoff: 'session_1', alert: 'no', widget: 'unknown' })]);
   expect(events('Prayer Widget Added')).toEqual([expect.objectContaining({ window: 'ambiguous' })]);
 });
+it('counts the exit of a first visit longer than the gap between visits, and only of an unbroken one', async () => {
+  const minute = 60_000;
+  await sample(1000, { activeSince: first });
+  await sample(35 * minute, { reason: 'background', foreground: false, activeSince: first });
+  await sample(day, { activeSince: first + day });
+  expect(events('Return Setup Checkpoint')).toEqual([
+    expect.objectContaining({ cutoff: 'session_1', alert: 'no', widget: 'no', evidence: 'boundary' }),
+  ]);
+});
+it('does not join a visit that ended unseen to the next one', async () => {
+  // Killed in the foreground: the exit was never sampled, so nothing is known about it.
+  await sample(1000, { activeSince: first });
+  await sample(day, { activeSince: first + day });
+  await sample(day + 1000, { reason: 'background', foreground: false, activeSince: first + day });
+  expect(events('Return Setup Checkpoint')).toEqual([
+    expect.objectContaining({ cutoff: 'session_1', alert: 'unknown', widget: 'unknown', evidence: 'incomplete' }),
+  ]);
+});
 it('uses a dated provider receipt before finalising a suspended session and deduplicates resume', async () => {
   await sample(0);
   await sample(12000, { reason: 'background', foreground: false });
@@ -108,15 +126,6 @@ it('requires a live matching request across a bracketed cutoff and rejects a bra
   await sample(before, { prayer: proof });
   await sample(after, { returned: true, prayer: proof });
   expect(events('Return Setup Checkpoint')).toContainEqual(expect.objectContaining({ cutoff: 'day_7', alert: 'unknown', evidence: 'incomplete' }));
-});
-
-// A continuously open map used to export only its baseline, so its first session
-// appeared mature to the report while the reader was still on screen.
-it('exports unchanged foreground activity while the first session is open', async () => {
-  await sample(0);
-  await sample(29 * 60000);
-  expect(events('Return Setup Observed')).toHaveLength(2);
-  expect(send.mock.calls.at(-1)?.[2]).toBe(first + 29 * 60000);
 });
 
 // A slow acknowledgement must never delay persisting the next lifecycle edge.

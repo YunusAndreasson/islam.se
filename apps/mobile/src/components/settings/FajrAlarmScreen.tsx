@@ -1,18 +1,21 @@
 import { SettingsHeader } from './SettingsHeader';
 import { useIsFocused, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/ui/Icon';
 import { ModalBar } from '@/components/ui/ModalBar';
 import { alarmKit, alarmPlan, leadOnDay, upcomingFajr, useAlarmStatus } from '@/lib/fajr-alarm';
-import { formatShortDate } from '@/lib/hijri';
+import { formatShortDate, toHijri } from '@/lib/hijri';
 import { useLocation } from '@/lib/location/context';
+import { RAMADAN } from '@/lib/moon/month';
 import { syncPrayerNotifications } from '@/lib/notifications';
 import { formatTime } from '@/lib/prayer-times';
 import { useSettings } from '@/lib/settings/context';
 import type { FajrAlarmSettings } from '@/lib/settings/types';
 import { useSettingsClock } from '@/lib/settings/useSettingsClock';
+import { openSystemSettings, openSystemSettingsA11yLabel, openSystemSettingsLabel } from '@/lib/system-settings';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { mono, radius, space, type } from '@/theme/tokens';
 import { NavRow } from './NavRow';
 import { SettingSection } from './SettingSection';
@@ -22,7 +25,20 @@ import { Toggle } from './Toggle';
 
 const time = (at: number) => formatTime(new Date(at));
 const date = (at: number) => formatShortDate(new Date(at));
-const leadLabel = (n: number) => n ? n + ' min före' : 'Vid fajr';
+const leadLabel = (n: number) => n ? `${n}\u00a0min innan` : 'Vid Fajr';
+/** Minutes between two alarms' clock times, whatever their dates. */
+function clockDrift(a: number, b: number) {
+  const minutes = (at: number) => { const [h, m] = time(at).split(':').map(Number); return h! * 60 + m!; };
+  const drift = Math.abs(minutes(a) - minutes(b));
+  return Math.min(drift, 1440 - drift);
+}
+
+/** Shown in Ramaḍān beside an alarm that rings as the fast begins. */
+const SUHUR_HINT = 'Fastan börjar vid Fajr. Ställ väckningen tidigare om du vill hinna äta suḥūr.';
+function inRamadan(day: string, hijriOffset: number) {
+  const [year, month, date] = day.split('-').map(Number);
+  return toHijri(new Date(year!, month! - 1, date, 12), hijriOffset).month === RAMADAN;
+}
 
 export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
   const c = useSettingsColors();
@@ -56,28 +72,29 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
   const verified = status.verifiedFor === JSON.stringify(alarm) && !failed;
   const oldTime = status.remaining?.[0];
   const isSet = verified && !blocked && confirmed?.at === wake && !(once && (consumed || skipped));
-  const confirmation = failed ? 'Larmet är inte bekräftat'
+  const confirmation = failed ? 'Osäkert om larmet ringer'
     : once && consumed ? 'Väckningstiden har passerat'
-    : once && skipped && verified ? 'Nästa larm har hoppats över'
-    : !verified && (skipped || status.confirmed.length || status.active) ? 'Kontrollerar larmet …'
+    : once && skipped && verified ? 'Nästa larm hoppas över'
+    : !verified && (skipped || status.confirmed.length || status.active) ? 'Kontrollerar larmet…'
     : isSet ? 'Larm inställt'
     : confirmed ? 'Nästa larm · ' + date(confirmed.at) + ' kl. ' + time(confirmed.at)
-    : planned ? 'Larmet är inte bekräftat' : once ? null : 'Inget larm inställt';
-  const problem = error || (blocked ? 'Tillåt larm för islam.se i Inställningar på din iPhone.'
+    : planned ? 'Osäkert om larmet ringer' : once ? null : 'Inget larm inställt';
+  const problem = error || (blocked ? 'Appen får inte ställa larm.'
     : oldTime ? 'Det tidigare larmet kan fortfarande ringa ' + date(oldTime) + ' kl. ' + time(oldTime) + '.'
     : failed && (skipped || !alarm.daily && !alarm.exception) ? 'Larmet kan fortfarande ringa. Kontrollera igen.'
-    : failed ? 'Larmet kunde inte bekräftas. Försök igen.'
-    : !preview || status.issue === 'missing' ? 'Ingen beräknad tid för fajr de närmaste 30 dagarna.'
+    : failed ? 'Det gick inte att kontrollera larmet. Försök igen.'
+    : !preview || status.issue === 'missing' ? 'Fajr går inte att räkna ut för de närmaste 30 dagarna.'
     : once && consumed ? ''
     : wake <= now ? 'Den tiden har passerat. Välj en senare tid.'
-    : status.issue === 'limited' ? 'Bara en del av larmen kunde ställas in.' : '');
+    : status.issue === 'limited' ? 'Larmet kunde bara ställas in för några av dagarna.' : '');
+  useAnnouncement(problem || confirmation);
 
   function save(change: Partial<FajrAlarmSettings>, enable = false) {
     if (!alarmKit || unavailable) return;
     setError('');
     setPending(true);
     void apply(change, enable).catch(() => {
-      setError('Kunde inte aktivera larmet. Försök igen.');
+      setError('Det gick inte att slå på larmet. Försök igen.');
     }).finally(() => setPending(false));
   }
 
@@ -98,15 +115,17 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
   if (!alarmKit) return (
     <View style={styles.content}>
       <SettingsHeader title="Fajr-larm" />
-      <Text style={[type.body, { color: c.textMuted }]}>Fajr-larm är inte tillgängligt på den här enheten.</Text>
+      <Text style={[type.body, { color: c.textMuted }]}>Fajr-larm är inte tillgängligt på den här telefonen.</Text>
     </View>
   );
   const saveOnce = () => { if (next) save({ exception: { day: next.day, lead } }, true); };
-  const action = once ? (!existing ? 'Ställ in larm' : 'Spara för denna gång')
-    : alarm.daily ? 'Spara tid' : 'Spara tid utan att aktivera';
+  const action = once ? (!existing ? 'Ställ in larm' : 'Spara bara den här gången')
+    : alarm.daily ? 'Spara tiden' : 'Spara tiden, larmet är av';
   const showAction = (changed || (once && !existing && !skipped)) && !blocked && !(once && consumed);
   const disabled = unavailable || !wake || wake <= now;
   const regular = !once && alarm.daily && !!exception;
+  const suhurAtRisk = !problem && lead === 0 && !!preview && !(once && (skipped || consumed)) &&
+    inRamadan(preview.day, settings.hijriOffset);
   const wakeLabel = changed ? 'Förhandsvisning' : regular ? 'Ordinarie tid' : '';
   const prayerTime = preview && date(wake) !== date(preview.fajr)
     ? date(preview.fajr) + ' kl. ' + time(preview.fajr)
@@ -117,7 +136,7 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
       {once ? <ModalBar /> : <SettingsHeader title="Fajr-larm" />}
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.heading}>
-          {once && <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>Nästa fajr</Text>}
+          {once && <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>Nästa Fajr</Text>}
           <Text style={[type.body, { color: c.textMuted }]}>{label}{wake ? ' · ' + date(wake) : ''}</Text>
         </View>
 
@@ -125,7 +144,7 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
           <View style={styles.hero}>
             {(wakeLabel || (prayerTime && lead > 0)) && (
               <Text style={[type.label, styles.center, { color: c.textMuted }]}>
-                {[wakeLabel, prayerTime && lead > 0 ? (wakeLabel ? 'fajr ' : 'Fajr ') + prayerTime : ''].filter(Boolean).join(' · ')}
+                {[wakeLabel, prayerTime && lead > 0 ? 'Fajr ' + prayerTime : ''].filter(Boolean).join(' · ')}
               </Text>
             )}
             <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.time, { color: c.text }]}>
@@ -146,10 +165,14 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
         {!!problem && (
           <View style={[styles.notice, { backgroundColor: c.highlightSoft }]}>
             <Icon name="errorOutline" size={20} color={c.highlightText} />
-            <Text accessibilityRole="alert" style={[type.body, { flex: 1, color: c.text }]}>{problem}</Text>
+            <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={[type.body, { flex: 1, color: c.text }]}>{problem}</Text>
           </View>
         )}
-        {blocked && <NavRow variant="external" label="Öppna Inställningar" onPress={() => void Linking.openSettings()} />}
+        {suhurAtRisk && (
+          <Text style={[type.caption, styles.note, { color: c.textMuted }]}>{SUHUR_HINT}</Text>
+        )}
+        {blocked && <NavRow variant="external" label={openSystemSettingsLabel()}
+          accessibilityLabel={openSystemSettingsA11yLabel('larm')} onPress={openSystemSettings} />}
         {failed && <NavRow variant="action" label="Försök igen" onPress={() => void syncPrayerNotifications(coords, settings)} />}
         {showAction && (
           <Pressable accessibilityRole="button" disabled={disabled}
@@ -160,12 +183,12 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
           </Pressable>
         )}
         {!once && <Text style={[type.caption, styles.note, { color: c.textMuted }]}>
-          Larmet ljuder även i tyst läge och när Fokus är aktiverat. Du kan snooza i 5 minuter.
+          Larmet hörs även i tyst läge och när ett fokus är på. Du kan snooza i 5 minuter.
         </Text>}
         {once && status.active && !alarm.daily && alarm.exception && <NavRow variant="action"
-          label="Stäng av pågående larm" onPress={() => save({ exception: null })} />}
+          label="Stäng av larmet som ringer" onPress={() => save({ exception: null })} />}
         {once && <SettingSection>
-          {alarm.daily && next && !consumed && (existing || skipped) && <NavRow variant="action" label={skipped ? 'Återställ larm' : 'Hoppa över nästa larm'}
+          {alarm.daily && next && !consumed && (existing || skipped) && <NavRow variant="action" label={skipped ? 'Låt nästa larm ringa' : 'Hoppa över nästa larm'}
             onPress={() => save({ exception: skipped ? null : { day: next.day, lead: null } }, skipped)} />}
           {exception && !consumed && !skipped && <NavRow variant="action" divider={alarm.daily}
             label={alarm.daily ? 'Använd ordinarie tid' : 'Ta bort larm'} onPress={() => save({ exception: null }, alarm.daily)} />}
@@ -173,10 +196,13 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
             divider={alarm.daily || !!exception} onPress={() => router.dismissTo('/(settings)/fajr')} />
         </SettingSection>}
         {!once && next && <SettingSection>
-          <NavRow label="Nästa fajr" value={date(next.fajr)} onPress={() => router.push('/fajr-larm')} />
+          <NavRow label="Nästa Fajr" value={date(next.fajr)} onPress={() => router.navigate('/fajr-larm')} />
         </SettingSection>}
         {!once && last && alarm.daily && !failed && (
-          <Text style={[type.caption, { color: c.textMuted }]}>Larm inställda till och med {date(last.at)}. Öppna appen regelbundet för att fylla på med nya tider.</Text>
+          <Text style={[type.caption, { color: c.textMuted }]}>
+            Larmen är inställda till och med {date(last.at)}
+            {clockDrift(last.at, status.confirmed[0]!.at) >= 5 ? `, då kl. ${time(last.at)},` : ''} och fylls på när du öppnar appen.
+          </Text>
         )}
       </ScrollView>
     </View>

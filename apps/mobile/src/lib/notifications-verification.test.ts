@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, expect, it, jest } from '@jest/globals';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
-import { readPrayerEvidence, readReminderAuthorization, verifyPrayerSchedule, syncPrayerNotifications, resetSyncStateForTests } from './notifications';
+import { lastScheduledReminder, readPrayerEvidence, readReminderAuthorization, reminderChannelBlocked, verifyPrayerSchedule, syncPrayerNotifications, resetSyncStateForTests } from './notifications';
 import { DEFAULT_SETTINGS } from './settings/types';
 import { reminderSelection } from './first-run';
 import { namedPlace, getPlaces, placeTitle } from './places/nearest';
 import { getDisplayZone } from './zone-time';
 import * as alarms from './fajr-alarm';
+import { NOTIFICATION_TEXT_VERSION } from './alert-copy';
 import { formatTime } from './prayer-times';
 
 const places = getPlaces().filter(p => p.name === 'Berg');
@@ -268,4 +269,99 @@ it('removes only a verified coincident Fajr notification and restores it after a
     await syncPrayerNotifications(coords, { ...daily, fajrAlarm: { ...daily.fajrAlarm, exception: { day: first.day, lead: null } } });
     expect(scheduled()).toContain(first.fajr);
   } finally { Object.defineProperty(Platform, 'OS', { configurable: true, value: old }); }
+});
+
+/** Run on Android and put the platform back. */
+async function onAndroid(run: () => Promise<void>) {
+  const original = Platform.OS;
+  Object.defineProperty(Platform, 'OS', { configurable: true, value: 'android' });
+  try { await run(); } finally { Object.defineProperty(Platform, 'OS', { configurable: true, value: original }); }
+}
+const channel = (id: string, over: Partial<Notifications.NotificationChannel> = {}) =>
+  ({ id, importance: Notifications.AndroidImportance.HIGH, groupId: 'prayers', ...over }) as Notifications.NotificationChannel;
+
+// The screen promised the next reminder although Android had muted it.
+it('knows when Android has turned off the channel of a sound in use, or the whole group', () => onAndroid(async () => {
+  const read = jest.mocked(Notifications.getNotificationChannelAsync);
+  const group = jest.mocked(Notifications.getNotificationChannelGroupAsync);
+  const off = (blocked: string) => async (id: string) =>
+    channel(id, id.includes(blocked) ? { importance: Notifications.AndroidImportance.NONE } : {});
+  const quietFajr = { ...settings, notifications: { ...settings.notifications, sound: { ...settings.notifications.sound, fajr: 'silent' as const } } };
+
+  read.mockImplementation(off('nothing'));
+  expect(await reminderChannelBlocked(settings)).toBe(false);
+  read.mockImplementation(off('default'));
+  expect(await reminderChannelBlocked(settings)).toBe(true);
+  // A channel no enabled reminder uses is the reader's own business.
+  read.mockImplementation(off('silent'));
+  expect(await reminderChannelBlocked(settings)).toBe(false);
+  expect(await reminderChannelBlocked(quietFajr)).toBe(true);
+  expect(await reminderChannelBlocked({ ...settings, notifications: { ...settings.notifications, lastThird: true, lastThirdSound: 'silent' } })).toBe(true);
+  read.mockImplementation(off('nothing'));
+  group.mockResolvedValue({ isBlocked: true } as Notifications.NotificationChannelGroup);
+  expect(await reminderChannelBlocked(settings)).toBe(true);
+}));
+
+it('does not call an unknown or not yet created channel blocked, and never asks on iOS', async () => {
+  const read = jest.mocked(Notifications.getNotificationChannelAsync);
+  await onAndroid(async () => {
+    read.mockResolvedValue(null);
+    expect(await reminderChannelBlocked(settings)).toBe(false);
+    read.mockRejectedValue(new Error('unavailable'));
+    expect(await reminderChannelBlocked(settings)).toBe(false);
+  });
+  read.mockClear();
+  read.mockResolvedValue(channel('any', { importance: Notifications.AndroidImportance.NONE }));
+  expect(await reminderChannelBlocked(settings)).toBe(false);
+  expect(read).not.toHaveBeenCalled();
+});
+
+it('reads the last reminder iOS holds, not the one planned', async () => {
+  expect(await lastScheduledReminder()).toBeNull();
+  await syncPrayerNotifications(coords, settings);
+  const times = pending.map(r => {
+    const { year, month, day, hour, minute, second } = (r.trigger as Notifications.CalendarNotificationTrigger).dateComponents;
+    return Date.UTC(year!, month! - 1, day, hour, minute, second);
+  }).sort((a, b) => a - b);
+  expect(times).toHaveLength(60);
+  expect((await lastScheduledReminder())?.getTime()).toBe(times.at(-1));
+  // iOS kept only half of them, and another part of the app has a later one.
+  const kept = pending.slice(0, 30);
+  const foreign = { ...pending.at(-1)!, identifier: 'other', content: { ...pending.at(-1)!.content, data: { source: 'other' } } };
+  snapshot = () => [foreign, ...kept];
+  expect((await lastScheduledReminder())?.getTime()).toBe(times[29]);
+  jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockRejectedValue(new Error('unavailable'));
+  expect(await lastScheduledReminder()).toBeNull();
+});
+
+// AlarmKit being full costs no reminder, but every background run was reported as failed.
+it('a full alarm list does not fail the reminder sync, an unreadable one does', async () => {
+  jest.replaceProperty(alarms, 'alarmKit', { supported: true } as alarms.AlarmBridge);
+  const sync = jest.spyOn(alarms, 'syncFajrAlarms');
+  const status = { permission: 'authorized' as const, confirmed: [], active: false };
+  sync.mockResolvedValue({ ...status, issue: 'limited' });
+  expect(await syncPrayerNotifications(coords, settings)).toBe(true);
+  expect(pending).toHaveLength(60);
+  for (const issue of ['failed', 'unknown'] as const) {
+    sync.mockResolvedValue({ ...status, issue });
+    expect(await syncPrayerNotifications(coords, settings)).toBe(false);
+  }
+});
+
+it('names the Android channels for their sound, inside the group that says Bönetider', () => onAndroid(async () => {
+  const set = jest.mocked(Notifications.setNotificationChannelAsync);
+  set.mockClear();
+  await syncPrayerNotifications(coords, settings);
+  expect(set.mock.calls.map(([, { name, groupId }]) => [name, groupId])).toEqual([['Standardljud', 'prayers'], ['Tyst', 'prayers']]);
+}));
+
+// A changed ID or text version would schedule every alert again for a new button.
+it('puts Visa qibla on the category the scheduled alerts already have', async () => {
+  const set = jest.mocked(Notifications.setNotificationCategoryAsync);
+  set.mockClear();
+  await syncPrayerNotifications(coords, settings);
+  expect(set.mock.calls).toEqual([['prayer-reminder', [
+    { identifier: 'open-qibla', buttonTitle: 'Visa qibla', options: { opensAppToForeground: true } },
+  ]]]);
+  expect(NOTIFICATION_TEXT_VERSION).toBe(1);
 });

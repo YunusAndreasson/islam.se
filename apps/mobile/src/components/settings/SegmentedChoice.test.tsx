@@ -8,7 +8,7 @@
 // look like simplification and would be a straight information loss.
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { Platform, useWindowDimensions } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 
 import { SETTINGS_STORAGE_KEY } from '@/lib/settings/store';
 import { SettingsProvider } from '@/lib/settings/context';
@@ -28,7 +28,7 @@ beforeEach(() => {
 });
 
 const OPTIONS: readonly Option<Theme>[] = [
-  { value: 'system', label: 'Följ system', description: 'Rekommenderad' },
+  { value: 'system', label: 'Automatiskt', description: 'Rekommenderad' },
   { value: 'light', label: 'Ljust' },
   { value: 'dark', label: 'Mörkt' },
 ];
@@ -40,7 +40,7 @@ describe('SegmentedChoice', () => {
     await render(<SegmentedChoice options={OPTIONS} value="system" onChange={onChange} />);
     // OptionGroup's spoken form: label, then the description after a full stop (not a
     // comma, which made a comma-list label run on into its description).
-    expect(screen.getByRole('radio', { name: 'Följ system. Rekommenderad', checked: true })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Automatiskt. Rekommenderad', checked: true })).toBeTruthy();
     await fireEvent.press(screen.getByRole('radio', { name: 'Ljust' }));
     expect(onChange).toHaveBeenCalledWith('light');
   });
@@ -91,42 +91,37 @@ describe('SegmentedChoice', () => {
 // blank segments on the device, with React Native logging "Text strings must be rendered
 // within a <Text> component" behind them. Every test was green.
 //
-// So the Compose path gets the same treatment, with Platform.OS pinned. The mock in
-// jest.setup.js deliberately does NOT wrap Label's children in a <Text>, which is what lets
-// this fail the way the device does.
-describe('SegmentedChoice on Android', () => {
-  async function withAndroid(run: () => Promise<void>): Promise<void> {
-    const original = Platform.OS;
-    Object.defineProperty(Platform, 'OS', { configurable: true, get: () => 'android' });
-    try {
-      await run();
-    } finally {
-      Object.defineProperty(Platform, 'OS', { configurable: true, get: () => original });
-    }
-  }
+// So the Compose file gets the same treatment, named outright: './Segments' alone resolves to
+// the iOS one here, as it does in the iOS app. The mock in jest.setup.js deliberately does NOT
+// wrap Label's children in a <Text>, which is what lets this fail the way the device does.
+describe('the segments on Android', () => {
+  const { Segments } = jest.requireActual<typeof import('./Segments')>('./Segments.tsx');
 
   it('labels every segment', async () => {
-    await withAndroid(async () => {
-      await render(<SegmentedChoice options={OPTIONS} value="system" onChange={() => {}} />);
-      for (const option of OPTIONS) expect(screen.getByText(option.label)).toBeTruthy();
-    });
+    await render(<Segments options={OPTIONS} value="system" onSelect={() => {}} />);
+    for (const option of OPTIONS) expect(screen.getByText(option.label)).toBeTruthy();
   });
 
   it('reports the pressed segment', async () => {
-    await withAndroid(async () => {
-      const onChange = jest.fn();
-      await render(<SegmentedChoice options={OPTIONS} value="system" onChange={onChange} />);
-      await fireEvent.press(screen.getByText('Ljust'));
-      expect(onChange).toHaveBeenCalledWith('light');
-    });
+    const onSelect = jest.fn();
+    await render(<Segments options={OPTIONS} value="system" onSelect={onSelect} />);
+    await fireEvent.press(screen.getByText('Ljust'));
+    expect(onSelect).toHaveBeenCalledWith('light');
   });
 
-  it('still carries the description', async () => {
-    await withAndroid(async () => {
-      await render(<SegmentedChoice options={OPTIONS} value="system" onChange={() => {}} />);
-      expect(screen.getByText('Rekommenderad')).toBeTruthy();
-    });
+  it('paints in the app’s scheme, not the phone’s', async () => {
+    await render(<Segments options={OPTIONS} value="system" onSelect={() => {}} />);
+    expect(screen.queryByTestId('host-unset')).toBeNull();
   });
+});
+
+it('loads no Compose on iOS: Metro bundles whatever the shared file imports', () => {
+  const compose = jest.fn();
+  // The tests above have loaded Compose already, and a mock that exists is not made again.
+  jest.resetModules();
+  jest.doMock('@expo/ui/jetpack-compose', () => { compose(); return {}; });
+  jest.requireActual('./SegmentedChoice');
+  expect(compose).not.toHaveBeenCalled();
 });
 
 // ── The native surface must be told which scheme to paint in ─────────────────────────────

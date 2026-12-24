@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { NavRow } from '@/components/settings/NavRow';
 import { useLocation, useLocationStatus } from '@/lib/location/context';
 import { openSystemSettings, openSystemSettingsLabel, openSystemSettingsA11yLabel } from '@/lib/system-settings';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { PlacePicker } from '@/components/settings/PlacePicker';
@@ -30,7 +31,7 @@ const DEFAULT_PICKER_LOCATION = {
 };
 
 /** Which surface sent the reader here, for Location Set: the map's location card and the
- *  dock's "Välj plats" say so in `?from=`, Inställningar is the default. */
+ *  dock's place button say so in `?from=`, Inställningar is the default. */
 function contextFrom(from: string | undefined): LocationContext {
   return from === 'map_card' || from === 'dock' ? from : 'settings';
 }
@@ -48,6 +49,7 @@ export default function BytPlats() {
   const { permissionBlocked } = useLocation();
   const feedback = useHapticFeedback();
   const [error, setError] = useState('');
+  useAnnouncement(error);
   const request = useRef(0);
   useFocusEffect(useCallback(() => () => { request.current++; }, []));
 
@@ -64,7 +66,8 @@ export default function BytPlats() {
     const outcome = await refresh('settings');
     if (request.current !== token || picked.current || outcome === 'busy') return;
     if (outcome !== 'ok') {
-      setError(outcome === 'error' ? 'Kunde inte hämta platsen. Försök igen.' : 'Platsåtkomst nekad.');
+      setError(outcome === 'error' ? 'Det gick inte att hämta din plats. Försök igen.'
+        : 'Appen får inte använda din plats.');
       notify(hapticWarning);
       return;
     }

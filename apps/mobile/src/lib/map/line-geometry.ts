@@ -17,6 +17,10 @@ export const MAX_DRIFT_MS = 45_000;
 
 const SOLAR_DAY_MS = 86_400_000;
 
+/** How far past the viewport a line still reaches into it: the next line's halo is 17 px wide
+ *  with a blur of 9, so a stretch just offscreen lights the edge. */
+export const CULL_MARGIN_PX = 40;
+
 export interface LineGeometry {
   /** Each polyline as interleaved normalised-Mercator x, y — camera-independent. */
   merc: Float64Array[];
@@ -93,6 +97,34 @@ export function solarDrift(nowMs: number, builtAt: number, preview: boolean, gli
   const dt = nowMs - builtAt;
   if (dt <= 0) return 0;
   return -(dt > MAX_DRIFT_MS ? MAX_DRIFT_MS : dt) / SOLAR_DAY_MS;
+}
+
+/**
+ * Whether any of these lines is in `cam`'s frame, or can drift into it before it is traced
+ * again. The drift only runs west and never past MAX_DRIFT_MS, so the frame is widened by
+ * that much on its eastern side. Where the answer is no, nothing on the map moves with the
+ * clock, and it can be drawn far less often (see idleSolarInterval).
+ */
+export function lineNearView(lines: readonly { readonly polylines: Contour }[], cam: Camera): boolean {
+  const ws = worldSize(cam.zoom);
+  const halfWidth = (cam.width / 2 + CULL_MARGIN_PX) / ws;
+  const halfHeight = (cam.height / 2 + CULL_MARGIN_PX) / ws;
+  const x = mercX(cam.lon), y = mercY(cam.lat);
+  const left = x - halfWidth, right = x + halfWidth + MAX_DRIFT_MS / SOLAR_DAY_MS;
+  const top = y - halfHeight, bottom = y + halfHeight;
+  return lines.some(({ polylines }) => projectedContour(polylines).some((path) => {
+    const boxes = segmentBounds(path);
+    for (let i = 2; i + 1 < path.length; i += 2) {
+      if (i % BLOCK_STRIDE === 2 && outsideBlock(boxes, (i - 2) / BLOCK_STRIDE * 4, left, top, right, bottom)) {
+        i += BLOCK_STRIDE - 2;
+        continue;
+      }
+      const ax = path[i - 2]!, ay = path[i - 1]!, bx = path[i]!, by = path[i + 1]!;
+      if (Math.max(ax, bx) >= left && Math.min(ax, bx) <= right &&
+          Math.max(ay, by) >= top && Math.min(ay, by) <= bottom) return true;
+    }
+    return false;
+  }));
 }
 
 /**

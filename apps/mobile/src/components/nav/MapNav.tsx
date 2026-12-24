@@ -23,7 +23,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/lib/settings/context';
 import { motion } from '@/theme/tokens';
-import { SKY_TINT } from '@/components/ui/GlassSurface';
+import { RESTING_TINT, SKY_TINT } from '@/components/ui/GlassSurface';
 import { useColors } from '@/theme/useColors';
 import { CompassButton } from './CompassButton';
 import { GlassRoundButton } from './GlassRoundButton';
@@ -123,7 +123,7 @@ export function MapNav({
             chip in it are unaffected either way. */}
         {settings.showMoon && <MoonButton active={active} gpuReady={gpuReady} />}
         {weather && weatherHref && (
-          <GlassRoundButton metrics={metrics} target="nav" tint={SKY_TINT} rim={c.hairline}
+          <GlassRoundButton metrics={metrics} target="nav" tint={SKY_TINT} tintOpacity={RESTING_TINT} rim={c.hairline}
             accessibilityLabel="Väder" accessibilityValue={spoken(weather)} onPress={() => navigate(weatherHref)}>
             <Icon name={weather.icon} size={metrics.glyph} color={c.ink} />
           </GlassRoundButton>
@@ -135,12 +135,12 @@ export function MapNav({
             an arrow in a circle, and one disc-width from the qibla arrow read as a second
             compass (2026-09-19, user feedback). For a reader in Sweden it only zoomed to a
             dot the home view already shows, which a pinch does too; with no location it sent
-            the reader to "Välj plats", which the dock offers itself. For a reader ABROAD it
+            the reader to "Välj ort", which the dock offers itself. For a reader ABROAD it
             is the only way to their dot short of panning across a continent, so it stays
             for them — as a map PIN (`place`), a glyph that names a spot rather than a
             direction. It sits to the LEFT of the cog, so the cog never moves.
 
-            `accent` is the app's "this is a verb" ink (see PrayerDock's "Välj plats" rule) —
+            `accent` is the app's "this is a verb" ink (see PrayerDock's "Välj ort" rule) —
             spent here, not `highlight`, because that gold is reserved for the one "this is
             live right now" state per screen (CompassButton's lock, the dock's next prayer)
             and a second gold control would compete with it rather than read as its own
@@ -151,8 +151,9 @@ export function MapNav({
             metrics={metrics}
             target="nav"
             tint={SKY_TINT}
+            tintOpacity={RESTING_TINT}
             rim={c.hairline}
-            accessibilityLabel="Sök bönetider på annan plats"
+            accessibilityLabel="Sök bönetider på en annan ort"
             onPress={() => {
               onLookup();
               navigate('/sok-plats');
@@ -170,7 +171,7 @@ export function MapNav({
               metrics={metrics}
               target="nav"
               tint={SKY_TINT}
-              tintOpacity={0.86}
+              tintOpacity={RESTING_TINT}
               rim={c[appearance.rim]}
               accessibilityLabel={appearance.label}
               onPress={() => {
@@ -191,7 +192,7 @@ export function MapNav({
           metrics={metrics}
           target="navEnd"
           tint={SKY_TINT}
-          tintOpacity={0.86}
+          tintOpacity={RESTING_TINT}
           rim={c.hairline}
           accessibilityLabel="Inställningar"
           onPress={() => navigate('/installningar')}

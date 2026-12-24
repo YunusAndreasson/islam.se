@@ -1,0 +1,42 @@
+diff --git a/android/src/main/java/expo/modules/location/LocationModule.kt b/android/src/main/java/expo/modules/location/LocationModule.kt
+index 342934adad8bcf2f173bbc77505046ce61780a33..55376d91bd7537e41df42e7d0e73425d56e8eb9a 100644
+--- a/android/src/main/java/expo/modules/location/LocationModule.kt
++++ b/android/src/main/java/expo/modules/location/LocationModule.kt
+@@ -20,6 +20,7 @@ import android.location.LocationManager
+ import android.os.Build
+ import android.os.Looper
+ import android.util.Log
++import android.view.Surface
+ import androidx.core.app.ActivityCompat
+ import androidx.core.location.LocationManagerCompat
+ import androidx.core.os.bundleOf
+@@ -642,13 +643,28 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+     )
+   }
+ 
++  // The sensors speak of the device's natural top. A reader means the top of the screen, and
++  // the two differ on a tablet whose natural orientation is landscape, and on any large
++  // window that has been turned (Android 16 ignores an app's orientation lock there).
++  @Suppress("DEPRECATION")
++  private fun remapToScreen(rotationMatrix: FloatArray): FloatArray {
++    val (x, y) = when (appContext.currentActivity?.windowManager?.defaultDisplay?.rotation) {
++      Surface.ROTATION_90 -> SensorManager.AXIS_Y to SensorManager.AXIS_MINUS_X
++      Surface.ROTATION_180 -> SensorManager.AXIS_MINUS_X to SensorManager.AXIS_MINUS_Y
++      Surface.ROTATION_270 -> SensorManager.AXIS_MINUS_Y to SensorManager.AXIS_X
++      else -> return rotationMatrix
++    }
++    val screen = FloatArray(9)
++    return if (SensorManager.remapCoordinateSystem(rotationMatrix, x, y, screen)) screen else rotationMatrix
++  }
++
+   private fun sendUpdate() {
+     val rotationMatrix = FloatArray(9)
+     val inclinationMatrix = FloatArray(9)
+     val success = SensorManager.getRotationMatrix(rotationMatrix, inclinationMatrix, mGravity, mGeomagnetic)
+     if (success) {
+       val orientation = FloatArray(3)
+-      SensorManager.getOrientation(rotationMatrix, orientation)
++      SensorManager.getOrientation(remapToScreen(rotationMatrix), orientation)
+ 
+       // Make sure Delta is big enough to warrant an update
+       // Currently: 50ms and ~2 degrees of change (android has a lot of useless updates block up the sending)

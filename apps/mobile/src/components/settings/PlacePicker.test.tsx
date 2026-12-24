@@ -1,14 +1,12 @@
-// The picker's one non-obvious behaviour: it opens on the city you already chose.
+// The picker's one non-obvious behaviour: what the list is ordered by before anyone searches.
 //
 // PLACES is sorted by population, so a user who picked anything outside the handful of
-// biggest places had their selection — tinted row, check mark — rendered hundreds of rows
-// below the fold. The state was drawn correctly and was simply unreachable: nothing on
-// screen said where it was, and the list always opened on Stockholm. `initialScrollIndex`
-// is what closes that, and it is only exact because getItemLayout gives the list a real
-// row pitch to count in, so both belong to this one behaviour.
+// biggest places had their selection rendered hundreds of rows below the fold. Opening the
+// list there instead showed neighbours by population, which no reader can predict (Kiruna
+// sat between Vallentuna and Trelleborg). With a chosen place the list starts from it.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react-native';
-import { FlatList, Platform, StyleSheet, useWindowDimensions } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { AccessibilityInfo, FlatList, Platform, StyleSheet, useWindowDimensions } from 'react-native';
 
 import * as haptics from '@/lib/haptics';
 import { PlacePicker } from './PlacePicker';
@@ -17,7 +15,7 @@ import { at } from '@/test-utils/at';
 import { oneOfType } from '@/test-utils/rendered';
 
 // Deep enough into the population-sorted list that it can only be on screen because the
-// list opened there — not because it happened to fall in the first window.
+// list starts from it — not because it happened to fall in the first window.
 const DEEP = at(PLACES, 300, 'PLACES');
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
@@ -35,19 +33,19 @@ describe('PlacePicker', () => {
 
   it('reserves separate targets for typing and clearing a search', async () => {
     await render(<PlacePicker selected={null} onPick={jest.fn()} />);
-    const field = screen.getByLabelText('Sök stad');
+    const field = screen.getByLabelText('Sök ort eller län');
     const target = Platform.OS === 'android' ? 48 : 44;
     expect(StyleSheet.flatten(field.props.style).minHeight).toBeGreaterThanOrEqual(target);
     await fireEvent.changeText(field, 'Ume');
     const clear = screen.getByRole('button', { name: 'Rensa sökning' });
     expect(StyleSheet.flatten(clear.props.style)).toMatchObject({ height: target, width: target });
     await fireEvent.press(clear);
-    expect(screen.getByLabelText('Sök stad').props.value).toBe('');
+    expect(screen.getByLabelText('Sök ort eller län').props.value).toBe('');
   });
 
   it.each(['Åre', 'Ås', 'Sala', 'Berg', 'Vik', 'Umeå'])('ranks %s above partial and county matches', async name => {
     await render(<PlacePicker selected={null} onPick={jest.fn()} />);
-    const input = screen.getByLabelText('Sök stad');
+    const input = screen.getByLabelText('Sök ort eller län');
     await fireEvent.changeText(input, name);
     const matches = PLACES.filter(p => p.name === name);
     expect(oneOfType(FlatList, 'place list').props.data.slice(0, matches.length)).toEqual(matches);
@@ -76,11 +74,10 @@ describe('PlacePicker', () => {
       expect(tick).not.toHaveBeenCalled();
       expect(list.props.data[0]).toBe(DEEP);
       expect(list.props.getItemLayout).toBeUndefined();
-      expect(list.props.initialScrollIndex).toBeUndefined();
 
-      await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'Skanor');
+      await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'Skanor');
       expect(screen.queryByText(DEEP.name)).toBeNull();
-      await fireEvent.press(screen.getByLabelText('Skanör med Falsterbo, Skåne'));
+      await fireEvent.press(screen.getByLabelText('Skanör med Falsterbo, Skåne län'));
       expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ name: 'Skanör med Falsterbo' }));
 
       expect(tick).toHaveBeenCalledTimes(1);
@@ -92,7 +89,7 @@ describe('PlacePicker', () => {
   it('picks the sole result from the keyboard and leaves ambiguous or stale input alone', async () => {
     const onPick = jest.fn();
     await render(<PlacePicker onPick={onPick} selected={null} />);
-    const input = screen.getByLabelText('Sök stad');
+    const input = screen.getByLabelText('Sök ort eller län');
     for (const text of ['', 'Skåne', 'zzz123']) {
       await fireEvent.changeText(input, text);
       await fireEvent(input, 'submitEditing', { nativeEvent: { text } });
@@ -106,19 +103,42 @@ describe('PlacePicker', () => {
     expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ name: 'Skanör med Falsterbo' }));
   });
 
-  it('opens on the already-chosen city instead of the top of the list', async () => {
+  it('starts from the chosen place and goes outwards', async () => {
+    const kiruna = PLACES.find((p) => p.name === 'Kiruna')!;
     await render(
-      <PlacePicker
-        selected={{ name: DEEP.name, latitude: DEEP.lat, longitude: DEEP.lon }}
-        onPick={jest.fn()}
-      />,
+      <PlacePicker selected={{ name: 'Kiruna', latitude: kiruna.lat, longitude: kiruna.lon }} onPick={jest.fn()} />,
     );
+    expect(screen.getAllByRole('button').slice(0, 3).map((row) => row.props.accessibilityLabel)).toEqual([
+      'Kiruna, Norrbottens län', 'Jukkasjärvi, Norrbottens län', 'Svappavaara, Norrbottens län',
+    ]);
+    expect(screen.getByText(/orter i Sverige, närmast Kiruna först$/)).toBeTruthy();
+  });
 
-    expect(screen.getByText(DEEP.name)).toBeTruthy();
-    // The tell that it really scrolled rather than merely rendering more rows: the top of
-    // the list is outside the mounted window. If this ever starts passing with the chosen
-    // city also absent, the assertion above is the one that still means something.
-    expect(screen.queryByText(PLACES[0].name)).toBeNull();
+  it('keeps the largest towns first on the first run, whatever town it fell back to', async () => {
+    await render(
+      <PlacePicker plain selected={{ name: DEEP.name, latitude: DEEP.lat, longitude: DEEP.lon }} onPick={jest.fn()} />,
+    );
+    expect(oneOfType(FlatList, 'place list').props.data).toBe(PLACES);
+    expect(screen.queryByText(/orter i Sverige/)).toBeNull();
+  });
+
+  it('says what to try when nothing matches, in place of a count, and once the typing rests', async () => {
+    jest.useFakeTimers();
+    try {
+      const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
+      await render(<PlacePicker selected={null} onPick={jest.fn()} />);
+      const input = screen.getByLabelText('Sök ort eller län');
+      await fireEvent.changeText(input, 'zz');
+      await fireEvent.changeText(input, 'zzz');
+      const empty = 'Hittar ingen ort som heter så. Prova en större ort i närheten.';
+      expect(screen.getByText(empty).props.accessibilityLiveRegion).toBe('polite');
+      expect(screen.queryByText(/träff/)).toBeNull();
+      expect(say).not.toHaveBeenCalled();
+      await act(async () => { jest.advanceTimersByTime(500); });
+      expect(say.mock.calls.map(([text]) => text)).toEqual([empty]);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('opens at the top when nothing has been chosen yet', async () => {
@@ -127,22 +147,6 @@ describe('PlacePicker', () => {
     // The introduction renders this picker with no prior selection, so "no selection" must
     // stay the plain first-run list rather than an arbitrary scroll position.
     expect(screen.getByText(PLACES[0].name)).toBeTruthy();
-  });
-
-  it('drops the initial index when search replaces the full data set', async () => {
-    const selected = at(PLACES, 7, 'PLACES');
-    await render(
-      <PlacePicker
-        selected={{ name: selected.name, latitude: selected.lat, longitude: selected.lon }}
-        onPick={jest.fn()}
-      />,
-    );
-
-    expect(oneOfType(FlatList, 'place list').props.initialScrollIndex).toBe(7);
-
-    await fireEvent.changeText(screen.getByLabelText('Sök stad'), DEEP.name);
-
-    expect(oneOfType(FlatList, 'place list').props.initialScrollIndex).toBeUndefined();
   });
 
   it.each([
@@ -165,12 +169,12 @@ describe('PlacePicker', () => {
     expect(scrollToOffset).not.toHaveBeenCalled();
     expect(screen.getByText(DEEP.name)).toBeTruthy();
 
-    await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'Stockholm');
+    await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'Stockholm');
     expect(scrollToOffset).toHaveBeenCalledTimes(1);
     expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false });
     expect(oneOfType(FlatList).props.data[0].name).toBe('Stockholm');
 
-    await fireEvent.changeText(screen.getByLabelText('Sök stad'), 'Malmö');
+    await fireEvent.changeText(screen.getByLabelText('Sök ort eller län'), 'Malmö');
     expect(scrollToOffset).toHaveBeenCalledTimes(2);
     expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false });
 

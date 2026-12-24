@@ -5,7 +5,8 @@ import { computePrayerTimes, type LatLng, PRAYER_LABELS } from '@/lib/prayer-tim
 import { DEFAULT_SETTINGS, type PrayerSettings } from '@/lib/settings/types';
 import { getDisplayZone, setDisplayZone, startOfZoneDay, zonePrayerDate } from '@/lib/zone-time';
 import { oracleTimes } from '@/test-utils/prayer-oracle';
-import { ARRIVAL_MS, buildPayloadAt } from './payload';
+import { ARRIVAL_MS } from '@/lib/prayer-summary';
+import { buildPayloadAt } from './payload';
 import { buildTimeline, MAX_ENTRIES, SPAN_DAYS, SPAN_MS } from './timeline';
 import { at, first, last } from '@/test-utils/at';
 

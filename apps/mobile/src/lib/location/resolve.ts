@@ -10,6 +10,9 @@ import { nearestPlace, placeTitle } from '@/lib/places/nearest';
 import type { LatLng } from '@/lib/prayer-times';
 import { DEFAULT_COORDS, type LocationMode, type NamedLocation } from '@/lib/settings/types';
 
+/** The label of a fix too far from every Swedish town to be named after one. */
+export const UNNAMED_PLACE = 'Din plats';
+
 /** Where the resolved coordinate came from — drives the Inställningar status line. */
 export type LocationSource = 'manual' | 'gps' | 'default';
 
@@ -24,10 +27,15 @@ export interface ResolvedLocation {
   place: SwedishPlace | null;
 }
 
-// Offline GPS labels come from the bundled Swedish place list. Beyond this distance the
-// nearest entry is not a useful description (a California fix previously became
-// "Karesuando"), so keep the precise coordinate but call it simply "Din plats".
-export const MAX_PLACE_LABEL_DISTANCE_KM = 100;
+/** Offline GPS labels come from the bundled Swedish place list. Beyond this distance the
+ *  nearest entry is not where the reader is (Oslo became »Högsäter«, 69 km off), so keep the
+ *  precise coordinate but call it simply »Din plats«. Swedish places lie 5 km apart at the
+ *  median and 15 km at the 95th percentile, so few readers at home lose their town's name. */
+const LABEL_DISTANCE_KM = 20;
+
+/** Farther than this from every Swedish place, the introduction asks whether the reader is
+ *  abroad. Much wider than the label's limit: the mountains have long gaps too. */
+export const ABROAD_DISTANCE_KM = 100;
 
 /**
  * Resolve the prayer-time coordinate from the location-relevant settings plus the
@@ -56,10 +64,10 @@ export function resolveLocation(
   }
   if (gpsCoords && isValidLatLng(gpsCoords)) {
     const nearest = nearestPlace(gpsCoords.latitude, gpsCoords.longitude);
-    if (nearest.distanceKm <= MAX_PLACE_LABEL_DISTANCE_KM) {
+    if (nearest.distanceKm <= LABEL_DISTANCE_KM) {
       return { coords: gpsCoords, label: placeTitle(nearest.place), source: 'gps', place: nearest.place };
     }
-    return { coords: gpsCoords, label: 'Din plats', source: 'gps', place: null };
+    return { coords: gpsCoords, label: UNNAMED_PLACE, source: 'gps', place: null };
   }
   const fallback = nearestPlace(DEFAULT_COORDS.latitude, DEFAULT_COORDS.longitude).place;
   return {

@@ -1,99 +1,119 @@
+
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import type { CustomNotificationOptions } from 'expo-widgets';
+import * as Notifications from 'expo-notifications';
+import { Platform } from 'react-native';
 
-import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
-import { applyOngoingPrayerNotification, resetOngoingNotificationForTests } from './android-ongoing';
+import { DEFAULT_SETTINGS, type PrayerSettings } from '@/lib/settings/types';
+import { oracleTimes } from '@/test-utils/prayer-oracle';
+import { syncAndroidPrayerNotification } from './android-ongoing';
 
-const NOW = Date.parse('2026-10-17T17:00:00Z');
-const props: PrayerActivityProps = {
-  nextKey: 'isha', nextArabic: 'ʿIshāʾ', nextSwedish: 'Nattbönen', nextTime: '19:30',
-  nextAtMs: NOW + 30 * 60_000, startedAtMs: NOW - 30 * 60_000, isMarker: false,
+const mockCountdown = {
+  show: jest.fn(async (..._args: unknown[]) => {}),
+  clear: jest.fn(async () => {}),
 };
-function fakeApi() {
-  let active = false;
-  const api = {
-    get: jest.fn(async () => active ? {} as never : null),
-    post: jest.fn(async (_props: PrayerActivityProps, _options?: CustomNotificationOptions) => {
-      active = true;
-      return {} as never;
-    }),
-    cancelAll: jest.fn(async () => { active = false; }),
-  };
-  return api;
-}
-beforeEach(resetOngoingNotificationForTests);
+jest.mock('expo', () => ({
+  ...jest.requireActual<object>('expo'),
+  // Looked up on each call: the module under test asks for it before the constant above exists.
+  requireOptionalNativeModule: (name: string) => name === 'PrayerCountdown' ? {
+    show: (...args: unknown[]) => mockCountdown.show(...args), clear: () => mockCountdown.clear(),
+  } : null,
+}));
 
-describe('Android ongoing prayer notification reconciliation', () => {
-  it('posts a quiet ongoing notification with a native timeout at the prayer', async () => {
-    const api = fakeApi();
-    await applyOngoingPrayerNotification(api, props, () => NOW);
-    expect(api.post).toHaveBeenCalledWith(props, expect.objectContaining({
-      id: 'prayer-upcoming', channelId: 'prayer-upcoming-v1', ongoing: true,
-      alertOnlyOnce: true, timeoutAfter: 30 * 60_000,
+const STOCKHOLM = { latitude: 59.3293, longitude: 18.0686 };
+const times = oracleTimes(STOCKHOLM, new Date(2026, 9, 17));
+const MINUTE = 60_000;
+const beforeIsha = times.isha.getTime() - 30 * MINUTE;
+const reminders = (notifications: Partial<PrayerSettings['notifications']> = {}): PrayerSettings => ({
+  ...DEFAULT_SETTINGS, notifications: { ...DEFAULT_SETTINGS.notifications, enabled: true, ...notifications },
+});
+const clock = (date: Date) => date.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+const shown = (call = 0) => {
+  const [prayer, channel, title, text, atMs, url] = mockCountdown.show.mock.calls[call]!;
+  return { prayer, channel, title, text, atMs, url };
+};
+
+beforeEach(() => {
+  Object.defineProperty(Platform, 'OS', { configurable: true, value: 'android' });
+  mockCountdown.show.mockClear();
+  mockCountdown.clear.mockClear();
+});
+
+describe('the ongoing countdown on Android', () => {
+  it('names the prayer, its time and what follows, and hands the clock to the system', async () => {
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders(), beforeIsha);
+    expect(shown()).toMatchObject({
+      channel: 'prayer-upcoming-v1',
+      title: `ʿIshāʾ ${clock(times.isha)}`,
+      text: expect.stringMatching(/^Därefter Fajr \d\d:\d\d$/),
+      atMs: times.isha.getTime(),
       url: 'islamse:///countdown/prayer-times',
-      title: 'ʿIshāʾ 19:30',
+    });
+  });
+
+  it('is a quiet channel in the same group as the reminders', () => {
+    // Created once a session, by the first sync above.
+    expect(Notifications.setNotificationChannelAsync).toHaveBeenCalledWith('prayer-upcoming-v1', expect.objectContaining({
+      name: 'Nästa bön', groupId: 'prayers', importance: Notifications.AndroidImportance.LOW, sound: null,
     }));
-    // Nothing known to follow it, so no second line to invent.
-    expect(api.post.mock.calls[0]?.[1]).not.toHaveProperty('text');
+    // Android refuses a channel whose group does not exist yet, and this may run before the reminders.
+    const [group] = jest.mocked(Notifications.setNotificationChannelGroupAsync).mock.invocationCallOrder;
+    const [channel] = jest.mocked(Notifications.setNotificationChannelAsync).mock.invocationCallOrder;
+    expect(group).toBeLessThan(channel!);
   });
-  it('leads with the name and the time, and names what follows', async () => {
-    const api = fakeApi();
-    await applyOngoingPrayerNotification(api, { ...props, nextKey: 'sunrise', nextArabic: 'Shurūq', isMarker: true,
-      nextTime: '08:37', followingArabic: 'Ẓuhr', followingTime: '11:52' }, () => NOW);
-    expect(api.post.mock.calls[0]?.[1]).toMatchObject({ title: 'Fajr slutar 08:37', text: 'Därefter Ẓuhr 11:52' });
+
+  it('counts to the end of Fajr for a reader who wants to be reminded of it', async () => {
+    const beforeSunrise = times.sunrise.getTime() - 30 * MINUTE;
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders({ fajrWindowEnd: true }), beforeSunrise);
+    expect(shown().title).toBe(`Fajr slutar ${clock(times.sunrise)}`);
   });
-  it('does not re-post unchanged content on each foreground tick', async () => {
-    const api = fakeApi();
-    await applyOngoingPrayerNotification(api, props, () => NOW);
-    await applyOngoingPrayerNotification(api, { ...props }, () => NOW + 60_000);
-    expect(api.post).toHaveBeenCalledTimes(1);
+
+  // The module remembers the prayer that was swiped away (CountdownDismissedReceiver) and stays
+  // silent when asked to show it again, also in a new process. That holds only if every sync
+  // gives the prayer the same name, and the next one another.
+  it('gives a prayer one name for as long as it is counted down to', async () => {
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders(), beforeIsha);
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders(), beforeIsha + 20 * MINUTE);
+    // Another position: Uppsala, where ʿIshāʾ falls at another minute.
+    await syncAndroidPrayerNotification({ latitude: 59.8586, longitude: 17.6389 }, reminders(), beforeIsha);
+    const nextDay = oracleTimes(STOCKHOLM, new Date(2026, 9, 18)).isha.getTime();
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders(), nextDay - 30 * MINUTE);
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders(), times.maghrib.getTime() - 30 * MINUTE);
+    const [first, again, uppsala, tomorrow, maghrib] = [0, 1, 2, 3, 4].map(call => shown(call));
+    expect(again!.prayer).toBe(first!.prayer);
+    expect(uppsala!.atMs).not.toBe(first!.atMs);
+    expect(uppsala!.prayer).toBe(first!.prayer);
+    expect(new Set([first, tomorrow, maghrib].map(call => call!.prayer)).size).toBe(3);
   });
-  it('removes the notification when disabled, outside the window or expired', async () => {
-    const api = fakeApi();
-    await applyOngoingPrayerNotification(api, props, () => NOW);
-    await applyOngoingPrayerNotification(api, null, () => NOW);
-    await applyOngoingPrayerNotification(api, props, () => props.nextAtMs);
-    expect(api.cancelAll).toHaveBeenCalledTimes(2);
-    expect(api.post).toHaveBeenCalledTimes(1);
+
+  it.each([
+    ['reminders are off', reminders({ enabled: false }), beforeIsha],
+    ['this prayer has no reminder', reminders({ prayers: { ...DEFAULT_SETTINGS.notifications.prayers, isha: false } }), beforeIsha],
+    ['the prayer is more than an hour away', reminders(), times.isha.getTime() - 61 * MINUTE],
+  ])('is taken down when %s', async (_why, settings, now) => {
+    await syncAndroidPrayerNotification(STOCKHOLM, settings, now);
+    expect(mockCountdown.clear).toHaveBeenCalledTimes(1);
+    expect(mockCountdown.show).not.toHaveBeenCalled();
   });
-  it('checks expiry again after the asynchronous native lookup', async () => {
-    const api = fakeApi();
-    let now = NOW;
-    api.get.mockImplementation(async () => { now = props.nextAtMs; return null; });
-    await applyOngoingPrayerNotification(api, props, () => now);
-    expect(api.post).not.toHaveBeenCalled();
-    expect(api.cancelAll).toHaveBeenCalledTimes(1);
+
+  it('lets a newer sync overrule one still waiting for the permission', async () => {
+    const older = syncAndroidPrayerNotification(STOCKHOLM, reminders(), beforeIsha);
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders({ enabled: false }), beforeIsha);
+    await older;
+    expect(mockCountdown.show).not.toHaveBeenCalled();
+    expect(mockCountdown.clear).toHaveBeenCalledTimes(1);
   });
-  it('retires an unchanged countdown that expired during the native lookup', async () => {
-    const api = fakeApi();
-    await applyOngoingPrayerNotification(api, props, () => NOW);
-    let now = NOW;
-    api.get.mockImplementation(async () => { now = props.nextAtMs; return {} as never; });
-    await applyOngoingPrayerNotification(api, props, () => now);
-    expect(api.cancelAll).toHaveBeenCalledTimes(1);
-    expect(api.post).toHaveBeenCalledTimes(1);
+
+  it('never fails the caller, and tries again at the next sync', async () => {
+    mockCountdown.show.mockRejectedValueOnce(new Error('temporarily unavailable'));
+    await expect(syncAndroidPrayerNotification(STOCKHOLM, reminders(), beforeIsha)).resolves.toBeUndefined();
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders(), beforeIsha);
+    expect(mockCountdown.show).toHaveBeenCalledTimes(2);
   });
-  it('serialises an overlapping post and cancellation', async () => {
-    const api = fakeApi();
-    const posting = applyOngoingPrayerNotification(api, props, () => NOW);
-    const canceling = applyOngoingPrayerNotification(api, null, () => NOW);
-    await Promise.all([posting, canceling]);
-    expect(api.post).toHaveBeenCalledTimes(1);
-    expect(api.cancelAll).toHaveBeenCalledTimes(1);
-    expect(await api.get()).toBeNull();
-  });
-  it('recovers after a failed native post', async () => {
-    const api = fakeApi();
-    api.post.mockRejectedValueOnce(new Error('temporarily unavailable'));
-    await expect(applyOngoingPrayerNotification(api, props, () => NOW)).rejects.toThrow();
-    await applyOngoingPrayerNotification(api, props, () => NOW);
-    expect(api.post).toHaveBeenCalledTimes(2);
-  });
-  it('re-posts if the OS has removed the previous notification', async () => {
-    const api = fakeApi();
-    await applyOngoingPrayerNotification(api, props, () => NOW);
-    api.get.mockResolvedValueOnce(null);
-    await applyOngoingPrayerNotification(api, props, () => NOW + 60_000);
-    expect(api.post).toHaveBeenCalledTimes(2);
+
+  it('is left to the Live Activity on iOS', async () => {
+    Object.defineProperty(Platform, 'OS', { configurable: true, value: 'ios' });
+    await syncAndroidPrayerNotification(STOCKHOLM, reminders(), beforeIsha);
+    expect(mockCountdown.show).not.toHaveBeenCalled();
+    expect(mockCountdown.clear).not.toHaveBeenCalled();
   });
 });

@@ -60,10 +60,10 @@ export function formatIllumination(fraction: number): string {
   return `${Math.round(Math.min(1, Math.max(0, fraction)) * 100)} %`;
 }
 
-/** "9 dygn" — the Moon's age since conjunction, floored, because a moon in its tenth day is
- *  nine days old the way a person is. `dygn` rather than `dagar`: this is elapsed
+/** "9 dygn gammal" — the Moon's age since conjunction, floored, because a moon in its tenth day
+ *  is nine days old the way a person is. `dygn` rather than `dagar`: this is elapsed
  *  twenty-four-hour periods, not calendar days, and Swedish distinguishes them (and takes
  *  the same form in the singular, so there is no plural branch to get wrong). */
 export function formatMoonAge(ageDays: number): string {
-  return `${Math.max(0, Math.floor(ageDays))} dygn`;
+  return `${ageDays < 1 ? 'under 1' : Math.floor(ageDays)} dygn gammal`;
 }

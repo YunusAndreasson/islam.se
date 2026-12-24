@@ -98,7 +98,8 @@ export function between(forecast: Local, earlier: number, later: number): string
   if (wet(forecast.at(earlier)) || wet(forecast.at(later))) return;
   const inside = hours(forecast, earlier, 24).filter(({ at, weather }) => at < later && wet(weather));
   if (!inside.length) return;
-  const heaviest = inside.reduce((a, b) => (severity(b.weather) > severity(a.weather)
-    || (b.weather.amount ?? 0) > (a.weather.amount ?? 0) ? b : a));
+  // Thunder outranks any amount of rain; the amount only decides between equals.
+  const heaviest = inside.reduce((a, b) => ((severity(b.weather) - severity(a.weather)
+    || (b.weather.amount ?? 0) - (a.weather.amount ?? 0)) > 0 ? b : a));
   return fallingName(heaviest.weather) + ' ' + clock(inside[0]!.at - HOUR) + '–' + clock(inside[inside.length - 1]!.at);
 }

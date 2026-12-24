@@ -48,37 +48,43 @@ export function Outlook({ days, hijriOffset, jumuah }: Props) {
         const left = (day.low - coldest) / span;
         const right = (warmest - day.high) / span;
         const likely = (day.probability ?? 0) >= LIKELY;
+        const temperatures = (
+          <>
+            <Text style={[type.footnote, mono, styles.number, { color: c.inkMuted, minWidth: 34 * fontScale }]}>{signed(day.low)}</Text>
+            <View style={[styles.track, { backgroundColor: c.track }]}>
+              <View style={[styles.fill, {
+                left: `${left * 100}%`, right: `${right * 100}%`,
+                backgroundColor: tint((day.low + day.high) / 2),
+                backgroundImage: [{ type: 'linear-gradient', direction: 'to right', colorStops: [{ color: tint(day.low) }, { color: tint(day.high) }] }],
+              }]} />
+            </View>
+            <Text style={[type.bodyStrong, mono, styles.number, { color: c.ink, minWidth: 34 * fontScale }]}>{signed(day.high)}</Text>
+          </>
+        );
         return (
-          <View key={day.start} accessible style={[styles.row, large && styles.rowLarge, { borderColor: c.hairline }]}
+          <View key={day.start} accessible style={[styles.row, { borderColor: c.hairline }]}
             accessibilityLabel={[
               name + ' ' + formatShortDate(new Date(day.start)), mark?.label, day.condition,
               'lägst ' + signed(day.low), 'högst ' + signed(day.high),
               day.probability !== undefined && day.probability + ' procents risk för nederbörd',
               noon,
             ].filter(Boolean).join(', ')}>
-            <View style={large ? styles.dayLarge : styles.day}>
-              <Text numberOfLines={1} style={[type.bodyStrong, { color: c.ink }]}>
-                {large ? name[0]!.toUpperCase() + name.slice(1) : name[0]!.toUpperCase() + name.slice(1, 3)}
+            <View style={styles.line}>
+              <Text numberOfLines={1} style={[type.bodyStrong, styles.day, { color: c.ink }]}>
+                {name[0]!.toUpperCase() + name.slice(1, large ? undefined : 3)}
               </Text>
-              {mark && <Text numberOfLines={large ? 2 : 1} style={[type.caption, { color: mark.kind === 'jumuah' || mark.kind === 'eid' ? c.highlightText : c.inkMuted }]}>
-                {noon ? mark.label + ' · ' + noon : mark.label}
-              </Text>}
-            </View>
-            <View style={large ? styles.figures : styles.inline}>
-              <View style={[styles.risk, { minWidth: 46 * fontScale }]}>
+              <View style={[styles.risk, !large && { minWidth: 46 * fontScale }]}>
                 {likely && <Text style={[type.caption, mono, { color: wet }]}>{risk(day)}</Text>}
               </View>
               <WeatherSymbol icon={day.icon} size={22} />
-              <Text style={[type.footnote, mono, styles.number, { color: c.inkMuted, minWidth: 34 * fontScale }]}>{signed(day.low)}</Text>
-              <View style={[styles.track, { backgroundColor: c.track }]}>
-                <View style={[styles.fill, {
-                  left: `${left * 100}%`, right: `${right * 100}%`,
-                  backgroundColor: tint((day.low + day.high) / 2),
-                  backgroundImage: [{ type: 'linear-gradient', direction: 'to right', colorStops: [{ color: tint(day.low) }, { color: tint(day.high) }] }],
-                }]} />
-              </View>
-              <Text style={[type.bodyStrong, mono, styles.number, { color: c.ink, minWidth: 34 * fontScale }]}>{signed(day.high)}</Text>
+              {!large && temperatures}
             </View>
+            {/* At large text the temperatures take a line of their own. */}
+            {large && <View style={styles.line}>{temperatures}</View>}
+            {/* Across the whole row: under the day's name alone it was cut in the middle of the time. */}
+            {mark && <Text style={[type.caption, { color: mark.kind === 'jumuah' || mark.kind === 'eid' ? c.highlightText : c.inkMuted }]}>
+              {noon ? mark.label + ' ' + noon : mark.label}
+            </Text>}
           </View>
         );
       })}
@@ -90,16 +96,11 @@ const styles = StyleSheet.create({
   card: { borderRadius: radius.xl, overflow: 'hidden' },
   heading: { paddingHorizontal: space.lg, paddingTop: space.lg, paddingBottom: space.md },
   row: {
-    flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 48,
+    justifyContent: 'center', gap: 2, minHeight: 48,
     paddingVertical: space.sm, paddingHorizontal: space.lg, borderTopWidth: StyleSheet.hairlineWidth,
   },
-  // At large text the day and what it is known for take a line, the figures the next.
-  rowLarge: { flexDirection: 'column', alignItems: 'stretch', gap: space.xs },
   day: { flex: 1.1, minWidth: 44 },
-  dayLarge: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: space.sm },
-  // The figures: transparent to the row's own layout beside the day, a row of their own under it.
-  inline: { display: 'contents' },
-  figures: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  line: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   risk: { alignItems: 'flex-end' },
   number: { textAlign: 'right' },
   track: { flex: 1, height: 5, borderRadius: radius.round, minWidth: 40 },

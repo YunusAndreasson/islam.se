@@ -3,6 +3,7 @@
 // statement about the world that is simply false.
 import { describe, expect, it } from '@jest/globals';
 
+import { nextPhases } from './ephemeris';
 import { firstVisibleEvening, hilalEvening } from './hilal';
 
 const STOCKHOLM = { latitude: 59.3293, longitude: 18.0686 };
@@ -68,7 +69,7 @@ describe('firstVisibleEvening', () => {
   });
 
   it('dates the evening it actually evaluated, not the day its own walk started on', () => {
-    // THE BUG THIS EXISTS FOR. The walk steps 24 hours at a time from the CONJUNCTION, which
+    // THE BUG THIS EXISTS FOR. The walk starts from the CONJUNCTION, which
     // is an instant, not a civil midnight. When the conjunction falls after sunset — about
     // half of all lunations — the probe lands on one civil day and the sunset it finds
     // belongs to the next, so the readout sent the reader out a day early, with the right
@@ -80,6 +81,32 @@ describe('firstVisibleEvening', () => {
       found.evening.bestTime.toISOString().slice(0, 10),
     );
     expect(found.day.getTime()).toBe(found.evening.sunset.getTime());
+  });
+
+  it('finds the next sunset when the conjunction falls just after one', () => {
+    // THE BUG THIS EXISTS FOR. From January to June each sunset is later than the last, so the
+    // 24 hours after one can hold none, and that was read as midnight sun: in Skövde on the
+    // eve of Ramaḍān 1449, and in Karlshamn at 56°N in June.
+    for (const [place, newMoon, day, band] of [
+      [{ latitude: 58.39118, longitude: 13.84506 }, '2028-01-26T15:13:10Z', '2028-01-27', 'optical'],
+      [{ latitude: 56.1706, longitude: 14.8619 }, '2027-06-04T19:40:30Z', '2027-06-05', 'naked'],
+    ] as const) {
+      const found = firstVisibleEvening(place, utc(newMoon));
+      expect(found?.day.toISOString().slice(0, 10)).toBe(day);
+      expect(found?.evening).toMatchObject({ kind: 'evaluated', verdict: { band } });
+    }
+  });
+
+  it('never tells a reader south of the polar circle that the sun has stopped', () => {
+    // Null is fine: no evening within the week qualified. A polar state is not.
+    for (let at = utc('2027-01-01T00:00:00Z'); at < utc('2030-01-01T00:00:00Z');) {
+      const newMoon = nextPhases(at).newMoon!;
+      for (const latitude of [55.6, 59.33, 64.75]) {
+        const kind = firstVisibleEvening({ latitude, longitude: 14 }, newMoon)?.evening.kind;
+        expect([undefined, 'evaluated', 'moonStaysUp']).toContain(kind);
+      }
+      at = new Date(newMoon.getTime() + 86_400_000);
+    }
   });
 
   it('refuses to call a Moon that lingers half the night a crescent evening', () => {

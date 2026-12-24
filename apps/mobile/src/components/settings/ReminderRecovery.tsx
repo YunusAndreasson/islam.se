@@ -9,7 +9,7 @@ import { recoveryVisit } from '@/lib/analytics/return-setup';
 import { useLocation } from '@/lib/location/context';
 import { claimReminderRecovery } from '@/lib/notification-hint';
 import { useSettings } from '@/lib/settings/context';
-import { openNotificationSettings } from '@/lib/system-settings';
+import { openNotificationSettings, openNotificationSettingsLabel, systemNotifications } from '@/lib/system-settings';
 import { useColors } from '@/theme/useColors';
 import { radius, space, type } from '@/theme/tokens';
 import { widgetSnapshot } from '@/widget/placement';
@@ -49,12 +49,12 @@ export function ReminderRecovery({ blocked, now }: { blocked: boolean; now: numb
   if (!offer && !blocked) return null;
   return <>
     <View style={{ backgroundColor: c.surface, borderRadius: radius.md, padding: space.lg, gap: space.sm, alignItems: 'flex-start' }}>
-      {offer && !blocked && !askable && <Text style={[type.body, { color: c.inkMuted }]}>Tillåt notiser i Inställningar.</Text>}
+      {offer && !blocked && !askable && <Text style={[type.body, { color: c.inkMuted }]}>{systemNotifications()} är avstängda för islam.se.</Text>}
       {offer && askable && <FirstRunButton label="Välj påminnelser" onPress={() => setPreview(true)} />}
-      {(blocked || (offer && !askable)) && <FirstRunButton label="Öppna appinställningar" trailingIcon="externalLink" onPress={openNotificationSettings} />}
+      {(blocked || (offer && !askable)) && <FirstRunButton label={openNotificationSettingsLabel()} trailingIcon="externalLink" onPress={openNotificationSettings} />}
     </View>
     {preview && <ReminderPreview source="settings_recovery" initial={settings.notifications.prayers} placeKey="" now={now}
-      occasion="later" onClose={() => setPreview(false)} onMethod={() => { setPreview(false); router.push('/berakning'); }}
+      occasion="later" onClose={() => setPreview(false)} onMethod={() => { setPreview(false); router.navigate('/berakning'); }}
       onAnswer={() => { setOffer(false); setPreview(false); }} />}
   </>;
 }

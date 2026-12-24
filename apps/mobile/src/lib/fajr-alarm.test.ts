@@ -2,6 +2,7 @@ import { expect, it, jest } from '@jest/globals';
 import { alarmPlan, type AlarmBridge, reconcileAlarms, upcomingFajr, syncFajrAlarms } from './fajr-alarm';
 import { at, first } from '@/test-utils/at';
 import { nextAlertAt } from './notifications';
+import { formatTime } from './prayer-times';
 import { DEFAULT_SETTINGS } from './settings/types';
 
 const coords = { latitude: 59.3293, longitude: 18.0686 };
@@ -12,12 +13,18 @@ const plan = alarmPlan(days, daily, now);
 
 function bridge() {
   const alarms = new Map<string, number>();
-  const api: AlarmBridge = {
+  const titles = new Map<string, string>();
+  const api: AlarmBridge & { titles: Map<string, string> } = {
+    titles,
     supported: true,
     authorize: jest.fn(async () => true),
     snapshot: async () => ({ permission: 'authorized', alarms: [...alarms].map(([id, at]) => ({ id, at })) }),
-    schedule: jest.fn(async (id: string, at: number) => { alarms.set(id, at); return 'scheduled' as const; }),
-    cancel: jest.fn(async (id: string) => { alarms.delete(id); }),
+    schedule: jest.fn(async (id: string, at: number, title: string) => {
+      alarms.set(id, at);
+      titles.set(id, title);
+      return 'scheduled' as const;
+    }),
+    cancel: jest.fn(async (id: string) => { alarms.delete(id); titles.delete(id); }),
     addListener: () => ({ remove() {} }),
   };
   return api;
@@ -43,6 +50,58 @@ it('applies one exception without changing the following day, including leads ac
   expect(alarmPlan([], daily, now)).toEqual([]);
 });
 
+// The full-screen alarm said only »Fajr« up to an hour before Fajr.
+it('an early alarm names the time of Fajr, and one at Fajr reads like the reminder', async () => {
+  const early = bridge();
+  await reconcileAlarms(early, plan.slice(0, 1));
+  expect([...early.titles.values()]).toEqual(['Fajr ' + formatTime(new Date(first(plan).fajr))]);
+  const onTime = bridge();
+  await reconcileAlarms(onTime, alarmPlan(days, { ...daily, lead: 0 }, now).slice(0, 1));
+  expect([...onTime.titles.values()]).toEqual(['Dags för Fajr']);
+});
+
+it('a new lead with the same ringing time replaces the title without a silent morning', async () => {
+  const api = bridge();
+  const original = first(plan);
+  await reconcileAlarms(api, [original]);
+  // Fajr moves ten minutes later and the lead grows as much: the phone rings at the same moment.
+  const moved = first(alarmPlan([{ day: original.day, fajr: original.fajr + 600000 }], { ...daily, lead: 20 }, now));
+  expect(moved.at).toBe(original.at);
+  const cancel = api.cancel;
+  const armedAtCancel: number[] = [];
+  api.cancel = async id => { armedAtCancel.push((await api.snapshot()).alarms.length); await cancel(id); };
+  expect((await reconcileAlarms(api, [moved])).confirmed).toEqual([moved]);
+  expect(armedAtCancel).toEqual([2]);
+  expect([...api.titles.values()]).toEqual(['Fajr ' + formatTime(new Date(moved.fajr))]);
+  expect((await api.snapshot()).alarms).toHaveLength(1);
+});
+
+it('retitles an early alarm set before alarms had titles, and leaves one at Fajr alone', async () => {
+  const untitled = (row: typeof plan[number]) => row.id.slice(0, 24) + '0000' + row.id.slice(-8);
+  const early = bridge();
+  await early.schedule(untitled(first(plan)), first(plan).at, 'Fajr');
+  await reconcileAlarms(early, plan.slice(0, 1));
+  expect([...early.titles.values()]).toEqual(['Fajr ' + formatTime(new Date(first(plan).fajr))]);
+  await reconcileAlarms(early, plan.slice(0, 1));
+  expect(early.schedule).toHaveBeenCalledTimes(2);
+
+  const onTime = first(alarmPlan(days, { ...daily, lead: 0 }, now));
+  const api = bridge();
+  await api.schedule(untitled(onTime), onTime.at, 'Fajr');
+  expect((await reconcileAlarms(api, [onTime])).confirmed).toEqual([onTime]);
+  expect(api.schedule).toHaveBeenCalledTimes(1);
+});
+
+it('clears every predecessor of a morning, also when an interrupted change left one behind', async () => {
+  const api = bridge();
+  const row = first(plan);
+  const id = (named: string, slot = '0000') => `fa170001-${slot}-4000-8000-${named}${row.id.slice(-8)}`;
+  await api.schedule(id('0401'), row.at - 60000, 'Fajr 04:01');
+  await api.schedule(id('0402', '0001'), row.at - 120000, 'Fajr 04:02');
+  expect(await reconcileAlarms(api, [row])).toMatchObject({ confirmed: [row], remaining: [], issue: null });
+  expect((await api.snapshot()).alarms).toEqual([{ id: row.id, at: row.at }]);
+});
+
 it('only changes mismatches and never prompts during reconciliation', async () => {
   const api = bridge();
   expect((await reconcileAlarms(api, plan)).confirmed).toEqual(plan);
@@ -58,7 +117,7 @@ it('only changes mismatches and never prompts during reconciliation', async () =
 it('reports only verified alarms on capacity errors, silent rejection and permission loss', async () => {
   const api = bridge();
   const schedule = api.schedule;
-  api.schedule = (id, epoch) => id === at(plan, 1).id ? Promise.reject(new Error('limit')) : schedule(id, epoch);
+  api.schedule = (id, epoch, title) => id === at(plan, 1).id ? Promise.reject(new Error('limit')) : schedule(id, epoch, title);
   expect(await reconcileAlarms(api, plan)).toMatchObject({ issue: 'limited', confirmed: plan.slice(0, 1) });
   const missing = bridge();
   missing.schedule = async () => 'scheduled';
@@ -133,7 +192,7 @@ it('restores tomorrow at capacity by yielding only the farthest scheduled mornin
   const api = bridge();
   await reconcileAlarms(api, plan.slice(1, 4));
   const schedule = api.schedule;
-  api.schedule = async (id, epoch) => (await api.snapshot()).alarms.length >= 3 ? 'full' : schedule(id, epoch);
+  api.schedule = async (id, epoch, title) => (await api.snapshot()).alarms.length >= 3 ? 'full' : schedule(id, epoch, title);
   expect(await reconcileAlarms(api, plan)).toMatchObject({ issue: 'limited', confirmed: plan.slice(0, 3) });
   expect(api.cancel).toHaveBeenCalledTimes(1);
   expect(api.cancel).toHaveBeenCalledWith(at(plan, 3).id);
@@ -143,9 +202,10 @@ it('restores the released slot if iOS rejects the priority alarm', async () => {
   const api = bridge();
   await reconcileAlarms(api, plan.slice(1, 3));
   const schedule = api.schedule;
-  api.schedule = async (id, epoch) => (await api.snapshot()).alarms.length >= 2 ? 'full'
-    : id === first(plan).id ? 'expired' : schedule(id, epoch);
+  api.schedule = async (id, epoch, title) => (await api.snapshot()).alarms.length >= 2 ? 'full'
+    : id === first(plan).id ? 'expired' : schedule(id, epoch, title);
   expect(await reconcileAlarms(api, plan)).toMatchObject({ issue: 'failed', confirmed: plan.slice(1, 3) });
+  expect(api.titles.get(at(plan, 2).id)).toBe('Fajr ' + formatTime(new Date(at(plan, 2).fajr)));
 });
 
 it('does not rearm a completed one-off after Fajr moves ten minutes later', async () => {

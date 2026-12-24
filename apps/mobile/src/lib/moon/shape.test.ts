@@ -8,6 +8,7 @@ import * as fc from 'fast-check';
 
 import {
   crescentGeometry,
+  ringNumbers,
   skyReach,
   SKY_REACH_INNER,
   SKY_REACH_OUTER,
@@ -95,5 +96,30 @@ describe('skyReach — the altitude cue has to actually move', () => {
     expect(skyReach(-30)).toBe(SKY_REACH_OUTER);
     expect(skyReach(SKY_SCALE_TOP_DEG)).toBeCloseTo(SKY_REACH_INNER, 10);
     expect(skyReach(89)).toBe(SKY_REACH_INNER);
+  });
+});
+
+describe('ringNumbers — the month ring is readable at every text size', () => {
+  const days = (...args: Parameters<typeof ringNumbers>) => [...ringNumbers(...args)].sort((a, b) => a - b);
+
+  it('numbers the passed days, today and the last day where there is room', () => {
+    expect(days(30, 4, 318, 1)).toEqual([1, 2, 3, 4, 30]);
+    // A small phone's dial.
+    expect(days(29, 3, 232, 1)).toEqual([1, 2, 3, 29]);
+  });
+
+  it('keeps today and the last day only, where the numbers would run together', () => {
+    expect(days(30, 13, 220, 1.5)).toEqual([13, 30]);
+    expect(days(30, 13, 220, 2)).toEqual([13, 30]);
+  });
+
+  it('lets the last day give way to a today beside it, also across the first of the month', () => {
+    expect(days(30, 29, 318, 1)).not.toContain(30);
+    expect(days(30, 28, 220, 1.5)).toEqual([28]);
+    expect(days(30, 1, 220, 1.5)).toEqual([1]);
+  });
+
+  it('numbers only the last day of a month the reader is not in', () => {
+    expect(days(29, null, 318, 1)).toEqual([29]);
   });
 });

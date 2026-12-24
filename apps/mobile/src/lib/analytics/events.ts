@@ -79,8 +79,9 @@ export const ANALYTICS_EVENTS = {
    *  card was showing when it was closed). */
   PERMISSION_CARD_CLOSED: 'Permission Card Closed',
   /** A prayer reminder was tapped. `prayer` is the alert's slot (fajr…isha, sunrise,
-   *  lastThird), `action` tap|button, `cold` whether the tap started the app. Delivered
-   *  alerts that nobody taps send nothing. */
+   *  lastThird), `action` tap|qibla|button (`button` is »Visa bönetider« in builds that had
+   *  it), `cold` whether the tap started the app. Delivered alerts that nobody taps send
+   *  nothing. */
   NOTIFICATION_OPENED: 'Notification Opened',
   /** The home-screen widget opened the app. `cold` whether it started it. */
   WIDGET_OPENED: 'Widget Opened',
@@ -110,7 +111,7 @@ export type PermissionKind = 'location' | 'notifications';
 /** Where in the app a permission was asked for, or a setting changed. */
 export type PermissionSource = 'intro' | 'map_card' | 'settings' | 'qibla' | 'first_reading' | 'settings_recovery';
 
-/** Where a location was set from. `dock` is the dock's "Välj plats" while the app is on the
+/** Where a location was set from. `dock` is the dock's "Välj ort" while the app is on the
  *  Stockholm fallback. */
 export type LocationContext = 'intro' | 'map_card' | 'dock' | 'settings';
 
@@ -181,7 +182,7 @@ export type EventPayloads = {
   [ANALYTICS_EVENTS.PERMISSION_RESULT]: PermissionPromptProperties & { granted: boolean; prompted: boolean };
   [ANALYTICS_EVENTS.PERMISSION_CARD_SHOWN]: { permission: PermissionKind; showing: number };
   [ANALYTICS_EVENTS.PERMISSION_CARD_CLOSED]: { permission: PermissionKind; state: 'ask' | 'granted' | 'denied' | 'error' };
-  [ANALYTICS_EVENTS.NOTIFICATION_OPENED]: { prayer: PrayerKey | 'lastThird' | 'other'; action: 'tap' | 'button' | 'other'; cold: boolean };
+  [ANALYTICS_EVENTS.NOTIFICATION_OPENED]: { prayer: PrayerKey | 'lastThird' | 'other'; action: 'tap' | 'qibla' | 'button' | 'other'; cold: boolean };
   [ANALYTICS_EVENTS.WIDGET_OPENED]: { cold: boolean };
   [ANALYTICS_EVENTS.REMINDERS_TOGGLED]: { enabled: boolean; source: Exclude<PermissionSource, 'qibla'> };
   [ANALYTICS_EVENTS.NOTIFICATION_SETTINGS_CHANGED]: NotificationSettingChange;

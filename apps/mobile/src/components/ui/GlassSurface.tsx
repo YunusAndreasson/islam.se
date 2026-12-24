@@ -30,6 +30,7 @@ import {
 } from 'expo-glass-effect';
 import { BlurView, BlurTargetView } from 'expo-blur';
 import Animated from 'react-native-reanimated';
+import { DOCK_TINT_OPACITY } from '@/lib/solar/palette';
 import { useSkyGlass } from '@/theme/skyChrome';
 import {
   createContext,
@@ -126,6 +127,12 @@ function useReduceTransparency(): boolean {
 // Keep the sky subscription at the paint layer. A time scrub changes this
 // colour frequently, while the blur, icons, gestures and sensors stay put.
 export const SKY_TINT = 'sky';
+
+/** The tint's opacity on glass that rests over the map: the closed dock and the nav discs.
+ *  Android's blur cannot see the map, which MapLibre draws on a surface of its own, outside
+ *  the view tree that BlurTargetView records. The town names under the dock therefore came
+ *  through sharp, among its own words, so there the tint has to do the blur's work. */
+export const RESTING_TINT = Platform.OS === 'android' ? 0.95 : DOCK_TINT_OPACITY.collapsed;
 
 function SkyTint({ borderRadius, tintStyle }: Pick<Props, 'borderRadius' | 'tintStyle'>) {
   const { surface } = useSkyGlass();

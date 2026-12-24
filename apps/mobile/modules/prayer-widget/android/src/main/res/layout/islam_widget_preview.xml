@@ -1,12 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget as the picker shows it before the app has been opened, and below Android 15. From
+     15 on PrayerWidgetUpdates.showInPicker replaces it with the reader's own times. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@android:id/background" android:layout_width="match_parent"
-    android:layout_height="match_parent" android:background="@drawable/islam_widget_sunset"
-    android:gravity="center_vertical" android:orientation="vertical" android:padding="14dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:drawableEnd="@drawable/islam_widget_preview_horizon" android:gravity="center_vertical" android:text="@string/widget_sample" android:textSize="17sp" android:textColor="#ffcf7e" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium" android:text="@string/widget_time"
-        android:textSize="32sp" android:textColor="#fff4e0" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/islam_widget_name" android:textSize="12sp" android:textColor="#ffe7cc" />
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/islam_widget_preview_sky"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="10dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_sample_city"
+        android:textColor="@color/islam_widget_ink"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/widget_sample"
+            android:textColor="@color/islam_widget_ink"
+            android:textSize="17sp" />
+
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="4dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/islam_widget_preview_horizon" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_time"
+        android:textColor="@color/islam_widget_ink"
+        android:textSize="32sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="17dp"
+        android:layout_marginTop="2dp"
+        android:autoSizeMaxTextSize="13sp"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeTextType="uniform"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_sample_then"
+        android:textColor="@color/islam_widget_muted" />
 </LinearLayout>

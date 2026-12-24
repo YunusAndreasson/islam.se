@@ -4,8 +4,10 @@
 // and UI-free so the compass screen and its tests can both call it.
 import { Coordinates, Qibla } from 'adhan';
 
+import { AIM_ALIGN_TOL, normalizeHeading, shortestTurn } from './aim';
 import { haversineKm, isValidLatLng, lonLatOf, type LonLat } from './coordinates';
 import type { LatLng } from './prayer-times';
+import { solarParams, sunPositionDeg } from './solar/sun';
 
 /** The Kaaba, Mecca. */
 export const KAABA: LatLng = { latitude: 21.4225, longitude: 39.8262 };
@@ -98,6 +100,36 @@ export function greatCirclePoints(from: LatLng, to: LatLng, samples: number): Lo
     out.push([deg(Math.atan2(y, x)), deg(Math.atan2(z, Math.hypot(x, y)))]);
   }
   return out;
+}
+
+/** Lower than this the Sun is behind houses and trees; higher, it no longer marks a direction
+ *  one can face. The upper limit leaves out nothing in Sweden (58° at most, in Skåne). */
+const SUN_LOW = 4;
+const SUN_HIGH = 60;
+
+/** Where the qibla lies from the Sun, in words, for a phone without a compass: the Sun is then
+ *  the one direction the reader can see. Null while it is too low or too high to go by. */
+export function qiblaBySun(coords: LatLng, at: Date): string | null {
+  const { altDeg, haDeg } = sunPositionDeg(coords.latitude, coords.longitude, at);
+  if (altDeg < SUN_LOW || altDeg > SUN_HIGH) return null;
+  const lat = rad(coords.latitude);
+  const ha = rad(haDeg);
+  // From south, positive through the afternoon. atan2 keeps morning and afternoon apart, and
+  // a summer Sun north of east or west, where an arcsine or arccosine would fold them together.
+  const fromSouth = deg(
+    Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(solarParams(at).declRad) * Math.cos(lat)),
+  );
+  const sun = normalizeHeading(fromSouth + 180);
+  const bearing = qiblaBearing(coords);
+  const fromSun = shortestTurn(sun, bearing);
+  // Past a right angle the reader's own shadow is the nearer mark.
+  const bySun = Math.abs(fromSun) <= 90;
+  const off = bySun ? fromSun : shortestTurn(normalizeHeading(sun + 180), bearing);
+  const degrees = Math.round(Math.abs(off));
+  if (degrees <= AIM_ALIGN_TOL) {
+    return bySun ? 'Just nu står solen i qiblas riktning.' : 'Just nu faller din skugga mot qibla.';
+  }
+  return `Just nu ligger qibla ${degrees} grader till ${off > 0 ? 'höger' : 'vänster'} om ${bySun ? 'solen' : 'din skugga'}.`;
 }
 
 /** A distance formatted for Swedish display: "412 km" / "4 102 km" (thin-space groups). */

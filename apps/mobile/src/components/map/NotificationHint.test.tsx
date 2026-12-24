@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { PermissionStatus } from 'expo-modules-core';
 import * as Notifications from 'expo-notifications';
-import { Text } from 'react-native';
+import { AppState, type AppStateStatus, Text } from 'react-native';
 
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { useNotificationPermission } from '@/lib/notifications-permission';
@@ -32,6 +32,8 @@ function undetermined(): Awaited<ReturnType<typeof Notifications.getPermissionsA
     expires: 'never',
   };
 }
+
+const appStateListener = jest.spyOn(AppState, 'addEventListener');
 
 async function renderHint(overrides: Partial<Parameters<typeof NotificationHint>[0]> = {}) {
   const props = { top: 68, onEnable: jest.fn(), onClose: jest.fn(), ...overrides };
@@ -103,11 +105,35 @@ describe('NotificationHint', () => {
       await fireEvent.press(screen.getByText('Slå på påminnelser'));
     });
 
-    await waitFor(() => expect(screen.getByText(/Notiser är blockerade/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/så inga påminnelser kommer fram/)).toBeTruthy());
     // A refusal offers recovery but must leave the master off.
     expect(onEnable).not.toHaveBeenCalled();
     // The card does NOT retire itself on a refusal — the user closes it when ready.
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  // The reader has done what the card asked. It must neither go on saying they are off, nor
+  // switch on something they have not pressed in this app.
+  it('offers the button again when the reader allows notifications in the settings', async () => {
+    requestPermissionsMock.mockResolvedValue({
+      granted: false, canAskAgain: false, status: PermissionStatus.DENIED, expires: 'never',
+    });
+    const { onEnable, onClose } = await renderHint();
+    await act(async () => { await fireEvent.press(screen.getByText('Slå på påminnelser')); });
+    await waitFor(() => expect(screen.getByText(/så inga påminnelser kommer fram/)).toBeTruthy());
+
+    getPermissionsMock.mockResolvedValue({
+      ios: { status: Notifications.IosAuthorizationStatus.AUTHORIZED } as NonNullable<Notifications.NotificationPermissionsStatus['ios']>,
+      granted: true, canAskAgain: false, status: PermissionStatus.GRANTED, expires: 'never',
+    });
+    const listeners = appStateListener.mock.calls.map(([, listener]) => listener);
+    await act(async () => { for (const listener of listeners) (listener as (state: AppStateStatus) => void)('active'); });
+
+    expect(screen.queryByText(/så inga påminnelser kommer fram/)).toBeNull();
+    expect(onEnable).not.toHaveBeenCalled();
+    await act(async () => { await fireEvent.press(screen.getByText('Slå på påminnelser')); });
+    expect(onEnable).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
   it('marks the hint resolved so it is never offered again', async () => {

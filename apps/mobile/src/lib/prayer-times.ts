@@ -133,6 +133,8 @@ export function computePrayerTimes(
  *    minutes past Sunrise right at the edge of the rule's own validity (see
  *    `polar-boundary.test.ts`, which pins the map's midnight-sun line to exactly where adhan's
  *    raw Sunrise goes NaN). It is checked against Sunrise and never the other way round.
+ *    By the printed minute: the rule leaves Fajr some milliseconds past a whole minute that
+ *    Sunrise stands on exactly, and that is the same time, not a contradiction.
  *  • **ʿAṣr** is the one slot found by a SHADOW-RATIO search, and in polar winter the sun never
  *    climbs enough for the ratio to occur, so the search falls through and wanders.
  *  • **ʿIshāʾ** rides the twilight rule like Fajr, so Maghrib bounds it, not the reverse.
@@ -176,7 +178,8 @@ function enforceChronologicalOrder(times: PrayerTimes): PrayerTimes {
   if (Number.isNaN(sunrise) || sunrise > dhuhr) sunrise = blank('sunrise');
   const dawnBound = Number.isNaN(sunrise) ? dhuhr : sunrise;
   const fajr = times.fajr.getTime();
-  if (Number.isNaN(fajr) || fajr > dawnBound) blank('fajr');
+  if (Number.isNaN(fajr) || Math.floor(fajr / 60_000) > Math.floor(dawnBound / 60_000)) blank('fajr');
+  else if (fajr > dawnBound) times.fajr = new Date(dawnBound);
 
   // Evening: Maghrib after Ẓuhr, then ʿIshāʾ after Maghrib — or, with no sunset, after Ẓuhr.
   let maghrib = times.maghrib.getTime();

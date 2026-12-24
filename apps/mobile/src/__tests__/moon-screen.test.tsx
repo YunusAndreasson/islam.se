@@ -8,7 +8,7 @@ import { useKeepAwake } from 'expo-keep-awake';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useEffect, type ReactElement, type ReactNode } from 'react';
-import { BackHandler, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, BackHandler, useWindowDimensions } from 'react-native';
 
 import { TurnArc, TurnReadout } from '@/components/ui/TurnGuide';
 import { allOfType, oneOfType } from '@/test-utils/rendered';
@@ -200,16 +200,16 @@ describe('Månen', () => {
     await renderSettled(withProviders(<Manen />));
 
     // A conjunction a fortnight out is not news, and does not get a permanent row.
-    expect(screen.queryByText(/^Nästa: (fullmåne|nymåne)/)).toBeNull();
+    expect(screen.queryByText(/^(Fullmåne|Nymåne) \d+/)).toBeNull();
 
     await act(async () => {
       await fireEvent.press(screen.getByRole('button', { name: 'Månens detaljer' }));
     });
 
-    await waitFor(() => expect(screen.getByText(/^Nästa: (fullmåne|nymåne)/)).toBeTruthy());
-    expect(screen.getByText('I natt')).toBeTruthy();
-    expect(screen.getByText('Nymåne')).toBeTruthy();
-    expect(screen.getByText('Förmörkelser')).toBeTruthy();
+    await waitFor(() => expect(screen.getByText(/^(Fullmåne|Nymåne) \d+/)).toBeTruthy());
+    for (const heading of ['Månens detaljer', 'I dag', 'Nymånen', 'Kommande', 'Månförmörkelse']) {
+      expect(screen.getByRole('header', { name: heading })).toBeTruthy();
+    }
     expect(screen.queryByLabelText('Stäng')).toBeNull();
     expect(screen.queryByRole('radio', { name: 'På himlen' })).toBeNull();
     // The two most opaque numbers on the screen — a percentage nobody acts on and an age in
@@ -225,13 +225,14 @@ describe('Månen', () => {
     await act(async () => {
       await fireEvent.press(screen.getByRole('button', { name: 'Stäng månens detaljer' }));
     });
-    await waitFor(() => expect(screen.queryByText(/^Nästa: (fullmåne|nymåne)/)).toBeNull());
+    await waitFor(() => expect(screen.queryByText(/^(Fullmåne|Nymåne) \d+/)).toBeNull());
   });
 
   it.each([
     { open: /^Månens detaljer$/, close: 'Stäng månens detaljer' },
   ])('closes $close with Android back and restores the screen beneath it', async ({ open, close }) => {
     const listen = jest.spyOn(BackHandler, 'addEventListener');
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     try {
       await renderSettled(withProviders(<Manen />));
       await fireEvent.press(screen.getByRole('button', { name: open }));
@@ -242,8 +243,12 @@ describe('Månen', () => {
       await act(async () => { expect(handler?.({ type: 'hardwareBackPress', timeStamp: Date.now() })).toBe(true); });
       expect(screen.queryByRole('button', { name: close })).toBeNull();
       expect(screen.getByLabelText('Stäng')).toBeTruthy();
+      // A screen reader goes back to the button it came from, not to the top of the screen.
+      focus.mockClear();
+      await waitFor(() => expect(focus).toHaveBeenCalledTimes(1));
     } finally {
       listen.mockRestore();
+      focus.mockRestore();
     }
   });
 
@@ -252,14 +257,33 @@ describe('Månen', () => {
     // is. A regression that dropped the window would leave this the same screen minus its
     // whole reason for existing, and nothing else here would notice.
     await renderSettled(withProviders(<Manen />));
-    // 1 Ramaḍān: the boundary is behind us, so the honest line is the evening the crescent
-    // already in the sky first became visible here — the checkable form of "has the calendar
-    // drifted", and the thing to hold the mosque's announcement against.
-    expect(screen.getByText(/Nymåne syntes/)).toBeTruthy();
+    // 1 Ramaḍān by the calendar, and the crescent's own evening is TONIGHT: at three in the
+    // afternoon the honest line is a forecast, whichever side of the month's edge we are on.
+    expect(screen.getByText(/^Nymånen bör synas 18 feb\. · bäst \d\d:\d\d · \d+ min efter solnedgången\.$/)).toBeTruthy();
     // A new-moon edge can also have a moonrise row. Keep only the primary crescent message on
     // the screen so the dial and date remain the focus; the complete list is in Almanacka.
     expect(screen.queryByText(/^(Upp|Ner) \d\d:\d\d/)).toBeNull();
     expect(screen.getByText('Månens detaljer')).toBeTruthy();
+  });
+
+  it('turns the crescent line into the past once the Moon has set, without claiming a sighting', async () => {
+    jest.setSystemTime(Date.UTC(2026, 1, 18, 22));
+    await renderSettled(withProviders(<Manen />));
+    expect(screen.getByText(/^Nymånen kunde ses först 18 feb\. · /)).toBeTruthy();
+    expect(screen.queryByText(/syntes/)).toBeNull();
+  });
+
+  it('shows the crescent before the advice to adjust the Hijri date', async () => {
+    // 9 March 2027 for a reader who follows a mosque one day behind: 29 Ramaḍān, and the full
+    // moon by that date is far enough off for the calendar row to be there as well.
+    jest.setSystemTime(Date.UTC(2027, 2, 9, 12));
+    await AsyncStorage.setItem('prayerSettings:v1', JSON.stringify({ hijriOffset: -1 }));
+    await renderSettled(withProviders(<Manen />));
+    await waitFor(() => expect(screen.getByText(/29 Ramaḍān/)).toBeTruthy());
+    expect(screen.getByText(/^Nymånen bör synas 9 mars · bäst 18:24/)).toBeTruthy();
+    expect(screen.queryByText(/Justera Hijri-datum/)).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Månens detaljer' }));
+    expect(screen.getByText(/Justera Hijri-datum/)).toBeTruthy();
   });
 
   it('opens the prayer dock calendar instead of a separate Hijri calendar', async () => {
@@ -429,7 +453,7 @@ describe('Månen', () => {
     await renderSettled(withProviders(<Manen />));
 
     await waitFor(() =>
-      expect(screen.getByLabelText(/Ingen plats vald/)).toBeTruthy(),
+      expect(screen.getByRole('button', { name: 'Välj ort' }).props.accessibilityHint).toBe('Tiderna gäller Stockholm tills du väljer.'),
     );
     expect(router.push).not.toHaveBeenCalled();
   });

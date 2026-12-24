@@ -135,7 +135,7 @@ it('opens the calculation method from the line and keeps the run pending', async
   await open();
   await choose(/^Malmö,/);
   await tap(/^Beräkningsmetod:/);
-  expect(router.push).toHaveBeenCalledWith('/berakning');
+  expect(router.navigate).toHaveBeenCalledWith('/berakning');
   expect((await loadIntro()).status).toBe('pending');
 });
 
@@ -157,7 +157,7 @@ it('asks for notifications only on the reader\'s tap, once, and goes on after a 
   expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
 
   // No second ask: the beat says where the switch is and lets the reader go on.
-  expect(await screen.findByLabelText('Öppna notisinställningar')).toBeTruthy();
+  expect(await screen.findByLabelText('Öppna telefonens inställningar')).toBeTruthy();
   expect(screen.queryByLabelText('Slå på påminnelser')).toBeNull();
   expect(screen.queryByLabelText('Inte nu')).toBeNull();
   expect((await loadIntro()).status).toBe('pending');

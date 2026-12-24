@@ -1,4 +1,4 @@
-import { afterEach, expect, it, jest } from '@jest/globals';
+import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import * as Expo from 'expo-notifications';
 import { Platform } from 'react-native';
 
@@ -108,7 +108,7 @@ it.each(table)('$os $path with $outcome registrations', async ({ os, path, outco
     expect(queue.armed.size).toBe(os === 'ios' ? 60 : 149);
     await storage.setItem('prayerNotificationIds:v1', JSON.stringify([...queue.armed.keys()]));
   } else expect(await syncPrayerNotifications(from, old)).toBe(true);
-  if (path === 'no Fajr time') expect(queue.armed.size).toBe(22);
+  if (path === 'no Fajr time') expect(queue.armed.size).toBe(24);
   clock.mockReturnValue(later);
   for (const [id, alarm] of queue.armed) if (alarm.at <= later) { queue.records.delete(id); queue.armed.delete(id); }
   const slot = (a: Alarm) => a.date + '/' + a.key;
@@ -220,7 +220,7 @@ it('keeps every native ID and fire time through three unreadable Dhuhr retries a
   expect(queue.armed).toEqual(original);
 });
 
-// At each one-metre move, only the second (post-write) native read rejects.
+// At each move to a new place, only the second (post-write) native read rejects.
 it('arms one request per prayer and date after each of three interrupted GPS readbacks', async () => {
   const queue = await reviewQueue('android');
   expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
@@ -233,12 +233,116 @@ it('arms one request per prayer and date after each of three interrupted GPS rea
       if (++reads === 2) throw new Error('Transient native readback failure');
       return [...queue.records.values()];
     });
-    // Cold Android verification must actually re-arm even when GPS stays in the same place.
     resetSyncStateForTests();
-    expect(await syncPrayerNotifications({ ...malmo, latitude: malmo.latitude + step * 0.00001 }, prefs)).toBe(false);
+    expect(await syncPrayerNotifications({ ...malmo, latitude: malmo.latitude + step * 0.001 }, prefs)).toBe(false);
     expect(reads).toBeGreaterThanOrEqual(2);
     expect(slots()).toEqual(original);
   }
+});
+
+// Every alarm is armed again after a restart, since a force stop loses them without a trace.
+// Reading the whole schedule back after each batch of eight made 20 full reads of it.
+it('an unchanged Android cold start arms every alarm again and reads the schedule once', async () => {
+  const queue = await reviewQueue('android');
+  expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+  const original = new Map(queue.armed);
+  resetSyncStateForTests();
+  const read = jest.mocked(Expo.getAllScheduledNotificationsAsync);
+  const schedule = jest.mocked(Expo.scheduleNotificationAsync);
+  read.mockClear();
+  schedule.mockClear();
+  // GPS drift of a metre is the same place.
+  expect(await syncPrayerNotifications({ ...malmo, latitude: malmo.latitude + 0.00001 }, prefs)).toBe(true);
+  expect(schedule).toHaveBeenCalledTimes(149);
+  expect(read).toHaveBeenCalledTimes(1);
+  expect(queue.armed).toEqual(original);
+  // A changed reminder is still proven, in the batches that hold one.
+  resetSyncStateForTests();
+  read.mockClear();
+  const next = { ...prefs, notifications: { ...prefs.notifications, lead: { ...prefs.notifications.lead, dhuhr: 5 } } };
+  expect(await syncPrayerNotifications(malmo, next)).toBe(true);
+  expect(read.mock.calls.length).toBeGreaterThan(1);
+});
+
+describe('the last reminder iOS holds', () => {
+  const LAST = 'Det här är den sista inställda påminnelsen. Öppna appen så kommer fler.';
+  const bodies = (queue: Awaited<ReturnType<typeof nativeQueue>>) => [...queue.armed.values()]
+    .sort((a, b) => a.at - b.at).map(a => String(queue.records.get(a.id)?.content.body));
+
+  // Twelve days without opening the app, and the reminders just stopped.
+  it('says that it is the last, and no other does', async () => {
+    const queue = await reviewQueue('ios');
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    expect(bodies(queue)).toHaveLength(60);
+    expect(bodies(queue).at(-1)).toMatch(new RegExp(`^Klockan \\d{2}:\\d{2} · slutar \\d{2}:\\d{2}\\. ${LAST}$`));
+    expect(bodies(queue).slice(0, -1).filter(body => body.includes('sista'))).toEqual([]);
+    expect((await verifyPrayerSchedule(malmo, prefs)).alerts).toHaveLength(60);
+  });
+
+  it('becomes an ordinary reminder in place when the schedule is filled up', async () => {
+    const queue = await reviewQueue('ios');
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    const formerLast = [...queue.armed.values()].sort((a, b) => b.at - a.at)[0]!;
+    const tomorrow = Date.parse('2026-11-24T09:41:00+01:00');
+    jest.spyOn(Date, 'now').mockReturnValue(tomorrow);
+    for (const [id, alarm] of queue.armed) if (alarm.at <= tomorrow) { queue.records.delete(id); queue.armed.delete(id); }
+    const cancelled: string[] = [];
+    queue.beforeCancel(id => { if (queue.armed.has(id)) cancelled.push(id); });
+    resetSyncStateForTests();
+    const schedule = jest.mocked(Expo.scheduleNotificationAsync);
+    schedule.mockClear();
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    expect(cancelled).toEqual([]);
+    expect(queue.armed.get(formerLast.id)).toEqual(formerLast);
+    expect(queue.records.get(formerLast.id)?.content.body).toMatch(/^Klockan \d{2}:\d{2} · slutar \d{2}:\d{2}$/);
+    expect(bodies(queue).filter(body => body.includes(LAST))).toEqual([bodies(queue).at(-1)]);
+    // Five new alerts and the former last one; the other 54 are left alone.
+    expect(schedule).toHaveBeenCalledTimes(6);
+    schedule.mockClear();
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    expect(schedule).not.toHaveBeenCalled();
+  });
+
+  it('keeps the reminder, sentence and all, when it cannot be rewritten', async () => {
+    const queue = await reviewQueue('ios');
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    const tomorrow = Date.parse('2026-11-24T09:41:00+01:00');
+    jest.spyOn(Date, 'now').mockReturnValue(tomorrow);
+    for (const [id, alarm] of queue.armed) if (alarm.at <= tomorrow) { queue.records.delete(id); queue.armed.delete(id); }
+    const before = new Map(queue.armed);
+    queue.reject('failure');
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(false);
+    expect(queue.armed).toEqual(before);
+  });
+
+  it('is not needed on Android, which holds a month', async () => {
+    const queue = await reviewQueue('android');
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    expect(bodies(queue).filter(body => body.includes(LAST))).toEqual([]);
+  });
+});
+
+// The line about what follows was added to alerts that were already scheduled. Their IDs stay,
+// so the update rewrites them where they are instead of cancelling and setting them again.
+it.each(['ios', 'android'] as const)('%s adds what follows to installed alerts without ever taking one down', async os => {
+  const queue = await reviewQueue(os);
+  expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+  const current = new Map(queue.records);
+  const armed = new Map(queue.armed);
+  for (const [id, record] of current) queue.records.set(id, { ...record, content: { ...record.content, body: record.content.body!.slice(0, 13) } });
+  const older = new Map(queue.records);
+  const cancelled: string[] = [];
+  queue.beforeCancel(id => { cancelled.push(id); });
+  resetSyncStateForTests();
+  queue.reject('failure');
+  expect(await syncPrayerNotifications(malmo, prefs)).toBe(false);
+  expect(queue.armed).toEqual(armed);
+  if (os === 'ios') expect(queue.records).toEqual(older);
+  queue.reject('success');
+  expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+  expect(queue.armed).toEqual(armed);
+  expect(queue.records).toEqual(current);
+  expect(cancelled).toEqual([]);
 });
 
 // Imported duplicate requests must disappear before readback can credit an occurrence.

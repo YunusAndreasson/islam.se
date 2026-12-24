@@ -9,8 +9,8 @@
 //
 // For most readers that is invisible, because a prayer app is opened daily. For the reader
 // it is not invisible to — someone who relies on the notification precisely BECAUSE they
-// don't open the app — the failure is total and silent: the alerts simply stop, with
-// nothing on screen to say so, which is the one failure this app cannot afford.
+// don't open the app — the failure is total: the alerts simply stop, which is the one failure
+// this app cannot afford. The last one says that it is the last (LAST_REMINDER).
 //
 // So the OS is asked to wake us periodically and re-seed the window. `expo-background-task`
 // is BGTaskScheduler on iOS and WorkManager on Android.

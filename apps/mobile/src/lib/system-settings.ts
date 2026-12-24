@@ -4,44 +4,53 @@ import * as IntentLauncher from 'expo-intent-launcher';
 import * as Notifications from 'expo-notifications';
 import { Linking, Platform } from 'react-native';
 
-/** User-facing name for the OS-owned settings surface. */
-const systemSettingsName = (): string =>
-  Platform.OS === 'ios' ? 'iOS-inställningar' : 'appinställningar';
+import { UNNAMED_PLACE } from './location/resolve';
 
-// Seven places in the app hand the reader over to the OS: the Plats and Notiser sections
-// of Inställningar, the Qibla screen, both map hint cards, and both introduction steps.
-// They render in four different vocabularies (a settings-card row, a card link, an intro
-// link) and should keep doing so — the layout belongs to the surface. What must never
-// drift is the destination and the words: seven copies of `Linking.openSettings()` and
-// seven hand-written `Öppna ${systemSettingsName()}` is seven chances for one of them to
-// say something the others don't.
+// Several places in the app hand the reader over to the OS, in different layouts (a
+// settings-card row, a card link, an intro link). The layout belongs to the surface; the
+// destination and the words belong here, so that no two of them can disagree.
 //
-// The four PLATS hand-offs go to openSystemSettings below; the three NOTISER ones go to
-// openNotificationSettings, which is the same page on iOS and the channel list on Android
-// (see the block at the bottom of this file for why that distinction earns its keep).
+// PLATS goes to openSystemSettings below; NOTISER goes to openNotificationSettings, which is
+// the same page on iOS and the app's own notification page on Android (see the block at the
+// bottom of this file for why that distinction earns its keep).
+
+/** What the system itself calls notifications, in Swedish. An Android reader looks for
+ *  "Aviseringar" and finds no "Notiser" anywhere. */
+export const systemNotifications = (): string =>
+  Platform.OS === 'android' ? 'Aviseringar' : 'Notiser';
+
 /** Open this app's page in the OS settings. Never throws. */
 export const openSystemSettings = (): void => {
   void Linking.openSettings();
 };
 
+/** @param cachedPlace The label of the last known position, if there is one. */
 export const locationDeniedMessage = (cachedPlace?: string): string => {
-  const location = cachedPlace ? `senast kända plats (${cachedPlace})` : 'Stockholm som standard';
-  return `Platsåtkomst nekad – visar ${location}. Tillåt i ${systemSettingsName()}.`;
+  const where = !cachedPlace ? 'Stockholm tills du väljer en ort'
+    : cachedPlace === UNNAMED_PLACE ? 'där du var senast' : `${cachedPlace}, där du var senast`;
+  return `Appen får inte använda din plats. Tiderna gäller ${where}.`;
 };
 
 export const notificationsBlockedMessage = (): string =>
-  `Notiser är blockerade – inga påminnelser kommer fram. Tillåt dem i ${systemSettingsName()}.`;
+  `${systemNotifications()} är avstängda för islam.se, så inga påminnelser kommer fram.`;
 
-/** The visible label on every control that leads there. */
-export const openSystemSettingsLabel = (): string => `Öppna ${systemSettingsName()}`;
+/** The visible label on a control that leads to the app's page. "Telefonens", because on
+ *  Android a bare "appinställningar" reads as this app's own Inställningar. */
+export const openSystemSettingsLabel = (): string => 'Öppna telefonens inställningar';
+
+/** The same for a control that calls openNotificationSettings. */
+export const openNotificationSettingsLabel = (): string =>
+  Platform.OS === 'android' ? 'Öppna aviseringsinställningar' : openSystemSettingsLabel();
 
 /**
  * The spoken label. `reason` names what the reader is going there to allow — "plats",
  * "notiser" — so a screen reader announces the destination AND the purpose, which the
- * visible label leaves to context.
+ * visible label leaves to context. It begins with the visible label, which is what voice
+ * control listens for.
  */
-export const openSystemSettingsA11yLabel = (reason: string): string =>
-  `${openSystemSettingsLabel()} för ${reason}`;
+export const openSystemSettingsA11yLabel = (reason: 'plats' | 'notiser' | 'larm'): string =>
+  reason === 'notiser' && Platform.OS === 'android' ? `${openNotificationSettingsLabel()} för islam.se`
+    : `${openSystemSettingsLabel()} för ${reason}`;
 
 // ── The two destinations that are not "this app's settings page" ─────────────────────────
 //

@@ -25,16 +25,19 @@
 //
 // Failure never loses work: an error keeps everything typed and offers the button again.
 import { useCanGoBack, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AccessibilityInfo,
   ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
+  type TextInstance,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -45,6 +48,7 @@ import { SettingSection } from '@/components/settings/SettingSection';
 import { useCloseRoute } from '@/components/nav/useCloseRoute';
 import { ModalBar, ModalTitle } from '@/components/ui/ModalBar';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { locationLabel, mosqueById } from '@/lib/mosques';
@@ -70,7 +74,7 @@ const COUNTER_FROM = MAX_DESCRIPTION - 400;
 // state the field can be in — a retention promise that blinks out while the value is being
 // typed is not a promise.
 const EMAIL_DISCLOSURE =
-  'Frivilligt. Vi använder den bara om vi behöver fråga om något är oklart, och raderar den när ärendet är hanterat.';
+  'Frivilligt. Vi skriver bara om vi behöver fråga dig något, och raderar adressen när rättelsen är klar.';
 
 type Phase = { state: 'editing'; error?: string } | { state: 'sending' } | { state: 'sent' };
 
@@ -102,27 +106,46 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
 
   // A swipe down, the ✕ or Android Back would otherwise throw away what the reader typed
   // without a word. Only typed text counts: a picked reason is one tap to redo and not worth
-  // a dialog, and nothing is held while a report is sending or once it has been sent.
+  // a dialog. A report on its way is held too, whatever is in it: closed then, a send that
+  // fails has no screen left to say so on.
   // `discarded` turns the guard off in the same render as `repeat()` lets the close through.
-  const unsaved =
-    !discarded && phase.state === 'editing' && (description.trim() !== '' || email.trim() !== '');
+  const sending = phase.state === 'sending';
+  const typed = description.trim() !== '' || email.trim() !== '';
+  const held = !discarded && (sending || (phase.state === 'editing' && typed));
   // A cold deep link can have no route underneath it. Replacing it goes
   // through the same discard confirmation as the close button.
   const canGoBack = useCanGoBack();
-  usePendingBack(unsaved && !canGoBack, close);
-  usePreventRemove(unsaved, ({ repeat }) => {
+  usePendingBack(held && !canGoBack, close);
+  usePreventRemove(held, ({ repeat }) => {
+    const leave = () => {
+      setDiscarded(true);
+      repeat();
+    };
+    if (sending) {
+      Alert.alert('Rättelsen skickas fortfarande', 'Stänger du nu får du inte veta om den kom fram.', [
+        { text: 'Vänta', style: 'cancel' },
+        { text: 'Stäng ändå', style: 'destructive', onPress: leave },
+      ]);
+      return;
+    }
     Alert.alert('Släng rättelsen?', undefined, [
       { text: 'Fortsätt skriva', style: 'cancel' },
-      {
-        text: 'Släng',
-        style: 'destructive',
-        onPress: () => {
-          setDiscarded(true);
-          repeat();
-        },
-      },
+      { text: 'Släng', style: 'destructive', onPress: leave },
     ]);
   });
+
+  useAnnouncement(phase.state === 'editing' ? phase.error : null);
+  // Sending replaces the whole form, the button a screen reader stood on included. Take its
+  // focus to what came instead.
+  const thanks = useRef<TextInstance>(null);
+  const sent = phase.state === 'sent';
+  useEffect(() => {
+    if (!sent) return;
+    const frame = requestAnimationFrame(() => {
+      if (thanks.current) AccessibilityInfo.sendAccessibilityEvent(thanks.current, 'focus');
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [sent]);
 
   // A stale deep link, or a mosque dropped from the dataset between OTA updates. A quiet
   // dead end beats a crash, and the bar still gets the user out.
@@ -138,7 +161,6 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   const check = reason === null ? null : validateReport(reason, description, email);
   const valid = check?.ok === true;
   const pendingField = check?.ok === false ? check.field : null;
-  const sending = phase.state === 'sending';
 
   const submit = async (): Promise<void> => {
     // Two presses can reach the same render before the disabled state commits.
@@ -165,13 +187,13 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
     feedback(hapticWarning);
   };
 
-  if (phase.state === 'sent') {
+  if (sent) {
     return (
       <View style={styles.done}>
         <View style={styles.doneMark}>
           <Icon name="check" size={30} color={c.onAccent} />
         </View>
-        <Text style={styles.doneTitle}>Tack</Text>
+        <Text ref={thanks} accessibilityRole="header" style={styles.doneTitle}>Tack</Text>
         {/* Honest about what happens next: a person reads it, and the map does not
             change today. Promising an instant fix would be a lie the user could check. */}
         <Text style={styles.doneBody}>
@@ -192,14 +214,18 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   return (
     <KeyboardAvoidingView
       style={[styles.flex, column]}
-      // Edge-to-edge Android does not resize this sheet above the IME. Reserve
-      // keyboard space on both platforms so multiline edits remain visible.
+      // Edge-to-edge Android does not resize this sheet above the IME, so its space is
+      // reserved here. Not on iOS: the padding is measured from the top of the screen and
+      // the sheet starts below it, which left the last field partly covered. The scroll
+      // view's own insets know where the sheet stands.
       behavior="padding"
+      enabled={Platform.OS === 'android'}
     >
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
       >
         <ModalTitle>Rapportera fel</ModalTitle>
 
@@ -213,7 +239,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
           </View>
         </SettingSection>
 
-        <SettingSection title="Vad stämmer inte?">
+        <SettingSection title="Vad stämmer inte?" footnote={reason ? undefined : 'Välj ett alternativ för att kunna skicka.'}>
           <OptionGroup
             options={REASONS.map((r) => ({ value: r.value, label: r.label }))}
             value={reason}
@@ -280,6 +306,8 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
             placeholder="namn@exempel.se"
             placeholderTextColor={c.inkFaint}
             keyboardType="email-address"
+            autoComplete="email"
+            textContentType="emailAddress"
             autoCapitalize="none"
             autoCorrect={false}
             inputMode="email"

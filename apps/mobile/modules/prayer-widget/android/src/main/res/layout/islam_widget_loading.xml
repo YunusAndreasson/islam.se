@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- On screen for a moment when the widget is placed, so on the ground it is drawn on. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/islam_widget_sunset"
+    android:background="@drawable/islam_widget_paper"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="10dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:text="@string/islam_widget_name"
-        android:textColor="#fff4e0"
+        android:textColor="@color/islam_widget_ink"
         android:textSize="19sp" />
 
     <TextView
@@ -21,6 +23,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="@string/islam_widget_loading"
-        android:textColor="#ffe7cc"
+        android:textColor="@color/islam_widget_muted"
         android:textSize="13sp" />
 </LinearLayout>

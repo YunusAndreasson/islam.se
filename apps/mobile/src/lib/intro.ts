@@ -7,7 +7,7 @@
 // fact that decides whether it runs.
 //
 // It lives in its OWN storage key rather than as a field on PrayerSettings, for the
-// same reason lib/hints.ts gives: "Återställ appens standard" wipes PrayerSettings
+// same reason lib/hints.ts gives: "Återställ inställningarna" wipes PrayerSettings
 // wholesale, and a factory reset must not drag a first-run wizard back in front of a
 // user who has been using the app for months. (It also keeps the settings-shape drift
 // guards in compute-signature.test.ts untouched.)

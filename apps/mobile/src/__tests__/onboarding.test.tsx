@@ -20,10 +20,11 @@ import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { AppState, type AppStateStatus, BackHandler } from 'react-native';
+import { AccessibilityInfo, AppState, type AppStateStatus, BackHandler, Platform, StyleSheet } from 'react-native';
 
 import Installningar from '@/app/(settings)/installningar';
 import Bonetider from '@/app/bonetider';
+import { WidgetBeat } from '@/components/intro/beats/WidgetBeat';
 import { analytics } from '@/lib/analytics';
 import { readBeat } from '@/lib/first-run-flow';
 import { hapticSelection, hapticSuccess } from '@/lib/haptics';
@@ -220,6 +221,30 @@ describe('the first run', () => {
     expect((await loadIntro()).status).toBe('done');
   });
 
+  // Android cut the g of »Sverige« off at the last line's box.
+  it('leaves room for the letters that reach below the line in its serif titles', async () => {
+    await open();
+    for (const text of ['Bönetider\ni Sverige', 'Välj ort']) {
+      expect(StyleSheet.flatten(title(text).props.style).overflow).toBe('visible');
+    }
+  });
+
+  // iOS has no live regions, so what the last beat already knows has to be said.
+  it('says on iOS that the widget is already in place', async () => {
+    const real = Platform.OS;
+    Platform.OS = 'ios';
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => undefined);
+    try {
+      await render(<WidgetBeat now={Date.now()} placed occasion="later" onDone={jest.fn()} />, {
+        wrapper: ({ children }) => tree(children),
+      });
+      await waitFor(() => expect(say.mock.calls.map(([text]) => text)).toContain('Widgeten finns redan på hemskärmen.'));
+    } finally {
+      say.mockRestore();
+      Platform.OS = real;
+    }
+  });
+
   describe('going back', () => {
     it('hands the Android gesture back to the system on the first beat', async () => {
       await open();
@@ -335,12 +360,24 @@ describe('the first run', () => {
     });
 
     // A fix far from every Swedish town used to silently become the place for the first alarm.
+    // It used to follow the reader into the list, over a search that had not failed.
+    it('leaves the failed fix behind when the reader opens the town list', async () => {
+      jest.mocked(Location.getCurrentPositionAsync).mockRejectedValueOnce(new Error('location services off'));
+      await open();
+      await tap('Använd min plats');
+      expect(await screen.findByText('Det gick inte att hämta din plats.')).toBeTruthy();
+
+      await tap('Sök ort');
+      expect(title('Sök ort')).toBeTruthy();
+      expect(screen.queryByText('Det gick inte att hämta din plats.')).toBeNull();
+    });
+
     it('asks before using a position outside Sweden, and a town chosen instead is the place', async () => {
       fixAt(52.52, 13.405);
       await open();
       await tap('Använd min plats');
       expect(await screen.findByRole('header', { name: 'Använda den här platsen?' })).toBeTruthy();
-      expect(screen.getByText(/Din plats ligger utanför Sverige\./)).toBeTruthy();
+      expect(screen.getByText('Din plats ligger utanför Sverige. 52,52° N, 13,40° O')).toBeTruthy();
       expect((await settings()).locationMode).not.toBe('gps');
 
       await tap('Sök ort');
@@ -459,7 +496,7 @@ describe('the first run', () => {
       await open();
       expect(await screen.findByRole('header', { name: 'Påminnelser' })).toBeTruthy();
       expect(await screen.findByText(/Notiser är avstängda för islam\.se/)).toBeTruthy();
-      expect(screen.getByLabelText('Öppna notisinställningar')).toBeTruthy();
+      expect(screen.getByLabelText('Öppna telefonens inställningar')).toBeTruthy();
       expect(screen.queryByLabelText('Slå på påminnelser')).toBeNull();
       // The one dialog was spent before the process died. Nothing asks again.
       expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
@@ -469,7 +506,7 @@ describe('the first run', () => {
 
     // A trip to the phone's settings can change the permission, but it cannot commit the
     // reminder preference: nothing is switched on behind the reader's back on the way home.
-    it('switches nothing on when the reader allows notifications in Settings after a refusal', async () => {
+    it('offers the reminders again, and switches nothing on, once Settings allow them after a refusal', async () => {
       answerNotifications('denied');
       await toReminders();
       await tap('Slå på påminnelser');
@@ -480,10 +517,27 @@ describe('the first run', () => {
 
       expect((await settings()).notifications?.enabled ?? false).toBe(false);
       expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+      // The refusal used to stand here for good, over a permission already given.
+      expect(screen.queryByText(/Notiser är avstängda/)).toBeNull();
+      await tap('Slå på påminnelser');
+      await waitFor(async () => expect((await settings()).notifications?.enabled).toBe(true));
       // The one dialog stays spent, and the run goes on.
       expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
       await tap('Fortsätt');
       expect(title(/Bönetider på hemskärmen/)).toBeTruthy();
+    });
+
+    it('closes the open list of prayers on the Android gesture before it leaves the beat', async () => {
+      await toReminders();
+      await tap('Alla fem bönerna. Ändra');
+      expect(screen.getAllByRole('switch')).toHaveLength(5);
+
+      expect(await pressAndroidBack()).toBe(true);
+      expect(screen.queryAllByRole('switch')).toHaveLength(0);
+      expect(title('Påminnelser')).toBeTruthy();
+
+      expect(await pressAndroidBack()).toBe(true);
+      expect(screen.queryByRole('header', { name: 'Påminnelser' })).toBeNull();
     });
   });
 

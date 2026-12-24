@@ -69,7 +69,7 @@ describe('the type scale', () => {
     'components/intro/FirstMapTitle.tsx': [32], //   the opening title, in Literata
     'components/intro/WidgetSample.tsx': [22, 38], //    a drawing of the home-screen widget's own numeral
     'components/intro/beats/LineBeat.tsx': [44], //      the prayer's time, the line beat's one display numeral
-    'components/map/PrayerDock.tsx': [11, 12, 13, 15, 16], // the countdown block and the hour ruler (see its styles)
+    'components/map/dock-styles.ts': [11, 12, 15, 16], // the countdown block and the hour ruler (see its styles)
     'components/map/MapMarkersOverlay.tsx': [10, 14], //       labels drawn ON the map, sized as cartography
     'components/ui/chip.ts': [11], //                the one chip label, bold, under `micro` on purpose
   };
@@ -105,7 +105,7 @@ describe('the spacing scale', () => {
     'components/settings/DisclosureGroup.tsx': [14], //     14 + 28 + 14 = the 56 dp header
     'components/settings/NavRow.tsx': [6], //               icon-to-label, optical
     'components/map/MapMarkersOverlay.tsx': [6, 7], //      the prayer pill: a map label chip, tight on purpose
-    'components/map/PrayerDock.tsx': [6], //                the 44 dp row's own padding
+    'components/map/dock-styles.ts': [6], //                the 44 dp row's own padding
   };
 
   it('is written as tokens wherever a gap or padding lands on a step', () => {

@@ -75,12 +75,12 @@ export const FAQ: readonly {
   {
     question: 'Hur räknas bönetiderna ut?',
     answer:
-      'Tiderna beräknas med det öppna biblioteket adhan, som bygger på vedertagna astronomiska metoder. islam.se har inget eget uträkningssystem. Du väljer själv beräkningsmetod (Diyanet är appens standard), madhhab och hur höga breddgrader hanteras under Inställningar.',
+      'Tiderna beräknas med det öppna biblioteket adhan, som bygger på vedertagna astronomiska metoder. islam.se har inget eget uträkningssystem. Under Inställningar → Beräkning väljer du metod (från början Diyanet), rättsskola för ʿAṣr och vad som ska gälla på höga breddgrader.',
   },
   {
     question: 'Stämmer det islamiska datumet?',
     answer:
-      'Datumet följer den aritmetiska Hijri-kalendern, som räknas ut i förväg och alltid ger ett bestämt datum. Det kan därför avvika en dag från officiella besked. Stämmer det inte med din lokala kalender kan du justera det med Hijri-justeringen under Inställningar.',
+      'Datumet följer den aritmetiska Hijri-kalendern, som räknas ut i förväg och alltid ger ett bestämt datum. Det kan därför avvika en dag från officiella besked. Stämmer det inte med din lokala kalender kan du ändra Hijri-datum under Inställningar.',
   },
   {
     question: 'När börjar ramadan och de stora högtiderna?',
@@ -90,12 +90,12 @@ export const FAQ: readonly {
   {
     question: 'Hur fungerar qibla?',
     answer:
-      'Qibla-vyn visar riktningen till Kaba i Mecka från din plats, beräknad som den kortaste vägen längs jordens yta, och anger fågelvägen dit i kilometer. Saknar enheten kompass visas riktningen räknad från norr.',
+      'Kompassen visar riktningen till Kaba i Mecka från din plats, beräknad som den kortaste vägen längs jordens yta, och anger fågelvägen dit i kilometer. Saknar telefonen kompass visas riktningen räknad från norr.',
   },
   {
-    question: 'Vad visar Månen-vyn?',
+    question: 'Vad visar Månen?',
     answer:
-      'Månen visar månens verkliga fas och hur den lutar sett från just din plats, var i den islamiska månaden vi är, samt månuppgång och månnedgång. Beräkningarna kommer från det öppna biblioteket astronomy-engine. Vyn avgör inte när en månad börjar – månaden börjar när nymånen ses, eller när föregående månad fyllt trettio dagar. Följer din moské ett annat datum justerar du Hijri-datum under Inställningar.',
+      'Här ser du månens fas och hur den lutar sett från just din plats, var i den islamiska månaden vi är, samt månuppgång och månnedgång. Beräkningarna kommer från det öppna biblioteket astronomy-engine. Appen avgör inte när en månad börjar – månaden börjar när nymånen ses, eller när föregående månad fyllt trettio dagar. Följer din moské ett annat datum justerar du Hijri-datum under Inställningar.',
   },
   {
     question: 'Går nymånen att se härifrån?',
@@ -110,7 +110,7 @@ export const FAQ: readonly {
   {
     question: 'Använder appen min plats?',
     answer:
-      'Bönetider och qibla beräknas på din enhet. Du kan välja en stad själv under Inställningar. Appen skickar inte dina GPS-koordinater till Mixpanel eller Sentry. Läs mer under Om appen → Integritet.',
+      'Ja, om du tillåter det. Platsen används för bönetiderna och kompassen, och uträkningen sker på din telefon. Du kan också välja en ort själv under Inställningar. Appen skickar inte dina GPS-koordinater till Mixpanel eller Sentry. Läs mer under Om appen → Integritet.',
   },
   {
     // The permanent home for what the first run shows once (the next prayer's line arriving
@@ -123,12 +123,12 @@ export const FAQ: readonly {
     legend: true,
     question: 'Vad betyder linjerna på kartan?',
     answer:
-      'Varje linje är en bön. Maghrib-linjen visar var i landet klockan just nu är exakt Maghrib – den vandrar västerut med jordens rotation, tänds, sveper över kartan och slocknar. Färgtoningen är något annat: solens höjd under horisonten, punkt för punkt. Därför är sommarnatten i söder djupblå men aldrig svart. Norr om den streckade linjen går solen inte ner på sommaren (och inte upp på vintern) – där saknar Fajr och ʿIshāʾ tider, och deras linjer tonar bort. Du hittar hela genomgången under Inställningar → Visa introduktionen igen.',
+      'Varje linje är en bön. Maghrib-linjen visar var i landet Maghrib börjar just nu – den vandrar västerut med jordens rotation, tänds, sveper över kartan och slocknar. Färgtoningen är något annat: solens höjd under horisonten, punkt för punkt. Därför är sommarnatten i söder djupblå men aldrig svart. Norr om den streckade linjen går solen inte ner på sommaren (och inte upp på vintern) – där går Fajr och ʿIshāʾ inte att räkna ut på vanligt sätt, och deras linjer tonar bort. Tryck på en linje för att se var den är i förhållande till dig, eller håll fingret på kartan för att se bönetiderna just där.',
   },
   {
     question: 'Varifrån kommer kartan?',
     answer:
-      'Kartan visas med MapLibre. Kartdatan kommer från MapTiler (med höjdrelief), OpenMapTiles och OpenStreetMap-bidragsgivare. Saknas en MapTiler-nyckel används OpenFreeMap utan kostnad.',
+      'Kartan visas med MapLibre. Kartdatan kommer från MapTiler (med höjdrelief), OpenMapTiles och OpenStreetMaps bidragsgivare.',
   },
 ];
 

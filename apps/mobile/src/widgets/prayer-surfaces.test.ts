@@ -9,21 +9,18 @@ import { buildTimeline } from '@/widget/timeline';
 import type { PrayerActivityProps } from './PrayerLiveActivity';
 import PrayerLiveActivity from './PrayerLiveActivity';
 import PrayerTimesWidget from './PrayerTimesWidget';
-import PrayerOngoingNotification from './PrayerOngoingNotification';
 
 jest.mock('expo-widgets', () => ({
   createWidget: jest.fn((name: string, layout: unknown) => ({ name, layout })),
   createLiveActivity: jest.fn((name: string, layout: unknown) => ({ name, layout })),
-  createCustomNotification: jest.fn((name: string, layout: unknown) => ({ name, layout })),
 }));
 jest.mock('@expo/ui/swift-ui/modifiers', () => ({}));
-jest.mock('@expo/ui/jetpack-compose/modifiers', () => ({}));
 
-const components = ['ProgressView', 'Link', 'Text', 'VStack', 'HStack', 'Spacer', 'Divider', 'ZStack', 'AccessoryWidgetBackground', 'Column',
+const components = ['ProgressView', 'Link', 'Text', 'VStack', 'HStack', 'Spacer', 'Divider', 'ZStack', 'AccessoryWidgetBackground',
   'Circle', 'Rectangle', 'RoundedRectangle'];
 const modifiers = ['progressViewStyle', 'accessibilityElement', 'accessibilityLabel', 'background', 'cornerRadius', 'frame', 'offset', 'rotationEffect',
   'containerBackground', 'dynamicTypeSize', 'environment', 'font', 'foregroundStyle', 'kerning',
-  'lineLimit', 'minimumScaleFactor', 'monospacedDigit', 'multilineTextAlignment', 'padding', 'paddingAll',
+  'lineLimit', 'minimumScaleFactor', 'monospacedDigit', 'multilineTextAlignment', 'padding',
   'truncationMode', 'widgetURL'];
 type Node = { type: string; props: Record<string, unknown> };
 function render(factory: unknown, props: unknown, env: Record<string, unknown>) {
@@ -228,7 +225,7 @@ describe('serialized prayer surface layouts', () => {
     const dawn = december('06:30');
     const tree = render(PrayerTimesWidget, dawn, { widgetFamily: 'systemMedium' });
     expect(texts(tree)).toContain('Fajr slutar  08:37');
-    expect(spoken(tree)).toEqual(expect.arrayContaining(['Fajr, pågående bön, klockan 06:11', 'Ẓuhr, nästa bön, klockan 11:52']));
+    expect(spoken(tree)).toEqual(expect.arrayContaining(['Fajr, pågår nu, började 06:11', 'Ẓuhr, nästa bön, klockan 11:52']));
     expect(nodes(tree).find(n => n.props.countsDown)?.props.timerInterval)
       .toMatchObject({ upper: new Date(dawn.hero!.atMs!) });
     // The same time twice on one widget says nothing the second time.
@@ -261,11 +258,20 @@ describe('serialized prayer surface layouts', () => {
   // place are five stops for VoiceOver and nothing else.
   it.each(['systemMedium', 'systemLarge'])('makes each prayer one spoken phrase and no link in %s', widgetFamily => {
     const tree = render(PrayerTimesWidget, december('12:30'), { widgetFamily });
-    expect(spoken(tree)).toEqual(expect.arrayContaining(['Fajr, klockan 06:11', 'Ẓuhr, pågående bön, klockan 11:52',
+    expect(spoken(tree)).toEqual(expect.arrayContaining(['Fajr, klockan 06:11', 'Ẓuhr, pågår nu, började 11:52',
       'ʿAṣr, nästa bön, klockan 12:47', 'Maghrib, klockan 14:56', 'ʿIshāʾ, klockan 17:23']));
     const links = nodes(tree).filter(n => n.type === 'Link').map(n => String(n.props.destination));
     expect(links.every(link => link.includes('?shortcut='))).toBe(true);
     expect(links).toHaveLength(widgetFamily === 'systemLarge' ? 3 : 1);
+  });
+  // »om 8 timmar 53 minuter« and »Därefter Maghrib 14:56« were cut in the small widget.
+  it.each(FAMILIES.filter(family => family !== 'accessoryInline'))('shrinks every line before cutting it in %s', widgetFamily => {
+    for (const clock of ['06:30', '09:00', '14:57', '17:40']) {
+      const tree = render(PrayerTimesWidget, december(clock), { widgetFamily });
+      const loose = nodes(tree).filter(n => n.type === 'Text' && !['om', 'Stockholm'].includes(texts(n)[0]!)
+        && !(n.props.modifiers as { modifier: string; args: unknown[] }[]).flat().some(m => m.modifier === 'minimumScaleFactor' && m.args[0] === 0.5));
+      expect(loose.map(n => texts(n)[0])).toEqual([]);
+    }
   });
   it('follows the reader’s text size within what each frame has room for', () => {
     const cap = (widgetFamily: string) => (render(PrayerTimesWidget, payload, { widgetFamily }).props.modifiers as
@@ -402,11 +408,5 @@ describe('serialized prayer surface layouts', () => {
     const tree = render(PrayerLiveActivity, activity, { isStale: true });
     expect(nodes(tree).some(n => 'timerInterval' in n.props)).toBe(false);
     expect(texts(tree.banner)).toEqual([activity.arrivedTitle, '19:30', 'Därefter Fajr', '05:30']);
-  });
-  it('renders both Android notification sizes with a fixed time, not stale remaining minutes', () => {
-    const tree = render(PrayerOngoingNotification, activity, { colorScheme: 'dark' });
-    expect(texts(tree.collapsed)).toEqual(['ʿIshāʾ 19:30']);
-    expect(texts(tree.expanded)).toEqual(['ʿIshāʾ 19:30', 'Därefter Fajr 05:30']);
-    expect(nodes(tree).every(n => ['Text', 'Column'].includes(n.type))).toBe(true);
   });
 });

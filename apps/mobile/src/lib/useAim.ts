@@ -61,7 +61,7 @@ let watchGeneration = 0;
  *  the field actually MOVES, so a joiner attaching to a running watch gets nothing at all
  *  while the phone is held still — which is the posture a reader is in when they open the
  *  Qibla sheet from the map. It would then arm NO_EVENT_MS, hear nothing, and print "Ingen
- *  kompass på den här enheten" over a map whose compass disc was reading the sensor happily
+ *  kompass på den här telefonen" over a map whose compass disc was reading the sensor happily
  *  two hundred milliseconds earlier. Each consumer used to own a subscription, and a fresh
  *  subscription yields an immediate reading; sharing one took that away, so we hand it back.
  *  Dropped when the watch closes, so a stale bearing from a previous session is never
@@ -167,20 +167,12 @@ export interface AimOptions {
   /** Subscribe only while true — pass the screen's focus, so the magnetometer is not running
    *  behind a screen nobody is looking at. Going false clears every heading-derived value. */
   active: boolean;
-  /** true → prompt for permission (a screen opened *in order to* point at something);
-   *  false → check only, never prompt (passive chrome like the map's compass button). */
-  request: boolean;
   /** Where the instrument is aimed, degrees clockwise from true north. May move at any time
    *  (a fresh GPS fix, the Moon climbing) — the last reading is re-folded when it does. */
   bearing: number;
   /** Home buttons need the lock and optionally the rotating arrow. Only the
    * full instruments display the proximity animation and remaining turn. */
   output?: 'status' | 'arrow' | 'full';
-  /** Report this consumer's prompts as Permission Prompt Shown / Permission Result from
-   *  this surface. Only Qibla passes it: it is the one `request: true` caller, asking the
-   *  moment it opens with no soft ask in front. (Månen's sky mode asks through
-   *  `askPermission` and is not reported: it is not one of the surfaces analytics names.) */
-  permissionSource?: PermissionSource;
 }
 
 export interface Aim {
@@ -194,13 +186,13 @@ export interface Aim {
   noCompass: boolean;
   /** It would have spoken, but heading needs the location permission and we do not have it.
    *  Kept apart from `noCompass` because they call for different sentences and only one of
-   *  them has a remedy the app can offer. Note that a `request: false` caller reaches this
-   *  state for "never asked" as well as for "refused" — see `canAskAgain`. */
+   *  them has a remedy the app can offer. The hook only checks, so this is the state for
+   *  "never asked" as well as for "refused" — see `canAskAgain`. */
   permissionDenied: boolean;
   /** Raise the OS permission dialog now, from a gesture the reader just made.
    *
    *  ⚠️ IT IS A FUNCTION, NOT A FLAG, and that is the point. The obvious shape — a boolean the
-   *  screen flips to arm `request` — is idempotent, and Android grants TWO refusals before it
+   *  screen flips to arm a prompt — is idempotent, and Android grants TWO refusals before it
    *  stops listening. So the second press of a "Tillåt platsåtkomst" button set an already-true
    *  boolean, changed no state, re-ran no effect and raised no dialog: a control that visibly
    *  does nothing, which is exactly what `canAskAgain` exists to prevent. Each call re-runs the
@@ -225,10 +217,13 @@ export interface Aim {
   hasReading: boolean;
 }
 
-/** The foreground permission: asked for (a prompt) or only checked. */
+/** The foreground permission: asked for (a prompt) or only checked. With a `source`, the ask
+ *  is reported as Permission Prompt Shown / Permission Result from that surface. Only Qibla
+ *  has one: it asks as it opens, with no soft ask in front. (Månen asks through
+ *  `askPermission` and is not one of the surfaces analytics names.) */
 export async function readLocationPermission(
   ask: boolean,
-  source: PermissionSource | undefined,
+  source?: PermissionSource,
 ): Promise<Location.LocationPermissionResponse> {
   if (!ask) return Location.getForegroundPermissionsAsync();
   if (!source) return requestPrayerLocation();
@@ -260,10 +255,8 @@ const inForeground = () => AppState.currentState !== 'background';
 
 export function useAim({
   active,
-  request,
   bearing,
   output = 'full',
-  permissionSource,
 }: AimOptions): Aim {
   // The coarse status and the rounded remaining turn are the ONLY heading-derived things
   // that reach React. The raw degree never does: `watchHeadingAsync` fires up to ~60×/s and
@@ -449,10 +442,8 @@ export function useAim({
       },
     };
 
-    // Read before the try: the React Compiler cannot lower a conditional inside a try block
-    // and would skip the whole hook over it. The IIFE starts synchronously, so it is the
-    // same moment either way.
-    const askForPermission = request || askedManually.current;
+    // Taken before the IIFE: one gesture is one prompt.
+    const asked = askedManually.current;
     askedManually.current = false;
     // Errors are handled inside; `void` marks the IIFE as intentionally floating.
     void (async () => {
@@ -460,7 +451,7 @@ export function useAim({
         // Heading needs the foreground location permission on both platforms. Branch on the
         // result rather than relying on watchHeadingAsync to throw, so a denial shows the
         // north-up fallback immediately instead of waiting out the no-event timeout.
-        const perm = await readLocationPermission(askForPermission, permissionSource);
+        const perm = await readLocationPermission(asked);
         if (cancelled) return;
         if (!perm.granted) {
           withdrawReading();
@@ -507,7 +498,7 @@ export function useAim({
       // event, flashing a hardware complaint on a phone that plainly has the hardware.
       // `noCompass` and `permissionDenied` survive for the same reason.
     };
-  }, [active, foreground, request, askCount, prox, rotation, permissionSource]);
+  }, [active, foreground, askCount, prox, rotation]);
 
   return {
     status,

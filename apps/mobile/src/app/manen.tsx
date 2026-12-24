@@ -45,12 +45,12 @@ import { useIsFocused, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
   useWindowDimensions,
   View,
+  type ViewInstance,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -65,7 +65,7 @@ import { InstrumentSheet } from '@/components/ui/InstrumentSheet';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { TurnReadout } from '@/components/ui/TurnGuide';
 import { TURN_CUES } from '@/components/ui/turnCues';
-import { compassPoint } from '@/lib/aim';
+import { compassPoint, degreesSpoken } from '@/lib/aim';
 import { hapticSuccess } from '@/lib/haptics';
 import {
   formatGregorian,
@@ -89,10 +89,11 @@ import {
   openSystemSettingsLabel,
 } from '@/lib/system-settings';
 import { useAim } from '@/lib/useAim';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { useSettings } from '@/lib/settings/context';
 import { startOfZoneDay, zoneDayLength, zonePrayerDate } from '@/lib/zone-time';
 import { DIAL_MAX } from '@/theme/dial';
-import { mono, type Palette, space, type } from '@/theme/tokens';
+import { mono, motion, type Palette, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 /** How often the screen's own clock rolls. A minute, rather than the ten the map's nav disc
@@ -141,26 +142,8 @@ const INITIAL_MODE: MoonDialMode = MODES[0].value;
  *  eclipse at all once it is close enough to be news. */
 function relevantEclipse(coords: { latitude: number; longitude: number }, now: number) {
   const e = nextLunarEclipse(coords, new Date(now), ECLIPSE_WINDOW_DAYS);
-  if (!e) return null;
-  if (e.visibleHere) return e;
+  if (!e || e.visible) return e;
   return e.peak.getTime() - now <= DISTANT_ECLIPSE_DAYS * 86_400_000 ? e : null;
-}
-
-/** The surfaced crescent alert keeps its decision, date and timing, but drops prose that is
- * better suited to the almanac. The original note remains the accessibility label and the
- * complete text shown in MoonAlmanacSheet. */
-function compactHilalText(text: string): string {
-  return text
-    .replace(/^Månadens nymåne kunde först ses med blotta ögat /, 'Nymåne syntes ')
-    .replace(/^Månadens nymåne kunde först skymtas med blotta ögat /, 'Nymåne skymtades ')
-    .replace(/^Månadens nymåne gick först att se med kikare /, 'Nymåne syntes med kikare ')
-    .replace(/^Månadens nymåne gick inte att se härifrån /, 'Nymåne syntes inte här ')
-    .replace(/^Nymånen bör synas med blotta ögat /, 'Nymåne: blotta ögat ')
-    .replace(/^Nymånen kan skymtas med blotta ögat vid klar horisont /, 'Nymåne: blotta ögat, klar horisont ')
-    .replace(/^Nymånen syns bara med kikare /, 'Nymåne: kikare ')
-    .replace(/^Nymånen går inte att se härifrån /, 'Nymåne: syns inte här ')
-    .replace(/\s+[–-]\s+bäst omkring\s+/, ' · ')
-    .replace(/, (\d+ min efter solnedgången)/, ' · $1');
 }
 
 export default function Manen() {
@@ -174,7 +157,16 @@ export default function Manen() {
 
   const [mode, setMode] = useState<MoonDialMode>(INITIAL_MODE);
   const [readingAlmanac, setReadingAlmanac] = useState(false);
-  usePendingBack(readingAlmanac, () => setReadingAlmanac(false));
+  // The row or button that opened the almanac takes a screen reader's focus back. A frame is
+  // not enough: the card is modal and still on screen while it fades out.
+  const almanacDoor = useRef<ViewInstance>(null);
+  const closeAlmanac = () => {
+    setReadingAlmanac(false);
+    setTimeout(() => {
+      if (almanacDoor.current) AccessibilityInfo.sendAccessibilityEvent(almanacDoor.current, 'focus');
+    }, motion.quick * 2);
+  };
+  usePendingBack(readingAlmanac, closeAlmanac);
 
   const now = useCoarseNow(TICK_MS, focused);
   const sky = useMoonSky(coords, now);
@@ -185,12 +177,9 @@ export default function Manen() {
 
   // The instrument — the same one the qibla compass runs on, aimed at the Moon's azimuth
   // instead of at Mecca. Only in sky mode and only while focused: the magnetometer has no
-  // business running behind the month ring. `request` follows the mode because opening this
-  // screen ON the sky IS the explicit intent that justifies the permission prompt (the screen
-  // now lands there, so this is the ordinary path, exactly as it is on Qibla) — and flipping
-  // back to `Månaden` must not leave a prompt owed for an instrument nobody is looking at.
+  // business running behind the month ring.
   //
-  // ⚠️ AND THE PROMPT WAITS FOR A GESTURE — `request: false`, always, on this screen.
+  // ⚠️ THE PROMPT WAITS FOR A GESTURE, always, on this screen.
   // lib/location/context's rule is that the OS location dialog may only be raised from an
   // explicit one, and that file carries its own scar about a version which fired it from a
   // mount. Qibla is allowed to prompt because opening it IS the request; landing here is not
@@ -216,7 +205,6 @@ export default function Manen() {
     prox,
   } = useAim({
       active: aiming,
-      request: false,
       bearing: sky.azimuth,
     });
   // A past reading can outlive a blur. Only a fresh, trusted turn gets a sight.
@@ -291,6 +279,7 @@ export default function Manen() {
     () =>
       moonNotes({
         ...almanac,
+        now,
         hilalSky: crescentSky,
         hijriMonth: almanac.hijri.month,
         illumination: sky.illumination,
@@ -298,16 +287,18 @@ export default function Manen() {
         time: formatTime,
         date: formatShortDate,
       }),
-    [almanac, crescentSky, sky.illumination, sky.waxing],
+    [almanac, now, crescentSky, sky.illumination, sky.waxing],
   );
 
   // Keep the readout calm when several lunar events coincide. A new-moon day can otherwise
   // show moonrise, the crescent forecast, a calendar drift and an eclipse beneath the dial —
   // all true, but all competing for the same small space. One primary row is enough on the
-  // surface; the almanac remains the complete reference behind one tap.
+  // surface; the almanac remains the complete reference behind one tap. The crescent goes
+  // first: it is on for a few evenings a month, and the calendar row can wait a day.
   const surfaced = useMemo(() => {
     const candidates = notes.filter((n) => n.tier !== 'almanac');
     const primary =
+      candidates.find((n) => n.section === 'Nymånen') ??
       candidates.find((n) => n.action) ??
       candidates.find((n) => n.tier === 'alert') ??
       candidates.find((n) => n.tier === 'tonight');
@@ -339,7 +330,7 @@ export default function Manen() {
   // caption is therefore secondary noise beside the nymåne message; the compass status and
   // almanac still provide the useful context without another line competing with the dial.
   const isNewMoon = phase === 'new' || sky.illumination < 0.005;
-  // "73 % belyst · 9 dygn" — off the surface, into the almanac. It was the third line of the
+  // "73 % belyst · 9 dygn gammal" — off the surface, into the almanac. It was the third line of the
   // hero block and the two most opaque numbers on the screen: a percentage nobody acts on,
   // and an age in dygn that has to be explained before it means anything. The pill above the
   // date already says what the Moon is doing in the language the almanac uses for it —
@@ -364,11 +355,11 @@ export default function Manen() {
     ? `I ${compassPoint(sky.azimuth)} · ${Math.round(sky.altitude)}° upp`
     : `Under horisonten, i ${compassPoint(sky.azimuth)}`;
   const skySpoken = aloft
-    ? `Månen i ${compassPoint(sky.azimuth)}, ${Math.round(sky.altitude)} grader upp`
+    ? `Månen i ${compassPoint(sky.azimuth)}, ${degreesSpoken(Math.round(sky.altitude))} upp`
     : `Månen under horisonten, i ${compassPoint(sky.azimuth)}`;
   const turnSpoken = liveTurn && (status.aligned
-    ? `${liveTurn.deg} grader från månen`
-    : `${liveTurn.deg} grader kvar, ${TURN_CUES[liveTurn.dir].spoken}`);
+    ? `${degreesSpoken(liveTurn.deg)} från månen`
+    : `${degreesSpoken(liveTurn.deg)} kvar, ${TURN_CUES[liveTurn.dir].spoken}`);
   const lockLabel = aloft ? 'Du ser mot månen' : 'Månen är hitåt, men under horisonten';
   const bearing = Math.round(sky.azimuth) % 360;
   const showPosition = mode === 'sky' && (!isNewMoon || !aloft);
@@ -377,7 +368,7 @@ export default function Manen() {
   // cannot turn with the phone, and the screen says so — but a sentence naming a remedy the
   // reader cannot reach is only half of one, and this mode is now the one they land in. Which
   // offer depends on whether the OS would still listen: `canAskAgain` means the dialog is ours
-  // to raise (arming `request` does exactly that, from a real gesture), and once it is false
+  // to raise (`askPermission` does exactly that, from a real gesture), and once it is false
   // the system settings are all that is left. Nothing is added to the healthy screen — this
   // exists only in the state that needs it, exactly as Qibla's does.
   const permissionEscape =
@@ -407,24 +398,15 @@ export default function Manen() {
 
   // ONE confirming tap at the moment you arrive, not a buzz every frame while you hold it —
   // lib/haptics' class 1, an outcome reached, the same call the qibla lock makes. And the
-  // announcement, because the direction cue's polite live region is honoured on Android only: on iOS
-  // the single moment this mode exists for would otherwise pass in silence for a reader who
-  // cannot see the dial warm.
+  // announcement, which Android reads from the direction cue's live region.
   //
   // The words follow the sky, not the compass. Facing a Moon that has not risen is a real
   // achievement of aim and a real nothing to look at, and the screen has to say both.
-  const wasAligned = useRef(false);
+  const locked = mode === 'sky' && status.aligned;
   useEffect(() => {
-    if (mode !== 'sky' || !status.aligned) {
-      wasAligned.current = false;
-      return;
-    }
-    if (wasAligned.current) return;
-    wasAligned.current = true;
-    hapticSuccess();
-    // Android already announces the direction cue through its live region.
-    if (Platform.OS !== 'android') AccessibilityInfo.announceForAccessibility(lockLabel);
-  }, [mode, status.aligned, lockLabel]);
+    if (locked) hapticSuccess();
+  }, [locked]);
+  useAnnouncement(locked ? lockLabel : null);
 
   // The other edge worth speaking, and Qibla's twin of it: entering calibration freezes the
   // rose mid-turn. A sighted reader sees that happen; without this a screen-reader user is
@@ -453,7 +435,9 @@ export default function Manen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       {aiming && hasReading && !permissionDenied && !noCompass ? <AimKeepAwake /> : null}
+      {/* `collapsable`: see ScheduleRow in components/map/DockSchedule. */}
       <View style={styles.background}
+        collapsable={false}
         accessibilityElementsHidden={readingAlmanac}
         importantForAccessibility={readingAlmanac ? 'no-hide-descendants' : 'auto'}
         pointerEvents={readingAlmanac ? 'none' : 'auto'}>
@@ -524,7 +508,7 @@ export default function Manen() {
                 lockLabel={lockLabel}
                 reading={turnSpoken} />
             ) : noCompass || permissionDenied ? (
-              <Text style={styles.bearing} accessibilityLabel={`Månen ${bearing} grader från norr`}>
+              <Text style={styles.bearing} accessibilityLabel={`Månen ${degreesSpoken(bearing)} från norr`}>
                 {bearing}° från norr
               </Text>
             ) : (
@@ -575,6 +559,7 @@ export default function Manen() {
           {surfaced.map((note) => (
             <MoonNoteRow
               key={note.text}
+              ref={note.tier === 'tonight' ? almanacDoor : undefined}
               note={note}
               ink={noteInk}
               c={c}
@@ -582,7 +567,7 @@ export default function Manen() {
                 note.action ? openSettings : note.tier === 'tonight' && hasAlmanac ? openAlmanac : undefined
               }
               hint={note.action ? 'Öppnar Inställningar.' : 'Öppnar månens detaljer.'}
-              compactText={note.tier === 'alert' && /nymåne/i.test(note.text) ? compactHilalText(note.text) : undefined}
+              compactText={note.short}
             />
           ))}
           {permissionEscape && <>
@@ -593,6 +578,7 @@ export default function Manen() {
               neither — is the door left with nothing to ride on. */}
           {hasAlmanac && !surfaced.some((n) => n.tier === 'tonight') ? (
             <Pressable
+              ref={almanacDoor}
               onPress={openAlmanac}
               accessibilityRole="button"
               accessibilityLabel="Månens detaljer"
@@ -618,7 +604,7 @@ export default function Manen() {
             setReadingAlmanac(false);
             openSettings();
           }}
-          onClose={() => setReadingAlmanac(false)}
+          onClose={closeAlmanac}
           c={c}
         />
       ) : null}

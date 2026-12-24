@@ -57,12 +57,10 @@ export interface SolarClock {
   goToDay: (instant: number) => void;
   /** Jump to a fraction (0..1) of the viewed day; enters scrub mode. */
   setFraction: (f: number) => void;
-  /** Jump to an EXACT instant (ms epoch), clamped to the viewed day; enters scrub mode.
-   *  Unlike setFraction this carries no fraction round-trip, so landing on a prayer time
-   *  lands `now` on it to the millisecond — which is what lets the tapped prayer (not the
-   *  one after it) read as current. */
-  setInstant: (ms: number) => void;
-  /** A prayer may belong to a schedule on the other side of midnight. */
+  /** Jump to an exact instant (ms epoch), on whichever day it falls: a prayer may belong to a
+   *  schedule on the other side of midnight. No fraction round-trip, so landing on a prayer
+   *  puts `now` on it to the millisecond, and the tapped prayer (not the one after it) reads
+   *  as current. Enters scrub mode. */
   previewInstant: (ms: number) => void;
   /** Return to following the real clock. */
   reset: () => void;
@@ -208,14 +206,6 @@ export function useSolarClock(active = true, shouldDefer?: () => boolean): Solar
     setView((v) => ({ ...v, now: v.dayStart + clamp01(f) * v.dayLength }));
   }, []);
 
-  const setInstant = useCallback((ms: number) => {
-    setMode('scrub');
-    setView((v) => {
-      const end = v.dayStart + v.dayLength;
-      return { ...v, now: ms < v.dayStart ? v.dayStart : ms > end ? end : ms };
-    });
-  }, []);
-
   const previewInstant = useCallback((ms: number) => {
     if (!Number.isFinite(ms)) return;
     const target = atInstant(ms);
@@ -325,7 +315,6 @@ export function useSolarClock(active = true, shouldDefer?: () => boolean): Solar
       todayStart,
       dayOffset,
       setFraction,
-      setInstant,
       previewInstant,
       stepDay,
       goToDay,
@@ -341,7 +330,6 @@ export function useSolarClock(active = true, shouldDefer?: () => boolean): Solar
       todayStart,
       dayOffset,
       setFraction,
-      setInstant,
       previewInstant,
       stepDay,
       goToDay,

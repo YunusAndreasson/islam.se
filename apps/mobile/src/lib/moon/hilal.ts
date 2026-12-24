@@ -19,6 +19,10 @@ import { moonRiseSet, skyGeometry, sunsetAt } from './ephemeris';
 import { hilalVerdict, type HilalVerdict } from './visibility';
 
 const DAY_MS = 86_400_000;
+/** From noon or a conjunction to the next sunset. A day is not enough: from January to June
+ *  each sunset comes later than the last, so 24 hours begun just after one can hold none, and
+ *  that absence was read as midnight sun in Skövde on the eve of Ramaḍān 1449. */
+const NEXT_SUNSET_MS = 1.5 * DAY_MS;
 
 /** Yallop's best time: four ninths of the way from sunset to moonset. Earlier and the sky is
  *  still too bright; later and the crescent is down in the horizon murk. Every published
@@ -52,10 +56,10 @@ export type HilalEvening =
     }
   /** The Moon was already below the horizon when the Sun set: there is no crescent in the
    *  sky to see, however wide it has grown. */
-  | { kind: 'moonDown' }
+  | { kind: 'moonDown'; sunset: Date }
   /** The Moon is up for the rest of the night — circumpolar here, or riding an arc long
    *  enough that the crescent question no longer applies. */
-  | { kind: 'moonStaysUp' }
+  | { kind: 'moonStaysUp'; sunset: Date }
   /** The Sun never set: midnight sun, and no evening to look in. */
   | { kind: 'midnightSun' }
   /** The Sun never ROSE. Both polar states leave the sighting question unanswerable, but
@@ -85,11 +89,11 @@ function sunReachedDaylight(coords: LatLng, dayStart: Date, dayLengthMs: number)
   return false;
 }
 
-/** Tonight's crescent question for one place and one civil day. */
-export function hilalEvening(coords: LatLng, dayStart: Date, dayLengthMs = DAY_MS): HilalEvening {
-  const sunset = sunsetAt(coords, dayStart, dayLengthMs);
+/** The crescent question for the first sunset after `from`, looked for within `windowMs`. */
+export function hilalEvening(coords: LatLng, from: Date, windowMs = DAY_MS): HilalEvening {
+  const sunset = sunsetAt(coords, from, windowMs);
   if (!sunset) {
-    return sunReachedDaylight(coords, dayStart, dayLengthMs)
+    return sunReachedDaylight(coords, from, windowMs)
       ? { kind: 'midnightSun' }
       : { kind: 'polarNight' };
   }
@@ -97,12 +101,12 @@ export function hilalEvening(coords: LatLng, dayStart: Date, dayLengthMs = DAY_M
   // first", and it is asked of the SKY rather than of the clock: comparing a moonset time
   // with a sunset time gets the old-moon mornings wrong, because the moonset that a
   // day-long search finds first may be the one that happened before breakfast.
-  if (skyGeometry(coords, sunset).moonAltitude <= 0) return { kind: 'moonDown' };
+  if (skyGeometry(coords, sunset).moonAltitude <= 0) return { kind: 'moonDown', sunset };
   // Moonset is searched FROM SUNSET, so whatever comes back closes this evening's window.
   const { set } = moonRiseSet(coords, sunset, 2 * DAY_MS);
-  if (!set) return { kind: 'moonStaysUp' };
+  if (!set) return { kind: 'moonStaysUp', sunset };
   const lagMinutes = Math.round((set.getTime() - sunset.getTime()) / 60_000);
-  if (lagMinutes > MAX_HILAL_LAG_MIN) return { kind: 'moonStaysUp' };
+  if (lagMinutes > MAX_HILAL_LAG_MIN) return { kind: 'moonStaysUp', sunset };
   const bestTime = new Date(sunset.getTime() + lagMinutes * 60_000 * BEST_TIME_FRACTION);
   const g = skyGeometry(coords, bestTime);
   return {
@@ -122,34 +126,28 @@ export function hilalEvening(coords: LatLng, dayStart: Date, dayLengthMs = DAY_M
  * The evening the new crescent first becomes visible from here, searching forward from the
  * conjunction — or the standing fact about this place that makes the question unanswerable.
  *
- * ⚠️ THE DATE COMES FROM THE EVENING, NOT FROM THE LOOP. The walk steps in 24-hour hops from
- * the conjunction, which is an INSTANT and not a civil midnight, so for the roughly half of
- * all lunations whose conjunction falls after sunset the probe lands on one civil day and the
- * sunset it finds belongs to the next. Reporting the probe's own date then sent the reader
- * out a day early — with the right clock time, which is what made it look plausible.
+ * ⚠️ THE WALK GOES FROM SUNSET TO SUNSET, AND THE DATE IS THE SUNSET'S OWN. Neither 24-hour
+ * hops nor civil days will do. A conjunction is an INSTANT and not a midnight, so the evening
+ * a hop finds may belong to the next date; a hop can hold no sunset at all (see
+ * NEXT_SUNSET_MS); and in Luleå in June a civil day can lack one too, since the Sun sets just
+ * before midnight on one date and just after it on the next.
  */
 export function firstVisibleEvening(
   coords: LatLng,
   newMoon: Date,
   maxDays = 5,
 ): { day: Date; evening: DecisiveEvening } | null {
+  let from = newMoon;
   for (let i = 0; i <= maxDays; i++) {
-    const probe = new Date(newMoon.getTime() + i * DAY_MS);
-    const evening = hilalEvening(coords, probe);
-    switch (evening.kind) {
-      case 'evaluated':
-        if (evening.verdict.band !== 'invisible') return { day: evening.sunset, evening };
-        break;
-      // Facts about the place and the season rather than about this particular evening —
-      // they will read the same on every day of the window, so the first one settles it.
-      case 'midnightSun':
-      case 'polarNight':
-      case 'moonStaysUp':
-        return { day: probe, evening };
-      // The Moon has not caught up with the Sun yet. Tomorrow it will have.
-      case 'moonDown':
-        break;
+    const evening = hilalEvening(coords, from, NEXT_SUNSET_MS);
+    // A fact about the place and the season, not about this evening: it reads the same on
+    // every day of the window, so the first one settles it.
+    if (evening.kind === 'midnightSun' || evening.kind === 'polarNight') return { day: from, evening };
+    if (evening.kind === 'moonStaysUp' || (evening.kind === 'evaluated' && evening.verdict.band !== 'invisible')) {
+      return { day: evening.sunset, evening };
     }
+    // Below the horizon at sunset, or too thin. Look again from the noon after.
+    from = new Date(evening.sunset.getTime() + DAY_MS / 2);
   }
   return null;
 }

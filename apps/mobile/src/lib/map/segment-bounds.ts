@@ -30,3 +30,16 @@ export function outsideBlock(boxes: Float64Array, k: number, left: number, top: 
   'worklet';
   return boxes[k]! > right || boxes[k + 2]! < left || boxes[k + 1]! > bottom || boxes[k + 3]! < top;
 }
+
+/** Whether any box of any line reaches the rectangle. A cheap no: false means no line is in
+ *  it, while true only means one may be, since a box is wider than the line inside it. */
+export function anyBlockInside(bounds: readonly Float64Array[], left: number, top: number, right: number, bottom: number): boolean {
+  'worklet';
+  for (let j = 0; j < bounds.length; j++) {
+    const boxes = bounds[j]!;
+    for (let k = 0; k + 3 < boxes.length; k += 4) {
+      if (!outsideBlock(boxes, k, left, top, right, bottom)) return true;
+    }
+  }
+  return false;
+}

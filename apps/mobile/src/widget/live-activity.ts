@@ -151,6 +151,8 @@ export interface LiveActivityApi {
 }
 
 export interface ReconcileOptions {
+  /** The clock this run goes by. */
+  now?: number;
   /** False from the background task: ActivityKit only lets an app START an activity while
    *  it is in the foreground. Ending is allowed from the background. */
   canStart: boolean;
@@ -196,7 +198,7 @@ async function endAll(instances: readonly LiveActivityHandle[]): Promise<void> {
 async function reconcileActivity(
   api: LiveActivityApi,
   props: PrayerActivityProps | null,
-  { canStart, wakeAt }: ReconcileOptions,
+  { canStart, wakeAt, now = Date.now() }: ReconcileOptions,
 ): Promise<void> {
   const last = await readApplied();
   const instances = [...api.getInstances()];
@@ -214,8 +216,20 @@ async function reconcileActivity(
   // instance count is part of the test so a duplicate still gets cleaned up rather than
   // being skipped past.
   const dismissAt = Math.min(props.nextAtMs, wakeAt ?? props.nextAtMs);
-  const key = activityContentKey(props) + '|' + dismissAt;
-  if (last?.key === key && instances.length === 1 && instances[0]!.getId() === last.id) return;
+  const content = activityContentKey(props) + '|';
+  const key = content + dismissAt;
+  const ours = instances.length === 1 && instances[0]!.getId() === last?.id;
+  if (ours && last?.key === key) return;
+  // This prayer has had its banner. Compared without the dismissal time, which moves when the
+  // Fajr alarm cannot be read.
+  if (last?.key.startsWith(content)) {
+    // Gone before its time: the reader swiped it away, and it stays away until the next prayer.
+    // One that was due to go when the Fajr alarm rang has not been refused.
+    const due = Number(last.key.slice(content.length));
+    if (instances.length === 0 && due > now) return;
+    // The background may not start another, so it leaves one that shows the right thing.
+    if (ours && !canStart) return;
+  }
 
   // Ended banners ignore updates. Replace changed content, clearing old/duplicate
   // banners first; a background task can clean up but must never start a replacement.
@@ -255,7 +269,7 @@ export async function syncPrayerLiveActivity(
     const alarm = getAlarmStatus();
     const props = alarm.active ? null : prayerActivityPropsAt(coords, settings, now, current ?? liveActivityPayloadAt(coords, settings, now));
     const wakeAt = props?.nextKey === 'fajr' ? alarm.confirmed.find(row => row.fajr === props.nextAtMs)?.at : undefined;
-    await applyPrayerActivity(PrayerLiveActivity, wakeAt && wakeAt <= now ? null : props, { canStart, wakeAt });
+    await applyPrayerActivity(PrayerLiveActivity, wakeAt && wakeAt <= now ? null : props, { canStart, wakeAt, now });
   } catch {
     // No widget extension, ActivityKit unavailable, or activities disabled by the
     // user — nothing the app can act on.

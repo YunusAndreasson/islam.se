@@ -13,7 +13,7 @@
 // recovers those users. `maxShowings` is the cap, whatever happens.
 //
 // Each hint lives in its OWN storage key rather than as a field on
-// PrayerSettings, deliberately: "Återställ appens standard" wipes PrayerSettings
+// PrayerSettings, deliberately: "Återställ inställningarna" wipes PrayerSettings
 // wholesale, and a factory reset should not resurrect a hint the user already
 // answered. (It also keeps the settings-shape drift guards in
 // compute-signature.test.ts untouched.)

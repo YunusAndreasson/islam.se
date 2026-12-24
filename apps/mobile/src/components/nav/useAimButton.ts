@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 
-import { SKY_TINT } from '@/components/ui/GlassSurface';
+import { RESTING_TINT, SKY_TINT } from '@/components/ui/GlassSurface';
 import type { Palette } from '@/theme/tokens';
 
 const LOCK_SPRING = { damping: 14, stiffness: 240, mass: 0.5 };
@@ -17,7 +17,7 @@ export function useAimButton(aligned: boolean, c: Palette) {
     lockScale: scale,
     glass: {
       tint: aligned ? c.highlightSoft : SKY_TINT,
-      tintOpacity: aligned ? undefined : 0.86,
+      tintOpacity: aligned ? undefined : RESTING_TINT,
       rim: aligned ? c.highlightText : c.hairline,
     },
   };

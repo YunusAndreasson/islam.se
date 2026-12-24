@@ -107,7 +107,7 @@ export function WidgetGuide({ simple, now, onClose, occasion, embedded, placed }
         </ScrollView>
         {placed && <Text accessibilityLiveRegion="polite" style={[type.callout, { color: c.highlightText, textAlign: 'center', marginBottom: space.md }]}>Widgeten finns på {google ? 'startskärmen' : 'hemskärmen'}.</Text>}
         {!placed && mode === 'pin' && <FirstRunButton filled label="Lägg till widget" disabled={busy} onPress={() => void pin()} />}
-        {(placed || mode === 'manual' && (simple || google || embedded)) && <FirstRunButton filled label={embedded ? 'Fortsätt' : 'Klart'} onPress={close} />}
+        {(placed || mode === 'manual' && (simple || google || embedded)) && <FirstRunButton filled label={embedded ? 'Fortsätt' : 'Klar'} onPress={close} />}
       </View>
   );
   if (embedded) return content;

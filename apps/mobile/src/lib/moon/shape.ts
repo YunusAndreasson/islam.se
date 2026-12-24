@@ -67,3 +67,32 @@ export function skyReach(altitudeDeg: number): number {
   const climbed = Math.min(1, Math.max(0, altitudeDeg) / SKY_SCALE_TOP_DEG);
   return SKY_REACH_OUTER - (SKY_REACH_OUTER - SKY_REACH_INNER) * climbed;
 }
+
+/** How far in from the rim a day's number starts on the month ring: the slot's own margin,
+ *  the bed of the tallest notch and the gap under it (styles in components/moon/MoonDial). */
+export const RING_LABEL_INSET = 32;
+/** The numbers' font size, and the least air between one digit and the next. */
+const RING_LABEL_SIZE = 13;
+const RING_LABEL_GAP = 2;
+
+/**
+ * The days that carry a printed number on the month ring: today; the last, which answers
+ * whether the month runs 29 days or 30; and the days behind us, so that the ones used up can
+ * be read and not only seen.
+ *
+ * ⚠️ THE NUMBERS GROW WITH THE READER'S TEXT WHILE THE DIAL SHRINKS FROM IT. At text size 1.5
+ * the passed days ran into one another down the whole right-hand side. Where a day's share of
+ * the ring is narrower than its number, today and the last day are the two worth keeping.
+ */
+export function ringNumbers(length: number, today: number | null, size: number, fontScale: number): ReadonlySet<number> {
+  const radius = size / 2 - RING_LABEL_INSET - (RING_LABEL_SIZE * fontScale) / 2;
+  const crowded = (2 * Math.PI * radius) / length < RING_LABEL_SIZE * fontScale + RING_LABEL_GAP;
+  const numbers = new Set<number>();
+  if (today == null) return numbers.add(length);
+  if (!crowded) for (let day = 1; day < today; day++) numbers.add(day);
+  // Today's number is the one that matters, so the last day's gives way beside it. The ring
+  // is closed: on the 1st the last day is a neighbour too.
+  const apart = crowded ? Math.min(length - today, today) >= 4 : length - today > 1;
+  if (apart) numbers.add(length);
+  return numbers.add(today);
+}

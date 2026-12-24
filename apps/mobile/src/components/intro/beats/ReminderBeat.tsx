@@ -11,10 +11,11 @@
 //
 // After a grant the beat does not congratulate: it shows the next alert the OS actually
 // holds (useVerifiedReminders), or says plainly that it could not confirm one.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { AppState, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
+import { usePendingBack } from '@/components/nav/usePendingBack';
 import { AppSwitch } from '@/components/ui/AppSwitch';
 import { Icon } from '@/components/ui/Icon';
 import { alertContent } from '@/lib/alert-copy';
@@ -27,16 +28,17 @@ import { useNotificationPermission } from '@/lib/notifications-permission';
 import { formatTime, PRAYER_LABELS, PRAYER_SWEDISH_NAMES } from '@/lib/prayer-times';
 import { useSettings } from '@/lib/settings/context';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
-import { openExactAlarmSettings, openNotificationSettings } from '@/lib/system-settings';
+import { openExactAlarmSettings, openNotificationSettings, openNotificationSettingsLabel, systemNotifications } from '@/lib/system-settings';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { mono, motion, radius, shadow, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
-import { BeatLead, BeatNote, BeatTitle, IntroButton, useAnnouncement } from '../parts';
+import { BeatLead, BeatNote, BeatTitle, IntroButton } from '../parts';
 import { Plate } from '../Plate';
 import { dayWord } from '../ReminderPreview';
 import { useVerifiedReminders } from '../useVerifiedReminders';
 
-const COUNT_WORDS = ['Inga', 'En', 'Två', 'Tre', 'Fyra'];
+const COUNT_WORDS = ['Ingen', 'En', 'Två', 'Tre', 'Fyra'];
 
 export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMask, onAnswer, onNext }: {
   /** The real now. */
@@ -74,9 +76,14 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
     void analytics.track(ANALYTICS_EVENTS.RETURN_OFFER_VIEWED, { kind: 'reminder', surface: 'notification_preview', occasion });
     return () => { alive.current = false; };
   }, [occasion]);
+  const onPermission = useEffectEvent((state: Awaited<ReturnType<typeof getNotificationPermissionState>>) => {
+    setBlocked(state === 'denied');
+    // Refused here and since allowed in the phone's settings: the offer stands again.
+    if (declined && state === 'granted') onAnswer('unknown');
+  });
   useEffect(() => {
     let current = true;
-    const read = () => void getNotificationPermissionState().then(state => { if (current) setBlocked(state === 'denied'); });
+    const read = () => void getNotificationPermissionState().then(state => { if (current) onPermission(state); });
     read();
     const subscription = AppState.addEventListener('change', state => { if (state === 'active') read(); });
     return () => { current = false; subscription.remove(); };
@@ -116,6 +123,8 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
 
   const refused = !enabled && (declined || blocked);
   const picking = choosing && !enabled && !refused;
+  // Android Back closes the open list before it leaves the beat.
+  usePendingBack(picking, () => setChoosing(false));
   const first = evidence.first;
   const firstName = first ? (first.key === 'lastThird' ? 'Nattens sista tredjedel' : PRAYER_LABELS[first.key]) : null;
 
@@ -162,7 +171,7 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
             </View>
             <View style={styles.bannerText}>
               <Text style={[type.label, { color: c.inkMuted }]}>
-                {first ? 'Nästa påminnelse' : evidence.checking ? 'Kontrollerar påminnelserna …' : 'Ingen påminnelse kunde bekräftas'}
+                {first ? 'Nästa påminnelse' : evidence.checking ? 'Kontrollerar påminnelserna…' : 'Det gick inte att bekräfta påminnelserna'}
               </Text>
               {first && firstName && (
                 <Text style={[type.bodyStrong, { color: c.ink }]}>
@@ -171,14 +180,14 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
               )}
             </View>
           </View>
-          {first && evidence.missing && <BeatNote tone="muted">Det gick inte att bekräfta alla påminnelser.</BeatNote>}
+          {first && evidence.missing && <BeatNote tone="muted">Några påminnelser kunde inte bekräftas.</BeatNote>}
           {!evidence.checking && (!first || evidence.missing) && (
             <IntroButton tone="plain" style={styles.link} icon="replay" label="Försök igen" onPress={evidence.retry} />
           )}
           {/* Switched off in the system after it was allowed: trying again cannot help, the
               settings can. `channelBlocked` is Android's word for it, `blocked` covers iOS. */}
           {(evidence.channelBlocked || blocked) && (
-            <IntroButton tone="plain" style={styles.link} trailingIcon="externalLink" label="Öppna notisinställningar" onPress={openNotificationSettings} />
+            <IntroButton tone="plain" style={styles.link} trailingIcon="externalLink" label={openNotificationSettingsLabel()} onPress={openNotificationSettings} />
           )}
           {first && Platform.OS === 'android' && evidence.exact === 'denied' && (
             <View>
@@ -189,15 +198,15 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
         </View>
       ) : refused ? (
         <View style={styles.group}>
-          <BeatNote live tone="ink">Notiser är avstängda för islam.se i telefonens inställningar.</BeatNote>
-          <IntroButton tone="plain" style={styles.link} trailingIcon="externalLink" label="Öppna notisinställningar" onPress={openNotificationSettings} />
+          <BeatNote live tone="ink">{`${systemNotifications()} är avstängda för islam.se i telefonens inställningar.`}</BeatNote>
+          <IntroButton tone="plain" style={styles.link} trailingIcon="externalLink" label={openNotificationSettingsLabel()} onPress={openNotificationSettings} />
         </View>
       ) : (
         <View>
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ expanded: choosing }}
-            accessibilityLabel={`${count === NOTIFY_PRAYERS.length ? 'Alla fem bönerna' : `${COUNT_WORDS[count]} av fem böner`}. ${choosing ? 'Dölj valet' : 'Ändra'}`}
+            accessibilityLabel={`${count === NOTIFY_PRAYERS.length ? 'Alla fem bönerna' : `${COUNT_WORDS[count]} av fem böner`}. ${choosing ? 'Klar' : 'Ändra'}`}
             onPress={() => { hapticSelection(); setChoosing(open => !open); }}
             style={({ pressed }) => [styles.row, pressed && styles.pressed]}
           >
@@ -262,7 +271,8 @@ const styles = StyleSheet.create({
   row: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
   divided: { borderTopWidth: StyleSheet.hairlineWidth },
   grow: { flex: 1 },
-  link: { alignSelf: 'flex-start' },
+  // Out by the button's own padding, so its words start where the text above does.
+  link: { alignSelf: 'flex-start', marginLeft: -space.xs },
   note: { textAlign: 'center' },
   pressed: { opacity: 0.6 },
 });

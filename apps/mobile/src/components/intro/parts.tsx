@@ -1,11 +1,12 @@
 // The first run's own small vocabulary: one button in three weights, the four-part progress
 // mark, and the two text voices every beat is written in. Kept in one file so that the four
 // beats cannot drift apart: a beat composes these and adds nothing of its own to the list.
-import { type ReactNode, useEffect } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Platform, Pressable, type StyleProp, StyleSheet, Text, type TextStyle, View, type ViewStyle } from 'react-native';
+import type { ReactNode } from 'react';
+import { ActivityIndicator, Pressable, type StyleProp, StyleSheet, Text, type TextStyle, View, type ViewStyle } from 'react-native';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { BEATS, type Beat, beatIndex } from '@/lib/first-run-flow';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { touchTarget } from '@/theme/touch';
 import { radius, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
@@ -74,7 +75,7 @@ export function BeatProgress({ beat }: { beat: Beat }) {
  *  the map and must stay low. */
 export function BeatTitle({ children, compact, style }: { children: ReactNode; compact?: boolean; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text accessibilityRole="header" style={[compact ? type.introCompact : type.introTitle, { color: c.ink }, style]}>{children}</Text>;
+  return <Text accessibilityRole="header" style={[compact ? type.introCompact : type.introTitle, styles.title, { color: c.ink }, style]}>{children}</Text>;
 }
 
 /** The one sentence under a title. */
@@ -93,15 +94,6 @@ export function BeatNote({ children, live, tone = 'faint', style }: {
   return <Text accessibilityLiveRegion={live ? 'polite' : undefined} style={[type.footnote, { color }, style]}>{children}</Text>;
 }
 
-/** Says a status aloud on iOS when it appears or changes. Android reads a live region by
- *  itself; iOS has no such thing, and a note that shows up under a VoiceOver reader's finger
- *  (a save that failed, a permission that is off) would otherwise never be heard. */
-export function useAnnouncement(text: string | null) {
-  useEffect(() => {
-    if (Platform.OS === 'ios' && text) AccessibilityInfo.announceForAccessibility(text);
-  }, [text]);
-}
-
 const styles = StyleSheet.create({
   solid: {
     minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm,
@@ -113,6 +105,8 @@ const styles = StyleSheet.create({
   },
   second: { minHeight: touchTarget },
   label: { flexShrink: 1, textAlign: 'center' },
+  // The serif's g and j reach below these tight lines, and a Text clips at its box on Android.
+  title: { overflow: 'visible' },
   dimmed: { opacity: 0.55 },
   pressed: { opacity: 0.6 },
   pressedFilled: { opacity: 0.85 },

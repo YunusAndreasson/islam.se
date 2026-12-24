@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, render } from '@testing-library/react-native';
+import { act, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 
 import { MapLineToast } from './MapLineToast';
@@ -9,6 +9,16 @@ describe('map line reading time', () => {
   afterEach(() => {
     jest.restoreAllMocks();
     jest.useRealTimers();
+  });
+
+  // iOS is told; Android reads the live region. Never both, or TalkBack says it twice.
+  it('is said once on each system', async () => {
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => undefined);
+    const shout = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    await render(<MapLineToast message="Fajr" top={20} onDismiss={jest.fn()} />);
+    expect(say).toHaveBeenCalledTimes(1);
+    expect(shout).not.toHaveBeenCalled();
+    expect(screen.getByText('Fajr').props.accessibilityLiveRegion).toBe('polite');
   });
 
   it('leaves the message up for the system reading time', async () => {

@@ -36,7 +36,7 @@ it('opens the existing five-prayer preview on an eligible Android tap, before sp
 });
 it('leaves an explicit settings link for a permanent refusal and suppresses recovery after widget placement', async () => {
   await open(false, true);
-  expect(screen.getByText('Öppna appinställningar')).toBeTruthy();
+  expect(screen.getByText('Öppna aviseringsinställningar')).toBeTruthy();
   expect(screen.queryByText('Påminnelser vid bönetiderna')).toBeNull();
   expect(await storage.getItem('remindersRecoveryShown:v1')).toBeNull();
 });

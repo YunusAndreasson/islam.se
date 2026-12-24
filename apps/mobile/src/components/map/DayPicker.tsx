@@ -11,6 +11,7 @@ import { hapticSelection } from '@/lib/haptics';
 import { formatHijri, HIJRI_MONTHS, SWEDISH_MONTHS, toHijri } from '@/lib/hijri';
 import { relativeDayLabel } from '@/lib/relative-day';
 import { MAX_DAY_OFFSET } from '@/lib/solar/useSolarClock';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { addZoneDays, getDisplayZone, zonePrayerDate, zoneParts } from '@/lib/zone-time';
 import { motion, type Palette, radius, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
@@ -254,6 +255,10 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
   }
 
   const title = year === null ? heading(grid.title) : String(year);
+  // The month named in the header is what paging changes. Opening the sheet already reads it,
+  // and a day picked on the way out is not a page turned: hence the day it was OPENED on.
+  const [opened] = useState(dayStart);
+  useAnnouncement(anchor === opened && year === null ? null : title);
   function pick(day: number) {
     if (day !== dayStart) hapticSelection();
     onPick(day);
@@ -424,7 +429,9 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
                         </Text>
                         {isToday && !selected ? <View pointerEvents="none" style={styles.dayToday} /> : null}
                       </View>
-                      <View style={styles.moon}>
+                      {/* The moon is overlapping shapes, and Android fades each of them on its
+                          own, which drew a seam down the middle of every one. */}
+                      <View needsOffscreenAlphaCompositing style={styles.moon}>
                         <MoonDisc
                           staticIcon
                           size={MOON_PX}

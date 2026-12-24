@@ -14,8 +14,9 @@ export function FirstMapTitle({ top, onBottom }: { top: number; onBottom: (botto
     </View>
     {/* Literata is embedded at build time (the expo-font plugin in app.json), so it is
         there on the first frame. Loaded at runtime it arrived a beat late, and the first
-        words a new reader sees were set in the platform serif and then re-set. */}
+        words a new reader sees were set in the platform serif and then re-set.
+        Its g reaches below a line this tight, and a Text clips at its box on Android. */}
     <Text accessibilityRole="header" style={{ color: c.ink, fontFamily: 'Literata',
-      fontSize: 32, lineHeight: 38, marginTop: space.md }}>{'Bönetider\ni Sverige'}</Text>
+      fontSize: 32, lineHeight: 38, marginTop: space.md, overflow: 'visible' }}>{'Bönetider\ni Sverige'}</Text>
   </View>;
 }

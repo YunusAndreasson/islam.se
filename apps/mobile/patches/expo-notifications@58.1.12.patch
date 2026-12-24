@@ -1,0 +1,17 @@
+diff --git a/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt b/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
+index b9b5afe18135a0832d9f04efe459db705ad373ee..aebe2be2042dd8f9bac9039d8dd42544c318e98b 100644
+--- a/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
++++ b/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
+@@ -109,6 +109,12 @@ open class ExpoNotificationBuilder(
+     // entire text to be viewed.
+     builder.setStyle(NotificationCompat.BigTextStyle().bigText(content.text))
+ 
++    // Lets »Reminders« through Do Not Disturb when the reader allows them there. Android
++    // decides by this field alone. Never CATEGORY_ALARM: that is a promise nobody was asked for.
++    if (content.body?.optString("source") == "prayer-times") {
++      builder.setCategory(NotificationCompat.CATEGORY_REMINDER)
++    }
++
+     color?.let { builder.color = it.toInt() }
+     notificationContent.badgeCount?.toInt()?.let { builder.setNumber(it) }
+     notificationContent.categoryId?.let { addActionsToBuilder(builder, it) }

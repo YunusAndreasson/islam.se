@@ -12,7 +12,7 @@ import { ErrorScreen } from './ErrorScreen';
 describe('ErrorScreen (crash boundary fallback)', () => {
   it('shows a calm Swedish message and a retry control', async () => {
     await render(<ErrorScreen error={new Error('boom')} retry={jest.fn() as () => Promise<void>} />);
-    expect(screen.getByText('Något gick fel')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Något gick fel' })).toBeTruthy();
     expect(screen.getByText('Försök igen')).toBeTruthy();
   });
 

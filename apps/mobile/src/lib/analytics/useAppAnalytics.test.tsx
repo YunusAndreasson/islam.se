@@ -13,6 +13,7 @@ import * as analyticsModule from '@/lib/analytics';
 import { afterAppOpen, analytics } from '@/lib/analytics';
 import { IntroProvider } from '@/lib/intro-context';
 import { LocationProvider } from '@/lib/location/context';
+import * as notifications from '@/lib/notifications';
 import { SettingsProvider } from '@/lib/settings/context';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 
@@ -228,23 +229,25 @@ describe('super properties', () => {
   });
 });
 
-it('runs the setup heartbeat only while the assigned visit is active', async () => {
-  const start = jest.spyOn(global, 'setInterval');
-  const stop = jest.spyOn(global, 'clearInterval');
-  const heartbeats = () => start.mock.calls.flatMap(([, delay], i) => {
-    const result = start.mock.results[i];
-    return delay === 60_000 && result?.type === 'return' ? [result.value] : [];
-  });
-  const view = await launch('background', true);
-  expect(heartbeats()).toHaveLength(0);
-  await emit('active');
-  expect(heartbeats()).toHaveLength(1);
-  await emit('background');
-  expect(stop).toHaveBeenCalledWith(heartbeats()[0]);
-  await emit('active');
-  expect(heartbeats()).toHaveLength(2);
-  await view.unmount();
-  expect(stop).toHaveBeenCalledWith(heartbeats()[1]);
+// It used to sample every minute for as long as the app was open, and each sample reads the
+// whole pending schedule back over the bridge and recomputes a month of prayer times.
+it('samples the setup as a visit starts and ends, and not while it lasts', async () => {
+  jest.useFakeTimers();
+  const samples = jest.spyOn(notifications, 'readPrayerEvidence');
+  try {
+    const view = await launch('active', true);
+    expect(samples).toHaveBeenCalledTimes(1);
+    await act(async () => { jest.advanceTimersByTime(10 * 60_000); });
+    expect(samples).toHaveBeenCalledTimes(1);
+    await emit('background');
+    expect(samples).toHaveBeenCalledTimes(2);
+    await emit('active');
+    expect(samples).toHaveBeenCalledTimes(3);
+    await view.unmount();
+  } finally {
+    samples.mockRestore();
+    jest.useRealTimers();
+  }
 });
 
 it('retries a fresh denominator event on cold start with its original timestamp and insert ID', async () => {

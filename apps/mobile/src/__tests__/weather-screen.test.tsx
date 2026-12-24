@@ -8,7 +8,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { type ReactElement, type ReactNode } from 'react';
 import { WeatherScene } from '@/components/weather/WeatherScene';
 import { allOfType, hostsOfType } from '@/test-utils/rendered';
-import { AppState, useWindowDimensions } from 'react-native';
+import { AppState, type AppStateStatus, useWindowDimensions } from 'react-native';
 
 import Vader from '@/app/vader';
 import { hapticSelection } from '@/lib/haptics';
@@ -178,7 +178,7 @@ describe('Väder', () => {
     await fireEvent.press(friday);
     expect(screen.getByLabelText(/^Inför Ẓuhr, Jumuʿah,/)).toBeTruthy();
     // And the week's first row is that Friday, with the weather at the prayer.
-    expect(screen.getByLabelText(/^fredag 18 dec\., Jumuʿah, .*lägst −2°, högst 3°.*11:\d\d 3°$/)).toBeTruthy();
+    expect(screen.getByLabelText(/^fredag 18\s?dec\., Jumuʿah, .*lägst −2°, högst 3°.*11:\d\d · 3°$/)).toBeTruthy();
   });
 
   it('offers the words for rain only while it is raining where the reader stands', async () => {
@@ -245,5 +245,41 @@ describe('Väder', () => {
     await act(async () => { jest.advanceTimersByTime(8000); });
     expect(screen.getByText('Prognosen är inte tillgänglig just nu.')).toBeTruthy();
     expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('waits again when the reader returns and the forecast has run out', async () => {
+    jest.useFakeTimers({ now: NOW });
+    jest.mocked(useWeather).mockReturnValue(stub());
+    jest.mocked(useLocalSearchParams).mockReturnValue(STOCKHOLM);
+    await render(withProviders(<Vader />) as ReactElement);
+    await act(async () => { jest.advanceTimersByTime(8000); });
+    const missing = () => screen.queryByText('Prognosen är inte tillgänglig just nu.');
+    // eslint-disable-next-line @typescript-eslint/unbound-method
+    const listeners = jest.mocked(AppState.addEventListener).mock.calls.filter(([type]) => type === 'change');
+    const turn = (state: AppStateStatus) => act(async () => { for (const [, listener] of listeners) listener(state); });
+    const leaveAndReturn = async () => { await turn('background'); await turn('active'); };
+    jest.mocked(useWeather).mockReturnValue(undefined);
+    await leaveAndReturn();
+    expect(screen.getByLabelText('Hämtar prognosen')).toBeTruthy();
+    expect(missing()).toBeNull();
+    await act(async () => { jest.advanceTimersByTime(8000); });
+    expect(missing()).toBeTruthy();
+    // And once more: every return asks the server again.
+    await leaveAndReturn();
+    expect(missing()).toBeNull();
+  });
+
+  it('offers a place, and speaks of no forecast, while none is chosen', async () => {
+    await open(undefined, {});
+    expect(screen.getByText('Välj en ort för att se prognosen.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Välj ort' }).props.accessibilityHint).toBeUndefined();
+  });
+
+  it('says whose forecast it is and when it was made, and opens how', async () => {
+    await open(stub());
+    const source = screen.getByRole('button', { name: 'Prognos från SMHI, 17 dec. 08:00' });
+    expect(source.props.accessibilityHint).toBe('Visar hur prognosen är gjord');
+    await fireEvent.press(source);
+    expect(screen.getByText(/^Prognosen gäller en ruta på ungefär en mil/)).toBeTruthy();
   });
 });

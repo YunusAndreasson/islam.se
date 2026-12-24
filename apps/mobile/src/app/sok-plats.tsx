@@ -29,7 +29,7 @@ export default function SokPlats() {
   }
 
   return (
-    <SafeAreaView style={[styles.sheet, { backgroundColor: colors.paper }]}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={[styles.sheet, { backgroundColor: colors.paper }]}>
       <View
         testID="prayer-place-search-content"
         style={[styles.sheet, column]}
@@ -37,7 +37,7 @@ export default function SokPlats() {
       >
         <ModalBar />
         <View style={styles.content}>
-          <ModalTitle>Sök plats</ModalTitle>
+          <ModalTitle>Sök ort</ModalTitle>
           <PlacePicker selected={selected} onPick={pick} />
         </View>
       </View>

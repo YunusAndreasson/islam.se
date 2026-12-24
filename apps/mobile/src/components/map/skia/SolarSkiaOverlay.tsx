@@ -1,9 +1,8 @@
 // The Skia field layer: a transparent Canvas above the MapLibre basemap that draws the
 // twilight wash (a GPU shader) and the sweeping prayer lines (projected SkPaths with a
-// Gaussian-blur glow, a crisp core, and a sweep-in trim). It replaces the MapLibre
-// fill/line layers (PrayerFieldOverlay) — same geometry from the same solar engine,
-// but rendered on the GPU/UI thread so scrubbing the day stays smooth and the wash is a
-// continuous gradient rather than coarse polygons.
+// Gaussian-blur glow, a crisp core, and a sweep-in trim). They are drawn
+// here, on the GPU and the UI thread, and not as MapLibre fill and line layers, so that
+// scrubbing the day stays smooth and the wash is a continuous gradient, not polygons.
 //
 // Geometry lives in lon/lat; this canvas draws in screen px. We mirror MapLibre's
 // projection (src/lib/map/projection.ts) from a camera shared value so the overlay
@@ -24,7 +23,7 @@ import {
   vec,
 } from 'react-native-skia';
 import * as Sentry from '@sentry/react-native';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { PixelRatio, Platform, StyleSheet } from 'react-native';
 import {
   Easing,
@@ -43,8 +42,9 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { type PrayerKey } from '@/lib/prayer-times';
 import { atZoom, DUST_PRESENCE_STOPS, DUST_RADIUS_STOPS } from '@/lib/map/dust';
-import { appendProjected, lineGeometry, solarDrift } from '@/lib/map/line-geometry';
+import { appendProjected, CULL_MARGIN_PX, lineGeometry, solarDrift } from '@/lib/map/line-geometry';
 import { type Camera, mercX, mercY, project, worldSize } from '@/lib/map/projection';
+import { anyBlockInside } from '@/lib/map/segment-bounds';
 import { useSolarRenderNow } from '@/lib/map/useSolarRenderNow';
 import { visibleLineRange } from '@/lib/map/visible-line';
 import { canTransformSolarPath } from '@/lib/map/path-precision';
@@ -69,6 +69,12 @@ export interface LeanSweep {
 export interface PrayerLineData {
   prayer: PrayerKey;
   polylines: [number, number][][];
+}
+
+/** One of the viewed day's prayers at the reader's own place. */
+export interface PrayerMoment {
+  prayer: PrayerKey;
+  at: number;
 }
 
 /** A prayer instant that just arrived at the user's location (live mode): blooms a
@@ -104,7 +110,7 @@ interface Props {
   leanSweep?: SharedValue<LeanSweep | null>;
   /** Map camera (centre/zoom/viewport), updated from MapLibre region events. */
   camera: SharedValue<Camera>;
-  /** The active prayer contours at this instant (0–7), from buildLines. */
+  /** The active prayer contours at this instant, from buildLines. */
   lines: PrayerLineData[];
   /** The user's next prayer — its line is drawn brighter/thicker. Null if tomorrow's. */
   nextKey: PrayerKey | null;
@@ -116,6 +122,12 @@ interface Props {
   userPoint: [number, number];
   /** Latest live-mode prayer arrival, or null before the first one. */
   arrival: PrayerArrival | null;
+  /** The viewed day's prayers at `userPoint`: previewing past one of them blooms too, because
+   *  that is the moment its line runs through the reader's dot. */
+  moments?: readonly PrayerMoment[];
+  /** Set to true by a jump the reader asked for (a prayer tapped, »Nu«): the sky then rolls to
+   *  the new hour, as the slider's thumb does, instead of being cut to it. Consumed here. */
+  rollSky?: SharedValue<boolean>;
   /** The polar daylight boundary for this date (null off-season) — a static dashed
    *  reference line marking where sunrise/fajr/maghrib/ishaʾ cease to exist. */
   polarBoundary: PolarBoundary | null;
@@ -145,6 +157,8 @@ export function SolarSkiaOverlay({
   imminentKey,
   userPoint,
   arrival,
+  moments = NO_MOMENTS,
+  rollSky,
   polarBoundary,
   boundaryClearAbove = 0,
   mosquePoints = NO_POINTS,
@@ -192,12 +206,24 @@ export function SolarSkiaOverlay({
   // The pills read the same sample (MapMarkersOverlay), so they drift with these lines.
   const renderNow = useSolarRenderNow(nowFraction, dayStart, dayLength, camera, preview);
 
+  // How far the sky still is from the instant on view, while it rolls there after a jump. The
+  // wash alone: lines and pills measure their drift from that instant and must stand on it.
+  const skyLag = useSharedValue(0);
+  useAnimatedReaction(() => renderNow.get(), (now, prev) => {
+    if (prev === null || now === prev || !rollSky?.get()) return;
+    rollSky.set(false);
+    const left = prev + skyLag.get() - now;
+    if (Math.abs(left) < SKY_ROLL_MIN_MS || Math.abs(left) > SKY_ROLL_MAX_MS) return;
+    skyLag.set(left);
+    skyLag.set(withTiming(0, { duration: SKY_ROLL_MS, easing: Easing.inOut(Easing.cubic) }));
+  });
+
   // Wash uniforms, recomputed on the UI thread whenever the camera or instant changes — so
   // the wash follows pans/zooms and scrubs without a React render. u_utcMin is the displayed
   // instant as UTC minutes-of-day; the shader turns each pixel's lon into local solar time.
   const washUniforms = useDerivedValue(() => {
     const c = camera.get();
-    const nowMs = renderNow.get();
+    const nowMs = renderNow.get() + skyLag.get();
     const utcMin = (nowMs / 60_000) % 1440;
     return {
       u_worldSize: 512 * 2 ** c.zoom,
@@ -215,7 +241,7 @@ export function SolarSkiaOverlay({
   // The sun's hour angle carries every prayer isoline westward at exactly one world
   // revolution per mean solar day, so between geometry rebuilds each line DRIFTS on the UI
   // thread at the physically exact first-order rate (lib/map/line-geometry solarDrift).
-  // nowFraction glides ahead of geometryNow between live ticks (see bonetider's predictive
+  // nowFraction glides ahead of geometryNow between live ticks (see LiveFraction's predictive
   // withTiming) and each 30 s rebuild re-anchors the true shape. Each line measures the
   // drift from the instant ITS geometry was built — see PrayerLine.
 
@@ -401,17 +427,17 @@ export function SolarSkiaOverlay({
       {CROSSING_PRAYERS.map(renderPrayerLine)}
 
       {/* The arrival bloom — the sweep's payoff. The moment a prayer's line reaches the
-          user's city (its time arrives, live mode), a soft prayer-hued ring radiates
-          once from the brass dot. Mounted from the first arrival on; each new arrival
-          id replays it. */}
-      {arrival && (
-        <ArrivalBloom
-          camera={camera}
-          point={userPoint}
-          color={prayerColorFor(arrival.prayer, scheme)}
-          trigger={arrival.id}
-        />
-      )}
+          user's city, a soft prayer-hued ring radiates once from the brass dot: when its
+          time arrives, and when a preview carries the line past the dot. */}
+      <ArrivalBloom
+        camera={camera}
+        point={userPoint}
+        scheme={scheme}
+        arrival={arrival}
+        moments={preview ? moments : NO_MOMENTS}
+        renderNow={renderNow}
+        dayStart={dayStart}
+      />
       </Group>
     </Canvas>
   );
@@ -419,6 +445,7 @@ export function SolarSkiaOverlay({
 
 const EMPTY: [number, number][][] = [];
 const NO_POINTS: readonly LonLat[] = [];
+const NO_MOMENTS: readonly PrayerMoment[] = [];
 const ORIGIN = { x: 0, y: 0 };
 /** Device pixels per dp, for the wash dither (washShader.ts). Fixed for the process. */
 const PIXEL_RATIO = PixelRatio.get();
@@ -438,7 +465,9 @@ const SPECK_CLEAR_BLUR = 0.5;
  *  lean-in's own steps (lib/map/approach) stay far below both, so it never closes the holes. */
 const MOTION_PX = 1.5;
 const MOTION_ZOOM = 0.004;
-/** How long the camera must rest before the holes reopen, and how they come back. */
+/** How quickly the holes close, how long the camera must rest before they reopen, and how
+ *  they come back. */
+const CLOSE_MS = 60;
 const REOPEN_DELAY_MS = 150;
 const REOPEN_MS = 220;
 
@@ -476,6 +505,8 @@ function WashClearings({
   mosquePoints: readonly LonLat[];
 }) {
   const open = useSharedValue(1);
+  /** Runs out once the camera has been still for REOPEN_DELAY_MS. Drawn by nothing. */
+  const rest = useSharedValue(0);
   useAnimatedReaction(
     () => camera.get(),
     (cam, prev) => {
@@ -484,7 +515,11 @@ function WashClearings({
       const panX = (mercX(cam.lon) - mercX(prev.lon)) * ws;
       const panY = (mercY(cam.lat) - mercY(prev.lat)) * ws;
       if (Math.hypot(panX, panY) <= MOTION_PX && Math.abs(cam.zoom - prev.zoom) <= MOTION_ZOOM) return;
-      // Restarted by every moving frame, so it only gets to reopen once they stop coming.
+      // Two animations, because only the wait for the camera to rest may start over with each
+      // frame of the move. (A timing sent again toward the target it is already heading for
+      // carries on where it was.) Closing and waiting in one sequence restarted the close too,
+      // so it never finished: the hole trailed the dot through the whole pan, and the path of
+      // mosque holes was rebuilt on every frame of it.
       //
       // Runs under Reduce Motion too, on purpose. This is not a decoration: it is what keeps
       // the hole from trailing the dot as a detached blob while the camera outruns the
@@ -492,13 +527,15 @@ function WashClearings({
       // and `withDelay` would skip the wait (Reanimated's documented reduce-motion
       // behaviour), so the holes would never close during a move — and the reader who
       // asked for less motion would get the one artefact this exists to prevent.
-      open.set(withSequence(
-        withTiming(0, { duration: 60, reduceMotion: ReduceMotion.Never }),
-        withDelay(
-          REOPEN_DELAY_MS,
-          withTiming(1, { duration: REOPEN_MS, reduceMotion: ReduceMotion.Never }),
-          ReduceMotion.Never,
-        ),
+      open.set(withTiming(0, { duration: CLOSE_MS, reduceMotion: ReduceMotion.Never }));
+      rest.set(0);
+      rest.set(withDelay(
+        REOPEN_DELAY_MS,
+        withTiming(1, { duration: 1, reduceMotion: ReduceMotion.Never }, (finished) => {
+          'worklet';
+          if (finished) open.set(withTiming(1, { duration: REOPEN_MS, reduceMotion: ReduceMotion.Never }));
+        }),
+        ReduceMotion.Never,
       ));
     },
   );
@@ -560,7 +597,7 @@ const BOUNDARY_PRAYERS: PrayerKey[] = ['fajr', 'sunrise', 'maghrib', 'isha'];
 const CROSSING_PRAYERS: PrayerKey[] = ['dhuhr', 'asr'];
 
 /** How far (px) south of the boundary the prayer-line tips take to dissolve. */
-const DISSOLVE_PX = 28;
+const DISSOLVE_PX = 56;
 const DISSOLVE_COLORS = ['black', 'transparent'];
 
 /** Sweep-in reveal length. Long enough to read as a deliberate pour down the country
@@ -573,6 +610,18 @@ const OVERLAY_FADE_MS = 320;
  *  of the fade, so the line is drawn onto a wash that is already there. */
 const ENTRANCE_SETTLE_MS = 260;
 
+const BLOOM_MS = 2400;
+
+/** The light around each line's core: how much wider than the core each step is, and how much of
+ *  the edge's strength it has. */
+const EDGE_STEPS = [{ wider: 5.6, strength: 0.16 }, { wider: 3.6, strength: 0.26 }, { wider: 1.8, strength: 0.5 }];
+
+/** The next prayer's wake: its own light lying to the EAST of the line, over the land where the
+ *  prayer has just begun, so a still map also says which way the line is travelling. */
+const WAKE_SHIFT = [{ translateX: 17 }];
+const WAKE_WIDTH = 26;
+const WAKE_BLUR = 13;
+
 /** The comet tip's trim window — the fraction of the path lit behind the leading edge. */
 const TIP_SPAN = 0.085;
 
@@ -584,38 +633,85 @@ const BOUNDARY_FADE_POSITIONS = [0, 0.15, 0.85, 1];
 const DASH_INTERVALS = [3, 7];
 const DASH_PERIOD = 10;
 
-/** How far past the viewport a culled line still draws: the next line's halo (17 px wide,
- *  blur 9) reaches about this far, so a vertex just offscreen still lights the edge. */
-const CULL_MARGIN_PX = 40;
+/** The sky's roll to an hour the reader jumped to: how long it takes, and which jumps it is for.
+ *  A few minutes look the same either way, and a whole day is another day's sky. */
+const SKY_ROLL_MS = 520;
+const SKY_ROLL_MIN_MS = 10 * 60_000;
+const SKY_ROLL_MAX_MS = 24 * 3_600_000;
+
+/** A preview that lands further than this from the prayer it passed (a fast drag, a jump across
+ *  half the day) has not brought the line to the dot in any way the eye could follow. */
+const PASSED_WITHIN_MS = 45 * 60_000;
+/** An instant read back from a fraction of the day is a hair off the prayer it was set to. */
+const MOMENT_SLACK_MS = 1000;
 
 /** The last arrival whose bloom has played. Module-wide, so remounting the overlay (the map
  *  lesson, a camera reset) does not replay a bloom the reader has already seen. */
 let lastBloomId: number | null = null;
 
+/** The prayer a preview has just carried past the dot, or -1: the one nearest to where it is now. */
+function momentPassed(moments: readonly PrayerMoment[], from: number, to: number): number {
+  'worklet';
+  let nearest = -1;
+  let gap = PASSED_WITHIN_MS;
+  for (let i = 0; i < moments.length; i++) {
+    const { at } = moments[i]!;
+    const forward = from < at - MOMENT_SLACK_MS && to >= at - MOMENT_SLACK_MS;
+    const back = from > at + MOMENT_SLACK_MS && to <= at + MOMENT_SLACK_MS;
+    if ((forward || back) && Math.abs(to - at) <= gap) {
+      gap = Math.abs(to - at);
+      nearest = i;
+    }
+  }
+  return nearest;
+}
+
 /** The arrival bloom: when a prayer's sweeping line reaches the user's city (its time
- *  arrives), one soft prayer-hued ring + inner glow radiate from the brass dot and
+ *  arrives, or a preview passes it), one soft prayer-hued ring + inner glow radiate from the
+ *  brass dot and
  *  dissolve — the quiet climax of the sweep. Screen-space radii (not map-space) so the
  *  gesture reads identically at any zoom; the centre re-projects per frame so it stays
- *  glued to the dot through pans. Replays whenever `trigger` (the prayer's epoch ms)
- *  changes; at rest every opacity is 0, so the mounted slot costs nothing visible. */
+ *  glued to the dot through pans. A live one plays once per `arrival.id` (the prayer's epoch
+ *  ms), a previewed one on the UI thread, in the frame the slider's own tick is felt. At rest
+ *  every opacity is 0, so the mounted slot costs nothing visible. */
 function ArrivalBloom({
   camera,
   point,
-  color,
-  trigger,
+  scheme,
+  arrival,
+  moments,
+  renderNow,
+  dayStart,
 }: {
   camera: SharedValue<Camera>;
   point: [number, number];
-  color: string;
-  trigger: number;
+  scheme: keyof typeof PRAYER_STROKES;
+  arrival: PrayerArrival | null;
+  moments: readonly PrayerMoment[];
+  renderNow: SharedValue<number>;
+  dayStart: number;
 }) {
   const progress = useSharedValue(1);
+  const color = useSharedValue(prayerColorFor('maghrib', scheme));
+  const trigger = arrival?.id;
+  const arrivalColor = arrival && prayerColorFor(arrival.prayer, scheme);
   useEffect(() => {
-    if (lastBloomId === trigger) return;
+    if (trigger === undefined || !arrivalColor || lastBloomId === trigger) return;
     lastBloomId = trigger;
+    color.set(arrivalColor);
     progress.set(0);
-    progress.set(withTiming(1, { duration: 2400, easing: Easing.out(Easing.cubic) }));
-  }, [trigger, progress]);
+    progress.set(withTiming(1, { duration: BLOOM_MS, easing: Easing.out(Easing.cubic) }));
+  }, [trigger, arrivalColor, color, progress]);
+  const hues = useMemo(() => moments.map((m) => prayerColorFor(m.prayer, scheme)), [moments, scheme]);
+  useAnimatedReaction(() => ({ now: renderNow.get(), day: dayStart }), ({ now, day }, prev) => {
+    if (!prev || prev.day !== day || prev.now === now) return;
+    const passed = momentPassed(moments, prev.now, now);
+    const hue = hues[passed];
+    if (!hue) return;
+    color.set(hue);
+    progress.set(0);
+    progress.set(withTiming(1, { duration: BLOOM_MS, easing: Easing.out(Easing.cubic) }));
+  });
   const lon = point[0];
   const lat = point[1];
   const cx = useDerivedValue(() => project(lon, lat, camera.get()).x);
@@ -647,7 +743,7 @@ function ArrivalBloom({
   );
 }
 
-function PrayerLine({
+const PrayerLine = memo(function PrayerLine({
   polylines,
   camera,
   renderNow,
@@ -768,8 +864,14 @@ function PrayerLine({
     const ws = worldSize(cam.zoom);
     // Sample drift when a camera or geometry update asks for a visibility check.
     // Subscribing this vertex scan to renderNow would repeat it on drawing frames.
-    const ox = cam.width / 2 + (solarDrift(Date.now(), geometryNow, false) - mercX(cam.lon)) * ws;
-    const oy = cam.height / 2 - mercY(cam.lat) * ws;
+    const cx = mercX(cam.lon) - solarDrift(Date.now(), geometryNow, false);
+    const cy = mercY(cam.lat);
+    // The next line can be off the screen for hours, and is then asked for in every frame of a
+    // pan. Its boxes answer that without projecting a single vertex.
+    const halfW = (cam.width / 2 + 1) / ws, halfH = (cam.height / 2 + 1) / ws;
+    if (!anyBlockInside(bounds, cx - halfW, cy - halfH, cx + halfW, cy + halfH)) return null;
+    const ox = cam.width / 2 - cx * ws;
+    const oy = cam.height / 2 - cy * ws;
     const projected = merc.map((line) => {
       const points = new Array<number>(line.length);
       for (let i = 0; i < line.length; i += 2) {
@@ -888,8 +990,10 @@ function PrayerLine({
       breath.set(withTiming(0, { duration: 700, easing: Easing.out(Easing.quad) }));
     }
   }, [visible, isNext, imminent, breath]);
-  const { edge, edgeOpacity, nextGlow, pulse } = PRAYER_STROKES[scheme];
-  const haloOpacity = useDerivedValue(() => nextGlow + breath.get() * pulse);
+  const { edge, edgeOpacity, nextGlow, pulse, wake } = PRAYER_STROKES[scheme];
+  // In steps of the screen's own 8 bits. Every new value redraws the whole canvas, wash
+  // included, and at display rate most of the breath's frames differ by less than one step.
+  const haloOpacity = useDerivedValue(() => Math.round((nextGlow + breath.get() * pulse) * 255) / 255);
   const coreWidth = isNext ? 3.4 : 2;
 
   // The comet tip leading the sweep-in: a short, bright trim window riding just behind
@@ -910,6 +1014,23 @@ function PrayerLine({
     // is preserved all the way through a dissolve.
     <Group opacity={preview ? 1 : fade}>
       {isNext && (
+        <Group transform={WAKE_SHIFT}>
+          <Path
+            path={path}
+            style="stroke"
+            strokeCap="round"
+            strokeJoin="round"
+            color={color}
+            strokeWidth={WAKE_WIDTH}
+            opacity={wake}
+            start={preview ? 0 : trimStart}
+            end={preview ? 1 : trimEnd}
+          >
+            <BlurMask blur={WAKE_BLUR} style="normal" />
+          </Path>
+        </Group>
+      )}
+      {isNext && (
         <Path
           path={path}
           style="stroke"
@@ -924,17 +1045,23 @@ function PrayerLine({
           <BlurMask blur={9} style="normal" />
         </Path>
       )}
-      <Path
-        path={path}
-        style="stroke"
-        strokeCap="round"
-        strokeJoin="round"
-        color={edge}
-        strokeWidth={coreWidth + 2}
-        opacity={edgeOpacity}
-        start={preview ? 0 : trimStart}
-        end={preview ? 1 : trimEnd}
-      />
+      {/* The light around the core, faint outside and strong inside. As one hard band it was two
+          white rails, and at night, when Fajr's own blue sinks into the sky, a railway across
+          the map. Strokes and not a blur: every line has them, in every frame of a pan. */}
+      {EDGE_STEPS.map(({ wider, strength }) => (
+        <Path
+          key={wider}
+          path={path}
+          style="stroke"
+          strokeCap="round"
+          strokeJoin="round"
+          color={edge}
+          strokeWidth={coreWidth + wider}
+          opacity={edgeOpacity * strength}
+          start={preview ? 0 : trimStart}
+          end={preview ? 1 : trimEnd}
+        />
+      ))}
       {/* Crisp core. */}
       <Path
         path={path}
@@ -957,7 +1084,7 @@ function PrayerLine({
           strokeCap="round"
           strokeJoin="round"
           color={color}
-          strokeWidth={isNext ? 6 : 4.5}
+          strokeWidth={6}
           opacity={tipOpacity}
           start={tipStart}
           end={trimEnd}
@@ -967,7 +1094,7 @@ function PrayerLine({
       )}
     </Group>
   );
-}
+});
 
 /** Retain only the last COMMITTED non-empty geometry for the later fade-out frame.
  *

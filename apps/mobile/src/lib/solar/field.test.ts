@@ -1,13 +1,15 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
 
 import { at, first, last } from '@/test-utils/at';
 
 import type { FeatureCollection } from 'geojson';
 
+import * as prayerTimes from '@/lib/prayer-times';
 import { computePrayerTimes } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { CAMERA_MAX_BOUNDS } from '@/lib/map/camera-bounds';
-import { buildGrid, buildLines, gradedAxis, type SolarGrid } from './field';
+import { catmullRom, chainSegments, orientNorthFirst, smoothChain } from './contour';
+import { buildGrid, buildLines, contourAt, gradedAxis, type SolarGrid } from './field';
 
 // A coarse UNIFORM grid keeps these fast while still spanning the default bounds. Passing
 // steps opts out of the graded axis (see buildGrid), which is what lets a 1°/1.5° lattice
@@ -80,6 +82,66 @@ describe('buildGrid', () => {
     for (let j = 1; j < grid.lons.length; j++) {
       expect(at(grid.lons, j, 'grid.lons')).toBeGreaterThan(at(grid.lons, j - 1, 'grid.lons'));
     }
+  });
+});
+
+// Inside the core only every fourth column is asked of adhan; the rest are read off the line
+// between two of them. The dates are the ones where that line could break: the clock changes,
+// the solstices with their missing sunrises, and the weeks a twilight rule comes and goes.
+describe('the interpolated columns', () => {
+  const FIELD = { ...DEFAULT_SETTINGS, polarCircleResolution: 'unresolved', rounding: 'none' } as const;
+  const KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha', 'sunset'] as const;
+
+  it.each([
+    ['midwinter', new Date(2026, 11, 21, 12)],
+    ['the spring clock change', new Date(2026, 2, 29, 12)],
+    ['May twilight', new Date(2026, 4, 14, 12)],
+    ['midsummer', new Date(2026, 5, 21, 12)],
+    ['the autumn clock change', new Date(2026, 9, 25, 12)],
+  ])('agree with adhan to a second, and miss the same times (%s)', (_, date) => {
+    const grid = buildGrid(date, FIELD);
+    let worst = 0;
+    let missing = 0;
+    // Every third row keeps this quick; the polar rows are among them.
+    for (let i = 0; i < grid.lats.length; i += 3) {
+      grid.lons.forEach((longitude, j) => {
+        const truth = computePrayerTimes({ latitude: grid.lats[i]!, longitude }, date, FIELD);
+        for (const key of KEYS) {
+          const drawn = grid.pt[i]![j]![key];
+          const real = truth[key].getTime();
+          if (Number.isNaN(real) || Number.isNaN(drawn)) {
+            expect([key, longitude, drawn]).toEqual([key, longitude, real]);
+            missing++;
+          } else worst = Math.max(worst, Math.abs(drawn - real));
+        }
+      });
+    }
+    expect(worst).toBeLessThanOrEqual(1000);
+    if (date.getMonth() === 11 || date.getMonth() === 5) expect(missing).toBeGreaterThan(0);
+  });
+
+  it('do not smear a rule that switches between two columns', () => {
+    // Tehran's Maghrib is an angle until it would pass ʿIshāʾ, and sunset after that: fifty
+    // minutes between one column and the next. A time in between is nobody's Maghrib.
+    const grid = buildGrid(new Date(2026, 5, 10, 12), { ...FIELD, calculationMethod: 'Tehran' });
+    const row = grid.pt[grid.lats.indexOf(58.4)]!;
+    const afterSunset = row.map((t) => t.maghrib - t.sunset);
+    expect(Math.max(...afterSunset) - Math.min(...afterSunset)).toBeGreaterThan(40 * 60_000);
+    for (const t of row) expect(Math.min(t.maghrib - t.sunset, t.isha - t.maghrib)).toBeLessThan(10_000);
+  });
+
+  it('ask adhan for well under half the lattice', () => {
+    const asked = jest.spyOn(prayerTimes, 'computePrayerTimes');
+    const grid = buildGrid(new Date(2026, 11, 21, 12), FIELD);
+    expect(asked.mock.calls.length).toBeLessThan(0.45 * grid.lats.length * grid.lons.length);
+    asked.mockRestore();
+  });
+
+  it('leave a lattice of the caller’s own steps exact', () => {
+    const asked = jest.spyOn(prayerTimes, 'computePrayerTimes');
+    const grid = buildGrid(DATE, FIELD, GRID_OPTS);
+    expect(asked).toHaveBeenCalledTimes(grid.lats.length * grid.lons.length);
+    asked.mockRestore();
   });
 });
 
@@ -172,6 +234,54 @@ describe('buildLines', () => {
         if (!closed) expect(head[1]).toBeGreaterThanOrEqual(tail[1]);
       }
     }
+  });
+
+  it('drops vertices nobody can see: the ends, the pieces and the country stay put', () => {
+    // Midwinter, when the lines bend hardest over the north, and the field the map draws from:
+    // unrounded, because times rounded to a minute put steps in the line.
+    const grid = buildGrid(new Date(2026, 11, 24, 12), { ...DEFAULT_SETTINGS, polarCircleResolution: 'unresolved', rounding: 'none' });
+    let full = 0, kept = 0, checked = 0, worst = 0;
+    for (let hour = 0; hour < 24; hour += 3) {
+      const now = new Date(2026, 11, 24, hour, 17).getTime();
+      for (const f of buildLines(grid, now).lines.features) {
+        const curves = chainSegments(contourAt(grid, f.properties.prayer, now))
+          .map((line) => orientNorthFirst(catmullRom(smoothChain(line, 6), 12)));
+        expect(f.geometry.coordinates).toHaveLength(curves.length);
+        curves.forEach((curve, c) => {
+          const line = at(f.geometry.coordinates, c);
+          expect(first(line)).toEqual(first(curve));
+          expect(last(line)).toEqual(last(curve));
+          full += curve.length;
+          kept += line.length;
+          for (const [lon, lat] of curve) {
+            if (lon < 10 || lon > 25 || lat < 55 || lat > 69) continue;
+            let nearest = Infinity;
+            for (let i = 1; i < line.length; i++) {
+              const a = at(line, i - 1), b = at(line, i);
+              const dx = b[0] - a[0], dy = b[1] - a[1];
+              const span = dx * dx + dy * dy;
+              const t = span === 0 ? 0 : Math.max(0, Math.min(1, ((lon - a[0]) * dx + (lat - a[1]) * dy) / span));
+              nearest = Math.min(nearest, Math.hypot(a[0] + t * dx - lon, a[1] + t * dy - lat));
+            }
+            worst = Math.max(worst, nearest);
+            checked++;
+          }
+        });
+      }
+    }
+    expect(checked).toBeGreaterThan(200);
+    // Degrees: some 5 m, on a line the lattice itself places to within a second or two.
+    expect(worst).toBeLessThan(5e-5);
+    expect(kept).toBeLessThan(full / 2);
+  });
+
+  it('refuses a lattice with more cells than its index can number', () => {
+    // It would otherwise draw lines with pieces missing, and say nothing.
+    const lats = Array.from({ length: 92 }, (_, i) => i * 0.5);
+    const lons = Array.from({ length: 92 }, (_, j) => j * 0.5);
+    const times = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, sunset: 0 };
+    const grid: SolarGrid = { lats, lons, pt: lats.map(() => lons.map(() => times)) };
+    expect(() => contourAt(grid, 'asr', 0)).toThrow(RangeError);
   });
 
   it('emits no NaN coordinates under polar (unresolved) settings in summer', () => {

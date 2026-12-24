@@ -4,12 +4,18 @@ const SOLAR_DAY_MS = 86_400_000;
 const MAX_LAG_MS = 500;
 const MAX_DRIFT_PX = 0.35;
 const FRAME_MS = 16;
+const MAX_IDLE_MS = 2000;
 
 /** At rest, a JS timer can advance the shared clock without keeping a display
  * link running. Reserve some of the subpixel budget for sampling below. At
- * close zooms use the UI-thread glide (zero) instead of frequent JS wakeups. */
-export function idleSolarInterval(zoom: number): number {
-  const ms = Math.min(2000, 0.25 * SOLAR_DAY_MS / worldSize(zoom));
+ * close zooms use the UI-thread glide (zero) instead of frequent JS wakeups.
+ *
+ * All of that is for a line's sake. With none near the frame (`lineNear`, from
+ * lineNearView) only the wash moves with the clock, and two seconds of it cannot
+ * be seen at any zoom. */
+export function idleSolarInterval(zoom: number, lineNear = true): number {
+  if (!lineNear) return MAX_IDLE_MS;
+  const ms = Math.min(MAX_IDLE_MS, 0.25 * SOLAR_DAY_MS / worldSize(zoom));
   return ms >= 100 ? Math.floor(ms) : 0;
 }
 

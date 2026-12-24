@@ -23,8 +23,8 @@ class WidgetDetailActivity : Activity() {
     val prefs = details(this)
     val choices = arrayOf("automatic", "city", "hijri", "times")
     val selected = choices.indexOf(prefs.getString(id.toString(), "automatic"))
-    AlertDialog.Builder(this).setTitle("Bönetider · Visa")
-      .setSingleChoiceItems(arrayOf("Automatiskt", "Plats", "Hijri-datum", "Endast tider"), selected) { _, choice ->
+    AlertDialog.Builder(this).setTitle("Visa i widgeten")
+      .setSingleChoiceItems(arrayOf("Automatiskt", "Plats", "Hijri-datum", "Bara tider"), selected) { _, choice ->
         prefs.edit().putString(id.toString(), choices[choice]).apply()
         PrayerWidgetUpdates.refresh(applicationContext)
         setResult(RESULT_OK, Intent().putExtra(key, id))

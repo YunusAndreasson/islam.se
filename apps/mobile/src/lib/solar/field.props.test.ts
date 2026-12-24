@@ -51,6 +51,21 @@ describe('contourAt', () => {
     });
   }
 
+  it('agrees where a cell starts and stops carrying the line, to the fraction of a ms', () => {
+    // The index keeps whole milliseconds; the times between two computed columns are not.
+    for (const { grid } of GRIDS) {
+      for (const prayer of PRAYER_ORDER) {
+        // The south, where every prayer has a time all year.
+        const row = grid.pt[5]!;
+        const time = row[(row.length >> 1) + 1]![prayer];
+        expect(time).not.toBeNaN();
+        for (const off of [-HOUR, -0.5, HOUR]) {
+          expect(contourAt(grid, prayer, time + off)).toEqual(contourByFullScan(grid, prayer, time + off));
+        }
+      }
+    }
+  });
+
   it('draws the lines it should: a real day has crossings for every prayer', () => {
     // Guards the property above from passing vacuously on empty output.
     const { grid, day } = GRIDS[2]!;

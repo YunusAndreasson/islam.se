@@ -7,7 +7,7 @@
 import { ARRIVAL_LABEL } from '@/lib/alert-copy';
 import { formatHijri, toHijri } from '@/lib/hijri';
 import { RAMADAN } from '@/lib/moon/month';
-import { activeFajrEnd, prayerDayLabel } from '@/lib/prayer-summary';
+import { activeFajrEnd, ARRIVAL_MS, keepsHeadline, prayerDayLabel } from '@/lib/prayer-summary';
 import { skyAt } from './sky';
 import {
   computePrayerTimes,
@@ -158,9 +158,6 @@ function showSeconds(target: number | undefined, now: number) {
   return target != null && target - now <= 60_000;
 }
 
-/** How long a prayer that has just begun keeps the headline. */
-export const ARRIVAL_MS = 10 * 60_000;
-
 /** A slot that has begun, and which schedule it belongs to: -1 yesterday's, 0 today's, 1 tomorrow's. */
 interface Begun { key: PrayerKey; at: number; offset: number }
 const offsetOf = (event: NextPrayer) => (event.nextDay ? 1 : event.previousDay ? -1 : 0);
@@ -188,9 +185,7 @@ function prayerWindow(atMs: number, compute: DayResolver) {
       if (at <= atMs && (!current || at > current.at)) current = { key, at, offset: index - 1 };
     }
   }
-  // Two prayers minutes apart leave no room for it: the one still to come matters more.
-  const arrived = current && current.key !== 'sunrise' && atMs - current.at < ARRIVAL_MS &&
-    (!upcoming || upcoming.at - current.at >= 2 * ARRIVAL_MS) ? current : null;
+  const arrived = current && keepsHeadline(current, atMs, upcoming) ? current : null;
   return { days, next, upcoming, current, arrived };
 }
 

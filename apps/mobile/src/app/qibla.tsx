@@ -2,7 +2,8 @@
 // this one belongs to a *map* app, so it reads as cartography: a warm Nordic dial
 // on the same paper as everything else, a soft directional beam to Mecca, the
 // great-circle distance, and an honest fallback when the device has no compass
-// (the emulator, some tablets) — it then simply shows the qibla *from north*.
+// (the emulator, some tablets) — it then shows the qibla *from north*, and from the Sun
+// while that is up.
 //
 // The dial uses the device heading from expo-location (already a dependency — no
 // new native module). The whole rose rotates by −heading on the UI thread, so the
@@ -27,6 +28,7 @@ import {
   AccessibilityInfo,
   AppState,
   type LayoutChangeEvent,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -54,8 +56,9 @@ import {
   openSystemSettingsA11yLabel,
   openSystemSettingsLabel,
 } from '@/lib/system-settings';
-import type { TurnDir } from '@/lib/aim';
-import { formatKm, qiblaBearing, qiblaDistanceKm } from '@/lib/qibla';
+import { degreesSpoken, type TurnDir } from '@/lib/aim';
+import { useCoarseNow } from '@/lib/moon/useMoon';
+import { formatKm, qiblaBearing, qiblaBySun, qiblaDistanceKm } from '@/lib/qibla';
 import { readLocationPermission, useAim } from '@/lib/useAim';
 import { CompassMarkings, useRoseRotation } from '@/components/ui/CompassMarkings';
 import { DIAL_MAX, makeDialStyles, rotate as rot, useBrassStyles } from '@/theme/dial';
@@ -132,10 +135,11 @@ export default function Qibla() {
   const aiming = focused && compassOn && !refused;
   const { status, turn, noCompass, permissionDenied, hasReading, rotation, prox } = useAim({
     active: aiming,
-    request: false,
     bearing,
-    permissionSource: 'qibla',
   });
+  // The Sun moves about a degree in three minutes, so a minute's clock keeps the sentence true.
+  const minute = useCoarseNow(60_000, focused && noCompass);
+  const bySun = noCompass ? qiblaBySun(coords, new Date(minute)) : null;
 
   const wasAligned = useRef(false);
   // Qibla Aligned is sent once per visit, not once per lock: a reader holding the phone on
@@ -155,14 +159,13 @@ export default function Qibla() {
   const { aligned, near, calibrating } = status;
 
   // A single confirming tap the moment you line up (not on every frame while held).
-  // The direction cue is a `accessibilityLiveRegion="polite"` node, which React Native only
-  // honours on Android — so on iOS the one moment this screen exists for went unannounced,
-  // and the dial itself is hidden from assistive tech. Announce it explicitly here, in the
-  // effect that already owns this exact edge.
+  // The direction cue is an `accessibilityLiveRegion="polite"` node and says the same sentence,
+  // but React Native only honours that on Android: iOS needs it said here, in the effect that
+  // already owns this exact edge, and Android would hear it twice.
   useEffect(() => {
     if (aligned && !wasAligned.current) {
       hapticSuccess();
-      AccessibilityInfo.announceForAccessibility('Du är vänd mot Mecka');
+      if (Platform.OS !== 'android') AccessibilityInfo.announceForAccessibility('Du är vänd mot Mecka');
       if (!alignedThisVisit.current) {
         alignedThisVisit.current = true;
         void analytics.track(ANALYTICS_EVENTS.QIBLA_ALIGNED);
@@ -202,9 +205,9 @@ export default function Qibla() {
   const facts = `Mecka · ${distance}${liveTurn ? ` · qibla ${bearingDeg}°` : ''}`;
   const factsA11y = liveTurn
     ? aligned
-      ? `${liveTurn.deg} grader från qibla. Qibla ${bearingDeg} grader från norr`
-      : `${liveTurn.deg} grader kvar, ${TURN_CUES[liveTurn.dir].spoken}. Qibla ${bearingDeg} grader från norr`
-    : `Qibla ${bearingDeg} grader från norr`;
+      ? `${degreesSpoken(liveTurn.deg)} från qibla. Qibla ${degreesSpoken(bearingDeg)} från norr`
+      : `${degreesSpoken(liveTurn.deg)} kvar, ${TURN_CUES[liveTurn.dir].spoken}. Qibla ${degreesSpoken(bearingDeg)} från norr`
+    : `Qibla ${degreesSpoken(bearingDeg)} från norr`;
   // The way forward out of the two dead-end states: the map already draws the great-circle
   // qibla arc from the reader's own dot, and it needs no magnetometer at all. Only offered
   // when that arc is actually switched on, so the link cannot promise something absent.
@@ -215,10 +218,9 @@ export default function Qibla() {
         // dismissTo also opens the destination when this screen was entered directly.
         onPress={() => router.dismissTo('/bonetider')}
         accessibilityRole="button"
-        accessibilityLabel="Se qibla-riktningen på kartan"
         style={({ pressed }) => [styles.link, pressed && styles.pressed]}
       >
-        <Text style={styles.linkText}>Se riktningen på kartan</Text>
+        <Text style={styles.linkText}>Se qiblalinjen på kartan</Text>
         <Icon name="map" size={18} color={c.accent} />
       </Pressable>
     ) : null;
@@ -300,8 +302,9 @@ export default function Qibla() {
             ) : noCompass ? (
               <>
                 <Text style={styles.note}>
-                  Kompassen är inte tillgänglig på den här enheten.
+                  Kompassen är inte tillgänglig på den här telefonen.
                 </Text>
+                {bySun && <Text style={styles.note}>{bySun}</Text>}
                 {mapEscape}
               </>
             ) : calibrating ? (

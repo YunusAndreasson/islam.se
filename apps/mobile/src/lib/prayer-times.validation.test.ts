@@ -141,6 +141,20 @@ describe('computePrayerTimes — an unplaceable slot only ever invalidates ITSEL
     expect(formatTime(times.isha)).toBe('–');
   });
 
+  it('keeps a Fajr that prints the same minute as Sunrise (Luleå, 20 Jun 2027)', () => {
+    // The night/7 rule put Fajr 428 ms past the sunrise minute, and the day lost its Fajr,
+    // its reminder and its alarm over it. Boden six days earlier is a real conflict, minutes
+    // after sunrise, and stays a gap.
+    const lulea = computePrayerTimes({ latitude: 65.58415, longitude: 22.15465 }, new Date(2027, 5, 20, 12), DEFAULT_SETTINGS);
+    expect(formatTime(lulea.fajr)).toBe('00:53');
+    expect(formatTime(lulea.sunrise)).toBe('00:53');
+    expect(lulea.fajr.getTime()).toBeLessThanOrEqual(lulea.sunrise.getTime());
+
+    const boden = computePrayerTimes({ latitude: 65.82518, longitude: 21.68864 }, new Date(2027, 5, 14, 12), DEFAULT_SETTINGS);
+    expect(formatTime(boden.fajr)).toBe('–');
+    expect(formatTime(boden.sunrise)).not.toBe('–');
+  });
+
   it('shows a Maghrib on every single day of the year, at every latitude in Sweden', () => {
     // Sunset is geometry, and under the default aqrabBalad adhan always has an answer for it.
     // Before the re-anchoring this was FALSE — Maghrib went missing on the runaway-ʿAṣr days,

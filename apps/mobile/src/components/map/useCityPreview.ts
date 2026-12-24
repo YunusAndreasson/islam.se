@@ -81,9 +81,12 @@ export function useCityPreview({
   }
 
   function select(place: NamedLocation) {
-    if (destination?.name === place.name && destination.latitude === place.latitude &&
-        destination.longitude === place.longitude) return false;
     const from = camera.get();
+    // Already there, or on the way. A reader who has panned off and searches again wants to
+    // go back.
+    if (destination?.name === place.name && destination.latitude === place.latitude &&
+        destination.longitude === place.longitude && (flight.current ||
+        cityIsInView(from, { lon: place.longitude, lat: place.latitude }, top, bottom))) return false;
     if (!origin.current) origin.current = beforeSearch.current ?? from;
     const city = { lon: place.longitude, lat: place.latitude, zoom: Math.max(CITY_ZOOM, from.zoom) };
     const visible = cityIsInView(from, city, top, bottom);

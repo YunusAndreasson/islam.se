@@ -119,16 +119,21 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
   const ribbonTop = lanes * lane + space.xs;
   const chartTop = ribbonTop + RIBBON + 22 * fontScale + space.sm;
   const chartBottom = chartTop + CHART;
-  const wetHours = known.some(({ weather }) => (weather.probability ?? 0) >= 20 || !!weather.amount);
-  const barsBottom = chartBottom + (wetHours ? BARS + space.sm : space.xs);
-  const axisTop = barsBottom + space.xs;
-  const height = axisTop + 18 * fontScale;
 
   const temps = known.map(({ weather }) => weather.temperature);
   const high = Math.max(...temps);
   const low = Math.min(...temps);
   const middle = (high + low) / 2;
   const y = (t: number) => chartTop + CHART / 2 + (middle - t) * (CHART - 10) / Math.max(5, high - low);
+
+  // The lowest temperature is written under the curve. Its line is kept even while the cursor
+  // hides the label, so the card does not change height under the finger.
+  const lowTop = y(low) + 5;
+  const barsTop = high === low ? chartBottom : Math.max(chartBottom, lowTop + type.caption.lineHeight * fontScale);
+  const wetHours = known.some(({ weather }) => (weather.probability ?? 0) >= 20 || !!weather.amount);
+  const barsBottom = barsTop + (wetHours ? BARS + space.xs : 0);
+  const axisTop = barsBottom + space.xs;
+  const height = axisTop + 18 * fontScale;
 
   // A smooth line through every hour: Catmull–Rom, written as cubic Béziers.
   const points = known.map(({ at, weather }) => ({ px: x(at), py: y(weather.temperature) }));
@@ -211,7 +216,7 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
                 const tall = weather.amount ? 3 + share * (BARS - 3) : (weather.probability ?? 0) >= 20 ? 2 : 0;
                 if (!tall || at - HOUR < from - HOUR / 2) return null;
                 const left = Math.max(PAD, x(at - HOUR)) + 1;
-                return <RoundedRect key={at} x={left} y={chartBottom + space.sm + BARS - tall} width={Math.max(1, x(at) - left - 1)} height={tall}
+                return <RoundedRect key={at} x={left} y={barsBottom - tall} width={Math.max(1, x(at) - left - 1)} height={tall}
                   r={1.5} color={wet} opacity={0.3 + 0.7 * (weather.probability ?? 50) / 100} />;
               })}
               <Path path={curve} style="stroke" strokeWidth={2} strokeCap="round" strokeJoin="round" color={c.accent} />
@@ -220,6 +225,9 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
               </RoundedRect>
               <Path path={'M' + cursorX + ' ' + (ribbonTop - 2) + 'V' + barsBottom} style="stroke" strokeWidth={1.5} color={c.ink} />
             </Canvas>
+            {/* Drawn, never touched: a press reports its x from the view it lands on, so a tap on
+                »Maghrib« would otherwise read as one at the far left of the day. */}
+            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
             {labels.map(({ key, at, label, left, labelWidth, row }) => (
               <Text maxFontSizeMultiplier={CHART_TEXT} key={key + at} numberOfLines={1} style={[type.micro, styles.label, {
                 left, width: labelWidth, top: (lanes - 1 - row) * lane,
@@ -228,13 +236,15 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
               }]}>{label}</Text>
             ))}
             {extremes.map(({ at, weather }) => (
-              <Text maxFontSizeMultiplier={CHART_TEXT} key={at} style={[type.caption, mono, styles.label, { color: c.inkMuted, left: x(at) - 24 * fontScale, width: 48 * fontScale,
-                top: weather.temperature === high ? y(high) - 20 * fontScale : y(low) + 5 }]}>{degrees(weather)}</Text>
+              <View key={at} style={[styles.extreme, { left: x(at) - 24 * fontScale, width: 48 * fontScale,
+                top: weather.temperature === high ? y(high) - 20 * fontScale : lowTop }]}>
+                <Text maxFontSizeMultiplier={CHART_TEXT} style={[type.caption, mono, styles.ground, { color: c.inkMuted, backgroundColor: c.surface }]}>{degrees(weather)}</Text>
+              </View>
             ))}
             {cursorWeather && <>
               <View style={[styles.dot, { left: cursorX - 5, top: y(cursorWeather.temperature) - 5, backgroundColor: c.surface, borderColor: c.ink }]} />
               {/* Beside the line, never on it: on the side with more room. */}
-              <Text maxFontSizeMultiplier={CHART_TEXT} style={[type.label, mono, styles.reading, { color: c.ink, backgroundColor: c.surface, top: ribbonTop + RIBBON + 3 },
+              <Text maxFontSizeMultiplier={CHART_TEXT} style={[type.label, mono, styles.reading, styles.ground, { color: c.ink, backgroundColor: c.surface, top: ribbonTop + RIBBON + 3 },
                 readingRight ? { left: cursorX + 4 } : { right: width - cursorX + 4 }]}>
                 {degrees(cursorWeather)}
               </Text>
@@ -246,6 +256,7 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
               left: Math.max(PAD - 8, Math.min(width - PAD + 8 - 56 * fontScale, cursorX - 28 * fontScale)), top: axisTop }]}>
               {live ? 'Nu' : formatTime(new Date(cursorAt))}
             </Text>
+            </View>
           </Pressable>
         </GestureDetector>
   );
@@ -255,7 +266,9 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
 const styles = StyleSheet.create({
   card: { borderRadius: radius.xl, paddingVertical: space.lg, overflow: 'hidden' },
   label: { position: 'absolute', textAlign: 'center' },
+  reading: { position: 'absolute' },
+  extreme: { position: 'absolute', alignItems: 'center' },
   // On the card's own ground, so a prayer's hairline behind it does not strike it through.
-  reading: { position: 'absolute', paddingHorizontal: 3, borderRadius: radius.sm },
+  ground: { paddingHorizontal: 3, borderRadius: radius.sm },
   dot: { position: 'absolute', width: 10, height: 10, borderRadius: radius.round, borderWidth: 2 },
 });

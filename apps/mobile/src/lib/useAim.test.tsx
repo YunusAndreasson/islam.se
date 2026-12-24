@@ -17,7 +17,7 @@ import { AppState, type AppStateStatus, Text } from 'react-native';
 
 import { withTiming } from 'react-native-reanimated';
 import { analytics } from '@/lib/analytics';
-import { useAim } from '@/lib/useAim';
+import { readLocationPermission, useAim } from '@/lib/useAim';
 
 jest.mock('react-native-reanimated', () => {
   const actual = jest.requireActual<typeof import('react-native-reanimated')>('react-native-reanimated');
@@ -26,7 +26,7 @@ jest.mock('react-native-reanimated', () => {
 
 /** A minimal consumer: mounts the hook and renders whatever the band says. */
 function Instrument({ bearing, active = true }: { bearing: number; active?: boolean }) {
-  const { status, noCompass } = useAim({ active, request: false, bearing });
+  const { status, noCompass } = useAim({ active, bearing });
   return <Text>{noCompass ? 'no compass' : status.aligned ? 'aimed' : 'searching'}</Text>;
 }
 
@@ -80,8 +80,8 @@ describe('useAim — one sensor, many instruments', () => {
 
   it('animates only the visible compass arrow for two home instruments', async () => {
     const view = await renderHook(() => ({
-      compass: useAim({ active: true, request: false, bearing: 60, output: 'arrow' }),
-      moon: useAim({ active: true, request: false, bearing: 90, output: 'status' }),
+      compass: useAim({ active: true, bearing: 60, output: 'arrow' }),
+      moon: useAim({ active: true, bearing: 90, output: 'status' }),
     }));
     jest.mocked(withTiming).mockClear();
     await act(async () => {
@@ -136,7 +136,7 @@ describe('useAim — one sensor, many instruments', () => {
     // The map uses hasReading to draw its arrow. Keeping it through a confirmed
     // permission loss left the arrow pointing where the phone was facing before blur.
     const view = await renderHook(({ active }: { active: boolean }) =>
-      useAim({ active, request: false, bearing: 90 }), { initialProps: { active: true } });
+      useAim({ active, bearing: 90 }), { initialProps: { active: true } });
     await act(async () => { emit?.({ trueHeading: 90, magHeading: 90, accuracy: 3 }); });
     expect(view.result.current.hasReading).toBe(true);
     await view.rerender({ active: false });
@@ -170,7 +170,7 @@ describe('useAim — one sensor, many instruments', () => {
       jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValueOnce({
         granted: false, canAskAgain: false, status: PermissionStatus.DENIED, expires: 'never',
       });
-      const view = await renderHook(() => useAim({ active: true, request: false, bearing: 90 }));
+      const view = await renderHook(() => useAim({ active: true, bearing: 90 }));
       expect(view.result.current.permissionDenied).toBe(true);
       await transition('background');
       await transition('active');
@@ -350,7 +350,7 @@ describe('useAim — one sensor, many instruments', () => {
 
     // Pressed through a real control, the way the screens call it.
     function Asker({ active = true }: { active?: boolean }) {
-      const { askPermission } = useAim({ active, request: false, bearing: 0 });
+      const { askPermission } = useAim({ active, bearing: 0 });
       return (
         <Text accessibilityRole="button" onPress={askPermission}>
           ask
@@ -382,20 +382,12 @@ describe('useAim — one sensor, many instruments', () => {
   // nothing anyone saw, and must not be counted as an ask.
   it('reports Qibla\'s asks only while the permission is missing, and the dialog only when it appears', async () => {
     const track = jest.spyOn(analytics, 'track').mockResolvedValue(undefined);
-    function Qibla() {
-      useAim({ active: true, request: true, bearing: 0, permissionSource: 'qibla' });
-      return null;
-    }
     jest.mocked(Location.requestForegroundPermissionsAsync).mockReset();
     jest
       .mocked(Location.requestForegroundPermissionsAsync)
       .mockImplementation((async () => ({ status: 'granted', granted: true, canAskAgain: true })) as never);
 
-    const granted = await render(<Qibla />);
-    await act(async () => {
-      await Promise.resolve();
-    });
-    await granted.unmount();
+    await readLocationPermission(true, 'qibla');
     expect(track).not.toHaveBeenCalled();
 
     jest
@@ -404,8 +396,7 @@ describe('useAim — one sensor, many instruments', () => {
     jest
       .mocked(Location.requestForegroundPermissionsAsync)
       .mockImplementation((async () => ({ status: 'denied', granted: false, canAskAgain: false })) as never);
-    await render(<Qibla />);
-    await waitFor(() => expect(track).toHaveBeenCalledTimes(2));
+    await readLocationPermission(true, 'qibla');
     expect(track.mock.calls).toEqual([
       ['Permission Prompt Shown', { permission: 'location', primed: false, source: 'qibla' }],
       ['Permission Result', { permission: 'location', granted: false, primed: false, prompted: true, source: 'qibla' }],

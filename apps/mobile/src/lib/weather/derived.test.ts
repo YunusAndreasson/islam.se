@@ -93,6 +93,13 @@ it('reports rain that comes and goes between two dry prayers, and nothing otherw
   expect(between(f, noon + 0.5 * HOUR, noon + 3.5 * HOUR)).toBeUndefined();
 });
 
+it('names thunder between two prayers however hard it rains before or after', () => {
+  const thunder = rain({ code: 21, condition: 'Åska', amount: 1.2 });
+  const storm = (hour: number) => hourly(h => (h === hour ? thunder : h === 3 || h === 4 ? rain({ amount: 2.5 }) : dry()));
+  expect(between(storm(3), noon + 0.5 * HOUR, noon + 6.5 * HOUR)).toBe('Åska 14:00–16:00');
+  expect(between(storm(4), noon + 0.5 * HOUR, noon + 6.5 * HOUR)).toBe('Åska 14:00–16:00');
+});
+
 describe('occasions', () => {
   const day = (y: number, m: number, d: number) => startOfZoneDay(Date.UTC(y, m - 1, d, 12));
   it('marks Friday, and lets ʿĪd outrank it', () => {

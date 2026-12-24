@@ -72,6 +72,18 @@ export function nearestPlace(lat: number, lon: number): NearestPlaceMatch {
   return { place: best, distanceKm: bestKm };
 }
 
+/** The best-known name for a spot on a map of the whole country: the most populous place within
+ *  `km`, or null. The nearest one is as a rule a village few readers could point to. */
+export function largestPlaceWithin(lat: number, lon: number, km: number): NearestPlaceMatch | null {
+  let best: NearestPlaceMatch | null = null;
+  for (const place of getPlaces()) {
+    if ((best && place.population <= best.place.population) || Math.abs(place.lat - lat) * 111 > km) continue;
+    const distanceKm = haversineKm(lat, lon, place.lat, place.lon);
+    if (distanceKm <= km) best = { place, distanceKm };
+  }
+  return best;
+}
+
 // The five counties whose names take no genitive -s before »län«.
 const BARE_COUNTIES = new Set(['Skåne', 'Kalmar', 'Uppsala', 'Örebro', 'Blekinge']);
 

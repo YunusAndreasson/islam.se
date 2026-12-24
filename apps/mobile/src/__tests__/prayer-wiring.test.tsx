@@ -171,7 +171,7 @@ describe('changing a setting recomputes the displayed times (the core user flow)
     await renderSettingsWithBerakning();
     const before = snapshot();
 
-    await fireEvent.press(screen.getByLabelText(/^Asr:/));
+    await fireEvent.press(screen.getByLabelText(/^ʿAṣr:/));
     await fireEvent.press(screen.getByRole('radio', { name: /Hanafi/ }));
 
     // Hanafi's longer shadow ratio puts Asr later; nothing else depends on the madhab.

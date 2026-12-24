@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { preserveWidget, addShortcuts } = require('./withPrayerWidgetCompatibility');
+const { PRAYER_LABELS } = require('../src/lib/prayer-times');
 
 it('generates the same widget kind on both sides of the iOS 17 boundary', async () => {
   const generate = require('../node_modules/expo-widgets/plugin/build/ios/withWidgetSourceFiles').default;
@@ -52,6 +53,12 @@ it('generates the same widget kind on both sides of the iOS 17 boundary', async 
     expect(delegate.match(/enum PrayerZone/g)).toHaveLength(1);
     expect(delegate).toContain('props["maghribToday"]');
     expect(delegate).toContain('\\(\\.$target)');
+    // Siri finds a prayer in the stored schedule by the app's own key for it, and a shortcut
+    // saved with the older question about Maghrib still has it to run.
+    const names = Object.entries(PRAYER_LABELS).filter(([key]) => key !== 'sunrise');
+    expect(delegate).toContain(names.map(([key, name]) => `.${key}: "${name}"`).join(', '));
+    expect(delegate).toContain('AppShortcut(intent: PrayerTimeIntent()');
+    expect(delegate).toContain('struct MaghribTimeIntent: AppIntent');
     expect(delegate).not.toContain('\\\\(');
     const later = delegate + '// Other plugin';
     expect(addShortcuts(later)).toEqual(later);

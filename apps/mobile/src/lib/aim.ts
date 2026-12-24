@@ -191,6 +191,11 @@ export function aimTurn(heading: number, bearing: number): AimTurn {
   return { deg, dir: deg >= AIM_TURN_AROUND ? 'around' : signed >= 0 ? 'right' : 'left' };
 }
 
+/** A whole number of degrees as a screen reader should say it: "1 grad", "40 grader". */
+export function degreesSpoken(deg: number): string {
+  return `${deg} ${deg === 1 ? 'grad' : 'grader'}`;
+}
+
 /** The eight-point compass rose, Swedish. "Ost/öster" for east throughout, per the Swedish
  *  cartographic convention the dial's O already follows. A bearing is a number; a direction
  *  is where you turn your head, and the second is what a sentence wants. */

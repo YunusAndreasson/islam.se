@@ -41,7 +41,7 @@ export function Readings({ weather: w }: { weather: Weather }) {
       <View style={styles.reading} accessible accessibilityLabel={w.wind === undefined ? 'Vind, uppgift saknas' : [
         aimed ? spokenWind(w.direction!) : 'Vind', w.wind + ' meter per sekund', gusty && 'byar ' + w.gust,
       ].filter(Boolean).join(', ')}>
-        <Text style={[type.micro, styles.caps, { color: c.inkFaint }]}>Vind</Text>
+        <Text style={[type.caption, { color: c.inkMuted }]}>Vind</Text>
         <View style={styles.value}>
           {aimed
             // The arrow flies WITH the wind: a south-westerly points to the north-east.
@@ -57,7 +57,7 @@ export function Readings({ weather: w }: { weather: Weather }) {
         'Nederbörd', w.probability === undefined ? 'uppgift saknas' : w.probability + ' procents risk',
         w.amount ? String(w.amount).replace('.', ',') + ' millimeter i timmen' : '',
       ].filter(Boolean).join(', ')}>
-        <Text style={[type.micro, styles.caps, { color: c.inkFaint }]}>Nederbörd</Text>
+        <Text style={[type.caption, { color: c.inkMuted }]}>Nederbörd</Text>
         <View style={styles.value}>
           <Icon name="precipitation" size={16} color={w.probability ? wet : c.inkFaint} />
           <Text numberOfLines={1} style={[type.bodyStrong, mono, styles.figure, { color: c.ink }]}>
@@ -110,8 +110,8 @@ export function HilalSkyRow({ watch, sky, now }: { watch: HilalWatch; sky: Hilal
   const today = startOfZoneDay(now);
   const evening = startOfZoneDay(sky.at);
   const when = evening === today ? 'i kväll' : evening === addZoneDays(today, 1) ? 'i morgon kväll' : 'om två kvällar';
-  // The first evening of a month already begun is a check, not a search.
-  const title = (watch.when === 'coming' ? 'Nymånen söks ' : 'Nymånen kan ses ') + when;
+  const optical = watch.evening.kind === 'evaluated' && watch.evening.verdict.band === 'optical';
+  const title = 'Nymånen ' + (watch.sought ? 'söks ' : 'kan ses ') + (optical ? 'med kikare ' : '') + when;
   const detail = formatTime(new Date(sky.at)) + ' · ' + sky.sky + ' väntas';
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={title + ', ' + detail.replace(' · ', ', ')}
@@ -139,7 +139,7 @@ export function WeatherDua({ dhikr }: { dhikr: Dhikr }) {
       onPress={() => setOpen(!open)}
       style={({ pressed }) => [styles.card, styles.dua, { backgroundColor: pressed ? c.paperSunken : c.surface }]}>
       <View style={styles.duaHead}>
-        <Text style={[type.micro, styles.caps, { color: c.inkFaint, flex: 1 }]}>{dhikr.occasion}</Text>
+        <Text style={[type.caption, { color: c.inkMuted, flex: 1 }]}>{dhikr.occasion}</Text>
         <Icon name="chevronDown" size={16} color={c.inkFaint} style={open && styles.up} />
       </View>
       {open && <Text style={[type.headline, styles.arabic, { color: c.ink }]}>{dhikr.arabic}</Text>}
@@ -161,7 +161,6 @@ const styles = StyleSheet.create({
   rule: { width: StyleSheet.hairlineWidth, alignSelf: 'stretch' },
   ruleLarge: { height: StyleSheet.hairlineWidth, alignSelf: 'stretch' },
   value: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  caps: { textTransform: 'uppercase' },
   walk: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   walkText: { flex: 1, gap: 2 },
   walkTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: space.sm },

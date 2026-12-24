@@ -13,6 +13,7 @@ import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import { hapticLight } from '@/lib/haptics';
 import { useLocation } from '@/lib/location/context';
 import { PRAYER_LABELS, PRAYER_ORDER } from '@/lib/prayer-times';
+import { autoRule, ruleDecides } from '@/lib/settings/high-latitude';
 import { useSettingsClock } from '@/lib/settings/useSettingsClock';
 import { useSettings } from '@/lib/settings/context';
 import {
@@ -26,6 +27,7 @@ import {
 } from '@/lib/settings/options';
 import { DEFAULT_SETTINGS, PRAYER_ADJUSTMENT_MAX, PRAYER_ADJUSTMENT_MIN } from '@/lib/settings/types';
 import { usePrayerPreview } from '@/lib/settings/usePrayerPreview';
+import { zonePrayerDate } from '@/lib/zone-time';
 import { space, type } from '@/theme/tokens';
 
 const ZERO_ADJUSTMENTS = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 } as const;
@@ -52,6 +54,16 @@ export default function Berakning() {
   const isFocused = useIsFocused();
   const now = useSettingsClock(isFocused);
   const preview = usePrayerPreview(coords, label, settings, now, edit ? original : undefined);
+  // Why a change of method can leave Fajr and ʿIshāʾ standing: at these latitudes the rule
+  // below often decides them. The strip above names the place, so the sentence does not.
+  const decided = ruleDecides(coords, zonePrayerDate(now.getTime()), settings);
+  const byRule = (['fajr', 'isha'] as const).filter((key) => decided[key]).map((key) => PRAYER_LABELS[key]);
+  const twilightNote = [
+    byRule.length > 0 && `I dag bestäms ${byRule.join(' och ')} av regeln för höga breddgrader, inte av metodens vinkel.`,
+    settings.polarCircleResolution === 'unresolved' && 'Under midnattssolen kan Fajr och ʿIshāʾ stå utan tid.',
+  ].filter(Boolean).join(' ');
+  const auto = autoRule(coords);
+  const autoDetail = HIGHLAT_OPTIONS.find((o) => o.value === auto)!.label.toLowerCase();
   // "Återställ alla" only appears when something is actually set — keeps the panel
   // quiet on first visit, surfaces an escape hatch once the user has fiddled.
   const hasAdjustments = PRAYER_ORDER.some((k) => settings.adjustments[k] !== 0);
@@ -69,7 +81,7 @@ export default function Berakning() {
           <ChoiceRow label="Metod" showDetail options={METHOD_OPTIONS}
             value={settings.calculationMethod} standard={DEFAULT_SETTINGS.calculationMethod}
             onChange={(calculationMethod) => update({ calculationMethod })} />
-          <ChoiceRow divider label="Asr" showDetail options={MADHAB_OPTIONS}
+          <ChoiceRow divider label={PRAYER_LABELS.asr} showDetail options={MADHAB_OPTIONS}
             value={settings.madhab} standard={DEFAULT_SETTINGS.madhab}
             onChange={(madhab) => update({ madhab })} />
           {settings.calculationMethod === 'MoonsightingCommittee' && (
@@ -82,10 +94,9 @@ export default function Berakning() {
             onChange={(rounding) => update({ rounding })} />
         </SettingSection>
 
-        <SettingSection title="Fajr och Isha"
-          footnote={settings.polarCircleResolution === 'unresolved'
-            ? 'Vid midnattssol kan Fajr och Isha sakna beräknad tid.' : undefined}>
-          <ChoiceRow label="Höga breddgrader" options={HIGHLAT_OPTIONS}
+        <SettingSection title="Fajr och ʿIshāʾ" footnote={twilightNote}>
+          <ChoiceRow label="Höga breddgrader" showDetail
+            options={HIGHLAT_OPTIONS.map((o) => o.value === 'auto' ? { ...o, description: `Här: ${autoDetail}` } : o)}
             value={settings.highLatitudeRule} standard={DEFAULT_SETTINGS.highLatitudeRule}
             onChange={(highLatitudeRule) => update({ highLatitudeRule })} />
           <ChoiceRow divider label="Polcirkeln" options={POLAR_OPTIONS}
@@ -93,9 +104,7 @@ export default function Berakning() {
             onChange={(polarCircleResolution) => update({ polarCircleResolution })} />
         </SettingSection>
 
-        <SettingSection
-          title="Manuella justeringar (min)"
-        >
+        <SettingSection title="Egna justeringar">
           {PRAYER_ORDER.map((key, i) => (
             <Stepper
               key={key}

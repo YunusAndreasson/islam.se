@@ -12,7 +12,8 @@
 // because the sheet is already where the first one led. A row that decided its own
 // behaviour would have had to know which surface it was on.
 import { touchTarget } from '@/theme/touch';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import type { Ref } from 'react';
+import { Pressable, StyleSheet, Text, View, type ViewInstance } from 'react-native';
 
 import { almanacTilt, MoonDisc } from '@/components/moon/MoonDisc';
 import type { MoonInk } from '@/components/moon/moonInk';
@@ -31,6 +32,8 @@ export function MoonNoteRow({
   onPress,
   hint,
   compactText,
+  listed,
+  ref,
 }: {
   note: MoonNote;
   ink: MoonInk;
@@ -41,6 +44,10 @@ export function MoonNoteRow({
   hint?: string;
   /** Short visual copy for a surfaced alert; the full note remains the spoken label. */
   compactText?: string;
+  /** One of several under a heading: lines up with it instead of standing in the middle. */
+  listed?: boolean;
+  /** Reaches the row only while it is a door: focus returns to the one that was opened. */
+  ref?: Ref<ViewInstance>;
 }) {
   const styles = makeStyles(c);
   // `staticIcon`: native views, not a Skia canvas. The almanac sheet animates in with a
@@ -53,20 +60,21 @@ export function MoonNoteRow({
 
   if (!onPress) {
     return (
-      <View style={styles.row}>
+      <View style={[styles.row, listed && styles.listed]}>
         {mark}
-        <Text style={styles.text}>{displayText}</Text>
+        <Text style={styles.text} accessibilityLabel={note.text}>{displayText}</Text>
       </View>
     );
   }
 
   return (
     <Pressable
+      ref={ref}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={note.text}
       accessibilityHint={hint}
-      style={({ pressed }) => [styles.row, styles.rowTap, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.row, listed && styles.listed, styles.rowTap, pressed && styles.pressed]}
     >
       {mark}
       <Text style={[styles.text, styles.link]}>{displayText}</Text>
@@ -88,6 +96,7 @@ function makeStyles(c: Palette) {
       gap: space.sm,
       minHeight: 24,
     },
+    listed: { maxWidth: undefined, justifyContent: 'flex-start' },
     // A door has to be reachable by a thumb; a statement only has to be read.
     rowTap: { minHeight: touchTarget },
     // `inkMuted`, not `inkFaint`. The readout used to carry up to five of these at once and

@@ -7,6 +7,7 @@
       </intent-filter>
     </activity>
     <receiver android:name="se.islam.widget.PinResultReceiver" android:exported="false" />
+    <receiver android:name="se.islam.widget.CountdownDismissedReceiver" android:exported="false" />
     <receiver
         android:name="se.islam.mobile.PrayerTimesWidgetProvider"
         android:exported="false"

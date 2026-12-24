@@ -140,7 +140,7 @@ it('keeps the prayer lines when shader compilation fails', async () => {
   const report = jest.spyOn(Sentry, 'captureException');
   await renderOverlay({ lines: LINE });
   expect(report).toHaveBeenCalledWith(new Error('Map twilight shader failed to compile'));
-  expect(strokes()).toHaveLength(2);
+  expect(strokes()).toHaveLength(4);
 });
 
 const LINE = [{ prayer: 'dhuhr' as const, polylines: [[[18, 59], [19, 60]]] as [number, number][][] }];
@@ -155,18 +155,42 @@ it('only starts a repeating halo when the imminent line has geometry', async () 
   expect(pulses()).toHaveLength(2);
 });
 
-it.each(['light', 'dark'] as const)('keeps the %s edge under the ink and reserves glow for the next prayer', async (scheme) => {
+it('breathes in steps the screen can show, not in every frame', async () => {
+  // Each new value redraws the whole canvas, wash shader included, for the last ten minutes
+  // before every prayer. The breath itself must stay whole: same floor, same height.
+  jest.useFakeTimers();
+  jest.spyOn(theme, 'useActiveScheme').mockReturnValue('light');
+  await renderOverlay({ lines: LINE, nextKey: 'dhuhr', imminentKey: 'dhuhr' });
+  const halo = strokes().find((node) => node.props.strokeWidth === 17)!.props.opacity as { value: number };
+  const seen: number[] = [halo.value];
+  for (let ms = 0; ms < 4200; ms += 16) {
+    await act(async () => { jest.advanceTimersByTime(16); });
+    if (halo.value !== seen.at(-1)) seen.push(halo.value);
+  }
+  const { nextGlow, pulse } = PRAYER_STROKES.light;
+  expect(Math.min(...seen)).toBeCloseTo(nextGlow, 2);
+  expect(Math.max(...seen)).toBeCloseTo(nextGlow + pulse, 2);
+  expect(seen.length).toBeLessThanOrEqual(65);
+});
+
+it.each(['light', 'dark'] as const)('keeps the %s edge under the ink and reserves the wake and the glow for the next prayer', async (scheme) => {
   jest.spyOn(theme, 'useActiveScheme').mockReturnValue(scheme);
   const props = { lines: LINE, preview: true };
   const view = await renderOverlay(props);
   const color = prayerColorFor('dhuhr', scheme);
   const { edge, edgeOpacity } = PRAYER_STROKES[scheme];
   const colors = () => strokes().map((node) => node.props.color);
-  expect(colors()).toEqual([edge, color]);
-  expect(strokes()[0]?.props.opacity).toBe(edgeOpacity);
+  expect(colors()).toEqual([edge, edge, edge, color]);
+  // Narrower and stronger towards the core, and together no stronger than the edge is meant to be.
+  const steps = strokes().slice(0, 3).map((node) => node.props);
+  expect(steps.map((step) => step.strokeWidth)).toEqual(steps.map((step) => step.strokeWidth).sort((a, b) => b - a));
+  expect(steps.map((step) => step.opacity)).toEqual(steps.map((step) => step.opacity).sort((a, b) => a - b));
+  expect(1 - steps.reduce((through, step) => through * (1 - step.opacity), 1)).toBeLessThanOrEqual(edgeOpacity);
   await view.rerender(overlay({ ...props, nextKey: 'dhuhr' }));
-  expect(colors()).toEqual([color, edge, color]);
-  expect(strokes()[2]?.props.strokeWidth).toBeGreaterThan(2);
+  expect(colors()).toEqual([color, color, edge, edge, edge, color]);
+  // The wake lies east of the line, on the ground it has already crossed.
+  expect(strokes()[0]?.props.opacity).toBe(PRAYER_STROKES[scheme].wake);
+  expect(strokes()[5]?.props.strokeWidth).toBeGreaterThan(2);
 });
 
 describe('direct scrubbing contours', () => {
@@ -183,7 +207,7 @@ describe('direct scrubbing contours', () => {
       const lines = [{ prayer: 'dhuhr' as const, polylines }];
       const geometryNow = start + step * 60_000;
       await view.rerender(overlay({ ...props, lines, geometryNow }));
-      expect(strokes()).toHaveLength(2);
+      expect(strokes()).toHaveLength(4);
       expect(build).toHaveBeenCalledWith(polylines, geometryNow);
       const emptyContourBuilds = build.mock.calls.filter(([points]) => points.length === 0);
       expect(emptyContourBuilds).toHaveLength(0);
@@ -193,12 +217,12 @@ describe('direct scrubbing contours', () => {
   it('shows the complete new line immediately and removes it when its time passes', async () => {
     const view = await renderOverlay({ preview: true });
     await view.rerender(overlay({ preview: true, lines: LINE }));
-    expect(strokes()).toHaveLength(2); // edge + core, no decorative comet pass
+    expect(strokes()).toHaveLength(4); // three of edge + core, no decorative comet pass
     for (const node of strokes()) expect(node.props.end).toBe(1);
     await view.rerender(overlay({ preview: true, lines: [] }));
     expect(strokes()).toHaveLength(0);
     await view.rerender(overlay({ preview: true, lines: LINE }));
-    expect(strokes()).toHaveLength(2);
+    expect(strokes()).toHaveLength(4);
     for (const node of strokes()) expect(node.props.end).toBe(1);
   });
 
@@ -252,25 +276,31 @@ describe('upcoming prayer entrance', () => {
     expect(cores.find((node) => node.props.strokeWidth === 2)?.props.end.value).toBe(1);
   });
 
-  it('checks an offscreen contour without subscribing its vertex scan to the drawing clock', async () => {
+  /** Every derived value of an overlay with the next line at `lon`, run once more: how often its
+   *  vertices were scanned, and whether the scan also read the drawing clock. */
+  async function scansAt(lon: number) {
     const get = jest.fn(() => DAY_START + DAY_MS / 2);
     jest.spyOn(renderClock, 'useSolarRenderNow').mockReturnValue({ get } as never);
     const derived = wrapped.useDerivedValue;
     const scan = jest.spyOn(visibility, 'visibleLineRange');
-    await renderOverlay({ lines: LINE, nextKey: 'dhuhr', camera: shared({ ...CAMERA, lon: -100 }) });
-
-    let scans = 0;
+    derived.mockClear();
+    await renderOverlay({ lines: LINE, nextKey: 'dhuhr', camera: shared({ ...CAMERA, lon }) });
+    const scans: { range: unknown; clockRead: boolean }[] = [];
     for (const [update] of derived.mock.calls) {
       scan.mockClear();
       get.mockClear();
       update();
-      if (scan.mock.calls.length) {
-        scans++;
-        expect(scan.mock.results[0]?.value).toBeNull();
-        expect(get).not.toHaveBeenCalled();
-      }
+      if (scan.mock.calls.length) scans.push({ range: scan.mock.results[0]?.value, clockRead: get.mock.calls.length > 0 });
     }
-    expect(scans).toBe(1);
+    return scans;
+  }
+
+  it('checks a contour on screen without subscribing its vertex scan to the drawing clock', async () => {
+    expect(await scansAt(CAMERA.lon)).toEqual([{ range: expect.anything(), clockRead: false }]);
+  });
+
+  it('answers for an offscreen contour without looking at a single vertex', async () => {
+    expect(await scansAt(-100)).toEqual([]);
   });
 
   /** The overlay's reactions, run by hand: each with what it saw the time before, as the
@@ -383,7 +413,7 @@ describe('upcoming prayer entrance', () => {
   it('scrubbing interrupts a pending entrance and exposes the full current path', async () => {
     const view = await renderOverlay({ lines: LINE, nextKey: 'dhuhr', entranceEnabled: false });
     await view.rerender(overlay({ lines: LINE, nextKey: 'dhuhr', preview: true }));
-    expect(strokes()).toHaveLength(3); // glow, edge, core
+    expect(strokes()).toHaveLength(6); // wake, glow, three of edge, core
     for (const node of strokes()) expect(node.props.end).toBe(1);
   });
 
@@ -395,7 +425,7 @@ describe('upcoming prayer entrance', () => {
     const props = { lines: LINE, nextKey: 'dhuhr' as const };
     const view = await renderOverlay({ ...props, entranceEnabled: false, still: true });
     await reactions.settle();
-    expect(strokes()).toHaveLength(3); // glow, edge, core
+    expect(strokes()).toHaveLength(6); // wake, glow, three of edge, core
     for (const node of strokes()) expect(node.props.end.value).toBe(1);
     reactions.rendering();
     await view.rerender(overlay(props));
@@ -407,7 +437,7 @@ describe('upcoming prayer entrance', () => {
   it('shows the full path immediately when reduced motion is enabled', async () => {
     wrapped.useReducedMotion.mockReturnValue(true);
     await renderOverlay({ lines: LINE, nextKey: 'dhuhr' });
-    expect(strokes()).toHaveLength(3); // glow, edge, core
+    expect(strokes()).toHaveLength(6); // wake, glow, three of edge, core
     for (const node of strokes()) expect(node.props.end.value).toBe(1);
   });
 });
@@ -495,6 +525,43 @@ describe('keeping the reader’s dot and the mosques clear of the wash', () => {
     expect(Object.values(build.__closure!)).not.toContain(dot.props.opacity);
   });
 
+  // THE REPORT THIS ANSWERS: a pale blob trailing the dot whenever the map was dragged. The
+  // holes follow a camera mirror that runs behind the map, so they close while it moves; but
+  // every frame of the move started the close over, and it never finished.
+  it('closes the holes early in a move, cuts none during it, and opens them once it rests', async () => {
+    jest.useFakeTimers();
+    withWash();
+    const holes = recordHoles();
+    const camera = library.makeMutable<Camera>(CAMERA);
+    await renderOverlay({ camera, mosquePoints: [STOCKHOLM, UPPSALA] });
+    const open = () => erasers().find((node) => node.props.r != null)!.props.opacity.value;
+    // Back and forth, so the reader's town is on screen, and could be cut, all the way through.
+    const move = async (frames: number) => {
+      for (let i = 0; i < frames; i++) {
+        await act(async () => {
+          camera.set({ ...CAMERA, lon: CAMERA.lon + (i % 2 ? 0 : 0.12) });
+          jest.advanceTimersByTime(16);
+        });
+      }
+    };
+    const wait = (ms: number) => act(async () => { jest.advanceTimersByTime(ms); });
+    expect(open()).toBe(1);
+    await move(7);
+    expect(open()).toBe(0);
+    const cut = holes();
+    await move(60);
+    expect(open()).toBe(0);
+    expect(holes()).toBe(cut);
+    await wait(130);
+    expect(open()).toBe(0);
+    await wait(300);
+    expect(open()).toBe(1);
+    expect(holes()).not.toBe(cut);
+    // The next move closes them again.
+    await move(7);
+    expect(open()).toBe(0);
+  });
+
   it('stops clearing once the specks have handed over to the glyphs', async () => {
     // A hole past this point would uncover an empty patch of daylight, or one where
     // collision has culled a glyph.
@@ -564,6 +631,45 @@ describe('the arrival bloom', () => {
     expect(blooms()).toBe(1);
     await renderOverlay({ arrival: { ...arrival, prayer: 'isha', id: arrival.id + 5_000_000 } });
     expect(blooms()).toBe(2);
+  });
+
+  /** The overlay's reactions to the clock, run by hand between two instants of a preview. */
+  async function previewed(from: number, to: number, extra: Partial<Parameters<typeof overlay>[0]> = {}) {
+    let now = from;
+    jest.spyOn(renderClock, 'useSolarRenderNow').mockReturnValue({ get: () => now } as never);
+    const reactions: [() => unknown, (now: never, before: never) => void][] = [];
+    wrapped.useAnimatedReaction.mockImplementation((prepare, react) => { reactions.push([prepare, react]); });
+    await renderOverlay({ preview: true, ...extra });
+    const before = reactions.map(([prepare]) => prepare());
+    wrapped.withTiming.mockClear();
+    now = to;
+    await act(() => { reactions.forEach(([prepare, react], i) => { react(prepare() as never, before[i] as never); }); });
+    return (ms: number) => wrapped.withTiming.mock.calls.filter(([, config]) => config?.duration === ms).length;
+  }
+  const maghrib = DAY_START + 15 * 3_600_000;
+  const MIN = 60_000;
+
+  it('also plays when a preview carries the line past the dot, either way', async () => {
+    const moments = [{ prayer: 'maghrib' as const, at: maghrib }];
+    expect((await previewed(maghrib - 5 * MIN, maghrib + MIN, { moments }))(2400)).toBe(1);
+    expect((await previewed(maghrib + 5 * MIN, maghrib - MIN, { moments }))(2400)).toBe(1);
+    // A tapped row lands on the prayer itself, and leaving it again is no second arrival.
+    expect((await previewed(maghrib - 90 * MIN, maghrib, { moments }))(2400)).toBe(1);
+    expect((await previewed(maghrib, maghrib + MIN, { moments }))(2400)).toBe(0);
+    // Not reached, and passed too far for the eye to have followed.
+    expect((await previewed(maghrib - 5 * MIN, maghrib - MIN, { moments }))(2400)).toBe(0);
+    expect((await previewed(maghrib - 5 * MIN, maghrib + 90 * MIN, { moments }))(2400)).toBe(0);
+    // The live clock has its own arrival.
+    expect((await previewed(maghrib - MIN, maghrib + MIN, { moments, preview: false }))(2400)).toBe(0);
+  });
+
+  it('rolls the sky to an hour the reader jumped to, once, and never for a drag', async () => {
+    let armed = true;
+    const rollSky = { get: () => armed, set: (next: boolean) => { armed = next; } } as never;
+    expect((await previewed(maghrib - 90 * MIN, maghrib, { rollSky }))(520)).toBe(1);
+    expect(armed).toBe(false);
+    expect((await previewed(maghrib - 90 * MIN, maghrib, { rollSky }))(520)).toBe(0);
+    expect((await previewed(maghrib - MIN, maghrib, { rollSky: shared(true) }))(520)).toBe(0);
   });
 });
 

@@ -42,6 +42,13 @@ export function isValidLatLng(value: unknown): value is LatLng {
   );
 }
 
+/** A position as a reader would write it: »55,60° N, 13,00° O«, with the app's own compass
+ *  letters. Two decimals are about a kilometre, which is what a prayer time depends on. */
+export function formatCoords({ latitude, longitude }: LatLng): string {
+  const degrees = (v: number) => `${Math.abs(v).toFixed(2).replace('.', ',')}°`;
+  return `${degrees(latitude)} ${latitude < 0 ? 'S' : 'N'}, ${degrees(longitude)} ${longitude < 0 ? 'V' : 'O'}`;
+}
+
 const EARTH_KM = 6371.0088;
 
 /** Great-circle (haversine) distance in km between two lat/lon pairs. */

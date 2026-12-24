@@ -5,6 +5,7 @@ import { AIM_TURN_AROUND, type AimTurn, type TurnDir } from '@/lib/aim';
 import { mono, type Palette, space, type } from '@/theme/tokens';
 import { Icon } from './Icon';
 import { TURN_CUES } from './turnCues';
+import { useSteadyAnnouncement } from './useSteadyAnnouncement';
 
 // Rotate a clipped semicircle into the opposite half of the dial. The rim
 // follows the same eased heading as the needle, including across north.
@@ -52,6 +53,8 @@ export function TurnReadout({ turn, aligned, near, lockLabel, reading, compact, 
   const cue = TURN_CUES[turn.dir];
   const right = !aligned && turn.dir === 'right';
   const around = !aligned && turn.dir === 'around';
+  // The screens say the lock themselves, at the moment it happens.
+  useSteadyAnnouncement(aligned ? null : cue.text);
   return (
     <View style={[styles.row, right && styles.reverse]}>
       <View accessible accessibilityRole="text" accessibilityLiveRegion="polite"

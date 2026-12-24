@@ -19,7 +19,7 @@ import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { saveIntroStep } from '@/lib/intro';
 import { useIntro } from '@/lib/intro-context';
 import { useLocation, useLocationStatus } from '@/lib/location/context';
-import { MAX_PLACE_LABEL_DISTANCE_KM } from '@/lib/location/resolve';
+import { ABROAD_DISTANCE_KM } from '@/lib/location/resolve';
 import type { SwedishPlace } from '@/lib/places/data';
 import { namedPlace, nearestPlace } from '@/lib/places/nearest';
 import type { LatLng } from '@/lib/prayer-times';
@@ -118,7 +118,7 @@ export function useFirstRunPlace(onPlaced: () => void) {
     if (claim !== intent.current || result === 'busy') return;
     setBlocked(result === 'blocked');
     if (result === 'ok' && fix) {
-      if (nearestPlace(fix.latitude, fix.longitude).distanceKm > MAX_PLACE_LABEL_DISTANCE_KM) setRequestedFix(fix);
+      if (nearestPlace(fix.latitude, fix.longitude).distanceKm > ABROAD_DISTANCE_KM) setRequestedFix(fix);
       else await acceptFix(fix, feedback);
     } else {
       feedback(hapticWarning);
@@ -148,10 +148,10 @@ export function useFirstRunPlace(onPlaced: () => void) {
   return {
     error, blocked, locating, travelFix,
     /** The reader turned to something else (the town list): an answer still on its way, such
-     *  as a slow fix, is no longer theirs to be moved by. */
-    claim: () => { intent.current += 1; },
+     *  as a slow fix, is no longer theirs to be moved by, nor is the last one's failure. */
+    claim: () => { intent.current += 1; setError(''); },
     /** True when the fix on offer lies outside the Swedish catalogue. */
-    abroad: !!travelFix && nearestPlace(travelFix.latitude, travelFix.longitude).distanceKm > MAX_PLACE_LABEL_DISTANCE_KM,
+    abroad: !!travelFix && nearestPlace(travelFix.latitude, travelFix.longitude).distanceKm > ABROAD_DISTANCE_KM,
     pick, locate, acceptFix, declineFix, keepDefault,
     /** A durable first-run marker, for a detour that may write settings (the method screen). */
     persist,

@@ -12,7 +12,8 @@ import {
 import { DEFAULT_SETTINGS, type PrayerSettings } from '@/lib/settings/types';
 import { addZoneDays, startOfZoneDay, zonePrayerDate } from '@/lib/zone-time';
 import { oracleTimes } from '@/test-utils/prayer-oracle';
-import { ARRIVAL_MS, buildPayloadAt, widgetSolarDay } from './payload';
+import { ARRIVAL_MS } from '@/lib/prayer-summary';
+import { buildPayloadAt, widgetSolarDay } from './payload';
 
 const STOCKHOLM: LatLng = { latitude: 59.3293, longitude: 18.0686 };
 const KIRUNA: LatLng = { latitude: 67.8558, longitude: 20.2253 };

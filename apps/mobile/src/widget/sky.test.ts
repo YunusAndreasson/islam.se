@@ -51,6 +51,22 @@ it('uses the same colours on iOS and Android', () => {
   }
 });
 
+// The launcher draws these itself, before any of our code has run.
+it('shows today’s design in the Android widget picker, light and dark', () => {
+  const res = 'modules/prayer-widget/android/src/main/res';
+  const sunset = skies.find(sky => sky.label === 'Solnedgång')!;
+  for (const [scheme, folder] of [['light', 'values'], ['dark', 'values-night']] as const) {
+    const values = readFileSync(`${res}/${folder}/islam_widget.xml`, 'utf8');
+    const color = (name: string) => values.match(new RegExp(`"islam_widget_${name}">([^<]+)<`))?.[1];
+    expect([color('ink'), color('muted')]).toEqual([widgetInk[scheme].ink, widgetInk[scheme].muted]);
+    expect([color('preview_top'), color('preview_bottom'), color('preview_sun')]).toEqual([...sunset[scheme]]);
+    expect(color('preview_glow')).toBe(`#72${sunset[scheme][2].slice(1)}`);
+  }
+  for (const layout of ['preview', 'loading']) {
+    expect(readFileSync(`${res}/layout/islam_widget_${layout}.xml`, 'utf8')).not.toMatch(/"#[0-9a-f]+"/i);
+  }
+});
+
 it('distinguishes rising and setting light at the same altitude', () => {
   expect(skyAt(0, true).label).toBe('Soluppgång');
   expect(skyAt(0, false).label).toBe('Solnedgång');

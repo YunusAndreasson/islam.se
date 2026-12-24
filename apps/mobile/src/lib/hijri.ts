@@ -226,7 +226,8 @@ function getGregorianFmt(withYear: boolean): Intl.DateTimeFormat | null {
   return built;
 }
 
-/** "28 aug." — a date compact enough to sit inside a sentence. Same display zone and same
+/** "28 aug." — a date compact enough to sit inside a sentence, and held together there by a
+ *  hard space: "nymåne 7 / jan." is what a narrow line made of it. Same display zone and same
  *  sv-SE locale as the long form above, and cached the same way: the Moon screen prints
  *  several of these in one readout and rebuilds them whenever its clock rolls. */
 let shortFmt: { zone: string; fmt: Intl.DateTimeFormat | null } | undefined;
@@ -244,7 +245,7 @@ export function formatShortDate(date: Date): string {
   }
   if (!shortFmt.fmt) return date.toDateString();
   try {
-    return shortFmt.fmt.format(date);
+    return shortFmt.fmt.format(date).replaceAll(' ', '\u00a0');
   } catch {
     return date.toDateString();
   }

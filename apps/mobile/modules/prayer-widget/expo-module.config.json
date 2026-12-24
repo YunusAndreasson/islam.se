@@ -1,5 +1,5 @@
 {
   "platforms": ["apple", "android"],
   "apple": { "modules": ["PrayerWidgetModule", "FajrAlarmModule"] },
-  "android": { "modules": ["se.islam.widget.PrayerWidgetModule", "se.islam.widget.DeviceClockModule"] }
+  "android": { "modules": ["se.islam.widget.PrayerWidgetModule", "se.islam.widget.DeviceClockModule", "se.islam.widget.PrayerCountdownModule"] }
 }

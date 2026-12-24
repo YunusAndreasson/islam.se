@@ -1,6 +1,6 @@
 import { Host, Stepper as SwiftStepper } from '@expo/ui/swift-ui';
 import { useActiveScheme } from '@/theme/useColors';
-import { useMemo, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { hapticSelection } from '@/lib/haptics';
@@ -47,6 +47,12 @@ export function Stepper({
   // from: while that mark still matches we are inside one batch and the taps accumulate;
   // once the prop moves, the parent's value is the truth again.
   const requested = useRef({ value, from: value });
+  // The mark is settled once the parent has taken the value. Left standing, a reset that
+  // brings the prop back to where the tap started would match it again, and the next step
+  // would count from a value that is gone.
+  useLayoutEffect(() => {
+    if (requested.current.value === value) requested.current = { value, from: value };
+  }, [value]);
   // A selection tick only when the clamped value actually moves — stepping through discrete
   // values is class 3 in lib/haptics, the same tick as every other stepper in the app.
   // No buzz at min/max (the button is also `disabled` there, so it's double-guarded).

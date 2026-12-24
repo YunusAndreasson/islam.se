@@ -6,6 +6,7 @@ import {
   greatCirclePoints,
   KAABA,
   qiblaBearing,
+  qiblaBySun,
   qiblaDistanceKm,
 } from './qibla';
 import { at } from '@/test-utils/at';
@@ -132,6 +133,41 @@ describe('greatCirclePoints', () => {
     // A single point is not a path; a fractional count would make t = i/(n−1) meaningless.
     expect(() => greatCirclePoints(STOCKHOLM, KAABA, 1)).toThrow(RangeError);
     expect(() => greatCirclePoints(STOCKHOLM, KAABA, 12.5)).toThrow(RangeError);
+  });
+});
+
+// The degrees are from a separate calculation (Meeus' low-precision Sun, right ascension and
+// sidereal time, azimuth by arccosine with the side taken from the hour angle), not from the
+// function under test. Times are UTC: Swedish summer time is two hours ahead, winter time one.
+describe('qiblaBySun', () => {
+  const MALMO = { latitude: 55.60587, longitude: 13.00073 };
+  const KIRUNA = { latitude: 67.85572, longitude: 20.22513 };
+  const ISTANBUL = { latitude: 41.01384, longitude: 28.94966 };
+  const NEW_YORK = { latitude: 40.7128, longitude: -74.006 };
+
+  it.each([
+    // Before noon the Sun is still short of the qibla, after it past it.
+    ['Stockholm, summer morning', STOCKHOLM, '2026-06-21T06:00Z', 'Just nu ligger qibla 56 grader till höger om solen.'],
+    ['Stockholm, winter afternoon', STOCKHOLM, '2026-12-23T12:00Z', 'Just nu ligger qibla 49 grader till vänster om solen.'],
+    ['Malmö, winter morning', MALMO, '2026-12-23T10:00Z', 'Just nu ligger qibla 26 grader till vänster om solen.'],
+    ['Istanbul, winter noon', ISTANBUL, '2026-12-23T10:00Z', 'Just nu ligger qibla 28 grader till vänster om solen.'],
+    // The far side of the sky: a Sun north of west, and the shadow as the mark.
+    ['Stockholm, summer evening', STOCKHOLM, '2026-06-21T18:30Z', 'Just nu ligger qibla 25 grader till höger om din skugga.'],
+    ['Kiruna, summer evening', KIRUNA, '2026-06-21T18:00Z', 'Just nu ligger qibla 38 grader till höger om din skugga.'],
+    ['New York, spring evening', NEW_YORK, '2026-03-20T21:00Z', 'Just nu ligger qibla 10 grader till vänster om din skugga.'],
+    // The two moments when nothing has to be measured.
+    ['Stockholm, the Sun at the qibla', STOCKHOLM, '2026-03-20T09:00Z', 'Just nu står solen i qiblas riktning.'],
+    ['New York, the Sun opposite it', NEW_YORK, '2026-03-20T20:00Z', 'Just nu faller din skugga mot qibla.'],
+  ])('%s', (_, coords, at, sentence) => {
+    expect(qiblaBySun(coords, new Date(at))).toBe(sentence);
+  });
+
+  it('says nothing by a Sun that is down, on the horizon or nearly overhead', () => {
+    expect(qiblaBySun(STOCKHOLM, new Date('2026-12-23T20:00Z'))).toBeNull();
+    // 2.4° up in Umeå at eleven on a December morning; under the horizon all day in Kiruna.
+    expect(qiblaBySun({ latitude: 63.82842, longitude: 20.25972 }, new Date('2026-12-23T10:00Z'))).toBeNull();
+    expect(qiblaBySun(KIRUNA, new Date('2026-12-23T10:00Z'))).toBeNull();
+    expect(qiblaBySun(ISTANBUL, new Date('2026-06-21T10:00Z'))).toBeNull();
   });
 });
 

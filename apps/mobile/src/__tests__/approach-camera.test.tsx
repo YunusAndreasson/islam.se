@@ -280,7 +280,7 @@ describe('the map leaning toward a prayer', () => {
     pinTo(TEN_BEFORE_MAGHRIB);
     await launchMap();
     await waitFor(() =>
-      expect(screen.getByLabelText('Ingen plats vald – tryck för att välja stad')).toBeTruthy(),
+      expect(screen.getByLabelText('Välj ort. Tiderna gäller Stockholm.')).toBeTruthy(),
     );
     expect(camera().easeTo).not.toHaveBeenCalled();
   });

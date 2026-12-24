@@ -120,7 +120,8 @@ export function MapMarkersOverlay({
           line reads straight through it: no leader to trace, and each prayer's pill rides
           its own distinct line, so Maghrib and Isha separate instead of stacking where the
           lines converge. No time (the line is just "where it is this prayer right now", so a
-          clock time read as an adhan time); the hue dot + border identify the line. */}
+          clock time read as an adhan time); the colour of the name and the border ties it to
+          its line. */}
       {labels.map((l) => (
         <PrayerPill
           key={`pill-${l.prayer}`}

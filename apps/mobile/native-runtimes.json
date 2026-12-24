@@ -154,6 +154,26 @@
     "1.3.35": {
       "ios": "c467824552ad1a0fa3412fe2726a9347d1d186e7",
       "android": "ddec2829e58034b4f7680fd7fe243374669fffdd"
+    },
+    "1.3.36": {
+      "ios": "161f857792694b1992e93afe45b01feb757e3579",
+      "android": "ec36acca8ed81ec5964203153f605bafc05e8303"
+    },
+    "1.3.37": {
+      "ios": "0276645dd84a4b650fe6739962648f33eec7f356",
+      "android": "5222d3e2f148cf7f2cfc0617d14adfadb0d0dc6d"
+    },
+    "1.3.38": {
+      "ios": "0249b88e8019c3f42a93098719bc876a90ea84a0",
+      "android": "52d2faa5d3e46c3589b044e7639b86b913911740"
+    },
+    "1.3.39": {
+      "ios": "6095f55adc56b2cd79694a1fe243001bc7bf41c6",
+      "android": "6e9122173ed29f991e1ce4e2de2c8f095a996abd"
+    },
+    "1.3.40": {
+      "ios": "b25d177868790023740bd372953f645d1326d78f",
+      "android": "47c44530723061324e729e2830fc50af2c7fef5a"
     }
   }
 }

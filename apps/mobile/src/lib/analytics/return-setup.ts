@@ -29,6 +29,8 @@ interface Ledger {
 export interface SetupInput {
   at: number; reason: Exclude<Reason, 'native_callback'>; prayer: PrayerEvidence; widget: WidgetSnapshot;
   exact: Exact; origin: Origin; foreground: boolean; returned?: boolean;
+  /** When the app last came to the front. */
+  activeSince?: number;
 }
 let queue = Promise.resolve();
 function serialized<T>(work: () => Promise<T>): Promise<T> {
@@ -76,9 +78,7 @@ function note(ledger: Ledger, sample: Sample, added: boolean, pin: boolean, orig
   // A subsequent foreground cancels that candidate until the next real exit.
   const endpoint = window === 'session_1' && (resumed || sample.reason === 'background' || sample.reason === 'native_callback');
   const witnessedExit = sample.reason === 'background' || sample.reason === 'native_callback';
-  // The existing foreground sample is also evidence that session one remains open.
-  const foregroundActivity = window === 'session_1' && sample.reason === 'resume';
-  if (foregroundActivity || endpoint || !old || old.auth !== sample.auth || old.pending !== sample.pending || old.widgetState !== sample.widgetState) {
+  if (endpoint || !old || old.auth !== sample.auth || old.pending !== sample.pending || old.widgetState !== sample.widgetState) {
     emit(ledger, sample.at, ANALYTICS_EVENTS.RETURN_SETUP_OBSERVED, { sequence: ledger.sequence + 1, window, reason: old ? sample.reason : 'baseline',
       auth: sample.auth, pending: sample.pending, widget: sample.widgetState,
       ...(endpoint && {
@@ -176,6 +176,11 @@ export function recordSetup(input: SetupInput) {
         ledger.sessionExit = true;
         ledger.handoff = false;
       }
+    }
+    // Nothing samples by the clock, so an unbroken visit can be longer than the gap that ends one.
+    if (input.activeSince !== undefined && ledger.lastForeground >= input.activeSince) {
+      ledger.lastForeground = at;
+      if (!ledger.sessionClosed) ledger.lastVisit = at;
     }
     closeSession(ledger, at);
     if (input.foreground || input.reason === 'background') {

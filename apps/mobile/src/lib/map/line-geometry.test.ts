@@ -6,7 +6,7 @@ import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { buildLines } from '@/lib/solar/field';
 import { gridForDay } from '@/lib/solar/grid-cache';
 
-import { appendProjected, contourDistanceKm, driftedCamera, lineGeometry, MAX_DRIFT_MS, solarDrift } from './line-geometry';
+import { appendProjected, contourDistanceKm, CULL_MARGIN_PX, driftedCamera, lineGeometry, lineNearView, MAX_DRIFT_MS, solarDrift } from './line-geometry';
 import { distanceToLine } from './line-hit';
 import { visibleLineLabel } from './visible-line-label';
 import { type Camera, project, worldSize } from './projection';
@@ -240,3 +240,45 @@ describe('how near a contour passes a town', () => {
   });
 });
 
+describe('lineNearView', () => {
+  const CITY: Camera = { lon: 18, lat: 59.3, zoom: 12, width: 400, height: 800 };
+  const EDGE = 18 + (200 / worldSize(12)) * 360;
+  const meridian = (lon: number) => [{ polylines: [[[lon, 50], [lon, 70]]] as [number, number][][] }];
+
+  it('sees a line on its way in from the east, and not one that is minutes off or has left', () => {
+    expect(lineNearView([], CITY)).toBe(false);
+    expect(lineNearView(meridian(18), CITY)).toBe(true);
+    // The sun carries a line 0.19° in the 45 s it may be drawn from one tracing.
+    expect(lineNearView(meridian(EDGE + 0.1), CITY)).toBe(true);
+    expect(lineNearView(meridian(EDGE + 0.2), CITY)).toBe(false);
+    expect(lineNearView(meridian(36 - EDGE - 0.1), CITY)).toBe(false);
+    // At street zoom one segment runs clean through the frame with both its ends outside.
+    expect(lineNearView([{ polylines: [[[17, 59], [19, 59.6]]] }], { ...CITY, zoom: 16 })).toBe(true);
+    // Its box covers the frame; the segments themselves pass either side of it.
+    const around: [number, number][] = [[17, 59], [17, 60], [19, 60], [19, 59]];
+    expect(lineNearView([{ polylines: [around] }], CITY)).toBe(false);
+  });
+
+  // A "no" slows the drawing clock down, so it must never be said of a line that is drawn:
+  // the drawing itself is the judge, at every drift the line can have.
+  it('never says no to a line some instant of its drift would draw', async () => {
+    const vertex = fc.tuple(fc.double({ min: 16, max: 20, noNaN: true }), fc.double({ min: 58, max: 61, noNaN: true }));
+    let drawn = 0;
+    await fc.assert(
+      fc.property(
+        fc.array(vertex, { minLength: 2, maxLength: 90 }),
+        fc.double({ min: 7, max: 15, noNaN: true }),
+        fc.double({ min: 0, max: MAX_DRIFT_MS, noNaN: true }),
+        (polyline, zoom, elapsed) => {
+          const camera = { ...CITY, zoom };
+          const { runs, sink } = recorder();
+          appendProjected(sink, lineGeometry([polyline], 0).merc, camera, solarDrift(elapsed, 0, false), CULL_MARGIN_PX, true);
+          if (runs.length === 0) return;
+          drawn++;
+          expect(lineNearView([{ polylines: [polyline] }], camera)).toBe(true);
+        },
+      ),
+    );
+    expect(drawn).toBeGreaterThan(20);
+  });
+});

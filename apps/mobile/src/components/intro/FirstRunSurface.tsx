@@ -120,7 +120,7 @@ export function FirstRunSurface({ beat, view, fill, onBack, skip, onHeight, chil
       testID="first-run-surface"
       style={[styles.sheet, { backgroundColor: c.paper, borderColor: c.hairline }, sized]}
     >
-      <View style={[styles.page, column, { paddingBottom: bottom }]}>
+      <View style={[styles.page, column, { paddingBottom: fill ? 0 : bottom }]}>
         <View style={styles.chrome}>
           <View style={styles.side}>
             {onBack && (

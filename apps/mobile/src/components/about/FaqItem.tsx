@@ -43,7 +43,7 @@ export function FaqItem({
   const [expanded, setExpanded] = useState(defaultExpanded);
   const reveal = useReveal(expanded);
   const chevronStyle = {
-    transform: [{ rotate: expanded ? '90deg' : '0deg' }],
+    transform: [{ rotate: expanded ? '180deg' : '0deg' }],
     transitionProperty: 'transform',
     ...reveal.timing,
   } as const;
@@ -61,7 +61,8 @@ export function FaqItem({
       >
         <Text style={styles.question}>{question}</Text>
         <Animated.View style={chevronStyle}>
-          <Icon name="chevronRight" size={24} color={c.accent} />
+          {/* The settings rows' own disclosure sign (see DisclosureGroup). */}
+          <Icon name="chevronDown" size={20} color={c.inkMuted} />
         </Animated.View>
       </Pressable>
 

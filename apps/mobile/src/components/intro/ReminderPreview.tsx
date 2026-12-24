@@ -16,7 +16,7 @@ import { methodLabel } from '@/lib/settings/options';
 import { sunAltitudeDeg } from '@/lib/solar/sun';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { relativeDayLabel } from '@/lib/relative-day';
-import { openNotificationSettings } from '@/lib/system-settings';
+import { openNotificationSettings, openNotificationSettingsLabel } from '@/lib/system-settings';
 import { startOfZoneDay } from '@/lib/zone-time';
 import { mono, radius, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
@@ -135,8 +135,8 @@ export function ReminderPreview({ setup, embedded, now, initial, placeKey, onClo
               </Pressable>;
             })}
           </View>
-          {showCalculation && <FirstRunButton label={'Beräkning vid hög latitud · ' + methodLabel(settings)} trailingIcon="chevronRight" onPress={onMethod} />}
-          {blocked && <FirstRunButton label="Öppna notisinställningar" trailingIcon="externalLink" onPress={openNotificationSettings} />}
+          {showCalculation && <FirstRunButton label={'Beräkning på höga breddgrader · ' + methodLabel(settings)} trailingIcon="chevronRight" onPress={onMethod} />}
+          {blocked && <FirstRunButton label={openNotificationSettingsLabel()} trailingIcon="externalLink" onPress={openNotificationSettings} />}
         </ScrollView>
         {writeFailed && <Text accessibilityLiveRegion="polite" style={[type.body, { color: c.ink }]}>Det gick inte att spara ditt val. Försök igen.</Text>}
         <FirstRunButton filled disabled={busy} label={count ? embedded || setup ? 'Slå på påminnelser' : 'Fortsätt' : embedded ? 'Fortsätt' : 'Till bönetiderna'} onPress={() => void submit()} />

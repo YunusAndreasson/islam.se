@@ -14,6 +14,7 @@ import { afterEach, describe, expect, it } from '@jest/globals';
 
 import {
   addZoneDays,
+  clockDiffersFromSweden,
   DEFAULT_ZONE,
   getDisplayZone,
   setDisplayZone,
@@ -201,5 +202,28 @@ describe('display zone', () => {
     setDisplayZone('Asia/Riyadh');
     setDisplayZone('   ');
     expect(getDisplayZone()).toBe('Europe/Stockholm');
+  });
+});
+
+describe('a phone on another clock than Sweden\'s', () => {
+  afterEach(() => setDisplayZone(DEFAULT_ZONE));
+  const DECEMBER = Date.UTC(2026, 11, 23, 12);
+  const JULY = Date.UTC(2026, 6, 15, 12);
+
+  it.each([
+    ['Europe/Stockholm', false, false],
+    // Other names, the same time: a Danish mast in Malmö must not ask anyone if they travel.
+    ['Europe/Copenhagen', false, false],
+    ['Europe/Berlin', false, false],
+    // No summer time there: the same clock in December, another in July.
+    ['Africa/Tunis', false, true],
+    ['Europe/Istanbul', true, true],
+    ['Asia/Riyadh', true, true],
+    ['Europe/Helsinki', true, true],
+    ['Europe/London', true, true],
+  ])('%s', (zone, december, july) => {
+    setDisplayZone(zone);
+    expect(clockDiffersFromSweden(DECEMBER)).toBe(december);
+    expect(clockDiffersFromSweden(JULY)).toBe(july);
   });
 });

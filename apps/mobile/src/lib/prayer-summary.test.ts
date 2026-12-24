@@ -1,7 +1,7 @@
-import { expect, it } from '@jest/globals';
+import { describe, expect, it } from '@jest/globals';
 import { computePrayerTimes } from './prayer-times';
 import { DEFAULT_SETTINGS } from './settings/types';
-import { activeFajrEnd, cityComparison, prayerCountdown, prayerDayLabel } from './prayer-summary';
+import { activeFajrEnd, ARRIVAL_MS, cityComparison, keepsHeadline, latestSlot, placeInSentence, prayerCountdown, prayerDayLabel } from './prayer-summary';
 
 it('keeps hours and minutes together and omits zero units', () => {
   expect(prayerCountdown(65 * 60_000).text).toBe('om 1 tim 5 min');
@@ -55,4 +55,36 @@ it('compares the same event, omitting negligible and unavailable differences', (
   expect(compare(1)).toBeUndefined();
   home.maghrib.setTime(NaN);
   expect(compare(7)).toBeUndefined();
+});
+
+it.each([
+  ['Malmö', 'i Malmö', 'från Malmö'],
+  ['Stockholm (standard)', 'i Stockholm', 'från Stockholm'],
+  ['Din plats', 'där du är', 'härifrån'],
+])('puts »%s« into a sentence', (label, at, from) => {
+  expect(placeInSentence(label)).toEqual({ at, from });
+});
+
+describe('the prayer that has just begun', () => {
+  const days: Parameters<typeof latestSlot>[1] = [day(9), day(10), day(11)];
+
+  it('is the last slot to begin, whichever timetable it is on', () => {
+    const { fajr, asr } = days[1];
+    expect(latestSlot(asr.getTime() - 1, days)).toMatchObject({ key: 'dhuhr' });
+    expect(latestSlot(asr.getTime(), days)).toEqual({ key: 'asr', at: asr.getTime(), nextDay: false });
+    expect(latestSlot(fajr.getTime() - 1, days)).toMatchObject({ key: 'isha', previousDay: true });
+    expect(latestSlot(days[2].fajr.getTime(), days)).toMatchObject({ key: 'fajr', nextDay: true });
+    expect(latestSlot(0, days)).toBeNull();
+  });
+
+  it('keeps the headline for ten minutes, unless another is close behind', () => {
+    const maghrib = { key: 'maghrib', at: 1_000_000 } as const;
+    const isha = { at: maghrib.at + 2 * ARRIVAL_MS };
+    expect(keepsHeadline(maghrib, maghrib.at - 1, isha)).toBe(false);
+    expect(keepsHeadline(maghrib, maghrib.at, isha)).toBe(true);
+    expect(keepsHeadline(maghrib, maghrib.at + ARRIVAL_MS - 1, null)).toBe(true);
+    expect(keepsHeadline(maghrib, maghrib.at + ARRIVAL_MS, isha)).toBe(false);
+    expect(keepsHeadline(maghrib, maghrib.at, { at: isha.at - 1 })).toBe(false);
+    expect(keepsHeadline({ ...maghrib, key: 'sunrise' }, maghrib.at, isha)).toBe(false);
+  });
 });

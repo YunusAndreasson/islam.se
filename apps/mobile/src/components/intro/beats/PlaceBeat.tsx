@@ -8,6 +8,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { PlacePicker } from '@/components/settings/PlacePicker';
+import { formatCoords } from '@/lib/coordinates';
 import { useSettings } from '@/lib/settings/context';
 import { openSystemSettings, openSystemSettingsLabel } from '@/lib/system-settings';
 import { space } from '@/theme/tokens';
@@ -46,7 +47,7 @@ export function PlaceBeat({ place, searching, onSearch, current, onKeep }: {
           <BeatTitle compact>Använda den här platsen?</BeatTitle>
           <BeatLead>
             {place.abroad ? 'Din plats ligger utanför Sverige.' : 'Din plats har ändrats.'}
-            {' '}{fix.latitude.toFixed(2)}°, {fix.longitude.toFixed(2)}°
+            {' '}{formatCoords(fix)}
           </BeatLead>
         </View>
         {!!place.error && <BeatNote live tone="ink">{place.error}</BeatNote>}
@@ -62,7 +63,7 @@ export function PlaceBeat({ place, searching, onSearch, current, onKeep }: {
     <IntroButton
       tone={current ? 'plain' : 'filled'}
       icon="myLocation"
-      label={place.locating ? 'Hämtar plats …' : 'Använd min plats'}
+      label={place.locating ? 'Hämtar plats…' : 'Använd min plats'}
       busy={place.locating}
       onPress={() => void place.locate()}
     />
@@ -92,7 +93,7 @@ export function PlaceBeat({ place, searching, onSearch, current, onKeep }: {
           <IntroButton tone={place.blocked ? 'filled' : 'second'} icon="search" label="Sök ort" onPress={() => onSearch(true)} />
         </View>
       )}
-      <BeatNote tone="muted" style={styles.promise}>Din plats lämnar aldrig enheten.</BeatNote>
+      <BeatNote tone="muted" style={styles.promise}>Din plats lämnar aldrig telefonen.</BeatNote>
     </View>
   );
 }
@@ -102,7 +103,8 @@ const styles = StyleSheet.create({
   message: { gap: space.sm },
   actions: { gap: space.xs },
   pair: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-around', columnGap: space.lg },
-  link: { alignSelf: 'flex-start' },
+  // Out by the button's own padding, so its words start where the text above does.
+  link: { alignSelf: 'flex-start', marginLeft: -space.xs },
   promise: { textAlign: 'center' },
   search: { flex: 1, gap: space.md },
 });

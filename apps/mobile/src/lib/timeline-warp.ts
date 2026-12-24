@@ -56,9 +56,9 @@ const SAMPLES = 1024;
 
 export interface TimelineWarp {
   /** Time fraction of the viewed day (0..1) → position along the track (0..1). */
-  toTrack(f: number): number;
+  toTrack: (f: number) => number;
   /** Position along the track (0..1) → time fraction of the viewed day (0..1). */
-  toTime(x: number): number;
+  toTime: (x: number) => number;
 }
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);

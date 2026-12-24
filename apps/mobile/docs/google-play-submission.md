@@ -146,7 +146,7 @@ must be answered, declaring the app's core function as an alarm/reminder app:
 
 Google Play reviews eligibility for this restricted permission. Verify the declaration against the [exact alarm policy](https://support.google.com/googleplay/android-developer/answer/16558241) before release.
 
-From 1.1.0 a reader can also opt in to alarm-clock delivery (Påminnelser → »Schemalägg som alarm«,
+From 1.1.0 a reader can also opt in to alarm-clock delivery (Påminnelser → »Skicka påminnelser som alarm«,
 `AlarmManager.setAlarmClock`). It runs on the same exact-alarm permission and is off by default, so
 the declaration above stands as written; nothing new needs declaring for it.
 

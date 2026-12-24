@@ -42,6 +42,31 @@ export const washStopsDark: WashStops = {
   DAWN_WARM: [255, 186, 69, 0.23],
 };
 
+// The day slider's track (lib/solar/sky-track): the wash's hues, solid, and tuned to be read as
+// a line on the dock's card instead of a veil on the map. Day is the map's own water.
+export const SKY_TRACK_STOPS: Record<'light' | 'dark', WashStops> = {
+  light: {
+    DAY: [168, 201, 224, 1],
+    DUSK_WARM: [222, 118, 92, 1],
+    NIGHT: [74, 88, 164, 1],
+    DAWN_COOL: [136, 149, 216, 1],
+    DAWN_WARM: [243, 188, 100, 1],
+  },
+  dark: {
+    DAY: [122, 162, 194, 1],
+    DUSK_WARM: [232, 116, 92, 1],
+    NIGHT: [62, 74, 146, 1],
+    DAWN_COOL: [134, 143, 222, 1],
+    DAWN_WARM: [246, 190, 98, 1],
+  },
+};
+
+/** How much of the track's sky shows where the thumb has been, and where it has not. */
+export const SKY_TRACK_OPACITY = {
+  light: { past: 1, ahead: 0.42 },
+  dark: { past: 1, ahead: 0.4 },
+} as const;
+
 /** Pick the wash stops for an OS appearance. */
 export function washStopsFor(scheme: ColorSchemeName): WashStops {
   return scheme === 'dark' ? washStopsDark : washStopsLight;
@@ -64,8 +89,8 @@ export const PRAYER_COLORS: Record<PrayerKey, PrayerColors> = {
 // A narrow casing keeps the ink distinct at twilight and over water.
 // Only the next prayer gets a blurred glow, behind the casing.
 export const PRAYER_STROKES = {
-  light: { edge: '#fffdf8', edgeOpacity: 0.82, nextGlow: 0.26, pulse: 0.12 },
-  dark: { edge: '#0b1525', edgeOpacity: 0.38, nextGlow: 0.16, pulse: 0.08 },
+  light: { edge: '#fffdf8', edgeOpacity: 0.95, nextGlow: 0.26, pulse: 0.12, wake: 0.2 },
+  dark: { edge: '#0b1525', edgeOpacity: 0.38, nextGlow: 0.16, pulse: 0.08, wake: 0.17 },
 } as const;
 
 // The pale track needs a stronger pip to keep the upcoming prayers visible.

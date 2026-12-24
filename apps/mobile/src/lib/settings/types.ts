@@ -121,7 +121,7 @@ export interface NotificationSettings {
    *  Its sound is a SCALAR beside it rather than a seventh slot in the records above.
    *  Widening PerPrayerSlot would have dragged in PRAYER_SLOT_KEYS, all three of its
    *  instantiations, setAllSounds and the literal objects in a dozen tests — for a slot
-   *  that is not a prayer and is not covered by the "Gäller alla" bulk controls anyway.
+   *  that is not a prayer and is not covered by the "Alla fem bönerna" bulk controls anyway.
    *  There is deliberately no `lead`: a warning BEFORE the last third begins is not a thing
    *  anyone wants, and leaving it out is one control fewer to explain. */
   lastThird: boolean;
@@ -277,7 +277,7 @@ const sameValue = (a: unknown, b: unknown): boolean => {
 
 /** Is every preference still at the app's default?
  *
- *  Drives whether "Återställ appens standard" renders at all on Inställningar. An action
+ *  Drives whether "Återställ inställningarna" renders at all on Inställningar. An action
  *  that cannot change anything is better absent than present-and-inert, and absence is
  *  the strongest form of error prevention there is: the one destructive control on the
  *  screen simply isn't on the path of a user who has never changed a setting. Mirrors

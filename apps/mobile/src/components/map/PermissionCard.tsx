@@ -1,14 +1,16 @@
 import { touchTarget } from '@/theme/touch';
 import { useCardInsets } from '@/theme/window-layout';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
+import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInUp, FadeOutUp, useReducedMotion } from 'react-native-reanimated';
 
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import {
   openNotificationSettings,
+  openNotificationSettingsLabel,
   openSystemSettings,
   openSystemSettingsA11yLabel,
   openSystemSettingsLabel,
@@ -31,6 +33,8 @@ type Props = HintProps & {
   action: string;
   actionLabel: string;
   deniedMessage: string;
+  /** What the system allows now, read when the reader comes back from its settings. */
+  recheck: () => Promise<'granted' | 'undetermined' | 'denied' | 'unknown'>;
 } & (
   | {
       permission: 'location';
@@ -45,7 +49,7 @@ type Props = HintProps & {
 );
 
 export function PermissionCard(props: Props) {
-  const { top, onClose, permission, title, action, actionLabel, deniedMessage, request } = props;
+  const { top, onClose, permission, title, action, actionLabel, deniedMessage, request, recheck } = props;
   const cardInsets = useCardInsets(space.lg);
   const c = useColors();
   const sky = useSkyGlass();
@@ -54,6 +58,7 @@ export function PermissionCard(props: Props) {
   const [state, setState] = useState<State>('ask');
   const [busy, setBusy] = useState(false);
   const beginFeedback = useHapticFeedback();
+  const location = permission === 'location';
   const inFlight = useRef(false);
   const mounted = useRef(false);
 
@@ -61,6 +66,22 @@ export function PermissionCard(props: Props) {
     mounted.current = true;
     return () => { mounted.current = false; };
   }, []);
+
+  const onReturn = useEffectEvent(async () => {
+    const now = await recheck();
+    if (!mounted.current || now === 'denied' || now === 'unknown') return;
+    // A position allowed in the settings is in use by the time they are back. Reminders are
+    // the reader's own choice as well as the system's: offer the button again, turn on nothing.
+    if (location && now === 'granted') onClose();
+    else setState('ask');
+  });
+  useEffect(() => {
+    if (state !== 'denied') return;
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next === 'active') void onReturn();
+    });
+    return () => subscription.remove();
+  }, [state]);
 
   const onAllow = async () => {
     // Two taps in the same frame see the same busy state.
@@ -88,12 +109,14 @@ export function PermissionCard(props: Props) {
     onClose();
   };
 
-  const location = permission === 'location';
   const icon = location
     ? state === 'ask' ? 'myLocation' : 'locationOff'
     : state === 'ask' ? 'notifications' : 'notificationsOff';
+  const heading = state === 'error' ? 'Det gick inte att hämta din plats' : title;
   const message = state === 'denied' ? deniedMessage : state === 'error'
-    ? 'Kontrollera att platstjänster är på eller välj stad.' : location ? props.explanation : undefined;
+    ? 'Kontrollera att platstjänster är på.' : location ? props.explanation : undefined;
+  // The card arrives unprompted and changes in place. TalkBack has the live region below.
+  useAnnouncement([heading, message].filter(Boolean).join('. '));
 
   return (
     <Animated.View
@@ -103,30 +126,28 @@ export function PermissionCard(props: Props) {
       style={[styles.wrap, cardInsets, { top }]}
       // box-none so the map stays draggable everywhere except the card itself.
       pointerEvents="box-none"
-      // The card arrives unprompted, so TalkBack would otherwise never mention it.
-      // (Android-only; the prop is inert on iOS, where it is reachable by swipe as usual.)
       accessibilityLiveRegion="polite"
     >
       <GlassSurface style={styles.card} borderRadius={radius.xl} tint={sky.cardGlass}>
         <View style={styles.header}>
           <Icon name={icon} size={20} color={c.accent} style={styles.icon} />
           <Text style={styles.title} numberOfLines={2}>
-            {state === 'error' ? 'Platsen kunde inte hämtas' : title}
+            {heading}
           </Text>
           <CloseButton onPress={close} tint={sky.cardGlass} />
         </View>
 
         {message && <Text style={styles.body}>{message}</Text>}
-        {state === 'ask' && (
+        {state !== 'denied' && (
           <Pressable
             onPress={() => { void onAllow(); }}
             disabled={busy}
             accessibilityRole="button"
-            accessibilityLabel={actionLabel}
+            accessibilityLabel={state === 'error' ? undefined : actionLabel}
             accessibilityState={{ disabled: busy }}
             style={({ pressed }) => [styles.cta, pressed && styles.ctaPressed]}
           >
-            <Text style={styles.ctaText}>{action}</Text>
+            <Text style={styles.ctaText}>{state === 'error' ? 'Försök igen' : action}</Text>
           </Pressable>
         )}
 
@@ -137,7 +158,7 @@ export function PermissionCard(props: Props) {
             accessibilityLabel={openSystemSettingsA11yLabel(location ? 'plats' : 'notiser')}
             style={({ pressed }) => [styles.link, pressed && styles.linkPressed]}
           >
-            <Text style={styles.linkText}>{openSystemSettingsLabel()}</Text>
+            <Text style={styles.linkText}>{location ? openSystemSettingsLabel() : openNotificationSettingsLabel()}</Text>
             <Icon name="externalLink" size={18} color={c.accent} />
           </Pressable>
         )}
@@ -146,10 +167,9 @@ export function PermissionCard(props: Props) {
           <Pressable
             onPress={props.pickCity}
             accessibilityRole="button"
-            accessibilityLabel="Välj stad i stället"
             style={({ pressed }) => [styles.link, pressed && styles.linkPressed]}
           >
-            <Text style={styles.linkText}>Välj stad i stället</Text>
+            <Text style={styles.linkText}>Välj en ort i stället</Text>
             <Icon name="chevronRight" size={18} color={c.accent} />
           </Pressable>
         )}

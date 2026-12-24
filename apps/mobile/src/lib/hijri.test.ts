@@ -96,7 +96,7 @@ describe('formatGregorian and the display zone', () => {
 describe('formatShortDate — the compact form the Moon readout prints inside sentences', () => {
   it('gives day and abbreviated month in the display zone', () => {
     setDisplayZone(DEFAULT_ZONE);
-    expect(formatShortDate(new Date(Date.UTC(2026, 7, 28, 12)))).toMatch(/^28 aug/);
+    expect(formatShortDate(new Date(Date.UTC(2026, 7, 28, 12)))).toMatch(/^28\u00a0aug/);
   });
 
   it('reads the date in Stockholm, not in UTC', () => {
@@ -104,14 +104,14 @@ describe('formatShortDate — the compact form the Moon readout prints inside se
     // A formatter left on UTC would print "28 aug." here — the one value that separates the
     // two, and the reason this is not simply asserted at midday.
     setDisplayZone(DEFAULT_ZONE);
-    expect(formatShortDate(new Date(Date.UTC(2026, 7, 28, 23)))).toMatch(/^29 aug/);
+    expect(formatShortDate(new Date(Date.UTC(2026, 7, 28, 23)))).toMatch(/^29\u00a0aug/);
   });
 
   it('follows the display zone across a date boundary, like every other date in the app', () => {
     // 1 January 2027, 04:00 UTC is still 31 December in Honolulu. A formatter pinned to
     // Sweden would print "1 jan." over a readout whose every other line said the 31st.
     setDisplayZone('Pacific/Honolulu');
-    expect(formatShortDate(new Date(Date.UTC(2027, 0, 1, 4)))).toMatch(/^31 dec/);
+    expect(formatShortDate(new Date(Date.UTC(2027, 0, 1, 4)))).toMatch(/^31\u00a0dec/);
     setDisplayZone(DEFAULT_ZONE);
   });
 });

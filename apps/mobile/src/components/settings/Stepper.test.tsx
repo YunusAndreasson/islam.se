@@ -12,7 +12,7 @@
 import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 
 import { Stepper } from './Stepper';
 
@@ -134,6 +134,23 @@ describe('Android Stepper', () => {
     await adjust('increment');
     await adjust('decrement');
     expect(onChange.mock.calls).toEqual([[5], [10], [5]]);
+  });
+
+  // "Återställ" puts the value back to where the tap started, from outside the control.
+  it.each([['Öka', 1], ['Minska', -1]] as const)('%s counts from the reset value, not from the tap before it', async (verb, step) => {
+    const onChange = jest.fn<(value: number) => void>();
+    function Resettable() {
+      const [value, setValue] = useState(0);
+      return <>
+        <Stepper label="Fajr" value={value} onChange={(n) => { onChange(n); setValue(n); }} />
+        <Pressable testID="reset" onPress={() => setValue(0)} />
+      </>;
+    }
+    await render(<Resettable />);
+    await fireEvent.press(screen.getByLabelText('Öka Fajr'));
+    await fireEvent.press(screen.getByTestId('reset'));
+    await fireEvent.press(screen.getByLabelText(`${verb} Fajr`));
+    expect(onChange.mock.calls).toEqual([[1], [step]]);
   });
 
   it('reports the value it is showing to a screen reader', async () => {

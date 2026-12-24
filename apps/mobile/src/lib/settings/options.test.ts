@@ -20,6 +20,7 @@ import {
   madhabLabel,
   methodLabel,
   notificationSummary,
+  signedDays,
   signedMinutes,
 } from './options';
 import {
@@ -240,8 +241,14 @@ describe('label helpers', () => {
     // The space before "min" is NBSP (Swedish fast mellanslag) so the unit
     // never wraps away from its number.
     expect(signedMinutes(5)).toBe('+5 min');
-    expect(signedMinutes(-3)).toBe('-3 min'); // adhan offsets use ASCII minus
+    expect(signedMinutes(-3)).toBe('−3 min');
     expect(signedMinutes(0)).toBe('0 min');
+  });
+
+  it('signedDays inflects the unit and uses the same signs', () => {
+    expect([-2, -1, 0, 1, 2].map(signedDays)).toEqual([
+      '−2 dagar', '−1 dag', '0 dagar', '+1 dag', '+2 dagar',
+    ]);
   });
 });
 
@@ -260,7 +267,7 @@ describe('notificationSummary', () => {
   it('distinguishes no selections, individual markers and combined alerts', () => {
     expect(summary({})).toBe('Inga valda');
     expect(summary({ lastThird: true })).toBe('Nattens sista tredjedel');
-    expect(summary({ fajrWindowEnd: true })).toBe('Fajr-fönstrets slut');
+    expect(summary({ fajrWindowEnd: true })).toBe('Fajr-tidens slut');
     expect(summary({ fajrWindowEnd: true, lastThird: true })).toBe('2 påminnelser');
     expect(summary({ prayers: { ...prayers, fajr: true }, lastThird: true })).toBe('2 påminnelser');
   });

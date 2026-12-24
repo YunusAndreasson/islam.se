@@ -16,7 +16,7 @@ import { trackPermissionPrompt, trackPermissionResult } from '@/lib/analytics/pe
 import type { PermissionSource } from '@/lib/analytics';
 import { brand } from '@/theme/tokens';
 import { computeNightTimes } from './night-times';
-import { alertContent, nightAlertContent, NOTIFICATION_TEXT_VERSION } from './alert-copy';
+import { alertContent, type Days, LAST_REMINDER, nightAlertContent, NOTIFICATION_TEXT_VERSION, whatFollows } from './alert-copy';
 import { computePrayerTimes, type LatLng, PRAYER_ORDER, type PrayerKey } from './prayer-times';
 import type {
   NotificationSettings,
@@ -45,6 +45,8 @@ export const NOTIFY_PRAYERS: readonly NotifyPrayerKey[] = PRAYER_ORDER.filter(
 export type NotificationPermissionState = 'unknown' | 'granted' | 'denied' | 'undetermined';
 
 const CATEGORY_ID = 'prayer-reminder';
+/** The category's one button, handled in ./notification-routing. */
+export const OPEN_QIBLA_ACTION = 'open-qibla';
 const ANDROID_PROMPT_SHOWN_KEY = 'notificationPermissionAsked:v1';
 
 /**
@@ -349,7 +351,10 @@ function civilSlot(key: string, at: number) {
 
 // Build the native payload once. Its trigger and rendered content are also the
 // inputs to the ID, so a payload change cannot silently reuse an old alarm.
-function planPrayerRequest(context: string, date: Date, alert: AlertCandidate, n: NotificationSettings, exact: ExactAlarmState) {
+// `addition` is what the body says beyond the alert itself, and is left out of the ID. Under
+// the same ID a request is replaced in place, so a failed write leaves an outdated addition
+// and never a missing reminder. That is also why it needs no new NOTIFICATION_TEXT_VERSION.
+function planPrayerRequest(context: string, date: Date, alert: AlertCandidate, n: NotificationSettings, exact: ExactAlarmState, addition = '') {
   const { key, at, fireAt, lead, sound } = alert;
   const prayerDate = prayerDateKey(date);
   const channel = channelIdFor(sound);
@@ -369,7 +374,8 @@ function planPrayerRequest(context: string, date: Date, alert: AlertCandidate, n
   const identifier = [PRAYER_TAG, context, civilSlot(key, at.getTime()), digest].join('/');
   const data = { key, lead, sound, context, prayerDate, prayerAt: at.getTime(), silent: resolveSound(sound) === 'silent',
     source: PRAYER_TAG, alertIdentity: identifier };
-  return { ...alert, slot, prayerDate, context, identifier, channel, request: { identifier, trigger, content: { ...content, data } } };
+  const body = content.body + addition;
+  return { ...alert, slot, prayerDate, context, identifier, channel, request: { identifier, trigger, content: { ...content, body, data } } };
 }
 
 function scheduleContext(coords: LatLng, settings: PrayerSettings, groupGps = false): string {
@@ -396,10 +402,11 @@ async function contextToken(signature: string, create: boolean): Promise<string 
   return uuid.v5(signature, namespace);
 }
 
-async function channelDelivery(id: string): Promise<'allowed' | 'blocked' | 'unknown'> {
+async function channelDelivery(id: string): Promise<'allowed' | 'blocked' | 'missing' | 'unknown'> {
   try {
     const channel = await Notifications.getNotificationChannelAsync(id);
-    if (!channel || channel.importance === Notifications.AndroidImportance.NONE) return 'blocked';
+    if (!channel) return 'missing';
+    if (channel.importance === Notifications.AndroidImportance.NONE) return 'blocked';
     if (channel.groupId) {
       const group = await Notifications.getNotificationChannelGroupAsync(channel.groupId);
       if (!group) return 'unknown';
@@ -408,6 +415,55 @@ async function channelDelivery(id: string): Promise<'allowed' | 'blocked' | 'unk
     return 'allowed';
   } catch {
     return 'unknown';
+  }
+}
+
+/**
+ * Whether Android's own settings stop a reminder this reader has asked for: the channel of a
+ * sound in use is off, or the whole group. With several sounds in use one stopped channel is
+ * enough, since that reminder is the one that gets missed. A channel that does not exist yet
+ * is not a choice the reader made, so it does not count. Always false on iOS.
+ */
+export async function reminderChannelBlocked(settings: PrayerSettings): Promise<boolean> {
+  if (Platform.OS !== 'android') return false;
+  const n = settings.notifications;
+  const sounds = PRAYER_ORDER.filter((key) => isAlertEnabled(n, key)).map((key) => n.sound[key]);
+  if (n.lastThird) sounds.push(n.lastThirdSound);
+  const states = await Promise.all([...new Set(sounds.map(channelIdFor))].map(channelDelivery));
+  return states.includes('blocked');
+}
+
+/**
+ * When the last reminder iOS is holding will arrive, or null when there is none or the list
+ * cannot be read. Read from the pending requests and not from the plan, so it never promises
+ * more than iOS accepted. Not asked on Android, whose schedule reaches {@link MAX_DAYS_AHEAD}.
+ */
+export async function lastScheduledReminder(): Promise<Date | null> {
+  if (Platform.OS !== 'ios') return null;
+  const requests = await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
+  const times = requests.filter((r) => r.content.data?.source === PRAYER_TAG)
+    .map((r) => nativeFireTime(r.trigger) ?? 0);
+  const last = Math.max(0, ...times);
+  return last > Date.now() ? new Date(last) : null;
+}
+
+/**
+ * Take down delivered reminders that a later prayer has replaced, so yesterday's do not lie
+ * beside today's. The latest one that has begun stays, as does a warning for the next. The
+ * night's last third replaces nothing, since ʿIshāʾ has not ended when it begins.
+ */
+export async function clearPastReminders(): Promise<void> {
+  try {
+    const now = Date.now();
+    const delivered = (await Notifications.getPresentedNotificationsAsync()).flatMap(({ request }) => {
+      const data = request.content.data;
+      return data?.source === PRAYER_TAG && typeof data.prayerAt === 'number'
+        ? [{ id: request.identifier, key: data.key, at: data.prayerAt }] : [];
+    });
+    const current = Math.max(...delivered.filter((r) => r.at <= now && r.key !== 'lastThird').map((r) => r.at));
+    await Promise.all(delivered.filter((r) => r.at < current).map((r) => Notifications.dismissNotificationAsync(r.id)));
+  } catch {
+    // They stay in the list until the reader swipes them away.
   }
 }
 
@@ -474,7 +530,7 @@ export async function readPrayerEvidence(coords: LatLng, settings: PrayerSetting
       const id = request.trigger && 'channelId' in request.trigger ? request.trigger.channelId : null;
       const delivery = typeof id === 'string' && channels.get(id);
       if (delivery !== 'allowed') {
-        if (delivery === 'blocked') channelBlocked = true;
+        if (delivery === 'blocked' || delivery === 'missing') channelBlocked = true;
         else uncertain = true;
         continue;
       }
@@ -513,19 +569,25 @@ export async function verifyPrayerSchedule(coords: LatLng, settings: PrayerSetti
 
 const CHANNEL_META: Record<NotificationSoundKey, { name: string; description: string }> = {
   default: {
-    name: 'Bönetider – standardljud',
+    name: 'Standardljud',
     description: 'Påminnelser med systemets notisljud.',
   },
-  silent: { name: 'Bönetider – tyst', description: 'Påminnelser som visas utan ljud.' },
-  adhan: { name: 'Bönetider – adhan', description: 'Påminnelser med ett kort böneutrop.' },
+  silent: { name: 'Tyst', description: 'Påminnelser som visas utan ljud.' },
+  adhan: { name: 'Adhan', description: 'Påminnelser med ett kort böneutrop.' },
 };
+
+/** One group, so the categories nest under "Bönetider" in Android's notification settings
+ *  instead of sitting as unrelated top-level rows. Android refuses a channel whose group does
+ *  not exist, so whoever creates one takes the id from here (also widget/android-ongoing). */
+export async function ensureChannelGroup(): Promise<string> {
+  await Notifications.setNotificationChannelGroupAsync(CHANNEL_GROUP_ID, { name: 'Bönetider' });
+  return CHANNEL_GROUP_ID;
+}
 
 async function ensureAndroidChannels(): Promise<void> {
   if (Platform.OS !== 'android') return;
   if (channelsEnsured) return;
-  // One group, so the categories nest under "Bönetider" in Android's notification
-  // settings instead of sitting as unrelated top-level rows.
-  await Notifications.setNotificationChannelGroupAsync(CHANNEL_GROUP_ID, { name: 'Bönetider' });
+  const groupId = await ensureChannelGroup();
   // The pre-v2 single channel can never be given a different sound (Android freezes a
   // channel's sound at creation), so it is RETIRED rather than reused — otherwise it
   // lingers as a permanently-unused category in the user's system settings. Deleting is
@@ -536,7 +598,7 @@ async function ensureAndroidChannels(): Promise<void> {
     await Notifications.setNotificationChannelAsync(channelIdFor(sound), {
       name: CHANNEL_META[sound].name,
       description: CHANNEL_META[sound].description,
-      groupId: CHANNEL_GROUP_ID,
+      groupId,
       importance: Notifications.AndroidImportance.HIGH,
       vibrationPattern: [0, 250, 120, 250],
       // The channel accent is the MARK's blue, not the UI accent — this colour tints
@@ -558,14 +620,16 @@ async function ensureAndroidChannels(): Promise<void> {
   channelsEnsured = true;
 }
 
+// A tap already opens the times, so the button goes somewhere else. The category keeps its ID:
+// alerts that are already scheduled look it up when they are shown and get the new button.
 async function ensureNotificationCategory(): Promise<void> {
   // Idempotent on the OS side, but it is still a bridge round-trip on every sync and
   // the category never changes within a session — same posture as the channels.
   if (categoryEnsured) return;
   await Notifications.setNotificationCategoryAsync(CATEGORY_ID, [
     {
-      identifier: 'open-prayer-times',
-      buttonTitle: 'Visa bönetider',
+      identifier: OPEN_QIBLA_ACTION,
+      buttonTitle: 'Visa qibla',
       options: { opensAppToForeground: true },
     },
   ]);
@@ -681,6 +745,11 @@ function matchesPlan(request: NativeRequest, plan: PlannedAlert): boolean {
   const nativeTime = nativeFireTime(trigger);
   if (nativeTime !== scheduledInstant(plan.fireAt)) return false;
   return Platform.OS === 'ios' || (trigger != null && 'channelId' in trigger && trigger.channelId === plan.channel);
+}
+
+/** The OS already holds this very request. */
+function isHeld({ previous, plan }: Slot): boolean {
+  return previous?.identifier === plan.identifier && matchesPlan(previous, plan);
 }
 
 // The store format has no owning date. Its identity preserves the absolute
@@ -824,7 +893,8 @@ async function applyReminderSet(plans: PlannedAlert[], generation: number,
       const writes = await Promise.all(batch.map(async slot => {
         const id = slot.plan.identifier;
         const previous = slot.previous;
-        if (previous?.identifier === id && matchesPlan(previous, slot.plan) && (!android || registeredAndroidAlarms.has(id))) return null;
+        // The body is compared by itself, since its addition is not part of the ID.
+        if (isHeld(slot) && previous?.content.body === slot.plan.request.content.body && (!android || registeredAndroidAlarms.has(id))) return null;
         if (slot.plan.fireAt.getTime() <= Date.now()) return null;
         if (!android && free <= 0 && !known.has(id)) { failed = true; return null; }
         try {
@@ -847,13 +917,15 @@ async function applyReminderSet(plans: PlannedAlert[], generation: number,
         }
       }));
       if (generation !== syncGeneration) break;
-      const needProof = writes.some(w => w?.slot.previous);
+      // Registering again what the first read of this run already showed proves nothing new.
+      // Without this an Android cold start reads the whole schedule once per batch.
+      const needProof = writes.some(w => w?.slot.previous && !isHeld(w.slot));
       // One failed read cannot certify this batch. Later batches can still be
       // registered, and retire() keeps each exact fallback through the failure.
       const readback = needProof ? await Notifications.getAllScheduledNotificationsAsync().catch(() => []) : [];
       if (generation !== syncGeneration) break;
       for (const write of writes) {
-        if (!write?.slot.previous) continue;
+        if (!write?.slot.previous || isHeld(write.slot)) continue;
         if (!readback.some(r => r.identifier === write.armed && matchesPlan(r, write.slot.plan))) {
           failed = true;
           continue;
@@ -899,7 +971,8 @@ export function syncPrayerNotifications(
     if (generation !== syncGeneration) return false;
     const occupied = [...(alarm?.confirmed ?? []), ...(alarm?.remaining ?? []).map(at => ({ at }))];
     await reconcilePrayerNotifications(coords, settings, generation, occupied, alarm?.issue === 'unknown');
-    if (alarm?.issue === 'failed' || alarm?.issue === 'limited' || alarm?.issue === 'unknown') return false;
+    // A full alarm list ('limited') has not cost any reminder. The alarm screen reports it.
+    if (alarm?.issue === 'failed' || alarm?.issue === 'unknown') return false;
     return generation === syncGeneration;
   });
   syncQueue = sync.then(() => undefined, () => undefined);
@@ -940,19 +1013,30 @@ async function reconcilePrayerNotifications(
   const legacy = await legacyContext(coords, settings, exact);
   // Per-prayer leads and northern nights can change delivery order within and
   // across days. Spend the limited native slots on the earliest deliveries.
-  const candidates: { date: Date; alert: AlertCandidate }[] = [];
-  for (let d = -1; d < maxDays; d++) {
+  const candidates: { date: Date; alert: AlertCandidate; around: Days }[] = [];
+  const dayAt = (d: number) => {
     const date = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + d, 12);
-    const times = computePrayerTimes(coords, date, settings);
-    for (const alert of alertsForDay(times, n, now)) {
+    return { date, times: computePrayerTimes(coords, date, settings) };
+  };
+  let [before, day] = [dayAt(-2), dayAt(-1)];
+  for (let d = -1; d < maxDays; d++) {
+    const after = dayAt(d + 1);
+    for (const alert of alertsForDay(day.times, n, now)) {
       if (alert.key === 'fajr' && (unknownAlarms || alarms.some(row => row.at === alert.fireAt.getTime()))) continue;
-      candidates.push({ date, alert });
+      candidates.push({ date: day.date, alert, around: [before.times, day.times, after.times] });
     }
+    [before, day] = [day, after];
   }
   const desired = candidates
     .sort((a, b) => a.alert.fireAt.getTime() - b.alert.fireAt.getTime())
     .slice(0, budget)
-    .map(({ date, alert }) => planPrayerRequest(context, date, alert, n, exact));
+    .map(({ date, alert, around }, i, all) => {
+      const then = alert.key === 'sunrise' || alert.key === 'lastThird' ? null : whatFollows(alert.key, alert.at, around);
+      // iOS holds about twelve days. If nothing refills them they end, and only the last one
+      // can say so. Android has a month.
+      const last = Platform.OS === 'ios' && i === all.length - 1;
+      return planPrayerRequest(context, date, alert, n, exact, (then ? ' · ' + then : '') + (last ? '. ' + LAST_REMINDER : ''));
+    });
 
   if (generation !== syncGeneration) return;
   await applyReminderSet(desired, generation, legacy, unknownAlarms && n.prayers.fajr);

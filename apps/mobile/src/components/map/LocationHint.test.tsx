@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
+import { AppState, type AppStateStatus } from 'react-native';
 
 import { LocationProvider } from '@/lib/location/context';
 import { SettingsProvider } from '@/lib/settings/context';
@@ -45,6 +46,15 @@ async function renderHint() {
   return { onClose };
 }
 
+const appStateListener = jest.spyOn(AppState, 'addEventListener');
+async function returnToApp() {
+  const listeners = appStateListener.mock.calls.map(([, listener]) => listener);
+  await act(async () => {
+    for (const listener of listeners) (listener as (state: AppStateStatus) => void)('background');
+    for (const listener of listeners) (listener as (state: AppStateStatus) => void)('active');
+  });
+}
+
 // The map's soft ask for location. Prayer times ARE a function of position, so this is the
 // more consequential of the app's two permissions — and the one that used to be asked
 // worst, from a mount effect, over the intro. Its whole job is to make the OS dialog land
@@ -67,7 +77,7 @@ describe('LocationHint', () => {
     expect(screen.getByText('Använd min plats')).toBeTruthy();
     // The privacy sentence is the reason a user says yes to a faith app reading their
     // position at all — it must not quietly disappear in a restyle.
-    expect(screen.getByText(/Din plats lämnar aldrig enheten/)).toBeTruthy();
+    expect(screen.getByText(/Din plats lämnar aldrig telefonen/)).toBeTruthy();
   });
 
   // THE regression this file exists to prevent. If dismissing ever reached the OS, a user
@@ -105,8 +115,8 @@ describe('LocationHint', () => {
       await fireEvent.press(screen.getByText('Använd min plats'));
     });
 
-    await waitFor(() => expect(screen.getByText(/Platsåtkomst nekad/)).toBeTruthy());
-    expect(screen.getByText('Välj stad i stället')).toBeTruthy();
+    await waitFor(() => expect(screen.getByText(/Appen får inte använda din plats/)).toBeTruthy());
+    expect(screen.getByText('Välj en ort i stället')).toBeTruthy();
     // The card does NOT retire itself on a refusal — the user closes it when ready.
     expect(onClose).not.toHaveBeenCalled();
   });
@@ -122,9 +132,38 @@ describe('LocationHint', () => {
       await fireEvent.press(screen.getByText('Använd min plats'));
     });
 
-    await waitFor(() => expect(screen.getByText('Platsen kunde inte hämtas')).toBeTruthy());
-    expect(screen.getByText('Välj stad i stället')).toBeTruthy();
+    await waitFor(() => expect(screen.getByText('Det gick inte att hämta din plats')).toBeTruthy());
+    expect(screen.getByText('Välj en ort i stället')).toBeTruthy();
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('tries again once the reader has switched location services on', async () => {
+    requestPermission.mockResolvedValue(permission('granted') as never);
+    getCurrentPosition.mockRejectedValueOnce(new Error('location services are off'));
+    const { onClose } = await renderHint();
+    await act(async () => { await fireEvent.press(screen.getByText('Använd min plats')); });
+    await waitFor(() => expect(screen.getByText('Försök igen')).toBeTruthy());
+
+    await act(async () => { await fireEvent.press(screen.getByText('Försök igen')); });
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+  });
+
+  it.each([
+    ['granted', 1, false],
+    ['undetermined', 0, true],
+    ['denied', 0, false],
+  ] as const)('reads the answer again when the reader returns from the settings: %s', async (answer, closed, asks) => {
+    requestPermission.mockResolvedValue(permission('denied') as never);
+    const { onClose } = await renderHint();
+    await act(async () => { await fireEvent.press(screen.getByText('Använd min plats')); });
+    await waitFor(() => expect(screen.getByText(/Appen får inte använda din plats/)).toBeTruthy());
+
+    getPermission.mockResolvedValue(permission(answer) as never);
+    await returnToApp();
+
+    expect(onClose).toHaveBeenCalledTimes(closed);
+    expect(!!screen.queryByText('Använd min plats')).toBe(asks);
   });
 
   // The escape hatch that makes this card honest: a user who does not want to share their
@@ -133,10 +172,10 @@ describe('LocationHint', () => {
   it('routes to the city picker without touching the OS prompt', async () => {
     const { onClose } = await renderHint();
 
-    await fireEvent.press(screen.getByText('Välj stad i stället'));
+    await fireEvent.press(screen.getByText('Välj en ort i stället'));
 
     // `from` names the card for byt-plats' Location Set event, and carries nothing else.
-    expect(router.push).toHaveBeenCalledWith({
+    expect(router.navigate).toHaveBeenCalledWith({
       pathname: '/(settings)/byt-plats',
       params: { from: 'map_card' },
     });

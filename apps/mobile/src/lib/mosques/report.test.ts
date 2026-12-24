@@ -39,7 +39,7 @@ function mockFetch(status: number, body: unknown) {
 }
 
 describe('buildReportPayload', () => {
-  // THE PROMISE THIS GUARDS: Om appen tells the user "Din plats lämnar aldrig enheten."
+  // THE PROMISE THIS GUARDS: The app tells the user "Din plats lämnar aldrig telefonen."
   // The entry point (MosqueCard) already holds `userCoords` for its distance readout, so
   // threading them into the report would be a one-word change that nobody would notice in
   // review. The payload is a closed shape and the user's position is not in it.

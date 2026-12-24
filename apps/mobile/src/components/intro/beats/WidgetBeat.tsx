@@ -82,7 +82,7 @@ export function WidgetBeat({ now, placed, occasion, onDone }: {
         <WidgetSample now={now} />
       </Plate>
       {placed ? (
-        <BeatNote live tone="ink">Widgeten finns redan på {screen}.</BeatNote>
+        <BeatNote live tone="ink">{`Widgeten finns redan på ${screen}.`}</BeatNote>
       ) : mode === 'manual' && (
         <View style={styles.steps}>
           {steps.map((line, i) => (

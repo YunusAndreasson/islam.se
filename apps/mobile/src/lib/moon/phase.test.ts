@@ -58,8 +58,9 @@ describe('the readout formats', () => {
   });
 
   it('floors the Moon age, because a moon in its tenth day is nine days old', () => {
-    expect(formatMoonAge(9.8)).toBe('9 dygn');
-    expect(formatMoonAge(0.2)).toBe('0 dygn');
-    expect(formatMoonAge(-0.4)).toBe('0 dygn');
+    expect(formatMoonAge(9.8)).toBe('9 dygn gammal');
+    expect(formatMoonAge(1)).toBe('1 dygn gammal');
+    expect(formatMoonAge(0.2)).toBe('under 1 dygn gammal');
+    expect(formatMoonAge(-0.4)).toBe('under 1 dygn gammal');
   });
 });

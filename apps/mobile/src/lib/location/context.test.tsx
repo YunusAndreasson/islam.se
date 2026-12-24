@@ -383,6 +383,23 @@ describe('GPS freshness', () => {
     }
   });
 
+  it('leaves the schedules alone in the background when the saved position is damaged', async () => {
+    const original = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
+    try {
+      Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'background' });
+      await AsyncStorage.setItem('lastGpsCoords:v1', '{');
+      const listeners = jest.spyOn(AppState, 'addEventListener');
+      const result = await mountLocation();
+      // Not ready: nothing may be scheduled for the default place while nobody can see it.
+      expect(result.current.locationReady).toBe(false);
+      Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });
+      await act(async () => { for (const [, change] of [...listeners.mock.calls]) change('active'); });
+      expect(result.current.locationReady).toBe(true);
+    } finally {
+      Object.defineProperty(AppState, 'currentState', original);
+    }
+  });
+
   it('waits for foreground before starting a passive fix after a slow cache lookup', async () => {
     const original = Object.getOwnPropertyDescriptor(AppState, 'currentState')!;
     const state = (value: AppStateStatus) => Object.defineProperty(AppState, 'currentState', { configurable: true, value });

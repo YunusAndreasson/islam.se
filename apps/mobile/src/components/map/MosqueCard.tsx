@@ -56,7 +56,7 @@ export function MosqueCard({ mosque, userCoords, bottom, onLayout, onClose }: Pr
       secondary={{
         label: 'Rapportera fel',
         accessibilityLabel: `Rapportera fel om ${mosque.name}`,
-        onPress: () => router.push({ pathname: '/moske-rattelse', params: { id: mosque.id } }),
+        onPress: () => router.navigate({ pathname: '/moske-rattelse', params: { id: mosque.id } }),
       }}
     />
   );

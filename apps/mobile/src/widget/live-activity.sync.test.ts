@@ -69,11 +69,11 @@ function propsAt(now: number): PrayerActivityProps | null {
 
 /** What one foreground at `now` does to the activity. */
 const syncAt = (api: LiveActivityApi, now: number): Promise<void> =>
-  applyPrayerActivity(api, propsAt(now));
+  applyPrayerActivity(api, propsAt(now), { canStart: true, now });
 
 /** What one background-task run at `now` does: it may clean up, never start. */
 const backgroundSyncAt = (api: LiveActivityApi, now: number): Promise<void> =>
-  applyPrayerActivity(api, propsAt(now), { canStart: false });
+  applyPrayerActivity(api, propsAt(now), { canStart: false, now });
 
 /** Half an hour before Maghrib on the fixture day — the next prayer after ʿAṣr, in window. */
 const BEFORE_MAGHRIB = ref.maghrib.getTime() - 30 * 60 * 1000;
@@ -193,6 +193,44 @@ describe('applyPrayerActivity', () => {
     expect(start).toHaveBeenCalledTimes(1);
   });
 
+  // A swiped banner leaves ActivityKit's list, which looked the same as never having had one:
+  // it came back on every foreground of that hour.
+  it.each(['same process', 'cold start'])('a banner the reader swiped away stays away for that prayer, and the next prayer gets its own (%s)', async process => {
+    const { api, instances, start } = fakeApi();
+    await syncAt(api, INSIDE);
+    instances.length = 0;
+    if (process === 'cold start') resetLiveActivityStateForTests();
+    await syncAt(api, INSIDE + 60_000);
+    await backgroundSyncAt(api, INSIDE + 90_000);
+    await syncAt(api, INSIDE + 120_000);
+    expect(start).toHaveBeenCalledTimes(1);
+    await syncAt(api, BEFORE_MAGHRIB);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(instances).toHaveLength(1);
+  });
+
+  it('a wake-up time read late does not bring a swiped Fajr banner back', async () => {
+    const { api, instances, start } = fakeApi();
+    const now = ref.fajr.getTime() - 1800000;
+    const props = propsAt(now);
+    await applyPrayerActivity(api, props, { canStart: true, now });
+    instances.length = 0;
+    await applyPrayerActivity(api, props, { canStart: true, now, wakeAt: ref.fajr.getTime() - 600000 });
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it('a banner that made way for the Fajr alarm has not been swiped away', async () => {
+    const { api, instances, start } = fakeApi();
+    const fajr = ref.fajr.getTime();
+    const now = fajr - 50 * 60_000;
+    await applyPrayerActivity(api, propsAt(now), { canStart: true, now, wakeAt: fajr - 30 * 60_000 });
+    // The alarm rang with the app closed: the system took the banner down on time.
+    instances.length = 0;
+    await syncAt(api, fajr - 25 * 60_000);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(first(instances).dismissAt?.getTime()).toBe(fajr);
+  });
+
   it('replaces a banner that never got its dismissal time', async () => {
     // The app was killed between start() and end(): nothing would ever remove this one.
     const { api, instances, start } = fakeApi();
@@ -232,6 +270,19 @@ describe('applyPrayerActivity', () => {
       await backgroundSyncAt(api, INSIDE);
       expect(start).not.toHaveBeenCalled();
       expect(instances).toHaveLength(0);
+    });
+
+    it('leaves a correct banner alone when it cannot read the alarm', async () => {
+      const { api, instances } = fakeApi();
+      const props = propsAt(ref.fajr.getTime() - 1800000);
+      await applyPrayerActivity(api, props, { canStart: true, wakeAt: ref.fajr.getTime() - 600000 });
+      resetLiveActivityStateForTests();
+      await applyPrayerActivity(api, props, { canStart: false });
+      expect(first(instances).end).toHaveBeenCalledTimes(1);
+      expect(instances).toHaveLength(1);
+      // In the foreground it can be replaced with the right dismissal, and is.
+      await applyPrayerActivity(api, props);
+      expect(first(instances).dismissAt?.getTime()).toBe(ref.fajr.getTime());
     });
 
     // The overnight case this run exists for: »Dags för ʿIshāʾ« would otherwise sit on the

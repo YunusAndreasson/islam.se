@@ -15,7 +15,7 @@ export async function refreshPrayerSurfaces(): Promise<boolean> {
   // widget resolve through, fed from the cached fix, so a background re-schedule lands on
   // the same coordinate and place name the reader last saw on screen.
   const fix = settings.locationMode === 'gps' ? await readStoredFix().catch(() => undefined) : null;
-  // Never replace a valid schedule with Stockholm on an I/O failure. Disabled
+  // Never replace a valid schedule with Stockholm on a failed or damaged read. Disabled
   // reminders still need cancellation, which does not depend on coordinates.
   if (fix === undefined && (settings.notifications.enabled || settings.fajrAlarm.daily || settings.fajrAlarm.exception)) return false;
   const { coords, label } = resolveLocation(

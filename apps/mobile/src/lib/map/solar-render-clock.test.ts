@@ -30,6 +30,11 @@ describe('the live drawing clock', () => {
     }
   });
 
+  it('sleeps at every zoom while no line is near the frame', () => {
+    for (const zoom of [4, 8.7, 11, 14, 22]) expect(idleSolarInterval(zoom, false)).toBe(2000);
+    expect(idleSolarInterval(11, true)).toBe(0);
+  });
+
   it('reuses the same primitive between overview samples', () => {
     const now = DAY_START + 1_001;
     expect(solarRenderInstant(now + 16, DAY_START, 4, false))

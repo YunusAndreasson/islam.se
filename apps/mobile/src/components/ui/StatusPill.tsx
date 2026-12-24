@@ -3,6 +3,7 @@ import { type ReactNode, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Icon, type IconName } from './Icon';
+import { useSteadyAnnouncement } from './useSteadyAnnouncement';
 import { type Palette, radius, shadow, space, type } from '@/theme/tokens';
 import { hexToRgba } from '@/theme/rgba';
 
@@ -19,6 +20,8 @@ interface Props {
 export function StatusPill({ icon, leading, text, tone, c }: Props) {
   const styles = useMemo(() => makeStyles(c), [c]);
   const color = tone === 'quiet' ? c.ink : c.accent;
+  // Both compass screens announce calibration in words of their own.
+  useSteadyAnnouncement(icon === 'compassCalibration' ? null : text);
   return (
     <View style={[styles.pill, tone === 'quiet' && styles.pillQuiet]}
       accessible accessibilityRole="text" accessibilityLiveRegion="polite" accessibilityLabel={text}>

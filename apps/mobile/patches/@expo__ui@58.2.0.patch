@@ -9,7 +9,24 @@ diff --git a/ios/TextView.swift b/ios/TextView.swift
    @Field public var pauseTime: Date?
  
    // Override default frame alignment for text views
-@@ -45,7 +46,14 @@
+@@ -38,14 +39,29 @@
+   }
+ 
+   public var body: some View {
+-    buildText(applyModifiers: false)
+-      .applyModifiers(props.modifiers, appContext: props.appContext, globalEventDispatcher: props.globalEventDispatcher)
++    if props.minutePrecision, #available(iOS 18.0, tvOS 18.0, macOS 15.0, watchOS 11.0, visionOS 2.0, *) {
++      // iOS writes the longest form, »8 timmar 53 minuter«, whatever room there is, and cuts it.
++      // Let it choose the longest one that fits.
++      buildText(applyModifiers: false)
++        .textVariant(.sizeDependent)
++        .applyModifiers(props.modifiers, appContext: props.appContext, globalEventDispatcher: props.globalEventDispatcher)
++    } else {
++      buildText(applyModifiers: false)
++        .applyModifiers(props.modifiers, appContext: props.appContext, globalEventDispatcher: props.globalEventDispatcher)
++    }
+   }
+ 
    internal func buildText(applyModifiers: Bool = true) -> Text {
      let text: Text
  

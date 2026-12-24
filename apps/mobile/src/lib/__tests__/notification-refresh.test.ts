@@ -122,6 +122,16 @@ describe('a background wake-up', () => {
     }
   });
 
+  it('does not move the reader to the default place when the saved position is damaged', async () => {
+    await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+      ...DEFAULT_SETTINGS, notifications: { ...DEFAULT_SETTINGS.notifications, enabled: true },
+    }));
+    await storage.setItem('lastGpsCoords:v1', JSON.stringify({ latitude: 999 }));
+    expect(await taskExecutor()()).toBe(BackgroundTask.BackgroundTaskResult.Failed);
+    expect(scheduleMock).not.toHaveBeenCalled();
+    expect(widgetSync).not.toHaveBeenCalled();
+  });
+
   it('uses the selected city even with a corrupt GPS record', async () => {
     await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
       ...DEFAULT_SETTINGS, locationMode: 'manual', manualLocation: { name: 'Kiruna', latitude: 67.86, longitude: 20.23 },

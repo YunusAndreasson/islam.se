@@ -78,6 +78,24 @@ function getZoneFmt(): Intl.DateTimeFormat | null {
   return zoneFmt;
 }
 
+let swedishFmt: Intl.DateTimeFormat | undefined;
+/**
+ * Whether the phone's clock shows another time than Sweden's at this instant.
+ *
+ * It compares what the clocks say, never their names: Oslo and Berlin are other zones with the
+ * same time, and a phone in Malmö can sit on a Danish mast.
+ */
+export function clockDiffersFromSweden(epoch: number): boolean {
+  if (zone === DEFAULT_ZONE) return false;
+  try {
+    swedishFmt ??= buildZoneFmt(DEFAULT_ZONE);
+    const local = getZoneFmt();
+    return local !== null && local.format(epoch) !== swedishFmt.format(epoch);
+  } catch {
+    return false;
+  }
+}
+
 export function zoneParts(epoch: number): {
   y: number;
   mo: number;

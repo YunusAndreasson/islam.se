@@ -64,11 +64,13 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
     : { type: 'linearGradient', colors: [colors[0], colors[1]], startPoint: { x: 0, y: 0 }, endPoint: { x: 0, y: 1 } },
   'widget'), link, grow];
   const accessory = [containerBackground('#00000000', 'widget'), link, grow];
-  const fit = [lineLimit(1), minimumScaleFactor(0.75)];
+  // Every line shrinks before it is cut. In the small widget on an ordinary iPhone, »Därefter
+  // Maghrib 14:56« needs 0.77 at the standard text size and 0.61 at the largest it follows.
+  const fit = [lineLimit(1), minimumScaleFactor(0.5)];
   const tabular = monospacedDigit();
   type Style = 'caption2' | 'caption' | 'footnote' | 'subheadline' | 'callout' | 'body' | 'headline';
-  const caption = (value: string, textStyle: Style = 'caption2') => (
-    <Text modifiers={[font({ textStyle }), foregroundStyle(muted), lineLimit(1), truncationMode('tail')]}>{value}</Text>
+  const caption = (value: string, textStyle: Style = 'caption2', room = fit) => (
+    <Text modifiers={[font({ textStyle }), foregroundStyle(muted), ...room]}>{value}</Text>
   );
   // The large name and time are set to fill their frame: a number is a fixed size.
   const clock = (value: string, size: number | Style, weight: 'regular' | 'medium' | 'semibold' | 'bold' = 'semibold', color = ink) => (
@@ -169,7 +171,8 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
   const note = small ? '' : p.note;
   const context = location || hijri || note ? (
     <HStack spacing={6}>
-      {location ? caption(location) : null}
+      {/* A city can have any length, and must not shrink out of sight. */}
+      {location ? caption(location, 'caption2', [lineLimit(1), truncationMode('tail')]) : null}
       {location ? <Spacer /> : null}
       {note ? caption(note) : hijri && (!small || !location) ? small ? caption(hijri) : (
         <Link destination={base + '?shortcut=manen'}>{caption(hijri)}</Link>
@@ -234,14 +237,15 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
 
   // Now: a filled ground. Next: brass and bold. The same on Android and in the app's preview.
   const cell = (row: WidgetPayload['rows'][number]) => {
-    const state = row.isCurrent ? ', pågående bön' : row.isNext ? ', nästa bön' : '';
+    const spoken = row.isCurrent ? `pågår nu, började ${row.time}`
+      : `${row.isNext ? 'nästa bön, ' : ''}${row.time.length === 5 ? 'klockan ' + row.time : 'ingen beräknad tid'}`;
     const color = row.isNext ? brass : row.isCurrent ? ink : muted;
     const weight = row.isNext ? 'bold' : row.isCurrent ? 'semibold' : 'regular';
     const modifiers = [
       frame({ maxWidth: 1000 }), padding({ vertical: large ? 4 : 3, horizontal: large ? 7 : 0 }),
       background(row.isCurrent ? fill : '#00000000'), cornerRadius(7),
       accessibilityElement('ignore'),
-      accessibilityLabel(`${row.arabic}${state}, ${row.time.length === 5 ? 'klockan ' + row.time : 'ingen beräknad tid'}`),
+      accessibilityLabel(`${row.arabic}, ${spoken}`),
     ];
     const title = clock(row.arabic, large ? 'subheadline' : 'caption2', weight, color);
     const time = clock(row.time, large ? 'callout' : 'footnote', row.isNext ? 'bold' : row.isCurrent ? 'semibold' : 'medium', row.isNext ? brass : ink);

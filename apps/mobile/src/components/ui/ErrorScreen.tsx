@@ -33,10 +33,8 @@ export function ErrorScreen({ error, retry }: ErrorBoundaryProps) {
   return (
     <SafeAreaView style={styles.fill}>
       <View style={styles.center}>
-        <Text style={styles.title}>Något gick fel</Text>
-        <Text style={styles.body}>
-          Appen stötte på ett oväntat fel. Försök igen – dina inställningar är kvar.
-        </Text>
+        <Text accessibilityRole="header" style={styles.title}>Något gick fel</Text>
+        <Text style={styles.body}>Dina inställningar är kvar.</Text>
 
         {__DEV__ ? <Text style={styles.detail}>{error.message}</Text> : null}
 

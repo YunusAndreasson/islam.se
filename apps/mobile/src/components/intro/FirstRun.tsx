@@ -217,7 +217,7 @@ export function FirstRun({ active, now, todayStart, next, rehearsal, drawn, onBe
     }
   }
   async function openMethod() {
-    if (await place.persist(source === 'gps' ? 2 : 1)) router.push('/berakning');
+    if (await place.persist(source === 'gps' ? 2 : 1)) router.navigate('/berakning');
   }
 
   const canGoBack = searching || (!!shown && shown !== 'place');

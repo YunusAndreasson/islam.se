@@ -19,10 +19,10 @@
 //             an index is a thing you AIM, and on a calendar ring it pointed at day one,
 //             which nobody aims at; and today was the one mark on the ring WITHOUT a
 //             number, so finding it meant counting notches from a label. So in month mode
-//             there is no index — day one is already the deepest cut — and the only numbers
-//             on the rim are today's, in brass on its own mark, and the last day's, which
-//             answers whether this month runs 29 or 30. The compass chrome stays where it
-//             is a compass.
+//             there is no index — day one is already the deepest cut — and the numbers on
+//             the rim are today's, in brass on its own mark, the last day's, which answers
+//             whether this month runs 29 or 30, and faintly the passed days' where there is
+//             room (ringNumbers). The compass chrome stays where it is a compass.
 //
 //   PÅ HIMLEN the rim is the horizon, and this IS the qibla compass with a different target:
 //             the rose turns against the phone's heading and the needle carries the Moon to
@@ -42,7 +42,7 @@
 // The face, the ticks, the cardinal letters, the index and the hub all come from theme/dial,
 // so this and Qibla cannot drift apart. What is written here is only what is the Moon's.
 import { memo, useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -56,21 +56,13 @@ import { TurnArc } from '@/components/ui/TurnGuide';
 import type { TurnDir } from '@/lib/aim';
 import { DialSight } from '@/components/ui/DialSight';
 import type { RingDay } from '@/lib/moon/month';
-import { skyReach } from '@/lib/moon/shape';
+import { ringNumbers, skyReach } from '@/lib/moon/shape';
 import { CompassMarkings, useRoseRotation } from '@/components/ui/CompassMarkings';
 import { makeDialStyles, rotate as rot, useBrassStyles } from '@/theme/dial';
 import { hexToRgba } from '@/theme/rgba';
 import { mono, motion, type Palette, space, type } from '@/theme/tokens';
 
 export type MoonDialMode = 'month' | 'sky';
-
-/** Which day numbers get a printed label besides today's own. Just the last one — the answer
- *  to whether this month runs 29 days or 30, which is the only thing the rim is asked beyond
- *  "where are we". Dropped when today is on it or beside it, where the two numbers would sit
- *  on top of each other and today's is the one that matters. */
-function labelledDays(length: number, today: number | null): ReadonlySet<number> {
-  return new Set<number>(today != null && Math.abs(length - today) <= 1 ? [] : [length]);
-}
 
 interface Props {
   size: number;
@@ -143,7 +135,8 @@ export const MoonDial = memo(function MoonDial({
   // thing rather than three — and the halo behind the Moon. Both from theme/dial, so this and
   // the qibla dial cannot drift on a swell constant. See useBrassStyles.
   const { brass: brassStyle, glow: glowStyle } = useBrassStyles(prox, reduceMotion);
-  const labelled = useMemo(() => labelledDays(ring.length, today), [ring.length, today]);
+  const { fontScale } = useWindowDimensions();
+  const numbered = ringNumbers(ring.length, today, size, fontScale);
   const below = altitude <= 0;
   // Sky mode is a dome seen from underneath: azimuth runs round the rim, ALTITUDE runs
   // inward, so low is out near the edge and the zenith is the centre. That turns the second
@@ -202,7 +195,7 @@ export const MoonDial = memo(function MoonDial({
                       ]}
                     />
                   </View>
-                  {isToday || labelled.has(day) || past ? (
+                  {numbered.has(day) ? (
                     // Counter-rotated so the number is upright wherever it sits on the ring.
                     <Text
                       style={[

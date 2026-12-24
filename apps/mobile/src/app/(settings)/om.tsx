@@ -3,8 +3,8 @@
 //                          says what this is. Centred, editorial, no decorative box
 //                          (a boxed/gradient hero was tried and rejected as un-modern).
 //   2. INTEGRITET card   — the privacy promise, the one thing users genuinely care about.
-//   3. Stöd card         — outward links a real user might want: the islam.se site, and
-//                          a store rating. Tidy rows, the app's card language.
+//   3. Links card        — the islam.se site, and a store rating. Untitled: the two rows
+//                          say what they are.
 //   4. Imprint + credits — version colophon, then the legally-required map attribution
 //                          (MapTiler TOS + OpenStreetMap ODbL) as quiet fine print.
 //
@@ -77,7 +77,7 @@ export default function Om() {
           <Image source={ICON} style={styles.icon} accessibilityIgnoresInvertColors />
           <Text accessibilityRole="header" style={styles.wordmark}>islam.se</Text>
           <Text style={styles.tagline}>
-            En karta över Sveriges bönetider, ritad med solens vandring över landet.
+            En karta över Sveriges bönetider, ritad efter solens gång över landet.
           </Text>
         </View>
 
@@ -92,8 +92,8 @@ export default function Om() {
               style={styles.integrityIcon}
             />
             <Text style={styles.integrityBody}>
-              Bönetider och qibla beräknas på din enhet. Du väljer själv om du vill dela
-              statistik och felrapporter. Du kan ändra dina val här när som helst.
+              Bönetider och qibla räknas ut på din telefon. Statistik och felrapporter
+              delas bara om du slår på det.
             </Text>
           </View>
           <Toggle divider label="Dela användningsstatistik"
@@ -105,10 +105,7 @@ export default function Om() {
           <NavRow label="Integritetspolicy" variant="external" role="link" divider onPress={() => openUrl(PRIVACY_URL)} />
         </SettingSection>
 
-        {/* Stöd: the two outward actions a reader might want — visit the project's site,
-            or rate the app. Rows, not floating links, so they read as one tidy shelf in
-            the app's card language. */}
-        <SettingSection title="Stöd">
+        <SettingSection>
           <NavRow
             variant="external"
             role="link"
@@ -118,7 +115,7 @@ export default function Om() {
           <NavRow label="Betygsätt appen" variant="external" role="link" onPress={rateApp} divider />
         </SettingSection>
 
-        <Text style={styles.colophon}>islam.se · Version {APP_VERSION} · © 2026</Text>
+        <Text style={styles.colophon}>islam.se · Version {APP_VERSION}</Text>
 
         {/* The required map attribution, as quiet fine print (where map credits belong).
             The provider names link out for anyone curious, but they read as a footnote,

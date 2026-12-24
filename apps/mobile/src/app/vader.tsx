@@ -75,15 +75,20 @@ export default function Vader() {
   const { latitude, longitude } = point;
   // The fallback position is nobody's weather. The header offers to choose a place.
   const placed = !!lookedUp || source !== 'default';
-  const forecast = useWeather(settings.showWeather && placed, active, point);
+  const forecast = useWeather(settings.showWeather && placed, active, point, true);
   // The national file is two megabytes. Until it has had a fair chance to arrive, an empty
   // screen is a screen that is loading, and saying "inte tillgänglig" would be a lie that
-  // corrects itself a second later.
+  // corrects itself a second later. Returning to the app asks again, so the wait starts again.
   const [waited, setWaited] = useState(false);
+  const missing = !forecast;
   useEffect(() => {
+    if (!missing) return;
     const timer = setTimeout(() => setWaited(true), PATIENCE_MS);
-    return () => clearTimeout(timer);
-  }, []);
+    return () => {
+      clearTimeout(timer);
+      setWaited(false);
+    };
+  }, [missing, active]);
 
   const now = useSettingsClock(focused).getTime();
   const today = startOfZoneDay(now);
@@ -162,7 +167,7 @@ export default function Vader() {
   const fridayNoon = (start: number) => {
     const dhuhr = computePrayerTimes({ latitude, longitude }, zonePrayerDate(start), settings).dhuhr.getTime();
     const then = forecast?.at(dhuhr);
-    return then ? formatTime(new Date(dhuhr)) + ' ' + degrees(then) : undefined;
+    return then ? formatTime(new Date(dhuhr)) + ' · ' + degrees(then) : undefined;
   };
 
   // The forecast stays mounted while reading the outlook. Track the measured
@@ -184,7 +189,6 @@ export default function Vader() {
     <SafeAreaView style={[styles.safe, { backgroundColor: c.paper }]} edges={['top']}>
       <InstrumentSheet
         title="Väder"
-        what="prognosen"
         place={lookedUp ? params.plats || undefined : undefined}
         scrollEventThrottle={100}
         onScroll={event => updateScene({ scroll: event.nativeEvent.contentOffset.y })}
@@ -229,7 +233,7 @@ export default function Vader() {
             <Source created={forecast.created} />
           </> : !placed || !settings.showWeather || waited ? (
             <Text style={[type.body, styles.missing, { color: c.inkMuted }]}>
-              {!placed ? 'Välj en plats för att se prognosen.'
+              {!placed ? 'Välj en ort för att se prognosen.'
                 : !settings.showWeather ? 'Väder är avstängt i inställningarna.'
                 : 'Prognosen är inte tillgänglig just nu.'}
             </Text>
@@ -247,18 +251,20 @@ export default function Vader() {
 function Source({ created }: { created: number }) {
   const c = useColors();
   const [open, setOpen] = useState(false);
+  const made = formatShortDate(new Date(created)) + ' ' + formatTime(new Date(created));
   return (
     <View>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)}
+        accessibilityLabel={'Prognos från SMHI, ' + made} accessibilityHint="Visar hur prognosen är gjord"
         style={({ pressed }) => [styles.source, pressed && { opacity: 0.6 }]}>
         <Text style={[type.caption, mono, { color: c.inkMuted, flexShrink: 1 }]}>
-          SMHI · {formatShortDate(new Date(created))} {formatTime(new Date(created))} · CC BY 4.0
+          SMHI · {made} · CC BY 4.0
         </Text>
       </Pressable>
       {open && <Text style={[type.caption, styles.method, { color: c.inkMuted }]}>
-        Förenklat rutnät och avrundade värden. Temperaturen uppskattas mellan prognostiderna.
-        Inför bönen visas temperaturen vid ankomst och de högsta värdena för nederbörd och vind under vägen dit.
-        Himlen i bilden är beräknad från solens och månens läge; molnen följer prognosen.
+        Prognosen gäller en ruta på ungefär en mil och är avrundad. Mellan prognosens klockslag är temperaturen
+        uppskattad. Inför bönen ser du temperaturen när du kommer fram och den kraftigaste nederbörden och vinden
+        på vägen. Himlen i bilden är beräknad från solens och månens läge; molnen följer prognosen.
       </Text>}
     </View>
   );

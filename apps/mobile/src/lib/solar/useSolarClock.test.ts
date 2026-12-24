@@ -101,7 +101,7 @@ describe('useSolarClock spans the Stockholm day', () => {
   });
 });
 
-describe('useSolarClock setInstant', () => {
+describe('useSolarClock previewInstant', () => {
   it('moves exact prayer previews to their real day across DST and rejects invalid jumps', async () => {
     freeze('2026-03-28T15:00:00Z');
     const { result } = await renderHook(() => useSolarClock());
@@ -119,19 +119,9 @@ describe('useSolarClock setInstant', () => {
     // An odd-millisecond target mid-day: setFraction would round-trip-drift off it, which is
     // what made a tapped prayer land a sub-ms past its time and the NEXT prayer highlight.
     const target = result.current.dayStart + 13 * HOUR + 47 * 60_000 + 123;
-    await act(() => result.current.setInstant(target));
+    await act(() => result.current.previewInstant(target));
     expect(result.current.now).toBe(target);
     expect(result.current.mode).toBe('scrub');
-  });
-
-  it('clamps an instant outside the viewed day to the day bounds', async () => {
-    freeze('2026-07-01T15:00:00Z');
-    const { result } = await renderHook(() => useSolarClock());
-    const { dayStart, dayLength } = result.current;
-    await act(() => result.current.setInstant(dayStart - 5 * HOUR));
-    expect(result.current.now).toBe(dayStart);
-    await act(() => result.current.setInstant(dayStart + dayLength + 5 * HOUR));
-    expect(result.current.now).toBe(dayStart + dayLength);
   });
 });
 
@@ -353,10 +343,10 @@ describe('useSolarClock day navigation', () => {
     await act(() => result.current.setFraction(0.75));
     expect(result.current.now).toBe(viewed + 0.75 * result.current.dayLength);
 
-    // And setInstant clamps to the viewed day's bounds, not today's.
-    await act(() => result.current.setInstant(viewed - 10 * HOUR));
+    // And past either end it stops at the viewed day's bounds, not today's.
+    await act(() => result.current.setFraction(-0.5));
     expect(result.current.now).toBe(viewed);
-    await act(() => result.current.setInstant(viewed + 40 * HOUR));
+    await act(() => result.current.setFraction(1.5));
     expect(result.current.now).toBe(viewed + result.current.dayLength);
   });
 

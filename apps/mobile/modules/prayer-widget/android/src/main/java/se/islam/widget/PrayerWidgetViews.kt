@@ -70,7 +70,7 @@ internal object PrayerWidgetViews {
   }
 
   fun render(context: Context, options: Bundle, payload: JSONObject?, preference: String?, status: String?, now: Long,
-    skies: JSONArray?, detail: String?): RemoteViews {
+    skies: JSONArray?, detail: String?, picker: Boolean = false): RemoteViews {
     val look = when (preference) {
       "light" -> Look(dark = false, both = false)
       "dark" -> Look(dark = true, both = false)
@@ -84,16 +84,16 @@ internal object PrayerWidgetViews {
     } else null
     if (Build.VERSION.SDK_INT >= 31 && !sizes.isNullOrEmpty() && sizes.size <= 16) {
       return RemoteViews(sizes.associateWith { size ->
-        card(context, look, payload, status, now, skies, detail, size.width, size.height)
+        card(context, look, payload, status, now, skies, detail, picker, size.width, size.height)
       })
     }
-    return card(context, look, payload, status, now, skies, detail,
+    return card(context, look, payload, status, now, skies, detail, picker,
       options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 136).toFloat(),
       options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 124).toFloat())
   }
 
   private fun card(context: Context, look: Look, payload: JSONObject?, status: String?,
-    now: Long, skies: JSONArray?, detail: String?, width: Float, height: Float): RemoteViews {
+    now: Long, skies: JSONArray?, detail: String?, picker: Boolean, width: Float, height: Float): RemoteViews {
     fun view(layout: Int) = RemoteViews(context.packageName, layout)
     fun RemoteViews.label(id: Int, value: CharSequence, pick: (Palette) -> Int) {
       setTextViewText(id, value)
@@ -195,7 +195,8 @@ internal object PrayerWidgetViews {
     val target = hero?.optString("time") ?: payload.optString("nextTime")
     val label = hero?.optString("label") ?: if (payload.optBoolean("nextIsTomorrow")) "I morgon" else ""
     val arrived = hero?.optString("kind") == "arrived"
-    val then = if (arrived) hero?.optString("then").orEmpty() else ""
+    // The picker keeps its picture for days, so there what follows stands in for the countdown.
+    val then = if (arrived || picker) hero?.optString("then").orEmpty() else ""
     val targetMs = countdownTarget(payload)?.takeIf { it > now }
     val hasNext = headline.isNotEmpty() && (arrived || targetMs != null)
     // Which day a time falls on matters more than the date, and more than the city.
@@ -243,7 +244,7 @@ internal object PrayerWidgetViews {
     val timerSize = text.fit(text.size(if (ample) 18f else if (roomy) 16f else 12f, if (ample) 22f else if (roomy) 20f else 15f),
       contentWidth, listOf(then.ifEmpty { "om 00:00:00" }))
     val showLabel = hasNext && label.isNotEmpty() && reserve(text.line(labelSize))
-    val timer = targetMs?.takeIf { hasNext && !arrived }?.takeIf { reserve(text.line(timerSize) + 2) }
+    val timer = targetMs?.takeIf { hasNext && !arrived && !picker }?.takeIf { reserve(text.line(timerSize) + 2) }
       ?.let { WidgetCountdown.at(it, now) }
     val showThen = then.isNotEmpty() && reserve(text.line(timerSize) + 2)
     val showCity = (detail != "times" || note.isNotEmpty()) && reserve(maxOf(text.line(citySize), text.line(hijriSize)) + gapUnit)
@@ -338,9 +339,8 @@ internal object PrayerWidgetViews {
       }
       cell.label(R.id.widget_cell_time, if (next) bold(time) else time) { if (next) it.brass else it.ink }
       // One stop for TalkBack, in the order a person would say it.
-      cell.setContentDescription(R.id.widget_cell_content, name +
-        (if (current) ", pågående bön" else if (next) ", nästa bön" else "") +
-        (if (time.length == 5) ", klockan $time" else ", ingen beräknad tid"))
+      cell.setContentDescription(R.id.widget_cell_content, "$name, " + if (current) "pågår nu, började $time" else
+        (if (next) "nästa bön, " else "") + if (time.length == 5) "klockan $time" else "ingen beräknad tid")
       cell.size(R.id.widget_cell_name, rowName)
       cell.size(R.id.widget_cell_time, rowTime)
       val horizontal = if (large) text.pixels(9f) else 0

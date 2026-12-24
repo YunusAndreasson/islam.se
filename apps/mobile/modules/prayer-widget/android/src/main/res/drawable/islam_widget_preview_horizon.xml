@@ -1,8 +1,15 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="36dp" android:height="30dp" android:viewportWidth="36" android:viewportHeight="30">
-    <path android:pathData="M18,14 m-14,0 a14,14 0,1 0,28 0 a14,14 0,1 0,-28 0"
-        android:fillColor="#36ffcf7e" />
-    <path android:pathData="M18,14 m-8,0 a8,8 0,1 0,16 0 a8,8 0,1 0,-16 0"
-        android:fillColor="#ffcf7e" />
-    <path android:pathData="M0,15 L36,15" android:strokeColor="#ffcf7e" android:strokeWidth="1" />
+<!-- What PrayerWidgetViews.horizon draws at sunset: the glow, the disc, the horizon and the water. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="44dp" android:height="26dp" android:viewportWidth="44" android:viewportHeight="26">
+    <path android:pathData="M30,16 m-13,0 a13,13 0,1 0,26 0 a13,13 0,1 0,-26 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="30" android:centerY="16" android:gradientRadius="13"
+                android:startColor="@color/islam_widget_preview_glow" android:endColor="@android:color/transparent" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M30,16 m-5.8,0 a5.8,5.8 0,1 0,11.6 0 a5.8,5.8 0,1 0,-11.6 0"
+        android:fillColor="@color/islam_widget_preview_sun" />
+    <path android:pathData="M0,16 L44,16" android:strokeColor="@color/islam_widget_preview_sun" android:strokeWidth="1" />
+    <path android:pathData="M25.3,19 L34.7,19 M27.3,21 L32.7,21" android:strokeColor="@color/islam_widget_preview_bottom"
+        android:strokeWidth="1" />
 </vector>

@@ -1,18 +1,21 @@
 // The solar field: turn the prayer-times engine into map geometry.
 //
-// IMPORTANT — validity: every *moment* on this map comes straight from adhan via
+// IMPORTANT — validity: every *moment* on this map comes from adhan via
 // computePrayerTimes(). Nothing here invents a prayer time. The lines are the
-// exact locus where a real prayer time equals the chosen instant. (The twilight
+// locus where a real prayer time equals the chosen instant. (The twilight
 // wash that actually renders is independent of this file — pure sun geometry in
 // washShader.ts, with its CPU twin in skia/washColor.ts; this file only feeds the
 // sweeping prayer LINES.)
 //
-// There is exactly ONE approximation, and it is confined to nearestOccurrence: on the far
-// side of the box, where the calendar day the lattice was built for is not the local day
-// the reader's instant falls in, the neighbouring day's occurrence is taken to be 24 h from
-// this one's rather than computed. That costs the prayer's own day-over-day drift — a few
-// minutes, under a pixel at any zoom the camera allows — and it is never reached over
-// Sweden, where the whole box is one calendar day. Everything else is adhan's own number.
+// There are two approximations, and both serve the lines alone: a time the reader is shown or
+// alerted at is always adhan's own, for their own position, never one read off this lattice.
+//  • `between`: over Sweden only every fourth column is asked of adhan. Along a parallel a
+//    prayer time is a straight line, so the columns between are read off it, to about a second.
+//  • `nearestOccurrence`: on the far side of the box, where the calendar day the lattice was
+//    built for is not the local day the reader's instant falls in, the neighbouring day's
+//    occurrence is taken to be 24 h from this one's rather than computed. That costs the
+//    prayer's own day-over-day drift — a few minutes, under a pixel at any zoom the camera
+//    allows — and it is never reached over Sweden, where the whole box is one calendar day.
 //
 // We compute a grid of prayer times ONCE per (date, settings) — that's the only
 // expensive step — then per displayed instant it's cheap arithmetic on the cache.
@@ -54,8 +57,8 @@ import {
 // exactly. Latitude is where the entire error lives, because that is the direction the
 // field curves in. So the two axes are graded independently, the core keeps the resolution
 // every line over Sweden was tuned against, and the far field is coarsened mostly in the
-// direction that costs nothing — which is what makes the wider box 5740 points against the
-// old 3752 (a 51 → 72 ms build on desktop Node) instead of several times that.
+// direction that costs nothing — which is what makes the wider box 70 × 84 = 5880 points
+// against the old 3752 instead of several times that.
 const DEFAULT_GRID_BOUNDS: LngLatBounds = expandBounds(
   CAMERA_MAX_BOUNDS,
   6,
@@ -86,6 +89,9 @@ const FAR_LON_STEP = 8.0;
  *  so the line would visibly kink where the two met. Ramping keeps every cell within 1.6×
  *  of its neighbour, and is short enough to cost only a handful of rows. */
 const AXIS_GROWTH = 1.6;
+/** Of the core's columns, every how many are asked of adhan. See {@link between}. */
+const CORE_LON_STRIDE = 4;
+const MS_PER_LON_DEGREE = 240_000;
 
 /** Prayer + sun-event times (ms epoch; NaN where adhan can't resolve them) at one point. */
 export interface PointTimes {
@@ -97,6 +103,8 @@ export interface PointTimes {
   isha: number;
   sunset: number;
 }
+
+const POINT_KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha', 'sunset'] as const satisfies readonly (keyof PointTimes)[];
 
 export interface SolarGrid {
   lats: number[];
@@ -173,6 +181,30 @@ export function gradedAxis(
   return out;
 }
 
+/**
+ * The times at `lon`, on the straight line between two computed columns — or null where the
+ * line does not hold: a time adhan could resolve at one end only, or two ends that are not
+ * the four minutes per degree apart that the sun's own pace makes them (a rule for the far
+ * north taking over between them).
+ */
+function between(west: PointTimes, westLon: number, east: PointTimes, eastLon: number, lon: number): PointTimes | null {
+  const expected = (eastLon - westLon) * MS_PER_LON_DEGREE;
+  const f = (lon - westLon) / (eastLon - westLon);
+  const out = {} as PointTimes;
+  for (const key of POINT_KEYS) {
+    // Missing at both ends, two degrees apart on one parallel, is missing between them.
+    if (Number.isNaN(west[key]) && Number.isNaN(east[key])) {
+      out[key] = Number.NaN;
+      continue;
+    }
+    const earlier = west[key] - east[key];
+    // Written so that a NaN at one end fails it too.
+    if (!(Math.abs(earlier - expected) < expected * 0.05)) return null;
+    out[key] = west[key] - earlier * f;
+  }
+  return out;
+}
+
 /** Build the cached prayer-time lattice. Location-independent: it covers the whole map. */
 export function buildGrid(
   date: Date,
@@ -190,20 +222,37 @@ export function buildGrid(
   const lons = uniform
     ? axis(w, e, opts.lonStep ?? CORE_LON_STEP)
     : gradedAxis(w, e, CORE_BOUNDS[0], CORE_BOUNDS[2], CORE_LON_STEP, FAR_LON_STEP);
-  const pt = lats.map((lat) =>
-    lons.map((lon) => {
-      const p = computePrayerTimes({ latitude: lat, longitude: lon }, date, settings);
-      return {
-        fajr: ms(p.fajr),
-        sunrise: ms(p.sunrise),
-        dhuhr: ms(p.dhuhr),
-        asr: ms(p.asr),
-        maghrib: ms(p.maghrib),
-        isha: ms(p.isha),
-        sunset: ms(p.sunset),
-      };
-    }),
+  const timesAt = (latitude: number, longitude: number): PointTimes => {
+    const p = computePrayerTimes({ latitude, longitude }, date, settings);
+    return {
+      fajr: ms(p.fajr),
+      sunrise: ms(p.sunrise),
+      dhuhr: ms(p.dhuhr),
+      asr: ms(p.asr),
+      maghrib: ms(p.maghrib),
+      isha: ms(p.isha),
+      sunset: ms(p.sunset),
+    };
+  };
+  // The columns adhan is asked for: all of them outside the core, where they are far apart,
+  // and in it every fourth, counted from its western edge, plus the eastern one.
+  const coreStart = lons.indexOf(CORE_BOUNDS[0]);
+  const coreEnd = lons.indexOf(CORE_BOUNDS[2]);
+  const computed = lons.flatMap((_, j) =>
+    uniform || j <= coreStart || j >= coreEnd || (j - coreStart) % CORE_LON_STRIDE === 0 ? [j] : [],
   );
+  const pt = lats.map((lat) => {
+    const row: PointTimes[] = [];
+    for (const j of computed) {
+      const west = row.length - 1;
+      const east = timesAt(lat, lons[j]!);
+      for (let k = west + 1; k < j; k++) {
+        row[k] = between(row[west]!, lons[west]!, east, lons[j]!, lons[k]!) ?? timesAt(lat, lons[k]!);
+      }
+      row[j] = east;
+    }
+    return row;
+  });
   return { lats, lons, pt };
 }
 
@@ -289,17 +338,26 @@ function nearestOccurrence(at: number, now: number): number {
   return Math.abs(d) > FIELD_WINDOW_MS ? Number.NaN : d;
 }
 
+/** The most points a curve gets between two of the lattice's crossings. */
+const CURVE_SAMPLES = 12;
+/** In degrees, about 3 m: a couple of pixels over Sweden at zoom 14, so a nearly straight stretch drops its spare vertices unseen. */
+const CURVE_TOLERANCE_DEG = 3e-5;
+
 /** A day's cells for one prayer, ordered by the earliest instant each could carry its line. */
 interface CellIndex {
-  /** Time of day (ms, 0 ≤ lo < DAY_MS) of each cell's earliest corner, ascending. */
+  /** Time of day of each cell's earliest corner, rounded down to a whole ms, ascending. */
   lo: Float64Array;
-  /** How long after `lo` the cell's latest corner falls (ms, ≤ FIELD_MAX_SPREAD_MS). */
+  /** How long after `lo` the cell's latest corner falls (ms, < FIELD_MAX_SPREAD_MS + 1). */
   span: Float64Array;
   /** Row-major cell number (i · (columns − 1) + j) of each entry. */
   cell: Int32Array;
 }
 
 const CELL_INDEX = new WeakMap<SolarGrid, Map<PrayerKey, CellIndex>>();
+
+/** Room for an entry number below the time in one sort key (see cellIndexFor). A time of day
+ *  in ms times this stays far inside the 2^53 a double counts exactly. */
+const KEY_RADIX = 8192;
 
 /** a − b as a time of day, folded into (−½ day, ½ day]. */
 function circularDiff(a: number, b: number): number {
@@ -320,6 +378,10 @@ function circularDiff(a: number, b: number): number {
  * different calendar dates near the date line still reads as the hour it is) therefore fix a
  * short interval of the day outside which the cell is always silent — and a cell whose
  * corners span more than the hour is silent at every instant and is left out.
+ *
+ * The first frame of a new day waits for this sort, so each cell is packed into one number,
+ * whole ms above and entry number below: typed arrays sort natively, with no object per cell
+ * and no call back into JavaScript per comparison.
  */
 function cellIndexFor(grid: SolarGrid, prayer: PrayerKey): CellIndex {
   let perPrayer = CELL_INDEX.get(grid);
@@ -332,7 +394,13 @@ function cellIndexFor(grid: SolarGrid, prayer: PrayerKey): CellIndex {
 
   const { lats, lons, pt } = grid;
   const cols = lons.length - 1;
-  const entries: { lo: number; span: number; cell: number }[] = [];
+  const cells = Math.max(0, (lats.length - 1) * cols);
+  // Past this the entry number would spill into the time, and lines would lose pieces silently.
+  if (cells >= KEY_RADIX) throw new RangeError(`Solar lattice has ${cells} cells; the index holds under ${KEY_RADIX}`);
+  const keys = new Float64Array(cells);
+  const spans = new Float64Array(cells);
+  const numbers = new Int32Array(cells);
+  let count = 0;
   for (let i = 0; i + 1 < lats.length; i++) {
     const rowT = pt[i];
     const rowB = pt[i + 1];
@@ -352,15 +420,22 @@ function cellIndexFor(grid: SolarGrid, prayer: PrayerKey): CellIndex {
       if (span > FIELD_MAX_SPREAD_MS) continue;
       let lo = (tl + min) % DAY_MS;
       if (lo < 0) lo += DAY_MS;
-      entries.push({ lo, span, cell: i * cols + j });
+      const whole = Math.floor(lo);
+      keys[count] = whole * KEY_RADIX + count;
+      // The part of a ms rounded off the start is given to the span, so the end stays put.
+      spans[count] = span + (lo - whole);
+      numbers[count] = i * cols + j;
+      count++;
     }
   }
-  entries.sort((a, b) => a.lo - b.lo);
-  const index: CellIndex = {
-    lo: Float64Array.from(entries, (e) => e.lo),
-    span: Float64Array.from(entries, (e) => e.span),
-    cell: Int32Array.from(entries, (e) => e.cell),
-  };
+  const sorted = keys.subarray(0, count).sort();
+  const index: CellIndex = { lo: new Float64Array(count), span: new Float64Array(count), cell: new Int32Array(count) };
+  for (let k = 0; k < count; k++) {
+    const entry = sorted[k]! % KEY_RADIX;
+    index.lo[k] = (sorted[k]! - entry) / KEY_RADIX;
+    index.span[k] = spans[entry]!;
+    index.cell[k] = numbers[entry]!;
+  }
   perPrayer.set(prayer, index);
   return index;
 }
@@ -397,8 +472,9 @@ export function contourAt(grid: SolarGrid, prayer: PrayerKey, now: number): Segm
   let t = now % DAY_MS;
   if (t < 0) t += DAY_MS;
   // Every candidate's lo lies in [t − maxSpread, t] on the clock face; walk that arc, in
-  // one or two runs where it wraps past midnight.
-  const from = t - FIELD_MAX_SPREAD_MS - CANDIDATE_SLACK_MS;
+  // one or two runs where it wraps past midnight. One ms earlier still, because the index
+  // rounds lo down.
+  const from = t - FIELD_MAX_SPREAD_MS - CANDIDATE_SLACK_MS - 1;
   const to = t + CANDIDATE_SLACK_MS;
   const runs: [number, number][] =
     from < 0
@@ -490,7 +566,7 @@ export function buildLines(
     // North-first orientation so the renderer's sweep-in reveal always pours
     // north → south, one deliberate direction for every prayer (see orientNorthFirst).
     const smoothed = chainSegments(segments).map((line) =>
-      orientNorthFirst(catmullRom(smoothChain(line, 6))),
+      orientNorthFirst(catmullRom(smoothChain(line, 6), CURVE_SAMPLES, CURVE_TOLERANCE_DEG)),
     );
     features.push({
       type: 'Feature',

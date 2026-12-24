@@ -254,15 +254,15 @@ describe('syncPrayerNotifications lead time', () => {
     // afterthought. The space before "min" is NBSP (fast mellanslag) so the
     // unit never wraps away from its number in a narrow banner.
     expect(content.title).toMatch(/ om 15 min$/);
-    // Body: the durable clock time, e.g. "Klockan 14:32".
-    expect(content.body).toMatch(/^Klockan \d{2}:\d{2}$/);
+    // Body: the durable clock time and what follows, e.g. "Klockan 14:32 · därefter Maghrib 16:01".
+    expect(content.body).toMatch(/^Klockan \d{2}:\d{2} · (därefter \S+|slutar) \d{2}:\d{2}$/);
   });
 
   it('says it is time now when there is no lead offset', async () => {
     await syncPrayerNotifications(STOCKHOLM, withUniformLead(0));
     const { content } = first(first(scheduleMock.mock.calls, 'schedule calls'), 'schedule arg');
     expect(content.title).toMatch(/^Dags för /);
-    expect(content.body).toMatch(/^Klockan \d{2}:\d{2}$/);
+    expect(content.body).toMatch(/^Klockan \d{2}:\d{2} · (därefter \S+|slutar) \d{2}:\d{2}$/);
   });
 
   it('schedules nothing when notifications are disabled', async () => {

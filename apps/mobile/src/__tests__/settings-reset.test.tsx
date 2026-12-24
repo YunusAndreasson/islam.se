@@ -1,4 +1,4 @@
-// "Återställ appens standard" — the reset button on Inställningar and the context reset
+// "Återställ inställningarna" — the reset button on Inställningar and the context reset
 // behind it. Two guards: (1) reset() truly restores EVERY field to DEFAULT_SETTINGS (a
 // missed field would silently survive a "reset"), and (2) the screen's button is wired to
 // the confirm → reset path, observed through a probe sharing the same SettingsProvider so
@@ -116,7 +116,7 @@ describe('settings reset() — restores every field to the app defaults', () => 
   });
 });
 
-describe('Inställningar — the "Återställ appens standard" button', () => {
+describe('Inställningar — the "Återställ inställningarna" button', () => {
   // Auto-confirm the native dialog by invoking its destructive button, the way a user
   // tapping "Återställ" would.
   let alertSpy: ReturnType<typeof jest.spyOn>;
@@ -149,9 +149,12 @@ describe('Inställningar — the "Återställ appens standard" button', () => {
     expect(dump().notifications.enabled).toBe(true);
 
     // Press the REAL reset button on the screen; the mocked Alert confirms for us.
-    await fireEvent.press(screen.getByLabelText('Återställ alla inställningar till appens standard'));
+    await fireEvent.press(screen.getByLabelText('Återställ inställningarna'));
 
-    expect(alertSpy).toHaveBeenCalledTimes(1);
+    // Said before it is done: the reminders are the loss a reader would not guess.
+    expect(alertSpy.mock.calls).toEqual([[
+      'Återställ inställningarna?', expect.stringMatching(/Vald ort.*Påminnelser stängs av\.$/), expect.any(Array),
+    ]]);
     await waitFor(() => expect(dump()).toEqual({ ...DEFAULT_SETTINGS, reminderOptOutId: expect.any(String) }));
 
     // THE BUG THIS GUARDS: reset() spreads DEFAULT_SETTINGS, so every NESTED object it
@@ -245,14 +248,14 @@ describe('Inställningar — the reset row appears only once something has chang
     expect(dump()).toEqual(DEFAULT_SETTINGS);
 
     expect(
-      screen.queryByLabelText('Återställ alla inställningar till appens standard'),
+      screen.queryByLabelText('Återställ inställningarna'),
     ).toBeNull();
 
     // …and it arrives the moment a preference moves.
     await fireEvent.press(screen.getByTestId('probe-mutate'));
     await waitFor(() =>
       expect(
-        screen.getByLabelText('Återställ alla inställningar till appens standard'),
+        screen.getByLabelText('Återställ inställningarna'),
       ).toBeTruthy(),
     );
   });

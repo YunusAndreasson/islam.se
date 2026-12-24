@@ -12,6 +12,7 @@ import {
   aimTurn,
   angleDelta,
   compassPoint,
+  degreesSpoken,
   deriveAimStatus,
   headingReliable,
 } from './aim';
@@ -168,4 +169,8 @@ describe('compassPoint — a bearing, said out loud', () => {
   it('names every bearing, so no sentence can be built round an undefined', () => {
     for (let deg = 0; deg < 360; deg += 0.5) expect(compassPoint(deg)).toBeTruthy();
   });
+});
+
+it('says one degree in the singular', () => {
+  expect([0, 1, 2, 148].map(degreesSpoken)).toEqual(['0 grader', '1 grad', '2 grader', '148 grader']);
 });

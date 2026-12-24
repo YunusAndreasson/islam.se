@@ -1,10 +1,10 @@
 // The prayer-time lattice the map's sweeping lines are contoured from, cached per day.
 //
-// WHY A CACHE AT ALL. The grid is 70 × 82 = 5740 points, each one a `new PrayerTimes` —
-// measured at ~72 ms on desktop Node, which on Hermes and a mid-range Android maps to a
-// ~300–900 ms block of the JS thread. Before day navigation that cost was paid once per
-// calendar day and nobody noticed. Stepping days makes it a cost per TAP, and stepping
-// forward then back would pay it twice for a grid that has not changed at all.
+// WHY A CACHE AT ALL. The grid is 70 × 84 = 5880 points, and filling it holds the JS thread:
+// about 220–260 ms in Node without its JIT, the nearest stand-in on a desktop for Hermes. Before
+// day navigation that cost was paid once per calendar day and nobody noticed. Stepping days
+// makes it a cost per TAP, and stepping forward then back would pay it twice for a grid that
+// has not changed at all.
 //
 // A tiny insertion-ordered Map, holding the viewed day and its two neighbours. Each grid is
 // roughly 0.6–0.8 MB, so three is about 2 MB — worth it to make the back-step free, small
@@ -56,7 +56,7 @@ function lineGridSettings(settings: PrayerSettings): PrayerSettings {
  *
  * Key the field's effective settings, after its polar/rounding overrides. The user's
  * own prayer times still use their full settings; changing a display-only choice must
- * not throw away identical 5,740-point lattices.
+ * not throw away identical 5,880-point lattices.
  */
 export function gridForDay(
   dayStart: number,

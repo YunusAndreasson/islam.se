@@ -2,7 +2,7 @@
   "expo": {
     "name": "islam.se",
     "slug": "islam-se-mobile",
-    "version": "1.3.35",
+    "version": "1.3.40",
     "orientation": "portrait",
     "scheme": "islamse",
     "userInterfaceStyle": "automatic",
@@ -11,21 +11,29 @@
       "supportsTablet": false,
       "icon": "./assets/images/Islam.icon",
       "bundleIdentifier": "se.islam.mobile",
-      "buildNumber": "36",
+      "buildNumber": "38",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDevelopmentRegion": "sv",
-        "NSAlarmKitUsageDescription": "Tillåt islam.se att väcka dig till Fajr även när tyst läge eller Fokus är aktiverat.",
+        "NSAlarmKitUsageDescription": "Fajr-larmet väcker dig även när telefonen är i tyst läge eller ett fokus är på.",
         "NSLocationDefaultAccuracyReduced": true
       },
       "entitlements": {
         "com.apple.developer.usernotifications.time-sensitive": true
+      },
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": ["CA92.1", "1C8F.1"]
+          }
+        ]
       }
     },
     "android": {
       "package": "se.islam.mobile",
       "userInterfaceStyle": "automatic",
-      "versionCode": 25,
+      "versionCode": 27,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "monochromeImage": "./assets/images/adaptive-icon-monochrome.png",
@@ -59,7 +67,7 @@
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "motionUsagePermission": false,
-          "locationWhenInUsePermission": "Din ungefärliga plats används för lokala bönetider och för kompassen när du väljer den.",
+          "locationWhenInUsePermission": "Din ungefärliga plats används för att räkna ut bönetiderna där du är och för att rikta kompassen.",
           "locationFullAccuracyPermission": false
         }
       ],
@@ -117,7 +125,7 @@
                           "value": "hijri"
                         },
                         {
-                          "name": "Endast tider",
+                          "name": "Bara tider",
                           "value": "times"
                         }
                       ]
@@ -133,11 +141,9 @@
                   "accessoryRectangular",
                   "accessoryCircular"
                 ]
-              },
-              "android": null
+              }
             }
-          ],
-          "enableAndroid": true
+          ]
         }
       ],
       "expo-status-bar",
@@ -206,6 +212,7 @@
       "./plugins/withSkiaVulkanAndroid",
       "./plugins/withPrayerWidgetCompatibility",
       "./plugins/withExactAlarmPermissions",
+      "./plugins/withAndroidBackupRules",
       "./plugins/withAndroidLinkIntent"
     ],
     "experiments": {
@@ -232,12 +239,14 @@
     "locales": {
       "sv": {
         "ios": {
-          "NSLocationWhenInUseUsageDescription": "Din ungefärliga plats används för lokala bönetider och för kompassen när du väljer den."
+          "NSLocationWhenInUseUsageDescription": "Din ungefärliga plats används för att räkna ut bönetiderna där du är och för att rikta kompassen.",
+          "NSAlarmKitUsageDescription": "Fajr-larmet väcker dig även när telefonen är i tyst läge eller ett fokus är på."
         }
       },
       "en": {
         "ios": {
-          "NSLocationWhenInUseUsageDescription": "Your approximate location is used for local prayer times and for the compass when you choose to use it."
+          "NSLocationWhenInUseUsageDescription": "Your approximate location is used to calculate the prayer times where you are and to point the compass.",
+          "NSAlarmKitUsageDescription": "The Fajr alarm wakes you even when your phone is in Silent Mode or a Focus is on."
         }
       }
     }

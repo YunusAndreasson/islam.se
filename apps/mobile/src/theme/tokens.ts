@@ -119,7 +119,7 @@ export const lightPalette = {
   // qibla screen exists to say. This pair measures Lc 84 / 6.0:1.
   onHighlight: '#fffdf8',
 
-  // `track` is a base line that should recede: the timeline's rail, the lesson dots.
+  // `track` is a base line that should recede: the tail of the qibla needle.
   track: 'rgba(26,23,18,0.14)',
   thumb: '#fffdf8', //        switch knob (warm white)
   // `handle` is the quiet BODY OF A CONTROL that must still be found: the dock's grab
@@ -130,16 +130,15 @@ export const lightPalette = {
   // (0.24).
   handle: 'rgba(26,23,18,0.30)',
 
-  // The day scrubber IS the mark: a gold disc inside a blue ring, sliding along a
-  // blue trail. This is the one place in the chrome that draws the logo rather than
-  // referencing it, which is why it reaches for `brand` (see that export's note) —
-  // the elapsed trail is brand blue's channels, and the knob is the mark itself.
+  // The day scrubber's knob IS the mark: a gold disc inside a blue ring. This is the one
+  // place in the chrome that draws the logo rather than referencing it, which is why it
+  // reaches for `brand` (see that export's note). The track under it is the day's own sky
+  // (SKY_TRACK_STOPS in lib/solar/palette).
   //
   // Brand gold is 1.75:1 on this light ground and could never carry text, but a knob
   // is not text: the 2 px `scrubberRing` at 7.2:1 is what draws its boundary, and
   // WCAG non-text contrast is satisfied by that boundary, not by the fill. Keep the
   // ring if the fill is ever changed.
-  trackFill: 'rgba(42,85,127,0.40)', // brand.blue.light channels — keep in step
   scrubberKnob: brand.gold.light,
   scrubberRing: brand.blue.light,
 
@@ -240,11 +239,7 @@ export const darkPalette: Palette = {
   handle: 'rgba(225,232,255,0.32)',
 
   // Scrubber = the mark, dark cut. Both halves take the DARK brand pair for the same
-  // reason the pair exists: #2a557f collapses to 2.1:1 on this ground. The alpha is
-  // 0.60 rather than light mode's 0.40 because brand blue on navy is a far quieter
-  // trail than the periwinkle this replaced — 0.60 restores its old visual weight
-  // without letting the trail outshout the prayer pips riding on it.
-  trackFill: 'rgba(75,115,157,0.60)', // brand.blue.dark channels — keep in step
+  // reason the pair exists: #2a557f collapses to 2.1:1 on this ground.
   scrubberKnob: brand.gold.dark,
   scrubberRing: brand.blue.dark,
 

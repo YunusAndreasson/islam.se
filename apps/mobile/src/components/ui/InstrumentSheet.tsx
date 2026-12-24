@@ -13,12 +13,11 @@ import { useColors } from '@/theme/useColors';
 
 interface Props {
   title: string;
-  /** What the fallback would be lying about, in the reader's terms — "riktningen",
-   *  "tiderna". Reaches the screen reader as "…gäller standardplatsen"; nothing else in the
-   *  sentence changes between screens, so nothing else is a prop. */
-  what: string;
+  /** What the screen shows for the fallback place, in the reader's terms — "riktningen",
+   *  "tiderna". Left out by a screen that shows nothing until a place is chosen. */
+  what?: string;
   /** A place the screen was opened FOR — a town looked up on the map — in place of the
-   *  reader's own. It is never the fallback, so it never offers "Välj plats". */
+   *  reader's own. It is never the fallback, so it never offers "Välj ort". */
   place?: string;
 }
 
@@ -51,7 +50,7 @@ function PlaceHeader({ title, what, place }: Props) {
       {isFallback ? (
         <Pressable
           // Navigation to byt-plats — no haptic (lib/haptics policy).
-          onPress={() => router.push('/(settings)/byt-plats')}
+          onPress={() => router.navigate('/(settings)/byt-plats')}
           // 12 rather than 10 top/bottom: with the ~20 dp row that is exactly the 44 dp
           // target the sibling settings link reserves with minHeight — bought here through
           // hit area instead, so the header doesn't grow a gap in the state where this
@@ -59,11 +58,12 @@ function PlaceHeader({ title, what, place }: Props) {
           hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
           style={({ pressed }) => [styles.placePick, pressed && styles.pressed]}
           accessibilityRole="button"
-          accessibilityLabel={`Ingen plats vald – ${what} gäller standardplatsen. Tryck för att välja stad`}
+          accessibilityLabel="Välj ort"
+          accessibilityHint={what && `${what[0]!.toUpperCase()}${what.slice(1)} gäller Stockholm tills du väljer.`}
         >
           <Icon name="place" size={14} color={c.accent} />
           <Text style={styles.placePickText} numberOfLines={1}>
-            Välj plats
+            Välj ort
           </Text>
         </Pressable>
       ) : (

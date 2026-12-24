@@ -2,7 +2,8 @@ import { requireOptionalNativeModule } from 'expo';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
-import { computePrayerTimes, type LatLng } from './prayer-times';
+import { alertContent } from './alert-copy';
+import { computePrayerTimes, formatTime, type LatLng, PRAYER_LABELS } from './prayer-times';
 import type { FajrAlarmSettings, PrayerSettings } from './settings/types';
 import { storage } from './storage';
 import { zonePrayerDate } from './zone-time';
@@ -15,7 +16,7 @@ export interface AlarmBridge {
   supported: boolean;
   snapshot(): Promise<NativeSnapshot>;
   authorize(this: void): Promise<boolean>;
-  schedule(this: void, id: string, at: number): Promise<'scheduled' | 'full' | 'expired' | 'unavailable'>;
+  schedule(this: void, id: string, at: number, title: string): Promise<'scheduled' | 'full' | 'expired' | 'unavailable'>;
   cancel(this: void, id: string): Promise<void>;
   addListener(event: 'onAlarmsChanged', listener: () => void): { remove(): void };
 }
@@ -48,12 +49,23 @@ export function alarmPlan(days: ReturnType<typeof upcomingFajr>, alarm: FajrAlar
     if (lead === null) return [];
     const at = fajr - lead * 60_000;
     // A reserved UUID range keeps ownership identifiable even after an interrupted write.
-    const id = 'fa170001-0000-4000-8000-0000' + day.replaceAll('-', '');
+    // AlarmKit does not say what an alarm is titled, so the ID also carries the time of Fajr
+    // that the title names. 0000: no lead, or an alarm set before alarms had a title.
+    const named = lead > 0 ? formatTime(new Date(fajr)).replace(':', '') : '0000';
+    const id = 'fa170001-0000-4000-8000-' + named + day.replaceAll('-', '');
     return at > now ? [{ id, at, day, fajr }] : [];
   });
 }
 
 type AlarmPlan = ReturnType<typeof alarmPlan>;
+
+/** An alarm that rings early must not read as if Fajr has begun. The clock time stays true
+ *  after a snooze; »om 30 min« would not. */
+function alarmTitle({ at, fajr }: AlarmPlan[number]) {
+  const time = new Date(fajr);
+  return at < fajr ? `${PRAYER_LABELS.fajr} ${formatTime(time)}` : alertContent('fajr', time, 0).title;
+}
+
 interface Status {
   permission: NativeSnapshot['permission'];
   confirmed: AlarmPlan;
@@ -73,10 +85,12 @@ function subscribe(listener: () => void) {
 export function getAlarmStatus() { return status; }
 export function useAlarmStatus() { return useSyncExternalStore(subscribe, getAlarmStatus); }
 
-// Alternate between two IDs per prayer date. A crash during replacement can
+// Alternate between two IDs per prayer date and title. A crash during replacement can
 // leave both IDs armed, so every pass also cleans up duplicate predecessors.
 const alternate = (id: string) => id.replace('fa170001-0000-', 'fa170001-0001-');
-const owner = (id: string) => id.replace('fa170001-0001-', 'fa170001-0000-');
+/** The prayer date an alarm belongs to. */
+const owner = (id: string) => id.slice(-8);
+const sameTitle = (a: string, b: string) => a.slice(-12) === b.slice(-12);
 
 async function readAlarms(bridge: AlarmBridge) {
   try { return await bridge.snapshot(); }
@@ -84,8 +98,8 @@ async function readAlarms(bridge: AlarmBridge) {
 }
 
 type Scheduled = { id: string; at: number };
-async function place(bridge: AlarmBridge, target: Scheduled, later?: Scheduled) {
-  const write = (row: Scheduled) => bridge.schedule(row.id, row.at).catch(() => 'unavailable' as const);
+async function place(bridge: AlarmBridge, titleOf: (id: string) => string, target: Scheduled, later?: Scheduled) {
+  const write = (row: Scheduled) => bridge.schedule(row.id, row.at, titleOf(row.id)).catch(() => 'unavailable' as const);
   const result = await write(target);
   if (result !== 'full' || !later) return result;
   // Only an explicit capacity error allows sacrificing a later morning.
@@ -99,7 +113,8 @@ export async function reconcileAlarms(bridge: AlarmBridge, desired: AlarmPlan, d
   const before = await readAlarms(bridge);
   if (before.permission !== 'authorized') return { ...initial, permission: before.permission };
   const existing = new Map(before.alarms.map(row => [row.id, row]));
-  const wanted = new Map(desired.map(row => [row.id, row.at]));
+  const wanted = new Map(desired.map(row => [owner(row.id), row]));
+  const titleOf = (id: string) => alarmTitle(wanted.get(owner(id))!);
   let changed = false;
   async function remove(id: string) {
     changed = true;
@@ -112,10 +127,9 @@ export async function reconcileAlarms(bridge: AlarmBridge, desired: AlarmPlan, d
     if (row.active ? disable : !wanted.has(owner(row.id))) await remove(row.id);
   }
   for (const row of desired) {
-    const ids = [row.id, alternate(row.id)];
-    const previous = ids.flatMap(id => existing.get(id) ?? []);
+    const previous = [...existing.values()].filter(a => owner(a.id) === owner(row.id));
     if (previous.some(a => a.active)) continue;
-    const match = previous.find(a => a.at === row.at);
+    const match = previous.find(a => a.at === row.at && sameTitle(a.id, row.id));
     if (match) {
       for (const old of previous) if (old !== match) await remove(old.id);
       continue;
@@ -128,11 +142,11 @@ export async function reconcileAlarms(bridge: AlarmBridge, desired: AlarmPlan, d
     }
     const later = [...existing.values()]
       .filter((a): a is Scheduled => !a.active && a.at !== undefined && a.at > row.at &&
-        owner(a.id) !== row.id && (wanted.get(owner(a.id)) ?? 0) > row.at)
+        owner(a.id) !== owner(row.id) && (wanted.get(owner(a.id))?.at ?? 0) > row.at)
       .sort((a, b) => b.at - a.at)[0];
     changed = true;
     try {
-      const result = await place(bridge, { id, at: row.at }, later);
+      const result = await place(bridge, titleOf, { id, at: row.at }, later);
       if (result !== 'scheduled') break;
     } catch { break; }
     if (original || later) {
@@ -147,17 +161,17 @@ export async function reconcileAlarms(bridge: AlarmBridge, desired: AlarmPlan, d
       existing.clear();
       for (const a of checked.alarms) existing.set(a.id, a);
       if (existing.get(id)?.at !== row.at) {
-        if (later && !existing.has(later.id)) await place(bridge, later);
+        if (later && !existing.has(later.id)) await place(bridge, titleOf, later);
         break;
       }
-      if (original && !existing.get(original.id)?.active) await remove(original.id);
+      for (const old of previous) if (old.id !== id && !existing.get(old.id)?.active) await remove(old.id);
     }
   }
   const after = changed ? await readAlarms(bridge) : before;
   if (after.permission !== 'authorized') return { ...initial, permission: after.permission };
   const scheduled = after.alarms.filter((a): a is Scheduled => !a.active && a.at !== undefined);
-  const confirmed = desired.filter(row => scheduled.some(a => owner(a.id) === row.id && a.at === row.at));
-  const remaining = scheduled.filter(a => wanted.get(owner(a.id)) !== a.at).map(a => a.at);
+  const confirmed = desired.filter(row => scheduled.some(a => owner(a.id) === owner(row.id) && a.at === row.at));
+  const remaining = scheduled.filter(a => wanted.get(owner(a.id))?.at !== a.at).map(a => a.at);
   const active = after.alarms.some(a => a.active);
   const issue = remaining.length || (disable && active) || confirmed[0] !== desired[0] ? 'failed'
     : confirmed.length < desired.length ? 'limited' : null;

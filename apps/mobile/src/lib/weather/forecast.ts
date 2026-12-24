@@ -50,19 +50,22 @@ export function validBundle(value: unknown, now: number): value is Bundle {
     || !grid.outline.every(r => Array.isArray(r) && r.length >= 3 && r.every(point))) return false;
   const size = grid.points.length;
   const padding = (3 - size % 3) % 3;
+  // Lengths only: the planes are 2.5 million characters, of which `byte` reads and checks 368 pairs.
   const plane = (b: unknown) => typeof b === 'string' && b.length === 4 * Math.ceil(size / 3)
-    && b.endsWith('='.repeat(padding)) && /^[A-Za-z0-9+/]+$/.test(b.slice(0, b.length - padding));
+    && b.endsWith('='.repeat(padding)) && b[b.length - padding - 1] !== '=';
   return forecast.blocks.every(plane) && forecast.daily.blocks.every(plane);
 }
 
 // Read only the chosen cell from each base64 plane. No national array of JS objects.
+// 255 is a reading the server did not have, NaN one that arrived damaged.
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 function byte(block: string, index: number) {
   const shift = (index % 3) * 2;
   const i = Math.floor(index * 4 / 3);
-  const n = ((alphabet.indexOf(block[i]!) << 6 | alphabet.indexOf(block[i+1]!)) >> (4-shift)) & 255;
-  return n === 255 ? undefined : n;
+  const high = alphabet.indexOf(block[i]!), low = alphabet.indexOf(block[i+1]!);
+  return high < 0 || low < 0 ? NaN : ((high << 6 | low) >> (4-shift)) & 255;
 }
+const known = (n: number) => (n < 255 ? n : undefined);
 
 const conditions = [
   '', 'Klart', 'Nästan klart', 'Växlande molnighet', 'Halvklart', 'Molnigt', 'Mulet', 'Dimma',
@@ -129,7 +132,7 @@ export type Weather = {
 };
 
 export type Day = {
-  /** Start of the Swedish calendar day. */
+  /** Midnight, on the reader's clock, of the Swedish calendar day described. */
   start: number;
   low: number; high: number;
   icon: IconName; condition: string; code: number;
@@ -171,16 +174,17 @@ export function localForecast({ grid, forecast }: Bundle, { latitude: y, longitu
     if (distance < best) { best = distance; index = i; }
   });
   if (index < 0) return;
-  const values = forecast.blocks.map(block => byte(block, index));
+  const bytes = forecast.blocks.map(block => byte(block, index));
   for (const plane of DELTA) {
     let last = 0;
-    for (let i = plane; i < values.length; i += PLANES) {
-      const change = values[i];
-      if (change === undefined) continue;
-      last = (last + change) % 255;
-      values[i] = last;
+    for (let i = plane; i < bytes.length; i += PLANES) {
+      if (bytes[i] === 255) continue;
+      // After a damaged change the sum stays NaN: every later hour was counted from it.
+      last = (last + bytes[i]!) % 255;
+      bytes[i] = last;
     }
   }
+  const values = bytes.map(known);
   function at(time: number): Weather | undefined {
     const h = (time - forecast.start) / HOUR;
     if (!Number.isFinite(h) || h < 0 || h > HOURS) return;
@@ -227,16 +231,15 @@ export function localForecast({ grid, forecast }: Bundle, { latitude: y, longitu
       gust: peak(departure.gust, arrival.gust),
     };
   }
-  // The server counts days in Stockholm. Follow the reader's clock through a
-  // daylight-saving change only when it is on the same midnights.
-  const { first } = forecast.daily;
-  const aligned = startOfZoneDay(first) === first;
+  // The server counts days from midnight in Stockholm, which further west is still the day
+  // before. Eleven in the morning there is the same date from Los Angeles to Auckland.
+  const first = startOfZoneDay(forecast.daily.first + 11 * HOUR);
   const days: Day[] = [];
   for (let d = 0; d < DAYS; d++) {
-    const [low, high, code, probability] = [0, 1, 2, 3].map(p => byte(forecast.daily.blocks[d*4 + p]!, index));
+    const [low, high, code, probability] = [0, 1, 2, 3].map(p => known(byte(forecast.daily.blocks[d*4 + p]!, index)));
     if (low === undefined || high === undefined || !code || !conditions[code]) continue;
     days.push({
-      start: aligned ? addZoneDays(first, d) : first + d * 24 * HOUR,
+      start: addZoneDays(first, d),
       low: Math.round(degreesOf(low)), high: Math.round(degreesOf(high)),
       icon: symbol(code, false), condition: conditions[code], code,
       probability: probability !== undefined && probability <= 100 ? probability : undefined,

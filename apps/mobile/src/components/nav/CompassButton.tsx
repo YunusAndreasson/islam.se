@@ -20,7 +20,6 @@ export function CompassButton({ active }: { active: boolean }) {
   // The map never prompts. Only a calibrated reading can light the disc.
   const { status, rotation, hasReading } = useAim({
     active,
-    request: false,
     bearing,
     output: 'arrow',
   });

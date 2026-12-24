@@ -8,8 +8,8 @@
 // House style follows ../about/index.ts: data plus thin wrappers that never throw. A
 // failed report must surface as a message on the form, never as a red screen.
 //
-// ⚠️ PRIVACY. The payload deliberately carries NO user coordinates. The Om screen promises
-// "Din plats lämnar aldrig enheten", and MosqueCard — which owns the entry point — has
+// ⚠️ PRIVACY. The payload deliberately carries NO user coordinates. The app promises
+// "Din plats lämnar aldrig telefonen", and MosqueCard — which owns the entry point — has
 // `userCoords` right there in scope, so passing them along would be a one-word change that
 // quietly breaks that promise. buildReportPayload takes a Mosque and nothing positional;
 // report.test.ts asserts the absence.
@@ -173,12 +173,11 @@ export function validateReport(
   return { ok: true };
 }
 
-// Server error codes → what the user reads. Mirrors the ERRORS record in
-// apps/web/src/pages/ratta.astro, so both surfaces speak the same Swedish.
+// Server error codes → what the user reads.
 const ERRORS: Record<string, string> = {
-  bad_mosque: 'Moskén kunde inte identifieras. Stäng och försök igen.',
+  bad_mosque: 'Vi hittar inte moskén. Stäng och öppna den på kartan igen.',
   bad_reason: 'Välj vad som är fel.',
-  description_required: 'Beskriv gärna vad som är fel.',
+  description_required: 'Beskriv vad som är fel.',
   bad_email: 'Kontrollera e-postadressen.',
   rate_limited: 'Du har skickat flera rättelser den senaste timmen. Försök igen senare.',
   server_misconfigured: 'Något gick fel hos oss. Försök igen senare.',

@@ -39,13 +39,13 @@ it('keeps the calculation method detour behind a successful progress write', asy
     key === 'introStep:v1' ? Promise.reject(new Error('disk busy')) : save(key, value));
   try {
     await tap(/^Beräkningsmetod:/);
-    expect(router.push).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
     // The reader is told why nothing opened, on the beat they are looking at.
     expect(screen.getByText('Det gick inte att spara. Försök igen.')).toBeTruthy();
   } finally { failed.mockRestore(); }
 
   await tap(/^Beräkningsmetod:/);
-  expect(router.push).toHaveBeenCalledWith('/berakning');
+  expect(router.navigate).toHaveBeenCalledWith('/berakning');
 });
 
 it('survives a method change on Beräkning and a relaunch, and opens on the same town', async () => {
@@ -53,11 +53,11 @@ it('survives a method change on Beräkning and a relaunch, and opens on the same
   await tap('Sök ort');
   await tap(/^Malmö,/);
   await tap(/^Beräkningsmetod:/);
-  expect(router.push).toHaveBeenCalledWith('/berakning');
+  expect(router.navigate).toHaveBeenCalledWith('/berakning');
 
   await app.rerender(tree(<Berakning />));
   await tap(/^Metod:/);
-  await fireEvent.press(screen.getByRole('radio', { name: /^Egyptiska myndigheten/ }));
+  await fireEvent.press(screen.getByRole('radio', { name: /^Egypten/ }));
   await app.unmount();
   expect(JSON.parse((await storage.getItem('prayerSettings:v1'))!).calculationMethod).toBe('Egyptian');
   expect(await loadIntro()).toMatchObject({ status: 'pending', history: null });
@@ -65,7 +65,7 @@ it('survives a method change on Beräkning and a relaunch, and opens on the same
   // The process is gone; the next launch still owes the reader the rest of the run.
   await render(tree(<Bonetider />));
   expect(await screen.findByLabelText(/^Nästa bön.* i Malmö, klockan/)).toBeTruthy();
-  expect(screen.getByLabelText(/^Beräkningsmetod: Egyptiska/)).toBeTruthy();
+  expect(screen.getByLabelText(/^Beräkningsmetod: Egypten/)).toBeTruthy();
   expect(screen.getByLabelText('Steg 2 av 4')).toBeTruthy();
 });
 

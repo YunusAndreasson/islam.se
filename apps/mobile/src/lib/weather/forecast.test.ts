@@ -1,9 +1,12 @@
 import { formatTime } from '../prayer-times';
 import { hourlyForecast } from './hourly';
-import { expect, it, jest } from '@jest/globals';
+import { afterEach, expect, it, jest } from '@jest/globals';
+import { addNetworkStateListener, type NetworkStateEvent } from 'expo-network';
+import { DEFAULT_ZONE, setDisplayZone } from '@/lib/zone-time';
 import { storage } from '@/lib/storage';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { type Bundle, HOUR, localForecast, phenomena, severity, symbol, validBundle } from './forecast';
+import { weekday } from './occasions';
 import { refresh, useWeather, WeatherProvider } from './useWeather';
 
 const start = Date.UTC(2026, 9, 25, 0); // repeated local hour in Stockholm
@@ -106,6 +109,35 @@ it('reads the outlook by Swedish day and skips a day the server left empty', () 
   expect(validBundle(bundle, start)).toBe(false);
 });
 
+it.each(['Europe/London', 'America/Los_Angeles', 'Asia/Tokyo'])('names the outlook’s days as in Sweden on a phone in %s', zone => {
+  const names = () => localForecast(fixture(), here)!.days.map(day => weekday(day.start));
+  const swedish = names();
+  expect(swedish.slice(0, 2)).toEqual(['måndag', 'tisdag']);
+  setDisplayZone(zone);
+  try {
+    expect(names()).toEqual(swedish);
+  } finally {
+    setDisplayZone(DEFAULT_ZONE);
+  }
+});
+
+it('loses a damaged reading, and the hours counted from it, but never the whole forecast', () => {
+  const bundle = fixture();
+  const damage = (hour: number, plane: number) => { bundle.forecast.blocks[hour * 7 + plane] = 'A*AA'; };
+  damage(2, 2); // the risk of rain, stored as it is
+  damage(5, 3); // the wind, stored as a change
+  bundle.forecast.daily.blocks[0] = 'A*AA';
+  expect(validBundle(bundle, start)).toBe(true);
+  const local = localForecast(bundle, here)!;
+  expect(local.at(start + 2 * HOUR)?.probability).toBe(10);
+  expect(local.at(start + 3 * HOUR)?.probability).toBeUndefined();
+  expect(local.at(start + 4 * HOUR)?.probability).toBe(10);
+  expect(local.at(start + 5 * HOUR)?.wind).toBe(4);
+  expect(local.at(start + 6 * HOUR)).toMatchObject({ temperature: 0, wind: undefined, gust: 12 });
+  expect(local.at(start + 9 * HOUR)?.wind).toBeUndefined();
+  expect(local.days).toHaveLength(7);
+});
+
 it('requests only national data, reuses geometry and sends nothing when disabled', async () => {
   const fetch = jest.mocked(global.fetch);
   fetch.mockClear();
@@ -137,7 +169,7 @@ it('keeps the usable national cache offline and rematches locally without fetchi
   fetch.mockClear();
   fetch.mockRejectedValueOnce(new Error('offline'));
   try {
-    const view = await renderHook((point: typeof here) => useWeather(true, true, point), { initialProps: here });
+    const view = await renderHook((point: typeof here) => useWeather(true, true, point, true), { initialProps: here });
     await waitFor(() => expect(view.result.current?.at(Date.now())?.temperature).toBe(-4));
     await view.rerender({latitude: 66, longitude: 20});
     expect(view.result.current?.at(Date.now())?.temperature).toBe(-63);
@@ -174,7 +206,7 @@ it('stops displaying late-published data at the forecast window limit even on HT
     .mockResolvedValueOnce({ status: 304 } as Response)
     .mockResolvedValueOnce({ status: 304 } as Response);
   try {
-    const view = await renderHook(() => useWeather(true, true, here));
+    const view = await renderHook(() => useWeather(true, true, here, true));
     expect(view.result.current).toBeDefined();
     await act(async () => { await jest.advanceTimersByTimeAsync(30_000); });
     expect(view.result.current).toBeUndefined();
@@ -200,7 +232,7 @@ it('replaces the cached forecast and keeps the new one through the old expiry', 
   fetch.mockClear();
   fetch.mockResolvedValueOnce(new Response(JSON.stringify(updated), { headers: { ETag: '"new"' } }));
   try {
-    const view = await renderHook(() => useWeather(true, true, here));
+    const view = await renderHook(() => useWeather(true, true, here, true));
     expect(view.result.current?.created).toBe(now);
     expect(save).toHaveBeenCalledWith('weather:sweden:v2', JSON.stringify({
       forecast: updated, grid: cached.grid, etag: '"new"',
@@ -253,7 +285,7 @@ it('reuses a checked forecast across brief locks without postponing its original
   fetch.mockClear();
   fetch.mockResolvedValueOnce({ status: 304 } as Response).mockResolvedValueOnce({ status: 304 } as Response);
   try {
-    const view = await renderHook((active: boolean) => useWeather(true, active, here), { initialProps: true });
+    const view = await renderHook((active: boolean) => useWeather(true, active, here, true), { initialProps: true });
     await view.rerender(false);
     await act(async () => { await jest.advanceTimersByTimeAsync(60_000); });
     await view.rerender(true);
@@ -280,7 +312,7 @@ it('does not revert to an older run after a disk write failure and resume', asyn
   fetch.mockResolvedValueOnce(new Response(JSON.stringify({ ...old.forecast, created: now }), { headers: { ETag: '"fresh"' } }))
     .mockResolvedValueOnce(new Response(JSON.stringify(old.forecast)));
   try {
-    const view = await renderHook((active: boolean) => useWeather(true, active, here), { initialProps: true });
+    const view = await renderHook((active: boolean) => useWeather(true, active, here, true), { initialProps: true });
     await waitFor(() => expect(view.result.current?.created).toBe(now));
     await view.rerender(false);
     await act(async () => { await jest.advanceTimersByTimeAsync(120_000); });
@@ -307,7 +339,7 @@ it('shares one national file between two screens, and stops when neither wants i
   try {
     const north = { latitude: 66, longitude: 20 };
     const view = await renderHook(
-      ({ map, screen }: { map: boolean; screen: boolean }) => [useWeather(map, true, here), useWeather(screen, true, north)],
+      ({ map, screen }: { map: boolean; screen: boolean }) => [useWeather(map, true, here), useWeather(screen, true, north, true)],
       { initialProps: { map: true, screen: true }, wrapper: WeatherProvider },
     );
     await waitFor(() => expect(view.result.current[0]?.at(Date.now())?.temperature).toBe(-4));
@@ -328,4 +360,111 @@ it('shares one national file between two screens, and stops when neither wants i
     cached.mockRestore();
     fetch.mockReset();
   }
+});
+
+/** A run of the given age on disk, a server to answer for it, and a clock to move. */
+function served(age: number) {
+  const bundle = fixture();
+  jest.useFakeTimers({ now: start + age });
+  const read = jest.spyOn(storage, 'getItem').mockResolvedValue(age < 6 * HOUR ? JSON.stringify(bundle) : null);
+  const fetch = jest.mocked(global.fetch);
+  fetch.mockReset();
+  return {
+    fetch, bundle,
+    pass: (ms: number) => act(async () => { await jest.advanceTimersByTimeAsync(ms); }),
+    done: () => { read.mockRestore(); fetch.mockReset(); },
+  };
+}
+afterEach(() => { jest.useRealTimers(); });
+
+it('uses a run up to three hours old for the map, and asks the server for Väder', async () => {
+  const { fetch, pass, done } = served(2 * HOUR);
+  fetch.mockResolvedValue({ status: 304 } as Response);
+  const view = await renderHook(
+    (screen: boolean) => [useWeather(true, true, here), useWeather(screen, screen, here, true)],
+    { initialProps: false, wrapper: WeatherProvider },
+  );
+  await pass(0);
+  expect(view.result.current[0]).toBeDefined();
+  expect(fetch).not.toHaveBeenCalled();
+  await view.rerender(true);
+  await pass(0);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  // Back on the map: the check just made stands, and the next is an hour from it.
+  await view.rerender(false);
+  await pass(HOUR - 1);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  await pass(1);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  await view.unmount();
+  done();
+});
+
+it('fetches for a map left open when its run is three hours old', async () => {
+  const { fetch, pass, done } = served(2 * HOUR);
+  fetch.mockResolvedValue({ status: 304 } as Response);
+  const view = await renderHook(() => useWeather(true, true, here));
+  await pass(HOUR - 1);
+  expect(fetch).not.toHaveBeenCalled();
+  await pass(1);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  await view.unmount();
+  done();
+});
+
+it('retries a failed request soon, then ever more seldom', async () => {
+  const { fetch, bundle, pass, done } = served(6 * HOUR);
+  fetch.mockRejectedValue(new Error('offline'));
+  const view = await renderHook(() => useWeather(true, true, here));
+  await pass(0);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  for (const [i, wait] of [15_000, 60_000, 180_000, 600_000].entries()) {
+    await pass(wait - 1);
+    expect(fetch).toHaveBeenCalledTimes(i + 1);
+    await pass(1);
+    expect(fetch).toHaveBeenCalledTimes(i + 2);
+  }
+  // A server error is a failure like any other, and the answer after it is used.
+  fetch.mockResolvedValueOnce({ ok: false, status: 503 } as Response)
+    .mockImplementationOnce(async () => new Response(JSON.stringify({ ...bundle.forecast, start: Date.now(), created: Date.now() })))
+    .mockResolvedValueOnce(new Response(JSON.stringify(bundle.grid)));
+  await pass(600_000);
+  expect(view.result.current).toBeUndefined();
+  await pass(600_000);
+  expect(view.result.current?.at(Date.now())).toBeDefined();
+  await view.unmount();
+  done();
+});
+
+it('retries when the network returns, once, and only a request that failed', async () => {
+  const { fetch, pass, done } = served(HOUR);
+  const listen = jest.mocked(addNetworkStateListener);
+  let report: (event: NetworkStateEvent) => void = () => {};
+  const remove = jest.fn();
+  listen.mockImplementation(listener => { report = listener; return { remove }; });
+  fetch.mockRejectedValue(new Error('offline'));
+  const view = await renderHook(() => useWeather(true, true, here, true));
+  await pass(0);
+  report({ isInternetReachable: false });
+  await pass(5000);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  report({ isInternetReachable: true });
+  await pass(0);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  // Android repeats the state with every change of signal.
+  report({ isInternetReachable: true });
+  await pass(0);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  // The retry took the first one's place: the schedule starts again from here.
+  fetch.mockResolvedValue({ status: 304 } as Response);
+  await pass(15_000);
+  expect(fetch).toHaveBeenCalledTimes(3);
+  report({ isInternetReachable: false });
+  report({ isInternetReachable: true });
+  await pass(0);
+  expect(fetch).toHaveBeenCalledTimes(3);
+  await view.unmount();
+  expect(remove).toHaveBeenCalled();
+  listen.mockImplementation(() => ({ remove: jest.fn() }));
+  done();
 });
