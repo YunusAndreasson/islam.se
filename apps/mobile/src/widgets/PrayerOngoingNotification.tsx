@@ -13,20 +13,19 @@ function PrayerOngoingNotificationLayout(
   'widget';
   const color = environment.colorScheme === 'dark' ? '#e8e3d8' : '#1a1712';
   const muted = environment.colorScheme === 'dark' ? '#c1c6d4' : '#6f6456';
-  const heading = `${props.isMarker ? 'Fajr slutar' : 'Nästa bön: ' + props.nextArabic} ${props.nextTime}`;
+  // The system draws the ticking countdown in the header above this.
+  const heading = `${props.isMarker ? 'Fajr slutar' : props.nextArabic} ${props.nextTime}`;
   return {
     collapsed: (
       <Column modifiers={[paddingAll(4)]}>
-        <Text style={{ fontSize: 16, fontWeight: 'bold' }} color={color} maxLines={1}>{heading}</Text>
-        <Text style={{ fontSize: 13 }} color={muted} maxLines={1}>{props.nextSwedish}</Text>
+        <Text style={{ fontSize: 18, fontWeight: 'bold' }} color={color} maxLines={1}>{heading}</Text>
       </Column>
     ),
     expanded: (
       <Column modifiers={[paddingAll(8)]}>
         <Text style={{ fontSize: 20, fontWeight: 'bold' }} color={color} maxLines={1}>{heading}</Text>
-        <Text style={{ fontSize: 14 }} color={muted} maxLines={1}>{props.nextSwedish}</Text>
         {props.followingArabic && props.followingTime ? (
-          <Text style={{ fontSize: 13 }} color={muted} maxLines={1}>
+          <Text style={{ fontSize: 14 }} color={muted} maxLines={1}>
             {`Därefter ${props.followingArabic} ${props.followingTime}`}
           </Text>
         ) : null}

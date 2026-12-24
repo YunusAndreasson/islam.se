@@ -12,7 +12,7 @@ import { hijriMonthLength } from '@/lib/hijri';
 
 /** Hijri months, 1-based, for the month arithmetic below to read as prose. */
 const MUHARRAM = 1;
-const RAMADAN = 9;
+export const RAMADAN = 9;
 const SHAWWAL = 10;
 const DHU_AL_HIJJA = 12;
 

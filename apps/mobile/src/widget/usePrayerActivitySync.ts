@@ -11,7 +11,7 @@ import { computeSignature, notificationSignature } from '@/lib/settings/compute-
 import type { PrayerSettings } from '@/lib/settings/types';
 import { syncAndroidPrayerNotification } from './android-ongoing';
 import { LIVE_ACTIVITY_WINDOW_MS, syncPrayerLiveActivity } from './live-activity';
-import { activityTargetAt, liveActivityPayloadAt } from './payload';
+import { activityTargetAt } from './payload';
 
 export function usePrayerActivitySync(
   coords: LatLng,
@@ -32,8 +32,7 @@ export function usePrayerActivitySync(
       void syncAndroidPrayerNotification(coords, settings, now);
       return null;
     }
-    const resolvePayload = Platform.OS === 'ios' ? liveActivityPayloadAt : activityTargetAt;
-    const current = resolvePayload(coords, settings, now);
+    const current = activityTargetAt(coords, settings, now, Platform.OS === 'ios' || settings.notifications.fajrWindowEnd);
     if (Platform.OS === 'ios') {
       void syncPrayerLiveActivity(coords, settings, now, { canStart: foreground, current });
     } else {

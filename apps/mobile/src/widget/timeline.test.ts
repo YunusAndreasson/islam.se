@@ -1,11 +1,11 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { formatGregorian } from '@/lib/hijri';
+import { formatHijri } from '@/lib/hijri';
 import { computePrayerTimes, type LatLng, PRAYER_LABELS } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS, type PrayerSettings } from '@/lib/settings/types';
-import { getDisplayZone, setDisplayZone, startOfZoneDay } from '@/lib/zone-time';
+import { getDisplayZone, setDisplayZone, startOfZoneDay, zonePrayerDate } from '@/lib/zone-time';
 import { oracleTimes } from '@/test-utils/prayer-oracle';
-import { buildPayloadAt } from './payload';
+import { ARRIVAL_MS, buildPayloadAt } from './payload';
 import { buildTimeline, MAX_ENTRIES, SPAN_DAYS, SPAN_MS } from './timeline';
 import { at, first, last } from '@/test-utils/at';
 
@@ -54,12 +54,13 @@ describe('buildTimeline', () => {
     const required = entries.filter(entry => !entry.props.sample);
     expect(required[0]).toBe(entries[0]);
     expect(required.at(-1)).toBe(entries.at(-1));
-    expect(required.length).toBeLessThan(entries.length / 2);
+    // Most artwork samples still fit beside the schedule itself.
+    expect(entries.length - required.length).toBeGreaterThan(100);
     for (const [index, entry] of entries.entries()) {
       if (!entry.props.sample) continue;
       const previous = entries[index - 1]!.props;
-      for (const key of ['nextAtMs', 'previousAtMs', 'prayerDate', 'nextIsTomorrow', 'fajrEndMs'] as const) {
-        expect(entry.props[key]).toBe(previous[key]);
+      for (const key of ['nextAtMs', 'previousAtMs', 'nextIsTomorrow', 'hero', 'rows'] as const) {
+        expect(entry.props[key]).toEqual(previous[key]);
       }
     }
     expect(entries.some(entry => entry.props.sample === 'position')).toBe(true);
@@ -68,22 +69,52 @@ describe('buildTimeline', () => {
   });
 
   it('shares the zone and Fajr end with native views while keeping Ẓuhr next', () => {
-    const dawn = entries.find(entry => entry.date.getTime() === ref.fajr.getTime());
-    expect(dawn?.props).toMatchObject({
-      timeZone: getDisplayZone(), fajrEndMs: ref.sunrise.getTime(), nextKey: 'dhuhr',
+    const during = entries.find(entry => entry.date.getTime() === ref.fajr.getTime() + ARRIVAL_MS);
+    expect(during?.props).toMatchObject({
+      timeZone: getDisplayZone(), hero: { kind: 'fajrEnd', atMs: ref.sunrise.getTime() }, nextKey: 'dhuhr',
     });
     const sunrise = entries.find(entry => entry.date.getTime() === ref.sunrise.getTime());
-    expect(sunrise?.props.fajrEndMs).toBeUndefined();
+    expect(sunrise?.props.hero).toMatchObject({ kind: 'next', title: PRAYER_LABELS.dhuhr });
   });
 
-  it('switches to seconds only for the last minute of a prayer countdown', () => {
+  it('ends »Dags för« after ten minutes, and marks that as no reason to wake a phone', () => {
+    const entry = (t: number) => entries.find(e => e.date.getTime() === t)?.props;
+    for (const key of ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const) {
+      const start = ref[key].getTime();
+      expect(entry(start)).toMatchObject({ hero: { kind: 'arrived', title: PRAYER_LABELS[key] } });
+      expect(entry(start)?.settles).toBeUndefined();
+      expect(entry(start + ARRIVAL_MS)).toMatchObject({ settles: true });
+      expect(entry(start + ARRIVAL_MS)?.hero?.kind).not.toBe('arrived');
+    }
+    // Artwork samples copied from such an entry are ordinary ones.
+    expect(entries.some(e => e.props.sample && e.props.settles)).toBe(false);
+    // Built two minutes into a prayer, the line still has to end on time.
+    const late = buildTimeline(STOCKHOLM, settings(), 'Stockholm', ref.asr.getTime() + 2 * 60_000, false);
+    expect(late[0]?.props.hero?.kind).toBe('arrived');
+    expect(late[1]).toMatchObject({ date: new Date(ref.asr.getTime() + ARRIVAL_MS), props: { settles: true } });
+  });
+
+  it('keeps cosmetic entries clear of every real change', () => {
+    for (const [coords, start] of [[STOCKHOLM, now], [KIRUNA, Date.parse('2026-06-02T00:01:00+02:00')]] as const) {
+      const all = buildTimeline(coords, settings(), 'x', start);
+      const real = all.filter(e => !e.props.sample).map(e => e.date.getTime());
+      for (const e of all) {
+        const least = e.props.sample === 'seconds' ? 30_000 : 5 * 60_000;
+        if (e.props.sample) expect(Math.min(...real.map(t => Math.abs(t - e.date.getTime())))).toBeGreaterThanOrEqual(least);
+      }
+    }
+  });
+
+  it('switches to seconds only for the last minute of the countdown shown', () => {
     const target = ref.fajr.getTime();
     const current = (t: number) => entries.filter(e => e.date.getTime() <= t).at(-1)?.props;
     expect(current(target - 60_001)?.showSeconds).toBeFalsy();
     expect(current(target - 60_000)?.showSeconds).toBe(true);
     expect(current(target - 1)?.showSeconds).toBe(true);
     expect(current(target)?.showSeconds).toBeFalsy();
-    expect(current(ref.sunrise.getTime() - 1)?.showSeconds).toBeFalsy();
+    // The end of Fajr is the one deadline of the day. It gets its seconds too.
+    expect(current(ref.sunrise.getTime() - 60_001)?.showSeconds).toBeFalsy();
+    expect(current(ref.sunrise.getTime() - 1)?.showSeconds).toBe(true);
     expect(buildTimeline(STOCKHOLM, settings(), 'Stockholm', target - 10_000)[0]?.props.showSeconds).toBe(true);
     expect(buildTimeline(STOCKHOLM, settings(), 'Stockholm', now, false)
       .some(e => e.date.getTime() === target - 60_000)).toBe(false);
@@ -98,8 +129,9 @@ describe('buildTimeline', () => {
       (entry) => entry.date.getTime() === firstEntry.props.nextAtMs,
     );
 
-    expect(firstEntry.props.previousDayNextKey).toBe('maghrib');
-    expect(afterMaghrib?.props.previousDayNextKey).toBe('isha');
+    expect(firstEntry.props.nextKey).toBe('maghrib');
+    expect(afterMaghrib?.props.nextKey).toBe('isha');
+    expect(afterMaghrib?.props.rows.find(row => row.isNext)?.time).toBe(afterMaghrib?.props.nextTime);
   });
 
   it.each([true, false])('advances at tomorrow’s early Fajr just before expiry (solar updates %s)', solar => {
@@ -152,7 +184,8 @@ describe('buildTimeline', () => {
     const entry = entries.find((e) => e.date.getTime() === midnight);
     expect(entry).toBeDefined();
     // Its date line is the NEW day, and Fajr is today's — not tomorrow's.
-    expect(entry?.props.gregorian).toBe(formatGregorian(new Date(entry!.date.getTime())));
+    expect(entry?.props.hijri).toBe(formatHijri(zonePrayerDate(midnight), 0));
+    expect(entry?.props.hero?.label).toBeUndefined();
     expect(entry?.props.nextIsTomorrow).toBe(false);
     expect(entry?.props.nextArabic).toBe(PRAYER_LABELS.fajr);
     // And the schedule column is the new day's: its Fajr row matches the hero.
@@ -167,7 +200,7 @@ describe('buildTimeline', () => {
       const timeline = buildTimeline({ latitude: -33.45, longitude: -70.67 }, settings(), 'Santiago', start - 86_400_000);
       const entry = timeline.find((entry) => entry.date.getTime() === start);
       expect(entry?.props).toMatchObject({
-        gregorian: 'Söndag 6 september',
+        hijri: formatHijri(new Date(2026, 8, 6), 0),
         nextIsTomorrow: false,
         nextTime: '06:31',
       });

@@ -1,20 +1,53 @@
-# iPhone checks for 1.3.26
+# iPhone checks for 1.3.35
 
-Use a native build with the widget extension. Open the app once to populate the shared prayer schedule. An older install receiving only a JavaScript update cannot install the Swift code.
+Use a native build with the widget extension, from TestFlight. An older install receiving only a JavaScript update does not get the Swift code. Open the app once to store the schedule.
 
-## Lock Screen and Smart Stack
+None of this could be run on the Linux machine it was written on. The Swift schedule logic was compiled and checked there. The SwiftUI layout was not.
 
-- Add the circular and rectangular widgets on an iPhone using English as its system language. The circle should contain a single prayer name and clock time, with a thin ring outside the lettering. The rectangle should show one countdown with “om”. Check the longest names, VoiceOver and Always-On Display.
-- The ring advances in scheduled steps. In the first 24 hours the iOS 17+ provider aims for roughly ten minutes between steps, then roughly thirty. Prayer boundaries and nearby scheduled entries take precedence. iOS 16 uses the existing timeline dates.
-- Put the Home Screen widget in a Smart Stack with Smart Rotate enabled. On iOS 17+ the widget signals greater relevance near prayer time and during the final ten minutes of Fajr. iOS decides when to surface it. During Fajr, confirm the Home Screen shows “Fajr slutar” with Ẓuhr marked next in the timetable.
-- Compare the first entry after midnight with the app, including after ʿIshāʾ, at a daylight saving transition and in Kiruna in summer. The shared schedule covers seven days from its last refresh. After expiry the widget should prompt “Öppna appen” and Siri should decline to read expired times.
+## Through a day
 
-## Shortcuts and controls
+Add the small, medium and large widgets, and on the Lock Screen the circle, the rectangle and the line above the clock. All of them should say the same thing at the same time:
 
-- With Swedish Siri, try “När är nästa bön enligt islam.se” and “När är Maghrib i dag enligt islam.se”. Check the answers against the app in airplane mode, including tomorrow’s Fajr. The spoken answer for the next prayer always names an obligatory prayer.
-- Find islam.se in Shortcuts and open Qibla and Bönetider. On iOS 18+ also add Qibla in Control Center or to the Lock Screen. Check a cold launch, a warm launch from Settings and a repeated tap. Confirm the compass opens once and Back returns to the map.
-- Change location or calculation method, then verify the spoken answer and widget use the new schedule. Check for an update prompt if the device changes time zone before the app refreshes.
+| When | Headline | Second line |
+|---|---|---|
+| Fajr to sunrise | Fajr slutar 08:37 | om … |
+| Before a prayer | Maghrib 14:56 | om … |
+| The first 10 minutes of a prayer | Dags för Maghrib 14:56 | Därefter ʿIshāʾ 17:23 |
+| After ʿIshāʾ | I morgon, Fajr 06:11 | om … |
+
+- After ʿIshāʾ the timetable holds tomorrow's times.
+- The prayer whose time it is has a visible grey ground. The next one is bold and brown (gold in dark mode).
+- In Ramaḍān, “Fastan bryts” stands above Maghrib and “Fastan börjar” above Fajr.
+- Read what the countdown prints with more than an hour left. It is drawn by iOS, and should name its units.
+- Set the rectangle to “Endast tider” (hold the Lock Screen, Anpassa, tap the widget). All five times should fit in two columns.
+
+## Appearance
+
+- **StandBy**: lock the app to the light theme, then charge the phone on its side. The widget should be light on black, larger, and without the sky.
+- **Always-On Display**: no countdown when the screen is dimmed, only clock times.
+- **Tinted and clear Home Screen**: the current prayer's ground should still be visible.
+- **Text size**: try the largest ordinary size and one accessibility size. Names and rows grow, nothing is cut off, and the large time stays as it is.
+- **VoiceOver**: each prayer is one phrase, such as “ʿAṣr, nästa bön, klockan 12:47”.
+
+## Taps
+
+A tap anywhere opens the live timetable, except the Hijri date (Månen), Qibla and Kalender.
+
+## Time zone
+
+Change the time zone in Settings without opening the app. Within about an hour the widget should say “Ny tidszon. Öppna appen för rätt tider.”, and Siri should ask you to open the app. Change it back: the times should return within an hour, or at once if you open the app. Stockholm to Paris should change nothing.
+
+## Smart Stack, Siri and controls
+
+- In a Smart Stack with Smart Rotate, the widget asks for the top in the final 30 minutes before what the headline counts down to, and for 10 minutes after a prayer begins. iOS decides.
+- Ask “När är nästa bön enligt islam.se” and “När är Maghrib i dag enligt islam.se” in airplane mode. The next prayer is always a prayer, never the end of Fajr.
+- Open Qibla and Bönetider from Shortcuts. On iOS 18 and later, also add Qibla to Control Center. Check a cold launch and a repeated tap.
+
+## After a week without the app
+
+The schedule covers seven days. After that the widget should say “Öppna appen”, and Siri should decline to answer.
 
 ## Live Activity
 
-Start a countdown within the final hour and lock the phone. Leave the app suspended through prayer time. The Lock Screen banner should clear at the prayer. The app ends the activity with delayed Lock Screen dismissal, so the Dynamic Island does not retain a persistent countdown.
+- Start a countdown within the final hour and lock the phone. Leave the app alone through the prayer. The banner should clear when the prayer begins.
+- Force-quit the app with a banner showing and wait for a background refresh, or open the app again. The same banner should stay, without blinking.

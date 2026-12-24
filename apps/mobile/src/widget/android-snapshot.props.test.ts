@@ -21,15 +21,13 @@ const instant = fc.integer({ min: YEAR_START, max: YEAR_START + YEAR_MS });
 const offset = fc.double({ min: 0, max: 1, noNaN: true, maxExcluded: true });
 
 describe('the entry the Android widget shows', () => {
-  it('never names a prayer that has already passed as the next one', async () => {
+  it('never counts down to a time that has already passed', async () => {
     await fc.assert(
       fc.property(place, instant, offset, (coords: LatLng, now, fraction) => {
         const snapshot = buildAndroidSnapshot(coords, DEFAULT_SETTINGS, 'Ort', now);
         const t = now + Math.floor(fraction * (snapshot.validUntilMs - now));
-        const next = selectEntry(snapshot, t)?.payload.nextAtMs;
-        // The one tolerated second is the timeline's own boundary epsilon: an entry begins
-        // 1 s after its prayer, so for that second the prayer is still the one named.
-        if (next != null) expect(next).toBeGreaterThanOrEqual(t - 1000);
+        const payload = selectEntry(snapshot, t)?.payload;
+        for (const at of [payload?.nextAtMs, payload?.hero?.atMs]) if (at != null) expect(at).toBeGreaterThan(t);
       }),
       { numRuns: 120 },
     );
@@ -43,15 +41,10 @@ describe('the entry the Android widget shows', () => {
       fc.property(place, instant, offset, (coords: LatLng, now, fraction) => {
         const snapshot = buildAndroidSnapshot(coords, DEFAULT_SETTINGS, 'Ort', now);
         const t = now + Math.floor(fraction * (snapshot.validUntilMs - now));
-        const shown = selectEntry(snapshot, t)?.payload;
+        const shown = selectEntry(snapshot, t)!.payload;
         const direct = buildPayloadAt(coords, DEFAULT_SETTINGS, t, 'Ort');
-        // Inside the 1 s after a prayer the snapshot still names it (see above) while a
-        // payload built AT that instant has already moved on — so that second is skipped,
-        // which is exactly the case where the named prayer is no longer ahead of `t`.
-        if (shown && shown.nextAtMs !== null && shown.nextAtMs >= t) {
-          expect(shown.nextArabic).toBe(direct.nextArabic);
-          expect(shown.nextTime).toBe(direct.nextTime);
-          expect(shown.rows).toEqual(direct.rows);
+        for (const field of ['hero', 'rows', 'note', 'nextArabic', 'nextTime', 'maghribToday', 'tomorrowFajr'] as const) {
+          expect(shown[field]).toEqual(direct[field]);
         }
       }),
       { numRuns: 120 },

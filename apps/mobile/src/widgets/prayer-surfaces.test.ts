@@ -22,7 +22,7 @@ jest.mock('@expo/ui/jetpack-compose/modifiers', () => ({}));
 const components = ['ProgressView', 'Link', 'Text', 'VStack', 'HStack', 'Spacer', 'Divider', 'ZStack', 'AccessoryWidgetBackground', 'Column',
   'Circle', 'Rectangle', 'RoundedRectangle'];
 const modifiers = ['progressViewStyle', 'accessibilityElement', 'accessibilityLabel', 'background', 'cornerRadius', 'frame', 'offset', 'rotationEffect',
-  'containerBackground', 'environment', 'font', 'foregroundStyle', 'kerning',
+  'containerBackground', 'dynamicTypeSize', 'environment', 'font', 'foregroundStyle', 'kerning',
   'lineLimit', 'minimumScaleFactor', 'monospacedDigit', 'multilineTextAlignment', 'padding', 'paddingAll',
   'truncationMode', 'widgetURL'];
 type Node = { type: string; props: Record<string, unknown> };
@@ -47,8 +47,15 @@ function nodes(root: unknown): Node[] {
 function texts(root: unknown): string[] {
   return nodes(root).filter(n => n.type === 'Text').map(n => [n.props.children].flat().join(''));
 }
-const payload = buildPayloadAt({ latitude: 59.3293, longitude: 18.0686 }, DEFAULT_SETTINGS,
-  Date.parse('2026-10-17T10:00:00Z'), 'Stockholm');
+const STOCKHOLM = { latitude: 59.3293, longitude: 18.0686 };
+const FAMILIES = ['systemSmall', 'systemMedium', 'systemLarge', 'accessoryInline', 'accessoryCircular', 'accessoryRectangular'];
+const payload = buildPayloadAt(STOCKHOLM, DEFAULT_SETTINGS, Date.parse('2026-10-17T10:00:00Z'), 'Stockholm');
+const hero = payload.hero!;
+/** Stockholm, 23 December 2026: Fajr 06:11, sunrise 08:37, 11:52, 12:47, 14:56, 17:23. */
+const december = (clock: string) =>
+  buildPayloadAt(STOCKHOLM, DEFAULT_SETTINGS, Date.parse(`2026-12-23T${clock}:00+01:00`), 'Stockholm');
+const spoken = (root: unknown) => nodes(root).flatMap(n => (n.props.modifiers ?? []) as { modifier: string; args: unknown[] }[])
+  .filter(m => m.modifier === 'accessibilityLabel').map(m => m.args[0]);
 const activity: PrayerActivityProps = {
   nextKey: 'isha', nextArabic: 'ʿIshāʾ', nextSwedish: 'Nattbönen', nextTime: '19:30',
   nextAtMs: Date.parse('2026-10-17T17:30:00Z'), startedAtMs: Date.parse('2026-10-17T16:30:00Z'),
@@ -69,26 +76,78 @@ describe('serialized prayer surface layouts', () => {
     },
   );
   it('identifies tomorrow in the inline text and circular spoken time', () => {
-    const next = { ...payload, nextArabic: 'Fajr', nextTime: '04:50', nextIsTomorrow: true };
-    const inline = (nextIsTomorrow: boolean) => texts(render(PrayerTimesWidget,
-      { ...next, nextIsTomorrow }, { widgetFamily: 'accessoryInline' }));
-    expect(inline(true)).toEqual(['Fajr i morgon 04:50']);
-    expect(inline(false)).toEqual(['Fajr 04:50']);
-    const circle = render(PrayerTimesWidget, next, { widgetFamily: 'accessoryCircular' });
-    expect(texts(circle)).toEqual(['Fajr', '04:50']);
-    expect(nodes(circle).find(n => n.type === 'VStack')?.props.modifiers).toContainEqual({
-      modifier: 'accessibilityLabel', args: ['Fajr i morgon klockan 04:50'],
-    });
+    const inline = (clock: string) => texts(render(PrayerTimesWidget, december(clock), { widgetFamily: 'accessoryInline' }));
+    expect(inline('17:40')).toEqual(['Fajr i morgon 06:11']);
+    expect(inline('05:30')).toEqual(['Fajr 06:11']);
+    const circle = render(PrayerTimesWidget, december('17:40'), { widgetFamily: 'accessoryCircular' });
+    expect(texts(circle)).toEqual(['Fajr', '06:11']);
+    expect(spoken(circle)).toEqual(['Fajr i morgon klockan 06:11']);
+  });
+
+  // The Lock Screen used to say »Ẓuhr 11:52« while the Home Screen said »Fajr slutar 08:37«.
+  it.each(FAMILIES)('leads with the end of Fajr, then Ẓuhr, in %s', widgetFamily => {
+    const shown = (clock: string) => {
+      const tree = render(PrayerTimesWidget, december(clock), { widgetFamily });
+      return [...texts(tree), ...spoken(tree)].join(' ');
+    };
+    expect(shown('06:30')).toMatch(/Fajr slutar +(klockan )?08:37/);
+    expect(shown('09:00')).toMatch(/Ẓuhr +(klockan )?11:52/);
+  });
+  it.each(FAMILIES)('says that a prayer has just begun in %s, without a countdown', widgetFamily => {
+    const tree = render(PrayerTimesWidget, december('14:57'), { widgetFamily });
+    const all = [...texts(tree), ...spoken(tree)].join(' ');
+    expect(all).toMatch(/Dags för +Maghrib/);
+    expect(all).toContain('14:56');
+    expect(nodes(tree).some(n => n.props.countsDown)).toBe(false);
+    if (!['accessoryInline', 'accessoryCircular'].includes(widgetFamily)) expect(texts(tree)).toContain('Därefter ʿIshāʾ 17:23');
+  });
+  it('gives the Lock Screen rectangle at most three lines', () => {
+    const lines = (clock: string) => texts(render(PrayerTimesWidget, december(clock), { widgetFamily: 'accessoryRectangular' }))
+      .filter(line => line);
+    expect(lines('09:00')).toEqual(['Ẓuhr  11:52', 'om', 'Därefter ʿAṣr 12:47']);
+    expect(lines('06:30')).toEqual(['Fajr slutar  08:37', 'om', 'Därefter Ẓuhr 11:52']);
+    expect(lines('14:57')).toEqual(['Dags för', 'Maghrib  14:56', 'Därefter ʿIshāʾ 17:23']);
+    expect(lines('17:40')).toEqual(['I morgon', 'Fajr  06:11', 'om']);
+  });
+  it('fits all five times in the Lock Screen rectangle when asked to', () => {
+    const env = { widgetFamily: 'accessoryRectangular', configuration: { detail: 'times' } };
+    const today = render(PrayerTimesWidget, december('09:00'), env);
+    expect(texts(today)).toEqual(['Fajr', '06:11', 'Ẓuhr', '11:52', 'ʿAṣr', '12:47', 'Maghrib', '14:56', 'ʿIshāʾ', '17:23']);
+    expect(texts(render(PrayerTimesWidget, december('17:40'), env)).at(-1)).toBe('i morgon');
+    // Nothing stored yet: the same prompt as the other rectangle.
+    expect(texts(render(PrayerTimesWidget, null, env))).toEqual(['Bönetider', 'Öppna appen']);
+  });
+  it.each(FAMILIES)('still reads a schedule stored before the update in %s', widgetFamily => {
+    const { hero: _, note: __, maghribToday: ___, settles: ____, ...old } = december('09:00');
+    const tree = render(PrayerTimesWidget, old, { widgetFamily });
+    expect([...texts(tree), ...spoken(tree)].join(' ')).toMatch(/Ẓuhr +(klockan )?11:52/);
+    const evening = render(PrayerTimesWidget, { ...old, nextArabic: 'Fajr', nextTime: '06:11', nextIsTomorrow: true }, { widgetFamily });
+    expect([...texts(evening), ...spoken(evening)].join(' ')).toMatch(/i morgon/i);
+  });
+  it('asks for the app after a change of time zone', () => {
+    const zone = { status: 'zone', rows: [], theme: 'system' };
+    expect(texts(render(PrayerTimesWidget, zone, { widgetFamily: 'systemMedium' }))).toContain('Ny tidszon. Öppna appen för rätt tider.');
+    expect(texts(render(PrayerTimesWidget, zone, { widgetFamily: 'accessoryRectangular' }))).toEqual(['Ny tidszon', 'Öppna appen']);
+    expect(texts(render(PrayerTimesWidget, zone, { widgetFamily: 'accessoryInline' })).join()).toContain('Öppna appen');
+  });
+  it('is light on dark in StandBy even with the light theme, and drops what is not news', () => {
+    const env = { widgetFamily: 'systemSmall', colorScheme: 'light', showsContainerBackground: false };
+    const tree = render(PrayerTimesWidget, { ...payload, theme: 'light' }, env);
+    const colours = nodes(tree).flatMap(n => (n.props.modifiers ?? []) as { modifier: string; args: unknown[] }[])
+      .filter(m => m.modifier === 'foregroundStyle').map(m => m.args[0]);
+    expect(new Set(colours)).toEqual(new Set(['#fff5e3', '#ffda92']));
+    expect(nodes(tree).some(n => n.type === 'Circle')).toBe(false);
+    expect(texts(tree)).not.toContain('Stockholm');
   });
   it.each([{ isLuminanceReduced: true }, { levelOfDetail: 'simplified' }])(
     'keeps the fixed time without a ticking second line in %o', env => {
       const tree = render(PrayerTimesWidget, { ...payload, showSeconds: true }, { widgetFamily: 'accessoryRectangular', ...env });
-      expect(texts(tree)).toContain(`${payload.nextArabic}  ${payload.nextTime}`);
+      expect(texts(tree)).toContain(`${hero.title}  ${hero.time}`);
       expect(texts(tree)).not.toContain('om');
       expect(nodes(tree).some(n => n.props.countsDown)).toBe(false);
     });
   it('omits unavailable polar times without prompting a redundant reload', () => {
-    const polar = { ...payload, nextArabic: '', nextTime: '–', nextAtMs: null, tomorrowFajr: '–',
+    const polar = { ...payload, hero: undefined, nextArabic: '', nextTime: '–', nextAtMs: null, tomorrowFajr: undefined,
       rows: payload.rows.map(row => ({ ...row, isNext: false, time: row.isMarker ? '–' : row.time })) };
     const large = texts(render(PrayerTimesWidget, polar, { widgetFamily: 'systemLarge' })).join(' ');
     expect(large).not.toContain('Soluppgång');
@@ -106,15 +165,13 @@ describe('serialized prayer surface layouts', () => {
   });
   it('shows only the next prayer and time in an iOS simplified medium widget', () => {
     const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'systemMedium', levelOfDetail: 'simplified' });
-    expect(texts(tree)).toContain(payload.nextArabic);
-    expect(texts(tree)).toContain(payload.nextTime);
-    expect(texts(tree)).not.toContain('Stockholm');
-    expect(texts(tree)).not.toContain(payload.nextSwedish);
-    expect(texts(tree)).toHaveLength(3);
+    expect(texts(tree)).toEqual([hero.title, hero.time]);
+    expect(texts(render(PrayerTimesWidget, december('17:40'), { widgetFamily: 'systemMedium', levelOfDetail: 'simplified' })))
+      .toEqual(['I morgon', 'Fajr', '06:11']);
   });
   it('draws the solar horizon and five prayers in the medium widget', () => {
     const tree = render(PrayerTimesWidget, payload, { widgetFamily: 'systemMedium' });
-    for (const row of payload.rows.filter(row => !row.isMarker)) expect(texts(tree)).toContain(row.isNext ? '• ' + row.arabic : row.arabic);
+    for (const row of payload.rows.filter(row => !row.isMarker)) expect(texts(tree)).toContain(row.arabic);
     expect(texts(tree)).not.toContain('Shurūq');
     expect(nodes(tree).filter(node => node.type === 'Circle')).toHaveLength(2);
   });
@@ -152,11 +209,10 @@ describe('serialized prayer surface layouts', () => {
     const location = 'Södra Sandby och Sularps samhälle';
     const tree = render(PrayerTimesWidget, { ...payload, location }, { widgetFamily: 'systemMedium' });
     expect(texts(tree)).toContain(location);
-    expect(texts(tree)).not.toContain(payload.nextSwedish);
     expect(texts(tree)).toContain(payload.hijri);
     const footer = nodes(tree).find(node => node.props.children === location)!;
     expect(footer.props.modifiers).toEqual(expect.arrayContaining([
-      { modifier: 'font', args: [{ size: 11 }] },
+      { modifier: 'font', args: [{ textStyle: 'caption2' }] },
       { modifier: 'lineLimit', args: [1] },
       { modifier: 'truncationMode', args: ['tail'] },
     ]));
@@ -168,39 +224,53 @@ describe('serialized prayer surface layouts', () => {
       expect(texts(tree).join(' ')).toContain(payload.nextTime);
     },
   );
-  it('shows the Fajr deadline in a promoted widget and keeps Ẓuhr next in the schedule', () => {
-    const dawn = buildPayloadAt({ latitude: 59.3293, longitude: 18.0686 }, DEFAULT_SETTINGS,
-      Date.parse('2026-03-20T04:30:00Z'), 'Stockholm');
-    expect(dawn.nextKey).toBe('dhuhr');
-    expect(dawn.fajrEndMs).toBeDefined();
+  it('counts down to the end of Fajr and keeps Ẓuhr next in the schedule', () => {
+    const dawn = december('06:30');
     const tree = render(PrayerTimesWidget, dawn, { widgetFamily: 'systemMedium' });
-    expect(texts(tree)).toContain(`Fajr slutar  ${dawn.fajrEndTime}`);
-    expect(texts(tree)).toContain('• Ẓuhr');
+    expect(texts(tree)).toContain('Fajr slutar  08:37');
+    expect(spoken(tree)).toEqual(expect.arrayContaining(['Fajr, pågående bön, klockan 06:11', 'Ẓuhr, nästa bön, klockan 11:52']));
     expect(nodes(tree).find(n => n.props.countsDown)?.props.timerInterval)
-      .toMatchObject({ upper: new Date(dawn.fajrEndMs!) });
-    expect(tree.props.modifiers).toContainEqual({ modifier: 'widgetURL', args: ['islamse:///widget/prayer-times'] });
+      .toMatchObject({ upper: new Date(dawn.hero!.atMs!) });
+    // The same time twice on one widget says nothing the second time.
+    expect(texts(render(PrayerTimesWidget, dawn, { widgetFamily: 'systemLarge' })).join(' ')).not.toContain('Soluppgång 08:37');
   });
 
-  it('keeps the small heading for day changes only during normal prayer times', () => {
+  it('labels only what is out of the ordinary', () => {
     const small = { widgetFamily: 'systemSmall' };
-    const today = { ...payload, nextIsTomorrow: false };
-    expect(texts(render(PrayerTimesWidget, today, small))).not.toContain('Nästa bön');
-    expect(texts(render(PrayerTimesWidget, { ...today, nextIsTomorrow: true }, small))).toContain('I morgon');
+    expect(texts(render(PrayerTimesWidget, december('09:00'), small))).toEqual(['Ẓuhr', '11:52', 'om', '', 'Stockholm']);
+    expect(texts(render(PrayerTimesWidget, december('17:40'), small))[0]).toBe('I morgon');
   });
-  it('keeps tomorrow and sunrise explicit with quiet sentence-case headings', () => {
-    const tomorrow = render(PrayerTimesWidget, { ...payload, nextIsTomorrow: true }, { widgetFamily: 'systemMedium' });
-    expect(texts(tomorrow)).toContain('I morgon');
-    const sunrise = { ...payload, nextIsTomorrow: false,
-      rows: payload.rows.map(row => ({ ...row, isNext: row.isMarker })) };
-    expect(texts(render(PrayerTimesWidget, sunrise, { widgetFamily: 'systemSmall' }))).toContain('Fajr slutar');
+  it('shows tomorrow’s table under »I morgon« after ʿIshāʾ', () => {
+    const tree = render(PrayerTimesWidget, december('17:40'), { widgetFamily: 'systemLarge' });
+    expect(texts(tree)).toContain('I morgon');
+    expect(texts(tree)).toContain('12:48');
+    expect(texts(tree)).not.toContain('12:47');
+    expect(texts(tree)).toContain('Soluppgång 08:38');
+    expect(texts(tree)).not.toContain('Fajr i morgon');
   });
-  it.each(['systemMedium', 'systemLarge'])('opens each resolved prayer on its own date in %s', widgetFamily => {
-    const links = (data: unknown) => nodes(render(PrayerTimesWidget, data, { widgetFamily }))
-      .filter(n => n.type === 'Link' && String(n.props.destination).includes('?preview=')).map(n => n.props.destination);
-    expect(links(payload)).toEqual(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']
-      .map(key => `islamse:///widget/prayer-times?preview=2026-10-17/${key}`));
-    expect(links({ ...payload, prayerDate: undefined })).toEqual([]);
-    expect(links({ ...payload, rows: payload.rows.map(row => ({ ...row, time: '–' })) })).toEqual([]);
+  it('gives the note about midnight the place of the date', () => {
+    const kiruna = buildPayloadAt({ latitude: 67.86, longitude: 20.23 }, DEFAULT_SETTINGS,
+      Date.parse('2026-06-02T12:00:00+02:00'), 'Kiruna');
+    for (const detail of ['automatic', 'times']) {
+      const shown = texts(render(PrayerTimesWidget, kiruna, { widgetFamily: 'systemMedium', configuration: { detail } }));
+      expect(shown).toContain('Maghrib efter midnatt');
+      expect(shown).not.toContain(kiruna.hijri);
+    }
+  });
+  // Taps on single times have opened the live timetable since 13 December. Five links to one
+  // place are five stops for VoiceOver and nothing else.
+  it.each(['systemMedium', 'systemLarge'])('makes each prayer one spoken phrase and no link in %s', widgetFamily => {
+    const tree = render(PrayerTimesWidget, december('12:30'), { widgetFamily });
+    expect(spoken(tree)).toEqual(expect.arrayContaining(['Fajr, klockan 06:11', 'Ẓuhr, pågående bön, klockan 11:52',
+      'ʿAṣr, nästa bön, klockan 12:47', 'Maghrib, klockan 14:56', 'ʿIshāʾ, klockan 17:23']));
+    const links = nodes(tree).filter(n => n.type === 'Link').map(n => String(n.props.destination));
+    expect(links.every(link => link.includes('?shortcut='))).toBe(true);
+    expect(links).toHaveLength(widgetFamily === 'systemLarge' ? 3 : 1);
+  });
+  it('follows the reader’s text size within what each frame has room for', () => {
+    const cap = (widgetFamily: string) => (render(PrayerTimesWidget, payload, { widgetFamily }).props.modifiers as
+      { modifier: string; args: { max: string }[] }[]).find(m => m.modifier === 'dynamicTypeSize')?.args[0]?.max;
+    expect(FAMILIES.map(cap)).toEqual(['xxLarge', 'xLarge', 'xxLarge', undefined, 'xLarge', 'xLarge']);
   });
 
   it.each(['systemSmall', 'systemMedium', 'systemLarge'])(
@@ -213,10 +283,10 @@ describe('serialized prayer surface layouts', () => {
     },
   );
 
-  it('keeps the absolute time without ticking on the dimmed small widget', () => {
-    const tree = render(PrayerTimesWidget, { ...payload, showSeconds: true },
-      { widgetFamily: 'systemSmall', isLuminanceReduced: true });
-    expect(texts(tree)).toContain(payload.nextTime);
+  it.each(['systemSmall', 'systemMedium', 'systemLarge'])('keeps the absolute time without ticking when %s is dimmed', widgetFamily => {
+    const tree = render(PrayerTimesWidget, { ...payload, showSeconds: true }, { widgetFamily, isLuminanceReduced: true });
+    expect(texts(tree).join(' ')).toContain(hero.time);
+    expect(texts(tree)).not.toContain('om');
     expect(nodes(tree).some(node => node.props.countsDown)).toBe(false);
   });
 
@@ -232,7 +302,7 @@ describe('serialized prayer surface layouts', () => {
       const tree = render(PrayerTimesWidget, payload, { widgetFamily });
       const links = nodes(tree).flatMap(node => (node.props.modifiers ?? []) as { modifier: string; args: unknown[] }[])
         .filter(modifier => modifier.modifier === 'widgetURL');
-      expect(links).toEqual([{ modifier: 'widgetURL', args: ['islamse:///widget/prayer-times?preview=2026-10-17/' + payload.nextKey] }]);
+      expect(links).toEqual([{ modifier: 'widgetURL', args: ['islamse:///widget/prayer-times'] }]);
     },
   );
   it('keeps shortcuts independent of the selected secondary information', () => {
@@ -335,8 +405,8 @@ describe('serialized prayer surface layouts', () => {
   });
   it('renders both Android notification sizes with a fixed time, not stale remaining minutes', () => {
     const tree = render(PrayerOngoingNotification, activity, { colorScheme: 'dark' });
-    expect(texts(tree.collapsed)[0]).toContain('19:30');
-    expect(texts(tree.expanded).join(' ')).toContain('Därefter Fajr 05:30');
+    expect(texts(tree.collapsed)).toEqual(['ʿIshāʾ 19:30']);
+    expect(texts(tree.expanded)).toEqual(['ʿIshāʾ 19:30', 'Därefter Fajr 05:30']);
     expect(nodes(tree).every(n => ['Text', 'Column'].includes(n.type))).toBe(true);
   });
 });

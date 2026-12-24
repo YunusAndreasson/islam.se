@@ -28,7 +28,7 @@ afterEach(() => { Object.defineProperty(Platform, 'OS', original); });
 it('offers manual placement when the launcher cannot pin', async () => {
   jest.mocked(supportsWidgetPin).mockResolvedValue(false);
   await show();
-  expect(screen.getByText(/dra den till startskärmen/)).toBeTruthy();
+  expect(screen.getByText(/dra Bönetider till startskärmen/)).toBeTruthy();
   expect(requestWidgetPin).not.toHaveBeenCalled();
 });
 it('keeps the manual instructions available when a supported launcher rejects the request', async () => {
@@ -36,7 +36,7 @@ it('keeps the manual instructions available when a supported launcher rejects th
   jest.mocked(requestWidgetPin).mockResolvedValue('failed');
   await show();
   await fireEvent.press(screen.getByText('Lägg till widget'));
-  expect(screen.getByText(/dra den till startskärmen/)).toBeTruthy();
+  expect(screen.getByText(/dra Bönetider till startskärmen/)).toBeTruthy();
   expect(close).not.toHaveBeenCalled();
 });
 // A launcher accepting the request starts a confirmation dialog. Only a bound
@@ -67,7 +67,7 @@ it('keeps the decorative photo separate from the spoken prayer preview', async (
   jest.mocked(supportsWidgetPin).mockResolvedValue(false);
   await show();
   expect(screen.getByTestId('widget-preview-photo', { includeHiddenElements: true }).props.accessible).toBe(false);
-  expect(screen.getByLabelText(/Bönetider för/)).toBeTruthy();
+  expect(screen.getByLabelText(/Widgeten visar bönetider för/)).toBeTruthy();
 });
 
 // On Android, percentage sizes inside the padded preview stopped at the content
@@ -86,12 +86,24 @@ it('fills the rounded photo frame independently of the card padding', async () =
   expect(frame.padding ?? 0).toBe(0);
 });
 
-// After Isha the hero and the list used different Fajr times without naming either day.
-it('identifies tomorrow’s next prayer beside today’s timetable after Isha', async () => {
+// After ʿIshāʾ the list held five times that had all passed.
+it('shows tomorrow’s times under tomorrow’s Fajr after ʿIshāʾ', async () => {
   await show(Date.parse('2026-11-23T23:00:00+01:00'));
-  expect(screen.getByText('Nästa bön i morgon', { includeHiddenElements: true })).toBeTruthy();
-  expect(screen.getByText('I dag', { includeHiddenElements: true })).toBeTruthy();
-  expect(screen.getByLabelText(/nästa bön i morgon Fajr.*Bönetider för i dag/i)).toBeTruthy();
+  expect(screen.getByText('I morgon', { includeHiddenElements: true })).toBeTruthy();
+  expect(screen.queryByText('I dag', { includeHiddenElements: true })).toBeNull();
+  expect(screen.getByLabelText(/I morgon Fajr \d\d:\d\d\. om \d+ tim/)).toBeTruthy();
+});
+
+it.each(['Liten', 'Mellan', 'Stor'])('says that Fajr is ending in size %s, like the widget itself', async size => {
+  await show(Date.parse('2026-11-23T07:00:00+01:00'));
+  await fireEvent.press(screen.getByText(size));
+  expect(screen.getByLabelText(/Fajr slutar \d\d:\d\d/)).toBeTruthy();
+});
+
+// Those taps have opened the live timetable since 13 December.
+it('does not promise that a tap on a prayer shows it on the map', async () => {
+  await show();
+  expect(screen.queryByText(/Tryck på en bönetid/)).toBeNull();
 });
 
 it('previews different sizes and moments without requesting placement', async () => {
@@ -106,10 +118,10 @@ it('previews different sizes and moments without requesting placement', async ()
   expect(requestWidgetPin).not.toHaveBeenCalled();
 });
 
-it('omits the generic heading in the small preview and keeps the overnight date cue', async () => {
+it('labels only what is out of the ordinary in the small preview', async () => {
   await show(Date.parse('2026-11-23T23:00:00+01:00'));
   await fireEvent.press(screen.getByText('Liten'));
   expect(screen.getByText('I morgon', { includeHiddenElements: true })).toBeTruthy();
   await fireEvent.press(screen.getByText('Mitt på dagen'));
-  expect(screen.queryByText(/Nästa bön|I morgon/, { includeHiddenElements: true })).toBeNull();
+  expect(screen.queryByText(/Nästa bön|I morgon|I dag/, { includeHiddenElements: true })).toBeNull();
 });

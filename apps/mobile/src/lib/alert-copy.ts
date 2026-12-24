@@ -7,6 +7,9 @@ import { formatTime, PRAYER_LABELS, type PrayerKey } from './prayer-times';
 /** Increase when the notification text contract changes, including changes to formatting. */
 export const NOTIFICATION_TEXT_VERSION: number = 1;
 
+/** What precedes a prayer's name the moment it begins. The widget sets it on a line of its own. */
+export const ARRIVAL_LABEL = 'Dags för';
+
 /**
  * Title + body for one alert. Extracted as a pure function so the Swedish copy contract
  * is testable without running the scheduler. NBSP (fast mellanslag) between the numeral
@@ -27,7 +30,7 @@ export function alertContent(
   return {
     // Lead with the glanceable answer in the bold title — which prayer, how soon — and
     // demote the exact clock time to the lighter body as the durable fact.
-    title: lead > 0 ? `${label} om ${lead} min` : `Dags för ${label}`,
+    title: lead > 0 ? `${label} om ${lead} min` : `${ARRIVAL_LABEL} ${label}`,
     body: `Klockan ${formatTime(at)}`,
   };
 }

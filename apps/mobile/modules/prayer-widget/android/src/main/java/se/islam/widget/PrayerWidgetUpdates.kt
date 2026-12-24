@@ -15,6 +15,11 @@ import java.time.ZoneId
 internal fun provider(context: Context) =
   ComponentName(context.packageName, "${context.packageName}.PrayerTimesWidgetProvider")
 
+/** What the headline counts down to; null when a prayer has just begun. A schedule stored by
+ *  1.3.34 or earlier has no headline, only the next prayer. */
+internal fun countdownTarget(payload: JSONObject): Long? =
+  (payload.optJSONObject("hero")?.optLong("atMs") ?: payload.optLong("nextAtMs")).takeIf { it > 0 }
+
 internal object PrayerWidgetUpdates {
   const val BOUNDARY = "se.islam.widget.PRAYER_BOUNDARY"
   private var observingConfiguration = false
@@ -54,6 +59,7 @@ internal object PrayerWidgetUpdates {
     val end = snapshot?.optLong("validUntilMs") ?: 0
     var current: JSONObject? = null
     var nextBoundary = end
+    var settles: Long? = null
     val entries = snapshot?.optJSONArray("entries")
     val status = when {
       json != null && (snapshot == null || entries == null) -> "error"
@@ -64,11 +70,17 @@ internal object PrayerWidgetUpdates {
         for (index in 0 until entries.length()) {
           val entry = entries.optJSONObject(index) ?: continue
           val from = entry.optLong("fromMs")
+          val payload = entry.optJSONObject("payload")
           if (from > now) {
+            // The end of »Dags för« waits for the screen. Look on for what may not wait.
+            if (payload?.optBoolean("settles") == true) {
+              if (settles == null) settles = from
+              continue
+            }
             nextBoundary = minOf(from, end)
             break
           }
-          current = entry.optJSONObject("payload")
+          current = payload
         }
         if (current == null) "clock" else null
       }
@@ -76,18 +88,17 @@ internal object PrayerWidgetUpdates {
 
     // Keep the prayer boundary independent of cosmetic redraws. These alarms
     // are shared across instances and only the prayer boundary wakes the device.
-    val change = current?.let {
-      WidgetCountdown.at(it.optLong("nextAtMs"), now, it.optString("nextKey") == "sunrise").changeMs
-    }
-    if (status == null && change != null && change > now && change < nextBoundary) {
+    // A redraw due while the phone slept arrives as its screen comes on.
+    val exact = android.os.Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
+    val target = current?.let(::countdownTarget)
+    val change = target?.let { WidgetCountdown.at(it, now).changeMs }
+    val redraw = listOfNotNull(change, settles).filter { it > now && it < nextBoundary }.minOrNull()
+    if (status == null && redraw != null) {
       try {
-        if (android.os.Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()) {
-          alarms.setExact(AlarmManager.RTC, change, precision)
-        } else {
-          alarms.set(AlarmManager.RTC, change, precision)
-        }
+        if (exact) alarms.setExact(AlarmManager.RTC, redraw, precision)
+        else alarms.set(AlarmManager.RTC, redraw, precision)
       } catch (_: SecurityException) {
-        alarms.set(AlarmManager.RTC, change, precision)
+        alarms.set(AlarmManager.RTC, redraw, precision)
       }
     }
 
@@ -97,7 +108,7 @@ internal object PrayerWidgetUpdates {
       alarms.cancel(boundary)
     } else {
       try {
-        if (android.os.Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()) {
+        if (exact) {
           alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextBoundary, boundary)
         } else {
           alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextBoundary, boundary)

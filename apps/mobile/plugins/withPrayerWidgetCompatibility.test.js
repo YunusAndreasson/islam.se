@@ -34,6 +34,10 @@ it('generates the same widget kind on both sides of the iOS 17 boundary', async 
     expect(bundle).toContain('PrayerRing(date: entry.date, props: entry.props)');
     expect(widget).toContain('PrayerRing(date: entry.date, props: entry.props)');
     expect(widget).toContain('PrayerTimesWidgetTimelineEntry.scheduled(');
+    expect(widget).toContain('policy: PrayerTimesWidgetTimelineEntry.policy(entries, now: Date())');
+    expect(widget).not.toContain('policy: .atEnd)');
+    // Both the widget and Siri refuse a schedule made for another time zone.
+    expect(widget.match(/enum PrayerZone/g)).toHaveLength(1);
     expect(widget).toContain('if family == .accessoryRectangular && sample != "seconds" { continue }');
     expect(widget).toContain('var relevance: TimelineEntryRelevance?');
     expect(widget).toContain('Circle().trim(');
@@ -45,6 +49,8 @@ it('generates the same widget kind on both sides of the iOS 17 boundary', async 
     expect(delegate).toContain(shared);
     expect(delegate).toContain('struct PrayerShortcuts: AppShortcutsProvider');
     expect(delegate).toContain('__expo_widgets_PrayerTimesWidget_timeline');
+    expect(delegate.match(/enum PrayerZone/g)).toHaveLength(1);
+    expect(delegate).toContain('props["maghribToday"]');
     expect(delegate).toContain('\\(\\.$target)');
     expect(delegate).not.toContain('\\\\(');
     const later = delegate + '// Other plugin';
