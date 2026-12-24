@@ -17,8 +17,9 @@ When there is a new claim about the world, or a source is now said to hold more 
 </how_to_check>
 
 <output>
-Return one JSON object: {"verdicts": [{"id", "verdict", "note"}]}, one entry for every change.
+Return one JSON object: {"verdicts": [{"id", "verdict", "note", "change"}]}, one entry for every change.
 
 - `verdict`: "holds"; "wrong" when a source you have read says otherwise; "unclear" when you could not find support for a claim that needs it.
-- `note`: in English. For "holds", "" or the source in a few words. Otherwise one or two sentences: what the text now says, what the source says, and the smallest change that would make it right.
+- `note`: in English. For "holds", "" or the source in a few words. Otherwise one or two sentences: what the text now says and what the source says. The editor has not seen the ids.
+- `change`: "" for "holds". Otherwise the smallest change that would make the passage right, with the new Swedish wording written out in »…«.
 </output>

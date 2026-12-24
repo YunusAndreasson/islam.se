@@ -862,13 +862,31 @@ const checkVersion: Step = async (db, job) => {
 		tools: RESEARCH_ALLOWED_TOOLS,
 		timeout: 20 * 60_000,
 	});
-	const known = new Set(changed.map((p) => p.id));
-	for (const v of answer.verdicts)
-		if (known.has(v.id))
+	const byId = new Map(changed.map((p) => [p.id, p]));
+	const questions = [...(essayOf(db, job).questions ?? [])];
+	db.transaction(() => {
+		for (const v of answer.verdicts) {
+			const patch = byId.get(v.id);
+			if (!patch) continue;
+			const doubt = v.verdict === "holds" ? "" : v.note || v.verdict;
 			db.update(patches)
-				.set({ checked: v.verdict === "holds" ? "holds" : v.note || v.verdict })
+				.set({ checked: doubt || "holds" })
 				.where(eq(patches.id, v.id))
 				.run();
+			if (!doubt) continue;
+			const quote = plainText(patch.replacement).text;
+			const there = quote && locate(version.body, { quote, prefix: "", suffix: "" });
+			questions.push({
+				id: Math.max(0, ...questions.map((q) => q.id)) + 1,
+				question: doubt,
+				suggestion: v.change || "Go back to the earlier wording.",
+				kind: "fact",
+				quote: there ? quote : "",
+				answer: null,
+			});
+		}
+		setEssay(db, essay.id, { questions });
+	});
 	runChecks(db, version.id);
 };
 

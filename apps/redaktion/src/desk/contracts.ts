@@ -233,6 +233,8 @@ export const ChangedClaims = z.object({
 			id: z.number().int(),
 			verdict: z.enum(["holds", "wrong", "unclear"]),
 			note: z.string(),
+			/** The smallest change that would make it right, or "". */
+			change: z.string(),
 		}),
 	),
 });
