@@ -48,6 +48,8 @@ When <brief_before> and <evidence> are supplied, research and fact-check are fin
 - The best finds are the material that must be in the essay. Say what each one is for.
 - A weak spot becomes a requirement when the essay would be untrue without it, and is left out when the essay never comes near it.
 - Requirements from the editor's earlier comments stay, word for word, unless the last answer changes them.
+- <evidence> is a summary. The author also has the full research, with editions and page numbers, so a reference that is missing here is not missing there. Do not write that it is.
+- Keep `requirements` to what would make the essay wrong or go against the editor. A caution that belongs to one passage stands with that passage in `angle`. An author with twenty prohibitions writes a text full of reservations.
 </after_the_evidence>
 
 <honesty>
