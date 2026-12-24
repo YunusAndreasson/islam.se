@@ -12,7 +12,7 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 import { type Db, dataDir } from "../db/client.ts";
 import { checks, covers, essays, publications } from "../db/schema.ts";
 import { digest, essayById, latest, Refused } from "../desk/actions.ts";
-import { buildArticle, rawHtml, slugify } from "../desk/article.ts";
+import { buildArticle, rawHtml, sent, slugify } from "../desk/article.ts";
 import { stamp } from "../desk/queue.ts";
 
 /**
@@ -71,7 +71,7 @@ export function requestPublish(
 	});
 	const row = db
 		.insert(publications)
-		.values({ essayId, versionId: version.id, request: slug })
+		.values({ essayId, versionId: version.id, request: sent({ ...essay, slug }) })
 		.returning()
 		.get();
 	const folder = join(outbox(), String(row.id));

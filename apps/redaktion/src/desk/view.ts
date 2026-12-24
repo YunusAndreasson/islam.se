@@ -21,7 +21,7 @@ import {
 	versions,
 } from "../db/schema.ts";
 import { digest, essayById, latest } from "./actions.ts";
-import { minutes, slugify } from "./article.ts";
+import { minutes, sent, slugify } from "./article.ts";
 import { ranked } from "./board.ts";
 import { repeatRate, sourcesOf } from "./lessons.ts";
 import { renderEssay } from "./render.ts";
@@ -245,6 +245,13 @@ export function essayView(db: Db, id: number) {
 		.all()
 		.filter((p) => p.versionId === version?.id);
 	const strip = ({ embedding: _, ...c }: (typeof ownCases)[number]) => c;
+	const publication = db
+		.select()
+		.from(publications)
+		.where(eq(publications.essayId, id))
+		.orderBy(desc(publications.id))
+		.limit(1)
+		.get();
 	return {
 		id,
 		title: essay.workingTitle,
@@ -342,14 +349,12 @@ export function essayView(db: Db, id: number) {
 		covers: db.select().from(covers).where(eq(covers.essayId, id)).orderBy(desc(covers.id)).all(),
 		coverId: essay.coverId,
 		checks: version ? db.select().from(checks).where(eq(checks.versionId, version.id)).all() : [],
-		publication:
-			db
-				.select()
-				.from(publications)
-				.where(eq(publications.essayId, id))
-				.orderBy(desc(publications.id))
-				.limit(1)
-				.get() ?? null,
+		publication: publication ?? null,
+		/** What is live is what is on the page. */
+		asPublished:
+			publication?.status === "live" &&
+			publication.versionId === version?.id &&
+			publication.request === sent(essay),
 	};
 }
 

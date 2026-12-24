@@ -24,6 +24,10 @@ export interface ArticleParts {
 	imageCaption: string;
 }
 
+/** What went out besides the text, as one line: it tells whether anything has changed since. */
+export const sent = (e: { slug: string | null; category: string | null; coverId: number | null }) =>
+	[e.slug, e.category, e.coverId].join(" ");
+
 /** Running words as ArticlePublisher counts them: no notes, fences, marks or link addresses. */
 function countWords(body: string): number {
 	return (

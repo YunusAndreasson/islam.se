@@ -737,9 +737,18 @@ export function Publish({ essay }: Props) {
 					{essay.publication.message}
 				</p>
 			)}
+			{out && (
+				<p>
+					<a href={`https://islam.se/${essay.slug}/`}>islam.se/{essay.slug}</a>
+					{essay.asPublished && !changed
+						? " is live, as you see it here."
+						: " has an earlier version."}
+				</p>
+			)}
 			<button
 				type="button"
 				className="do"
+				hidden={essay.asPublished && !changed}
 				disabled={busy || changed || essay.state === "publishing"}
 				onClick={() =>
 					run(() =>
