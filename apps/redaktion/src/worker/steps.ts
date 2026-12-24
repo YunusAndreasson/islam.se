@@ -35,6 +35,7 @@ import {
 	AngleRound,
 	Assignment,
 	ChangedClaims,
+	ColdReading,
 	CoverPlan,
 	type EssayType,
 	EvidencePage,
@@ -585,6 +586,16 @@ const writeEssay: Step = async (db, job) => {
 	setEssay(db, essay.id, { state: "reading", workingTitle: last.title });
 };
 
+const withoutNotes = (body: string) =>
+	body
+		.replace(/^\[\^[^\]]+\]:.*(?:\n[ \t]+.*)*\n?/gm, "")
+		.replace(/\[\^[^\]]+\]/g, "")
+		.trim();
+const describeReading = (r: ColdReading) =>
+	[...r.weak.map((w, i) => `${i + 1}. »${w.quote}«\n   ${w.wrong}`), `Bäst: »${r.best}«`].join(
+		"\n",
+	);
+
 /**
  * What the reviewer could not settle is looked up here, so that the owner meets a finished
  * text and only the questions that are the owner's to answer.
@@ -596,16 +607,25 @@ async function lastLook(
 	version: typeof versions.$inferSelect,
 ): Promise<void> {
 	const open = readRunText(essay, "open-issues.md");
-	if (!open) {
-		setEssay(db, essay.id, { questions: [] });
-		return;
-	}
-	note(db, job.id, "Settling what the reviewer left open", "Sources are opened again");
+	note(db, job.id, "Two cold readings", "By Claude and Astra, who see only the text");
+	const cold = {
+		what: "The cold reading",
+		prompt: "kall.md",
+		inputs: {
+			essä: `# ${version.title}\n\n${version.description}\n\n${withoutNotes(version.body)}`,
+		},
+		schema: ColdReading,
+		effort: "high" as const,
+	};
+	const [first, second] = await Promise.all([askAstra(cold), askClaude(cold)]);
+	note(db, job.id, "Settling what was left open", "Sources are opened again");
 	const answer = await askClaude({
 		what: "The last look",
 		prompt: "sista.md",
 		inputs: {
-			open_list: open,
+			open_list: open ?? undefined,
+			first_reader: describeReading(first),
+			second_reader: describeReading(second),
 			title: version.title,
 			description: version.description,
 			essay: version.body,

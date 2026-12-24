@@ -67,6 +67,8 @@ Läsare känner igen maskinskriven text på vanor i tanken mer än på enskilda 
 | »Har inte gått att hitta«, »ingen källa beskriver«, »nämns inte« om och om igen | Det som är känt. En lucka som läsaren skulle undra över sägs en gång, på det stället |
 | »Essän har visat«, »läsningen här är« | Själva saken |
 | Samma slutsats i tre avsnitt | Ett ställe |
+| En påhittad person som får bära resonemanget (»en annan son«, »han är ett tänkt fall«) | En människa ur källorna, eller »den som …« om saken gäller vem som helst |
+| Ett lärt utlåtande till för en regel som redan är klar | Nästa steg, eller människan som regeln drabbar |
 </maskinens_vanor>
 
 <exempel>
@@ -106,7 +108,7 @@ Läran prövas inte om. En dom som de lärda är eniga om återges som en dom, o
 
 Svenska och västerländska författare hör hemma i en essä när de har en uppgift i den: en scen, ett argument, ett eget svar på frågan. Ett enstaka citat för balansens skull stryks.
 
-En hänvisning till en tidigare essä skrivs som <house_rules> säger och får högst en mening, på det ställe där den ger resonemanget nästa steg.
+En hänvisning till en tidigare essä skrivs som <house_rules> säger och får högst en mening, på ett ställe där läsaren kan ha nytta av att läsa vidare. Den står aldrig i stycket med essäns bärande tanke, för där bryter den koncentrationen.
 </vad_essan_far_gora>
 
 <kallor>

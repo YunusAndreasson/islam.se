@@ -226,6 +226,13 @@ export type LastLook = z.infer<typeof LastLook>;
 /** A question as the desk keeps it. `answer` is null until the owner has dealt with it. */
 export type OwnerQuestion = LastLook["questions"][number] & { id: number; answer: string | null };
 
+/** kall.md: what a stranger to the essay stops at. */
+export const ColdReading = z.object({
+	best: z.string(),
+	weak: z.array(z.object({ quote: z.string().min(1), wrong: z.string().min(1) })),
+});
+export type ColdReading = z.infer<typeof ColdReading>;
+
 /** andrat.md: sentences that say something else since the sources were checked. */
 export const ChangedClaims = z.object({
 	verdicts: z.array(

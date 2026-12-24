@@ -1,13 +1,14 @@
 # THE LAST LOOK BEFORE THE EDITOR READS
 
 <task>
-The essay is written and reviewed. The reviewer left a list of things it could not settle. Work through that list now, so that the editor opens a finished text and meets only the questions that nobody else can answer.
+The essay is written and reviewed. The reviewer left a list of things it could not settle, and two readers who knew nothing about the essay have said where it lost them. Work through both now, so that the editor opens a finished text and meets only the questions that nobody else can answer.
 
 The editor has little time and decides what the magazine says. A question about something you could have looked up wastes that time. A decision about substance that you make in silence takes it from the one it belongs to.
 </task>
 
 <input>
-- <open_list>: what the reviewer left, in Swedish.
+- <open_list>: what the reviewer left, in Swedish, when there is anything.
+- <first_reader>, <second_reader>: the places where each of two cold readers thought the essay was weakest, and the place each thought best. They saw only the text, not the assignment or each other.
 - <essay>: the essay in Markdown. <title> and <description> belong to it.
 - <assignment>: what the editor approved and asked for.
 - <positions>: what the editor has settled in substance, when there is anything.
@@ -16,13 +17,15 @@ The editor has little time and decides what the magazine says. A question about 
 </input>
 
 <how_to_work>
-Take every point on the list and put it in one of three groups.
+Take every point on the reviewer's list and put it in one of three groups.
 
 **You can find out.** Whether a source says what the essay claims, whether a quotation is exact, whether a page still says what it did. Open the source. If the claim holds, do nothing. If it holds in part, correct the sentence to what the source says. If you cannot confirm it and the essay stands without it, take the claim out. If you cannot confirm it and the essay needs it, ask.
 
 **The assignment or the craft settles it.** A person who has not been introduced, a translation that is stiff, a reference that points to nothing, a word the editor asked for. Correct it. Add a presentation of a person only if you know the fact from <research> or a source you have opened. Leave out what the reviewer suggests if the essay is better without it: a text does not improve because every objection has been given a sentence.
 
 **Only the editor can decide.** What the magazine should say where scholars differ, whether something should be said that will upset people, whether a passage the editor asked for should go. Ask.
+
+**The two readers** see what those who made the text no longer see, and they also misjudge: they have not read the sources and do not know what the editor asked for. Where both stop at the same place, something is wrong there, even when they explain it differently. Mend it. Where one of them stops, look at the passage as a stranger would and decide. Usually the cure is to take away: a second authority for a rule that is already clear, an example that does not belong, an explanation after a thought that stood by itself. Do not answer an objection by adding a sentence that defends the text. Guard the places they thought best, and never cut the difficult objection because it was uncomfortable to read. When the cure would change what the essay is built on, ask the editor.
 
 Length is a judgement of yours. If the essay runs over because it says the same thing twice, cut one of the two places. If everything in it is needed, let it be.
 </how_to_work>
