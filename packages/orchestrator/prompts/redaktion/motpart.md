@@ -30,6 +30,14 @@ Judge on this material. A quotation or a figure counts as found when <research> 
 Where the claim touches a ruling, the opponent may say that the essay misreads the tradition. The remedy is always a truer account of what the scholars hold. It is never that the ruling should be given up.
 </the_opponent>
 
+<interview>
+The magazine's readers can find an argument anywhere. What they cannot find is someone who has seen the thing and been asked about it. The editor can record a conversation of fifteen minutes and add it as a source.
+
+`interview` proposes one such conversation when it would give this essay something that no document in <research> has: how a thing is actually done, what it costs, what people say when they do it. Name a kind of person the editor could reach in a Swedish town and not a famous name: an undertaker, a home-care nurse, a woman who has looked after her mother-in-law. Write four to six questions in plain spoken Swedish, in the order they would be asked. Ask about a particular day or case before you ask what somebody thinks. Avoid questions that can be answered with yes or no, and questions that give away the answer the essay is hoping for. Where the subject may be painful, say in `why` what to be careful with.
+
+Give null when the essay would not be better for it. An essay about a manuscript from the 1100s seldom needs one.
+</interview>
+
 <verdict>
 - `holds`: the sources support the claim as it stands. Small gaps are listed in `weakSpots`.
 - `holds-with-changes`: there is an essay here, but the claim says more than the sources do, or something else than they do. `proposedChange` gives the claim you would defend.
@@ -45,4 +53,5 @@ Return one JSON object, in plain English for a reader in a hurry. Quotations fro
 - `weakSpots`: each in one sentence, naming the claim and what is missing. A disputed ruling is listed here with who holds what.
 - `opponent`: who is speaking, and their case.
 - `proposedChange`: the new claim in one or two sentences, or "" when the claim holds as it stands.
+- `interview`: null, or `who` (whom to talk to), `why` (what only that person can tell, in one or two sentences) and `questions` (in Swedish).
 </output>

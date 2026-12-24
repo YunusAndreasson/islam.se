@@ -279,6 +279,20 @@ export function Evidence({ essay }: Props) {
 					</ul>
 				</section>
 			)}
+			{page.interview && (
+				<section>
+					<h2>Someone to talk to</h2>
+					<p>
+						<strong>{page.interview.who}.</strong> {page.interview.why}
+					</p>
+					<ol lang="sv">
+						{page.interview.questions.map((q) => (
+							<li key={q}>{setQuotes(q)}</li>
+						))}
+					</ol>
+					{essay.state === "evidence-ready" && <Material essay={essay} />}
+				</section>
+			)}
 			{essay.state === "evidence-ready" && (
 				<section className="answer">
 					<textarea

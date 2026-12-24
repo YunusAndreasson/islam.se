@@ -132,6 +132,10 @@ export const EvidencePage = z.object({
 	opponent: z.string().min(1),
 	/** How the claim should change, or "" when it holds as it stands. */
 	proposedChange: z.string(),
+	/** Somebody worth fifteen minutes of the owner's time, or null. */
+	interview: z
+		.object({ who: z.string(), why: z.string(), questions: z.array(z.string()).max(6) })
+		.nullable(),
 });
 export type EvidencePage = z.infer<typeof EvidencePage>;
 

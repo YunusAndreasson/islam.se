@@ -573,6 +573,12 @@ main {
 		gap: 0.6rem;
 		padding-inline-start: 1.1rem;
 	}
+	& ol {
+		display: grid;
+		gap: 0.4rem;
+		padding-inline-start: 1.4rem;
+		font: 400 1.05rem / 1.45 var(--read);
+	}
 	@media (width >= 60rem) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
