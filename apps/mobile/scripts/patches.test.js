@@ -20,9 +20,15 @@ it.each([
     /== "prayer-times"\) \{\s+builder\.setCategory\(NotificationCompat\.CATEGORY_REMINDER\)/],
   ['one day of the Sun is computed once (cjs)', 'adhan/lib/cjs/SolarTime.js', /this\.solar = solarDay\(julianDay\)/],
   ['one day of the Sun is computed once (esm)', 'adhan/lib/esm/SolarTime.js', /this\.solar = solarDay\(julianDay\)/],
-  ['the widget countdown carries its own colour', '@expo/ui/ios/TextView.swift',
-    /\.applyTextModifiers\(ownStyle, appContext: props\.appContext\)\s+\.textVariant\(\.sizeDependent\)/],
+  ['the widget counts down in minutes', '@expo/ui/ios/TextView.swift',
+    /\.timer\(countingDownIn: lower\.\.<upper, maxPrecision: \.seconds\(60\)\)/],
   ['an icon is drawn at once when its font is there', 'expo-symbols/build/SymbolView.js', /useState\(\(\)=>isLoaded\(font\.name\)\)/],
 ])('%s', (_what, path, line) => {
   expect(installed(path)).toMatch(line);
+});
+
+// .textVariant(.sizeDependent) came with 1.3.40, and from then on the countdown was reported
+// without its font and colour on the iPhone, also when the text carried both itself (1.3.41).
+it('leaves the widget countdown in its own font and colour', () => {
+  expect(installed('@expo/ui/ios/TextView.swift')).not.toMatch(/textVariant/);
 });

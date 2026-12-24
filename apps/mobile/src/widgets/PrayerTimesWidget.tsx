@@ -85,8 +85,10 @@ function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironme
     : target == null || simplified || env.isLuminanceReduced ? null : (
       <HStack spacing={3} alignment="firstTextBaseline">
         <Text modifiers={[font({ textStyle, weight: 'medium' }), foregroundStyle(color)]}>om</Text>
+        {/* Not `fit`: some iOS versions draw live text in a widget at its smallest allowed size,
+            whatever room there is. This line stays as it was in 1.3.35, the last one seen to work. */}
         <Text countsDown minutePrecision={minutePrecision} timerInterval={{ lower: new Date(previous != null && previous < target ? previous : target - 172_800_000), upper: new Date(target) }}
-          modifiers={[environment('locale', 'sv_SE'), font({ textStyle, weight: 'medium' }), tabular, foregroundStyle(color), ...fit]} />
+          modifiers={[environment('locale', 'sv_SE'), font({ textStyle, weight: 'medium' }), tabular, foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.75)]} />
       </HStack>
     );
   // The headline as one phrase, for the surfaces with a single line and for VoiceOver.

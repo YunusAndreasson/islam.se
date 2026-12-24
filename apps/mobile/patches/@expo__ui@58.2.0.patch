@@ -9,33 +9,7 @@ diff --git a/ios/TextView.swift b/ios/TextView.swift
    @Field public var pauseTime: Date?
  
    // Override default frame alignment for text views
-@@ -38,14 +39,38 @@
-   }
- 
-   public var body: some View {
--    buildText(applyModifiers: false)
--      .applyModifiers(props.modifiers, appContext: props.appContext, globalEventDispatcher: props.globalEventDispatcher)
-+    if props.minutePrecision, #available(iOS 18.0, tvOS 18.0, macOS 15.0, watchOS 11.0, visionOS 2.0, *) {
-+      // iOS writes the longest form, »8 timmar 53 minuter«, whatever room there is, and cuts it.
-+      // Let it choose the longest one that fits. The text carries its own font and colour, so
-+      // that no form iOS chooses can fall back to the system's own.
-+      buildText(applyModifiers: false)
-+        .applyTextModifiers(ownStyle, appContext: props.appContext)
-+        .textVariant(.sizeDependent)
-+        .applyModifiers(props.modifiers, appContext: props.appContext, globalEventDispatcher: props.globalEventDispatcher)
-+    } else {
-+      buildText(applyModifiers: false)
-+        .applyModifiers(props.modifiers, appContext: props.appContext, globalEventDispatcher: props.globalEventDispatcher)
-+    }
-   }
- 
-+  /// The modifiers a Text can hold itself. The registry answers any other with a red notice.
-+  private var ownStyle: ModifierArray? {
-+    props.modifiers?.filter { modifier in
-+      ["font", "monospacedDigit", "foregroundStyle"].contains(modifier["$type"] as? String ?? "")
-+    }
-+  }
-+
+@@ -45,7 +46,14 @@
    internal func buildText(applyModifiers: Bool = true) -> Text {
      let text: Text
  

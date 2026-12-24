@@ -268,9 +268,12 @@ describe('serialized prayer surface layouts', () => {
   it.each(FAMILIES.filter(family => family !== 'accessoryInline'))('shrinks every line before cutting it in %s', widgetFamily => {
     for (const clock of ['06:30', '09:00', '14:57', '17:40']) {
       const tree = render(PrayerTimesWidget, december(clock), { widgetFamily });
-      const loose = nodes(tree).filter(n => n.type === 'Text' && !['om', 'Stockholm'].includes(texts(n)[0]!)
-        && !(n.props.modifiers as { modifier: string; args: unknown[] }[]).flat().some(m => m.modifier === 'minimumScaleFactor' && m.args[0] === 0.5));
-      expect(loose.map(n => texts(n)[0])).toEqual([]);
+      const smallest = (n: Node) => (n.props.modifiers as { modifier: string; args: unknown[] }[]).flat()
+        .find(m => m.modifier === 'minimumScaleFactor')?.args[0];
+      const lines = nodes(tree).filter(n => n.type === 'Text' && !['om', 'Stockholm'].includes(texts(n)[0]!));
+      expect(lines.filter(n => !n.props.countsDown && smallest(n) !== 0.5).map(n => texts(n)[0])).toEqual([]);
+      // iOS may draw live text at its smallest allowed size, so the countdown is not let down to half.
+      expect(lines.filter(n => n.props.countsDown && smallest(n) !== 0.75)).toEqual([]);
     }
   });
   it('follows the reader’s text size within what each frame has room for', () => {
