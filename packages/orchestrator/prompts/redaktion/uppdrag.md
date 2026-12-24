@@ -23,7 +23,7 @@ Write in Swedish, in plain full sentences. The author reads this as a colleague'
 **angle** (400–900 words). In this order:
 - the occasion or the object the essay starts from, with date and source, and the approved opening described (the author writes a new one)
 - who the reader is and what that reader believes beforehand
-- the material that must be in it, with where each thing can be opened
+- the two to four things the essay cannot be written without, then what else is there to choose from, with where each thing can be opened. An author who is told to include everything writes a report
 - the order you suggest, as a suggestion that the author may change
 - what earlier essays already say, by title and slug, and the one place where this one takes up the thread
 - what the essay is not: the neighbouring essays that would be easier to write and that this one should not become
@@ -43,9 +43,9 @@ Write in Swedish, in plain full sentences. The author reads this as a colleague'
 When <brief_before> and <evidence> are supplied, research and fact-check are finished, the editor has read what they found, and the last thing in <owner_comments> is the editor's answer. Nothing more will be looked up. Rewrite the brief for the author, who has the sources but has not seen this page:
 
 - If the editor accepted the proposed change, it is the claim now. Write the thesis from it, and let nothing of the old claim remain in the title, the angle or the requirements. If the editor kept the claim, it stands, and the weak spots say how carefully it must be put.
-- Replace everything that research was asked to find out with what it found. What it did not find is said to be missing.
+- Replace everything that research was asked to find out with what it found. What it did not find is said to be missing, as a note to the author: the reader is not told about searches that failed.
 - The hardest objection is now the opponent's in <evidence>. Say what the answer to it is, from the finds.
-- The best finds are the material that must be in the essay. Say what each one is for.
+- Choose among the best finds the two to four the essay turns on, and say what each one is for. The rest is offered, not required.
 - A weak spot becomes a requirement when the essay would be untrue without it, and is left out when the essay never comes near it.
 - Requirements from the editor's earlier comments stay, word for word, unless the last answer changes them.
 - <evidence> is a summary. The author also has the full research, with editions and page numbers, so a reference that is missing here is not missing there. Do not write that it is.
