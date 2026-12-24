@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
-import { Fragment, type ReactNode, useCallback, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { splitLinks } from "../desk/links.ts";
 import type { Answer } from "../server/desk.ts";
 
 /** Run a change, show what the desk says if it refuses, and load the page's data again. */
@@ -91,21 +92,19 @@ export const clock = (at: string | null) =>
 			})
 		: "";
 
-/** Text with its web addresses as short links. Percent-encoded Arabic runs over a whole card. */
+/** Text with its web addresses as short links, bare ones and Markdown's. Percent-encoded
+ *  Arabic would otherwise run over a whole card. */
 export const Linked = ({ text }: { text: string }) =>
-	text.split(/(https?:\/\/[^\s»«]+)/).map((part, i) => {
-		if (i % 2 === 0) return part;
-		const url = part.replace(/[.,;:)]+$/, "");
-		return (
+	splitLinks(text).map((part, i) =>
+		typeof part === "string" ? (
+			part
+		) : (
 			// biome-ignore lint/suspicious/noArrayIndexKey: the text never changes under us.
-			<Fragment key={i}>
-				<a href={url} target="_blank" rel="noreferrer">
-					{URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, "") : url}
-				</a>
-				{part.slice(url.length)}
-			</Fragment>
-		);
-	});
+			<a key={i} href={part.url} target="_blank" rel="noreferrer">
+				{part.name}
+			</a>
+		),
+	);
 
 export const EssayLinks = ({ to }: { to: Array<{ slug: string; how: string }> }) => (
 	<ul className="plain">

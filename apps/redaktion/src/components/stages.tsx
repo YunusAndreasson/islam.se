@@ -233,7 +233,7 @@ export function Evidence({ essay }: Props) {
 	const [note, setNote] = useState("");
 	const page = essay.evidence;
 	if (!page) return <Brief essay={essay} />;
-	const say = (answer: "go" | "go-changed" | "change" | "drop") =>
+	const say = (answer: "go" | "go-changed" | "change") =>
 		run(() => answerEvidence({ data: { essayId: essay.id, answer, note } }));
 	return (
 		<div className="evidence">
@@ -265,10 +265,12 @@ export function Evidence({ essay }: Props) {
 				<ul className="finds">
 					{page.finds.map((f) => (
 						<li key={f.what}>
-							<strong>{f.what}</strong> {f.why}{" "}
-							<span className="quiet">
-								<Linked text={f.source} />
-							</span>
+							<p>
+								<Linked text={f.what} />
+							</p>
+							<p className="quiet">
+								{f.why} <Linked text={f.source} />
+							</p>
 						</li>
 					))}
 				</ul>
@@ -278,7 +280,9 @@ export function Evidence({ essay }: Props) {
 					<h2>Weak spots</h2>
 					<ul>
 						{page.weakSpots.map((w) => (
-							<li key={w}>{w}</li>
+							<li key={w}>
+								<Linked text={w} />
+							</li>
 						))}
 					</ul>
 				</section>
@@ -302,7 +306,7 @@ export function Evidence({ essay }: Props) {
 					<textarea
 						rows={3}
 						aria-label="Comment on the evidence"
-						placeholder="What the writer should know, or why you drop it"
+						placeholder="What the writer should know"
 						value={note}
 						onChange={(e) => setNote(e.target.value)}
 					/>
@@ -327,9 +331,6 @@ export function Evidence({ essay }: Props) {
 						</button>
 						<button type="button" disabled={busy} onClick={() => say("change")}>
 							Back to the angles
-						</button>
-						<button type="button" className="bare" disabled={busy} onClick={() => say("drop")}>
-							Drop it
 						</button>
 					</p>
 					<Problem>{problem}</Problem>
