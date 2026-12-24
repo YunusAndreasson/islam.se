@@ -16,7 +16,10 @@ export function Job({ job, named = false }: { job: JobView; named?: boolean }) {
 			{job.status === "queued" && <p className="quiet">In the queue.</p>}
 			{job.status === "waiting" && (
 				<p className="quiet">
-					The usage limit is reached. It goes on by itself at {clock(job.notBefore)}.
+					{job.stage.startsWith("The network")
+						? "The network was away."
+						: "The usage limit is reached."}{" "}
+					It goes on by itself at {clock(job.notBefore)}.
 				</p>
 			)}
 			{job.status === "failed" && <p className="error-text">{job.error}</p>}

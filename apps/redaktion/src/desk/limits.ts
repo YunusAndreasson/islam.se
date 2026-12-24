@@ -18,6 +18,16 @@ export function isUsageLimit(error: string | undefined): boolean {
 	return !!error && LIMIT.test(error);
 }
 
+/** The network or the service was away. Nothing is wrong with the job, so it tries again. */
+const AWAY =
+	/EAI_AGAIN|ENOTFOUND|ECONNRE(?:SET|FUSED)|ETIMEDOUT|EPIPE|can't reach the api|connection error|network error|fetch failed|socket hang up|stream disconnected|overloaded|API Error: 5\d\d|\b(?:502|503|504|529)\b.{0,40}(?:error|unavailable|gateway|timeout)/i;
+export const isAway = (error: string): boolean => AWAY.test(error);
+
+/** Three minutes, then six, twelve … When about three hours have been tried, null. */
+export function tryAgainAt(tries: number, now = Date.now()): number | null {
+	return tries >= 6 ? null : now + 3 * 2 ** tries * 60_000;
+}
+
 /** Minutes the zone is ahead of UTC at a given instant. */
 function zoneOffset(zone: string, at: number): number {
 	const parts = Object.fromEntries(

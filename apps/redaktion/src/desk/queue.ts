@@ -108,6 +108,14 @@ export function note(db: Db, jobId: number, stage: string, text: string): void {
 	db.update(jobs).set({ stage }).where(eq(jobs.id, jobId)).run();
 }
 
+/** How often a job has reported this stage. */
+export const timesSaid = (db: Db, jobId: number, stage: string): number =>
+	db
+		.select({ id: jobEvents.id })
+		.from(jobEvents)
+		.where(and(eq(jobEvents.jobId, jobId), eq(jobEvents.stage, stage)))
+		.all().length;
+
 /** After a restart nothing is running, whatever the table says. The work resumes. */
 export function recover(db: Db): number {
 	return db

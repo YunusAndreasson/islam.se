@@ -1,8 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { isUsageLimit, limitResetsAt, nightBuildNear } from "./limits.ts";
+import { isAway, isUsageLimit, limitResetsAt, nightBuildNear, tryAgainAt } from "./limits.ts";
 
 const now = Date.parse("2026-12-23T21:10:00Z");
 const at = (error: string) => new Date(limitResetsAt(error, now)).toISOString();
+
+describe("a network that comes and goes", () => {
+	it("is told from a real failure", () => {
+		expect(
+			isAway("API Error: Can't reach the API server — check your internet or DNS (EAI_AGAIN)"),
+		).toBe(true);
+		expect(isAway("API Error: 529 Overloaded")).toBe(true);
+		expect(isAway("Fact-check gate failed: revise at 5.03/10")).toBe(false);
+		expect(isAway("Ibn Kathīr 2:503 could not be found")).toBe(false);
+	});
+	it("is given longer each time, and not for ever", () => {
+		expect([0, 1, 5, 6].map((n) => tryAgainAt(n, 0))).toEqual([180_000, 360_000, 5_760_000, null]);
+	});
+});
 
 describe("usage limits", () => {
 	it("knows a limit from any other failure", () => {

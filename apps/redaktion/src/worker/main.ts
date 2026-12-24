@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { migrateDb, openDb } from "../db/client.ts";
-import { limitResetsAt, nightBuildNear } from "../desk/limits.ts";
-import { claim, fail, finish, type Job, note, park, recover } from "../desk/queue.ts";
+import { isAway, limitResetsAt, nightBuildNear, tryAgainAt } from "../desk/limits.ts";
+import { claim, fail, finish, type Job, note, park, recover, timesSaid } from "../desk/queue.ts";
 import { UsageLimit } from "./models.ts";
 import { publicRepo } from "./paths.ts";
 import { prepareAhead, STEPS } from "./steps.ts";
@@ -18,6 +18,8 @@ import { prepareAhead, STEPS } from "./steps.ts";
 const db = openDb();
 migrateDb(db);
 const log = (text: string) => console.log(`${new Date().toISOString()} ${text}`);
+
+const AWAY_STAGE = "The network was away";
 
 let stopping = false;
 for (const signal of ["SIGTERM", "SIGINT"] as const)
@@ -65,6 +67,13 @@ async function work(job: Job): Promise<void> {
 			park(db, job.id, until, text);
 			note(db, job.id, "Waiting for the usage limit", `Until ${new Date(until).toISOString()}`);
 			log(`job ${job.id} waits until ${new Date(until).toISOString()}`);
+			return;
+		}
+		const again = isAway(text) ? tryAgainAt(timesSaid(db, job.id, AWAY_STAGE)) : null;
+		if (again) {
+			park(db, job.id, again, text);
+			note(db, job.id, AWAY_STAGE, `Tries again at ${new Date(again).toISOString()}`);
+			log(`job ${job.id} tries again at ${new Date(again).toISOString()}: ${text.slice(0, 200)}`);
 		} else {
 			fail(db, job.id, text);
 			note(db, job.id, "Stopped", text);
