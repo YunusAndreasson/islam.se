@@ -65,6 +65,7 @@ pnpm --filter @islam-se/redaktion dev                 # localhost, no password
 node src/cli.ts help                                  # import, rules, repeats, backup …
 ssh hetzner desk rules                                # what the writers are told, for a session on the laptop
 
+scripts/redaktion/finish.sh                           # whatever is left of the setup, then open the desk
 scripts/redaktion/deploy.sh                           # put this checkout on the server
 scripts/redaktion/home-ip.sh                          # the home address has changed
 scripts/redaktion/home-setup.sh                       # once per laptop: nightly backups home
