@@ -1037,6 +1037,9 @@ const learn: Step = async (db, job) => {
 	fileProposals(db, essay, proposal);
 };
 
+const versionBody = (db: Db, id: number | null) =>
+	id === null ? undefined : db.select().from(versions).where(eq(versions.id, id)).get()?.body;
+
 /**
  * Try a rule that only a model can check on what has already been said. A rule that misses
  * its own source, or strikes at a passage marked good, goes back to the owner.
@@ -1057,7 +1060,14 @@ const replayRule: Step = async (db, job) => {
 		prompt: "regelkontroll.md",
 		inputs: {
 			rules: describeRule(rule),
-			essay: [...sources, ...good].map((c) => text(c)).join("\n\n"),
+			// A rule may be about the essay as a whole ("at most once"), so where the text the
+			// owner commented on is kept, the rule is tried on all of it.
+			essay: [
+				...new Set([
+					...sources.map((c) => versionBody(db, c.versionId) ?? text(c)),
+					...good.map(text),
+				]),
+			].join("\n\n"),
 		},
 		schema: RuleCheck,
 		effort: "medium",
