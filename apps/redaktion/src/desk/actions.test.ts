@@ -145,6 +145,9 @@ describe("from idea to go-ahead", () => {
 				.all()
 				.map((c) => c.taken),
 		).toEqual([true, false]);
+		answerIdea(db, two.id, "board", "");
+		expect(state(f.id), "a no taken back leaves no trace").toBe("prepared");
+		expect(db.select().from(choices).all()).toHaveLength(1);
 	});
 	it("refuses a portrait without a conversation", () => {
 		const { essayId } = answerIdea(db, idea().id, "take", "");

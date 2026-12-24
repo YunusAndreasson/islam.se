@@ -77,11 +77,13 @@ export function answerIdea(
 			.set({ status, ownerNote: reason, decidedAt: stamp() })
 			.where(eq(ideas.id, id))
 			.run();
+		// A "no" taken back was a slip of the hand, and the desk should learn nothing from it.
+		if (answer === "board" && idea.status === "no") takeBackNo(db, idea);
 		if (answer === "take" || answer === "no")
 			db.insert(choices)
 				.values({
 					kind: "idea",
-					option: `${idea.title}: ${idea.claim}`,
+					option: optionOf(idea),
 					taken: answer === "take",
 					reason,
 				})
@@ -101,6 +103,24 @@ export function answerIdea(
 		if (answer !== "take") return { essayId: null };
 		return { essayId: beginEssay(db, idea, reason, prepared) };
 	});
+}
+
+const optionOf = (idea: typeof ideas.$inferSelect) => `${idea.title}: ${idea.claim}`;
+
+function takeBackNo(db: Db, idea: typeof ideas.$inferSelect): void {
+	const said = db
+		.select({ id: choices.id })
+		.from(choices)
+		.where(
+			and(eq(choices.kind, "idea"), eq(choices.option, optionOf(idea)), eq(choices.taken, false)),
+		)
+		.orderBy(desc(choices.id))
+		.get();
+	if (said) db.delete(choices).where(eq(choices.id, said.id)).run();
+	db.update(essays)
+		.set({ state: "prepared" })
+		.where(and(eq(essays.ideaId, idea.id), eq(essays.state, "dropped")))
+		.run();
 }
 
 function beginEssay(

@@ -1,5 +1,7 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
-import { useLive } from "../components/ui.tsx";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { useLive } from "../components/act.ts";
+import { DeskSidebar, Palette, usePalette } from "../components/shell.tsx";
+import { SidebarInset, SidebarProvider } from "../components/ui/sidebar.tsx";
 import { fetchToday } from "../server/desk.ts";
 
 export const Route = createFileRoute("/_desk")({
@@ -9,30 +11,15 @@ export const Route = createFileRoute("/_desk")({
 
 function Desk() {
 	const today = Route.useLoaderData();
+	const { open, setOpen } = usePalette();
 	useLive();
-	const running = today.jobs.find((j) => j.status === "running");
 	return (
-		<>
-			<header className="mast">
-				<Link to="/" className="name">
-					Redaktionen
-				</Link>
-				<nav aria-label="Desk">
-					<Link to="/" activeOptions={{ exact: true }}>
-						Today
-					</Link>
-					<Link to="/ideas">Ideas{today.board > 0 && <b className="count">{today.board}</b>}</Link>
-					<Link to="/lessons">
-						Lessons{today.lessons > 0 && <b className="count">{today.lessons}</b>}
-					</Link>
-				</nav>
-				<p className="status" aria-live="polite">
-					{running ? running.label : ""}
-				</p>
-			</header>
-			<main>
+		<SidebarProvider defaultOpen={today.menu}>
+			<DeskSidebar today={today} search={() => setOpen(true)} />
+			<SidebarInset className="min-w-0">
 				<Outlet />
-			</main>
-		</>
+			</SidebarInset>
+			<Palette today={today} open={open} setOpen={setOpen} />
+		</SidebarProvider>
 	);
 }

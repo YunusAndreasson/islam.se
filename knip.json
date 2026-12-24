@@ -22,7 +22,11 @@
 		"apps/redaktion": {
 			"entry": ["src/{router,start}.{ts,tsx}!", "src/routes/**/*.{ts,tsx}!"],
 			"project": ["src/**/*.{ts,tsx}"],
-			"ignoreDependencies": ["@fontsource-variable/schibsted-grotesk"],
+			"ignoreDependencies": [
+				"@fontsource-variable/schibsted-grotesk",
+				"tailwindcss",
+				"tw-animate-css"
+			],
 			"ignoreBinaries": ["codex"]
 		},
 		"apps/web": {
@@ -38,5 +42,6 @@
 		}
 	},
 	"ignore": [".markdownlint-rules/**", "data/install-*.cjs"],
+	"ignoreIssues": { "apps/redaktion/src/components/ui/**": ["exports", "types"] },
 	"ignoreBinaries": ["expo"]
 }

@@ -1,12 +1,50 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, Lightbulb, Plus, Sparkles } from "lucide-react";
 import { type FormEvent, useState } from "react";
+import { useAct, useKeys } from "../components/act.ts";
 import { Job } from "../components/jobs.tsx";
-import { EssayLinks, Linked, Problem, useAct } from "../components/ui.tsx";
+import {
+	Choice,
+	EssayLinks,
+	Facts,
+	GroupHead,
+	Linked,
+	Page,
+	Split,
+	Write,
+} from "../components/parts.tsx";
+import { Badge } from "../components/ui/badge.tsx";
+import { Button, buttonVariants } from "../components/ui/button.tsx";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "../components/ui/dialog.tsx";
+import {
+	Empty,
+	EmptyDescription,
+	EmptyHeader,
+	EmptyMedia,
+	EmptyTitle,
+} from "../components/ui/empty.tsx";
+import { Field, FieldError, FieldGroup, FieldLabel } from "../components/ui/field.tsx";
+import { Input } from "../components/ui/input.tsx";
+import { Kbd } from "../components/ui/kbd.tsx";
+import { Textarea } from "../components/ui/textarea.tsx";
 import { ESSAY_TYPE_LABELS, ESSAY_TYPES, EssayType } from "../desk/contracts.ts";
 import type { IdeaView } from "../desk/view.ts";
 import { answerIdea, fetchIdeas, moreIdeas, ownIdea } from "../server/desk.ts";
 
+const TYPES = ESSAY_TYPES.map((value) => ({ value, label: ESSAY_TYPE_LABELS[value] }));
+
 export const Route = createFileRoute("/_desk/ideas")({
+	validateSearch: (search: Record<string, unknown>): { id?: number; own?: true } => ({
+		...(Number.isInteger(search.id) ? { id: Number(search.id) } : {}),
+		...(search.own === true ? { own: true } : {}),
+	}),
 	loader: () => fetchIdeas(),
 	component: Ideas,
 });
@@ -18,142 +56,215 @@ const WHY_HERE: Record<string, string> = {
 
 function Ideas() {
 	const { board, maybe, reserve, job } = Route.useLoaderData();
+	const { id, own } = Route.useSearch();
 	const { run, busy, problem } = useAct();
+	const navigate = useNavigate({ from: Route.fullPath });
+	const all = [...board, ...maybe, ...reserve];
+	const at = Math.max(
+		0,
+		all.findIndex((i) => i.id === id),
+	);
+	const idea = all[at];
+	const step = (by: 1 | -1) => {
+		const next = all[at + by];
+		if (!next) return;
+		navigate({ search: { id: next.id }, replace: true });
+		document.querySelector(`[data-idea="${next.id}"]`)?.scrollIntoView({ block: "nearest" });
+	};
+	useKeys({
+		j: () => step(1),
+		arrowdown: () => step(1),
+		k: () => step(-1),
+		arrowup: () => step(-1),
+	});
+	/** On to the next idea once one is answered. A phone goes back to the list. */
+	const onwards = () => {
+		const next = matchMedia("(width >= 64rem)").matches ? (all[at + 1] ?? all[at - 1]) : undefined;
+		return navigate({ search: next ? { id: next.id } : {}, replace: true });
+	};
 	return (
-		<div className="ideas">
-			<header className="page-head">
-				<h1>Ideas</h1>
-				{job ? (
+		<Page
+			title="Ideas"
+			actions={
+				<>
+					<Link
+						to="/ideas"
+						search={{ own: true }}
+						className={buttonVariants({ variant: "ghost", size: "sm" })}
+					>
+						<Plus /> Your own
+					</Link>
+					<Button
+						size="sm"
+						variant="outline"
+						disabled={busy || job !== null}
+						onClick={() => run(() => moreIdeas(), ["The desk is looking for new ideas"])}
+					>
+						<Sparkles /> Find new ideas
+					</Button>
+				</>
+			}
+		>
+			<FieldError className="border-b px-4 py-2.5">{problem}</FieldError>
+			{job && (
+				<div className="border-b">
 					<Job job={job} />
-				) : (
-					<button type="button" disabled={busy} onClick={() => run(() => moreIdeas())}>
-						Find new ideas
-					</button>
-				)}
-				<Problem>{problem}</Problem>
-			</header>
-			{board.length === 0 && !job && (
-				<p>
-					The board is empty. A new round takes about an hour, and the page changes by itself when
-					it is done.
-				</p>
+				</div>
 			)}
-			<div className="board">
-				{board.map((idea) => (
-					<Idea key={idea.id} idea={idea} />
-				))}
-			</div>
-			<OwnIdea />
-			{maybe.length > 0 && (
-				<section>
-					<h2>Perhaps later</h2>
-					<div className="board">
-						{maybe.map((idea) => (
-							<Idea key={idea.id} idea={idea} />
-						))}
-					</div>
-				</section>
+			{idea ? (
+				<Split
+					open={id !== undefined}
+					list={
+						<>
+							<Group name="On the board" ideas={board} current={idea.id} />
+							<Group name="Perhaps later" ideas={maybe} current={idea.id} />
+							<Group name="Did not make the board" ideas={reserve} current={idea.id} />
+						</>
+					}
+				>
+					<Idea key={idea.id} idea={idea} onwards={onwards} />
+				</Split>
+			) : (
+				!job && (
+					<Empty className="min-h-[70svh]">
+						<EmptyHeader>
+							<EmptyMedia variant="icon">
+								<Lightbulb />
+							</EmptyMedia>
+							<EmptyTitle>The board is empty</EmptyTitle>
+							<EmptyDescription>
+								A new round takes about an hour, and the page changes by itself when it is done.
+							</EmptyDescription>
+						</EmptyHeader>
+					</Empty>
+				)
 			)}
-			{reserve.length > 0 && (
-				<details>
-					<summary>{reserve.length} that did not make the board</summary>
-					<ul className="reserve">
-						{reserve.map((idea) => (
-							<Reserve key={idea.id} idea={idea} />
-						))}
-					</ul>
-				</details>
-			)}
-		</div>
+			<OwnIdea
+				open={own === true}
+				close={() => navigate({ search: id === undefined ? {} : { id }, replace: true })}
+			/>
+		</Page>
 	);
 }
 
-function Idea({ idea }: { idea: IdeaView }) {
+function Group(props: { name: string; ideas: IdeaView[]; current: number }) {
+	if (props.ideas.length === 0) return null;
+	return (
+		<section>
+			<GroupHead count={props.ideas.length}>{props.name}</GroupHead>
+			{props.ideas.map((idea) => (
+				<Link
+					key={idea.id}
+					to="/ideas"
+					search={{ id: idea.id }}
+					data-idea={idea.id}
+					data-current={idea.id === props.current}
+					className="grid gap-0.5 border-b px-4 py-2.5 hover:bg-muted/60 focus-visible:-outline-offset-2 lg:data-[current=true]:bg-accent"
+				>
+					<span className="text-pretty font-medium leading-snug">{idea.title}</span>
+					<span className="line-clamp-2 text-muted-foreground leading-snug">{idea.claim}</span>
+				</Link>
+			))}
+		</section>
+	);
+}
+
+function Idea({ idea, onwards }: { idea: IdeaView; onwards: () => Promise<void> }) {
 	const { run, busy, problem } = useAct();
 	const navigate = useNavigate();
 	const [reason, setReason] = useState(idea.ownerNote);
+	const board = () => run(() => answerIdea({ data: { id: idea.id, answer: "board", reason: "" } }));
+	const undo = { action: { label: "Undo", onClick: board } };
 	const say = async (answer: "take" | "maybe" | "no") => {
-		const result = await run(() => answerIdea({ data: { id: idea.id, answer, reason } }));
-		if (result?.essayId)
+		if (busy) return;
+		const result = await run(
+			() => answerIdea({ data: { id: idea.id, answer, reason } }),
+			answer === "take"
+				? undefined
+				: [answer === "maybe" ? "Kept for later" : "Taken off the board", undo],
+		);
+		if (!result) return;
+		if (result.essayId)
 			await navigate({ to: "/essays/$id", params: { id: String(result.essayId) } });
+		else await onwards();
 	};
+	useKeys({
+		y: () => say("take"),
+		n: () => say("no"),
+		...(idea.status === "maybe" ? {} : { l: () => say("maybe") }),
+	});
 	return (
-		<article className="idea">
-			{idea.slot && WHY_HERE[idea.slot] && <p className="why-here">{WHY_HERE[idea.slot]}</p>}
-			<h2>{idea.title}</h2>
-			<p className="claim">{idea.claim}</p>
-			<dl>
-				<dt>Starts from</dt>
-				<dd>
-					{idea.seedText}{" "}
-					<span className="quiet">
-						(<Linked text={idea.seedWhere} />)
-					</span>
-				</dd>
-				<dt>What is new</dt>
-				<dd>{idea.whyNew}</dd>
-				<dt>What it challenges</dt>
-				<dd>{idea.challenges}</dd>
-				<dt>Who will object</dt>
-				<dd>{idea.whoObjects}</dd>
-				<dt>In the tradition</dt>
-				<dd>{idea.standing}</dd>
-				{idea.touches.length > 0 && (
-					<>
-						<dt>Touches</dt>
-						<dd>
-							<EssayLinks to={idea.touches} />
-						</dd>
-					</>
-				)}
-				<dt>Kind</dt>
-				<dd>{ESSAY_TYPE_LABELS[idea.type]}</dd>
-			</dl>
-			<textarea
-				aria-label={`What you think of ${idea.title}`}
-				placeholder="Why, or what you would change"
-				rows={2}
-				value={reason}
-				onChange={(e) => setReason(e.target.value)}
-			/>
-			<p className="actions">
-				<button type="button" className="do" disabled={busy} onClick={() => say("take")}>
-					{idea.prepared ? "Yes, show the angles" : "Yes, find angles"}
-				</button>
-				{idea.status !== "maybe" && (
-					<button type="button" disabled={busy} onClick={() => say("maybe")}>
-						Perhaps later
-					</button>
-				)}
-				<button type="button" disabled={busy} onClick={() => say("no")}>
-					No
-				</button>
-			</p>
-			<Problem>{problem}</Problem>
+		<article className="mx-auto flex min-h-[calc(100svh-3rem)] max-w-3xl flex-col px-4 sm:px-8">
+			<div className="grid flex-1 content-start gap-6 py-6 sm:py-10">
+				<Link
+					to="/ideas"
+					className="flex w-fit items-center gap-1.5 text-muted-foreground lg:hidden"
+				>
+					<ArrowLeft className="size-4" /> All ideas
+				</Link>
+				<div className="grid gap-3">
+					<div className="flex flex-wrap gap-1.5">
+						<Badge variant="outline">{ESSAY_TYPE_LABELS[idea.type]}</Badge>
+						{idea.slot && WHY_HERE[idea.slot] && (
+							<Badge variant="secondary">{WHY_HERE[idea.slot]}</Badge>
+						)}
+						{idea.prepared && <Badge variant="secondary">Angles are ready</Badge>}
+					</div>
+					<h2 className="font-display font-medium text-3xl leading-tight tracking-tight">
+						{idea.title}
+					</h2>
+					<p className="text-pretty font-read text-lg leading-relaxed">{idea.claim}</p>
+				</div>
+				<Facts
+					of={[
+						[
+							"Starts from",
+							<>
+								{idea.seedText}{" "}
+								<span className="text-muted-foreground">
+									(<Linked text={idea.seedWhere} />)
+								</span>
+							</>,
+						],
+						["What is new", idea.whyNew],
+						["What it challenges", idea.challenges],
+						["Who will object", idea.whoObjects],
+						["In the tradition", idea.standing],
+						["Touches", idea.touches.length > 0 && <EssayLinks to={idea.touches} />],
+					]}
+				/>
+			</div>
+			<div className="sticky bottom-0 bg-linear-to-t from-75% from-background to-transparent pt-8 pb-4">
+				<Write
+					label={`What you think of ${idea.title}`}
+					placeholder="Why, or what you would change"
+					rows={1}
+					box="shadow-sm"
+					className="min-h-10"
+					value={reason}
+					onChange={setReason}
+					onSubmit={() => say("take")}
+				>
+					<Button size="sm" variant="ghost" disabled={busy} onClick={() => say("no")}>
+						No <Kbd className="max-sm:hidden">N</Kbd>
+					</Button>
+					{idea.status !== "maybe" && (
+						<Button size="sm" variant="ghost" disabled={busy} onClick={() => say("maybe")}>
+							Perhaps later <Kbd className="max-sm:hidden">L</Kbd>
+						</Button>
+					)}
+					<Button size="sm" disabled={busy} onClick={() => say("take")}>
+						{idea.prepared ? "Yes, show the angles" : "Yes, find angles"}
+						<Kbd className="bg-primary-foreground/15 text-primary-foreground max-sm:hidden">Y</Kbd>
+					</Button>
+				</Write>
+				<FieldError className="mt-2">{problem}</FieldError>
+			</div>
 		</article>
 	);
 }
 
-function Reserve({ idea }: { idea: IdeaView }) {
-	const { run, busy } = useAct();
-	return (
-		<li>
-			<strong>{idea.title}</strong> {idea.claim}{" "}
-			<button
-				type="button"
-				className="bare"
-				disabled={busy}
-				onClick={() =>
-					run(() => answerIdea({ data: { id: idea.id, answer: "board", reason: "" } }))
-				}
-			>
-				Put it on the board
-			</button>
-		</li>
-	);
-}
-
-function OwnIdea() {
+function OwnIdea({ open, close }: { open: boolean; close: () => void }) {
 	const { run, busy, problem } = useAct();
 	const navigate = useNavigate();
 	const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -171,32 +282,42 @@ function OwnIdea() {
 		if (result) await navigate({ to: "/essays/$id", params: { id: String(result.essayId) } });
 	};
 	return (
-		<details className="own">
-			<summary>Start from your own idea</summary>
-			<form onSubmit={submit}>
-				<label>
-					What you call it
-					<input name="title" required maxLength={200} />
-				</label>
-				<label>
-					What it should say, and what it starts from
-					<textarea name="text" rows={5} required />
-				</label>
-				<label>
-					Kind of essay
-					<select name="type" defaultValue="granskning">
-						{ESSAY_TYPES.map((t) => (
-							<option key={t} value={t}>
-								{ESSAY_TYPE_LABELS[t]}
-							</option>
-						))}
-					</select>
-				</label>
-				<button type="submit" className="do" disabled={busy}>
-					Find angles
-				</button>
-				<Problem>{problem}</Problem>
-			</form>
-		</details>
+		<Dialog open={open} onOpenChange={(to) => !to && close()}>
+			<DialogContent className="sm:max-w-xl">
+				<form onSubmit={submit} className="grid gap-5">
+					<DialogHeader>
+						<DialogTitle>Start from your own idea</DialogTitle>
+						<DialogDescription>
+							It skips the board. The desk comes back with three angles.
+						</DialogDescription>
+					</DialogHeader>
+					<FieldGroup>
+						<Field>
+							<FieldLabel htmlFor="own-title">What you call it</FieldLabel>
+							<Input id="own-title" name="title" required maxLength={200} />
+						</Field>
+						<Field>
+							<FieldLabel htmlFor="own-text">
+								What it should say, and what it starts from
+							</FieldLabel>
+							<Textarea id="own-text" name="text" rows={6} required className="max-h-[50svh]" />
+						</Field>
+						<Field>
+							<FieldLabel htmlFor="own-type">Kind of essay</FieldLabel>
+							<Choice id="own-type" name="type" first="granskning" options={TYPES} />
+						</Field>
+						<FieldError>{problem}</FieldError>
+					</FieldGroup>
+					<DialogFooter>
+						<Button variant="ghost" onClick={close}>
+							Cancel
+						</Button>
+						<Button type="submit" disabled={busy}>
+							Find angles
+						</Button>
+					</DialogFooter>
+				</form>
+			</DialogContent>
+		</Dialog>
 	);
 }

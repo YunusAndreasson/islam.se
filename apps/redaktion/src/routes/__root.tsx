@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { Toaster } from "../components/ui/sonner.tsx";
+import { TooltipProvider } from "../components/ui/tooltip.tsx";
 import css from "../styles/app.css?url";
 
 export const Route = createRootRoute({
@@ -28,7 +30,8 @@ function Document({ children }: { children: ReactNode }) {
 				<HeadContent />
 			</head>
 			<body>
-				{children}
+				<TooltipProvider delay={400}>{children}</TooltipProvider>
+				<Toaster position="top-center" offset={60} />
 				<Scripts />
 			</body>
 		</html>

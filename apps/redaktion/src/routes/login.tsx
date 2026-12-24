@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "../components/ui/button.tsx";
+import { Field, FieldError, FieldLabel } from "../components/ui/field.tsx";
+import { Input } from "../components/ui/input.tsx";
 import { lock, passwordMatches, sessionCookie, Throttle } from "../server/session.ts";
 
 const throttle = new Throttle();
@@ -31,26 +34,35 @@ export const Route = createFileRoute("/login")({
 
 function Login() {
 	const { again } = Route.useSearch();
+	const problem = {
+		wrong: "That is not the password.",
+		wait: "Too many wrong passwords. Try again in fifteen minutes.",
+	};
 	return (
-		<main className="state">
-			<h1>Redaktionen</h1>
-			<form method="post" action="/login" className="login">
-				<label htmlFor="password">Password</label>
-				<input
-					id="password"
-					name="password"
-					type="password"
-					autoComplete="current-password"
-					required
-				/>
-				<button type="submit" className="do">
-					Log in
-				</button>
+		<main className="grid min-h-svh place-items-center bg-canvas p-4">
+			<form
+				method="post"
+				action="/login"
+				className="grid w-full max-w-xs gap-6 rounded-xl border bg-background p-6 shadow-sm"
+			>
+				<h1 className="flex items-center gap-2.5 font-semibold text-base">
+					<img src="/favicon.svg" alt="" className="size-6 rounded-sm" />
+					Redaktionen
+				</h1>
+				<Field data-invalid={again ? true : undefined}>
+					<FieldLabel htmlFor="password">Password</FieldLabel>
+					<Input
+						id="password"
+						name="password"
+						type="password"
+						autoComplete="current-password"
+						aria-invalid={again ? true : undefined}
+						required
+					/>
+					{again && <FieldError>{problem[again]}</FieldError>}
+				</Field>
+				<Button type="submit">Log in</Button>
 			</form>
-			{again === "wrong" && <p className="problem">That is not the password.</p>}
-			{again === "wait" && (
-				<p className="problem">Too many wrong passwords. Try again in fifteen minutes.</p>
-			)}
 		</main>
 	);
 }

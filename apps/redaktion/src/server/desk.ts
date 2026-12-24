@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createServerFn } from "@tanstack/react-start";
+import { getCookie } from "@tanstack/react-start/server";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { type Db, dataDir, db } from "../db/client.ts";
@@ -47,7 +48,8 @@ const sourceFolder = (essayId: number) => join(dataDir(), "sources", String(essa
 
 export const fetchToday = createServerFn({ method: "GET" }).handler(() => {
 	readAnswers(db());
-	return todayView(db());
+	// The menu remembers whether it was folded, so that a page never opens it first.
+	return { ...todayView(db()), menu: getCookie("sidebar_state") !== "false" };
 });
 export const fetchIdeas = createServerFn({ method: "GET" }).handler(() => ideasView(db()));
 export const fetchLessons = createServerFn({ method: "GET" }).handler(() => lessonsView(db()));

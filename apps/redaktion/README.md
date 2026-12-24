@@ -22,6 +22,19 @@ up in a tracked file.
 into something. Only the web user can write a publish request, only a press in the browser
 makes it do so, and the script behind it can add one essay and its picture and nothing else.
 
+## The interface
+
+shadcn on Base UI (`components.json`, style `base-nova`), with Tailwind. `src/components/ui/` is
+shadcn's own code and is changed as little as possible; `pnpm dlx shadcn add <name>` puts more
+there. What the desk adds is in `parts.tsx`: the page frame, list beside detail (`Split`), the
+one box for writing (`Write`), the ring that shows how far an essay has come (`StepRing`).
+
+- Colour means something or is not used. Brass is »waits for the owner«, and the five kinds of
+  comment have one colour each. Essay text lies on warm paper, everything else is neutral.
+- All colours are tokens in `app.css`, written once with `light-dark()`. The theme is the system's.
+- Keys: Ctrl K finds anything, J and K walk a list, Y, L and N answer an idea, 1 to 6 pick the
+  kind of comment on a selection, Ctrl Enter saves what is being written.
+
 ## How it learns
 
 A comment is a *case*: stored word for word, never edited (a trigger in the database refuses).

@@ -1,8 +1,17 @@
-import { useState } from "react";
+import { cn } from "cn";
+import {
+	ChevronRight,
+	CircleCheck,
+	CircleX,
+	FilePlus,
+	ImageIcon,
+	MessageSquare,
+	TriangleAlert,
+} from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { setQuotes } from "../desk/anchor.ts";
 import { CATEGORIES } from "../desk/article.ts";
 import { ESSAY_TYPE_LABELS } from "../desk/contracts.ts";
-import { diffWords } from "../desk/diff.ts";
 import {
 	addSource,
 	answerEvidence,
@@ -17,196 +26,303 @@ import {
 	publish,
 	saveDetails,
 } from "../server/desk.ts";
-import { EssayLinks, Linked, Problem, useAct } from "./ui.tsx";
+import { useAct } from "./act.ts";
+import {
+	Choice,
+	Dot,
+	Drawer,
+	EssayLinks,
+	Facts,
+	KIND,
+	Linked,
+	Proof,
+	paragraphs,
+	Section,
+	WAITING,
+	Write,
+} from "./parts.tsx";
+import { Alert, AlertDescription, AlertTitle } from "./ui/alert.tsx";
+import { Badge } from "./ui/badge.tsx";
+import { Button } from "./ui/button.tsx";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card.tsx";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible.tsx";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "./ui/dialog.tsx";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "./ui/empty.tsx";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "./ui/field.tsx";
+import { Input } from "./ui/input.tsx";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput,
+	InputGroupText,
+} from "./ui/input-group.tsx";
+import { Textarea } from "./ui/textarea.tsx";
+import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group.tsx";
 
 type Props = { essay: EssayPage };
 
+const Fold = (props: { title: ReactNode; open?: boolean; children: ReactNode }) => (
+	<Collapsible defaultOpen={props.open} className="grid gap-3">
+		<CollapsibleTrigger className="group flex w-fit items-center gap-1 rounded-sm text-muted-foreground hover:text-foreground">
+			<ChevronRight className="size-4 transition-transform group-data-panel-open:rotate-90" />
+			{props.title}
+		</CollapsibleTrigger>
+		<CollapsibleContent>{props.children}</CollapsibleContent>
+	</Collapsible>
+);
+
 // ─── The approach ────────────────────────────────────────────────────────────
 
-export function Angles({ essay }: Props) {
+export function Angles({ essay, addMaterial }: Props & { addMaterial: () => void }) {
 	const latest = Math.max(0, ...essay.angles.map((a) => a.round));
 	const now = essay.angles.filter((a) => a.round === latest);
 	const before = essay.angles.filter((a) => a.round !== latest);
 	const working = essay.busy.some((j) => j.kind === "angles");
 	return (
-		<div className="angles-page">
+		<div className={cn("grid gap-8", now.length < 2 && "mx-auto max-w-3xl")}>
 			{essay.idea && (
-				<section className="from-idea">
-					<p className="claim">{essay.idea.claim}</p>
-					<p className="quiet">
-						{essay.idea.seedText !== essay.idea.claim && `Starts from: ${essay.idea.seedText} `}
-						{essay.idea.standing && `In the tradition: ${essay.idea.standing}`}
-					</p>
-				</section>
+				<header className="grid max-w-3xl gap-2">
+					<p className="text-pretty font-read text-lg leading-relaxed">{essay.idea.claim}</p>
+					<Fold title="Where the idea comes from">
+						<Facts
+							of={[
+								["Starts from", essay.idea.seedText !== essay.idea.claim && essay.idea.seedText],
+								["What is new", essay.idea.whyNew],
+								["Who will object", essay.idea.whoObjects],
+								["In the tradition", essay.idea.standing],
+							]}
+						/>
+					</Fold>
+				</header>
 			)}
-			<div className="angles">
-				{now.map((a) => (
-					<Angle key={a.id} essay={essay} angle={a} disabled={working} />
-				))}
-			</div>
-			<Talk essay={essay} working={working} />
-			<Material essay={essay} />
+			<Compared essay={essay} angles={now} disabled={working} />
+			<Talk essay={essay} working={working} addMaterial={addMaterial} />
 			{before.length > 0 && (
-				<details>
-					<summary>Angles from earlier rounds</summary>
-					<div className="angles">
-						{before.map((a) => (
-							<Angle key={a.id} essay={essay} angle={a} disabled={working} />
-						))}
-					</div>
-				</details>
+				<Fold title={`${before.length} angles from earlier rounds`}>
+					<Compared essay={essay} angles={before} disabled={working} />
+				</Fold>
 			)}
 		</div>
 	);
 }
 
-function Angle({
-	essay,
-	angle,
-	disabled,
-}: Props & { angle: EssayPage["angles"][number]; disabled: boolean }) {
+/** Side by side, with the same part of each on the same line. */
+const Compared = (props: Props & { angles: EssayPage["angles"]; disabled: boolean }) => (
+	<div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,21rem),1fr))] gap-4">
+		{props.angles.map((a) => (
+			<Angle key={a.id} essay={props.essay} angle={a} disabled={props.disabled} />
+		))}
+	</div>
+);
+
+function Angle(props: Props & { angle: EssayPage["angles"][number]; disabled: boolean }) {
+	const { essay, angle, disabled } = props;
 	const { run, busy, problem } = useAct();
 	const [note, setNote] = useState("");
+	const choose = () =>
+		run(() => chooseAngle({ data: { essayId: essay.id, angleId: angle.id, note } }));
+	const chosen = essay.angleId === angle.id;
 	return (
-		<article className="angle">
-			<h2>{angle.name}</h2>
-			<p>{angle.claim}</p>
-			<div className="opening" lang="sv">
-				{angle.opening.split(/\n\s*\n/).map((p) => (
+		<Card
+			className="row-span-4 grid max-w-3xl grid-rows-subgrid gap-4 data-[chosen=true]:ring-2 data-[chosen=true]:ring-foreground"
+			data-chosen={chosen}
+		>
+			<CardHeader className="content-start gap-2">
+				<CardTitle className="text-balance font-semibold">{angle.name}</CardTitle>
+				<p className="leading-relaxed">{angle.claim}</p>
+				<div className="flex gap-1.5">
+					<Badge variant="outline">{ESSAY_TYPE_LABELS[angle.type]}</Badge>
+					{chosen && <Badge>Chosen</Badge>}
+				</div>
+			</CardHeader>
+			<div
+				lang="sv"
+				className="mx-4 grid content-start gap-2.5 rounded-md bg-paper px-5 py-4 font-read text-base text-paper-ink leading-relaxed hyphens-auto"
+			>
+				{paragraphs(angle.opening).map((p) => (
 					<p key={p}>{setQuotes(p)}</p>
 				))}
 			</div>
-			<dl>
-				<dt>Hardest objection</dt>
-				<dd>{angle.objection}</dd>
-				<dt>Leaves out</dt>
-				<dd>{angle.leavesOut}</dd>
-				<dt>Would rest on</dt>
-				<dd>
-					<ul className="plain">
-						{angle.sources.map((s) => (
-							<li key={s}>
-								<Linked text={s} />
-							</li>
-						))}
-					</ul>
-				</dd>
-				{angle.buildsOn.length > 0 && (
-					<>
-						<dt>Builds on</dt>
-						<dd>
-							<EssayLinks to={angle.buildsOn} />
-						</dd>
-					</>
+			<CardContent>
+				<Facts
+					stacked
+					of={[
+						["Hardest objection", angle.objection],
+						["Leaves out", angle.leavesOut],
+						[
+							"Would rest on",
+							<ul key="sources" className="grid gap-1">
+								{angle.sources.map((s) => (
+									<li key={s}>
+										<Linked text={s} />
+									</li>
+								))}
+							</ul>,
+						],
+						["Builds on", angle.buildsOn.length > 0 && <EssayLinks to={angle.buildsOn} />],
+					]}
+				/>
+			</CardContent>
+			<CardFooter className="block self-end">
+				{essay.step <= 1 && (
+					<Write
+						label={`What to keep in mind with ${angle.name}`}
+						placeholder="Anything to change while writing it"
+						rows={1}
+						className="min-h-10"
+						value={note}
+						onChange={setNote}
+						onSubmit={choose}
+					>
+						<Button size="sm" disabled={busy || disabled} onClick={choose}>
+							Check the evidence for this one
+						</Button>
+					</Write>
 				)}
-				<dt>Kind</dt>
-				<dd>{ESSAY_TYPE_LABELS[angle.type]}</dd>
-			</dl>
-			<textarea
-				rows={2}
-				aria-label={`What to keep in mind with ${angle.name}`}
-				placeholder="Anything to change while writing it"
-				value={note}
-				onChange={(e) => setNote(e.target.value)}
-			/>
-			<button
-				type="button"
-				className="do"
-				disabled={busy || disabled}
-				onClick={() =>
-					run(() => chooseAngle({ data: { essayId: essay.id, angleId: angle.id, note } }))
-				}
-			>
-				Check the evidence for this one
-			</button>
-			<Problem>{problem}</Problem>
-		</article>
+				<FieldError className="mt-2">{problem}</FieldError>
+			</CardFooter>
+		</Card>
 	);
 }
 
-function Talk({ essay, working }: Props & { working: boolean }) {
+function Talk({
+	essay,
+	working,
+	addMaterial,
+}: Props & { working: boolean; addMaterial: () => void }) {
 	const { run, busy, problem } = useAct();
 	const [text, setText] = useState("");
+	const send = async () => {
+		if (!text.trim() || working) return;
+		if (await run(() => commentOnAngles({ data: { essayId: essay.id, text } }))) setText("");
+	};
 	return (
-		<section className="talk">
-			<h2>About the approach</h2>
-			<ol>
-				{essay.messages.map((m) => (
-					<li key={m.id} className={m.author}>
-						{m.text}
-					</li>
-				))}
-			</ol>
-			<textarea
-				rows={3}
-				aria-label="Comment on the angles"
+		<Section title="About the approach" className="max-w-3xl">
+			{essay.messages.length > 0 && (
+				<ol className="grid gap-4 py-1">
+					{essay.messages.map((m) => (
+						<li key={m.id} className="grid gap-0.5">
+							<span
+								className={m.author === "owner" ? "font-medium" : "font-medium text-waits-text"}
+							>
+								{m.author === "owner" ? "You" : "The desk"}
+							</span>
+							<p className="whitespace-pre-line leading-relaxed">{m.text}</p>
+						</li>
+					))}
+				</ol>
+			)}
+			<Write
+				label="Comment on the angles"
 				placeholder="What you like, what you would combine, what is missing"
+				rows={2}
 				value={text}
-				onChange={(e) => setText(e.target.value)}
-			/>
-			<button
-				type="button"
-				disabled={busy || working || !text.trim()}
-				onClick={async () => {
-					if (await run(() => commentOnAngles({ data: { essayId: essay.id, text } }))) setText("");
-				}}
+				onChange={setText}
+				onSubmit={send}
 			>
-				Ask for new angles
-			</button>
-			<Problem>{problem}</Problem>
-		</section>
+				{essay.step < 2 && (
+					<Button size="sm" variant="ghost" className="me-auto" onClick={addMaterial}>
+						<FilePlus />
+						{essay.sources.length > 0 ? "Your material is added" : "Add your own material"}
+					</Button>
+				)}
+				<Button
+					size="sm"
+					variant="outline"
+					disabled={busy || working || !text.trim()}
+					onClick={send}
+				>
+					Ask for new angles
+				</Button>
+			</Write>
+			<FieldError>{problem}</FieldError>
+		</Section>
 	);
 }
 
-function Material({ essay }: Props) {
+const MATERIAL = [
+	{ value: "interview", label: "An interview" },
+	{ value: "briefing", label: "Notes or a document" },
+] as const;
+
+export function Material({ essay, open, close }: Props & { open: boolean; close: () => void }) {
 	const { run, busy, problem } = useAct();
 	const [kind, setKind] = useState<"interview" | "briefing">("interview");
 	const [text, setText] = useState("");
 	return (
-		<details className="own" open={essay.sources.length > 0}>
-			<summary>
-				{essay.sources.length > 0
-					? "Your own material is added"
-					: "Add your own material: an interview or notes"}
-			</summary>
-			<p className="quiet">
-				The writer treats it as a checked source. Leave out names of people who have not agreed to
-				be quoted.
-			</p>
-			<label>
-				What it is
-				<select
-					value={kind}
-					onChange={(e) => setKind(e.target.value === "briefing" ? "briefing" : "interview")}
-				>
-					<option value="interview">An interview</option>
-					<option value="briefing">Notes or a document</option>
-				</select>
-			</label>
-			<label>
-				The text
-				<textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} />
-			</label>
-			<button
-				type="button"
-				disabled={busy || !text.trim()}
-				onClick={async () => {
-					if (await run(() => addSource({ data: { essayId: essay.id, kind, text } }))) setText("");
-				}}
-			>
-				Add it
-			</button>
-			<Problem>{problem}</Problem>
-		</details>
+		<Dialog open={open} onOpenChange={(to) => !to && close()}>
+			<DialogContent className="sm:max-w-xl">
+				<DialogHeader>
+					<DialogTitle>Add your own material</DialogTitle>
+					<DialogDescription>
+						The writer treats it as a checked source. Leave out names of people who have not agreed
+						to be quoted.
+					</DialogDescription>
+				</DialogHeader>
+				<FieldGroup>
+					<Field>
+						<FieldLabel htmlFor="material-kind">What it is</FieldLabel>
+						<Choice id="material-kind" value={kind} options={MATERIAL} onChange={setKind} />
+						{essay.sources.includes(`${kind}.md`) && (
+							<FieldDescription>
+								There is one already. What you add now takes its place.
+							</FieldDescription>
+						)}
+					</Field>
+					<Field>
+						<FieldLabel htmlFor="material-text">The text</FieldLabel>
+						<Textarea
+							id="material-text"
+							rows={9}
+							className="max-h-[50svh]"
+							value={text}
+							onChange={(e) => setText(e.target.value)}
+						/>
+					</Field>
+					<FieldError>{problem}</FieldError>
+				</FieldGroup>
+				<DialogFooter>
+					<Button variant="ghost" onClick={close}>
+						Cancel
+					</Button>
+					<Button
+						disabled={busy || !text.trim()}
+						onClick={async () => {
+							const saved = await run(
+								() => addSource({ data: { essayId: essay.id, kind, text } }),
+								["Your material is added"],
+							);
+							if (!saved) return;
+							setText("");
+							close();
+						}}
+					>
+						Add it
+					</Button>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
 	);
 }
 
 // ─── Evidence ────────────────────────────────────────────────────────────────
 
 const VERDICT = {
-	holds: "The claim holds",
-	"holds-with-changes": "The claim holds if it is changed",
-	"does-not-hold": "The claim does not hold",
+	holds: { says: "The claim holds", Icon: CircleCheck, tone: "text-good" },
+	"holds-with-changes": {
+		says: "The claim holds if it is changed",
+		Icon: TriangleAlert,
+		tone: "text-waits",
+	},
+	"does-not-hold": { says: "The claim does not hold", Icon: CircleX, tone: "text-destructive" },
 } as const;
 
 /** How the desk understood the angle and the comments, so a mistake shows before the research. */
@@ -214,12 +330,12 @@ function Brief({ essay }: Props) {
 	const brief = essay.assignment;
 	if (!brief) return null;
 	return (
-		<div className="brief" lang="sv">
-			{brief.thesis.split(/\n\s*\n/).map((p) => (
+		<div lang="sv" className="grid max-w-3xl gap-3 font-read text-base leading-relaxed">
+			{paragraphs(brief.thesis).map((p) => (
 				<p key={p}>{setQuotes(p)}</p>
 			))}
 			{brief.requirements && (
-				<ul>
+				<ul className="grid list-disc gap-1.5 ps-5">
 					{brief.requirements.split("\n").map((r) => (
 						<li key={r}>{setQuotes(r)}</li>
 					))}
@@ -229,113 +345,130 @@ function Brief({ essay }: Props) {
 	);
 }
 
-export function Evidence({ essay }: Props) {
+export function Evidence({ essay, addMaterial }: Props & { addMaterial: () => void }) {
 	const { run, busy, problem } = useAct();
 	const [note, setNote] = useState("");
 	const page = essay.evidence;
-	if (!page) return <Brief essay={essay} />;
+	if (!page)
+		return (
+			<Section title="The brief it is checked against" className="mx-auto max-w-3xl">
+				<Brief essay={essay} />
+			</Section>
+		);
 	const say = (answer: "go" | "go-changed" | "change") =>
 		run(() => answerEvidence({ data: { essayId: essay.id, answer, note } }));
+	const { says, Icon, tone } = VERDICT[page.verdict];
+	const asks = essay.state === "evidence-ready";
 	return (
-		<div className="evidence">
-			<section>
-				<h2>{VERDICT[page.verdict]}</h2>
-				<p>{page.summary}</p>
+		<div className="mx-auto grid max-w-3xl gap-9">
+			<header className="grid gap-3">
+				<h2 className="flex items-center gap-2 font-semibold text-xl">
+					<Icon className={`size-5 shrink-0 ${tone}`} />
+					{says}
+				</h2>
+				<p className="text-base leading-relaxed">{page.summary}</p>
 				{page.proposedChange && (
-					<p>
-						<strong>Proposed change.</strong> {page.proposedChange}
-					</p>
+					<Alert className="mt-1 px-4 py-3">
+						<AlertTitle>Proposed change</AlertTitle>
+						<AlertDescription className="text-foreground leading-relaxed">
+							{page.proposedChange}
+						</AlertDescription>
+					</Alert>
 				)}
-				<details className="own">
-					<summary>
-						{essay.assignment?.afterEvidence
+				<Fold
+					title={
+						essay.assignment?.afterEvidence
 							? "The brief the writer got"
-							: "The brief it was checked against"}
-					</summary>
+							: "The brief it was checked against"
+					}
+				>
 					<Brief essay={essay} />
-				</details>
-			</section>
-			<section className="opponent">
-				<h2>What an opponent would say</h2>
-				{page.opponent.split(/\n\s*\n/).map((p) => (
-					<p key={p}>{p}</p>
-				))}
-			</section>
-			<section>
-				<h2>Best finds</h2>
-				<ul className="finds">
+				</Fold>
+			</header>
+			<Section title="What an opponent would say">
+				<div className="grid gap-3 border-s-2 ps-5 font-read text-base leading-relaxed">
+					{paragraphs(page.opponent).map((p) => (
+						<p key={p}>{p}</p>
+					))}
+				</div>
+			</Section>
+			<Section title="Best finds">
+				<ul className="divide-y rounded-lg border">
 					{page.finds.map((f) => (
-						<li key={f.what}>
+						<li key={f.what} className="grid gap-1 px-4 py-3 leading-relaxed">
 							<p>
 								<Linked text={f.what} />
 							</p>
-							<p className="quiet">
+							<p className="text-muted-foreground [overflow-wrap:anywhere]">
 								{f.why} <Linked text={f.source} />
 							</p>
 						</li>
 					))}
 				</ul>
-			</section>
+			</Section>
 			{page.weakSpots.length > 0 && (
-				<section>
-					<h2>Weak spots</h2>
-					<ul>
+				<Section title="Weak spots">
+					<ul className="grid list-disc gap-1.5 ps-5 leading-relaxed">
 						{page.weakSpots.map((w) => (
 							<li key={w}>
 								<Linked text={w} />
 							</li>
 						))}
 					</ul>
-				</section>
+				</Section>
 			)}
 			{page.interview && (
-				<section>
-					<h2>Someone to talk to</h2>
-					<p>
-						<strong>{page.interview.who.replace(/\.$/, "")}.</strong> {page.interview.why}
+				<Section title="Someone to talk to">
+					<p className="leading-relaxed">
+						<strong className="font-semibold">{page.interview.who.replace(/\.$/, "")}.</strong>{" "}
+						{page.interview.why}
 					</p>
-					<ol lang="sv">
+					<ol
+						lang="sv"
+						className="grid list-decimal gap-1.5 ps-5 font-read text-base leading-relaxed"
+					>
 						{page.interview.questions.map((q) => (
 							<li key={q}>{setQuotes(q)}</li>
 						))}
 					</ol>
-					{essay.state === "evidence-ready" && <Material essay={essay} />}
-				</section>
+					{asks && (
+						<Button variant="outline" size="sm" className="w-fit" onClick={addMaterial}>
+							<FilePlus />
+							{essay.sources.length > 0 ? "Your material is added" : "Add the interview"}
+						</Button>
+					)}
+				</Section>
 			)}
-			{essay.state === "evidence-ready" && (
-				<section className="answer">
-					<textarea
-						rows={3}
-						aria-label="Comment on the evidence"
+			{asks && (
+				<div className="sticky bottom-0 -mb-4 bg-linear-to-t from-75% from-background to-transparent pt-8 pb-4 sm:-mb-6">
+					<Write
+						label="Comment on the evidence"
 						placeholder="What the writer should know"
+						rows={1}
+						box="shadow-md"
+						className="min-h-10"
 						value={note}
-						onChange={(e) => setNote(e.target.value)}
-					/>
-					<p className="actions">
-						{page.proposedChange && (
-							<button
-								type="button"
-								className="do"
-								disabled={busy}
-								onClick={() => say("go-changed")}
-							>
-								Write it with the change
-							</button>
-						)}
-						<button
-							type="button"
-							className={page.proposedChange ? undefined : "do"}
-							disabled={busy}
-							onClick={() => say("go")}
-						>
-							{page.proposedChange ? "Write it as it was" : "Write it"}
-						</button>
-						<button type="button" disabled={busy} onClick={() => say("change")}>
+						onChange={setNote}
+						onSubmit={() => say(page.proposedChange ? "go-changed" : "go")}
+					>
+						<Button size="sm" variant="ghost" disabled={busy} onClick={() => say("change")}>
 							Back to the angles
-						</button>
-					</p>
-					<Problem>{problem}</Problem>
-				</section>
+						</Button>
+						{page.proposedChange && (
+							<Button size="sm" variant="ghost" disabled={busy} onClick={() => say("go")}>
+								Write it as it was
+							</Button>
+						)}
+						<Button
+							size="sm"
+							disabled={busy}
+							onClick={() => say(page.proposedChange ? "go-changed" : "go")}
+						>
+							{page.proposedChange ? "Write it with the change" : "Write it"}
+						</Button>
+					</Write>
+					<FieldError className="mt-2">{problem}</FieldError>
+				</div>
 			)}
 		</div>
 	);
@@ -343,18 +476,23 @@ export function Evidence({ essay }: Props) {
 
 // ─── Changes ─────────────────────────────────────────────────────────────────
 
-const PIECE = { same: "span", gone: "del", new: "ins" } as const;
-const Proof = ({ before, after }: { before: string; after: string }) => (
-	<p className="proof" lang="sv">
-		{diffWords(before, after).map((piece, i) => {
-			const Tag = PIECE[piece.kind];
-			// biome-ignore lint/suspicious/noArrayIndexKey: the pieces never move; their place is their name.
-			return <Tag key={i}>{piece.text}</Tag>;
-		})}
-	</p>
+type Case = EssayPage["answered"][number];
+const Said = ({ of, children }: { of: Case; children?: ReactNode }) => (
+	<Card className="gap-3">
+		<CardHeader>
+			<p data-kind={of.kind} className="flex items-center gap-2 font-medium text-pencil">
+				<Dot kind={of.kind} />
+				{KIND[of.kind]}
+			</p>
+			<p className="whitespace-pre-line font-medium leading-relaxed">{of.comment}</p>
+			<p className="text-muted-foreground leading-relaxed">{of.reply}</p>
+		</CardHeader>
+		{children}
+	</Card>
 );
 
-export function Changes({ essay, told }: Props & { told: (notice: string) => void }) {
+type ChangesProps = Props & { told: (notice: string) => void; aside: ReactNode };
+export function Changes({ essay, told, aside }: ChangesProps) {
 	const { run, busy, problem } = useAct();
 	const proposed = essay.patches.filter((p) => p.status === "proposed");
 	const blocked = essay.patches.filter((p) => p.status === "blocked" && p.caseId !== null);
@@ -365,109 +503,122 @@ export function Changes({ essay, told }: Props & { told: (notice: string) => voi
 	const item = (p: (typeof proposed)[number]) => {
 		const no = refused[p.id];
 		return (
-			<div className={`change ${no === undefined ? "" : "refused"}`} key={p.id}>
-				<Proof before={p.original} after={p.replacement} />
-				<p className="quiet">
-					{p.reason}{" "}
-					{p.meaningChanged && <strong>The sentence now says something else than before.</strong>}
-				</p>
-				<label className="take">
-					<input
-						type="checkbox"
-						checked={no === undefined}
-						onChange={(e) => {
+			<CardContent key={p.id} className="grid gap-2.5">
+				<Proof before={p.original} after={p.replacement} dim={no !== undefined} />
+				<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+					<p className="min-w-0 flex-1 basis-56 text-muted-foreground">
+						{p.reason}{" "}
+						{p.meaningChanged && (
+							<strong className="font-medium text-foreground">
+								The sentence now says something else than before.
+							</strong>
+						)}
+					</p>
+					<ToggleGroup
+						size="sm"
+						variant="outline"
+						spacing={0}
+						aria-label="This change"
+						value={[no === undefined ? "take" : "keep"]}
+						onValueChange={([to]) => {
+							if (!to) return;
 							const { [p.id]: _, ...rest } = refused;
-							setRefused(e.target.checked ? rest : { ...rest, [p.id]: "" });
+							setRefused(to === "take" ? rest : { ...rest, [p.id]: "" });
 						}}
-					/>
-					Take this change
-				</label>
+					>
+						<ToggleGroupItem
+							value="take"
+							className="aria-pressed:bg-good/12 aria-pressed:text-good dark:aria-pressed:bg-good/15"
+						>
+							Take it
+						</ToggleGroupItem>
+						<ToggleGroupItem
+							value="keep"
+							className="aria-pressed:bg-destructive/10 aria-pressed:text-destructive"
+						>
+							No
+						</ToggleGroupItem>
+					</ToggleGroup>
+				</div>
 				{no !== undefined && (
-					<textarea
-						rows={2}
-						aria-label="What is wrong with the change"
+					<Write
+						label="What is wrong with the change"
 						placeholder="What is still wrong (empty means keep the old wording)"
+						rows={2}
 						value={no}
-						onChange={(e) => setRefused({ ...refused, [p.id]: e.target.value })}
+						onChange={(text) => setRefused({ ...refused, [p.id]: text })}
 					/>
 				)}
-			</div>
+			</CardContent>
 		);
 	};
 	const taken = proposed.length - Object.keys(refused).length;
+	const send = async () => {
+		const answers = proposed.map((p) => ({
+			id: p.id,
+			take: refused[p.id] === undefined,
+			comment: refused[p.id] ?? "",
+		}));
+		const result = await run(() => answerPatches({ data: { essayId: essay.id, answers } }));
+		if (result)
+			told(
+				result.refused.length
+					? `${result.refused.length} of the changes could not be made (${result.refused.join("; ")}). Their comments are open again.`
+					: "",
+			);
+	};
 	return (
-		<div className="changes">
+		<div className="mx-auto grid max-w-3xl gap-6">
+			<div className="flex items-center justify-between gap-4">
+				<h2 className="font-semibold text-xl">What came of your comments</h2>
+				{aside}
+			</div>
 			{essay.answered
 				.filter((c) => !silent.includes(c))
 				.map((c) => (
-					<section key={c.id} className={`answered kind-${c.kind}`}>
-						<p className="said lines">{c.comment}</p>
-						<p>{c.reply}</p>
+					<Said key={c.id} of={c}>
 						{proposed.filter((p) => p.caseId === c.id).map(item)}
-					</section>
+					</Said>
 				))}
 			{silent.length > 0 && (
-				<section>
-					<h2>Answered without a change</h2>
+				<Section title="Answered without a change">
 					{silent.map((c) => (
-						<div key={c.id} className={`answered kind-${c.kind}`}>
-							<p className="said lines">{c.comment}</p>
-							<p>{c.reply}</p>
-						</div>
+						<Said key={c.id} of={c} />
 					))}
-				</section>
+				</Section>
 			)}
 			{sisters.length > 0 && (
-				<section>
-					<h2>The same faults elsewhere in the text</h2>
-					{sisters.map(item)}
-				</section>
+				<Section title="The same faults elsewhere in the text">
+					<Card>{sisters.map(item)}</Card>
+				</Section>
 			)}
 			{blocked.length > 0 && (
-				<section>
-					<h2>Stopped by the guards</h2>
-					{blocked.map((p) => (
-						<div key={p.id} className="change refused">
-							<Proof before={p.original} after={p.replacement} />
-							<p className="quiet">
-								{comments.get(p.caseId ?? 0)?.comment} Not offered because: {p.blockedFor}
-							</p>
-						</div>
-					))}
-				</section>
+				<Section title="Stopped by the guards">
+					<Card>
+						{blocked.map((p) => (
+							<CardContent key={p.id} className="grid gap-2.5">
+								<Proof before={p.original} after={p.replacement} dim />
+								<p className="text-muted-foreground">
+									{comments.get(p.caseId ?? 0)?.comment} Not offered because: {p.blockedFor}
+								</p>
+							</CardContent>
+						))}
+					</Card>
+				</Section>
 			)}
-			<p className="actions sticky">
-				<button
-					type="button"
-					className="do"
-					disabled={busy}
-					onClick={async () => {
-						const result = await run(() =>
-							answerPatches({
-								data: {
-									essayId: essay.id,
-									answers: proposed.map((p) => ({
-										id: p.id,
-										take: refused[p.id] === undefined,
-										comment: refused[p.id] ?? "",
-									})),
-								},
-							}),
-						);
-						if (result)
-							told(
-								result.refused.length
-									? `${result.refused.length} of the changes could not be made (${result.refused.join("; ")}). Their comments are open again.`
-									: "",
-							);
-					}}
-				>
+			<div className="sticky bottom-4 flex flex-wrap items-center justify-end gap-3 justify-self-end rounded-xl border bg-popover p-2 shadow-lg sm:ps-4">
+				{proposed.length > 0 && (
+					<span className="text-muted-foreground max-sm:hidden">
+						{taken} of {proposed.length} taken
+					</span>
+				)}
+				<Button disabled={busy} onClick={send}>
 					{proposed.length === 0
 						? "Back to the text"
 						: `Make ${taken} ${taken === 1 ? "change" : "changes"} and go back to the text`}
-				</button>
-			</p>
-			<Problem>{problem}</Problem>
+				</Button>
+				<FieldError className="basis-full">{problem}</FieldError>
+			</div>
 		</div>
 	);
 }
@@ -490,184 +641,288 @@ export function Covers({ essay }: Props) {
 	const { run, busy, problem } = useAct();
 	const [reason, setReason] = useState("");
 	const shown = essay.covers.filter((c) => c.status !== "refused");
+	const making = essay.busy.some((j) => j.kind === "cover");
+	const send = async () => {
+		if (await run(() => newCovers({ data: { essayId: essay.id, reason } }))) setReason("");
+	};
 	return (
-		<div className="covers">
-			{shown.map((c) => (
-				<Cover key={c.id} cover={c} picked={c.id === essay.coverId} />
-			))}
-			<section className="answer">
-				<textarea
-					rows={2}
-					aria-label="What is wrong with the pictures"
+		<div className="mx-auto grid max-w-6xl gap-6">
+			{shown.length === 0 && (
+				<Empty className="min-h-72">
+					<EmptyHeader>
+						<EmptyMedia variant="icon">
+							<ImageIcon />
+						</EmptyMedia>
+						<EmptyTitle>{making ? "Two covers are being made" : "No covers yet"}</EmptyTitle>
+						<EmptyDescription>It takes about ten minutes.</EmptyDescription>
+					</EmptyHeader>
+				</Empty>
+			)}
+			<div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,26rem),1fr))] items-start gap-5">
+				{shown.map((c) => (
+					<Cover key={c.id} cover={c} picked={c.id === essay.coverId} />
+				))}
+			</div>
+			<div className="max-w-2xl">
+				<Write
+					label="What is wrong with the pictures"
 					placeholder="If none of them will do, say why"
+					rows={2}
 					value={reason}
-					onChange={(e) => setReason(e.target.value)}
-				/>
-				<button
-					type="button"
-					disabled={busy || essay.busy.some((j) => j.kind === "cover")}
-					onClick={async () => {
-						if (await run(() => newCovers({ data: { essayId: essay.id, reason } }))) setReason("");
-					}}
+					onChange={setReason}
+					onSubmit={send}
 				>
-					Make two new ones
-				</button>
-				<Problem>{problem}</Problem>
-			</section>
+					<Button size="sm" variant="outline" disabled={busy || making} onClick={send}>
+						Make two new ones
+					</Button>
+				</Write>
+				<FieldError className="mt-2">{problem}</FieldError>
+			</div>
 		</div>
 	);
 }
 
 type Fault = NonNullable<EssayPage["covers"][number]["check"]>["problems"][number];
-const Faults = ({ of }: { of: Fault[] }) =>
-	of.length > 0 && (
-		<ul className="problems">
-			{of.map((p) => (
-				<li key={p.what + p.detail}>
-					<strong>{FAULT[p.what]}.</strong> {p.detail}
-				</li>
-			))}
-		</ul>
-	);
+const Faults = ({ of }: { of: Fault[] }) => (
+	<ul className="grid gap-1 leading-relaxed">
+		{of.map((p) => (
+			<li key={p.what + p.detail}>
+				<strong className="font-medium">{FAULT[p.what]}.</strong> {p.detail}
+			</li>
+		))}
+	</ul>
+);
 
 function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: boolean }) {
 	const { run, busy, problem } = useAct();
 	const [alt, setAlt] = useState(cover.alt);
 	const [caption, setCaption] = useState(cover.caption);
 	const [change, setChange] = useState("");
-	if (cover.status === "making") return <p className="quiet">Being made: {cover.idea}</p>;
-	if (cover.status === "failed")
+	if (cover.status === "making" || cover.status === "failed")
 		return (
-			<p className="error-text">
-				This picture failed: {cover.idea} {cover.error}
-			</p>
+			<Card>
+				<CardContent className="grid gap-1 leading-relaxed">
+					<p className={cover.status === "failed" ? "font-medium text-destructive" : "font-medium"}>
+						{cover.status === "failed" ? "This picture failed" : "Being made"}
+					</p>
+					<p className="text-muted-foreground">
+						{cover.idea} {cover.error}
+					</p>
+				</CardContent>
+			</Card>
 		);
 	const source = `/api/cover/${cover.id}`;
 	const faults = cover.check?.problems ?? [];
+	const serious = faults.filter((p) => p.serious);
 	const small = faults.filter((p) => !p.serious);
+	const id = (name: string) => `${name}-${cover.id}`;
+	const alter = async () => {
+		if (change.trim() && (await run(() => changeCover({ data: { id: cover.id, change } }))))
+			setChange("");
+	};
 	return (
-		<figure className={picked ? "cover picked" : "cover"}>
-			<img src={source} alt={cover.alt} width={1536} height={1024} />
-			<div className="crop">
-				<img src={source} alt="" />
-				<p className="quiet">As the front page cuts it</p>
-			</div>
-			<figcaption>
-				<p>{cover.idea}</p>
-				<Faults of={faults.filter((p) => p.serious)} />
-				{small.length > 0 && (
-					<details className="remarks">
-						<summary>
-							{small.length === 1 ? "One small remark" : `${small.length} small remarks`}
-						</summary>
-						<Faults of={small} />
-					</details>
+		<Card
+			data-picked={picked}
+			className="data-[picked=true]:ring-2 data-[picked=true]:ring-foreground"
+		>
+			<img src={source} alt={cover.alt} width={1536} height={1024} className="h-auto w-full" />
+			<CardContent className="grid gap-5">
+				<div className="grid items-start gap-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
+					<figure className="grid gap-1">
+						<img src={source} alt="" className="aspect-5/2 w-full rounded-sm object-cover" />
+						<figcaption className="text-muted-foreground text-xs">
+							As the front page cuts it
+						</figcaption>
+					</figure>
+					<p className="leading-relaxed">{cover.idea}</p>
+				</div>
+				{serious.length > 0 && (
+					<Alert variant="destructive">
+						<TriangleAlert />
+						<AlertDescription>
+							<Faults of={serious} />
+						</AlertDescription>
+					</Alert>
 				)}
-				<label>
-					Change something
-					<input
+				{small.length > 0 && (
+					<Fold title={small.length === 1 ? "One small remark" : `${small.length} small remarks`}>
+						<Faults of={small} />
+					</Fold>
+				)}
+				<InputGroup className={WAITING}>
+					<InputGroupInput
+						aria-label="Change something"
+						placeholder="Change something: remove the lamp"
 						value={change}
 						onChange={(e) => setChange(e.target.value)}
-						placeholder="Remove the lamp"
+						onKeyDown={(e) => e.key === "Enter" && alter()}
 					/>
-				</label>
-				{change.trim() && (
-					<button
-						type="button"
-						disabled={busy}
-						onClick={async () => {
-							if (await run(() => changeCover({ data: { id: cover.id, change } }))) setChange("");
-						}}
-					>
-						Make the change
-					</button>
-				)}
-				<label>
-					What it shows, for those who cannot see it
-					<textarea lang="sv" rows={2} value={alt} onChange={(e) => setAlt(e.target.value)} />
-				</label>
-				<label>
-					Caption
-					<input lang="sv" value={caption} onChange={(e) => setCaption(e.target.value)} />
-				</label>
-				<button
-					type="button"
-					className={picked ? undefined : "do"}
+					<InputGroupAddon align="inline-end">
+						<InputGroupButton disabled={busy || !change.trim()} onClick={alter}>
+							Make the change
+						</InputGroupButton>
+					</InputGroupAddon>
+				</InputGroup>
+				<FieldGroup className="gap-4">
+					<Field>
+						<FieldLabel htmlFor={id("caption")}>Caption</FieldLabel>
+						<Input
+							id={id("caption")}
+							lang="sv"
+							value={caption}
+							onChange={(e) => setCaption(e.target.value)}
+						/>
+					</Field>
+					<Field>
+						<FieldLabel htmlFor={id("alt")}>What it shows, for those who cannot see it</FieldLabel>
+						<Textarea
+							id={id("alt")}
+							lang="sv"
+							rows={2}
+							value={alt}
+							onChange={(e) => setAlt(e.target.value)}
+						/>
+					</Field>
+				</FieldGroup>
+			</CardContent>
+			<CardFooter className="justify-between gap-3">
+				<FieldError>{problem}</FieldError>
+				<Button
+					className="ms-auto"
+					variant={picked ? "outline" : "default"}
 					disabled={busy || !alt.trim() || !caption.trim()}
 					onClick={() => run(() => pickCover({ data: { id: cover.id, alt, caption } }))}
 				>
 					{picked ? "Save the words" : "Use this picture"}
-				</button>
-				<Problem>{problem}</Problem>
-			</figcaption>
-		</figure>
+				</Button>
+			</CardFooter>
+		</Card>
 	);
 }
 
-// ─── Publishing ──────────────────────────────────────────────────────────────
+// ─── What was done without the owner ─────────────────────────────────────────
 
-/** What the desk changed after the last review. Shown so that nothing is done in silence. */
 /** What came of each comment, when the whole essay was written again from them. */
 export function Replies({ essay }: Props) {
-	if (essay.rewrittenFrom.length === 0) return null;
+	const n = essay.rewrittenFrom.length;
+	if (n === 0) return null;
 	return (
-		<details className="under-head" open>
-			<summary>Written again from your comments</summary>
+		<Drawer
+			title="Written again from your comments"
+			description="Each comment, and what the writer did with it."
+			trigger={
+				<Button variant="outline" size="sm" className="bg-background">
+					<MessageSquare /> What came of {n === 1 ? "your comment" : `your ${n} comments`}
+				</Button>
+			}
+		>
 			{essay.rewrittenFrom.map((c) => (
-				<div className="change" key={c.id}>
-					<p>
-						{c.quote && <span className="quiet">»{c.quote}« </span>}
-						{c.comment}
-					</p>
-					<p className="quiet">{c.reply}</p>
+				<div className="grid gap-1.5 leading-relaxed" key={c.id}>
+					{c.quote && (
+						<p lang="sv" className="font-read text-muted-foreground">
+							»{c.quote}«
+						</p>
+					)}
+					<p className="font-medium">{c.comment}</p>
+					<p>{c.reply}</p>
 				</div>
 			))}
-		</details>
+		</Drawer>
 	);
 }
 
+/** What the desk changed after the last review. Shown so that nothing is done in silence. */
 export function Settled({ essay }: Props) {
 	if (essay.settled.length === 0) return null;
 	const made = essay.settled.filter((p) => !p.blockedFor).length;
+	const stopped = essay.settled.length - made;
 	return (
-		<details className="under-head">
-			<summary>
-				{made === 1 ? "One change after the last review" : `${made} changes after the last review`}
-				{made < essay.settled.length && `, ${essay.settled.length - made} stopped by the guards`}
-			</summary>
+		<Drawer
+			title={
+				made === 1 ? "One change after the last review" : `${made} changes after the last review`
+			}
+			description={stopped > 0 ? `${stopped} more stopped by the guards.` : undefined}
+			trigger={
+				<Button variant="outline" size="sm" className="bg-background">
+					{made} late {made === 1 ? "change" : "changes"}
+				</Button>
+			}
+		>
 			{essay.settled.map((p) => (
-				<div className={p.blockedFor ? "change refused" : "change"} key={p.id}>
-					<Proof before={p.original} after={p.replacement} />
-					<p className="quiet">
+				<div className="grid gap-2" key={p.id}>
+					<Proof before={p.original} after={p.replacement} dim={Boolean(p.blockedFor)} />
+					<p className="text-muted-foreground leading-relaxed">
 						{p.reason}
 						{p.blockedFor && ` Not made because: ${p.blockedFor}.`}
 					</p>
 				</div>
 			))}
-		</details>
+		</Drawer>
 	);
 }
 
-export function Checks({ essay }: Props) {
-	if (essay.checks.length === 0)
-		return <p className="quiet">The checks have not run on this version yet.</p>;
-	const failed = essay.checks.filter((c) => !c.ok);
-	const passed = essay.checks.filter((c) => c.ok);
+/** The checks' answer in a word, with the rest behind it. */
+export function CheckState({ essay }: Props) {
+	const must = essay.checks.filter((c) => !c.ok && c.blocking).length;
+	const remarks = essay.checks.filter((c) => !(c.ok || c.blocking)).length;
 	return (
-		<div className="checks">
-			{failed.map((c) => (
-				<details key={c.id} open={c.blocking}>
-					<summary className={c.blocking ? "error-text" : undefined}>
-						{c.name}
-						{c.blocking && ", must be fixed"}
-					</summary>
-					<pre>{c.detail}</pre>
-				</details>
-			))}
-			{passed.length > 0 && (
-				<p className="quiet">Passed: {passed.map((c) => c.name).join(", ")}.</p>
-			)}
-		</div>
+		<Drawer
+			title="Checks"
+			trigger={
+				<Button variant="outline" size="sm" className="bg-background">
+					{must > 0 ? (
+						<CircleX className="text-destructive" />
+					) : (
+						<CircleCheck className={essay.checks.length ? "text-good" : "opacity-40"} />
+					)}
+					{must > 0
+						? `${must} must be fixed`
+						: essay.checks.length === 0
+							? "Checks have not run"
+							: remarks > 0
+								? `Checks passed, ${remarks} ${remarks === 1 ? "remark" : "remarks"}`
+								: "Checks passed"}
+				</Button>
+			}
+		>
+			<Checks essay={essay} />
+		</Drawer>
+	);
+}
+
+function Checks({ essay }: Props) {
+	if (essay.checks.length === 0)
+		return <p className="text-muted-foreground">The checks have not run on this version yet.</p>;
+	const order = (c: EssayPage["checks"][number]) => (c.ok ? 2 : c.blocking ? 0 : 1);
+	return (
+		<ul className="grid gap-2.5">
+			{[...essay.checks]
+				.sort((a, b) => order(a) - order(b))
+				.map((c) => (
+					<li key={c.id} className="flex gap-2">
+						{c.ok ? (
+							<CircleCheck className="mt-0.5 size-4 shrink-0 text-good" />
+						) : (
+							<TriangleAlert
+								className={`mt-0.5 size-4 shrink-0 ${c.blocking ? "text-destructive" : "text-waits"}`}
+							/>
+						)}
+						<div className="grid min-w-0 flex-1 gap-2">
+							<span className={!c.ok && c.blocking ? "font-medium text-destructive" : undefined}>
+								{c.name}
+								{!c.ok && c.blocking && ", must be fixed"}
+							</span>
+							{!c.ok && (
+								<Fold title="What it found" open={c.blocking}>
+									<pre className="whitespace-pre-wrap rounded-md bg-muted p-3 text-xs leading-relaxed [overflow-wrap:anywhere]">
+										{c.detail}
+									</pre>
+								</Fold>
+							)}
+						</div>
+					</li>
+				))}
+		</ul>
 	);
 }
 
@@ -675,41 +930,41 @@ export function Checks({ essay }: Props) {
 export function LookBack({ essay }: Props) {
 	const { run, busy, problem } = useAct();
 	const [text, setText] = useState("");
+	const say = (words: string) =>
+		run(() => lookBack({ data: { essayId: essay.id, text: words.trim() } }));
 	return (
-		<section className="look-back">
-			<h2>A month has passed</h2>
-			<p>
-				Read it once more. What did readers write, what did it leave open, and is there a next essay
-				in it?
-			</p>
-			<textarea
-				rows={4}
-				value={text}
-				aria-label="What the next essay would be about"
-				placeholder="What the next essay would be about"
-				onChange={(e) => setText(e.target.value)}
-			/>
-			<p className="actions">
-				<button
-					type="button"
-					disabled={busy || !text.trim()}
-					onClick={() => run(() => lookBack({ data: { essayId: essay.id, text: text.trim() } }))}
+		<Card className="mx-auto mb-6 max-w-3xl">
+			<CardHeader>
+				<CardTitle>A month has passed</CardTitle>
+				<p className="text-muted-foreground leading-relaxed">
+					Read it once more. What did readers write, what did it leave open, and is there a next
+					essay in it?
+				</p>
+			</CardHeader>
+			<CardContent>
+				<Write
+					label="What the next essay would be about"
+					placeholder="What the next essay would be about"
+					rows={3}
+					value={text}
+					onChange={setText}
 				>
-					Start a follow-up
-				</button>
-				<button
-					type="button"
-					className="bare"
-					disabled={busy}
-					onClick={() => run(() => lookBack({ data: { essayId: essay.id, text: "" } }))}
-				>
-					Nothing to add
-				</button>
-			</p>
-			<Problem>{problem}</Problem>
-		</section>
+					<Button size="sm" variant="ghost" disabled={busy} onClick={() => say("")}>
+						Nothing to add
+					</Button>
+					<Button size="sm" disabled={busy || !text.trim()} onClick={() => say(text)}>
+						Start a follow-up
+					</Button>
+				</Write>
+				<FieldError className="mt-2">{problem}</FieldError>
+			</CardContent>
+		</Card>
 	);
 }
+
+// ─── Publishing ──────────────────────────────────────────────────────────────
+
+const SUBJECTS = CATEGORIES.map((c) => ({ value: c, label: c }));
 
 export function Publish({ essay }: Props) {
 	const { run, busy, problem } = useAct();
@@ -722,112 +977,162 @@ export function Publish({ essay }: Props) {
 	const changed =
 		title !== text.title || description !== text.description || category !== essay.category;
 	const out = essay.publishedAt !== null;
+	const others = [...new Set(essay.pending?.commits ?? [])];
+	const save = () =>
+		run(
+			() =>
+				saveDetails({
+					data: {
+						essayId: essay.id,
+						title,
+						description,
+						category: CATEGORIES.find((c) => c === category) ?? "",
+					},
+				}),
+			["Saved. The checks run again."],
+		);
 	return (
-		<div className="publish">
-			<section>
-				<label>
-					Title
-					<input lang="sv" value={title} onChange={(e) => setTitle(e.target.value)} />
-				</label>
-				<label>
-					Description
-					<textarea
-						lang="sv"
-						rows={4}
-						value={description}
-						onChange={(e) => setDescription(e.target.value)}
-					/>
-				</label>
-				<label>
-					Subject
-					<select value={category} onChange={(e) => setCategory(e.target.value)}>
-						<option value="">Choose a subject</option>
-						{CATEGORIES.map((c) => (
-							<option key={c}>{c}</option>
-						))}
-					</select>
-				</label>
-				{changed && (
-					<button
-						type="button"
-						disabled={busy}
-						onClick={() =>
-							run(() =>
-								saveDetails({
-									data: {
-										essayId: essay.id,
-										title,
-										description,
-										category: CATEGORIES.find((c) => c === category) ?? "",
-									},
-								}),
-							)
-						}
-					>
-						Save
-					</button>
-				)}
-				{!out && (
-					<label>
-						Address
-						<span className="address">
-							islam.se/
-							<input value={slug} spellCheck={false} onChange={(e) => setSlug(e.target.value)} />
+		<div className="mx-auto grid max-w-5xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
+			<div className="grid gap-6">
+				<figure lang="sv" className="overflow-hidden rounded-xl bg-paper text-paper-ink">
+					{essay.coverId && (
+						<img
+							src={`/api/cover/${essay.coverId}`}
+							alt=""
+							className="aspect-5/2 w-full object-cover"
+						/>
+					)}
+					<figcaption className="grid gap-2 p-5 sm:p-7">
+						{category && <span className="text-paper-quiet text-sm">{category}</span>}
+						<span className="text-balance font-display font-medium text-3xl leading-tight">
+							{title}
 						</span>
-					</label>
+						<span className="font-read text-base text-paper-quiet leading-relaxed">
+							{description}
+						</span>
+					</figcaption>
+				</figure>
+				<FieldGroup>
+					<Field>
+						<FieldLabel htmlFor="title">Title</FieldLabel>
+						<Input id="title" lang="sv" value={title} onChange={(e) => setTitle(e.target.value)} />
+					</Field>
+					<Field>
+						<FieldLabel htmlFor="description">Description</FieldLabel>
+						<Textarea
+							id="description"
+							lang="sv"
+							rows={4}
+							value={description}
+							onChange={(e) => setDescription(e.target.value)}
+						/>
+					</Field>
+					<div className="grid gap-5 sm:grid-cols-2">
+						<Field>
+							<FieldLabel htmlFor="subject">Subject</FieldLabel>
+							<Choice
+								id="subject"
+								placeholder="Choose a subject"
+								options={SUBJECTS}
+								value={category as (typeof CATEGORIES)[number]}
+								onChange={setCategory}
+							/>
+						</Field>
+						{!out && (
+							<Field>
+								<FieldLabel htmlFor="address">Address</FieldLabel>
+								<InputGroup>
+									<InputGroupAddon>
+										<InputGroupText>islam.se/</InputGroupText>
+									</InputGroupAddon>
+									<InputGroupInput
+										id="address"
+										className="ps-0!"
+										value={slug}
+										spellCheck={false}
+										onChange={(e) => setSlug(e.target.value)}
+									/>
+								</InputGroup>
+							</Field>
+						)}
+					</div>
+					{changed && (
+						<Button variant="outline" className="w-fit" disabled={busy} onClick={save}>
+							Save
+						</Button>
+					)}
+				</FieldGroup>
+			</div>
+			<Card className="lg:sticky lg:top-28">
+				<CardHeader>
+					<CardTitle>{out ? "Published" : "Ready to publish"}</CardTitle>
+					{out && (
+						<p className="text-muted-foreground leading-relaxed">
+							<a href={`https://islam.se/${essay.slug}/`} className="link">
+								islam.se/{essay.slug}
+							</a>
+							{essay.asPublished && !changed
+								? " is live, as you see it here."
+								: " has an earlier version."}
+						</p>
+					)}
+				</CardHeader>
+				<CardContent className="grid gap-5">
+					<Checks essay={essay} />
+					{essay.pending?.blocked && (
+						<Alert variant="destructive">
+							<AlertDescription>{essay.pending.blocked}</AlertDescription>
+						</Alert>
+					)}
+					{others.length > 0 && (
+						<Fold
+							title={`${others.length} other ${others.length === 1 ? "change goes" : "changes go"} live with it`}
+						>
+							<ul className="grid list-disc gap-1 ps-5 text-muted-foreground leading-relaxed">
+								{others.map((c) => (
+									<li key={c}>{c}</li>
+								))}
+							</ul>
+						</Fold>
+					)}
+					{essay.publication && essay.publication.status !== "live" && (
+						<p
+							className={
+								essay.publication.status === "failed" ? "text-destructive" : "text-muted-foreground"
+							}
+						>
+							{essay.publication.message}
+						</p>
+					)}
+				</CardContent>
+				{!(essay.asPublished && !changed) && (
+					<CardFooter className="grid gap-2">
+						<Button
+							size="lg"
+							disabled={busy || changed || essay.state === "publishing"}
+							onClick={() =>
+								run(() =>
+									publish({
+										data: { essayId: essay.id, versionId: text.versionId, mark: text.mark, slug },
+									}),
+								)
+							}
+						>
+							{essay.state === "publishing"
+								? "Publishing"
+								: out
+									? "Publish the correction"
+									: "Publish on islam.se now"}
+						</Button>
+						{changed && (
+							<p className="text-muted-foreground">
+								Save your changes first. The checks run again on the new text.
+							</p>
+						)}
+						<FieldError>{problem}</FieldError>
+					</CardFooter>
 				)}
-			</section>
-			<section>
-				<h2>Checks</h2>
-				<Checks essay={essay} />
-			</section>
-			{essay.pending && (essay.pending.commits.length > 0 || essay.pending.blocked) && (
-				<section>
-					<h2>What else goes live with it</h2>
-					{essay.pending.blocked && <p className="problem">{essay.pending.blocked}</p>}
-					<ul>
-						{[...new Set(essay.pending.commits)].map((c) => (
-							<li key={c}>{c}</li>
-						))}
-					</ul>
-				</section>
-			)}
-			{essay.publication && essay.publication.status !== "live" && (
-				<p className={essay.publication.status === "failed" ? "problem" : "quiet"}>
-					{essay.publication.message}
-				</p>
-			)}
-			{out && (
-				<p>
-					<a href={`https://islam.se/${essay.slug}/`}>islam.se/{essay.slug}</a>
-					{essay.asPublished && !changed
-						? " is live, as you see it here."
-						: " has an earlier version."}
-				</p>
-			)}
-			<button
-				type="button"
-				className="do"
-				hidden={essay.asPublished && !changed}
-				disabled={busy || changed || essay.state === "publishing"}
-				onClick={() =>
-					run(() =>
-						publish({
-							data: { essayId: essay.id, versionId: text.versionId, mark: text.mark, slug },
-						}),
-					)
-				}
-			>
-				{essay.state === "publishing"
-					? "Publishing"
-					: out
-						? "Publish the correction"
-						: "Publish on islam.se now"}
-			</button>
-			{changed && (
-				<p className="quiet">Save your changes first. The checks run again on the new text.</p>
-			)}
-			<Problem>{problem}</Problem>
+			</Card>
 		</div>
 	);
 }

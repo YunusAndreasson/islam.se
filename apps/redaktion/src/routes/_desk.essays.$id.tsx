@@ -1,19 +1,38 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, getRouteApi, notFound } from "@tanstack/react-router";
+import { Check, Ellipsis, ExternalLink, FilePlus, Trash2 } from "lucide-react";
+import { type ReactNode, useState } from "react";
+import { useAct } from "../components/act.ts";
 import { Job } from "../components/jobs.tsx";
+import { clock, Page, StepRing, type Tone, Write } from "../components/parts.tsx";
 import { Openings, ReadingRoom } from "../components/reading.tsx";
 import {
 	Angles,
 	Changes,
-	Checks,
 	Covers,
 	Evidence,
 	LookBack,
+	Material,
 	Publish,
-	Replies,
-	Settled,
 } from "../components/stages.tsx";
-import { clock, Problem, useAct } from "../components/ui.tsx";
+import { Alert, AlertDescription } from "../components/ui/alert.tsx";
+import { Badge } from "../components/ui/badge.tsx";
+import { Button, buttonVariants } from "../components/ui/button.tsx";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "../components/ui/dialog.tsx";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "../components/ui/dropdown-menu.tsx";
+import { FieldError } from "../components/ui/field.tsx";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs.tsx";
 import { ESSAY_TYPE_LABELS, STEPS } from "../desk/contracts.ts";
 import { dropEssay, type EssayPage, fetchEssay } from "../server/desk.ts";
 
@@ -25,8 +44,12 @@ export const Route = createFileRoute("/_desk/essays/$id")({
 		if (!view) throw notFound();
 		return view;
 	},
-	component: Essay,
+	component: () => {
+		const essay = Route.useLoaderData();
+		return <Essay key={essay.id} essay={essay} />;
+	},
 });
+const desk = getRouteApi("/_desk");
 
 /** Which step's page a state opens on. */
 const OPENS: Record<EssayPage["state"], number> = {
@@ -44,9 +67,10 @@ const OPENS: Record<EssayPage["state"], number> = {
 	dropped: 0,
 };
 
-function Essay() {
-	const essay = Route.useLoaderData();
+function Essay({ essay }: { essay: EssayPage }) {
+	const today = desk.useLoaderData();
 	const [open, setOpen] = useState<{ step: number; state: string } | null>(null);
+	const [asks, setAsks] = useState<"material" | "drop" | null>(null);
 	// A tab the owner opened stays open until the essay moves on by itself.
 	const step = open?.state === essay.state ? open.step : OPENS[essay.state];
 	const has = [
@@ -57,41 +81,115 @@ function Essay() {
 		essay.covers.length > 0 || essay.state === "cover",
 		["ready", "publishing", "published"].includes(essay.state),
 	];
+	const tone: Tone =
+		essay.state === "published"
+			? "done"
+			: essay.failed.length > 0
+				? "stopped"
+				: today.waiting.some((e) => e.id === essay.id)
+					? "waits"
+					: "works";
+	const under = !["published", "publishing", "dropped"].includes(essay.state);
+	const jobs = [...essay.failed, ...essay.busy];
 	return (
-		<div className="essay">
-			<header className="page-head">
-				{/* The sheet in the reading room carries the title itself. */}
-				{(step !== 3 || essay.state === "revising") && <h1>{essay.title}</h1>}
-				<p className="quiet">{ESSAY_TYPE_LABELS[essay.type]}</p>
-				<ol className="steps">
-					{STEPS.map((name, i) => (
-						<li key={name}>
-							<button
-								type="button"
-								aria-current={i === step ? "step" : undefined}
-								data-at={i < essay.step ? "done" : i === essay.step ? "now" : "later"}
-								disabled={!has[i]}
-								onClick={() => setOpen({ step: i, state: essay.state })}
+		<Tabs
+			value={step}
+			onValueChange={(to) => setOpen({ step: Number(to), state: essay.state })}
+			className="flex-1 gap-0"
+		>
+			<Page
+				title={
+					<>
+						<StepRing step={essay.step} tone={tone} />
+						<span className="truncate">{essay.title}</span>
+					</>
+				}
+				views={
+					<Badge variant="outline" className="ms-1 text-muted-foreground max-md:hidden">
+						{ESSAY_TYPE_LABELS[essay.type]}
+					</Badge>
+				}
+				actions={
+					<>
+						{essay.publishedAt && (
+							<a
+								href={`https://islam.se/${essay.slug}/`}
+								target="_blank"
+								rel="noreferrer"
+								className={buttonVariants({ variant: "ghost", size: "sm" })}
 							>
+								On islam.se <ExternalLink />
+							</a>
+						)}
+						{under && (
+							<DropdownMenu>
+								<DropdownMenuTrigger
+									render={
+										<Button variant="ghost" size="icon-sm" aria-label="More for this essay" />
+									}
+								>
+									<Ellipsis />
+								</DropdownMenuTrigger>
+								<DropdownMenuContent align="end" className="w-60">
+									{essay.step < 2 && (
+										<DropdownMenuItem onClick={() => setAsks("material")}>
+											<FilePlus /> Add your own material
+										</DropdownMenuItem>
+									)}
+									<DropdownMenuItem variant="destructive" onClick={() => setAsks("drop")}>
+										<Trash2 /> Drop this essay
+									</DropdownMenuItem>
+								</DropdownMenuContent>
+							</DropdownMenu>
+						)}
+					</>
+				}
+				below={
+					<TabsList
+						variant="line"
+						className="no-scrollbar h-10! w-full justify-start gap-1 overflow-x-auto px-2 py-0"
+					>
+						{STEPS.map((name, i) => (
+							<TabsTrigger
+								key={name}
+								value={i}
+								disabled={!has[i]}
+								className="flex-none px-2 after:bottom-0! disabled:opacity-45"
+							>
+								{i < essay.step && <Check className="size-3.5 text-muted-foreground" />}
+								{i === essay.step && <StepRing step={i} tone={tone} />}
 								{name}
-							</button>
-						</li>
-					))}
-				</ol>
-				{[...essay.failed, ...essay.busy].map((j) => (
-					<Job key={j.id} job={j} />
-				))}
-			</header>
-			{essay.state === "dropped" && <p>You dropped this essay. Nothing is deleted.</p>}
-			{essay.lookBack && <LookBack essay={essay} />}
-			{step === 0 && <Angles essay={essay} />}
-			{step === 1 && <Evidence essay={essay} />}
-			{step === 2 && <Log essay={essay} />}
-			{step === 3 && <Read essay={essay} />}
-			{step === 4 && <Covers essay={essay} />}
-			{step === 5 && <Publish key={essay.text?.versionId} essay={essay} />}
-			{!["published", "publishing", "dropped"].includes(essay.state) && <Drop essay={essay} />}
-		</div>
+							</TabsTrigger>
+						))}
+					</TabsList>
+				}
+				className={step === 3 && essay.text ? "bg-canvas" : undefined}
+			>
+				{jobs.length > 0 && (
+					<div className="divide-y border-b bg-background">
+						{jobs.map((j) => (
+							<Job key={j.id} job={j} />
+						))}
+					</div>
+				)}
+				<TabsContent value={step} className="p-4 sm:p-6">
+					{essay.state === "dropped" && (
+						<Alert className="mb-6 max-w-xl">
+							<AlertDescription>You dropped this essay. Nothing is deleted.</AlertDescription>
+						</Alert>
+					)}
+					{essay.lookBack && <LookBack essay={essay} />}
+					{step === 0 && <Angles essay={essay} addMaterial={() => setAsks("material")} />}
+					{step === 1 && <Evidence essay={essay} addMaterial={() => setAsks("material")} />}
+					{step === 2 && <Log essay={essay} />}
+					{step === 3 && <Read essay={essay} />}
+					{step === 4 && <Covers essay={essay} />}
+					{step === 5 && <Publish key={essay.text?.versionId} essay={essay} />}
+				</TabsContent>
+			</Page>
+			<Material essay={essay} open={asks === "material"} close={() => setAsks(null)} />
+			<Drop essay={essay} open={asks === "drop"} close={() => setAsks(null)} />
+		</Tabs>
 	);
 }
 
@@ -101,80 +199,94 @@ function Read({ essay }: { essay: EssayPage }) {
 	const working = essay.busy.some((j) => j.kind === "revise");
 	const answers = essay.state === "revising" && !working;
 	if (essay.state === "reading" && essay.openings) return <Openings essay={essay} />;
+	const swap = (label: string): ReactNode => (
+		<Button variant="outline" size="sm" className="bg-background" onClick={() => setText(!text)}>
+			{label}
+		</Button>
+	);
 	if (answers && !text)
-		return (
-			<>
-				<p>
-					<button type="button" className="bare" onClick={() => setText(true)}>
-						See the whole text
-					</button>
-				</p>
-				<Changes essay={essay} told={setNotice} />
-			</>
-		);
+		return <Changes essay={essay} told={setNotice} aside={swap("See the whole text")} />;
 	return (
 		<>
-			{answers ? (
-				<p>
-					<button type="button" className="bare" onClick={() => setText(false)}>
-						Back to the changes
-					</button>
-				</p>
-			) : (
-				<details className="under-head">
-					<summary>
-						{essay.checks.some((c) => !c.ok && c.blocking)
-							? "The checks found something that must be fixed"
-							: "What the checks say"}
-					</summary>
-					<Checks essay={essay} />
-				</details>
+			{notice && (
+				<Alert className="mx-auto mb-4 max-w-3xl">
+					<AlertDescription>{notice}</AlertDescription>
+				</Alert>
 			)}
-			{essay.state === "reading" && <Replies essay={essay} />}
-			{essay.state === "reading" && <Settled essay={essay} />}
-			<Problem>{notice}</Problem>
 			<ReadingRoom
 				key={essay.text?.versionId}
 				essay={essay}
 				editable={["reading", "cover", "ready", "published"].includes(essay.state)}
+				aside={answers && swap("Back to the changes")}
 			/>
 		</>
 	);
 }
 
-function Log({ essay }: { essay: EssayPage }) {
-	return (
-		<ol className="log">
-			{essay.log.map((l) => (
-				<li key={l.at + l.stage}>
-					<time dateTime={l.at}>{clock(l.at)}</time>
-					<span>
-						<strong>{l.stage}</strong> {l.text}
-					</span>
-				</li>
-			))}
-		</ol>
-	);
-}
+/** What the desk has done, the latest first. */
+const Log = ({ essay }: { essay: EssayPage }) => (
+	<ol className="mx-auto grid max-w-3xl">
+		{essay.log.map((l, i) => (
+			<li
+				key={l.at + l.stage + l.text}
+				className="group grid grid-cols-[3rem_0.5rem_minmax(0,1fr)] gap-4 pb-5 leading-relaxed"
+			>
+				<time dateTime={l.at} className="text-end text-muted-foreground">
+					{clock(l.at)}
+				</time>
+				<span
+					aria-hidden="true"
+					className="relative mt-[0.4375rem] before:absolute before:inset-x-[calc(50%-0.5px)] before:top-3.5 before:-bottom-6 before:bg-border group-last:before:hidden"
+				>
+					<span
+						className={`block size-2 rounded-full ${i === 0 ? "bg-foreground" : "bg-muted-foreground/40"}`}
+					/>
+				</span>
+				<span className="[overflow-wrap:anywhere]">
+					<span className="font-medium">{l.stage}</span>{" "}
+					<span className="text-muted-foreground">{l.text}</span>
+				</span>
+			</li>
+		))}
+	</ol>
+);
 
-function Drop({ essay }: { essay: EssayPage }) {
+function Drop(props: { essay: EssayPage; open: boolean; close: () => void }) {
+	const { essay, open, close } = props;
 	const { run, busy, problem } = useAct();
 	const [reason, setReason] = useState("");
+	const drop = async () => {
+		if (await run(() => dropEssay({ data: { essayId: essay.id, reason } }), ["Essay dropped"]))
+			close();
+	};
 	return (
-		<details className="own drop">
-			<summary>Drop this essay</summary>
-			<label>
-				Why
-				<textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
-			</label>
-			<button
-				type="button"
-				disabled={busy}
-				onClick={() => run(() => dropEssay({ data: { essayId: essay.id, reason } }))}
-			>
-				Drop it
-			</button>
-			<Problem>{problem}</Problem>
-		</details>
+		<Dialog open={open} onOpenChange={(to) => !to && close()}>
+			<DialogContent className="sm:max-w-md">
+				<DialogHeader>
+					<DialogTitle>Drop this essay?</DialogTitle>
+					<DialogDescription>
+						It leaves the desk. Nothing is deleted, and your reason counts when new ideas are
+						chosen.
+					</DialogDescription>
+				</DialogHeader>
+				<Write
+					label="Why"
+					placeholder="Why (may be left empty)"
+					rows={3}
+					value={reason}
+					onChange={setReason}
+					onSubmit={drop}
+				/>
+				<FieldError>{problem}</FieldError>
+				<DialogFooter>
+					<Button variant="ghost" onClick={close}>
+						Keep it
+					</Button>
+					<Button variant="destructive" disabled={busy} onClick={drop}>
+						Drop it
+					</Button>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
 	);
 }

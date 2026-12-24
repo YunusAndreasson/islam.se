@@ -1,6 +1,9 @@
+import { cn } from "cn";
+import { ChevronDown, RotateCcw, Send, Undo2 } from "lucide-react";
 import {
 	type KeyboardEvent,
 	memo,
+	type ReactNode,
 	useCallback,
 	useEffect,
 	useLayoutEffect,
@@ -22,26 +25,50 @@ import {
 	withdrawComment,
 	writeAgain,
 } from "../server/desk.ts";
-import { Problem, useAct } from "./ui.tsx";
+import { useAct } from "./act.ts";
+import { Choice, Dot, Hint, KIND, Write } from "./parts.tsx";
+import { CheckState, Replies, Settled } from "./stages.tsx";
+import { Button } from "./ui/button.tsx";
+import { ButtonGroup } from "./ui/button-group.tsx";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "./ui/dropdown-menu.tsx";
+import { FieldError } from "./ui/field.tsx";
+import { Input } from "./ui/input.tsx";
+import { Kbd } from "./ui/kbd.tsx";
 
 /**
  * The essay as a galley proof: set as the site sets it, with the owner's marks in the
  * margin beside the lines they are about.
  */
 
-const KIND: Record<CommentKind, string> = {
-	swedish: "Swedish",
-	position: "Position",
-	fact: "Fact",
-	structure: "Structure",
-	good: "Good",
-};
 const HINT: Record<CommentKind, string> = {
 	swedish: "What is wrong with the Swedish?",
 	position: "What do you not agree with, and why?",
 	fact: "What should be checked?",
 	structure: "What should move, go or be added?",
 	good: "Why does it work? (may be left empty)",
+};
+const PENCILS = COMMENT_KINDS.map((value) => ({
+	value,
+	label: (
+		<>
+			<Dot kind={value} />
+			{KIND[value]}
+		</>
+	),
+}));
+const OWN = {
+	value: "rewrite" as const,
+	label: (
+		<>
+			<Dot kind="rewrite" />
+			Rewrite it yourself
+		</>
+	),
 };
 
 type Comment = EssayPage["comments"][number];
@@ -119,7 +146,7 @@ const Sheet = memo(function Sheet({ text }: { text: NonNullable<EssayPage["text"
 		<>
 			<header>
 				<h1>{text.title}</h1>
-				<p className="lede">{text.description}</p>
+				<p>{text.description}</p>
 			</header>
 			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: renderEssay escapes everything the model wrote, and only its own tags get here. */}
 			<div className="prose" dangerouslySetInnerHTML={{ __html: text.html }} />
@@ -137,7 +164,19 @@ const Sheet = memo(function Sheet({ text }: { text: NonNullable<EssayPage["text"
 	);
 });
 
-export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: boolean }) {
+/** Light up the passage a note is about while the pointer is on the note. */
+function point(range: Range | null): void {
+	if (!("highlights" in CSS)) return;
+	if (range) CSS.highlights.set("mark-near", new Highlight(range));
+	else CSS.highlights.delete("mark-near");
+}
+
+interface RoomProps {
+	essay: EssayPage;
+	editable: boolean;
+	aside?: ReactNode;
+}
+export function ReadingRoom({ essay, editable, aside }: RoomProps) {
 	const text = essay.text;
 	const room = useRef<HTMLDivElement>(null);
 	const sheet = useRef<HTMLElement>(null);
@@ -194,8 +233,9 @@ export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: b
 		for (const { el, y } of wanted.sort((a, b) => a.y - b.y)) {
 			const at = Math.max(y, free);
 			el.style.top = beside ? `${at}px` : "";
-			free = at + el.offsetHeight + 12;
+			free = at + el.offsetHeight + 8;
 		}
+		margin.current.dataset.placed = "";
 		margin.current.style.minHeight = beside ? `${free}px` : "";
 		setLost((old) => (old.join() === missing.join() ? old : missing));
 	}, [comments, draft, editable, essay.questions]);
@@ -209,8 +249,15 @@ export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: b
 			if ("highlights" in CSS)
 				for (const kind of [...COMMENT_KINDS, "draft", "asked"])
 					CSS.highlights.delete(`mark-${kind}`);
+			point(null);
 		};
 	}, [place]);
+
+	const near = useCallback(
+		(c: Comment | null) =>
+			point(c?.quote && sheet.current ? toRange(readSheet(sheet.current), c) : null),
+		[],
+	);
 
 	useEffect(() => {
 		if (!editable) return;
@@ -275,83 +322,191 @@ export function ReadingRoom({ essay, editable }: { essay: EssayPage; editable: b
 	}, [selected, begin]);
 
 	if (!text) return null;
+	const open = essay.comments.filter((c) => c.status === "open").length;
 	return (
-		<div className="room" ref={room}>
-			<article className="sheet" lang="sv" ref={sheet}>
-				<Sheet text={text} />
-				{editable && <Finish essay={essay} versionId={text.versionId} />}
-			</article>
-			<aside className="margin" ref={margin} aria-label="Your comments">
-				{editable &&
-					essay.questions.map((q) => (
-						<Asked key={q.id} question={q} essayId={essay.id} versionId={text.versionId} />
-					))}
-				{comments.map((c) => (
-					<Mark key={c.id} comment={c} lost={lost.includes(c.id)} editable={editable} />
-				))}
-				{draft && (
-					<Composer
-						key={`${draft.kind}-${draft.anchor.quote}`}
-						essayId={essay.id}
-						versionId={text.versionId}
-						draft={draft}
-						close={() => setDraft(null)}
-					/>
-				)}
-			</aside>
-			{selected && (
-				<div
-					className="pencils"
-					style={{ left: selected.x, top: selected.y }}
-					role="toolbar"
-					aria-label="Comment on this"
+		<div className="mx-auto max-w-[67.5rem]">
+			<div className="mb-4 flex flex-wrap items-center gap-2">
+				<span className="me-auto text-muted-foreground">
+					{text.minutes} min, version {text.n}
+				</span>
+				{essay.state === "reading" && <Replies essay={essay} />}
+				{essay.state === "reading" && <Settled essay={essay} />}
+				<CheckState essay={essay} />
+				{aside}
+			</div>
+			<div
+				className="relative grid gap-6 lg:grid-cols-[minmax(0,46rem)_minmax(15rem,20rem)]"
+				ref={room}
+			>
+				<article
+					className="sheet rounded-lg px-[clamp(1.25rem,6vw,5rem)] py-[clamp(1.5rem,5vw,4rem)] shadow-xs ring-1 ring-paper-line max-sm:-mx-4 max-sm:rounded-none"
+					lang="sv"
+					ref={sheet}
 				>
-					{COMMENT_KINDS.map((kind, i) => (
-						<button
-							key={kind}
-							type="button"
-							className={`kind-${kind}`}
-							title={`Key ${i + 1}`}
-							// Taking the focus would clear the selection before the click arrives.
-							onPointerDown={(e) => e.preventDefault()}
-							onClick={() => begin(kind)}
-						>
-							{KIND[kind]}
-						</button>
+					<Sheet text={text} />
+					{editable && <Finish essay={essay} versionId={text.versionId} />}
+				</article>
+				<aside
+					className="grid content-start gap-2 lg:relative lg:data-placed:block"
+					ref={margin}
+					aria-label="Your comments"
+				>
+					{editable &&
+						essay.questions.map((q) => (
+							<Asked key={q.id} question={q} essayId={essay.id} versionId={text.versionId} />
+						))}
+					{comments.map((c) => (
+						<Mark
+							key={c.id}
+							comment={c}
+							lost={lost.includes(c.id)}
+							editable={editable}
+							near={near}
+						/>
 					))}
-					<button
-						type="button"
-						title="Key 6"
-						onPointerDown={(e) => e.preventDefault()}
-						onClick={() => begin("rewrite")}
+					{draft && (
+						<Composer
+							key={`${draft.kind}-${draft.anchor.quote}`}
+							essayId={essay.id}
+							versionId={text.versionId}
+							draft={draft}
+							close={() => setDraft(null)}
+						/>
+					)}
+				</aside>
+				{selected && (
+					<div
+						className="absolute z-30 flex -translate-x-1/2 -translate-y-[calc(100%+0.5rem)] gap-0.5 rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg pointer-coarse:fixed pointer-coarse:inset-x-0! pointer-coarse:top-auto! pointer-coarse:bottom-0 pointer-coarse:grid pointer-coarse:translate-none pointer-coarse:grid-cols-3 pointer-coarse:rounded-none pointer-coarse:border-x-0 pointer-coarse:pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+						style={{ left: `clamp(13.5rem, ${selected.x}px, 100% - 13.5rem)`, top: selected.y }}
+						role="toolbar"
+						aria-label="Comment on this"
 					>
-						Rewrite
-					</button>
-				</div>
-			)}
+						{[...COMMENT_KINDS, "rewrite" as const].map((kind, i) => (
+							<Button
+								key={kind}
+								variant="ghost"
+								size="sm"
+								className="pointer-coarse:h-11"
+								// Taking the focus would clear the selection before the click arrives.
+								onPointerDown={(e) => e.preventDefault()}
+								onClick={() => begin(kind)}
+							>
+								<Dot kind={kind} />
+								{kind === "rewrite" ? "Rewrite" : KIND[kind]}
+								<Kbd className="pointer-coarse:hidden">{i + 1}</Kbd>
+							</Button>
+						))}
+					</div>
+				)}
+			</div>
+			{editable && open > 0 && !draft && <SendBar essay={essay} open={open} />}
 		</div>
 	);
 }
 
-function Mark({ comment, lost, editable }: { comment: Comment; lost: boolean; editable: boolean }) {
+/** What the comments lead to, in reach from anywhere in the text. */
+function SendBar({ essay, open }: { essay: EssayPage; open: number }) {
+	const { run, busy, problem } = useAct();
+	const data = { essayId: essay.id };
+	const send = () => run(() => sendComments({ data }));
+	return (
+		<div className="pointer-events-none sticky bottom-4 z-10 mt-4 flex lg:max-w-[46rem] lg:justify-center">
+			<div className="pointer-events-auto ms-auto rounded-xl border bg-popover p-2 shadow-lg lg:ms-0">
+				<ButtonGroup>
+					<Button disabled={busy} onClick={send}>
+						<Send /> Send {open} {open === 1 ? "comment" : "comments"}
+					</Button>
+					{essay.state !== "published" && (
+						<DropdownMenu>
+							<DropdownMenuTrigger
+								render={
+									<Button
+										size="icon"
+										disabled={busy}
+										aria-label="Another way to use the comments"
+										className="border-l-primary-foreground/25!"
+									/>
+								}
+							>
+								<ChevronDown />
+							</DropdownMenuTrigger>
+							<DropdownMenuContent align="end" side="top" className="w-80">
+								<DropdownMenuItem className="items-start gap-2.5 p-2" onClick={send}>
+									<Send className="mt-0.5" />
+									<span className="grid gap-0.5">
+										<span className="font-medium">Send them</span>
+										<span className="text-muted-foreground">
+											Changes the passages you marked, in a few minutes.
+										</span>
+									</span>
+								</DropdownMenuItem>
+								<DropdownMenuItem
+									className="items-start gap-2.5 p-2"
+									onClick={() => run(() => writeAgain({ data }))}
+								>
+									<RotateCcw className="mt-0.5" />
+									<span className="grid gap-0.5">
+										<span className="font-medium">Write the essay again</span>
+										<span className="text-muted-foreground">
+											Starts the whole text over from your comments, in about an hour.
+										</span>
+									</span>
+								</DropdownMenuItem>
+							</DropdownMenuContent>
+						</DropdownMenu>
+					)}
+				</ButtonGroup>
+				<FieldError className="px-1 pt-2">{problem}</FieldError>
+			</div>
+		</div>
+	);
+}
+
+/** A note in the margin stands beside its line; on a phone the notes follow the text. */
+const NOTE =
+	"grid gap-1.5 rounded-lg border bg-background p-3 leading-normal shadow-xs [overflow-wrap:anywhere] lg:in-data-placed:absolute lg:inset-x-0";
+
+function Mark(props: {
+	comment: Comment;
+	lost: boolean;
+	editable: boolean;
+	near: (comment: Comment | null) => void;
+}) {
+	const { comment, lost, editable, near } = props;
 	const { run, busy, problem } = useAct();
 	return (
-		<div className={`mark kind-${comment.kind}`} data-comment={comment.id}>
-			<p className="mark-kind">{KIND[comment.kind]}</p>
-			{comment.comment && <p className="lines">{comment.comment}</p>}
-			{!comment.quote && <p className="quiet">About the whole text</p>}
-			{lost && <p className="quiet">The passage has changed since: {comment.quote}</p>}
-			{editable && comment.status !== "answered" && (
-				<button
-					type="button"
-					className="bare"
-					disabled={busy}
-					onClick={() => run(() => withdrawComment({ data: { id: comment.id } }))}
-				>
-					Take back
-				</button>
+		// biome-ignore lint/a11y/noStaticElementInteractions: the pointer only lights up the passage, which the underline already shows.
+		<div
+			className={cn(NOTE, "group hover:border-input")}
+			data-kind={comment.kind}
+			data-comment={comment.id}
+			onMouseEnter={() => near(comment)}
+			onMouseLeave={() => near(null)}
+		>
+			<div className="flex h-5 items-center gap-2 font-medium text-pencil">
+				<Dot kind={comment.kind} />
+				{KIND[comment.kind]}
+				{editable && comment.status !== "answered" && (
+					<Hint label="Take back">
+						<Button
+							variant="ghost"
+							size="icon-xs"
+							className="-me-1 ms-auto text-muted-foreground opacity-0 focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
+							aria-label="Take back"
+							disabled={busy}
+							onClick={() => run(() => withdrawComment({ data: { id: comment.id } }))}
+						>
+							<Undo2 />
+						</Button>
+					</Hint>
+				)}
+			</div>
+			{comment.comment && <p className="whitespace-pre-line">{comment.comment}</p>}
+			{!comment.quote && <p className="text-muted-foreground">About the whole text</p>}
+			{lost && (
+				<p className="text-muted-foreground">The passage has changed since: {comment.quote}</p>
 			)}
-			<Problem>{problem}</Problem>
+			<FieldError>{problem}</FieldError>
 		</div>
 	);
 }
@@ -365,40 +520,32 @@ function Asked(props: { question: Question; essayId: number; versionId: number }
 		run(() =>
 			answerQuestion({ data: { essayId, versionId, questionId: question.id, answer: words } }),
 		);
+	const own = answer.trim();
 	return (
-		<form
-			className="mark asked"
-			data-question={question.id}
-			onSubmit={(e) => {
-				e.preventDefault();
-				send(answer);
-			}}
-		>
-			<p className="mark-kind">A question for you</p>
-			<p>{question.question}</p>
-			<p className="quiet">Suggestion: {question.suggestion}</p>
-			<textarea
-				aria-label="Your answer"
-				rows={2}
-				value={answer}
-				onChange={(e) => setAnswer(e.target.value)}
-			/>
-			<p className="actions">
-				{answer.trim() ? (
-					<button type="submit" disabled={busy}>
-						Answer
-					</button>
-				) : (
-					<button type="button" disabled={busy} onClick={() => send("Do as you suggest.")}>
-						Do as you suggest
-					</button>
-				)}
-				<button type="button" className="bare" disabled={busy} onClick={() => send("")}>
-					Leave the text as it is
-				</button>
+		<div className={NOTE} data-kind="asked" data-question={question.id}>
+			<p className="flex h-5 items-center gap-2 font-medium text-waits-text">
+				<Dot kind="asked" /> A question for you
 			</p>
-			<Problem>{problem}</Problem>
-		</form>
+			<p>{question.question}</p>
+			<p className="text-muted-foreground">Suggestion: {question.suggestion}</p>
+			<Write
+				label="Your answer"
+				placeholder="Your answer"
+				rows={1}
+				className="min-h-9"
+				value={answer}
+				onChange={setAnswer}
+				onSubmit={() => own && send(answer)}
+			>
+				<Button size="sm" variant="ghost" disabled={busy} onClick={() => send("")}>
+					Leave the text
+				</Button>
+				<Button size="sm" disabled={busy} onClick={() => send(own ? answer : "Do as you suggest.")}>
+					{own ? "Answer" : "Do as you suggest"}
+				</Button>
+			</Write>
+			<FieldError>{problem}</FieldError>
+		</div>
 	);
 }
 
@@ -410,81 +557,76 @@ function Composer(props: { essayId: number; versionId: number; draft: Draft; clo
 	const [markdown, setMarkdown] = useState<string | null>(null);
 	const field = useRef<HTMLTextAreaElement>(null);
 	const { quote, prefix, suffix } = draft.anchor;
+	const own = kind === "rewrite";
 
 	useEffect(() => {
 		field.current?.focus({ preventScroll: true });
 	}, []);
 	useEffect(() => {
-		if (kind !== "rewrite" || markdown !== null) return;
+		if (!own || markdown !== null) return;
 		fetchSource({ data: { essayId, quote, prefix, suffix } }).then((r) => {
 			if (r.error === undefined) setMarkdown(r.markdown);
 			else setMarkdown("");
 		});
-	}, [kind, markdown, essayId, quote, prefix, suffix]);
+	}, [own, markdown, essayId, quote, prefix, suffix]);
 
 	const save = async () => {
+		if (busy || (own && !markdown)) return;
 		const passage = { essayId, versionId, quote, prefix, suffix, comment };
-		const saved =
-			kind === "rewrite"
-				? await run(() => rewrite({ data: { ...passage, replacement: markdown ?? "" } }))
-				: await run(() => addComment({ data: { ...passage, kind } }));
+		const saved = own
+			? await run(() => rewrite({ data: { ...passage, replacement: markdown ?? "" } }))
+			: await run(() => addComment({ data: { ...passage, kind } }));
 		if (saved) close();
 	};
-	const keys = (event: KeyboardEvent) => {
-		if (event.key === "Escape") close();
-		if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) save();
-	};
 	return (
-		<form
-			className={`mark composer kind-${kind}`}
+		// biome-ignore lint/a11y/noStaticElementInteractions: Escape closes the note from any field in it.
+		<div
 			data-composer
-			onKeyDown={keys}
-			onSubmit={(e) => {
-				e.preventDefault();
-				save();
-			}}
+			className="z-10 grid gap-2 rounded-lg bg-popover shadow-lg max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:max-h-[75dvh] max-lg:overflow-y-auto max-lg:rounded-b-none max-lg:border-t max-lg:p-3 max-lg:pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:absolute lg:inset-x-0"
+			onKeyDown={(e: KeyboardEvent) => e.key === "Escape" && close()}
 		>
-			<select
-				aria-label="Kind of comment"
-				value={kind}
-				onChange={(e) => setKind(e.target.value as Draft["kind"])}
-			>
-				{COMMENT_KINDS.map((k) => (
-					<option key={k} value={k}>
-						{KIND[k]}
-					</option>
-				))}
-				{quote && <option value="rewrite">Rewrite it yourself</option>}
-			</select>
-			{kind === "rewrite" && (
-				<textarea
+			{own && (
+				<Write
 					lang="sv"
-					aria-label="The paragraph"
-					className="source"
+					label="The paragraph"
+					className="font-read text-base leading-relaxed"
 					rows={9}
 					value={markdown ?? "Loading the paragraph"}
 					disabled={markdown === null}
-					onChange={(e) => setMarkdown(e.target.value)}
+					onChange={setMarkdown}
+					onSubmit={save}
 				/>
 			)}
-			<textarea
+			<Write
 				ref={field}
-				aria-label="Comment"
-				rows={kind === "rewrite" ? 2 : 4}
+				label="Comment"
+				rows={own ? 2 : 3}
 				placeholder={kind === "rewrite" ? "Why (may be left empty)" : HINT[kind]}
 				value={comment}
-				onChange={(e) => setComment(e.target.value)}
-			/>
-			<p className="actions">
-				<button type="submit" className="do" disabled={busy || (kind === "rewrite" && !markdown)}>
-					{kind === "rewrite" ? "Use my version" : "Save comment"}
-				</button>
-				<button type="button" className="bare" onClick={close}>
+				onChange={setComment}
+				onSubmit={save}
+				head={
+					<Choice
+						label="Kind of comment"
+						size="sm"
+						className="-ms-1 border-0 px-1.5 dark:bg-transparent"
+						value={kind}
+						onChange={setKind}
+						options={quote ? [...PENCILS, OWN] : PENCILS}
+					/>
+				}
+			>
+				<Button size="sm" variant="ghost" onClick={close}>
 					Cancel
-				</button>
-			</p>
-			<Problem>{problem}</Problem>
-		</form>
+				</Button>
+				<Hint label={own ? "Use my version" : "Save comment"} keys="Ctrl Enter">
+					<Button size="sm" disabled={busy || (own && !markdown)} onClick={save}>
+						{own ? "Use my version" : "Save comment"}
+					</Button>
+				</Hint>
+			</Write>
+			<FieldError className="px-3 pb-2">{problem}</FieldError>
+		</div>
 	);
 }
 
@@ -494,79 +636,42 @@ function Finish({ essay, versionId }: { essay: EssayPage; versionId: number }) {
 	const seconds = useReadingTime();
 	const [general, setGeneral] = useState("");
 	const open = essay.comments.filter((c) => c.status === "open").length;
-	const data = { essayId: essay.id };
+	const data = { essayId: essay.id, versionId };
+	const save = async () => {
+		const whole = { kind: "structure" as const, quote: "", prefix: "", suffix: "" };
+		if (!general.trim()) return;
+		if (await run(() => addComment({ data: { ...data, ...whole, comment: general } })))
+			setGeneral("");
+	};
 	return (
-		<footer className="finish" lang="en" data-skip>
-			<textarea
-				aria-label="Comment on the whole text"
-				rows={3}
+		<footer
+			className="mt-14 grid gap-4 border-paper-line border-t pt-8 font-sans text-foreground text-sm"
+			lang="en"
+			data-skip
+		>
+			<Write
+				label="Comment on the whole text"
 				placeholder="Something about the whole text: order, tone, what is missing"
+				rows={2}
 				value={general}
-				onChange={(e) => setGeneral(e.target.value)}
-			/>
-			{general.trim() && (
-				<button
-					type="button"
-					disabled={busy}
-					onClick={async () => {
-						const saved = await run(() =>
-							addComment({
-								data: {
-									...data,
-									versionId,
-									kind: "structure",
-									comment: general,
-									quote: "",
-									prefix: "",
-									suffix: "",
-								},
-							}),
-						);
-						if (saved) setGeneral("");
-					}}
-				>
+				onChange={setGeneral}
+				onSubmit={save}
+			>
+				<Button size="sm" variant="outline" disabled={busy || !general.trim()} onClick={save}>
 					Save comment
-				</button>
+				</Button>
+			</Write>
+			{open === 0 && essay.state === "reading" && (
+				<Button
+					size="lg"
+					className="w-fit"
+					disabled={busy}
+					onClick={() => run(() => finishReading({ data: { ...data, seconds: seconds() } }))}
+				>
+					I have read it and it is good
+				</Button>
 			)}
-			<p className="actions">
-				{open > 0 ? (
-					<>
-						<button
-							type="button"
-							className="do"
-							disabled={busy}
-							onClick={() => run(() => sendComments({ data }))}
-						>
-							Send {open} {open === 1 ? "comment" : "comments"}
-						</button>
-						{essay.state !== "published" && (
-							<button type="button" disabled={busy} onClick={() => run(() => writeAgain({ data }))}>
-								Write the essay again
-							</button>
-						)}
-					</>
-				) : (
-					essay.state === "reading" && (
-						<button
-							type="button"
-							className="do"
-							disabled={busy}
-							onClick={() =>
-								run(() => finishReading({ data: { ...data, versionId, seconds: seconds() } }))
-							}
-						>
-							I have read it and it is good
-						</button>
-					)
-				)}
-			</p>
-			{open > 0 && essay.state !== "published" && (
-				<p className="quiet">
-					Sending changes the passages you marked, in a few minutes. Writing again starts the whole
-					text over from your comments and takes about an hour.
-				</p>
-			)}
-			<Problem>{problem}</Problem>
+			<FieldError>{problem}</FieldError>
 		</footer>
 	);
 }
@@ -591,31 +696,51 @@ export function Openings({ essay }: { essay: EssayPage }) {
 	const pick = (which: "first" | "second" | "neither") =>
 		run(() => pickOpening({ data: { essayId: essay.id, versionId, pick: which, reason } }));
 	return (
-		<section className="openings">
-			<h2>Which one would you read on from?</h2>
-			<label>
-				Why, if you like. Write it before you choose.
-				<input value={reason} onChange={(e) => setReason(e.target.value)} />
-			</label>
-			<div className="two">
+		<section className="mx-auto grid max-w-6xl gap-6">
+			<div className="flex flex-wrap items-end justify-between gap-4">
+				<div className="grid gap-1">
+					<h2 className="font-semibold text-xl">Which one would you read on from?</h2>
+					<p className="text-muted-foreground">
+						Two openings of the same essay, before you read it.
+					</p>
+				</div>
+				<Button
+					variant="outline"
+					className="bg-background"
+					disabled={busy}
+					onClick={() => pick("neither")}
+				>
+					It makes no difference
+				</Button>
+			</div>
+			<Input
+				aria-label="Why"
+				placeholder="Why, if you like. Write it before you choose."
+				className="max-w-2xl bg-background"
+				value={reason}
+				onChange={(e) => setReason(e.target.value)}
+			/>
+			<FieldError>{problem}</FieldError>
+			<div className="grid gap-5 lg:grid-cols-2">
 				{(["first", "second"] as const).map((which, i) => (
-					<div key={which}>
+					<div
+						key={which}
+						className="grid grid-rows-[1fr_auto] overflow-hidden rounded-xl border bg-background shadow-xs"
+					>
 						<article
-							className="sheet prose"
+							className="sheet prose p-[clamp(1.25rem,3vw,2.5rem)] text-[1.1rem]!"
 							lang="sv"
 							// biome-ignore lint/security/noDangerouslySetInnerHtml: rendered on the server with raw HTML escaped
 							dangerouslySetInnerHTML={{ __html: essay.openings?.[i] ?? "" }}
 						/>
-						<button type="button" className="do" disabled={busy} onClick={() => pick(which)}>
-							This one
-						</button>
+						<div className="border-t p-3">
+							<Button className="w-full" disabled={busy} onClick={() => pick(which)}>
+								This one
+							</Button>
+						</div>
 					</div>
 				))}
 			</div>
-			<button type="button" className="bare" disabled={busy} onClick={() => pick("neither")}>
-				It makes no difference
-			</button>
-			<Problem>{problem}</Problem>
 		</section>
 	);
 }
