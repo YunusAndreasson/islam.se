@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitOpening, unfit } from "./opening.ts";
+import { misfit, splitOpening, unfit } from "./opening.ts";
 
 const words = (n: number) => Array.from({ length: n }, () => "ord").join(" ");
 const body = `${words(50)}[^1]\n\n${words(20)}\n\n## Nyckeln\n\nResten.\n\n[^1]: Källa.`;
@@ -15,6 +15,12 @@ describe("the opening of an essay", () => {
 		expect(splitOpening(words(80))).toBeNull();
 		expect(splitOpening("Kort.\n\n## Rubrik")).toBeNull();
 		expect(splitOpening(`${words(500)}\n\n## Rubrik`)).toBeNull();
+	});
+
+	it("does not go on with a rewrite that lost its notes or its length", () => {
+		expect(misfit(`${words(600)}[^1]\n\n[^1]: Källa.`)).toBe("");
+		expect(misfit(`${words(600)}[^2]\n\n[^1]: Källa.`)).toContain("2");
+		expect(misfit(words(100))).toContain("words");
 	});
 
 	it("cannot be replaced by one with markup or unknown notes", () => {

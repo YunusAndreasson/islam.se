@@ -233,6 +233,18 @@ export const ColdReading = z.object({
 });
 export type ColdReading = z.infer<typeof ColdReading>;
 
+/** omtag.md: the whole essay, written once more. */
+export const Rework = z.object({
+	title: z.string().min(1),
+	description: z.string().min(1),
+	body: z.string().min(1),
+	/** For the owner, in English: what went, what came and why. */
+	changed: z.string(),
+	/** An objection the assignment stood in the way of, or "". */
+	to_editor: z.string(),
+});
+export type Rework = z.infer<typeof Rework>;
+
 /** andrat.md: sentences that say something else since the sources were checked. */
 export const ChangedClaims = z.object({
 	verdicts: z.array(

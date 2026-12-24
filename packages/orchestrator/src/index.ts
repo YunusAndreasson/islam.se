@@ -445,6 +445,15 @@ export interface OrchestratorOptions {
 	 *  (apps/redaktion) picks them per essay; without them the language stages read the
 	 *  harvested edits in data/pipeline-feedback.jsonl, as before. */
 	lessons?: EditorLessons;
+	/** Rewrites the finished draft once, before anything has checked it. Takes the place of
+	 *  the deepen stage. What it returns is saved as rework.json, extra fields included. */
+	rework?: (draft: Draft) => Promise<Draft>;
+}
+
+export interface Draft {
+	title: string;
+	description?: string;
+	body: string;
 }
 
 /** See OrchestratorOptions.lessons. Each value is a finished block, or "". */
@@ -979,12 +988,12 @@ export class ContentOrchestrator {
 	private options: Required<
 		Omit<
 			OrchestratorOptions,
-			"onPreview" | "onStageChange" | "promptOverrides" | "recipe" | "lessons"
+			"onPreview" | "onStageChange" | "promptOverrides" | "recipe" | "lessons" | "rework"
 		>
 	> &
 		Pick<
 			OrchestratorOptions,
-			"onPreview" | "onStageChange" | "promptOverrides" | "recipe" | "lessons"
+			"onPreview" | "onStageChange" | "promptOverrides" | "recipe" | "lessons" | "rework"
 		>;
 	private promptsDir: string;
 
@@ -1012,6 +1021,7 @@ export class ContentOrchestrator {
 			sourceDocs: options.sourceDocs ?? [],
 			recipe: options.recipe,
 			lessons: options.lessons,
+			rework: options.rework,
 		};
 		this.logger = createLogger(this.options.quiet, () => this.logFile);
 	}
@@ -3473,6 +3483,25 @@ ${JSON.stringify(opts.independent.findings)}
 			result.totalDuration = Date.now() - startTime;
 			return result;
 		};
+
+		if (!done.has("deepen") && this.options.rework) {
+			// One whole rewrite in the place of deepen, before anything has checked the text, so
+			// that ground, review, verify and the language stages all read the new one. It throws
+			// when it fails: the caller decides whether to wait or stop, and the run resumes here.
+			const started = Date.now();
+			this.options.onStageChange?.({ stage: "deepen", status: "running", summary: "one rewrite" });
+			const next = await this.options.rework({ title, description, body: finalText });
+			({ title, body: finalText } = next);
+			description = next.description;
+			saveOutput(outputDir, "rework.json", next);
+			this.options.onStageChange?.({
+				stage: "deepen",
+				status: "complete",
+				duration: Date.now() - started,
+				summary: `rewritten, ${finalText.split(/\s+/).length} words`,
+			});
+			checkpoint("deepen");
+		}
 
 		if (!done.has("deepen")) {
 			// Deepen — argument development, logical gaps (non-fatal)

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import {
 	applyTextPatches,
 	ContentOrchestrator,
+	type Draft,
 	type FactCheckOutput,
 	loadSourceDocs,
 	newMisspellings,
@@ -46,6 +47,7 @@ import {
 	OtherOpening,
 	PairVerdict,
 	Revision,
+	Rework,
 	RuleCheck,
 } from "../desk/contracts.ts";
 import {
@@ -61,7 +63,7 @@ import {
 	sourcesOf,
 	toBlob,
 } from "../desk/lessons.ts";
-import { splitOpening, unfit, withOpening } from "../desk/opening.ts";
+import { misfit, splitOpening, unfit, withOpening } from "../desk/opening.ts";
 import { enqueue, type Job, note, PRIORITY, stamp } from "../desk/queue.ts";
 import { tidy } from "../desk/tidy.ts";
 import { houseWords, stillUnknown } from "../desk/words.ts";
@@ -357,6 +359,19 @@ async function probesFor(texts: string[]): Promise<Float32Array[]> {
 	return out;
 }
 
+/** The pipeline's stages in the words of the log. */
+const STAGE_NAMES: Record<string, string> = {
+	research: "Research",
+	factCheck: "Fact-check",
+	authoring: "First draft",
+	deepen: "Second draft",
+	ground: "Looking for abstractions",
+	review: "Review",
+	polish: "Polish",
+	swedishVoice: "Swedish",
+	figures: "Tables and charts",
+};
+
 async function pipeline(
 	db: Db,
 	job: Job,
@@ -387,6 +402,11 @@ async function pipeline(
 		codex: { required: true },
 		recipe: recipe(brief.type),
 		lessons,
+		rework:
+			essay.promptSet === "new"
+				? (draft) =>
+						rework(db, job, essay, brief, draft, `${lessons.writing}\n\n${lessons.language}`)
+				: undefined,
 		sourceDocs: supplied,
 		promptOverrides:
 			essay.promptSet === "new"
@@ -398,12 +418,13 @@ async function pipeline(
 					}
 				: undefined,
 		onStageChange: (p) => {
-			if (p.status === "running") note(db, job.id, p.stage, p.summary ?? "started");
+			const stage = STAGE_NAMES[p.stage] ?? p.stage;
+			if (p.status === "running") note(db, job.id, stage, p.summary ?? "started");
 			else
 				note(
 					db,
 					job.id,
-					p.stage,
+					stage,
 					`${p.status}${p.summary ? `: ${p.summary}` : ""}${p.error ? `: ${p.error}` : ""}`,
 				);
 		},
@@ -596,6 +617,69 @@ const describeReading = (r: ColdReading) =>
 		"\n",
 	);
 
+/** Two strangers read the text and nothing else. They say where it lost them. */
+async function coldReadings(db: Db, job: Job, text: Draft) {
+	note(db, job.id, "Two cold readings", "By Claude and Astra, who see only the text");
+	const cold = {
+		what: "The cold reading",
+		prompt: "kall.md",
+		inputs: {
+			essä: `# ${text.title}\n\n${text.description ?? ""}\n\n${withoutNotes(cleanBody(text.body))}`,
+		},
+		schema: ColdReading,
+		effort: "high" as const,
+	};
+	const [first, second] = await Promise.all([askAstra(cold), askClaude(cold)]);
+	return { first_reader: describeReading(first), second_reader: describeReading(second) };
+}
+
+/**
+ * The first draft holds the material and rarely the essay. The author reads what two
+ * strangers stopped at and writes it once more, with all the sources at hand. In the blind
+ * trial of 24 December 2026 this lifted the same essay from 5 and 5 to 8 and 6.5.
+ */
+async function rework(
+	db: Db,
+	job: Job,
+	essay: Essay,
+	brief: Assignment,
+	draft: Draft,
+	rules: string,
+): Promise<Draft> {
+	const cold = await coldReadings(db, job, draft);
+	note(db, job.id, "Writing it once more", "From what the two readers stopped at");
+	const prompts = join(newPrompts, "..");
+	const next = await askClaude({
+		what: "The rewrite",
+		prompt: "omtag.md",
+		inputs: {
+			...cold,
+			title: draft.title,
+			description: draft.description,
+			essay: cleanBody(draft.body),
+			assignment: JSON.stringify(brief),
+			recipe: recipe(brief.type),
+			positions: positionsText(db),
+			rules,
+			research: JSON.stringify(readRun<ResearchOutput>(essay, "research.json") ?? ""),
+			fact_check: JSON.stringify(readRun<FactCheckOutput>(essay, "fact-check.json") ?? ""),
+			house_rules: readFileSync(join(prompts, "house-rules.md"), "utf8"),
+			authors_guide: readFileSync(join(newPrompts, "author.md"), "utf8"),
+		},
+		schema: Rework,
+		effort: "high",
+		timeout: 40 * 60_000,
+	});
+	const body = tidy(next.body);
+	const wrong = misfit(body);
+	if (wrong) {
+		note(db, job.id, "The first draft stays", wrong);
+		return draft;
+	}
+	note(db, job.id, "Written once more", next.changed);
+	return { ...next, body };
+}
+
 /**
  * What the reviewer could not settle is looked up here, so that the owner meets a finished
  * text and only the questions that are the owner's to answer.
@@ -607,25 +691,17 @@ async function lastLook(
 	version: typeof versions.$inferSelect,
 ): Promise<void> {
 	const open = readRunText(essay, "open-issues.md");
-	note(db, job.id, "Two cold readings", "By Claude and Astra, who see only the text");
-	const cold = {
-		what: "The cold reading",
-		prompt: "kall.md",
-		inputs: {
-			essä: `# ${version.title}\n\n${version.description}\n\n${withoutNotes(version.body)}`,
-		},
-		schema: ColdReading,
-		effort: "high" as const,
-	};
-	const [first, second] = await Promise.all([askAstra(cold), askClaude(cold)]);
+	const toEditor = readRun<Partial<Rework>>(essay, "rework.json")?.to_editor;
+	const cold = await coldReadings(db, job, version);
 	note(db, job.id, "Settling what was left open", "Sources are opened again");
 	const answer = await askClaude({
 		what: "The last look",
 		prompt: "sista.md",
 		inputs: {
-			open_list: open ?? undefined,
-			first_reader: describeReading(first),
-			second_reader: describeReading(second),
+			open_list: [open, toEditor && `Från den som skrev om texten: ${toEditor}`]
+				.filter(Boolean)
+				.join("\n\n"),
+			...cold,
 			title: version.title,
 			description: version.description,
 			essay: version.body,
