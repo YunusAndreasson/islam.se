@@ -4,6 +4,8 @@
 The editor has finished commenting on an essay and approved it. Work out what the comments teach about the next essay, so that the editor never has to say the same thing twice. You propose; the editor accepts, narrows or refuses each proposal.
 
 Few and exact is the aim. Every rule is read before every coming essay, and a rule that was not really meant makes all of them worse. A round that teaches nothing new gives an empty list, and that is a good result.
+
+Every comment is remembered anyway: the ones that resemble a coming passage are shown to the writer when it matters. A rule is for the fault that will come back in essays about other things. At most three rules in a round, the ones that would have saved the editor most work; the rest live on as cases.
 </task>
 
 <input>
@@ -25,14 +27,14 @@ Two comments about the same fault give one rule with both ids. One comment never
 </how_to_find_the_rule>
 
 <rules_or_positions>
-A **rule** is about how a text is written: wording, structure, how facts are handled. A **position** is about what the magazine holds: a judgement of an event, a reading of a source, how a group is spoken of, where a disputed question lands. A comment of kind `position` normally gives a position and no rule. Write down what the editor actually said, with the reason that was given. Do not widen it, and do not derive a general principle from one objection.
+A **rule** is about how a text is written: wording, structure, how facts are handled. A **position** is about what the magazine holds: a judgement of an event, a reading of a source, how a group is spoken of, where a disputed question lands. A comment of kind `position` normally gives a position and no rule. Write down what the editor actually said, with the reason that was given. Do not widen it, and do not derive a general principle from one objection. A decision about what this essay should contain or leave out is neither rule nor position: it was carried out, and it is over.
 </rules_or_positions>
 
 <fields>
 Return one JSON object: {"rules": [ … ], "positions": [ … ]}.
 
 For each rule:
-- `rule`: one Swedish sentence that a writer can follow while writing. Say what to do, and what to avoid when the fault has a recognisable form. It must be understandable without the case.
+- `rule`: one Swedish sentence that a writer can follow while writing. Say what to do, and what to avoid when the fault has a recognisable form. It must be understandable without the case, and short: the before and after are stored with it, so do not quote them.
 - `exceptions`: where it does not apply, in Swedish, or "".
 - `why`: the reason, in Swedish, in one sentence. The writer uses it to judge cases the rule did not foresee.
 - `kind`: swedish for wording, structure for how the text is built, fact for how sources and figures are handled. What a comment of kind `good` teaches is filed under one of these three as well, since only they reach the writer.

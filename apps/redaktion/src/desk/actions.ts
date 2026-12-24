@@ -21,6 +21,7 @@ import {
 } from "../db/schema.ts";
 import { type Anchor, enclosingBlocks, locate } from "./anchor.ts";
 import type { CommentKind, EssayType } from "./contracts.ts";
+import { editBrief } from "./picture.ts";
 import { enqueue, PRIORITY, stamp } from "./queue.ts";
 import { tidy } from "./tidy.ts";
 
@@ -622,7 +623,7 @@ export function changeCover(db: Db, coverId: number, change: string): void {
 				essayId,
 				parentId: cover.id,
 				idea: `${idea} Changed: ${change}`,
-				brief: `Edit the attached picture. Change only this: ${change}\n\nKeep everything else exactly as it is: the people, their faces and clothes, the light, the framing and the grain. Return one picture in the same format, without text.`,
+				brief: editBrief(change),
 				alt,
 				caption,
 			})

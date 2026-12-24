@@ -5,6 +5,7 @@ import {
 	mkdirSync,
 	mkdtempSync,
 	readdirSync,
+	renameSync,
 	rmSync,
 	statSync,
 } from "node:fs";
@@ -14,6 +15,7 @@ import { eq } from "drizzle-orm";
 import type { Db } from "../db/client.ts";
 import { covers } from "../db/schema.ts";
 import { CoverCheck } from "../desk/contracts.ts";
+import { editBrief } from "../desk/picture.ts";
 import { askClaude, raise } from "./models.ts";
 import { coversDir, publicRepo } from "./paths.ts";
 
@@ -122,22 +124,36 @@ export async function makeCover(
 			await draw(cover.brief, files, png);
 		}
 	}
+	const look = (picture: string) =>
+		askClaude({
+			what: "Looking at the cover",
+			prompt: "omslag-kontroll.md",
+			inputs: {
+				picture,
+				essay: `${context.essay}\n\nThe brief:\n${cover.brief}`,
+				neighbour_covers: context.neighbours,
+			},
+			schema: CoverCheck,
+			tools: ["Read"],
+			effort: "medium",
+		});
+	let seen = await look(png);
+	// Faults that can be named are corrected once before the owner sees the picture. The
+	// first one is kept beside it, and stays if the correction made nothing better.
+	if (seen.problems.length > 0) {
+		const second = join(dir, `${coverId}-2.png`);
+		if (!existsSync(second))
+			await draw(editBrief(seen.problems.map((p) => `- ${p.detail}`).join("\n")), [png], second);
+		const again = await look(second);
+		if (again.problems.length < seen.problems.length) {
+			renameSync(png, join(dir, `${coverId}-1.png`));
+			renameSync(second, png);
+			seen = again;
+		}
+	}
 	const file = `${coverId}.webp`;
 	// The size of the published covers. Nothing is cropped: the site cuts its own cards.
 	magick([png, "-alpha", "off", "-resize", "1672x1672>", "-quality", "82", join(dir, file)]);
-
-	const seen = await askClaude({
-		what: "Looking at the cover",
-		prompt: "omslag-kontroll.md",
-		inputs: {
-			picture: png,
-			essay: `${context.essay}\n\nThe brief:\n${cover.brief}`,
-			neighbour_covers: context.neighbours,
-		},
-		schema: CoverCheck,
-		tools: ["Read"],
-		effort: "medium",
-	});
 	db.update(covers)
 		.set({ file, check: seen, alt: seen.alt || cover.alt, status: "ready", error: "" })
 		.where(eq(covers.id, coverId))
