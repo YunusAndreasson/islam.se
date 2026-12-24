@@ -64,6 +64,7 @@ Läsare känner igen maskinskriven text på vanor i tanken mer än på enskilda 
 | »Alltså«, »därmed«, »med andra ord« efter något läsaren har förstått | Nästa mening; högst två sådana ord i hela texten |
 | »Alla känner igen«, »aldrig förr« | Den som har undersökt saken och vad som kom fram, eller ingenting |
 | Reservationer på flera ställen om vad en källa kan visa | Hur säkert det är, i samma mening som uppgiften |
+| »Har inte gått att hitta«, »ingen källa beskriver«, »nämns inte« om och om igen | Det som är känt. En lucka som läsaren skulle undra över sägs en gång, på det stället |
 | »Essän har visat«, »läsningen här är« | Själva saken |
 | Samma slutsats i tre avsnitt | Ett ställe |
 </maskinens_vanor>
