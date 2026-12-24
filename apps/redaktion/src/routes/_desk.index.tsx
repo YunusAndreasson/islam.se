@@ -1,7 +1,7 @@
 import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowRight, BookMarked, CheckCheck, Lightbulb } from "lucide-react";
 import type { ReactNode } from "react";
-import { useKeys } from "../components/act.ts";
+import { useWalk } from "../components/act.ts";
 import { Job } from "../components/jobs.tsx";
 import { day, GroupHead, Page, StepRing } from "../components/parts.tsx";
 import { buttonVariants } from "../components/ui/button.tsx";
@@ -15,7 +15,10 @@ import {
 } from "../components/ui/empty.tsx";
 import { ESSAY_TYPE_LABELS } from "../desk/contracts.ts";
 
-export const Route = createFileRoute("/_desk/")({ component: Today });
+export const Route = createFileRoute("/_desk/")({
+	head: () => ({ meta: [{ title: "Today – Redaktionen" }] }),
+	component: Today,
+});
 const desk = getRouteApi("/_desk");
 
 /** J and K walk along the rows, Enter opens one. */
@@ -27,12 +30,7 @@ function walk(by: 1 | -1) {
 
 function Today() {
 	const today = desk.useLoaderData();
-	useKeys({
-		j: () => walk(1),
-		arrowdown: () => walk(1),
-		k: () => walk(-1),
-		arrowup: () => walk(-1),
-	});
+	useWalk("[data-row]", walk);
 	const asks = today.waiting.length + (today.board > 0 ? 1 : 0) + (today.lessons > 0 ? 1 : 0);
 	// Essays under way with no job in the list, so that none is out of sight.
 	const quiet = today.working.filter(
@@ -139,7 +137,7 @@ const ROW =
 	"group flex min-h-12 items-center gap-3 border-b px-4 py-2.5 hover:bg-muted/60 focus-visible:bg-muted focus-visible:outline-none sm:min-h-11 max-sm:grid max-sm:grid-cols-[1rem_minmax(0,1fr)] max-sm:items-start max-sm:gap-y-0.5 max-sm:*:first:mt-0.5";
 
 const Named = ({ title, children }: { title: string; children?: ReactNode }) => (
-	<span className="min-w-0 flex-1 font-medium sm:truncate">
+	<span className="wrap-anywhere min-w-0 flex-1 font-medium sm:truncate">
 		{title}
 		{children && (
 			<span className="ms-2.5 font-normal text-muted-foreground max-sm:hidden">{children}</span>

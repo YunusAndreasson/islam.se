@@ -34,6 +34,12 @@ one box for writing (`Write`), the ring that shows how far an essay has come (`S
 - All colours are tokens in `app.css`, written once with `light-dark()`. The theme is the system's.
 - Keys: Ctrl K finds anything, J and K walk a list, Y, L and N answer an idea, 1 to 6 pick the
   kind of comment on a selection, Ctrl Enter saves what is being written.
+- Nothing that has been written is lost. Every box keeps its words in the browser (`useDraft`)
+  until they are saved, and what a press takes away comes with an Undo for ten seconds.
+- A press counts once: `useAct` refuses the second while the first is on its way. A refusal is
+  told in plain words, never in the machine's (`desk/trouble.ts`).
+- A page listens for changes only while it is in front. A browser allows six open lines to one
+  address, and with one line for each tab the seventh would hang.
 
 ## How it learns
 

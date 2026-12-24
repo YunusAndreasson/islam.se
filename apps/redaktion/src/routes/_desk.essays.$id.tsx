@@ -3,7 +3,7 @@ import { Check, Ellipsis, ExternalLink, FilePlus, Trash2 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useAct } from "../components/act.ts";
 import { Job } from "../components/jobs.tsx";
-import { clock, Page, StepRing, type Tone, Write } from "../components/parts.tsx";
+import { clock, day, Page, StepRing, type Tone, Write } from "../components/parts.tsx";
 import { Openings, ReadingRoom } from "../components/reading.tsx";
 import {
 	Angles,
@@ -34,7 +34,7 @@ import {
 import { FieldError } from "../components/ui/field.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs.tsx";
 import { ESSAY_TYPE_LABELS, STEPS } from "../desk/contracts.ts";
-import { dropEssay, type EssayPage, fetchEssay } from "../server/desk.ts";
+import { dropEssay, type EssayPage, fetchEssay, takeUp } from "../server/desk.ts";
 
 export const Route = createFileRoute("/_desk/essays/$id")({
 	loader: async ({ params }) => {
@@ -44,6 +44,9 @@ export const Route = createFileRoute("/_desk/essays/$id")({
 		if (!view) throw notFound();
 		return view;
 	},
+	head: ({ loaderData }) => ({
+		meta: [{ title: loaderData ? `${loaderData.title} – Redaktionen` : "Redaktionen" }],
+	}),
 	component: () => {
 		const essay = Route.useLoaderData();
 		return <Essay key={essay.id} essay={essay} />;
@@ -67,6 +70,13 @@ const OPENS: Record<EssayPage["state"], number> = {
 	dropped: 0,
 };
 
+function toneOf(essay: EssayPage, waits: boolean): Tone {
+	if (essay.state === "published") return "done";
+	if (essay.state === "dropped") return "off";
+	if (essay.failed.length > 0) return "stopped";
+	return waits ? "waits" : "works";
+}
+
 function Essay({ essay }: { essay: EssayPage }) {
 	const today = desk.useLoaderData();
 	const [open, setOpen] = useState<{ step: number; state: string } | null>(null);
@@ -81,14 +91,10 @@ function Essay({ essay }: { essay: EssayPage }) {
 		essay.covers.length > 0 || essay.state === "cover",
 		["ready", "publishing", "published"].includes(essay.state),
 	];
-	const tone: Tone =
-		essay.state === "published"
-			? "done"
-			: essay.failed.length > 0
-				? "stopped"
-				: today.waiting.some((e) => e.id === essay.id)
-					? "waits"
-					: "works";
+	const tone = toneOf(
+		essay,
+		today.waiting.some((e) => e.id === essay.id),
+	);
 	const under = !["published", "publishing", "dropped"].includes(essay.state);
 	const jobs = [...essay.failed, ...essay.busy];
 	return (
@@ -173,17 +179,17 @@ function Essay({ essay }: { essay: EssayPage }) {
 					</div>
 				)}
 				<TabsContent value={step} className="p-4 sm:p-6">
-					{essay.state === "dropped" && (
-						<Alert className="mb-6 max-w-xl">
-							<AlertDescription>You dropped this essay. Nothing is deleted.</AlertDescription>
-						</Alert>
-					)}
+					{essay.state === "dropped" && <Dropped essay={essay} />}
 					{essay.lookBack && <LookBack essay={essay} />}
 					{step === 0 && <Angles essay={essay} addMaterial={() => setAsks("material")} />}
 					{step === 1 && <Evidence essay={essay} addMaterial={() => setAsks("material")} />}
 					{step === 2 && <Log essay={essay} />}
 					{step === 3 && <Read essay={essay} />}
-					{step === 4 && <Covers essay={essay} />}
+					{step === 4 && (
+						<fieldset disabled={essay.state === "dropped"}>
+							<Covers essay={essay} />
+						</fieldset>
+					)}
 					{step === 5 && <Publish key={essay.text?.versionId} essay={essay} />}
 				</TabsContent>
 			</Page>
@@ -223,10 +229,40 @@ function Read({ essay }: { essay: EssayPage }) {
 	);
 }
 
-/** What the desk has done, the latest first. */
+function Dropped({ essay }: { essay: EssayPage }) {
+	const { run, busy, problem } = useAct();
+	return (
+		<Alert className="mx-auto mb-6 flex max-w-3xl flex-wrap items-center gap-3 px-4 py-3">
+			<AlertDescription className="me-auto">
+				You dropped this essay. Nothing is deleted.
+			</AlertDescription>
+			<Button
+				size="sm"
+				variant="outline"
+				disabled={busy}
+				onClick={() => run(() => takeUp({ data: { essayId: essay.id } }))}
+			>
+				Take it up again
+			</Button>
+			<FieldError className="basis-full">{problem}</FieldError>
+		</Alert>
+	);
+}
+
+/** What the desk has done, the latest first, under the day it was done. */
 const Log = ({ essay }: { essay: EssayPage }) => (
-	<ol className="mx-auto grid max-w-3xl">
-		{essay.log.map((l, i) => (
+	<div className="mx-auto grid max-w-3xl gap-8">
+		{[...new Set(essay.log.map((l) => day(l.at)))].map((date, i) => (
+			<section key={date} className="grid gap-4">
+				<h2 className="font-semibold text-base ps-22">{date}</h2>
+				<Steps of={essay.log.filter((l) => day(l.at) === date)} latest={i === 0} />
+			</section>
+		))}
+	</div>
+);
+const Steps = ({ of, latest }: { of: EssayPage["log"]; latest: boolean }) => (
+	<ol className="grid">
+		{of.map((l, i) => (
 			<li
 				key={l.at + l.stage + l.text}
 				className="group grid grid-cols-[3rem_0.5rem_minmax(0,1fr)] gap-4 pb-5 leading-relaxed"
@@ -239,7 +275,7 @@ const Log = ({ essay }: { essay: EssayPage }) => (
 					className="relative mt-[0.4375rem] before:absolute before:inset-x-[calc(50%-0.5px)] before:top-3.5 before:-bottom-6 before:bg-border group-last:before:hidden"
 				>
 					<span
-						className={`block size-2 rounded-full ${i === 0 ? "bg-foreground" : "bg-muted-foreground/40"}`}
+						className={`block size-2 rounded-full ${latest && i === 0 ? "bg-foreground" : "bg-muted-foreground/40"}`}
 					/>
 				</span>
 				<span className="[overflow-wrap:anywhere]">
@@ -253,11 +289,12 @@ const Log = ({ essay }: { essay: EssayPage }) => (
 
 function Drop(props: { essay: EssayPage; open: boolean; close: () => void }) {
 	const { essay, open, close } = props;
-	const { run, busy, problem } = useAct();
+	const { run, undo, busy, problem } = useAct();
 	const [reason, setReason] = useState("");
 	const drop = async () => {
-		if (await run(() => dropEssay({ data: { essayId: essay.id, reason } }), ["Essay dropped"]))
-			close();
+		const back = undo(() => takeUp({ data: { essayId: essay.id } }));
+		const data = { essayId: essay.id, reason };
+		if (await run(() => dropEssay({ data }), ["Essay dropped", back])) close();
 	};
 	return (
 		<Dialog open={open} onOpenChange={(to) => !to && close()}>
@@ -265,8 +302,8 @@ function Drop(props: { essay: EssayPage; open: boolean; close: () => void }) {
 				<DialogHeader>
 					<DialogTitle>Drop this essay?</DialogTitle>
 					<DialogDescription>
-						It leaves the desk. Nothing is deleted, and your reason counts when new ideas are
-						chosen.
+						It leaves the desk. Nothing is deleted, Ctrl K finds it again, and your reason counts
+						when new ideas are chosen.
 					</DialogDescription>
 				</DialogHeader>
 				<Write

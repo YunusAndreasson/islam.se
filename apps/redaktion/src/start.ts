@@ -1,4 +1,5 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start";
+import { NO_SESSION } from "./desk/trouble.ts";
 import { hasSession, lock } from "./server/session.ts";
 
 /** Everything but the login page needs a session: pages, server functions, pictures, status. */
@@ -16,9 +17,11 @@ const session = createMiddleware({ type: "request" }).server(({ request, pathnam
 		return next();
 	const wantsPage =
 		request.method === "GET" && (request.headers.get("accept") ?? "").includes("text/html");
+	const { pathname: path, search } = new URL(request.url);
+	const to = path === "/" ? "" : `?to=${encodeURIComponent(path + search)}`;
 	return wantsPage
-		? new Response(null, { status: 302, headers: { location: "/login" } })
-		: new Response("Log in first.", { status: 401 });
+		? new Response(null, { status: 302, headers: { location: `/login${to}` } })
+		: new Response(NO_SESSION, { status: 401 });
 });
 
 export const startInstance = createStart(() => ({

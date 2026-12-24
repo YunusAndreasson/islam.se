@@ -126,19 +126,23 @@ export const Hint = (props: { label: string; keys?: string; children: ReactEleme
 
 // ─── Where an essay stands ───────────────────────────────────────────────────
 
-export type Tone = "waits" | "works" | "stopped" | "done";
+export type Tone = "waits" | "works" | "stopped" | "done" | "off";
 const TONE: Record<Tone, string> = {
 	waits: "text-waits",
 	works: "text-muted-foreground",
 	stopped: "text-destructive",
 	done: "text-good",
+	off: "text-muted-foreground/60",
 };
 const ROUND = 2 * Math.PI * 2;
 
 /** How far an essay has come, as a filling ring. Its colour says whose turn it is. */
 export function StepRing({ step, tone }: { step: number; tone: Tone }) {
-	const name = tone === "done" ? "Published" : (STEPS[step] ?? "Published");
-	const whose = { waits: "waits for you", works: "in work", stopped: "stopped", done: "" }[tone];
+	const name =
+		tone === "done" ? "Published" : tone === "off" ? "Dropped" : (STEPS[step] ?? "Published");
+	const whose = { waits: "waits for you", works: "in work", stopped: "stopped", done: "", off: "" }[
+		tone
+	];
 	return (
 		<svg
 			viewBox="0 0 16 16"
@@ -269,7 +273,9 @@ export const Facts = ({ of, stacked }: { of: Array<[string, ReactNode]>; stacked
 				<dt key={name} className="text-muted-foreground">
 					{name}
 				</dt>,
-				<dd key={`${name}:`}>{what}</dd>,
+				<dd key={`${name}:`} className="min-w-0">
+					{what}
+				</dd>,
 			])}
 	</dl>
 );
@@ -352,7 +358,7 @@ export function Write(props: WriteProps) {
 	const keys = (event: KeyboardEvent) => {
 		if (event.key !== "Enter" || !(event.metaKey || event.ctrlKey)) return;
 		event.preventDefault();
-		onSubmit?.();
+		if (!event.repeat) onSubmit?.();
 	};
 	return (
 		<InputGroup className={cn("bg-background dark:bg-input/20", WAITING, box)}>

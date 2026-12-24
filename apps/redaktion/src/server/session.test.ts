@@ -3,6 +3,7 @@ import {
 	hashPassword,
 	hasSession,
 	lock,
+	pageAsked,
 	passwordMatches,
 	sessionCookie,
 	Throttle,
@@ -11,6 +12,21 @@ import {
 const secret = "x".repeat(40);
 
 describe("the lock", () => {
+	it("leads on to a page of its own and nowhere else", () => {
+		expect(pageAsked("/essays/3?a=b")).toBe("/essays/3?a=b");
+		for (const to of [
+			undefined,
+			"",
+			"essays",
+			"https://example.com/",
+			"//example.com/x",
+			"/\\example.com",
+			"/.//example.com",
+			"/\t/example.com",
+			"/login?again=wrong",
+		])
+			expect(pageAsked(to), String(to)).toBe("/");
+	});
 	it("accepts the password and nothing else", () => {
 		const stored = hashPassword("rätt lösenord");
 		expect(passwordMatches("rätt lösenord", stored)).toBe(true);

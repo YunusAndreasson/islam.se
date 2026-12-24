@@ -35,10 +35,14 @@ const done = (run: (db: Db) => void): Answer =>
 		return {};
 	});
 
+// These sentences are shown to the owner as they stand.
 const id = z.number().int().positive();
-const text = z.string().trim().max(20_000);
+const text = z.string().trim().max(20_000, "That is longer than 20,000 characters. Shorten it.");
+const filled = (missing: string) => text.min(1, missing);
 const anchor = {
-	quote: z.string().max(6000),
+	quote: z
+		.string()
+		.max(6000, "That is too much to mark. Take less, or use the box under the text for all of it."),
 	prefix: z.string().max(200),
 	suffix: z.string().max(200),
 };
@@ -70,10 +74,19 @@ export type EssayPage = NonNullable<Awaited<ReturnType<typeof fetchEssay>>>;
 // ─── Ideas and angles ────────────────────────────────────────────────────────
 
 export const answerIdea = createServerFn({ method: "POST" })
-	.validator(z.object({ id, answer: z.enum(["take", "maybe", "no", "board"]), reason: text }))
+	.validator(z.object({ id, answer: z.enum(["take", "maybe", "no"]), reason: text }))
 	.handler(({ data }) => answer((d) => act.answerIdea(d, data.id, data.answer, data.reason)));
+export const takeBackAnswer = createServerFn({ method: "POST" })
+	.validator(z.object({ id, to: z.enum(["board", "maybe", "reserve"]) }))
+	.handler(({ data }) => done((d) => act.takeBackAnswer(d, data.id, data.to)));
 export const ownIdea = createServerFn({ method: "POST" })
-	.validator(z.object({ title: text.min(1), text: text.min(1), type: EssayType }))
+	.validator(
+		z.object({
+			title: filled("Give it a name."),
+			text: filled("Say what it is about."),
+			type: EssayType,
+		}),
+	)
 	.handler(({ data }) => answer((d) => act.ownIdea(d, data)));
 export const moreIdeas = createServerFn({ method: "POST" }).handler(() =>
 	done((d) => {
@@ -81,7 +94,7 @@ export const moreIdeas = createServerFn({ method: "POST" }).handler(() =>
 	}),
 );
 export const commentOnAngles = createServerFn({ method: "POST" })
-	.validator(z.object({ essayId: id, text: text.min(1) }))
+	.validator(z.object({ essayId: id, text: filled("Write what you think first.") }))
 	.handler(({ data }) => done((d) => act.commentOnAngles(d, data.essayId, data.text)));
 export const chooseAngle = createServerFn({ method: "POST" })
 	.validator(z.object({ essayId: id, angleId: id, note: text }))
@@ -101,7 +114,11 @@ export const addSource = createServerFn({ method: "POST" })
 		z.object({
 			essayId: id,
 			kind: z.enum(["interview", "briefing"]),
-			text: z.string().trim().min(1).max(400_000),
+			text: z
+				.string()
+				.trim()
+				.min(1, "There is no text to add.")
+				.max(400_000, "That is longer than 400,000 characters. Add the part that matters."),
 		}),
 	)
 	.handler(({ data }) =>
@@ -123,6 +140,9 @@ export const answerEvidence = createServerFn({ method: "POST" })
 export const dropEssay = createServerFn({ method: "POST" })
 	.validator(z.object({ essayId: id, reason: text }))
 	.handler(({ data }) => done((d) => act.dropEssay(d, data.essayId, data.reason)));
+export const takeUp = createServerFn({ method: "POST" })
+	.validator(z.object({ essayId: id }))
+	.handler(({ data }) => done((d) => act.takeUp(d, data.essayId)));
 
 // ─── Reading ─────────────────────────────────────────────────────────────────
 
@@ -177,13 +197,19 @@ export const finishReading = createServerFn({ method: "POST" })
 // ─── Cover and publishing ────────────────────────────────────────────────────
 
 export const changeCover = createServerFn({ method: "POST" })
-	.validator(z.object({ id, change: text.min(1) }))
+	.validator(z.object({ id, change: filled("Say what to change.") }))
 	.handler(({ data }) => done((d) => act.changeCover(d, data.id, data.change)));
 export const newCovers = createServerFn({ method: "POST" })
 	.validator(z.object({ essayId: id, reason: text }))
 	.handler(({ data }) => done((d) => act.newCovers(d, data.essayId, data.reason)));
 export const pickCover = createServerFn({ method: "POST" })
-	.validator(z.object({ id, alt: text.min(1), caption: text.min(1) }))
+	.validator(
+		z.object({
+			id,
+			alt: filled("Say what the picture shows."),
+			caption: filled("The picture needs a caption."),
+		}),
+	)
 	.handler(({ data }) =>
 		done((d) => act.pickCover(d, data.id, { alt: data.alt, caption: data.caption })),
 	);
@@ -191,8 +217,11 @@ export const saveDetails = createServerFn({ method: "POST" })
 	.validator(
 		z.object({
 			essayId: id,
-			title: text.min(1).max(200),
-			description: text.min(1).max(1000),
+			title: filled("The essay needs a title.").max(200, "Keep the title under 200 characters."),
+			description: filled("The essay needs a description.").max(
+				1000,
+				"Keep the description under 1,000 characters.",
+			),
 			category: z.enum([...CATEGORIES, ""]),
 		}),
 	)
@@ -203,7 +232,7 @@ export const publish = createServerFn({ method: "POST" })
 			essayId: id,
 			versionId: id,
 			mark: z.string().length(64),
-			slug: z.string().min(1).max(80),
+			slug: z.string().min(1, "The essay needs an address.").max(80, "The address is too long."),
 		}),
 	)
 	.handler(({ data }) => done((d) => requestPublish(d, data.essayId, data)));
@@ -253,7 +282,7 @@ export const retireRule = createServerFn({ method: "POST" })
 		}),
 	);
 export const addRule = createServerFn({ method: "POST" })
-	.validator(z.object({ rule: text.min(1), kind: CommentKind, pattern: text }))
+	.validator(z.object({ rule: filled("Write the rule."), kind: CommentKind, pattern: text }))
 	.handler(({ data }) =>
 		done((d) => {
 			if (data.pattern && !compile({ check: "code", pattern: data.pattern }))

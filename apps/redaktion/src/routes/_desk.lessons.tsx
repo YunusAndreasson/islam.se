@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, BookMarked, Plus, TriangleAlert } from "lucide-react";
-import { type FormEvent, type ReactNode, useState } from "react";
-import { useAct, useKeys } from "../components/act.ts";
+import { type FormEvent, type ReactNode, useEffect, useState } from "react";
+import { useAct, useDraft, useFollowed, useWalk } from "../components/act.ts";
 import { Choice, Dot, Facts, GroupHead, KIND, Page, Proof, Split } from "../components/parts.tsx";
 import { Alert, AlertDescription } from "../components/ui/alert.tsx";
 import { Button, buttonVariants } from "../components/ui/button.tsx";
@@ -68,6 +68,7 @@ export const Route = createFileRoute("/_desk/lessons")({
 		...(search.write === true ? { write: true } : {}),
 	}),
 	loader: () => fetchLessons(),
+	head: () => ({ meta: [{ title: "Lessons – Redaktionen" }] }),
 	component: Lessons,
 });
 
@@ -115,6 +116,11 @@ function listed(data: LessonsView, view: View): Lesson[] {
 		: [];
 }
 
+const says = ({ rule, position }: Lesson, words: string): boolean =>
+	(rule ? rule.rule : `${position.topic} ${position.position}`)
+		.toLowerCase()
+		.includes(words.trim().toLowerCase());
+
 function Lessons() {
 	const data = Route.useLoaderData();
 	const search = Route.useSearch();
@@ -122,29 +128,31 @@ function Lessons() {
 	const waiting = data.proposed.length + data.proposedPositions.length;
 	// An address typed by hand reaches the component as it was typed.
 	const view = isView(search.view) ? search.view : waiting > 0 ? "new" : "used";
-	const all = listed(data, view);
-	const at = Math.max(
-		0,
-		all.findIndex((l) => l.key === search.at),
-	);
+	const everything = listed(data, view);
+	const [wanted, setWanted] = useState("");
+	const all = everything.filter((l) => says(l, wanted));
+	const [held, setHeld] = useState(search.at);
+	const asked = all.findIndex((l) => l.key === search.at);
+	const at =
+		asked >= 0
+			? asked
+			: Math.max(
+					0,
+					all.findIndex((l) => l.key === held),
+				);
 	const lesson = all[at];
+	const now = lesson?.key;
+	useEffect(() => setHeld(now), [now]);
 	const go = (key?: string) =>
 		navigate({
 			search: { ...(search.view ? { view } : {}), ...(key ? { at: key } : {}) },
 			replace: true,
 		});
-	const step = (by: 1 | -1) => {
+	useWalk("[data-lesson]", (by) => {
 		const next = all[at + by];
-		if (!next) return;
-		go(next.key);
-		document.querySelector(`[data-lesson="${next.key}"]`)?.scrollIntoView({ block: "nearest" });
-	};
-	useKeys({
-		j: () => step(1),
-		arrowdown: () => step(1),
-		k: () => step(-1),
-		arrowup: () => step(-1),
+		if (next) go(next.key);
 	});
+	useFollowed(`[data-lesson="${now}"]`);
 	const onwards = () =>
 		go(matchMedia("(width >= 64rem)").matches ? (all[at + 1] ?? all[at - 1])?.key : undefined);
 	const old = [...data.proposed, ...data.proposedPositions].filter((x) => x.essayId === null);
@@ -170,11 +178,25 @@ function Lessons() {
 		>
 			{view === "twice" ? (
 				<Repeats data={data} />
-			) : lesson ? (
+			) : everything.length > 0 ? (
 				<Split
-					open={search.at !== undefined}
+					open={asked >= 0}
 					list={
 						<>
+							{everything.length > 12 && (
+								<div className="border-b p-2">
+									<Input
+										type="search"
+										aria-label="Find a lesson"
+										placeholder="Find a lesson"
+										value={wanted}
+										onChange={(e) => setWanted(e.target.value)}
+									/>
+								</div>
+							)}
+							{all.length === 0 && (
+								<p className="px-4 py-3 text-muted-foreground">No lesson says that.</p>
+							)}
 							{view === "new" && old.length > 1 && <OldLessons count={old.length} />}
 							{[...new Set(all.map((l) => l.group))].map((group) => {
 								const own = all.filter((l) => l.group === group);
@@ -190,23 +212,25 @@ function Lessons() {
 						</>
 					}
 				>
-					<article
-						key={lesson.key}
-						className="mx-auto flex min-h-[calc(100svh-3rem)] max-w-3xl flex-col px-4 sm:px-8"
-					>
-						<Link
-							to="/lessons"
-							search={search.view ? { view } : {}}
-							className="flex w-fit items-center gap-1.5 pt-6 text-muted-foreground lg:hidden"
+					{lesson && (
+						<article
+							key={lesson.key}
+							className="wrap-anywhere mx-auto flex min-h-[calc(100svh-3rem)] max-w-3xl flex-col px-4 sm:px-8"
 						>
-							<ArrowLeft className="size-4" /> All lessons
-						</Link>
-						{lesson.rule ? (
-							<OneRule rule={lesson.rule} asks={view === "new"} onwards={onwards} />
-						) : (
-							<OnePosition position={lesson.position} asks={view === "new"} onwards={onwards} />
-						)}
-					</article>
+							<Link
+								to="/lessons"
+								search={search.view ? { view } : {}}
+								className="flex w-fit items-center gap-1.5 pt-6 text-muted-foreground lg:hidden"
+							>
+								<ArrowLeft className="size-4" /> All lessons
+							</Link>
+							{lesson.rule ? (
+								<OneRule rule={lesson.rule} asks={view === "new"} onwards={onwards} />
+							) : (
+								<OnePosition position={lesson.position} asks={view === "new"} onwards={onwards} />
+							)}
+						</article>
+					)}
 				</Split>
 			) : (
 				<Empty className="min-h-[70svh]">
@@ -344,13 +368,15 @@ interface OneProps {
 }
 function OneRule({ rule, asks, onwards }: OneProps & { rule: Rule }) {
 	const { run, busy, problem } = useAct();
-	const [text, setText] = useState(rule.rule);
+	const [text, setText, forget] = useDraft(`rule-${rule.id}`, rule.rule);
 	const missed = rule.replay?.missed.length ?? 0;
 	const struck = rule.replay?.falseAlarms.length ?? 0;
 	const conflict = missed > 0 || struck > 0;
 	const say = async (scope: "here" | "type" | "always" | "refuse") => {
 		const data = { id: rule.id, scope, rule: text, anyway: conflict };
-		if (await run(() => answerRule({ data }))) await onwards();
+		if (!(await run(() => answerRule({ data })))) return;
+		forget();
+		await onwards();
 	};
 	const look = (scope: Rule["scope"]) => (rule.scope === scope ? "default" : "outline");
 	return (
@@ -445,10 +471,12 @@ function OneRule({ rule, asks, onwards }: OneProps & { rule: Rule }) {
 
 function OnePosition({ position, asks, onwards }: OneProps & { position: Settled }) {
 	const { run, busy, problem } = useAct();
-	const [text, setText] = useState(position.position);
+	const [text, setText, forget] = useDraft(`position-${position.id}`, position.position);
 	const say = async (keep: boolean) => {
 		const data = { id: position.id, keep, position: text };
-		if (await run(() => answerPosition({ data }))) await onwards();
+		if (!(await run(() => answerPosition({ data })))) return;
+		forget();
+		await onwards();
 	};
 	return (
 		<>
@@ -514,7 +542,7 @@ function Repeats({ data }: { data: LessonsView }) {
 								<Link
 									to="/essays/$id"
 									params={{ id: String(r.essayId) }}
-									className="hover:underline"
+									className="hover:underline pointer-coarse:-my-2 pointer-coarse:inline-block pointer-coarse:py-2"
 								>
 									{r.title}
 								</Link>
@@ -538,6 +566,7 @@ function Repeats({ data }: { data: LessonsView }) {
 
 function NewRule({ open, close }: { open: boolean; close: () => void }) {
 	const { run, busy, problem } = useAct();
+	const [rule, setRule, forget] = useDraft("own-rule", "");
 	const submit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const data = new FormData(event.currentTarget);
@@ -545,14 +574,17 @@ function NewRule({ open, close }: { open: boolean; close: () => void }) {
 			() =>
 				addRule({
 					data: {
-						rule: String(data.get("rule")),
+						rule,
 						kind: CommentKind.parse(data.get("kind")),
 						pattern: String(data.get("pattern")),
 					},
 				}),
 			["The rule is in force"],
 		);
-		if (saved) close();
+		if (!saved) return;
+		setRule("");
+		forget();
+		close();
 	};
 	return (
 		<Dialog open={open} onOpenChange={(to) => !to && close()}>
@@ -565,7 +597,14 @@ function NewRule({ open, close }: { open: boolean; close: () => void }) {
 					<FieldGroup>
 						<Field>
 							<FieldLabel htmlFor="rule">The rule, in Swedish</FieldLabel>
-							<Textarea id="rule" name="rule" rows={3} required lang="sv" />
+							<Textarea
+								id="rule"
+								rows={3}
+								required
+								lang="sv"
+								value={rule}
+								onChange={(e) => setRule(e.target.value)}
+							/>
 						</Field>
 						<Field>
 							<FieldLabel htmlFor="rule-kind">About</FieldLabel>

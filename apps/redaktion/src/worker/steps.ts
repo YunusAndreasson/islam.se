@@ -88,7 +88,8 @@ const setEssay = (db: Db, id: number, values: Partial<typeof essays.$inferInsert
 	db
 		.update(essays)
 		.set({ ...values, updatedAt: stamp() })
-		.where(eq(essays.id, id))
+		// An essay dropped while a job was running does not come back when the job is done.
+		.where(and(eq(essays.id, id), values.state ? ne(essays.state, "dropped") : undefined))
 		.run();
 const latestVersion = (db: Db, essayId: number) =>
 	db

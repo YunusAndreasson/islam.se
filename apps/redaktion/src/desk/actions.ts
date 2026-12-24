@@ -65,11 +65,10 @@ export const digest = (v: Pick<Version, "title" | "description" | "body">) =>
 export function answerIdea(
 	db: Db,
 	id: number,
-	answer: "take" | "maybe" | "no" | "board",
+	answer: "take" | "maybe" | "no",
 	reason: string,
 ): { essayId: number | null } {
-	const idea = db.select().from(ideas).where(eq(ideas.id, id)).get();
-	if (!idea) throw new Refused("That idea is not here.");
+	const idea = ideaById(db, id);
 	if (idea.status === "taken") throw new Refused("You have already taken that idea.");
 	return db.transaction(() => {
 		const status = answer === "take" ? "taken" : answer;
@@ -77,9 +76,7 @@ export function answerIdea(
 			.set({ status, ownerNote: reason, decidedAt: stamp() })
 			.where(eq(ideas.id, id))
 			.run();
-		// A "no" taken back was a slip of the hand, and the desk should learn nothing from it.
-		if (answer === "board" && idea.status === "no") takeBackNo(db, idea);
-		if (answer === "take" || answer === "no")
+		if (answer !== "maybe")
 			db.insert(choices)
 				.values({
 					kind: "idea",
@@ -95,32 +92,72 @@ export function answerIdea(
 			.get();
 		if (answer === "no" && prepared) {
 			update(db, prepared.id, { state: "dropped" });
-			db.update(jobs)
-				.set({ status: "cancelled", finishedAt: stamp() })
-				.where(and(eq(jobs.essayId, prepared.id), inArray(jobs.status, ["queued", "waiting"])))
-				.run();
+			callOff(db, prepared.id);
 		}
 		if (answer !== "take") return { essayId: null };
 		return { essayId: beginEssay(db, idea, reason, prepared) };
 	});
 }
 
+function ideaById(db: Db, id: number): typeof ideas.$inferSelect {
+	const idea = db.select().from(ideas).where(eq(ideas.id, id)).get();
+	if (!idea) throw new Refused("That idea is not here.");
+	return idea;
+}
+
 const optionOf = (idea: typeof ideas.$inferSelect) => `${idea.title}: ${idea.claim}`;
 
-function takeBackNo(db: Db, idea: typeof ideas.$inferSelect): void {
+/** Nothing more is started for an essay. What runs already is left to finish. */
+const callOff = (db: Db, essayId: number) =>
+	db
+		.update(jobs)
+		.set({ status: "cancelled", finishedAt: stamp() })
+		.where(and(eq(jobs.essayId, essayId), inArray(jobs.status, ["queued", "waiting", "failed"])))
+		.run();
+
+/** Forget the latest choice of a kind that `option` belongs to. */
+function forgetChoice(db: Db, kind: "idea" | "angle", option: string, essayId?: number): void {
 	const said = db
 		.select({ id: choices.id })
 		.from(choices)
 		.where(
-			and(eq(choices.kind, "idea"), eq(choices.option, optionOf(idea)), eq(choices.taken, false)),
+			and(
+				eq(choices.kind, kind),
+				eq(choices.option, option),
+				essayId === undefined ? undefined : eq(choices.essayId, essayId),
+			),
 		)
 		.orderBy(desc(choices.id))
 		.get();
 	if (said) db.delete(choices).where(eq(choices.id, said.id)).run();
-	db.update(essays)
-		.set({ state: "prepared" })
-		.where(and(eq(essays.ideaId, idea.id), eq(essays.state, "dropped")))
-		.run();
+}
+
+/**
+ * An answer was a slip of the hand. The idea goes back to the list it came from, and the
+ * desk learns nothing from the slip. What the owner wrote stays with the idea.
+ */
+export function takeBackAnswer(db: Db, id: number, to: "board" | "maybe" | "reserve"): void {
+	const idea = ideaById(db, id);
+	if (idea.status === to) return;
+	db.transaction(() => {
+		const begun = db
+			.select()
+			.from(essays)
+			.where(eq(essays.ideaId, id))
+			.orderBy(desc(essays.id))
+			.get();
+		if (idea.status === "taken") {
+			if (begun?.state !== "angles" || begun.angleId !== null)
+				throw new Refused("The desk has gone on with that essay. Drop it on its own page instead.");
+			callOff(db, begun.id);
+			db.delete(messages).where(eq(messages.essayId, begun.id)).run();
+		}
+		if (idea.status !== "maybe") forgetChoice(db, "idea", optionOf(idea));
+		// Angles that are ready, or still being made, wait with the idea.
+		if (begun && ["angles", "dropped"].includes(begun.state))
+			update(db, begun.id, { state: "prepared" });
+		db.update(ideas).set({ status: to, decidedAt: null }).where(eq(ideas.id, id)).run();
+	});
 }
 
 function beginEssay(
@@ -308,6 +345,8 @@ export function answerEvidence(
 	});
 }
 
+const droppedAs = (essay: Essay) => `Dropped: ${essay.assignment?.thesis ?? essay.workingTitle}`;
+
 export function dropEssay(db: Db, essayId: number, reason: string): void {
 	const essay = essayById(db, essayId);
 	if (["published", "publishing"].includes(essay.state))
@@ -316,18 +355,28 @@ export function dropEssay(db: Db, essayId: number, reason: string): void {
 		update(db, essayId, { state: "dropped" });
 		if (reason)
 			db.insert(choices)
-				.values({
-					kind: "angle",
-					essayId,
-					option: `Dropped: ${essay.assignment?.thesis ?? essay.workingTitle}`,
-					taken: false,
-					reason,
-				})
+				.values({ kind: "angle", essayId, option: droppedAs(essay), taken: false, reason })
 				.run();
-		db.update(jobs)
-			.set({ status: "cancelled", finishedAt: stamp() })
-			.where(and(eq(jobs.essayId, essayId), inArray(jobs.status, ["queued", "waiting", "failed"])))
-			.run();
+		callOff(db, essayId);
+	});
+}
+
+/** A dropped essay comes back to the last page where the owner had something to decide. */
+export function takeUp(db: Db, essayId: number): void {
+	const essay = essayById(db, essayId);
+	if (essay.state !== "dropped") throw new Refused("That essay is on the desk already.");
+	db.transaction(() => {
+		forgetChoice(db, "angle", droppedAs(essay), essayId);
+		if (latest(db, essayId)) {
+			update(db, essayId, { state: "reading" });
+			return;
+		}
+		if (essay.evidence) {
+			update(db, essayId, { state: "evidence-ready" });
+			return;
+		}
+		update(db, essayId, { state: "angles", angleId: null });
+		if (roundOf(db, essayId) === 0) enqueue(db, "angles", { essayId, priority: PRIORITY.waited });
 	});
 }
 

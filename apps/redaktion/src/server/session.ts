@@ -41,6 +41,16 @@ export function hasSession(cookieHeader: string | null, secret: string, now = Da
 	return Boolean(until && mark && Number(until) > now && equal(mark, sign(until, secret)));
 }
 
+/** Where to go after the login: a page of our own, whatever the address asks for. */
+export function pageAsked(to: unknown): string {
+	if (typeof to !== "string" || !to.startsWith("/")) return "/";
+	const here = "http://desk.invalid";
+	const url = URL.canParse(to, here) ? new URL(to, here) : null;
+	if (url?.origin !== here || url.pathname.startsWith("//") || url.pathname === "/login")
+		return "/";
+	return url.pathname + url.search;
+}
+
 /** Ten wrong passwords in a quarter of an hour close the door for the rest of it. */
 export class Throttle {
 	private misses: number[] = [];

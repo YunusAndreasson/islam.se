@@ -56,91 +56,93 @@ export function DeskSidebar({ today, search }: { today: TodayView; search: () =>
 	] as const;
 	return (
 		<Sidebar collapsible="icon">
-			<SidebarHeader>
-				<SidebarMenu className="gap-1">
-					<SidebarMenuItem>
-						<SidebarMenuButton render={<Link to="/" />} className="font-semibold">
-							<img src="/favicon.svg" alt="" className="size-4 shrink-0 scale-125 rounded-sm" />
-							<span>Redaktionen</span>
-						</SidebarMenuButton>
-					</SidebarMenuItem>
-					<SidebarMenuItem>
-						<SidebarMenuButton
-							variant="outline"
-							tooltip="Search"
-							onClick={search}
-							className="text-muted-foreground"
-						>
-							<Search />
-							<span className="flex-1">Search</span>
-							<Kbd className="group-data-[collapsible=icon]:hidden pointer-coarse:hidden">
-								Ctrl K
-							</Kbd>
-						</SidebarMenuButton>
-					</SidebarMenuItem>
-				</SidebarMenu>
-			</SidebarHeader>
-			<SidebarContent>
-				<SidebarGroup className="pt-0">
-					<SidebarMenu className="gap-px">
-						{pages.map((p) => (
-							<SidebarMenuItem key={p.to}>
-								<SidebarMenuButton
-									render={<Link to={p.to} />}
-									isActive={here === p.to}
-									tooltip={p.name}
-								>
-									<p.icon />
-									<span>{p.name}</span>
-								</SidebarMenuButton>
-								{p.count > 0 && <SidebarMenuBadge>{p.count}</SidebarMenuBadge>}
-							</SidebarMenuItem>
-						))}
+			<nav aria-label="The desk" className="flex min-h-0 flex-1 flex-col">
+				<SidebarHeader>
+					<SidebarMenu className="gap-1">
+						<SidebarMenuItem>
+							<SidebarMenuButton render={<Link to="/" />} className="font-semibold">
+								<img src="/favicon.svg" alt="" className="size-4 shrink-0 scale-125 rounded-sm" />
+								<span>Redaktionen</span>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+						<SidebarMenuItem>
+							<SidebarMenuButton
+								variant="outline"
+								tooltip="Search"
+								onClick={search}
+								className="text-muted-foreground"
+							>
+								<Search />
+								<span className="flex-1">Search</span>
+								<Kbd className="group-data-[collapsible=icon]:hidden pointer-coarse:hidden">
+									Ctrl K
+								</Kbd>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
 					</SidebarMenu>
-				</SidebarGroup>
-				<SidebarGroup>
-					<SidebarGroupLabel>Essays</SidebarGroupLabel>
-					<SidebarGroupAction
-						render={
-							<Link to="/ideas" search={{ own: true }} aria-label="Start from your own idea" />
-						}
-						title="Start from your own idea"
-					>
-						<Plus />
-					</SidebarGroupAction>
-					<SidebarGroupContent>
+				</SidebarHeader>
+				<SidebarContent>
+					<SidebarGroup className="pt-0">
 						<SidebarMenu className="gap-px">
-							{essays.map((e) => (
-								<EssayLink key={e.id} id={e.id} title={e.title} here={here}>
-									<StepRing step={e.step} tone={e.tone} />
-								</EssayLink>
+							{pages.map((p) => (
+								<SidebarMenuItem key={p.to}>
+									<SidebarMenuButton
+										render={<Link to={p.to} />}
+										isActive={here === p.to}
+										tooltip={p.name}
+									>
+										<p.icon />
+										<span>{p.name}</span>
+									</SidebarMenuButton>
+									{p.count > 0 && <SidebarMenuBadge>{p.count}</SidebarMenuBadge>}
+								</SidebarMenuItem>
 							))}
-							{essays.length === 0 && (
-								<li className="px-2 py-1 text-muted-foreground group-data-[collapsible=icon]:hidden">
-									None under way
-								</li>
-							)}
 						</SidebarMenu>
-					</SidebarGroupContent>
-				</SidebarGroup>
-				{today.published.length > 0 && (
+					</SidebarGroup>
 					<SidebarGroup>
-						<SidebarGroupLabel>Published</SidebarGroupLabel>
+						<SidebarGroupLabel>Essays</SidebarGroupLabel>
+						<SidebarGroupAction
+							render={
+								<Link to="/ideas" search={{ own: true }} aria-label="Start from your own idea" />
+							}
+							title="Start from your own idea"
+						>
+							<Plus />
+						</SidebarGroupAction>
 						<SidebarGroupContent>
 							<SidebarMenu className="gap-px">
-								{today.published
-									.filter((p) => !essays.some((e) => e.id === p.id))
-									.map((e) => (
-										<EssayLink key={e.id} id={e.id} title={e.title} here={here}>
-											<StepRing step={6} tone="done" />
-										</EssayLink>
-									))}
+								{essays.map((e) => (
+									<EssayLink key={e.id} id={e.id} title={e.title} here={here}>
+										<StepRing step={e.step} tone={e.tone} />
+									</EssayLink>
+								))}
+								{essays.length === 0 && (
+									<li className="px-2 py-1 text-muted-foreground group-data-[collapsible=icon]:hidden">
+										None under way
+									</li>
+								)}
 							</SidebarMenu>
 						</SidebarGroupContent>
 					</SidebarGroup>
-				)}
-			</SidebarContent>
-			<Working today={today} />
+					{today.published.length > 0 && (
+						<SidebarGroup>
+							<SidebarGroupLabel>Published</SidebarGroupLabel>
+							<SidebarGroupContent>
+								<SidebarMenu className="gap-px">
+									{today.published
+										.filter((p) => !essays.some((e) => e.id === p.id))
+										.map((e) => (
+											<EssayLink key={e.id} id={e.id} title={e.title} here={here}>
+												<StepRing step={6} tone="done" />
+											</EssayLink>
+										))}
+								</SidebarMenu>
+							</SidebarGroupContent>
+						</SidebarGroup>
+					)}
+				</SidebarContent>
+				<Working today={today} />
+			</nav>
 		</Sidebar>
 	);
 }
@@ -237,6 +239,16 @@ export function Palette(props: {
 								</CommandItem>
 							))}
 					</CommandGroup>
+					{today.dropped.length > 0 && (
+						<CommandGroup heading="Dropped">
+							{today.dropped.map((e) => (
+								<CommandItem key={e.id} value={`${e.title} ${e.id}`} onSelect={essay(e.id)}>
+									<StepRing step={0} tone="off" />
+									<span className="truncate">{e.title}</span>
+								</CommandItem>
+							))}
+						</CommandGroup>
+					)}
 					<CommandGroup heading="Go to">
 						<CommandItem onSelect={go(() => navigate({ to: "/" }))}>
 							<Inbox /> Today

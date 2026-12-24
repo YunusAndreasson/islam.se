@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { and, asc, desc, eq, gte, inArray, isNull, lt, lte } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNull, lt, lte, or } from "drizzle-orm";
 import { type Db, dataDir } from "../db/client.ts";
 import {
 	angles,
@@ -204,6 +204,15 @@ export function todayView(db: Db) {
 			.limit(8)
 			.all()
 			.map((e) => ({ id: e.id, title: e.workingTitle, slug: e.slug, at: e.publishedAt })),
+		// Dropped by the owner, not gone with an idea that was turned down.
+		dropped: db
+			.select({ id: essays.id, title: essays.workingTitle })
+			.from(essays)
+			.leftJoin(ideas, eq(ideas.id, essays.ideaId))
+			.where(and(eq(essays.state, "dropped"), or(isNull(ideas.id), eq(ideas.status, "taken"))))
+			.orderBy(desc(essays.updatedAt))
+			.limit(30)
+			.all(),
 	};
 }
 

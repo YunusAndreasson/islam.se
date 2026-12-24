@@ -20,6 +20,7 @@ import {
 	answerQuestion,
 	chooseAngle,
 	digest,
+	dropEssay,
 	finishReading,
 	latest,
 	lookBack,
@@ -27,6 +28,8 @@ import {
 	Refused,
 	rewrite,
 	sendComments,
+	takeBackAnswer,
+	takeUp,
 	withdrawComment,
 	writeAgain,
 } from "./actions.ts";
@@ -145,9 +148,49 @@ describe("from idea to go-ahead", () => {
 				.all()
 				.map((c) => c.taken),
 		).toEqual([true, false]);
-		answerIdea(db, two.id, "board", "");
+		takeBackAnswer(db, two.id, "board");
 		expect(state(f.id), "a no taken back leaves no trace").toBe("prepared");
 		expect(db.select().from(choices).all()).toHaveLength(1);
+	});
+	it("takes back a yes as long as the desk has not gone on with it", () => {
+		const one = idea();
+		const { essayId } = answerIdea(db, one.id, "take", "Vänd på det.");
+		if (essayId === null) throw new Error("no essay");
+		takeBackAnswer(db, one.id, "reserve");
+		expect(db.select().from(ideas).get()).toMatchObject({
+			status: "reserve",
+			ownerNote: "Vänd på det.",
+		});
+		expect(queued()).toEqual([]);
+		expect(db.select().from(choices).all()).toEqual([]);
+		expect(db.select().from(messages).all()).toEqual([]);
+		expect(todayView(db)).toMatchObject({ waiting: [], working: [], dropped: [] });
+		expect(answerIdea(db, one.id, "take", "").essayId, "the same essay goes on").toBe(essayId);
+		chooseAngle(db, essayId, angle(essayId).id, "", false);
+		expect(() => takeBackAnswer(db, one.id, "board")).toThrow(Refused);
+	});
+	it("finds a dropped essay again where it was left", () => {
+		const { essayId } = answerIdea(db, idea().id, "take", "");
+		if (essayId === null) throw new Error("no essay");
+		dropEssay(db, essayId, "Inte nu.");
+		expect(queued()).toEqual([]);
+		expect(todayView(db).dropped.map((e) => e.id)).toEqual([essayId]);
+		takeUp(db, essayId);
+		expect(state(essayId)).toBe("angles");
+		expect(queued(), "it has no angles yet").toEqual(["angles"]);
+		expect(
+			db
+				.select()
+				.from(choices)
+				.all()
+				.map((c) => c.taken),
+			"the reason for dropping it counts no longer",
+		).toEqual([true]);
+		expect(() => takeUp(db, essayId)).toThrow(Refused);
+		const read = reading();
+		dropEssay(db, read.essayId, "");
+		takeUp(db, read.essayId);
+		expect(state(read.essayId)).toBe("reading");
 	});
 	it("refuses a portrait without a conversation", () => {
 		const { essayId } = answerIdea(db, idea().id, "take", "");

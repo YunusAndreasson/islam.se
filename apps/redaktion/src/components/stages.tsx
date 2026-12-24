@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { setQuotes } from "../desk/anchor.ts";
-import { CATEGORIES } from "../desk/article.ts";
+import { CATEGORIES, slugify } from "../desk/article.ts";
 import { ESSAY_TYPE_LABELS } from "../desk/contracts.ts";
 import {
 	addSource,
@@ -26,7 +26,7 @@ import {
 	publish,
 	saveDetails,
 } from "../server/desk.ts";
-import { useAct } from "./act.ts";
+import { useAct, useDraft } from "./act.ts";
 import {
 	Choice,
 	Dot,
@@ -71,7 +71,7 @@ type Props = { essay: EssayPage };
 
 const Fold = (props: { title: ReactNode; open?: boolean; children: ReactNode }) => (
 	<Collapsible defaultOpen={props.open} className="grid gap-3">
-		<CollapsibleTrigger className="group flex w-fit items-center gap-1 rounded-sm text-muted-foreground hover:text-foreground">
+		<CollapsibleTrigger className="group flex w-fit items-center gap-1 rounded-sm text-start text-muted-foreground hover:text-foreground pointer-coarse:-my-2 pointer-coarse:py-2">
 			<ChevronRight className="size-4 transition-transform group-data-panel-open:rotate-90" />
 			{props.title}
 		</CollapsibleTrigger>
@@ -126,9 +126,12 @@ const Compared = (props: Props & { angles: EssayPage["angles"]; disabled: boolea
 function Angle(props: Props & { angle: EssayPage["angles"][number]; disabled: boolean }) {
 	const { essay, angle, disabled } = props;
 	const { run, busy, problem } = useAct();
-	const [note, setNote] = useState("");
-	const choose = () =>
-		run(() => chooseAngle({ data: { essayId: essay.id, angleId: angle.id, note } }));
+	const [note, setNote, forget] = useDraft(`angle-${angle.id}`, "");
+	const choose = async () => {
+		if (disabled) return;
+		const data = { essayId: essay.id, angleId: angle.id, note };
+		if (await run(() => chooseAngle({ data }))) forget();
+	};
 	const chosen = essay.angleId === angle.id;
 	return (
 		<Card
@@ -172,7 +175,7 @@ function Angle(props: Props & { angle: EssayPage["angles"][number]; disabled: bo
 				/>
 			</CardContent>
 			<CardFooter className="block self-end">
-				{essay.step <= 1 && (
+				{essay.state === "angles" && (
 					<Write
 						label={`What to keep in mind with ${angle.name}`}
 						placeholder="Anything to change while writing it"
@@ -199,7 +202,9 @@ function Talk({
 	addMaterial,
 }: Props & { working: boolean; addMaterial: () => void }) {
 	const { run, busy, problem } = useAct();
-	const [text, setText] = useState("");
+	const [text, setText] = useDraft(`angles-${essay.id}`, "");
+	const open = essay.state === "angles";
+	if (!open && essay.messages.length === 0) return null;
 	const send = async () => {
 		if (!text.trim() || working) return;
 		if (await run(() => commentOnAngles({ data: { essayId: essay.id, text } }))) setText("");
@@ -220,29 +225,29 @@ function Talk({
 					))}
 				</ol>
 			)}
-			<Write
-				label="Comment on the angles"
-				placeholder="What you like, what you would combine, what is missing"
-				rows={2}
-				value={text}
-				onChange={setText}
-				onSubmit={send}
-			>
-				{essay.step < 2 && (
+			{open && (
+				<Write
+					label="Comment on the angles"
+					placeholder="What you like, what you would combine, what is missing"
+					rows={2}
+					value={text}
+					onChange={setText}
+					onSubmit={send}
+				>
 					<Button size="sm" variant="ghost" className="me-auto" onClick={addMaterial}>
 						<FilePlus />
 						{essay.sources.length > 0 ? "Your material is added" : "Add your own material"}
 					</Button>
-				)}
-				<Button
-					size="sm"
-					variant="outline"
-					disabled={busy || working || !text.trim()}
-					onClick={send}
-				>
-					Ask for new angles
-				</Button>
-			</Write>
+					<Button
+						size="sm"
+						variant="outline"
+						disabled={busy || working || !text.trim()}
+						onClick={send}
+					>
+						Ask for new angles
+					</Button>
+				</Write>
+			)}
 			<FieldError>{problem}</FieldError>
 		</Section>
 	);
@@ -256,7 +261,7 @@ const MATERIAL = [
 export function Material({ essay, open, close }: Props & { open: boolean; close: () => void }) {
 	const { run, busy, problem } = useAct();
 	const [kind, setKind] = useState<"interview" | "briefing">("interview");
-	const [text, setText] = useState("");
+	const [text, setText] = useDraft(`material-${essay.id}`, "");
 	return (
 		<Dialog open={open} onOpenChange={(to) => !to && close()}>
 			<DialogContent className="sm:max-w-xl">
@@ -347,7 +352,7 @@ function Brief({ essay }: Props) {
 
 export function Evidence({ essay, addMaterial }: Props & { addMaterial: () => void }) {
 	const { run, busy, problem } = useAct();
-	const [note, setNote] = useState("");
+	const [note, setNote, forget] = useDraft(`evidence-${essay.id}`, "");
 	const page = essay.evidence;
 	if (!page)
 		return (
@@ -355,8 +360,9 @@ export function Evidence({ essay, addMaterial }: Props & { addMaterial: () => vo
 				<Brief essay={essay} />
 			</Section>
 		);
-	const say = (answer: "go" | "go-changed" | "change") =>
-		run(() => answerEvidence({ data: { essayId: essay.id, answer, note } }));
+	const say = async (answer: "go" | "go-changed" | "change") => {
+		if (await run(() => answerEvidence({ data: { essayId: essay.id, answer, note } }))) forget();
+	};
 	const { says, Icon, tone } = VERDICT[page.verdict];
 	const asks = essay.state === "evidence-ready";
 	return (
@@ -496,7 +502,10 @@ export function Changes({ essay, told, aside }: ChangesProps) {
 	const { run, busy, problem } = useAct();
 	const proposed = essay.patches.filter((p) => p.status === "proposed");
 	const blocked = essay.patches.filter((p) => p.status === "blocked" && p.caseId !== null);
-	const [refused, setRefused] = useState<Record<number, string>>({});
+	const [refused, setRefused, forget] = useDraft<Record<number, string>>(
+		`changes-${essay.id}-${essay.text?.versionId}`,
+		{},
+	);
 	const comments = new Map([...essay.answered, ...essay.comments].map((c) => [c.id, c]));
 	const silent = essay.answered.filter((c) => !proposed.some((p) => p.caseId === c.id));
 	const sisters = proposed.filter((p) => p.caseId === null);
@@ -552,7 +561,7 @@ export function Changes({ essay, told, aside }: ChangesProps) {
 			</CardContent>
 		);
 	};
-	const taken = proposed.length - Object.keys(refused).length;
+	const taken = proposed.filter((p) => refused[p.id] === undefined).length;
 	const send = async () => {
 		const answers = proposed.map((p) => ({
 			id: p.id,
@@ -560,12 +569,13 @@ export function Changes({ essay, told, aside }: ChangesProps) {
 			comment: refused[p.id] ?? "",
 		}));
 		const result = await run(() => answerPatches({ data: { essayId: essay.id, answers } }));
-		if (result)
-			told(
-				result.refused.length
-					? `${result.refused.length} of the changes could not be made (${result.refused.join("; ")}). Their comments are open again.`
-					: "",
-			);
+		if (!result) return;
+		forget();
+		told(
+			result.refused.length
+				? `${result.refused.length} of the changes could not be made (${result.refused.join("; ")}). Their comments are open again.`
+				: "",
+		);
 	};
 	return (
 		<div className="mx-auto grid max-w-3xl gap-6">
@@ -639,10 +649,11 @@ const FAULT: Record<string, string> = {
 
 export function Covers({ essay }: Props) {
 	const { run, busy, problem } = useAct();
-	const [reason, setReason] = useState("");
+	const [reason, setReason] = useDraft(`covers-${essay.id}`, "");
 	const shown = essay.covers.filter((c) => c.status !== "refused");
 	const making = essay.busy.some((j) => j.kind === "cover");
 	const send = async () => {
+		if (making) return;
 		if (await run(() => newCovers({ data: { essayId: essay.id, reason } }))) setReason("");
 	};
 	return (
@@ -695,9 +706,9 @@ const Faults = ({ of }: { of: Fault[] }) => (
 
 function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: boolean }) {
 	const { run, busy, problem } = useAct();
-	const [alt, setAlt] = useState(cover.alt);
-	const [caption, setCaption] = useState(cover.caption);
-	const [change, setChange] = useState("");
+	const [alt, setAlt, forgetAlt] = useDraft(`alt-${cover.id}`, cover.alt);
+	const [caption, setCaption, forgetCaption] = useDraft(`caption-${cover.id}`, cover.caption);
+	const [change, setChange] = useDraft(`change-${cover.id}`, "");
 	if (cover.status === "making" || cover.status === "failed")
 		return (
 			<Card>
@@ -719,6 +730,11 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 	const alter = async () => {
 		if (change.trim() && (await run(() => changeCover({ data: { id: cover.id, change } }))))
 			setChange("");
+	};
+	const pick = async () => {
+		if (!(await run(() => pickCover({ data: { id: cover.id, alt, caption } })))) return;
+		forgetAlt();
+		forgetCaption();
 	};
 	return (
 		<Card
@@ -752,7 +768,7 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 				<InputGroup className={WAITING}>
 					<InputGroupInput
 						aria-label="Change something"
-						placeholder="Change something: remove the lamp"
+						placeholder="Remove the lamp"
 						value={change}
 						onChange={(e) => setChange(e.target.value)}
 						onKeyDown={(e) => e.key === "Enter" && alter()}
@@ -791,7 +807,7 @@ function Cover({ cover, picked }: { cover: EssayPage["covers"][number]; picked: 
 					className="ms-auto"
 					variant={picked ? "outline" : "default"}
 					disabled={busy || !alt.trim() || !caption.trim()}
-					onClick={() => run(() => pickCover({ data: { id: cover.id, alt, caption } }))}
+					onClick={pick}
 				>
 					{picked ? "Save the words" : "Use this picture"}
 				</Button>
@@ -929,9 +945,10 @@ function Checks({ essay }: Props) {
 /** A month later: what is worth going on with. */
 export function LookBack({ essay }: Props) {
 	const { run, busy, problem } = useAct();
-	const [text, setText] = useState("");
-	const say = (words: string) =>
-		run(() => lookBack({ data: { essayId: essay.id, text: words.trim() } }));
+	const [text, setText, forget] = useDraft(`look-back-${essay.id}`, "");
+	const say = async (words: string) => {
+		if (await run(() => lookBack({ data: { essayId: essay.id, text: words.trim() } }))) forget();
+	};
 	return (
 		<Card className="mx-auto mb-6 max-w-3xl">
 			<CardHeader>
@@ -966,56 +983,67 @@ export function LookBack({ essay }: Props) {
 
 const SUBJECTS = CATEGORIES.map((c) => ({ value: c, label: c }));
 
+/** The essay as its card on the front page. */
+const Front = (props: {
+	coverId: number | null;
+	title: string;
+	description: string;
+	category: string;
+}) => (
+	<figure lang="sv" className="overflow-hidden rounded-xl bg-paper text-paper-ink">
+		{props.coverId && (
+			<img src={`/api/cover/${props.coverId}`} alt="" className="aspect-5/2 w-full object-cover" />
+		)}
+		<figcaption className="grid gap-2 p-5 sm:p-7">
+			{props.category && <span className="text-paper-quiet text-sm">{props.category}</span>}
+			<span className="text-balance font-display font-medium text-3xl leading-tight">
+				{props.title}
+			</span>
+			<span className="font-read text-base text-paper-quiet leading-relaxed">
+				{props.description}
+			</span>
+		</figcaption>
+	</figure>
+);
+
 export function Publish({ essay }: Props) {
 	const { run, busy, problem } = useAct();
 	const text = essay.text;
-	const [title, setTitle] = useState(text?.title ?? "");
-	const [description, setDescription] = useState(text?.description ?? "");
-	const [category, setCategory] = useState(essay.category);
+	const asSaved = {
+		title: text?.title ?? "",
+		description: text?.description ?? "",
+		category: essay.category,
+	};
+	const [details, setDetails, forget] = useDraft(`details-${text?.versionId}`, asSaved);
+	const { title, description, category } = details;
 	const [slug, setSlug] = useState(essay.slug);
 	if (!text) return null;
-	const changed =
-		title !== text.title || description !== text.description || category !== essay.category;
+	const changed = JSON.stringify(details) !== JSON.stringify(asSaved);
+	const blank = !(title.trim() && description.trim());
 	const out = essay.publishedAt !== null;
 	const others = [...new Set(essay.pending?.commits ?? [])];
-	const save = () =>
-		run(
-			() =>
-				saveDetails({
-					data: {
-						essayId: essay.id,
-						title,
-						description,
-						category: CATEGORIES.find((c) => c === category) ?? "",
-					},
-				}),
+	const save = async () => {
+		const subject = CATEGORIES.find((c) => c === category) ?? "";
+		const saved = await run(
+			() => saveDetails({ data: { essayId: essay.id, title, description, category: subject } }),
 			["Saved. The checks run again."],
 		);
+		if (saved) forget();
+	};
 	return (
 		<div className="mx-auto grid max-w-5xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
 			<div className="grid gap-6">
-				<figure lang="sv" className="overflow-hidden rounded-xl bg-paper text-paper-ink">
-					{essay.coverId && (
-						<img
-							src={`/api/cover/${essay.coverId}`}
-							alt=""
-							className="aspect-5/2 w-full object-cover"
-						/>
-					)}
-					<figcaption className="grid gap-2 p-5 sm:p-7">
-						{category && <span className="text-paper-quiet text-sm">{category}</span>}
-						<span className="text-balance font-display font-medium text-3xl leading-tight">
-							{title}
-						</span>
-						<span className="font-read text-base text-paper-quiet leading-relaxed">
-							{description}
-						</span>
-					</figcaption>
-				</figure>
+				<Front coverId={essay.coverId} {...details} />
 				<FieldGroup>
 					<Field>
 						<FieldLabel htmlFor="title">Title</FieldLabel>
-						<Input id="title" lang="sv" value={title} onChange={(e) => setTitle(e.target.value)} />
+						<Input
+							id="title"
+							lang="sv"
+							maxLength={200}
+							value={title}
+							onChange={(e) => setDetails({ ...details, title: e.target.value })}
+						/>
 					</Field>
 					<Field>
 						<FieldLabel htmlFor="description">Description</FieldLabel>
@@ -1023,8 +1051,9 @@ export function Publish({ essay }: Props) {
 							id="description"
 							lang="sv"
 							rows={4}
+							maxLength={1000}
 							value={description}
-							onChange={(e) => setDescription(e.target.value)}
+							onChange={(e) => setDetails({ ...details, description: e.target.value })}
 						/>
 					</Field>
 					<div className="grid gap-5 sm:grid-cols-2">
@@ -1035,7 +1064,7 @@ export function Publish({ essay }: Props) {
 								placeholder="Choose a subject"
 								options={SUBJECTS}
 								value={category as (typeof CATEGORIES)[number]}
-								onChange={setCategory}
+								onChange={(to) => setDetails({ ...details, category: to })}
 							/>
 						</Field>
 						{!out && (
@@ -1051,15 +1080,22 @@ export function Publish({ essay }: Props) {
 										value={slug}
 										spellCheck={false}
 										onChange={(e) => setSlug(e.target.value)}
+										// The address as it will be, before anyone can press publish.
+										onBlur={() => setSlug(slugify(slug) || essay.slug)}
 									/>
 								</InputGroup>
 							</Field>
 						)}
 					</div>
 					{changed && (
-						<Button variant="outline" className="w-fit" disabled={busy} onClick={save}>
-							Save
-						</Button>
+						<div className="flex gap-2">
+							<Button variant="outline" disabled={busy || blank} onClick={save}>
+								Save
+							</Button>
+							<Button variant="ghost" disabled={busy} onClick={() => setDetails(asSaved)}>
+								As it was
+							</Button>
+						</div>
 					)}
 				</FieldGroup>
 			</div>
@@ -1126,7 +1162,9 @@ export function Publish({ essay }: Props) {
 						</Button>
 						{changed && (
 							<p className="text-muted-foreground">
-								Save your changes first. The checks run again on the new text.
+								{blank
+									? "The essay needs a title and a description."
+									: "Save your changes first. The checks run again on the new text."}
 							</p>
 						)}
 						<FieldError>{problem}</FieldError>

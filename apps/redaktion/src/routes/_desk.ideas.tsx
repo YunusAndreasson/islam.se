@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Lightbulb, Plus, Sparkles } from "lucide-react";
-import { type FormEvent, useState } from "react";
-import { useAct, useKeys } from "../components/act.ts";
+import { type FormEvent, useEffect, useState } from "react";
+import { useAct, useDraft, useFollowed, useKeys, useWalk } from "../components/act.ts";
 import { Job } from "../components/jobs.tsx";
 import {
 	Choice,
@@ -36,7 +36,7 @@ import { Kbd } from "../components/ui/kbd.tsx";
 import { Textarea } from "../components/ui/textarea.tsx";
 import { ESSAY_TYPE_LABELS, ESSAY_TYPES, EssayType } from "../desk/contracts.ts";
 import type { IdeaView } from "../desk/view.ts";
-import { answerIdea, fetchIdeas, moreIdeas, ownIdea } from "../server/desk.ts";
+import { answerIdea, fetchIdeas, moreIdeas, ownIdea, takeBackAnswer } from "../server/desk.ts";
 
 const TYPES = ESSAY_TYPES.map((value) => ({ value, label: ESSAY_TYPE_LABELS[value] }));
 
@@ -46,6 +46,7 @@ export const Route = createFileRoute("/_desk/ideas")({
 		...(search.own === true ? { own: true } : {}),
 	}),
 	loader: () => fetchIdeas(),
+	head: () => ({ meta: [{ title: "Ideas – Redaktionen" }] }),
 	component: Ideas,
 });
 
@@ -60,23 +61,24 @@ function Ideas() {
 	const { run, busy, problem } = useAct();
 	const navigate = useNavigate({ from: Route.fullPath });
 	const all = [...board, ...maybe, ...reserve];
-	const at = Math.max(
-		0,
-		all.findIndex((i) => i.id === id),
-	);
+	// The idea in hand stays in hand when a new round puts others above it.
+	const [held, setHeld] = useState(id);
+	const asked = all.findIndex((i) => i.id === id);
+	const at =
+		asked >= 0
+			? asked
+			: Math.max(
+					0,
+					all.findIndex((i) => i.id === held),
+				);
 	const idea = all[at];
-	const step = (by: 1 | -1) => {
+	const now = idea?.id;
+	useEffect(() => setHeld(now), [now]);
+	useWalk("[data-idea]", (by) => {
 		const next = all[at + by];
-		if (!next) return;
-		navigate({ search: { id: next.id }, replace: true });
-		document.querySelector(`[data-idea="${next.id}"]`)?.scrollIntoView({ block: "nearest" });
-	};
-	useKeys({
-		j: () => step(1),
-		arrowdown: () => step(1),
-		k: () => step(-1),
-		arrowup: () => step(-1),
+		if (next) navigate({ search: { id: next.id }, replace: true });
 	});
+	useFollowed(`[data-idea="${now}"]`);
 	/** On to the next idea once one is answered. A phone goes back to the list. */
 	const onwards = () => {
 		const next = matchMedia("(width >= 64rem)").matches ? (all[at + 1] ?? all[at - 1]) : undefined;
@@ -113,7 +115,7 @@ function Ideas() {
 			)}
 			{idea ? (
 				<Split
-					open={id !== undefined}
+					open={asked >= 0}
 					list={
 						<>
 							<Group name="On the board" ideas={board} current={idea.id} />
@@ -159,7 +161,7 @@ function Group(props: { name: string; ideas: IdeaView[]; current: number }) {
 					search={{ id: idea.id }}
 					data-idea={idea.id}
 					data-current={idea.id === props.current}
-					className="grid gap-0.5 border-b px-4 py-2.5 hover:bg-muted/60 focus-visible:-outline-offset-2 lg:data-[current=true]:bg-accent"
+					className="wrap-anywhere grid gap-0.5 border-b px-4 py-2.5 hover:bg-muted/60 focus-visible:-outline-offset-2 lg:data-[current=true]:bg-accent"
 				>
 					<span className="text-pretty font-medium leading-snug">{idea.title}</span>
 					<span className="line-clamp-2 text-muted-foreground leading-snug">{idea.claim}</span>
@@ -170,20 +172,25 @@ function Group(props: { name: string; ideas: IdeaView[]; current: number }) {
 }
 
 function Idea({ idea, onwards }: { idea: IdeaView; onwards: () => Promise<void> }) {
-	const { run, busy, problem } = useAct();
+	const { run, undo, busy, problem } = useAct();
 	const navigate = useNavigate();
-	const [reason, setReason] = useState(idea.ownerNote);
-	const board = () => run(() => answerIdea({ data: { id: idea.id, answer: "board", reason: "" } }));
-	const undo = { action: { label: "Undo", onClick: board } };
+	const [reason, setReason, forget] = useDraft(`idea-${idea.id}`, idea.ownerNote);
+	const from = idea.status === "maybe" || idea.status === "reserve" ? idea.status : "board";
 	const say = async (answer: "take" | "maybe" | "no") => {
 		if (busy) return;
 		const result = await run(
 			() => answerIdea({ data: { id: idea.id, answer, reason } }),
-			answer === "take"
-				? undefined
-				: [answer === "maybe" ? "Kept for later" : "Taken off the board", undo],
+			[
+				{ take: "The idea is taken", maybe: "Kept for later", no: "Taken off the board" }[answer],
+				undo(async () => {
+					const back = await takeBackAnswer({ data: { id: idea.id, to: from } });
+					if (!back.error) await navigate({ to: "/ideas", search: { id: idea.id } });
+					return back;
+				}),
+			],
 		);
 		if (!result) return;
+		forget();
 		if (result.essayId)
 			await navigate({ to: "/essays/$id", params: { id: String(result.essayId) } });
 		else await onwards();
@@ -194,8 +201,8 @@ function Idea({ idea, onwards }: { idea: IdeaView; onwards: () => Promise<void> 
 		...(idea.status === "maybe" ? {} : { l: () => say("maybe") }),
 	});
 	return (
-		<article className="mx-auto flex min-h-[calc(100svh-3rem)] max-w-3xl flex-col px-4 sm:px-8">
-			<div className="grid flex-1 content-start gap-6 py-6 sm:py-10">
+		<article className="wrap-anywhere mx-auto flex min-h-[calc(100svh-3rem)] max-w-3xl flex-col px-4 sm:px-8">
+			<div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start gap-6 py-6 sm:py-10">
 				<Link
 					to="/ideas"
 					className="flex w-fit items-center gap-1.5 text-muted-foreground lg:hidden"
@@ -267,19 +274,16 @@ function Idea({ idea, onwards }: { idea: IdeaView; onwards: () => Promise<void> 
 function OwnIdea({ open, close }: { open: boolean; close: () => void }) {
 	const { run, busy, problem } = useAct();
 	const navigate = useNavigate();
+	const [title, setTitle, forgetTitle] = useDraft("own-title", "");
+	const [text, setText, forgetText] = useDraft("own-text", "");
 	const submit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const form = new FormData(event.currentTarget);
-		const result = await run(() =>
-			ownIdea({
-				data: {
-					title: String(form.get("title")),
-					text: String(form.get("text")),
-					type: EssayType.parse(form.get("type")),
-				},
-			}),
-		);
-		if (result) await navigate({ to: "/essays/$id", params: { id: String(result.essayId) } });
+		const type = EssayType.parse(new FormData(event.currentTarget).get("type"));
+		const result = await run(() => ownIdea({ data: { title, text, type } }));
+		if (!result) return;
+		forgetTitle();
+		forgetText();
+		await navigate({ to: "/essays/$id", params: { id: String(result.essayId) } });
 	};
 	return (
 		<Dialog open={open} onOpenChange={(to) => !to && close()}>
@@ -294,13 +298,26 @@ function OwnIdea({ open, close }: { open: boolean; close: () => void }) {
 					<FieldGroup>
 						<Field>
 							<FieldLabel htmlFor="own-title">What you call it</FieldLabel>
-							<Input id="own-title" name="title" required maxLength={200} />
+							<Input
+								id="own-title"
+								required
+								maxLength={200}
+								value={title}
+								onChange={(e) => setTitle(e.target.value)}
+							/>
 						</Field>
 						<Field>
 							<FieldLabel htmlFor="own-text">
 								What it should say, and what it starts from
 							</FieldLabel>
-							<Textarea id="own-text" name="text" rows={6} required className="max-h-[50svh]" />
+							<Textarea
+								id="own-text"
+								rows={6}
+								required
+								className="max-h-[50svh]"
+								value={text}
+								onChange={(e) => setText(e.target.value)}
+							/>
 						</Field>
 						<Field>
 							<FieldLabel htmlFor="own-type">Kind of essay</FieldLabel>
