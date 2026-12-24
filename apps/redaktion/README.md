@@ -31,6 +31,21 @@ kind« waits for a second essay with the same fault, and no model ever rewrites 
 Before the owner sees a draft, every rule in force is checked against it. The score that
 matters is on the Lessons page: how often something had to be said twice.
 
+## Between the finished draft and the owner
+
+The pipeline's reviewer knows the assignment and forgives too much, so the draft goes on
+through this, in `writeEssay`:
+
+1. Two cold readings (`kall.md`), by Claude and Astra, who see only the text. Where both stop
+   at the same place something is wrong, whatever their reasons.
+2. The last look (`sista.md`) mends that and the reviewer's open list, with the sources open,
+   and leaves at most four questions for the owner, shown beside the passage they concern.
+3. Every rule in force against every sentence (`regelkontroll.md`).
+4. For every other essay a second opening by Astra (`oppning.md`), offered only when its facts
+   hold. The owner picks between two without labels before reading on.
+
+A claim that changes after that is checked again (`andrat.md`) and comes back as a question.
+
 ## Commands
 
 ```bash
