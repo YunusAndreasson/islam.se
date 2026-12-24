@@ -241,13 +241,20 @@ export const ChangedClaims = z.object({
 export type ChangedClaims = z.infer<typeof ChangedClaims>;
 
 /** oppning.md: another way into a finished essay. Both are "" when there is none. */
-export const OtherOpening = z.object({ opening: z.string(), way_in: z.string() });
+export const OtherOpening = z.object({
+	opening: z.string(),
+	/** Notes for facts the essay did not use before, as they stand in the text: "[^ny1]: …". */
+	notes: z.array(z.string()),
+	way_in: z.string(),
+});
 
 /** Two openings of the same essay. The page never says whose is whose before the choice. */
 export interface Openings {
 	versionId: number;
 	desk: string;
 	other: string;
+	/** Notes that only the other opening needs. */
+	notes: string[];
 	/** The one shown first. */
 	first: "desk" | "other";
 	picked: "desk" | "other" | "neither" | null;

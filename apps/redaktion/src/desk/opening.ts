@@ -9,6 +9,10 @@ export function splitOpening(body: string): { opening: string; rest: string } | 
 
 const noteRefs = (text: string) => [...text.matchAll(/\[\^([^\]]+)\]/g)].map((m) => m[1]);
 
+/** The essay with another opening. New notes go last; the numbering is set afterwards. */
+export const withOpening = (opening: string, rest: string, notes: string[]): string =>
+	[opening, rest.trim(), ...notes].join("\n\n");
+
 /** What makes another opening impossible to put in place, or "". */
 export function unfit(opening: string, body: string): string {
 	if (/^#|^---|<[a-z/!]/im.test(opening)) return "it holds a heading or markup";

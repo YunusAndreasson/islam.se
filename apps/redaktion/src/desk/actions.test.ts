@@ -200,13 +200,21 @@ describe("reading and revising", () => {
 			.values({ essayId, n: 9, title: "T", description: "D", body, origin: "rules" })
 			.returning()
 			.get().id;
-		const offer = { versionId, desk: "Gammal", other: "Ny öppning.", first: "desk" } as const;
+		const offer = {
+			versionId,
+			desk: "Gammal",
+			other: "Ny öppning.[^ny1]",
+			notes: ["[^ny1]: Ny källa."],
+			first: "desk" as const,
+		};
 		db.update(essays)
 			.set({ openings: { ...offer, picked: null } })
 			.where(eq(essays.id, essayId))
 			.run();
 		pickOpening(db, essayId, { versionId, pick: "second", reason: "Den vill jag läsa." });
-		expect(latest(db, essayId)?.body).toBe("Ny öppning.\n\n## Rubrik\n\nResten.[^1]\n\n[^1]: Två.");
+		expect(latest(db, essayId)?.body).toBe(
+			"Ny öppning.[^1]\n\n## Rubrik\n\nResten.[^2]\n\n[^1]: Ny källa.\n\n[^2]: Två.",
+		);
 		const said = db.select().from(choices).where(eq(choices.kind, "opening")).all();
 		expect(said.map((c) => [c.madeBy, c.taken])).toEqual([
 			["claude", false],

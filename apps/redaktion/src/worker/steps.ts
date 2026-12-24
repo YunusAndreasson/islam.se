@@ -60,7 +60,7 @@ import {
 	sourcesOf,
 	toBlob,
 } from "../desk/lessons.ts";
-import { splitOpening, unfit } from "../desk/opening.ts";
+import { splitOpening, unfit, withOpening } from "../desk/opening.ts";
 import { enqueue, type Job, note, PRIORITY, stamp } from "../desk/queue.ts";
 import { tidy } from "../desk/tidy.ts";
 import { houseWords, stillUnknown } from "../desk/words.ts";
@@ -671,7 +671,7 @@ async function otherOpening(db: Db, job: Job, essay: Essay): Promise<void> {
 	};
 	try {
 		note(db, job.id, "Writing a second opening", "You choose between two, unlabelled");
-		const { opening, way_in } = await askAstra({
+		const { opening, notes, way_in } = await askAstra({
 			what: "The second opening",
 			prompt: "oppning.md",
 			inputs: {
@@ -688,7 +688,7 @@ async function otherOpening(db: Db, job: Job, essay: Essay): Promise<void> {
 		const other = cleanBody(opening);
 		if (!other) return none("The material held no other way in");
 		const wrong =
-			unfit(other, version.body) ||
+			unfit(other, withOpening(other, parts.rest, notes)) ||
 			unknownWord({ original: parts.opening, replacement: other, reason: "" });
 		if (wrong) return none(wrong);
 		const checked = await askClaude({
@@ -696,7 +696,7 @@ async function otherOpening(db: Db, job: Job, essay: Essay): Promise<void> {
 			prompt: "andrat.md",
 			inputs: {
 				changes: `[1]\nBefore: ${parts.opening}\nNow: ${other}\nWhy: another opening, which starts in ${way_in}`,
-				essay: `${other}\n\n${parts.rest}`,
+				essay: withOpening(other, parts.rest, notes),
 				...sources,
 			},
 			schema: ChangedClaims,
@@ -710,6 +710,7 @@ async function otherOpening(db: Db, job: Job, essay: Essay): Promise<void> {
 				versionId: version.id,
 				desk: parts.opening,
 				other,
+				notes,
 				first: Math.random() < 0.5 ? "desk" : "other",
 				picked: null,
 			},

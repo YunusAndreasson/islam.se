@@ -21,7 +21,7 @@ import {
 } from "../db/schema.ts";
 import { type Anchor, enclosingBlocks, locate } from "./anchor.ts";
 import type { CommentKind, EssayType } from "./contracts.ts";
-import { splitOpening } from "./opening.ts";
+import { splitOpening, withOpening } from "./opening.ts";
 import { editBrief } from "./picture.ts";
 import { enqueue, PRIORITY, stamp } from "./queue.ts";
 import { tidy } from "./tidy.ts";
@@ -411,7 +411,7 @@ export function pickOpening(
 					n: version.n + 1,
 					title: version.title,
 					description: version.description,
-					body: tidy(`${two.other}\n\n${rest}`),
+					body: tidy(withOpening(two.other, rest, two.notes)),
 					origin: "opening",
 				})
 				.run();

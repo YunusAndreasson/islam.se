@@ -24,11 +24,11 @@ The essay is finished. Write one other opening for it, so that the editor can ch
 - Swedish, in the voice of the rest of the essay: plain, exact, idiomatic. No first person, never »hen«, no closing line that sums up in an aphorism.
 - About as long as the present opening, at most a third longer. Running text only: no heading, list, divider or HTML.
 - Every fact comes from the essay or the research. Invent nothing, no weather, no gesture, no thought in anybody's head.
-- Notes: keep the reference ([^3]) with every fact you take from the essay, with its own number. Use only numbers that exist in the essay. A quotation from the Quran keeps its wording to the letter.
+- Notes: keep the reference ([^3]) with every fact you take from the essay, with its own number, also when you move the fact here from further down. A fact from the research that the essay does not use needs a note of its own: mark it [^ny1] and write the note in `notes`, in the same form as the essay's own notes. A quotation from the Quran keeps its wording to the letter.
 </limits>
 
 <output>
-Return one JSON object: {"opening": "…", "way_in": "…"}.
+Return one JSON object: {"opening": "…", "notes": ["[^ny1]: …"], "way_in": "…"}. `notes` is usually empty.
 
-`way_in` is a few words in English saying what your opening starts in, for instance »the lottery's own report«. If the material holds no other way in that is worth a reader's time, return "" in both; the editor then keeps the one there is.
+`way_in` is a few words in English saying what your opening starts in, for instance »the lottery's own report«. If the material holds no other way in that is worth a reader's time, return "" in `opening` and `way_in`; the editor then keeps the one there is.
 </output>
