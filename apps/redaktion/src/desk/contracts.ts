@@ -118,8 +118,12 @@ export const Assignment = z.object({
 	requirements: z.string().min(1),
 	type: EssayType,
 });
-/** `afterEvidence`: rewritten once the owner had answered the evidence page. */
-export type Assignment = z.infer<typeof Assignment> & { afterEvidence?: boolean };
+/** `afterEvidence`: rewritten once the owner had answered the evidence page. `afterReading`:
+ *  the version whose comments it was last rewritten from. */
+export type Assignment = z.infer<typeof Assignment> & {
+	afterEvidence?: boolean;
+	afterReading?: number;
+};
 
 /** motpart.md: read after research, before a word is written. */
 export const EvidencePage = z.object({

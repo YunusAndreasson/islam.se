@@ -25,6 +25,10 @@ Read the essay once from start to finish without editing. Then answer these for 
 <what_to_fix>
 **Reasoning.** A claim that does not follow from what stands before it. Two authorities saying the same thing. The same conclusion in several sections. An image turned into a system of terms.
 
+**The essay's own thought.** The sentence the essay was written for usually has no source, because nobody has said it before. That is no fault. It becomes one when the thought is credited to a scholar, put as the ruling itself, or does not follow from what stands before it. Then say whose thought it is, or limit it to the case it holds for, in as few words as possible, and keep it. Do not replace it with a rule or a piece of advice: that gives the reader what they already knew, and the essay has lost its reason. When <independent_review> objects to that sentence, answer the objection in the same way.
+
+**What does not belong in the running text.** That something could not be found, how the material was chosen, how a sum was worked out: in a note, or not at all. Practical advice, when the essay is about something else. Do not put such things in to be complete. An omission is a fault only when the reader would otherwise believe something untrue.
+
 **The habits of machine-written text.** General openings about »man« or »vår tid«. A quotation followed by a paraphrase of it. Symmetry (»inte X utan Y«, East and West, then and now) where a plain statement would do. Every paragraph closing on a conclusion or a neat line. Numbered objections. Abstract nouns as actors. Runs of equally long, short statements. Swedish authors quoted once for balance.
 
 **Clarity.** Every »han«, »den«, »det« and »detta« must point to one possible person or thing. Every sentence must mean something definite.

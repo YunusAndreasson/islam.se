@@ -448,7 +448,7 @@ async function askForBrief(
 	db: Db,
 	essay: Essay,
 	angle: typeof angles.$inferSelect,
-	evidence?: EvidencePage,
+	news: { evidence?: EvidencePage; comments?: string } = {},
 ): Promise<Assignment> {
 	const idea = essay.ideaId
 		? db.select().from(ideas).where(eq(ideas.id, essay.ideaId)).get()
@@ -478,8 +478,10 @@ async function askForBrief(
 				.join("\n\n"),
 			recipe: recipe(angle.type),
 			positions: positionsText(db),
-			brief_before: evidence ? JSON.stringify(essay.assignment, null, 1) : undefined,
-			evidence: evidence ? JSON.stringify(evidence, null, 1) : undefined,
+			brief_before:
+				news.evidence || news.comments ? JSON.stringify(essay.assignment, null, 1) : undefined,
+			evidence: news.evidence ? JSON.stringify(news.evidence, null, 1) : undefined,
+			comments_on_the_text: news.comments,
 		},
 		schema: Assignment,
 	});
@@ -560,8 +562,32 @@ function startOver(essay: Essay, versionId: number): void {
 	else writeFileSync(kept, "");
 }
 
+/**
+ * The reviewers read the brief and not the comments. What the owner has turned against would
+ * otherwise be put back by the first of them who misses it.
+ */
+async function briefAgain(db: Db, job: Job, essay: Essay, version: Version): Promise<Assignment> {
+	const old = essay.assignment;
+	if (!old) throw new Error("The essay has no brief.");
+	const angle = essay.angleId
+		? db.select().from(angles).where(eq(angles.id, essay.angleId)).get()
+		: undefined;
+	if (!angle || old.afterReading === version.id) return old;
+	note(db, job.id, "Rewriting the brief", "From your comments on the text");
+	const comments = commentsOn(db, essay, version).now.map(describeComment).join("\n\n");
+	const next = {
+		...(await askForBrief(db, essay, angle, { comments })),
+		type: essay.type,
+		afterEvidence: true,
+		afterReading: version.id,
+	};
+	setEssay(db, essay.id, { assignment: next });
+	return next;
+}
+
 /** The pipeline from the first draft to the finished text, or once more from `again`. */
-async function produce(db: Db, job: Job, essay: Essay, brief: Assignment, again?: Version) {
+async function produce(db: Db, job: Job, essay: Essay, old: Assignment, again?: Version) {
+	const brief = again ? await briefAgain(db, job, essay, again) : old;
 	if (again) startOver(essay, again.id);
 	const run = await (await pipeline(db, job, essay, brief, again)).produce(
 		topicOf(essay),
@@ -598,7 +624,7 @@ const writeEssay: Step = async (db, job) => {
 		: undefined;
 	if (!version && angle && essay.evidence && !essay.assignment.afterEvidence) {
 		note(db, job.id, "Rewriting the brief", "From the evidence and your answer");
-		const settled = await askForBrief(db, essay, angle, essay.evidence);
+		const settled = await askForBrief(db, essay, angle, { evidence: essay.evidence });
 		setEssay(db, essay.id, {
 			assignment: { ...settled, type: essay.type, afterEvidence: true },
 			workingTitle: settled.title,
@@ -637,6 +663,18 @@ const describeReading = (r: ColdReading) =>
 		"\n",
 	);
 
+/** What the owner has said about this version, and about the ones before it. */
+function commentsOn(db: Db, essay: Essay, version: Version) {
+	const said = db
+		.select()
+		.from(cases)
+		.where(and(eq(cases.essayId, essay.id), ne(cases.status, "withdrawn")))
+		.all();
+	// A comment made before a hand edit belongs to an earlier version and is still open.
+	const isNow = (c: (typeof said)[number]) => c.versionId === version.id || c.status === "open";
+	return { now: said.filter(isNow), before: said.filter((c) => !isNow(c)) };
+}
+
 const describeComment = (c: typeof cases.$inferSelect) =>
 	`[${c.id}] ${c.kind}\nPassage: ${c.quote ? `${c.prefix}⟦${c.quote}⟧${c.suffix}` : "(the whole text)"}\nComment: ${c.comment}`;
 
@@ -671,14 +709,7 @@ async function rework(
 	again?: Version,
 ): Promise<Draft> {
 	const draft = again ?? first;
-	const said = again
-		? db
-				.select()
-				.from(cases)
-				.where(and(eq(cases.essayId, essay.id), ne(cases.status, "withdrawn")))
-				.all()
-		: [];
-	const now = said.filter((c) => c.versionId === again?.id);
+	const { now, before } = again ? commentsOn(db, essay, again) : { now: [], before: [] };
 	const cold = await coldReadings(db, job, draft);
 	note(
 		db,
@@ -692,10 +723,7 @@ async function rework(
 		prompt: "omtag.md",
 		inputs: {
 			comments: now.map(describeComment).join("\n\n"),
-			earlier_comments: said
-				.filter((c) => c.versionId !== again?.id)
-				.map(describeComment)
-				.join("\n\n"),
+			earlier_comments: before.map(describeComment).join("\n\n"),
 			...cold,
 			title: draft.title,
 			description: draft.description,
