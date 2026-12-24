@@ -21,6 +21,7 @@ import {
 } from "../db/schema.ts";
 import { type Anchor, enclosingBlocks, locate } from "./anchor.ts";
 import type { CommentKind, EssayType } from "./contracts.ts";
+import { splitOpening } from "./opening.ts";
 import { editBrief } from "./picture.ts";
 import { enqueue, PRIORITY, stamp } from "./queue.ts";
 import { tidy } from "./tidy.ts";
@@ -370,6 +371,53 @@ export function answerQuestion(
 		update(db, essayId, {
 			questions: essay.questions?.map((q) => (q === asked ? { ...q, answer: input.answer } : q)),
 		});
+	});
+}
+
+/** Choose between two openings, or say that it makes no difference. */
+export function pickOpening(
+	db: Db,
+	essayId: number,
+	input: { versionId: number; pick: "first" | "second" | "neither"; reason: string },
+): void {
+	const essay = essayById(db, essayId);
+	const version = latest(db, essayId);
+	const two = essay.openings;
+	if (!two || two.picked !== null) throw new Refused("There is no opening to choose here.");
+	if (essay.state !== "reading" || version?.id !== input.versionId || two.versionId !== version.id)
+		throw new Refused("The text has changed since. Reload the page.");
+	const second = two.first === "desk" ? "other" : "desk";
+	const picked =
+		input.pick === "neither" ? input.pick : input.pick === "first" ? two.first : second;
+	db.transaction(() => {
+		if (picked !== "neither")
+			for (const by of ["desk", "other"] as const)
+				db.insert(choices)
+					.values({
+						kind: "opening",
+						essayId,
+						option: two[by],
+						taken: by === picked,
+						reason: input.reason,
+						madeBy: by === "desk" ? "claude" : "astra",
+					})
+					.run();
+		if (picked === "other") {
+			const rest = splitOpening(version.body)?.rest;
+			if (rest === undefined) throw new Refused("The text has changed since. Reload the page.");
+			db.insert(versions)
+				.values({
+					essayId,
+					n: version.n + 1,
+					title: version.title,
+					description: version.description,
+					body: tidy(`${two.other}\n\n${rest}`),
+					origin: "opening",
+				})
+				.run();
+			enqueue(db, "checks", { essayId, priority: PRIORITY.waited });
+		}
+		update(db, essayId, { openings: { ...two, picked } });
 	});
 }
 

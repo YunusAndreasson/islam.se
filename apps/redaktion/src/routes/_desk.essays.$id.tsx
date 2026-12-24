@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Job } from "../components/jobs.tsx";
-import { ReadingRoom } from "../components/reading.tsx";
+import { Openings, ReadingRoom } from "../components/reading.tsx";
 import {
 	Angles,
 	Changes,
@@ -97,6 +97,7 @@ function Read({ essay }: { essay: EssayPage }) {
 	const [notice, setNotice] = useState("");
 	const working = essay.busy.some((j) => j.kind === "revise");
 	const answers = essay.state === "revising" && !working;
+	if (essay.state === "reading" && essay.openings) return <Openings essay={essay} />;
 	if (answers && !text)
 		return (
 			<>

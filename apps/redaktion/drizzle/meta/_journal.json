@@ -22,6 +22,13 @@
       "when": 1798081917458,
       "tag": "0002_checked_claims",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798083641091,
+      "tag": "0003_openings",
+      "breakpoints": true
     }
   ]
 }

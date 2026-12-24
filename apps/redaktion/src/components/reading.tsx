@@ -16,6 +16,7 @@ import {
 	type EssayPage,
 	fetchSource,
 	finishReading,
+	pickOpening,
 	rewrite,
 	sendComments,
 	withdrawComment,
@@ -566,4 +567,41 @@ function useReadingTime(): () => number {
 		return () => clearInterval(timer);
 	}, []);
 	return () => spent.current;
+}
+
+/** Two ways into the same essay, before it is read. Who wrote which is told on no page. */
+export function Openings({ essay }: { essay: EssayPage }) {
+	const { run, busy, problem } = useAct();
+	const [reason, setReason] = useState("");
+	const versionId = essay.text?.versionId ?? 0;
+	const pick = (which: "first" | "second" | "neither") =>
+		run(() => pickOpening({ data: { essayId: essay.id, versionId, pick: which, reason } }));
+	return (
+		<section className="openings">
+			<h2>Which one would you read on from?</h2>
+			<label>
+				Why, if you like. Write it before you choose.
+				<input value={reason} onChange={(e) => setReason(e.target.value)} />
+			</label>
+			<div className="two">
+				{(["first", "second"] as const).map((which, i) => (
+					<div key={which}>
+						<article
+							className="sheet prose"
+							lang="sv"
+							// biome-ignore lint/security/noDangerouslySetInnerHtml: rendered on the server with raw HTML escaped
+							dangerouslySetInnerHTML={{ __html: essay.openings?.[i] ?? "" }}
+						/>
+						<button type="button" className="do" disabled={busy} onClick={() => pick(which)}>
+							This one
+						</button>
+					</div>
+				))}
+			</div>
+			<button type="button" className="bare" disabled={busy} onClick={() => pick("neither")}>
+				It makes no difference
+			</button>
+			<Problem>{problem}</Problem>
+		</section>
+	);
 }

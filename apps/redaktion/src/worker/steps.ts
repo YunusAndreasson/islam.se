@@ -29,6 +29,7 @@ import {
 	versions,
 } from "../db/schema.ts";
 import { enclosingBlocks, locate, plainText } from "../desk/anchor.ts";
+import { cleanBody } from "../desk/article.ts";
 import { pairs, pickBoard, ranked } from "../desk/board.ts";
 import {
 	AngleRound,
@@ -41,6 +42,7 @@ import {
 	type IdeaDraft,
 	LastLook,
 	LessonProposal,
+	OtherOpening,
 	PairVerdict,
 	Revision,
 	RuleCheck,
@@ -58,6 +60,7 @@ import {
 	sourcesOf,
 	toBlob,
 } from "../desk/lessons.ts";
+import { splitOpening, unfit } from "../desk/opening.ts";
 import { enqueue, type Job, note, PRIORITY, stamp } from "../desk/queue.ts";
 import { tidy } from "../desk/tidy.ts";
 import { houseWords, stillUnknown } from "../desk/words.ts";
@@ -103,7 +106,7 @@ const positionsText = (db: Db): string =>
 		.all()
 		.map((p) => `- ${p.topic}: ${p.position} (${p.reason})`)
 		.join("\n");
-const choicesText = (db: Db, kind: "idea" | "angle" | "cover", max = 40): string =>
+const choicesText = (db: Db, kind: "idea" | "angle" | "opening" | "cover", max = 40): string =>
 	db
 		.select()
 		.from(choices)
@@ -364,6 +367,9 @@ async function pipeline(
 		essay,
 		await probesFor([brief.thesis, brief.angle.slice(0, 1200)]),
 	);
+	const picked = choicesText(db, "opening", 8);
+	if (picked)
+		lessons.writing = `${lessons.writing}\n\n<opening_choices>\nRedaktören har valt mellan två öppningar till samma essä utan att veta vem som skrev vilken. Se vad de valda har gemensamt, och kopiera ingen av dem.\n\n${picked}\n</opening_choices>`;
 	const own = (name: string) => join(newPrompts, name);
 	const sources = join(dataDir(), "sources", String(essay.id));
 	const supplied = existsSync(sources)
@@ -572,6 +578,7 @@ const writeEssay: Step = async (db, job) => {
 		note(db, job.id, "Checking your rules", "Each rule against each sentence");
 		await applyRules(db, essay, version);
 	}
+	if (essay.id % 2 === 0 && !essay.openings) await otherOpening(db, job, essay);
 	const last = latestVersion(db, essay.id) ?? version;
 	note(db, job.id, "Running the checks", "Quran, house style, sources, language");
 	runChecks(db, last.id);
@@ -649,6 +656,69 @@ async function lastLook(
 }
 
 /** The pass before the owner reads: every active rule against the text, hits fixed. */
+/**
+ * Every other essay comes with a second opening, written by Astra. It is offered only when it
+ * fits and its facts hold, and an essay never waits or fails for want of one.
+ */
+async function otherOpening(db: Db, job: Job, essay: Essay): Promise<void> {
+	const version = latestVersion(db, essay.id);
+	const parts = version && splitOpening(version.body);
+	if (!parts) return;
+	const none = (why: string) => note(db, job.id, "No second opening this time", why);
+	const sources = {
+		research: JSON.stringify(readRun<ResearchOutput>(essay, "research.json") ?? ""),
+		fact_check: JSON.stringify(readRun<FactCheckOutput>(essay, "fact-check.json") ?? ""),
+	};
+	try {
+		note(db, job.id, "Writing a second opening", "You choose between two, unlabelled");
+		const { opening, way_in } = await askAstra({
+			what: "The second opening",
+			prompt: "oppning.md",
+			inputs: {
+				opening: parts.opening,
+				essay: version.body,
+				...sources,
+				recipe: recipe(essay.type),
+				rules: rulesFor(db, essay).map(describeRule).join("\n"),
+				opening_choices: choicesText(db, "opening", 8),
+			},
+			schema: OtherOpening,
+			effort: "high",
+		});
+		const other = cleanBody(opening);
+		if (!other) return none("The material held no other way in");
+		const wrong =
+			unfit(other, version.body) ||
+			unknownWord({ original: parts.opening, replacement: other, reason: "" });
+		if (wrong) return none(wrong);
+		const checked = await askClaude({
+			what: "The check of the second opening",
+			prompt: "andrat.md",
+			inputs: {
+				changes: `[1]\nBefore: ${parts.opening}\nNow: ${other}\nWhy: another opening, which starts in ${way_in}`,
+				essay: `${other}\n\n${parts.rest}`,
+				...sources,
+			},
+			schema: ChangedClaims,
+			tools: RESEARCH_ALLOWED_TOOLS,
+			timeout: 20 * 60_000,
+		});
+		const doubt = checked.verdicts.find((v) => v.verdict !== "holds");
+		if (doubt) return none(doubt.note);
+		setEssay(db, essay.id, {
+			openings: {
+				versionId: version.id,
+				desk: parts.opening,
+				other,
+				first: Math.random() < 0.5 ? "desk" : "other",
+				picked: null,
+			},
+		});
+	} catch (error) {
+		none(error instanceof Error ? error.message.slice(0, 300) : String(error));
+	}
+}
+
 async function applyRules(
 	db: Db,
 	essay: Essay,

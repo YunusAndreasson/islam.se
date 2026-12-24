@@ -240,6 +240,19 @@ export const ChangedClaims = z.object({
 });
 export type ChangedClaims = z.infer<typeof ChangedClaims>;
 
+/** oppning.md: another way into a finished essay. Both are "" when there is none. */
+export const OtherOpening = z.object({ opening: z.string(), way_in: z.string() });
+
+/** Two openings of the same essay. The page never says whose is whose before the choice. */
+export interface Openings {
+	versionId: number;
+	desk: string;
+	other: string;
+	/** The one shown first. */
+	first: "desk" | "other";
+	picked: "desk" | "other" | "neither" | null;
+}
+
 /** omslag.md: two scenes for the cover. */
 export const CoverPlan = z.object({
 	scenes: z

@@ -56,7 +56,12 @@ function Lessons() {
 				</section>
 			)}
 
-			{view.repeats.length > 0 && <Repeats rows={view.repeats} />}
+			{view.repeats.length > 0 && (
+				<>
+					<Repeats rows={view.repeats} />
+					<Tally openings={view.openings} />
+				</>
+			)}
 
 			<section>
 				<h2>Rules in force</h2>
@@ -284,6 +289,18 @@ function InForce({ rule }: { rule: Rule }) {
 				</p>
 			</details>
 		</li>
+	);
+}
+
+/** Whose openings the owner has picked blind. Shown once there is something to see. */
+function Tally({ openings }: { openings: LessonsView["openings"] }) {
+	if (openings.length < 3) return null;
+	const astra = openings.filter((by) => by === "astra").length;
+	return (
+		<p className="quiet">
+			Of {openings.length} openings chosen blind, {openings.length - astra} were Claude’s and{" "}
+			{astra} Astra’s.
+		</p>
 	);
 }
 

@@ -5,6 +5,7 @@ import type {
 	CoverCheck,
 	EssayType,
 	EvidencePage,
+	Openings,
 	OwnerQuestion,
 } from "../desk/contracts.ts";
 
@@ -83,6 +84,8 @@ export const essays = sqliteTable(
 		evidence: text("evidence", { mode: "json" }).$type<EvidencePage>(),
 		/** What only the owner can decide about the finished text. Null until it was looked for. */
 		questions: text("questions", { mode: "json" }).$type<OwnerQuestion[]>(),
+		/** Set when the essay came with a second opening to choose between. */
+		openings: text("openings", { mode: "json" }).$type<Openings>(),
 		runDir: text("run_dir"),
 		slug: text("slug"),
 		category: text("category"),
@@ -151,7 +154,7 @@ export const versions = sqliteTable(
 		body: text("body").notNull(),
 		/** What made this version: the pipeline, a round of comments, a hand edit. */
 		origin: text("origin")
-			.$type<"pipeline" | "settled" | "rules" | "revision" | "hand">()
+			.$type<"pipeline" | "settled" | "rules" | "opening" | "revision" | "hand">()
 			.notNull(),
 		createdAt: createdAt(),
 	},

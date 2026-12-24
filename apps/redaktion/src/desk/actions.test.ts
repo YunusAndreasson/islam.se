@@ -22,6 +22,7 @@ import {
 	digest,
 	finishReading,
 	latest,
+	pickOpening,
 	Refused,
 	rewrite,
 	sendComments,
@@ -187,6 +188,32 @@ describe("reading and revising", () => {
 		expect(row?.comment).toContain("Answer: Ja, stryk.");
 		expect(asked(essayId)).toBe("Ja, stryk.");
 		expect(() => answerQuestion(db, essayId, { versionId, questionId: 1, answer: "x" })).toThrow(
+			Refused,
+		);
+	});
+
+	it("puts the picked opening in place, and remembers both without saying whose was whose", () => {
+		const { essayId } = reading();
+		const body = `Gammal ${"ord ".repeat(60)}[^1]\n\n## Rubrik\n\nResten.[^2]\n\n[^1]: Ett.\n\n[^2]: Två.`;
+		const versionId = db
+			.insert(versions)
+			.values({ essayId, n: 9, title: "T", description: "D", body, origin: "rules" })
+			.returning()
+			.get().id;
+		const offer = { versionId, desk: "Gammal", other: "Ny öppning.", first: "desk" } as const;
+		db.update(essays)
+			.set({ openings: { ...offer, picked: null } })
+			.where(eq(essays.id, essayId))
+			.run();
+		pickOpening(db, essayId, { versionId, pick: "second", reason: "Den vill jag läsa." });
+		expect(latest(db, essayId)?.body).toBe("Ny öppning.\n\n## Rubrik\n\nResten.[^1]\n\n[^1]: Två.");
+		const said = db.select().from(choices).where(eq(choices.kind, "opening")).all();
+		expect(said.map((c) => [c.madeBy, c.taken])).toEqual([
+			["claude", false],
+			["astra", true],
+		]);
+		expect(queued()).toContain("checks");
+		expect(() => pickOpening(db, essayId, { versionId, pick: "first", reason: "" })).toThrow(
 			Refused,
 		);
 	});

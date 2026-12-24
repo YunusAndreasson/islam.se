@@ -130,6 +130,16 @@ export const addComment = createServerFn({ method: "POST" })
 export const answerQuestion = createServerFn({ method: "POST" })
 	.validator(z.object({ essayId: id, versionId: id, questionId: id, answer: text }))
 	.handler(({ data }) => done((d) => act.answerQuestion(d, data.essayId, data)));
+export const pickOpening = createServerFn({ method: "POST" })
+	.validator(
+		z.object({
+			essayId: id,
+			versionId: id,
+			pick: z.enum(["first", "second", "neither"]),
+			reason: text,
+		}),
+	)
+	.handler(({ data }) => done((d) => act.pickOpening(d, data.essayId, data)));
 export const withdrawComment = createServerFn({ method: "POST" })
 	.validator(z.object({ id }))
 	.handler(({ data }) => done((d) => act.withdrawComment(d, data.id)));

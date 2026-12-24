@@ -606,6 +606,34 @@ main {
 		justify-content: center;
 	}
 }
+.openings {
+	display: grid;
+	gap: 1.5rem;
+	justify-items: start;
+	margin-top: 1.5rem;
+
+	& label {
+		width: min(100%, 46rem);
+	}
+	& .two {
+		display: grid;
+		gap: 2rem;
+
+		@media (width >= 64rem) {
+			grid-template-columns: 1fr 1fr;
+		}
+		& > div {
+			display: grid;
+			grid-template-rows: 1fr auto;
+			gap: 1rem;
+			justify-items: start;
+		}
+		& .sheet {
+			padding: clamp(1.25rem, 3vw, 2.5rem);
+			font-size: 1.1rem;
+		}
+	}
+}
 .sheet {
 	padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem);
 	background: var(--paper);

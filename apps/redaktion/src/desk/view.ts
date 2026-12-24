@@ -6,6 +6,7 @@ import {
 	angles,
 	cases,
 	checks,
+	choices,
 	covers,
 	type EssayState,
 	essays,
@@ -325,6 +326,15 @@ export function essayView(db: Db, id: number) {
 		answered: ownCases.filter((c) => c.status === "answered").map(strip),
 		patches: proposed,
 		questions: (essay.questions ?? []).filter((q) => q.answer === null),
+		openings:
+			essay.openings?.picked === null && essay.openings.versionId === version?.id
+				? [essay.openings.first, essay.openings.first === "desk" ? "other" : "desk"].map(
+						(by) =>
+							renderEssay(
+								(essay.openings?.[by as "desk" | "other"] ?? "").replace(/\[\^[^\]]+\]/g, ""),
+							).html,
+					)
+				: null,
 		// What was changed after the pipeline finished and before the owner read it.
 		settled: db
 			.select({
@@ -382,6 +392,12 @@ export function lessonsView(db: Db) {
 		positions: settled.filter((p) => p.status === "active"),
 		proposedPositions: settled.filter((p) => p.status === "proposed"),
 		repeats: repeatRate(db),
+		openings: db
+			.select({ by: choices.madeBy })
+			.from(choices)
+			.where(and(eq(choices.kind, "opening"), eq(choices.taken, true)))
+			.all()
+			.map((c) => c.by),
 		cases: db.select({ id: cases.id }).from(cases).all().length,
 	};
 }
