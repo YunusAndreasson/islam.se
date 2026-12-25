@@ -47,8 +47,8 @@ export function Readings({ weather: w }: { weather: Weather }) {
             // The arrow flies WITH the wind: a south-westerly points to the north-east.
             ? <Icon name="windArrow" size={16} color={c.inkMuted} style={{ transform: [{ rotate: w.direction! + 180 + 'deg' }] }} />
             : <Icon name="wind" size={16} color={c.inkMuted} />}
-          <Text numberOfLines={1} style={[type.bodyStrong, mono, styles.figure, { color: c.ink }]}>
-            {windText(w) || '–'}{gusty && <Text style={[type.caption, { color: c.inkMuted }]}>{'  '}byar{NBSP}{w.gust}</Text>}
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={[type.bodyStrong, mono, styles.figure, { color: c.ink }]}>
+            {windText(w, gusty ? w.gust : undefined) || '–'}
           </Text>
         </View>
       </View>

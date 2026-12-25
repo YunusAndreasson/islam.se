@@ -1,7 +1,7 @@
 // The dock steps by day. Here the reader can swipe by month or open the
 // heading to jump across years. Only a date or “I dag” changes the clock.
 import { type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 
@@ -157,7 +157,10 @@ export function DayPicker({ open = true, onClose, ...rest }: Props & { open?: bo
   if (!present) return null;
   return (
     // Back during the fade-out must not close it a second time.
-    <Modal transparent visible onRequestClose={open ? back : undefined} statusBarTranslucent animationType="none">
+    // Without the navigation bar the window was sometimes laid out short of the screen's bottom:
+    // the dimming stopped above the gesture bar, and the calendar stood that much higher.
+    <Modal transparent visible onRequestClose={open ? back : undefined} statusBarTranslucent
+      navigationBarTranslucent={Platform.OS === 'android'} animationType="none">
       <GestureHandlerRootView
         style={[
           styles.modalRoot,

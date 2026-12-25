@@ -31,9 +31,11 @@ export function WeatherSymbol({ icon, size }: { icon: IconName; size: number }) 
 export const risk = (w: Pick<Weather, 'probability'>) => (w.probability === undefined ? '–' : w.probability + NBSP + '%');
 export const amount = (w: Weather) => (w.amount ? String(w.amount).replace('.', ',') + NBSP + 'mm/h' : '');
 export const speed = (n: number) => n + NBSP + 'm/s';
-/** "SV 6 m/s" — where it blows from, then how hard. A calm has no direction. */
-export const windText = (w: Weather) => (w.wind === undefined ? ''
-  : (w.wind > 0 && w.direction !== undefined ? compassPoint(w.direction) + ' ' : '') + speed(w.wind));
+/** "SV 6 (11) m/s" — where it blows from, how hard, and in brackets the gusts when they are
+ *  given, the way SMHI writes it. A calm has no direction. */
+export const windText = (w: Weather, gust?: number) => (w.wind === undefined ? ''
+  : (w.wind > 0 && w.direction !== undefined ? compassPoint(w.direction) + ' ' : '')
+    + (gust === undefined ? speed(w.wind) : `${w.wind}${NBSP}(${gust})${NBSP}m/s`));
 
 /** One forecast, as a sentence for a screen reader. */
 export function describe(w: Weather) {

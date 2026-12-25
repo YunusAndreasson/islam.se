@@ -22,13 +22,10 @@ import { GlassRoundButton } from './GlassRoundButton';
  *  aiming instrument now, so it cannot run on the drawing clock's ten-minute bucket. */
 const AIM_TICK_MS = 60_000;
 
-/**
- * `gpuReady` — whether the map screen lets Skia start yet (see `gpuReady` in app/bonetider).
- * Until it does, the disc draws the same phase and tilt with native views (MoonDisc's
- * `staticIcon`): this canvas is on the home screen, so mounting it at launch would start
- * Skia's GPU device and its pipeline warmup while MapLibre is still compiling its shaders.
- */
-export function MoonButton({ active, gpuReady }: { active: boolean; gpuReady: boolean }) {
+/** The Moon here is drawn with native views (MoonDisc's `staticIcon`), not on a canvas. A small
+ *  canvas over the map sometimes stayed blank on Android, an empty disc in the row, and on the
+ *  home screen it also started Skia while MapLibre was still compiling its shaders. */
+export function MoonButton({ active }: { active: boolean }) {
   const navigate = useMapNavigate();
   const c = useColors();
   const metrics = useNavMetrics();
@@ -72,7 +69,7 @@ export function MoonButton({ active, gpuReady }: { active: boolean; gpuReady: bo
           size={metrics.glyph}
           illumination={sky.illumination}
           tilt={sky.limbAngle}
-          staticIcon={!gpuReady}
+          staticIcon
           {...ink}
         />
       </Animated.View>

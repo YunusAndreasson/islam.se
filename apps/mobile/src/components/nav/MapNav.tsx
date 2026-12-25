@@ -71,14 +71,12 @@ const MAP_ACTION_APPEARANCE = {
   handoffFocus: boolean;
 }>;
 
-/** `gpuReady` is handed to the Moon disc, the one Skia canvas in the nav — see MoonButton. */
 export function MapNav({
   active,
   weather,
   weatherHref,
   action,
   onLookup,
-  gpuReady,
 }: {
   active: boolean;
   weather?: Weather;
@@ -86,7 +84,6 @@ export function MapNav({
   weatherHref?: Href;
   action?: MapAction;
   onLookup?: () => void;
-  gpuReady: boolean;
 }) {
   const navigate = useMapNavigate();
   const insets = useSafeAreaInsets();
@@ -121,7 +118,7 @@ export function MapNav({
         {/* Optional, like the map's other two layers. Hiding it leaves the row one disc
             wide; nothing else measures from the row's WIDTH, so the lane below and the
             chip in it are unaffected either way. */}
-        {settings.showMoon && <MoonButton active={active} gpuReady={gpuReady} />}
+        {settings.showMoon && <MoonButton active={active} />}
         {weather && weatherHref && (
           <GlassRoundButton metrics={metrics} target="nav" tint={SKY_TINT} tintOpacity={RESTING_TINT} rim={c.hairline}
             accessibilityLabel="Väder" accessibilityValue={spoken(weather)} onPress={() => navigate(weatherHref)}>

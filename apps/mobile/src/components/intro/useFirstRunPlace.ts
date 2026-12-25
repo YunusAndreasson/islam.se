@@ -122,7 +122,8 @@ export function useFirstRunPlace(onPlaced: () => void) {
       else await acceptFix(fix, feedback);
     } else {
       feedback(hapticWarning);
-      setError(result === 'blocked' ? '' : 'Det gick inte att hämta din plats.');
+      // A »no« is an answer, not a fault: it gets the sentence `blocked` has, and the button stays.
+      setError(result === 'blocked' ? '' : result === 'denied' ? 'Appen har inte tillgång till din plats.' : 'Det gick inte att hämta din plats.');
     }
   }
 

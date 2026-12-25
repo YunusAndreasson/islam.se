@@ -237,6 +237,20 @@ it('places one bare, haloed city name beside the pin without needing basemap til
   expect(animatedStyle(name.parent!).transform).toEqual([{ translateX: CITY.width / 2 + 12 }, { translateY: CITY.height / 2 }]);
 });
 
+it('hands the name over to the basemap at the zoom where that one takes over', async () => {
+  jest.useFakeTimers();
+  for (const [zoom, opacity] of [[6.5, 1], [6.875, 0.5], [7.2, 0]] as const) {
+    const label = () => <FirstCityLabel camera={shared({ ...CITY, zoom })} point={[CITY.lon, CITY.lat]} name="Stockholm" maxZoom={7} />;
+    const view = await render(label());
+    const frame = () => screen.getByText('Stockholm', { includeHiddenElements: true }).parent!;
+    await fireEvent(frame(), 'layout', { nativeEvent: { layout: { width: 74, height: 24 } } });
+    await view.rerender(label());
+    await nextFrame();
+    expect(animatedStyle(frame()).opacity).toBeCloseTo(opacity);
+    await view.unmount();
+  }
+});
+
 // Android clipped the translated Text against its untranslated parent, cutting
 // away the tops of the letters. The native box must contain the entire name.
 it.each([

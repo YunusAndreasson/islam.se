@@ -58,11 +58,13 @@ interface Props {
 // the basemap's glyph tiles are missing offline.
 const CITY_MARK = 28;
 const CITY_DOT = 14;
-export function FirstCityLabel({ camera, point, name, marker }: {
+export function FirstCityLabel({ camera, point, name, marker, maxZoom = Infinity }: {
   camera: SharedValue<Camera>; point: readonly [number, number]; name: string;
   /** Draw the dot here as well, above the prayer lines: the native one lies under them, and
    *  in the first run the line reaching the dot is the whole point. */
   marker?: boolean;
+  /** Gone from this zoom on, over the last quarter of a level: the basemap names it there. */
+  maxZoom?: number;
 }) {
   const c = useColors();
   const size = useSharedValue({ width: 0, height: 0 });
@@ -74,7 +76,8 @@ export function FirstCityLabel({ camera, point, name, marker }: {
     const x = right + width <= cam.width ? right : Math.max(0, p.x - 12 - width);
     const y = Math.max(0, Math.min(cam.height - height, p.y - height / 2));
     const visible = width > 0 && height > 0 && p.x >= 0 && p.x <= cam.width && p.y >= 0 && p.y <= cam.height;
-    return { opacity: visible ? 1 : 0, transform: [{ translateX: x }, { translateY: y }] };
+    const near = Math.max(0, Math.min(1, (maxZoom - cam.zoom) * 4));
+    return { opacity: visible ? near : 0, transform: [{ translateX: x }, { translateY: y }] };
   });
   const dot = useAnimatedStyle(() => {
     const p = project(point[0], point[1], camera.get());

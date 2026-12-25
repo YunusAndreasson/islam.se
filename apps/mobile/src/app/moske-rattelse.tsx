@@ -51,7 +51,7 @@ import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { useAnnouncement } from '@/lib/useAnnouncement';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
 import { hapticSuccess, hapticWarning } from '@/lib/haptics';
-import { locationLabel, mosqueById } from '@/lib/mosques';
+import { formatMosqueAddress, locationLabel, mosqueById } from '@/lib/mosques';
 import {
   buildReportPayload,
   MAX_DESCRIPTION,
@@ -157,6 +157,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
     );
   }
 
+  const address = formatMosqueAddress(mosque);
   const spec = reason ? reasonSpec(reason) : null;
   const check = reason === null ? null : validateReport(reason, description, email);
   const valid = check?.ok === true;
@@ -235,7 +236,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
           <View style={styles.subject}>
             <Text style={styles.subjectName}>{mosque.name}</Text>
             <Text style={styles.subjectMeta}>{locationLabel(mosque)}</Text>
-            {mosque.address ? <Text style={styles.subjectMeta}>{mosque.address}</Text> : null}
+            {address ? <Text style={styles.subjectMeta}>{address}</Text> : null}
           </View>
         </SettingSection>
 

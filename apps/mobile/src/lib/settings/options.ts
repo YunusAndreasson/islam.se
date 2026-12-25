@@ -101,7 +101,8 @@ export const ROUNDING_OPTIONS: readonly Option<Rounding>[] = [
 // for users who keep their phone on the other mode (a dark-phone reader who
 // still wants the warm parchment basemap for the daytime map, or vice versa).
 export const THEME_OPTIONS: readonly Option<ThemePreference>[] = [
-  { value: 'system', label: 'Automatiskt' },
+  // Not »Automatiskt«: beside its check mark, a third of a 360 dp phone breaks it in two.
+  { value: 'system', label: 'Auto' },
   { value: 'light', label: 'Ljust' },
   { value: 'dark', label: 'Mörkt' },
 ];

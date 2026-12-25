@@ -1,10 +1,9 @@
-import { MenuView, type MenuComponentRef } from '@expo/ui/community/menu';
 import { useRef, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/ui/Icon';
 import { space, type } from '@/theme/tokens';
-import { useActiveScheme } from '@/theme/useColors';
+import { ChoiceMenu, type ChoiceMenuRef } from './ChoiceMenu';
 import type { Option } from './OptionGroup';
 import { useSettingsColors } from './theme';
 import { useCompactLayout } from './useCompactLayout';
@@ -21,9 +20,8 @@ export function ChoiceRow<T extends string>({
   standard?: T;
 }) {
   const c = useSettingsColors();
-  const scheme = useActiveScheme();
   const stacked = useCompactLayout();
-  const menu = useRef<MenuComponentRef>(null);
+  const menu = useRef<ChoiceMenuRef>(null);
   const [width, setWidth] = useState<number>();
   const current = options.find(o => o.value === value);
   // A null selection means per-prayer values differ. Never select a default on open.
@@ -32,14 +30,14 @@ export function ChoiceRow<T extends string>({
   return (
     <View onLayout={e => setWidth(e.nativeEvent.layout.width)}
       style={divider && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.separator }}>
-      <MenuView ref={menu} colorScheme={scheme} title={label}
-        actions={options.map(o => ({
+      <ChoiceMenu ref={menu} title={label}
+        choices={options.map(o => ({
           id: o.value,
           title: o.value === standard ? `${o.label} · standard` : o.label,
-          state: o.value === value ? 'on' : 'off',
+          on: o.value === value,
         }))}
-        onPressAction={({ nativeEvent }) => {
-          const choice = options.find(o => o.value === nativeEvent.event);
+        onChoose={(id) => {
+          const choice = options.find(o => o.value === id);
           if (choice && choice.value !== value) onChange(choice.value);
         }}>
         <View accessible accessibilityRole="button" accessibilityLabel={`${label}: ${title}`}
@@ -56,7 +54,7 @@ export function ChoiceRow<T extends string>({
           </View>
           <Icon name="chevronDown" size={20} color={c.textMuted} />
         </View>
-      </MenuView>
+      </ChoiceMenu>
       {detail && <Text style={[styles.detail, { color: c.textMuted }]}>{detail}</Text>}
     </View>
   );

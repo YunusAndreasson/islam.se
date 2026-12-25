@@ -22,6 +22,7 @@ export const APP_LAYER_ORDER = [
   'mosque-dust',
   'mosque-selected',
   'mosque-symbols',
+  'home-name',
   'location-qibla-line',
   'location-glow',
   'location-dot',

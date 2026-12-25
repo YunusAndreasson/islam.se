@@ -21,7 +21,7 @@ describe('app layer slots', () => {
       <>
         <BurialGroundLayer />
         <MosqueLayer />
-        <LocationLayer point={[18.07, 59.33]} showQibla />
+        <LocationLayer point={[18.07, 59.33]} home={{ name: 'Stockholm', point: [18.07, 59.33] }} showQibla />
       </>,
     );
     // No waiting: the mosque glyph layer used to mount a beat late, once its bitmap had been

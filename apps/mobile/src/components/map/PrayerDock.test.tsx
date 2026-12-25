@@ -212,7 +212,7 @@ describe('PrayerDock location fallback', () => {
 
   it('qualifies a saved fix until GPS confirms it', async () => {
     await render(<PrayerDock {...dockProps()} locationIsCached />);
-    expect(screen.getByText('Senast känd plats · Stockholm')).toBeTruthy();
+    expect(screen.getByText('Stockholm · senast känd plats')).toBeTruthy();
   });
 
   it('names the default and offers to pick a place', async () => {
@@ -928,12 +928,24 @@ describe('PrayerDock open height follows the schedule it measured', () => {
     expect(await cardHeight()).toBeCloseTo(COLLAPSED + SCHEDULE_FALLBACK_HEIGHT);
   });
 
-  it('keeps map space above a long timetable on a compact phone', async () => {
+  // ʿIshāʾ was under the fold on a 360 dp phone, and nothing on the card said so.
+  it('shows the whole day when it fits below the map\'s top row, and fades the edge when it does not', async () => {
+    const window = { width: 360, height: 740, scale: 3, fontScale: 1 };
+    Dimensions.set({ window, screen: window });
+    await renderOpen(<PrayerDock {...dockProps()} />);
+    await measure(340);
+    const list = () => screen.getByTestId('dock-schedule-scroll').props;
+    expect(list()).toMatchObject({ scrollEnabled: false, fadingEdgeLength: 0 });
+    await measure(700);
+    expect(list()).toMatchObject({ scrollEnabled: true, fadingEdgeLength: 44 });
+  });
+
+  it('stays below the map\'s top row with a long timetable on a compact phone', async () => {
     const window = { width: 375, height: 667, scale: 2, fontScale: 1 };
     Dimensions.set({ window, screen: window });
     await renderOpen(<PrayerDock {...dockProps()} />);
     await measure(480);
-    expect(window.height - await cardHeight()).toBeGreaterThan(200);
+    expect(window.height - await cardHeight()).toBeGreaterThan(80);
     expect(screen.getByTestId('dock-schedule-scroll').props.scrollEnabled).toBe(true);
     await measure(240);
     expect(await cardHeight()).toBeCloseTo(COLLAPSED + 240);

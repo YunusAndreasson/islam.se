@@ -215,7 +215,8 @@ export function PrayerDock({
   // else about the dock — ink, accent, brass — stays on the palette.
   const cardInsets = useCardInsets(space.md);
   const { fontScale, scale, width: screenWidth, height: screenHeight } = useWindowDimensions();
-  const roomyDate = screenWidth < 360 || fontScale > 1.3;
+  // The stepper beside the date takes 100 dp, so a slightly larger text cut »25 december« short.
+  const roomyDate = screenWidth < 360 || fontScale > 1.3 || (screenWidth < 400 && fontScale > 1.15);
   const stackedSummary = fontScale > 1.3;
   const nextWeather = summary && forecast?.at(summary.at);
   const wrapWeather = screenWidth / fontScale < 295;
@@ -251,12 +252,10 @@ export function PrayerDock({
   const [measuredHeader, setMeasuredHeader] = useState(64);
   const scheduleHeight = measuredSchedule === null ? null : Math.ceil(measuredSchedule);
   const headerHeight = Math.ceil(measuredHeader);
-  // Keep a third of the usable map above the open dock. On very short screens
-  // prioritise the date controls and two tap targets so the list stays usable.
-  const scheduleRoom = Math.max(96, Math.min(
-    mapRoom - 12,
-    Math.max(Math.floor(mapRoom * 2 / 3), headerHeight + 2 * touchTarget),
-  ));
+  // All the room there is below the map's top row. A third of the map used to be kept clear,
+  // and on a 360 dp phone that hid ʿIshāʾ, or half of it, behind a scroll nothing hinted at:
+  // the open card is there to show the whole day.
+  const scheduleRoom = Math.max(96, mapRoom - 12);
   const onHeaderLayout = (e: LayoutChangeEvent) => {
     const { height } = e.nativeEvent.layout;
     setMeasuredHeader((previous) => measuredHeight(previous, height, scale));
@@ -731,7 +730,8 @@ export function PrayerDock({
     </Pressable>
   ) : (
     <Text style={[styles.subPlace, locationIsCached && styles.cachedPlace]} numberOfLines={1}>
-      {locationIsCached ? `Senast känd plats · ${locationLabel}` : locationLabel}
+      {/* The town first: on a narrow phone it is the end of the line that is cut. */}
+      {locationIsCached ? `${locationLabel} · senast känd plats` : locationLabel}
     </Text>
   );
 
@@ -835,6 +835,8 @@ export function PrayerDock({
                   style={{ maxHeight: scrollRoom, flexGrow: 0, flexShrink: 1, marginHorizontal: -space.sm }}
                   contentContainerStyle={{ paddingHorizontal: space.sm }}
                   scrollEnabled={canScroll}
+                  // Android: the rows fade out at an edge that hides more of them.
+                  fadingEdgeLength={canScroll ? touchTarget : 0}
                   bounces={false}
                   overScrollMode="never"
                   onScroll={onScroll}

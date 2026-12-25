@@ -70,7 +70,7 @@ import type { DayMark } from '@/components/map/SolarTimeline';
 import { Icon } from '@/components/ui/Icon';
 import { dockMetrics } from '@/components/map/dock-metrics';
 import { LiveFraction, type LiveFractionHandle } from '@/components/map/LiveFraction';
-import { LocationLayer } from '@/components/map/LocationLayer';
+import { HOME_NAME_MAX_ZOOM, LocationLayer } from '@/components/map/LocationLayer';
 import { FirstCityLabel, MapMarkersOverlay } from '@/components/map/MapMarkersOverlay';
 import { BurialGroundCard } from '@/components/map/BurialGroundCard';
 import { BurialGroundLayer } from '@/components/map/BurialGroundLayer';
@@ -1016,6 +1016,14 @@ export default function Bonetider() {
   const here = placeInSentence(placeLabel);
   const labelled = useMemo(() => firstRun ? { name: pinName, lon: userLon, lat: userLat } : cityPin,
     [firstRun, pinName, userLon, userLat, cityPin]);
+  // The reader's own town, once the first run is over: set above the lines, or the one that
+  // passes over them crosses out the name they look for first. By the register's town and
+  // not the position, which may be a suburb away from where the name belongs.
+  const home = useMemo(() => {
+    if (firstRun || cityPin) return null;
+    const near = nearestPlace(userLat, userLon);
+    return near.distanceKm < 25 ? { name: near.place.name, point: lonLatOf({ latitude: near.place.lat, longitude: near.place.lon }) } : null;
+  }, [firstRun, cityPin, userLat, userLon]);
   const mapStyle = useMemo(() => firstRun || labelled ? firstRunMapStyleJsonFor(scheme, opening, labelled)
     : nordicMapStyleJsonFor(scheme), [firstRun, scheme, opening, labelled]);
   const pin = useSharedValue<{ x: number; y: number } | null>(null);
@@ -1947,7 +1955,7 @@ export default function Bonetider() {
             selectedId={selectedMosque?.id ?? null}
           />
         )}
-        <LocationLayer point={userPoint} showQibla={!firstRun && settings.showQibla} />
+        <LocationLayer point={userPoint} home={home} showQibla={!firstRun && settings.showQibla} />
       </Map>
       </View>
 
@@ -2018,6 +2026,14 @@ export default function Bonetider() {
           boundaryClearAbove={opening ? titleBottom + space.sm : 0}
           mosquePoints={mosquePoints}
         />
+      )}
+
+      {home && cameraReady && mapPainted && (
+        <Animated.View key={home.name} entering={reduceMotion ? undefined : FadeIn.duration(motion.base)}
+          pointerEvents="none" style={styles.lookupPinFrame}
+          accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <FirstCityLabel camera={cam} point={home.point} name={home.name} maxZoom={HOME_NAME_MAX_ZOOM} />
+        </Animated.View>
       )}
 
       {/* The prayer pills, above the canvas. (The reader's dot is not here: it is native, in
@@ -2202,7 +2218,6 @@ export default function Bonetider() {
           setSearch({ selected: cityPreview.destination, result: null });
         }}
         active={mapVisible}
-        gpuReady={gpuReady}
         action={
           previewActive
             ? undefined
@@ -2278,6 +2293,10 @@ export default function Bonetider() {
         />
       )}
 
+      {!previewActive && softAsk.card && softAsk.card !== 'location' && softAsk.card !== 'notifications' && (
+        <ReminderTroubleHint trouble={softAsk.card} top={hintTop} onClose={softAsk.close} />
+      )}
+
       {/* The basemap could not be drawn — no network for its tiles, or (rarely) a style that
           would not load. Deliberately a NOTICE, not a card with a retry
           button: MapLibre already retries on its own, and there is nothing useful for a
@@ -2293,10 +2312,6 @@ export default function Bonetider() {
         <Animated.View
           entering={reduceMotion ? undefined : FadeInUp.duration(motion.base)}
           exiting={reduceMotion ? undefined : FadeOutUp.duration(motion.fast)}
-      {!previewActive && softAsk.card && softAsk.card !== 'location' && softAsk.card !== 'notifications' && (
-        <ReminderTroubleHint trouble={softAsk.card} top={hintTop} onClose={softAsk.close} />
-      )}
-
           style={[styles.mapErrorWrap, { top: noticeTop }]}
           pointerEvents="none"
           // Reports the notice's real height so a hint card below it can clear it; the

@@ -806,13 +806,13 @@ describe('tab screens', () => {
     expect(allOfType(SolarSkiaOverlay)).toHaveLength(0);
     // A pill names a line, so the pills wait with the lines.
     expect(allOfType(MapMarkersOverlay)).toHaveLength(0);
-    // The Moon disc is not held back, only drawn without Skia meanwhile.
+    // The Moon disc is there, and never needs Skia.
     expect(oneOfType(MoonDisc, 'nav moon').props.staticIcon).toBe(true);
 
     await fireEvent(map, 'didFinishRenderingMapFully');
     expect(allOfType(SolarSkiaOverlay)).toHaveLength(1);
     expect(allOfType(MapMarkersOverlay)).toHaveLength(1);
-    expect(oneOfType(MoonDisc, 'nav moon').props.staticIcon).toBe(false);
+    expect(oneOfType(MoonDisc, 'nav moon').props.staticIcon).toBe(true);
   }), MAP_RENDER_TIMEOUT);
 
   // The canvas waited for first paint, but its country-wide lattice still held
@@ -1856,7 +1856,7 @@ describe('tab screens', () => {
     // that they are on screen, not which heading they sit under. The stepper is
     // "Hijri-dagar" since that merge: its section title used to supply the "Hijri", and a
     // row called "Dagar" among a theme picker and a haptics switch names nothing.
-    expect(screen.getByRole('radio', { name: /Automatiskt/ })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /Auto/ })).toBeTruthy();
     expect(screen.getByLabelText(/^Hijri-datum/)).toBeTruthy();
   });
 
