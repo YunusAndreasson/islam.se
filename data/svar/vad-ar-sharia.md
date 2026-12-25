@@ -37,6 +37,8 @@ related:
   - "vad-ar-sunna"
   - "vad-ar-halalslakt"
   - "trosbekannelsen-shahada"
+  - "ar-det-haram-att-ta-lan"
+  - "skillnad-islam-och-islamism"
 essays:
   - "lagen-ingen-skrev"
   - "domaren-utan-svard"

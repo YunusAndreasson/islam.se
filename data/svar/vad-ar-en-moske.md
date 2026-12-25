@@ -52,6 +52,9 @@ related:
   - "vad-ar-kaba"
   - "sa-ber-man-steg-for-steg"
   - "tvagning-wudu"
+  - "nar-ar-fredagsbonen"
+  - "vilka-ar-islams-heliga-platser"
+  - "ar-boneutrop-tillatet-i-sverige"
 essays:
   - "tyst-teologi"
   - "rosten-over-taken"

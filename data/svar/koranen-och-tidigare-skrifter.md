@@ -62,6 +62,7 @@ related:
   - "vad-ar-koranen"
   - "skrev-muhammed-koranen"
   - "jesus-i-islam"
+  - "vilka-profeter-finns-i-islam"
 essays:
   - "goliat-var-ocksa-ett-barn"
   - "det-tungan-inte-nar"

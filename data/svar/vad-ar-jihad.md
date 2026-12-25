@@ -59,6 +59,7 @@ related:
   - "vad-ar-tawhid"
   - "vad-ar-sharia"
   - "vad-ar-hajj"
+  - "skillnad-islam-och-islamism"
 essays:
   - "ingen-flyende-forfoljs"
   - "langtan-heter-angest"

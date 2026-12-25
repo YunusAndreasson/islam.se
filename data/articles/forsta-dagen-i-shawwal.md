@@ -1,7 +1,7 @@
 ---
 title: "Första dagen i shawwal"
 publishedAt: "2026-10-04T17:13:31.816Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-24T12:00:00.000Z"
 wordCount: 838
 qualityScore: 8.6
 description: "Rektorn får redan bevilja ledighet för religiösa högtider. Svårare är att fylla i datumet på ansökan när högtiden börjar med att månen syns."
@@ -57,7 +57,7 @@ En eftermiddag kom en skara ryttare till Profeten ﷺ och berättade att de hade
 [^9]: Yrkande från S, V, MP, D, L, M och KD i Göteborgs grundskolenämnd angående Göteborgsförslaget "Förlägg studiedagarna på religiösa och nationella högtidsdagar", 28 augusti 2023. Förslaget bereddes inte vidare.
 [^10]: Lag (1989:253) om allmänna helgdagar, 1 och 2 §§.
 [^11]: ash-Shīrāzī, i al-Nawawī, *al-Majmūʿ sharḥ al-Muhadhdhab* 5:4; jfr Ibn Qudāma, *al-Mughnī* 2:279–280.
-[^12]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 24:182.
+[^12]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 24:182. Malikiter, shafiiter och hanbaliter låter ändå den som har missat högtidsbönen be den i efterhand (Ibn Qudāma, *al-Mughnī* 2:289–290).
 [^13]: al-Bukhārī, *Ṣaḥīḥ*, nr 975.
 [^14]: Muslim, *Ṣaḥīḥ*, nr 890; jfr al-Bukhārī, *Ṣaḥīḥ*, nr 324 och 974.
 [^15]: al-Bukhārī, *Ṣaḥīḥ*, nr 1909, från Abū Hurayra.

@@ -5,7 +5,7 @@ description: "Kvinnorna i Medina hade redan huvudduk när koranversen kom. Vad v
 seoDescription: "Vad Koranen och hadith säger om hijab, hur rättsskolorna tolkat texterna, svensk rättspraxis efter HFD 2022 och de starkaste invändningarna."
 blurb: "I Koranen kommer uppmaningen till män att sänka blicken en vers före den om huvudduken."
 publishedAt: "2026-07-30T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 keywords:
   - "hijab"
   - "vad säger koranen om slöja"
@@ -92,6 +92,7 @@ related:
   - "aktenskap-i-islam"
   - "vad-sager-islam-om-hedersmord"
   - "vad-ar-sunna"
+  - "skillnad-niqab-burka-hijab"
 heroEssay: "nar-natten-inte-faller"
 imageAlt: "Kvinna i hijab i profil mot en cirkel av varmt ljus på väggen, vid ett fönster i skymningen"
 imageCaption: "En kvinna i hijab vid fönstret i vinterskymningen."
@@ -209,7 +210,7 @@ data:
 [^3]: Koranen, al-Nur 24:30.
 [^4]: Koranen, al-Nur 24:31. Versen är förkortad vid meningsgräns.
 [^5]: al-Qurtubi, *al-Jami li-ahkam al-Quran* 12:230.
-[^6]: Ibn Kathir, *Tafsir al-Quran al-azim* 6:46, från Ibn Abi Hatim. Liknande ord från Umm Salama finns hos Abu Dawud, *Sunan* nr 4101 och 4103.
+[^6]: Ibn Kathir, *Tafsir al-Quran al-azim* 6:46, från Ibn Abi Hatim. Liknande ord från Umm Salama finns hos Abu Dawud, *Sunan* nr 4101.
 [^7]: Sahih al-Bukhari nr 4758 och 4759.
 [^8]: Koranen, al-Ahzab 33:59. Versen är förkortad vid meningsgräns.
 [^9]: al-Suddi, återgiven av Ibn Kathir, *Tafsir al-Quran al-azim* 6:482.

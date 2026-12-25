@@ -52,6 +52,8 @@ related:
   - "vad-ar-sunna"
   - "vad-ar-tawhid"
   - "vad-ar-ramadan"
+  - "ayat-al-kursi-pa-svenska"
+  - "vilka-profeter-finns-i-islam"
 essays:
   - "skelettet-som-holl"
   - "eld-mot-en-rost"

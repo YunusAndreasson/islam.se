@@ -1,7 +1,7 @@
 ---
 title: "Rösten över taken"
 publishedAt: "2026-02-20T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-24T12:00:00.000Z"
 wordCount: 1235
 qualityScore: 8.7
 description: "Böneutropet består av ord, kyrkklockan bara ringer. På den skillnaden vill riksdagsledamöter bygga ett förbud. Profetens följeslagare i Medina kände till den och valde orden."
@@ -76,7 +76,7 @@ På nyårsafton 1928, när klockan hade fyllt 700 år, fick den ringa in det nya
 [^9]: Koranen, Āl ʿImrān 3:193.
 [^10]: Koranen, al-Māʾidah 5:58.
 [^11]: Sunan al-Nasāʾī 632.
-[^12]: "Vad säger biskopen om böneutrop?", Växjö stift, svenskakyrkan.se, 2018. Där återges också polisens beslut, som gällde ett år i taget.
+[^12]: "Vad säger biskopen om böneutrop?", Växjö stift, svenskakyrkan.se, 2018. Där återges också polisens beslut, som gällde i ett år.
 [^13]: I Fittja den 26 april 2013 och i Karlskrona den 17 november 2017, enligt motion 2024/25:231.
 [^14]: "Kommunen sa sitt om böneutrop – en fråga om ljudnivåer", SVT Nyheter Småland, 27 mars 2018.
 [^15]: Jan Ericson (M), motion 2025/26:1739, "Nationellt förbud mot offentlig religiös förkunnelse".

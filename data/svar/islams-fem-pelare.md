@@ -59,6 +59,7 @@ related:
   - "trosbekannelsen-shahada"
   - "vad-ar-hajj"
   - "tro-och-handling-i-islam"
+  - "hur-manga-ganger-om-dagen-ber-muslimer"
 essays:
   - "kompassnalens-moske"
   - "vintern-ar-den-troendes-var"

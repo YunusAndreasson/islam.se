@@ -46,6 +46,7 @@ sources:
 related:
   - "vad-ar-hajj"
   - "sa-ber-man-steg-for-steg"
+  - "vilka-ar-islams-heliga-platser"
 essays:
   - "kompassnalens-moske"
   - "resenaren-som-sitter-still"

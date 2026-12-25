@@ -5,15 +5,13 @@ description: "Så ber man steg för steg, de fem tiderna och antalet rakʿa, var
 seoDescription: "Bönen (salat) i islam: Koranens verser, de fem tiderna, rättsskolornas oenighet, bön på arbetstid i svensk rätt och bönetider vid höga breddgrader."
 blurb: "Rättsskolorna är oense om hur lång skuggan ska vara när tiden för eftermiddagsbönen börjar."
 publishedAt: "2026-11-06T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "bön islam"
   - "bönen i islam"
   - "salat"
   - "islamisk bön"
   - "fem dagliga böner"
-  - "när ber muslimer"
-  - "hur ofta ber muslimer"
   - "bön på arbetstid"
   - "bönetider sommar sverige"
   - "fredagsbönen"
@@ -80,6 +78,9 @@ related:
   - "vad-ar-en-moske"
   - "vad-ar-kaba"
   - "vad-ar-sunna"
+  - "hur-manga-ganger-om-dagen-ber-muslimer"
+  - "nar-ar-fredagsbonen"
+  - "hur-ber-man-eidbonen"
 essays:
   - "nar-natten-inte-faller"
   - "nattbonens-ansikte"
@@ -90,7 +91,7 @@ essays:
 
 **Bönen** heter *salat* på arabiska, ett ord som i grunden betyder att åkalla Gud, och *namaz* på turkiska.[^1] Muslimer ber fem gånger om dygnet, vända mot Kaba i Mecka. Bönen är den andra av islams fem pelare, efter trosbekännelsen. Man läser stående ur Koranen, bugar, faller ned med pannan mot marken och sätter sig. Alla vuxna muslimer ska be, utom kvinnor som har mens eller nyss har fött barn. Muslimer ber också egna böner, *dua*, när som helst och på vilket språk som helst.
 
-En bön tar fem till tio minuter. Den går att be nästan överallt, för hela jorden har gjorts till böneplats, sade profeten Muhammed.[^2] Det finns inget bestämt klockslag. Varje bön har en tid som bestäms av solen och som ofta räcker i flera timmar. I Stockholm börjar tiden för gryningsbönen kvart i tre på natten i juni och först efter sex i december.
+En bön tar bara några minuter. Den går att be nästan överallt, för hela jorden har gjorts till böneplats, sade profeten Muhammed.[^2] Det finns inget bestämt klockslag. Varje bön har en tid som bestäms av solen och som ofta räcker i flera timmar. I Stockholm börjar tiden för gryningsbönen kvart i tre på natten i juni och först efter sex i december.
 
 ## Så ber man
 
@@ -116,7 +117,7 @@ Imran ibn Husayn hade hemorrojder och frågade hur han skulle be. "Be stående",
 ```table
 source: Sahih Muslim nr 612; Sunan Abi Dawud nr 393; Ibn Rushd (d. 1198), Bidayat al-mujtahid 1:100–106
 caption: När de fem bönerna ska bes och hur många rakʿa de har.
-note: Eftermiddagsbönen ska helst bes innan solen har gulnat och nattbönen före midnatt.
+note: Eftermiddagsbönen ska helst bes innan solen har gulnat och nattbönen innan halva natten har gått, räknat från solnedgången.
 columns: Bön | Tiden börjar | Tiden slutar | Rakʿa
 data:
   Gryningsbönen, fajr: när det första ljuset breder ut sig vid horisonten | vid soluppgången | 2
@@ -206,7 +207,7 @@ En natt på väg hem från Khaybar slog Muhammed och hans följe läger. Bilal s
 
 ## Fredagsbönen
 
-På fredagen ersätts middagsbönen av fredagsbönen, *jumua*. Den bes i moskén med två rakʿa, och före den håller imamen en predikan. Fredagsbönen är en plikt för friska, vuxna män som bor på orten. Kvinnor, barn, sjuka och resande väljer själva. Går de dit räknas den som deras middagsbön, och annars ber de den vanliga med fyra rakʿa.[^28]
+På fredagen ersätts middagsbönen av [fredagsbönen](/svar/nar-ar-fredagsbonen/), *jumua*. Den bes i moskén med två rakʿa, och före den håller imamen en predikan. Fredagsbönen är en plikt för friska, vuxna män som bor på orten. Kvinnor, barn, sjuka och resande väljer själva. Går de dit räknas den som deras middagsbön, och annars ber de den vanliga med fyra rakʿa.[^28]
 
 > TROENDE! När böneutroparen kallar till fredagsbönen, lämna då handel och köpenskap och skynda er dit där Guds namn åkallas; detta är för er det bästa - om ni [bara] visste![^29]
 

@@ -11,9 +11,6 @@ keywords:
   - "varför bär muslimska kvinnor slöja"
   - "är hijab obligatoriskt"
   - "skillnad hijab niqab jilbab"
-  - "skillnad på hijab och niqab"
-  - "niqab"
-  - "burka"
   - "hijab regler"
   - "hur ska en hijab se ut"
   - "slöjförbud sverige"
@@ -62,6 +59,7 @@ related:
   - "vad-ar-sunna"
   - "vad-ar-sharia"
   - "sa-ber-man-steg-for-steg"
+  - "skillnad-niqab-burka-hijab"
 essays:
   - "spegeln-som-blev-fonster"
   - "det-enogda-begaret"
@@ -111,7 +109,7 @@ I en hadith varnar Muhammed för kvinnor som är "klädda men nakna" (Sahīh Mus
 
 - **Hijab** täcker håret, halsen och bröstet men inte ansiktet. Det är den vanligaste slöjan.
 - **Jilbab** är ett löst ytterplagg som bärs över de andra kläderna utomhus.
-- **Niqab** täcker ansiktet och lämnar en springa för ögonen. Den bärs tillsammans med huvudduk.
+- [**Niqab**](/svar/skillnad-niqab-burka-hijab/) täcker ansiktet och lämnar en springa för ögonen. Den bärs tillsammans med huvudduk.
 - **Burka** är en afghansk dräkt som täcker hela kroppen från hjässan till fötterna, med ett nät framför ögonen.
 
 ## Måste ansiktet täckas med niqab?

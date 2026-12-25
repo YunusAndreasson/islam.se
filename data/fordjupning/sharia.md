@@ -84,6 +84,7 @@ related:
   - "fyra-vittnen-och-valdtakt"
   - "aktenskap-i-islam"
   - "sunni-och-shia"
+  - "ar-det-haram-att-ta-lan"
 imageAlt: "En vitklädd man sitter på huk på en sliten stentrappa och doppar handen i klart, grönt vatten."
 imageCaption: "Ordet sharia betyder ursprungligen vägen ner till vattenkällan."
 essays:

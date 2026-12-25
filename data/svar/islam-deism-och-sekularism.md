@@ -53,6 +53,7 @@ related:
   - "vad-ar-tawhid"
   - "vad-sager-islam-om-agnosticism"
   - "vad-ar-sharia"
+  - "skillnad-islam-och-islamism"
 essays:
   - "skogen-ar-inte-min-kyrka"
   - "fragan-levertin-aldrig-stallde"

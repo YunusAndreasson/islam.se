@@ -67,6 +67,7 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-hajj"
+  - "hur-mycket-ar-zakat-al-fitr"
 essays:
   - "tid-till-salu"
   - "forlatelsens-pris"

@@ -59,6 +59,7 @@ related:
   - "vad-betyder-halal"
   - "eid-al-fitr-och-eid-al-adha"
   - "aktenskap-i-islam"
+  - "hur-gar-ett-muslimskt-brollop-till"
 essays:
   - "goliat-var-ocksa-ett-barn"
   - "eld-mot-en-rost"

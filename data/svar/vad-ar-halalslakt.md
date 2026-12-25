@@ -3,7 +3,7 @@ title: "Vad är halalslakt? Så går slakten till"
 question: "Vad är halalslakt och hur går den till?"
 description: "Ett enda snitt över halsen, Guds namn och blod som får rinna ut. Så går halalslakt till, vem som får slakta och varför djuret alltid måste bedövas i Sverige."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är halalslakt"
   - "hur går halalslakt till"
@@ -42,6 +42,8 @@ sources:
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/djurskyddslag-20181192_sfs-2018-1192/"
   - name: "Jordbruksverket – Religiös slakt"
     url: "https://jordbruksverket.se/djur/djurtransportorer-och-slakterier/religios-slakt"
+  - name: "Svensk Fågel – Frågor och svar"
+    url: "https://svenskfagel.se/fragor-och-svar/"
   - name: "Djurens Rätt – Slakt utan bedövning"
     url: "https://www.djurensratt.se/djur-i-livsmedelsindustrin/slakt-utan-bedovning"
   - name: "M. Riaz m.fl., Pros and cons of different stunning methods from a Halal perspective, Translational Animal Science 5:4 (2021)"
@@ -51,6 +53,8 @@ related:
   - "varfor-ater-muslimer-inte-griskott"
   - "far-muslimer-dricka-alkohol"
   - "eid-al-fitr-och-eid-al-adha"
+  - "ar-svensk-kyckling-halal"
+  - "ar-mcdonalds-max-och-burger-king-halal"
 essays:
   - "ater-ni-var-for-sig"
   - "forradshusens-vaktare"
@@ -96,7 +100,7 @@ Om judar och kristna säger Koranen att "födan hos dem som fick del av uppenbar
 
 ## Är halalslakt laglig i Sverige?
 
-Ja, om djuret är bedövat. Enligt djurskyddslagen måste alla djur vara bedövade när blodet tappas av, och något undantag för religiös slakt finns inte. [Jordbruksverket](https://jordbruksverket.se/djur/djurtransportorer-och-slakterier/religios-slakt) uppger att fjäderfän och får ofta bedövas med el, medan nötkreatur måste bedövas med bultpistol eller en liknande metod. Kött från obedövade djur får däremot importeras, och det behöver inte framgå av förpackningen.
+Ja, om djuret är bedövat. Enligt djurskyddslagen måste alla djur vara bedövade när blodet tappas av, och något undantag för religiös slakt finns inte. [Jordbruksverket](https://jordbruksverket.se/djur/djurtransportorer-och-slakterier/religios-slakt) uppger att får ofta bedövas med el, medan nötkreatur måste bedövas med bultpistol eller en liknande metod. Mer än hälften av [kycklingarna](/svar/ar-svensk-kyckling-halal/) bedövas med gas, enligt branschorganisationen Svensk Fågel. Kött från obedövade djur får däremot importeras, och det behöver inte framgå av förpackningen.
 
 Muslimer är oense om bedövning. Många lärda godtar den om djuret fortfarande lever när snittet läggs. Helst ska bedövningen vara så lätt att djuret skulle ha vaknat igen. Andra avråder, därför att bedövningen gör ont eller för att djuret kan hinna dö av den. Bultpistolen, som används på nötkreatur, förstör hjärnan, och därför är oenigheten störst om nötkött. Alla är eniga om att ett djur som är dött redan före snittet räknas som självdött och inte får ätas.
 

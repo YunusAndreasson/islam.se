@@ -53,6 +53,7 @@ related:
   - "vad-ar-sunna"
   - "trosbekannelsen-shahada"
   - "vad-ar-sharia"
+  - "hur-manga-muslimer-finns-i-varlden"
 ---
 
 **Splittringen mellan sunni och shia började med frågan om vem som skulle leda muslimerna efter profeten Muhammeds död år 632.** Sunniterna anser att det var muslimernas sak att välja och att Abu Bakr var rätt val. Shiiterna anser att Gud redan hade utsett Muhammeds kusin och svärson Ali. Med tiden kom oenigheten också att gälla vem som har rätt att tolka religionen.

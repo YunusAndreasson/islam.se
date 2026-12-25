@@ -84,6 +84,7 @@ related:
   - "vad-ar-odet-qadar"
   - "sa-ber-man-steg-for-steg"
   - "vad-ar-sunna"
+  - "vad-sager-man-under-ramadan-och-eid"
 imageAlt: "På en slaskig skolgård står en flicka i rosa hijab med slutna ögon, hakan i vädret och pekfingret mot himlen, den andra handen i vit vante mot bröstet. Hennes kamrat i mörkblå hijab håller i hennes arm och viker sig av skratt, och bakom dem leker andra barn i snön."
 essays:
   - "tungans-fastning"

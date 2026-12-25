@@ -58,6 +58,8 @@ related:
   - "vem-var-profeten-muhammed"
   - "vad-ar-tawhid"
   - "vad-sager-islam-om-livet-efter-doden"
+  - "vilka-profeter-finns-i-islam"
+  - "far-muslimer-fira-jul-och-fodelsedagar"
 essays:
   - "sorgen-vid-nilen"
   - "goliat-var-ocksa-ett-barn"

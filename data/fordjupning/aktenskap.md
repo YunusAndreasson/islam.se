@@ -90,6 +90,8 @@ related:
   - "vad-sager-islam-om-hedersmord"
   - "vad-ar-sharia"
   - "vad-ar-hijab"
+  - "hur-gar-ett-muslimskt-brollop-till"
+  - "far-muslimer-gifta-sig-med-kristna"
 essays:
   - "lagen-ingen-skrev"
   - "det-enogda-begaret"

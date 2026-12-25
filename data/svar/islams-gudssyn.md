@@ -50,6 +50,8 @@ related:
   - "vad-ar-tawhid"
   - "trosbekannelsen-shahada"
   - "vad-ar-koranen"
+  - "vilka-ar-guds-99-namn"
+  - "ayat-al-kursi-pa-svenska"
 essays:
   - "det-tungan-inte-nar"
   - "tigerns-bon"

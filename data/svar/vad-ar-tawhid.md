@@ -3,20 +3,18 @@ title: "Vad är tawhid? Guds enhet, namn och egenskaper"
 question: "Vad är tawhid och vilka är Guds namn och egenskaper?"
 description: "Klassiska lärda delar in tawhid, läran om Guds enhet, i tre slag. Om vad de betyder och hur Gud kan ha namn och egenskaper utan att likna något skapat."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är tawhid"
   - "Guds namn och egenskaper"
   - "tawhid betydelse"
-  - "al-asma al-husna"
-  - "Guds 99 namn"
   - "tawhids tre kategorier"
   - "monoteism i islam"
 faq:
   - q: "Vad betyder la ilaha illa Allah?"
     a: "Det betyder \"ingen gud utom Gud\" och är första ledet i trosbekännelsen, shahada. Med orden säger man att ingen annan än Gud förtjänar att dyrkas."
   - q: "Hur många namn har Gud i islam?"
-    a: "Muhammed nämnde nittionio namn (Sahīh al-Bukhārī 2736), men de lärda är överens om att Gud har fler. Vilka de nittionio är finns det olika uppgifter om."
+    a: "Muhammed nämnde nittionio namn (Sahīh al-Bukhārī 2736), men enligt de allra flesta lärda har Gud fler. Vilka de nittionio är finns det olika uppgifter om."
   - q: "Vilka är tawhids tre kategorier?"
     a: "Herraväldets enhet (rubūbiyya), dyrkans enhet (ulūhiyya) och namnens och egenskapernas enhet (asmāʾ wa-sifāt). De innebär att Gud ensam styr världen, att bara han ska dyrkas och att ingen delar hans egenskaper."
   - q: "Vad är motsatsen till tawhid?"
@@ -51,6 +49,7 @@ related:
   - "trosbekannelsen-shahada"
   - "vad-ar-kaba"
   - "vad-ar-sunna"
+  - "vilka-ar-guds-99-namn"
 essays:
   - "skapad-ur-ingenting"
   - "tigerns-bon"
@@ -88,7 +87,7 @@ Koranen har många namn på Gud. Två av dem, den Nåderike och den Barmhärtige
 
 Muhammed sade: "Gud har nittionio namn, hundra minus ett; den som räknar dem träder in i paradiset" (Sahīh al-Bukhārī 2736; Sahīh Muslim 2677). I en annan version står det "lär sig dem utantill" i stället för "räknar". Somliga lärda menar att man också ska förstå namnen och leva efter dem.
 
-De lärda är överens om att Gud har fler namn än så, skriver an-Nawawī på 1200-talet. I en bön som Muhammed lärde ut åkallas Gud vid alla sina namn, även dem som han inte har avslöjat för någon (Musnad Ahmad 3712). Det finns listor med nittionio namn, men de skiljer sig något åt.
+De lärda är överens om att Gud har fler namn än så, skriver an-Nawawī på 1200-talet. I en bön som Muhammed lärde ut åkallas Gud vid alla sina namn, även dem som han inte har avslöjat för någon (Musnad Ahmad 3712). Det finns [listor med nittionio namn](/svar/vilka-ar-guds-99-namn/), men de skiljer sig något åt.
 
 ## Hur ska Guds egenskaper förstås?
 

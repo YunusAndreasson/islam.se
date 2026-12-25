@@ -5,7 +5,7 @@ description: "Vad de närmaste gör från dödsfallet till graven: tvagning, sve
 seoDescription: "Vad muslimsk begravning kräver, hur rättsskolorna skiljer sig åt och hur riten möter svensk begravningslag, kremering och gravrätt."
 blurb: "Så går det till när den döde tvättas, sveps i tyg och läggs i graven."
 publishedAt: "2026-09-02T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 keywords:
   - "muslimsk begravning"
   - "islamisk begravning i Sverige"
@@ -86,6 +86,7 @@ related:
   - "vad-ar-domedagen"
   - "vad-ar-sharia"
   - "vad-ar-en-moske"
+  - "hur-gar-en-muslimsk-begravning-till"
 imageAlt: "Vid en nygrävd grav en vinterdag släpper en pojke i mörk rock och stickad mössa en näve jord ur sin öppna hand. Två män bredvid honom håller var sin näve jord beredd, en spade står i jordhögen, och snön ligger i fläckar på marken."
 essays:
   - "somnens-lilla-dod"
@@ -93,7 +94,7 @@ essays:
   - "skogen-ar-inte-min-kyrka"
 ---
 
-**Muslimsk begravning** innebär att den döde tvättas och sveps i enkelt tyg, att man ber en gemensam bön och att den döde läggs i jorden med ansiktet mot Mecka, helst inom ett dygn eller två. Kremering är förbjuden. Ansvaret ligger först hos de närmaste, sedan hos grannarna och till sist hos alla muslimer.[^1] Därför kan även den som står ensam be en moské om hjälp.
+**Muslimsk begravning** innebär att den döde tvättas och sveps i enkelt tyg, att man ber en gemensam bön och att den döde läggs i jorden med ansiktet mot Mecka, helst inom ett dygn eller två. Här står [hur en begravning går till](/svar/hur-gar-en-muslimsk-begravning-till/), steg för steg. Kremering är förbjuden. Ansvaret ligger först hos de närmaste, sedan hos grannarna och till sist hos alla muslimer.[^1] Därför kan även den som står ensam be en moské om hjälp.
 
 Allt detta går att göra i Sverige. De som sköter kyrkogårdarna är skyldiga att ordna särskilda gravplatser för dem som inte tillhör ett kristet samfund, och platsen ingår i begravningsavgiften i 25 år. Lagen kräver ingen kista, men det kan kyrkogården göra. Shafiitiska och hanafitiska lärda godtog kista på platser där jorden är lös.
 
@@ -153,7 +154,7 @@ Många av dem som är med kastar tre nävar jord i graven. Ahmad ibn Hanbal, som
 
 När graven var fylld brukade Muhammed stanna kvar en stund. "Be om förlåtelse för er broder", sade han till de andra, "och be att han får stå fast, för nu blir han utfrågad."[^27] Han menade [änglarnas frågor i graven](/svar/vad-sager-islam-om-livet-efter-doden/): vem den dödes Herre är, vilken religion han har och vem som är hans profet.
 
-Umm Atiyya, som hade tvättat Zaynab, berättade om kvinnorna: "Vi förbjöds att följa begravningståget, men förbudet var inte strängt." De flesta lärda avråder därför kvinnor från att gå med till graven men kallar det inte förbjudet. Malik avrådde bara unga kvinnor.[^28] I Sverige gör församlingar och familjer olika. Vill en dotter eller hustru vara med är det bäst att tala med imamen i förväg.
+Umm Atiyya, som hade tvättat Zaynab, berättade om kvinnorna: "Vi förbjöds att följa begravningståget, men förbudet var inte strängt." De flesta lärda avråder därför kvinnor från att gå med till graven men kallar det inte förbjudet. Malik avrådde bara unga kvinnor. Den saudiske lärde Ibn Baz svarade däremot att det inte är tillåtet.[^28] I Sverige gör församlingar och familjer olika. Vill en dotter eller hustru vara med är det bäst att tala med imamen i förväg.
 
 Graven får en låg kulle eller en sten, så att ingen går på den. När Uthman ibn Mazun hade begravts lade Muhammed en stor sten vid huvudet. "Med den känner jag igen min brors grav", sade han, "och hos honom begraver jag dem i min familj som dör."[^29] Muhammed förbjöd folk att putsa gravar, bygga på dem och sitta på dem.[^30] På al-Baqi i Medina, där han begravde sina följeslagare, är gravarna låga jordkullar.[^31]
 
@@ -167,7 +168,7 @@ De klassiska lärda avråder från kista, eftersom varken Muhammed eller hans f�
 
 ## Tid, gravplats och kostnad i Sverige
 
-"Skynda er med den döde", sade Muhammed. Var det en god människa är det något gott man för henne till, förklarade han.[^36] Den svenska lagen säger att begravningen ska ske "snarast möjligt och senast en månad efter dödsfallet".[^37] Hur fort det går beror på när intygen blir klara och när kyrkogården har tid. En begravningsentreprenör berättade 2020 att det tog ett dygn i Värnamo, fyra dagar i Göteborg och fem i Eskilstuna.[^38] Vid helger kan det dröja längre. Ahmad ibn Hanbal ansåg att man gärna får vänta så att folk hinner samlas till bönen, så länge kroppen inte tar skada.[^39]
+Man hedrar den döde genom att skynda sig, sade Ahmad ibn Hanbal. Han lät ändå folk få tid att samlas till bönen, så länge kroppen inte tog skada.[^36] "Skynda er med den döde", sade Muhammed, och var det en god människa är det något gott man för henne till. De flesta lärda menar att han talade om takten på väg till graven.[^37] Den svenska lagen säger att begravningen ska ske "snarast möjligt och senast en månad efter dödsfallet".[^38] Hur fort det går beror på när intygen blir klara och när kyrkogården har tid. En begravningsentreprenör berättade 2020 att det tog ett dygn i Värnamo, fyra dagar i Göteborg och fem i Eskilstuna.[^39] Vid helger kan det dröja längre.
 
 Svenska kyrkan har hand om de allmänna begravningsplatserna, utom i Stockholm och Tranås där kommunen gör det. Muslimska gravkvarter finns på många håll. På Skogskyrkogården i Stockholm har muslimer begravts sedan 1950-talet. Saknar den egna orten ett sådant kvarter ska den döde få plats i ett närbeläget område.[^40] Platserna räcker inte alltid. På Kvibergs kyrkogård i Göteborg anlades 400 nya gravar 2018. De blev snabbt upptagna, och några år senare anlades 400 till. Partille anlägger ett eget kvarter hösten 2026, sedan grannen Mölndal har fått ont om plats.[^41]
 
@@ -226,7 +227,7 @@ Gravbesök förbjöd Muhammed först, men sedan bad han folk att gå dit, efters
 [^25]: Ibn Qudama, al-Mughni 2:372.
 [^26]: Koranen, Ta Ha 20:55. Seden att läsa versen: Sorgenfrei, s. 15.
 [^27]: Sunan Abi Dawud nr 3221.
-[^28]: Sahih al-Bukhari nr 1278; al-Nawawi, al-Majmu 5:231–232. Enligt en annan uppgift gällde Maliks undantag när den döde var kvinnans barn, förälder eller man.
+[^28]: Sahih al-Bukhari nr 1278; al-Nawawi, al-Majmu 5:231–232. Enligt en annan uppgift gällde Maliks undantag när den döde var kvinnans barn, förälder eller man. Ibn Baz svar står i Majmu fatawa 13:133 och återges av IslamQA, fråga 14522.
 [^29]: Sunan Abi Dawud nr 3206.
 [^30]: Sahih Muslim nr 970. Malik och al-Shafii avrådde från att putsa graven, men Abu Hanifa tillät det: Ibn Rushd, Bidayat al-mujtahid 1:258.
 [^31]: al-Nawawi, al-Majmu 5:238.
@@ -234,10 +235,10 @@ Gravbesök förbjöd Muhammed först, men sedan bad han folk att gå dit, efters
 [^33]: Svenska kyrkan, Handbok för begravningsverksamheten (2013), avsnitt 8.13.6.2.
 [^34]: al-Nawawi, al-Majmu 5:246; Ibn Qudama, al-Mughni 2:376.
 [^35]: al-Qurtubi, al-Jami li-ahkam al-Quran 10:381–382. Den lärde var Abu Bakr Muhammad ibn al-Fadl.
-[^36]: Sahih al-Bukhari nr 1315.
-[^37]: Begravningslagen (1990:1144) 5 kap. 10 §.
-[^38]: Esmin Nukic, intervjuad i Sorgenfrei, s. 26.
-[^39]: Ibn Qudama, al-Mughni 2:337.
+[^36]: Ibn Qudama, al-Mughni 2:337.
+[^37]: Sahih al-Bukhari nr 1315; al-Nawawi, al-Minhaj sharh Sahih Muslim 7:13.
+[^38]: Begravningslagen (1990:1144) 5 kap. 10 §.
+[^39]: Esmin Nukic, intervjuad i Sorgenfrei, s. 26.
 [^40]: Begravningslagen 2 kap. 1–2 §§; Sorgenfrei, s. 8–9; Skogskyrkogården, A Multiconfessional Cemetery.
 [^41]: Göteborgs begravningssamfällighet, Kvibergs muslimska begravningsplats; Kyrkogårdsförvaltningen i Partille, Kvastekulla utökar med muslimsk gravplats.
 [^42]: Begravningslagen 9 kap. 1 och 6 §§.

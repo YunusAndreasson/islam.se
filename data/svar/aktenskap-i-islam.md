@@ -3,7 +3,7 @@ title: "Hur ser islam på äktenskap? Ett avtal inför vittnen"
 question: "Hur ser islam på äktenskap?"
 description: "Vad som krävs för ett giltigt nikah, vem en muslim får gifta sig med, vad som händer om bruden inte vill och vad ett muslimskt bröllop betyder enligt svensk lag."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 keywords:
   - "hur ser islam på äktenskap"
   - "äktenskap i islam"
@@ -28,6 +28,8 @@ sources:
     url: "https://quran.com/30/21?translations=48"
   - name: "Koranen 24:32"
     url: "https://quran.com/24/32?translations=48"
+  - name: "Koranen 2:221"
+    url: "https://quran.com/2/221?translations=48"
   - name: "Koranen 5:5"
     url: "https://quran.com/5/5?translations=48"
   - name: "Koranen 4:21"
@@ -40,6 +42,8 @@ sources:
     url: "https://sunnah.com/tirmidhi:1088"
   - name: "Ibn Qudāma, al-Mughnī 7:4–5 och 7:43–44"
   - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 32:22–25"
+  - name: "al-Kāsānī, Badāʾiʿ as-sanāʾiʿ 2:271–272"
+    url: "https://shamela.ws/book/8183/594"
   - name: "Äktenskapsbalk (1987:230), 2 och 4 kap."
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktenskapsbalk-1987230_sfs-1987-230/"
   - name: "Brottsbalk (1962:700), 4 kap. 4 c §"
@@ -50,6 +54,8 @@ related:
   - "islams-syn-pa-kvinnan"
   - "far-muslimska-man-ha-flera-fruar"
   - "vad-ar-sunna"
+  - "hur-gar-ett-muslimskt-brollop-till"
+  - "far-muslimer-gifta-sig-med-kristna"
 essays:
   - "passionens-klangvaxt"
 ---
@@ -93,6 +99,6 @@ Koranen talar om ro, kärlek och ömhet:
 
 ## Vilka får en muslim gifta sig med?
 
-En muslimsk man får gifta sig med en muslimsk kvinna och enligt Koranen 5:5 också med en ärbar judisk eller kristen kvinna. En muslimsk kvinna får enligt klassisk rättslära bara gifta sig med en muslim. Skälet är att hemmet och barnens uppfostran ska bygga på tron.
+En muslimsk man får gifta sig med en muslimsk kvinna och enligt Koranen 5:5 också med en ärbar judisk eller [kristen kvinna](/svar/far-muslimer-gifta-sig-med-kristna/). En muslimsk kvinna får enligt klassisk rättslära bara gifta sig med en muslim. Koranen förbjuder äktenskap med män som dyrkar avgudar och säger att de "inbjuder till Elden" (2:221). Den hanafitiske rättslärde al-Kāsānī skrev att samma skäl gäller kristna och judiska män, eftersom en man vill vinna sin hustru för sin egen religion (*Badāʾiʿ as-sanāʾiʿ* 2:271–272).
 
 Muhammed sade att män brukar välja hustru efter fyra saker: förmögenhet, släkt, skönhet och tro. Han rådde männen att välja en kvinna för hennes tro (Sahīh al-Bukhārī 5090).

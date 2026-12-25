@@ -3,7 +3,7 @@ title: "Vad är ramadan? Fastan och fastemånaden i islam"
 question: "Vad är ramadan och fastan i islam?"
 description: "Ramadan är muslimernas fastemånad. Här står när den infaller, vad man avstår från, vem som inte behöver fasta och hur månaden slutar."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är ramadan"
   - "ramadan"
@@ -19,7 +19,7 @@ faq:
   - q: "Måste barn fasta under ramadan?"
     a: "Nej, plikten börjar med puberteten. Många barn vill ändå prova att fasta en halv dag eller några dagar."
   - q: "Vad bryter fastan?"
-    a: "Att med flit äta, dricka, röka eller ha samlag mellan gryning och solnedgång. Får en kvinna mens är fastan också bruten. Glömmer man sig och äter gäller den däremot fortfarande."
+    a: "Att med flit äta, dricka, röka eller ha samlag mellan gryning och solnedgång. Får en kvinna mens är fastan också bruten. Glömmer man sig och äter gäller den däremot fortfarande, enligt alla rättsskolor utom den malikitiska."
   - q: "Vad händer om man missar en fastedag?"
     a: "Man fastar en annan dag i stället, efter ramadan. Är man för gammal eller har en sjukdom som inte går över ger man en fattig mat för varje dag."
 sources:
@@ -51,10 +51,15 @@ sources:
     url: "https://sunnah.com/bukhari:2017"
   - name: "Sunan Abī Dāwūd 2356 (dadlar eller vatten)"
     url: "https://sunnah.com/abudawud:2356"
+  - name: "Ibn Qudāma, al-Mughnī 3:131 (skolorna om den som äter av glömska)"
+  - name: "Mālik, al-Muwattaʾ, boken om fastan (om fidya)"
 related:
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-hajj"
   - "trosbekannelsen-shahada"
+  - "vad-bryter-fastan"
+  - "vilka-behover-inte-fasta"
+  - "hur-mycket-ar-zakat-al-fitr"
 essays:
   - "vintern-ar-den-troendes-var"
   - "forsta-dagen-i-shawwal"
@@ -73,12 +78,12 @@ Natten då det hände heter *Laylat al-Qadr*, i Bernströms översättning Allma
 
 ## Vad innebär det att fasta under ramadan?
 
-Förutom mat och dryck avstår man från att röka och ha sex. Man äter *suhūr* innan det börjar ljusna och bryter fastan med *iftār* när solen har gått ned. Muhammed åt några dadlar, och om det inte fanns några drack han vatten (Sunan Abī Dāwūd 2356). Så gör många fortfarande. På kvällen ber många *tarāwīh*, en lång bön som bara hör till ramadan och där stora delar av Koranen läses högt under månadens gång.
+Förutom mat och dryck [avstår man från att röka och ha sex](/svar/vad-bryter-fastan/). Man äter *suhūr* innan det börjar ljusna och bryter fastan med *iftār* när solen har gått ned. Muhammed åt några dadlar, och om det inte fanns några drack han vatten (Sunan Abī Dāwūd 2356). Så gör många fortfarande. På kvällen ber många *tarāwīh*, en lång bön som bara hör till ramadan och där stora delar av Koranen läses högt under månadens gång.
 
 > […] ni får äta och dricka till dess den vita strimman av gryningsljuset kan urskiljas mot nattens mörker. Återuppta då fastan och håll den tills natten faller på.
 > — Koranen 2:187
 
-Man bestämmer sig för att fasta redan kvällen innan. Om man sedan glömmer sig och äter något är fastan inte bruten. Maten var en gåva från Gud, sade Muhammed, och man ska fortsätta att fasta (Sahīh al-Bukhārī 1933). Mot den som ljuger var han strängare. Gud har inget behov av att en lögnare låter bli att äta och dricka, sade han (Sahīh al-Bukhārī 1903).
+Man bestämmer sig för att fasta redan kvällen innan. Om man sedan glömmer sig och äter något är fastan inte bruten. Maten var en gåva från Gud, sade Muhammed, och man ska fortsätta att fasta (Sahīh al-Bukhārī 1933). Bara malikiterna kräver att dagen ändå tas igen (*al-Mughnī* 3:131). Mot den som ljuger var Muhammed strängare. Gud har inget behov av att en lögnare låter bli att äta och dricka, sade han (Sahīh al-Bukhārī 1903).
 
 I Sverige beror fastans längd på årstiden. I Stockholm varar den knappt nio timmar när ramadan infaller i december 2031 och nästan nitton och en halv när den infaller i juni 2049. År 2030 blir det ramadan två gånger, i januari och i december. Tiderna för varje dag finns bland [bönetiderna](/bonetider/) och på sidan med [iftar och suhūr ort för ort](/bonetider/ramadan/).
 
@@ -135,7 +140,7 @@ Alla vuxna muslimer som är vid sina sinnens fulla bruk och klarar det ska fasta
 
 Om man är sjuk eller på resa fastar man lika många dagar vid ett senare tillfälle. "Gud vill göra det lätt – inte tungt – för er", står det i Koranen (2:185). Kvinnor som har mens eller nyss har fött barn fastar inte utan tar igen dagarna efteråt. [Gravida och ammande](/svar/maste-gravida-fasta/) får också vänta, om de är rädda för sin egen eller barnets hälsa.
 
-Den som är för gammal för att orka, eller har en sjukdom som inte går över, behöver inte fasta alls. I stället ger man en fattig mat för varje dag, vilket kallas *fidya*.
+Den som är för gammal för att orka, eller har en sjukdom som inte går över, behöver inte fasta alls. I stället ger man en fattig mat för varje dag, vilket kallas *fidya*. Mālik tyckte att det var bra att göra så men räknade det inte som en plikt (*al-Muwattaʾ*, boken om fastan).
 
 ## Varför fastar muslimer?
 

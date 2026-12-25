@@ -51,6 +51,7 @@ related:
   - "vad-ar-kaba"
   - "vem-var-profeten-muhammed"
   - "vad-var-hijra"
+  - "vilka-ar-islams-heliga-platser"
 essays:
   - "resenaren-som-sitter-still"
   - "poesins-kapitulation"

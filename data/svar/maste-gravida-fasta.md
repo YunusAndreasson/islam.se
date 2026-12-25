@@ -36,6 +36,8 @@ sources:
 related:
   - "vad-ar-ramadan"
   - "islams-syn-pa-kvinnan"
+  - "vilka-behover-inte-fasta"
+  - "vad-bryter-fastan"
 essays:
   - "vintern-ar-den-troendes-var"
   - "chipet-och-riddjuret"

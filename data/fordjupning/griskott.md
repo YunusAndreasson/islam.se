@@ -94,6 +94,8 @@ related:
   - "varfor-ater-muslimer-inte-griskott"
   - "far-muslimer-roka"
   - "vad-ar-sharia"
+  - "ar-gelatin-haram"
+  - "far-muslimer-ata-vildsvin"
 essays:
   - "kottet-och-tecknet"
   - "lagen-ingen-skrev"

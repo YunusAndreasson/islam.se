@@ -75,6 +75,7 @@ related:
   - "vad-ar-hijab"
   - "vad-ar-sharia"
   - "vad-ar-tawhid"
+  - "skillnad-niqab-burka-hijab"
 essays:
   - "spegeln-som-blev-fonster"
   - "den-starkaste-tjanaren"

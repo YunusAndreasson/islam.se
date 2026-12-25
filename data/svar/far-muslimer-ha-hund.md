@@ -58,6 +58,7 @@ related:
   - "vad-betyder-halal"
   - "tvagning-wudu"
   - "tror-muslimer-pa-anglar"
+  - "far-muslimer-ata-vildsvin"
 essays:
   - "tigerns-bon"
   - "silvertarnans-hijra"

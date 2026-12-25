@@ -52,6 +52,7 @@ related:
   - "varfor-ater-muslimer-inte-griskott"
   - "vad-ar-sharia"
   - "vad-ar-halalslakt"
+  - "vad-bryter-fastan"
 essays:
   - "chipet-och-riddjuret"
   - "kaffet-infor-ratta"

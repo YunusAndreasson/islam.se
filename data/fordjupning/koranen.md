@@ -91,6 +91,8 @@ related:
   - "vad-ar-sunna"
   - "de-rattledda-kaliferna"
   - "vem-var-profeten-muhammed"
+  - "ayat-al-kursi-pa-svenska"
+  - "vilka-profeter-finns-i-islam"
 imageAlt: "En flicka i vit hijab reciterar medan en kvinna i blå hijab lyssnar med slutna ögon."
 essays:
   - "poesins-kapitulation"

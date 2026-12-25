@@ -78,6 +78,8 @@ related:
   - "trosbekannelsen-shahada"
   - "vad-ar-sunna"
   - "vad-ar-tawhid"
+  - "vilka-profeter-finns-i-islam"
+  - "hur-manga-muslimer-finns-i-varlden"
 essays:
   - "slit-den-och-not-ut-den"
   - "resenaren-som-sitter-still"

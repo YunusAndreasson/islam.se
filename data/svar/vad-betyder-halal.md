@@ -55,6 +55,11 @@ related:
   - "vad-ar-halalslakt"
   - "vad-ar-sharia"
   - "varfor-ater-muslimer-inte-griskott"
+  - "ar-mcdonalds-max-och-burger-king-halal"
+  - "ar-svensk-kyckling-halal"
+  - "ar-gelatin-haram"
+  - "far-muslimer-ata-skaldjur"
+  - "ar-det-haram-att-ta-lan"
 essays:
   - "kaffet-infor-ratta"
   - "tid-till-salu"

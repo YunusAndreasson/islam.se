@@ -67,6 +67,7 @@ related:
   - "vad-ar-tawhid"
   - "trosbekannelsen-shahada"
   - "vad-ar-koranen"
+  - "hur-gar-en-muslimsk-begravning-till"
 essays:
   - "en-handsbredd-over-marken"
   - "vem-ar-gravljuset-till-for"

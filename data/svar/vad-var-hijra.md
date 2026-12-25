@@ -48,6 +48,7 @@ related:
   - "vem-var-profeten-muhammed"
   - "vad-ar-kaba"
   - "vad-ar-tawhid"
+  - "firar-muslimer-nyar"
 essays:
   - "silvertarnans-hijra"
   - "resenaren-som-sitter-still"

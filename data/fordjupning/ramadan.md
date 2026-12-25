@@ -5,7 +5,7 @@ description: "Under ramadan börjar fastan i gryningen och bryts vid solnedgång
 seoDescription: "Vad Koranen och hadith säger om ramadan, hur rättsskolorna skiljer sig, och hur svenska moskéer, domstolar och vård hanterar fastan."
 blurb: "I Gällivare kan det gå veckor mellan två solnedgångar. När bryter man då fastan?"
 publishedAt: "2026-07-31T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "ramadan"
   - "fasta islam"
@@ -62,6 +62,8 @@ sources:
     url: "https://pubmed.ncbi.nlm.nih.gov/39290287/"
   - name: "Guide on Article 9 of the Convention – Europadomstolen (Kosteski mot Nordmakedonien)"
     url: "https://ks.echr.coe.int/documents/d/echr-ks/guide_art_9_eng"
+  - name: "Pew Research Center: How the Global Religious Landscape Changed From 2010 to 2020, Appendix B (2025)"
+    url: "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PR_2025.06.09_global-religious-change_appendix-b.pdf"
   - name: "Islam och muslimer i Sverige – Forum för levande historia"
     url: "https://www.levandehistoria.se/for-skola/kompetensutveckling-for-dig-som-arbetar-med-utbildning/att-forebygga-och-motverka-islamofobi-i-skolan/stark-era-kunskaper/islam-och-muslimer-i-sverige"
   - name: "Morocco: End Police Actions Against Persons Accused of Breaking Ramadan Fast – Human Rights Watch"
@@ -76,6 +78,10 @@ related:
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-zakat"
   - "sunni-och-shia"
+  - "vad-bryter-fastan"
+  - "vilka-behover-inte-fasta"
+  - "hur-mycket-ar-zakat-al-fitr"
+  - "vad-sager-man-under-ramadan-och-eid"
 essays:
   - "nar-natten-inte-faller"
   - "ljusa-bla-natt"
@@ -140,11 +146,11 @@ Den som är sjuk eller på resa får vänta, och Koranen säger varför:
 
 En kvinna som har mens eller nyss har fött barn ska inte fasta. Hon tar igen dagarna senare.[^11] En kvinna [som är gravid eller ammar](/svar/maste-gravida-fasta/) får låta bli om hon är rädd för sin egen eller barnets hälsa, men hon ska ta igen dagarna. Skolorna är oense om huruvida hon dessutom ska ge mat åt en fattig för varje dag. Hanafiterna säger nej, malikiterna kräver det bara av den som ammar, och shafiiter och hanbaliter kräver det om det var för barnets skull hon avstod.[^12]
 
-Den som är för gammal för att orka eller har en sjukdom som inte går över behöver inte fasta alls. I stället ger man en fattig mat för varje dag, vilket kallas *fidya*.
+Den som är för gammal för att orka eller har en sjukdom som inte går över behöver inte fasta alls. I stället ger man en fattig mat för varje dag, vilket kallas *fidya*. Mālik tyckte att det var bra att göra så men räknade det inte som en plikt.[^32]
 
 ## Vad bryter fastan?
 
-Fastan bryts om man med flit äter, dricker eller har samlag. Den som äter av glömska har däremot fått maten av Gud, sade Muhammed, och fortsätter att fasta resten av dagen.[^13]
+[Fastan bryts](/svar/vad-bryter-fastan/) om man med flit äter, dricker eller har samlag. Den som äter av glömska har däremot fått maten av Gud, sade Muhammed, och fortsätter att fasta resten av dagen. Malikiterna kräver ändå att dagen tas igen, men inte de andra rättsskolorna.[^13]
 
 Internationella islamiska fiqhakademien gick 2018 igenom vilka moderna läkemedel och behandlingar som bryter fastan. En vanlig sprejinhalator bryter enligt akademien inte fastan, men det gör en nebulisator och en inhalator med pulver, eftersom mer av medicinen når magen. Näringsdropp, blodtransfusion och dialys bryter den också. Människor med obotlig njursvikt får rådet att inte fasta.[^14] Insulin bryter inte fastan enligt de flesta lärda i dag.
 
@@ -198,7 +204,7 @@ De närmaste tio åren infaller ramadan i Sverige under höst och vinter, och d�
 
 ## Skolan, arbetet och vården
 
-Hur många som fastar i Sverige vet ingen. Omkring en miljon människor har muslimsk bakgrund enligt Pew Research Center, men bara omkring 90 000 är medlemmar i en församling och har besökt en moské under det senaste året.[^26]
+Hur många som fastar i Sverige vet ingen. Omkring 840 000 människor, 8,1 procent av befolkningen, var muslimer år 2020 enligt Pew Research Center, men bara omkring 90 000 är medlemmar i en församling och har besökt en moské under det senaste året.[^26]
 
 **Skolan.** Skollagen säger ingenting om fasta, och Skolverket har inga riktlinjer.[^27] Regeringen har svarat på flera frågor om saken i riksdagen och varje gång hänvisat till de lagar som redan finns, också till skolans skyldighet att göra en anmälan om ett barn far illa.[^28]
 
@@ -220,7 +226,7 @@ Hur många som fastar i Sverige vet ingen. Omkring en miljon människor har musl
 [^10]: Koranen, al-Baqara 2:185. Versen är förkortad vid meningsgräns.
 [^11]: Muslim, *Sahīh*, nr 335; Ibn Qudāma, *al-Mughnī* 3:151–152.
 [^12]: al-Nawawī, *al-Majmūʿ sharh al-Muhadhdhab* 6:267–269.
-[^13]: al-Bukhārī, *Sahīh*, nr 1933; Muslim, *Sahīh*, nr 1155.
+[^13]: al-Bukhārī, *Sahīh*, nr 1933; Muslim, *Sahīh*, nr 1155; Ibn Qudāma, *al-Mughnī* 3:131.
 [^14]: Internationella islamiska fiqhakademien, resolution 219 (23/3), Medina 2018.
 [^15]: Ibn Qudāma, *al-Mughnī* 3:130, där skolornas ståndpunkter jämförs.
 [^16]: al-Bukhārī, *Sahīh*, nr 1936.
@@ -233,9 +239,10 @@ Hur många som fastar i Sverige vet ingen. Omkring en miljon människor har musl
 [^23]: Reportage från Norrland i Hyphen, 11 mars 2024.
 [^24]: "Fatwa om bönetiderna och fastan i nordiska länder", Islamiska Förbundet i Sverige, publicerad 24 juni 2014.
 [^25]: Ibn Rushd studieförbund, "Större tydlighet om fasta i norr", om beslutet i maj 2016.
-[^26]: Forum för levande historia, "Islam och muslimer i Sverige", med hänvisning till Pew Research Center och SOM-institutet.
+[^26]: Pew Research Center, *How the Global Religious Landscape Changed From 2010 to 2020*, Appendix B (2025). Om medlemmarna: Forum för levande historia, "Islam och muslimer i Sverige", med hänvisning till SOM-institutet.
 [^27]: Skolverkets besked återgivet i SVT Nyheter Västmanland om Bjurhovdaskolan i Västerås.
 [^28]: Interpellation 2024/25:472, besvarad av skolminister Lotta Edholm 18 mars 2025; jämför skriftlig fråga 2023/24:705, besvarad 13 mars 2024.
 [^29]: Ambjörn Wahlberg, arbetsrättsexpert, i Trä- och Möbelföretagens genomgång februari 2026.
 [^30]: Kosteski mot Nordmakedonien, ansökan nr 55170/00, dom 13 april 2006. Se Europadomstolens *Guide on Article 9*.
 [^31]: Wathik Alsalim, "Handläggning och behandling av diabetes under ramadan", Läkartidningen 2022, med hänvisning till EPIDIAR-studien och IDF-DAR:s riskindelning.
+[^32]: Malik, *al-Muwatta*, boken om fastan; al-Qurtubi, *al-Jamiʿ li-ahkam al-Quran* 2:289.

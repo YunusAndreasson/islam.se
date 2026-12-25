@@ -7,11 +7,9 @@ updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "eid al-fitr"
   - "eid al-adha"
-  - "islams högtider"
   - "vad är eid"
   - "offerhögtiden"
   - "eid mubarak"
-  - "muslimska högtider"
   - "när är eid"
 faq:
   - q: "När infaller Eid al-Fitr och Eid al-Adha?"
@@ -22,8 +20,6 @@ faq:
     a: "Ungefär ’välsignad högtid’. Så hälsar muslimer på varandra under högtiden. En äldre hälsning är taqabbala Allāhu minnā wa minkum, ’må Gud ta emot det från oss och från er’."
   - q: "Måste man ge zakat al-fitr före Eid al-Fitr?"
     a: "Ja. Allmosan ska vara lämnad innan man går till eid-bönen på högtidens morgon (Sahīh al-Bukhārī 1503)."
-  - q: "Hur många högtider har islam egentligen?"
-    a: "Två om året, Eid al-Fitr och Eid al-Adha. Muhammed införde dem i Medina i stället för två äldre festdagar (Sunan Abi Dawud 1134)."
 sources:
   - name: "Koranen 22:37"
     url: "https://quran.com/22/37?translations=48"
@@ -53,6 +49,9 @@ related:
   - "vad-ar-ramadan"
   - "vad-ar-hajj"
   - "vad-ar-zakat"
+  - "vilka-hogtider-firar-muslimer"
+  - "hur-ber-man-eidbonen"
+  - "vad-sager-man-under-ramadan-och-eid"
 essays:
   - "forsta-dagen-i-shawwal"
 ---
@@ -63,7 +62,7 @@ essays:
 
 *Fitr* betyder att bryta fastan. Högtiden infaller den första dagen i månaden *shawwāl*, direkt efter ramadan, och den dagen är det förbjudet att fasta. Muhammed brukade äta några dadlar innan han gick till bönen på högtidens morgon (Sahīh al-Bukhārī 953).
 
-Före bönen ska man också ha gett *zakat al-fitr*, en allmosa som gör att även fattiga får mat till högtiden. För varje person i hushållet ger man ett bestämt mått av till exempel dadlar eller korn. Plikten vilar "på varje muslim, slav eller fri, man eller kvinna, ung eller gammal" (Sahīh al-Bukhārī 1503).
+Före bönen ska man också ha gett [*zakat al-fitr*](/svar/hur-mycket-ar-zakat-al-fitr/), en allmosa som gör att även fattiga får mat till högtiden. För varje person i hushållet ger man ett bestämt mått av till exempel dadlar eller korn. Plikten vilar "på varje muslim, slav eller fri, man eller kvinna, ung eller gammal" (Sahīh al-Bukhārī 1503).
 
 ## Vad är Eid al-Adha?
 
@@ -97,7 +96,7 @@ Offret är bara till för Gud. Att slakta till ett helgons eller en andes ära r
 
 ## Hur firar man Eid?
 
-På morgonen tvättar man sig, tar på sig sina bästa kläder och går till eid-bönen. På vägen säger man *takbīr*: "Allāhu akbar, Allāhu akbar, lā ilāha illā Allāh…" ("Gud är större, Gud är större, ingen gud finns utom Gud"). Bönen hålls gärna utomhus, och efteråt följer en kort predikan. Muhammed ville att alla skulle vara med. Kvinnor med mens deltar inte i bönen men ska ändå komma dit (Sahīh al-Bukhārī 351).
+På morgonen tvättar man sig, tar på sig sina bästa kläder och går till [eid-bönen](/svar/hur-ber-man-eidbonen/). På vägen säger man *takbīr*: "Allāhu akbar, Allāhu akbar, lā ilāha illā Allāh…" ("Gud är större, Gud är större, ingen gud finns utom Gud"). Bönen hålls gärna utomhus, och efteråt följer en kort predikan. Muhammed ville att alla skulle vara med. Kvinnor med mens deltar inte i bönen men ska ändå komma dit (Sahīh al-Bukhārī 351).
 
 ![Hundratals män står i långa rader på färggranna bönemattor ute på en sandslätt i låg morgonsol, med berg i bakgrunden och långa skuggor framför sig.](../../apps/web/src/assets/images/inline/eid-bon-sanddyner-parangkusumo-2022.webp "Eid-bön på sanddynerna vid Parangkusumo söder om Yogyakarta, morgonen den 9 juli 2022, vid offerhögtiden.")
 

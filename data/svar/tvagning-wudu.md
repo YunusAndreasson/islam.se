@@ -57,6 +57,8 @@ related:
   - "vad-ar-ghusl"
   - "sa-ber-man-steg-for-steg"
   - "vad-ar-sunna"
+  - "hur-manga-ganger-om-dagen-ber-muslimer"
+  - "far-muslimer-ha-tatueringar"
 essays:
   - "nar-natten-inte-faller"
   - "vintern-ar-den-troendes-var"

@@ -49,6 +49,8 @@ related:
   - "vad-ar-halalslakt"
   - "far-muslimer-dricka-alkohol"
   - "far-muslimer-roka"
+  - "ar-gelatin-haram"
+  - "far-muslimer-ata-vildsvin"
 essays:
   - "ater-ni-var-for-sig"
   - "chipet-och-riddjuret"

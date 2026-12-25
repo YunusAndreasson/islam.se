@@ -3,7 +3,7 @@ title: "Vad är trosbekännelsen (shahada) i islam?"
 question: "Vad är trosbekännelsen (shahada) i islam?"
 description: "Med trosbekännelsen, shahada, vittnar en muslim om att det inte finns någon gud utom Gud och att Muhammed är hans sändebud."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 keywords:
   - "trosbekännelsen islam"
   - "shahada"
@@ -57,6 +57,7 @@ related:
   - "vad-ar-tawhid"
   - "hur-blir-man-muslim"
   - "vem-var-profeten-muhammed"
+  - "ar-boneutrop-tillatet-i-sverige"
 essays:
   - "rosten-over-taken"
 ---
@@ -85,7 +86,7 @@ På 1100-talet skrev Ibn al-Jawzi i Bagdad om dem som tillbad stenbilder: "En m�
 
 Att man tror på det han har berättat om Gud och rättar sig efter det han har lärt ut. Man ska också dyrka Gud så som han visade och inte lägga till något eget. Hans exempel kallas [*sunna*](/svar/vad-ar-sunna/).
 
-Muhammed själv får man inte be till. Han var en människa och hade inte makt att avgöra vem som skulle tro. Muslimer räknar honom som den siste i en lång rad profeter, och Koranen kallar honom "profeternas sigill" (33:40).
+Muhammed själv får man inte be till. Han var en människa och hade inte makt att avgöra vem som skulle tro. Muslimer räknar honom som den siste i en lång rad profeter, och Koranen kallar honom "Profetlängdens Sigill" (33:40).
 
 ## Hur blir man muslim genom shahada?
 

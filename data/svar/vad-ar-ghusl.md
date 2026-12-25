@@ -3,7 +3,7 @@ title: "Vad är ghusl? När den stora tvagningen krävs"
 question: "Vad är ghusl och när krävs den?"
 description: "Ghusl är den tvättning av hela kroppen som muslimer gör efter samlag, utlösning, mens och förlossning. Så går den till, i badkar eller dusch."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är ghusl"
   - "när krävs ghusl"
@@ -42,6 +42,8 @@ sources:
     url: "https://sunnah.com/bukhari:283"
   - name: "Sahīh al-Bukhārī 325 (Fātima bint Abī Hubaysh)"
     url: "https://sunnah.com/bukhari:325"
+  - name: "Sahīh al-Bukhārī 877 (fredagen)"
+    url: "https://sunnah.com/bukhari:877"
   - name: "Sahīh al-Bukhārī 1926 (fastan)"
     url: "https://sunnah.com/bukhari:1926"
   - name: "Sahīh Muslim 316 (ʿĀʾisha om hur Muhammed gjorde)"
@@ -52,6 +54,7 @@ sources:
     url: "https://sunnah.com/muslim:349"
   - name: "Sunan at-Tirmidhī 107 (ingen wudu efteråt)"
     url: "https://sunnah.com/tirmidhi:107"
+  - name: "an-Nawawī, al-Majmūʿ sharh al-Muhadhdhab 4:454–455 (fredagen)"
   - name: "Ibn Rushd, Bidāyat al-mujtahid 1:50–62"
   - name: "Ibn Qudāma, al-Mughnī 1:152–167"
   - name: "al-Marghīnānī, al-Hidāya 1:19"
@@ -59,6 +62,7 @@ related:
   - "tvagning-wudu"
   - "sa-ber-man-steg-for-steg"
   - "vad-ar-sunna"
+  - "nar-ar-fredagsbonen"
 ---
 
 **Ghusl är den tvättning av hela kroppen som muslimer gör efter samlag, utlösning, mens och förlossning.** Först därefter kan man be igen. Det går lika bra i duschen som i badkaret.
@@ -83,7 +87,9 @@ Ghusl är obligatorisk
 
 Umm Sulaym frågade om en kvinna måste göra ghusl när hon har haft en erotisk dröm. "Ja, om hon ser vätska", svarade Muhammed (Sahīh al-Bukhārī 282). En annan kvinna, Fātima bint Abī Hubaysh, blödde nästan jämt och undrade om hon måste sluta be. De dagar hon brukade ha mens skulle hon inte be, svarade han. Sedan skulle hon göra ghusl och be som vanligt trots blödningen (Sahīh al-Bukhārī 325).
 
-När en vuxen blir muslim kräver malikiter och hanbaliter ghusl. De andra två skolorna rekommenderar det. Också den som har dött ska tvättas, och det gör de efterlevande.
+När en vuxen blir muslim kräver malikiter och de flesta hanbaliter ghusl. De andra två skolorna rekommenderar det. Också den som har dött ska tvättas, och det gör de efterlevande.
+
+Den som kommer till fredagsbönen ska göra ghusl, sade Muhammed (Sahīh al-Bukhārī 877). De flesta lärda ser det som en rekommendation (an-Nawawī, *al-Majmūʿ* 4:454–455).
 
 ## Hur utför man ghusl steg för steg?
 

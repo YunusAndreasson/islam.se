@@ -50,6 +50,7 @@ related:
   - "varfor-ater-muslimer-inte-griskott"
   - "vad-ar-halalslakt"
   - "vad-ar-sharia"
+  - "ar-gelatin-haram"
 essays:
   - "kaffet-kom-fran-nattbonen"
   - "kaffet-infor-ratta"

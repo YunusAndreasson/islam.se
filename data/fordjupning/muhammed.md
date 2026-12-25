@@ -80,6 +80,7 @@ related:
   - "skrev-muhammed-koranen"
   - "vad-var-hijra"
   - "de-rattledda-kaliferna"
+  - "vilka-profeter-finns-i-islam"
 imageAlt: "En äldre man i vit virkad mössa står i folkmassan. Ovanför syns den gröna kupolen på Profetens moské i Medina."
 imageCaption: "Bland besökare vid Profetens moské i Medina. Illustration."
 essays:

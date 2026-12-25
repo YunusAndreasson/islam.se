@@ -5,7 +5,7 @@ description: "Från arabiska mynt i gotländsk jord till dagens församlingar. O
 seoDescription: "Islams historia i Sverige: vikingatidens kontakter, tatariska sändebud, Karl XII:s fribrev, de första församlingarna 1949 och dagens siffror."
 blurb: "Arabiska silvermynt på Gotland vittnar om handel redan under vikingatiden."
 publishedAt: "2026-09-05T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 keywords:
   - "islam i sverige"
   - "islams historia i sverige"
@@ -75,6 +75,9 @@ related:
   - "vad-ar-en-moske"
   - "hur-blir-man-muslim"
   - "det-muslimska-spanien-al-andalus"
+  - "hur-manga-muslimer-i-sverige"
+  - "ar-boneutrop-tillatet-i-sverige"
+  - "muslimska-namn-som-passar-i-sverige"
 essays:
   - "rosten-over-taken"
   - "nar-natten-inte-faller"
@@ -193,7 +196,7 @@ Också Mohammed Knut Bernström var diplomat i Nordafrika. Han blev muslim 1986.
 
 ## Hur många muslimer finns det i Sverige?
 
-Staten registrerar inte vad människor tror. I folkräkningen 1930 ställdes frågan för sista gången, och färre än tio personer uppgav att de var muslimer.[^17] Dagens siffror mäter olika saker.
+Staten registrerar inte vad människor tror. I folkräkningen 1930 ställdes frågan för sista gången, och färre än tio personer uppgav att de var muslimer.[^17] [Dagens siffror](/svar/hur-manga-muslimer-i-sverige/) mäter olika saker.
 
 - I SOM-institutets enkät 2019 svarade 2,5 procent att de var muslimer. Det motsvarar omkring 204 000 personer mellan 16 och 85 år.[^18]
 - Det amerikanska Pew Research Center beräknade antalet 2016 till 810 000, alltså 8,1 procent av befolkningen. Dit räknas barn och asylsökande, och beräkningen bygger till stor del på vilka länder människor kommer från.[^19]
@@ -236,7 +239,7 @@ Religionsfriheten blev lag den 1 januari 1952 och står i dag i grundlagen. Var 
 
 **Statsbidrag.** Ett samfund kan få bidrag om det har minst 2 500 betjänade och uppfyller det demokrativillkor som infördes 2025.[^28]
 
-**Böneutrop och moskébyggen.** Utrop kräver polisens tillstånd, och en moské kräver bygglov som andra hus.
+**Böneutrop och moskébyggen.** Utrop i högtalare utomhus kräver polisens tillstånd, och en moské kräver bygglov som andra hus.
 
 ---
 

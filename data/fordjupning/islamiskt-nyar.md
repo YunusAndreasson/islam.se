@@ -24,8 +24,6 @@ about:
 faq:
   - q: "När infaller det islamiska nyåret?"
     a: "På 1 muharram, som vandrar omkring elva dygn bakåt i den gregorianska almanackan varje år. År 2026 inföll det den 16 juni, och år 2027 väntas det omkring den 6 juni. Eftersom det muslimska dygnet börjar vid solnedgången räknas kvällen innan till dagen."
-  - q: "Firar muslimer nyår?"
-    a: "Det finns ingen nyårsbön och ingen föreskriven rit. En del önskar varandra gott nytt år. Muhammed själv uppmärksammade den tionde muharram, ashura, genom att fasta."
   - q: "Varför börjar året i muharram och inte i rabiʿ al-awwal, när utvandringen ägde rum?"
     a: "Muharram var redan den första månaden i arabernas år, och då är pilgrimerna på väg hem från vallfärden. Malik ibn Anas ansåg ändå att året borde börja i rabiʿ al-awwal, när Muhammed kom till Medina."
   - q: "Är det tillåtet att önska någon ett gott nytt hijraår?"
@@ -82,6 +80,8 @@ related:
   - "vad-ar-sunna"
   - "vad-sager-islam-om-vidskepelse"
   - "vad-ar-hajj"
+  - "firar-muslimer-nyar"
+  - "vilka-hogtider-firar-muslimer"
 imageAlt: "På översta planet i ett parkeringshus i skymningen står en grupp män och pojkar och spanar mot den rosa västhimlen över höghusen. En äldre man i vit kalott ser i kikare, en pojke på sin pappas axlar pekar, och en tonåring håller upp mobilen."
 essays:
   - "silvertarnans-hijra"

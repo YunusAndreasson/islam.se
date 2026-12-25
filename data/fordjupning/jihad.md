@@ -95,6 +95,7 @@ related:
   - "de-rattledda-kaliferna"
   - "erovringen-av-mecka"
   - "vad-var-hijra"
+  - "skillnad-islam-och-islamism"
 imageAlt: "I en källarlokal med boxningsring står en ung man i svettig t-shirt med pannan lutad mot en sliten sandsäck och handskarna hängande längs sidorna. I bakgrunden rullar en tränare ihop en handlinda."
 essays:
   - "lejonet-i-hjartat"

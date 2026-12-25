@@ -76,6 +76,7 @@ related:
   - "vad-ar-odet-qadar"
   - "tror-muslimer-pa-anglar"
   - "vad-sager-islam-om-abort"
+  - "hur-gar-en-muslimsk-begravning-till"
 essays:
   - "somnens-lilla-dod"
   - "stillheten-fore-slutet"

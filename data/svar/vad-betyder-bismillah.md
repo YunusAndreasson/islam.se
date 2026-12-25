@@ -54,6 +54,7 @@ related:
   - "vad-betyder-al-fatiha"
   - "vad-betyder-alhamdulillah"
   - "vad-ar-halalslakt"
+  - "vilka-ar-guds-99-namn"
 essays:
   - "ater-ni-var-for-sig"
 ---

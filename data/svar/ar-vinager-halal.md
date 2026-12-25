@@ -42,6 +42,7 @@ related:
   - "far-muslimer-dricka-alkohol"
   - "vad-ar-halalslakt"
   - "vad-ar-sunna"
+  - "ar-gelatin-haram"
 essays:
   - "kaffet-infor-ratta"
   - "forradshusens-vaktare"

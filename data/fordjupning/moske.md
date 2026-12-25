@@ -5,7 +5,7 @@ description: "Vad en moské är, vad som finns där inne, vem som får komma dit
 seoDescription: "Vad en moské är enligt Koranen och rättsskolorna, minaretens historia, och vad svensk lag säger om böneutrop, bygglov och moskéns ställning."
 blurb: "En källarlokal i Rosengård kan vara en moské. Vilka krav ställer islam på byggnaden?"
 publishedAt: "2026-08-15T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 keywords:
   - "vad är en moské"
   - "moské betydelse ordet masjid"
@@ -30,7 +30,7 @@ faq:
   - q: "Vem äger och styr en svensk moské?"
     a: "En lokal förening eller stiftelse. Medlemmarna väljer styrelse och utser imam. Staten godkänner varken moskéer eller imamer."
   - q: "Är böneutrop olagligt i Sverige?"
-    a: "Nej, men det kräver tillstånd av polisen enligt ordningslagen. Fittja fick det första 2013, Karlskrona följde 2017 och Växjö 2018. Tillstånden har gällt ett utrop i veckan, till fredagsbönen, och getts för ett år i taget."
+    a: "Nej, men den som vill sända ut det i högtalare utomhus behöver tillstånd av polisen. Fittja fick det första 2013, och Karlskrona och Växjö fick sina i maj 2018. Tillstånden har gällt ett utrop i veckan, till fredagsbönen."
 sources:
   - name: "islam.se: Moskéer och böneplatser i Sverige (sammanställning, 27 juni 2026)"
     url: "https://islam.se/moskeer/"
@@ -53,6 +53,16 @@ sources:
   - name: "SOU 2009:52, Staten och imamerna"
   - name: "Ordningslag (1993:1617)"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/ordningslag-19931617_sfs-1993-1617/"
+  - name: "Växjö kommun, Allmänna lokala ordningsföreskrifter (2024)"
+    url: "https://www.vaxjo.se/download/18.313cf36515d1bde9ee3225f3/1726840385997/Allm%C3%A4nna%20lokala%20ordningsf%C3%B6reskrifter%20f%C3%B6r%20V%C3%A4xj%C3%B6%20kommun.pdf"
+  - name: "Botkyrka kommun, Allmänna lokala ordningsföreskrifter (2025)"
+    url: "https://www.botkyrka.se/download/18.64f428a2196867af55611dd/1746026145751/Allm%C3%A4nna%20lokala%20ordningsf%C3%B6reskrifter%20f%C3%B6r%20Botkyrka%20kommun.PDF"
+  - name: "SVT Nyheter Blekinge: Ja till böneutrop i Karlskrona (18 maj 2018)"
+    url: "https://www.svt.se/nyheter/lokalt/blekinge/ja-till-boneutrop-i-karlskrona"
+  - name: "SVT Nyheter Småland: Böneutrop i Växjö fortsätter i två år till (2 juni 2021)"
+    url: "https://www.svt.se/nyheter/lokalt/smaland/boneutrop-i-vaxjo-fortsatter-i-tva-ar-till"
+  - name: "Växjö stift: Vad säger biskopen om böneutrop? (2018)"
+    url: "https://www.svenskakyrkan.se/vaxjostift/vad-sager-biskopen-om-boneutrop"
   - name: "Kammarrätten i Göteborg om böneutrop i Växjö (24 april 2019)"
     url: "https://www.domstol.se/nyheter/2019/04/polisens-beslut-att-under-begransad-tid-tilllata-boneutrop-star-fast/"
   - name: "MÖD 2002:3, klockringning från S:t Nikolai kyrka i Halmstad"
@@ -74,6 +84,8 @@ related:
   - "vad-ar-kaba"
   - "vad-var-hijra"
   - "islams-symboler"
+  - "nar-ar-fredagsbonen"
+  - "ar-boneutrop-tillatet-i-sverige"
 imageAlt: "En källartrappa på baksidan av ett hyreshus, kantad av blöta skor på varje trappsteg. Ett cykelbud i gul jacka med leveransväska på ryggen står på ett ben i strumplästen och drar av sig den andra skon, och genom den öppna dörren längst ned syns män som samlas i ett upplyst rum."
 imageCaption: "Trappan ned till en källarmoské. Sveriges Radio uppskattade 2005 antalet källarmoskéer i landet till omkring 120."
 essays:
@@ -164,7 +176,7 @@ data:
 
 ## Böneutrop och bygglov
 
-Böneutropet, *adhan*, hörs i varje moské före bönen.[^31] Att ropa ut det i högtalare utomhus är tillåtet i Sverige men kräver tillstånd av polisen, eftersom det enligt ordningslagen räknas som en allmän sammankomst på offentlig plats.[^32] Fittja fick [det första tillståndet](/rosten-over-taken/) 2013, för ett utrop i veckan på högst tre minuter. Karlskrona följde 2017 och Växjö 2018. Tillstånden har getts för ett år i taget.[^33] Beslutet i Växjö överklagades, men kammarrätten ansåg att tre minuter och fyrtiofem sekunder på fredagarna var en rimlig avvägning.[^34] Kyrkklockor kräver inget tillstånd, men ringningen kan begränsas i efterhand om den stör grannarna.[^35] Riksdagsledamöter har flera gånger motionerat om ett förbud mot böneutrop, men i december 2026 finns ingen sådan lag.
+Böneutropet, *adhan*, hörs i varje moské före bönen.[^31] Att sända ut det i högtalare utomhus är [tillåtet i Sverige](/svar/ar-boneutrop-tillatet-i-sverige/) men kräver tillstånd av polisen. Ordningslagen låter kommunerna meddela egna ordningsföreskrifter, och i till exempel Växjö och Botkyrka får ingen vända sig till folk på offentlig plats genom högtalare utan polisens tillstånd. När polisen prövar en ansökan ska den bara ta hänsyn till trafiken, ordningen och säkerheten.[^32] Fittja fick [det första tillståndet](/rosten-over-taken/) 2013, för ett utrop i veckan på högst tre minuter. Karlskrona började i november 2017 utan tillstånd och fick göra uppehåll tills polisen sade ja i maj 2018. Samma månad fick Växjö tillstånd för ett år, och 2021 förlängdes det med två år.[^33] Det första beslutet i Växjö överklagades, men kammarrätten ansåg 2019 att tre minuter och fyrtiofem sekunder på fredagarna var en rimlig avvägning.[^34] Kyrkklockor kräver inget tillstånd, men ringningen kan begränsas i efterhand om den stör grannarna.[^35] Riksdagsledamöter har flera gånger motionerat om ett förbud mot böneutrop, men i december 2026 finns ingen sådan lag.
 
 En moské behöver bygglov precis som andra hus. Kommunen prövar byggnaden och platsen, inte vad som predikas där. I Karlstad tog det lång tid. Detaljplanen antogs 2017, och först i februari 2026 fick den muslimska föreningen bygglov för ett hus som är lägre än det planerade och saknar minaret.[^36]
 
@@ -223,8 +235,8 @@ Församlingar kan söka statsbidrag för att skydda sig. Hösten 2023 föreslog 
 [^29]: Sorgenfrei, kapitel 11.
 [^30]: Uppgiften från Sveriges Radios Ekot återges i Lista över moskéer i Sverige, svenskspråkiga Wikipedia. Antalet församlingar nämns i interpellation 2023/24:500.
 [^31]: Hanafiter och shafiiter rekommenderar böneutropet, medan Ahmad ibn Hanbal ansåg att någon i varje församling måste ropa ut det. Al-Nawawi, al-Majmuʿ sharh al-Muhadhdhab 3:90; Ibn Rushd, Bidayat al-mujtahid 1:114. Om Malik går uppgifterna isär.
-[^32]: Ordningslag (1993:1617), 2 kap. 1 § och 4 §.
-[^33]: Sorgenfrei, kapitel 11; Lista över moskéer i Sverige, svenskspråkiga Wikipedia. Om tillstånden har förnyats efter 2025 har inte gått att få bekräftat.
+[^32]: Ordningslag (1993:1617), 3 kap. 8 och 14 §§; Växjö kommuns allmänna lokala ordningsföreskrifter, 9 §; Botkyrka kommuns allmänna lokala ordningsföreskrifter, 10 §.
+[^33]: Sorgenfrei, kapitel 11; SVT Nyheter Blekinge den 18 maj 2018; Växjö stift, Vad säger biskopen om böneutrop? (2018); SVT Nyheter Småland den 2 juni 2021. Några senare beslut om tillstånd har inte gått att hitta.
 [^34]: Kammarrätten i Göteborg, enligt Sveriges Domstolar den 24 april 2019.
 [^35]: Se till exempel Miljööverdomstolens avgörande MÖD 2002:3 om klockorna i S:t Nikolai kyrka i Halmstad.
 [^36]: Karlstads kommun, Rud – moské och samlingslokal, uppdaterad i augusti 2026.

@@ -81,6 +81,7 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "vad-ar-tawhid"
   - "islam-och-polyteism"
+  - "vilka-ar-islams-heliga-platser"
 essays:
   - "kompassnalens-moske"
   - "skogen-ar-inte-min-kyrka"

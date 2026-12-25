@@ -5,7 +5,7 @@ description: "Rovdjur, skaldjur, bedövat kött, löpe i osten och vin i såsen:
 seoDescription: "Halal betyder tillåtet och haram förbjudet. Vilken mat som är vilket, hur djuret ska slaktas, vad lagen säger om bedövning och vad halalmärket betyder."
 blurb: "Vad säger halalmärket på köttförpackningen om hur djuret slaktades?"
 publishedAt: "2026-08-02T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad betyder halal"
   - "halal och haram"
@@ -49,7 +49,7 @@ sources:
     url: "https://sunnah.com/tirmidhi:2801"
   - name: "Ibn Qudama, al-Mughni 9:402–430 (om slakt av judar och kristna, häst, havsdjur och ost)"
   - name: "al-Marghinani, al-Hidaya 4:349–353 (om slaktens utförande, häst och fisk)"
-  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab 8:303 och 9:4–15 (om Guds namn, häst och insekter)"
+  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab 8:303, 9:4–15 och 9:29–30 (om Guds namn, häst, insekter och krabba)"
   - name: "Ibn Rushd, Bidayat al-mujtahid 2:210 (om Guds namn vid slakten)"
   - name: "Ibn Kathir, Tafsir al-Quran al-azim 3:39–40 (till Koranen 5:5)"
   - name: "al-Qurtubi, al-Jami li-ahkam al-Quran 6:294 (om berusande drycker)"
@@ -102,6 +102,10 @@ related:
   - "ar-vinager-halal"
   - "vad-ar-sharia"
   - "eid-al-fitr-och-eid-al-adha"
+  - "ar-mcdonalds-max-och-burger-king-halal"
+  - "ar-svensk-kyckling-halal"
+  - "ar-gelatin-haram"
+  - "far-muslimer-ata-skaldjur"
 essays:
   - "kottet-och-tecknet"
   - "lagen-ingen-skrev"
@@ -122,7 +126,7 @@ En vara är halal så länge varken Koranen eller Muhammed har förbjudit den.[^
 
 **Älg och annat vilt.** Jägaren säger Guds namn när han skjuter. Lever djuret när han kommer fram ska det slaktas på vanligt sätt. Han får också jaga med en dresserad [hund](/svar/far-muslimer-ha-hund/).[^5]
 
-**Fisk och skaldjur.** Trehundra män som Muhammed hade skickat ut led en gång brist på mat och fick en dadel var om dagen. På en strand hittade de ett jättelikt havsdjur. Det var redan dött, men deras ledare lät dem äta, och de levde på köttet i flera veckor. När de reste ett av revbenen kunde en kamel gå under det. Hemma i Medina bad Muhammed att få smaka.[^6] Djur från havet behöver inte slaktas. Hanafiterna tillåter bara fisk, medan de andra tre skolorna också tillåter räkor, musslor och nästan allt annat ur havet.[^7]
+**Fisk och skaldjur.** Trehundra män som Muhammed hade skickat ut led en gång brist på mat och fick en dadel var om dagen. På en strand hittade de ett jättelikt havsdjur. Det var redan dött, men deras ledare lät dem äta, och de levde på köttet i flera veckor. När de reste ett av revbenen kunde en kamel gå under det. Hemma i Medina bad Muhammed att få smaka.[^6] Djur från havet behöver inte slaktas. Hanafiterna tillåter bara fisk, medan de andra tre skolorna också tillåter [räkor, musslor](/svar/far-muslimer-ata-skaldjur/) och nästan allt annat ur havet. Krabba säger de flesta shafiiter ändå nej till.[^7]
 
 ## Slakten
 
@@ -155,11 +159,11 @@ data:
 
 ## Halalslakt i Sverige
 
-Djurskyddslagen kräver att djur som slaktas är bedövade när blodet tappas av, och den gör inget undantag för religiös slakt. Får och fjäderfän bedövas ofta med el. För nötkreatur krävs bultpistol eller något motsvarande.[^15] Eftersom fiqhrådet säger nej till bultpistol tvekar en del muslimer inför svenskt nötkött men inte inför svenskt lamm. Judisk koscherslakt görs på obedövade djur och är helt förbjuden.
+Djurskyddslagen kräver att djur som slaktas är bedövade när blodet tappas av, och den gör inget undantag för religiös slakt. Får bedövas ofta med el, och för nötkreatur krävs bultpistol eller något motsvarande.[^15] Mer än hälften av kycklingarna bedövas med gas, enligt Svensk Fågel.[^19] Eftersom fiqhrådet säger nej till bultpistol tvekar en del muslimer inför svenskt nötkött men inte inför svenskt lamm. Judisk koscherslakt görs på obedövade djur och är helt förbjuden.
 
 Kravet infördes 1937. Tio år tidigare hade ett utskott i riksdagen avrått från att förbjuda den judiska slakten och påpekat att många svenska judar skulle känna att de förlorade en rättighet.[^16] EU:s regler tillåter obedövad slakt av religiösa skäl, men ett land får vara strängare. När delar av Belgien förbjöd obedövad slakt godtogs det av både EU-domstolen och Europadomstolen.[^17]
 
-Halalslakt är ovanlig i Sverige. En student vid Sveriges lantbruksuniversitet kontaktade 122 slakterier, och sex av dem slaktade halal. Ofta var det en muslimsk handlare som köpte djuren och kom till slakteriet för att själv lägga snittet. Sammanlagt rörde det sig om åtminstone 21 000 lamm om året.[^18] De slakterier som är med i Svensk Fågel halalslaktar inte alls, uppger organisationen.[^19] Mycket av halalköttet i svenska butiker är därför troligen importerat.
+Halalslakt är ovanlig i Sverige. En student vid Sveriges lantbruksuniversitet samlade 2019 in uppgifter om 122 slakterier, och sex av dem slaktade halal. Ofta var det en muslimsk handlare som köpte djuren och kom till slakteriet för att själv lägga snittet. Sammanlagt rörde det sig om åtminstone 21 000 lamm om året.[^18] De slakterier som är med i Svensk Fågel halalslaktar inte alls, uppger organisationen.[^19] Mycket av halalköttet i svenska butiker är därför troligen importerat.
 
 ## Vanligt kött från en svensk butik
 
@@ -223,7 +227,7 @@ En skola är inte skyldig att servera halalkött. Diskrimineringsombudsmannen ha
 [^4]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:4; al-Marghinani, *al-Hidaya* 4:352. Abu Hanifas två främsta elever tillät hästkött. Ibn Qudama skriver att Abu Hanifa förbjöd det (*al-Mughni* 9:411).
 [^5]: Sahih al-Bukhari 5478; Islamiska fiqhrådet i Jidda, beslut nr 95 (3/10), 1997.
 [^6]: Sahih Muslim 1935. I en version stannade männen en månad, i en annan två veckor.
-[^7]: al-Marghinani, *al-Hidaya* 4:353; Ibn Qudama, *al-Mughni* 9:425, som undantar grodan.
+[^7]: al-Marghinani, *al-Hidaya* 4:353; Ibn Qudama, *al-Mughni* 9:425, som undantar grodan; om krabban al-Nawawi, *al-Majmu* 9:29–30.
 [^8]: Islamiska fiqhrådet i Jidda (International Islamic Fiqh Academy), beslut nr 95 (3/10), juli 1997.
 [^9]: Sahih al-Bukhari 5498.
 [^10]: al-Marghinani, *al-Hidaya* 4:350.
@@ -248,7 +252,7 @@ En skola är inte skyldig att servera halalkött. Diskrimineringsombudsmannen ha
 [^29]: LPPOM MUI, "Affirming the Halalness of Carmine", om fatwa nr 33 från 2011.
 [^30]: al-Qurtubi, *al-Jami li-ahkam al-Quran* 6:294, som återger al-Mazari. Hanafiterna i Kufa tillät små mängder av andra drycker än druvvin.
 [^31]: Regeringen, pressmeddelande i februari 2025. Kravet gäller inte färdiga produkter som korv och köttbullar.
-[^32]: Jami al-Tirmidhi 2801. Abu Dawud återger en liknande hadith (3776) och underkänner den.
+[^32]: Jami al-Tirmidhi 2801. Abu Dawud återger en liknande hadith (3774) och underkänner den.
 [^33]: Islamiska fiqhrådet i Jidda, beslut nr 23 (11/3), oktober 1986, fråga 21.
 [^34]: DO, "Anmälningarna om skolmaten i Uddevalla utreds inte", 10 oktober 2024.
 [^35]: Upphandlingsmyndigheten, "Halalkött i offentlig upphandling".

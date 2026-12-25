@@ -387,8 +387,8 @@ const customRedirects: [string, string][] = [
 	["/kvinna/abort", "/svar/vad-sager-islam-om-abort/"],
 	["/historia/symboler", "/svar/islams-symboler/"],
 	["/religion/shia", "/svar/sunni-och-shia/"],
-	["/gud/kunskap-om-guds-namn-och-attribut", "/svar/vad-ar-tawhid/"],
-	["/gud/guds-namn", "/svar/vad-ar-tawhid/"],
+	["/gud/kunskap-om-guds-namn-och-attribut", "/svar/vilka-ar-guds-99-namn/"],
+	["/gud/guds-namn", "/svar/vilka-ar-guds-99-namn/"],
 	["/guider/sa-blir-du-muslim", "/svar/hur-blir-man-muslim/"],
 	["/religion/sufism", "/svar/vad-ar-sufism/"],
 	["/kost/rokning", "/svar/far-muslimer-roka/"],
@@ -491,9 +491,7 @@ const customRedirects: [string, string][] = [
 	["/islam/motsager-islam-vetenskap", "/svar/islam-och-big-bang/"],
 	["/religion/skillnader-mellan-religion-och-vetenskap", "/svar/islam-och-big-bang/"],
 	// === 2026-06-20 free redirects (GSC click-leak sweep): legacy URLs answered by an existing page ===
-	// "Guds profeter" (all prophets) → the Muhammad page, which carries the prophethood
-	// answer; repoint if a dedicated profeterna-i-islam page is ever built.
-	["/islam/guds-profeter", "/svar/vem-var-profeten-muhammed/"],
+	["/islam/guds-profeter", "/svar/vilka-profeter-finns-i-islam/"],
 	// "Kristendomens gudssyn" is the comparative half of tawhid vs. trinity, which
 	// islams-gudssyn already addresses.
 	["/religion/kristendomens-gudssyn", "/svar/islams-gudssyn/"],

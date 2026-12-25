@@ -71,6 +71,7 @@ related:
   - "vad-ar-tawhid"
   - "vad-ar-odet-qadar"
   - "islams-gudssyn"
+  - "ayat-al-kursi-pa-svenska"
 essays:
   - "solen-morknar-for-ingen"
   - "skapad-ur-ingenting"

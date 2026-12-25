@@ -3,15 +3,13 @@ title: "Hur ber man i islam? Bönen steg för steg"
 question: "Hur ber man i islam steg för steg?"
 description: "Så ber muslimer: vad man gör före bönen, alla steg i tur och ordning, vad man säger på arabiska och vad orden betyder."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "hur ber man i islam"
   - "bönen steg för steg"
   - "salah"
   - "hur utför man bönen"
   - "böneställningar"
-  - "de fem dagliga bönerna"
-  - "rakat i bön"
   - "muslimsk bön"
 faq:
   - q: "Vad händer om man inte läser al-Fātiha i bönen?"
@@ -68,12 +66,14 @@ related:
   - "tvagning-wudu"
   - "vad-ar-kaba"
   - "vad-ar-koranen"
+  - "hur-manga-ganger-om-dagen-ber-muslimer"
+  - "nar-ar-fredagsbonen"
 essays:
   - "nattbonens-ansikte"
   - "nar-natten-inte-faller"
 ---
 
-**Muslimer ber fem gånger om dygnet, vända mot Kaba i Mecka, och alla fem bönerna går till på samma sätt.** Bönen heter på arabiska *salāt* och är den andra av islams fem pelare. Stående läser man ur Koranen. Sedan bugar man, faller ned med pannan mot marken och sätter sig på knä. En bön tar fem till tio minuter.
+**Muslimer ber fem gånger om dygnet, vända mot Kaba i Mecka, och alla fem bönerna går till på samma sätt.** Bönen heter på arabiska *salāt* och är den andra av islams fem pelare. Stående läser man ur Koranen. Sedan bugar man, faller ned med pannan mot marken och sätter sig på knä. En bön tar bara några minuter.
 
 ## Vad måste man göra innan bönen börjar?
 

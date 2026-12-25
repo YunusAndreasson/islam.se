@@ -113,6 +113,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		lead: "finns-bevis-for-gud",
 		ids: [
 			"vad-ar-tawhid",
+			"vilka-ar-guds-99-namn",
 			"vad-sager-islam-om-livet-efter-doden",
 			"varfor-skapade-gud-manniskan",
 			"finns-bevis-for-gud",
@@ -129,26 +130,37 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		ids: [
 			"vad-ar-koranen",
 			"vad-betyder-al-fatiha",
+			"ayat-al-kursi-pa-svenska",
 			"koranen-och-embryologi",
 			"forsta-uppenbarelsen",
 			"skrev-muhammed-koranen",
 			"vad-ar-sunna",
+			"vilka-profeter-finns-i-islam",
 		],
 	},
 	{
 		slug: "pelarna-och-dyrkan",
 		name: "Dyrkan i praktiken",
 		short: "Dyrkan",
-		intro: "Att bli muslim, rening före bön, moskén och de två högtiderna.",
+		intro: "Att bli muslim, rening och bön, moskén, fastan och högtiderna.",
 		lead: "hur-blir-man-muslim",
 		ids: [
 			"hur-blir-man-muslim",
+			"hur-manga-ganger-om-dagen-ber-muslimer",
 			"tvagning-wudu",
 			"vad-ar-ghusl",
-			"maste-gravida-fasta",
-			"vad-ar-kaba",
+			"nar-ar-fredagsbonen",
 			"vad-ar-en-moske",
+			"vad-bryter-fastan",
+			"vilka-behover-inte-fasta",
+			"maste-gravida-fasta",
+			"hur-mycket-ar-zakat-al-fitr",
+			"vilka-hogtider-firar-muslimer",
 			"eid-al-fitr-och-eid-al-adha",
+			"hur-ber-man-eidbonen",
+			"vad-sager-man-under-ramadan-och-eid",
+			"vad-ar-kaba",
+			"vilka-ar-islams-heliga-platser",
 		],
 	},
 	{
@@ -160,13 +172,22 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		lead: "vad-ar-halalslakt",
 		ids: [
 			"varfor-ater-muslimer-inte-griskott",
+			"ar-gelatin-haram",
 			"vad-ar-halalslakt",
 			"vad-betyder-halal",
+			"ar-mcdonalds-max-och-burger-king-halal",
+			"ar-svensk-kyckling-halal",
+			"far-muslimer-ata-vildsvin",
+			"far-muslimer-ata-skaldjur",
 			"far-muslimer-dricka-alkohol",
 			"ar-vinager-halal",
 			"far-muslimer-roka",
+			"ar-det-haram-att-ta-lan",
+			"far-muslimer-ha-tatueringar",
 			"ar-musik-haram",
 			"far-muslimer-ha-hund",
+			"far-muslimer-fira-jul-och-fodelsedagar",
+			"firar-muslimer-nyar",
 			"vad-betyder-alhamdulillah",
 			"vad-betyder-inshallah",
 			"vad-betyder-mashallah",
@@ -179,29 +200,45 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		slug: "familj-och-samhalle",
 		name: "Familj och samhälle",
 		short: "Familj",
-		intro: "Om äktenskap, kvinnans ställning, klädsel och familjeliv.",
+		intro: "Om äktenskap, kvinnans ställning, klädsel, begravning och muslimer i Sverige.",
 		lead: "aktenskap-i-islam",
 		ids: [
 			"aktenskap-i-islam",
+			"hur-gar-ett-muslimskt-brollop-till",
+			"far-muslimer-gifta-sig-med-kristna",
 			"far-muslimska-man-ha-flera-fruar",
+			"muslimska-namn-som-passar-i-sverige",
 			"islams-syn-pa-kvinnan",
 			"vad-ar-hijab",
+			"skillnad-niqab-burka-hijab",
 			"vad-sager-islam-om-abort",
 			"manlig-omskarelse-i-islam",
 			"vad-sager-islam-om-kvinnlig-omskarelse",
 			"vad-sager-islam-om-hedersmord",
 			"fyra-vittnen-och-valdtakt",
+			"hur-gar-en-muslimsk-begravning-till",
+			"hur-manga-muslimer-i-sverige",
+			"hur-manga-muslimer-finns-i-varlden",
+			"ar-boneutrop-tillatet-i-sverige",
 		],
 	},
 	{
 		slug: "begrepp-och-inriktningar",
 		name: "Begrepp och inriktningar",
 		short: "Begrepp",
-		intro: "Vad betyder sharia, jihad och sufism? Vad skiljer sunni från shia?",
+		intro:
+			"Vad betyder sharia, jihad och sufism? Vad skiljer sunni från shia och islam från islamism?",
 		lead: "vad-ar-jihad",
 		// The kadi, sharia's judge, joined from the trailing »Övriga frågor«, where it stood
 		// alone as the index's last section (2026-11-20).
-		ids: ["vad-ar-sharia", "vad-ar-en-kadi", "vad-ar-jihad", "vad-ar-sufism", "sunni-och-shia"],
+		ids: [
+			"vad-ar-sharia",
+			"vad-ar-en-kadi",
+			"vad-ar-jihad",
+			"skillnad-islam-och-islamism",
+			"vad-ar-sufism",
+			"sunni-och-shia",
+		],
 	},
 	{
 		slug: "islam-och-andra-livsaskadningar",
@@ -356,6 +393,114 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	[
 		"islam-och-polyteism",
 		"Månggudadyrkan är den svåraste synden i islam och förlåts aldrig den som dör utan att ha ångrat sig.",
+	],
+	[
+		"vilka-ar-guds-99-namn",
+		"Bland dem finns den Nåderike, Konungen och Skaparen. 81 av namnen står i Koranen och 18 i hadith.",
+	],
+	[
+		"ayat-al-kursi-pa-svenska",
+		"Det betyder tronversen, och enligt Muhammed är den Koranens största vers.",
+	],
+	["vilka-profeter-finns-i-islam", "Koranen nämner tjugofem vid namn, från Adam till Muhammed."],
+	[
+		"hur-manga-ganger-om-dagen-ber-muslimer",
+		"Fem gånger: i gryningen, mitt på dagen, på eftermiddagen, efter solnedgången och på kvällen.",
+	],
+	["nar-ar-fredagsbonen", "Mitt på dagen varje fredag, när tiden för middagsbönen har börjat."],
+	[
+		"vad-bryter-fastan",
+		"Fastan bryts om man med flit äter, dricker, röker eller har samlag på dagen.",
+	],
+	[
+		"vilka-behover-inte-fasta",
+		"Barn, sjuka, resande och gamla som inte orkar. Den som har mens får inte fasta.",
+	],
+	[
+		"hur-mycket-ar-zakat-al-fitr",
+		"Omkring 100 kronor per person, men beloppet skiljer sig mellan organisationerna.",
+	],
+	[
+		"vilka-hogtider-firar-muslimer",
+		"Två högtider om året: Eid al-Fitr efter ramadan och Eid al-Adha under vallfärden.",
+	],
+	[
+		"hur-ber-man-eidbonen",
+		"Man ber två rakʿa bakom en imam på högtidens morgon, med fler Allāhu akbar än vanligt.",
+	],
+	[
+		"vad-sager-man-under-ramadan-och-eid",
+		"Man säger ramadan mubarak till den som fastar och eid mubarak på högtiden.",
+	],
+	[
+		"vilka-ar-islams-heliga-platser",
+		"De tre heligaste är moskéerna i Mecka, Medina och Jerusalem.",
+	],
+	[
+		"ar-gelatin-haram",
+		"Gelatin från gris är haram, men gelatin från fisk eller halalslaktade nötkreatur är tillåtet.",
+	],
+	[
+		"ar-mcdonalds-max-och-burger-king-halal",
+		"Nej, ingen av de tre kedjorna säger att köttet är halal i Sverige.",
+	],
+	[
+		"ar-svensk-kyckling-halal",
+		"Nej, i regel inte. Halalkyckling har ett halalmärke på förpackningen.",
+	],
+	[
+		"far-muslimer-ata-vildsvin",
+		"Nej, vildsvin är svin. Älg, rådjur och hare får man äta om jakten har gått rätt till.",
+	],
+	["far-muslimer-ata-skaldjur", "Ja, enligt de flesta lärda, men hanafiterna äter bara fisk."],
+	[
+		"ar-det-haram-att-ta-lan",
+		"Att låna är tillåtet, men ränta är haram, både att ta och att betala.",
+	],
+	[
+		"far-muslimer-ha-tatueringar",
+		"Nej, men den som redan har en tatuering kan ändå bli muslim och ska be som alla andra.",
+	],
+	[
+		"far-muslimer-fira-jul-och-fodelsedagar",
+		"De fyra rättsskolorna säger nej till julfirande. Om födelsedagar är dagens lärda oense.",
+	],
+	[
+		"firar-muslimer-nyar",
+		"Islam har ingen nyårshögtid, men en del muslimer firar nyårsafton ändå.",
+	],
+	[
+		"hur-gar-ett-muslimskt-brollop-till",
+		"Paret ingår ett äktenskapsavtal inför vittnen, och sedan håller man fest.",
+	],
+	[
+		"far-muslimer-gifta-sig-med-kristna",
+		"En muslimsk man får gifta sig med en kristen kvinna, men en muslimsk kvinna bara med en muslim.",
+	],
+	[
+		"muslimska-namn-som-passar-i-sverige",
+		"Sara, Maryam, Leila, Adam, Elias, Noah och trettiofyra till, med betydelse och arabisk skrift.",
+	],
+	[
+		"skillnad-niqab-burka-hijab",
+		"Hijaben täcker håret, niqaben ansiktet utom ögonen och burkan hela kroppen.",
+	],
+	[
+		"hur-gar-en-muslimsk-begravning-till",
+		"Den döde tvättas och sveps i vitt tyg, man ber tillsammans och kroppen läggs i jorden.",
+	],
+	[
+		"hur-manga-muslimer-i-sverige",
+		"Omkring 840 000 år 2020 enligt Pew Research Center, men svenska enkäter ger lägre tal.",
+	],
+	[
+		"hur-manga-muslimer-finns-i-varlden",
+		"Omkring två miljarder, en fjärdedel av världens befolkning.",
+	],
+	["ar-boneutrop-tillatet-i-sverige", "Ja, men i högtalare utomhus krävs tillstånd av polisen."],
+	[
+		"skillnad-islam-och-islamism",
+		"Islam är en religion, och islamism är en politisk riktning som vill att staten ska bygga på den.",
 	],
 ]);
 

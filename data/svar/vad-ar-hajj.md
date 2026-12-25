@@ -56,6 +56,7 @@ related:
   - "vad-ar-kaba"
   - "eid-al-fitr-och-eid-al-adha"
   - "trosbekannelsen-shahada"
+  - "vilka-ar-islams-heliga-platser"
 essays:
   - "silvertarnans-hijra"
   - "kompassnalens-moske"

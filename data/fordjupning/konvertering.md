@@ -5,7 +5,7 @@ description: "Den som vill bli muslim uttalar trosbekännelsen och menar den. De
 seoDescription: "Vad krävs för att bli muslim? Shahadan, rättsskolornas villkor, svensk rätt och praxis, och den svåra frågan om rätten att lämna islam."
 blurb: "Vad krävs för att bli muslim, och vad händer med familjen och äktenskapet?"
 publishedAt: "2026-08-18T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-24T00:00:00Z"
 keywords:
   - "konvertera till islam"
   - "bli muslim i Sverige"
@@ -43,7 +43,7 @@ sources:
   - name: "Sahih al-Bukhari nr 1395, 2620, 3017 och 3435; Sahih Muslim nr 96, 121, 1748 och 2139"
   - name: "Sunan Abi Dawud nr 355 och Sunan al-Tirmidhi nr 302"
   - name: "Malik ibn Anas, al-Muwatta, kitab al-nikah (om Umm Hakim) och kitab al-talaq (om hustrun som blir muslim före sin man)"
-  - name: "Ibn Qudama, al-Mughni 1:64, 1:152, 7:169, 9:3–8 och 9:23"
+  - name: "Ibn Qudama, al-Mughni 1:64, 1:152, 7:151–154, 7:169, 9:3–8 och 9:23"
   - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab 2:171, 3:328 och 7:16"
   - name: "al-Nawawi, al-Minhaj sharh Sahih Muslim 1:149, 2:107 och 12:88"
   - name: "Ibn al-Qayyim al-Jawziyya, Zad al-maad 5:121–125"
@@ -75,6 +75,8 @@ related:
   - "tro-och-handling-i-islam"
   - "vad-ar-ghusl"
   - "aktenskap-i-islam"
+  - "muslimska-namn-som-passar-i-sverige"
+  - "far-muslimer-gifta-sig-med-kristna"
 imageAlt: "En ung kvinna med fräknar ser sig i hallspegeln medan hon fäster en grön hijab, med en knappnål mellan läpparna. En äldre kvinna i svart rättar till tyget vid hennes kind. På hyllan under spegeln ligger nycklar, en cykelhjälm och ett par stickade vantar."
 essays:
   - "strindbergs-enda-steg"
@@ -115,7 +117,7 @@ Man ska alltså säga nej till kravet men fortsätta att ta hand om dem. Asma, s
 
 ## Äktenskapet
 
-Blir båda makarna muslimer fortsätter äktenskapet utan ny vigsel, och detsamma gäller om mannen blir muslim och hustrun är judinna eller kristen.[^20] Svårare är det när bara hustrun blir muslim, eftersom en muslimsk kvinna enligt de fyra rättsskolorna inte får vara gift med en man av annan tro.[^21] De flesta lärda ger då mannen ungefär tre månader, lika lång tid som en skild kvinna måste vänta innan hon får gifta om sig. Blir han muslim inom den tiden är de fortfarande gifta, och annars är äktenskapet upplöst.[^22] När Mecka intogs år 630 blev Umm Hakim muslim, medan hennes man Ikrima flydde till Jemen. Hon reste efter honom och övertalade honom att också bli muslim, och de förblev gifta.[^23]
+Blir båda makarna muslimer fortsätter äktenskapet utan ny vigsel, och detsamma gäller om mannen blir muslim och hustrun är judinna eller kristen.[^20] Svårare är det när bara hustrun blir muslim, eftersom en muslimsk kvinna enligt de fyra rättsskolorna inte får vara gift med en man av annan tro.[^21] Har de redan levt ihop ger de flesta lärda mannen ungefär tre månader, lika lång tid som en skild kvinna måste vänta innan hon får gifta om sig. Blir han muslim inom den tiden är de fortfarande gifta, och annars är äktenskapet upplöst. Har de ännu inte levt ihop finns ingen väntetid, och då är äktenskapet enligt shafiiter och hanbaliter slut genast.[^22] När Mecka intogs år 630 blev Umm Hakim muslim, medan hennes man Ikrima flydde till Jemen. Hon reste efter honom och övertalade honom att också bli muslim, och de förblev gifta.[^23]
 
 Ibn al-Qayyim, som levde i Damaskus på 1300-talet, ansåg att hustrun får vänta längre än så om hon vill. Efter väntetiden är hon fri att gifta om sig. Har hon inte gjort det när mannen blir muslim är de gifta som förut.[^24]
 
@@ -164,7 +166,7 @@ Den som vill komma tillbaka till islam säger trosbekännelsen igen.
 [^19]: Sahih al-Bukhari nr 2620, från Asma bint Abi Bakr.
 [^20]: Ibn al-Qayyim, *Zad al-maad* 5:122; Ibn Qudama, *al-Mughni* 7:169.
 [^21]: Koranen, al-Mumtahana 60:10; Ibn Qudama, *al-Mughni* 7:169.
-[^22]: Malik, *al-Muwatta*, kitab al-talaq. Ibn Rushd räknar i *Bidayat al-mujtahid* 3:72 även Abu Hanifa och al-Shafii till dem som utgår från väntetiden.
+[^22]: Malik, *al-Muwatta*, kitab al-talaq. Ibn Rushd räknar i *Bidayat al-mujtahid* 3:72 även Abu Hanifa och al-Shafii till dem som utgår från väntetiden. Om dem som ännu inte har levt ihop, se Ibn Qudama, *al-Mughni* 7:151 och 7:154.
 [^23]: Malik, *al-Muwatta*, kitab al-nikah, från Ibn Shihab.
 [^24]: Ibn al-Qayyim, *Zad al-maad* 5:125.
 [^25]: 4 § lagen (1998:1593) om trossamfund.

@@ -57,6 +57,7 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "vad-betyder-alhamdulillah"
   - "vad-betyder-bismillah"
+  - "ayat-al-kursi-pa-svenska"
 essays:
   - "sjalens-infargning"
 ---

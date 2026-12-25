@@ -42,6 +42,9 @@ related:
   - "trosbekannelsen-shahada"
   - "vad-ar-ghusl"
   - "sa-ber-man-steg-for-steg"
+  - "muslimska-namn-som-passar-i-sverige"
+  - "far-muslimer-gifta-sig-med-kristna"
+  - "far-muslimer-ha-tatueringar"
 essays:
   - "vid-samma-bord"
   - "guds-vagar"
