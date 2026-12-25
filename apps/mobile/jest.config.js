@@ -10,6 +10,9 @@ module.exports = {
   // Reanimated's own Jest support (its resolver + setUpTests), in place of a hand-written
   // mock of the library. See jest.resolver.js and jest.setup-after-env.js.
   resolver: '<rootDir>/jest.resolver.js',
+  // site-parity.test.ts runs the site's own code, which asks for adhan from apps/web. CI installs
+  // the app's packages alone, so what is not found there is looked for here.
+  modulePaths: ['<rootDir>/node_modules'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup-after-env.js'],
   // fast-check 5 and its pure-rand 8 ship ESM only, and Jest 30 loads require(esm) only
   // under --experimental-vm-modules: let Babel compile them like the preset's own list.

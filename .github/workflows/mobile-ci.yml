@@ -9,9 +9,9 @@ name: Mobile CI
 on:
   push:
     branches: [master]
-    paths: ['apps/mobile/**', '.github/workflows/mobile-ci.yml']
+    paths: ['apps/mobile/**', 'apps/web/src/lib/bonetider/**', '.github/workflows/mobile-ci.yml']
   pull_request:
-    paths: ['apps/mobile/**', '.github/workflows/mobile-ci.yml']
+    paths: ['apps/mobile/**', 'apps/web/src/lib/bonetider/**', '.github/workflows/mobile-ci.yml']
   workflow_dispatch:
 
 permissions:
