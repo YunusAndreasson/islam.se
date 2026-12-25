@@ -25,9 +25,9 @@ it('names the next prayer, or for Fajr its end, in the words of the widget', () 
 });
 
 it('skips a slot without a time, and follows ʿIshāʾ past midnight in the far north', () => {
-  const winter = follows(KIRUNA, 2027, 1, 8, 'dhuhr');
-  expect(winter.day.asr.getTime()).toBeNaN();
-  expect(winter.line).toBe(`därefter Maghrib ${formatTime(winter.day.maghrib)}`);
+  const days = [7, 8, 9].map((d) => computePrayerTimes(KIRUNA, new Date(2027, 0, d, 12), DEFAULT_SETTINGS)) as Days;
+  days[1].asr = new Date(NaN);
+  expect(whatFollows('dhuhr', days[1].dhuhr, days)).toBe(`därefter Maghrib ${formatTime(days[1].maghrib)}`);
   const summer = follows(KIRUNA, 2026, 6, 15, 'maghrib');
   expect(summer.line).toBe(`därefter ʿIshāʾ ${formatTime(summer.day.isha)}`);
 });

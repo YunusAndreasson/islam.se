@@ -21,6 +21,7 @@ import {
   type PrayerSlotKey,
 } from './settings/types';
 import { isValidLatLng } from './coordinates';
+import { solarParams } from './solar/sun';
 import { getDisplayZone } from './zone-time';
 
 export type LatLng = Pick<Coordinates, 'latitude' | 'longitude'>;
@@ -107,7 +108,59 @@ export function computePrayerTimes(
     : new Coordinates(Number.NaN, Number.NaN);
   const params = buildParams(settings, c);
   if (!valid) params.polarCircleResolution = PolarCircleResolution.Unresolved;
-  return enforceChronologicalOrder(new PrayerTimes(c, date, params));
+  const times = enforceChronologicalOrder(new PrayerTimes(c, date, params));
+  if (valid) repairAsr(times, coords, date, settings);
+  return times;
+}
+
+/** Below this noon altitude the sun casts no shadow the ʿAṣr rule can measure. */
+const ASR_MIN_NOON_ALT_DEG = 1;
+/** The latitude ʿAṣr is taken from must clear the horizon comfortably at noon. */
+const ASR_SOURCE_NOON_ALT_DEG = 3;
+/** The same step adhan's Aqrab al-Balad resolver walks toward the equator. */
+const ASR_LATITUDE_STEP = 0.5;
+const ASR_MAX_STEPS = 60;
+
+const noonAltitude = (latitude: number, day: Date) =>
+  90 - Math.abs(latitude - (solarParams(day).declRad * 180) / Math.PI);
+
+const asrInOrder = ({ dhuhr, asr, maghrib }: PrayerTimes) => dhuhr < asr && asr < maghrib;
+
+function roundToMinute(ms: number, rounding: PrayerSettings['rounding']): Date {
+  if (rounding === 'none') return new Date(ms);
+  const minutes = ms / 60_000;
+  return new Date((rounding === 'up' ? Math.ceil(minutes) : Math.round(minutes)) * 60_000);
+}
+
+/**
+ * ʿAṣr in the weeks around the polar night, by the rule islam.se uses (the owner's decision,
+ * 2026-12-25; keep this and apps/web/src/lib/bonetider/prayer-times.ts the same).
+ *
+ * With the noon sun within about a degree of the horizon there is no shadow to measure, and the
+ * search either wanders off or lands on a time that means nothing. ʿAṣr is then estimated the way
+ * the polar night already is (Aqrab al-Balad): from the nearest latitude toward the equator where
+ * the noon sun clears the horizon. What is taken over is ʿAṣr's PLACE in that afternoon, as a
+ * fraction of the time from Ẓuhr to Maghrib, so it always falls inside the reader's own.
+ *
+ * A day without a Maghrib is left alone: there is no afternoon to divide.
+ */
+function repairAsr(times: PrayerTimes, coords: LatLng, day: Date, settings: PrayerSettings): void {
+  const dhuhr = times.dhuhr.getTime();
+  const maghrib = times.maghrib.getTime();
+  if (!(dhuhr < maghrib)) return;
+  if (asrInOrder(times) && noonAltitude(coords.latitude, day) >= ASR_MIN_NOON_ALT_DEG) return;
+  const toward = coords.latitude >= 0 ? -1 : 1;
+  for (let step = 1; step <= ASR_MAX_STEPS; step++) {
+    const latitude = coords.latitude + toward * step * ASR_LATITUDE_STEP;
+    if (noonAltitude(latitude, day) < ASR_SOURCE_NOON_ALT_DEG) continue;
+    const source = new Coordinates(latitude, coords.longitude);
+    const ref = new PrayerTimes(source, day, buildParams(settings, source));
+    if (!asrInOrder(ref)) continue;
+    const fraction =
+      (ref.asr.getTime() - ref.dhuhr.getTime()) / (ref.maghrib.getTime() - ref.dhuhr.getTime());
+    times.asr = roundToMinute(dhuhr + fraction * (maghrib - dhuhr), settings.rounding);
+    return;
+  }
 }
 
 /**
@@ -175,7 +228,8 @@ export function computeLineTimes(coords: LatLng, date: Date, settings: PrayerSet
  *
  * ʿAṣr's upper bound is Maghrib, falling back to ʿIshāʾ when the day has no computable sunset.
  * With neither there is no night for ʿAṣr to precede, nothing to bound the search, and the
- * honest answer is the same gap the polar slots already show.
+ * honest answer is the same gap the polar slots already show. Where the day has a Maghrib, the
+ * schedule then fills an ʿAṣr left out here by estimate (see repairAsr); the map's lines do not.
  */
 function enforceChronologicalOrder(times: PrayerTimes): PrayerTimes {
   const blank = (key: PrayerSlotKey): number => {

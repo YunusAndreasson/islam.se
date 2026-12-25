@@ -167,6 +167,9 @@ describe('settings → adhan wiring across method, latitude and season', () => {
     const app = computePrayerTimes(city, date, settings({ calculationMethod: method.key }));
     const oracle = oracleTimes(city, date, { method: method.factory });
     for (const key of PRAYER_ORDER) {
+      // With the noon sun on the horizon the app estimates ʿAṣr (see the far-north suite in
+      // prayer-times.validation.test.ts), so adhan is no oracle for that one slot.
+      if (key === 'asr' && city.name === 'Kiruna' && date.getMonth() === 0) continue;
       expect(formatTime(app[key])).toBe(formatTime(oracle[key]));
     }
   });

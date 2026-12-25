@@ -72,11 +72,7 @@ describe('computePrayerTimes — chronological order never inverts (Kiruna polar
 
   it("does not show 'Aṣr before its own Ẓuhr (the exact regression: Kiruna, 9 Jan 2026)", () => {
     const times = computePrayerTimes(KIRUNA, new Date(2026, 0, 9, 12, 0, 0), DEFAULT_SETTINGS);
-    const dhuhrAt = times.dhuhr.getTime();
-    const asrAt = times.asr.getTime();
-    // Either 'Aṣr was invalidated (honest gap) or it truly falls at/after Ẓuhr — never both
-    // real AND earlier, which is what shipped before this guard.
-    expect(Number.isNaN(asrAt) || asrAt >= dhuhrAt).toBe(true);
+    expect(times.asr.getTime()).toBeGreaterThan(times.dhuhr.getTime());
   });
 
   it('keeps every slot that IS shown in non-decreasing chronological order, across a full polar-season sweep', () => {
@@ -117,7 +113,8 @@ describe('computePrayerTimes — an unplaceable slot only ever invalidates ITSEL
     // with two empty evening rows. On a Kiruna day with barely two hours of sun those are the
     // two times a reader most needs, and they were correct all along.
     const times = computePrayerTimes(KIRUNA, new Date(2026, 0, 9, 12, 0, 0), HANAFI);
-    expect(formatTime(times.asr)).toBe('–');
+    // The ʿAṣr shown in its place is the estimate, inside the day's own afternoon.
+    expect(formatTime(times.asr)).toMatch(hhmm);
     expect(formatTime(times.maghrib)).toMatch(hhmm);
     expect(formatTime(times.isha)).toMatch(hhmm);
   });
@@ -240,6 +237,38 @@ describe('computePrayerTimes — an unplaceable slot only ever invalidates ITSEL
       }
     }
     expect(unbounded).toEqual([]);
+  });
+});
+
+// The owner's decision, 2026-12-25: the app and islam.se show the same ʿAṣr. Before it, the app
+// printed a gap or a wandering time on days when the site printed an estimate.
+describe('computePrayerTimes — ʿAṣr around the polar night', () => {
+  const KIRUNA = { name: 'Kiruna', latitude: 67.85572, longitude: 20.22513 };
+  const NORTH = [
+    KIRUNA,
+    { name: 'Gällivare', latitude: 67.13387, longitude: 20.65282 },
+    { name: 'Karesuando', latitude: 68.4406, longitude: 22.48 },
+    { name: 'Luleå', latitude: 65.58415, longitude: 22.15465 },
+  ];
+
+  it.each(['shafi', 'hanafi'] as const)('falls inside the afternoon every day of a year (%s)', (madhab) => {
+    const wrong: string[] = [];
+    for (const place of NORTH) {
+      for (let day = 0; day < 365; day++) {
+        const t = computePrayerTimes(place, new Date(2026, 0, 1 + day, 12), { ...DEFAULT_SETTINGS, madhab });
+        if (!(t.dhuhr < t.asr && t.asr < t.maghrib))
+          wrong.push(`${place.name} day ${day + 1}: ${formatTime(t.dhuhr)} ${formatTime(t.asr)} ${formatTime(t.maghrib)}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('honours the rounding setting', () => {
+    const at = (rounding: 'nearest' | 'up' | 'none') =>
+      computePrayerTimes(KIRUNA, new Date(2026, 0, 9, 12), { ...DEFAULT_SETTINGS, rounding }).asr.getTime();
+    expect(at('nearest') % 60_000).toBe(0);
+    expect(at('up') % 60_000).toBe(0);
+    expect(at('none') % 60_000).not.toBe(0);
   });
 });
 
