@@ -246,7 +246,7 @@ describe('DayPicker', () => {
       <DayPicker dayStart={day(2026, 8, 2)} todayStart={today} hijriOffset={1} onPick={jest.fn()} onClose={jest.fn()} />,
     );
     const current = screen.getByLabelText('1 augusti 2026, i dag');
-    expect(current.props.accessibilityValue.text).toBe('lördag, 17 Ṣafar 1448');
+    expect(current.props.accessibilityValue.text).toBe('lördag, 19 Ṣafar 1448');
     expect(current.props.accessibilityState.selected).toBe(false);
     expect(screen.getByLabelText('2 augusti 2026, i morgon').props.accessibilityState.selected).toBe(true);
   });

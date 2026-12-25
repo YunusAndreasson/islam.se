@@ -1,9 +1,9 @@
-// Hijri (Islamic) date for display. The app already stores a `hijriOffset` setting
-// but never rendered a date — this fills that gap. We use the arithmetic *tabular*
-// Islamic calendar (the deterministic civil calendar, 30-year cycle), which is what
-// the offset is for: tabular dates can sit ±1 day from a local moon-sighting or the
-// Umm al-Qura announcement, so the user nudges `hijriOffset` to match their mosque.
-// Kept UI-free and pure so it's trivially testable and any screen can call it.
+// Hijri (Islamic) date for display: Umm al-Qura, the calendar islam.se follows (the owner's
+// decision, 2026-12-25). The app used the arithmetic *tabular* calendar until then, and the two
+// gave different dates on half the days of a year, ʿĪd al-fiṭr 2027 among them. A month begun
+// by sighting can still differ by a day, and `hijriOffset` is there for the reader to follow
+// their mosque. Kept UI-free and pure so it's trivially testable and any screen can call it.
+import { UMM_AL_QURA_FIRST_YEAR, UMM_AL_QURA_STARTS } from './umm-al-qura';
 import { getDisplayZone } from './zone-time';
 
 export interface HijriDate {
@@ -37,8 +37,11 @@ export function gregorianToJDN(year: number, month: number, day: number): number
   );
 }
 
-/** Tabular Islamic (year, month, day) → JDN. Inverse of {@link jdnToIslamic}. */
+/** Islamic (year, month, day) → JDN. Inverse of {@link jdnToIslamic}. Umm al-Qura where its
+ *  table reaches; the tabular calendar before and after, which meets it to the day at both ends. */
 export function islamicToJDN(year: number, month: number, day: number): number {
+  const start = UMM_AL_QURA_STARTS[(year - UMM_AL_QURA_FIRST_YEAR) * 12 + month - 1];
+  if (start !== undefined) return start + day - 1;
   return (
     day +
     Math.ceil(29.5 * (month - 1)) +
@@ -49,10 +52,10 @@ export function islamicToJDN(year: number, month: number, day: number): number {
   );
 }
 
-/** JDN → tabular Islamic date. Round-trips with {@link islamicToJDN}. */
+/** JDN → Islamic date. Round-trips with {@link islamicToJDN}. */
 export function jdnToIslamic(jdn: number): HijriDate {
-  // The closed-form year estimate can be off by one near a year boundary, and the
-  // 29/30-day months make a "÷29.5" month estimate fail at boundaries (it can yield
+  // The closed-form year estimate can be off by one near a year boundary (the two calendars'
+  // new years are never more than two days apart), and the 29/30-day months make a "÷29.5" month estimate fail at boundaries (it can yield
   // day 0). So: clamp the year against the actual year starts, then linear-scan the
   // twelve months (cheap, exact) for the one containing `jdn`.
   let year = Math.floor((30 * (jdn - ISLAMIC_EPOCH) + 10646) / 10631);
@@ -105,9 +108,9 @@ export function jdnToGregorian(jdn: number): GregorianDate {
 }
 
 /**
- * 29 or 30 — the length of a tabular Hijri month.
+ * 29 or 30 — the length of a Hijri month.
  *
- * ⚠️ The month-13 shortcut does not work here. `islamicToJDN(y, 13, 1)` and
+ * ⚠️ The month-13 shortcut does not work here. Outside the table `islamicToJDN(y, 13, 1)` and
  * `islamicToJDN(y + 1, 1, 1)` are NOT the same day: the first carries `floor((3 + 11y)/30)`
  * and the second `floor((14 + 11y)/30)`, which differ in exactly the eleven leap years of
  * the 30-year cycle. Rolling the year over by hand is what makes Dhū al-ḥijja come out at

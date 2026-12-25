@@ -80,7 +80,7 @@ export const FAQ: readonly {
   {
     question: 'Stämmer det islamiska datumet?',
     answer:
-      'Datumet följer den aritmetiska Hijri-kalendern, som räknas ut i förväg och alltid ger ett bestämt datum. Det kan därför avvika en dag från officiella besked. Stämmer det inte med din lokala kalender kan du ändra Hijri-datum under Inställningar.',
+      'Datumet följer Umm al-Qura, Saudiarabiens officiella kalender, liksom på islam.se. Den räknas ut i förväg och kan därför skilja sig en dag från när månaden börjar i din moské. Då kan du ändra Hijri-datum under Inställningar.',
   },
   {
     question: 'När börjar ramadan och de stora högtiderna?',

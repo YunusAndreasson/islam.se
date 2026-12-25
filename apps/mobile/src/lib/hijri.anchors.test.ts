@@ -9,14 +9,11 @@
 //   • Julian Day Numbers of famous Gregorian dates (pure calendar/astronomy facts).
 //   • The documented civil-epoch JDN (1948440 = 1 Muharram AH 1, Friday epoch).
 //   • The documented 30-year tabular cycle length (10631 days) and leap-year set.
-//   • A modern Gregorian→tabular-Hijri correspondence verifiable with any standard
-//     converter (and cross-checked: tabular 1 Ramaḍān 1420 = 9 Dec 1999, the start of
-//     Ramadan that year).
+//   • Modern Gregorian→Hijri correspondences verifiable with any Umm al-Qura converter.
 //
-// NOTE: these are the *tabular* (arithmetic civil) calendar values. They can sit ±1–2 days
-// from a moon-sighting or Umm al-Qura announcement — that gap is exactly what the app's
-// `hijriOffset` setting exists to absorb. The anchors pin the deterministic arithmetic,
-// not the sighting.
+// NOTE: from 1300 to 1600 AH the dates are Umm al-Qura's, out of a table that has a test of its
+// own (umm-al-qura.test.ts). The epoch and the 30-year cycle below belong to the tabular
+// calendar, which answers for every other year.
 import { describe, expect, it } from '@jest/globals';
 
 import { gregorianToJDN, islamicToJDN, jdnToIslamic, toHijri } from './hijri';
@@ -70,16 +67,16 @@ describe('30-year tabular cycle — pins the leap arithmetic', () => {
   });
 });
 
-describe('modern Gregorian → tabular-Hijri anchors (via the JDN bridge)', () => {
-  // Each expected Hijri triple is the external tabular value; the Gregorian JDN on the left
+describe('modern Gregorian → Umm al-Qura anchors (via the JDN bridge)', () => {
+  // Each expected Hijri triple is the external value; the Gregorian JDN on the left
   // is the external astronomy fact. Asserting jdnToIslamic(externalJDN) === externalHijri
   // means a correlated islamicToJDN/jdnToIslamic error can't hide — the right-hand side
   // never passes through the Gregorian path.
   const anchors: { iso: string; jdn: number; hijri: { year: number; month: number; day: number } }[] = [
-    // 2000-01-01: tabular 1 Ramaḍān 1420 = 9 Dec 1999 ⇒ 1 Jan 2000 = 24 Ramaḍān 1420.
+    // 2000-01-01: 1 Ramaḍān 1420 = 9 Dec 1999 ⇒ 1 Jan 2000 = 24 Ramaḍān 1420.
     { iso: '2000-01-01', jdn: 2451545, hijri: { year: 1420, month: 9, day: 24 } },
-    // 2020-01-01: 5 Jumādā al-ūlā 1441.
-    { iso: '2020-01-01', jdn: 2458850, hijri: { year: 1441, month: 5, day: 5 } },
+    // 2020-01-01: 6 Jumādā al-ūlā 1441.
+    { iso: '2020-01-01', jdn: 2458850, hijri: { year: 1441, month: 5, day: 6 } },
   ];
 
   for (const { iso, jdn, hijri } of anchors) {
@@ -90,7 +87,7 @@ describe('modern Gregorian → tabular-Hijri anchors (via the JDN bridge)', () =
       const m = at(parts, 1, `${iso} (month)`);
       const d = at(parts, 2, `${iso} (day)`);
       expect(gregorianToJDN(y, m, d)).toBe(jdn);
-      // …and that JDN converts to the external tabular Hijri date.
+      // …and that JDN converts to the external Hijri date.
       expect(jdnToIslamic(jdn)).toEqual(hijri);
       // And the full public path agrees end-to-end.
       expect(toHijri(new Date(y, m - 1, d))).toEqual(hijri);

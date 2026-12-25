@@ -233,7 +233,7 @@ describe('moonNotes — the drift between the calendar and the sky', () => {
 
   it('speaks up — with the door to the setting — once the gap is visible to the eye', () => {
     // Two days is where a reader can check it themselves: a plainly full moon on the 12th or
-    // the 17th. Below that the tabular calendar is simply doing what a tabular calendar does.
+    // the 17th. Below that the calendar is simply doing what a calendar does.
     const drifted = moonNotes({ ...base, fullMoonHijriDay: 17 }).find((n) => n.action === 'hijriOffset');
     expect(drifted).toBeDefined();
     expect(drifted?.text).toBe(

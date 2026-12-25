@@ -157,7 +157,7 @@ describe('Månen', () => {
     // state before the first reading — which only sky mode has. It must NOT say "kalibrera"
     // there: that asks the reader to fix something that has not gone wrong yet.
     await waitFor(() => expect(screen.getByText('Söker riktning…')).toBeTruthy());
-    // 18 February 2026 is 1 Ramaḍān 1447 in the tabular calendar — and the sky says the
+    // 18 February 2026 is 1 Ramaḍān 1447 in the calendar — and the sky says the
     // crescent is barely a day old, which is the agreement the whole screen is built to show.
     // Month and year share one line now — the year is a nested Text inside the month's, so
     // the match is on the composed string rather than on two separate nodes.
@@ -274,12 +274,12 @@ describe('Månen', () => {
   });
 
   it('shows the crescent before the advice to adjust the Hijri date', async () => {
-    // 9 March 2027 for a reader who follows a mosque one day behind: 29 Ramaḍān, and the full
+    // 9 March 2027 for a reader who follows a mosque two days behind: 28 Ramaḍān, and the full
     // moon by that date is far enough off for the calendar row to be there as well.
     jest.setSystemTime(Date.UTC(2027, 2, 9, 12));
-    await AsyncStorage.setItem('prayerSettings:v1', JSON.stringify({ hijriOffset: -1 }));
+    await AsyncStorage.setItem('prayerSettings:v1', JSON.stringify({ hijriOffset: -2 }));
     await renderSettled(withProviders(<Manen />));
-    await waitFor(() => expect(screen.getByText(/29 Ramaḍān/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/28 Ramaḍān/)).toBeTruthy());
     expect(screen.getByText(/^Nymånen bör synas 9 mars · bäst 18:24/)).toBeTruthy();
     expect(screen.queryByText(/Justera Hijri-datum/)).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Månens detaljer' }));

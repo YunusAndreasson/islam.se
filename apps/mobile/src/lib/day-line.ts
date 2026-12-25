@@ -6,7 +6,7 @@
 // hour, tomorrow's name can still decide a fast, and today's name is the date in words.
 //
 // WHAT IT WILL NOT SAY. That a month begins, that anything must or must not be done, or
-// »i morgon ʿĪd«: that day is the mosque's to announce. The names come from the arithmetic
+// »i morgon ʿĪd«: that day is the mosque's to announce. The names come from the computed
 // calendar and move with the reader's own offset, like the Hijri date they stand beside.
 import { toHijri } from '@/lib/hijri';
 import { type HilalWatch, hilalWatch } from '@/lib/moon/hilal-watch';

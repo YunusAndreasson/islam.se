@@ -78,11 +78,11 @@ export interface MoonNotesInput {
    *  will not be seen: see lib/weather/hilal-sky. */
   hilalSky?: string;
   eclipse: EclipseNote | null;
-  /** Which day of the arithmetic Hijri month the next full moon falls on. The white days are
+  /** Which day of the calendar's Hijri month the next full moon falls on. The white days are
    *  13–15, named for that full moon, so this is the one place the calendar and the sky can
    *  be compared by anyone who steps outside and looks up. */
   fullMoonHijriDay: number | null;
-  /** The arithmetic Hijri month (1-based), for the notes that belong to a whole month. */
+  /** The calendar's Hijri month (1-based), for the notes that belong to a whole month. */
   hijriMonth: number;
   time: (d: Date) => string;
   date: (d: Date) => string;
@@ -100,9 +100,9 @@ function sentence(text: string): string {
 
 const capitalised = (text: string): string => text[0]!.toUpperCase() + text.slice(1);
 
-/** How far the arithmetic calendar may sit from the sky before it is worth mentioning. One
- *  day is ordinary and expected — the tabular calendar is an average, and a sighting is a
- *  particular evening. Two is worth a sentence, because at two the reader looking at a full
+/** How far the date may sit from the sky before it is worth mentioning. One day is ordinary and
+ *  expected: Umm al-Qura is worked out for Mecca, and puts the full moon on the 13th, 14th or
+ *  15th. So it takes the reader's own adjustment to get here. Two is worth a sentence, because at two the reader looking at a full
  *  moon on the 12th or the 17th can see it for themselves. */
 const DRIFT_THRESHOLD = 2;
 /** The day the full moon belongs to: the middle of the three white days. */

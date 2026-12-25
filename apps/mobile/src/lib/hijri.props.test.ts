@@ -1,4 +1,4 @@
-// Property-based tests for the tabular Hijri arithmetic. hijri.test.ts sweeps 20k days
+// Property-based tests for the Hijri arithmetic, across the table and both its ends. hijri.test.ts sweeps 20k days
 // from 2000 for the day-0 boundary; this fuzzes an 800-year JDN range where the closed-form
 // year estimate (30·(jdn−epoch)+10646)/10631 is most likely to land off-by-one, and pins
 // the inverse pair as exact inverses across that whole span.
@@ -95,7 +95,7 @@ describe('hijriMonthLength — the ring can only ever have 29 or 30 notches', ()
           expect(length === 29 || length === 30).toBe(true);
           total += length;
         }
-        // A tabular Hijri year is 354 days, or 355 in the eleven leap years of the cycle.
+        // A Hijri year is 354 or 355 days; one of Umm al-Qura's, following the sky, can be 353.
         // Rolling the year over by hand in the month-12 branch is the thing this catches:
         // get it wrong and Dhū al-ḥijja is 29 days in a leap year and the total reads 354.
         expect(total).toBe(islamicToJDN(year + 1, 1, 1) - islamicToJDN(year, 1, 1));

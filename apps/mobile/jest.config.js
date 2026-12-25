@@ -57,6 +57,7 @@ module.exports = {
     'src/lib/day-line.ts',
     'src/lib/useAnnouncement.ts',
     'src/lib/hijri.ts',
+    'src/lib/umm-al-qura.ts',
     // The Moon. Every one of these is pure and deterministic — the phase bands, the day
     // marks, the crescent geometry, Odeh's criterion and the sentences built from them —
     // and each is a place a silent miscalculation reaches the reader as a confident claim

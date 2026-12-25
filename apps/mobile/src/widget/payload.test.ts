@@ -272,12 +272,12 @@ describe('the headline every surface shares', () => {
   });
 
   it.each([
-    // Ramaḍān 1448 runs from 8 February to 9 March 2027 in the app's calendar.
+    // Ramaḍān 1448 runs from 8 February to 8 March 2027 in the app's calendar.
     ['the evening before', '2027-02-07T20:00', 0, 'I morgon · Fastan börjar'],
     ['the first afternoon', '2027-02-08T16:00', 0, 'Fastan bryts'],
     ['a midday', '2027-02-10T09:00', 0, undefined],
-    ['the last afternoon', '2027-03-09T16:00', 0, 'Fastan bryts'],
-    ['the last evening', '2027-03-09T20:00', 0, 'I morgon'],
+    ['the last afternoon', '2027-03-08T16:00', 0, 'Fastan bryts'],
+    ['the last evening', '2027-03-08T20:00', 0, 'I morgon'],
     ['the evening before, a day later by the reader’s own adjustment', '2027-02-07T20:00', -1, 'I morgon'],
   ])('names the fast on %s', (_, when, hijriOffset, label) => {
     expect(at(`${when}:00+01:00`, STOCKHOLM, { hijriOffset }).hero?.label).toBe(label);

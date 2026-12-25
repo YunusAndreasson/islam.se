@@ -248,7 +248,7 @@ export default function Manen() {
     const riseSet = moonRiseSet(coords, new Date(dayStart), zoneDayLength(dayStart));
     const phases = nextPhases(new Date(dayStart));
 
-    // Which day of the arithmetic month the coming full moon lands on. The white days are
+    // Which day of the calendar's month the coming full moon lands on. The white days are
     // 13–15, so this is the comparison a reader can make by stepping outside.
     const fullMoonHijriDay = phases.full
       ? toHijri(zonePrayerDate(phases.full.getTime()), settings.hijriOffset).day

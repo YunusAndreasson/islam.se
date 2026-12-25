@@ -499,11 +499,11 @@ describe('PrayerDock day navigation', () => {
     // Both printed lines, in printed order (the action is the hint), asserted whole, so a
     // regression names the exact string that changed instead of "expected true".
     expect(screen.getByRole('button', { name: /1448$/ }).props.accessibilityLabel).toBe(
-      'Lördag 1 augusti, 16 Ṣafar 1448',
+      'Lördag 1 augusti, 18 Ṣafar 1448',
     );
     // …and both halves really are on screen, so the label stays a reading of the crown
     // rather than a sentence that drifted away from it.
-    expect(screen.getByText('16 Ṣafar 1448')).toBeTruthy();
+    expect(screen.getByText('18 Ṣafar 1448')).toBeTruthy();
     expect(screen.getByText('Lördag 1 augusti')).toBeTruthy();
   });
 
