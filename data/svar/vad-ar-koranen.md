@@ -3,7 +3,7 @@ title: "Vad är Koranen? Islams heliga skrift förklarad"
 question: "Vad är Koranen?"
 description: "Hur Koranen kom till mellan 610 och 632, hur Zayd ibn Thabit samlade den från palmblad och stenskivor och vad de 114 surorna handlar om."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är koranen"
   - "koranen islam"
@@ -54,6 +54,8 @@ related:
   - "vad-ar-ramadan"
   - "ayat-al-kursi-pa-svenska"
   - "vilka-profeter-finns-i-islam"
+  - "hur-manga-sidor-och-suror-har-koranen"
+  - "koranen-pa-svenska"
 essays:
   - "skelettet-som-holl"
   - "eld-mot-en-rost"
@@ -120,4 +122,4 @@ I alla de fem dagliga bönerna läser man ur Koranen, på arabiska oavsett vilke
 
 För att veta vad en vers innebär i praktiken går man till Muhammeds eget exempel, [*sunna*](/svar/vad-ar-sunna/), och till de lärda som har förklarat texten. Den tryckta boken behandlar man med respekt. De flesta lärda anser att man ska ha tvättat sig som inför bönen innan man rör vid den arabiska texten.
 
-Till svenska har hela Koranen översatts från arabiskan fem gånger, första gången 1843. Mest läst är Mohammed Knut Bernströms översättning från 1998, som också citeras här. Mer om bokens historia finns i fördjupningen om [Koranen](/fordjupning/koranen/).
+Till svenska har hela Koranen översatts från arabiskan minst fem gånger, första gången 1843. Mest använd bland svenska muslimer är troligen Mohammed Knut Bernströms översättning från 1998, som också citeras här. Den går att [läsa gratis på nätet](/svar/koranen-pa-svenska/). Mer om bokens historia finns i fördjupningen om [Koranen](/fordjupning/koranen/).

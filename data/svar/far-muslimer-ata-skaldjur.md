@@ -56,6 +56,8 @@ related:
   - "vad-ar-halalslakt"
   - "far-muslimer-dricka-alkohol"
   - "far-muslimer-ata-vildsvin"
+  - "vad-far-muslimer-inte-ata"
+  - "skillnad-halal-och-kosher"
 essays:
   - "kaffet-infor-ratta"
   - "ater-ni-var-for-sig"
@@ -115,4 +117,4 @@ Gamla arabiska ordböcker kallar räkan en fisk, och därför säger en del hana
 
 ## Varför tror en del att skaldjur är förbjudna för muslimer?
 
-Ett sådant förbud finns i judendomen. Av det som lever i vatten är bara djur med fenor och fjäll tillåtna, enligt Tredje Moseboken (11:9–12). Varken judar eller muslimer äter [griskött](/svar/varfor-ater-muslimer-inte-griskott/), och kanske tror en del att de har samma regler också för skaldjur. Andra kan ha hört det av en hanafit, vars skola bara tillåter fisk.
+Ett sådant förbud finns i judendomen. Av det som lever i vatten är bara djur med fenor och fjäll tillåtna, enligt Tredje Moseboken (11:9–12). [Griskött](/svar/varfor-ater-muslimer-inte-griskott/) är förbjudet både i judendomen och i islam, och kanske tror en del att reglerna är desamma [också för skaldjur](/svar/skillnad-halal-och-kosher/). Andra kan ha hört det av en hanafit, vars skola bara tillåter fisk.

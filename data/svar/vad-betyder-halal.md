@@ -60,6 +60,9 @@ related:
   - "ar-gelatin-haram"
   - "far-muslimer-ata-skaldjur"
   - "ar-det-haram-att-ta-lan"
+  - "vad-far-muslimer-inte-ata"
+  - "ar-snus-haram"
+  - "skillnad-halal-och-kosher"
 essays:
   - "kaffet-infor-ratta"
   - "tid-till-salu"

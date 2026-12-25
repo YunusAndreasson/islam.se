@@ -45,6 +45,7 @@ related:
   - "muslimska-namn-som-passar-i-sverige"
   - "far-muslimer-gifta-sig-med-kristna"
   - "far-muslimer-ha-tatueringar"
+  - "koranen-pa-svenska"
 essays:
   - "vid-samma-bord"
   - "guds-vagar"

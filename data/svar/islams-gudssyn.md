@@ -52,6 +52,8 @@ related:
   - "vad-ar-koranen"
   - "vilka-ar-guds-99-namn"
   - "ayat-al-kursi-pa-svenska"
+  - "dua-for-prov-resa-och-sjukdom"
+  - "likheter-islam-kristendom-judendom"
 essays:
   - "det-tungan-inte-nar"
   - "tigerns-bon"

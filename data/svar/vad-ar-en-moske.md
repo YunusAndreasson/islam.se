@@ -55,6 +55,7 @@ related:
   - "nar-ar-fredagsbonen"
   - "vilka-ar-islams-heliga-platser"
   - "ar-boneutrop-tillatet-i-sverige"
+  - "vad-gor-en-imam"
 essays:
   - "tyst-teologi"
   - "rosten-over-taken"

@@ -61,6 +61,7 @@ related:
   - "vad-ar-sharia"
   - "den-islamiska-guldaldern"
   - "det-muslimska-spanien-al-andalus"
+  - "vad-gor-en-imam"
 essays:
   - "domaren-utan-svard"
   - "bergen-som-vagrade"

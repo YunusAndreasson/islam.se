@@ -24,12 +24,12 @@ about:
 faq:
   - q: "Är kött från svenska butiker halal?"
     a: "Bara en del av det är märkt halal, men många lärda tillåter också annat kött. Koranen 5:5 säger att mat från judar och kristna är tillåten. Muslimer är oense om versen gäller svenska slakterier, där slaktaren kanske inte är troende och där nötkreatur bedövas med bultpistol."
-  - q: "Varför är halalslakt tillåten i Sverige men inte koscherslakt?"
-    a: "Svensk lag kräver att djuret är bedövat när blodet tappas av. Judisk koscherslakt görs på obedövade djur och är därför förbjuden här. Halalslakt är tillåten om djuret har bedövats, och många muslimska lärda godtar det så länge djuret lever när halsen skärs av."
+  - q: "Varför är halalslakt tillåten i Sverige men inte kosherslakt?"
+    a: "Svensk lag kräver att djuret är bedövat när blodet tappas av. Judisk kosherslakt görs på obedövade djur och är därför förbjuden här. Halalslakt är tillåten om djuret har bedövats, och många muslimska lärda godtar det så länge djuret lever när halsen skärs av."
   - q: "Är gelatin och E-nummer halal?"
     a: "Det beror på ingrediensen. Gelatin från rätt slaktade nötkreatur eller fisk är halal, medan de lärda är oense om gelatin från gris. E 120 är rött färgämne av insekter, och också där går meningarna isär. E 471 kan komma från både växter och gris, så där får man fråga tillverkaren."
   - q: "Vad betyder det att något är makruh?"
-    a: "Makruh är det som är ogillat men inte förbjudet. Den som låter bli blir belönad, men den som gör det blir inte straffad. Abu Hanifa och Malik räknade till exempel hästkött dit, medan de flesta andra lärda tillåter det."
+    a: "Makruh är det som är ogillat men inte förbjudet. Den som låter bli blir belönad, men den som gör det blir inte straffad. Många malikiter räknar till exempel kött från rovdjur dit, medan de flesta andra lärda förbjuder det."
   - q: "Måste Guds namn uttalas över varje djur?"
     a: "Hanafiter, malikiter och hanbaliter kräver det, men köttet är tillåtet om slaktaren bara glömde. Shafiiterna ser orden som rekommenderade. När fjäderfä slaktas med maskin räcker det enligt Islamiska fiqhrådet i Jidda att Guds namn sägs en gång för en serie utan avbrott."
 sources:
@@ -50,7 +50,7 @@ sources:
   - name: "Ibn Qudama, al-Mughni 9:402–430 (om slakt av judar och kristna, häst, havsdjur och ost)"
   - name: "al-Marghinani, al-Hidaya 4:349–353 (om slaktens utförande, häst och fisk)"
   - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab 8:303, 9:4–15 och 9:29–30 (om Guds namn, häst, insekter och krabba)"
-  - name: "Ibn Rushd, Bidayat al-mujtahid 2:210 (om Guds namn vid slakten)"
+  - name: "Ibn Rushd, Bidayat al-mujtahid 2:210 (om Guds namn vid slakten) och 3:20–22 (om rovdjur och hästkött)"
   - name: "Ibn Kathir, Tafsir al-Quran al-azim 3:39–40 (till Koranen 5:5)"
   - name: "al-Qurtubi, al-Jami li-ahkam al-Quran 6:294 (om berusande drycker)"
   - name: "Ibn Taymiyya, Majmu al-fatawa 21:535 och 35:240"
@@ -106,6 +106,8 @@ related:
   - "ar-svensk-kyckling-halal"
   - "ar-gelatin-haram"
   - "far-muslimer-ata-skaldjur"
+  - "vad-far-muslimer-inte-ata"
+  - "skillnad-halal-och-kosher"
 essays:
   - "kottet-och-tecknet"
   - "lagen-ingen-skrev"
@@ -122,7 +124,7 @@ En vara är halal så länge varken Koranen eller Muhammed har förbjudit den.[^
 
 **Rovdjur och rovfåglar.** Muhammed förbjöd köttet av rovdjur med huggtänder och av fåglar som jagar med klorna.[^3]
 
-**Hästkött.** Rökt hästkött säljs i Sverige som smörgåspålägg. De flesta lärda säger att det får ätas, eftersom Muhammed tillät hästkött i Khaybar. Abu Hanifa och Malik ogillade det.[^4]
+**Hästkött.** Rökt hästkött säljs i Sverige som smörgåspålägg. De flesta lärda säger att det får ätas, eftersom Muhammed tillät hästkött i Khaybar. Abu Hanifa och Malik sade nej, men uppgifterna går isär om de förbjöd köttet eller bara avrådde från det.[^4]
 
 **Älg och annat vilt.** Jägaren säger Guds namn när han skjuter. Lever djuret när han kommer fram ska det slaktas på vanligt sätt. Han får också jaga med en dresserad [hund](/svar/far-muslimer-ha-hund/).[^5]
 
@@ -159,7 +161,7 @@ data:
 
 ## Halalslakt i Sverige
 
-Djurskyddslagen kräver att djur som slaktas är bedövade när blodet tappas av, och den gör inget undantag för religiös slakt. Får bedövas ofta med el, och för nötkreatur krävs bultpistol eller något motsvarande.[^15] Mer än hälften av kycklingarna bedövas med gas, enligt Svensk Fågel.[^19] Eftersom fiqhrådet säger nej till bultpistol tvekar en del muslimer inför svenskt nötkött men inte inför svenskt lamm. Judisk koscherslakt görs på obedövade djur och är helt förbjuden.
+Djurskyddslagen kräver att djur som slaktas är bedövade när blodet tappas av, och den gör inget undantag för religiös slakt. Får bedövas ofta med el, och för nötkreatur krävs bultpistol eller något motsvarande.[^15] Mer än hälften av kycklingarna bedövas med gas, enligt Svensk Fågel.[^19] Eftersom fiqhrådet säger nej till bultpistol tvekar en del muslimer inför svenskt nötkött men inte inför svenskt lamm. Judisk kosherslakt görs på obedövade djur och är helt förbjuden.
 
 Kravet infördes 1937. Tio år tidigare hade ett utskott i riksdagen avrått från att förbjuda den judiska slakten och påpekat att många svenska judar skulle känna att de förlorade en rättighet.[^16] EU:s regler tillåter obedövad slakt av religiösa skäl, men ett land får vara strängare. När delar av Belgien förbjöd obedövad slakt godtogs det av både EU-domstolen och Europadomstolen.[^17]
 
@@ -224,7 +226,7 @@ En skola är inte skyldig att servera halalkött. Diskrimineringsombudsmannen ha
 [^1]: Ibn Taymiyya, *Majmu al-fatawa* 21:535.
 [^2]: Koranen, al-Baqara 2:173 och al-Māʾida 5:90.
 [^3]: Sahih Muslim 1934.
-[^4]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:4; al-Marghinani, *al-Hidaya* 4:352. Abu Hanifas två främsta elever tillät hästkött. Ibn Qudama skriver att Abu Hanifa förbjöd det (*al-Mughni* 9:411).
+[^4]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:4–5; al-Marghinani, *al-Hidaya* 4:352; Ibn Rushd, *Bidayat al-mujtahid* 3:21–22. Abu Hanifas två främsta elever tillät hästkött. Ibn Qudama skriver att Abu Hanifa förbjöd det (*al-Mughni* 9:411).
 [^5]: Sahih al-Bukhari 5478; Islamiska fiqhrådet i Jidda, beslut nr 95 (3/10), 1997.
 [^6]: Sahih Muslim 1935. I en version stannade männen en månad, i en annan två veckor.
 [^7]: al-Marghinani, *al-Hidaya* 4:353; Ibn Qudama, *al-Mughni* 9:425, som undantar grodan; om krabban al-Nawawi, *al-Majmu* 9:29–30.

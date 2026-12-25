@@ -3,13 +3,12 @@ title: "Får muslimer röka? Vad islam säger om rökning"
 question: "Får muslimer röka?"
 description: "I dag räknar de flesta lärda rökning som förbjuden, men länge var de oense. Vad säger Koranen, vad gäller under fastan och varför enades de till slut?"
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "får muslimer röka"
   - "är rökning haram"
   - "rökning i islam"
   - "bryter rökning fastan"
-  - "snus haram"
   - "vattenpipa islam"
   - "rökning ramadan"
 faq:
@@ -18,7 +17,7 @@ faq:
   - q: "Bryter rökning fastan?"
     a: "Ja. Den som röker med avsikt under fastan har brutit den och måste ta igen dagen."
   - q: "Är snus, vattenpipa och vejp också förbjudet?"
-    a: "Ja, enligt de flesta lärda, eftersom också de skadar den som använder dem. Det spelar ingen roll om tobaken röks, tuggas eller läggs under läppen."
+    a: "Ja, enligt många lärda, eftersom också de skadar den som använder dem. Det spelar ingen roll om tobaken röks, tuggas eller läggs under läppen."
   - q: "Varför var rökning inte alltid förbjudet?"
     a: "Tobaken kom till den muslimska världen först i slutet av 1500-talet, och länge visste man inte hur farlig den är. När läkarna hade visat det blev de flesta lärda överens om att den är förbjuden."
   - q: "Är passiv rökning en synd mot andra?"
@@ -53,6 +52,7 @@ related:
   - "vad-ar-sharia"
   - "vad-ar-halalslakt"
   - "vad-bryter-fastan"
+  - "ar-snus-haram"
 essays:
   - "chipet-och-riddjuret"
   - "kaffet-infor-ratta"
@@ -112,7 +112,7 @@ För den som vill sluta kan månaden vara ett bra tillfälle, eftersom man redan
 
 ## Gäller förbudet även snus, vattenpipa och vejp?
 
-De flesta lärda gör ingen skillnad. Islamqa.info skriver att tobak är förbjuden i alla former, vare sig den röks eller tuggas, och då omfattas också snus och vattenpipa. Malaysias fatwaråd förklarade 2015 att även e-cigaretter är *harām*, bland annat för att de är skadliga.
+Många lärda gör ingen skillnad. Islamqa.info skriver att tobak är förbjuden i alla former, vare sig den röks eller tuggas, och då omfattas också vattenpipa. Om tobakssnus och vitt snus står det mer i svaret [Är snus haram?](/svar/ar-snus-haram/) Malaysias fatwaråd förklarade 2015 att även e-cigaretter är *harām*, bland annat för att de är skadliga.
 
 Till det kommer vad tobaken kostar. Koranen tar starkt avstånd från slöseri:
 

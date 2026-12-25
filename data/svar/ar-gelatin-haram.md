@@ -63,6 +63,7 @@ related:
   - "vad-betyder-halal"
   - "vad-ar-halalslakt"
   - "ar-mcdonalds-max-och-burger-king-halal"
+  - "vad-far-muslimer-inte-ata"
 essays:
   - "kaffet-infor-ratta"
 ---

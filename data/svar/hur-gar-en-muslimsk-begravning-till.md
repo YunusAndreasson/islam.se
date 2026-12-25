@@ -64,6 +64,8 @@ related:
   - "vad-sager-islam-om-livet-efter-doden"
   - "vad-ar-en-moske"
   - "vad-ar-ghusl"
+  - "dua-for-prov-resa-och-sjukdom"
+  - "vad-gor-en-imam"
 essays:
   - "en-handsbredd-over-marken"
   - "vem-ar-gravljuset-till-for"

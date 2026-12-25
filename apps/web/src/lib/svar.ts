@@ -115,6 +115,7 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 			"vad-ar-tawhid",
 			"vilka-ar-guds-99-namn",
 			"vad-sager-islam-om-livet-efter-doden",
+			"hur-skapades-varlden-enligt-islam",
 			"varfor-skapade-gud-manniskan",
 			"finns-bevis-for-gud",
 			"tro-och-handling-i-islam",
@@ -129,6 +130,8 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		lead: "vad-ar-koranen",
 		ids: [
 			"vad-ar-koranen",
+			"koranen-pa-svenska",
+			"hur-manga-sidor-och-suror-har-koranen",
 			"vad-betyder-al-fatiha",
 			"ayat-al-kursi-pa-svenska",
 			"koranen-och-embryologi",
@@ -147,10 +150,13 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		ids: [
 			"hur-blir-man-muslim",
 			"hur-manga-ganger-om-dagen-ber-muslimer",
+			"dua-for-prov-resa-och-sjukdom",
 			"tvagning-wudu",
 			"vad-ar-ghusl",
 			"nar-ar-fredagsbonen",
 			"vad-ar-en-moske",
+			"vad-gor-en-imam",
+			"vad-ar-iftar-och-suhur",
 			"vad-bryter-fastan",
 			"vilka-behover-inte-fasta",
 			"maste-gravida-fasta",
@@ -172,9 +178,11 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		lead: "vad-ar-halalslakt",
 		ids: [
 			"varfor-ater-muslimer-inte-griskott",
+			"vad-far-muslimer-inte-ata",
 			"ar-gelatin-haram",
 			"vad-ar-halalslakt",
 			"vad-betyder-halal",
+			"skillnad-halal-och-kosher",
 			"ar-mcdonalds-max-och-burger-king-halal",
 			"ar-svensk-kyckling-halal",
 			"far-muslimer-ata-vildsvin",
@@ -182,12 +190,17 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 			"far-muslimer-dricka-alkohol",
 			"ar-vinager-halal",
 			"far-muslimer-roka",
+			"ar-snus-haram",
 			"ar-det-haram-att-ta-lan",
+			"ar-aktier-haram",
+			"ar-det-haram-att-spela",
 			"far-muslimer-ha-tatueringar",
 			"ar-musik-haram",
 			"far-muslimer-ha-hund",
+			"far-muslimer-ha-katt",
 			"far-muslimer-fira-jul-och-fodelsedagar",
 			"firar-muslimer-nyar",
+			"vad-svarar-man-pa-salam-aleikum",
 			"vad-betyder-alhamdulillah",
 			"vad-betyder-inshallah",
 			"vad-betyder-mashallah",
@@ -245,9 +258,10 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		name: "Islam och andra livsåskådningar",
 		short: "Jämförelse",
 		intro:
-			"Hur islam förhåller sig till kristendomen, ateismen och andra sätt att se på Gud, skapelsen och världen.",
+			"Hur islam förhåller sig till judendomen, kristendomen, ateismen och andra sätt att se på Gud, skapelsen och världen.",
 		lead: "islam-och-big-bang",
 		ids: [
+			"likheter-islam-kristendom-judendom",
 			"jesus-i-islam",
 			"vad-sager-islam-om-ateism",
 			"vad-sager-islam-om-agnosticism",
@@ -501,6 +515,56 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	[
 		"skillnad-islam-och-islamism",
 		"Islam är en religion, och islamism är en politisk riktning som vill att staten ska bygga på den.",
+	],
+	[
+		"vad-ar-iftar-och-suhur",
+		"Iftar är måltiden vid solnedgången, när fastan bryts, och suhur är måltiden före gryningen.",
+	],
+	[
+		"dua-for-prov-resa-och-sjukdom",
+		"Inför ett prov kan man läsa Moses bön i Koranen, och för resor och sjukdom finns böner från Muhammed.",
+	],
+	[
+		"vad-far-muslimer-inte-ata",
+		"Bland annat griskött, blod och djur som har dött av sig själva. Alkohol är också förbjuden.",
+	],
+	[
+		"ar-snus-haram",
+		"Ja, de flesta lärda räknar tobak som haram, men om vitt snus finns det få svar.",
+	],
+	[
+		"skillnad-halal-och-kosher",
+		"Halal är det som muslimer får äta och kosher det som judar får äta. Griskött är förbjudet för båda.",
+	],
+	[
+		"hur-manga-sidor-och-suror-har-koranen",
+		"114 suror, och 604 sidor i den arabiska utgåva som trycks i Medina.",
+	],
+	[
+		"hur-skapades-varlden-enligt-islam",
+		"Gud skapade himlarna och jorden på sex dagar och den första människan, Adam, av lera.",
+	],
+	["ar-det-haram-att-spela", "Spel är i grunden tillåtna, men att spela om pengar är haram."],
+	[
+		"koranen-pa-svenska",
+		"Hela Koranen finns gratis på koranensbudskap.se och quran.com, i Bernströms översättning.",
+	],
+	[
+		"ar-aktier-haram",
+		"Aktier är inte haram i sig, men företaget får inte leva på något förbjudet, som ränta eller alkohol.",
+	],
+	[
+		"likheter-islam-kristendom-judendom",
+		"Alla tre tror på en enda Gud, på profeter och på heliga skrifter, men de ser olika på Jesus.",
+	],
+	[
+		"vad-svarar-man-pa-salam-aleikum",
+		"Man svarar wa aleikum salam, som betyder att man önskar den andre frid tillbaka.",
+	],
+	["far-muslimer-ha-katt", "Ja, katten räknas som ren och får gå fritt i hemmet."],
+	[
+		"vad-gor-en-imam",
+		"Imamen leder bönen i moskén, och i Sverige är det ofta han som predikar, viger par och leder begravningar.",
 	],
 ]);
 

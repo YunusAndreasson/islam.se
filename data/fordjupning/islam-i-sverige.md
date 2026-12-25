@@ -5,7 +5,7 @@ description: "Från arabiska mynt i gotländsk jord till dagens församlingar. O
 seoDescription: "Islams historia i Sverige: vikingatidens kontakter, tatariska sändebud, Karl XII:s fribrev, de första församlingarna 1949 och dagens siffror."
 blurb: "Arabiska silvermynt på Gotland vittnar om handel redan under vikingatiden."
 publishedAt: "2026-09-05T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "islam i sverige"
   - "islams historia i sverige"
@@ -32,7 +32,7 @@ faq:
   - q: "Hur många muslimer finns det i Sverige?"
     a: "Ingen vet exakt. I SOM-institutets enkät 2019 svarade 2,5 procent att de var muslimer, omkring 204 000 personer mellan 16 och 85 år. Pew Research Center beräknade antalet 2016 till 810 000, alltså 8,1 procent. Den siffran omfattar även barn och bygger till stor del på vilka länder människor kommer från."
   - q: "När översattes Koranen till svenska första gången?"
-    a: "År 1843, av Fredrik Crusenstolpe. Sedan följde Carl Johannes Tornberg 1874, Karl Vilhelm Zetterstéen 1917, Mohammed Knut Bernström 1998 och Kent Asante Wennerström 2023, vars översättning heter Den ädla Koranen. Bernströms Koranens budskap är troligen den som svenska muslimer oftast använder."
+    a: "År 1843, av Fredrik Crusenstolpe. Sedan följde Carl Johannes Tornberg 1874, Karl Vilhelm Zetterstéen 1917, Mohammed Knut Bernström 1998 och Kent Asante Wennerström 2022, vars översättning heter Den ädla Koranen. Bernströms Koranens budskap är troligen den som svenska muslimer oftast använder."
 sources:
   - name: "Simon Sorgenfrei, Islam i Sverige - de första 1300 åren (Myndigheten för stöd till trossamfund, 2018; uppdaterad 2021)"
     url: "https://www.mucf.se/sites/default/files/2025/11/islamboken_uppd_2021_0.pdf"
@@ -51,9 +51,9 @@ sources:
     url: "https://www.mucf.se/sites/default/files/2025/11/nr-4-islam-och-muslimer-nr-4-komplett.pdf"
   - name: "Statens stöd till trossamfund i ett mångreligiöst Sverige (SOU 2018:18)"
     url: "https://www.regeringen.se/contentassets/027e0bd55f534e3ea0982838618d7135/statens-stod-till-trossamfund-i-ett-mangreligiost-sverige-sou-201818.pdf"
-  - name: "Koranen: muhammedanernas bibel, övers. Fredrik Crusenstolpe (Norstedts 1843), Projekt Runeberg"
-    url: "https://runeberg.org/koranen/"
-  - name: "Den ädla Koranen med översättning av dess versers innebörd på svenska, övers. Kent Asante Wennerström (Skandinaviska stiftelsen för utbildning 2023)"
+  - name: "Koran, öfversatt från arabiska originalet, jemte en historisk inledning, övers. Fredrik Crusenstolpe (Norstedts 1843), Litteraturbanken"
+    url: "https://litteraturbanken.se/f%C3%B6rfattare/CrusenstolpeF/titlar/Koran1843/info"
+  - name: "Den ädla Koranen med översättning av dess versers innebörd på svenska, övers. Kent Asante Wennerström (Skandinaviska stiftelsen för utbildning, andra utgåvan 2023; den första kom 2022 enligt Libris)"
     url: "https://d1.islamhouse.com/data/sv/ih_books/single/sv-koranen-ar.pdf"
   - name: "Jonas Otterbeck, Islam på svenska: tidskriften Salaam och islams globalisering (Almqvist & Wiksell International 2000)"
     url: "https://portal.research.lu.se/en/publications/islam-p%C3%A5-svenska-tidskriften-salaam-och-islams-globalisering"
@@ -78,6 +78,8 @@ related:
   - "hur-manga-muslimer-i-sverige"
   - "ar-boneutrop-tillatet-i-sverige"
   - "muslimska-namn-som-passar-i-sverige"
+  - "koranen-pa-svenska"
+  - "vad-gor-en-imam"
 essays:
   - "rosten-over-taken"
   - "nar-natten-inte-faller"
@@ -141,7 +143,7 @@ På 1990-talet flydde över 100 000 människor till Sverige undan krigen i det f
 Malmö [moské](/fordjupning/moske/) invigdes 1984 och Stockholms år 2000.
 
 ```timeline
-source: Simon Sorgenfrei, Islam i Sverige - de första 1300 åren (SST 2018, uppdaterad 2021); årtalen 1974, 1976 och 1984 kontrollerade mot SOU 2018:18 och Göran Larsson, Islam och muslimer i Sverige (SST 2014); punkten 2023 efter utgåvans eget förord
+source: Simon Sorgenfrei, Islam i Sverige - de första 1300 åren (SST 2018, uppdaterad 2021); årtalen 1974, 1976 och 1984 kontrollerade mot SOU 2018:18 och Göran Larsson, Islam och muslimer i Sverige (SST 2014); punkten 2022 efter Libris
 sourceUrl: https://www.mucf.se/sites/default/files/2025/11/islamboken_uppd_2021_0.pdf
 caption: Tolv sekler av kontakt, drygt hundra år av närvaro.
 note: Punkterna före 1800-talet är enskilda händelser, inte en obruten linje. Kontakterna är gamla, församlingarna är nya.
@@ -170,7 +172,7 @@ data:
   1984: Islamic Centers moské invigs i Malmö, till stor del saudiskt finansierad.
   2000: Stockholms moské invigs på Södermalm i en ombyggd elstation.
   2016: Uppskattningarna spänner mellan 154 000 församlingsmedlemmar och en miljon.
-  2023: En femte fullständig koranöversättning utkommer, med den arabiska källtexten bredvid.
+  2022: Kent Asante Wennerströms koranöversättning utkommer, med den arabiska källtexten bredvid.
 ```
 
 ## Koranen på svenska
@@ -178,21 +180,21 @@ data:
 Den första fullständiga svenska koranöversättningen kom 1843. Fredrik Crusenstolpe hade varit officer och satt själv i arresten sedan han misshandlat en fånge. Senare blev han diplomat i Nordafrika. Arabist var han inte. Professorn Henrik Gerhard Lindgren beklagade i sin recension att han saknade utrymme att räkna upp alla brister. Det skulle kräva en bok som var dubbelt så tjock som översättningen.[^14]
 
 ```table
-source: Simon Sorgenfrei, Islam i Sverige - de första 1300 åren, kapitel 12, för de fyra första; utgåvan 2023 efter dess eget förord
+source: Simon Sorgenfrei, Islam i Sverige - de första 1300 åren, kapitel 12, för de fyra första; den femte efter Libris och sitt eget förord
 sourceUrl: https://www.mucf.se/sites/default/files/2025/11/islamboken_uppd_2021_0.pdf
-caption: De fullständiga svenska koranöversättningarna från arabiska.
+caption: Fem fullständiga svenska koranöversättningar från arabiskan.
 note: Utöver dessa finns en översättning från 1988 av Qanita Sadiqa, gjord från en engelsk förlaga och utgiven inom ahmadiyyarörelsen, som de muslimska riksförbunden inte räknar som muslimsk.
 emphasis: Mohammed Knut Bernström
 columns: Översättare | År | Bakgrund
 data:
-  Fredrik Crusenstolpe: 1843 | Diplomat, ingen arabist. Byggde på latinska och engelska förlagor.
+  Fredrik Crusenstolpe: 1843 | Diplomat, ingen arabist. Byggde till stor del på latinska, franska och engelska tolkningar.
   Carl Johannes Tornberg: 1874 | Professor i österländska språk i Lund. Filologiskt säkrare.
   Karl Vilhelm Zetterstéen: 1917 | Professor i semitiska språk. Sökte 600-talets innebörd.
   Mohammed Knut Bernström: 1998 | Diplomat och konvertit. Erkänd av al-Azhar i Kairo.
-  Kent Asante Wennerström: 2023 | Ordagrann tolkning med arabisk källtext bredvid, utgiven av Skandinaviska stiftelsen för utbildning.
+  Kent Asante Wennerström: 2022 | Ordagrann tolkning med arabisk källtext bredvid, utgiven av Skandinaviska stiftelsen för utbildning.
 ```
 
-Också Mohammed Knut Bernström var diplomat i Nordafrika. Han blev muslim 1986. Hans *Koranens budskap* från 1998 är troligen den översättning som svenska muslimer oftast använder. Tidskriften Salaam samlade in pengar till arbetet och staten bidrog till tryckningen.[^15] Bernström lade in förklaringar inom hakparentes i texten. Kent Asante Wennerströms *Den ädla Koranen* från 2023 följer i stället arabiskan ord för ord så långt det går, med originalet bredvid.[^16] I bönen läses Koranen på arabiska.
+Också Mohammed Knut Bernström var diplomat i Nordafrika. Han blev muslim 1986. Hans *Koranens budskap* från 1998 är troligen den översättning som svenska muslimer oftast använder. Tidskriften Salaam samlade in pengar till arbetet och staten bidrog till tryckningen.[^15] Bernström lade in förklaringar inom hakparentes i texten. Kent Asante Wennerströms *Den ädla Koranen* från 2022 följer i stället arabiskan ord för ord så långt det går, med originalet bredvid.[^16] I bönen läses Koranen på arabiska.
 
 ## Hur många muslimer finns det i Sverige?
 
@@ -208,7 +210,7 @@ Enkätens siffra är troligen något för låg, enligt forskarna bakom den, efte
 
 År 2016 hörde 144 församlingar till ett riksförbund med statsbidrag. Samtidigt fanns 736 föreningar med ordet islam eller muslim i namnet.[^21] De drivs oftast av frivilliga. I Kiruna samlades föreningen Salam till fotboll på tv, systuga och läxhjälp, och hösten 2015 hjälpte medlemmarna flyktingar som kom över gränsen från Finland. Till Islamakademin i Malmö, som imamen Salahuddin Barakat grundade 2013, kom omkring 300 personer år 2018, de flesta under fyrtio och uppvuxna i Sverige.[^22]
 
-En imam är den som leder bönen. Någon prästvigning finns inte, och församlingen väljer själv. En statlig utredning räknade 2009 till 167 imamer i samfunden med statsbidrag. Av dem hade 58 lön.[^23] Några år senare skickade religionsvetaren Göran Larsson en enkät till församlingarna. Många av imamerna hade studerat länge, oftast i Bosnien eller Turkiet. De ville lära sig mer om svensk lag och familjerådgivning och bli bättre på svenska.
+En imam är den som leder bönen. Någon prästvigning finns inte, och församlingen väljer själv. En statlig utredning från 2009 återger samfundens egna uppgifter för 2006: omkring 167 imamer, varav 58 med lön.[^23] Några år senare skickade religionsvetaren Göran Larsson en enkät till församlingarna. Många av imamerna hade studerat länge, och Bosnien och Turkiet var de vanligaste utbildningsländerna. De ville lära sig mer om svensk lag och familjerådgivning och bli bättre på svenska.
 
 ```table
 source: Göran Larsson, Islam och muslimer i Sverige - en kunskapsöversikt (SST 2014), enkät till de statsbidragsberättigade muslimska församlingarna
@@ -265,7 +267,7 @@ Religionsfriheten blev lag den 1 januari 1952 och står i dag i grundlagen. Var 
 [^20]: Myndigheten för ungdoms- och civilsamhällesfrågor, Trossamfund – antal betjänade, läst i december 2026. Summan är uträknad här och blir 170 110. För 2023 var den 208 383. Myndigheten förklarar skillnaden med att lagen om statsbidrag ändrades den 1 januari 2025.
 [^21]: Sorgenfrei, kapitel 10.
 [^22]: Sorgenfrei, kapitel 10. Uppgifterna är från 2018.
-[^23]: SOU 2009:52, återgiven i SOU 2018:18.
+[^23]: SOU 2009:52, tabell 3.1, med uppgifter från fyra riksorganisationer; återgiven i SOU 2018:18.
 [^24]: Regeringsformen 2 kap. 1 §.
 [^25]: Djurskyddslag (2018:1192), 5 kap. 1 §; Kungl. Maj:ts proposition 1937:188; om stämningarna, se Sorgenfrei, kapitel 4.
 [^26]: Skollag (2010:800), 7 kap. 18 §.

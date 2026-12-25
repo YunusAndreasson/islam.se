@@ -93,6 +93,9 @@ related:
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-ramadan"
   - "hur-ber-man-eidbonen"
+  - "vad-ar-iftar-och-suhur"
+  - "dua-for-prov-resa-och-sjukdom"
+  - "vad-svarar-man-pa-salam-aleikum"
 essays:
   - "forsta-dagen-i-shawwal"
   - "slit-den-och-not-ut-den"

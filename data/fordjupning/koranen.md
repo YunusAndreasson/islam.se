@@ -5,7 +5,7 @@ description: "När Muhammed dog fanns Koranen på palmblad, på skinnbitar och i
 seoDescription: "Så blev Koranen en bok, så läser muslimer den i dag och det här säger svensk lag om koranbränning. Med de svenska översättningarna jämförda."
 blurb: "Hur samlade de första muslimerna Koranens verser i en bok?"
 publishedAt: "2026-08-18T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "koranen"
   - "koranens tillkomst"
@@ -54,7 +54,7 @@ sources:
   - name: "Ibn Taymiyya, al-Wasiyya al-kubra och al-Istighatha"
   - name: "Bo Holmberg, En ny svensk koranöversättning, Signum 1999:6"
     url: "https://signum.se/artikelarkiv/en-ny-svensk-koranoversattning/"
-  - name: "Den ädla Koranen med översättning av dess versers innebörd på svenska, övers. Kent Asante Wennerström (Skandinaviska stiftelsen för utbildning 2023)"
+  - name: "Den ädla Koranen med översättning av dess versers innebörd på svenska, övers. Kent Asante Wennerström (Skandinaviska stiftelsen för utbildning, andra utgåvan 2023; den första kom 2022 enligt Libris)"
     url: "https://d1.islamhouse.com/data/sv/ih_books/single/sv-koranen-ar.pdf"
   - name: "Simon Sorgenfrei, Islam i Sverige - de första 1300 åren (Myndigheten för stöd till trossamfund, 2018; uppdaterad 2021)"
     url: "https://www.mucf.se/sites/default/files/2025/11/islamboken_uppd_2021_0.pdf"
@@ -93,6 +93,8 @@ related:
   - "vem-var-profeten-muhammed"
   - "ayat-al-kursi-pa-svenska"
   - "vilka-profeter-finns-i-islam"
+  - "hur-manga-sidor-och-suror-har-koranen"
+  - "koranen-pa-svenska"
 imageAlt: "En flicka i vit hijab reciterar medan en kvinna i blå hijab lyssnar med slutna ögon."
 essays:
   - "poesins-kapitulation"
@@ -303,17 +305,17 @@ Ett utslitet exemplar ska man göra sig av med på ett värdigt sätt. Bladen f�
 
 Muslimer anser att Koranens arabiska inte går att efterlikna. Den uppmanar själv tvivlaren att komma "med en sura som kan jämföras med detta".[^37] I Mecka samlades Muhammeds motståndare en gång för att bestämma hur de skulle varna pilgrimerna för honom. Al-Walid, en av de äldre, avvisade förslagen ett efter ett. Muhammed var varken spåman eller galen, och poet var han inte heller, för poesi kunde de. Det fanns en sötma i det han sade. Till sist bestämde de sig för att kalla honom trollkarl.[^38]
 
-Eftersom de arabiska orden själva räknas till undret är en översättning inte Koranen. Den återger bara innebörden, och därför heter den mest spridda svenska utgåvan *Koranens budskap*. Fem fullständiga översättningar till svenska är gjorda direkt från arabiskan:
+Eftersom de arabiska orden själva räknas till undret är en översättning inte Koranen. Den återger bara innebörden, och därför heter den mest spridda svenska utgåvan *Koranens budskap*. Bland de fullständiga översättningarna till svenska finns fem tryckta som är gjorda direkt från arabiskan:
 
 - Fredrik Crusenstolpe, 1843, den första på svenska.
 - Carl Johannes Tornberg, 1874.
 - Karl Vilhelm Zetterstéen, 1917. Den är känd för att ligga nära arabiskans ord och kom till på initiativ av Nathan Söderblom, ärkebiskop från 1914.
 - Mohammed Knut Bernström, *Koranens budskap*, 1998. Bernström var diplomat och hade blivit muslim. Muhammad Asads kommentar är översatt och tryckt jämte texten.
-- Kent Asante Wennerström, *Den ädla Koranen med översättning av dess versers innebörd på svenska*, 2023, utgiven av Skandinaviska stiftelsen för utbildning. Arabiskan står bredvid, och förtydligandena är hämtade ur de klassiska kommentarerna av al-Tabari, al-Baghawi och Ibn Kathir.[^39]
+- Kent Asante Wennerström, *Den ädla Koranen med översättning av dess versers innebörd på svenska*, 2022, utgiven av Skandinaviska stiftelsen för utbildning. Arabiskan står bredvid, och förtydligandena är hämtade ur de klassiska kommentarerna av al-Tabari, al-Baghawi och Ibn Kathir.[^39]
 
 Bernströms språk är ledigt men ordrikt. För de tio första verserna i sura 12 använder han 309 ord och Zetterstéen 241, enligt Bo Holmberg i tidskriften Signum. Holmberg invände att Bernström ofta fastnar för en enda tolkning av verser som kan läsas på flera sätt.[^40] Det som står inom hakparentes hos Bernström är hans egna tillägg.
 
-Utöver de fem finns en översättning från 1988 av Qanita Sadiqa, utgiven inom ahmadiyyarörelsen. Den bygger på en engelsk tolkning av ahmadiyyamissionären Muhammad Ali.[^41]
+[Var man kan läsa Koranen på svenska](/svar/koranen-pa-svenska/) står i ett eget svar. Utöver de fem finns en översättning från 1988 av Qanita Sadiqa, utgiven inom ahmadiyyarörelsen. Den bygger på en engelsk tolkning av ahmadiyyamissionären Muhammad Ali.[^41]
 
 ## Koranbränning och svensk lag
 

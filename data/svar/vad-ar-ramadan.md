@@ -60,6 +60,7 @@ related:
   - "vad-bryter-fastan"
   - "vilka-behover-inte-fasta"
   - "hur-mycket-ar-zakat-al-fitr"
+  - "vad-ar-iftar-och-suhur"
 essays:
   - "vintern-ar-den-troendes-var"
   - "forsta-dagen-i-shawwal"

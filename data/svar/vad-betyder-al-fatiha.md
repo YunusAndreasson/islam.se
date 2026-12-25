@@ -58,6 +58,8 @@ related:
   - "vad-betyder-alhamdulillah"
   - "vad-betyder-bismillah"
   - "ayat-al-kursi-pa-svenska"
+  - "hur-manga-sidor-och-suror-har-koranen"
+  - "koranen-pa-svenska"
 essays:
   - "sjalens-infargning"
 ---

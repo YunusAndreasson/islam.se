@@ -55,6 +55,7 @@ related:
   - "vad-betyder-alhamdulillah"
   - "vad-ar-halalslakt"
   - "vilka-ar-guds-99-namn"
+  - "hur-manga-sidor-och-suror-har-koranen"
 essays:
   - "ater-ni-var-for-sig"
 ---

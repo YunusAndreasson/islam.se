@@ -62,6 +62,8 @@ related:
   - "jesus-i-islam"
   - "koranen-och-tidigare-skrifter"
   - "muslimska-namn-som-passar-i-sverige"
+  - "hur-skapades-varlden-enligt-islam"
+  - "likheter-islam-kristendom-judendom"
 essays:
   - "det-tungan-inte-nar"
   - "goliat-var-ocksa-ett-barn"

@@ -68,6 +68,7 @@ related:
   - "vad-ar-halalslakt"
   - "vad-betyder-halal"
   - "far-muslimer-ata-skaldjur"
+  - "vad-far-muslimer-inte-ata"
 essays:
   - "ater-ni-var-for-sig"
 ---

@@ -62,6 +62,7 @@ related:
   - "vad-ar-ramadan"
   - "vad-ar-ghusl"
   - "vad-bryter-fastan"
+  - "vad-ar-iftar-och-suhur"
 essays:
   - "vintern-ar-den-troendes-var"
   - "forsta-dagen-i-shawwal"

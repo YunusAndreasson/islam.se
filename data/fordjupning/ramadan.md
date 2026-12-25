@@ -82,6 +82,7 @@ related:
   - "vilka-behover-inte-fasta"
   - "hur-mycket-ar-zakat-al-fitr"
   - "vad-sager-man-under-ramadan-och-eid"
+  - "vad-ar-iftar-och-suhur"
 essays:
   - "nar-natten-inte-faller"
   - "ljusa-bla-natt"
@@ -96,7 +97,7 @@ I Sverige gör årstiden stor skillnad. I Stockholm varar fastan mindre än nio 
 
 ## Hur en dag i ramadan går till
 
-Man stiger upp före gryningen och äter *suhur*, en måltid som Muhammed uppmanade alla att inte hoppa över.[^2] Man slutar äta och dricka när tiden för gryningsbönen, *fajr*, är inne. Vid solnedgången, *maghrib*, bryter man fastan med *iftar*, efter Muhammeds exempel gärna med dadlar och vatten. På kvällen samlas många i moskén till *tarawih*, en bön som bara hör till ramadan.
+Man stiger upp före gryningen och äter *suhur*, en måltid som Muhammed uppmanade alla att äta.[^2] Man slutar äta och dricka när tiden för gryningsbönen, *fajr*, är inne. Vid solnedgången, *maghrib*, bryter man fastan med *iftar*, efter Muhammeds exempel gärna med dadlar och vatten. På kvällen samlas många i moskén till *tarawih*, en bön som bara hör till ramadan.
 
 Man ska också ha bestämt sig för att fasta. Enligt shafiiter och hanbaliter ska beslutet fattas på nytt varje natt, medan malikiterna nöjer sig med ett för hela månaden. Hanafiterna godtar att den som har försovit sig bestämmer sig på förmiddagen.
 

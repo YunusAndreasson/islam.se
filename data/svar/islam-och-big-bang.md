@@ -3,7 +3,7 @@ title: "Vad säger islam om Big Bang? Koranen och skapelsen"
 question: "Vad säger islam om Big Bang?"
 description: "En muslim kan tro att Gud skapade universum och samtidigt godta Big Bang. Vad kosmologin säger, vad Koranens verser säger och vad som är senare tolkning."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "islam och big bang"
   - "vad säger islam om big bang"
@@ -35,6 +35,7 @@ sources:
   - name: "Sahīh al-Bukhārī 3191"
     url: "https://sunnah.com/bukhari:3191"
   - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 3:426 (till 7:54), 5:338–340 (till 21:30) och 7:424 (till 51:47)"
+  - name: "Ibn Kathir, al-Bidāya wa-n-nihāya 1:15–16 (hur långa skapelsens dagar var)"
   - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 1:255–256 (till 2:29) och 17:52 (till 51:47)"
   - name: "al-Ghazālī, Tahāfut al-falāsifa, andra inledningen (utdrag ur Marmuras översättning)"
     url: "https://www.vaticanobservatory.org/wp-content/uploads/2018/10/Incoherence.pdf"
@@ -55,6 +56,7 @@ related:
   - "islams-gudssyn"
   - "vad-ar-tawhid"
   - "vad-ar-koranen"
+  - "hur-skapades-varlden-enligt-islam"
 essays:
   - "vintergatan-vi-slackte"
   - "kottet-och-tecknet"
@@ -91,7 +93,7 @@ I dag är det många som ser Big Bang i verserna. Korantolkaren Muhammad Asad (1
 
 ## Strider Big Bang mot skapelsen i sex dagar?
 
-Koranen säger att himlarna och jorden skapades på sex dagar men inte hur långa dagarna var. Ordet *yawm*, dag, kan på arabiska också betyda en tidsperiod. Det var man oense om långt före den moderna vetenskapen. En del lärda tänkte på vanliga dagar. Andra, bland dem Ahmad ibn Hanbal på 800-talet, menade att varje dag var tusen år. I en vers är en dag inför Gud som tusen år (Koranen 22:47), i en annan är den femtiotusen (Koranen 70:4).
+Koranen säger att himlarna och jorden skapades på sex dagar men inte hur långa dagarna var. Ordet *yawm*, dag, kan på arabiska också betyda en tidsperiod. Det var man oense om långt före den moderna vetenskapen. De flesta korantolkare tänkte på vanliga dagar. Andra, bland dem Ibn ʿAbbās och på 800-talet Ahmad ibn Hanbal, menade att varje dag var tusen år. I en vers är en dag inför Gud som tusen år (Koranen 22:47), i en annan är den femtiotusen (Koranen 70:4).
 
 Om himlen sägs det att den först var rök:
 

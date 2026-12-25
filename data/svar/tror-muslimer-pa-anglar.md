@@ -78,6 +78,7 @@ related:
   - "vad-ar-tawhid"
   - "vad-ar-koranen"
   - "vem-var-profeten-muhammed"
+  - "hur-skapades-varlden-enligt-islam"
 essays:
   - "lognens-bokforing"
   - "guden-som-bokfor"

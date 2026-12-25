@@ -60,6 +60,7 @@ related:
   - "vad-sager-islam-om-livet-efter-doden"
   - "vilka-profeter-finns-i-islam"
   - "far-muslimer-fira-jul-och-fodelsedagar"
+  - "likheter-islam-kristendom-judendom"
 essays:
   - "sorgen-vid-nilen"
   - "goliat-var-ocksa-ett-barn"

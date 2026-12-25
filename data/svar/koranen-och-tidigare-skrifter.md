@@ -63,6 +63,8 @@ related:
   - "skrev-muhammed-koranen"
   - "jesus-i-islam"
   - "vilka-profeter-finns-i-islam"
+  - "hur-skapades-varlden-enligt-islam"
+  - "likheter-islam-kristendom-judendom"
 essays:
   - "goliat-var-ocksa-ett-barn"
   - "det-tungan-inte-nar"

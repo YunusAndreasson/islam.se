@@ -55,6 +55,8 @@ related:
   - "eid-al-fitr-och-eid-al-adha"
   - "ar-svensk-kyckling-halal"
   - "ar-mcdonalds-max-och-burger-king-halal"
+  - "vad-far-muslimer-inte-ata"
+  - "skillnad-halal-och-kosher"
 essays:
   - "ater-ni-var-for-sig"
   - "forradshusens-vaktare"

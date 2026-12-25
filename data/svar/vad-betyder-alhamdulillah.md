@@ -37,6 +37,7 @@ related:
   - "vad-ar-tawhid"
   - "trosbekannelsen-shahada"
   - "sa-ber-man-steg-for-steg"
+  - "vad-svarar-man-pa-salam-aleikum"
 essays:
   - "nagon-att-tacka"
   - "strindbergs-enda-steg"

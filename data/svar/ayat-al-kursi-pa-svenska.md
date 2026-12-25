@@ -47,6 +47,8 @@ related:
   - "islams-gudssyn"
   - "vad-ar-koranen"
   - "vilka-ar-guds-99-namn"
+  - "dua-for-prov-resa-och-sjukdom"
+  - "koranen-pa-svenska"
 essays:
   - "somnens-lilla-dod"
   - "nattbonens-ansikte"

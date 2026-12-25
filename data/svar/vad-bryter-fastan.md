@@ -68,6 +68,8 @@ related:
   - "maste-gravida-fasta"
   - "far-muslimer-roka"
   - "vilka-behover-inte-fasta"
+  - "vad-ar-iftar-och-suhur"
+  - "ar-snus-haram"
 essays:
   - "vintern-ar-den-troendes-var"
   - "chipet-och-riddjuret"

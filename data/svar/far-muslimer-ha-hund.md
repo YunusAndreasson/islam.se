@@ -3,7 +3,7 @@ title: "Får muslimer ha hund? Vad islam säger om hundar"
 question: "Får muslimer ha hund?"
 description: "Muslimer får ha hund till nytta, som jakthund, vallhund eller ledarhund, men de flesta lärda förbjuder hund som bara är till sällskap. Här står varför."
 publishedAt: "2026-11-06T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "får muslimer ha hund"
   - "islam och hundar"
@@ -23,7 +23,7 @@ faq:
   - q: "Vad gäller för den som har hund och blir muslim?"
     a: "En kvinna som hade haft hund i elva år när hon blev muslim frågade IslamQA om Gud tar emot hennes böner. Ja, blev svaret, och hon bär ingen skuld för tiden innan hon kände till förbudet. Behålla hunden utan att behöva den fick hon däremot inte (fråga 161241)."
   - q: "Får muslimer ha katt?"
-    a: "Ja. Om katten sade Muhammed: \"Den är inte oren, den hör till dem som går ut och in hos er\" (Sunan at-Tirmidhī 92). Han berättade också om en kvinna som straffades för att hon hade stängt in en katt tills den svalt ihjäl (Sahīh al-Bukhārī 2365)."
+    a: "Ja. Om katten sade Muhammed: \"Den är inte oren. Den hör till dem som går omkring hos er\" (Sunan at-Tirmidhī 92). Han berättade också om en kvinna som straffades för att hon hade stängt in en katt tills den svalt ihjäl (Sahīh al-Bukhārī 2365)."
 sources:
   - name: "Koranen 5:4 och 18:18"
     url: "https://quran.com/18/18?translations=48"
@@ -59,6 +59,7 @@ related:
   - "tvagning-wudu"
   - "tror-muslimer-pa-anglar"
   - "far-muslimer-ata-vildsvin"
+  - "far-muslimer-ha-katt"
 essays:
   - "tigerns-bon"
   - "silvertarnans-hijra"

@@ -5,7 +5,7 @@ description: "Varför muslimer inte äter griskött, vad som gäller för gelati
 seoDescription: "Fyra verser i Koranen förbjuder griskött. Så ser de lärda på gelatin, E-nummer, vaccin och arbete med fläsk, och så säger svensk lag om skolmaten."
 blurb: "Gäller förbudet också gelatin från gris i en vitaminkapsel?"
 publishedAt: "2026-08-03T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "varför äter muslimer inte griskött"
   - "svinkött förbjudet i islam"
@@ -96,6 +96,8 @@ related:
   - "vad-ar-sharia"
   - "ar-gelatin-haram"
   - "far-muslimer-ata-vildsvin"
+  - "vad-far-muslimer-inte-ata"
+  - "skillnad-halal-och-kosher"
 essays:
   - "kottet-och-tecknet"
   - "lagen-ingen-skrev"
@@ -117,7 +119,7 @@ Ordet som är översatt med "orent", *rijs*, betyder något smutsigt och motbjud
 
 Många svenskar har hört att förbudet beror på trikiner. Koranen nämner ingen sjukdom. Fatwasajten IslamQA räknar visserligen upp smittor som grisen kan bära på, men först efter att ha sagt att en muslim följer Guds regler också när skälet är okänt.[^4] Förbudet gäller därför även när köttet är kontrollerat.
 
-Judar äter inte heller gris. Förbudet står i Tredje Moseboken, och även de första kristna kände sig bundna av det. De släppte det sedan, bland annat med stöd av en berättelse i Apostlagärningarna där Petrus i en syn uppmanas att äta av orena djur.[^5]
+Griskött är förbjudet också [i judendomen](/svar/skillnad-halal-och-kosher/). Förbudet står i Tredje Moseboken, och även de första kristna kände sig bundna av det. De släppte det sedan, bland annat med stöd av en berättelse i Apostlagärningarna där Petrus i en syn uppmanas att äta av orena djur.[^5]
 
 ## Fett, skinn och borst
 

@@ -40,6 +40,7 @@ related:
   - "vad-ar-tawhid"
   - "islams-gudssyn"
   - "tro-och-handling-i-islam"
+  - "hur-skapades-varlden-enligt-islam"
 essays:
   - "bergen-som-vagrade"
   - "traden-hade-andakt"

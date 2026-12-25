@@ -54,6 +54,8 @@ related:
   - "vad-ar-sharia"
   - "vad-betyder-halal"
   - "vad-ar-zakat"
+  - "ar-det-haram-att-spela"
+  - "ar-aktier-haram"
 essays:
   - "tid-till-salu"
   - "forlatelsens-pris"

@@ -50,6 +50,7 @@ related:
   - "vad-ar-ghusl"
   - "hur-manga-ganger-om-dagen-ber-muslimer"
   - "ar-boneutrop-tillatet-i-sverige"
+  - "vad-gor-en-imam"
 essays:
   - "rosten-over-taken"
 ---

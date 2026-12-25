@@ -47,6 +47,7 @@ related:
   - "vem-var-profeten-muhammed"
   - "vad-ar-koranen"
   - "skrev-muhammed-koranen"
+  - "hur-manga-sidor-och-suror-har-koranen"
 essays:
   - "poesins-kapitulation"
   - "skelettet-som-holl"

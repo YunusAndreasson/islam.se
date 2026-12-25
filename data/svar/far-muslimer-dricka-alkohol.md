@@ -51,6 +51,7 @@ related:
   - "vad-ar-halalslakt"
   - "vad-ar-sharia"
   - "ar-gelatin-haram"
+  - "ar-det-haram-att-spela"
 essays:
   - "kaffet-kom-fran-nattbonen"
   - "kaffet-infor-ratta"

@@ -51,6 +51,8 @@ related:
   - "far-muslimer-roka"
   - "ar-gelatin-haram"
   - "far-muslimer-ata-vildsvin"
+  - "vad-far-muslimer-inte-ata"
+  - "skillnad-halal-och-kosher"
 essays:
   - "ater-ni-var-for-sig"
   - "chipet-och-riddjuret"

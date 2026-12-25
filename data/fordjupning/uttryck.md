@@ -5,7 +5,7 @@ description: "Vad betyder inshallah, mashallah, bismillah och wallah? En ordbok 
 seoDescription: "Bismillah, alhamdulillah, inshallah, mashallah och wallah: betydelse, källorna i Koranen och hadith, rättsskolornas syn och bruket i Sverige."
 blurb: "Den som säger wallah svär en ed vid Gud. Vad betyder ordet på en svensk skolgård?"
 publishedAt: "2026-08-15T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad betyder inshallah"
   - "vad betyder mashallah"
@@ -13,7 +13,6 @@ keywords:
   - "vad betyder alhamdulillah"
   - "wallah betydelse svenska"
   - "allahu akbar betyder"
-  - "as-salamu alaykum svar"
   - "muslimska uttryck och fraser"
   - "arabiska uttryck i svenskan"
   - "subhanallah betydelse"
@@ -85,6 +84,8 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "vad-ar-sunna"
   - "vad-sager-man-under-ramadan-och-eid"
+  - "dua-for-prov-resa-och-sjukdom"
+  - "vad-svarar-man-pa-salam-aleikum"
 imageAlt: "På en slaskig skolgård står en flicka i rosa hijab med slutna ögon, hakan i vädret och pekfingret mot himlen, den andra handen i vit vante mot bröstet. Hennes kamrat i mörkblå hijab håller i hennes arm och viker sig av skratt, och bakom dem leker andra barn i snön."
 essays:
   - "tungans-fastning"
@@ -247,7 +248,7 @@ Svenskan har haft egna uttryck av samma slag. *Adjö* kommer av franskans *à Di
 ---
 
 [^1]: Koranen, al-Ahzab 33:41.
-[^2]: Sunan Abi Dawud nr 5197, från Imran ibn Husayn.
+[^2]: Sunan Abi Dawud nr 5195, från Imran ibn Husayn.
 [^3]: Koranen, al-Nisa 4:86.
 [^4]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 5:298, till 4:86.
 [^5]: Sahih al-Bukhari nr 12, från Abdallah ibn Amr.
@@ -262,14 +263,14 @@ Svenskan har haft egna uttryck av samma slag. *Adjö* kommer av franskans *à Di
 [^14]: Rebecca Clift och Fadi Helani, "Inshallah: Religious invocations in Arabic topic transition", Language in Society 39:3 (2010), s. 357–382.
 [^15]: Ibn Qudama, al-Mughni 5:161. Versen är 48:27, om att de troende ska gå in i den heliga moskén.
 [^16]: Sahih Muslim nr 2664, från Abu Hurayra.
-[^17]: Sunan al-Tirmidhi nr 1531, från Ibn Umar; Sunan Abi Dawud nr 3264.
+[^17]: Sunan al-Tirmidhi nr 1531, från Ibn Umar; Sunan Abi Dawud nr 3261.
 [^18]: al-Shafii, al-Umm 7:65.
 [^19]: Koranen, al-Kahf 18:39.
 [^20]: al-Nawawi, al-Minhaj sharh Sahih Muslim 4:98.
 [^21]: Sahih al-Bukhari nr 371, från Anas ibn Malik.
 [^22]: Sahih Muslim nr 597, från Abu Hurayra.
 [^23]: Sahih al-Bukhari nr 6406; Sahih Muslim nr 2694.
-[^24]: Sahih Muslim nr 916; Sunan Abi Dawud nr 3118.
+[^24]: Sahih Muslim nr 916; Sunan Abi Dawud nr 3117.
 [^25]: Sahih al-Bukhari nr 4205, från Abu Musa al-Ashʿari.
 [^26]: Ibn al-Qayyim, al-Wabil al-sayyib 1:77.
 [^27]: Sahih al-Bukhari nr 6307, från Abu Hurayra.

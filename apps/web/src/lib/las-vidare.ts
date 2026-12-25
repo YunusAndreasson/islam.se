@@ -47,6 +47,20 @@ const FORDJUPNING_VAL: ReadonlyMap<string, readonly string[]> = new Map([
 	["vilka-ar-guds-99-namn", ["koranen"]],
 	["muslimska-namn-som-passar-i-sverige", ["muhammed"]],
 	["far-muslimer-ata-skaldjur", ["halal"]],
+	["vad-ar-iftar-och-suhur", ["ramadan"]],
+	["dua-for-prov-resa-och-sjukdom", ["uttryck"]],
+	["vad-far-muslimer-inte-ata", ["halal", "griskott"]],
+	["ar-snus-haram", ["halal"]],
+	["skillnad-halal-och-kosher", ["halal", "griskott"]],
+	["hur-manga-sidor-och-suror-har-koranen", ["koranen"]],
+	["hur-skapades-varlden-enligt-islam", ["koranen"]],
+	["ar-det-haram-att-spela", ["sharia"]],
+	["koranen-pa-svenska", ["koranen"]],
+	["ar-aktier-haram", ["sharia", "halal"]],
+	["likheter-islam-kristendom-judendom", ["koranen"]],
+	["vad-svarar-man-pa-salam-aleikum", ["uttryck"]],
+	["far-muslimer-ha-katt", ["tvagning"]],
+	["vad-gor-en-imam", ["moske", "islam-i-sverige"]],
 ]);
 
 export const LAS_VIDARE_ANTAL = 3;

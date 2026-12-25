@@ -59,6 +59,7 @@ related:
   - "vad-ar-sunna"
   - "hur-manga-ganger-om-dagen-ber-muslimer"
   - "far-muslimer-ha-tatueringar"
+  - "far-muslimer-ha-katt"
 essays:
   - "nar-natten-inte-faller"
   - "vintern-ar-den-troendes-var"

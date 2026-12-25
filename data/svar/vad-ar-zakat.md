@@ -68,6 +68,7 @@ related:
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-hajj"
   - "hur-mycket-ar-zakat-al-fitr"
+  - "ar-aktier-haram"
 essays:
   - "tid-till-salu"
   - "forlatelsens-pris"

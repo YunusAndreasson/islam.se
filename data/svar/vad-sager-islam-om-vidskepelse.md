@@ -72,6 +72,8 @@ related:
   - "vad-ar-odet-qadar"
   - "islams-gudssyn"
   - "ayat-al-kursi-pa-svenska"
+  - "dua-for-prov-resa-och-sjukdom"
+  - "far-muslimer-ha-katt"
 essays:
   - "solen-morknar-for-ingen"
   - "skapad-ur-ingenting"
