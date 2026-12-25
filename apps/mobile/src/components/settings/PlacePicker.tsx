@@ -181,6 +181,8 @@ export function PlacePicker({ selected, onPick, children, plain }: Props) {
           style={styles.searchInput}
           placeholder="Sök ort eller län"
           placeholderTextColor={colors.textMuted}
+          cursorColor={colors.accent}
+          selectionHandleColor={colors.accent}
           autoCapitalize="none"
           autoCorrect={false}
           value={query}

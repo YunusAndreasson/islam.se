@@ -273,6 +273,8 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
               onChangeText={setDescription}
               placeholder={spec.placeholder}
               placeholderTextColor={c.inkFaint}
+              cursorColor={c.accent}
+              selectionHandleColor={c.accent}
               multiline
               textAlignVertical="top"
               maxLength={MAX_DESCRIPTION}
@@ -306,6 +308,8 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
             onChangeText={setEmail}
             placeholder="namn@exempel.se"
             placeholderTextColor={c.inkFaint}
+            cursorColor={c.accent}
+            selectionHandleColor={c.accent}
             keyboardType="email-address"
             autoComplete="email"
             textContentType="emailAddress"
