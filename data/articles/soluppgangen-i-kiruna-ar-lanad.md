@@ -9,7 +9,7 @@ imageAlt: "En far och hans son står i snön uppe på ett fjäll en mulen, mörk
 imageCaption: "Middag den 21 december. Solen går inte upp, men tiden för ẓuhr kommer ändå. Illustration."
 category: "Skapelsen"
 ---
-Den 21 december 2026, vid vintersolståndet, står sex tider i islam.se:s bönetabell för Kiruna – fajr 08.01, soluppgång 11.23, ẓuhr 11.38, ʿaṣr 11.41, maghrib 11.52 och ʿishāʾ 15.13. Fem av dem anger när man ska be. Den sjätte, soluppgången, kan vem som helst kontrollera med en blick genom fönstret.
+Den 21 december 2026, vid vintersolståndet, stod sex tider i islam.se:s bönetabell för Kiruna – fajr 08.01, soluppgång 11.23, ẓuhr 11.38, ʿaṣr 11.41, maghrib 11.52 och ʿishāʾ 15.13. Fem av dem anger när man ska be. Den sjätte, soluppgången, kan vem som helst kontrollera med en blick genom fönstret.
 
 Klockan 11.23 går ingen sol upp över Kiruna. Enligt den beräkning som tabellen bygger på stannar solen under horisonten från den 10 december till nyårsafton, tjugotvå dygn i sträck.[^1] Vid middagstid står solskivans mitt en dryg grad under horisonten. Himlen i söder ljusnar en stund och mörknar sedan igen.
 
@@ -116,7 +116,7 @@ Den 21 december klockan 11.52 händer ingenting på himlen över Kiruna. Solen p
 
 ---
 
-[^1]: Tiderna är islam.se:s bönetider för Kiruna (67,8558° N, 20,2253° Ö) och Stockholm den 21 december 2026. De är räknade med webbplatsens standardinställningar: Muslim World Leagues vinklar (18° för fajr och 17° för ʿishāʾ), shāfiʿī-regeln för ʿaṣr, sjundedelen av natten norr om 48° N och Aqrab al-Balad norr om polcirkeln. Polarnattens längd bygger på samma beräkning: solens övre kant, ljusets brytning, en plan horisont och stadens koordinater. Berg, dalgångar och var i staden man står ändrar den. Enligt SMHI gick solen 2022 ned för sista gången i Kiruna stad den 10 december (SMHI-bloggen, "Dags för mörker igen längst i norr", 30 november 2022). Översättningarna från arabiska och engelska är gjorda för den här texten.
+[^1]: Tiderna är islam.se:s bönetider för Kiruna (67,8558° N, 20,2253° Ö) och Stockholm den 21 december 2026. De är räknade med webbplatsens dåvarande standardinställningar: Muslim World Leagues vinklar (18° för fajr och 17° för ʿishāʾ), shāfiʿī-regeln för ʿaṣr, sjundedelen av natten norr om 48° N och Aqrab al-Balad norr om polcirkeln. Numera är Diyanets metod standard. Den har samma vinklar men några minuters marginal, och med den blir soluppgången 11.16, ẓuhr 11.42, ʿaṣr 11.45 och maghrib 11.59 samma dag. Polarnattens längd bygger på samma beräkning: solens övre kant, ljusets brytning, en plan horisont och stadens koordinater. Berg, dalgångar och var i staden man står ändrar den. Enligt SMHI gick solen 2022 ned för sista gången i Kiruna stad den 10 december (SMHI-bloggen, "Dags för mörker igen längst i norr", 30 november 2022). Översättningarna från arabiska och engelska är gjorda för den här texten.
 [^2]: Koranen 17:78. Koranen citeras i Knut Bernströms översättning.
 [^3]: al-Tirmidhī, *Sunan*, nr 149, från Ibn ʿAbbās. I kommentaren efter nr 150 kallar al-Tirmidhī den *ḥasan*. Hadithen finns också hos Abū Dāwūd, *Sunan*, nr 393. al-Nawawī, *al-Majmūʿ sharḥ al-Muhadhdhab* 3:20–21, kallar den *aṣl fī l-mawāqīt* och uppger att al-Ḥākim kallade den *ṣaḥīḥ*.
 [^4]: al-Shāfiʿī, *al-Umm* 1:90: *dalīl min mudda wa-mawḍiʿ wa-ẓill*.

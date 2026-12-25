@@ -12,8 +12,9 @@
 //    mosque's iqāma times. The URL is the source of truth; storage is only a fallback
 //    for a bare hash (see readScreenConfig).
 //
-// Only non-default values are written, so the common case stays short:
-//   #ort=goteborg&ortnamn=G%C3%B6teborg&lat=57.70&lon=11.97&namn=Bellevuemosk%C3%A9n
+// Only non-default values are written, and the method (see UNNAMED_METHOD), so the common
+// case stays short:
+//   #metod=Turkey&ort=goteborg&ortnamn=G%C3%B6teborg&lat=57.70&lon=11.97&namn=Bellevuemosk%C3%A9n
 //
 // The coordinates and the ort's display name are BAKED IN rather than resolved from
 // the slug on the screen. places-index.ts pulls in places.ts — 438 kB of GeoNames
@@ -72,6 +73,13 @@ export interface ScreenConfig {
 	quietMinutes: number;
 	settings: PrayerSettings;
 }
+
+/**
+ * The method a link means when it names none. Until 2026-12-25 this was the site's default and
+ * was left out of every link, so the screens already on mosque walls carry no `metod` at all.
+ * They keep the times they were set up with; a new link names its method instead.
+ */
+const UNNAMED_METHOD = "MuslimWorldLeague";
 
 const DEFAULT_IQAMA_OFFSET = 15;
 const DEFAULT_QUIET_MINUTES = 10;
@@ -200,7 +208,7 @@ export function encodeScreenConfig(config: ScreenConfig): string {
 
 	const s = config.settings;
 	const ds = DEFAULT_SETTINGS;
-	if (s.calculationMethod !== ds.calculationMethod) p.set(P.method, s.calculationMethod);
+	if (s.calculationMethod !== UNNAMED_METHOD) p.set(P.method, s.calculationMethod);
 	if (s.madhab !== ds.madhab) p.set(P.madhab, s.madhab);
 	if (s.highLatitudeRule !== ds.highLatitudeRule) p.set(P.highLat, s.highLatitudeRule);
 	if (s.polarCircleResolution !== ds.polarCircleResolution) p.set(P.polar, s.polarCircleResolution);
@@ -322,7 +330,8 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 		notice: notice.slice(0, NOTICE_MAX),
 		quietMinutes: intOrDefault(p.get(P.quiet), d.quietMinutes, 0, 60),
 		settings: sanitizeSettings({
-			calculationMethod: p.get(P.method),
+			// A bare address is nobody's saved screen, and follows the site.
+			calculationMethod: p.get(P.method) ?? (body === "" ? null : UNNAMED_METHOD),
 			madhab: p.get(P.madhab),
 			highLatitudeRule: p.get(P.highLat),
 			polarCircleResolution: p.get(P.polar),

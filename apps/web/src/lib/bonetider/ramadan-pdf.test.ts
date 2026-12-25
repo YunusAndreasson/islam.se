@@ -86,7 +86,7 @@ describe("ramadanSheetDays", () => {
 		const last = days.at(-1);
 		if (!(first && last)) throw new Error("empty");
 		expect(length(last)).toBeGreaterThan(length(first));
-		expect(first.length).toBe("11 h 03");
+		expect(first.length).toBe("11 h 10");
 	});
 });
 

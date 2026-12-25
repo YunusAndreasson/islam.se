@@ -41,7 +41,7 @@ const crumbs = [
 ];
 
 const description =
-	"Så räknar islam.se ut bönetiderna: solens vinklar, metoder som Muslim World League och Diyanet, ʿAṣr enligt de olika rättsskolorna och vad som gäller under ljusa sommarnätter.";
+	"Så räknar islam.se ut bönetiderna: solens vinklar, metoder som Diyanet och Muslim World League, ʿAṣr enligt de olika rättsskolorna och vad som gäller under ljusa sommarnätter.";
 
 // Machine-readable sources for the TechArticle citation[]. External works are
 // typed CreativeWork (not Dataset): citation accepts the supertype, and bare
@@ -61,7 +61,7 @@ const faq = [
 	},
 	{
 		q: "Vilken beräkningsmetod används som standard?",
-		a: "Muslim World League, där Fajr börjar när solen står 18° under horisonten och ʿIshāʾ när den står 17° under. Du kan byta till en annan metod i inställningarna.",
+		a: "Den som Diyanet, Turkiets religionsmyndighet, använder. Fajr börjar när solen står 18° under horisonten och ʿIshāʾ när den står 17° under, och de andra tiderna har några minuters säkerhetsmarginal. Du kan byta till en annan metod i inställningarna.",
 	},
 	{
 		q: "Hur hanteras Sveriges ljusa sommarnätter?",
@@ -125,8 +125,8 @@ const prayerDefinitions = [
 			</p>
 			<DefinitionList items={prayerDefinitions} />
 			<SunDayCurve location={FIGURE_PLACE} date={MIDWINTER} dateLabel="midvinter">
-				Shurūq och Maghrib ligger på horisonten och Ẓuhr vid kurvans topp. Vid Fajr står solen 18°
-				under horisonten och vid ʿIshāʾ 17°, enligt Muslim World League. ʿAṣr bestäms av skuggans
+				Shurūq och Maghrib ligger vid horisonten och Ẓuhr vid kurvans topp. Vid Fajr står solen 18°
+				under horisonten och vid ʿIshāʾ 17°, enligt Diyanet. ʿAṣr bestäms av skuggans
 				längd, som förklaras under <a href="#m-metoder">Beräkningsmetoder och rättsskolor</a>.
 			</SunDayCurve>
 		</TitledSection>
@@ -143,9 +143,15 @@ const prayerDefinitions = [
 		<TitledSection id="m-metoder" title="Beräkningsmetoder och rättsskolor">
 			<p>
 				De lärda är inte överens om exakt hur långt under horisonten solen ska stå vid Fajr och ʿIshāʾ.
-				Vi följer <strong>Muslim World League</strong>, som räknar med 18° för Fajr och 17° för ʿIshāʾ.
-				I inställningarna kan du byta till bland andra Diyanet i Turkiet, Umm al-Qurā i Mecka, ISNA i
-				Nordamerika, den egyptiska myndigheten eller Moonsighting Committee.
+				Vi följer <strong>Diyanet</strong>, Turkiets religionsmyndighet, som räknar med 18° för Fajr och
+				17° för ʿIshāʾ. I inställningarna kan du byta till bland andra Muslim World League, Umm al-Qurā i
+				Mecka, ISNA i Nordamerika, den egyptiska myndigheten eller Moonsighting Committee.
+			</p>
+			<p>
+				Diyanet lägger också in en säkerhetsmarginal. Soluppgången anges sju minuter tidigare än den
+				uträknade, Ẓuhr fem minuter senare, ʿAṣr fyra och Maghrib sju. Muslim World League har samma
+				vinklar men inte den marginalen, och därför kan två tidtabeller för samma stad skilja sig några
+				minuter.
 			</p>
 			<p>
 				Tiden för <strong>ʿAṣr</strong> beror på rättsskolan. Enligt den shafiitiska, den malikitiska

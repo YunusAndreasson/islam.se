@@ -220,7 +220,7 @@ export function ramadanDocument(
     #set text(size: 6.6pt, fill: muted)
     #set par(leading: 0.42em)
     #grid(columns: (1fr, auto), column-gutter: 1.2cm, align: (left + bottom, right + bottom),
-      [Suhūr slutar när Fajr går in, och fastan bryts vid Maghrib. Tiderna är beräknade efter solens läge för ${coords} (Muslim World League, ʿAṣr enligt majoriteten av de lärda) och anges i svensk tid. Datumen följer Umm al-Qura-kalendern; ramadans första dag bekräftas genom att nymånen siktas och kan skilja sig en dag – följ din moské.],
+      [Suhūr slutar när Fajr går in, och fastan bryts vid Maghrib. Tiderna är beräknade efter solens läge för ${coords} (Diyanet, ʿAṣr enligt majoriteten av de lärda) och anges i svensk tid. Datumen följer Umm al-Qura-kalendern; ramadans första dag bekräftas genom att nymånen siktas och kan skilja sig en dag – följ din moské.],
       link(${home}, text(size: 7.2pt, fill: quiet)[islam.se/bonetider/${place.slug}/]),
     )
   ],

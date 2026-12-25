@@ -51,7 +51,7 @@ En del blir sjuka av mörkret varje vinter, och då är det vård de behöver.[^
 
 ---
 
-[^1]: islam.se:s bönetider för den 21 december och den 21 juni 2026. Andra kalendrar kan skilja några minuter. Räknat till gryningen är decembernatten drygt femton timmar.
+[^1]: Beräknat för Stockholm den 21 december och den 21 juni 2026. Bönetabeller kan skilja några minuter. Räknat till gryningen är decembernatten drygt femton timmar.
 [^2]: Hjalmar Söderberg, *Den allvarsamma leken* (Albert Bonniers förlag 1912), s. 339, med originalets stavning.
 [^3]: Aḥmad ibn Ḥanbal, *Musnad*, nr 11716, från Abū Saʿīd al-Khudrī: الشتاء ربيع المؤمن. Kedjan går genom Ibn Lahīʿa och Darrāj från Abū al-Haytham. Ibn Taymiyya anför ordet som ett *athar* i *Majmūʿ al-fatāwā* 5:474.
 [^4]: Ibn Rajab al-Ḥanbalī, *Laṭāʾif al-maʿārif*, s. 326. Abū Hurayras ord finns också som hadith hos al-Tirmidhī, nr 797, som anmärker att kedjan har en lucka.

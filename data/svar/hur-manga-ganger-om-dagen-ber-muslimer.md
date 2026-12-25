@@ -92,10 +92,10 @@ note: Tiderna är desamma varje år, på en minut när. Islam.se räknar ʿasr s
 columns: Stockholm | 21 juni | 21 december
 data:
   Fajr: 02.45 | 06.10
-  Soluppgång, då fajr slutar: 03.31 | 08.43
-  Zuhr: 12.51 | 11.47
-  ʿAsr: 17.30 (18.48) | 12.42 (13.01)
-  Maghrib: 22.08 | 14.48
+  Soluppgång, då fajr slutar: 03.24 | 08.36
+  Zuhr: 12.55 | 11.51
+  ʿAsr: 17.34 (18.52) | 12.46 (13.05)
+  Maghrib: 22.15 | 14.55
   ʿIshāʾ: 22.54 | 17.21
 ```
 

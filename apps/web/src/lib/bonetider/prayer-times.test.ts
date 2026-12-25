@@ -6,6 +6,7 @@ import {
 	dateForStockholmDay,
 	formatTime,
 	nextPrayer,
+	PRAYER_ORDER,
 	stockholmDayKey,
 	stockholmMonthLabel,
 	stockholmWeekdayLabel,
@@ -208,6 +209,26 @@ describe("ʿAṣr around the polar night", () => {
 		).toEqual([]);
 	});
 
+	// Diyanet's margin moves sunrise seven minutes earlier, past a Fajr that stands a seventh of a
+	// very short borrowed night before it. A gap is honest; Fajr after Shurūq is not.
+	it("never prints two times in the wrong order, under the midnight sun either", () => {
+		const backwards: string[] = [];
+		for (const place of NORTH) {
+			for (let d = 0; d < 365; d++) {
+				const date = dateForStockholmDay(2027, 0, 1 + d);
+				const t = computePrayerTimes(place, date, DEFAULT_SETTINGS);
+				let last = Number.NEGATIVE_INFINITY;
+				for (const key of PRAYER_ORDER) {
+					const at = t[key].getTime();
+					if (Number.isNaN(at)) continue;
+					if (at < last) backwards.push(`${place.name} ${stockholmDayKey(date)} ${key}`);
+					last = at;
+				}
+			}
+		}
+		expect(backwards).toEqual([]);
+	});
+
 	it("no longer prints the two Kiruna days that exposed the bug", () => {
 		const kiruna = NORTH[0];
 		if (!kiruna) throw new Error("fixture");
@@ -232,10 +253,10 @@ describe("ʿAṣr around the polar night", () => {
 			formatTime(
 				computePrayerTimes(stockholm, dateForStockholmDay(2026, month, day), settings).asr,
 			);
-		expect(asrAt(5, 21, DEFAULT_SETTINGS), "midsummer ʿAṣr, Shāfiʿī").toBe("17:30");
-		expect(asrAt(5, 21, hanafi), "midsummer ʿAṣr, Hanafi").toBe("18:48");
-		expect(asrAt(11, 21, DEFAULT_SETTINGS), "midwinter ʿAṣr, Shāfiʿī").toBe("12:42");
-		expect(asrAt(11, 21, hanafi), "midwinter ʿAṣr, Hanafi").toBe("13:01");
+		expect(asrAt(5, 21, DEFAULT_SETTINGS), "midsummer ʿAṣr, Shāfiʿī").toBe("17:34");
+		expect(asrAt(5, 21, hanafi), "midsummer ʿAṣr, Hanafi").toBe("18:52");
+		expect(asrAt(11, 21, DEFAULT_SETTINGS), "midwinter ʿAṣr, Shāfiʿī").toBe("12:46");
+		expect(asrAt(11, 21, hanafi), "midwinter ʿAṣr, Hanafi").toBe("13:05");
 	});
 });
 

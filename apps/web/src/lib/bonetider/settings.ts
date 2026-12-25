@@ -119,7 +119,9 @@ export interface PrayerSettings {
 }
 
 export const DEFAULT_SETTINGS: PrayerSettings = {
-	calculationMethod: "MuslimWorldLeague",
+	// The same as the app's (apps/mobile/src/lib/settings/types.ts), by the owner's decision on
+	// 2026-12-25; apps/mobile/src/lib/site-parity.test.ts compares the two day by day.
+	calculationMethod: "Turkey",
 	madhab: "shafi",
 	// 'auto' (recommended) picks SeventhOfTheNight for most of Sweden — the right
 	// default at these latitudes rather than the library's bare MiddleOfTheNight.

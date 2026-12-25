@@ -203,7 +203,7 @@ function document(place: PdfPlace, year: number, month: number): string {
     #set text(size: 7.5pt, fill: luma(40%))
     #grid(columns: (1fr, auto),
       align: (left, right),
-      [Beräknat efter solens läge (Muslim World League, shafii) i tidszonen Europe/Stockholm.],
+      [Beräknat efter solens läge (Diyanet, shafii) i tidszonen Europe/Stockholm.],
       link(${home})[islam.se/bonetider/${place.slug}/],
     )
   ],

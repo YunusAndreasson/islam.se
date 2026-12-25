@@ -13,11 +13,12 @@ import {
 } from "adhan";
 
 import { asrShadow } from "./asr-shadow";
-import type {
-	CalculationMethodKey,
-	HighLatitudeRuleKey,
-	PolarCircleResolutionKey,
-	PrayerSettings,
+import {
+	type CalculationMethodKey,
+	DEFAULT_SETTINGS,
+	type HighLatitudeRuleKey,
+	type PolarCircleResolutionKey,
+	type PrayerSettings,
 } from "./settings";
 
 export interface LatLng {
@@ -77,7 +78,7 @@ function buildParams(settings: PrayerSettings, coords: Coordinates): Calculation
 	// Own-property check: a stray value such as "constructor" must not reach Object.prototype.
 	const factory = Object.hasOwn(METHOD_FACTORY, settings.calculationMethod)
 		? METHOD_FACTORY[settings.calculationMethod]
-		: METHOD_FACTORY.MuslimWorldLeague;
+		: METHOD_FACTORY[DEFAULT_SETTINGS.calculationMethod];
 	const params = factory();
 	params.madhab = settings.madhab === "hanafi" ? Madhab.Hanafi : Madhab.Shafi;
 	// 'auto' defers to adhan's latitude-aware recommendation; otherwise honour the
@@ -233,8 +234,45 @@ export function computePrayerTimes(
 	const params = buildParams(settings, c);
 	if (!valid) params.polarCircleResolution = PolarCircleResolution.Unresolved;
 	const day = calculationDateForStockholmDay(date);
-	const times = new PrayerTimes(c, day, params);
+	const times = keepOrder(new PrayerTimes(c, day, params));
 	if (valid) repairAsr(times, coords, day, settings);
+	return times;
+}
+
+/**
+ * No time may be printed out of order; one that cannot be placed becomes an Invalid Date and is
+ * printed as a gap. The same guard as the app's (enforceChronologicalOrder in
+ * apps/mobile/src/lib/prayer-times.ts, which tells why each slot is judged against Ẓuhr).
+ *
+ * It is needed for Diyanet's margin. Under the midnight sun the night is borrowed and can be
+ * shorter than an hour; a seventh of it is then less than the seven minutes by which sunrise is
+ * moved forward, and Fajr landed after Shurūq: Kiruna, 7 June 2027, 00.58 against 00.54.
+ */
+function keepOrder(times: PrayerTimes): PrayerTimes {
+	const blank = (key: PrayerKey): number => {
+		times[key] = new Date(Number.NaN);
+		return Number.NaN;
+	};
+	const dhuhr = times.dhuhr.getTime();
+	if (Number.isNaN(dhuhr)) {
+		for (const key of PRAYER_ORDER) blank(key);
+		return times;
+	}
+	let sunrise = times.sunrise.getTime();
+	if (!(sunrise <= dhuhr)) sunrise = blank("sunrise");
+	const dawnBound = Number.isNaN(sunrise) ? dhuhr : sunrise;
+	const fajr = times.fajr.getTime();
+	// By the printed minute: some milliseconds past the minute sunrise stands on is no contradiction.
+	if (!(Math.floor(fajr / 60_000) <= Math.floor(dawnBound / 60_000))) blank("fajr");
+	else if (fajr > dawnBound) times.fajr = new Date(dawnBound);
+
+	let maghrib = times.maghrib.getTime();
+	if (!(maghrib >= dhuhr)) maghrib = blank("maghrib");
+	let isha = times.isha.getTime();
+	if (!(isha >= (Number.isNaN(maghrib) ? dhuhr : maghrib))) isha = blank("isha");
+
+	const asr = times.asr.getTime();
+	if (!(asr >= dhuhr && asr <= (Number.isNaN(maghrib) ? isha : maghrib))) blank("asr");
 	return times;
 }
 

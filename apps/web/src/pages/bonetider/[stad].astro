@@ -24,6 +24,7 @@ import { SCB_POP_YEAR, SCB_REF, SCB_SOURCE } from "../../lib/bonetider/meta";
 import { formatHours, placeFacts } from "../../lib/bonetider/place-facts";
 import { INDEXED_PLACES, nearbyPlaces, officialPopulation, OG_POPULATION, searchTitlePlace } from "../../lib/bonetider/places-index";
 import { computePrayerTimes, formatTime, stockholmMonthLabel, stockholmIsoDate, stockholmDateLabel } from "../../lib/bonetider/prayer-times";
+import { DEFAULT_SCREEN_CONFIG, encodeScreenConfig } from "../../lib/bonetider/screen-config";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
 import { cityBySlug, directionsLinks, lanDisplay, locationLabel, mosqueUrl, nearestMosques } from "../../lib/moskeer";
 import { hijriLabel } from "../../lib/markesdagar";
@@ -427,10 +428,10 @@ if (hasScb) {
 							)}
 						</ul>
 						<p class="bt-stad-note">
-							Standardmetod: Muslim World League. Egna inställningar följer inte med i kalendern{hasPdf ? " eller PDF:en" : ""}.
+							Standardmetod: Diyanet. Egna inställningar följer inte med i kalendern{hasPdf ? " eller PDF:en" : ""}.
 						</p>
 						<div class="bt-stad-switch">
-							<a class="pill" href={`/bonetider/skarm/visa/#ort=${place.slug}&ortnamn=${encodeURIComponent(place.name)}&lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}`}>Visa på storbild</a>
+							<a class="pill" href={`/bonetider/skarm/visa/#${encodeScreenConfig({ ...DEFAULT_SCREEN_CONFIG, ort: place.slug, ortName: place.name, lat: place.lat, lon: place.lon })}`}>Visa på storbild</a>
 							<a class="pill" href="/bonetider/skarm/">Anpassa moskéskärmen</a>
 						</div>
 					</CityPrayerPlanning>

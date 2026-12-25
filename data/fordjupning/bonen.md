@@ -164,10 +164,10 @@ note: Inom parentes den hanafitiska tiden för ʿasr, som går att välja i stä
 columns: Stockholm 2026 | 21 juni | 21 december
 data:
   Gryningsbönen (fajr): 02.45 | 06.10
-  Soluppgång: 03.31 | 08.43
-  Middagsbönen (zuhr): 12.51 | 11.47
-  Eftermiddagsbönen (ʿasr): 17.30 (18.48) | 12.42 (13.01)
-  Solnedgångsbönen (maghrib): 22.08 | 14.48
+  Soluppgång: 03.24 | 08.36
+  Middagsbönen (zuhr): 12.55 | 11.51
+  Eftermiddagsbönen (ʿasr): 17.34 (18.52) | 12.46 (13.05)
+  Solnedgångsbönen (maghrib): 22.15 | 14.55
   Nattbönen (ʿishāʾ): 22.54 | 17.21
 ```
 
