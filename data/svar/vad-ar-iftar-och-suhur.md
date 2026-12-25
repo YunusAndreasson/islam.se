@@ -78,10 +78,10 @@ caption: När suhur slutar och iftar börjar ramadans första och sista dag 2027
 note: Gryningen räknas på olika sätt, så en moské kan ha en annan tid för suhur.
 columns: Stad | Suhur slutar 8 februari | Iftar 8 februari | Suhur slutar 8 mars | Iftar 8 mars
 data:
-  Malmö: 05.42 | 16.57 | 04.53 | 17.57
-  Göteborg: 05.51 | 16.54 | 04.59 | 17.59
-  Stockholm: 05.31 | 16.23 | 04.36 | 17.33
-  Kiruna: 06.01 | 15.21 | 04.37 | 17.11
+  Malmö: 05.42 | 17.04 | 04.53 | 18.04
+  Göteborg: 05.51 | 17.01 | 04.59 | 18.06
+  Stockholm: 05.31 | 16.30 | 04.36 | 17.40
+  Kiruna: 06.01 | 15.28 | 04.37 | 17.18
 ```
 
 Den första dagen varar fastan drygt nio timmar i Kiruna och drygt elva i Malmö. Fler orter finns på sidan med [iftar ort för ort](/bonetider/ramadan/), som räknas om för varje år.

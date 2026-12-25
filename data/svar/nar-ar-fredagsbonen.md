@@ -68,12 +68,12 @@ caption: När zuhr börjar den 15 december, mars, juni och september.
 note: Tiderna är desamma varje år, på en minut när. Juni och september har sommartid, som 2027 varar från den 28 mars till den 31 oktober.
 columns: Stad | December | Mars | Juni | September
 data:
-  Göteborg: 12.08 | 12.22 | 13.14 | 13.08
-  Malmö: 12.04 | 12.18 | 13.09 | 13.04
-  Örebro: 11.55 | 12.09 | 13.01 | 12.55
-  Stockholm: 11.44 | 11.58 | 12.49 | 12.44
-  Umeå: 11.35 | 11.49 | 12.40 | 12.35
-  Luleå: 11.27 | 11.41 | 12.33 | 12.28
+  Göteborg: 12.12 | 12.26 | 13.18 | 13.12
+  Malmö: 12.08 | 12.22 | 13.13 | 13.08
+  Örebro: 11.59 | 12.13 | 13.05 | 12.59
+  Stockholm: 11.48 | 12.02 | 12.53 | 12.48
+  Umeå: 11.39 | 11.53 | 12.44 | 12.39
+  Luleå: 11.31 | 11.45 | 12.37 | 12.32
 ```
 
 En moské kan ändå ha fasta klockslag. Stockholms moské anger på sin webbplats 12.00 under vintertid och 13.00 under sommartid (läst i december 2026).

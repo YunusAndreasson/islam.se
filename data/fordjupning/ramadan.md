@@ -113,18 +113,18 @@ source: islam.se, iftar- och suhūr-tider för svenska orter, egen beräkning 20
 sourceUrl: https://islam.se/bonetider/ramadan/
 note: Ramadan flyttar sig omkring elva dagar bakåt varje år och hinner på drygt trettio år infalla under alla årstider.
 data:
-  Januari: 9,3
-  Februari: 11,4
-  Mars: 13,5
-  April: 15,8
-  Maj: 18,0
-  Juni: 19,3
-  Juli: 18,7
-  Augusti: 16,8
-  September: 14,5
-  Oktober: 12,2
-  November: 10,0
-  December: 8,7
+  Januari: 9,5
+  Februari: 11,5
+  Mars: 13,6
+  April: 16,0
+  Maj: 18,1
+  Juni: 19,5
+  Juli: 18,9
+  Augusti: 16,9
+  September: 14,6
+  Oktober: 12,4
+  November: 10,2
+  December: 8,8
 ```
 
 Det räcker inte med att vara hungrig. Om man inte slutar ljuga, sade Muhammed, har Gud inget behov av att man avstår från mat och dryck.[^5] Al-Ghazali skrev på 1000-talet att de flesta fastar med magen, medan andra också låter ögonen, öronen, tungan och händerna fasta.[^6]
@@ -188,11 +188,11 @@ sourceUrl: https://islam.se/bonetider/ramadan/
 note: Ramadan inföll senast vid midsommar 2016. För Gällivare och Kiruna går det inte att räkna ut någon tid, eftersom solen inte går ned där vid midsommar.
 data:
   Luleå: 23,2
-  Umeå: 21,3
-  Sundsvall: 20,5
-  Stockholm: 19,4
+  Umeå: 21,4
+  Sundsvall: 20,6
+  Stockholm: 19,5
   Göteborg: 19,0
-  Malmö: 18,5
+  Malmö: 18,6
   Gällivare: -
   Kiruna: -
 ```
