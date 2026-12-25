@@ -28,7 +28,7 @@
 				"workers/**/*.{js,ts}"
 			],
 			"ignore": ["src/components/PrayerHorizon.astro"],
-			"ignoreBinaries": ["typst", "ffmpeg", "uvx"]
+			"ignoreBinaries": ["typst", "uvx"]
 		}
 	},
 	"ignore": [".markdownlint-rules/**", "data/install-*.cjs"],

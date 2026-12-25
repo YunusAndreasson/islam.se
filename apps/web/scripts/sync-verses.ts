@@ -1,444 +1,254 @@
 /**
- * sync-verses — one-time authoring tool (plan §7.2, "setup-time only").
+ * sync-verses: the Arabic and the recitation for every verse the site quotes.
  *
- * Run BY HAND (`pnpm sync-verses`) whenever the curated verse list changes.
- * For each verse it produces, all committed to the repo:
- *   - Uthmanic Arabic — Tarteel MCP (get_translation_text).
- *   - A per-ayah mp3 of Ahmad al-Nufais's murattal, AND the per-word recitation
- *     timing that drives the word highlight — both from QUL (Quranic Universal
- *     Library, qul.tarteel.ai), recitation #461.
+ * Run by hand (`pnpm sync-verses`) when a text quotes a new verse; the build warns when one
+ * is missing. It writes src/data/quran-verses.json and public/audio/quran/alnufais/*.mp3,
+ * both committed, and removes what no text quotes any longer. `astro build` and `pnpm ship`
+ * read only those two: nothing here is reached at build, deploy or run time.
  *
- * QUL only ships *surah-by-surah* audio + segment data, so we slice each ayah
- * out of the surah master at QUL's own ayah boundaries. Because the cut and the
- * timestamps come from the same source recording, audio and highlight stay
- * perfectly in sync (verified: re-encoded slices match QUL durations to the ms).
+ *   - Which verses: `quotedVerses` from the plugin that sets the players, run over the same
+ *     markdown, so what is fetched is what the pages ask for.
+ *   - Text: Tanzil's Uthmani text, word for word, through the quran.com API.
+ *   - Recitation: Ahmad al-Nufais's murattal, one ready-made file per ayah. Until 2026-12-25
+ *     each ayah was cut here from the sura's master at the start of its first word in QUL's
+ *     export. Those word times run four seconds late through most of sura 2, so Āyat al-Kursī
+ *     began in the middle and ran into the next ayah.
+ *   - Word timing: QUL, recitation 461, vendored at scripts/data/qul-alnufais-segments.json
+ *     (downloaded once; QUL gates it behind a free login). lib/word-timing.ts mends it and
+ *     sets it on the clip's own clock. A verse it cannot fit plays without the light, and
+ *     the summary names it.
  *
- * The QUL segment export is vendored at scripts/data/qul-alnufais-segments.json
- * (downloaded once from QUL, which gates it behind a free login). From then on
- * `astro build` and `pnpm ship` read only the committed quran-verses.json + mp3s —
- * neither Tarteel's API nor QUL is touched at build, deploy, or runtime.
- *
- * al-Nufais's murattal repeats phrases, so a word can be recited several times;
- * the segment list reflects that (word numbers repeat, `start` stays ordered).
- * The highlight follows it faithfully, re-lighting words as he returns to them.
- *
- * Two artifact groups are produced, both committed:
- *   - src/data/quran-verses.json — a lean map (ayahKey → {textArabic, audioFile,
- *     segments, reciter}) for EVERY verse cited in any essay footnote. The rehype
- *     plugin (src/plugins/rehype-quran-verse.ts) reads this map to inject a compact
- *     recitation player after each verse a reader meets in the prose. So the author
- *     adds nothing new: they cite "Koranen, <Name> S:A" in a footnote as always, run
- *     `pnpm sync-verses`, and the player appears.
- *
- * Slicing is idempotent — an ayah whose mp3 already exists is left untouched, so a
- * re-run only fetches the newly-cited verses. A verse that QUL doesn't cover, or
- * whose text and segments disagree, is skipped (reported in the summary) rather than
- * aborting the whole run; it simply gets no player.
+ * Needs ffmpeg. What is fetched is kept in node_modules/.cache/quran, so a second run is quick.
  */
-import { spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { type Segment, wordCount } from "../src/lib/arabic";
+import { promisify } from "node:util";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import { unified } from "unified";
+import { type Segment, wordLengths } from "../src/lib/arabic";
+import { parseVerseKey } from "../src/lib/verse-citation";
+import type { RecitedVerse } from "../src/lib/verse-player";
+import type { HastNode } from "../src/plugins/hast";
+import { quotedVerses } from "../src/plugins/rehype-quran-verse";
+import { cleanTiming, FRAME_MS, setOnClip, voiceStarts } from "./lib/word-timing";
 
-const TARTEEL_MCP_URL = "https://mcp.tarteel.ai/mcp";
-// Tarteel is now used ONLY for the Uthmanic Arabic + chapter names (get_translation_text
-// still needs a translation slug to answer, so we pass one and ignore its Swedish).
-const TRANSLATION_SLUG = "sv-knut";
-const RECITER = "Ahmad al-Nufais - Murattal"; // QUL recitation #461
-// al-Nufais murattal surah masters on Tarteel's CDN (003.mp3, 013.mp3, …) — sliced
-// per-ayah so the cut shares QUL's clock and the word highlight stays in sync.
-const AUDIO_BASE = "https://audio-cdn.tarteel.ai/quran/surah/alnufais/murattal/mp3";
-// Ready-made per-ayah clips (003036.mp3, …). Independently cut, so their timing
-// drifts from QUL's surah segments — fine ONLY for the no-highlight fallback below.
-const AYAH_AUDIO_BASE = "https://audio-cdn.tarteel.ai/quran/alnufais";
+const RECITER = "Ahmad al-Nufais";
+const CLIPS = "https://audio-cdn.tarteel.ai/quran/alnufais";
+const TEXT = "https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=";
 
-// How much audio to keep around the recited words when slicing an ayah out of
-// the surah master. A short lead-in/tail-out feels natural and rings out the
-// final elongation without bleeding into the neighbouring ayah.
-const LEAD_PAD_MS = 200;
-const TAIL_PAD_MS = 400;
+const web = fileURLToPath(new URL("../", import.meta.url));
+const mapPath = join(web, "src/data/quran-verses.json");
+// A folder of its own: the clips are cached for 30 days by name (public/_headers), and an
+// old cut under a new clip's name would play against the new word times.
+const audioUrl = "/audio/quran/alnufais";
+const audioDir = join(web, "public", audioUrl);
+const cacheDir = join(web, "node_modules/.cache/quran");
+const texts = ["articles", "fordjupning", "svar"].map((dir) => join(web, "../../data", dir));
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const webRoot = join(__dirname, "..");
-const quranVersesPath = join(webRoot, "src/data/quran-verses.json");
-const audioDir = join(webRoot, "public/audio/quran");
-const qulSegmentsPath = join(__dirname, "data/qul-alnufais-segments.json");
-const articlesDir = join(webRoot, "../../data/articles");
-const svarDir = join(webRoot, "../../data/svar");
-// ⚠️ Pelarsidorna fotnoterar i samma form som essäerna, men saknades här tills
-// 2026-09-04: 84 av de 130 verser de citerar hade därför ingen recitationsspelare,
-// och felet var osynligt eftersom en vers utan post helt enkelt inte får någon.
-const fordjupningDir = join(webRoot, "../../data/fordjupning");
+const run = promisify(execFile);
 
-// The Quran footnote form essays already use — "Koranen, <Name> S:A" (a few use
-// "sura <Name> S:A"). Mirrors src/lib/citations.ts so the set of verses we generate
-// audio for is exactly the set readers can meet in the prose.
-const QURAN_FOOTNOTE = /\[\^[^\]]+\]:\s*(?:Koranen,\s*|sura\s+)[^0-9\n]*?(\d{1,3}):(\d{1,3})/g;
-
-// The answer pages (data/svar) never use footnotes — not one of the 63 does. They
-// quote the Qur'an as a blockquote closed by an attribution line:
-//     > SÄG: "Han är Gud – En, …"
-//     > — Koranen 112:1–4
-// so that attribution is their citation form, and it is what the rehype plugin keys
-// on. Ranges are common here (whole short suras, quoted entire) and are first-class:
-// see sliceRange below. Mirrors SVAR_ATTRIBUTION in src/plugins/rehype-quran-verse.ts.
-const SVAR_ATTRIBUTION = /^>\s*[—–-]\s*Koranen\s+(\d{1,3}):(\d{1,3})(?:\s*[–—-]\s*(\d{1,3}))?/gm;
-
-/** Normalized verse key: "2:255" for a single ayah, "112:1-4" for a range. */
-function verseKey(surah: string | number, from: string | number, to?: string | number): string {
-	return to && Number(to) > Number(from) ? `${surah}:${from}-${to}` : `${surah}:${from}`;
+async function filesIn(dir: string, extension: string): Promise<string[]> {
+	const names = await readdir(dir, { recursive: true });
+	return names.filter((name) => name.endsWith(extension)).map((name) => join(dir, name));
 }
 
-/** Parse a verse key back into its parts. `to === from` for a single ayah. */
-function parseKey(key: string): { surah: number; from: number; to: number } {
-	const m = /^(\d+):(\d+)(?:-(\d+))?$/.exec(key);
-	if (!m) throw new Error(`unparseable verse key: ${key}`);
-	const from = Number(m[2]);
-	return { surah: Number(m[1]), from, to: m[3] ? Number(m[3]) : from };
-}
-
-/** Every ayahKey cited in a footnote under `dir`, de-duplicated. */
-async function footnoteKeys(dir: string): Promise<string[]> {
-	const files = (await readdir(dir)).filter((f) => f.endsWith(".md"));
-	const set = new Set<string>();
-	for (const f of files) {
-		const body = await readFile(join(dir, f), "utf8");
-		for (const m of body.matchAll(QURAN_FOOTNOTE)) set.add(`${m[1]}:${m[2]}`);
+/** Every verse key a page asks a player for. */
+async function quotedKeys(): Promise<string[]> {
+	const markdown = unified().use(remarkParse).use(remarkGfm).use(remarkRehype);
+	const keys = new Set<string>();
+	for (const path of (await Promise.all(texts.map((dir) => filesIn(dir, ".md")))).flat()) {
+		const body = (await readFile(path, "utf8")).replace(/^---\n[\s\S]*?\n---\n/, "");
+		const tree = await markdown.run(markdown.parse(body));
+		for (const { ayahKey } of quotedVerses(tree as HastNode)) keys.add(ayahKey);
 	}
-	return [...set];
-}
-
-/** Every verse (single or range) quoted in an answer page, de-duplicated. */
-async function svarQuotedKeys(): Promise<string[]> {
-	const files = (await readdir(svarDir)).filter((f) => f.endsWith(".md"));
-	const set = new Set<string>();
-	for (const f of files) {
-		const body = await readFile(join(svarDir, f), "utf8");
-		for (const m of body.matchAll(SVAR_ATTRIBUTION)) {
-			const [, surah, from, to] = m;
-			if (surah && from) set.add(verseKey(surah, from, to));
+	for (const path of await filesIn(join(web, "src/pages"), ".astro")) {
+		const page = await readFile(path, "utf8");
+		for (const [, key] of page.matchAll(/<QuranVerse\s[^>]*?ayah="([^"]+)"/g)) {
+			if (key) keys.add(key);
 		}
 	}
-	return [...set];
+	const order = (key: string): number => {
+		const { surah, from, to } = parseVerseKey(key);
+		return (surah * 1000 + from) * 1000 + to;
+	};
+	return [...keys].sort((a, b) => order(a) - order(b));
 }
 
-/** The lean per-verse record the essay player needs. */
-interface EssayVerse {
-	textArabic: string;
-	audioFile: string;
-	segments: Segment[];
-	reciter: string;
+/** Runs `work` over the items, a few at a time. */
+async function each<T>(items: readonly T[], work: (item: T) => Promise<void>): Promise<void> {
+	const queue = [...items];
+	const next = async (): Promise<void> => {
+		for (let item = queue.shift(); item !== undefined; item = queue.shift()) await work(item);
+	};
+	await Promise.all(Array.from({ length: 6 }, next));
 }
 
-/** QUL surah-by-surah entry: absolute timestamps within the surah master. */
-interface QulVerse {
-	segments: Segment[];
-	timestamp_from: number;
-	timestamp_to: number;
-}
-
-/** Call a Tarteel MCP tool over JSON-RPC; return the full `result` object. */
-// biome-ignore lint/suspicious/noExplicitAny: opaque MCP payload, validated downstream
-async function callTarteel(toolName: string, args: Record<string, unknown>): Promise<any> {
-	const response = await fetch(TARTEEL_MCP_URL, {
-		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-			Accept: "application/json, text/event-stream",
-		},
-		body: JSON.stringify({
-			jsonrpc: "2.0",
-			id: Math.floor(Math.random() * 1e6),
-			method: "tools/call",
-			params: { name: toolName, arguments: args },
-		}),
-	});
-
-	const raw = await response.text();
-	// Streamable-HTTP transport replies as SSE: "event: message\ndata: {...}".
-	const dataLine = raw.split("\n").find((l) => l.startsWith("data: "));
-	if (!dataLine) throw new Error(`Tarteel ${toolName}: no data line in response`);
-	const parsed = JSON.parse(dataLine.slice(6));
-	if (parsed.error) throw new Error(`Tarteel ${toolName}: ${JSON.stringify(parsed.error)}`);
-	return parsed.result;
-}
-
-/** Slice [startMs, startMs+durMs] out of a remote mp3 with ffmpeg, re-encoding
- *  so the cut is sample-accurate. `-ss` before `-i` seeks via HTTP range, so
- *  only the needed window is fetched — not the whole surah. */
-function ffmpegSlice(url: string, startMs: number, durMs: number, outPath: string): Promise<void> {
-	const args = [
-		"-v",
-		"error",
-		"-y",
-		"-ss",
-		(startMs / 1000).toFixed(3),
-		"-t",
-		(durMs / 1000).toFixed(3),
-		"-i",
-		url,
-		"-c:a",
-		"libmp3lame",
-		"-q:a",
-		"5",
-		outPath,
-	];
-	return new Promise((resolve, reject) => {
-		const child = spawn("ffmpeg", args, { stdio: ["ignore", "ignore", "pipe"] });
-		let err = "";
-		child.stderr.on("data", (d) => {
-			err += d;
-		});
-		child.on("error", reject);
-		child.on("close", (code) =>
-			code === 0 ? resolve() : reject(new Error(`ffmpeg exited ${code}: ${err.trim()}`)),
-		);
-	});
-}
-
-/** Download a remote file wholesale — used for the ready-made per-ayah clips that
- *  back the no-highlight fallback (no ffmpeg, original quality). */
-async function downloadFile(url: string, outPath: string): Promise<void> {
-	const res = await fetch(url);
-	if (!res.ok) throw new Error(`download ${url}: HTTP ${res.status}`);
-	await writeFile(outPath, Buffer.from(await res.arrayBuffer()));
-}
-
-interface VerseEntry {
-	textArabic: string;
-	reciter: string;
-	audioFile: string;
-	segments: Segment[];
-}
-
-const pad3 = (n: number) => String(n).padStart(3, "0");
-
-/**
- * QUL's automated alignment occasionally tacks a spurious trailing segment onto
- * the end of an ayah — the final elongated word's tail mislabelled as an earlier
- * word (seen as a stray word-7 closing 3:190 and 17:44). When the very last
- * segment regresses to a word that isn't the last one, it's that artifact: remap
- * it to the final word so its elongation keeps the closing word lit. Genuine
- * mid-ayah repeats (which end on the last word) are left untouched.
- */
-function repairTrailingArtifact(segments: Segment[]): Segment[] {
-	if (segments.length < 2) return segments;
-	const maxWord = Math.max(...segments.map((s) => s[0]));
-	const last = segments[segments.length - 1];
-	const prev = segments[segments.length - 2];
-	if (!(last && prev)) return segments;
-	if (last[0] < prev[0] && last[0] !== maxWord) {
-		return [...segments.slice(0, -1), [maxWord, last[1], last[2]]];
+/** The file at `url`, from the cache where it has been fetched before. */
+async function cached(url: string, name: string): Promise<string> {
+	const path = join(cacheDir, name);
+	if (!existsSync(path)) {
+		const response = await fetch(url);
+		if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+		await writeFile(path, Buffer.from(await response.arrayBuffer()));
 	}
-	return segments;
+	return path;
 }
 
-/** One ayah's Uthmanic Arabic, from Tarteel. */
-async function arabicFromTarteel(ayahKey: string): Promise<string> {
-	const tr = await callTarteel("get_translation_text", {
-		queries: [{ start_ayah: ayahKey, translations: [TRANSLATION_SLUG] }],
-	});
-	const trText: string = tr.content?.[0]?.text ?? "";
-	const trJson = trText.match(/\{[\s\S]*\}/);
-	if (!trJson) throw new Error(`${ayahKey}: could not parse translation payload`);
-	const ayahData = JSON.parse(trJson[0]).ayahs?.[0];
-	if (!ayahData) throw new Error(`${ayahKey}: no ayah in translation payload`);
-	return ayahData.text_arabic;
+async function fetchText(surah: number): Promise<[key: string, text: string][]> {
+	const path = await cached(`${TEXT}${surah}`, `uthmani-${surah}.json`);
+	const { verses } = JSON.parse(await readFile(path, "utf8")) as {
+		verses: { verse_key: string; text_uthmani: string }[];
+	};
+	return verses.map((v) => [v.verse_key, v.text_uthmani.trim()]);
 }
 
-/**
- * Build one verse entry — a single ayah, or a RANGE quoted whole (112:1-4).
- *
- * A range is not a concatenation job. QUL's timestamps are absolute within the
- * surah master, so ayahs 1–4 of a sura are one CONTIGUOUS span of that recording:
- * cut once from the first word of the first ayah to the last word of the last, and
- * the recitation flows exactly as al-Nufais recited it, pauses and all. The only
- * bookkeeping is word numbering — QUL restarts at 1 per ayah, so each ayah's word
- * indices are offset by the running word count, which is precisely how the joined
- * Arabic text tokenizes. Highlight and audio therefore stay on one clock across the
- * whole range, exactly as they do for a single ayah.
- *
- * Alignment is validated PER AYAH: every ayah in the range must start at word 1 and
- * end on its own last word. If any ayah disagrees, the whole range ships without a
- * highlight rather than risk lighting the wrong word — the same bulletproof rule the
- * single-ayah path has always applied.
- */
-async function fetchVerse(key: string, qulSegments: Record<string, QulVerse>): Promise<VerseEntry> {
-	const { surah, from, to } = parseKey(key);
-	const isRange = to > from;
+const RATE = 8000;
+const FRAME = (RATE * FRAME_MS) / 1000;
 
-	const arabicParts: string[] = [];
-	const merged: Segment[] = [];
-	let wordOffset = 0;
-	let canHighlight = true;
-
-	for (let ayah = from; ayah <= to; ayah++) {
-		const ayahKey = `${surah}:${ayah}`;
-		const textArabic = await arabicFromTarteel(ayahKey);
-		arabicParts.push(textArabic);
-
-		const repaired = repairTrailingArtifact(qulSegments[ayahKey]?.segments ?? []);
-		const maxWord = repaired.length ? Math.max(...repaired.map((s) => s[0])) : 0;
-		const words = wordCount(textArabic);
-		if (repaired[0]?.[0] === 1 && maxWord === words) {
-			for (const [w, s, e] of repaired) merged.push([w + wordOffset, s, e]);
-		} else {
-			canHighlight = false;
-		}
-		wordOffset += words;
-	}
-
-	const textArabic = arabicParts.join(" ");
-
-	const fileName = isRange
-		? `${pad3(surah)}${pad3(from)}-${pad3(to)}.mp3`
-		: `${pad3(surah)}${pad3(from)}.mp3`;
-	const outPath = join(audioDir, fileName);
-	await mkdir(audioDir, { recursive: true });
-	// Idempotent: a clip already produced is left untouched, so a re-run only fetches
-	// the newly-cited verses. Delete the mp3 by hand to force a refresh.
-	const cached = existsSync(outPath);
-
-	let segments: Segment[];
-	if (canHighlight && merged.length) {
-		// Slice at QUL's own boundaries (so the cut shares one clock with the timing),
-		// trimming the gap before the first word and ringing out the last. Offsets are
-		// normalized to the saved clip.
-		const first = merged[0];
-		if (!first) throw new Error("Expected at least one merged timing segment");
-		const firstStart = first[1];
-		const lastEnd = Math.max(...merged.map((s) => s[2]));
-		const sliceStart = Math.max(0, firstStart - LEAD_PAD_MS);
-		const sliceEnd = lastEnd + TAIL_PAD_MS;
-		if (!cached) {
-			await ffmpegSlice(
-				`${AUDIO_BASE}/${pad3(surah)}.mp3`,
-				sliceStart,
-				sliceEnd - sliceStart,
-				outPath,
-			);
-		}
-		segments = merged.map(
-			([w, s, e]) => [w, Math.max(0, s - sliceStart), e - sliceStart] as Segment,
-		);
-	} else if (isRange) {
-		// No ready-made clip exists for a range, and stitching one from the per-ayah
-		// files would drift. Better no player than a misaligned one.
-		throw new Error("range has no usable QUL word alignment");
-	} else {
-		// No usable word timing — download the ready-made per-ayah clip (no ffmpeg)
-		// and ship with empty segments; the player renders the verse without a spotlight.
-		if (!cached) await downloadFile(`${AYAH_AUDIO_BASE}/${fileName}`, outPath);
-		segments = [];
-	}
-
-	console.log(
-		`  ${segments.length ? "✓" : "♪"} ${key}  (${fileName}${cached ? ", cached" : ""}, ${segments.length ? `${segments.length} segments` : "audio only — no QUL word alignment"})`,
+/** How loud the clip is, frame by frame, on the logarithmic scale the ear hears by. */
+async function loudness(path: string): Promise<Float32Array> {
+	const { stdout } = await run(
+		"ffmpeg",
+		["-v", "error", "-i", path, "-ac", "1", "-ar", String(RATE), "-f", "s16le", "-"],
+		{ encoding: "buffer", maxBuffer: 1 << 28 },
 	);
+	const samples = new Int16Array(stdout.buffer, stdout.byteOffset, stdout.length >> 1);
+	return Float32Array.from({ length: Math.floor(samples.length / FRAME) }, (_, i) => {
+		let sum = 0;
+		for (const sample of samples.subarray(i * FRAME, (i + 1) * FRAME)) sum += sample * sample;
+		return Math.log10(1 + Math.sqrt(sum / FRAME));
+	});
+}
 
+interface Ayah {
+	text: string;
+	clip: string;
+	duration: number;
+	/** Null where the timing does not fit. */
+	segments: Segment[] | null;
+	words: number;
+}
+
+type Export = Record<string, { segments: Segment[] }>;
+
+async function fetchAyah(key: string, text: string, timing: Export): Promise<Ayah> {
+	const { surah, from } = parseVerseKey(key);
+	const name = `${String(surah).padStart(3, "0")}${String(from).padStart(3, "0")}.mp3`;
+	const clip = await cached(`${CLIPS}/${name}`, name);
+	const letters = wordLengths(text);
+	const loud = await loudness(clip);
+	const duration = loud.length * FRAME_MS;
+	const raw = timing[key]?.segments ?? [];
+	// The export numbers the words as the Uthmani text sets them. Two ayahs differ.
+	const agrees = raw.length > 0 && Math.max(...raw.map(([word]) => word)) === letters.length;
+	const segments = agrees ? setOnClip(cleanTiming(raw, letters), voiceStarts(loud), duration) : [];
 	return {
-		textArabic,
-		reciter: RECITER,
-		audioFile: `/audio/quran/${fileName}`,
-		segments,
+		text,
+		clip,
+		duration,
+		segments: segments.length > 0 ? segments : null,
+		words: letters.length,
 	};
 }
 
-/** Numeric verse-key sort (surah, then first ayah) so output diffs stay stable. */
-function bySurahAyah(a: string, b: string): number {
-	const ka = parseKey(a);
-	const kb = parseKey(b);
-	return ka.surah - kb.surah || ka.from - kb.from || ka.to - kb.to;
+/** The verse's own file: the ready-made clip, or a range's clips in one. */
+async function writeAudio(name: string, clips: readonly string[]): Promise<void> {
+	const out = join(audioDir, name);
+	const [only] = clips;
+	if (only && clips.length === 1) return copyFile(only, out);
+	if (existsSync(out)) return;
+	const inputs = clips.flatMap((clip) => ["-i", clip]);
+	const concat = `concat=n=${clips.length}:v=0:a=1`;
+	await run("ffmpeg", ["-v", "error", ...inputs, "-filter_complex", concat, "-b:a", "128k", out]);
 }
 
-async function main() {
-	const qulSegments: Record<string, QulVerse> = JSON.parse(await readFile(qulSegmentsPath, "utf8"));
-	const cited = await footnoteKeys(articlesDir);
-	const pillarCited = await footnoteKeys(fordjupningDir);
-	const svarQuoted = await svarQuotedKeys();
-	// Every verse a reader can meet — essay ∪ pillar footnotes ∪ answer-page blockquotes.
-	const allKeys = [...new Set([...cited, ...pillarCited, ...svarQuoted])].sort(bySurahAyah);
-
-	console.log(
-		`Syncing ${allKeys.length} verses (${cited.length} cited in essays, ` +
-			`${pillarCited.length} in fördjupning, ` +
-			`${svarQuoted.length} quoted in svar) — Arabic via Tarteel, al-Nufais via QUL…`,
+async function recite(key: string, ayahs: readonly Ayah[]): Promise<RecitedVerse> {
+	const { surah, from, to } = parseVerseKey(key);
+	const number = (n: number): string => String(n).padStart(3, "0");
+	const name = `${number(surah)}${number(from)}${to > from ? `-${number(to)}` : ""}.mp3`;
+	await writeAudio(
+		name,
+		ayahs.map(({ clip }) => clip),
 	);
-
-	const map: Record<string, EssayVerse> = {};
-	const skipped: { key: string; reason: string }[] = [];
-	const audioOnly: string[] = []; // shipped, but with no word highlight
-
-	for (const key of allKeys) {
-		// An ayah missing from the QUL export can still play via the ready-made
-		// per-ayah clip; fetchVerse falls back to it and ships no highlight.
-		try {
-			const entry = await fetchVerse(key, qulSegments);
-			map[key] = {
-				textArabic: entry.textArabic,
-				audioFile: entry.audioFile,
-				segments: entry.segments,
-				reciter: entry.reciter,
-			};
-			if (entry.segments.length === 0) audioOnly.push(key);
-		} catch (err) {
-			const reason = err instanceof Error ? err.message : String(err);
-			skipped.push({ key, reason });
+	const segments: Segment[] = [];
+	let time = 0;
+	let words = 0;
+	for (const ayah of ayahs) {
+		for (const [word, start, end] of ayah.segments ?? []) {
+			segments.push([word + words, start + time, end + time]);
 		}
+		time += ayah.duration;
+		words += ayah.words;
 	}
+	return {
+		textArabic: ayahs.map(({ text }) => text).join("\n"),
+		audioFile: `${audioUrl}/${name}`,
+		// One ayah without its light would leave the word before it lit all through.
+		segments: ayahs.every((ayah) => ayah.segments) ? segments : [],
+		reciter: RECITER,
+	};
+}
 
-	await mkdir(dirname(quranVersesPath), { recursive: true });
-	await writeFile(quranVersesPath, `${JSON.stringify(map, null, "\t")}\n`);
+/** Astro keeps each text's finished HTML, keyed by the markdown alone, and Vite the plugin
+ *  with the map it read. Neither knows that the map has changed. */
+async function clearCaches(): Promise<void> {
+	for (const cache of [
+		".astro/data-store.json",
+		"node_modules/.astro/data-store.json",
+		"node_modules/.vite",
+	]) {
+		await rm(join(web, cache), { recursive: true, force: true });
+	}
+}
 
-	console.log(`\nWrote ${Object.keys(map).length} verses → ${quranVersesPath}`);
-	console.log(`Audio → ${audioDir}`);
-	if (audioOnly.length) {
-		console.log(
-			`\n${audioOnly.length} verse(s) ship as audio only — no QUL word alignment, so the player plays without a highlight: ${audioOnly.join(", ")}`,
+async function main(): Promise<void> {
+	const timing = JSON.parse(
+		await readFile(join(web, "scripts/data/qul-alnufais-segments.json"), "utf8"),
+	) as Export;
+	await mkdir(cacheDir, { recursive: true });
+	await mkdir(audioDir, { recursive: true });
+
+	const keys = await quotedKeys();
+	const ayahsOf = (key: string): string[] => {
+		const { surah, from, to } = parseVerseKey(key);
+		return Array.from({ length: to - from + 1 }, (_, i) => `${surah}:${from + i}`);
+	};
+	const text = new Map<string, string>();
+	await each([...new Set(keys.map((key) => parseVerseKey(key).surah))], async (surah) => {
+		for (const [key, ayah] of await fetchText(surah)) text.set(key, ayah);
+	});
+	const ayahs = new Map<string, Ayah>();
+	await each([...new Set(keys.flatMap(ayahsOf))], async (key) => {
+		const ayah = text.get(key);
+		if (!ayah) throw new Error(`There is no ${key} in the Quran: check the text that cites it.`);
+		ayahs.set(key, await fetchAyah(key, ayah, timing));
+	});
+
+	const map: Record<string, RecitedVerse> = {};
+	for (const key of keys) {
+		map[key] = await recite(
+			key,
+			ayahsOf(key).flatMap((ayah) => ayahs.get(ayah) ?? []),
 		);
 	}
-	if (skipped.length) {
-		console.log(`\nSkipped ${skipped.length} cited verse(s) (no player at all):`);
-		for (const s of skipped) console.log(`  – ${s.key}: ${s.reason}`);
-	}
+	await writeFile(mapPath, `${JSON.stringify(map, null, "\t")}\n`);
 
-	// Astro's content layer caches each entry's RENDERED html, keyed only by the markdown
-	// digest — it has no idea the rehype verse-player output also depends on this map. So
-	// when the map changes but the essays don't, the next `astro build` (incl. `pnpm ship`)
-	// re-emits the OLD players from cache. Invalidate the store so the next build
-	// re-renders; Astro rebuilds it.
-	//
-	// ⚠️ This pointed at `node_modules/.astro/data-store.json` until 2026-08-20, which under
-	// Astro 7 does not exist — so the guard silently deleted nothing and every verse-map
-	// change since then shipped with stale players. Both paths are tried now: whichever
-	// exists is the store.
-	const stores = [
-		join(webRoot, ".astro/data-store.json"),
-		join(webRoot, "node_modules/.astro/data-store.json"),
-	];
-	const dataStore = stores.find((path) => existsSync(path));
-	if (dataStore) {
-		await rm(dataStore);
-		console.log("Invalidated Astro content cache → next build re-renders the players.");
-	}
+	const used = new Set(Object.values(map).map((verse) => verse.audioFile.split("/").at(-1)));
+	const unused = (await readdir(audioDir)).filter((name) => !used.has(name));
+	for (const name of unused) await rm(join(audioDir, name));
+	await clearCaches();
 
-	// The rehype plugin readFileSync's this map at MODULE LOAD, and Vite caches the
-	// transformed module — so a dev server that is already running (or one restarted
-	// without clearing the cache) keeps injecting players from the OLD map, while a
-	// fresh `astro build` gets it right. That split is genuinely confusing to debug:
-	// the page looks broken in dev and correct in prod. Clear the dep cache too.
-	const viteCache = join(webRoot, "node_modules/.vite");
-	if (existsSync(viteCache)) {
-		await rm(viteCache, { recursive: true, force: true });
-		console.log("Cleared Vite module cache → restart `pnpm dev:bg` to see the new players.");
-	}
-
-	console.log("\nCommit src/data/quran-verses.json and public/audio/quran/*.mp3.");
+	const unlit = keys.filter((key) => map[key]?.segments.length === 0);
+	console.log(
+		`${keys.length} quoted verses, ${unused.length} recordings no longer quoted removed.`,
+	);
+	console.log(`${unlit.length} play without the word light: ${unlit.join(", ")}`);
+	console.log("Restart the dev server, and commit src/data/quran-verses.json with the audio.");
 }
 
-main().catch((err) => {
-	console.error("sync-verses failed:", err);
-	process.exit(1);
-});
+await main();

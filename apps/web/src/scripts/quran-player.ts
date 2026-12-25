@@ -1,7 +1,6 @@
 /**
- * Drives every essay Quran player (.quran-verse, injected by rehype-quran-verse)
- * on a page: lazy audio on first press, and a word spotlight that follows the
- * recitation. In an essay the player only plays and highlights.
+ * Drives every Quran player (.quran-verse, lib/verse-player.ts) on a page: lazy audio on
+ * first press, and a word spotlight that follows the recitation.
  *
  * Wired by ArticleBody (every reading template) and by QuranVerse (a hand-composed
  * page). Idempotent per element (a `data-qv-ready` flag), so the two wiring the same
@@ -45,6 +44,17 @@ function setup(fig: HTMLElement): void {
 		active = word;
 	};
 
+	// Read frame by frame: `timeupdate` comes four times a second, so a word lit up to a
+	// quarter of a second late and a short one not at all. Between two words, and in the
+	// pause after one, the word just recited stays lit.
+	const follow = (): void => {
+		if (!audio || audio.paused) return;
+		const now = audio.currentTime * 1000;
+		const word = segments.findLast(([, start]) => start <= now)?.[0];
+		if (word !== undefined) setActive(word);
+		requestAnimationFrame(follow);
+	};
+
 	const setIdle = (): void => {
 		btn.removeAttribute("data-playing");
 		btn.setAttribute("aria-pressed", "false");
@@ -62,6 +72,7 @@ function setup(fig: HTMLElement): void {
 				if (audio) claimAudio(audio);
 				btn.setAttribute("data-playing", "");
 				btn.setAttribute("aria-pressed", "true");
+				if (segments.length > 0) follow();
 			});
 			audio.addEventListener("pause", () => {
 				setIdle(); // restore the full, readable verse
@@ -71,25 +82,13 @@ function setup(fig: HTMLElement): void {
 				if (audio) audio.currentTime = 0;
 			});
 			audio.addEventListener("error", setIdle);
-			// Segments are ordered by start, so a short linear scan suffices; between
-			// words we hold the current word rather than flicker off.
-			audio.addEventListener("timeupdate", () => {
-				if (!(audio && !audio.paused && segments.length)) return;
-				const t = audio.currentTime * 1000;
-				for (const [word, start, end] of segments) {
-					if (t >= start && t < end) {
-						setActive(word);
-						return;
-					}
-				}
-			});
 		}
 		if (audio.paused) audio.play().catch(setIdle);
 		else audio.pause();
 	});
 }
 
-/** Wire all essay verse players found under `root` (default: the document). */
+/** Wire all verse players found under `root` (default: the document). */
 export function initQuranPlayers(root: ParentNode = document): void {
 	for (const fig of root.querySelectorAll<HTMLElement>(".quran-verse")) setup(fig);
 }

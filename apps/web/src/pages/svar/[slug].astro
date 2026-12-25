@@ -63,6 +63,7 @@ const seo = svarSeoMetadata(entry.id, { title: data.title, description: swedishQ
 // Frontmatter never passes through smartypants; see swedishQuotes.
 const faq = (data.faq ?? []).map(({ q, a }) => ({ q: swedishQuotes(q), a: swedishQuotes(a) }));
 const { Content, headings } = await render(entry);
+const recites = entry.rendered?.html.includes('class="qv-arabic"');
 const url = `${SITE_URL}/svar/${entry.id}/`;
 const sourceItems = (data.sources ?? []).map((s) => ({
 	label: swedishQuotes(s.name),
@@ -144,7 +145,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	}}
 	jsonLd={jsonLd}
 	{...heroPreload}
-	preloadFonts={["body", "sans", "display"]}
+	preloadFonts={["body", "sans", "display", ...(recites ? [{ face: "arabic" as const, low: true }] : [])]}
 >
 	<div class="reading-shell">
 	<main id="main" class="svar-page reading">

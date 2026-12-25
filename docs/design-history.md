@@ -405,6 +405,17 @@ What was decided, and where the rule lives now (»The Essäer Page«, »Referenc
 
 Heights: /essaer/ 11 744 → 12 601px at 1440 and 24 577 → 15 789px at 390, both over the targets set beforehand (no longer than before, and under 15 000). /svar/ 5 354 → 8 880 and 8 753 → 12 510: it was a glossary and now carries fourteen photographs. ft.com could not be opened beside it. Compare Search Console, and the visits essays get from answers, four weeks after it ships.
 
+## The Quran in Arabic: text, voice and line (2026-12-25)
+
+The player under a quoted verse was right in form and wrong in three of the things it is made of.
+
+- **The voice.** Each ayah was cut from the sura's master at the start of its first word in QUL's timing export. Those word times run four seconds late through most of sura 2 (QUL's ayah boundaries do not), so Āyat al-Kursī began in the middle and ran into the next ayah, and verses elsewhere lost up to a second and a half. The site now plays al-Nufais's own file per ayah. The word times are set on each file's clock by his voice: the first word starts where he does, and a word starts after each breath (`scripts/lib/word-timing.ts`). Checked against the pause marks, which the fitting never sees: 70 per cent of his breaths fall at a mark or before a repeat, 6 per cent when the times are moved two or three seconds. 29 of 338 verses do not fit and play without the light.
+- **The text.** It was modern spelling, though the code and the notices called it Uthmani. It is now Tanzil's Uthmani text, unaltered, credited on /om/redaktion/ and in `NOTICE.md`.
+- **The line.** 2.1 (2 on a phone) let the pause marks run into the line above. It is 2.45 at both sizes, Amiri Quran's own ascent and descent.
+- **While it plays**, the roundels dim with the words, and the light follows the sound frame by frame instead of four times a second.
+- **The label** on the answer pages names the reciter; the quotation above has just given the reference. Paper gets the verse without its controls.
+- **Which verses.** The page and `pnpm sync-verses` now find them with one function, so a range in a footnote and »Koranen 7:187« without the sura's name get their player too: 295 → 441. The build warns about a quoted verse with no recitation.
+
 ## Summary of Constraints
 
 | Element | Constraint |

@@ -4,13 +4,10 @@
 @layer reset, base, primitives, layout, components;
 
 @layer components {
-	/* Essay Quran player (.quran-verse) — injected after a verse-citing block by
-   rehype-quran-verse. Inside an essay the recitation must read as part of the
-   column, so the Arabic is sized to sit just above the body measure, set as a quiet
-   aside with a thin rule rather than a full pull-quote. Styles are global (not
-   scoped) because the markup is built at compile time, not by an Astro component, so
-   a scoped hash would never match. No Swedish translation — the prose already
-   quotes the verse. */
+	/* The verse in Arabic under its Swedish, with its recitation (lib/verse-player.ts). It
+	   must read as part of the column, so it is a quiet aside with a thin rule rather than a
+	   pull quote. The styles are global because the markup is built outside any component, so
+	   a scoped hash would never match. */
 
 	.quran-verse {
 		margin: var(--space-unit) 0;
@@ -36,7 +33,9 @@
 		/* Display type for the verse alone (DESIGN.md, »The Scale«: a deliberate exception):
 		   Amiri's naskh runs small on its em, so it is set a size above the Swedish around it. */
 		font-size: 1.85rem;
-		line-height: 2.1;
+		/* Amiri Quran's own line, ascent and descent (2.449): the pause marks stand above the
+		   vowels, and in a closer line they ran into the letters of the one above. */
+		line-height: 2.45;
 		margin: 0;
 		text-indent: 0;
 		text-align: start;
@@ -51,17 +50,16 @@
 		color: var(--color-muted);
 	}
 
-	/* Word spotlight — the same opaque colour-mix dim as the homepage verse (§7.2):
-   dimming the WORD'S COLOUR, not its opacity, so overlapping diacritics and final
-   swashes never composite to uneven seams. While a word is recited the rest of the
-   verse settles into a quiet wash and the live word holds full strength. */
+	/* Word spotlight: while a word is recited the rest of the verse, roundels and all, settles
+	   into a quiet wash and the live word holds full strength. It dims the COLOUR, not the
+	   opacity, so overlapping diacritics and final swashes never composite to uneven seams. */
 	.qv-w,
-	.qv-waqf {
+	.qv-waqf,
+	.qv-end {
 		transition: color var(--dur-fast) var(--ease-standard);
 	}
 
-	.qv-arabic[data-active] .qv-w,
-	.qv-arabic[data-active] .qv-waqf {
+	.qv-arabic[data-active] :is(.qv-w, .qv-waqf, .qv-end) {
 		color: var(--color-warm);
 	}
 
@@ -69,9 +67,8 @@
 		color: var(--color-text);
 	}
 
-	/* Play control + reference, in the meta register beneath the verse's start
-   (right) edge. A smaller sibling of the homepage's lone play glyph; no scrubber,
-   no timeline. Justified to the right so it sits under the right-aligned Arabic. */
+	/* Play control and reference, in the meta register under the verse's start (right) edge.
+	   No scrubber, no timeline. */
 	.qv-meta {
 		display: flex;
 		align-items: center;
@@ -131,7 +128,6 @@
 
 		.qv-arabic {
 			font-size: 1.6rem; /* the verse's display size, a step down on a phone */
-			line-height: 2;
 		}
 	}
 
@@ -142,6 +138,17 @@
 		.qv-play {
 			inline-size: var(--tap-target);
 			block-size: var(--tap-target);
+		}
+	}
+
+	/* Paper cannot play it, and the text above gives the reference. */
+	@media print {
+		.quran-verse {
+			break-inside: avoid;
+		}
+
+		.qv-meta {
+			display: none;
 		}
 	}
 }
