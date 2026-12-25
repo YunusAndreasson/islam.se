@@ -3,6 +3,7 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
+import { makeMutable } from 'react-native-reanimated';
 
 import { driftedCamera, MAX_DRIFT_MS, solarDrift } from '@/lib/map/line-geometry';
 import * as projection from '@/lib/map/projection';
@@ -83,6 +84,72 @@ describe('a prayer pill between live rebuilds', () => {
     expect(at.x).toBeCloseTo(exact.x, 6);
     expect(at.y).toBeCloseTo(exact.y, 6);
   });
+});
+
+it('gives way to the pill of a prayer ahead of it where two lines meet', async () => {
+  const shownAt = async (apart: number, nextKey: 'maghrib' | 'isha' | null) => {
+    const { lon, lat } = unproject(CITY.width / 2, CITY.height / 2 + apart, CITY);
+    const isha: [number, number] = [lon, lat];
+    const line = (at: [number, number]): [number, number][][] => [[[at[0], at[1] - 0.001], [at[0], at[1] + 0.001]]];
+    await render(
+      <MapMarkersOverlay
+        camera={shared(CITY)} dayStart={DAY_START} dayLength={DAY_MS} nowFraction={shared(0.5)}
+        geometryNow={NOW} preview topInset={0} bottomInset={0} nextKey={nextKey} polarBoundary={null}
+        labels={[{ prayer: 'maghrib', lngLat: ANCHOR, tangent: [0, 1] }, { prayer: 'isha', lngLat: isha, tangent: [0, 1] }]}
+        lines={[{ prayer: 'maghrib', polylines: line(ANCHOR) }, { prayer: 'isha', polylines: line(isha) }]}
+      />,
+    );
+    await nextFrame();
+    const shown = ['Maghrib', 'ʿIshāʾ'].filter((name) =>
+      (animatedStyle(screen.getByText(name).parent!) as { opacity: number }).opacity === 1);
+    await screen.unmount();
+    return shown;
+  };
+  expect(await shownAt(6, null)).toEqual(['ʿIshāʾ']);
+  expect(await shownAt(6, 'maghrib')).toEqual(['Maghrib']);
+  expect(await shownAt(40, null)).toEqual(['Maghrib', 'ʿIshāʾ']);
+});
+
+it('waits for the lines before it names one', async () => {
+  // A cold launch on a slow phone: »Maghrib« stood alone on the bare ground before the map came.
+  const namesIn = makeMutable(0);
+  const overlay = (
+    <MapMarkersOverlay
+      camera={shared(CITY)} dayStart={DAY_START} dayLength={DAY_MS} nowFraction={shared(0.5)}
+      geometryNow={NOW} topInset={0} bottomInset={0} nextKey={null} polarBoundary={null} namesIn={namesIn}
+      labels={[{ prayer: 'maghrib', lngLat: ANCHOR, tangent: [0, 1] }]}
+      lines={[{ prayer: 'maghrib', polylines: [[[18.07, 59.0], [18.07, 59.7]]] }]}
+    />
+  );
+  await render(overlay);
+  const opacity = () => (animatedStyle(screen.getByText('Maghrib').parent!) as { opacity: number }).opacity;
+  expect(opacity()).toBe(0);
+  namesIn.set(1);
+  await nextFrame();
+  expect(opacity()).toBe(1);
+});
+
+it('fades in as another pill after a jump, and stays the same one on a tick and at midnight', async () => {
+  const HOUR = 3_600_000;
+  const overlay = (geometryNow: number, preview = false) => (
+    <MapMarkersOverlay
+      camera={shared(CITY)} dayStart={DAY_START} dayLength={DAY_MS} nowFraction={shared(0.5)}
+      geometryNow={geometryNow} preview={preview} topInset={0} bottomInset={0} nextKey={null} polarBoundary={null}
+      labels={[{ prayer: 'maghrib', lngLat: ANCHOR, tangent: [0, 1] }]}
+      lines={[{ prayer: 'maghrib', polylines: [[[18.07, 59.0], [18.07, 59.7]]] }]}
+    />
+  );
+  const view = await render(overlay(NOW));
+  const pill = () => screen.getAllByText('Maghrib').at(-1)!;
+  const first = pill();
+  await view.rerender(overlay(NOW + 30_000));
+  await view.rerender(overlay(NOW + 30_000 + DAY_MS));
+  expect(pill()).toBe(first);
+  // A scrub shows exact frames, however far it goes.
+  await view.rerender(overlay(NOW + 3 * HOUR, true));
+  expect(pill()).toBe(first);
+  await view.rerender(overlay(NOW + 5 * HOUR));
+  expect(pill()).not.toBe(first);
 });
 
 it.each(['field first', 'pills first'])('projects each new scrub contour once for the field and pill (%s)', async (order) => {

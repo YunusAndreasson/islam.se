@@ -6,7 +6,7 @@ import { act, render } from '@testing-library/react-native';
 
 import * as reanimated from 'react-native-reanimated';
 import * as Sentry from '@sentry/react-native';
-import { Path, Shader, Skia } from 'react-native-skia';
+import { Fill, Group, Path, Shader, Skia } from 'react-native-skia';
 import { atZoom, DUST_RADIUS_STOPS } from '@/lib/map/dust';
 import * as lineGeometry from '@/lib/map/line-geometry';
 import { type Camera, project } from '@/lib/map/projection';
@@ -145,6 +145,9 @@ it('keeps the prayer lines when shader compilation fails', async () => {
 
 const LINE = [{ prayer: 'dhuhr' as const, polylines: [[[18, 59], [19, 60]]] as [number, number][][] }];
 const strokes = () => allOfType(Path).filter((node) => node.props.path && node.props.strokeJoin === 'round');
+/** A prop that may be animated, as it stands. */
+const now = (value: unknown): number => typeof value === 'number' ? value : (value as { value: number }).value;
+const width = (node: ReturnType<typeof strokes>[number]) => now(node.props.strokeWidth);
 
 it('only starts a repeating halo when the imminent line has geometry', async () => {
   const props = { nextKey: 'dhuhr', imminentKey: 'dhuhr' } as const;
@@ -174,6 +177,7 @@ it('breathes in steps the screen can show, not in every frame', async () => {
 });
 
 it.each(['light', 'dark'] as const)('keeps the %s edge under the ink and reserves the wake and the glow for the next prayer', async (scheme) => {
+  jest.useFakeTimers();
   jest.spyOn(theme, 'useActiveScheme').mockReturnValue(scheme);
   const props = { lines: LINE, preview: true };
   const view = await renderOverlay(props);
@@ -183,14 +187,24 @@ it.each(['light', 'dark'] as const)('keeps the %s edge under the ink and reserve
   expect(colors()).toEqual([edge, edge, edge, color]);
   // Narrower and stronger towards the core, and together no stronger than the edge is meant to be.
   const steps = strokes().slice(0, 3).map((node) => node.props);
-  expect(steps.map((step) => step.strokeWidth)).toEqual(steps.map((step) => step.strokeWidth).sort((a, b) => b - a));
+  expect(steps.map((step) => now(step.strokeWidth))).toEqual(steps.map((step) => now(step.strokeWidth)).sort((a, b) => b - a));
   expect(steps.map((step) => step.opacity)).toEqual(steps.map((step) => step.opacity).sort((a, b) => a - b));
   expect(1 - steps.reduce((through, step) => through * (1 - step.opacity), 1)).toBeLessThanOrEqual(edgeOpacity);
   await view.rerender(overlay({ ...props, nextKey: 'dhuhr' }));
   expect(colors()).toEqual([color, color, edge, edge, edge, color]);
+  // The light rises on it, and is not switched on.
+  expect(now(strokes()[0]!.props.opacity)).toBeLessThan(0.02);
+  await act(async () => { jest.advanceTimersByTime(700); });
   // The wake lies east of the line, on the ground it has already crossed.
-  expect(strokes()[0]?.props.opacity).toBe(PRAYER_STROKES[scheme].wake);
-  expect(strokes()[5]?.props.strokeWidth).toBeGreaterThan(2);
+  expect(now(strokes()[0]!.props.opacity)).toBeCloseTo(PRAYER_STROKES[scheme].wake, 6);
+  expect(width(strokes()[5]!)).toBeCloseTo(3.4, 6);
+  // And leaves it the same way, the line itself staying where it is.
+  await view.rerender(overlay(props));
+  expect(width(strokes().at(-1)!)).toBeGreaterThan(3.3);
+  await act(async () => { jest.advanceTimersByTime(700); });
+  expect(width(strokes().at(-1)!)).toBeCloseTo(2, 6);
+  await view.rerender(overlay(props));
+  expect(colors()).toEqual([edge, edge, edge, color]);
 });
 
 describe('direct scrubbing contours', () => {
@@ -270,10 +284,24 @@ describe('upcoming prayer entrance', () => {
     // The clock is held, so this reads the FIRST frame and not one a few milliseconds in.
     jest.useFakeTimers();
     await renderOverlay({ lines: twoLines, nextKey: 'dhuhr' });
-    const cores = strokes().filter((node) => node.props.strokeWidth === 2 || node.props.strokeWidth === 3.4);
+    const cores = strokes().filter((node) => width(node) === 2 || width(node) === 3.4);
     expect(cores).toHaveLength(2);
-    expect(cores.find((node) => node.props.strokeWidth === 3.4)?.props.end.value).toBe(0);
-    expect(cores.find((node) => node.props.strokeWidth === 2)?.props.end.value).toBe(1);
+    expect(cores.find((node) => width(node) === 3.4)?.props.end.value).toBe(0);
+    expect(cores.find((node) => width(node) === 2)?.props.end.value).toBe(1);
+  });
+
+  // ʿIshāʾ's line is often on the map already when Maghrib hands over to it. It used to vanish
+  // in that frame, and be drawn again from the north a moment later.
+  it('keeps a line where it stood when it becomes the next one, and draws in only its light', async () => {
+    jest.useFakeTimers();
+    const view = await renderOverlay({ lines: LINE });
+    await view.rerender(overlay({ lines: LINE, nextKey: 'dhuhr' }));
+    await act(async () => { jest.advanceTimersByTime(48); });
+    const [wake, glow, ...line] = strokes();
+    expect(now(wake!.props.end)).toBeLessThan(0.1);
+    expect(now(glow!.props.end)).toBeLessThan(0.1);
+    expect(line).toHaveLength(4);
+    for (const node of line) expect(now(node.props.end)).toBe(1);
   });
 
   /** Every derived value of an overlay with the next line at `lon`, run once more: how often its
@@ -355,7 +383,7 @@ describe('upcoming prayer entrance', () => {
     const view = await renderOverlay(props);
     await reactions.settle(0);
     expect(sweeps(950)).toHaveLength(0);
-    const core = strokes().find((node) => node.props.strokeWidth === 3.4);
+    const core = strokes().find((node) => width(node) === 3.4);
     expect(core?.props.end.value).toBe(0);
     reactions.rendering();
     await view.rerender(overlay(props));
@@ -671,6 +699,105 @@ describe('the arrival bloom', () => {
     expect((await previewed(maghrib - 90 * MIN, maghrib, { rollSky }))(520)).toBe(0);
     expect((await previewed(maghrib - MIN, maghrib, { rollSky: shared(true) }))(520)).toBe(0);
   });
+});
+
+// The app is taken out of the pocket hours later: the live instant is simply another one.
+describe('coming back to a map that has been away', () => {
+  const HOUR = 3_600_000;
+  const opacityOf = (node: { props: Record<string, unknown> }) => now(node.props.opacity);
+  // The mock gives every Skia primitive the same component, so a wash is told by its shader.
+  const washes = () => allOfType(Fill).filter((node) =>
+    ([node.props.children].flat() as { props?: { uniforms?: unknown } }[]).some((child) => child?.props?.uniforms));
+
+  async function away(from: number, to: number, days = 0) {
+    jest.useFakeTimers();
+    jest.spyOn(Skia.RuntimeEffect, 'Make').mockReturnValue({} as never);
+    const nowFraction = library.makeMutable(from / DAY_MS);
+    const props = { nowFraction, lines: LINE, geometryNow: DAY_START + from };
+    const view = await renderOverlay(props);
+    await act(async () => { jest.advanceTimersByTime(1000); });
+    const dayStart = DAY_START + days * DAY_MS;
+    await view.rerender(overlay({ ...props, dayStart, geometryNow: dayStart + to }));
+    await act(async () => { nowFraction.set(to / DAY_MS); jest.advanceTimersByTime(32); });
+    return washes().map(opacityOf);
+  }
+
+  it('fades the sky that was there out as the present one fades in', async () => {
+    const [present, past] = await away(15 * HOUR, 19 * HOUR);
+    expect(past).toBeGreaterThan(0.8);
+    expect(present! + past!).toBeCloseTo(1, 6);
+    await act(async () => { jest.advanceTimersByTime(600); });
+    expect(washes().map(opacityOf)).toEqual([1, 0]);
+  });
+
+  it('leaves the sky alone over a few minutes, and at midnight, where only the date changes', async () => {
+    expect(await away(15 * HOUR, 15 * HOUR + 5 * 60_000)).toEqual([1, 0]);
+    expect(await away(DAY_MS - 1000, 1000, 1)).toEqual([1, 0]);
+  });
+
+  // Seen on a device: the sky was ʿIshāʾ's while Maghrib's line still glowed across it, for as
+  // long as the new contour took to be traced and drawn.
+  it('takes the old line away with the old sky, before the new line has come', async () => {
+    jest.useFakeTimers();
+    jest.spyOn(Skia.RuntimeEffect, 'Make').mockReturnValue({} as never);
+    const lineShown = () => {
+      const group = allOfType(Group).filter((node) => [node.props.children].flat(3)
+        .some((child) => (child as { props?: { path?: unknown } } | null)?.props?.path) && node.props.opacity != null);
+      return opacityOf(group.at(-1)!);
+    };
+    const nowFraction = library.makeMutable((15 * HOUR) / DAY_MS);
+    const props = { nowFraction, lines: LINE, geometryNow: DAY_START + 15 * HOUR };
+    const view = await renderOverlay(props);
+    await act(async () => { jest.advanceTimersByTime(1000); });
+    expect(lineShown()).toBe(1);
+    // An ordinary tick late, and even a few minutes: it stays.
+    await act(async () => { nowFraction.set((15 * HOUR + 5 * 60_000) / DAY_MS); jest.advanceTimersByTime(32); });
+    expect(lineShown()).toBe(1);
+    await act(async () => { nowFraction.set((18 * HOUR) / DAY_MS); jest.advanceTimersByTime(32); });
+    expect(lineShown()).toBeLessThanOrEqual(opacityOf(washes()[1]!) + 0.02);
+    expect(lineShown()).toBeGreaterThan(0.8);
+    await act(async () => { jest.advanceTimersByTime(600); });
+    expect(lineShown()).toBe(0);
+    await view.rerender(overlay({ ...props, lines: [...LINE], geometryNow: DAY_START + 18 * HOUR }));
+    await act(async () => { jest.advanceTimersByTime(48); });
+    expect(lineShown()).toBeLessThan(0.6);
+    await act(async () => { jest.advanceTimersByTime(600); });
+    expect(lineShown()).toBe(1);
+  });
+
+  it('brings a line up softly where it was not a moment ago, and never on an ordinary tick', async () => {
+    const fades = () => wrapped.withTiming.mock.calls.filter(([to, config]) => to === 1 && config?.duration === 300).length;
+    const at = DAY_START + 12 * HOUR;
+    const view = await renderOverlay({ lines: LINE, geometryNow: at });
+    await view.rerender(overlay({ lines: [...LINE], geometryNow: at + 30_000 }));
+    expect(fades()).toBe(0);
+    await view.rerender(overlay({ lines: [...LINE], geometryNow: at + 2 * HOUR }));
+    expect(fades()).toBe(1);
+    // A prayer whose line enters the map in the ordinary course of the day.
+    await view.rerender(overlay({ lines: [...LINE, { ...LINE[0]!, prayer: 'asr' }], geometryNow: at + 2 * HOUR + 30_000 }));
+    expect(fades()).toBe(2);
+  });
+});
+
+it('lets the names in only once the line is on its way', async () => {
+  jest.useFakeTimers();
+  const namesIn = library.makeMutable(0);
+  await renderOverlay({ lines: LINE, namesIn });
+  await act(async () => { jest.advanceTimersByTime(400); });
+  expect(namesIn.get()).toBe(0);
+  await act(async () => { jest.advanceTimersByTime(700); });
+  expect(namesIn.get()).toBe(1);
+});
+
+it('melts ʿAṣr into the latitude it ends at, and only while it is drawn', async () => {
+  const asr = [{ ...LINE[0]!, prayer: 'asr' as const }];
+  const ramps = () => allRendered((node) => node.type === Fill && node.props.blendMode === 'dstOut').length;
+  const view = await renderOverlay({ lines: asr, asrEnd: 64.4 });
+  expect(ramps()).toBe(1);
+  await view.rerender(overlay({ lines: LINE, asrEnd: 64.4 }));
+  expect(ramps()).toBe(0);
+  await view.rerender(overlay({ lines: asr, asrEnd: null }));
+  expect(ramps()).toBe(0);
 });
 
 describe('the polar boundary dashes', () => {

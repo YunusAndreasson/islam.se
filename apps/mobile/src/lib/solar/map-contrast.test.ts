@@ -16,6 +16,9 @@ import {
 } from './palette';
 import { skyChromeFor } from './sky-chrome';
 import { sunPositionDeg } from './sun';
+import { dayPart, edgesForPlace, type TwilightEdges } from './twilight';
+import { DEFAULT_SETTINGS } from '@/lib/settings/types';
+import { startOfZoneDay, zoneDayLength } from '@/lib/zone-time';
 
 function hex(channels: number[]) {
   return '#' + channels.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
@@ -72,22 +75,24 @@ describe.each(['light', 'dark'] as const)('%s map contrast', (scheme) => {
 
   it.each(cities)('keeps the lines and labels visible through summer and winter in $name', ({ lat, lon }) => {
     const samples = new Map<string, { wash: string; alpha: number; surface: string }>();
-    function sample(alt: number, ha: number) {
-      const [r, g, b, alpha] = washColorAt(alt, ha, washStopsFor(scheme));
+    function sample(alt: number, ha: number, edges?: TwilightEdges) {
+      const [r, g, b, alpha] = washColorAt(alt, ha, washStopsFor(scheme), edges);
       const wash = hex([r, g, b]);
-      const { surface } = skyChromeFor(scheme, alt, ha);
+      const { surface } = skyChromeFor(scheme, alt, ha, edges);
       samples.set(`${wash}/${alpha}/${surface}`, { wash, alpha, surface });
     }
 
-    for (const month of [5, 11]) {
+    // Under the map's own twilight, which in June has its night at a few degrees.
+    for (const month of [4, 5, 11]) {
+      const day = startOfZoneDay(Date.UTC(2026, month, 21, 12));
+      const edges = edgesForPlace(lat, day, zoneDayLength(day), dayPart(12 * 3_600_000), DEFAULT_SETTINGS);
       for (let minute = 0; minute < 1440; minute += 10) {
-        const at = new Date(Date.UTC(2026, month, 21, 0, minute));
-        const { altDeg, haDeg } = sunPositionDeg(lat, lon, at);
-        sample(altDeg, haDeg);
+        const { altDeg, haDeg } = sunPositionDeg(lat, lon, new Date(day + minute * 60_000));
+        sample(altDeg, haDeg, edges);
       }
     }
     // A ten-minute step can miss the most saturated part of the horizon.
-    for (const alt of [-0.833, -1.15, -3.8, -7, -10]) {
+    for (const alt of [-0.833, -1.15, -1.9, -3.8, -7, -10, -16.5]) {
       sample(alt, -90);
       sample(alt, 90);
     }

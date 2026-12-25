@@ -45,12 +45,14 @@ import { atZoom, DUST_PRESENCE_STOPS, DUST_RADIUS_STOPS } from '@/lib/map/dust';
 import { appendProjected, CULL_MARGIN_PX, lineGeometry, solarDrift } from '@/lib/map/line-geometry';
 import { type Camera, mercX, mercY, project, worldSize } from '@/lib/map/projection';
 import { anyBlockInside } from '@/lib/map/segment-bounds';
+import { clockGap, JUMP_MS } from '@/lib/map/solar-render-clock';
 import { useSolarRenderNow } from '@/lib/map/useSolarRenderNow';
 import { visibleLineRange } from '@/lib/map/visible-line';
 import { canTransformSolarPath } from '@/lib/map/path-precision';
 import type { LonLat } from '@/lib/coordinates';
 import { PRAYER_STROKES, polarBoundaryColorFor, prayerColorFor, washStopsFor } from '@/lib/solar/palette';
-import { type PolarBoundary, solarParams } from '@/lib/solar/sun';
+import type { PolarBoundary } from '@/lib/solar/sun';
+import { plainTwilight, type Twilight } from '@/lib/solar/twilight';
 import { useActiveScheme } from '@/theme/useColors';
 import { WASH_SKSL, washPaletteUniforms } from './washShader';
 
@@ -89,6 +91,9 @@ interface Props {
   /** Stockholm day window for the displayed instant — turns nowFraction into a real time. */
   dayStart: number;
   dayLength: number;
+  /** The wash's sun, and where it changes colour: from the lattice `lines` are drawn from, so
+   *  the two agree (lib/solar/twilight). Without it, the sky's own. */
+  twilight?: Twilight;
   /** Displayed instant as a fraction of the Stockholm day (drives the wash; UI-thread). */
   nowFraction: SharedValue<number>;
   /** The instant the line GEOMETRY was built for (clock.now). nowFraction glides ahead
@@ -128,9 +133,13 @@ interface Props {
   /** Set to true by a jump the reader asked for (a prayer tapped, »Nu«): the sky then rolls to
    *  the new hour, as the slider's thumb does, instead of being cut to it. Consumed here. */
   rollSky?: SharedValue<boolean>;
+  /** Raised from 0 to 1 when the lines have come up on this canvas, for the pills that name them. */
+  namesIn?: SharedValue<number>;
   /** The polar daylight boundary for this date (null off-season) — a static dashed
    *  reference line marking where sunrise/fajr/maghrib/ishaʾ cease to exist. */
   polarBoundary: PolarBoundary | null;
+  /** The latitude the ʿAṣr line ends at in the dark of the year, or null: see LineEnds. */
+  asrEnd?: number | null;
   /** Screen y above which the boundary line is not drawn: the band a heading set directly on
    *  the map occupies (the opening plate's title). The line is a full-width rule, so inside
    *  that band it strikes through the heading. 0, the default, draws it wherever it falls. */
@@ -143,6 +152,7 @@ interface Props {
 export function SolarSkiaOverlay({
   dayStart,
   dayLength,
+  twilight,
   nowFraction,
   geometryNow,
   preview = false,
@@ -159,7 +169,9 @@ export function SolarSkiaOverlay({
   arrival,
   moments = NO_MOMENTS,
   rollSky,
+  namesIn,
   polarBoundary,
+  asrEnd = null,
   boundaryClearAbove = 0,
   mosquePoints = NO_POINTS,
 }: Props) {
@@ -190,17 +202,12 @@ export function SolarSkiaOverlay({
   const reduceMotion = useReducedMotion();
   const appear = useSharedValue(reduceMotion ? 1 : 0);
   const settled = useSharedValue(0);
-  useEffect(() => {
-    appear.set(withTiming(1, { duration: OVERLAY_FADE_MS, easing: Easing.out(Easing.quad) }));
-    settled.set(withDelay(ENTRANCE_SETTLE_MS, withTiming(1, { duration: 1 })));
-  }, [appear, settled]);
 
-  // Declination + equation of time for the displayed date (midday avoids a DST edge). They
-  // feed the per-pixel sun-altitude calc in the shader and only change when the day changes.
-  const solar = useMemo(() => {
-    const { declRad, eotMin } = solarParams(new Date(dayStart + dayLength / 2));
-    return { eotMin, sinDecl: Math.sin(declRad), cosDecl: Math.cos(declRad) };
-  }, [dayStart, dayLength]);
+  // The day's sun and the four edges of its night, for the shader: they change with the day.
+  const solar = useMemo(
+    () => twilight ?? plainTwilight(new Date(dayStart + dayLength / 2)),
+    [twilight, dayStart, dayLength],
+  );
 
   // During a glide, equal drawing samples suppress downstream path/shader updates.
   // The pills read the same sample (MapMarkersOverlay), so they drift with these lines.
@@ -209,34 +216,51 @@ export function SolarSkiaOverlay({
   // How far the sky still is from the instant on view, while it rolls there after a jump. The
   // wash alone: lines and pills measure their drift from that instant and must stand on it.
   const skyLag = useSharedValue(0);
+  // THE OTHER JUMP is nobody's wish: the app is taken out of the pocket hours later, or the
+  // reader comes back from another screen, and the live instant is simply another one. Cut to it,
+  // the sky changed colour between two frames. Rolled there, it would show hours that nobody
+  // asked to see again. So the sky that was there fades out as the present one fades in.
+  const pastNow = useSharedValue(0);
+  const past = useSharedValue(0);
   useAnimatedReaction(() => renderNow.get(), (now, prev) => {
-    if (prev === null || now === prev || !rollSky?.get()) return;
-    rollSky.set(false);
+    if (prev === null || now === prev) return;
     const left = prev + skyLag.get() - now;
-    if (Math.abs(left) < SKY_ROLL_MIN_MS || Math.abs(left) > SKY_ROLL_MAX_MS) return;
-    skyLag.set(left);
-    skyLag.set(withTiming(0, { duration: SKY_ROLL_MS, easing: Easing.inOut(Easing.cubic) }));
+    if (rollSky?.get()) {
+      rollSky.set(false);
+      if (Math.abs(left) < JUMP_MS || Math.abs(left) > SKY_ROLL_MAX_MS) return;
+      skyLag.set(left);
+      skyLag.set(withTiming(0, { duration: SKY_ROLL_MS, easing: Easing.inOut(Easing.cubic) }));
+    } else if (!preview && clockGap(left) >= JUMP_MS) {
+      skyLag.set(0);
+      pastNow.set(prev);
+      past.set(1);
+      past.set(withTiming(0, { duration: RETURN_MS, easing: Easing.inOut(Easing.quad) }));
+    }
   });
+  const present = useDerivedValue(() => 1 - past.get());
+  const pastShown = useDerivedValue(() => past.get() > 0);
 
   // Wash uniforms, recomputed on the UI thread whenever the camera or instant changes — so
   // the wash follows pans/zooms and scrubs without a React render. u_utcMin is the displayed
   // instant as UTC minutes-of-day; the shader turns each pixel's lon into local solar time.
-  const washUniforms = useDerivedValue(() => {
-    const c = camera.get();
-    const nowMs = renderNow.get() + skyLag.get();
-    const utcMin = (nowMs / 60_000) % 1440;
+  const washAt = (nowMs: number, c: Camera) => {
+    'worklet';
     return {
       u_worldSize: 512 * 2 ** c.zoom,
       u_viewport: [c.width, c.height],
       u_center: [mercX(c.lon), mercY(c.lat)],
-      u_utcMin: utcMin,
+      u_utcMin: (nowMs / 60_000) % 1440,
       u_eotMin: solar.eotMin,
       u_sinDecl: solar.sinDecl,
       u_cosDecl: solar.cosDecl,
       u_pixelRatio: PIXEL_RATIO,
+      u_edges: solar.edges,
       ...palette,
     };
-  });
+  };
+  const washUniforms = useDerivedValue(() => washAt(renderNow.get() + skyLag.get(), camera.get()));
+  // At rest it is drawn with nothing and follows nothing.
+  const pastUniforms = useDerivedValue(() => washAt(pastNow.get(), pastShown.get() ? camera.get() : STILL_CAMERA));
 
   // The sun's hour angle carries every prayer isoline westward at exactly one world
   // revolution per mean solar day, so between geometry rebuilds each line DRIFTS on the UI
@@ -331,6 +355,14 @@ export function SolarSkiaOverlay({
       : { x: 0, y: project(0, shownBoundaryLat, camera.get()).y + DISSOLVE_PX },
   );
   const dissolveActive = shownBoundary != null;
+  // The same ramp for ʿAṣr, which stops short of the far north in the dark of the year.
+  const asrDissolveStart = useDerivedValue(() =>
+    asrEnd == null ? ORIGIN : { x: 0, y: project(0, asrEnd, camera.get()).y },
+  );
+  const asrDissolveEnd = useDerivedValue(() =>
+    asrEnd == null ? ORIGIN : { x: 0, y: project(0, asrEnd, camera.get()).y + DISSOLVE_PX },
+  );
+  const asrDissolves = asrEnd != null && byPrayer.has('asr');
 
   const renderPrayerLine = (prayer: PrayerKey) => (
     <PrayerLine
@@ -338,6 +370,7 @@ export function SolarSkiaOverlay({
       polylines={byPrayer.get(prayer) ?? EMPTY}
       camera={camera}
       renderNow={renderNow}
+      past={past}
       geometryNow={byPrayer.has(prayer) ? geometryNow : 0}
       preview={preview}
       glide={glide}
@@ -369,11 +402,19 @@ export function SolarSkiaOverlay({
       pointerEvents="none"
       highBitDepth={Platform.OS === 'ios'}
     >
+      <Entrance appear={appear} settled={settled} namesIn={namesIn} reduceMotion={reduceMotion} />
       <Group opacity={appear}>
       {washEffect && (
-        <Fill>
+        <Fill opacity={present}>
           {/* Pure per-pixel sun geometry — no image inputs. */}
           <Shader source={washEffect} uniforms={washUniforms} />
+        </Fill>
+      )}
+      {washEffect && (
+        // Added, not laid over: the canvas is empty but for the present wash, so the two sum to
+        // an even blend. One over the other let the daylight through halfway, a blink at night.
+        <Fill opacity={past} blendMode="plus">
+          <Shader source={washEffect} uniforms={pastUniforms} />
         </Fill>
       )}
       {/* Straight after the wash and before anything else, so these erase the wash alone:
@@ -423,8 +464,17 @@ export function SolarSkiaOverlay({
       </Group>
 
       {/* Dhuhr and ʿAsr exist at every latitude (the sun always transits), so they cross
-          the boundary undimmed — outside the dissolve layer. */}
-      {CROSSING_PRAYERS.map(renderPrayerLine)}
+          the boundary undimmed — outside the dissolve layer. ʿAṣr has an end of its own in the
+          dark of the year (LineEnds), and melts into it the same way. */}
+      {renderPrayerLine('dhuhr')}
+      <Group layer={asrDissolves}>
+        {renderPrayerLine('asr')}
+        {asrDissolves && (
+          <Fill blendMode="dstOut">
+            <LinearGradient start={asrDissolveStart} end={asrDissolveEnd} colors={DISSOLVE_COLORS} />
+          </Fill>
+        )}
+      </Group>
 
       {/* The arrival bloom — the sweep's payoff. The moment a prayer's line reaches the
           user's city, a soft prayer-hued ring radiates once from the brass dot: when its
@@ -590,11 +640,13 @@ function WashClearings({
   );
 }
 
-// The prayers whose lines vanish past the polar boundary (no sunrise/sunset up there)
-// vs the two that legitimately cross it. Fixed arrays so the PrayerLine slots — and
-// their hooks — are stable across renders.
+// The prayers whose lines vanish past the polar boundary (no sunrise/sunset up there). The
+// other two cross it. A fixed array so the PrayerLine slots — and their hooks — are stable
+// across renders.
 const BOUNDARY_PRAYERS: PrayerKey[] = ['fajr', 'sunrise', 'maghrib', 'isha'];
-const CROSSING_PRAYERS: PrayerKey[] = ['dhuhr', 'asr'];
+
+/** Any camera at all, for a wash nobody sees. */
+const STILL_CAMERA: Camera = { lon: 0, lat: 0, zoom: 0, width: 1, height: 1 };
 
 /** How far (px) south of the boundary the prayer-line tips take to dissolve. */
 const DISSOLVE_PX = 56;
@@ -609,6 +661,9 @@ const OVERLAY_FADE_MS = 320;
 /** How long the next prayer's line waits after the canvas mounts before it sweeps in: most
  *  of the fade, so the line is drawn onto a wash that is already there. */
 const ENTRANCE_SETTLE_MS = 260;
+/** When the pills begin to fade in: as the line's sweep nears the middle of the frame, where the
+ *  pill sits. They came up at once, on a map with no line and, on a slow phone, before the map. */
+const NAMES_AFTER_MS = ENTRANCE_SETTLE_MS + 0.35 * REVEAL_MS;
 
 const BLOOM_MS = 2400;
 
@@ -636,8 +691,13 @@ const DASH_PERIOD = 10;
 /** The sky's roll to an hour the reader jumped to: how long it takes, and which jumps it is for.
  *  A few minutes look the same either way, and a whole day is another day's sky. */
 const SKY_ROLL_MS = 520;
-const SKY_ROLL_MIN_MS = 10 * 60_000;
 const SKY_ROLL_MAX_MS = 24 * 3_600_000;
+/** How long the map takes to become the present one when the app is opened again. */
+const RETURN_MS = 420;
+/** How long a line fades in where it was not a moment ago. */
+const LINE_FADE_MS = 300;
+/** How long the next prayer's light takes to rise on its line, and to leave the one before. */
+const EMPHASIS_MS = 600;
 
 /** A preview that lands further than this from the prayer it passed (a fast drag, a jump across
  *  half the day) has not brought the line to the dot in any way the eye could follow. */
@@ -743,10 +803,29 @@ function ArrivalBloom({
   );
 }
 
+/** Starts the entrance: the sky, then the line, then the names. It draws nothing, and is a child
+ *  of the canvas because the canvas mounts its children in a pass of its own, which on a slow
+ *  phone comes a second or more after the view. Started outside, the sky's fade was spent by
+ *  then and the names stood on a map without lines. */
+function Entrance({ appear, settled, namesIn, reduceMotion }: {
+  appear: SharedValue<number>;
+  settled: SharedValue<number>;
+  namesIn?: SharedValue<number>;
+  reduceMotion: boolean;
+}) {
+  useEffect(() => {
+    appear.set(withTiming(1, { duration: OVERLAY_FADE_MS, easing: Easing.out(Easing.quad) }));
+    settled.set(withDelay(ENTRANCE_SETTLE_MS, withTiming(1, { duration: 1 })));
+    namesIn?.set(withDelay(reduceMotion ? 0 : NAMES_AFTER_MS, withTiming(1, { duration: LINE_FADE_MS })));
+  }, [appear, settled, namesIn, reduceMotion]);
+  return null;
+}
+
 const PrayerLine = memo(function PrayerLine({
   polylines,
   camera,
   renderNow,
+  past,
   geometryNow,
   preview,
   glide,
@@ -764,6 +843,8 @@ const PrayerLine = memo(function PrayerLine({
   camera: SharedValue<Camera>;
   /** The instant being drawn, on the UI thread (useSolarRenderNow). */
   renderNow: SharedValue<number>;
+  /** What is left of the sky from before a jump, 1 to 0. */
+  past: SharedValue<number>;
   /** The instant `polylines` was traced for. */
   geometryNow: number;
   preview: boolean;
@@ -803,6 +884,20 @@ const PrayerLine = memo(function PrayerLine({
   const entryEnd = useSharedValue(1);
   const reduceMotion = useReducedMotion();
   const animateEntrance = isNext && !preview && !reduceMotion && !still;
+  // The next prayer's light, 0 to 1. It rises on the line that becomes next and leaves the one
+  // that was: switched in one frame, the line at the reader's dot lost its glow and half its
+  // width ten minutes after every prayer.
+  const emphasis = useSharedValue(isNext ? 1 : 0);
+  const [glowing, setGlowing] = useState(isNext);
+  if (isNext && !glowing) setGlowing(true);
+  // A line that stood here, plain, before it became next stays where it is, and only its light is
+  // drawn in. It used to vanish from the map to be drawn again from the north.
+  const [wasNext, setWasNext] = useState(isNext);
+  const [standing, setStanding] = useState(false);
+  if (wasNext !== isNext) {
+    setWasNext(isNext);
+    setStanding(isNext && rendered);
+  }
   // The comet tip is mounted only while a reveal runs: at rest its trim would still be
   // applied to the whole next-prayer path on every redraw, at opacity 0.
   const [tipLive, setTipLive] = useState(false);
@@ -953,13 +1048,21 @@ const PrayerLine = memo(function PrayerLine({
     return entryStart.get() + (entryEnd.get() - entryStart.get()) * reveal.get();
   });
 
-  // A live contour may dissolve when it disappears. Preview never retains old lines.
+  // A live contour may dissolve when it disappears, and comes up softly where it was not a
+  // moment ago: at the edge of the map in the ordinary course of the day, and in the middle of
+  // it when the app is opened again after an hour or the reader returns to now. Preview never
+  // retains old lines, and is never waited for.
   const wasRendered = useRef(rendered);
+  const shown = useRef(rendered);
+  const drawnAt = useRef(geometryNow);
   useEffect(() => {
+    const moved = clockGap(geometryNow - drawnAt.current) >= JUMP_MS;
+    if (active) drawnAt.current = geometryNow;
     if (preview) {
       fade.set(active ? 1 : 0);
     } else if (active) {
-      fade.set(1);
+      if (moved || !wasRendered.current) fade.set(0);
+      if (moved || !shown.current) fade.set(withTiming(1, { duration: LINE_FADE_MS, easing: Easing.out(Easing.quad) }));
     } else if (wasRendered.current) {
       fade.set(withTiming(0, { duration: 300 }, (finished) => {
         'worklet';
@@ -967,7 +1070,24 @@ const PrayerLine = memo(function PrayerLine({
       }));
     }
     wasRendered.current = active || rendered;
-  }, [active, rendered, preview, fade]);
+    shown.current = active;
+  }, [active, rendered, preview, fade, geometryNow]);
+
+  // The sky follows the clock by itself; a line waits for its new contour to be traced and
+  // committed. After a jump the old one stood, glowing, on a sky hours later than itself, so it
+  // leaves with the sky it belongs to and nothing is drawn until the new one is here.
+  const opacity = useDerivedValue(() => {
+    if (preview) return 1;
+    const left = clockGap(renderNow.get() - builtAt) >= JUMP_MS;
+    return left ? fade.get() * past.get() : fade.get();
+  });
+
+  useEffect(() => {
+    emphasis.set(withTiming(isNext ? 1 : 0, { duration: EMPHASIS_MS, easing: Easing.inOut(Easing.quad) }, (finished) => {
+      'worklet';
+      if (finished && !isNext) scheduleOnRN(setGlowing, false);
+    }));
+  }, [isNext, emphasis]);
 
   // "Prayer is about to begin": while this line is the imminent next prayer, its halo
   // breathes — a slow sine inhale/exhale layered onto the steady glow. Calm by design
@@ -993,8 +1113,9 @@ const PrayerLine = memo(function PrayerLine({
   const { edge, edgeOpacity, nextGlow, pulse, wake } = PRAYER_STROKES[scheme];
   // In steps too small to see: at the glow's brightest one of them is a single step of the
   // screen's own 8 bits. Every new value redraws the whole canvas, wash included.
-  const haloOpacity = useDerivedValue(() => Math.round((nextGlow + breath.get() * pulse) * 128) / 128);
-  const coreWidth = isNext ? 3.4 : 2;
+  const haloOpacity = useDerivedValue(() => Math.round((nextGlow + breath.get() * pulse) * emphasis.get() * 128) / 128);
+  const wakeOpacity = useDerivedValue(() => wake * emphasis.get());
+  const coreWidth = useDerivedValue(() => 2 + 1.4 * emphasis.get());
 
   // The comet tip leading the sweep-in: a short, bright trim window riding just behind
   // the reveal's leading edge, melting into the line as the reveal completes. Pure path
@@ -1012,8 +1133,8 @@ const PrayerLine = memo(function PrayerLine({
   return (
     // The group fade multiplies the per-path opacities below, so the halo/core balance
     // is preserved all the way through a dissolve.
-    <Group opacity={preview ? 1 : fade}>
-      {isNext && (
+    <Group opacity={opacity}>
+      {glowing && (
         <Group transform={WAKE_SHIFT}>
           <Path
             path={path}
@@ -1022,7 +1143,7 @@ const PrayerLine = memo(function PrayerLine({
             strokeJoin="round"
             color={color}
             strokeWidth={WAKE_WIDTH}
-            opacity={wake}
+            opacity={wakeOpacity}
             start={preview ? 0 : trimStart}
             end={preview ? 1 : trimEnd}
           >
@@ -1030,7 +1151,7 @@ const PrayerLine = memo(function PrayerLine({
           </Path>
         </Group>
       )}
-      {isNext && (
+      {glowing && (
         <Path
           path={path}
           style="stroke"
@@ -1049,17 +1170,15 @@ const PrayerLine = memo(function PrayerLine({
           white rails, and at night, when Fajr's own blue sinks into the sky, a railway across
           the map. Strokes and not a blur: every line has them, in every frame of a pan. */}
       {EDGE_STEPS.map(({ wider, strength }) => (
-        <Path
+        <EdgeStroke
           key={wider}
           path={path}
-          style="stroke"
-          strokeCap="round"
-          strokeJoin="round"
           color={edge}
-          strokeWidth={coreWidth + wider}
+          core={coreWidth}
+          wider={wider}
           opacity={edgeOpacity * strength}
-          start={preview ? 0 : trimStart}
-          end={preview ? 1 : trimEnd}
+          start={preview || standing ? 0 : trimStart}
+          end={preview || standing ? 1 : trimEnd}
         />
       ))}
       {/* Crisp core. */}
@@ -1070,8 +1189,8 @@ const PrayerLine = memo(function PrayerLine({
         strokeJoin="round"
         color={color}
         strokeWidth={coreWidth}
-        start={preview ? 0 : trimStart}
-        end={preview ? 1 : trimEnd}
+        start={preview || standing ? 0 : trimStart}
+        end={preview || standing ? 1 : trimEnd}
       />
       {selectionAt !== undefined && entranceEnabled && !still && !reduceMotion && (
         <PreviewTrace key={selectionAt} path={path} color={color} />
@@ -1095,6 +1214,15 @@ const PrayerLine = memo(function PrayerLine({
     </Group>
   );
 });
+
+/** One step of the light around a core whose width is animated. */
+function EdgeStroke({ core, wider, ...stroke }: Pick<React.ComponentProps<typeof Path>, 'path' | 'color' | 'opacity' | 'start' | 'end'> & {
+  core: SharedValue<number>;
+  wider: number;
+}) {
+  const width = useDerivedValue(() => core.get() + wider);
+  return <Path {...stroke} style="stroke" strokeCap="round" strokeJoin="round" strokeWidth={width} />;
+}
 
 /** Retain only the last COMMITTED non-empty geometry for the later fade-out frame.
  *

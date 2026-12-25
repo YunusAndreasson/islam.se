@@ -1,14 +1,16 @@
 // Prayer labels above the Skia field. The geographic user dot and qibla ray
 // live in LocationLayer so MapLibre moves them with its own camera.
-import { StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, type SharedValue, useAnimatedStyle, useDerivedValue, useSharedValue } from 'react-native-reanimated';
+import { useState } from 'react';
+import { Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import Animated, { FadeIn, FadeOut, type SharedValue, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue } from 'react-native-reanimated';
 
 import { driftedCamera, projectedContour, solarDrift } from '@/lib/map/line-geometry';
 import { segmentBounds } from '@/lib/map/segment-bounds';
 import { type Camera, project } from '@/lib/map/projection';
+import { clockGap, JUMP_MS } from '@/lib/map/solar-render-clock';
 import { useSolarRenderNow } from '@/lib/map/useSolarRenderNow';
 import { insideLabelBand, visibleLineLabel } from '@/lib/map/visible-line-label';
-import { PRAYER_LABELS, type PrayerKey } from '@/lib/prayer-times';
+import { PRAYER_LABELS, PRAYER_ORDER, type PrayerKey } from '@/lib/prayer-times';
 import type { PrayerLineLabel } from '@/lib/solar/field';
 import { polarBoundaryColorFor, prayerColorFor, prayerTextColorFor } from '@/lib/solar/palette';
 import type { PolarBoundary } from '@/lib/solar/sun';
@@ -45,6 +47,8 @@ interface Props {
   /** Bottom of the occupied header band, including the status bar. */
   headerBottom?: number;
   nextKey: PrayerKey | null;
+  /** 0 until the lines have come up on their canvas, then 1. Without it the names show at once. */
+  namesIn?: SharedValue<number>;
   /** The polar daylight boundary for this date (null off-season) — labels the dashed
    *  reference line the Skia overlay draws at the same latitude. */
   polarBoundary: PolarBoundary | null;
@@ -109,11 +113,25 @@ export function MapMarkersOverlay({
   dockTravel,
   headerBottom = 0,
   nextKey,
+  namesIn,
   polarBoundary,
 }: Props) {
   const c = useColors();
   const scheme = useActiveScheme();
   const renderNow = useSolarRenderNow(nowFraction, dayStart, dayLength, camera, preview);
+  // After a jump (the app opened again hours later, back from a preview) a pill is another pill:
+  // it fades in at its new place with its line, where it used to be moved across the map.
+  const [drawn, setDrawn] = useState({ at: geometryNow, jumps: 0 });
+  if (drawn.at !== geometryNow) {
+    const jumped = !preview && clockGap(geometryNow - drawn.at) >= JUMP_MS;
+    setDrawn({ at: geometryNow, jumps: drawn.jumps + (jumped ? 1 : 0) });
+  }
+  // Where two lines meet (Maghrib and ʿIshāʾ at the edge of the midnight sun) their pills were
+  // put on top of each other. Every pill reports its place, and one that would cover a pill
+  // ahead of it stays away: the next prayer's comes first, then the latest that has begun.
+  const places = useSharedValue<Partial<Record<PrayerKey, PillPlace>>>({});
+  const ahead = labels.map((l) => l.prayer).sort((a, b) =>
+    Number(b === nextKey) - Number(a === nextKey) || PRAYER_ORDER.indexOf(b) - PRAYER_ORDER.indexOf(a));
   return (
     <View style={styles.projectionFrame} pointerEvents="none">
       {/* Prayer pills — each sits ON its line (centred on the line's anchor point), so the
@@ -124,7 +142,7 @@ export function MapMarkersOverlay({
           its line. */}
       {labels.map((l) => (
         <PrayerPill
-          key={`pill-${l.prayer}`}
+          key={`pill-${l.prayer}-${drawn.jumps}`}
           caption={caption}
           cityPoint={cityPoint}
           label={l}
@@ -140,6 +158,9 @@ export function MapMarkersOverlay({
           colors={c}
           scheme={scheme}
           isNext={l.prayer === nextKey}
+          namesIn={namesIn}
+          places={places}
+          ahead={ahead.slice(0, ahead.indexOf(l.prayer))}
         />
       ))}
 
@@ -147,7 +168,7 @@ export function MapMarkersOverlay({
           lines stop here?" gap into a labelled phenomenon. */}
       {polarBoundary != null && (
         <PolarBoundaryLabel boundary={polarBoundary} camera={camera} scheme={scheme}
-          headerBottom={headerBottom} bottomInset={bottomInset} dockTravel={dockTravel} />
+          headerBottom={headerBottom} bottomInset={bottomInset} dockTravel={dockTravel} namesIn={namesIn} />
       )}
     </View>
   );
@@ -166,8 +187,10 @@ function PolarBoundaryLabel({
   headerBottom,
   bottomInset,
   dockTravel,
+  namesIn,
 }: {
   dockTravel?: SharedValue<number>;
+  namesIn?: SharedValue<number>;
   bottomInset: number;
   headerBottom: number;
   boundary: PolarBoundary;
@@ -195,7 +218,7 @@ function PolarBoundaryLabel({
     const fits = width > 0 && height > 0 && p.y >= headerBottom
       && top + height <= cam.height - bottomInset - (dockTravel?.get() ?? 0);
     // Off screen as well as clear, or a screen reader still reads the hidden caption.
-    return { opacity: fits ? 1 : 0, transform: [{ translateX: left }, { translateY: fits ? top : OFF_SCREEN }] };
+    return { opacity: fits ? namesIn?.get() ?? 1 : 0, transform: [{ translateX: left }, { translateY: fits ? top : OFF_SCREEN }] };
   });
   return (
     <Animated.View style={[styles.anchor, posStyle]}>
@@ -226,6 +249,9 @@ function PrayerPill({
   colors,
   scheme,
   isNext,
+  namesIn,
+  places,
+  ahead,
 }: {
   label: PrayerLineLabel;
   caption?: string;
@@ -242,6 +268,11 @@ function PrayerPill({
   colors: Palette;
   scheme: ReturnType<typeof useActiveScheme>;
   isNext: boolean;
+  namesIn?: SharedValue<number>;
+  /** Where every pill on the map is, by prayer. */
+  places: SharedValue<Partial<Record<PrayerKey, PillPlace>>>;
+  /** The prayers whose pills this one gives way to. */
+  ahead: PrayerKey[];
 }) {
   // The pill wears its line's colour, and nothing else does the identifying: the border
   // takes the LINE hue and the label takes that same hue darkened just enough to be
@@ -264,6 +295,7 @@ function PrayerPill({
   // No dependency arrays on these worklets: Reanimated ignores them on native (and warns),
   // and its Babel plugin already re-creates a worklet when what it captures changes.
   const halfWidth = useSharedValue(caption ? 76 : 32);
+  const height = useSharedValue(24);
   const placement = useDerivedValue(() => {
     const cam = driftedCamera(camera.get(), solarDrift(renderNow.get(), geometryNow, preview, glide));
     const anchor = project(label.lngLat[0], label.lngLat[1], cam);
@@ -276,7 +308,22 @@ function PrayerPill({
     if (pin && caption && !insideLabelBand(p, cam, topInset, clearance, side)) {
       p = visibleLineLabel(anchor, mercLines, cam, Math.max(topInset, pin.y + 46), bottom, bounds, side);
     }
-    return { x: p.x, y: p.y, shown: insideLabelBand(p, cam, topInset, bottom, side) };
+    return { x: p.x, y: p.y, half: halfWidth.get(), height: height.get(), shown: insideLabelBand(p, cam, topInset, bottom, side) };
+  });
+  const { prayer } = label;
+  useAnimatedReaction(() => placement.get(), (place) => {
+    places.modify((all) => {
+      'worklet';
+      all[prayer] = place;
+      return all;
+    });
+  });
+  const covering = useDerivedValue(() => {
+    const own = placement.get(), all = places.get();
+    return ahead.some((other) => {
+      const there = all[other];
+      return !!there?.shown && Math.abs(there.x - own.x) < there.half + own.half - PILL_AIR && Math.abs(there.y - own.y) < (there.height + own.height) / 2 + 2;
+    });
   });
   const posStyle = useAnimatedStyle(() => {
     const p = placement.get();
@@ -286,10 +333,10 @@ function PrayerPill({
   // its raw anchor, which can be under the status bar or the dock. Its own opacity, on the
   // chip, so it never fights the arrival/leaving fade on the anchor view.
   const chipStyle = useAnimatedStyle(() => {
-    const { shown } = placement.get();
+    const shown = placement.get().shown && !covering.get();
     // Keep the percentage transform that centres the chip on the contour.
     // Only change its layout offset when moving it out of accessibility range.
-    return { opacity: shown ? 1 : 0, top: shown ? 0 : OFF_SCREEN };
+    return { opacity: shown ? namesIn?.get() ?? 1 : 0, top: shown ? 0 : OFF_SCREEN };
   });
   return (
     // Arrives and leaves with its line's 300 ms fade (PrayerLine), not as a cut. A scrub
@@ -300,7 +347,10 @@ function PrayerPill({
       exiting={preview && !glide ? undefined : PILL_FADE_OUT}
     >
       <Animated.View
-        onLayout={e => halfWidth.set(Math.max(32, e.nativeEvent.layout.width / 2 + 10))}
+        onLayout={({ nativeEvent: { layout } }) => {
+          halfWidth.set(Math.max(32, layout.width / 2 + 10));
+          height.set(layout.height);
+        }}
         style={[
           styles.pill,
           caption ? { flexDirection: 'column', paddingHorizontal: space.md, paddingVertical: 6 } : null,
@@ -319,6 +369,10 @@ function PrayerPill({
 }
 
 const OFF_SCREEN = -10000;
+/** A pill's place on the screen: its centre, its height, and half its width with 10 dp of air. */
+interface PillPlace { x: number; y: number; half: number; height: number; shown: boolean }
+/** The air counted in both halves, less the 4 dp two pills need between them. */
+const PILL_AIR = 16;
 const PILL_FADE_IN = FadeIn.duration(300);
 const PILL_FADE_OUT = FadeOut.duration(300);
 
@@ -347,7 +401,12 @@ const styles = StyleSheet.create({
     // Centre the pill on its computed point (RN supports % translate on 0.85/Fabric).
     transform: [{ translateX: '-50%' }, { translateY: '-50%' }],
     // The token's whisper-light annotation shadow (warm-palette shadow colour baked in).
-    ...shadow.dot,
+    // Android draws an elevation's shadow under the whole chip, and a chip fading in or out let
+    // it through: a grey lozenge before the name. A box shadow is only ever around it.
+    ...Platform.select<ViewStyle>({
+      android: { boxShadow: [{ offsetX: 0, offsetY: 1, blurRadius: 3, color: `${shadow.dot.shadowColor}33` }] },
+      default: shadow.dot,
+    }),
   },
   pillNext: { borderWidth: 1.5 },
   pillLabel: { ...type.micro },

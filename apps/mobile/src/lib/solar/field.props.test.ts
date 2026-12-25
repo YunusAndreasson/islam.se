@@ -13,6 +13,7 @@ import * as fc from 'fast-check';
 import { PRAYER_ORDER } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { buildGrid, contourAt, contourByFullScan, type SolarGrid } from './field';
+import { lineGridSettings } from './grid-cache';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -33,6 +34,13 @@ GRIDS.push({
     lonStep: 3,
   }),
 });
+
+// The lattice the map draws from: rows of its own at the lines' ends, and the neighbouring days'
+// times for the hours when the line on the map is yesterday's or tomorrow's. In May that hour is
+// every hour after midnight, and the days are minutes apart, so the index must reach for them.
+for (const [name, day] of [['May', Date.UTC(2026, 4, 20)], ['January', Date.UTC(2027, 0, 16)]] as const) {
+  GRIDS.push({ name: `the map's own, ${name}`, day, grid: buildGrid(new Date(day + 12 * HOUR), lineGridSettings(DEFAULT_SETTINGS), { trim: true }) });
+}
 
 describe('contourAt', () => {
   for (const { name, grid, day } of GRIDS) {

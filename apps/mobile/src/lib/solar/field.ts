@@ -11,11 +11,9 @@
 // alerted at is always adhan's own, for their own position, never one read off this lattice.
 //  • `between`: over Sweden only every fourth column is asked of adhan. Along a parallel a
 //    prayer time is a straight line, so the columns between are read off it, to about a second.
-//  • `nearestOccurrence`: on the far side of the box, where the calendar day the lattice was
-//    built for is not the local day the reader's instant falls in, the neighbouring day's
-//    occurrence is taken to be 24 h from this one's rather than computed. That costs the
-//    prayer's own day-over-day drift — a few minutes, under a pixel at any zoom the camera
-//    allows — and it is never reached over Sweden, where the whole box is one calendar day.
+//  • `nearestOccurrence`: where the day the lattice was built for is not the day the prayer
+//    belongs to, the neighbouring day's time is this one's moved by the difference between the
+//    two days on that parallel (`dayDrift`), not computed point by point.
 //
 // We compute a grid of prayer times ONCE per (date, settings) — that's the only
 // expensive step — then per displayed instant it's cheap arithmetic on the cache.
@@ -24,7 +22,7 @@ import type { Feature, FeatureCollection, MultiLineString } from 'geojson';
 
 import type { LonLat } from '@/lib/coordinates';
 import { CAMERA_MAX_BOUNDS, expandBounds } from '@/lib/map/camera-bounds';
-import { computePrayerTimes, PRAYER_ORDER, type PrayerKey } from '@/lib/prayer-times';
+import { computeLineTimes, computePrayerTimes, PRAYER_ORDER, type PrayerKey } from '@/lib/prayer-times';
 import type { PrayerSettings } from '@/lib/settings/types';
 import {
   appendCellSegments,
@@ -36,6 +34,7 @@ import {
   type Segment,
   smoothChain,
 } from './contour';
+import { solarParams } from './sun';
 
 // THE LATTICE IS GRADED, AND IT COVERS EVERYWHERE THE CAMERA CAN LOOK.
 //
@@ -92,6 +91,9 @@ const AXIS_GROWTH = 1.6;
 /** Of the core's columns, every how many are asked of adhan. See {@link between}. */
 const CORE_LON_STRIDE = 4;
 const MS_PER_LON_DEGREE = 240_000;
+const DAY_MS = 86_400_000;
+/** The most a prayer may move from one day to the next and still be the same line a day on. */
+const MAX_DAY_DRIFT_MS = 3_600_000;
 
 /** Prayer + sun-event times (ms epoch; NaN where adhan can't resolve them) at one point. */
 export interface PointTimes {
@@ -111,12 +113,96 @@ export interface SolarGrid {
   lons: number[];
   /** pt[latIdx][lonIdx] */
   pt: PointTimes[][];
+  /** For each row, how far each time is from this day's on the day before (−1) or after (+1):
+   *  some 24 h, plus or minus the few minutes the sun has changed by. Worked out when first
+   *  asked for. Without it a neighbouring day is taken to be 24 h away exactly. */
+  dayDrift?: (side: -1 | 1) => PointTimes[];
+  /** Where the lines of a trimmed lattice end in the north: see {@link lineEnds}. */
+  ends?: LineEnds;
 }
 
 export interface GridOptions {
   bounds?: LngLatBounds;
   latStep?: number;
   lonStep?: number;
+  /** Leave out what the map must not draw, and follow every line to its true end (lineEnds). */
+  trim?: boolean;
+}
+
+/** The parallels where the day's lines end, or null where they run off the lattice. */
+export interface LineEnds {
+  /** Past this the sun does not rise, or does not set: Fajr, Shurūq, Maghrib and ʿIshāʾ end. */
+  polar: number | null;
+  /** Past this the night is too short for a Fajr and an ʿIshāʾ of its own: their lines have run
+   *  into Shurūq's and Maghrib's. Null where they reach as far as those do. */
+  night: number | null;
+  /** Past this the noon sun is too low for an ʿAṣr worth drawing. */
+  asr: number | null;
+}
+
+/**
+ * The noon sun's height, in degrees, below which the ʿAṣr line is not drawn.
+ *
+ * With the sun this low the shadow is long at noon already, and adhan's search for ʿAṣr, which
+ * takes one step from a guess, lands minutes to an hour off. Drawn, that is not a small error in
+ * a line but a line nobody can read: an S across Lapland at midwinter, a hook in January, loose
+ * pieces over Norway. Measured for every sixth day of the season, in both schools: the line turns
+ * back on itself, or the search gives up, from 2.14° down, and never above.
+ */
+const ASR_MIN_NOON_DEG = 2.2;
+
+/** Rows added just south of the parallel where the sun stops rising or setting, in degrees from
+ *  it. The lines arrive there flat: over the last 0.4° of latitude, one ordinary row, Maghrib
+ *  runs 11° of longitude at midsummer, and that whole stretch was missing from the map. */
+const TIP_ROWS = [0.2, 0.1, 0.05, 0.025, 0.012, 0.005];
+/** The same for the parallel where the night runs out, which its lines reach at a slant. */
+const NIGHT_ROWS = [0.12, 0.03, 0.005];
+/** The meridian the day's ends and its drift are read at. Sweden's own; both are the same along
+ *  a parallel to within what a pixel shows. */
+export const REFERENCE_LON = 17;
+
+/** The last latitude going north where adhan still has all of `keys`, to about 100 m. Null if it
+ *  has them at `north` too. */
+function lastWith(keys: readonly PrayerKey[], date: Date, settings: PrayerSettings, south: number, north: number): number | null {
+  const has = (latitude: number): boolean => {
+    const p = computeLineTimes({ latitude, longitude: REFERENCE_LON }, date, settings);
+    return keys.every((key) => !Number.isNaN(ms(p[key])));
+  };
+  if (has(north)) return null;
+  let lo = south, hi = north;
+  while (hi - lo > 0.001) {
+    const mid = (lo + hi) / 2;
+    if (has(mid)) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/** Where the day's lines end in the north, in a box reaching from `south` to `north`. */
+export function lineEnds(date: Date, settings: PrayerSettings, south: number, north: number): LineEnds {
+  const noon = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12));
+  const asr = 90 - ASR_MIN_NOON_DEG + (solarParams(noon).declRad * 180) / Math.PI;
+  const polar = lastWith(['sunrise', 'maghrib'], date, settings, south, north);
+  return {
+    polar,
+    night: lastWith(['fajr', 'isha'], date, settings, south, polar ?? north),
+    asr: asr < north ? asr : null,
+  };
+}
+
+/** The lattice's rows with the lines' ends among them. A row as good as on top of an added one
+ *  gives way: two rows at one latitude would divide by zero in the contour. */
+function withEnds(lats: number[], { polar, night, asr }: LineEnds): number[] {
+  const south = lats[0]!, north = lats[lats.length - 1]!;
+  const added = [
+    ...(polar === null ? [] : TIP_ROWS.map((d) => polar - d)),
+    ...(night === null ? [] : NIGHT_ROWS.map((d) => night - d)),
+    ...(asr === null ? [] : [asr]),
+  ]
+    .map((v) => Number(v.toFixed(4)))
+    .filter((v) => v > south && v < north);
+  const rows = [...lats.filter((v) => added.every((a) => Math.abs(a - v) > 0.002)), ...added].sort((a, b) => a - b);
+  return rows.filter((v, i) => i === 0 || v - rows[i - 1]! > 0.001);
 }
 
 const ms = (d: Date): number => (d instanceof Date ? d.getTime() : Number.NaN);
@@ -216,15 +302,17 @@ export function buildGrid(
   // on them. Only the default is graded.
   const uniform = opts.bounds !== undefined || opts.latStep !== undefined || opts.lonStep !== undefined;
   const [w, s, e, n] = opts.bounds ?? DEFAULT_GRID_BOUNDS;
-  const lats = uniform
+  const ends = opts.trim ? lineEnds(date, settings, s, n) : undefined;
+  const even = uniform
     ? axis(s, n, opts.latStep ?? CORE_LAT_STEP)
     : gradedAxis(s, n, CORE_BOUNDS[1], CORE_BOUNDS[3], CORE_LAT_STEP, FAR_LAT_STEP);
+  const lats = ends ? withEnds(even, ends) : even;
   const lons = uniform
     ? axis(w, e, opts.lonStep ?? CORE_LON_STEP)
     : gradedAxis(w, e, CORE_BOUNDS[0], CORE_BOUNDS[2], CORE_LON_STEP, FAR_LON_STEP);
-  const timesAt = (latitude: number, longitude: number): PointTimes => {
-    const p = computePrayerTimes({ latitude, longitude }, date, settings);
-    return {
+  const timesOn = (day: Date, latitude: number, longitude: number): PointTimes => {
+    const p = (opts.trim ? computeLineTimes : computePrayerTimes)({ latitude, longitude }, day, settings);
+    const out = {
       fajr: ms(p.fajr),
       sunrise: ms(p.sunrise),
       dhuhr: ms(p.dhuhr),
@@ -233,7 +321,17 @@ export function buildGrid(
       isha: ms(p.isha),
       sunset: ms(p.sunset),
     };
+    if (ends) {
+      // The polar night has its twilights, and adhan their angles. But the reader's schedule there
+      // is borrowed from farther south, so a line for them would be nobody's Fajr and nobody's
+      // ʿIshāʾ. The map ends all four where the sun stops rising.
+      if (Number.isNaN(out.sunrise)) out.fajr = Number.NaN;
+      if (Number.isNaN(out.maghrib)) out.isha = Number.NaN;
+      if (ends.asr !== null && latitude > ends.asr + 1e-4) out.asr = Number.NaN;
+    }
+    return out;
   };
+  const timesAt = (latitude: number, longitude: number): PointTimes => timesOn(date, latitude, longitude);
   // The columns adhan is asked for: all of them outside the core, where they are far apart,
   // and in it every fourth, counted from its western edge, plus the eastern one.
   const coreStart = lons.indexOf(CORE_BOUNDS[0]);
@@ -253,7 +351,30 @@ export function buildGrid(
     }
     return row;
   });
-  return { lats, lons, pt };
+  const column = lons.reduce((best, lon, j) => (Math.abs(lon - REFERENCE_LON) < Math.abs(lons[best]! - REFERENCE_LON) ? j : best), 0);
+  const drifts = new Map<-1 | 1, PointTimes[]>();
+  const dayDrift = (side: -1 | 1): PointTimes[] => {
+    const known = drifts.get(side);
+    if (known) return known;
+    const day = new Date(date.getFullYear(), date.getMonth(), date.getDate() + side, 12);
+    // Where either day lacks the time, or the two are not neighbours at all (the edge of a polar
+    // season), the row south of it answers: the lines must stay whole up to their ends.
+    let last = Object.fromEntries(POINT_KEYS.map((key) => [key, side * DAY_MS])) as unknown as PointTimes;
+    const rows = lats.map((lat, i) => {
+      const there = timesOn(day, lat, lons[column]!);
+      const here = pt[i]![column]!;
+      const row = { ...last };
+      for (const key of POINT_KEYS) {
+        const step = there[key] - here[key];
+        if (Math.abs(step - side * DAY_MS) <= MAX_DAY_DRIFT_MS) row[key] = step;
+      }
+      last = row;
+      return row;
+    });
+    drifts.set(side, rows);
+    return rows;
+  };
+  return { lats, lons, pt, dayDrift, ends };
 }
 
 export interface PrayerLineLabel {
@@ -277,7 +398,6 @@ export interface SolarLines {
 // At 0.9 the pill covered »Stockholm« just as Maghrib began there.
 const LABEL_AVOID_RADIUS = 1.4;
 
-const DAY_MS = 86_400_000;
 const HALF_DAY_MS = DAY_MS / 2;
 /**
  * How far from `now` a cell may be and still take part in a line. Six hours is far more
@@ -321,17 +441,19 @@ const FIELD_MAX_SPREAD_MS = 3_600_000;
  * level-0 contour does not exist at all: measured before this, the Fajr line was simply
  * MISSING from a global lattice while Dhuhr's was drawn 60° from where Dhuhr truly was.
  *
- * Unwrapping to ±12 h picks the neighbouring day's occurrence instead, approximating it as
- * exactly 24 h away. The error that costs is the prayer's own day-over-day drift — a few
- * minutes, under a couple of pixels at any zoom the camera allows, and it is paid only on
- * the far side of the world; the Nordic core never wraps at all. Getting the exact
- * neighbouring day instead would mean building the lattice three times over, for a
- * correction smaller than the line is wide.
+ * Unwrapping to ±12 h picks the neighbouring day's occurrence instead. How far away that is
+ * is `before` or `after`: 24 h and the few minutes a prayer moves from day to day, from the
+ * lattice's dayDrift.
+ *
+ * THOSE MINUTES ARE NOT SMALL AT HOME. After midnight in May and July the Maghrib and ʿIshāʾ
+ * still crossing the north are the evening before's. Taken as today's less 24 h they were two
+ * to four minutes off: the lines jumped 15 dp at the stroke of midnight, up to 59 near the
+ * polar boundary, and stood that far from the reader's own times until morning.
  */
-function nearestOccurrence(at: number, now: number): number {
+function nearestOccurrence(at: number, now: number, before = -DAY_MS, after = DAY_MS): number {
   let d = at - now;
-  if (d > HALF_DAY_MS) d -= DAY_MS;
-  else if (d < -HALF_DAY_MS) d += DAY_MS;
+  if (d > HALF_DAY_MS) d += before;
+  else if (d < -HALF_DAY_MS) d += after;
   // Past the window there is nothing a line could legitimately be made of, and the seam
   // where the unwrap flips (|d| ≈ 12 h) would otherwise read as a 24-hour cliff — a
   // contour drawn straight down the middle of the Pacific.
@@ -351,6 +473,9 @@ interface CellIndex {
   span: Float64Array;
   /** Row-major cell number (i · (columns − 1) + j) of each entry. */
   cell: Int32Array;
+  /** The first and last instant among the entries (their top-left corners), dates and all. */
+  earliest: number;
+  latest: number;
 }
 
 const CELL_INDEX = new WeakMap<SolarGrid, Map<PrayerKey, CellIndex>>();
@@ -401,6 +526,8 @@ function cellIndexFor(grid: SolarGrid, prayer: PrayerKey): CellIndex {
   const spans = new Float64Array(cells);
   const numbers = new Int32Array(cells);
   let count = 0;
+  let earliest = Infinity;
+  let latest = -Infinity;
   for (let i = 0; i + 1 < lats.length; i++) {
     const rowT = pt[i];
     const rowB = pt[i + 1];
@@ -426,10 +553,12 @@ function cellIndexFor(grid: SolarGrid, prayer: PrayerKey): CellIndex {
       spans[count] = span + (lo - whole);
       numbers[count] = i * cols + j;
       count++;
+      if (tl < earliest) earliest = tl;
+      if (tl > latest) latest = tl;
     }
   }
   const sorted = keys.subarray(0, count).sort();
-  const index: CellIndex = { lo: new Float64Array(count), span: new Float64Array(count), cell: new Int32Array(count) };
+  const index: CellIndex = { lo: new Float64Array(count), span: new Float64Array(count), cell: new Int32Array(count), earliest, latest };
   for (let k = 0; k < count; k++) {
     const entry = sorted[k]! % KEY_RADIX;
     index.lo[k] = (sorted[k]! - entry) / KEY_RADIX;
@@ -456,6 +585,21 @@ function lowerBound(values: Float64Array, x: number): number {
  *  (the exact per-cell test below decides), never miss one to floating-point rounding. */
 const CANDIDATE_SLACK_MS = 1;
 
+/** What the days either side of the lattice's add to a row's times, and the most any row moves
+ *  by beyond 24 h. Null for a side no cell can wrap to at `now`: most of the day that is both. */
+interface Wrap { before: PointTimes[] | null; after: PointTimes[] | null; reach: number }
+
+function wrapAt(grid: SolarGrid, prayer: PrayerKey, now: number, { earliest, latest }: Pick<CellIndex, 'earliest' | 'latest'>): Wrap {
+  // A line is made of cells within the hour of `now`, so the day between them must be nearly whole.
+  const nearlyDay = DAY_MS - 2 * FIELD_MAX_SPREAD_MS - MAX_DAY_DRIFT_MS;
+  const before = latest - now > nearlyDay ? grid.dayDrift?.(-1) ?? null : null;
+  const after = now - earliest > nearlyDay ? grid.dayDrift?.(1) ?? null : null;
+  let reach = 0;
+  for (const row of before ?? []) reach = Math.max(reach, Math.abs(row[prayer] + DAY_MS));
+  for (const row of after ?? []) reach = Math.max(reach, Math.abs(row[prayer] - DAY_MS));
+  return { before, after, reach };
+}
+
 /**
  * `prayer`'s level-0 crossings at `now` — exactly the segments marchingSquares returns over
  * the field `nearestOccurrence(time, now)` with FIELD_MAX_SPREAD_MS, in the same order, but
@@ -469,13 +613,15 @@ export function contourAt(grid: SolarGrid, prayer: PrayerKey, now: number): Segm
   const { lats, lons, pt } = grid;
   const cols = lons.length - 1;
   const index = cellIndexFor(grid, prayer);
+  const { before, after, reach } = wrapAt(grid, prayer, now, index);
   let t = now % DAY_MS;
   if (t < 0) t += DAY_MS;
   // Every candidate's lo lies in [t − maxSpread, t] on the clock face; walk that arc, in
   // one or two runs where it wraps past midnight. One ms earlier still, because the index
   // rounds lo down.
-  const from = t - FIELD_MAX_SPREAD_MS - CANDIDATE_SLACK_MS - 1;
-  const to = t + CANDIDATE_SLACK_MS;
+  const slack = CANDIDATE_SLACK_MS + reach;
+  const from = t - FIELD_MAX_SPREAD_MS - slack - 1;
+  const to = t + slack;
   const runs: [number, number][] =
     from < 0
       ? [[from + DAY_MS, DAY_MS], [0, to]]
@@ -486,7 +632,7 @@ export function contourAt(grid: SolarGrid, prayer: PrayerKey, now: number): Segm
   for (const [a, b] of runs) {
     for (let k = lowerBound(index.lo, a); k < index.lo.length && index.lo[k]! <= b; k++) {
       const into = circularDiff(t, index.lo[k]!);
-      if (into >= -CANDIDATE_SLACK_MS && into <= index.span[k]! + CANDIDATE_SLACK_MS) hits.push(index.cell[k]!);
+      if (into >= -slack && into <= index.span[k]! + slack) hits.push(index.cell[k]!);
     }
   }
   // marchingSquares' row-major order, so chaining and label placement see the same input.
@@ -500,16 +646,18 @@ export function contourAt(grid: SolarGrid, prayer: PrayerKey, now: number): Segm
     const tr = pt[i]![j + 1]![prayer];
     const br = pt[i + 1]![j + 1]![prayer];
     const bl = pt[i + 1]![j]![prayer];
+    const topBefore = before?.[i]?.[prayer], topAfter = after?.[i]?.[prayer];
+    const lowBefore = before?.[i + 1]?.[prayer], lowAfter = after?.[i + 1]?.[prayer];
     appendCellSegments(
       segments,
       lons[j]!,
       lons[j + 1]!,
       lats[i]!,
       lats[i + 1]!,
-      nearestOccurrence(tl, now),
-      nearestOccurrence(tr, now),
-      nearestOccurrence(br, now),
-      nearestOccurrence(bl, now),
+      nearestOccurrence(tl, now, topBefore, topAfter),
+      nearestOccurrence(tr, now, topBefore, topAfter),
+      nearestOccurrence(br, now, lowBefore, lowAfter),
+      nearestOccurrence(bl, now, lowBefore, lowAfter),
       FIELD_MAX_SPREAD_MS,
     );
   }
@@ -522,9 +670,10 @@ export function contourAt(grid: SolarGrid, prayer: PrayerKey, now: number): Segm
  * (field.props.test.ts), not for the app to call.
  */
 export function contourByFullScan(grid: SolarGrid, prayer: PrayerKey, now: number): Segment[] {
-  const field = grid.pt.map((row) =>
+  const { before, after } = wrapAt(grid, prayer, now, { earliest: -Infinity, latest: Infinity });
+  const field = grid.pt.map((row, i) =>
     // NaN for a hole, which marchingSquares reads as "no data".
-    row.map((cell) => (cell ? nearestOccurrence(cell[prayer], now) : Number.NaN)),
+    row.map((cell) => (cell ? nearestOccurrence(cell[prayer], now, before?.[i]?.[prayer], after?.[i]?.[prayer]) : Number.NaN)),
   );
   return marchingSquares(grid.lats, grid.lons, field, 0, FIELD_MAX_SPREAD_MS);
 }

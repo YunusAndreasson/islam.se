@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { worldSize } from './projection';
-import { idleSolarInterval, solarRenderInstant } from './solar-render-clock';
+import { clockGap, idleSolarInterval, solarRenderInstant } from './solar-render-clock';
 
 const DAY_START = Date.UTC(2026, 9, 24, 22); // Stockholm's 25-hour autumn day.
 const NOON = DAY_START + 13 * 3_600_000;
@@ -65,4 +65,13 @@ describe('the live drawing clock', () => {
     // At 30 a second a step is still less than a pixel.
     expect(33 * worldSize(12) / 86_400_000).toBeLessThan(1);
   });
+});
+
+it('measures a jump on the clock face, so midnight is none', () => {
+  const HOUR = 3_600_000, DAY = 24 * HOUR;
+  expect(clockGap(3 * HOUR)).toBe(3 * HOUR);
+  expect(clockGap(-3 * HOUR)).toBe(3 * HOUR);
+  expect(clockGap(DAY - 1000)).toBe(1000);
+  expect(clockGap(-(3 * DAY + HOUR))).toBe(HOUR);
+  expect(clockGap(20 * HOUR)).toBe(4 * HOUR);
 });

@@ -9,6 +9,7 @@ import { washColorAt } from '@/components/map/skia/washColor';
 import type { LatLng } from '@/lib/prayer-times';
 import { type RGBA, SKY_TRACK_STOPS } from '@/lib/solar/palette';
 import { sunPositionDeg } from '@/lib/solar/sun';
+import type { TwilightEdges } from '@/lib/solar/twilight';
 
 /** Steps along the track. Even in TRACK space, which is finest around the prayers, and that is
  *  where the light changes: dawn begins at Fajr and dusk ends at ʿIshāʾ. At 48 a step is about
@@ -28,13 +29,15 @@ function solid([r, g, b, a]: RGBA, [dr, dg, db]: RGBA): string {
 }
 
 /** The viewed day's sky as gradient stops along the track. `toTime` is the slider's own axis
- *  (lib/timeline-warp), so a colour sits under the thumb at exactly the hour it belongs to. */
+ *  (lib/timeline-warp), so a colour sits under the thumb at exactly the hour it belongs to.
+ *  `edges` are the map's at the same place, so the track turns red and blue where the map does. */
 export function skyTrack(
   scheme: ColorSchemeName,
   coords: LatLng,
   dayStart: number,
   dayLength: number,
   toTime: (track: number) => number,
+  edges?: TwilightEdges,
 ): SkyStop[] {
   const stops = SKY_TRACK_STOPS[scheme === 'dark' ? 'dark' : 'light'];
   return Array.from({ length: STEPS + 1 }, (_, i) => {
@@ -42,7 +45,7 @@ export function skyTrack(
     const at = new Date(dayStart + toTime(track) * dayLength);
     const { altDeg, haDeg } = sunPositionDeg(coords.latitude, coords.longitude, at);
     return {
-      color: solid(washColorAt(altDeg, haDeg, stops), stops.DAY),
+      color: solid(washColorAt(altDeg, haDeg, stops, edges), stops.DAY),
       positions: [`${Number((track * 100).toFixed(2))}%`],
     };
   });

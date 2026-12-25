@@ -25,6 +25,18 @@ export function idleSolarInterval(zoom: number, lineNear = true): number {
   return ms >= 100 ? Math.floor(ms) : 0;
 }
 
+/** From here on a change of instant is a jump, not the clock moving: the sky, the lines and the
+ *  pills cross over to the new one instead of being put there. */
+export const JUMP_MS = 10 * 60_000;
+
+/** How far apart two instants are on the clock face, whatever their dates: midnight moves the day
+ *  under the drawing clock, and the sky a day away is the same sky. */
+export function clockGap(ms: number): number {
+  'worklet';
+  const apart = Math.abs(ms) % SOLAR_DAY_MS;
+  return Math.min(apart, SOLAR_DAY_MS - apart);
+}
+
 /** Sample the live drawing clock, without changing prayer times or the actual clock.
  *
  * A stationary national map moves much less than one pixel per second. Sending its

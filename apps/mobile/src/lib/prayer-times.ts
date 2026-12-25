@@ -111,6 +111,26 @@ export function computePrayerTimes(
 }
 
 /**
+ * {@link computePrayerTimes} for the map's prayer lines, which keep one time the schedule leaves
+ * out: ʿAṣr on a day without a night.
+ *
+ * With neither Maghrib nor ʿIshāʾ there is nothing to bound the search for ʿAṣr, and the schedule
+ * prints a gap. The search itself is sound there: under the midnight sun the shadow reaches its
+ * length in the afternoon as it does farther south, and a line that stopped at the boundary said
+ * the opposite. The dark half of the year is the caller's to leave out (see field.ts).
+ */
+export function computeLineTimes(coords: LatLng, date: Date, settings: PrayerSettings): PrayerTimes {
+  const c = new Coordinates(coords.latitude, coords.longitude);
+  const raw = new PrayerTimes(c, date, buildParams(settings, c));
+  const { asr } = raw;
+  const times = enforceChronologicalOrder(raw);
+  const wait = asr.getTime() - times.dhuhr.getTime();
+  if (Number.isNaN(times.maghrib.getTime()) && Number.isNaN(times.isha.getTime()) &&
+      wait > 0 && wait < 43_200_000) times.asr = asr;
+  return times;
+}
+
+/**
  * adhan's polar-circle substitution (the default `polarCircleResolution` is AqrabBalad, which
  * borrows a nearby locality's angle when the true one doesn't exist) resolves each slot
  * INDEPENDENTLY, so different slots can come back from different reference days — and right at

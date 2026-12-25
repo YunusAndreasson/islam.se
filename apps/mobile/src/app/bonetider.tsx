@@ -140,6 +140,7 @@ import { adjacentPrayer, type PrayerSelection } from '@/lib/prayer-preview';
 import { PRAYER_COUNTDOWN_URL } from '@/widget/links';
 import { motion, radius, space, type } from '@/theme/tokens';
 import { skyChromeAt } from '@/lib/solar/sky-chrome';
+import { dayPart, edgesForPlace, twilightFor } from '@/lib/solar/twilight';
 import { useAnnouncement } from '@/lib/useAnnouncement';
 import { SkyChromeProvider } from '@/theme/skyChrome';
 import { useActiveScheme, useColors } from '@/theme/useColors';
@@ -684,6 +685,8 @@ export default function Bonetider() {
   const nowFraction = useSharedValue(clock.fraction);
   /** Set just before a jump the sky should roll to (see SolarSkiaOverlay). */
   const rollSky = useSharedValue(false);
+  /** 0 until the lines have come up, then 1: the pills wait for what they name. */
+  const namesIn = useSharedValue(0);
 
   // The whole-country prayer-time lattice is built when its overlay can draw.
   // Its thousands of adhan computations otherwise block the first map frame. Cached per day and
@@ -771,20 +774,6 @@ export default function Bonetider() {
   // two are always equal and this is exactly today's behaviour.
   const fieldNow =
     appointment ? mapNow : fieldDayStart + (mapNow - gridDay);
-  // What the cards floating on this map are painted with. Derived from the sky at the
-  // reader's OWN location for the instant being viewed, so the dock and the nav discs belong
-  // to the ground under them at every hour instead of only at noon — see lib/solar/sky-chrome.
-  // Computed here, once, and handed to all of them: the whole point is that they cannot
-  // disagree with each other.
-  const sky = skyChromeAt(scheme, coords.latitude, coords.longitude, new Date(clock.now));
-  // Re-wrapped on the COLOURS rather than passed straight through. `clock.now` moves every
-  // tick and every scrub step, so the raw object would be a new identity on each one and
-  // re-render every card on the map for a colour that quantises to the same value anyway.
-  const skyChrome = useMemo(
-    () => ({ surface: sky.surface, cardGlass: sky.cardGlass }),
-    [sky.surface, sky.cardGlass],
-  );
-
   const mosquePoints = useMemo<readonly LonLat[]>(
     () => gpuReady && settings.showMosques ? getMosques().map((m) => [m.lng, m.lat]) : NO_MOSQUE_POINTS,
     [gpuReady, settings.showMosques],
@@ -798,6 +787,26 @@ export default function Bonetider() {
     // cached object for an unchanged signature — so `grid`'s identity, and every memo
     // downstream of it, stays stable.
     [cameraReady, gpuReady, fieldDayStart, settings],
+  );
+
+  // The wash's twilight, from the same lattice as the lines, so the colours turn where they are.
+  const mapDayMs = zoneDayLength(fieldDayStart);
+  const twilight = grid ? twilightFor(grid, fieldDayStart, mapDayMs, fieldNow) : undefined;
+  const hours = dayPart(clock.now - clock.dayStart);
+  const edges = useMemo(() => edgesForPlace(userLat, clock.dayStart, clock.dayLength, hours, settings),
+    [userLat, clock.dayStart, clock.dayLength, hours, settings]);
+  // What the cards floating on this map are painted with. Derived from the sky at the
+  // reader's OWN location for the instant being viewed, so the dock and the nav discs belong
+  // to the ground under them at every hour instead of only at noon — see lib/solar/sky-chrome.
+  // Computed here, once, and handed to all of them: the whole point is that they cannot
+  // disagree with each other.
+  const sky = skyChromeAt(scheme, coords.latitude, coords.longitude, new Date(clock.now), edges);
+  // Re-wrapped on the COLOURS rather than passed straight through. `clock.now` moves every
+  // tick and every scrub step, so the raw object would be a new identity on each one and
+  // re-render every card on the map for a colour that quantises to the same value anyway.
+  const skyChrome = useMemo(
+    () => ({ surface: sky.surface, cardGlass: sky.cardGlass }),
+    [sky.surface, sky.cardGlass],
   );
 
   // The user's dot as [lon, lat] — anchors the Skia arrival bloom and keeps each prayer
@@ -933,10 +942,12 @@ export default function Bonetider() {
   // solar declination; coincides with adhan's NaN boundary (see polar-boundary.test.ts).
   // Keyed to the FIELD's day, not the dock's: it is drawn on the map beside the lines it
   // explains, so it has to arrive with them rather than a pass ahead of them.
-  const polarBoundary = useMemo(
-    () => polarBoundaryFor(new Date(fieldDayStart + clock.dayLength / 2)),
-    [fieldDayStart, clock.dayLength],
-  );
+  // Drawn at the very latitude the lines run out at, once the lattice has said which.
+  const polarEnd = grid?.ends?.polar ?? null;
+  const polarBoundary = useMemo(() => {
+    const boundary = polarBoundaryFor(new Date(fieldDayStart + mapDayMs / 2));
+    return boundary && polarEnd !== null ? { ...boundary, lat: polarEnd } : boundary;
+  }, [fieldDayStart, mapDayMs, polarEnd]);
 
   const [lookup, setLookup] = useState<NamedLocation | null>(null);
   const [search, setSearch] = usePlaceSearch();
@@ -1978,6 +1989,7 @@ export default function Bonetider() {
         <SolarSkiaOverlay
           dayStart={mapDayStart}
           dayLength={mapDayLength}
+          twilight={twilight}
           nowFraction={appointment ? appointmentFraction : nowFraction}
           geometryNow={fieldNow}
           preview={!!appointment || clock.mode === 'scrub'}
@@ -1996,8 +2008,10 @@ export default function Bonetider() {
           arrival={arrival}
           moments={moments}
           rollSky={rollSky}
+          namesIn={namesIn}
           // Named and drawn in the first run only where it explains something: see the pills.
           polarBoundary={firstRun && lineAtArrival ? null : polarBoundary}
+          asrEnd={grid?.ends?.asr}
           // The opening plate's title is set on the map's top-left corner, and the boundary is
           // a line of latitude across the whole width. Its CAPTION already steps aside for
           // the title (MapMarkersOverlay hides it above `headerBottom`); the line did not, so
@@ -2031,6 +2045,7 @@ export default function Bonetider() {
           dockTravel={firstRun ? undefined : dockTravel}
           bottomInset={(firstRun ? readingHeight + insets.bottom : collapsedDock) + 24}
           nextKey={appointment?.key ?? nextKey}
+          namesIn={namesIn}
           // In the first run the boundary is named only where it explains something: a town
           // its prayer's line never reaches. Otherwise it is one introduction too many.
           polarBoundary={introMeasured && !placeCardOpen && !(firstRun && lineAtArrival) ? polarBoundary : null}

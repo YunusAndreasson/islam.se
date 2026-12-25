@@ -69,6 +69,7 @@ import { formatTime, type LatLng, type NextPrayer, PRAYER_LABELS, PRAYER_ORDER, 
 import { relativeDayLabel } from '@/lib/relative-day';
 import type { PrayerSettings } from '@/lib/settings/types';
 import { DOCK_TINT_OPACITY } from '@/lib/solar/palette';
+import { edgesForPlace } from '@/lib/solar/twilight';
 import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
 import { useDayStepper } from '@/lib/useDayStepper';
 import type { Forecast } from '@/lib/weather/forecast';
@@ -528,6 +529,10 @@ export function PrayerDock({
     resetClock();
   }, [resetClock]);
 
+  // Where the slider's sky changes colour, as the map's does at this place.
+  const edges = useMemo(() => edgesForPlace(coords.latitude, clock.dayStart, clock.dayLength, 'day', settings),
+    [coords.latitude, clock.dayStart, clock.dayLength, settings]);
+
   // The night that BEGINS on the viewed day. Derived from the same `times` object the
   // rows above render, so the two can never disagree; computeNightTimes returns null where
   // the values would be meaningless (see lib/night-times.ts). Skipped entirely when the
@@ -915,6 +920,7 @@ export function PrayerDock({
               fraction={clock.fraction}
               marks={marks}
               coords={coords}
+              edges={edges}
               dayStart={clock.dayStart}
               dayLength={clock.dayLength}
               onScrub={clock.setFraction}

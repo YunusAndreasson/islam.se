@@ -1,6 +1,7 @@
 // The prayer-time lattice the map's sweeping lines are contoured from, cached per day.
 //
-// WHY A CACHE AT ALL. The grid is 70 × 84 = 5880 points, and filling it holds the JS thread:
+// WHY A CACHE AT ALL. The grid is 70 × 84 = 5880 points, with up to a dozen rows more in the
+// weeks when lines end inside the map (field.ts, withEnds). Filling it holds the JS thread:
 // about 220–260 ms in Node without its JIT, the nearest stand-in on a desktop for Hermes. Before
 // day navigation that cost was paid once per calendar day and nobody noticed. Stepping days
 // makes it a cost per TAP, and stepping forward then back would pay it twice for a grid that
@@ -45,7 +46,7 @@ let cachedSignature: string | null = null;
  * The user's OWN prayer times keep their chosen resolution and rounding; only the field
  * the lines are drawn from is overridden.
  */
-function lineGridSettings(settings: PrayerSettings): PrayerSettings {
+export function lineGridSettings(settings: PrayerSettings): PrayerSettings {
   return { ...settings, polarCircleResolution: 'unresolved', rounding: 'none' };
 }
 
@@ -79,7 +80,7 @@ export function gridForDay(
     return hit;
   }
 
-  const grid = buildGrid(zonePrayerDate(dayStart), fieldSettings);
+  const grid = buildGrid(zonePrayerDate(dayStart), fieldSettings, { trim: true });
   cache.set(dayStart, grid);
   // Map preserves insertion order, so the first key is the least recently used.
   while (cache.size > MAX_ENTRIES) {

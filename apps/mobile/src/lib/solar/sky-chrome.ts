@@ -8,6 +8,7 @@ import { basemapGroundFor } from '@/lib/map/nordicStyle';
 import { washColorAt } from '@/components/map/skia/washColor';
 import { washStopsFor } from '@/lib/solar/palette';
 import { sunPositionDeg } from '@/lib/solar/sun';
+import type { TwilightEdges } from '@/lib/solar/twilight';
 
 // Lift the light land to ivory, restoring a little of the ground's colour
 // after blending toward white. In dark mode the slate land is the anchor.
@@ -98,9 +99,10 @@ export function skyChromeFor(
   scheme: Extract<ColorSchemeName, 'light' | 'dark'>,
   altDeg: number,
   haDeg: number,
+  edges?: TwilightEdges,
 ): SkyChrome {
   const [lr, lg, lb] = parseHex(basemapGroundFor(scheme));
-  const [wr, wg, wb, wa] = washColorAt(altDeg, haDeg, washStopsFor(scheme));
+  const [wr, wg, wb, wa] = washColorAt(altDeg, haDeg, washStopsFor(scheme), edges);
 
   // Ground the reader is actually looking at: land under this much wash.
   const ground: [number, number, number] = [
@@ -140,13 +142,14 @@ export function skyChromeFor(
   };
 }
 
-/** {@link skyChromeFor} for a place and instant. */
+/** {@link skyChromeFor} for a place and instant, with the map's own twilight there. */
 export function skyChromeAt(
   scheme: Extract<ColorSchemeName, 'light' | 'dark'>,
   latDeg: number,
   lonDeg: number,
   at: Date,
+  edges?: TwilightEdges,
 ): SkyChrome {
   const { altDeg, haDeg } = sunPositionDeg(latDeg, lonDeg, at);
-  return skyChromeFor(scheme, altDeg, haDeg);
+  return skyChromeFor(scheme, altDeg, haDeg, edges);
 }

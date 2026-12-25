@@ -10,6 +10,7 @@ import { ackScrub, beginScrub, EMPTY_SCRUB_MAILBOX, offerScrub, type ScrubMailbo
 import type { LatLng, PrayerKey } from '@/lib/prayer-times';
 import { FUTURE_MARK_OPACITY, prayerColorFor, SKY_TRACK_OPACITY } from '@/lib/solar/palette';
 import { skyTrack } from '@/lib/solar/sky-track';
+import type { TwilightEdges } from '@/lib/solar/twilight';
 import { LIVE_TICK_MS } from '@/lib/solar/useSolarClock';
 import { makeTimelineWarp } from '@/lib/timeline-warp';
 import { motion } from '@/theme/tokens';
@@ -62,6 +63,7 @@ export function SolarTimeline({
   fraction,
   marks,
   coords,
+  edges,
   dayStart,
   dayLength,
   onScrub,
@@ -75,6 +77,8 @@ export function SolarTimeline({
   marks: DayMark[];
   /** The place whose sky the track shows. */
   coords: LatLng;
+  /** Where its light changes: the map's own twilight there (lib/solar/twilight). */
+  edges: TwilightEdges;
   dayStart: number;
   /** Real length of the viewed Stockholm day in ms — 23/24/25 h across DST. */
   dayLength: number;
@@ -118,9 +122,9 @@ export function SolarTimeline({
     backgroundImage: [{
       type: 'linear-gradient' as const,
       direction: rtl ? 'to left' : 'to right',
-      colorStops: skyTrack(scheme, { latitude, longitude }, dayStart, dayLength, warp.toTime),
+      colorStops: skyTrack(scheme, { latitude, longitude }, dayStart, dayLength, warp.toTime, edges),
     }],
-  }), [scheme, latitude, longitude, dayStart, dayLength, warp, rtl]);
+  }), [scheme, latitude, longitude, dayStart, dayLength, warp, edges, rtl]);
   const skyOpacity = SKY_TRACK_OPACITY[scheme === 'dark' ? 'dark' : 'light'];
   /** Where the committed time sits ON THE TRACK. Every position in the render and every
    *  mount-time plain style reads this; `fraction` stays the time and is what goes back to
