@@ -3,6 +3,7 @@ title: "Får muslimer fira jul och födelsedagar? Vad de lärda säger"
 question: "Får muslimer fira jul och födelsedagar?"
 description: "Varför rättsskolorna säger nej till julfirande, vilka lärda som tillåter god jul och födelsedagar, och hur många muslimer i Sverige som firar jul ändå."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "får muslimer fira jul"
   - "firar muslimer jul"
@@ -92,7 +93,7 @@ Ibn Taymiyya, som levde omkring år 1300, byggde vidare på de orden. En högtid
 
 Muhammed sade också: "Den som efterliknar ett folk hör till dem" (Sunan Abī Dāwūd 4031). Med stöd av den hadithen, som han kallade god, förbjöd Ibn Taymiyya muslimer att ta efter det som utmärker andras högtider, som särskild mat, kläder och pynt (*Majmūʿ al-fatāwā* 25:329–331).
 
-På julen firar kristna att Guds son föddes som människa, men muslimer [tror på Jesus](/svar/jesus-i-islam/) som en av de största profeterna och inte som Guds son.
+Kristna tror att Jesus är Guds son och firar hans födelse på julen, men muslimer [tror på Jesus](/svar/jesus-i-islam/) som en av de största profeterna och inte som Guds son.
 
 ## Får man säga god jul?
 

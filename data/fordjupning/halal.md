@@ -181,7 +181,7 @@ En statlig utredning beskrev 1999 hur svenska muslimer gjorde när de köpte kö
 
 ## Vad halalmärket betyder
 
-Ingen central instans i islam avgör vad som är halal. Det finns inte heller något gemensamt märke. I Malaysia sköter staten halalcertifieringen, i Europa gör privata organisationer det. En av dem kan kräva att djuret är obedövat, medan en annan godtar el. Vill man veta vad ett märke betyder får man fråga den som har utfärdat det:
+Vad som är halal avgör Gud, men ingen central instans i islam prövar varorna. Det finns inte heller något gemensamt märke. I Malaysia sköter staten halalcertifieringen, i Europa gör privata organisationer det. En av dem kan kräva att djuret är obedövat, medan en annan godtar el. Vill man veta vad ett märke betyder får man fråga den som har utfärdat det:
 
 - Bedövas djuren, och hur?
 - Är slaktaren muslim?
@@ -211,7 +211,7 @@ Ost kan göras med löpe från magen på en kalv. Umar, den andre kalifen, fick 
 
 Karmin är ett rött färgämne som görs av sköldlöss, en sorts insekter. Det finns i en del godis, yoghurt och drycker. Hanafiter, shafiiter och hanbaliter förbjuder alla insekter utom gräshoppor, medan Malik tillät att man äter insekter.[^28] Indonesiens ulamaråd beslutade 2011 att karmin är tillåtet så länge det inte är skadligt.[^29]
 
-Vin i grytan blir inte tillåtet av att det kokar. De flesta lärda säger att en dryck som berusar är förbjuden oavsett mängd, också när den har kokat.[^30] Fiqhrådet säger uttryckligen nej till choklad och glass med vin i. Ett färgämne som har lösts upp i lite alkohol är däremot tillåtet, eftersom alkoholen nästan helt är borta när varan är färdig.[^27] De flesta lärda tillåter också [vinäger](/svar/ar-vinager-halal/).
+Vin i grytan blir inte tillåtet av att det kokar. Vin är förbjudet oavsett mängd, och det är de lärda eniga om. De flesta säger detsamma om alla drycker som berusar, också när de har kokat.[^30] Fiqhrådet säger uttryckligen nej till choklad och glass med vin i. Ett färgämne som har lösts upp i lite alkohol är däremot tillåtet, eftersom alkoholen nästan helt är borta när varan är färdig.[^27] De flesta lärda tillåter också [vinäger](/svar/ar-vinager-halal/).
 
 ## Halal på restaurang och i skolan
 
@@ -252,7 +252,7 @@ En skola är inte skyldig att servera halalkött. Diskrimineringsombudsmannen ha
 [^27]: Islamiska fiqhrådet i Jidda, beslut nr 210 (6/22), mars 2015.
 [^28]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:15.
 [^29]: LPPOM MUI, "Affirming the Halalness of Carmine", om fatwa nr 33 från 2011.
-[^30]: al-Qurtubi, *al-Jami li-ahkam al-Quran* 6:294, som återger al-Mazari. Hanafiterna i Kufa tillät små mängder av andra drycker än druvvin.
+[^30]: al-Qurtubi, *al-Jami li-ahkam al-Quran* 6:294, som återger al-Mazari. Hanafiterna i Kufa tillät små mängder av vissa andra drycker än druvvin, men Muhammad ibn al-Hasan, en av Abu Hanifas främsta elever, förbjöd också dem. Se även Ibn Taymiyya, *Majmu al-fatawa* 34:185–186.
 [^31]: Regeringen, pressmeddelande i februari 2025. Kravet gäller inte färdiga produkter som korv och köttbullar.
 [^32]: Jami al-Tirmidhi 2801. Abu Dawud återger en liknande hadith (3774) och underkänner den.
 [^33]: Islamiska fiqhrådet i Jidda, beslut nr 23 (11/3), oktober 1986, fråga 21.

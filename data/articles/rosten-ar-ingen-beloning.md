@@ -1,7 +1,7 @@
 ---
 title: "En from människa kan vara en dålig ledare"
 publishedAt: "2026-09-05T10:47:11.333Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1221
 qualityScore: 8.7
 description: "Josef fick ämbetet han bad om, medan Abū Dharr fick nej fast ingen talade sannare än han. Om vad klassiska jurister krävde av den som ska leda, och hur få svenska väljare som kan nämna en kandidat."
@@ -23,13 +23,13 @@ En av Profetens ﷺ följeslagare, Abū Dharr, var känd för hur lite han ägde
 
 En annan gång avrådde Profeten ﷺ honom från att ta befälet ens över två personer och från att förvalta ett faderlöst barns pengar. "Jag önskar dig vad jag önskar mig själv", sade han.[^7] Någon ärligare människa än Abū Dharr hade jorden aldrig burit, sade han också.[^8]
 
-Khālid ibn al-Walīd fick befäl från den dag han blev muslim. Vid ett tillfälle skickades han till stammen Banū Jadhīma för att kalla den till islam. Folket där ville bli muslimer men visste inte hur man sade det, så de ropade att de hade bytt tro. Khālid lät döda några av dem och ta andra till fånga. En dag gav han order om att var och en skulle döda sin fånge. ʿAbdullāh ibn ʿUmar vägrade och sade att ingen av hans kamrater heller skulle göra det. När de kom tillbaka och berättade vad som hade hänt lyfte Profeten ﷺ handen och sade två gånger: "Gud, jag svär mig fri från det som Khālid har gjort."[^9] Han gav ersättning för de döda och för det som hade tagits. Ändå fick Khālid behålla befälet.
+Khālid ibn al-Walīd fick befäl från den dag han blev muslim. Vid ett tillfälle skickades han till stammen Banū Jadhīma för att kalla den till islam. Folket där ville bli muslimer men visste inte hur man sade det, så de ropade att de hade bytt tro. Khālid förstod det inte som att de hade blivit muslimer och lät döda några av dem och ta andra till fånga. En dag gav han order om att var och en skulle döda sin fånge. ʿAbdullāh ibn ʿUmar vägrade och sade att ingen av hans kamrater heller skulle göra det. När de kom tillbaka och berättade vad som hade hänt lyfte Profeten ﷺ handen och sade två gånger: "Gud, jag svär mig fri från det som Khālid har gjort."[^9] Han gav ersättning för de döda och för det som hade tagits. Ändå fick Khālid behålla befälet.
 
 Ibn Taymiyya, jurist i Damaskus i början av 1300-talet, använder de båda männen som exempel i sin bok om styrelsekonsten. Ett ämbete kräver både styrka och pålitlighet, skriver han, och få människor har bådadera. Med styrka menar han förmågan att klara just den uppgiften. En befälhavare behöver mod, en domare kunskap om rättvisan. Abū Dharr var pålitligare än Khālid men kunde inte leda en här.[^10]
 
 ## Prästen i Lagerlöfs berättelse
 
-Ibn Taymiyya ursäktar inte det som Khālid gjorde mot Banū Jadhīma. Det var inte tillåtet, skriver han. När ʿUmar blev kalif satte han den mildare Abū ʿUbayda i Khālids ställe, och det var riktigt, tycker Ibn Taymiyya, liksom att Khālid dessförinnan hade fått leda. I krig drar man enligt Aḥmad ibn Ḥanbal [hellre ut med en stark syndare](/den-starkaste-tjanaren/) än med en from man som ingenting förmår. Men om någon ska ha hand om pengar måste man framför allt kunna lita på honom, och finns det ingen som både är duktig och pålitlig får man utse flera som kompletterar varandra.[^11]
+Khālid handlade mot Banū Jadhīma efter en tolkning, skriver Ibn Taymiyya, men den var fel, och det han gjorde var inte tillåtet. När ʿUmar blev kalif satte han den mildare Abū ʿUbayda i Khālids ställe, och det var riktigt, tycker Ibn Taymiyya, liksom att Khālid dessförinnan hade fått leda. I krig drar man enligt Aḥmad ibn Ḥanbal [hellre ut med en stark syndare](/den-starkaste-tjanaren/) än med en from man som ingenting förmår. Men om någon ska ha hand om pengar måste man framför allt kunna lita på honom, och finns det ingen som både är duktig och pålitlig får man utse flera som kompletterar varandra.[^11]
 
 Selma Lagerlöf har skrivit om en pålitlig man. I "Silvergruvan" behöver Gustav III pengar till kriget och håller tal från en kyrktrappa i Dalarna. Bönderna säger att de inte är färdiga att svara. Under tiden kan kungen gå in i sakristian och språka med prästen, föreslår de. Där sitter en karl i skinnbyxor med händer nötta av arbete, och kungen tar honom för en bonde och frågar om de har en bra präst i socknen. Han är bra nog, svarar mannen, "en smula självrådig" bara.
 

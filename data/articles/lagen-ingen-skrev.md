@@ -1,10 +1,10 @@
 ---
 title: "Lagen ingen skrev"
 publishedAt: "2025-11-28T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 988
 qualityScore: 8.6
-description: "Struve i Röda rummet säger att Gud har skrivit Sveriges lagar, och Falk räknar upp vilka som egentligen gjorde det. Kalifen Umar hade kunnat ge dem rätt båda två."
+description: "Struve i Röda rummet säger att Gud har skrivit Sveriges lagar, och Falk räknar upp vilka som egentligen gjorde det. Kalifen Umar lät stryka orden när en skrivare kallade hans eget beslut för Guds."
 imageAlt: "På en lång träbänk i en tingshuskorridor sitter en man i slitna arbetskläder och leriga kängor med en plastpåse mellan fötterna. Han ser bort mot andra änden, där tre män i mörka rockar står och pratar lågt. En av dem ser på klockan."
 imageCaption: "Korridoren utanför rättssalen. Bänken är densamma för alla."
 category: "Rättvisa"
@@ -15,7 +15,7 @@ I artonde kapitlet av *Röda rummet* sitter tidningsmannen Struve genomblöt vid
 
 Då börjar Falk räkna upp namn. Lagen om bolagens rätt skrevs av häradshövding Svindelgren. Lagen om prygelstraffet skrevs av överste Sabelman, som drev igenom den med hjälp av sina bekanta i riksdagen. Mot slutet hinner Falk inte ens med namnen:
 
-> Vilka skrevo den nya successionsordningen? Lagbrytare! Vilka ha skrivit skogslagen? Tjuvar! Vem skrev lagen om privatbankernas sedelutgivningsrätt? Svindlare! Och detta påstår du att Gud har gjort? Stackars Gud![^2]
+> Vilka skrevo den nya successionsordningen? Lagbrytare! Vilka ha skrivit skogslagen? Tjuvar! Vem skrev lagen om privatbankernas sedelutgivningsrätt? Svindlare! Och detta påstår du att Gud har gjort? […][^2]
 
 Struve försöker inte bemöta det. Han råder Falk att betrakta världen som en sophög, och efter en stund kommer han fram med sitt ärende. Han behöver låna en frack till en begravning. Hans dotter har dött tre veckor gammal, och eftersom hon var odöpt får det inte komma någon präst till graven. Det har han inte vågat säga till modern.
 
@@ -23,7 +23,7 @@ Struve försöker inte bemöta det. Han råder Falk att betrakta världen som en
 
 Falk säger inget om vad en rättvis lag skulle innehålla. Han frågar vem som höll i pennan, och bakom ord som folket och rättsmedvetandet hittar han varje gång en överste med bekanta. Metoden är inte felfri. I *Samlade skrifter* står det att 1734 års lag skrevs av herr Cronhielm, men där är det utgivaren som har rättat Falk. I manuskriptet och alla tidigare upplagor står det herr Cronstedt, förmodligen för att Strindberg mindes fel.[^3] Misstanken blir inte mindre för det. Varför skulle en lag som människor skriver inte gynna dem som skriver den?
 
-En muslimsk jurist skulle ha börjat med att ge Struve rätt. Lagen kommer från Gud, och ingen klass eller majoritet kan göra anspråk på att ha stiftat den:
+En muslimsk jurist skulle ha börjat med att ge Struve rätt i en sak. Det finns en lag som kommer från Gud, och den kan ingen klass eller majoritet göra anspråk på att ha stiftat:
 
 > Det är Gud som har uppenbarat Skriften med sanningen och [rättvisans] Våg, [en hjälp till människan att handla rättvist].[^4]
 

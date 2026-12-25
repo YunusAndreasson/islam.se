@@ -3,6 +3,7 @@ title: "Vad bryter fastan under ramadan, och vad bryter den inte?"
 question: "Vad bryter fastan?"
 description: "Mat, vatten och snus bryter fastan, men gör tandkräm, en kyss eller en spruta det? En tabell över vardagens fall, och varför de lärda ibland är oense."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad bryter fastan"
   - "vad bryter fastan ramadan"
@@ -128,7 +129,7 @@ På natten får man och hustru ha sex:
 > NATTETID under fastan är det tillåtet för er att komma nära era hustrur. De är en klädnad för er och ni är en klädnad för dem.
 > — Koranen 2:187
 
-På dagen bryter samlag fastan, även utan utlösning. En kyss gör det inte. ʿĀʾisha berättade att hennes man Muhammed kysste och smekte när han fastade, "och han var den av er som hade störst makt över sitt begär" (Sahīh al-Bukhārī 1927). Den som lätt blir upphetsad bör ändå avstå, för leder kyssen till utlösning är fastan bruten. Enligt malikiter och hanbaliter räcker det med försats, vätskan som kan komma före utlösningen (*al-Jāmiʿ* 2:324; *al-Mughnī* 3:127). Även onani som leder till utlösning bryter fastan, enligt de flesta lärda (*al-Majmūʿ* 6:331; *al-Mughnī* 3:128).
+På dagen bryter samlag fastan, även utan utlösning. En kyss gör det inte. ʿĀʾisha berättade att hennes man Muhammed kysste henne och rörde vid henne när han fastade, "och han var den av er som hade störst makt över sitt begär" (Sahīh al-Bukhārī 1927). Den som lätt blir upphetsad bör ändå avstå, för leder kyssen till utlösning är fastan bruten. Enligt malikiter och hanbaliter räcker det med försats, vätskan som kan komma före utlösningen (*al-Jāmiʿ* 2:324; *al-Mughnī* 3:127). Även onani som leder till utlösning bryter fastan, enligt de flesta lärda (*al-Majmūʿ* 6:331; *al-Mughnī* 3:128).
 
 En sexuell dröm bryter inte fastan, eftersom ingen rår för vad som händer i sömnen. Fastan gäller också om man har haft samlag på natten och inte hunnit tvätta sig före gryningen. Då gör man [*ghusl*](/svar/vad-ar-ghusl/), en tvättning av hela kroppen, och fastar vidare. Så gjorde Muhammed, berättade hans hustrur ʿĀʾisha och Umm Salama (Sahīh al-Bukhārī 1931 och 1932).
 

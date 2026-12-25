@@ -3,7 +3,7 @@ title: "Vad betyder bismillah? Orden, bruket och talet 786"
 question: "Vad betyder bismillah?"
 description: "Bismillah betyder \"i Guds namn\" och inleder 113 av Koranens 114 suror. Så används orden i vardagen, i bönen och vid slakt, och därför skriver en del talet 786 i stället."
 publishedAt: "2026-10-29T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad betyder bismillah"
   - "bismillah betydelse"
@@ -99,7 +99,7 @@ Om slaktaren glömmer orden får man ändå äta köttet, enligt den hanafitiska
 
 ## Var i Koranen står bismillah?
 
-Först i varje sura utom den nionde. Kalifen ʿUthmān, som lät sammanställa Koranen, ska ha förklarat undantaget med att sura 8 och 9 handlar om samma sak och att Muhammed dog utan att ha sagt om de hörde ihop. De lärda är oense om den berättelsen är äkta. Al-Qurtubī föredrar en enklare förklaring: orden saknas för att Gabriel aldrig kom med dem till den suran.
+Först i varje sura utom den nionde. Kalifen ʿUthmān, som lät göra de avskrifter av Koranen som spreds i riket, ska ha förklarat undantaget med att sura 8 och 9 handlar om samma sak och att Muhammed dog utan att ha sagt om de hörde ihop. De lärda är oense om den berättelsen är äkta. Al-Qurtubī föredrar en enklare förklaring: orden saknas för att Gabriel aldrig kom med dem till den suran.
 
 En gång står frasen också inne i en sura. Drottningen av Saba har fått ett brev från kung Salomo och läser upp det för sina rådgivare:
 

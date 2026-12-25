@@ -1,7 +1,7 @@
 ---
 title: "Allt du måste minnas när du ljuger"
 publishedAt: "2026-01-21T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1344
 qualityScore: 8.7
 description: "I ett försök vid ett brittiskt universitet fick lögnarna ett papper med allt som de måste komma ihåg. I Koranen är det någon annan som antecknar."
@@ -35,11 +35,11 @@ Då börjar hon gå igenom alltsammans en gång till. Leendet som hon hade tagit
 
 > När däremot själva denna fasta materia, själva det förgångna smulas sönder mellan fingrarna och visar sig vara villa och bedrägeri, var ska man då söka ett medel att vinna det tillbaka och göra det till sitt?[^8]
 
-Allt det som Sune Ottoson behövde minnas så länge han levde har hans hustru fått ta över. Också i Koranen kan en börda läggas ovanpå en annan. Där heter det att de som lockar andra vilse ska få bära "sina egna bördor och [andra] bördor i tillägg till sina egna".[^9] I en annan vers är det fråga om dem som har dolt sanningen. De blir förlåtna om de "visar ånger och gör bot och bättring och klarlägger" den.[^10] Vad man i övrigt har på sitt samvete är man inte skyldig att berätta. Sina synder ska man tvärtom behålla för sig själv, skriver al-Ghazālī.[^11]
+Allt det som Sune Ottoson behövde minnas så länge han levde har hans hustru fått ta över. Också i Koranen kan en börda läggas ovanpå en annan. Där heter det att de som lockar andra vilse ska få bära "sina egna bördor och [andra] bördor i tillägg till sina egna".[^9] I en annan vers är det fråga om dem som har dolt sanningen. De blir förlåtna om de "visar ånger och gör bot och bättring och klarlägger" den.[^10] Vad man i övrigt har på sitt samvete är man inte skyldig att berätta. Sina synder ska man tvärtom behålla för sig själv, skriver al-Ghazālī.[^11] Men det man har tagit från någon måste man göra upp om med den personen.
 
 ## Mannen med svärdet
 
-Alla lögner är ändå inte förbjudna. Maymūn ibn Mihrān, som var domare i norra Mesopotamien i början av 700-talet, gav ett exempel. En man jagar en annan med svärd, och den jagade springer in i ett hus. Förföljaren kommer fram till dig och frågar om du har sett honom. Skulle du inte svara att du inte har det? Den lögnen är en plikt, står det hos al-Ghazālī.[^12] Drygt tusen år senare fick Immanuel Kant samma fråga, om mördaren som söker efter ens vän, och kom till motsatt slutsats. Vännen kan ju ha smitit ut utan att man har märkt det, resonerade han. Säger man då att han inte är hemma ger sig mördaren i väg och stöter på honom där ute, och då är det lögnaren som kan ställas till svars för hans död.[^13]
+Lögnen är förbjuden, men några få undantag finns. Maymūn ibn Mihrān, som var domare i norra Mesopotamien i början av 700-talet, gav ett exempel. En man jagar en annan med svärd, och den jagade springer in i ett hus. Förföljaren kommer fram till dig och frågar om du har sett honom. Skulle du inte svara att du inte har det? Den lögnen är en plikt, står det hos al-Ghazālī.[^12] Drygt tusen år senare fick Immanuel Kant samma fråga, om mördaren som söker efter ens vän, och kom till motsatt slutsats. Vännen kan ju ha smitit ut utan att man har märkt det, resonerade han. Säger man då att han inte är hemma ger sig mördaren i väg och stöter på honom där ute, och då är det lögnaren som kan ställas till svars för hans död.[^13]
 
 I hadithlitteraturen nämns ytterligare tre undantag: det man säger i krig, det man säger för att försona människor och det som man och hustru säger till varandra.[^14] Det sista gäller ömhetsbetygelser och löften i största allmänhet, förklarar al-Nawawī. Att lura sin make eller maka på något som den andra har rätt till är förbjudet, och om det är alla ense. Al-Ṭabarī och några till ansåg att man inte ens i de tre fallen fick säga något som var falskt, bara uttrycka sig tvetydigt.[^15]
 

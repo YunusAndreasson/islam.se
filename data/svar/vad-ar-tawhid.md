@@ -43,6 +43,8 @@ sources:
   - name: "Musnad Ahmad 3712"
   - name: "an-Nawawī, al-Minhāj (kommentaren till Sahīh Muslim) 17:5–6"
   - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 1:254 (Mālik om tronen) och 7:325 (till 7:180)"
+  - name: "IslamQA, fråga 10262 (tawhids tre slag och hur gammal indelningen är)"
+    url: "https://islamqa.info/en/answers/10262"
   - name: "al-ibadah.com – Allāhs namn och om de är begränsade"
     url: "https://al-ibadah.com/troslara/tawhid/allahs-den-upphojdes-namn-och-om-de-ar-begransade-/"
 related:
@@ -70,7 +72,7 @@ En man som ledde sina kamrater i bönen slutade alltid med den suran, och de und
 
 ## Vilka är tawhids tre kategorier?
 
-Koranen gör ingen sådan indelning själv. Lärda har gjort den för att ordna det som står där, och den förknippas främst med Ibn Taymiyya och hans elev Ibn al-Qayyim på 1300-talet:
+Lärda har gjort indelningen för att ordna det som Koranen säger om Gud. Den var känd redan på 800- och 900-talen men förknippas mest med Ibn Taymiyya och hans elev Ibn al-Qayyim på 1300-talet:
 
 - **Herraväldets enhet** (*rubūbiyya*): Gud ensam skapar, äger och styr allt som finns.
 - **Dyrkans enhet** (*ulūhiyya*): bön, offer och all annan dyrkan riktas till Gud och ingen annan.

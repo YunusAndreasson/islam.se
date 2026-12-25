@@ -181,7 +181,7 @@ I islamisk rätt kallas tillägget *istithna*, "undantag". Om man svär att gör
 
 *Allahu akbar* (الله أكبر) kallas *takbir*. Orden inleder [bönen](/svar/sa-ber-man-steg-for-steg/) och hörs nästan varje gång man byter ställning, och böneutropet börjar med dem. Den som ber de fem dagliga bönerna säger dem 94 gånger om dagen, räknade al-Nawawi ut.[^20] De ropas också vid högtiderna och kan uttrycka glädje eller förvåning.
 
-Uttrycket är även ett gammalt stridsrop. Muhammed ropade det när han red in i Khaybar.[^21] I svenska nyheter nämns uttrycket mest när en gärningsman har ropat det vid ett attentat.
+Uttrycket är även ett gammalt stridsrop. Muhammed ropade det när han red in i Khaybar.[^21]
 
 ### Subhanallah: Gud är fri från varje brist
 

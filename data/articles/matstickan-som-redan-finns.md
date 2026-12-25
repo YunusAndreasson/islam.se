@@ -1,11 +1,11 @@
 ---
 title: "Granska moskéns pengar, inte människors tro"
 publishedAt: "2026-08-14T20:06:49.457Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1246
 qualityScore: 8.7
 description: "En reporter i Linköping läste moskéstiftelsens årsberättelse och ringde upp. Om vad räkenskaper kan visa, och om en moské i Medina som var till för sjuka, för regniga nätter och för en främmande här."
-seoDescription: "Koranen underkände en moské för vad den hade byggts för, aldrig för vad byggarna trodde. Om pengar, moskébyggen och två utredningar i Sverige."
+seoDescription: "Koranen underkände en moské för vad den hade byggts för. Om pengar, moskébyggen och två utredningar i Sverige."
 imageAlt: "En vaktmästare med vitt skägg håller upp dörren till ett plåtskåp med mattor och en dammsugarslang. Han ser inte in i skåpet utan upp på en av de två män i ytterkläder som har bett att få titta."
 imageCaption: "Mattor och en dammsugarslang. Mer fanns det inte i skåpet."
 category: "Samhälle"
@@ -24,7 +24,7 @@ Utposten var enligt Ibn Kathīr tänkt för en man som hette Abū ʿĀmir. Han k
 
 ## Kyrkan vid flygplatsen
 
-Några hundra meter från Västerås flygplats invigde en rysk-ortodox församling 2023 sin nya kyrka, med guldkupol på ett 22 meter högt torn. Säkerhetspolisen hade avrått från bygget. VLT avslöjade att det till största delen hade betalats av det ryska statliga kärnkraftsbolaget Rosatom, vars fond blev tackad vid invigningen.[^7] Prästen har sagt till SVT att det inte finns några ryska pengar i kyrkan.[^8] År 2024 förlorade samfundet sitt statsbidrag. Enligt Säkerhetspolisen hade samfundet haft kontakt med personer som arbetar för rysk underrättelsetjänst och uppmanat till stöd för invasionen av Ukraina.[^9] Året därpå beslutade ett enhälligt kommunfullmäktige att ansöka om att få lösa in marken med tvång. I maj 2026 var ansökan ännu inte avgjord.[^10] Prästen och församlingen får tro vad de vill om treenigheten under tiden.
+Några hundra meter från Västerås flygplats invigde en rysk-ortodox församling 2023 sin nya kyrka, med guldkupol på ett 22 meter högt torn. Säkerhetspolisen hade avrått från bygget. VLT avslöjade att det till största delen hade betalats av det ryska statliga kärnkraftsbolaget Rosatom, vars fond blev tackad vid invigningen.[^7] Prästen har sagt till SVT att det inte finns några ryska pengar i kyrkan.[^8] År 2024 förlorade samfundet sitt statsbidrag. Enligt Säkerhetspolisen hade samfundet haft kontakt med personer som arbetar för rysk underrättelsetjänst och uppmanat till stöd för invasionen av Ukraina.[^9] Året därpå beslutade ett enhälligt kommunfullmäktige att ansöka om att få lösa in marken med tvång. I maj 2026 var ansökan ännu inte avgjord.[^10] Vad prästen och församlingen tror på har ingen velat pröva.
 
 ## Två utredningar
 
@@ -36,7 +36,7 @@ Samma månad tillsatte regeringen en annan utredning. Den ska till november 2027
 
 Myndigheten för samhällsskydd och beredskap gav 2017 ut en rapport om Muslimska brödraskapet i Sverige. Den fick hård kritik av islamforskare.[^15] Sex år senare beskrev Sameh Egyptson i en avhandling Islamiska förbundet som brödraskapets svenska gren. Han friades från oredlighet, men nämnden som prövade saken fann fem allvarliga avvikelser från god forskningssed. Förbundet har avvisat slutsatserna i både rapporten och avhandlingen.[^16] Misstanken har följt förbundet i nio år. Den som misstänks för att vilja något annat än han säger kan inte bevisa motsatsen med ett kontoutdrag.
 
-I Bagdad lät kalifen al-Maʾmūn år 833 förhöra domare och lärda om vad de trodde om Koranen. Aḥmad ibn Ḥanbal, som inte svarade rätt, blev piskad under nästa kalif tills han svimmade. Efter drygt femton år upphörde staten med förhören.[^17] Aḥmad själv har gett namn åt en av de fyra sunnitiska rättsskolorna.
+I Bagdad lät kalifen al-Maʾmūn år 833 förhöra domare och lärda om vad de trodde om Koranen. Aḥmad ibn Ḥanbal, som höll fast vid att Koranen är Guds ord och inte skapad, blev piskad under nästa kalif tills han svimmade. Efter drygt femton år upphörde staten med förhören.[^17] Aḥmad själv har gett namn åt en av de fyra rättsskolorna.
 
 ## Det som visar sig
 

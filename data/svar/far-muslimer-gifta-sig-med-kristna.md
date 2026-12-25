@@ -3,6 +3,7 @@ title: "Får muslimer gifta sig med kristna? Så lyder reglerna"
 question: "Får muslimer gifta sig med kristna?"
 description: "Varför reglerna är olika för män och kvinnor, om den ena måste konvertera, vad som gäller den som är kristen bara till namnet och vad svensk lag säger."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "får muslimer gifta sig med kristna"
   - "får en muslimsk kvinna gifta sig med en kristen man"
@@ -115,7 +116,7 @@ En muslim tror på både Mose och [Jesus](/svar/jesus-i-islam/) som profeter och
 
 Koranen nämner inte uttryckligen kristna och judiska män i förbudet, påpekar juridikprofessorn Khaled Abou El Fadl i USA, som inte tycker att bevisen är särskilt starka. Ändå känner han inte till någon rättslärd som har tillåtit sådana äktenskap.
 
-Den hanafitiske rättslärde al-Kāsānī besvarade samma invändning redan på 1100-talet. Koranen förbjuder äktenskap med män som dyrkar avgudar, skrev han, och säger också varför: de "inbjuder till Elden" (2:221). En man vill vinna sin hustru för sin egen religion, och kvinnor brukar följa sina män i tron. Det skälet gäller kristna och judiska män lika mycket (*Badāʾiʿ as-sanāʾiʿ* 2:271–272).
+Den hanafitiske rättslärde al-Kāsānī besvarade samma invändning redan på 1100-talet. Koranen förbjuder äktenskap med män som dyrkar avgudar, skrev han, och säger också varför: de "inbjuder till Elden" (2:221). En man vill vinna sin hustru för sin egen religion, menade al-Kāsānī, och kvinnor brukar följa sina män i tron. Det skälet gäller kristna och judiska män lika mycket (*Badāʾiʿ as-sanāʾiʿ* 2:271–272).
 
 ## Måste den kristna konvertera för att gifta sig?
 

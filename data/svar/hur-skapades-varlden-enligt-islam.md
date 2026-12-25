@@ -3,6 +3,7 @@ title: "Hur skapades världen enligt islam? Skapelsen i Koranen"
 question: "Hur skapades världen enligt islam?"
 description: "Tronen på vattnet, jorden och de sju himlarna, Adam av lera: skapelsen i Koranen steg för steg med verserna, och en tabell som jämför med Bibeln."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "hur skapades världen enligt islam"
   - "skapelseberättelsen islam"
@@ -35,7 +36,7 @@ sources:
   - name: "Koranen 2:117, 4:1, 6:164, 7:12, 7:54, 11:7, 21:30, 22:47 och 50:38"
   - name: "Sahīh al-Bukhārī 3191 och 3331; Sahīh Muslim 854; Sunan Abī Dāwūd 4700; Jāmiʿ at-Tirmidhī 2955"
   - name: "Ibn Kathīr, Tafsīr al-Qurʾān al-ʿazīm 1:235–238 (trädet och lustgården), 2:206 (Eva), 5:339 (till 21:30), 5:440 (till 22:47) och 7:165–167 (till 41:9–12); al-Bidāya wa-n-nihāya 1:16 (dagarnas längd)"
-  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 1:293 (änglarna och Adam) och 7:219 (varför sex dagar)"
+  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 1:293 (änglarna och Adam), 7:219 (varför sex dagar) och 10:24 (anden är skapad)"
   - name: "Ibn Abī al-ʿIzz, Sharh al-ʿAqīda at-Tahāwiyya 1:241–242 (pennan och tronen)"
   - name: "U.S. Geological Survey – Age of the Earth"
     url: "https://pubs.usgs.gov/gip/geotime/age.html"
@@ -89,7 +90,7 @@ Före människan skapade Gud jinnerna, osynliga väsen av eld (15:27). Sedan tal
 > "Jag skall skapa människan av ljudande krukmakarlera, av formbar gyttja, och när Jag har format henne och andats in i henne något av Min ande, fall då ned på era ansikten inför henne!"
 > — Koranen 15:28–29
 
-Adam skapades av en handfull jord från hela världen, sade Muhammed, och därför har människor olika hudfärg och olika lynne (Jāmiʿ at-Tirmidhī 2955).
+Anden är skapad och kallas Guds för att hedra den, förklarar al-Qurtubī (*al-Jāmiʿ* 10:24). Adam skapades av en handfull jord från hela världen, sade Muhammed, och därför har människor olika hudfärg och olika lynne (Jāmiʿ at-Tirmidhī 2955).
 
 Änglarna föll ned för att hedra Adam, inte för att dyrka honom (al-Qurtubī 1:293). [Iblīs](/svar/tror-muslimer-pa-anglar/), djävulen, var med dem men vägrade: "Jag är bättre än han; mig har Du skapat av eld, men honom skapade Du av lera" (7:12).
 

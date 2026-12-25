@@ -1,7 +1,7 @@
 ---
 title: "Bokmässan gav scenen åt IDF:s förre talesman"
 publishedAt: "2026-09-27T12:03:33.418Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1393
 qualityScore: 8.3
 description: "Bokmässan har en kod mot desinformation och för mänskliga rättigheter. Ändå fick en man som kallat svälten i Gaza för lögn tala på Demokratitorget. Två författare ställde in."
@@ -60,13 +60,13 @@ Conricus ska inte jämställas med en högerextrem tidning. Men 2016 åberopade 
 
 ## De som går förbi
 
-I sura al-Furqān räknar Koranen upp vad som utmärker Guds tjänare. De går lugnt och värdigt på jorden, vakar om natten i bön, är varken slösaktiga eller snåla och dödar ingen, eftersom Gud har förklarat livet heligt. Sedan heter det:
+I sura al-Furqān räknar Koranen upp vad som utmärker Guds tjänare. De går lugnt och värdigt på jorden, vakar om natten i bön, är varken slösaktiga eller snåla och dödar ingen "annat än i rättfärdigt syfte", eftersom Gud har förklarat livet heligt. Sedan heter det:
 
 > [Den Nåderikes sanna tjänare är] också de som inte vittnar falskt och som, när de träffar på [människor inbegripna i] lättsinnigt tal, går vidare med värdighet[^32]
 
 Det falska vittnesmålet är en av de svåraste synderna. Profeten ﷺ låg tillbakalutad när han räknade upp dem men satte sig upp när han kom dit, och han upprepade varningen så länge att de som lyssnade önskade att han skulle tystna. Ibn Kathīr återger berättelsen i sin kommentar till versen. Själv anser han ändå att orden snarast betyder något annat, nämligen att Guds tjänare inte är närvarande där det falska pågår. Råkar de komma förbi fortsätter de utan att låta sig fläckas.[^33][^34]
 
-Edwan och Mersal hindrade ingen från att tala. De gick. Allt gick lugnt till i montern, och Lega var glad och lättad efteråt.[^1] Programpunkten ligger kvar på Bokmässans webbplats, med upplysningen att arrangören ansvarar för innehåll och medverkande.[^21] Mersal finns också kvar där. Hennes poesi är skeptisk och självironisk, står det, och "riktar precisa nålstick mot politisk retorik". Efter namnet har mässan lagt till ett ord, UTGÅR.[^3]
+Edwan och Mersal hindrade ingen från att tala. De ställde in. Allt gick lugnt till i montern, och Lega var glad och lättad efteråt.[^1] Programpunkten ligger kvar på Bokmässans webbplats, med upplysningen att arrangören ansvarar för innehåll och medverkande.[^21] Mersal finns också kvar där. Hennes poesi är skeptisk och självironisk, står det, och "riktar precisa nålstick mot politisk retorik". Efter namnet har mässan lagt till ett ord, UTGÅR.[^3]
 
 ---
 

@@ -5,7 +5,7 @@ description: "Muslimernas tideräkning började med en skuldsedel som saknade å
 seoDescription: "1 muharram inleder hijraåret. Om Umars kalenderbeslut, muharrams helgd, ashura och det islamiska nyårets ställning i svensk rätt."
 blurb: "Det var kalifen Umar som bestämde från vilket år muslimerna skulle räkna tiden."
 publishedAt: "2026-09-02T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "islamiska nyåret"
   - "1 muharram"
@@ -27,11 +27,11 @@ faq:
   - q: "Varför börjar året i muharram och inte i rabiʿ al-awwal, när utvandringen ägde rum?"
     a: "Muharram var redan den första månaden i arabernas år, och då är pilgrimerna på väg hem från vallfärden. Malik ibn Anas ansåg ändå att året borde börja i rabiʿ al-awwal, när Muhammed kom till Medina."
   - q: "Är det tillåtet att önska någon ett gott nytt hijraår?"
-    a: "Ja, ingen av de lärda som nämns här förbjuder det. Ibn Uthaymin rådde folk att inte börja men att svara om någon annan gör det. ʿAbd al-Karim al-Khudayr tillåter en allmän välgångsönskan."
+    a: "Flera lärda tillåter det. Ibn Uthaymin rådde folk att inte börja men att svara om någon annan gör det. ʿAbd al-Karim al-Khudayr tillåter en allmän välgångsönskan."
   - q: "Varför anger olika moskéer olika datum?"
     a: "De lärda är oeniga om vem som måste ha sett nymånen. En del godtar att den har setts var som helst i världen, andra bara att den har setts i närheten, och många räknar ut månen i förväg. Islamiska Förbundet följer Europeiska fatwarådets beräkning."
   - q: "Vad är skillnaden mellan ashura för sunnimuslimer och shiamuslimer?"
-    a: "För sunnimuslimer är ashura en frivillig fastedag till minne av att Gud räddade Mose. För shiamuslimer är den sorgedagen över Muhammeds dotterson Husayn ibn Ali, som dödades vid Karbala år 680."
+    a: "För shiamuslimer är ashura sorgedagen över Muhammeds dotterson Husayn ibn Ali, som dödades vid Karbala år 680. Sunnimuslimer räknar honom som martyr men håller inga klagoriter, eftersom Muhammed tog avstånd från sådana. För dem är ashura en frivillig fastedag till minne av att Gud räddade Mose."
 sources:
   - name: "Koranen 9:36–37 (Knut Bernströms tolkning)"
     url: "https://quran.com/9/36?translations=48"
@@ -49,8 +49,6 @@ sources:
     url: "https://www.skolverket.se/regler-och-ansvar/ansvar-i-skolfragor/ledighet-i-skolan"
   - name: "Några viktiga muslimska högtider, SO-rummet"
     url: "https://www.so-rummet.se/fakta-artiklar/nagra-viktiga-muslimska-hogtider"
-  - name: "Imam Hussein Manifestation – Ashura, Imam Ali Islamic Center (2015)"
-    url: "https://www.mynewsdesk.com/se/imam-ali-islamic-center/pressreleases/imam-hussein-manifestation-ashura-1228004"
   - name: "Fastställande av datum för ramadan och eid al-fitr 2025, Islamiska Förbundet i Sverige"
     url: "https://www.islamiskaforbundet.se/faststallande-av-datum-for-ramadan-och-eid-al-fitr-2025/"
   - name: "Islamiskt nyår, Islamiskt forum"
@@ -136,7 +134,7 @@ Den tionde muharram är också dagen då Husayn ibn Ali, Muhammeds dotterson, d�
 
 I Bagdad var sorgen offentlig omkring år 1000, då staden styrdes av den shiitiska buyidätten. Man strödde aska och halm på gatorna och hängde säckväv på bodarna, och många drack inget vatten natten till ashura, eftersom Husayn hade dött törstig. I Syrien fanns de som gjorde tvärtom. De kokade gryn, badade, tog på sig sina finaste kläder och höll fest för att reta shiamuslimerna.[^23]
 
-Ibn Taymiyya underkände både klagoriterna och festen. Klagoriterna hade uppstått bland dem som gick för långt i sin kärlek till Husayn, skrev han, och festen bland dem som var hans fiender.[^21] Själva sorgen hade han inget emot. Husayns död kallade han en verklig olycka. Då ska man göra som vid andra olyckor och säga: Vi tillhör Gud, och till honom ska vi återvända. Muhammed hade tagit avstånd från dem som slår sig för kinderna och river sönder sina kläder.[^24]
+Ibn Taymiyya underkände både klagoriterna och festen. Klagoriterna hade uppstått bland dem som gick för långt i sin kärlek till Husayn, skrev han, och festen bland dem som var hans fiender.[^21] Att varje år göra ashura till en sorgedag avvisade han också. Men Husayns död kallade han en verklig olycka. Då ska man göra som vid andra olyckor och säga: Vi tillhör Gud, och till honom ska vi återvända. Muhammed hade tagit avstånd från dem som slår sig för kinderna och river sönder sina kläder.[^24]
 
 Blodiga riter, där män slår sig med knivar eller kedjor, är omstridda också bland shiamuslimer. I Iran och bland Libanons shiitiska grupper är de förbjudna sedan mitten av 1990-talet.[^20]
 
@@ -158,7 +156,7 @@ Nyåret är inte helgdag i Sverige. De religiösa högtider som räknas upp i la
 
 En elev kan få ledigt en kortare tid för en religiös högtid. Rektorn avgör, och någon rätt till det finns inte.[^33] En vuxen måste komma överens med sin arbetsgivare om ledighet. Europadomstolen slog 2006 fast att religionsfriheten inte i sig ger rätt till ledighet på religiösa högtider. Målet gällde en man i Makedonien som hade bötfällts för att han uteblev från arbetet en muslimsk högtidsdag.[^34] I Sverige finns inget avgörande i en sådan fråga.
 
-Skolwebbplatsen SO-rummet beskriver nyåret som en dag då man berättar om Muhammeds liv, önskar varandra ett gott nytt år och äter mycket god mat.[^35] Maten och firandet hör snarare till ashura, nio dagar senare. Det som syns mest på gatorna i Sverige är shiamuslimernas sorgeprocession, som sunnimuslimer inte deltar i. Ett tåg som Imam Ali Islamic Center i Järfälla ordnade i oktober 2015 gick från Humlegårdsparken till Sergels torg i Stockholm, och enligt arrangören brukar 2 000–2 500 personer delta.[^36]
+Skolwebbplatsen SO-rummet beskriver nyåret som en dag då man berättar om Muhammeds liv, önskar varandra ett gott nytt år och äter mycket god mat.[^35] Någon särskild måltid eller något firande hör inte till nyåret i islam. Det som syns mest på gatorna i Sverige är shiamuslimernas sorgeprocession i samband med ashura. Sunnimuslimer deltar inte i den, eftersom Muhammed tog avstånd från klagoriter.
 
 ---
 
@@ -197,4 +195,3 @@ Skolwebbplatsen SO-rummet beskriver nyåret som en dag då man berättar om Muha
 [^33]: 7 kap. 18 § skollagen; Skolverket, Ledighet i skolan.
 [^34]: Kosteski mot f.d. jugoslaviska republiken Makedonien, mål nr 55170/00, Europadomstolens tredje sektion, dom den 13 april 2006, slutgiltig den 13 juli 2006.
 [^35]: SO-rummet, Några viktiga muslimska högtider.
-[^36]: Imam Ali Islamic Center, pressmeddelandet Imam Hussein Manifestation – Ashura (2015). Deltagarantalet är arrangörens egen uppgift och avser 2015.

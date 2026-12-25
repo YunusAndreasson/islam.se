@@ -1,7 +1,7 @@
 ---
 title: "Den starkaste tjänaren"
 publishedAt: "2025-11-01T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1141
 qualityScore: 8.4
 description: "Försäkringskassans modell hittade fler fel än slumpen och pekade ut kvinnor oftare än män. Ibn Taymiyya krävde både styrka och pålitlighet av den som anställs, och bara det ena går att räkna ut."
@@ -31,7 +31,7 @@ Den ansvarige chefen på Försäkringskassan har sagt att det inte är någon na
 
 ## En betrodd granskare
 
-Det ligger nära till hands att säga att modellen hade *quwwah* och saknade *amānah*, men Ibn Taymiyya skulle knappast ha använt det senare ordet om ett datorprogram. Pålitlighet kommer enligt honom av att man fruktar Gud, inte är rädd för människor och inte låter sig köpas.[^11] Ett program har ingen att vara rädd för, och det är inte mycket till förtjänst. Matematikern Norbert Wiener varnade 1960 för en annan svårighet. Vi vill att en slav ska vara intelligent, så att han kan hjälpa oss, och samtidigt lydig, skrev han, och fullständig lydnad går inte ihop med fullständig intelligens.[^12]
+Det ligger nära till hands att säga att modellen hade *quwwah* och saknade *amānah*, men Ibn Taymiyya skulle knappast ha använt det senare ordet om ett datorprogram. Pålitlighet kommer enligt honom av att man fruktar Gud, inte är rädd för människor och inte låter sig köpas.[^11] Ett program har ingen att vara rädd för, och det är inte mycket till förtjänst. Matematikern Norbert Wiener varnade 1960 för en annan svårighet. Den som håller en slav vill att han ska vara intelligent, så att han kan hjälpa till, och samtidigt lydig, skrev Wiener, och fullständig lydnad går inte ihop med fullständig intelligens.[^12]
 
 Pålitligheten får man söka hos någon annan än maskinen. ISF föreslog att modellerna skulle prövas av "en betrodd granskare" utanför myndigheten.[^13] Uppbördsmannen skulle med andra ord få sin skrivare. Försäkringskassan tillbakavisade kritiken och tog fram ett eget test för likabehandling. Resultaten av det ville den inte lämna ut. Journalister från Lighthouse Reports och Svenska Dagbladet begärde i tre år att få veta hur modellen fungerade. De fick nej, eftersom fuskare kunde ha nytta av svaren. Till sist bad de, för att pröva myndigheten, om uppgifter som den redan hade tryckt i sina årsredovisningar. De fick nej till det också. På frågan om Försäkringskassan inte borde vara öppnare svarade chefen att han inte tyckte att den behövde det.[^9]
 

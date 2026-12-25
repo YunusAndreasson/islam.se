@@ -1,7 +1,7 @@
 ---
 title: "Skapelsehymnen som slutar med ett kanske"
 publishedAt: "2026-06-05T22:52:56.907Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1109
 qualityScore: 8.8
 description: "En vedisk hymn frågar hur världen blev till och svarar att kanske inte ens den som vakar över den vet. Några män från Jemen ställde samma fråga till Profeten. Mitt i svaret slet sig en kamel."
@@ -41,7 +41,7 @@ Rigvedas diktare kunde ha invänt att Profeten ﷺ inte heller var med. Han hade
 
 > Helt visst ligger det budskap i detta till människor som tänker.[^11]
 
-Men diktaren hade också sett natten svepa in dagen, och han hade tänkt. Under en himmel med långt fler synliga stjärnor än den vi har över städerna kom han fram till ett kanske. Något bevis som övertygar alla som ser upp är natthimlen tydligen inte, och Koranen påstår det inte heller. "Begrunda allt det som himlarna och jorden rymmer!" heter det i den tionde suran, och direkt därefter: "Men vilken nytta har människor som inte vill tro av budskap och varningar?"[^12]
+Men diktaren hade också sett natten svepa in dagen, och han hade tänkt. Under en himmel med långt fler synliga stjärnor än den vi har över städerna kom han fram till ett kanske. Alla som ser upp på natthimlen låter sig tydligen inte övertygas, och det säger Koranen också. "Begrunda allt det som himlarna och jorden rymmer!" heter det i den tionde suran, och direkt därefter: "Men vilken nytta har människor som inte vill tro av budskap och varningar?"[^12]
 
 Bland de muslimska teologerna fanns det ändå de som litade till bevisföringen. Al-Juwaynī menade att det första en vuxen människa är skyldig att göra är att ge sig in i ett resonemang som leder fram till att världen har en upphovsman.[^13] Ibn Taymiyya hade läst sådana resonemang och frågade vad de egentligen ger. Allt som har uppkommit har en upphovsman, säger man, och eftersom världen har uppkommit måste den ha en. Slutsatsen stämmer, men den gäller en upphovsman i allmänhet, för mer än så stod det inte i premisserna. Vem det är får människan veta genom en annan kunskap, som Gud lägger i hjärtat.[^14]
 

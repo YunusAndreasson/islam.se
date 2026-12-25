@@ -1,7 +1,7 @@
 ---
 title: "Frågan Levertin aldrig ställde"
 publishedAt: "2025-12-28T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 987
 qualityScore: 8.7
 description: "Oscar Levertin ville att naturens lagar skulle ta gudarnas plats. I hans essä om Lucretius från 1898 tilltalar en romare en naturlag som om den kunde höra honom."
@@ -48,9 +48,9 @@ Enligt den här läran är behovet outrotligt därför att människan är skapad
 
 Den som inte tror kan vända på saken. Psykologen Deborah Kelemen frågade amerikanska sju- och åttaåringar varför vissa förhistoriska stenar var spetsiga. De fick välja mellan flera förklaringar. En var att material hade samlats på hög under lång tid, och den valde de vuxna som hade fått samma fråga. Barnen trodde hellre att stenarna var spetsiga för att djuren skulle ha något att klia sig mot. Kelemen undrade i en senare artikel om barn är "intuitiva teister".[^10]
 
-I så fall är gudstron kanske samma misstag i större skala. Vi är gjorda för att se avsikter hos varandra, och så ser vi dem överallt. Mot det hjälper det inte att hänvisa till hur stark längtan är. Att någon är törstig bevisar inte att det finns en brunn bakom nästa kulle.
+Då skulle gudstron vara samma misstag i större skala. Vi är gjorda för att se avsikter hos varandra, och så ser vi dem överallt. Mot det hjälper det inte att hänvisa till hur stark längtan är. Att någon är törstig bevisar inte att det finns en brunn bakom nästa kulle.
 
-Men den psykologiska förklaringen bevisar inte heller att brunnen saknas. När ett nyfött barn söker efter bröstet går det att beskriva varje reflex utan att nämna mjölken, och mjölken finns ändå. Psykologin kan säga hur böjelsen uppstår och hos vem. Om böjelsen leder fel måste avgöras på något annat sätt. Inte heller i den islamiska traditionen får *fiṭrah* avgöra saken ensam. Därför kom profeterna, och de kom med ett namn.
+Men den psykologiska förklaringen bevisar inte heller att brunnen saknas. När ett nyfött barn söker efter bröstet går det att beskriva varje reflex utan att nämna mjölken, och mjölken finns ändå. Psykologin kan säga hur böjelsen uppstår och hos vem. Om böjelsen leder fel måste avgöras på något annat sätt. I den islamiska traditionen lämnas människan inte heller ensam med sin *fiṭrah*. Profeterna kom för att bekräfta den, och de kom med ett namn.
 
 Epikuréerna, som Lucretius hörde till, förnekade inte att det finns gudar. De lärde att gudarna lever i ro långt borta, att de inte kan påverkas av vad människor gör för dem och att de aldrig blir arga. Det är vad Lucretius dikt ska övertyga läsaren om. Den börjar med en bön till Venus. Han ber henne hjälpa till med verserna och ge Rom fred.[^11]
 

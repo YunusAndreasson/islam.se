@@ -1,7 +1,7 @@
 ---
 title: "Tyst teologi"
 publishedAt: "2026-03-04T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1238
 qualityScore: 8.7
 description: "Moskéns tomma vägg brukar förklaras med bildförbudet. I hadithsamlingarna handlar det lika mycket om en mantel, ett förhänge och en blick som fastnar."
@@ -23,7 +23,7 @@ Skrift finns det gott om i moskéer ändå. Uppe i kupolen står inte sällan ve
 
 > GUD ÄR himlarnas och jordens ljus. Hans ljus kan liknas vid en nisch där en lykta står. Lyktan är [omsluten] av glas och glaset lyser med en stjärnas glans.[^8]
 
-Al-Ghazālī skrev en hel bok om den versen. Lampan i liknelsen är hos honom förståndet och glaset föreställningsförmågan. Nischen är sinnena, eftersom ljuset kommer in i människan genom flera öppningar: ögonen, öronen, näsborrarna.[^9]
+Versen är en liknelse om den troendes hjärta, skriver korankommentatorn Ibn Kathīr. Hjärtat är som det klara glaset, och Koranen och den uppenbarade lagen, som ger det ledning, är som den rena oljan.[^9]
 
 Därefter lämnar Koranen lampan och går vidare till husen och till dem som ber i dem:
 
@@ -63,7 +63,7 @@ Taket var det första ʿUmar ibn al-Khaṭṭāb tänkte på också. I Profetens
 [^6]: Ibn Qudāma, *al-Mughnī* 2:178.
 [^7]: Jan Hjärpe, "Heliga rum i muslimsk kontext", *Svenskt Gudstjänstliv* 83 (2008), s. 122 om bönemattan och s. 125 om inskrifterna.
 [^8]: Koranen, al-Nur 24:35.
-[^9]: al-Ghazālī, *Mishkāt al-Anwār*, i W. H. T. Gairdners översättning *The Niche for Lights* (London 1924), s. 150–152.
+[^9]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 6:58, till 24:35.
 [^10]: Koranen, al-Nur 24:36–37.
 [^11]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 6:68.
 [^12]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 12:266–267. Om ʿUthmāns ombyggnad: al-Bukhārī, *Ṣaḥīḥ*, nr 446.

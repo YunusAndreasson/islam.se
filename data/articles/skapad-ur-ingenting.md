@@ -1,7 +1,7 @@
 ---
 title: "Strindberg blev ateist, ockultist och alkemist"
 publishedAt: "2026-03-20T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1143
 qualityScore: 8.9
 description: "Makterna gav Strindberg tecken i form av åska, hundar och pappbitar. Han tvivlade inte längre på att någon fanns där, men om det var en eller flera kunde han inte säga."
@@ -35,7 +35,7 @@ Där översättaren Bernström skriver "av en slump" står det på arabiska när
 
 Strindberg skulle ha haft svaret på den frågan färdigt. Han skrev inte ens två pappbitar på slumpens konto. I romanen *Götiska rummen* finns principen i klartext, "Av intet blir intet, och allt har en tillräcklig grund", men där är det en greve som talar, utanför ett mentalsjukhus, och det han försvarar är en patients vanföreställning. Mannen tror att det är han som har skrivit brevet i Dreyfusaffären. Om han känner sig skyldig, resonerar greven, måste det finnas en grund för det.[^7] Pojken har rätt i att någon slog honom. Men av det följer inte att varje pappbit på en trottoar är ett brev till den som går förbi.
 
-Alla tycker inte att världen behöver en förklaring. I en radiodebatt i BBC 1948 sade Bertrand Russell till jesuiten Frederick Copleston att varje människa har en mor men att mänskligheten inte har någon. Universum "finns bara där, och det är allt".[^8] Man kan tycka att han vägrar svara på en rimlig fråga, och det tyckte Copleston. Men ett gråtande barn räcker knappast för att tvinga fram ett svar. Koranens fråga ställdes inte heller till någon Russell.
+Alla tycker inte att världen behöver en förklaring. I en radiodebatt i BBC 1948 sade Bertrand Russell till jesuiten Frederick Copleston att varje människa har en mor men att mänskligheten inte har någon. Universum "finns bara där, och det är allt".[^8] Man kan tycka att han vägrar svara på en rimlig fråga, och det tyckte Copleston. Pojken hos Ibn Taymiyya skulle inte ha godtagit det svaret. För honom vore det detsamma som att säga att ingen hade slagit honom.
 
 ## Lösensumman
 

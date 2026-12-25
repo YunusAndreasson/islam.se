@@ -1,7 +1,7 @@
 ---
 title: "Vad köper du när du betalar ränta?"
 publishedAt: "2026-03-13T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 999
 qualityScore: 8.6
 description: "Den som betalar ränta betalar för att tiden går. Aristoteles, den medeltida kyrkan och Koranen fördömde alla affären, men av olika skäl. Koranen jämför räntan med allmosan."
@@ -27,7 +27,7 @@ Stycket står inte i en handbok i handelsrätt, som man kunde tro, utan i boken 
 
 Kyrkans jurister hade ett annat skäl, och för en modern läsare är det mest slående. Ockraren säljer tid, hette det, och tiden är Guds.[^3]
 
-I Koranen får de som lever på ränta själva komma till tals. De har ett argument, och det är inte dumt:
+I Koranen får de som lever på ränta själva komma till tals. De har ett argument:
 
 > "Handel är inte annorlunda än ocker." Men Gud har förklarat handel lovlig och förbjudit ocker.[^4]
 

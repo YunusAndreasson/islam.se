@@ -66,7 +66,7 @@ essays:
 
 ## Vad betyder ordet Koranen?
 
-*Qurʾān* betyder läsning, och då menas högläsning. Texten är gjord för att höras. Den har rytm och rim, och en van läsare följer särskilda regler för hur länge en vokal ska hållas ut och var man får andas. Också det första ordet som Muhammed fick höra var en uppmaning att läsa:
+*Qurʾān* betyder läsning, och då menas högläsning. Koranen är till för att höras. Den har rytm och rim, och en van läsare följer särskilda regler för hur länge en vokal ska hållas ut och var man får andas. Också det första ordet som Muhammed fick höra var en uppmaning att läsa:
 
 > LÄS I din Herres namn, Han som har skapat -
 > — Koranen 96:1

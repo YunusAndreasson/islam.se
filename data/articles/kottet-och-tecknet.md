@@ -1,7 +1,7 @@
 ---
 title: "Eddans värld är byggd av ett lik"
 publishedAt: "2026-06-05T19:06:04.213Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1212
 qualityScore: 9
 description: "Snorre Sturlason trodde sig veta varför hedningarnas värld var byggd av en död jätte: de kunde inte tänka sig ett ting utan ett ämne. I Koranen nämns ämnet med tre ord, sedan börjar himlen tala."
@@ -65,7 +65,7 @@ Människan är inte gjord av Ymer. Odin och hans bröder gick längs havsstrande
 
 Eddans gudar gjorde jord av en kropp. Profeten ﷺ berättade om en jord som blev till en kropp. Gud skapade Adam av en handfull som han tog från hela jorden, och Adams barn blev olika, liksom jorden: "några röda, några vita, några svarta och några däremellan, några lätta och några svåra, några dåliga och några goda".[^17]
 
-*Sahl* och *ḥazn*, som här är översatta med lätt och svår, är på arabiska ord för mark. Det ena är jämn mark som är lätt att gå på, det andra stenig och tung. Där marken var mjuk fick folket ett mjukt sinnelag, förklarar 1300-talskommentatorn al-Muẓhirī, och där den var hård blev de hårda.[^18]
+*Sahl* och *ḥazn*, som här är översatta med lätt och svår, är på arabiska ord för mark. Det ena är jämn mark som är lätt att gå på, det andra stenig och tung. Den som kom av mjuk jord fick ett mjukt sinnelag, förklarar 1300-talskommentatorn al-Muẓhirī, och den som kom av hård jord blev hård. Färgerna gäller bara huden.[^18]
 
 ---
 

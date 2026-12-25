@@ -3,7 +3,7 @@ title: "Vad är ödet (qadar)? Islams sjätte trosartikel"
 question: "Vad säger islam om ödet (qadar)?"
 description: "Allt som händer är enligt islam bestämt av Gud, men människan väljer själv och får svara för det. Hur det går ihop, och varför man ändå tar sin medicin."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "qadar"
   - "ödet i islam"
@@ -82,7 +82,7 @@ Ibn al-Qayyim och andra lärda delar upp tron i fyra nivåer:
 
 1. Gud vet allt som har hänt och allt som ska hända.
 2. Han har låtit skriva ned det.
-3. Ingenting sker utan att han vill det.
+3. Ingenting sker utan att han vill det, men allt som sker tycker han inte om (39:7).
 4. Han har skapat allt, också det som människor gör.
 
 Om det som är nedskrivet sade Muhammed: "Det första Gud skapade var Pennan. Han sade till den: Skriv. Den sade: Vad skall jag skriva? Han sade: Skriv ned allt som är bestämt till dess timmen är inne" (Sunan Abī Dāwūd 4700; även Jāmiʿ at-Tirmidhī 2155). Det gäller även olyckorna:

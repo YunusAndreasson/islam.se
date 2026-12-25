@@ -1,7 +1,7 @@
 ---
 title: "Linné läste Guds dom i andras olyckor"
 publishedAt: "2026-06-05T22:02:42.925Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1289
 qualityScore: 8.8
 description: "I ett psalmboksfodral samlade Linné berättelser om människor som hade fått vad de förtjänade. När solen förmörkades den dag Profetens ﷺ son dog läste folk himlen på samma sätt, och blev rättade."
@@ -49,7 +49,7 @@ Om Farao är det Gud själv som berättar vad som hände och varför. Versen om 
 
 Invändningen mot lapparna låg i själva fodralet. Enligt Fries hade Linné till och med satt den främst: en berättelse ur rabbinernas skrifter, där Mose på Sinai frågar hur Gud kan tillåta orättvisor. "I dömen efter skenet. Jag efter allvetandet", svarar Herren och ber honom titta ned mot en källa vid bergets fot. En ryttare stannar där, dricker och tappar sin börs. En trasig pojke hittar den och går glad sin väg. Sedan kommer en utmattad gubbe och lägger sig att vila. När ryttaren vänder tillbaka och inte får fram sina pengar dödar han gubben, och Mose är utom sig. Då får han veta att gubben åtta år tidigare hade strypt pojkens far i skogen för att komma åt hans pengar.[^17]
 
-Femhundra år före Linné hade al-Qazwīnī skrivit en bok som också skulle omfatta hela skapelsen, från stjärnorna till insekterna, *ʿAjāʾib al-makhlūqāt*. I förordet berättar han samma historia. Pojken är där en herde, gubben har dödat ryttarens far, och pengarna i börsen är precis så mycket som ryttarens far var skyldig herdens far.[^18] Al-Qazwīnī ställer den bredvid Koranens berättelse om hur Mose får följa med en vis man som slår hål på fattiga mäns båt och gör värre saker än så. "Skulle du kunna stå ut med det som ligger utanför din erfarenhet?" frågar den vise innan de ger sig av.[^19]
+Femhundra år före Linné hade al-Qazwīnī skrivit en bok som också skulle omfatta hela skapelsen, från stjärnorna till insekterna, *ʿAjāʾib al-makhlūqāt*. I förordet berättar han samma historia. Pojken är där en herde, gubben har dödat ryttarens far, och pengarna i börsen är precis så mycket som ryttarens far var skyldig herdens far.[^18] Al-Qazwīnī ställer den bredvid Koranens berättelse om hur Mose får följa med en vis man som slår hål på fattiga mäns båt och gör sådant som är ännu svårare att förstå, allt på Guds befallning. "Skulle du kunna stå ut med det som ligger utanför din erfarenhet?" frågar den vise innan de ger sig av.[^19]
 
 Mose hade god utsikt över källan. Han såg börsen byta ägare och han såg mordet, och ändå måste han få det hela förklarat för sig. För Linné hade ingen förklarat vad som låg bakom familjen Asps olyckor, och det skriver han också.
 

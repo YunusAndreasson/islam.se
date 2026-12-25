@@ -1,13 +1,13 @@
 ---
 title: "Första dagen i shawwal"
 publishedAt: "2026-10-04T17:13:31.816Z"
-updatedAt: "2026-12-24T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 838
 qualityScore: 8.6
 description: "Rektorn får redan bevilja ledighet för religiösa högtider. Svårare är att fylla i datumet på ansökan när högtiden börjar med att månen syns."
 pullquotes:
   - "En elev som firar jul och påsk har aldrig behövt lämna in någon ansökan, och därför bör den som måste göra det kunna räkna med ett ja."
-  - "I Sverige behöver alltså ingen rektor ta reda på vad en tolvåring tror på eller vad familjen äter."
+  - "I Sverige behöver ingen rektor ta reda på vad en tolvåring tror på eller vad familjen äter."
 category: "Samhälle"
 imageAlt: "En pojke i gul jacka tittar upp mitt i en rad av bedjande i en idrottshall, sedd ovanifrån."
 imageCaption: "Första dagen i shawwal. Mellan bönemattorna syns idrottshallens linjer."
@@ -16,7 +16,7 @@ Den 29 januari 1998 stannade Vasko Kosteski hemma från arbetet för att fira ei
 
 Domstolen trodde honom inte. Han hade aldrig varit borta på de muslimska helgdagarna förut. Han "hade firat de kristna högtiderna", "hans föräldrar var kristna" och "hans levnadssätt och kost visade att han var av kristen tro". Själv sade Kosteski att han utövade sin tro enskilt och inte gick till moskén.[^1] År 2006 kom målet till Europadomstolen. Domarna fann det motbjudande att en stat dömer över medborgarnas inre övertygelse, men Makedonien fick rätt ändå. Den som vill ha en förmån som andra saknar kan enligt domarna få visa att han har rätt till den.[^2]
 
-Samma år skrev Mahmoud Aldebe i Sveriges muslimska förbund till riksdagspartierna och begärde bland annat särskilda regler om ledighet för muslimer. Politikerna sade nej, och flera muslimska organisationer tog avstånd från brevet.[^3] I Sverige behöver alltså ingen rektor ta reda på vad en tolvåring tror på eller vad familjen äter.
+I Sverige behöver ingen rektor ta reda på vad en tolvåring tror på eller vad familjen äter.
 
 ## En måndag i Malmö
 
@@ -36,7 +36,7 @@ Barnen har varit med från början. Ibn ʿAbbās var pojke när han såg Profete
 
 ## Vilken dag?
 
-Svårast i ansökan är att fylla i datumet. Islamiska förbundet meddelade redan den 10 februari 2025 att eid skulle infalla söndagen den 30 mars. Förenade Islamiska Föreningar i Sverige kom med samma besked den 29 mars, dagen före.[^4] Enligt den gamla regeln börjar månaden när nymånen har synts. "Fasta när ni ser den och bryt fastan när ni ser den", sade Profeten ﷺ. Är månen skymd av moln räknar man månaden till trettio dagar.[^15] Många förbund räknar numera ut dagen i förväg och andra väntar, så barnen i en och samma klass kan fira på olika dagar.
+Svårast i ansökan är att fylla i datumet. Islamiska förbundet meddelade redan den 10 februari 2025 att eid skulle infalla söndagen den 30 mars. Förenade Islamiska Föreningar i Sverige kom med samma besked den 29 mars, dagen före.[^4] Enligt sunna börjar månaden när nymånen har synts. "Fasta när ni ser den och bryt fastan när ni ser den", sade Profeten ﷺ. Är månen skymd av moln räknar man månaden till trettio dagar.[^15] Många förbund räknar numera ut dagen i förväg och andra väntar, så barnen i en och samma klass kan fira på olika dagar.
 
 I Kalifornien ändrades helgdagslagen i höstas. Bland delstatens helgdagar står nu "den första dagen i månaden shawwal i den islamiska månkalendern", utan datum. Det blir ingen ny ledig dag för alla, men delstatens anställda får ta ledigt den dag som deras församling har bestämt.[^16] På en svensk ansökan kunde det också stå "första dagen i shawwal", och datumet kunde komma i ett meddelande kvällen före.
 
@@ -48,7 +48,6 @@ En eftermiddag kom en skara ryttare till Profeten ﷺ och berättade att de hade
 
 [^1]: Europadomstolen, *Kosteski mot f.d. jugoslaviska republiken Makedonien*, dom 13 april 2006, ansökan nr 55170/00, §§ 8–9, 13, 16 och 19.
 [^2]: Samma dom, § 39. Engelska i original.
-[^3]: Simon Sorgenfrei, *Islam i Sverige – de första 1300 åren*, avsnittet om Mahmoud Aldebes brev till riksdagspartierna.
 [^4]: Sydsvenskan 22 april 2025, återgiven i motion 2025/26:1578, Sveriges riksdag. Högtidens första dag enligt Islamiska förbundet, 10 februari 2025, och Förenade Islamiska Föreningar i Sverige (FIFS), 29 mars 2025.
 [^5]: Motion 2025/26:1578 (Nima Gholam Ali Pour, SD), "Islams ökande inflytande i skolan"; avslagen efter behandling i betänkande 2025/26:UbU8.
 [^6]: Skollag (2010:800), 7 kap. 18 §.

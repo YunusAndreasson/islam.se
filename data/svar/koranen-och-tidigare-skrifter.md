@@ -3,7 +3,7 @@ title: "Hur skiljer sig Koranen från Bibeln och Toran?"
 question: "Hur skiljer sig Koranen från Bibeln och Toran?"
 description: "Muslimer tror att Mose och Jesus fick skrifter från Gud men att texterna har ändrats sedan dess. Vad Koranen säger om Toran och Evangeliet."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "hur skiljer sig Koranen från Bibeln"
   - "Koranen och Toran"
@@ -26,6 +26,8 @@ sources:
     url: "https://quran.com/3/3?translations=48"
   - name: "Koranen 4:157"
     url: "https://quran.com/4/157?translations=48"
+  - name: "Koranen 4:46"
+    url: "https://quran.com/4/46?translations=48"
   - name: "Koranen 5:13"
     url: "https://quran.com/5/13?translations=48"
   - name: "Koranen 5:44"
@@ -91,11 +93,11 @@ Muslimer tror på det i Bibeln som Koranen bekräftar men inte på det som den s
 
 ## Varför anser muslimer att de äldre skrifterna förvanskats?
 
-Koranen säger att Israels barn "förvränger [uppenbarelsens] ord och bryter ut dem ur deras sammanhang", och att de har glömt en del av det som de fick (5:13). På arabiska kallas förvanskningen *tahrīf*.
+Koranen säger att det bland judarna finns de som "förvränger uppenbarelsens ord och bryter ut dem ur sitt sammanhang" (4:46), och om Israels barn att de har glömt en del av det som de fick (5:13). På arabiska kallas förvanskningen *tahrīf*.
 
 Hur mycket som har ändrats är de lärda oense om. Ibn Taymiyya räknar upp tre uppfattningar. Enligt den första har stora delar av texten ändrats och enligt den andra bara enstaka ställen. Enligt den tredje står varje ord kvar, och då är det tolkningarna som är fel. Själv trodde han att det ännu på Muhammeds tid fanns riktiga avskrifter men att många var felaktiga.
 
-Koranen säger att både Toran och Evangeliet berättade om Muhammed (7:157). I Bibeln nämns han inte vid namn, och det tar många muslimer som ett tecken på att texten har ändrats. Ibn Kathir ansåg att ett spår av honom finns kvar i Femte Moseboken. Där lovar Gud Mose en ny profet som ska likna honom. Kristna har ofta läst löftet som en förutsägelse om Jesus.
+Koranen säger att både Toran och Evangeliet berättade om Muhammed (7:157). I Bibeln nämns han inte vid namn, och det tar många muslimer som ett tecken på att texten har ändrats. I Femte Moseboken lovar Gud Mose en ny profet som ska likna honom. Kristna har ofta läst löftet som en förutsägelse om Jesus, men Ibn Kathir ansåg att det är ett spår av Muhammed.
 
 ## Hur kan Koranen vara bevarad när de andra inte är det?
 
@@ -122,7 +124,7 @@ data:
   omkring 650: ʿUthmān låter skriva rena avskrifter och sänder en till varje provins.
 ```
 
-Alla muslimer läser ändå inte exakt likadant. Det finns flera godkända sätt att läsa Koranen, *qirāʾāt*, som mest skiljer sig i uttal och vokaler. De bygger på samma konsonanter och har lärts ut muntligt från lärare till elev.
+Alla muslimer läser ändå inte exakt likadant. Det finns flera godkända sätt att läsa Koranen, *qirāʾāt*, som mest skiljer sig i uttal och vokaler. De bygger på samma konsonanter och har lärts ut muntligt från lärare till elev, ända från Muhammed själv.
 
 Också de äldsta handskrifterna tyder på att texten bestämdes tidigt. Språkforskaren Marijn van Putten har jämfört fjorton av dem. Ordet *niʿmat*, "nåd", kan stavas på två sätt, och alla fjorton växlar mellan stavningarna på precis samma ställen. Det tyder på att de går tillbaka på en gemensam förlaga. De kan vara mycket gamla. Pergamentet i några blad som finns i Birmingham är enligt en kol-14-datering troligen från tiden mellan 568 och 645, alltså från Muhammeds livstid eller strax före eller efter.
 

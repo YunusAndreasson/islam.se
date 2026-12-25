@@ -1,15 +1,15 @@
 ---
 title: "Eld mot en röst"
 publishedAt: "2026-01-09T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1137
 qualityScore: 8.7
-description: "Koraner har bränts förr, en gång på kalifens order. Vad som skiljer det från sommaren 2023 i Stockholm framgår av ett gammalt stycke om vad man gör med slitna blad."
+description: "Kalifen ʿUthmān lät en gång bränna koranavskrifter, för att muslimerna inte skulle bli oense om texten. Vad som skiljer det från sommaren 2023 i Stockholm framgår av ett gammalt stycke om vad man gör med slitna blad."
 imageAlt: "En äldre mans mun och en pojkes öra i närbild. Pojken bär en vit virkad mössa."
 imageCaption: "Från den enes mun till den andres öra."
 category: "Koranen"
 ---
-Omkring år 650 gav kalifen order om att bränna koraner.
+Omkring år 650 gav kalifen ʿUthmān order om att bränna koraner, för att muslimerna skulle enas om en enda text.
 
 Trupper från Syrien och Irak hade mötts på ett fälttåg i Armenien och Azerbajdzjan, och det visade sig att de inte läste texten på samma sätt. Ḥudhayfa ibn al-Yamān, som var med, blev förskräckt och sökte upp ʿUthmān i Medina. Något måste göras, sade han, innan muslimerna blev lika oense om sin skrift som judar och kristna hade blivit om sina skrifter. Kalifen lät fyra män skriva av den samling som förvarades hos Ḥafṣa, Profetens ﷺ änka. Avskrifterna sändes ut i riket, och allt annat som fanns nedtecknat av Koranen skulle brännas.[^1]
 

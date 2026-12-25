@@ -3,7 +3,7 @@ title: "Vem var profeten Muhammed? Islams siste profet"
 question: "Vem var profeten Muhammed?"
 description: "Muhammed var köpman i Mecka när han enligt islam fick sin första uppenbarelse, omkring år 610. År 622 utvandrade han till Medina, där han blev ledare för staden. Han dog 632."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vem var profeten muhammed"
   - "profeten muhammed"
@@ -22,7 +22,7 @@ faq:
   - q: "Vem tog över efter Muhammed?"
     a: "Abu Bakr, hans närmaste vän, som valdes till kalif i Medina i juni 632. Efter honom kom Umar, Uthman och Ali. De fyra brukar kallas de rättledda kaliferna."
   - q: "Får man avbilda profeten Muhammed?"
-    a: "Enligt de fyra rättsskolorna är det inte tillåtet, och muslimer gör det i regel inte. Koranen har inget uttryckligt bildförbud, utan det bygger på hadither. I persiska och osmanska handskrifter från 1200-talet och framåt finns Muhammed ändå avbildad."
+    a: "Enligt de fyra rättsskolorna är det inte tillåtet, och muslimer gör det i regel inte. I persiska och osmanska handskrifter från 1200-talet och framåt finns Muhammed avbildad, men de följer inte det som rättsskolorna lär. Förbudet bygger på hadither, där Muhammed varnar dem som gör bilder."
   - q: "Vad betyder ﷺ efter Muhammeds namn?"
     a: "Tecknet är en arabisk välsignelse, salla Allahu alayhi wa sallam. Den betyder ungefär \"Guds välsignelser och frid vare med honom\", och muslimer brukar säga eller skriva den när de nämner Muhammed."
 sources:
@@ -93,7 +93,7 @@ Muhammed föddes omkring år 570 i handelsstaden Mecka. Hans far dog före föde
 
 Som vuxen arbetade han med handel, och i Mecka kallades han *al-Amin*, den pålitlige. Khadija, en förmögen kvinna i staden, anlitade honom för en resa till Syrien. Hans ärlighet gjorde intryck på henne, och hon friade. De var gifta i nästan tjugofem år, tills hon dog.
 
-Det mesta man vet om Muhammeds liv kommer från muslimska källor. Den äldsta bevarade levnadsteckningen skrevs av Ibn Ishaq på 700-talet, över hundra år efter Muhammeds död, och historiker har diskuterat hur mycket av den som går att lita på. Patricia Crone var en av de mest kritiska, men 2008 skrev hon att det inte råder något tvivel om att Muhammed har funnits. En kristen präst i Syrien, Tomas, nämner honom i en krönika från omkring år 640. Där står det att "Muhammeds araber" stred mot bysantinska trupper utanför Gaza den 4 februari 634, mindre än två år efter Muhammeds död.
+Det mesta man vet om Muhammeds liv kommer från muslimska källor. Den äldsta bevarade levnadsteckningen skrevs av Ibn Ishaq på 700-talet, över hundra år efter Muhammeds död, och historiker har diskuterat hur mycket av den som går att lita på. Säkrare är de stora hadithsamlingarna, där varje berättelse har en lista över dem som har fört den vidare och de lärda har prövat personerna på listan. Patricia Crone var en av de mest kritiska, men 2008 skrev hon att det inte råder något tvivel om att Muhammed har funnits. En kristen präst i Syrien, Tomas, nämner honom i en krönika från omkring år 640. Där står det att "Muhammeds araber" stred mot bysantinska trupper utanför Gaza den 4 februari 634, mindre än två år efter Muhammeds död.
 
 ## Hur blev Muhammed profet?
 
@@ -135,7 +135,7 @@ I mars 632 ledde Muhammed vallfärden till Mecka. På Arafat, slätten utanför 
 
 ## När och hur dog profeten Muhammed?
 
-Knappt tre månader efter vallfärden blev Muhammed sjuk, med feber och svår huvudvärk. Han bad sina hustrur om lov att få vårdas hos en av dem, Aisha. Två män stödde honom dit, och hans fötter släpade i marken (Sahīh al-Bukhārī 198). När han inte längre orkade leda bönen gav han Abu Bakr uppdraget. Aisha var dotter till Abu Bakr och invände att hennes far var för känslosam, men Muhammed stod fast (Sahīh al-Bukhārī 664). Sunnimuslimer ser det som ett tecken på att Abu Bakr stod främst bland Muhammeds följeslagare.
+Knappt tre månader efter vallfärden blev Muhammed sjuk, med feber och svår huvudvärk. Han bad sina hustrur om lov att få vårdas hos en av dem, Aisha. Två män stödde honom dit, och hans fötter släpade i marken (Sahīh al-Bukhārī 198). När han inte längre orkade leda bönen gav han Abu Bakr uppdraget. Aisha var dotter till Abu Bakr och invände att hennes far var för känslosam, men Muhammed stod fast (Sahīh al-Bukhārī 664). De lärda ser det som ett tecken på att Abu Bakr stod främst bland Muhammeds följeslagare.
 
 Muhammed dog en måndag i juni 632, i Aishas hus och med huvudet mot hennes bröst (Sahīh al-Bukhārī 1389). Han blev 63 år. Medan han var frisk hade han sagt till henne att varje profet får se sin plats i paradiset innan han dör och sedan får välja om han vill leva vidare eller komma dit. Det sista hon hörde honom säga var "O Gud, det högsta sällskapet". Då förstod hon att han hade valt (Sahīh al-Bukhārī 4463).
 

@@ -1,7 +1,7 @@
 ---
 title: "Någon att tacka"
 publishedAt: "2026-06-01T21:56:42.948Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1004
 qualityScore: 8.7
 description: "Vem tackar man för att man vaknade i morse? Om en lista från Kalifornien, om Strindberg som ville tacka för samma hustru två gånger och om kungen som avundades en tjänare hans vatten."
@@ -33,7 +33,7 @@ I november 1894 följde August Strindberg sin hustru till tåget i Paris. Hon sk
 
 Två månader senare låg han på sjukhus med händerna förstörda av svavel efter sina kemiska försök. På födelsedagen kom det ett brev från hustrun, som ville resa tillbaka och ta hand om honom, och då var det dags igen. "Lyckan att vara älskad trots allt framkallar ett behov att rikta min tack till någon … vilken? Till den okände, som i så långa år hade dolt sig?"[^7]
 
-Först ville han alltså tacka för att han hade blivit av med henne och sedan för att hon ville komma tillbaka. Anledningen hade blivit den motsatta, men en mottagare fattades honom båda gångerna. Det bevisar naturligtvis inte att det fanns någon. Strindberg själv blev så småningom säker på saken. Lite längre fram i *Inferno* är den okände "en personlig bekantskap, som jag talar till och tackar".[^7] Hur det gick till berättas i essän "[Strindbergs enda steg](/strindbergs-enda-steg/)".
+Först ville han alltså tacka för att han hade blivit av med henne och sedan för att hon ville komma tillbaka. Anledningen hade blivit den motsatta, men en mottagare fattades honom båda gångerna. Så småningom blev Strindberg säker på att det fanns någon. Lite längre fram i *Inferno* är den okände "en personlig bekantskap, som jag talar till och tackar".[^7] Hur det gick till berättas i essän "[Strindbergs enda steg](/strindbergs-enda-steg/)".
 
 ## Vi väntar inget tack
 

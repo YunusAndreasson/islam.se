@@ -3,6 +3,7 @@ title: "Vilka högtider firar muslimer? Datum för 2027 och 2028"
 question: "Vilka högtider firar muslimer?"
 description: "Islams två högtider, de andra viktiga dagarna och när de infaller 2027 och 2028. Dessutom varför många lärda säger nej till att fira Muhammeds födelsedag."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vilka högtider firar muslimer"
   - "muslimska högtider"
@@ -100,7 +101,7 @@ Dagen före Eid al-Adha står [pilgrimerna](/svar/vad-ar-hajj/) vid ʿArafa utan
 
 ## Firar muslimer Muhammeds födelsedag?
 
-Ja, många gör det. Den 12 rabīʿ al-awwal, årets tredje månad, firar de [*mawlid*](/fordjupning/muhammed/) med berättelser om Muhammed, dikter och mat. Varken han själv eller hans följeslagare firade dagen. De äldsta kända firandena hölls vid de fatimidiska kalifernas hov i Egypten, flera hundra år efter hans död.
+Ja, många gör det. Den 12 rabīʿ al-awwal, årets tredje månad, firar de [*mawlid*](/fordjupning/muhammed/) med berättelser om Muhammed, dikter och mat. Varken han själv eller hans följeslagare firade dagen. De äldsta kända firandena hölls vid fatimidernas hov i Egypten, flera hundra år efter hans död.
 
 De som godtar seden ser den som ett sätt att tacka Gud för Muhammed. Ibn Hajar, en lärd på 1400-talet, medgav att den var en nyhet men godtog den, om man höll sig till goda gärningar (*al-Hāwī li-l-fatāwī* 1:229).
 

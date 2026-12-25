@@ -325,6 +325,18 @@ export const SVAR_FORDJUPNINGAR = ["islam-i-sverige", "sharia", "muhammed"] as c
  *  own text says; the descriptions stay as they are, since search results show them. */
 const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	[
+		"vad-ar-sufism",
+		"Sufism är den muslimska mystiken. Nya former av gudstjänst avvisas, och att be till döda helgon är avgudadyrkan.",
+	],
+	[
+		"sunni-och-shia",
+		"De är oense om vem som skulle leda muslimerna efter Muhammed. Sunniterna anser att Abu Bakr var rätt val och att ingen människa efter Muhammed har varit ofelbar.",
+	],
+	[
+		"vad-ar-halalslakt",
+		"Slaktaren skär upp halsen med ett snabbt snitt och uttalar Guds namn. I Sverige måste djuret först bedövas.",
+	],
+	[
 		"vad-sager-islam-om-livet-efter-doden",
 		"Själen lever vidare, och en dag får alla människor liv igen för att dömas av Gud.",
 	],
@@ -367,7 +379,10 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 		"aktenskap-i-islam",
 		"Båda ska säga ja, mannen ger en brudgåva och de flesta lärda kräver också vittnen och en målsman för bruden.",
 	],
-	["far-muslimska-man-ha-flera-fruar", "Upp till fyra, men bara om han kan behandla dem rättvist."],
+	[
+		"far-muslimska-man-ha-flera-fruar",
+		"Upp till fyra, men bara om han kan behandla dem rättvist. I Sverige är månggifte förbjudet.",
+	],
 	[
 		"islams-syn-pa-kvinnan",
 		"Kvinnan och mannen har samma värde inför Gud men delvis olika plikter i familjen.",
@@ -394,7 +409,7 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	],
 	[
 		"fyra-vittnen-och-valdtakt",
-		"Nej, kravet på fyra vittnen gäller den som anklagar någon annan för otukt.",
+		"Nej, den som har blivit våldtagen behöver inte skaffa fram fyra vittnen. Kravet gäller den som anklagar någon för otukt.",
 	],
 	[
 		"vad-sager-islam-om-agnosticism",
@@ -410,7 +425,7 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	],
 	[
 		"vilka-ar-guds-99-namn",
-		"Bland dem finns den Nåderike, Konungen och Skaparen. 81 av namnen står i Koranen och 18 i hadith.",
+		"Bland dem finns den Nåderike, Konungen och Skaparen. I Ibn ʿUthaymīns lista står 81 av namnen i Koranen och 18 i hadith.",
 	],
 	[
 		"ayat-al-kursi-pa-svenska",
@@ -452,7 +467,7 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	],
 	[
 		"ar-gelatin-haram",
-		"Gelatin från gris är haram, men gelatin från fisk eller halalslaktade nötkreatur är tillåtet.",
+		"Gelatin från gris är haram enligt bland andra Islamiska fiqhrådet i Jidda, men gelatin från fisk eller halalslaktade nötkreatur är tillåtet.",
 	],
 	[
 		"ar-mcdonalds-max-och-burger-king-halal",
@@ -460,13 +475,16 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	],
 	[
 		"ar-svensk-kyckling-halal",
-		"Nej, i regel inte. Halalkyckling har ett halalmärke på förpackningen.",
+		"Nej, i regel inte. Halalkyckling har ett halalmärke, och om man får äta kyckling utan märket är de lärda oense.",
 	],
 	[
 		"far-muslimer-ata-vildsvin",
 		"Nej, vildsvin är svin. Älg, rådjur och hare får man äta om jakten har gått rätt till.",
 	],
-	["far-muslimer-ata-skaldjur", "Ja, enligt de flesta lärda, men hanafiterna äter bara fisk."],
+	[
+		"far-muslimer-ata-skaldjur",
+		"Ja, enligt de flesta lärda, men den hanafitiska rättsskolan tillåter bara fisk.",
+	],
 	[
 		"ar-det-haram-att-ta-lan",
 		"Att låna är tillåtet, men ränta är haram, både att ta och att betala.",
@@ -555,7 +573,7 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	],
 	[
 		"likheter-islam-kristendom-judendom",
-		"Alla tre tror på en enda Gud, på profeter och på heliga skrifter, men de ser olika på Jesus.",
+		"Alla tre tror på en enda Gud, på profeter och på heliga skrifter, men bara kristna tror att Jesus är Guds son.",
 	],
 	[
 		"vad-svarar-man-pa-salam-aleikum",

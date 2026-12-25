@@ -5,7 +5,7 @@ description: "Vad händer när en människa dör? Om själen och dödens ängel,
 seoDescription: "Vad händer efter döden enligt islam? Om själen, änglarnas frågor i graven och domens dag, om sorgen och om begravning och obduktion i Sverige."
 blurb: "I haditherna berättas det om två änglar som frågar ut den döde i graven."
 publishedAt: "2026-07-30T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "döden i islam"
   - "muslimsk begravning i Sverige"
@@ -114,7 +114,7 @@ När Muhammed gick och lade sig sade han: "I ditt namn dör jag och lever jag." 
 
 Vid en begravning i Medina var graven inte färdiggrävd när följet kom fram. Muhammed satte sig, och de andra satte sig tysta runt honom. Han ritade i marken med en pinne, tittade upp och berättade vad som händer när en människa dör.
 
-När en troende är på väg att lämna världen, sade han, kommer änglar med ansikten som solen. De har med sig ett svepetyg och vällukt från paradiset, och sätter sig runt honom så långt ögat når. Dödens ängel sätter sig vid den döendes huvud och säger: "Du goda själ, kom ut till Guds förlåtelse och välbehag." Då lämnar själen kroppen så lätt som en droppe rinner ur en vattensäck. Den doftar av mysk, och änglarna bär den från himmel till himmel och kallar den döde vid det vackraste namn han hade på jorden. Själen hos den som har förnekat Gud vill inte lämna kroppen utan dras ut som ett grillspett ur våt ull.[^11]
+När en troende är på väg att lämna världen, sade han, kommer änglar med ansikten som solen. De har med sig ett svepetyg och vällukt från paradiset, och sätter sig runt honom så långt ögat når. Dödens ängel sätter sig vid den döendes huvud och säger: "Du goda själ, kom ut till Guds förlåtelse och välbehag." Då lämnar själen kroppen så lätt som en droppe rinner ur en vattensäck. Den doftar av mysk, och änglarna bär den från himmel till himmel och kallar den döde vid det vackraste namn han hade på jorden. Själen hos den som har förnekat Gud vill inte lämna kroppen utan dras ut som ett järnspett ur våt ull.[^11]
 
 Att vara rädd för döden är inget fel. "Vi tycker ju alla illa om döden", sade Aisha en gång, när Muhammed hade talat om dem som längtar efter att möta Gud. Han svarade att längtan kommer först när döden är nära och den troende får höra hur nöjd Gud är med honom.[^12]
 
@@ -166,7 +166,7 @@ Till föräldrar som förlorar ett barn finns ett särskilt löfte. Gud frågar 
 
 Som *martyr* räknas inte bara den som har stupat i strid. Enligt Muhammed är den också martyr som drunknar, brinner inne, dör i en epidemi eller begravs under ett hus som rasar. Detsamma gäller en kvinna som dör när hon ska föda.[^38]
 
-Att ta sitt liv är en svår synd i islam, men det gör inte en muslim till otrogen. En man hade utvandrat till Muhammed i Medina, men där blev han så sjuk att han inte stod ut. Han skadade sina händer och dog av det. Tufayl, som kom från samma stam, såg honom sedan i en dröm. Mannen såg ut att må bra, men händerna var övertäckta. Han berättade att Gud hade förlåtit honom men låtit händerna vara som de var, eftersom han själv hade skadat dem. Tufayl berättade drömmen för Muhammed, som bad: "Gud, förlåt hans händer också."[^39] Man kan inte säga att en människa som har tagit sitt liv är fördömd, skriver al-Nawawi, för det är Gud som avgör det. Enligt de flesta lärda ska man be begravningsbönen för honom som för alla andra.[^40] Den som dödar sig själv och andra i ett självmordsattentat är däremot ingen martyr.[^41]
+Att ta sitt liv är en svår synd i islam, men det gör inte en muslim till otrogen. En man hade utvandrat till Muhammed i Medina, men där blev han så sjuk att han inte stod ut. Han skadade sina händer och dog av det. Tufayl, som kom från samma stam, såg honom sedan i en dröm. Mannen såg ut att må bra, men händerna var övertäckta. Han berättade att Gud hade förlåtit honom för att han hade utvandrat till Muhammed, men låtit händerna vara som de var, eftersom han själv hade skadat dem. Tufayl berättade drömmen för Muhammed, som bad: "Gud, förlåt hans händer också."[^39] Man kan inte säga att en människa som har tagit sitt liv är fördömd, skriver al-Nawawi, för det är Gud som avgör det. Enligt de flesta lärda ska man be begravningsbönen för honom som för alla andra.[^40] Den som dödar sig själv och andra i ett självmordsattentat är däremot ingen martyr.[^41]
 
 Muhammed förbjöd människor att önska sig döden för att de har det svårt. Man kan i stället be Gud om liv så länge livet är bäst för en.[^42] Har man själv tankar på att ta sitt liv kan man ringa Självmordslinjen på telefon 90101, dygnet runt, och vid akut fara 112.
 

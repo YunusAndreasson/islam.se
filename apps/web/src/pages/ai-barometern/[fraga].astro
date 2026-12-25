@@ -156,7 +156,7 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 ---
 
 <Base
-	title={`${question.short} – AI-barometern`}
+	title={isScale ? `»${question.short}« – så svarar AI-modellerna` : `${question.short} – AI-barometern`}
 	description={description}
 	ogImage="/ai-barometern/og.png"
 	ogImageAlt="AI-barometern – islam.se"

@@ -3,7 +3,7 @@ title: "Finns det bevis för Guds existens i islam?"
 question: "Finns det bevis för Guds existens i islam?"
 description: "Så argumenterar Koranen för att Gud finns. Om tecknen i skapelsen, den medfödda gudstron och hur långt förnuftet räcker utan uppenbarelse."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "bevis för Guds existens islam"
   - "argument för Gud islam"
@@ -13,7 +13,7 @@ keywords:
   - "tawhid argument för skapare"
 faq:
   - q: "Bevisar Koranen att Gud finns?"
-    a: "Koranen för inga formella bevis som i filosofin. Den hänvisar gång på gång till tecken (āyāt) i naturen och i människan och uppmanar läsaren att tänka efter vem som har skapat dem."
+    a: "Ja, enligt islam, men inte med formella bevis som i filosofin. Koranen hänvisar gång på gång till tecken (āyāt) i naturen och i människan och uppmanar läsaren att tänka efter vem som har skapat dem."
   - q: "Vad är fitra?"
     a: "Fitra är den läggning som varje människa enligt islam föds med, och till den hör en naturlig kännedom om Skaparen. Profeten Muhammed sade att varje barn föds i enlighet med fitra (Sahīh al-Bukhari 1385)."
   - q: "Måste en muslim kunna bevisa Gud filosofiskt?"
@@ -40,7 +40,7 @@ sources:
   - name: "Sahīh al-Bukhari 4854"
     url: "https://sunnah.com/bukhari:4854"
   - name: "Ibn Taymiyya, Majmūʿ al-Fatāwā 6:73"
-  - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 7:187 (till 41:53)"
+  - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 3:291–293 (till 6:76) och 7:187 (till 41:53)"
   - name: "Carl von Linné, Egenhändiga anteckningar"
   - name: "al-ibadah.com – Tawhid (troslära)"
     url: "https://al-ibadah.com/troslara/tawhid/"
@@ -84,7 +84,7 @@ Så långt kan en kristen och en muslim vara överens. Vem Skaparen är får man
 > Varje barn föds i enlighet med fitra; sedan gör hans föräldrar honom till jude, kristen eller magier.
 > — Sahīh al-Bukhari 1385 (berättad av Abu Hurayra)
 
-Barnet får alltså sin religion hemma, men tron på Gud är medfödd. Det som behöver förklaras är då varför somliga saknar den, inte varför andra har den. Läran om fitra förklarar också varför människor i nästan alla kulturer har haft gudar.
+Tron på en enda Gud är alltså medfödd, och det är av föräldrarna barnet får en annan religion. Det som behöver förklaras är då varför somliga saknar den, inte varför andra har den. Läran om fitra förklarar också varför människor i nästan alla kulturer har haft gudar.
 
 I Koranen lovar Gud dessutom att visa sina tecken "vid horisonten och inom dem själva, ända till dess [uppenbarelsens] sanning står klar för dem" (Koranen 41:53). Många tidiga kommentatorer trodde att versen syftar på muslimernas första segrar. Ibn Kathir nämner också en annan tolkning, att det gäller människokroppen och hur den är sammansatt.
 
@@ -103,6 +103,6 @@ Läran att Gud är en kallas *tawhīd*. Den som tror på en Skapare men dyrkar a
 
 Med förnuftet kan människan komma fram till att det finns en Skapare. Vad han heter, vad han vill och hur han ska dyrkas får hon veta genom profeterna.
 
-I Koranen är det Abraham som resonerar sig fram. Han ser en stjärna, sedan månen och till sist solen, och säger om var och en att den är hans Herre. När stjärnan går ned säger han: "Jag kan inte dyrka något som sjunker och försvinner" (Koranen 6:76). Månen och solen går också ned, och då tar han avstånd från sitt folks avgudar. Många kommentatorer menar att han inte själv tvivlade utan ville visa folket hur orimlig deras tro var.
+I Koranen för Abraham ett sådant resonemang inför sitt folk. Han ser en stjärna, sedan månen och till sist solen, och säger om var och en att den är hans Herre. När stjärnan går ned säger han: "Jag kan inte dyrka något som sjunker och försvinner" (Koranen 6:76). Månen och solen går också ned, och då tar han avstånd från sitt folks avgudar. Han tvivlade inte själv, skriver Ibn Kathir, utan ville visa folket hur orimlig deras tro var.
 
 Man behöver inte känna till något av de här argumenten för att vara muslim. De är till för den som undrar.

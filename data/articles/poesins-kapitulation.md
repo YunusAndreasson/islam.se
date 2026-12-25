@@ -1,7 +1,7 @@
 ---
 title: "Poesins kapitulation"
 publishedAt: "2025-09-05T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 952
 qualityScore: 8.9
 description: "Meckas ledare behövde ett ord för att avfärda det Muhammed läste upp. Mannen som kunde sin poesi underkände alla förslagen, och sedan valde han ändå ett av dem."
@@ -25,7 +25,7 @@ Araberna visste hur poesi skulle låta. En *qaṣīdah*[^2] höll samma versmåt
 
 Att motståndarna ändå höll fast vid just orden poesi och trolldom har al-Khaṭṭābī (d. 998) en förklaring till. Poesi sade de eftersom de hörde att texten var ordnad. Trolldom sade de eftersom de märkte att ingen kunde göra om den.[^3] Ett sekel senare försökte ʿAbd al-Qāhir al-Jurjānī säga vari ordningen bestod. Orden var ju arabernas egna, och hemligheten måste därför sitta i hur de var fogade till varandra, i det som han kallade *naẓm*.[^4]
 
-Den som tycker att berättelsen om Walīd är misstänkt välgjord har rätt att vara försiktig. Den skrevs ned av muslimer mer än hundra år efteråt och finns i flera versioner, och segrare brukar få formulera förlorarnas repliker. Men villrådigheten går att belägga i en äldre text. Koranen reciterades i Mecka medan motståndarna levde och kunde höra på, och där hinner de med tre förklaringar i en enda vers:
+Man kan tycka att berättelsen om Walīd är misstänkt välgjord, och segrare brukar få formulera förlorarnas repliker. En av versionerna återges ändå med en kedja till Ibn ʿAbbās. Men villrådigheten går att belägga i en äldre text. Koranen reciterades i Mecka medan motståndarna levde och kunde höra på, och där hinner de med tre förklaringar i en enda vers:
 
 > Och de går så långt att de säger: ["Detta är bara] ett virrvarr av drömmar" [eller] "nej, han har [själv] hittat på alltsammans" [eller] "nej, han är ju poet".[^5]
 

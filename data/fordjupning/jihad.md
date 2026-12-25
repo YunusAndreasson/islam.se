@@ -5,7 +5,7 @@ description: "Jihad betyder ansträngning för Guds sak, i Koranen både en inre
 seoDescription: "Jihad i islam: koranverserna, rättsskolornas gränser för vem som får dödas och vem som får utlysa strid, samt svensk terroristlagstiftning."
 blurb: "I de islamiska källorna kan jihad syfta på både kampen mot egna begär och väpnad strid."
 publishedAt: "2026-09-03T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "jihad"
   - "jihad i svensk rätt"
@@ -27,7 +27,7 @@ faq:
   - q: "Är hadithen om den större jihad autentisk?"
     a: "Orden \"vi har återvänt från den mindre jihad till den större\" är svagt belagda. Ibn Taymiyya skriver att de saknar grund, och Ibn Rajab kallar kedjan svag. Att man ska kämpa mot sig själv har däremot stöd i en hadith som at-Tirmidhi bedömer som god och säker."
   - q: "Vem har rätt att förklara jihad enligt islamisk rätt?"
-    a: "Den som styr landet. Enskilda och grupper får inte göra det på egen hand. Bara vid ett plötsligt anfall får människor försvara sig utan att vänta på order."
+    a: "Den som styr ett muslimskt land. Enskilda och grupper får inte göra det på egen hand. Bara vid ett plötsligt anfall får människor försvara sig utan att vänta på order."
   - q: "Upphävde svärdsversen förbudet mot tvång i religionen?"
     a: "De lärda har varit oense. Många menade att förbudet i 2:256 gäller judar, kristna och andra som lever under muslimskt styre, medan andra ansåg att det hade upphävts av verserna om strid. Kalifen Umar läste versen för sin kristne slav när denne sade nej till islam."
   - q: "Är det brottsligt i Sverige att åberopa jihad?"
@@ -57,7 +57,7 @@ sources:
   - name: "Ibn Rajab, Jamiʿ al-ʿulum wa-l-hikam"
   - name: "Ibn Khaldun, Muqaddima, kapitlet om krig"
   - name: "Öppet brev till al-Baghdadi (2014), avsnitt 8 om jihad"
-    url: "https://www.livingislam.org/m/_olb/olb06_e.html"
+    url: "https://web.archive.org/web/20141015132724/http://lettertobaghdadi.com/14/english-v14.pdf"
   - name: "Wikipedia: 1914 Ottoman jihad proclamation"
     url: "https://en.wikipedia.org/wiki/1914_Ottoman_jihad_proclamation"
   - name: "Wikipedia: Emir Abdelkader"
@@ -143,7 +143,7 @@ Under de följande åren utkämpades flera slag mellan Medina och Mecka. År 628
 
 Enligt Muhammeds kusin Ali gäller versen de araber som dyrkade gudabilder. I versen före undantas de stammar som hade hållit sina fördrag med muslimerna.[^12] Några av de tidiga lärda menade att svärdsversen upphävde äldre och mildare verser, bland dem 2:190. Ibn Kathir höll inte med om det.[^10]
 
-En annan vers i samma sura, 9:29, gäller judar och kristna. Muslimerna ska strida mot dem till dess att de underkastar sig och betalar en särskild skatt, *jizya*. När de har gjort det är det förbjudet att strida mot dem, och de får behålla sin religion.[^13] Detsamma gällde zoroastrierna. Rättsskolorna var oense om folk med andra religioner. Enligt Abu Hanifa och Malik kunde de flesta av dem också få betala skatten och behålla sin tro, men ash-Shafiʿi sade nej.[^14] "TVÅNG skall inte förekomma i trosfrågor", står det i Koranen.[^15] Många lärda menade att det gäller judar, kristna och andra som betalar skatten. Andra ansåg att verserna om strid hade upphävt förbudet.[^16] Kalifen Umar hade en kristen slav som hette Asaq. Umar brukade be honom bli muslim, och när Asaq sade nej läste Umar versen om tvång.[^16]
+En annan vers i samma sura, 9:29, kom enligt Ibn Kathir strax innan Muhammed drog ut mot bysantinerna. Den säger att muslimerna ska strida mot judar och kristna till dess att de underkastar sig och betalar en särskild skatt, *jizya*. När de har gjort det är det förbjudet att strida mot dem, och de får behålla sin religion.[^13] Detsamma gällde zoroastrierna. Rättsskolorna var oense om folk med andra religioner. Enligt Abu Hanifa och Malik kunde de flesta av dem också få betala skatten och behålla sin tro, men ash-Shafiʿi sade nej.[^14] "TVÅNG skall inte förekomma i trosfrågor", står det i Koranen.[^15] Många lärda menade att det gäller judar, kristna och andra som betalar skatten. Andra ansåg att verserna om strid hade upphävt förbudet.[^16] Kalifen Umar hade en kristen slav som hette Asaq. Umar brukade be honom bli muslim, och när Asaq sade nej läste Umar versen om tvång.[^16]
 
 ## Vem får utlysa jihad?
 
@@ -151,7 +151,7 @@ Härskaren avgör om det ska bli krig, och undersåtarna ska rätta sig efter ha
 
 I tre fall blir den *fard ʿayn*, en plikt för var och en. Det gäller soldater som redan står öga mot öga med fienden, invånarna på en plats som anfalls och dem som härskaren kallar in.[^18] Också när en plats anfalls ska invånarna vänta på befälhavarens order, om de hinner. När rövare drev bort Muhammeds kameler utanför Medina tog Salama ibn al-Akwaʿ ensam upp jakten på rövarna utan att ha frågat någon, och Muhammed berömde honom för det.[^19] En son som vill ge sig ut frivilligt måste ha lov av sina föräldrar.[^20]
 
-De äldre rättsböckerna räknar inte bara med försvar. Härskaren fick också inleda ett krig för att utvidga det muslimska väldet, och enligt Ibn Qudama borde en här skickas ut minst en gång om året. Om det fanns skäl kunde härskaren sluta vapenvila i stället, som Muhammed hade gjort. Är fienden beredd till fred ska muslimerna enligt Koranen också vara det (8:61).[^21] I ett öppet brev till ledaren för terrorgruppen IS skrev 126 muslimska lärda 2014 att jihad är försvarskrig och att en annan religion inte är skäl att anfalla någon.[^22] Den uppfattningen är vanlig i dag men står inte i de äldre böckerna.
+De äldre rättsböckerna räknar inte bara med försvar. Härskaren fick också inleda ett krig för att utvidga det muslimska väldet, och enligt Ibn Qudama borde en här skickas ut minst en gång om året. Om det fanns skäl kunde härskaren sluta vapenvila i stället, som Muhammed hade gjort. Är fienden beredd till fred ska muslimerna enligt Koranen också vara det (8:61).[^21] I ett öppet brev till ledaren för terrorgruppen IS skrev 126 muslimska lärda 2014 att jihad är försvarskrig och att en annan religion inte är skäl att anfalla någon.[^22] Att jihad bara är försvar är en vanlig uppfattning i dag men inte de äldre rättsböckernas. Att fiendens otro inte ensam är skäl att döda honom ansåg däremot de flesta lärda redan då.
 
 Historikern Ibn Khaldun delade på 1300-talet in krigen i fyra slag. Fejder mellan grannstammar och rövartåg räknade han som orätt. Till de rättvisa krigen räknade han jihad och en stats krig mot upprorsmän.[^23]
 
@@ -175,7 +175,7 @@ Löften till fienden måste hållas. En muslim som har fått lov att vistas i et
 
 Tanken har bättre stöd än citatet. "Den som för jihad är den som kämpar mot sig själv", sade Muhammed enligt en hadith som at-Tirmidhi bedömer som god och säker.[^35] När någon frågade al-Hasan al-Basri, en av de mest kända lärda på 700-talet, vilken jihad som är den bästa svarade han: "Den mot ditt begär."[^36]
 
-Ibn al-Qayyim, Ibn Taymiyyas elev, räknar upp jihad mot jaget, mot djävulen, mot förnekarna och mot hycklarna.[^37] Kampen mot jaget kommer först. Han påpekar att ingen kan ge sig av mot en fiende utan att först ha tvingat sig själv att gå.[^38] Var och en är skyldig att föra någon form av jihad, med hjärtat, tungan, pengarna eller handen, men att själv dra ut i strid är en gemensam plikt.[^8] Varken han eller Ibn Taymiyya menade att den inre kampen ersätter den väpnade.
+Ibn al-Qayyim, Ibn Taymiyyas elev, räknar upp jihad mot jaget, mot djävulen, mot förnekarna och mot hycklarna.[^37] Kampen mot jaget kommer först. Han påpekar att ingen kan ge sig av mot en fiende utan att först ha tvingat sig själv att gå.[^38] Enligt honom är var och en skyldig att föra någon form av jihad, med hjärtat, tungan, pengarna eller handen. Att dra ut i strid är däremot en gemensam plikt, och den beslutar härskaren om.[^8] Varken han eller Ibn Taymiyya menade att den inre kampen ersätter den väpnade.
 
 ## Från Saladin till IS
 
@@ -211,7 +211,7 @@ Omkring 300 personer reste från Sverige till Syrien och Irak för att ansluta s
 [^10]: Ibn Kathir, Tafsir al-Quran al-azim 1:523–524.
 [^11]: Koranen, at-Tawba 9:5–6.
 [^12]: Koranen, at-Tawba 9:4; Alis ord hos Ibn Kathir, Tafsir al-Quran al-azim 4:112.
-[^13]: Koranen, al-Tawba 9:29; Ibn Qudama, al-Mughni 9:211 och 9:313.
+[^13]: Koranen, al-Tawba 9:29; Ibn Qudama, al-Mughni 9:211 och 9:313. Om tidpunkten: Ibn Kathir, Tafsir al-Quran al-azim 4:132.
 [^14]: Ibn Qudama, al-Mughni 9:212.
 [^15]: Koranen, al-Baqara 2:256. Versen är förkortad vid meningsgräns.
 [^16]: Ibn Kathir, Tafsir al-Quran al-azim 1:683.

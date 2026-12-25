@@ -1,10 +1,10 @@
 ---
 title: "Koranen mellan pergament och minne"
 publishedAt: "2025-10-23T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1434
 qualityScore: 8.6
-description: "På ett koranblad i Birmingham har skrivaren satt två streck som ändrar ett ord. Vad de betyder vet bara den som har hört versen läsas, och så har skrift och minne rättat varandra sedan 600-talet."
+description: "På ett koranblad i Birmingham har skrivaren satt två streck som ger ett ord en annan form än i de flesta tryck. Det är en av de kanoniska läsarterna, och det vet den som har hört versen läsas."
 imageAlt: "En gammal blind man i vit kalott böjer sig fram så att örat nästan rör vid munnen på en pojke som läser utantill. Pojken ser upp medan han letar efter nästa ord. Mannens hand ligger på hans knä."
 imageCaption: "Läraren är blind och rättar efter gehör."
 category: "Koranen"
@@ -17,11 +17,11 @@ Om det ena eller andra årtiondet kan experterna fortsätta att tvista. Det har 
 
 ## Två streck
 
-Fedeli har jämfört de arton bladen i Birmingham och Paris ord för ord med den koran som trycks i Medina. Texterna stämmer överens "to a large extent", skriver hon, i stor utsträckning.[^4] Det låter som en reservation och är en. Skrivaren stavar annorlunda, framför allt när han ska markera långt a. Ibland har han stannat mitt i ett ord, suddat och börjat om, vilket Fedeli tar som ett tecken på att han skrev av en förlaga. I så fall har det funnits ett ännu äldre exemplar, och det låg på hans bord.
+Fedeli har jämfört de arton bladen i Birmingham och Paris ord för ord med den koran som trycks i Medina. Texterna stämmer överens "to a large extent", skriver hon, i stor utsträckning.[^4] Det låter som en reservation, och den gäller framför allt stavningen. Skrivaren stavar annorlunda, framför allt när han ska markera långt a. Ibland har han stannat mitt i ett ord, suddat och börjat om, vilket Fedeli tar som ett tecken på att han skrev av en förlaga. I så fall har det funnits ett ännu äldre exemplar, och det låg på hans bord.
 
 På några få ställen gäller skillnaden mer än stavningen. Ett av dem finns i Birmingham, på sjunde raden på baksidan av ett av bladen, i den artonde surans vers 26. I de flesta tryckta exemplar slutar versen med att Gud inte låter någon få del i sin makt. Verbet är *yushriku*. I den tidens skrift är första bokstaven bara en liten tand på raden, och samma tand kan läsas som b, t, th, n eller y. Streck över eller under avgör vilken det är, när någon har satt ut dem. Skrivaren har satt två små streck ovanför. Då blir det *tushrik*, och versen vänder sig till den som lyssnar: ge ingen del i hans makt.[^5]
 
-En läsare som har lärt sig sin Koran i Kairo eller Malmö tror lätt att skrivaren har tagit fel. Ibn ʿĀmir i Damaskus skulle inte ha reagerat. Han var en av de sju koranläsare vars läsarter räknas som kanoniska, och han läste *tushrik*.[^6] Hans läsart lärs fortfarande ut. Men skrivaren tog fel ibland också. På ett av bladen i Paris har han satt ett streck så att en mening om Profeten ﷺ, "varför kommer han inte med ett tecken till oss", blir "varför kommer vi inte med ett tecken till oss".[^7] Den ena gången blev det en läsart, den andra gången en tokighet, och på pergamentet ser strecken ungefär likadana ut. För att skilja dem åt måste man ha hört versen läsas av någon som i sin tur hade hört den.
+En läsare som har lärt sig sin Koran i Kairo eller Malmö tror lätt att skrivaren har tagit fel. Ibn ʿĀmir i Damaskus skulle inte ha reagerat. Han var en av de sju koranläsare vars läsarter räknas som kanoniska, och han läste *tushrik*.[^6] Hans läsart lärs fortfarande ut. Men skrivaren tog fel ibland också. På ett av bladen i Paris har han satt ett streck så att en mening om Profeten ﷺ, "varför kommer han inte med ett tecken till oss", blir "varför kommer vi inte med ett tecken till oss".[^7] Den ena gången återger strecken en läsart, den andra gången är de ett skrivfel, och på pergamentet ser de ungefär likadana ut. För att skilja dem åt måste man ha hört versen läsas av någon som i sin tur hade hört den.
 
 ## Versen som fattades
 
@@ -29,7 +29,7 @@ När många av dem som kunde Koranen utantill hade stupat i slaget vid al-Yamām
 
 Det är en egendomlig uppgift, för Zayd kunde själv sin Koran. Abū Shāma, som undervisade i Damaskus på 1200-talet, förklarar att Zayd inte hittade raderna *skrivna* hos någon annan. Att de satt i minnet räckte inte. Han ville se dem på något som hade skrivits i Profetens ﷺ närvaro.[^9]
 
-Knappt tjugo år senare fattades något igen. Kalifen ʿUthmān hade låtit hämta samlingen för att den skulle skrivas av, och Zayd var med igen. Den här gången var det den skrivna samlingen som var ofullständig. "Jag saknade en vers ur al-Aḥzāb som jag brukade höra Guds sändebud ﷺ läsa", berättar han. De letade tills de fann den hos Khuzayma ibn Thābit och satte in den på dess plats.[^10]
+Knappt tjugo år senare fattades något igen. Kalifen ʿUthmān hade låtit hämta samlingen för att den skulle skrivas av, och Zayd var med igen. Den här gången fanns versen i minnet men inte i den skrivna samlingen. "Jag saknade en vers ur al-Aḥzāb som jag brukade höra Guds sändebud ﷺ läsa", berättar han. De letade tills de fann den hos Khuzayma ibn Thābit och satte in den på dess plats.[^10]
 
 ## Mer än tvåhundra djur
 
@@ -39,7 +39,7 @@ När stadens stora moské renoverades 1972 hittades omkring fyrtiotusen fragment
 
 Handskriften har ibland framställts som besvärande för muslimer. Men att sådana exemplar hade funnits stod redan i böckerna. Al-Suyūṭī, som dog 1505, återger surornas ordning i två av följeslagarnas egna exemplar, sura för sura, och ingen av listorna följer den vanliga.[^13] Bukhārī berättar hur ʿUmar en gång hörde en man vid namn Hishām läsa den tjugofemte suran i bönen med ord som ʿUmar inte kände igen. Han behärskade sig tills bönen var över, grep Hishām i manteln och förde honom till Profeten ﷺ. Profeten bad först den ene läsa och sedan den andre. "Så har den sänts ned", sade han båda gångerna.[^14]
 
-Gick då något förlorat när ʿUthmān lät bränna? Enligt de flesta lärde finns hela Koranen i hans avskrifter, så som Profeten ﷺ gick igenom den med Gabriel den sista gången. Det hade varit tillåtet att läsa på flera sätt, inte påbjudet, och av de sätten finns de kvar som går att läsa ut ur avskrifternas bokstäver.[^15] I en tand utan streck får både *yushriku* och *tushrik* plats.
+Gick då något förlorat när ʿUthmān lät bränna? Nej. Hela Koranen finns i hans avskrifter, så som Profeten ﷺ gick igenom den med Gabriel den sista gången, och följeslagarna var ense om dem. Oenigheten gäller läsesätten. Det hade varit tillåtet att läsa på flera sätt, inte påbjudet, och enligt de flesta lärda finns av de sätten de kvar som går att läsa ut ur avskrifternas bokstäver.[^15] I en tand utan streck får både *yushriku* och *tushrik* plats.
 
 ## Elva öppna t
 

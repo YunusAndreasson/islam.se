@@ -1,7 +1,7 @@
 ---
 title: "Goliat var också ett barn"
 publishedAt: "2026-10-11T11:59:08.803Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 957
 qualityScore: 8.7
 description: "Varje juni sjunger svenska skolbarn att de ska bli stora och mäktiga och slåss mot jätten. I Koranen börjar det svåra först när jätten är död och David ska döma mellan två män."
@@ -35,7 +35,7 @@ Den som har sjungit "Goliat" genom hela grundskolan hade nog svarat likadant. Va
 
 > Jag hade hundra tackor och han hade ingen. Han stal den här från mig, och när jag hittade den hos honom sade jag åt honom att ge den tillbaka. Jag sade aldrig: Lämna henne i min vård, som han påstår. Han visste att jag tänkte gå till dig med saken, så han släpade hit mig innan jag hann släpa hit honom, för att du skulle tro att han är den som har rätt och jag den som har gjort orätt.[^18]
 
-Efteråt fick kungen veta hur han skulle göra: "Döm därför mellan människor med sanning och rättvisa och låt dig inte påverkas av känslor [för eller emot en part]".[^19] Kalifen al-Walīd, som styrde från Damaskus i början av 700-talet, frågade en gång en lärd man om en kalif verkligen ställs till svars inför Gud. Mannen bad om lov att tala fritt. "De troendes furste, vem är högre aktad hos Gud, du eller David?" sade han sedan och påminde om att till och med David hade blivit varnad.[^20]
+Sedan sade Gud till honom att han hade fått makt och myndighet på jorden: "Döm därför mellan människor med sanning och rättvisa och låt dig inte påverkas av känslor [för eller emot en part]".[^19] Kalifen al-Walīd, som styrde från Damaskus i början av 700-talet, frågade en gång en lärd man om en kalif verkligen ställs till svars inför Gud. Mannen bad om lov att tala fritt. "De troendes furste, vem är högre aktad hos Gud, du eller David?" sade han sedan och påminde om att till och med David hade blivit varnad.[^20]
 
 ## Kungen som ville ha ett jobb
 

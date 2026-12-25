@@ -1,7 +1,7 @@
 ---
 title: "Swedenborg sökte själen med skalpell"
 publishedAt: "2026-03-14T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1270
 qualityScore: 8.9
 description: "Han lät andra skära och räknade ändå ut hur hjärnbarken är ordnad. Närmast själen trodde sig Swedenborg ha kommit i en vätska. Ibn Qayyim al-Jawziyya hade beskrivit själen långt tidigare, ur andra källor."
@@ -53,7 +53,7 @@ Det finns de som har läst in mer i versen än så. *Al-rūḥ* hör enligt orda
 
 ## Domarens moster
 
-Efter 1745 ägnade sig Swedenborg i stället åt vad han såg och hörde i andevärlden. Bara *Arcana Cœlestia* blev åtta band. Också i *Kitāb al-Rūḥ* hör döda av sig i drömmar, men de fattar sig kortare.
+Efter 1745 ägnade sig Swedenborg i stället åt vad han sade sig se och höra i andevärlden. Bara *Arcana Cœlestia* blev åtta band. Också i *Kitāb al-Rūḥ* hör döda av sig i drömmar, men de fattar sig kortare.
 
 En domare, Nūr al-Dīn ibn al-Ṣāʾigh, berättade för Ibn Qayyim om sin moster, en from kvinna som han satt hos under hennes sista sjukdom. Hon undrade vad själen ska säga till hälsning när den kommer inför Gud. Domaren fann frågan svår och tänkte efter. Till sist föreslog han de ord som muslimer säger när bönen är slut: Gud, Du är friden, och från Dig kommer friden. När hon var död såg han henne i en dröm. Hon tackade honom. Hon hade blivit så bestört att hon inte visste vad hon skulle säga, men så hade hon kommit ihåg hans ord och sagt dem.[^15]
 

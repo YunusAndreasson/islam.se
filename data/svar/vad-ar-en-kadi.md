@@ -3,7 +3,7 @@ title: "Vad är en kadi? Domaren i islamisk rätt"
 question: "Vad är en kadi (islamisk domare)?"
 description: "En kadi är en domare som dömer efter islamisk rätt. Här står vad han gjorde, vad som krävdes av honom och i vilka länder det finns kadier i dag."
 publishedAt: "2026-08-08T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är en kadi"
   - "kadi islam"
@@ -19,7 +19,7 @@ faq:
   - q: "Vilka mål dömer en kadi i?"
     a: "Förr alla slags mål: tvister om egendom, skulder och arv, äktenskap och skilsmässa samt brott. I dag har de ofta bara hand om familjerätten, i Kenya till exempel äktenskap, skilsmässa och arv."
   - q: "Kan en kvinna vara kadi?"
-    a: "Tre av de fyra rättsskolorna säger nej. Hanafiterna låter en kvinna döma i de mål där hon får vittna, alltså inte i brottmål, och historikern at-Tabari ansåg att hon kan döma i alla mål. Israel fick sin första kvinnliga kadi 2017."
+    a: "Tre av de fyra rättsskolorna säger nej. Hanafiterna låter en kvinna döma i de mål där hon får vittna, alltså inte i brottmål, och historikern at-Tabari ansåg att hon kan döma i alla mål."
   - q: "Kan en kadis dom överklagas?"
     a: "Länge gick det inte. En dom kunde bara rivas upp om den stred mot Koranen eller sunna eller mot det som alla lärda var överens om. Högre domstolar att överklaga till infördes först på 1800-talet."
   - q: "Är kadi samma sak som imam?"
@@ -67,7 +67,7 @@ essays:
   - "bergen-som-vagrade"
 ---
 
-**En kadi är en domare som dömer efter islamisk rätt.** Han får sitt uppdrag av den som styr landet, och båda parter måste följa hans dom. Förr dömde kadier i nästan alla slags mål i den muslimska världen. I dag finns kadier bland annat i Saudiarabien, Kenya och Israel.
+**En kadi är en domare som dömer efter islamisk rätt.** Han får sitt uppdrag av den som styr landet, och båda parter måste följa hans dom. Förr dömde kadier i nästan alla slags mål i den muslimska världen. I dag finns kadier bland annat i Saudiarabien, Kenya och Malaysia.
 
 ## Vad betyder ordet kadi, och vad gör en kadi?
 

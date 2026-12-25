@@ -5,7 +5,7 @@ description: "Vad en moské är, vad som finns där inne, vem som får komma dit
 seoDescription: "Vad en moské är enligt Koranen och rättsskolorna, minaretens historia, och vad svensk lag säger om böneutrop, bygglov och moskéns ställning."
 blurb: "En källarlokal i Rosengård kan vara en moské. Vilka krav ställer islam på byggnaden?"
 publishedAt: "2026-08-15T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är en moské"
   - "moské betydelse ordet masjid"
@@ -115,9 +115,9 @@ Fredagsbönen måste man däremot be tillsammans. Den hålls mitt på dagen efte
 
 Kvinnor har bett i moskén ända sedan Muhammeds tid. "Förvägra inte Guds tjänarinnor Guds moskéer", sade han. En av Umar ibn al-Khattabs hustrur gick dit både i gryningen och på kvällen, fastän hon visste att Umar ogillade det. Muhammeds ord hindrade honom från att förbjuda henne.[^11]
 
-I en annan version av hadithen tillade Muhammed att hemmet är bättre för kvinnorna.[^12] Al-Nawawi menade därför att en man bör låta sin hustru gå men inte begår någon synd om han säger nej, medan Ibn Qudama läste orden som ett förbud mot att neka henne.[^13] I svenska moskéer ber kvinnorna ofta på en läktare, i ett eget rum eller bakom ett draperi, och utrymmet räcker inte alltid. I Uppsala lockade juristen Cherin Awads föreläsningar 2014 så många kvinnor att de behövde en större sal. En del män i styrelsen satte sig emot det, och konflikten hamnade i tidningarna.[^14]
+I en annan version av hadithen tillade Muhammed att hemmet är bättre för kvinnorna.[^12] Al-Nawawi menade därför att en man bör låta sin hustru gå men inte begår någon synd om han säger nej, medan Ibn Qudama läste orden som ett förbud mot att neka henne.[^13] I svenska moskéer ber kvinnorna ofta på en läktare, i ett eget rum eller bakom ett draperi, och utrymmet räcker inte alltid.
 
-De flesta svenska moskéer tar gärna emot besökare som inte är muslimer, och många visar runt skolklasser. Malik ansåg att icke-muslimer inte får komma in, men al-Shafiʿi tillät det om en muslim ger lov.[^15] Muhammed själv lät den tillfångatagne stamhövdingen Thumama, som ännu inte var muslim, vistas i moskén i tre dagar.[^16] [Moskén i Mecka](/fordjupning/kaba/) är bara öppen för muslimer.
+De flesta svenska moskéer tar gärna emot besökare som inte är muslimer, och många visar runt skolklasser. Malik ansåg att icke-muslimer inte får komma in, men al-Shafiʿi tillät det om en muslim ger lov.[^15] Muhammed själv höll den tillfångatagne stamhövdingen Thumama, som ännu inte var muslim, bunden vid en pelare i moskén i tre dagar och lät honom sedan gå.[^16] [Moskén i Mecka](/fordjupning/kaba/) är bara öppen för muslimer.
 
 ## Muhammeds moské
 
@@ -141,7 +141,7 @@ De första som fick lov att hålla [muslimsk gudstjänst i Sverige](/fordjupning
 
 Det dröjde till 1959 innan landet fick sin första källarmoské. Konvertiten Björn Ismail Ericsson öppnade den en halv trappa ned i Kärrtorp i södra Stockholm och kallade den Muslim Club. På fredagarna kom 25–30 personer, som turades om att vara imam. Ändå kunde Svenska Dagbladet 1974 skriva om "Sveriges första moské", och då gällde det en lokal i Alviks kommunalhus.[^25]
 
-Den första byggnaden som ritades som moské stod klar i Göteborg 1976. Den tillhör ahmadiyya, en rörelse som tror på en profet efter Muhammed och därför inte räknas som muslimsk av de flesta muslimer. Malmö moské invigdes den 20 april 1984,[^26] och året därpå fick Trollhättan en moské, som brändes ned av tre tonåringar 1993 och byggdes upp igen.[^27] Senare har moskéer byggts i bland annat Uppsala, Stockholm och Fittja.[^28] Den i Stockholm, vid Medborgarplatsen, är en gammal elstation av arkitekten Ferdinand Boberg. När församlingen köpte huset på 1990-talet hade det stått tomt i fem år. Ena långväggen vetter av en slump mot Mecka, och det gjorde ombyggnaden lättare.[^29]
+Den första byggnaden som ritades som moské stod klar i Göteborg 1976. Den tillhör ahmadiyya, en rörelse som tror på en profet efter Muhammed och därför enligt de lärda inte hör till islam. Malmö moské invigdes den 20 april 1984,[^26] och året därpå fick Trollhättan en moské, som brändes ned av tre tonåringar 1993 och byggdes upp igen.[^27] Senare har moskéer byggts i bland annat Uppsala, Stockholm och Fittja.[^28] Den i Stockholm, vid Medborgarplatsen, är en gammal elstation av arkitekten Ferdinand Boberg. När församlingen köpte huset på 1990-talet hade det stått tomt i fem år. Ena långväggen vetter av en slump mot Mecka, och det gjorde ombyggnaden lättare.[^29]
 
 Något register över svenska moskéer finns inte. Sveriges Radio uppskattade 2005 antalet källarmoskéer till omkring 120. År 2024 hörde 235 församlingar till de muslimska samfund som får statsbidrag.[^30] Diagrammet visar de böneplatser som islam.se har kunnat hitta.
 
@@ -218,7 +218,6 @@ Församlingar kan söka statsbidrag för att skydda sig. Hösten 2023 föreslog 
 [^11]: Sahih al-Bukhari nr 900, från Ibn Umar.
 [^12]: Sunan Abi Dawud nr 567, från Ibn Umar.
 [^13]: al-Nawawi, al-Majmuʿ 4:171; Ibn Qudama, al-Mughni 7:295.
-[^14]: Sorgenfrei, kapitel 11.
 [^15]: al-Nawawi, al-Minhaj sharh Sahih Muslim 12:87.
 [^16]: Sahih al-Bukhari nr 462 och 4372, från Abu Hurayra.
 [^17]: Sahih al-Bukhari nr 3906.

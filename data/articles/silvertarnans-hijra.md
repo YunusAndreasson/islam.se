@@ -1,7 +1,7 @@
 ---
 title: "Silvertärnans hijra"
 publishedAt: "2026-03-17T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1024
 qualityScore: 8.9
 description: "Silvertärnan flyger från Grönland till Antarktis och hem igen, men mitt på Atlanten stannar den i nästan en månad och äter. Om att lita till Gud, och om vad man behöver packa."
@@ -37,7 +37,7 @@ Det motsatta misstaget är svårare att upptäcka, eftersom det ser ut som ordni
 
 Vattnet var det inget fel på. Men de flesta som tror att de litar till Gud vilar i själva verket i det som de vet att de har, skriver Ibn Qayyim, och det märks den dag förrådet tar slut. Då kommer oron.[^8]
 
-Den som bor i Sverige har mer än en källa att lita till. Det finns sjukpenning, bostadsbidrag och hemförsäkring, och det är gott att en familj inte behöver gå från huset för att någon blir sjuk. Tillit till Gud hör inte bättre hemma hos den som saknar allt detta. Al-Dārānīs fråga går ändå att ställa om sjukpenningen lika väl som om källan.
+Den som bor i Sverige har mer än en källa att lita till. Det finns lön, sparpengar och sjukpenning, och det är gott att en familj inte behöver gå från huset för att någon blir sjuk. Tillit till Gud hör inte bättre hemma hos den som saknar allt detta. Al-Dārānīs fråga går ändå att ställa om sjukpenningen lika väl som om källan.
 
 ## Såningsmannen
 

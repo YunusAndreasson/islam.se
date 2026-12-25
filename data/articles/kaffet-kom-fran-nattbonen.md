@@ -1,7 +1,7 @@
 ---
 title: "425 gram kaffe till Göteborg"
 publishedAt: "2026-10-25T16:07:18.502Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1707
 qualityScore: 8.6
 description: "En sjuk mufti i Aden prövade kaffe och märkte att det höll honom vaken. Nattvakan fick en dryck, hantverkarna tog efter, och 1685 kom ett skålpund till Göteborg."
@@ -29,7 +29,7 @@ Till och med namnet förklarades med natten. *Qahwa* hade i arabiskan betytt vin
 
 ## Den röda lerkrukan
 
-Kring år 1500 började man dricka kaffe i Kairo, och det skedde inne i al-Azharmoskén. Jemeniterna hade en egen del av byggnaden. Där samlades de frommaste bland dem natten till måndag och natten till fredag, med kaffet i en stor kruka av röd lera. Deras ledare öste upp med en liten skål och lät den gå runt från höger, medan de sade att det inte finns någon gud utom Gud, den sanne Konungen. Andra som var där fick också. Ibn ʿAbd al-Ghaffār satt med många gånger. De vakade ända till morgonbönen, skriver han, och bad den tillsammans med de övriga i moskén utan att känna sig trötta.[^7] Några år senare drog en ämbetsman i Mecka [drycken inför rätta](/kaffet-infor-ratta/).
+Kring år 1500 började man dricka kaffe i Kairo, och det skedde inne i al-Azharmoskén. Jemeniterna hade en egen del av byggnaden. Där samlades en krets av dem natten till måndag och natten till fredag, med kaffet i en stor kruka av röd lera. Deras ledare öste upp med en liten skål och lät den gå runt från höger. Andra som var där fick också. Ibn ʿAbd al-Ghaffār satt med många gånger. De vakade ända till morgonbönen, skriver han, och bad den tillsammans med de övriga i moskén utan att känna sig trötta.[^7] Några år senare drog en ämbetsman i Mecka [drycken inför rätta](/kaffet-infor-ratta/).
 
 För al-Jazīrī var kaffet bara ett av flera sätt att hålla sig vaken. Den som vill vaka kan också äta lite, sova middag och låta bli att slita ut sig på dagen. Av överdomaren i Mecka hade han lärt sig att dricka kallt vatten före kaffet, så att det inte störde sömnen för mycket efteråt.[^8]
 

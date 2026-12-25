@@ -1,10 +1,10 @@
 ---
 title: "Det tungan inte når"
 publishedAt: "2026-02-08T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1078
 qualityScore: 8.7
-description: "I Koranens berättelse om Josef gråter Jakob sig blind av saknad, fast han har lovat att visa tålamod. Får den som förtröstar på Gud klaga, och i så fall för vem?"
+description: "I Koranens berättelse om Josef gråter Jakob sig blind av saknad och visar ändå tålamod. Får den som förtröstar på Gud klaga, och i så fall för vem?"
 category: "Själen"
 imageAlt: "En man med skägg sitter ensam i sin parkerade bil en regnig kväll. Ögonen är blanka, han talar högt och har ena handen på ratten."
 imageCaption: "Ingen annan sitter i bilen."
@@ -33,7 +33,7 @@ Ibn Qayyim har försökt dra en gräns. Den sjuke som talar med sin läkare klag
 
 Kvar blir förbudet mot att klaga över Gud inför folk. Al-Fuḍayl ibn ʿIyāḍ (d. 803) hörde en man beklaga sig för en annan och sade: "Klagar du på den som förbarmar sig över dig, inför en som inte gör det?"[^10] Och det kan man göra utan att öppna munnen. Ibn Qayyim skiljer mellan att klaga med tungan och att klaga med hela sitt sätt att vara, och han tror att det senare är värst.[^11] Man kan bita ihop i åratal och ändå gå omkring som en anklagelse.
 
-Strax efteråt citerar han Kaʿb al-Aḥbār, som tyckte att det hör till det sämsta en människa kan göra att ha det bra och klaga när någon frågar hur det är.[^11] I Sverige ljuger man oftare åt andra hållet och säger att allt är bra.
+Strax efteråt citerar han Kaʿb al-Aḥbār, som tyckte att det hör till det sämsta en människa kan göra att ha det bra och klaga när någon frågar hur det är.[^11] I Sverige är det vanligare att säga att allt är bra, även när det inte är det.
 
 ## Tre dagar
 

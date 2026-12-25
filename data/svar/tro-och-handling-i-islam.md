@@ -3,7 +3,7 @@ title: "Vad är förhållandet mellan tro och handling i islam?"
 question: "Vad är förhållandet mellan tro och handling i islam?"
 description: "De flesta lärda räknar både övertygelsen, bekännelsen och handlingarna till tron. Den kan öka och minska, men en muslim som syndar är fortfarande muslim."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "tro och handling i islam"
   - "förhållandet mellan tro och gärningar"
@@ -20,7 +20,7 @@ faq:
   - q: "Räcker det att tro i hjärtat utan att handla?"
     a: "Nej, man måste också bekänna sin tro och leva efter den. Men en muslim som syndar eller försummar sina plikter är fortfarande muslim, med svagare tro. De lärda är oeniga på en punkt, om den som helt slutar be."
   - q: "Vad menas med en medelväg mellan tro och handling?"
-    a: "Den går mellan två grupper från islams första tid. Kharijiterna sade att en muslim som begår en svår synd inte längre är muslim. Murjiiterna sade att handlingarna inte har med tron att göra. De flesta lärda säger att synden försvagar tron men att man fortfarande är muslim."
+    a: "Den går mellan två grupper från islams första tid. Kharijiterna sade att en muslim som begår en svår synd inte längre är muslim. Murjiiterna sade att handlingarna inte har med tron att göra. Medelvägen är att den som syndar fortfarande är muslim, men enligt de flesta lärda med svagare tro."
   - q: "Vilken är trons högsta och lägsta gren?"
     a: "Den högsta är att bekänna att ingen gud finns utom Gud, lā ilāha illā-llāh. Den lägsta är att ta bort något skadligt från vägen (Sahīh Muslim 35)."
 sources:
@@ -83,7 +83,7 @@ Abu Hanifa såg annorlunda på saken. Han räknade bara övertygelsen och bekän
 
 Under islams första århundrade uppstod två grupper som svarade olika på vad en synd gör med tron. Kharijiterna ansåg att en muslim som begår en svår synd inte längre är muslim. De förklarade till och med kalifen ʿAli för otrogen, och år 661 mördades han av en av dem. Murjiiterna sade tvärtom att handlingarna inte har med tron att göra, och de som gick längst menade att synder inte skadar den som tror.
 
-De flesta lärda gav varken kharijiterna eller murjiiterna rätt. En tjuv eller en lögnare begår en synd som gör hans tro svagare, men han är muslim, och Gud kan både straffa och förlåta honom.
+De lärda i *ahl as-sunna* gav varken kharijiterna eller murjiiterna rätt. En tjuv eller en lögnare begår en synd som gör hans tro svagare, men han är muslim, och Gud kan både straffa och förlåta honom.
 
 ## Kan tron öka och minska?
 

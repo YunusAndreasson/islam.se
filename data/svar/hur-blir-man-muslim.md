@@ -1,9 +1,9 @@
 ---
 title: "Hur blir man muslim? Shahada steg för steg"
 question: "Hur blir man muslim?"
-description: "Du blir muslim när du uttalar trosbekännelsen och menar det du säger. Du kan göra det på egen hand utan vittnen."
+description: "Man blir muslim genom att uttala trosbekännelsen och mena den. Det går att göra på egen hand, utan vittnen. Här står hur det går till och vad som kommer sedan."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "hur blir man muslim"
   - "konvertera till islam"
@@ -90,4 +90,4 @@ En annan nybliven muslim, Hakim ibn Hizam, undrade över det goda han hade gjort
 
 Ingen vet säkert, eftersom Sverige inte för statistik över vad folk tror på. På 1990-talet uppskattade forskaren Åke Sander antalet till två till tre tusen, medan muslimska ledare talade om upp till fem eller sex tusen. Nyare siffror som går att lita på saknas.
 
-Johan Hjulhammar, som hade varit kommendant i holländarnas Batavia, det nuvarande Jakarta, blev muslim i det osmanska riket redan i slutet av 1600-talet. Konstnären Ivan Aguéli från Sala bytte tro i Egypten 1897, och Mohammed Knut Bernström, som har översatt Koranen till svenska, var diplomat innan han blev muslim.
+Johan Hjulhammar, som hade varit kommendant i holländarnas Batavia, det nuvarande Jakarta, blev muslim i det osmanska riket redan i slutet av 1600-talet. Mohammed Knut Bernström, som har översatt Koranen till svenska, var diplomat innan han blev muslim.

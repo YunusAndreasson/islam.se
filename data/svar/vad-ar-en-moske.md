@@ -3,7 +3,7 @@ title: "Vad är en moské? Böneplats och samlingspunkt"
 question: "Vad är en moské?"
 description: "En moské kan ha kupol och minaret eller ligga i en källare. Vad som finns där inne, vad den används till och vem som får komma dit."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är en moské"
   - "moské betydelse"
@@ -76,7 +76,7 @@ Framför allt till de fem dagliga bönerna. Man får be hemma, men att be tillsa
 > TROENDE! När böneutroparen kallar till fredagsbönen, lämna då handel och köpenskap och skynda er dit där Guds namn åkallas; detta är för er det bästa – om ni [bara] visste!
 > — Koranen 62:9
 
-I moskén får man också läsa Koranen, studera eller bara sitta en stund. Muhammed tog emot besökare i sin moské och tittade på när några abessinier visade en dans med spjut. En sårad man fick ligga i ett tält där inne, så att Muhammed lätt kunde se till honom (Sahīh al-Bukhārī 454 och 463). Många svenska moskéer ordnar läxhjälp, middagar i ramadan och vigslar.
+I moskén får man också läsa Koranen, studera eller bara sitta en stund. Muhammed tog emot besökare i sin moské och tittade på när några abessinier övade vapenlek med sina spjut. En sårad man fick ligga i ett tält där inne, så att Muhammed lätt kunde se till honom (Sahīh al-Bukhārī 454 och 463). Många svenska moskéer ordnar läxhjälp, middagar i ramadan och vigslar.
 
 ## Hur ser en moské ut?
 

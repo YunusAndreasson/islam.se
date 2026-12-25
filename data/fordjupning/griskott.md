@@ -85,8 +85,6 @@ sources:
     url: "https://www.kungsbackaposten.se/asikt/nu-avskaffar-vi-religiost-motiverad-specialkost-i-kungsbacka.80616d6f-eca0-4797-a368-8ac10653afce"
   - name: "Sebastian Lindberg (V): Förbud mot religiöst motiverad specialkost (januari 2026)"
     url: "https://kungsbacka.vansterpartiet.se/2026/01/30/debatt-forbud-mot-religios-motiverad-specialkost-ar-antimuslimskt-och-antisemitiskt/"
-  - name: "Göteborgs-Posten: En majoritet får specialkost i svenska fängelser (18 augusti 2021)"
-    url: "https://www.gp.se/nyheter/sverige/en-majoritet-far-specialkost-i-svenska-fangelser.d5042974-3b98-54a8-8781-12700d4379ea"
   - name: "Jordbruksverket: Livsmedelskonsumtion av animalier, preliminära uppgifter 2025"
     url: "https://jordbruksverket.se/om-jordbruksverket/jordbruksverkets-officiella-statistik/jordbruksverkets-statistikrapporter/statistik/2026-03-19-livsmedelskonsumtion-av-animalier.-preliminara-uppgifter-2025"
   - name: "Tredje Moseboken 11:7 och Apostlagärningarna 10:9–16"
@@ -157,7 +155,7 @@ Frågan i dag är om grishud som kokas till gelatin förvandlas lika grundligt. 
 
 År 2013 undersökte Livsmedelsverket 99 köttprodukter, och i nio av dem fanns gris som inte stod på förpackningen. För det mesta handlade det om mindre än en tusendel. En [halalmärkt](/fordjupning/halal/) salami från Slovenien bestod däremot till omkring tio procent av gris, och det trodde myndigheten inte var ett misstag.[^19]
 
-Samma vår köpte journalister kebab på tio ställen i Malmö där försäljarna lovade rent nötkött. På tre av ställena fanns det gris i köttet. En grossist hade sålt köttet som halalslaktat, trots att upp till 18 procent av det var gris. "Det faller ingen skugga över dem som ätit i god tro", sade idéhistorikern Mohammad Fazlhashemi till SVT.[^20] Koranen säger om misstag, i en vers som egentligen gäller adoption, att det avgörande är "vad ni innerst inne syftar till".[^21]
+Samma vår köpte journalister kebab på tio ställen i Malmö där försäljarna lovade rent nötkött. På tre av ställena fanns det gris i köttet. En grossist hade sålt köttet som halalslaktat, trots att upp till 18 procent av det var gris. Den som åt i god tro har inte syndat.[^20] Koranen säger om misstag, i en vers som egentligen gäller adoption, att det avgörande är "vad ni innerst inne syftar till".[^21]
 
 ## När får en muslim äta gris?
 
@@ -202,19 +200,7 @@ Grundskolan måste erbjuda näringsriktiga måltider utan kostnad. Mer säger in
 
 En judisk elev i Stockholmsområdet fick däremot rätt samma år. Den vegetariska maten på skolan var inte tillagad enligt de judiska matreglerna, så eleven kunde inte äta den heller och fick ta med sig mat hemifrån. Skolan betalade ersättning och lovade koschermat.[^38]
 
-I Kungsbacka beslutade kommunfullmäktige våren 2026 att avskaffa religiöst motiverad specialkost i förskolor och skolor.[^39] Beslutet berörde få. Av ungefär 13 300 luncher om dagen hade 249 varit utan fläsk och blod.[^40] I svenska fängelser och häkten fick var fjärde intagen anpassad kost av religiösa skäl, enligt uppgifter från Kriminalvården 2021.[^41]
-
-```chart
-type: bars
-unit: procent
-caption: Andel som får specialkost av religiösa skäl.
-source: Göteborgs-Posten, 18 augusti 2021 (Kriminalvården); Sebastian Lindberg (V), januari 2026 (Kungsbacka)
-note: Siffrorna är från olika år och har räknats på olika sätt. Den ena gäller häkten och fängelser i hela landet, den andra luncherna i en kommun.
-emphasis: Skolan i Kungsbacka
-data:
-  Kriminalvården: 25
-  Skolan i Kungsbacka: 1,9
-```
+I Kungsbacka beslutade kommunfullmäktige våren 2026 att avskaffa religiöst motiverad specialkost i förskolor och skolor.[^39] Beslutet berörde få. Av ungefär 13 300 luncher om dagen hade 249 varit utan fläsk och blod.[^40]
 
 ---
 
@@ -258,4 +244,3 @@ data:
 [^38]: DO, "Skola ersätter elev som nekades koshermat", 2 februari 2024.
 [^39]: Stefan Jägnert (SD), Kungsbackaposten, 6 maj 2026.
 [^40]: Sebastian Lindberg (V), debattartikel i januari 2026.
-[^41]: Göteborgs-Posten, "En majoritet får specialkost i svenska fängelser", 18 augusti 2021.

@@ -3,6 +3,7 @@ title: "Likheter mellan islam, kristendom och judendom i tabell"
 question: "Vilka likheter finns mellan islam, kristendom och judendom?"
 description: "Gud, Abraham, Jesus, bön, fasta och högtider i de tre religionerna, sida vid sida i en tabell. Här står också vad som skiljer dem och varför de kallas abrahamitiska."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "likheter mellan islam och kristendom"
   - "likheter mellan islam kristendom och judendom"
@@ -20,7 +21,7 @@ faq:
   - q: "Vilka symboler har de tre religionerna?"
     a: "Judendomen har davidsstjärnan och den sjuarmade ljusstaken, menoran, och kristendomen har korset. Islam har ingen symbol som Koranen eller Muhammed har bestämt, men halvmånen med en stjärna används ofta."
   - q: "Firar judar och muslimer jul?"
-    a: "Nej, inte som religiös högtid, för julen är kristen och firas till minne av att Jesus föddes. Den judiska högtiden chanukka infaller i november eller december och påminner om att templet i Jerusalem invigdes på nytt. Muslimernas två högtider, Eid al-Fitr och Eid al-Adha, flyttar sig genom året eftersom de följer månen."
+    a: "Nej, julen är en kristen högtid till minne av att Jesus föddes, och enligt de fyra rättsskolorna får muslimer inte fira den. Den judiska högtiden chanukka infaller i november eller december och påminner om att templet i Jerusalem invigdes på nytt. Muslimernas två högtider, Eid al-Fitr och Eid al-Adha, flyttar sig genom året eftersom de följer månen."
 sources:
   - name: "Koranen 2:127, 4:157, 4:171, 22:78, 29:46 och 112:1"
     url: "https://quran.com/29/46?translations=48"

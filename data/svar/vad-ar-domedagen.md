@@ -3,7 +3,7 @@ title: "Vad är domedagen (den yttersta dagen) i islam?"
 question: "Vad är domedagen (den yttersta dagen) i islam?"
 description: "Bara Gud vet när domedagen kommer, men Muhammed räknade upp tecken som ska komma före den. Om tecknen, uppståndelsen, vågen och domen."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "domedagen islam"
   - "den yttersta dagen islam"
@@ -20,7 +20,7 @@ faq:
   - q: "Vad är al-mīzān, vågen på domedagen?"
     a: "Vågen där människans gärningar vägs på domedagen. Enligt Koranen 21:47 räknas till och med det som väger så lite som ett senapskorn, och ingen ska lida orätt."
   - q: "Vad händer med människan i graven enligt islam?"
-    a: "Själen lever vidare i graven fram till uppståndelsen. Där frågar två änglar, Munkar och Nakīr, den döde om hans tro, och redan då får han en föraning om hur det ska gå för honom."
+    a: "Själen lever vidare i graven fram till uppståndelsen. Där frågar två änglar, Munkar och Nakīr, den döde om hans tro. En troende får ro, men den som har förnekat Gud straffas redan i graven."
   - q: "Återvänder Jesus enligt islam?"
     a: "Ja. Muslimer tror att Jesus inte korsfästes utan togs upp till Gud. Före domedagen kommer han tillbaka, dödar Dajjāl och styr rättvist, och sedan dör han som alla andra människor."
 sources:

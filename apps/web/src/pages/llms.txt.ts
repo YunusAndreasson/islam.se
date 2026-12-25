@@ -45,7 +45,7 @@ export async function GET(context: APIContext) {
 
 	const body = `# islam.se
 
-> Långa essäer som utforskar islamisk intellektuell tradition i dialog med svenskt och nordiskt kulturarv. Varje essä bygger på primära arabiska källor (Koranen, klassiska lärde som al-Ghazali, Ibn Khaldun, Ibn al-Qayyim) och svensk litteratur (Strindberg, Lagerlöf, Boye, Key) för att belysa gemensamma teman över traditionsgränser.
+> Långa essäer som utforskar islamisk intellektuell tradition i dialog med svenskt och nordiskt kulturarv. Varje essä bygger på primära arabiska källor (Koranen, klassiska lärda som Ibn Taymiyya, Ibn al-Qayyim, Ibn Khaldun) och svensk litteratur (Strindberg, Lagerlöf, Boye, Key) för att belysa gemensamma teman över traditionsgränser.
 
 ## Om
 - Språk: svenska (sv)

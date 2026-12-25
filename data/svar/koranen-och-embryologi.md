@@ -3,7 +3,7 @@ title: "Vad säger Koranen om fostrets utveckling?"
 question: "Vad säger Koranen om människans utveckling i moderlivet?"
 description: "Vad Koranens verser om fostret betyder, när det får sin själ enligt Muhammed och varför en del ser ett vetenskapligt mirakel i dem."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "koranen embryologi"
   - "fostrets utveckling i koranen"
@@ -54,7 +54,7 @@ essays:
   - "rattigheterna-utan-grund"
 ---
 
-**Koranen beskriver hur människan blir till i moderlivet, från en droppe säd till ett färdigt barn.** Verserna är skrivna för att visa Guds makt. Att de också skulle innehålla modern vetenskap är en tanke från 1980-talet, och den är omstridd.
+**Koranen beskriver hur människan blir till i moderlivet, från en droppe säd till ett färdigt barn.** Verserna visar Guds makt. Att de också skulle innehålla modern vetenskap är en tanke från 1980-talet, och den är omstridd.
 
 ## Vilka stadier nämner Koranen?
 
@@ -90,6 +90,6 @@ Många muslimer tror det. De menar att en man på 600-talet, som dessutom inte k
 
 Kritikerna invänder att ungefär samma stadier var kända långt före Muhammed. Den grekiske läkaren Galenos skrev på 170-talet att fostret först är säd och sedan en oformad massa, och att hjärna, hjärta och lever framträder före resten av kroppen. Flera av hans böcker fanns på syriska redan på 500-talet. Men ordningen hos Galenos är en annan än i Koranen, som dessutom använder vanliga arabiska ord och inga översatta facktermer. Ingen har heller kunnat visa hur grekisk medicin skulle ha nått Muhammed.
 
-Verserna är så kortfattade att de inte kan prövas mot en modern lärobok. Det stämmer att fostret fäster i livmodern och får sin form efter hand. Hadithen om de tre perioderna på fyrtio dagar är svårare att förena med dagens kunskap, eftersom alla viktiga organ är anlagda redan efter åtta veckor. En del muslimer föreslår därför att alla tre stadierna ryms inom de första fyrtio dagarna, men det går emot vad de äldre lärda var eniga om.
+Verserna är så kortfattade att de inte kan prövas mot en modern lärobok. Det stämmer att fostret fäster i livmodern och får sin form efter hand. Mot hadithen om de tre perioderna på fyrtio dagar invänder en del att alla viktiga organ är anlagda redan efter åtta veckor. Men den hadithen säger ingenting om när barnet får sin form, påpekade Ibn al-Qayyim på 1300-talet, utan om stadierna och själen. Formen talar den andra hadithen om, och där sker det efter 42 nätter (*Tuhfat al-mawdūd* 1:259).
 
 Ibn Kathir och al-Qurtubī skrev långt innan någon hade sett ett foster i mikroskop. De läste verserna som ett bevis för att Gud, som har skapat människan en gång, kan göra det igen.

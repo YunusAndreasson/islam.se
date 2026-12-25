@@ -1,7 +1,7 @@
 ---
 title: "Kan man vara norrlänning och pianist?"
 publishedAt: "2026-08-05T21:42:45.394Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1517
 qualityScore: 8.6
 description: "År 1858 landsförvisades sex kvinnor för att de hade blivit katoliker. Hundra år senare sökte en rödhårig svensk upp landets första muslimska förening och möttes av samma fråga från andra hållet."
@@ -72,11 +72,11 @@ data:
   Egypten: 11108
 ```
 
-Yezidier från Irak och ateister från Iran flydde just därför att de inte var muslimer. I Sverige kan de bli räknade som muslimer i alla fall.[^11] När forskare vid Södertörns högskola och Uppsala universitet lät svenskar skriva ned vad de tänkte på vid olika ord, beskrevs "kristen" och "sekulär" ofta som något en person har tagit ställning till, medan "muslim" oftare uppfattades som en grupp man tillhör. Samma undersökning visade att svenskar från muslimska familjer hade svagare band till islam än svenskar från kristna familjer hade till kristendomen.[^12]
+Yezidier från Irak och ateister från Iran är inte muslimer. I Sverige kan de bli räknade som muslimer i alla fall.[^11] När forskare vid Södertörns högskola och Uppsala universitet lät svenskar skriva ned vad de tänkte på vid olika ord, beskrevs "kristen" och "sekulär" ofta som något en person har tagit ställning till, medan "muslim" oftare uppfattades som en grupp man tillhör. Samma undersökning visade att svenskar från muslimska familjer hade svagare band till islam än svenskar från kristna familjer hade till kristendomen.[^12]
 
 ## Helsvensk och rödhårig
 
-I mitten av 1950-talet sökte en man som hette Gunnar Eriksson upp föreningen i Stockholm och ville bli muslim. Didar Samaletdin, dotter till ordföranden Ali Zakerov, minns vad som sades: "Han är ju helsvensk och rödhårig, kan han bli muslim?" Medan medlemmarna diskuterade saken tröttnade Eriksson och gick till ahmadiyya, som de andra betraktade som en sekt. Då blev Samaletdins far "väldigt arg", berättar hon, för föreningen hade begått "en stor synd" när den inte tog emot någon som ville konvertera. Osman Soukkans son, som också träffade Eriksson, minns inte att föreningen skulle ha avvisat någon.[^13]
+I mitten av 1950-talet sökte en man som hette Gunnar Eriksson upp föreningen i Stockholm och ville bli muslim. Didar Samaletdin, dotter till ordföranden Ali Zakerov, minns vad som sades: "Han är ju helsvensk och rödhårig, kan han bli muslim?" Medan medlemmarna diskuterade saken tröttnade Eriksson och gick till ahmadiyya, en rörelse som tror på en profet efter Muhammed och därför enligt de lärda inte hör till islam. Då blev Samaletdins far "väldigt arg", berättar hon, för föreningen hade begått "en stor synd" när den inte tog emot någon som ville konvertera. Osman Soukkans son, som också träffade Eriksson, minns inte att föreningen skulle ha avvisat någon.[^13]
 
 Zakerov hade goda skäl att bli arg. När Mecka hade intagits lät Profeten ﷺ Bilāl stiga upp på Kabas tak och kalla till bön. Bilāl var svart och hade varit slav där. En av stadens män tackade Gud för att hans far var död och slapp se den dagen, och en annan undrade om Muhammed inte hade hittat någon annan än "den här svarta korpen" som kunde ropa ut bönen. Det var då den här versen kom, enligt Ibn ʿAbbās:[^14]
 
@@ -84,9 +84,9 @@ Zakerov hade goda skäl att bli arg. När Mecka hade intagits lät Profeten ﷺ 
 
 Folken blev kvar. Bilāl kallades abessiniern i hela sitt liv, Ṣuhayb kallades romaren och Salmān persern, och ingen begärde att de skulle lägga av namnen när de blev muslimer.
 
-Vanan att räkna upp sina anfäder satt i, också hos de främsta. Saʿd ibn Abī Waqqāṣ, en av de tio som hade fått löfte om paradiset, kom en gång i gräl med Salmān och uppmanade honom att räkna upp sina förfäder. "Jag känner ingen far i islam", svarade persern, "men jag är Salmān, islams son." Saken nådde ʿUmar, som sökte upp Saʿd och bad honom räkna upp sin egen härstamning. Saʿd bad för Guds skull att få slippa, men ʿUmar gav sig inte förrän det var gjort. Sedan påminde han om att hans egen far, al-Khaṭṭāb, hade varit den mäktigaste i Quraysh innan islam kom. "Och jag är ʿUmar, islams son, bror till Salmān, islams son."[^16]
+Vanan att räkna upp sina anfäder satt i, också hos de främsta. Saʿd ibn Abī Waqqāṣ, en av de tio som hade fått löfte om paradiset, kom enligt en berättelse med bruten kedja en gång i gräl med Salmān och uppmanade honom att räkna upp sina förfäder. "Jag känner ingen far i islam", svarade persern, "men jag är Salmān, islams son." Saken nådde ʿUmar, som sökte upp Saʿd och bad honom räkna upp sin egen härstamning. Saʿd bad för Guds skull att få slippa, men ʿUmar gav sig inte förrän det var gjort. Sedan påminde han om att hans egen far, al-Khaṭṭāb, hade varit den mäktigaste i Quraysh innan islam kom. "Och jag är ʿUmar, islams son, bror till Salmān, islams son."[^16]
 
-Osman Soukkan ledde högtidsbönerna i Medborgarhuset på Södermalm tills han fick Parkinsons sjukdom. En av dem som var med har berättat hur han läste sin predikan på turkiska från ett papper som fladdrade mellan händerna. Han dog 1975 och begravdes i Helsingfors. Sonen Türker gick i svensk skola på 1950-talet. Han och hans syster sjöng så bra att de fick sjunga psalmer, och det hade fadern inget emot, "imam som han var", har sonen berättat. Under skolans morgonböner sade pojken den muslimska trosbekännelsen tyst för sig själv. "Jag kände mig inte som invandrare förrän termen dök upp", säger han.[^17]
+Osman Soukkan ledde högtidsbönerna i Medborgarhuset på Södermalm tills han fick Parkinsons sjukdom. En av dem som var med har berättat hur han läste sin predikan på turkiska från ett papper som fladdrade mellan händerna. Han dog 1975 och begravdes i Helsingfors. Sonen Türker gick i svensk skola på 1950-talet. Under skolans morgonböner sade pojken den muslimska trosbekännelsen tyst för sig själv. "Jag kände mig inte som invandrare förrän termen dök upp", säger han.[^17]
 
 ---
 

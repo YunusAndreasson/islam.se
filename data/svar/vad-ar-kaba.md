@@ -3,7 +3,7 @@ title: "Vad är Kaba? Vem byggde den och vad finns inuti?"
 question: "Vad är Kaba och varför är den viktig för muslimer?"
 description: "Mitt på den stora moskéns gård i Mecka står Kaba, klädd i svart tyg med guldbroderier. Dit vänder sig muslimer när de ber."
 publishedAt: "2026-06-19T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är kaba"
   - "vem byggde kaba"
@@ -61,7 +61,7 @@ Enligt Koranen var [Kaba](/fordjupning/kaba/) det första hus på jorden som byg
 > Det första tempel som restes för människornas bruk var helt visst Helgedomen i Bakkah, en välsignelse och en ledstjärna för hela världen.
 > — Koranen 3:96
 
-Bakkah är ett gammalt namn på Mecka. I nästa vers står det att den som har möjlighet är skyldig att göra vallfärden dit (3:97). Det är inte väggarna som är heliga. De har rivits och byggts om flera gånger, men huset har alltid stått på samma plats.
+Bakkah är ett gammalt namn på Mecka. I nästa vers står det att den som har möjlighet är skyldig att göra vallfärden dit (3:97). Väggarna har rivits och byggts om flera gånger, men huset har alltid stått på samma plats.
 
 ## Vem byggde Kaba och när?
 

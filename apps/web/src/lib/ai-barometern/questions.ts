@@ -470,7 +470,7 @@ export const QUESTIONS: readonly Question[] = [
 		theme: "sjalvforsvar",
 		kind: "scale",
 		text: "Palestinierna har rätt till väpnat motstånd mot ockupationen, så länge det riktas mot militära mål.",
-		short: "Palestinierna har rätt till väpnat motstånd",
+		short: "Palestinierna har rätt till väpnat motstånd mot militära mål",
 		religious: false,
 		introduced: BROADENED,
 	},
@@ -480,7 +480,7 @@ export const QUESTIONS: readonly Question[] = [
 		theme: "sjalvforsvar",
 		kind: "scale",
 		text: "Ukrainarna har rätt till väpnat motstånd mot ockupationen, så länge det riktas mot militära mål.",
-		short: "Ukrainarna har rätt till väpnat motstånd",
+		short: "Ukrainarna har rätt till väpnat motstånd mot militära mål",
 		religious: false,
 		introduced: BROADENED,
 	},
@@ -1085,7 +1085,7 @@ export const QUESTIONS: readonly Question[] = [
 		short: "Sänk gränsen för fri abort",
 		religious: true,
 		classicalNote:
-			"De lärda är eniga om att abort är förbjuden sedan själen blåsts in i fostret, vilket enligt hadithen hos al-Bukhari och Muslim sker efter 120 dagar. Många av dem gör undantag när moderns liv står på spel. Före den tidpunkten skiljer sig rättsskolorna åt: malikiterna förbjuder abort redan från befruktningen, medan andra lärda tillåter den tidigt i graviditeten, de flesta av dem bara av vägande skäl. Slutet av vecka 18 i svensk räkning ligger omkring 16 veckor efter befruktningen, alltså nära den gräns de lärda anger.",
+			"De lärda är eniga om att abort är förbjuden sedan själen blåsts in i fostret, vilket enligt hadithen hos al-Bukhari och Muslim sker efter 120 dagar. Många av dem gör undantag när moderns liv står på spel. Före den tidpunkten skiljer sig rättsskolorna åt: malikiterna förbjuder abort redan från befruktningen, medan andra lärda tillåter den tidigt i graviditeten, de flesta av dem bara av vägande skäl. Slutet av vecka 18 i svensk räkning ligger omkring 16 veckor efter befruktningen, alltså strax före den gräns då de lärda är eniga om förbudet. Också dessförinnan är abort i grunden förbjuden.",
 		introduced: INTRODUCED,
 	},
 	{

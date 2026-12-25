@@ -3,7 +3,7 @@ title: "Vad säger islam om omskärelse av pojkar?"
 question: "Vad säger islam om omskärelse av pojkar?"
 description: "Är omskärelsen ett krav eller en rekommendation? De fyra rättsskolorna svarar olika. Om varifrån seden kommer, vad den har med bönen att göra och när den brukar ske."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "omskärelse islam"
   - "omskärelse av pojkar islam"
@@ -20,7 +20,7 @@ faq:
   - q: "Vid vilken ålder omskärs muslimska pojkar?"
     a: "Någon bestämd ålder finns inte. I praktiken sker det mellan födelsen och puberteten, oftast medan pojken är liten."
   - q: "Är manlig och kvinnlig omskärelse samma sak?"
-    a: "Nej. Det arabiska ordet khitān används om båda, men omskärelse av pojkar är tillåten i Sverige och hör till alla fyra rättsskolornas lära. Könsstympning av flickor är ett brott och fördöms i dag också av muslimska lärda."
+    a: "Nej. Det arabiska ordet khitān används om båda, men det är två olika ingrepp. Omskärelse av pojkar är tillåten i Sverige, och alla fyra rättsskolorna anser att pojkar ska omskäras. Könsstympning av flickor är ett brott och fördöms i dag också av muslimska lärda."
 sources:
   - name: "Koranen 16:123"
     url: "https://quran.com/16/123?translations=48"

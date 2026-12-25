@@ -3,7 +3,7 @@ title: "Tror muslimer på karma? Så ser islam på gärningar"
 question: "Tror muslimer på karma?"
 description: "Islam lär att Gud dömer varje människa för hennes gärningar på domedagen. Någon lära om karma finns inte i islam."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "tror muslimer på karma"
   - "karma i islam"
@@ -49,8 +49,6 @@ sources:
     url: "https://en.wikipedia.org/wiki/Karma"
   - name: "Buddha om avsikt och karma, Anguttara Nikaya 6.63 (Access to Insight)"
     url: "https://www.accesstoinsight.org/ptf/dhamma/sacca/sacca4/samma-ditthi/kamma.html"
-  - name: "Bhagavadgita 18:66"
-    url: "https://www.holy-bhagavad-gita.org/chapter/18/verse/66/"
   - name: "Bibeln, Galaterbrevet 6:7"
   - name: "al-ibadah.com – Domedagen och dess tecken"
     url: "https://al-ibadah.com/troslara/domedagen-och-tecknen-infor-den/"
@@ -70,7 +68,7 @@ essays:
 
 *Karma* är sanskrit och betyder "handling". Inom hinduism, buddhism, jainism och sikhism är det namnet på läran att det man gör får följder för en själv, också i kommande liv. Många hinduer tror att en odödlig själ föds på nytt i kropp efter kropp. Buddhister tror inte på någon sådan själ men menar ändå att följderna av ett liv går vidare till nästa. Till slut kan man bli fri från kretsloppet.
 
-Muslimer tror inte att människan återföds. De tror inte heller att straff och belöning kommer av sig själva, som av en naturlag. Det är Gud som dömer. På den punkten är avståndet till hinduismen ibland mindre än man kan tro. Många hinduer menar att också karma styrs av Gud.
+Muslimer tror inte att människan återföds. De tror inte heller att straff och belöning kommer av sig själva, som av en naturlag. Det är Gud som dömer. Många hinduer menar visserligen att också karma styrs av en gud.
 
 ## Hur ser islam på gärningar och deras lön?
 
@@ -79,7 +77,7 @@ Allt som en människa gör skrivs upp av änglar, och på domens dag får hon se
 > Den Dagen skall människorna stiga fram i spridda skaror för att se sina handlingar. Och den som har gjort så litet som ett stoftkorns vikt av gott skall se det, och den som har gjort så litet som ett stoftkorns vikt av ont skall se det.
 > — Koranen 99:6–8
 
-Gott och ont räknas inte lika. En god handling belönas tiofalt, medan en dålig bara får det straff den motsvarar (Koranen 6:160). Det spelar också stor roll varför man gjorde det man gjorde. "Handlingarna [bedöms] endast efter avsikterna", sade Muhammed (Sahīh al-Bukhārī 1). Där påminner islam om buddhismen, för Buddha ska ha sagt att det är avsikten som är karma.
+Gott och ont räknas inte lika. En god handling belönas tiofalt, medan en dålig bara får det straff den motsvarar (Koranen 6:160). Det spelar också stor roll varför man gjorde det man gjorde. "Handlingarna [bedöms] endast efter avsikterna", sade Muhammed (Sahīh al-Bukhārī 1). Också Buddha ska ha sagt att det är avsikten som är karma, men enligt islam är det Gud som dömer efter den.
 
 Har man gjort andra illa står man i skuld till dem. Muhammed frågade en gång sina följeslagare vem som är bankrutt. Någon utan pengar, svarade de. Nej, sade Muhammed, det är den som kommer till domens dag med sina böner, sin fasta och sina allmosor men som har förolämpat en människa, slagit en annan och tagit en tredjes pengar. Hans goda gärningar delas ut till dem, och räcker de inte får han ta över deras synder (Sahīh Muslim 2581).
 
@@ -100,8 +98,6 @@ Synder kan man bli av med, både genom ånger och genom att göra gott, och så 
 
 > I stället för deras dåliga handlingar skall Gud sätta goda handlingar, därför att Gud är ständigt förlåtande, barmhärtig [...]
 > — Koranen 25:70
-
-Också bland dem som tror på karma finns tanken på en gud som förlåter. I Bhagavadgita, en av hinduernas heliga skrifter, lovar Krishna att befria den som överlämnar sig åt honom från alla synder.
 
 ## Stämmer det inte att "som man sår får man skörda"?
 

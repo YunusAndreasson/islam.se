@@ -3,6 +3,7 @@ title: "Vad betyder Ayat al-Kursi? Tronversen på svenska"
 question: "Vad betyder Ayat al-Kursi?"
 description: "Ayat al-Kursi, tronversen, på arabiska och svenska med uttalet rad för rad. Vad versen säger om Gud, och varför många läser den innan de somnar."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "ayat al kursi svenska"
   - "ayat al kursi text"
@@ -105,7 +106,7 @@ På domens dag får ingen tala för någon annan utan Guds tillstånd, inte ens 
 
 Ordet betyder stol eller tron, och "allmakts" är Bernströms tillägg. Guds *ʿarsh*, som också brukar översättas med tron, är enligt al-Qurtubī något annat och ännu större (3:278).
 
-Ibn ʿAbbās, Muhammeds kusin, sade att *kursī* är platsen för de två fötterna. Enligt en annan uppgift förklarade han ordet som Guds kunskap (Ibn Kathīr 1:679–680). Den tidige lärde Abū ʿUbayd kallade orden om fötterna sanna men ville inte förklara dem (*Majmūʿ al-fatāwā* 5:51). Gud [liknar inget av det han har skapat](/svar/islams-gudssyn/): "Ingenting är som Han" (42:11).
+Ibn ʿAbbās, Muhammeds kusin, sade att *kursī* är platsen för de två fötterna. Enligt en annan uppgift förklarade han ordet som Guds kunskap (Ibn Kathīr 1:679–680), men den förklaringen är svag, skrev Ibn Taymiyya (*Majmūʿ al-fatāwā* 6:584). Den tidige lärde Abū ʿUbayd kallade orden om fötterna sanna men ville inte förklara dem (*Majmūʿ al-fatāwā* 5:51). Gud [liknar inget av det han har skapat](/svar/islams-gudssyn/): "Ingenting är som Han" (42:11).
 
 ## Varför är den Koranens största vers?
 

@@ -3,6 +3,7 @@ title: "Vilka är islams heliga platser? Mecka, Medina, Jerusalem"
 question: "Vilka är islams heliga platser?"
 description: "Tre moskéer står främst. Vad som finns i Mecka, Medina och Jerusalem, vad som skiljer Klippdomen från al-Aqsa och vilka platser som är stängda för icke-muslimer."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "islams heliga platser"
   - "heliga platser islam"
@@ -64,7 +65,7 @@ essays:
   - "kompassnalens-moske"
 ---
 
-**Islams tre heligaste platser är moskéerna i Mecka, Medina och Jerusalem.** I Mecka står Kaba, som muslimer i hela världen vänder sig mot när de ber. I Medina byggde Muhammed sin moské, och där finns hans grav. I Jerusalem ligger al-Aqsa, dit Gud enligt Koranen förde Muhammed en natt.
+**Islams tre heligaste platser är moskéerna i Mecka, Medina och Jerusalem.** I Mecka står Kaba, som muslimer i hela världen vänder sig mot när de ber. I Medina byggde Muhammed sin moské, där en bön är värd mer än på nästan alla andra platser. I Jerusalem ligger al-Aqsa, dit Gud enligt Koranen förde Muhammed en natt.
 
 ## Varför just Mecka, Medina och Jerusalem?
 
@@ -79,7 +80,7 @@ note: Överst står de tre moskéerna, i den ordning de flesta lärda ger dem. D
 columns: Plats | Vad som finns där | Varför den är viktig
 data:
   Mecka: Den heliga moskén med Kaba | Böneriktningen och målet för vallfärden
-  Medina: Profetens moské | Muhammed byggde den år 622, och hans grav finns där
+  Medina: Profetens moské | Muhammed byggde den år 622, och en bön där är bättre än tusen på andra platser
   Jerusalem: Moskéområdet al-Aqsa | Målet för Muhammeds nattliga resa och den första böneriktningen
   Safa och Marwa: Två höjder nära Kaba | Pilgrimerna går mellan dem till minne av Hagar
   Mina, ʿArafat och Muzdalifa: Tältstad, slätt och dal öster om Mecka | Här är pilgrimerna under vallfärdens dagar

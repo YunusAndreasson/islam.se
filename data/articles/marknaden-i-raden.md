@@ -1,7 +1,7 @@
 ---
 title: "Ska moskén tala om hur du ska rösta?"
 publishedAt: "2026-09-18T18:42:56.565Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1244
 qualityScore: 8.7
 description: "I svenska kyrkor lästes stulna hästar upp från predikstolen, medan Profeten ﷺ inte ville höra talas om en bortsprungen kamel. Efter valet i höstas gällde frågan en lista med partier vid moskéns dörr."
@@ -49,11 +49,11 @@ Allmän behöver han inte vara. Hijab, skolor, medborgarskap och folkmordet i Ga
 
 Ett parti är många saker på en gång. Vänsterpartiet, som låg i topp på Mosaiqs lista, vill inte ha några religiösa friskolor, och det var Mosaiq självt kritiskt mot.[^7] En väljare kan ställa det mot partiets hållning i Palestinafrågan, bestämma sig bakom valskärmen och sedan stå för sitt val. Säger imamen partiets namn från predikstolen har han gått i god för hela programmet, och det i allas namn.
 
-Att man bör rösta kan moskén gärna säga, och varför. Partierna kan den bjuda in en vardagskväll, när det bjuds på kaffe och vem som helst får begära ordet. Khan klagade på att moskéerna till sina debatter bara ville ha partier som redan hade mandat.[^8] Det går att ändra på till nästa val.
+Att många lärda uppmanar muslimer att rösta kan moskén gärna säga, och varför. Partierna kan den bjuda in en vardagskväll, när det bjuds på kaffe och vem som helst får begära ordet. Khan klagade på att moskéerna till sina debatter bara ville ha partier som redan hade mandat.[^8] Det går att ändra på till nästa val.
 
 ## I smädelsernas ställe
 
-Predikstolen har varit partisk förr. Under umayyaderna smädades ʿAlī ibn Abī Ṭālib, den fjärde kalifen, i fredagspredikan, uppger historikern al-Suyūṭī. När ʿUmar ibn ʿAbd al-ʿAzīz blev kalif år 717 avskaffade han bruket och skrev till sina ståthållare att de skulle göra detsamma. I smädelsernas ställe läste han en vers:
+Predikstolen har varit partisk förr. Enligt historikern al-Suyūṭī smädades ʿAlī ibn Abī Ṭālib, den fjärde kalifen, i fredagspredikan under umayyaderna. Han anger ingen källa, och hur utbrett bruket var är omtvistat. När ʿUmar ibn ʿAbd al-ʿAzīz blev kalif år 717 avskaffade han bruket och skrev till sina ståthållare att de skulle göra detsamma. I smädelsernas ställe läste han en vers:
 
 > GUD befaller att rätt och rättvisa skall råda [människor emellan och befaller dem] att göra gott och att vara givmilda mot de närmaste, och Han förbjuder alla skamlösa handlingar och allt som strider mot rimlighet och förnuft och allt som innebär en kränkning av andras rätt.[^23]
 
@@ -84,4 +84,4 @@ Al-Suyūṭī skrev på 1400-talet och tillägger att versen ännu lästes i pre
 [^21]: Ṣaḥīḥ Muslim, nr 432, från ʿAbdullāh ibn Masʿūd. Al-Nawawī förklarar uttrycket med blandning, dispyter, gräl och höjda röster, *al-Minhāj sharḥ Ṣaḥīḥ Muslim* 4:156.
 [^22]: Koranen, an-Nisāʾ 4:85.
 [^23]: Koranen, al-Nahl 16:90.
-[^24]: al-Suyūṭī, *Tārīkh al-khulafāʾ*, kapitlet om ʿUmar ibn ʿAbd al-ʿAzīz. Han anger ingen källa, och hur utbrett bruket var är omtvistat.
+[^24]: al-Suyūṭī, *Tārīkh al-khulafāʾ*, kapitlet om ʿUmar ibn ʿAbd al-ʿAzīz.

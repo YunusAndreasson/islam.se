@@ -3,6 +3,7 @@ title: "Får muslimer äta vildsvin, älg och annat vilt?"
 question: "Får muslimer äta vildsvin?"
 description: "Vildsvinet räknas som svin, men hur är det med älg, ren, hare och björn? En tabell över viltet, reglerna för jakten och vad som gäller för svenska jägares kött."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "får muslimer äta vildsvin"
   - "äter muslimer vildsvin"
@@ -111,7 +112,7 @@ Gevärskulan har de lärda varit oense om. Äldre hanafiter och shafiiter ansåg
 
 Är jägaren kristen eller jude svarar de flesta lärda ja, precis som vid [slakt](/svar/vad-ar-halalslakt/). Mālik höll inte med, men uppgifterna går isär om han förbjöd köttet eller bara avrådde från det (*al-Mughnī* 9:390; al-Qurtubī, *al-Jāmiʿ* 6:301).
 
-Måste också den kristne jägaren säga Guds namn? Ja, enligt hanafiter och hanbaliter gäller samma krav för honom som för en muslim (*al-Hidāya* 4:347; *al-Mughnī* 9:390). Shafiiter kräver det inte (*al-Majmūʿ* 9:97). Vet man inte om Guds namn nämndes är köttet tillåtet, skrev hanbaliten Ibn Qudāma om vanlig slakt (*al-Mughnī* 9:403). Vilt som en ateist har fällt är däremot förbjudet, enligt Internationella islamiska fiqhakademien. Den som får älgkött av en granne kan alltså behöva fråga vem som sköt djuret.
+Måste också den kristne jägaren säga Guds namn? Ja, enligt hanafiter och hanbaliter gäller samma krav för honom som för en muslim (*al-Hidāya* 4:347; *al-Mughnī* 9:390). Shafiiter kräver det inte (*al-Majmūʿ* 9:97). Vet man inte om Guds namn nämndes är köttet tillåtet, skrev hanbaliten Ibn Qudāma om vanlig slakt (*al-Mughnī* 9:403). Vilt som en ateist har fällt är däremot förbjudet, enligt Internationella islamiska fiqhakademien.
 
 ## Var kan man råka på vildsvinskött i Sverige?
 

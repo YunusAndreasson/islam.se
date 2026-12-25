@@ -5,7 +5,7 @@ description: "Från Abu Bakr år 632 till den siste kalifen, som fördes ut ur T
 seoDescription: "Kalifatet i Koranen, hadith och klassisk rätt, från Saqifa 632 till avskaffandet 1924 och vidare till svensk terrorlagstiftning."
 blurb: "Enligt en hadith skulle kalifatet vara i trettio år. Ändå bar härskare titeln kalif fram till 1924."
 publishedAt: "2026-08-18T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är kalifatet"
   - "kalifat betydelse islam"
@@ -25,13 +25,13 @@ faq:
   - q: "Är det en religiös plikt för muslimer att verka för ett kalifat?"
     a: "Att muslimerna har en ledare räknade de sunnitiska rättslärda som en plikt för dem gemensamt. Saknas en kalif är det enligt al-Mawardi två grupper som har ansvaret: de som är kunniga nog att utse en kalif och de som själva skulle kunna bli det. Andra begår ingen synd om det saknas en kalif."
   - q: "Kan det finnas flera kalifer samtidigt?"
-    a: "De flesta rättslärda sade nej, eftersom Muhammed varnade för det. Några, bland dem al-Qurtubi, tillät det om länderna låg så långt ifrån varandra som Spanien och östra Iran. I verkligheten fanns det på 900-talet tre kalifer samtidigt, i Bagdad, Kairo och Córdoba."
+    a: "De flesta rättslärda sade nej, eftersom Muhammed varnade för det. Några, bland dem al-Qurtubi, tillät det om länderna låg så långt ifrån varandra som Spanien och östra Iran. På 900-talet fanns det tre härskare samtidigt som kallade sig kalif, i Bagdad, Kairo och Córdoba."
   - q: "Var Islamiska statens kalifat giltigt enligt islamisk rätt?"
     a: "Nej. I september 2014 skrev 126 muslimska lärda i ett öppet brev till IS ledare att ett kalifat kräver enighet bland muslimerna och att en grupp på några tusen inte kan utse sig själv. Saudiarabiens stormufti kallade IS islams främsta fiende."
   - q: "Är det olagligt i Sverige att förespråka ett kalifat?"
     a: "Nej. Hizb ut-Tahrir, som vill återinföra kalifatet, är inte förbjudet i Sverige. Däremot är det straffbart att delta i en terroristorganisations verksamhet och att offentligt uppmana till terrorism. Svea hovrätt slog 2025 fast att det inte räcker för fällande dom att någon uttrycker sympati för organisationen."
   - q: "Vad är skillnaden mellan kalif och imam?"
-    a: "I de rättslärdas böcker kan statens ledare kallas både kalif och imam, och ämbetet kallas ofta imamat. Till vardags är en imam den som leder bönen i moskén. För shiamuslimer är imamerna Ali och de av hans ättlingar som de anser att Gud har utsett."
+    a: "I de rättslärdas böcker kan statens ledare kallas både kalif och imam, och ämbetet kallas ofta imamat. Till vardags är en imam den som leder bönen i moskén. Shiamuslimer anser att Gud har utsett Ali och en rad av hans ättlingar till imamer, men enligt ahl as-sunna utsåg Muhammed ingen efterträdare."
 sources:
   - name: "Kalifatets historia från 632 till 1924 – årtalen sammanställda ur artikelns egna uppgifter"
   - name: "Koranen 38:26 (Knut Bernströms översättning)"
@@ -63,8 +63,6 @@ sources:
     url: "https://en.wikipedia.org/wiki/Islamic_State"
   - name: "Öppet brev till al-Baghdadi, 19 september 2014 (fulltext, 126 undertecknare)"
     url: "https://web.archive.org/web/20141015132724/http://lettertobaghdadi.com/14/english-v14.pdf"
-  - name: "Samma brev på Living Islam, avsnitt 22 om kalifatet"
-    url: "https://www.livingislam.org/m/_olb/olb15_e.html"
   - name: "Al Jazeera, Islamic State is our top enemy: Saudi mufti, 19 augusti 2014"
     url: "https://www.aljazeera.com/news/2014/8/19/islamic-state-is-our-top-enemy-saudi-mufti"
   - name: "SVT Nyheter, 83 svenska IS-återvändare, 26 november 2023"
@@ -109,7 +107,7 @@ Enligt en hadith sade Muhammed att kalifatet skulle vara i trettio år och sedan
 
 ## De fyra rättledda kaliferna
 
-När Muhammed dog hade han inte utsett någon efterträdare, enligt sunnimuslimer. ([Shiamuslimer](/fordjupning/sunni-och-shia/) anser att han hade utsett sin svärson Ali.) Samma dag samlades ledande män i Medina, och efter ett häftigt möte enades de om Abu Bakr, Muhammeds närmaste vän. Dagen därpå talade han i moskén:
+När Muhammed dog hade han inte utsett någon efterträdare. ([Shiamuslimer](/fordjupning/sunni-och-shia/) anser att han hade utsett sin svärson Ali, men Ali svor själv Abu Bakr trohet.) Samma dag samlades ledande män i Medina, och efter ett häftigt möte enades de om Abu Bakr, Muhammeds närmaste vän. Dagen därpå talade han i moskén:
 
 > Jag har fått makten över er, och jag är inte den bäste av er. Gör jag rätt, så hjälp mig. Gör jag fel, så rätta mig. […] Den svage bland er är stark hos mig tills jag har skaffat honom hans rätt, och den starke bland er är svag hos mig tills jag har tagit ut rätten av honom. […] Lyd mig så länge jag lyder Gud och hans sändebud. Om jag inte lyder dem är ni inte skyldiga mig någon lydnad.[^2]
 
@@ -121,11 +119,11 @@ När Abu Bakr låg för döden utsåg han Umar. Under Umar tog muslimerna Syrien
 
 ## Kungar med kaliftitel
 
-Efter Ali tog Muʿawiya över. Han styrde från Damaskus och lät sin son Yazid bli kalif efter sig, och sedan stannade makten i släkten umayyaderna till 750. "Jag är den förste av kungarna", ska Muʿawiya själv ha sagt. Ibn Kathir, som skrev islams historia på 1300-talet, höll med och hänvisade till hadithen om de trettio åren.[^6] Ibn Khaldun, århundradets andre store historiker, räknade honom däremot till kaliferna och tvivlade på hadithen.[^7]
+Efter Ali överlät hans son Hasan makten åt Muʿawiya, en av Muhammeds följeslagare, för att få slut på striderna. Han styrde från Damaskus och lät sin son Yazid bli kalif efter sig, och sedan stannade makten i släkten umayyaderna till 750. "Jag är den förste av kungarna", ska Muʿawiya själv ha sagt. Ibn Kathir, som skrev islams historia på 1300-talet, höll med och hänvisade till hadithen om de trettio åren.[^6] Enligt Ibn Taymiyya var de lärda också eniga om att han var den bäste av muslimernas kungar. Ibn Khaldun, århundradets andre store historiker, räknade honom däremot till kaliferna och tvivlade på hadithen.[^7]
 
 En av umayyaderna brukar ändå räknas till de rättledda, Umar ibn Abd al-Aziz, som regerade 717–720. När han låg för döden fick han höra att han lämnade sina söner fattiga. Han hade inte undanhållit dem något som var deras, svarade han, men andras pengar kunde han inte ge dem. Deras arv blev enligt berättelsen mindre än tjugo silvermynt var. Den som berättade detta hade också sett en annan kalifs söner ärva 600 000 guldmynt var. Senare hade han sett en av de sönerna tigga.[^8]
 
-Från 750 var kaliferna av släkten abbasiderna, och deras huvudstad blev Bagdad. På 900-talet fanns det tre kalifer samtidigt. I Kairo satt fatimidernas shiitiske kalif. I Córdoba i Spanien tog Abd ar-Rahman III titeln när han hörde hur svaga kaliferna i Irak hade blivit.[^9] Generalerna i Irak hade då länge bestämt över sina kalifer. En poet skrev om en av dem:
+Från 750 var kaliferna av släkten abbasiderna, och deras huvudstad blev Bagdad. På 900-talet var det tre härskare samtidigt som kallade sig kalif. I Kairo satt fatimiderna, en shiitisk släkt vars anspråk de sunnitiska lärda avvisade. I Córdoba i Spanien tog Abd ar-Rahman III titeln när han hörde hur svaga kaliferna i Irak hade blivit.[^9] Generalerna i Irak hade då länge bestämt över sina kalifer. En poet skrev om en av dem:
 
 > En kalif i en bur, mellan Wasif och Bugha. Han säger vad de säger åt honom, precis som en papegoja.[^10]
 
@@ -140,7 +138,7 @@ type: bars
 unit: år
 caption: Kalifatets epoker, räknade i år.
 source: Kalifatets historia från 632 till 1924, årtalen som de anges i artikeln
-note: De rättledda kaliferna, som senare muslimer har sett som förebilder, styrde kortast tid. Osmanerna räknas här från erövringen av Kairo 1517, trots att ingen samtida källa säger att titeln då överläts till Selim I.
+note: De rättledda kaliferna, som Muhammed uppmanade muslimerna att följa, styrde kortast tid. Osmanerna räknas här från erövringen av Kairo 1517, trots att ingen samtida källa säger att titeln då överläts till Selim I.
 emphasis: De rättledda kaliferna
 data:
   Abbasiderna i Bagdad: 508
@@ -162,9 +160,9 @@ Al-Mawardi räknar upp tio plikter för kalifen. Han ska skydda gränserna så a
 
 > [Och Vi sade:] "David! Vi har gett dig makt och myndighet på jorden. Döm därför mellan människor med sanning och rättvisa och låt dig inte påverkas av känslor [för eller emot en part]; då kan du lockas att överge Guds väg. […]"[^20]
 
-En kalif som förlorar förståndet eller synen är inte längre kalif, skriver al-Mawardi. Detsamma gäller en som syndar öppet, men där höll andra inte med. Muhammed hade förbjudit uppror så länge ledaren inte visade tydlig otro.[^21] Ibn Taymiyya återger den vanligaste sunnitiska uppfattningen: muslimer reser sig inte med vapen mot en orättvis härskare, eftersom kriget gör större skada än orättvisan.[^22]
+En kalif som förlorar förståndet eller synen är inte längre kalif, skriver al-Mawardi. Detsamma gäller en som syndar öppet, men där höll andra inte med. Muhammed hade förbjudit uppror så länge ledaren inte visade öppen otro som muslimerna hade klara bevis från Gud för.[^21] Ibn Taymiyya återger den vanligaste sunnitiska uppfattningen: muslimer reser sig inte med vapen mot en orättvis härskare, eftersom kriget gör större skada än orättvisan.[^22]
 
-"Om två kalifer får trohetsed, döda då den senare av dem", säger en hadith. En del lärda förstod "döda" som "avsätta". De flesta drog slutsatsen att det bara får finnas en kalif åt gången. Al-Qurtubi, som själv kom från Spanien, gjorde undantag för områden som ligger så långt ifrån varandra som Spanien och östra Iran.[^23] När muslimerna faktiskt har flera ledare, skrev Ibn Taymiyya, ska var och en av dem upprätthålla lagen i sitt område.[^24]
+"Om två kalifer får trohetsed, döda då den senare av dem", säger en hadith. En del lärda förstod "döda" som "avsätta", och enligt al-Nawawi gäller ordet bara om han inte går att stoppa på något annat sätt. De flesta drog slutsatsen att det bara får finnas en kalif åt gången. Al-Qurtubi, som själv kom från Spanien, gjorde undantag för områden som ligger så långt ifrån varandra som Spanien och östra Iran.[^23] När muslimerna faktiskt har flera ledare, skrev Ibn Taymiyya, ska var och en av dem upprätthålla lagen i sitt område.[^24]
 
 ## Kalifatet avskaffades 1924
 
@@ -197,7 +195,7 @@ Att vilja ha ett kalifat är inte olagligt. Hizb ut-Tahrir, som grundades i Jeru
 [^3]: Ibn al-Jawzi, Sifat as-safwa 1:97. Att Abu Bakr fick sin försörjning ur de gemensamma medlen berättar Aisha i Sahih al-Bukhari nr 2070.
 [^4]: Ibn Khaldun, Muqaddima (Tarikh Ibn Khaldun 1:191).
 [^5]: Sahih al-Bukhari nr 3700.
-[^6]: Ibn Kathir, al-Bidaya wa-l-nihaya 8:144.
+[^6]: Ibn Kathir, al-Bidaya wa-l-nihaya 8:144. Ibn Taymiyya: Majmuʿ al-fatawa 4:478.
 [^7]: Tarikh Ibn Khaldun 2:188. I Muqaddima (1:368) använder han själv hadithen.
 [^8]: Ibn Taymiyya, as-Siyasa ash-sharʿiyya 1:12.
 [^9]: Ibn Kathir, al-Bidaya wa-l-nihaya 11:270.
@@ -214,7 +212,7 @@ Att vilja ha ett kalifat är inte olagligt. Hizb ut-Tahrir, som grundades i Jeru
 [^20]: Koranen, Sad 38:26. Versen är förkortad vid meningsgräns.
 [^21]: al-Mawardi, al-Ahkam as-sultaniyya 1:42–43; al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:271; Ibn Kathir, Tafsir al-Quran al-azim 1:222.
 [^22]: Ibn Taymiyya, Minhaj as-sunna 3:390–391.
-[^23]: Sahih Muslim nr 1853; al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:273.
+[^23]: Sahih Muslim nr 1853; al-Nawawi, al-Minhaj sharh Sahih Muslim 12:242; al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:273.
 [^24]: Ibn Taymiyya, Majmuʿ al-fatawa 34:175–176.
 [^25]: Abolition of the Caliphate och Abdülmecid II, engelskspråkiga Wikipedia.
 [^26]: 1926 Cairo Caliphate Conference, engelskspråkiga Wikipedia.

@@ -1,9 +1,9 @@
 ---
 title: "Vad är skillnaden mellan sunni och shia?"
 question: "Vad är skillnaden mellan sunni och shia?"
-description: "Sunniter och shiiter har olika syn på vem som hade rätt att efterträda profeten Muhammed. Båda läser samma Koran och ber mot samma Kaba."
+description: "Varför shiiterna skilde sig från ahl as-sunna efter Muhammeds död, vad de tror om sina tolv imamer och varför de lärda räknar skillnaden som en fråga om tron."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "skillnad sunni shia"
   - "sunni och shia"
@@ -15,7 +15,7 @@ faq:
   - q: "Vilka är fler, sunni eller shia?"
     a: "Sunniterna är 87–90 procent av världens muslimer och shiiterna 10–13 procent, enligt Pew Research Center. Shiiterna är i majoritet i Iran, Irak, Azerbajdzjan och Bahrain."
   - q: "Tror sunni och shia på samma Gud och samma Koran?"
-    a: "Ja, Gud, Koranen och böneriktningen mot Kaba är desamma. Shiiterna tror dessutom att Gud har utsett imamer som är utan synd och inte kan ta fel. Det gör inte sunniterna, som räknar det som en skillnad i själva tron."
+    a: "Ja, Gud, Koranen och böneriktningen mot Kaba är desamma. Shiiterna tror dessutom att Gud har utsett imamer som är utan synd och inte kan ta fel. Det gör inte sunniterna. Koranen nämner inga ofelbara imamer, och därför räknar de det som en skillnad i själva tron."
   - q: "Varför är Ali så viktig för shiamuslimer?"
     a: "Shiiterna tror att Gud utsåg Ali, profetens kusin och svärson, till Muhammeds efterträdare och att han var den förste imamen. Sunniterna vördar honom som den fjärde rättledde kalifen men anser inte att profeten hade utsett honom."
   - q: "Vad hände vid Karbala?"
@@ -27,6 +27,8 @@ sources:
     url: "https://quran.com/9/100?translations=48"
   - name: "Koranen 3:103"
     url: "https://quran.com/3/103?translations=48"
+  - name: "Sahīh al-Bukhārī 1294"
+    url: "https://sunnah.com/bukhari:1294"
   - name: "Sahīh al-Bukhārī 2004"
     url: "https://sunnah.com/bukhari:2004"
   - name: "Sahīh al-Bukhārī 3655"
@@ -39,6 +41,8 @@ sources:
     url: "https://sunnah.com/bukhari:4447"
   - name: "Sahīh al-Bukhārī 6830"
     url: "https://sunnah.com/bukhari:6830"
+  - name: "Sahīh al-Bukhārī 7219"
+    url: "https://sunnah.com/bukhari:7219"
   - name: "Sunan at-Tirmidhī 3713"
     url: "https://sunnah.com/tirmidhi:3713"
   - name: "Ibn Kathīr, al-Bidāya wa-n-nihāya 5:307 (Alis trohetsed) och 7:384–385 (Ghadīr Khumm)"
@@ -56,7 +60,7 @@ related:
   - "hur-manga-muslimer-finns-i-varlden"
 ---
 
-**Splittringen mellan sunni och shia började med frågan om vem som skulle leda muslimerna efter profeten Muhammeds död år 632.** Sunniterna anser att det var muslimernas sak att välja och att Abu Bakr var rätt val. Shiiterna anser att Gud redan hade utsett Muhammeds kusin och svärson Ali. Med tiden kom oenigheten också att gälla vem som har rätt att tolka religionen.
+**Splittringen mellan sunni och shia började med frågan om vem som skulle leda muslimerna efter profeten Muhammeds död år 632.** Shiiterna anser att Gud redan hade utsett Muhammeds kusin och svärson Ali. Sunniterna svarar att Muhammed inte utsåg någon, att det var muslimernas sak att välja och att Abu Bakr var rätt val. Med tiden kom oenigheten också att gälla vem som har rätt att tolka religionen.
 
 ## Vad är sunni och shia?
 
@@ -68,28 +72,26 @@ De flesta shiiter är tolvshiiter, och det är deras lära som beskrivs här. Mi
 
 ## Hur uppstod splittringen mellan sunni och shia?
 
-När Muhammed hade dött samlades en grupp muslimer i Medina för att välja en ledare ur sin egen krets. Abu Bakr, profetens närmaste vän, och Umar gick dit, och mötet slutade med att Abu Bakr blev *kalif*, efterträdare. Ali var inte med. Enligt profetens hustru Aisha dröjde det ett halvår innan han svor Abu Bakr trohet. Då sade Ali att han inte missunnade Abu Bakr ämbetet men att profetens släkt borde ha fått vara med och bestämma (Sahīh al-Bukhārī 4240). Ibn Kathir menar att Ali hade svurit eden redan från början och nu förnyade den.
+När Muhammed hade dött samlades en grupp muslimer i Medina för att välja en ledare ur sin egen krets. Abu Bakr, profetens närmaste vän, och Umar gick dit, och mötet slutade med att Abu Bakr blev *kalif*, efterträdare. Dagen därpå svor folket honom trohet i moskén (Sahīh al-Bukhārī 7219). Ali var inte med på mötet. Enligt profetens hustru Aisha dröjde det ett halvår innan han svor Abu Bakr trohet. Då sade Ali att han inte missunnade Abu Bakr ämbetet men att profetens släkt borde ha fått vara med och bestämma (Sahīh al-Bukhārī 4240). Ibn Kathir menar att Ali hade svurit eden redan från början och nu förnyade den.
 
-Efter Abu Bakr kom Umar och Uthman, och år 656 blev Ali den fjärde kalifen. Han mördades 661. Nitton år senare dödades hans son Husayn med sina följeslagare av kalifens trupper vid Karbala i dagens Irak. Också sunniter räknar Husayn som martyr. Men det är shiiterna som varje år samlas och sörjer honom på *ʿĀshūrāʾ*, den tionde dagen i månaden muharram. I Göteborg har de brukat gå i sorgetåg uppför Avenyn. Många sunniter fastar samma dag, eftersom Muhammed gjorde det till minne av att Gud räddade Mose och hans folk (Sahīh al-Bukhārī 2004).
+Efter Abu Bakr kom Umar och Uthman, och år 656 blev Ali den fjärde kalifen. Han mördades 661. Nitton år senare dödades hans son Husayn med sina följeslagare av kalifens trupper vid Karbala i dagens Irak. Också sunniter räknar Husayn som martyr. Shiiterna samlas varje år och sörjer honom på *ʿĀshūrāʾ*, den tionde dagen i månaden muharram. Klagoriterna avvisar sunnitiska lärda, eftersom Muhammed tog avstånd från den som slår sig för kinderna och river sönder sina kläder (Sahīh al-Bukhārī 1294). Många sunniter fastar samma dag, eftersom Muhammed gjorde det till minne av att Gud räddade Mose och hans folk (Sahīh al-Bukhārī 2004).
 
 ## Vad är den största teologiska skillnaden?
 
-Tolvshiiterna tror att Gud har utsett tolv imamer att leda muslimerna efter Muhammed. Ali var den förste, sedan kom hans söner Hasan och Husayn, och de övriga är Husayns ättlingar. Imamerna får ingen ny uppenbarelse, men de är utan synd och kan inte ta fel när de förklarar religionen. Utan en ledare som aldrig tar fel gör människor varandra orätt, menar shiitiska lärda. Den tolfte imamen försvann som barn på 800-talet. Enligt läran lever han fortfarande i det fördolda och ska komma tillbaka före domens dag.
+Tolvshiiterna tror att Gud har utsett tolv imamer att leda muslimerna efter Muhammed. Ali var den förste, sedan kom hans söner Hasan och Husayn, och de övriga är Husayns ättlingar. Imamerna får ingen ny uppenbarelse, men de är utan synd och kan inte ta fel när de förklarar religionen. Den tolfte imamen försvann som barn på 800-talet. Enligt läran lever han fortfarande i det fördolda och ska komma tillbaka före domens dag.
 
 Sunniterna menar att ingen människa efter Muhammed har varit ofelbar. Kalifen var en vald ledare som kunde göra fel. Vad religionen kräver får man veta ur Koranen, profetens *sunna* och det som de lärda är eniga om. Någon tolfte imam har enligt dem aldrig funnits, eftersom den elfte dog utan barn.
 
 Båda känner till vad Muhammed sade vid Ghadir Khumm, en vattensamling mellan Mecka och Medina, några månader före sin död: "Den som har mig till *mawlā* har Ali till *mawlā*" (Sunan at-Tirmidhī 3713). Enligt shiiterna utsåg han där sin efterträdare. Ordet kan betyda herre, och så förstår shiiterna det. Men det kan också betyda vän och beskyddare, och det är så sunniterna läser det.
 
-Synen på profetens följeslagare skiljer sig också åt. Sunniterna håller dem alla i ära, med stöd i Koranen:
+Synen på profetens följeslagare skiljer sig också åt. Tolvshiiterna anser att de tre första kaliferna tog ifrån Ali hans rätt och att många andra lät det ske. De godtar därför inte allt som följeslagarna har berättat om profeten och har egna hadithsamlingar, som de för tillbaka på imamerna. Sunniterna håller dem alla i ära, med stöd i Koranen:
 
 > Föregångsmännen, de första av dem som utvandrade och [de första] hjälparna, och de rättsinniga [människor] som följde i deras spår – Gud är nöjd med dem och de är nöjda [där de njuter] Hans [gåvor].
 > — Koranen 9:100
 
-Tolvshiiterna anser att de tre första kaliferna tog ifrån Ali hans rätt och att många andra lät det ske. De godtar därför inte allt som följeslagarna har berättat om profeten och har egna hadithsamlingar, där mycket går tillbaka på imamerna.
-
 ## Spelar skillnaden någon roll när så mycket är gemensamt?
 
-I vardagen märks likheterna mest. Koranen är densamma, och båda uttalar trosbekännelsen, ber mot Kaba, fastar i ramadan och reser till Mecka på samma vallfärd. Shiiter slår ofta ihop middagsbönen med eftermiddagsbönen och kvällsbönen med nattbönen, så att de fem bönerna bes vid tre tillfällen. När de faller ned lägger de pannan mot en liten platta av jord. Deras rättslära tillåter också tidsbegränsat äktenskap, *mutʿa*. De fyra sunnitiska rättsskolorna förbjuder det, eftersom profeten först tillät det men sedan upphävde tillåtelsen.
+Koranen är densamma, och båda uttalar trosbekännelsen, ber mot Kaba, fastar i ramadan och reser till Mecka på samma vallfärd. Shiiter slår ofta ihop middagsbönen med eftermiddagsbönen och kvällsbönen med nattbönen, så att de fem bönerna bes vid tre tillfällen. Sunniter ber varje bön på dess egen tid och slår ihop böner bara i vissa fall, till exempel på resa. När de faller ned lägger de pannan mot en liten platta av jord. Deras rättslära tillåter också tidsbegränsat äktenskap, *mutʿa*. De fyra sunnitiska rättsskolorna förbjuder det, eftersom profeten först tillät det men sedan upphävde tillåtelsen.
 
 Viktigare än sådana skillnader är för sunnitiska lärda synen på imamerna och följeslagarna. Koranen nämner inga ofelbara imamer. Ibn Taymiyya påpekar att profeten inte heller nämnde några när människor kom till honom för att bli muslimer. Koranen och berättelserna om Muhammed fördes dessutom vidare av följeslagarna. Om man inte kan lita på dem blir det osäkert vad han lärde ut. Därför räknas skillnaden som en trosfråga. När Koranen uppmanar till enighet förstås det som en uppmaning att samlas kring det som Muhammed lämnade efter sig:
 

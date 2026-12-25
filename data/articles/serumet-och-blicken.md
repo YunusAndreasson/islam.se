@@ -1,7 +1,7 @@
 ---
 title: "Kallocain: sanningen under tvång"
 publishedAt: "2026-02-14T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1277
 qualityScore: 8.7
 description: "I Karin Boyes Kallocain får en man serum i blodet och talar om att sanning måste ges frivilligt. Islam lär att inget är dolt för Gud, men förbjuder människor att spionera på varandra."
@@ -29,11 +29,11 @@ Hon berättar om barnen, länge. Det värsta om henne vet Kall redan, och ändå
 
 När polischefen Karrek först får höra vad serumet duger till går han fram och tillbaka och hör inte riktigt efter. "Vem som helst kunde dömas efter det", säger han vresigt. Så stannar han och säger det en gång till, mycket långsammare, och nu heter det *kan*.[^6] Längre fram i romanen har tidningen rubriken TANKAR KAN DÖMAS. Enligt den nya lagen är det människans sinnesart som ska undersökas och registreras, inte vad hon har gjort.[^7]
 
-Det som Karrek drömmer om tar den islamiska trosläran för givet. Inför Gud är ingenting dolt:
+Karrek drömmer om att se in i människor. Enligt den islamiska trosläran kan bara Gud det. Inför Gud är ingenting dolt:
 
 > Vare sig ni [gör] något öppet eller håller det hemligt, har Gud kännedom om allt.[^8]
 
-En läsare som kommer direkt från Boye kan undra om inte detta är romanens Världsstat en gång till, med längre räckvidd och utan behov av nålar. Att tänka på Gud som en angivare är mycket äldre än romanen. På 700-talet frågade Sufyān al-Thawrī sina åhörare om de skulle säga något ifall det bland dem fanns en som förde deras ord vidare till sultanen. Nej, svarade de. Då har ni någon här som för orden vidare, sade han.[^9] Han visste vad han talade om, för det sista året av sitt liv höll han sig gömd för kalifen. Att Gud hör var i hans mun ingen tröst utan ett skäl att tänka sig för.
+En läsare som kommer direkt från Boye kan undra om inte detta är romanens Världsstat en gång till, med längre räckvidd och utan behov av nålar. Tanken att varje ord förs vidare är mycket äldre än romanen. På 700-talet frågade Sufyān al-Thawrī sina åhörare om de skulle säga något ifall det bland dem fanns en som förde deras ord vidare till sultanen. Nej, svarade de. Då har ni någon här som för orden vidare, sade han.[^9] Han visste vad han talade om, för det sista året av sitt liv höll han sig gömd för kalifen. Att orden når Gud var i hans mun ett skäl att tänka sig för.
 
 Om Guds vetskap ger människor någon rätt att snoka i varandras liv är en annan fråga, och där går traditionen i motsatt riktning mot Karrek.
 

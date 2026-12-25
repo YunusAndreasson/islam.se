@@ -5,7 +5,7 @@ description: "Föräldralös köpman i Mecka, profet, make, domare och befälhav
 seoDescription: "Vad källorna säger om Muhammed, hur de lärda avgränsat vad hos honom som binder, och hur svensk rätt har bedömt hans praxis."
 blurb: "Hur skiljer de lärda profetens personliga vanor från det han ville att andra skulle göra?"
 publishedAt: "2026-09-04T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "profeten muhammed"
   - "muhammed"
@@ -147,7 +147,7 @@ Muhammeds föredöme kallas [*sunna*](/svar/vad-ar-sunna/). Dit räknas det han 
 
 Ändå är inte allt han gjorde en regel. En gång bjöds han på grillad ödla. Han hade redan sträckt fram handen när någon talade om vad det var, och då drog han tillbaka den. Var ödla förbjudet? frågade Khalid ibn al-Walid, som satt bredvid. "Nej", sade Muhammed, "men den finns inte där mitt folk bor, och jag känner motvilja mot den." Khalid drog till sig fatet och åt medan Muhammed såg på.[^30] De lärda skiljer därför mellan det han lärde ut och hans personliga vanor, till exempel vilken mat han tyckte om. Ingen är skyldig att ta efter vanorna.
 
-I världsliga ting kunde han ta miste. Han såg medinaborna pollinera sina palmer för hand och trodde att det var onödigt. De lät bli, och skörden blev dålig. "Ni vet bäst själva hur ni ska sköta era världsliga angelägenheter", sade han då.[^31] En gång räknade han fel i bönen. "Jag är en människa som ni och glömmer som ni glömmer", sade han efteråt och bad dem påminna honom nästa gång.[^32] Därför faller muslimer ned två extra gånger i slutet av bönen när de har räknat fel. Koranen klandrar honom också, till exempel för att han vände sig bort från en blind man som kom med en fråga medan han talade med stadens mäktiga.[^33]
+I världsliga ting kunde han ta miste. Han såg medinaborna pollinera sina palmer för hand och trodde att det var onödigt. De lät bli, och skörden blev dålig. "Ni vet bäst själva hur ni ska sköta era världsliga angelägenheter", sade han då.[^31] En gång räknade han fel i bönen. "Jag är en människa som ni och glömmer som ni glömmer", sade han efteråt och bad dem påminna honom nästa gång.[^32] Därför faller muslimer ned två extra gånger i slutet av bönen när de har räknat fel. Koranen tillrättavisar honom också, till exempel för att han vände sig bort från en blind man som kom med en fråga medan han försökte vinna en av stadens mäktiga för islam.[^33]
 
 > Säg: "Jag är bara en vanlig människa som ni. Genom uppenbarelsen vet jag att er Gud är den Ende Guden. Var och en som med hopp ser fram mot mötet med sin Herre skall [sträva efter att] leva ett gott och rättskaffens liv och att inte göra någon delaktig av den dyrkan som han ägnar sin Herre!"[^34]
 
@@ -157,7 +157,7 @@ Sunnimuslimer är överens om att han aldrig förmedlade något falskt om Gud oc
 
 Enligt Ibn Ishaq föddes Muhammed den tolfte i månaden rabi al-awwal.[^38] Den dagen firar många muslimer *mawlid*, hans födelsedag, med måltider, dikter och berättelser ur hans liv. Seden uppstod vid fatimidernas hov i Kairo, flera hundra år efter hans död, och spreds från Irbil i norra Irak i början av 1200-talet. En gäst vid festen där räknade till tio tusen höns och trettio tusen fat med sötsaker.[^39]
 
-De lärda är oense om man får fira. Al-Suyuti och Ibn Hajar al-Asqalani godtog det.[^40] Ibn Taymiyya menade att islam har två högtider och att ingen får lägga till en tredje. De första muslimerna älskade Muhammed mer än senare generationer gör, skrev han, och de firade inte hans födelsedag. Gud kan ändå belöna dem som firar för deras kärlek till profeten, men inte för att de har infört något nytt i religionen.[^41]
+De lärda är oense om man får fira. Al-Suyuti och Ibn Hajar al-Asqalani godtog det, fast Ibn Hajar medgav att seden var en nyhet.[^40] Ibn Taymiyya menade att islam har två högtider och att ingen får lägga till en tredje. De första muslimerna älskade Muhammed mer än senare generationer gör, skrev han, och de firade inte hans födelsedag. Gud kan ändå belöna dem som firar för deras kärlek till profeten, men inte för att de har infört något nytt i religionen.[^41]
 
 Muslimer avbildar i regel inte Muhammed. I Koranen finns inget uttryckligt bildförbud. Stödet för ett förbud är hadither, bland annat en där Muhammed säger att de som gör bilder får det strängaste straffet på domens dag.[^42] Al-Nawawi räknar det till de stora synderna att göra bilder av levande varelser, och de fyra rättsskolorna har hållit fast vid att bilder av profeten är otillåtna.[^43] Trots det finns han avbildad i persiska och osmanska handskrifter från 1200-talet och framåt, ofta med slöja för ansiktet.
 
@@ -165,7 +165,7 @@ Muslimer avbildar i regel inte Muhammed. I Koranen finns inget uttryckligt bildf
 
 ### Hur säkra är källorna?
 
-Den äldsta bevarade levnadsteckningen skrevs av Ibn Ishaq, som dog omkring 767, över hundra år efter händelserna. Den finns kvar i Ibn Hishams bearbetning från 800-talet. Från 800-talet är också de stora hadithsamlingarna, där varje berättelse har en lista över dem som har fört den vidare. De lärda litade mindre på levnadsteckningarna än på dessa samlingar, och Malik ibn Anas kallade Ibn Ishaq för en bedragare.[^44]
+Den äldsta bevarade levnadsteckningen skrevs av Ibn Ishaq, som dog omkring 767, över hundra år efter händelserna. Den finns kvar i Ibn Hishams bearbetning från 800-talet. Från 800-talet är också de stora hadithsamlingarna, där varje berättelse har en lista över dem som har fört den vidare. De lärda litade mindre på levnadsteckningarna än på dessa samlingar. Malik ibn Anas kallade Ibn Ishaq för en bedragare, men Ahmad ibn Hanbal ansåg att hans hadither var godtagbara.[^44]
 
 På 1970-talet försökte Patricia Crone och Michael Cook skriva islams äldsta historia enbart efter källor utanför islam. Crone tog senare avstånd från flera av slutsatserna och skrev 2008 att det inte råder något tvivel om att Muhammed har funnits.[^45] En kristen präst i Syrien, Tomas, nämner "Muhammeds araber" i en krönika från omkring 640 och daterar ett slag utanför Gaza till den 4 februari 634, mindre än två år efter hans död.[^46] På svenska finns religionshistorikern Tor Andræs biografi *Muhammed: hans liv och hans tro* från 1930.
 
@@ -173,23 +173,23 @@ På 1970-talet försökte Patricia Crone och Michael Cook skriva islams äldsta 
 
 Två av Medinas judiska stammar, Qaynuqa och Nadir, hade tvingats lämna staden efter konflikter med muslimerna. Den tredje, Qurayza, bröt enligt Ibn Ishaq sitt avtal med Muhammed medan Medina var belägrat år 627.[^47] När belägrarna hade dragit bort omringade Muhammed stammens borg, och efter tjugofem dagar gav stammen upp. Aws, en av Medinas arabiska stammar, var Qurayzas gamla bundsförvanter och bad för dem. Muhammed lät då en man ur Aws, Saʿd ibn Muʿadh, avgöra saken. Enligt en annan uppgift hade Qurayza gett upp just på villkoret att Saʿd skulle döma.[^48]
 
-Saʿd, som låg för döden av ett pilsår från belägringen, dömde männen till döden och kvinnorna och barnen till slaveri. Muhammed sade att det var Guds dom. Männen halshöggs i Medina, och en kvinna avrättades också. Pojkar som inte hade kommit i puberteten skonades.[^49] Enligt en hadith avrättades fyrahundra. Ibn Ishaq skriver sex- eller sjuhundra och tillägger att andra räknade till åtta- eller niohundra.[^50] Historikern W. N. Arafat hävdade 1976 att berättelsen inte går att lita på. Tio år senare försvarade M. J. Kister berättelsen.[^51] Muslimska lärda har i allmänhet hållit fast vid att händelsen ägde rum och sett domen som ett straff för förräderi mitt under ett krig.
+Saʿd, som låg för döden av ett pilsår från belägringen, dömde de vapenföra männen till döden och kvinnorna och barnen till slaveri. Muhammed sade att det var Guds dom. Männen halshöggs i Medina, och det gjorde också en kvinna som hade dödat en muslim genom att kasta en kvarnsten på honom. Pojkar som inte hade kommit i puberteten skonades.[^49] Enligt en hadith avrättades fyrahundra. Ibn Ishaq skriver sex- eller sjuhundra och tillägger att andra räknade till åtta- eller niohundra.[^50] Historikern W. N. Arafat hävdade 1976 att berättelsen inte går att lita på. Tio år senare försvarade M. J. Kister berättelsen.[^51] Muslimska lärda har i allmänhet hållit fast vid att händelsen ägde rum och sett domen som ett straff för förräderi mitt under ett krig.
 
 ### Aishas ålder
 
-Aisha berättar själv att hon var sex år när äktenskapet ingicks och nio när hon flyttade hem till honom och det fullbordades. Hon hade med sig sina leksaker. Uppgiften står både hos al-Bukhari och hos Muslim, i vissa versioner med sju år i stället för sex.[^52] Ibn Kathir skriver att alla är ense om den.[^53] Några sentida lärda, bland dem den syriske hadithforskaren Salah al-Din al-Idlibi, har jämfört den med andra årtal i källorna och räknat fram en ålder på mellan sjutton och nitton år. De flesta lärda avvisar det med hänvisning till hennes egna ord.[^54]
+Aisha berättar själv att hon var sex år när äktenskapet ingicks och nio när hon flyttade hem till honom och det fullbordades. Uppgiften står både hos al-Bukhari och hos Muslim, i vissa versioner med sju år i stället för sex.[^52] Ibn Kathir skriver att alla är ense om den.[^53] Några sentida lärda, bland dem den syriske hadithforskaren Salah al-Din al-Idlibi, har jämfört den med andra årtal i källorna och räknat fram en ålder på mellan sjutton och nitton år. De flesta lärda avvisar det med hänvisning till hennes egna ord.[^54]
 
 De klassiska rättsskolorna lät en far gifta bort en minderårig dotter. Mannen och flickans familj fick komma överens om när paret skulle börja leva ihop, men det fick inte skada flickan. Blev de oense måste mannen enligt Malik, Abu Hanifa och al-Shafii vänta tills hon var kroppsligt mogen. Någon bestämd ålder satte de inte. Ahmad ibn Hanbal satte gränsen vid nio år. Al-Shafii rådde fäder att vänta med att gifta bort en dotter tills hon var vuxen och kunde tillfrågas, så att hon inte blev fånge hos en man som hon inte ville ha.[^55] Muhammeds motståndare i Mecka och Medina kritiserade honom för många saker, men ingen källa säger att de tog upp detta äktenskap. Aisha levde länge efter hans död, och över två tusen hadither går tillbaka på henne.[^56] I Sverige får ingen under arton år gifta sig, och [barnäktenskap från andra länder erkänns normalt inte](/fordjupning/aktenskap/).
 
 ### Slaveri
 
-Muhammed avskaffade inte slaveriet, som fanns i hela Arabien och i länderna runt omkring. Han ägde själv slavar. Ett tiotal män frigav han, enligt den lista som Ibn al-Qayyim har gjort. Där nämns också fyra slavinnor som Muhammed levde med. En av dem var Maria, Ibrahims mor.[^57]
+Muhammed avskaffade inte slaveriet, som fanns i hela Arabien och i länderna runt omkring. Han ägde själv slavar. Många av dem frigav han. Ibn al-Qayyims lista över hans *mawālī*, ett ord som oftast betyder frigivna, tar upp knappt trettio män. Där nämns också fyra slavinnor som Muhammed levde med. En av dem var Maria, Ibrahims mor.[^57]
 
 Däremot fick slavägarna plikter, och frigivning blev en god gärning. Den som ägde en slav skulle ge honom samma mat och kläder som han själv hade, och den som slog sin slav skulle sona det med att frige honom.[^58] Koranen gör frigivning till bot för bland annat den som har dödat någon av misstag eller brutit en ed.[^59] I sura 90 kallas det goda livet "den branta vägen", och det första som nämns är att befria en människa ur slaveri.[^60]
 
 ## Muhammed i svensk rätt
 
-Sverige har ingen lag som skyddar Muhammed eller någon annan religiös gestalt mot förolämpningar. Det sista hädelsebrottet, brott mot trosfrid, avskaffades 1970.[^61] En bild eller ett uttalande kan ändå vara hets mot folkgrupp, om det uttrycker missaktning för muslimer som grupp. År 2005 publicerade danska Jyllands-Posten tolv teckningar av Muhammed, som ledde till protester i stora delar av världen. När Nerikes Allehanda 2007 publicerade Lars Vilks teckning av Muhammed som rondellhund beslutade justitiekanslern att inte väcka åtal.[^62] [Koranbränning](/fordjupning/koranen/) har däremot lett till en fällande dom för hets mot folkgrupp, mot Salwan Najem 2025.
+Sverige har ingen lag som skyddar Muhammed eller någon annan religiös gestalt mot förolämpningar. Det sista hädelsebrottet, brott mot trosfrid, avskaffades 1970.[^61] En bild eller ett uttalande kan ändå vara hets mot folkgrupp, om det uttrycker missaktning för muslimer som grupp. År 2005 publicerade danska Jyllands-Posten tolv teckningar av Muhammed, som ledde till protester i stora delar av världen. När Nerikes Allehanda 2007 publicerade en av Lars Vilks så kallade rondellhundar beslutade justitiekanslern att inte väcka åtal.[^62] [Koranbränning](/fordjupning/koranen/) har däremot lett till en fällande dom för hets mot folkgrupp, mot Salwan Najem 2025.
 
 Muhammeds eget exempel har en gång prövats indirekt i svensk domstol. En kvinna som sökte arbete som tolk avböjde av religiösa skäl att ta en man i hand, och företaget avbröt intervjun. I handskakningsdomen, AD 2018 nr 51, kom Arbetsdomstolen fram till att hon hade blivit indirekt diskriminerad och skulle få 40 000 kronor. I domen återges en sakkunnig som säger att profeten enligt vissa källor inte tog kvinnor i hand.[^63] Aisha berättar till exempel att han lät kvinnor svära honom trohet med ord och aldrig rörde en främmande kvinnas hand.[^64]
 
@@ -238,7 +238,7 @@ Muhammeds eget exempel har en gång prövats indirekt i svensk domstol. En kvinn
 [^41]: Ibn Taymiyya, Iqtida al-sirat al-mustaqim 2:123.
 [^42]: Sahih al-Bukhari nr 5950, från Ibn Masʿud.
 [^43]: al-Nawawi, al-Minhaj sharh Sahih Muslim 14:81, om levande varelser i allmänhet.
-[^44]: al-Dhahabi, Siyar aʿlam al-nubala 6:495. Ahmad ibn Hanbal, som återger omdömet, ansåg själv att Ibn Ishaqs hadither var godtagbara.
+[^44]: al-Dhahabi, Siyar aʿlam al-nubala 6:495. Omdömet återges av Ahmad ibn Hanbal.
 [^45]: Patricia Crone, "What do we actually know about Mohammed?", openDemocracy 2008. Den tidigare boken är Hagarism (1977).
 [^46]: Tomas presbytern i A. Palmer, The Seventh Century in the West-Syrian Chronicles (Liverpool University Press 1993), s. 18–19.
 [^47]: Ibn Hisham, al-Sira al-nabawiyya 2:47, 2:190 och 2:221.
@@ -251,7 +251,7 @@ Muhammeds eget exempel har en gång prövats indirekt i svensk domstol. En kvinn
 [^54]: New Lines Magazine, "Why Scholars of Islam Disagree About the Age of the Prophet Muhammad's Youngest Wife"; Yaqeen Institute, "The Age of Aisha (ra)".
 [^55]: al-Nawawi, al-Minhaj sharh Sahih Muslim 9:206.
 [^56]: al-Dhahabi, Siyar aʿlam al-nubala 3:428.
-[^57]: Ibn al-Qayyim, Zad al-maʿad 1:110–111. Uppgiften om de fyra går tillbaka på Abu Ubayda.
+[^57]: Ibn al-Qayyim, Zad al-maʿad 1:110–113. Uppgiften om de fyra går tillbaka på Abu Ubayda.
 [^58]: Sahih al-Bukhari nr 30, från Abu Dharr; Sahih Muslim nr 1657, från Ibn Umar.
 [^59]: Koranen, al-Nisa 4:92 och al-Maʾida 5:89; också al-Mujadala 58:3.
 [^60]: Koranen, al-Balad 90:12–13.

@@ -3,7 +3,7 @@ title: "Krävs fyra vittnen för en våldtäkt i islam?"
 question: "Krävs fyra vittnen för att en våldtäkt ska räknas i islam?"
 description: "Koranens regel om fyra vittnen gäller den som anklagar någon för otukt. Så dömde Muhammed och de äldre rättslärda i våldtäktsfall, och så gick det till i Pakistan."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "fyra vittnen våldtäkt islam"
   - "krävs fyra vittnen för våldtäkt"
@@ -13,7 +13,7 @@ keywords:
   - "fyra vittnen koranen"
 faq:
   - q: "Måste ett våldtäktsoffer ha fyra vittnen i islam?"
-    a: "Nej. Regeln om fyra vittnen gäller den som anklagar någon annan för otukt. En kvinna som säger att hon har blivit våldtagen behöver inte skaffa fram fyra vittnen."
+    a: "Nej. Regeln om fyra vittnen gäller den som anklagar någon annan för otukt. En kvinna som säger att hon har blivit våldtagen behöver inte skaffa fram fyra vittnen. För att förövaren skulle få det strängaste straffet krävde de flesta äldre jurister däremot ett erkännande eller fyra vittnen."
   - q: "Straffas en kvinna som blivit våldtagen?"
     a: "De lärda är eniga om att den som har blivit tvingad inte ska straffas. De var däremot oense om vad som skulle gälla när en ogift kvinna blev gravid och inte kunde visa att det hade skett med tvång."
   - q: "Hur bevisas en våldtäkt i islamisk rätt?"
@@ -78,7 +78,7 @@ På Muhammeds tid blev en kvinna överfallen och våldtagen när hon var på vä
 
 När kalifen ʿUmar dömde en slav som hade våldtagit en slavinna lät han piska och förvisa honom. Hon straffades inte, eftersom hon hade blivit tvingad (Sahīh al-Bukhārī 6949).
 
-Det fanns också äldre jurister som inte litade på kvinnans ord. Mālik ansåg att en ogift kvinna som blev gravid och sade att hon hade blivit våldtagen skulle straffas för otukt, om inget tydde på att hon hade tvingats, till exempel att hon hade ropat på hjälp eller kommit hem blödande. Abū Hanīfa och ash-Shāfiʿī ansåg att hon inte skulle straffas. Ibn Qudāma höll med dem och hänvisade till att ʿUmar släppte en gravid kvinna som sade att hon hade blivit tvingad (*al-Mughnī* 9:79–80).
+Mālik ansåg däremot att en ogift kvinna som blev gravid och sade att hon hade blivit våldtagen skulle straffas för otukt, om inget tydde på att hon hade tvingats, till exempel att hon hade ropat på hjälp eller kommit hem blödande. Abū Hanīfa och ash-Shāfiʿī ansåg att hon inte skulle straffas. Ibn Qudāma höll med dem och hänvisade till att ʿUmar släppte en gravid kvinna som sade att hon hade blivit tvingad (*al-Mughnī* 9:79–80).
 
 ## Hur bevisas en våldtäkt då?
 

@@ -1,7 +1,7 @@
 ---
 title: "Längtan heter ångest"
 publishedAt: "2025-09-11T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 936
 qualityScore: 8.6
 description: "På en död gör inget sår ont, citerade Ibn Qayyim al-Jawziyya när han skrev om hjärtats sjukdomar. Så länge det värker finns det något kvar att rädda."
@@ -25,7 +25,7 @@ Därför får de störande tankarna en annan ställning hos Ibn Qayyim än den m
 
 > mot det onda som den förrädiske frestaren viskar i människornas hjärtan.[^3]
 
-Skydd behövs, men viskningarna berättar också något. En läkare frågar var det gör ont. Var viskningarna sätter in visar vilka begär som ligger närmast ytan och var bandet till Gud har blivit svagt. Att den troende mår illa av dem är det bästa tecknet i hela undersökningen, för då kan hjärtat fortfarande skilja på friskt och sjukt.[^4]
+Skydd behövs, men viskningarna berättar också något. En läkare frågar var det gör ont. Var viskningarna sätter in kan visa vilka begär som ligger närmast ytan och var bandet till Gud har blivit svagt. Att den troende mår illa av dem är det bästa tecknet i hela undersökningen, för då kan hjärtat fortfarande skilja på friskt och sjukt.[^4]
 
 ## Trånghet i bröstet
 
@@ -37,7 +37,7 @@ Ibn Taymiyya (1263–1328), som var Ibn Qayyims lärare, talar om hjärtat näst
 
 Värre är det med hycklarna i Koranens andra sura. Deras "hjärtan är sjuka av tvivel och Gud låter det onda förvärras".[^6] De har inte ont någonstans. När någon förebrår dem att de stör ordningen svarar de att de bara vill förbättra den.
 
-Något liknande har neurologen Antonio Damasio iakttagit hos patienter som efter en hjärnskada inte längre kunde känna obehag. Intellektet var oskadat, men de klarade inte av att fatta vardagliga beslut.[^7]
+Att obehag fyller en uppgift har neurologen Antonio Damasio sett hos patienter som efter en hjärnskada inte längre kunde känna det. Intellektet var oskadat, men de klarade inte av att fatta vardagliga beslut.[^7]
 
 ## När rädslan går för långt
 
@@ -49,7 +49,7 @@ Femhundra år senare skrev Søren Kierkegaard i *Begreppet ångest* (1844): "Den
 
 ## Koppar
 
-Vad man gör åt ångesten säger Ibn Qayyim i *al-Wābil al-Ṣayyib*: "Hjärtat rostar som koppar och silver rostar, och dess polering är *dhikr*."[^11] Under beläggningen är metallen oskadd, och åminnelsen av Gud får den att blänka igen. Men det krävs en hand som gnider, och den måste börja om, eftersom koppar mörknar av sig själv när ingen rör den.
+Vad man gör åt den sortens ångest säger Ibn Qayyim i *al-Wābil al-Ṣayyib*: "Hjärtat rostar som koppar och silver rostar, och dess polering är *dhikr*."[^11] Under beläggningen är metallen oskadd, och åminnelsen av Gud får den att blänka igen. Men det krävs en hand som gnider, och den måste börja om, eftersom koppar mörknar av sig själv när ingen rör den.
 
 Målet är inte att vara känslolös. "Hjärtana är Guds kärl på Hans jord, och de käraste för Honom är de mjukaste, starkaste och klaraste", lyder ett gammalt ord som han gärna citerar.[^12] Mjukast står först. Koranen säger att Gud "har fyllt de troendes hjärtan med lugn och tillförsikt, så att deras tro skall växa sig allt starkare".[^13] Arabiskans ord för lugnet är *sakīnah*, och det sändes ned till människor som befann sig mitt i en prövning.
 

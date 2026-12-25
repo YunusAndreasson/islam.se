@@ -1,9 +1,9 @@
 ---
 title: "Varför dricker muslimer inte alkohol?"
 question: "Varför dricker muslimer inte alkohol?"
-description: "Nej. Koranen förbjöd rusdrycker i tre steg, och förbudet gäller också att sälja och servera dem. Här står vad som gäller för alkoholfri öl och parfym."
+description: "Koranen förbjöd rusdrycker i tre steg, och förbudet gäller också att sälja och servera dem. Här står vad som gäller för alkoholfri öl och parfym."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "varför dricker muslimer inte alkohol"
   - "är alkohol haram i islam"

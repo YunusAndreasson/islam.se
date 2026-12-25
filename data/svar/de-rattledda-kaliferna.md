@@ -3,7 +3,7 @@ title: "Vilka var de fyra rättledda kaliferna?"
 question: "Vilka var de fyra rättledda kaliferna?"
 description: "Abu Bakr, Umar, Uthman och Ali ledde muslimerna i tur och ordning efter Muhammeds död. Här är vad de gjorde, hur de dog och varför just de kallas rättledda."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "de fyra rättledda kaliferna"
   - "al-khulafa ar-rashidun"
@@ -73,7 +73,7 @@ Uttrycket "rättledda" kommer från Muhammed. Han förutsade att muslimerna skul
 
 - **Abu Bakr (632–634)** var Muhammeds närmaste vän. Han förde krig mot arabiska stammar som lämnade islam eller vägrade betala allmosan *zakat*. När många av dem som kunde Koranen utantill hade stupat lät han samla hela texten i skrift. Han dog av sjukdom.
 - **Umar ibn al-Khattab (634–644)** utsågs av Abu Bakr. De flesta erövringarna gjordes under Umar, som också införde den islamiska tideräkningen. En slav knivhögg honom under morgonbönen.
-- **Uthman ibn Affan (644–656)** valdes av sex män som Umar hade utsett. Han lät ta fram en enhetlig text av Koranen, den som muslimer läser än i dag, och skickade avskrifter till olika delar av riket. Upprorsmän dödade honom i hans hem.
+- **Uthman ibn Affan (644–656)** valdes av sex män som Umar hade utsett. Han lät skriva av den samling av Koranen som Abu Bakr hade låtit göra och skickade likadana avskrifter till olika delar av riket. Det är den texten som muslimer läser än i dag. Upprorsmän dödade honom i hans hem.
 - **Ali ibn Abi Talib (656–661)** var Muhammeds kusin och gift med hans dotter Fatima. Under hela hans tid som kalif pågick inbördeskriget efter mordet på Uthman. Ali mördades av en kharijit, en av dem som hade lämnat Alis läger i protest.
 
 ```chart
@@ -93,12 +93,12 @@ data:
 
 Tre av kaliferna rangordnades redan medan Muhammed levde. "Vi brukade under profetens livstid räkna Abu Bakr som den främste, därefter Umar och därefter Uthman", berättade Umars son ʿAbdullah (Sahīh al-Bukhārī 3655). När Muhammed låg sjuk för sista gången lät han Abu Bakr leda bönen i sitt ställe. Han sade också till Aisha, Abu Bakrs dotter, att Gud och de troende inte skulle godta någon annan ledare än hennes far (Sahīh Muslim 2387).
 
-Ali själv satte Abu Bakr främst och Umar därefter (Sahīh al-Bukhārī 3671). De lärda har däremot haft olika åsikter om Uthman och Ali. Abu Hanifa ska ha satt Ali före Uthman, men de flesta lärda gör tvärtom.
+Ali själv satte Abu Bakr främst och Umar därefter (Sahīh al-Bukhārī 3671). Om Uthman och Ali fanns det tidigt olika åsikter, och en sådan har tillskrivits Abu Hanifa. Men hans kända hållning är att Uthman kommer före Ali, och så rangordnar *ahl as-sunna* dem.
 
 ## Varför ser shiamuslimer annorlunda på kaliferna?
 
 [Shiamuslimer](/fordjupning/sunni-och-shia/) anser att Muhammed redan hade utsett Ali. Några månader före sin död stannade Muhammed vid vattensamlingen Ghadir Khumm och sade: "Den som har mig till *mawlā* har Ali till *mawlā*" (Jāmiʿ at-Tirmidhī 3713). Shiiterna förstår *mawlā* som herre och anser att de tre första kaliferna tog Alis plats.
 
-Men *mawlā* betyder också vän och beskyddare, och så förstår sunnimuslimer det. Enligt sunnitiska hadithkännare finns det ingen säker hadith där Muhammed utser Ali till efterträdare. När Muhammed låg för döden föreslog en släkting att de skulle gå in och fråga vem som skulle leda muslimerna. Ali sade nej (Sahīh al-Bukhārī 4447). Sunnimuslimer påpekar att han inte hade behövt fråga om han redan hade varit utsedd. Ali svor också Abu Bakr trohet, enligt Aisha efter ett halvår (Sahīh al-Bukhārī 4240).
+Men *mawlā* betyder också vän och beskyddare, och så förstår sunnimuslimer det. Det finns ingen säker hadith där Muhammed utser Ali till efterträdare. När Muhammed låg för döden föreslog en släkting att de skulle gå in och fråga vem som skulle leda muslimerna. Ali sade nej (Sahīh al-Bukhārī 4447). Sunnimuslimer påpekar att han inte hade behövt fråga om han redan hade varit utsedd. Ali svor också Abu Bakr trohet, enligt Aisha efter ett halvår (Sahīh al-Bukhārī 4240).
 
 Under inbördeskriget stred Ali mot andra av Muhammeds följeslagare, bland dem Aisha. Sunnitiska lärda fördömer ingen av dem utan ber om Guds nåd över dem alla.

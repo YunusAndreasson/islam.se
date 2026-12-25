@@ -3,7 +3,7 @@ title: "Vad betyder jihad i islam? Strävan på Guds väg"
 question: "Vad betyder jihad i islam?"
 description: "Jihad återges ofta som heligt krig men betyder ansträngning för Guds sak. Vad ordet står för i Koranen, vilka slags jihad som finns och vilka regler som gäller i krig."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad betyder jihad"
   - "jihad islam betydelse"
@@ -86,11 +86,11 @@ Muhammed använde ordet också om annat. En man kom och ville följa med ut i st
 
 På 1300-talet delade Ibn al-Qayyim in jihad i flera slag. Först kommer kampen mot en själv, som går ut på att lära känna sin religion, leva efter den, lära ut den och stå ut med motgångar. Sedan kommer kampen mot djävulen, som väcker tvivel och begär.
 
-Kampen mot förnekare och hycklare kan föras i hjärtat, med ord, med pengar och med livet som insats. Mot förnekare gäller det främst strid, mot hycklare främst ord. Till sist nämner Ibn al-Qayyim kampen mot orätt. Den som kan ska ingripa, den som inte kan ska säga ifrån, och den som inte ens kan det ska ta avstånd i sitt hjärta (*Zād al-maʿād* 3:9–10).
+Kampen mot förnekare och hycklare kan föras i hjärtat, med ord, med pengar och med livet som insats. Mot förnekare gäller det enligt honom främst väpnad strid, på de villkor som beskrivs längre ned, och mot hycklare främst ord. Till sist nämner Ibn al-Qayyim kampen mot orätt. Den som kan ska ingripa, den som inte kan ska säga ifrån, och den som inte ens kan det ska ta avstånd i sitt hjärta (*Zād al-maʿād* 3:9–10).
 
 ## Vad är den största jihad?
 
-Enligt en känd berättelse kom Muhammed hem från ett fälttåg och sade: "Vi har återvänt från den lilla jihad till den stora jihad". Den stora skulle vara kampen mot det egna jaget. Ibn Taymiyya skrev att ingen hadithkännare har fört berättelsen vidare. Själv räknade han kriget till de främsta gärningarna (*Majmūʿ al-fatāwā* 11:197).
+Enligt en känd berättelse kom Muhammed hem från ett fälttåg och sade: "Vi har återvänt från den lilla jihad till den stora jihad". Den stora skulle vara kampen mot det egna jaget. Ibn Taymiyya skrev att ingen hadithkännare har fört berättelsen vidare. Själv räknade han den väpnade kampen för Guds sak till de främsta gärningarna (*Majmūʿ al-fatāwā* 11:197).
 
 Att den inre kampen är viktig har bättre stöd på annat håll. I en tillförlitlig hadith säger Muhammed: "Den som strävar [*mujāhid*] är den som kämpar mot sin egen själ" (Jāmiʿ at-Tirmidhī 1621). Ibn al-Qayyim menade att den kampen måste komma först. En människa som inte kan få sig själv att göra det Gud har befallt klarar inte heller en fiende utifrån.
 
@@ -105,8 +105,8 @@ Orden om att inte vara den förste som griper till vapen är Bernströms tolknin
 
 De äldre rättslärda skilde mellan två slags krig. Angreps muslimskt land var det en plikt för alla där att försvara det. En härskare kunde också själv inleda ett krig, och då behövde inte alla delta, bara så många som krävdes. Hären skulle först erbjuda motståndarna att bli muslimer eller att betala en särskild skatt, *jizya*, och strida om de sade nej till båda (Sahīh Muslim 1731). Beslutet om krig var härskarens och ingen annans (*al-Mughnī* 9:202). Var fienden beredd till fred skulle också muslimerna vara det (Koranen 8:61).
 
-Judar och kristna som betalade skatten fick behålla sin religion. Koranen säger att "TVÅNG skall inte förekomma i trosfrågor" (2:256). Många äldre lärda ansåg att versen gäller just dem, medan andra ansåg att den hade upphävts av verserna om krig (Ibn Kathīr 1:682–683).
+Judar och kristna som betalade skatten fick behålla sin religion. Koranen säger att "TVÅNG skall inte förekomma i trosfrågor" (2:256). Många äldre lärda ansåg att versen gäller just dem, och andra att den hade upphävts av verserna om krig. Ibn Kathīr, som återger båda åsikterna, förklarar själv orden så här: "Tvinga ingen att gå in i islam" (1:682–683).
 
 När den förste kalifen, Abū Bakr, skickade en här mot Syrien gav han befälhavaren tio regler. Han fick inte döda kvinnor, barn eller gamla, inte hugga ned fruktträd, inte förstöra bebyggelse och inte slakta djur annat än för att äta dem. Munkar skulle lämnas i fred (*al-Muwattaʾ*).
 
-I september 2014 skrev över 120 muslimska lärda ett öppet brev till ledaren för terrorgruppen IS. De skrev att islam förbjuder att man dödar oskyldiga och att man tvingar någon att bli muslim. De skrev också att jihad är försvarskrig, men de äldre rättslärda räknade som sagt även med krig som härskaren själv inledde.
+I september 2014 skrev över 120 muslimska lärda ett öppet brev till ledaren för terrorgruppen IS. De skrev att islam förbjuder att man dödar oskyldiga och att man tvingar någon att bli muslim. De skrev också att jihad är försvarskrig. De äldre rättslärda räknade som sagt även med krig som härskaren själv inledde, men ingen annan än han fick besluta om ett sådant krig.

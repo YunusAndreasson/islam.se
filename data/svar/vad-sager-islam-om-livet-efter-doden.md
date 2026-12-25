@@ -3,7 +3,7 @@ title: "Vad säger islam om livet efter döden?"
 question: "Vad säger islam om livet efter döden?"
 description: "Vad händer när man dör enligt islam? Om själen i graven, uppståndelsen, paradiset och helvetet, och om vad de levande kan göra för en död."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "livet efter döden islam"
   - "vad händer efter döden islam"
@@ -96,7 +96,7 @@ Till sist får alla döda liv igen, med kropp och själ, och var och en får sva
 
 ## Hur ser paradiset och helvetet ut i islam?
 
-I paradiset finns rinnande vatten, frukt av alla slag och vackra bostäder, och den som har kommit dit får stanna för alltid (Koranen 4:57). Föräldrar, makar och barn får vara där tillsammans, om de har levt rätt (Koranen 13:23). Muhammed sade att Gud också har förberett sådant som inget öga har sett och inget öra har hört (Sahīh al-Bukhārī 4779). Men "större än allt detta är Guds välbehag", säger Koranen (9:72). I helvetet finns eld och skållhett vatten (Koranen 47:15). Dit kommer de som har förnekat Gud.
+I paradiset finns rinnande vatten, frukt av alla slag och vackra bostäder, och den som har kommit dit får stanna för alltid (Koranen 4:57). Föräldrar, makar och barn får vara där tillsammans, om de har levt rätt (Koranen 13:23). Muhammed sade att Gud också har förberett sådant som inget öga har sett och inget öra har hört (Sahīh al-Bukhārī 4779). Men "större än allt detta är Guds välbehag", säger Koranen (9:72). I helvetet finns eld och skållhett vatten (Koranen 47:15). Dit kommer de som har nåtts av budskapet och avvisat det.
 
 En troende med många synder kan hamna i elden en tid men blir inte kvar. Muhammed berättade om den siste som släpps ut. Mannen får gå till paradiset, men när han kommer dit tycker han att det ser fullt ut och vänder om. Då får han höra att han ska få en plats som är tio gånger så stor som världen. Han tror att Gud skämtar med honom. När Muhammed hade berättat så långt skrattade han så att kindtänderna syntes (Sahīh al-Bukhārī 6571).
 

@@ -1,7 +1,7 @@
 ---
 title: "Ingen ropar ditt namn i Aniara"
 publishedAt: "2026-06-05T17:01:45.558Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 965
 qualityScore: 8.9
 description: "Chefsastronomen på Aniara försäkrar att skeppet flyter i Guds ande, och den som hör på blir så rädd att han flyr. Koranen berättar om en man som inte heller kunde vända. Han satt i buken på en fisk."
@@ -51,7 +51,7 @@ Storleken talar Koranen också om, på ett sätt som först låter som *Aniara*:
 
 Man kan läsa det som ett sätt att sätta människan på plats. Kommentatorerna läste det tvärtom. Orden riktar sig till dem som inte trodde att de döda kunde få liv igen, skriver al-Qurṭubī, och meningen är att det stora redan är gjort. Det mindre återstår.[^9] Andromedagalaxen blir med den läsningen ett argument för att de som ligger under stenarna i Dorisburg kan väckas.
 
-En skeptiker svarar att himlen inte har sagt något av detta, det har en bok gjort. Det stämmer. I teleskopet syns bara det som Martinson såg, och de troende ser inget annat där. Vad Koranen lägger till är att någon har gjort alltsammans och själv säger det, och att han som säger det också går att tala till.
+En skeptiker svarar att himlen inte har sagt något av detta, det har en bok gjort. I teleskopet ser den troende samma stjärnor som Martinson, men Koranen kallar dem tecken för den som använder sitt förstånd. Den säger att någon har gjort alltsammans, och att han som säger det också går att tala till.
 
 ## Tre mörker
 

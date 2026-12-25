@@ -3,7 +3,7 @@ title: "Vad var det muslimska Spanien (al-Andalus)?"
 question: "Vad var det muslimska Spanien (al-Andalus)?"
 description: "Al-Andalus var namnet på de delar av dagens Spanien och Portugal som styrdes av muslimer. Gränserna ändrades många gånger mellan 711 och 1492."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "det muslimska Spanien"
   - "al-Andalus"
@@ -82,7 +82,7 @@ Nästan alla muslimer i al-Andalus följde den malikitiska rättsskolan. Al-Qurt
 
 Ja, men inte med samma rättigheter. Kristna och judar var *dhimmi*, skyddade. De fick behålla sin tro, sina lagar och sina gudshus och betalade i gengäld en särskild skatt, *jizya*. En del fick höga ämbeten. Hasdai ibn Shaprut, som var jude, var läkare hos Abd ar-Rahman III och skötte kalifens kontakter med andra länder.
 
-Det fanns också perioder av förföljelse. År 1066 dödade en folkmassa många av judarna i Granada. När almohaderna, en berbisk dynasti, tog Córdoba 1148 miste judar och kristna sitt skydd, och många tvingades konvertera eller fly. Den judiske filosofen Maimonides var barn då. Hans familj lämnade landet, och han slog sig till slut ned i Egypten.
+Det fanns också perioder av förföljelse, trots det skydd som kristna och judar hade rätt till. År 1066 dödade en folkmassa många av judarna i Granada. När almohaderna, en berbisk dynasti, tog Córdoba 1148 miste judar och kristna sitt skydd, och många tvingades konvertera eller fly. Den judiske filosofen Maimonides var barn då. Hans familj lämnade landet, och han slog sig till slut ned i Egypten.
 
 ## Hur föll al-Andalus och vad hände sedan?
 

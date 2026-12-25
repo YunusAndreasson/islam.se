@@ -157,7 +157,7 @@ Internationella islamiska fiqhakademien gick 2018 igenom vilka moderna läkemede
 
 En missad dag tar man igen efter ramadan. Den som har brutit fastan med flit genom samlag måste dessutom fasta två månader i följd eller, om det är omöjligt, ge mat åt sextio fattiga. Hanafiter och malikiter kräver detsamma av den som har ätit med flit.[^15] Regeln går tillbaka på en man som kom till Muhammed och sade att det var ute med honom. Han hade legat med sin hustru under fastan. Muhammed frågade om han kunde frige en slav, fasta två månader i följd eller mätta sextio fattiga. Mannen kunde inget av det. Muhammed gav honom då en korg dadlar att skänka bort. "Till någon som är fattigare än jag?" undrade mannen, för en fattigare familj än hans fanns inte i Medina. Muhammed skrattade så att tänderna syntes och bad honom ta hem dadlarna till de sina.[^16]
 
-Att bryta fastan är en sak mellan människan och Gud, och Koranen nämner inget straff för det. Domare kunde förr ändå straffa den som åt helt öppet. I Marocko och i delar av Malaysia står det i dag i lagen att muslimer kan bötfällas eller fängslas för det.[^17]
+Att bryta fastan utan giltigt skäl är en svår synd, men Koranen nämner inget straff för det. Domare kunde förr ändå straffa den som åt helt öppet. I Marocko och i delar av Malaysia står det i dag i lagen att muslimer kan bötfällas eller fängslas för det.[^17]
 
 ## Nätterna i ramadan
 
@@ -220,7 +220,7 @@ Hur många som fastar i Sverige vet ingen. Omkring 840 000 människor, 8,1 proce
 [^3]: Koranen, al-Baqara 2:187.
 [^4]: al-Bukhārī, *Sahīh*, nr 1916.
 [^5]: al-Bukhārī, *Sahīh*, nr 1903.
-[^6]: al-Ghazālī, *Ihyāʾ ʿulūm al-dīn*, boken om fastans hemligheter. Han räknar med tre grader; den högsta är att hjärtat fastar från allt utom Gud.
+[^6]: al-Ghazālī, *Ihyāʾ ʿulūm al-dīn*, boken om fastans hemligheter.
 [^7]: al-Bukhārī, *Sahīh*, nr 1909; Muslim, *Sahīh*, nr 1081.
 [^8]: Abū Dāwūd, *Sunan*, nr 4403, om att pennan är lyft från barnet tills det når puberteten.
 [^9]: Rashid Farivar och Sara Gille, "Fastan påverkar muslimska barn och ungdomar negativt", Bulletin 2023.

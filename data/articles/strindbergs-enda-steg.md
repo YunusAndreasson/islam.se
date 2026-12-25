@@ -1,7 +1,7 @@
 ---
 title: "Strindbergs enda steg"
 publishedAt: "2026-03-05T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1262
 qualityScore: 8.9
 description: "August Strindberg plågades av att inte ha någon att tacka. När han väl hade hittat försynen fick en läkare i Ystad läsa vad gästen tyckte om honom."
@@ -21,7 +21,7 @@ Knappt två år tidigare hade han haft ett annat bekymmer. I romanen är det en 
 
 > Jag har nämligen blivit ateist under årens lopp, när jag märkt hur de okända makterna lämnat världen åt dess öde utan att giva ett livstecken ifrån sig. Någon att tacka! Det finnes ingen tillstädes, och min tvungna otacksamhet trycker mig som en börda![^2]
 
-I verkligheten skildes paret i oktober, utanför varuhuset Printemps.[^3] Det finns vackrare anledningar att vilja tacka Gud än att ha blivit av med sin hustru, och att en man vill tacka bevisar inte att någon tar emot tacket. Men Strindberg vill det innan han tror, och den ordningen är ovanlig. Koranen talar om den omvända:
+I verkligheten skildes paret i oktober, utanför varuhuset Printemps.[^3] Det finns vackrare anledningar att vilja tacka Gud än att ha blivit av med sin hustru. Men Strindberg vill tacka innan han tror, och den ordningen är ovanlig. Koranen talar om den omvända:
 
 > Och då en olycka drabbar er till havs, sviker er de som ni brukade anropa och Han är ert enda [hopp]. Men när Han fört er oskadda i land, vänder ni er ifrån [Honom]; människorna är sannerligen otacksamma.[^4]
 

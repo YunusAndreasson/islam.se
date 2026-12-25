@@ -5,7 +5,7 @@ description: "Kaba i Mecka: hur huset ser ut inuti, varför muslimer ber mot det
 seoDescription: "Kaba är den kubformade byggnaden i Mecka som muslimer vänder sig mot i bön. Källorna, rättsskolornas oenighet, byggnadshistorien och vad Kaba betyder i Sverige."
 blurb: "Kaba i Mecka anger riktningen både för den som ska be och för den som ska anlägga en muslimsk grav."
 publishedAt: "2026-08-03T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "kaba"
   - "kaba mecka"
@@ -129,7 +129,7 @@ I husets östra hörn sitter Svarta stenen, infattad i en bred ram av silver. De
 
 Pilgrimerna börjar sina varv vid stenen. Muhammed kysste den, och när han gjorde rundvandringen på kamelrygg pekade han mot den i stället med något han hade i handen.[^17] I dag är trängseln så stor att de flesta nöjer sig med att lyfta handen mot den. Umar ibn al-Khattab, den andre kalifen, kysste stenen och sade: "Jag vet att du är en sten som varken skadar eller gagnar. Hade jag inte sett profeten kyssa dig skulle jag inte ha kysst dig."[^18] Ibn al-Qayyim räknade det som avguderi att kyssa andra stenar, att kyssa gravar och att gå runt något annat hus än Kaba.[^19]
 
-Stenen har också varit bortrövad. I januari 930 stormade qarmaterna, en upprorsrörelse från östra Arabien, Mecka under vallfärden och dödade pilgrimer på gården. En av qarmaterna slog mot stenen och ropade: "Var är fåglarna? Var är stenarna?"[^20] Han hånade Koranens berättelse om Elefantens armé, som kom för att riva Kaba men gick under när Gud sände fåglar som lät stenar regna över den.[^21] Qarmaterna tog med sig stenen hem. Först 951 kom den tillbaka till Mecka, efter att en tid ha hängt på en pelare i moskén i Kufa.[^22]
+Stenen har också varit bortrövad. I januari 930 stormade qarmaterna, en upprorsrörelse från östra Arabien, Mecka under vallfärden och dödade pilgrimer på gården. En av qarmaterna slog mot stenen och ropade: "Var är fåglarna? Var är stenarna?"[^20] Han hånade Koranens berättelse om Elefantens armé, som kom för att riva Kaba men gick under när Gud sände fåglar som lät stenar regna över den.[^21] Att straffet dröjde betyder inte att det uteblir, skriver Ibn Kathir: Gud har skjutit upp det till domens dag. Qarmaterna tog med sig stenen hem. Först 951 kom den tillbaka till Mecka, efter att en tid ha hängt på en pelare i moskén i Kufa.[^22]
 
 ## Tawaf, sju varv runt Kaba
 
@@ -161,7 +161,7 @@ Omkring år 605, när Muhammed var trettiofem, stod där ett hus av lösa stenar
 
 När Svarta stenen skulle sättas på plats ville alla klaner ha äran, och det var nära att bli strid. De enades om att den förste som kom in genom porten skulle få avgöra. Det blev Muhammed. Han lade stenen på ett tygstycke och lät varje klan lyfta i en kant. Sedan satte han den på plats med egna händer.[^37]
 
-Efter erövringen av Mecka sade Muhammed till Aisha att han gärna hade rivit huset och byggt upp det på Abrahams grund, med två dörrar i marknivå. Men hennes folk hade så nyligen lämnat avgudadyrkan, och han var rädd att det skulle oroa dem.[^38] Ett halvsekel senare byggdes det om på det sättet av Aishas systerson, Abdullah ibn al-Zubayr. Han styrde Mecka och vägrade erkänna kalifen i Damaskus. År 683 belägrades staden av en syrisk här. Kaba brann, och Svarta stenen sprack i tre delar. När Ibn al-Zubayr bestämde att ruinen skulle rivas flydde Meckas invånare ut till Mina i tre dagar, av rädsla för Guds straff. Medan arbetet pågick lät han hänga tyger på en träställning där huset hade stått, så att folk kunde be och gå sina varv som vanligt.[^39]
+Efter erövringen av Mecka sade Muhammed till Aisha att han gärna hade rivit huset och byggt upp det på Abrahams grund, med två dörrar i marknivå. Men hennes folk hade så nyligen lämnat avgudadyrkan, och han var rädd att det skulle oroa dem.[^38] Ett halvsekel senare byggdes det om på det sättet av Aishas systerson, följeslagaren Abdullah ibn al-Zubayr. Han styrde Mecka och vägrade erkänna kalifen i Damaskus. År 683 belägrades staden av en syrisk här. Kaba brann, och Svarta stenen sprack i tre delar. När Ibn al-Zubayr bestämde att ruinen skulle rivas flydde Meckas invånare ut till Mina i tre dagar, av rädsla för Guds straff. Medan arbetet pågick lät han hänga tyger på en träställning där huset hade stått, så att folk kunde be och gå sina varv som vanligt.[^39]
 
 Det nya huset stod i knappt tio år. Sedan besegrades och dödades Ibn al-Zubayr, och kalifen Abd al-Malik i Damaskus lät ändra tillbaka till Qurayshs mått. Den ena dörren murades igen och den andra höjdes. När Abd al-Malik senare fick bekräftat vad Muhammed hade sagt till Aisha ångrade han sig.[^40] Enligt en berättelse frågade kalifen Harun al-Rashid på 700-talet Malik ibn Anas om han borde bygga om huset en gång till. Malik bad honom låta bli. Annars skulle huset bli en leksak för kungar, sade han, och människor skulle förlora sin vördnad för det.[^41]
 
@@ -189,7 +189,7 @@ I april 1630 föll ett skyfall över Mecka. Moskégården stod under vatten, omk
 [^18]: Sahih al-Bukhari nr 1597 och Sahih Muslim nr 1270.
 [^19]: Ibn al-Qayyim, al-Daʾ wa-l-dawaʾ 1:133.
 [^20]: Ibn Kathir, al-Bidaya wa-l-nihaya 11:182.
-[^21]: Koranen, al-Fil 105:1–5.
+[^21]: Koranen, al-Fil 105:1–5. Om uppskovet: Ibn Kathir, al-Bidaya wa-l-nihaya 11:183–184.
 [^22]: Ibn Kathir, al-Bidaya wa-l-nihaya 11:252.
 [^23]: Sahih Muslim nr 1218, Jabirs berättelse om avskedsvallfärden.
 [^24]: Sahih al-Bukhari nr 1584 och Sahih Muslim nr 1333.

@@ -5,7 +5,7 @@ description: "Talaq, khul, väntetid, tre talaq på en gång, brudgåvan och bar
 seoDescription: "Så går en islamisk skilsmässa till: talaq, khul och väntetiden. Vad som gäller enligt svensk lag och vad en kvinna kan göra om mannen vägrar."
 blurb: "En kvinna kan vara skild i tingsrättens ögon och fortfarande räknas som gift i sin församling."
 publishedAt: "2026-09-03T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "skilsmässa i islam"
   - "talaq betydelse"
@@ -161,7 +161,7 @@ En minoritet räknar det som en enda skilsmässa. Ibn Abbas, Muhammeds kusin, be
 
 ## Khul och domaren: när kvinnan vill skiljas
 
-Thabit ibn Qays hustru gick till Muhammed. "Jag klandrar inte Thabit för hans karaktär eller hans religion", sade hon, men hon stod inte ut med honom. Muhammed frågade om hon ville lämna tillbaka trädgården som hon hade fått i brudgåva. Det ville hon, och han sade åt Thabit att ta emot den och skilja sig.[^17] I en annan version heter hon Habiba och väntar utanför Muhammeds dörr före gryningen. Thabit hade slagit henne så hårt att hon hade fått ett benbrott.[^18]
+Thabit ibn Qays hustru gick till Muhammed. "Jag klandrar inte Thabit för hans karaktär eller hans religion", sade hon, men hon stod inte ut med honom. Muhammed frågade om hon ville lämna tillbaka trädgården som hon hade fått i brudgåva. Det ville hon, och han sade åt Thabit att ta emot den och skilja sig.[^17] I en annan version heter hon Habiba och väntar utanför Muhammeds dörr före gryningen. Thabit hade slagit henne så hårt att hon hade fått ett benbrott. Muhammed skickade efter honom och befallde honom att lämna henne.[^18]
 
 Ett khul kräver ingen domare om makarna är överens. De flesta lärda tillåter också att hon betalar mer än brudgåvan.[^19] En man som behandlar sin hustru illa för att få henne att betala har däremot ingen rätt till pengarna. Koranen förbjuder det, och enligt Malik, al-Shafii och Ibn Qudama ska hon ha dem tillbaka.[^20] Enligt en hadith ska en kvinna som begär skilsmässa utan skäl inte känna Paradisets doft.[^21]
 

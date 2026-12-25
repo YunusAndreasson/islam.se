@@ -3,7 +3,7 @@ title: "Vad betyder inshallah? Innebörd och rätt bruk"
 question: "Vad betyder inshallah?"
 description: "Inshallah betyder \"om Gud vill\". Muslimer säger det när de talar om framtiden, och Koranen uppmanar dem till det. Men många använder ordet som ett artigt nej."
 publishedAt: "2026-09-24T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad betyder inshallah"
   - "inshallah betydelse"
@@ -48,8 +48,6 @@ sources:
     url: "https://islamqa.info/en/answers/154219"
   - name: "Wikipedia – Inshallah"
     url: "https://en.wikipedia.org/wiki/Inshallah"
-  - name: "The Washington Post – Biden säger \"inshallah\" i debatten om Trumps deklarationer (2020)"
-    url: "https://web.archive.org/web/20250819141642/https://www.washingtonpost.com/nation/2020/09/30/inshallah-biden-debate-trump-taxes/"
 related:
   - "vad-betyder-mashallah"
   - "vad-ar-odet-qadar"
@@ -86,7 +84,7 @@ Det går också att säga inshallah om sådant som är säkert. När Muhammed be
 
 Muslimer tror att ingenting händer utan att Gud vill det. Det kallas [*qadar*](/svar/vad-ar-odet-qadar/), ödet. Människan har ändå en egen vilja och ansvarar för vad hon gör. Därför räcker det inte att säga inshallah och sedan vänta. Den som har ett prov i morgon får läsa på som vanligt.
 
-Muhammed berättade om profeten Salomo, som var säker på att han skulle få en hel skara söner. En ängel påminde Salomo om att säga "om Gud vill", men han glömde det. Han fick bara ett enda barn, och det föddes som "en halv människa", alltså svårt missbildat. Hade Salomo sagt orden hade han haft större hopp om att få det han önskade, sade Muhammed (Sahīh al-Bukhārī 5242).
+Muhammed berättade om profeten Salomo, som var säker på att han skulle få en hel skara söner. En ängel påminde Salomo om att säga "om Gud vill", men han glömde det. Han fick bara ett enda barn, och det föddes som "en halv människa". Hade Salomo sagt orden hade han haft större hopp om att få det han önskade, sade Muhammed (Sahīh al-Bukhārī 5242).
 
 ## Påverkar inshallah ett löfte eller en ed?
 
@@ -96,6 +94,6 @@ Ett vanligt löfte är något annat. Har man lovat en vän att komma och sagt in
 
 ## Är det fel att använda inshallah som ett artigt nej?
 
-Ja. Många gör det, även arabisktalande kristna. Då betyder ordet ungefär "vi får väl se". Joe Biden använde det på det sättet i en presidentvalsdebatt 2020. Donald Trump sade att väljarna skulle få se hans skattedeklarationer när de var klara. "When? Inshallah?" frågade Biden.
+Ja. Många gör det, även arabisktalande kristna. Då betyder ordet ungefär "vi får väl se".
 
 Men enligt de lärda ska man säga inshallah bara om det som man faktiskt tänker göra. Har man redan bestämt sig för att låta bli är det en lögn. Att bryta sina löften räknade Muhammed till hycklarens kännetecken (Sahīh al-Bukhārī 33).

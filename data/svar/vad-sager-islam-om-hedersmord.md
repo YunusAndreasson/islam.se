@@ -3,7 +3,7 @@ title: "Vad säger islam om hedersmord?"
 question: "Vad säger islam om hedersmord?"
 description: "Vad Koranen säger om att ta ett liv, hur Muhammed och de första domarna såg på hämnd för otrohet och vad svensk lag säger om hedersmotiv."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "hedersmord islam"
   - "vad säger islam om hedersmord"
@@ -73,15 +73,15 @@ Vid ett hedersmord dödas en människa, oftast en ung kvinna, av sina egna släk
 > Om någon dödar en människa, som inte själv har dödat någon eller försökt störa ordningen på jorden och sprida sedefördärv, skall det anses som om han hade dödat hela människosläktet. […]
 > — Koranen 5:32
 
-Den som avsiktligt dödar en troende hotas med helvetet (4:93). Förbudet att döda finns också i 6:151 och 17:33, och det skyddar döttrar lika mycket som söner.
+Undantagen i versen är domstolens sak och aldrig familjens. Den som avsiktligt dödar en troende hotas med helvetet (4:93). Förbudet att döda finns också i 6:151 och 17:33, och det skyddar döttrar lika mycket som söner.
 
 ## Får en familj straffa eller döda för heder?
 
 En av Muhammeds följeslagare, Saʿd ibn ʿUbāda, frågade om en man som fann en annan man hos sin hustru fick döda honom. "Nej", svarade Muhammed (Sahīh Muslim 1498).
 
-Några årtionden senare dödade en man i Syrien en annan och sade att han hade funnit honom hos sin hustru. Guvernören Muʿāwiya visste inte hur han skulle döma och lät fråga ʿAlī ibn Abī Tālib. Om dråparen inte hade fyra vittnen, svarade ʿAlī, skulle han lämnas ut till den dödes familj, som då fick kräva hans liv. Ash-Shāfiʿī skriver att han inte kände till någon tidigare lärd som hade sagt emot (*al-Umm* 6:148).
+Några årtionden senare dödade en man i Syrien en annan och sade att han hade funnit honom hos sin hustru. Guvernören Muʿāwiya visste inte hur han skulle döma och lät fråga ʿAlī ibn Abī Tālib. Om dråparen inte hade fyra vittnen, svarade ʿAlī, skulle han lämnas ut till den dödes familj, som då fick kräva hans liv. Ingen utom den styrande får döda eller straffa för vad han själv har sett, skriver ash-Shāfiʿī, och han kände inte till någon tidigare lärd som hade sagt emot ʿAlīs svar (*al-Umm* 6:148).
 
-En man som misstänker sin hustru men saknar vittnen kan gå till en domare. Enligt Koranen 24:6–9 får han svära på att han talar sanning, och hon går fri från straff om hon svär på att han ljuger.
+En man som anklagar sin hustru för otrohet men saknar vittnen kan gå till en domare. Enligt Koranen 24:6–9 får han svära på att han talar sanning, och hon går fri från straff om hon svär på att han ljuger.
 
 Muhammed nämnde tre fall då en muslim kan dömas till döden, nämligen för mord, för att som gift ha begått äktenskapsbrott och för att ha övergett sin tro och gemenskapen (Sahīh al-Bukhārī 6878). Heder är inget av dem. Bara en domstol får döma och bara staten får verkställa domen.
 
@@ -94,7 +94,7 @@ Seden är äldre än islam. Före Muhammeds tid begravde vissa arabiska stammar 
 > han drar sig undan människorna på grund av denna [för honom] dystra nyhet [och han överväger] om han skall behålla barnet trots förödmjukelsen och skammen eller begrava det i jorden. Hur vedervärdigt är inte deras sätt att [tänka och] döma?
 > — Koranen 16:59
 
-I Italien kunde den som dödade sin hustru, dotter eller syster för hederns skull fram till 1981 få så lite som tre års fängelse. I Jordanien kunde en man fram till 2001 gå helt fri om han hade överraskat en kvinnlig släkting med en annan man och dödat henne. Lagregeln anses gå tillbaka på Napoleons strafflag, och jordanska religiösa ledare sade till Human Rights Watch att den strider mot islam. Ändå motsatte sig religiösa konservativa att den avskaffades.
+I Italien kunde den som dödade sin hustru, dotter eller syster för hederns skull fram till 1981 få så lite som tre års fängelse. I Jordanien kunde en man fram till 2001 gå helt fri om han hade överraskat en kvinnlig släkting med en annan man och dödat henne. Lagregeln anses gå tillbaka på Napoleons strafflag. Religiösa konservativa motsatte sig att den avskaffades, men jordanska religiösa ledare sade till Human Rights Watch att den strider mot islam.
 
 ## Vad säger svensk lag om hedersmord?
 

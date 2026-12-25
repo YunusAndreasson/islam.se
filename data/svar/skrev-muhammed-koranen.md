@@ -3,7 +3,7 @@ title: "Skrev Muhammed Koranen själv? Vad islam säger"
 question: "Skrev Muhammed Koranen själv?"
 description: "Kunde profeten Muhammed läsa och skriva, vilka tecknade ned verserna och när samlades Koranen till en bok? Så svarar islam."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "skrev Muhammed Koranen själv"
   - "vem skrev Koranen"
@@ -90,16 +90,16 @@ Redan då fanns det de som trodde att Muhammed hade skrivit Koranen själv. En v
 > Du har aldrig läst upp [något ur en] uppenbarad Skrift innan denna [uppenbarades för dig]; inte heller har du egenhändigt skrivit ned något [ur en Skrift]; annars kunde de som ifrågasätter [uppenbarelsens sanning] haft fog för sina tvivel.
 > — Koranen 29:48
 
-## Hittade inte profeten bara på Koranen själv?
+## Kan Muhammed ha hittat på Koranen själv?
 
 Det trodde många i Mecka. Några påstod att Muhammed hade lärt sig allt av en ung kristen slav som sålde varor nära Kaba och som han brukade prata med. Koranen svarar att slaven talar ett främmande språk, medan texten är på ren arabiska (16:103; Ibn Kathir 4:603–604). Andra bad Muhammed att byta ut det som de inte tyckte om. Då fick han detta svar att ge dem:
 
 > Det tillkommer inte mig att ändra denna [text] efter mitt huvud. Jag följer bara vad som uppenbaras för mig.
 > — Koranen 10:15
 
-Muslimer brukar också peka på att Muhammed själv får kritik i Koranen. En gång satt han och talade med en av stadens mäktiga män när en blind man kom fram och ville lära sig något. Muhammed vände sig bort från honom, och det förebrås han för i början av sura 80. Något sådant, menar de, skulle han knappast ha skrivit om sig själv.
+Muslimer brukar också peka på att Muhammed själv tillrättavisas i Koranen. En gång satt han och talade med en av stadens mäktiga män, som han hoppades skulle bli muslim, när en blind man kom fram och ville lära sig något. Muhammed vände sig bort från honom, och det förebrås han för i början av sura 80. Något sådant, menar de, skulle han knappast ha skrivit om sig själv.
 
-Koranen uppmanar själv den som tvivlar att försöka skriva en enda sura av samma slag (2:23), och enligt muslimer har ingen klarat det. Historiker som inte är muslimer utgår i allmänhet från att Koranen är skriven av människor.
+Historiker som inte är muslimer utgår i allmänhet från att Koranen är skriven av människor. Koranen uppmanar själv den som tvivlar att försöka skriva en enda sura av samma slag (2:23), och enligt muslimer har ingen klarat det.
 
 ## Hur bevarades Koranen om profeten inte skrev den?
 

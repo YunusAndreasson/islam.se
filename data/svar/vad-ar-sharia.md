@@ -3,7 +3,7 @@ title: "Vad är sharia? Betydelse, källor och fiqh"
 question: "Vad är sharia?"
 description: "I svensk debatt handlar sharia mest om straff, men det mesta av den rör bön, fasta och hederlighet. Var kommer reglerna ifrån, och vad skiljer sharia från fiqh?"
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är sharia"
   - "sharia betydelse"
@@ -85,6 +85,6 @@ Om en regel leder till förtryck hör den alltså inte till sharia, tillade han,
 
 Koranen och sunna innehåller bestämda straff, *hudūd*, för några få brott, bland dem stöld, rån och utomäktenskapligt sex. Straffen är hårda, från piskrapp till dödsstraff. Bara en domare får döma till dem, och kraven på bevis är höga. För utomäktenskapligt sex krävs fyra vittnen som själva har sett det ske eller en frivillig bekännelse. Finns det minsta tvivel ska den anklagade slippa straffet, och därför har straffen sällan kunnat dömas ut. "Det är bättre att ledaren gör fel när han förlåter än när han straffar", heter det i en hadith. De lärda är oense om det är Muhammed själv som har sagt det eller hans hustru ʿĀʾisha (Jāmiʿ at-Tirmidhī 1424).
 
-I dag har ett fåtal länder sådana straff i lagen, till exempel Iran, Pakistan och Brunei. Betydligt fler muslimska länder bygger sina lagar om äktenskap och arv på sharia.
+I dag har ett fåtal länder sådana straff i lagen, till exempel Pakistan och Brunei. Betydligt fler muslimska länder bygger sina lagar om äktenskap och arv på sharia.
 
 I Sverige dömer domstolarna efter svensk lag, oavsett vilken religion man har. Muslimer här följer sharia i sådant som var och en själv bestämmer över: de ber, fastar, ger allmosor och låter bli fläsk och alkohol. Några ber en imam om råd när de är osams om pengar eller äktenskap, men det han säger har ingen rättslig verkan.

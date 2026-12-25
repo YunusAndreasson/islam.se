@@ -5,7 +5,7 @@ description: "Kvinnorna i Medina hade redan huvudduk när koranversen kom. Vad v
 seoDescription: "Vad Koranen och hadith säger om hijab, hur rättsskolorna tolkat texterna, svensk rättspraxis efter HFD 2022 och de starkaste invändningarna."
 blurb: "I Koranen kommer uppmaningen till män att sänka blicken en vers före den om huvudduken."
 publishedAt: "2026-07-30T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "hijab"
   - "vad säger koranen om slöja"
@@ -31,7 +31,7 @@ faq:
   - q: "Vad skiljer hijab, niqab, burka och chador åt?"
     a: "Hijab täcker hår, hals och axlar men lämnar ansiktet fritt. Niqab täcker ansiktet och har en springa för ögonen. Burka är en afghansk dräkt som täcker hela kroppen, med ett nät framför ögonen. Chador är en stor mantel från Iran som inte täcker ansiktet."
   - q: "Finns det muslimska lärda som förnekar att hijab är obligatorisk?"
-    a: "Ja, några få. Den egyptiske domaren Muhammad Said al-Ashmawi och syriern Muhammad Shahrur har hävdat att huvudduken inte är en religiös plikt. De fyra rättsskolorna är eniga om att den är det."
+    a: "Enstaka moderna författare gör det. Den egyptiske domaren Muhammad Said al-Ashmawi och den syriske ingenjören Muhammad Shahrur har hävdat att huvudduken inte är en religiös plikt. De fyra rättsskolorna är eniga om att den är det."
 sources:
   - name: "Koranen 24:30–31"
     url: "https://quran.com/24/30-31?translations=48"
@@ -108,7 +108,7 @@ essays:
 
 På svenska används ordet slöja om alla fyra plaggen, men de täcker olika mycket. En hijab lämnar ansiktet fritt. En niqab täcker hela ansiktet utom ögonen och bärs tillsammans med huvudduk. Burkan kommer från Afghanistan och täcker hela kroppen, med ett nät framför ögonen. En chador är en stor halvrund mantel som kvinnor i Iran håller ihop under hakan. Utanpå kläderna har många kvinnor i Gulfstaterna en *abaya*, en lång och oftast svart kappa.
 
-Ordet *hijab* betyder egentligen förhänge. Det finns på sju ställen i Koranen, men inget av dem handlar om ett klädesplagg.[^1] Den mest kända versen handlar om Muhammeds hem. Den som ville be hans hustrur om något skulle göra det "från andra sidan av ett förhänge".[^2] Om kläderna använder Koranen två andra ord, *khimar* för huvudduken och *jilbab* för ytterplagget. Först långt senare började huvudduken kallas hijab.
+Ordet *hijab* betyder egentligen förhänge. Det finns på sju ställen i Koranen, men aldrig om huvudduken.[^1] Den mest kända versen handlar om Muhammeds hem. Den som ville be hans hustrur om något skulle göra det "från andra sidan av ett förhänge".[^2] Om kläderna använder Koranen två andra ord, *khimar* för huvudduken och *jilbab* för ytterplagget. Först långt senare började huvudduken kallas hijab.
 
 ## Verserna i Koranen
 
@@ -128,7 +128,7 @@ Den andra versen gäller det som en kvinna har på sig ytterst när hon går ut:
 
 > Profet! Säg till dina hustrur och dina döttrar – och till [alla] troende kvinnor – att de [utanför hemmet] noga sveper om sig sina ytterplagg; på så sätt blir de lättare igenkända [som anständiga kvinnor] och undgår att bli ofredade.[^8]
 
-Efter mörkrets inbrott gick kvinnorna i Medina ut för att uträtta sina behov, och i gränderna fanns det män som gav sig på dem. En kvinna i ytterplagg lät de vara, eftersom de förstod att hon var en fri kvinna. Kvinnor utan ytterplagg blev antastade, eftersom männen tog dem för slavinnor.[^9] I nästa vers varnas männen. Om "de som har tvivlets sjuka i sina hjärtan" inte slutar ska Gud låta Muhammed gå hårt fram mot dem, och enligt den tidige korankännaren Ikrima var det just de otuktiga som menades.[^10]
+Enligt al-Suddi, en tidig korankännare, gick kvinnorna i Medina ut efter mörkrets inbrott för att uträtta sina behov, och i gränderna fanns det ogudaktiga män som gav sig på dem. En kvinna i ytterplagg lät de vara, eftersom de förstod att hon var en fri kvinna. Kvinnor utan ytterplagg blev antastade, eftersom männen tog dem för slavinnor.[^9] I nästa vers varnas männen. Om "de som har tvivlets sjuka i sina hjärtan" inte slutar ska Gud låta Muhammed gå hårt fram mot dem, och enligt den tidige korankännaren Ikrima var det just de otuktiga som menades.[^10]
 
 ## Håret och ansiktet
 
@@ -144,7 +144,7 @@ På 1900-talet ansåg den saudiske lärde Ibn Uthaymin att ansiktet måste täck
 
 ## När hon bär den
 
-En kvinna behöver ingen huvudduk tillsammans med sin man eller bland andra kvinnor. Några tidiga lärda ansåg att hon bara får ta av den om de andra kvinnorna också är muslimer. Hon behöver den inte heller inför släktingar som hon aldrig kan gifta sig med. Versen räknar upp dem: far, svärfar, söner, styvsöner, bröder, brorsöner och systersöner. Farbröder och morbröder står inte där, och två tidiga lärda ville därför att hon behöll duken på inför dem. De flesta lärda räknar ändå in farbröder och morbröder.[^21]
+En kvinna behöver ingen huvudduk tillsammans med sin man eller bland andra kvinnor. En del lärda, bland dem al-Qurtubi, ansåg att hon bara får ta av den om de andra kvinnorna också är muslimer. Hon behöver den inte heller inför släktingar som hon aldrig kan gifta sig med. Versen räknar upp dem: far, svärfar, söner, styvsöner, bröder, brorsöner och systersöner. Farbröder och morbröder står inte där, och två tidiga lärda ville därför att hon behöll duken på inför dem. De flesta lärda räknar ändå in farbröder och morbröder.[^21]
 
 Kusiner och mannens bröder hör däremot inte dit. Någon frågade Muhammed hur det var med svågern, om han fick gå in till en kvinna som var ensam hemma. "Svågern är döden", svarade han. Al-Nawawi förklarar att en svåger kan komma och gå i huset utan att någon reagerar. Därför är risken att något otillåtet händer större med honom än med en främling.[^22]
 
@@ -225,7 +225,7 @@ data:
 [^18]: Sahih al-Bukhari nr 1838, från Ibn Umar.
 [^19]: Den första slutsatsen återges av Ibn Rushd, *Bidayat al-mujtahid* 1:123, den andra av Ibn Uthaymin efter Ibn Taymiyya, i Islam Question & Answer, fatwa 11774.
 [^20]: Ibn Uthaymin, *Risalat al-hijab*; Muhammad Nasir al-Din al-Albani, *Jilbab al-mara al-muslima*.
-[^21]: al-Qurtubi, *al-Jami li-ahkam al-Quran* 12:233. De två är al-Shabi och Ikrima. Där står också att somliga inte räknade in ickemuslimska kvinnor.
+[^21]: al-Qurtubi, *al-Jami li-ahkam al-Quran* 12:233. De två är al-Shabi och Ikrima.
 [^22]: Sahih Muslim nr 2172, från Uqba ibn Amir; al-Nawawi, *al-Minhaj sharh Sahih Muslim* 14:153–154.
 [^23]: Koranen, al-Nur 24:60. Versen är förkortad vid meningsgräns.
 [^24]: Hadithen finns hos al-Tirmidhi och återges av Ibn Qudama, *al-Mughni* 1:431–432.

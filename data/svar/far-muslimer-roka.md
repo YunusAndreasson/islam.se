@@ -90,7 +90,7 @@ unit: procent
 caption: Andel män från 15 år som brukar tobak, 2022.
 source: WHO, Global Health Observatory, uppskattat tobaksbruk 2022
 sourceUrl: https://www.who.int/data/gho/data/themes/topics/sdg-target-3_a-tobacco-control
-note: Avser allt tobaksbruk, inte bara cigaretter, och enbart män – kvinnors bruk är i flera av länderna en bråkdel av männens. Domen om tobak är yngre och har varit mer omtvistad än domen om alkohol.
+note: Avser allt tobaksbruk, inte bara cigaretter, och enbart män – kvinnors bruk är i flera av länderna en bråkdel av männens.
 emphasis: Sverige
 data:
   Indonesien: 59,8

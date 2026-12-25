@@ -1,7 +1,7 @@
 ---
 title: "Rättigheterna utan grund"
 publishedAt: "2025-09-29T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 1269
 qualityScore: 8.6
 description: "Kvällen innan FN antog förklaringen om de mänskliga rättigheterna saknade en delegat något i texten. En jurist från Fergana hade skrivit ned det på 1100-talet."
@@ -41,7 +41,7 @@ Ungefär sjuhundrafemtio år tidigare hade samma argument skrivits ned på arabi
 
 I kapitlet om köp frågar han varför man inte får sälja människohår. Svaret är kortare: människan är hedrad och ingen bruksvara.[^9]
 
-Det här är ett svar på frågan varför, och det leder inte till riktigt samma lista som den från 1948. När förklaringen antogs lade Saudiarabien ned sin röst. Egyptens ombud Raafat röstade ja men anmälde först förbehåll på två punkter, giftermål mellan muslimska kvinnor och män av annan tro och rätten att byta religion. Han kunde ha låtit bli att säga något, förklarade han, men hans land tänkte tillämpa texten i all ärlighet.[^10] Kommer rättigheterna från Gud är det inte FN:s tredje utskott som avgör hur långt de räcker.
+Det här är ett svar på frågan varför, och det leder inte till riktigt samma lista som den från 1948. När förklaringen antogs lade Saudiarabien ned sin röst. Egyptens ombud Raafat röstade ja men anmälde först förbehåll på två punkter, giftermål mellan muslimska kvinnor och män av annan tro och rätten att byta religion. Han kunde ha låtit bli att säga något, förklarade han, men hans land tänkte tillämpa texten i all ärlighet.[^10] Den som menar att rättigheterna kommer från Gud låter inte FN:s tredje utskott avgöra hur långt de räcker.
 
 ## Någon eller något
 

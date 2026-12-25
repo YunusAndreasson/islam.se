@@ -28,7 +28,7 @@
 		"name": "Ibn al-Jawzī",
 		"slug": "ibn-al-jawzi",
 		"tradition": "sunni",
-		"framing": "Predikant i Bagdad, död 1201. Han kallade kroppen för människans riddjur och drev på sitt eget med medel för minnet, tills skägget föll av.",
+		"framing": "Predikant i Bagdad, död 1201. Han skrev att kroppen är som ett riddjur, som måste fodras och tas om hand.",
 		"match": ["Ibn al-Jawzī"],
 		"sameAs": [
 			"https://en.wikipedia.org/wiki/Ibn_al-Jawzi",
@@ -58,7 +58,7 @@
 		"name": "al-Ghazālī",
 		"slug": "al-ghazali",
 		"tradition": "sunni",
-		"framing": "Teolog (1058–1111) som lämnade sin tjänst som lärare i Bagdad för att leva som asket. Essäerna tar upp hans råd om bönen, nattvakan och när man får ljuga.",
+		"framing": "Teolog (1058–1111) som lämnade sin tjänst som lärare i Bagdad för att leva som asket. Essäerna tar upp hans råd om bönen och nattvakan och hans varning för att ljuga i onödan.",
 		"match": ["Ghazālī"],
 		"sameAs": ["https://en.wikipedia.org/wiki/Al-Ghazali", "https://www.wikidata.org/wiki/Q9546"]
 	},
@@ -109,7 +109,7 @@
 		"name": "Erik Gustaf Geijer",
 		"slug": "geijer",
 		"tradition": "western",
-		"framing": "Historiker och skald (1783–1847). I essäerna talar han om föraktet för det heliga och skickar ett par skor till sin hustru.",
+		"framing": "Historiker och skald (1783–1847). I essäerna talar han om föraktet för det heliga och skickar ett par skor till sin fästmö.",
 		"match": ["Geijer"],
 		"sameAs": [
 			"https://sv.wikipedia.org/wiki/Erik_Gustaf_Geijer",

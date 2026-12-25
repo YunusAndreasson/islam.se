@@ -3,6 +3,7 @@ title: "Är det haram att spela? Tv-spel, kort, schack, lotter"
 question: "Är det haram att spela spel?"
 description: "Trisslotter, betting, poker, schack, Monopol och GTA 6: tabellen visar vad de lärda svarar om varje spel. Läs också om Roblox, cuper och lootlådor."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "är det haram att spela"
   - "är det haram att spela tv-spel"
@@ -58,7 +59,7 @@ essays:
   - "tid-till-salu"
 ---
 
-**Nej, spel är i grunden tillåtna, men att spela om pengar är *haram*, förbjudet.** Dit hör trisslotter, betting och poker med insats. Andra spel får man spela om innehållet inte är förbjudet och bönen inte blir lidande. Om schack, kort och tärning är de lärda oense.
+**Nej, spel är i grunden tillåtna, men att spela om pengar är *haram*, förbjudet.** Dit hör trisslotter, betting och poker med insats. Andra spel får man spela om innehållet inte är förbjudet och bönen inte blir lidande. Tärning förbjuder de fyra rättsskolorna också utan insats, men om schack och kort är de lärda oense.
 
 ## Vilka spel är haram och vilka är tillåtna?
 

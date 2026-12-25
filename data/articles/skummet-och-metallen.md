@@ -1,7 +1,7 @@
 ---
 title: "Elden som känner igen"
 publishedAt: "2025-10-11T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 996
 qualityScore: 8.9
 description: "Kaʿb al-Aḥbār liknade helvetets eld vid fett som smälter i en gryta. I Koranen skiljer elden slagget från metallen, och enligt en hadith finns det något hos människan som den inte får röra."
@@ -33,7 +33,7 @@ Smältningen är med andra ord inte uppskjuten till den yttersta dagen. Ibn Qayy
 
 ## Spåren
 
-Alla blir inte färdiga i tid. I helvetet hamnar också troende som har synder att svara för. Elden når inte lika högt på alla som är där: somliga når den till anklarna, sade Profeten ﷺ, andra till knäna, till midjan eller till nyckelbenen.[^9] I en lång hadith hos al-Bukhārī och Muslim har alla fått sin dom, och Gud skickar in änglar för att hämta ut dem som aldrig har satt någon vid hans sida. Änglarna känner igen dem på ett märke:
+Alla blir inte färdiga i tid. I helvetet kan också troende hamna, om Gud inte förlåter dem deras synder. Elden når inte lika högt på alla som är där: somliga når den till anklarna, sade Profeten ﷺ, andra till knäna, till midjan eller till nyckelbenen.[^9] I en lång hadith hos al-Bukhārī och Muslim har alla fått sin dom, och Gud skickar in änglar för att hämta ut dem som aldrig har satt någon vid hans sida. Änglarna känner igen dem på ett märke:
 
 > Elden äter allt av människan utom spåren av nedfallandet. Gud har förbjudit elden att äta spåren av nedfallandet.[^10]
 

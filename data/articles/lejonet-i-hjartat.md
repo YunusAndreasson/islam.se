@@ -1,7 +1,7 @@
 ---
 title: "Lejonet i hjärtat"
 publishedAt: "2025-08-18T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 820
 qualityScore: 8.9
 description: "Vissa människor ser genast vem de har framför sig. Ibn Qayyim al-Jawziyya liknade insikten vid ett lejon som slår sitt byte, och rådet till den som ville ha den handlade om mat, ögon och ensamhet."
@@ -29,13 +29,13 @@ Kapitlet är fullt av exempel på vad som menas. En okänd man kommer till Umar 
 
 ## Fem vanor
 
-*Ilhām*, den rena inspirationen, kommer när den kommer. Firāsah går enligt Ibn Qayyim att förvärva genom andlig ansträngning,[^7] och vad den säger måste alltid prövas mot Koranen och Profetens levnadsmönster.[^8] Vari ansträngningen består förklarade på 800-talet Shāh al-Kirmānī, en asket med rykte om sig att aldrig ta miste. Den som vänder bort blicken från det förbjudna, står emot begären, vakar över sitt inre, följer Profetens ﷺ sedvänja i sitt yttre och vänjer sig vid att bara äta det tillåtna, den människans klarsyn tar inte fel.[^9]
+*Ilhām*, den rena inspirationen, kommer när den kommer. Firāsah går enligt Ibn Qayyim att förvärva genom andlig ansträngning,[^7] och vad den säger måste alltid prövas mot Koranen och Profetens levnadsmönster.[^8] Vari ansträngningen består förklarade på 800-talet Shāh al-Kirmānī, en asket med rykte om sig att aldrig ta miste. Den som vänder bort blicken från det förbjudna, står emot begären, vakar över sitt inre, följer Profetens ﷺ sedvänja i sitt yttre och vänjer sig vid att bara äta det tillåtna, den människans klarsyn tar enligt honom inte fel.[^9]
 
 Det märkliga med listan är vad som saknas på den. Al-Kirmānī ber ingen läsa mer, tänka långsammare eller granska sina slutsatser en gång till. Han frågar vart man riktar ögonen, vad man gör när ingen ser på och varifrån maten på tallriken kommer.
 
 För en modern läsare har sådant inte med saken att göra. En professor kan vara en bedragare i sitt privatliv utan att uträkningarna blir fel, och ordningen att pröva kunskapen för sig och karaktären för sig har tjänat vetenskapen väl. Men firāsah gäller inte uträkningar. Den gäller människor, löften och lägen där den som bedömer själv har något att vinna eller förlora, och där är det svårare att hålla isär kunskapen och karaktären. En man som lever på det som inte är hans har skäl att inte lägga märke till vissa saker. Efter några år ser han dem inte längre, och de beslut han då fattar kallar han omdöme.
 
-Sambandet är alltså snarare orsak och verkan än förtjänst och belöning. Den klara blicken delas inte ut som pris för gudsfruktan utan växer fram ur ett bestämt sätt att leva, och därför går det att arbeta på den.
+Enligt Ibn Qayyim lönar Gud handlingen med något av samma slag: den som vänder bort blicken från det förbjudna får ett klarare hjärta i gengäld. Den klara blicken är alltså en gåva, men det går att arbeta på den.
 
 ## Teckenläsarna
 
@@ -53,7 +53,7 @@ Tecknen som versen talar om är ruiner. Den avslutar berättelsen om Lots folk, 
 [^2]: Daniel Kahneman, *Thinking, Fast and Slow* (New York: Farrar, Straus and Giroux, 2011).
 [^3]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah (2:453).
 [^4]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah (2:453).
-[^5]: Återgiven via al-Tirmidhī; hadithens enskilda berättarkedjor är svaga men den klassificeras som *ḥasan li-ghayrihi* genom samstämmighet. Ibn Qayyim citerar den i *Madārij al-Sālikīn*.
+[^5]: Återgiven av al-Tirmidhī (3127), som skriver att den är ovanlig (*gharīb*) och bara känd från den vägen. Berättarkedjan är svag, och de lärda har bedömt hadithen olika. Ibn Qayyim citerar den i *Madārij al-Sālikīn*.
 [^6]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah (2:454–455). Mannen som var spåman hette Sawād ibn Qārib.
 [^7]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah.
 [^8]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn*, kapitlet om firāsah.

@@ -3,7 +3,7 @@ title: "Vad säger islam om kvinnlig omskärelse?"
 question: "Vad säger islam om kvinnlig omskärelse?"
 description: "Varifrån seden kommer, vad äldre rättslärda tillät och varför könsstympning är förbjuden både enligt islam och enligt svensk lag."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "kvinnlig omskärelse islam"
   - "könsstympning islam"
@@ -15,7 +15,7 @@ faq:
   - q: "Står kvinnlig omskärelse i Koranen?"
     a: "Nej. Koranen säger ingenting om omskärelse, varken av flickor eller av pojkar."
   - q: "Är könsstympning förbjudet i islam?"
-    a: "Ja. Egyptens fatwaämbete, Dar al-Iftaʾ, har förklarat könsstympning förbjuden (harām), eftersom den skadar och saknar stöd i både Koranen och sunnan. Lärda vid al-Azhar i Kairo har sagt samma sak."
+    a: "Ja, enligt Egyptens fatwaämbete, Dar al-Iftaʾ, som har förklarat könsstympning förbjuden (harām), eftersom den skadar och saknar stöd i både Koranen och sunnan. Lärda vid al-Azhar i Kairo har sagt samma sak."
   - q: "Vad är skillnaden mellan khitān och könsstympning?"
     a: "Khitān är det arabiska ordet för omskärelse. När äldre rättslärda talade om khitān på flickor menade de att ett litet stycke av ett hudveck skars bort, och de varnade för att skära djupare. WHO räknar också det som könsstympning, och det är straffbart i Sverige."
   - q: "Praktiserar de flesta muslimer kvinnlig omskärelse?"
@@ -82,9 +82,9 @@ Världshälsoorganisationen (WHO) räknar också det lilla ingreppet som könsst
 
 ## Är könsstympning (FGM) förbjudet i islam?
 
-Ja, svarar Egyptens fatwaämbete, Dar al-Iftaʾ. Ali Gomaa, som var landets stormufti, skriver att det rör sig om en social sedvänja och ingen religiös plikt. När man nu vet hur mycket den skadar flickorna måste den förbjudas, menar han. En internationell konferens vid al-Azhar i november 2006 kom fram till att könsstympning varken har stöd i Koranen eller i sunnan, och 2007 upprepade Gomaa förbudet i en fatwa.
+Ja, svarar Egyptens fatwaämbete, Dar al-Iftaʾ. Landets dåvarande stormufti skriver att det rör sig om en social sedvänja och ingen religiös plikt. När man nu vet hur mycket den skadar flickorna måste den förbjudas, menar han. En internationell konferens vid al-Azhar i november 2006 kom fram till att könsstympning varken har stöd i Koranen eller i sunnan, och 2007 upprepade stormuftin förbudet i en fatwa.
 
-Förbudet grundas på Muhammeds ord "ingen skada får tillfogas och ingen besvaras med skada" (Sunan Ibn Mājah 2341). Han förbjöd också lemlästning, *muthla* (Sahīh al-Bukhārī 5516). Enligt WHO har könsstympning inga hälsofördelar, bara skadeverkningar, både på kort och på lång sikt. Gomaa påminner dessutom om att Muhammed inte lät omskära sina egna döttrar.
+Förbudet grundas på Muhammeds ord "ingen skada får tillfogas och ingen besvaras med skada" (Sunan Ibn Mājah 2341). Han förbjöd också lemlästning, *muthla* (Sahīh al-Bukhārī 5516). Enligt WHO har könsstympning inga hälsofördelar, bara skadeverkningar, både på kort och på lång sikt. Stormuftin påminner dessutom om att Muhammed inte lät omskära sina egna döttrar.
 
 ## Hur vanlig är seden, och var praktiseras den?
 

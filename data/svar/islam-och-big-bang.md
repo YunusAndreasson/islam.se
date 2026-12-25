@@ -14,7 +14,7 @@ keywords:
   - "expanderande universum koranen"
 faq:
   - q: "Tror muslimer på Big Bang?"
-    a: "Det finns inget i islam som hindrar det, och inget som kräver det. En muslim måste tro att Gud skapade himlarna och jorden, men hur det gick till är en fråga för vetenskapen."
+    a: "Det finns inget i islam som hindrar det, och inget som kräver det. En muslim måste tro att Gud skapade himlarna och jorden, så som Koranen berättar, men ingen fysikalisk teori hör till trosläran."
   - q: "Nämns Big Bang i Koranen?"
     a: "Nej. Många läser i dag in teorin i vers 21:30, om himlarna och jorden som skildes åt, och 51:47, om Gud som utvidgar världsalltet. De äldre kommentatorerna förstod verserna på andra sätt."
   - q: "Hur gammalt är universum enligt islam?"

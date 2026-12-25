@@ -3,7 +3,7 @@ title: "Hur ser islam på äktenskap? Ett avtal inför vittnen"
 question: "Hur ser islam på äktenskap?"
 description: "Vad som krävs för ett giltigt nikah, vem en muslim får gifta sig med, vad som händer om bruden inte vill och vad ett muslimskt bröllop betyder enligt svensk lag."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "hur ser islam på äktenskap"
   - "äktenskap i islam"
@@ -80,7 +80,7 @@ Mannen ska ge bruden en brudgåva, *mahr*. Den kan vara liten. En fattig man som
 
 Folk ska få veta att paret har gift sig, och därför spelar man på [ramtrumman *daff*](/svar/ar-musik-haram/) på bröllopet. "Det som skiljer det förbjudna från det tillåtna är daffen och rösten", sade Muhammed (Jāmiʿ at-Tirmidhī 1088).
 
-Ingen ska giftas bort mot sin vilja. Khansāʾ bint Khidām, som hade varit gift förut, blev bortgift av sin far med en man som hon inte ville ha. Hon gick till Muhammed, och han upphävde äktenskapet (Sahīh al-Bukhārī 5138). Trots det ansåg många äldre lärda att en far fick gifta bort en vuxen dotter utan hennes ja om hon aldrig hade varit gift. Hanafiterna höll inte med. Det gjorde inte heller Ibn Taymiyya, som påpekade att Muhammed hade sagt att också hon ska tillfrågas (*Majmūʿ al-fatāwā* 32:22–25).
+Ingen ska giftas bort mot sin vilja. Khansāʾ bint Khidām, som hade varit gift förut, blev bortgift av sin far med en man som hon inte ville ha. Hon gick till Muhammed, och han upphävde äktenskapet (Sahīh al-Bukhārī 5138). Om dottern aldrig hade varit gift ansåg däremot många äldre lärda att fadern fick gifta bort henne utan hennes ja, även om hon var vuxen. Hanafiterna höll inte med. Det gjorde inte heller Ibn Taymiyya, som påpekade att Muhammed hade sagt att också hon ska tillfrågas (*Majmūʿ al-fatāwā* 32:22–25).
 
 ## Gäller ett nikah enligt svensk lag?
 

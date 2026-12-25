@@ -28,7 +28,7 @@ faq:
   - q: "Vem var den första muslimen i Sverige?"
     a: "Den förste som man med säkerhet känner till kallades Schiaba. Han hade hand om två dromedarer som greve Nils Bielke tog som krigsbyte från osmanerna och gav till Karl XI 1688. Han arbetade i kungens stall och döptes i Storkyrkan den 2 juni 1691. Muslimska sändebud hade besökt landet långt tidigare."
   - q: "Vilken var Sveriges första moské?"
-    a: "En källarlokal i Kärrtorp i södra Stockholm, som konvertiten Björn Ismail Ericsson öppnade 1959. År 1974 invigdes en moské i Alviks kommunalhus. Den första moskébyggnaden stod klar i Göteborg 1976 men tillhör ahmadiyya, som de flesta muslimer inte räknar som muslimsk. Malmö moské invigdes 1984."
+    a: "En källarlokal i Kärrtorp i södra Stockholm, som konvertiten Björn Ismail Ericsson öppnade 1959. År 1974 invigdes en moské i Alviks kommunalhus. Den första moskébyggnaden stod klar i Göteborg 1976 men tillhör ahmadiyya, som tror på en profet efter Muhammed och därför enligt de lärda inte hör till islam. Malmö moské invigdes 1984."
   - q: "Hur många muslimer finns det i Sverige?"
     a: "Ingen vet exakt. I SOM-institutets enkät 2019 svarade 2,5 procent att de var muslimer, omkring 204 000 personer mellan 16 och 85 år. Pew Research Center beräknade antalet 2016 till 810 000, alltså 8,1 procent. Den siffran omfattar även barn och bygger till stor del på vilka länder människor kommer från."
   - q: "När översattes Koranen till svenska första gången?"
@@ -169,7 +169,7 @@ data:
   1959: En källarlokal i Kärrtorp blir landets första moské i praktiken.
   1974: Sveriges första moské invigs i Alviks kommunalhus. Det första riksförbundet bildas.
   1976: Det första riksförbundet blir statsbidragsberättigat.
-  1984: Islamic Centers moské invigs i Malmö, till stor del saudiskt finansierad.
+  1984: Islamic Centers moské invigs i Malmö.
   2000: Stockholms moské invigs på Södermalm i en ombyggd elstation.
   2016: Uppskattningarna spänner mellan 154 000 församlingsmedlemmar och en miljon.
   2022: Kent Asante Wennerströms koranöversättning utkommer, med den arabiska källtexten bredvid.

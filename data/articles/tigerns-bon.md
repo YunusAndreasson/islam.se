@@ -1,10 +1,10 @@
 ---
 title: "Tigerns bön"
 publishedAt: "2026-03-10T12:00:00.000Z"
-updatedAt: "2026-12-23T12:00:00.000Z"
+updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 942
 qualityScore: 8.6
-description: "Blake frågade om den som skapade lammet också hade skapat tigern. I en hadith har vargen själv ett svar, och Abū Bakr, som hörde till de bästa bland människor, önskade att han vore en fågel."
+description: "Blake frågade om den som skapade lammet också hade skapat tigern. I en hadith har vargen själv ett svar, och Abū Bakr, den bäste bland muslimerna efter Profeten, önskade att han vore en fågel."
 category: "Skapelsen"
 imageAlt: "En djurskötare i grön jacka sitter på huk framför ett stålnät. På andra sidan ligger en tiger med huvudet på tassarna, och de ser på varandra på nära håll."
 imageCaption: "De har setts varje morgon i flera år."
@@ -25,7 +25,7 @@ Tigern är alltså inget misstag i skapelsen. Om fåglarna heter det på ett ann
 
 Fiskeriintendenten Borg i Strindbergs roman *I havsbandet* sitter och ser ut över skärgården. Han läser av jordåldrarna i landskapet, från urberget och sillen till sälarna, och kommer till sist fram till sig själv, som är "den högsta i denna kedja". Förr hade människor hoppats på en himmel. Det släkte som nu lever, tänker han belåtet, har "tagit sitt parti, funnit sig i att vara det högsta djuret". Strindberg kallar stunden för en andaktsövning.[^7]
 
-Den tanken hade djuren prövat i domstol redan på 900-talet. I en fabel av Ikhwān al-Ṣafāʾ, en krets anonyma författare i Basra vars teologi senare lärda hade mycket att invända mot, stämmer djuren människorna inför djinnernas kung. De är trötta på att behandlas som slavar. Människorna skickar fram den ene talesmannen efter den andre för att bevisa att de är förmer, och djuren har svar på det mesta. Till slut förklarar en man från Hijaz att det bara är människor som ska uppstå på Domens dag, och strax därefter avgörs målet till människornas fördel.[^8]
+Den tanken hade djuren prövat i domstol redan på 900-talet. I en fabel av Ikhwān al-Ṣafāʾ, en krets anonyma författare i Basra vars lära de lärda avvisade som oförenlig med islam, stämmer djuren människorna inför djinnernas kung. De är trötta på att behandlas som slavar. Människorna skickar fram den ene talesmannen efter den andre för att bevisa att de är förmer, och djuren har svar på det mesta. Till slut förklarar en man från Hijaz att det bara är människor som ska uppstå på Domens dag, och strax därefter avgörs målet till människornas fördel.[^8]
 
 Riktigt så står det inte i Koranen. Där sägs det om djuren att de "till sist" ska "samlas åter till sin Herre",[^9] och Profeten ﷺ sade att alla den dagen ska få sin rätt, ända till det hornlösa fåret som får upprättelse av det behornade.[^10] För djurens del är det sedan över. "Bli jord", får de höra, berättar Ibn ʿUmar, och det är när förnekaren ser det som han utropar: "Ack, om jag nu hade varit mull och jord!"[^11] För honom är det inte över.
 

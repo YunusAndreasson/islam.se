@@ -3,6 +3,7 @@ title: "Vilka behöver inte fasta under ramadan? Sjukdom, mens, resa"
 question: "Vilka behöver inte fasta under ramadan?"
 description: "En tabell över vem som får låta bli att fasta, vem som inte får fasta och vad man gör i stället. Med svar om sjukdom, mens, resor, barn och tungt arbete."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vilka behöver inte fasta under ramadan"
   - "ska man fasta när man har mens"
@@ -118,9 +119,9 @@ Resan ska vara lång nog. Malikiter, shafiiter och hanbaliter sätter gränsen v
 
 ## När ska barn börja fasta?
 
-Plikten börjar med puberteten. Muhammed sade att "pennan är lyft" från barnet tills dess, det vill säga att inget räknas barnet till last (Sunan Abī Dāwūd 4403). Mens eller utlösning är ett säkert tecken. Syns inga tecken räknas man som vuxen vid femton års ålder enligt shafiiter, hanbaliter och Abū Hanīfas främsta lärjungar. Mālik satte gränsen vid sjutton, Abū Hanīfa själv vid sjutton för flickor och arton för pojkar.
+Plikten börjar med puberteten. Muhammed sade att "pennan är lyft" från barnet tills dess, det vill säga att inget räknas barnet till last (Sunan Abī Dāwūd 4403). Mens eller utlösning är ett säkert tecken. Syns inga tecken börjar plikten vid femton års ålder enligt shafiiter, hanbaliter och Abū Hanīfas främsta lärjungar. Mālik satte gränsen vid sjutton, Abū Hanīfa själv vid sjutton för flickor och arton för pojkar.
 
-Barn får gärna öva sig före dess. Rubayyiʿ bint Muʿawwidh i Medina lät sina barn vara med på en fastedag i månaden muharram. "Vi gjorde en leksak av ull åt dem", berättade hon, och den fick de när de grät efter mat (Sahīh al-Bukhārī 1960). Tar barnet skada av fastan ska föräldrarna se till att det slutar, men inte med tvång, svarade Ibn ʿUthaymīn (IslamQA, fråga 65558). Vad som gäller i skolan står i fördjupningen om [ramadan](/fordjupning/ramadan/).
+Barn får gärna öva sig före dess. Rubayyiʿ bint Muʿawwidh i Medina lät sina barn vara med på en fastedag i månaden muharram. "Vi gjorde en leksak av ull åt dem", berättade hon, och den fick de när de grät efter mat (Sahīh al-Bukhārī 1960). Ett barn får inte tvingas att fasta, och tar det skada av fastan ska föräldrarna se till att det slutar, på ett vänligt sätt, svarade Ibn ʿUthaymīn (IslamQA, fråga 65558). Vad som gäller i skolan står i fördjupningen om [ramadan](/fordjupning/ramadan/).
 
 ## Vad gör den som aldrig kommer att kunna fasta?
 

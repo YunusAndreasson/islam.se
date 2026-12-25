@@ -5,7 +5,7 @@ description: "Tvagningen före bönen tar ett par minuter vid ett handfat. Här 
 seoDescription: "Wudu, ghusl och tayammum: vad Koranen och haditherna säger, hur rättsskolorna skiljer sig åt, och hur reglerna möter svensk rätt och svensk praxis."
 blurb: "Även den som just har badat kan behöva tvätta sig före bönen."
 publishedAt: "2026-08-03T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "tvagning islam"
   - "wudu hur gör man"
@@ -109,7 +109,7 @@ data:
   Gnida med handen: bör | måste | bör | bör
 ```
 
-Versen kan läsas med två olika vokaler i ordet för fötter. Med den ena ska fötterna tvättas, med den andra bara strykas, som huvudet. Shiamuslimer stryker dem. Men Muhammed tvättade fötterna, och de fyra rättsskolorna är eniga om att man ska göra det.[^8] På en resa kom han en gång ikapp några av sina följeslagare när eftermiddagsbönen hade dragit ut på tiden. De hade bråttom och strök bara över fötterna. Då ropade han så högt han kunde: "Ve hälarna för elden!"[^9]
+Versen kan läsas med två olika vokaler i ordet för fötter. Med den ena ska fötterna tvättas, medan den andra kan låta som om de bara ska strykas, som huvudet. Shiamuslimer stryker dem. Men Muhammed tvättade fötterna, och de fyra rättsskolorna är eniga om att man ska göra det.[^8] På en resa kom han en gång ikapp några av sina följeslagare när eftermiddagsbönen hade dragit ut på tiden. De hade bråttom och strök bara över fötterna. Då ropade han så högt han kunde: "Ve hälarna för elden!"[^9]
 
 ## Vad bryter wudu?
 
@@ -161,7 +161,7 @@ Så länge mensen varar ber kvinnan inte och fastar inte, och hon och hennes man
 
 Tayammum går fort. Man slår handflatorna mot ren jord, blåser bort det lösa och stryker över ansiktet och händerna. Det är till för den som inte har vatten och för den som skulle bli sjuk eller sämre av att använda det.
 
-Tillåtelsen kom under en resa, när Aisha hade tappat ett halsband. Muhammed stannade för att leta efter det, och alla andra fick stanna med honom, på en plats utan vatten. Folk gick till hennes far Abu Bakr och beklagade sig. Han kom och skällde på henne och stötte henne i sidan med handen, men hon kunde inte röra sig, för Muhammed låg och sov med huvudet i hennes knä. På morgonen fanns det ännu inget vatten, och då uppenbarades versen om vad man gör i stället. Halsbandet låg under hennes kamel.[^33]
+Tillåtelsen kom under en resa, när Aisha hade tappat ett halsband. Muhammed stannade för att leta efter det, och alla andra fick stanna med honom, på en plats utan vatten. Folk gick till hennes far Abu Bakr och beklagade sig. Han kom och förebrådde henne, men hon satt stilla, för Muhammed låg och sov med huvudet i hennes knä. På morgonen fanns det ännu inget vatten, och då uppenbarades versen om vad man gör i stället. Halsbandet låg under hennes kamel.[^33]
 
 > Den som är sjuk eller befinner sig på resa eller som just har förrättat sina behov eller haft beröring med kvinnor och inte kan finna vatten, skall ta ren jord och stryka över ansikte och händer. Gud vill inte lägga på er tunga bördor, men [Han] vill rena er och fullkomna Sin nåd mot er - kanske känner ni tacksamhet.[^34]
 
@@ -177,7 +177,7 @@ Så fort det finns vatten gäller inte tayammum längre. Den bön som man redan 
 
 Muhammed använde en *mudd* vatten till wudu och fyra eller fem till ghusl.[^39] En mudd är ett gammalt rymdmått på mellan en halv och en liter, och så mycket rinner ur en kran på några sekunder. När han hade visat hur man gör, tre gånger på varje ställe, sade han att den som gör mer än så har handlat fel.[^40]
 
-Ändå finns det människor som inte kan sluta. Ibn al-Jawzi skrev på 1100-talet om dem som tvättar sig så länge att de missar bönen. Han hade hört berättas om en man som kom till den lärde Ibn Aqil i Bagdad och sade: "Jag tvättar en kroppsdel, och ändå säger jag att jag inte har tvättat den." "Låt bönen vara", svarade Ibn Aqil, för den som har mist förståndet är inte skyldig att be.[^41] Den som inte kan sluta tvätta sig kan ha tvångssyndrom, som det finns behandling för.[^42]
+Ändå finns det människor som inte kan sluta. Ibn al-Jawzi skrev på 1100-talet om dem som tvättar sig så länge att de missar bönen. Om den som har läst orden i bönen rätt men inte kan tro att han har gjort det skrev han att det inte finns skäl att göra om något: "Det är en sjukdom."[^41] Den som inte kan sluta tvätta sig kan ha tvångssyndrom, som det finns behandling för.[^42]
 
 ## Fontänen på moskégården
 
@@ -185,7 +185,7 @@ I äldre moskéer tvättar man sig ofta på gården, vid en fontän med kranar r
 
 ![En åttkantig fontän med stenbassäng under ett trätak på pelare, på en stenlagd moskégård med valvbågar; gula höstlöv hänger in i bilden.](../../apps/web/src/assets/images/inline/tvagningsfontan-gazi-husrev-beg-sarajevo-2011.webp "Tvagningsfontänen på gården till Gazi Husrev-begs moské i Sarajevo, november 2011.")
 
-Hur självklart det var för en muslim att tvätta sig märks hos Ahmad ibn Fadlan, som kom till Volga år 922 som sändebud från Bagdad. Där mötte han ett folk som han kallar *rus*, möjligen från Skandinavien. Så fullkomliga kroppar hade han aldrig sett, skrev han, men deras vanor förfärade honom. De tvättade sig inte efter toalettbesöket, badade inte efter samlag och sköljde inte händerna efter maten. Varje morgon tvättade sig alla i huset i samma vattenskål, och var och en snöt sig och spottade i den innan den bars vidare till nästa.[^43]
+Hur självklart det var för en muslim att tvätta sig märks hos Ahmad ibn Fadlan, som kom till Volga år 922 som sändebud från Bagdad. Där mötte han ett folk som han kallar *rus*, möjligen från Skandinavien. Så fullkomliga kroppar hade han aldrig sett, skrev han, men deras vanor förfärade honom. De tvättade sig inte efter toalettbesöket, badade inte efter samlag och sköljde inte händerna efter maten.[^43]
 
 ## Wudu på jobbet i Sverige
 

@@ -65,7 +65,7 @@ export const APP_FEATURES = [
 	{
 		key: "tider",
 		term: "Bönetider för din ort",
-		gloss: "Dygnets fem böner, beräknade med samma metod som din moské.",
+		gloss: "Dygnets fem böner. Du kan välja vilken beräkningsmetod tiderna följer.",
 	},
 	{
 		key: "karta",

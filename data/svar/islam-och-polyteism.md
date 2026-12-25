@@ -3,7 +3,7 @@ title: "Vad säger islam om månggudadyrkan (shirk)?"
 question: "Vad säger islam om månggudadyrkan?"
 description: "När kan shirk förlåtas, vad skiljer stor från liten shirk, och hur ser islam på hinduismens gudar och den kristna treenigheten?"
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "månggudadyrkan islam"
   - "vad är shirk"
@@ -96,7 +96,7 @@ Versen handlar om dem som dör utan att ha ångrat sig. Många av de första mus
 
 ## Vad skiljer stor från liten shirk?
 
-Stor shirk är att dyrka någon annan än Gud, till exempel genom att be till en avgud eller offra åt den. Den som gör det är inte längre muslim.
+Stor shirk är att dyrka någon annan än Gud, till exempel genom att be till en avgud eller offra åt den. Den som gör det är inte längre muslim. Men för att säga det om en bestämd människa krävs enligt Ibn Taymiyya att villkoren är uppfyllda, till exempel att hon har fått veta vad som gäller, och att hon inte har någon giltig ursäkt (*Majmūʿ al-fatāwā* 10:372).
 
 Liten shirk är också en svår synd, men man är fortfarande muslim. Det var den som oroade Muhammed mest när han tänkte på sina följeslagare (Musnad Ahmad 23630). Han menade *riyāʾ*, att göra något fromt för att andra ska se det. Som exempel tog han en man som ber lite vackrare när han märker att någon tittar (Sunan Ibn Māja 4204). Att skänka pengar för att få beröm är samma sak. Hit räknas också att svära vid något annat än Gud. ʿUmar, som senare blev kalif, svor en gång vid sin far. Muhammed sade åt honom att svära vid Gud eller tiga (Sahīh al-Bukhārī 6646).
 

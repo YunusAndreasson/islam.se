@@ -3,6 +3,7 @@ title: "Vilka profeter finns i islam? De 25 i Koranen"
 question: "Vilka profeter finns i islam?"
 description: "De tjugofem profeterna i Koranen i en tabell: svenskt och arabiskt namn, vers och vad de är kända för. Och varifrån talet 124 000 profeter kommer."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "profeter i islam"
   - "islams profeter"
@@ -143,6 +144,6 @@ Nej. Koranen kallar honom "Profetlängdens Sigill" (33:40), och ett sigill sätt
 
 Ja, på alla "utan att göra åtskillnad mellan Hans sändebud" (2:285). Den som godtar några och avvisar andra är enligt Koranen inte troende (4:150–151). Alla kom med samma budskap: "Det finns ingen annan gud än Jag – tillbe Mig!" (21:25).
 
-Gud har ändå gett några profeter högre rang än andra (17:55). Främst står de som kallas *ulū al-ʿazm*, "fasta i sina föresatser" (46:35). Koranen säger inte vilka de är, men enligt den vanligaste uppfattningen är det de fem som räknas upp i 33:7: Noa, Abraham, Mose, [Jesus](/svar/jesus-i-islam/) och Muhammed. Av dem är Muhammed den främste, skriver Ibn Kathīr (*Tafsīr* 5:88).
+Gud har ändå gett några profeter högre rang än andra (17:55). Främst står de som kallas *ulū al-ʿazm*, "fasta i sina föresatser" (46:35). Koranen säger inte vilka de är, men enligt den vanligaste uppfattningen är det de fem som räknas upp i 33:7: Noa, Abraham, Mose, [Jesus](/svar/jesus-i-islam/) och Muhammed. Av dem är Muhammed den främste, och om det är de lärda eniga, skriver Ibn Kathīr (*Tafsīr* 5:88).
 
-En muslim slog en gång en jude i ansiktet för att juden hade sagt att Gud har utvalt Mose framför alla människor. Juden klagade hos Muhammed, som blev arg och sade: "Sätt ingen av Guds profeter över de andra" (Sahīh al-Bukhārī 3414). Det han förbjöd var enligt Ibn Kathīr att rangordna profeterna för att hävda den egna gruppen (*Tafsīr* 5:87).
+En muslim slog en gång en jude i ansiktet för att juden hade sagt att Gud har utvalt Mose framför alla människor. Juden klagade hos Muhammed, som frågade muslimen varför han hade slagit honom. När han fick höra skälet blev han arg och sade: "Sätt ingen av Guds profeter över de andra" (Sahīh al-Bukhārī 3414). Det han förbjöd var enligt Ibn Kathīr att rangordna profeterna för att hävda den egna gruppen (*Tafsīr* 5:87).

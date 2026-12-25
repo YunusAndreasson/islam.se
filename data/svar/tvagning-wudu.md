@@ -3,7 +3,7 @@ title: "Hur gör man wudu (tvagning) – och vad bryter den?"
 question: "Hur gör man tvagning (wudu) och vad bryter den?"
 description: "Så gör man wudu före bönen, steg för steg: vad som är nödvändigt, vad som är rekommenderat och vad som bryter tvagningen."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "tvagning"
   - "wudu"
@@ -14,7 +14,7 @@ keywords:
   - "tvagning före bön"
 faq:
   - q: "Vad bryter tvagningen?"
-    a: "Urin, avföring och gaser, djup sömn, svimning och berusning. Hanbaliterna gör också ny wudu när de har ätit kamelkött."
+    a: "Urin, avföring och gaser, djup sömn, svimning och berusning. Hanbaliterna gör också ny wudu när de har ätit kamelkött, och både de och shafiiterna när de har rört vid könsorganet."
   - q: "Måste man tvätta sig om inför varje bön?"
     a: "Nej. Wudu gäller tills något bryter den, och fram till dess kan man be flera böner."
   - q: "Räcker det att tvätta varje kroppsdel en gång?"

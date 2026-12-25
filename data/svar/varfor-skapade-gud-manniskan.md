@@ -3,7 +3,7 @@ title: "Varför skapade Gud människan? Syftet enligt islam"
 question: "Varför skapade Gud människan?"
 description: "Enligt Koranen skapade Gud människan för att hon skulle dyrka honom. Också vardagliga handlingar kan räknas som dyrkan."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "varför skapade gud människan"
   - "syftet med skapelsen islam"
@@ -18,7 +18,7 @@ faq:
     a: "Nej. Gud är al-Ghaniyy, den som inte behöver någon. Det är människan som behöver dyrkan, inte Gud."
   - q: "Betyder dyrkan i islam bara bön och ritualer?"
     a: "Nej. Ordet ʿibāda omfattar allt som Gud älskar och är nöjd med, i ord och handling. Att tala sanning, hålla sina löften och ta hand om sina föräldrar räknas också som dyrkan."
-  - q: "Vad menas med att människan är Guds ställföreträdare (khalīfa)?"
+  - q: "Vad menas med att människan är khalīfa, ställföreträdare?"
     a: "Koranen 2:30 kallar människan khalīfa, ställföreträdare. Det brukar förstås så att hon har fått jorden att förvalta och ska svara inför Gud för hur hon har gjort det."
 sources:
   - name: "Koranen 51:56"

@@ -3,7 +3,7 @@ title: "Vad säger islam om ateism? Koranens svar"
 question: "Vad säger islam om ateism?"
 description: "Att förneka Gud räknas som otro i islam. Om hur muslimska lärda har diskuterat med ateister, hur en muslim bör bemöta dem och hur många svenskar som tror på Gud."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad säger islam om ateism"
   - "ateism islam"
@@ -104,4 +104,4 @@ Ingen kan tvingas att tro. Har man föräldrar som inte är troende ska man ta v
 
 Svaret beror på hur man frågar. SOM-institutet vid Göteborgs universitet frågar varje år "Tror du på Gud?", och man kan bara svara ja eller nej. År 2010 svarade 47 procent ja. År 2025 var det 36 procent, och 64 procent svarade nej.
 
-Alla som svarar nej är inte ateister. I en EU-undersökning från 2010 fanns ett tredje svar. Då sade 18 procent av svenskarna att de trodde på en Gud, medan 45 procent trodde på "någon form av ande eller livskraft" och 34 procent varken på det ena eller det andra. En muslim kan se den stora mellangruppen som ett tecken på att gudstron är medfödd och svår att bli av med.
+Alla som svarar nej är inte ateister. I en EU-undersökning från 2010 fanns ett tredje svar. Då sade 18 procent av svenskarna att de trodde på en Gud, medan 45 procent trodde på "någon form av ande eller livskraft" och 34 procent varken på det ena eller det andra. En muslim kan se den stora mellangruppen som ett tecken på att gudstron är medfödd och inte försvinner så lätt.

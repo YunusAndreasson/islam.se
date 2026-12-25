@@ -3,6 +3,7 @@ title: "Är McDonald's, Max och Burger King halal i Sverige?"
 question: "Är McDonald's, Max och Burger King halal i Sverige?"
 description: "Vad de tre kedjorna själva svarar om halalkött, vilken fisk och vegetarisk mat de har och vad de lärda säger när maten lagas i samma fritös som köttet."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "är mcdonalds halal i sverige"
   - "är mcdonalds kyckling halal"
@@ -93,7 +94,7 @@ Ja, ansåg den saudiske lärde Ibn ʿUthaymīn, om köttet kommer från ett land
 
 Europeiska fatwarådet fann att en hel del djur i Europa, framför allt kycklingar, dör på ett sätt som bryter mot islams regler. Rådet sade nej till kyckling och nötkött men godtog får och ung kalv från vissa länder. Mycket av oenigheten gäller [bedövningen](/svar/vad-ar-halalslakt/), som är obligatorisk i Sverige.
 
-Den som följer Ibn ʿUthaymīn kan alltså äta kött utan halalmärke. Den som följer rådet, eller är osäker, väljer fisk eller vegetariskt. Bacon och annat [griskött](/svar/varfor-ater-muslimer-inte-griskott/) är förbjudet vem som än har slaktat.
+Den som följer Ibn ʿUthaymīn kan alltså äta kött utan halalmärke, om det kommer från ett land där de flesta är kristna och man inte vet att slakten gick fel till. Den som följer rådet, eller är osäker, väljer fisk eller vegetariskt. Bacon och annat [griskött](/svar/varfor-ater-muslimer-inte-griskott/) är förbjudet vem som än har slaktat.
 
 ## Får man äta fisk och vegetariskt som har lagats ihop med kött?
 

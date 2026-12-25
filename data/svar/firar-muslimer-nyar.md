@@ -3,6 +3,7 @@ title: "Firar muslimer nyår? När det infaller och vilket år det är"
 question: "Firar muslimer nyår?"
 description: "Datum för det islamiska nyåret 2026–2029, hur man räknar ut vilket år det är enligt islam och vad dagens lärda säger om att fira nyårsafton den 31 december."
 publishedAt: "2026-12-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "firar muslimer nyår"
   - "när firar muslimer nyår"
@@ -92,9 +93,9 @@ Muhammed gav muslimerna två högtider. När han kom till Medina hade invånarna
 
 ## Får muslimer fira nyårsafton?
 
-Nej, svarar en del lärda. Inför år 2000 skrev Permanenta fatwakommittén att muslimer inte får fira högtider som saknar grund i islam, och dit räknade den millennieskiftet. Kommittén hänvisade till Muhammeds ord om de två högtiderna och till att muslimer inte ska ta efter andra religioners högtider. Fatwasajten IslamQA säger nej till varje nyårsafton, eftersom den som firar efterliknar icke-muslimer (fråga 177460).
+Dagens lärda är oense. Dār al-Iftāʾ, Egyptens fatwaämbete, säger ja och ger tre skäl. Man tackar Gud för att ett nytt år har börjat, man minns Jesus födelse, som årtalen räknas från, och man delar dagen med landsmän av annan tro. Villkoret är att man inte deltar i religiösa riter som strider mot islam och inte gör något förbjudet. Till det förbjudna hör [alkohol](/svar/far-muslimer-dricka-alkohol/).
 
-Dār al-Iftāʾ, Egyptens fatwaämbete, säger däremot ja och ger tre skäl. Man tackar Gud för att ett nytt år har börjat, man minns Jesus födelse, som årtalen räknas från, och man delar dagen med landsmän av annan tro. Villkoret är att man inte deltar i religiösa riter som strider mot islam och inte gör något förbjudet. Till det förbjudna hör [alkohol](/svar/far-muslimer-dricka-alkohol/).
+Andra lärda säger nej. Inför år 2000 skrev Permanenta fatwakommittén att muslimer inte får fira högtider som saknar grund i islam, och dit räknade den millennieskiftet. Kommittén hänvisade till Muhammeds ord om de två högtiderna och till att muslimer inte ska ta efter andra religioners högtider. Fatwasajten IslamQA säger nej till varje nyårsafton, eftersom den som firar efterliknar icke-muslimer (fråga 177460).
 
 ## Hur uppmärksammas det islamiska nyåret?
 

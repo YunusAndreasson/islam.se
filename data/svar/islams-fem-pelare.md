@@ -3,7 +3,7 @@ title: "Vad är islams fem pelare? – arkan al-islam"
 question: "Vad är islams fem pelare?"
 description: "Trosbekännelsen, bönen, allmosan, fastan under ramadan och vallfärden till Mecka kallas islams fem pelare. Här är vad de innebär och vilka de gäller."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "islams fem pelare"
   - "arkan al-islam"
@@ -13,7 +13,7 @@ keywords:
   - "vad är islams fem pelare"
 faq:
   - q: "Gäller islams fem pelare även barn?"
-    a: "Nej, plikterna börjar gälla vid puberteten. Muhammed sade åt föräldrar att lära sina barn att be från sju års ålder, och många barn provar att fasta några timmar eller någon dag."
+    a: "Nej, plikterna börjar gälla vid puberteten. Äger barnet så mycket att det når gränsen för zakat ska förmyndaren ändå betala, enligt alla rättsskolor utom den hanafitiska. Muhammed sade åt föräldrar att lära sina barn att be från sju års ålder, och många barn provar att fasta några timmar eller någon dag."
   - q: "Vilken är den viktigaste av de fem pelarna?"
     a: "Trosbekännelsen. Man måste tro på Gud för att bönen, allmosan, fastan och vallfärden ska räknas som dyrkan av honom."
   - q: "Måste alla muslimer göra hajj?"

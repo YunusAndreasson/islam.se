@@ -5,7 +5,7 @@ description: "Vad som krävs för att två muslimer ska vara gifta, vem man får
 seoDescription: "Vad äktenskapet är i islam: koranverserna, rättsskolornas oenighet om målsman och villkor, mahr i svensk domstol och lagarna 2019–2026."
 blurb: "En vigsel i en moské gäller inte alltid enligt svensk lag."
 publishedAt: "2026-07-30T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "äktenskap i islam"
   - "nikah"
@@ -118,7 +118,7 @@ Vägrar fadern utan giltigt skäl går uppgiften över till nästa manliga släk
 
 Äktenskapet får inte vara hemligt. Hanafiter, shafiiter och hanbaliter kräver två vittnen när avtalet ingås. För Malik var det viktigaste att äktenskapet blev känt, och om vittnena hade blivit ombedda att tiga skulle det upplösas.[^7] Därför hör det också till att bjuda på mat. När Abd al-Rahman ibn Awf berättade att han hade gift sig sade Muhammed: "Gud välsigne dig! Ställ till med fest, om så bara med ett får."[^8]
 
-Avtalet får inte heller ha ett slutdatum. Att gifta sig för en månad eller ett år, *muta*, förbjöd Muhammed "till Uppståndelsens dag", och alla fyra rättsskolorna räknar ett sådant äktenskap som ogiltigt.[^9] I svensk debatt kallas det njutningsäktenskap. Det förekommer bland tolvshiiter, den största gruppen shiamuslimer, som inte godtar förbudet.
+Avtalet får inte heller ha ett slutdatum. Att gifta sig för en månad eller ett år, *muta*, förbjöd Muhammed "till Uppståndelsens dag", och alla fyra rättsskolorna räknar ett sådant äktenskap som ogiltigt.[^9] I svensk debatt kallas det njutningsäktenskap. Det förekommer bland tolvshiiter, den största gruppen shiamuslimer, fastän det är Ali själv som har återgett Muhammeds förbud.
 
 ## Så gifter man sig i Sverige
 
@@ -144,7 +144,7 @@ I Medina friade Abu Talha till Umm Sulaym innan han hade blivit muslim. "En man 
 
 I Sverige är åldersgränsen 18 år, utan undantag. Det är också ett brott att låta ett barn gifta sig, även om det bara är ett religiöst äktenskap och barnet själv vill. Straffet är fängelse i minst sex månader och högst sex år.[^21]
 
-De klassiska juristerna satte ingen bestämd åldersgräns, och de lät en far ingå avtal också för en minderårig dotter. Al-Shafii och hans elever rådde ändå fadern att vänta tills hon var vuxen och kunde tillfrågas, för att hon inte skulle hamna i "mannens fångenskap" mot sin vilja.[^22] I vår tid har många stater skrivit in en gräns i lagen. Marocko höjde giftasåldern till 18 år 2004. Hur vanligt det är att flickor gifter sig tidigt varierar mycket mellan länder med muslimsk majoritet.
+De klassiska juristerna satte ingen bestämd åldersgräns, och de lät en far ingå avtal också för en minderårig dotter. Avtalet gav ändå inte mannen rätt till samliv genast. Enligt Malik, al-Shafii och Abu Hanifa måste han vänta tills hennes kropp var mogen för det. Al-Shafii och hans elever rådde ändå fadern att vänta tills hon var vuxen och kunde tillfrågas, för att hon inte skulle bli bunden vid en man mot sin vilja.[^22] I vår tid har många stater skrivit in en gräns i lagen. Marocko höjde giftasåldern till 18 år 2004. Hur vanligt det är att flickor gifter sig tidigt varierar mycket mellan länder med muslimsk majoritet. Höga tal har Unicef också för fattiga länder med kristen majoritet: 61 procent i Centralafrikanska republiken och 48 procent i Moçambique.
 
 ```chart
 type: bars
@@ -188,7 +188,7 @@ Mannen ska försörja sin hustru. Han står för mat, kläder och bostad, och de
 
 Vem som ska sköta hemmet har de lärda tvistat om. Ahmad ibn Hanbal ansåg att hustrun inte är skyldig att baka och laga mat. Andra svarade att Muhammed hade låtit sin dotter Fatima sköta arbetet inne i huset och hennes man Ali arbetet utanför. En tredje uppfattning är att hon är skyldig att göra det lättare arbetet.[^32] Aisha fick en gång frågan vad Muhammed gjorde när han var hemma. "Han hjälpte sin familj", svarade hon, "och när det blev dags för bön gick han ut till bönen."[^33]
 
-Samlivet är en rätt för båda. Om en man svär att hålla sig borta från sin hustru har hon enligt alla lärda rätt till skilsmässa. Hustrun ska för sin del inte avvisa honom, så länge det inte skadar henne eller hindrar henne från en plikt.[^34]
+Samlivet är en rätt för båda. Om en man svär att hålla sig borta från sin hustru har hon enligt alla lärda rätt till skilsmässa. Hustrun ska för sin del inte avvisa honom, så länge det inte skadar henne eller hindrar henne från en plikt.[^34] Den som tvingar sin make till samlag begår våldtäkt enligt svensk lag.
 
 Mannen har enligt Koranen också ansvaret för familjen, och hustrun ska följa honom i det som är rätt. Koranen säger så här om en hustru som vägrar att uppfylla sina plikter:
 
@@ -218,7 +218,7 @@ Går det ändå inte kan mannen upplösa äktenskapet, *talaq*. Hustrun kan be o
 
 Enligt svensk lag är man gift tills tingsrätten har dömt till äktenskapsskillnad. Vill bara den ena skiljas, eller bor någon av dem med egna barn under 16 år, måste de först vänta i minst sex månader. Ingen väntan behövs om de har levt åtskilda i två år eller om en av dem blev tvingad till äktenskapet eller var under 18 år.[^47]
 
-Tingsrättens dom räknas inte alltid i församlingen. Uppdrag granskning talade 2022 med tio kvinnor som var skilda enligt svensk lag men nekades en islamisk skilsmässa, eftersom deras män inte gick med på den.[^48] De lärda är oense om vad som gäller. Europeiska fatwarådet anser att den som har gift sig enligt landets lag också har godtagit att en domare i det landet kan upplösa äktenskapet. Andra, bland dem Suhaib Hasan vid det brittiska shariarådet, menar att bara en muslimsk domare kan göra det.[^49] Efter en [skilsmässa](/fordjupning/skilsmassa/) måste kvinnan enligt Koranen vänta tre menstruationer innan hon får gifta om sig.[^50]
+Tingsrättens dom räknas inte alltid i församlingen. Uppdrag granskning talade 2022 med tio kvinnor som var skilda enligt svensk lag men nekades en islamisk skilsmässa, eftersom deras män inte gick med på den.[^48] De lärda är oense om vad som gäller. Europeiska fatwarådet anser att den som har gift sig enligt landets lag också har godtagit att en domare i det landet kan upplösa äktenskapet. Andra, bland dem Suhaib Hasan vid det brittiska shariarådet, menar att bara en muslimsk domare kan göra det.[^49] Efter en [skilsmässa](/fordjupning/skilsmassa/) måste kvinnan enligt Koranen vänta tre menstruationscykler innan hon får gifta om sig.[^50]
 
 ---
 

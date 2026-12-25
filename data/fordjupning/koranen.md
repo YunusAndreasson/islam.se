@@ -118,11 +118,11 @@ Ordet Koranen, på arabiska *qurʾān*, är bildat av verbet *qaraʾa*, läsa, o
 
 När nya verser kom kallade Muhammed på en skrivare och talade om i vilken sura de skulle stå.[^4] Varje ramadan gick han igenom texten med Gabriel, och det år han dog gjorde de det två gånger.[^5]
 
-Omkring år 633 stupade många av dem som kunde Koranen utantill i slaget vid Yamama på Arabiska halvön. Umar ibn al-Khattab blev rädd att delar av Koranen skulle gå förlorade. Han bad Abu Bakr, den förste kalifen, att låta samla texten. Abu Bakr tvekade. Hur skulle han kunna göra något som Muhammed inte hade gjort? När han till slut gav med sig kallade han till sig Zayd ibn Thabit, en ung man som hade varit Muhammeds skrivare. "Vid Gud, om de hade ålagt mig att flytta ett berg hade det inte varit tyngre för mig", berättar Zayd. Han letade upp det som stod på palmblad och stenskärvor och frågade dem som kunde Koranen utantill. De sista verserna i sura 9 hittade han hos en man som hette Abu Khuzayma och hos ingen annan. Bladen förvarades hos Abu Bakr, sedan hos Umar och till sist hos Umars dotter Hafsa, som var en av Muhammeds änkor.[^6]
+Omkring år 633 stupade många av dem som kunde Koranen utantill i slaget vid Yamama på Arabiska halvön. Umar ibn al-Khattab blev rädd att delar av Koranen skulle gå förlorade. Han bad Abu Bakr, den förste kalifen, att låta samla texten. Abu Bakr tvekade. Hur skulle han kunna göra något som Muhammed inte hade gjort? När han till slut gav med sig kallade han till sig Zayd ibn Thabit, en ung man som hade varit Muhammeds skrivare. "Vid Gud, om de hade ålagt mig att flytta ett berg hade det inte varit tyngre för mig", berättar Zayd. Han letade upp det som stod på palmblad och stenskärvor och frågade dem som kunde Koranen utantill. De sista verserna i sura 9 hittade han nedskrivna bara hos en man som hette Abu Khuzayma, och Zayd nöjde sig inte med att någon kunde dem utantill. Bladen förvarades hos Abu Bakr, sedan hos Umar och till sist hos Umars dotter Hafsa, som var en av Muhammeds änkor.[^6]
 
 Omkring år 650 kom Hudhayfa ibn al-Yaman till kalifen Uthman från fälttågen i Armenien och Azerbajdzjan. Soldaterna från Syrien och Irak läste Koranen på olika sätt, och det hade skrämt honom. Han bad Uthman ingripa innan muslimerna blev lika oense om sin skrift som judarna och de kristna. Uthman lånade bladen av Hafsa och lät Zayd och tre män ur Quraysh, Muhammeds stam, skriva av dem. Om de tre inte kom överens med Zayd skulle de följa Qurayshs dialekt. Ett exemplar skickades till varje landsdel, och alla andra koranhandskrifter skulle brännas.[^7]
 
-Ibn Masʿud, en av de första muslimerna, tog illa vid sig av att uppdraget hade gått till Zayd, som var mycket yngre, och uppmanade irakierna att gömma sina exemplar. Enligt al-Zuhri, som berättar om detta, ogillade flera av de främsta följeslagarna vad Ibn Masʿud hade sagt.[^8] När andra kallade Uthman för koranbrännare tog Ali, den fjärde kalifen, honom i försvar. Uthman hade gjort det i samråd med de andra följeslagarna, sade Ali, och själv skulle han ha gjort likadant.[^9]
+Ibn Masʿud, en av de första muslimerna, tog illa vid sig av att uppdraget hade gått till Zayd, som var mycket yngre, och uppmanade irakierna att gömma sina exemplar. Enligt al-Zuhri, som berättar om detta, ogillade flera av de främsta följeslagarna vad Ibn Masʿud hade sagt.[^8] När vreden hade lagt sig insåg han att Uthman hade valt rätt och höll sig till de andras beslut, skriver al-Qurtubi. När andra kallade Uthman för koranbrännare tog Ali, den fjärde kalifen, honom i försvar. Uthman hade gjort det i samråd med de andra följeslagarna, sade Ali, och själv skulle han ha gjort likadant.[^9]
 
 ## Hur Koranen är uppbyggd och vad den handlar om
 
@@ -265,7 +265,7 @@ Muslimer är övertygade om att löftet har hållits. De äldsta handskrifterna 
 
 ![Två pergamentblad med tät arabisk skrift i brunt bläck; på det vänstra skiljer en vågig bård två suror åt. Kanterna är nötta och fläckiga.](../../apps/web/src/assets/images/inline/birminghamhandskriften-sura-18-20.webp "Birminghamhandskriften: två pergamentblad med delar av sura 18–20, radiokoldaterade till mellan 568 och 645. Cadbury Research Library, University of Birmingham.")
 
-En handskrift i Sanaa i Jemen visar hur en text från tiden före Uthman kunde se ut. Under den synliga skriften finns en äldre som har skrapats bort. Enstaka ord skiljer sig från dagens text. Likadana skillnader finns i det som källorna berättar om följeslagarnas egna exemplar.[^16] På 1970-talet hävdade John Wansbrough att Koranen fick sin slutliga form först omkring år 800.[^17] Den dateringen är svår att förena med handskrifterna, och dagens forskare daterar i allmänhet texten till 600-talet.[^18]
+En handskrift i Sanaa i Jemen visar hur en text från tiden före Uthman kunde se ut. Under den synliga skriften finns en äldre som har skrapats bort. Enstaka ord skiljer sig från dagens text. Likadana skillnader finns i det som källorna berättar om följeslagarnas egna exemplar.[^16] Många lärda räknar dem till de sätt att läsa som Muhammed först hade tillåtit men som följeslagarna lämnade när de enades om Uthmans text. På 1970-talet hävdade John Wansbrough att Koranen fick sin slutliga form först omkring år 800.[^17] Den dateringen är svår att förena med handskrifterna, och dagens forskare daterar i allmänhet texten till 600-talet.[^18]
 
 Uthmans exemplar saknade vokaltecken och de prickar som skiljer flera arabiska bokstäver åt. Den som hade arabiska som modersmål kunde ofta läsa texten ändå. När läsfelen senare blev vanliga satte man ut prickar och vokaler, först med rött bläck. De lärda var oense om det var tillåtet.[^19]
 
@@ -273,7 +273,7 @@ Uthmans exemplar saknade vokaltecken och de prickar som skiljer flera arabiska b
 
 En dag hörde Umar en man vid namn Hisham läsa sura 25 på ett sätt som han inte kände igen. Han väntade tills Hisham var färdig, tog honom i manteln och förde honom till Muhammed. Muhammed bad dem läsa en i taget. "Så har den uppenbarats", sade han till dem båda. Koranen hade uppenbarats på sju *ahruf*, sju sätt, och de fick läsa det som föll sig lättast.[^20]
 
-De lärda har aldrig enats om vad de sju sätten var. Al-Qurtubi, som skrev en stor korankommentar på 1200-talet, känner till trettiofem förklaringar. De flesta lärda trodde enligt honom att man på vissa ställen fick välja mellan ord med samma innebörd, till exempel "kom" och "kom hit". Många lärda ansåg att Uthmans avskrift bara behöll ett av de sju sätten.[^21]
+De lärda har aldrig enats om vad de sju sätten var. Al-Qurtubi, som skrev en stor korankommentar på 1200-talet, känner till trettiofem förklaringar. De flesta lärda trodde enligt honom att man på vissa ställen fick välja mellan ord med samma innebörd, till exempel "kom" och "kom hit", men bara de ord som Muhammed själv hade lärt ut. Många lärda ansåg att Uthmans avskrift bara behöll ett av de sju sätten, det som Muhammed hade läst för Gabriel sista gången. De andra hade varit en lättnad och ingen plikt.[^21]
 
 De sju sätten ska inte förväxlas med läsarterna, *qiraʾat*, trots att också läsarterna länge räknades till sju. Läsarterna är olika sätt att uttala Uthmans text, och de har fått namn efter berömda lärare i Medina, Mecka, Damaskus, Basra och Kufa. På 900-talet valde Ibn Mujahid i Bagdad ut sju av dem. Senare lades tre till, så att de blev tio. Oftast gäller skillnaden bara uttalet, men ibland ändras betydelsen en aning. I al-Fatiha läser en del *mālik*, och då betyder versen att Gud "råder över" domens dag. Andra läser *malik*, och då är han dagens "konung". Båda är riktiga, skriver Ibn Kathir.[^22] I dag läser man nästan överallt efter Hafs, den läsart som fick stor spridning med den tryckta Kairoutgåvan 1924. I Nordvästafrika läser man efter Warsh.[^23]
 
@@ -285,9 +285,9 @@ Att en senare regel kan ersätta en tidigare kallas *naskh* och har stöd i Kora
 
 > Varje vers [uppenbarelse] som Vi upphäver eller överlämnar åt glömskan ersätter Vi med en bättre eller en lika god.[^26]
 
-De lärda är oense om vilka verser det gäller. Al-Suyuti, som gick igenom förslagen på 1400-talet, avvisade de flesta och stannade vid omkring tjugo.[^27] Den som undervisar måste känna till de upphävda verserna. Kalifen Ali ska ha sagt till en predikant som inte kunde dem att han själv hade gått under och dragit andra med sig.[^28]
+De lärda är oense om vilka verser det gäller. Al-Suyuti, som gick igenom förslagen på 1400-talet, avvisade de flesta och stannade vid omkring tjugo.[^27] Den som undervisar måste känna till de upphävda verserna. "Du har gått under och dragit andra med dig", ska kalifen Ali ha sagt till en predikant som inte kunde dem.[^28]
 
-Enligt de flesta lärda finns det också verser vars ord togs bort medan Muhammed levde. Den mest omtalade handlade om stening. Umar sade att han själv skulle ha skrivit in den, om inte folk hade sagt att Umar lägger till i Guds bok.[^29] Steningsstraffet i den klassiska rätten grundas på sunnan, Muhammeds föredöme.
+Enligt de flesta lärda finns det också verser vars ord togs bort medan Muhammed levde. Den mest omtalade handlade om stening. Umar sade att han själv skulle ha skrivit in den, om inte folk hade sagt att Umar lägger till i Guds bok.[^29] Följeslagarna lät den ändå stå utanför, och det visar enligt al-Nawawi att en vers vars ord är upphävda inte ska skrivas i Koranen. Steningsstraffet i den klassiska rätten grundas på sunnan, Muhammeds föredöme. Det gäller äktenskapsbrott av den som är eller har varit gift och kräver en domstols dom och en bekännelse eller fyra ögonvittnen, se [fördjupningen om sharia](/fordjupning/sharia/).
 
 ## Hur muslimer läser Koranen
 
@@ -315,7 +315,7 @@ Eftersom de arabiska orden själva räknas till undret är en översättning int
 
 Bernströms språk är ledigt men ordrikt. För de tio första verserna i sura 12 använder han 309 ord och Zetterstéen 241, enligt Bo Holmberg i tidskriften Signum. Holmberg invände att Bernström ofta fastnar för en enda tolkning av verser som kan läsas på flera sätt.[^40] Det som står inom hakparentes hos Bernström är hans egna tillägg.
 
-[Var man kan läsa Koranen på svenska](/svar/koranen-pa-svenska/) står i ett eget svar. Utöver de fem finns en översättning från 1988 av Qanita Sadiqa, utgiven inom ahmadiyyarörelsen. Den bygger på en engelsk tolkning av ahmadiyyamissionären Muhammad Ali.[^41]
+[Var man kan läsa Koranen på svenska](/svar/koranen-pa-svenska/) står i ett eget svar. Utöver de fem finns en översättning från 1988 av Qanita Sadiqa, utgiven inom ahmadiyya, en rörelse som tror på en profet efter Muhammed och därför enligt de lärda inte hör till islam. Den bygger på en engelsk tolkning av ahmadiyyamissionären Muhammad Ali.[^41]
 
 ## Koranbränning och svensk lag
 
@@ -334,7 +334,7 @@ Sedan den 1 juli 2026 får polisen ändra tid eller plats för en sammankomst el
 [^5]: Sahih al-Bukhari nr 4998, från Abu Hurayra; jfr nr 3624.
 [^6]: Sahih al-Bukhari nr 4986.
 [^7]: Sahih al-Bukhari nr 4987, från Anas ibn Malik.
-[^8]: Sunan al-Tirmidhi 5:285.
+[^8]: Sunan al-Tirmidhi 5:285. Att han höll sig till de andras beslut: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:53.
 [^9]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:54; Alis ord också hos al-Suyuti, al-Itqan fi ʿulum al-Quran 1:211.
 [^10]: al-Suyuti, al-Itqan 1:216. Bland dem som menade att följeslagarna ordnade surorna nämner han Malik. Andra ansåg att också den ordningen kom från Muhammed.
 [^11]: Räknat i den arabiska texten. Muhammeds namn står i 3:144, 33:40, 47:2 och 48:29.
@@ -342,12 +342,12 @@ Sedan den 1 juli 2026 får polisen ändra tid eller plats för en sammankomst el
 [^13]: Koranen, al-Hijr 15:9.
 [^14]: University of Birmingham, pressmeddelande den 22 juli 2015. Dateringen har 95,4 procents sannolikhet.
 [^15]: Marijn van Putten, "'The Grace of God' as evidence for a written Uthmanic archetype", Bulletin of the School of Oriental and African Studies 82 (2019).
-[^16]: Behnam Sadeghi och Mohsen Goudarzi, "Sanʿāʾ 1 and the Origins of the Qurʾān", Der Islam 87 (2012).
+[^16]: Behnam Sadeghi och Mohsen Goudarzi, "Sanʿāʾ 1 and the Origins of the Qurʾān", Der Islam 87 (2012). Om de lärdas förklaring: Ibn Taymiyya, Majmuʿ al-fatawa 13:395–397.
 [^17]: John Wansbrough, Quranic Studies (Oxford University Press 1977).
 [^18]: Nicolai Sinai, The Qurʾan: A Historical-Critical Introduction (Edinburgh University Press 2017).
 [^19]: Ibn Taymiyya, al-Wasiyya al-kubra 1:95. Själv ansåg han att det var tillåtet.
 [^20]: Sahih al-Bukhari nr 2419 och 4992; Sahih Muslim nr 818.
-[^21]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:42 och 1:46.
+[^21]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:42 och 1:46–48; Ibn Taymiyya, Majmuʿ al-fatawa 13:395–397.
 [^22]: Ibn Kathir, Tafsir al-Quran al-azim 1:133, till 1:4.
 [^23]: Qira'at, engelskspråkiga Wikipedia.
 [^24]: Ibn Kathir, Tafsir al-Quran al-azim 1:658, till 2:240.
@@ -355,7 +355,7 @@ Sedan den 1 juli 2026 får polisen ändra tid eller plats för en sammankomst el
 [^26]: Koranen, al-Baqara 2:106. Versen är förkortad vid meningsgräns.
 [^27]: al-Suyuti, al-Itqan 3:72–77.
 [^28]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 2:62, till 2:106.
-[^29]: Sahih al-Bukhari 9:69. Om upphävda verser vars regel står kvar, se al-Suyuti, al-Itqan 3:81–86.
+[^29]: Sahih al-Bukhari 9:69. Om upphävda verser vars regel står kvar, se al-Suyuti, al-Itqan 3:81–86, och al-Nawawi, al-Minhaj sharh Sahih Muslim 11:191.
 [^30]: Ibn Kathir, al-Bidaya wa-l-nihaya 10:298, händelserna år 218 efter hijra (833).
 [^31]: al-Nawawi, al-Majmuʿ sharh al-Muhadhdhab 3:330. Enligt en uppgift hos al-Suyuti, al-Itqan 1:377, tog Abu Hanifa senare tillbaka sin mening.
 [^32]: Sahih Muslim nr 798, från Aisha.

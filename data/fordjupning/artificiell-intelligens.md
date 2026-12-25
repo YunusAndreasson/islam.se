@@ -7,7 +7,7 @@ description: "Får man fråga en chattbot om islam, och får man göra AI-bilder
 seoDescription: "Får muslimer använda ChatGPT, göra AI-bilder av människor och lita på en AI-fatwa? Så svarar de lärda, och så skyddar EU:s regler."
 blurb: "Vem ansvarar för de religiösa råd som en chattbot ger?"
 publishedAt: "2026-09-25T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad säger islam om AI"
   - "islam och artificiell intelligens"
@@ -99,7 +99,7 @@ De flesta tidiga lärda förbjöd därför alla avbildningar av människor och d
 
 Två stora fatwatjänster svarar olika på om förbudet också gäller bilder som ett AI-program har gjort. IslamQA ser ingen skillnad på att rita med penna och att be en dator göra det, och förbjuder därför bilder av en hel människa eller ett helt djur. En halvfigur går bra, eftersom den inte föreställer något som skulle kunna leva.[^8]
 
-Islamweb i Qatar godtog 2025 också hela figurer. En digital bild är ingen verklig bild, resonerar tjänsten, eftersom den bara syns när en apparat visar den. Några äldre lärda hade dessutom godtagit figurer av deg och socker, eftersom sådana figurer snart är borta. Islamweb påpekar också att många gör sådana bilder vad de lärda än säger. För dem är det bättre att följa en lärd som tillåter det än att tro att de begår en synd. Bilden får inte håna någon muslim eller visa nakenhet.[^9] Landskap, byggnader och mönster är tillåtna enligt båda.
+Islamweb i Qatar godtog 2025 också hela figurer. En digital bild är ingen verklig bild, resonerar tjänsten, eftersom den bara syns när en apparat visar den. Några äldre lärda hade dessutom godtagit figurer av deg och socker, eftersom sådana figurer snart är borta. Islamweb påpekar också att många gör sådana bilder vad de lärda än säger. För dem är det enligt Islamweb bättre att följa en lärd som tillåter det än att tro att de begår en synd. Bilden får inte håna någon muslim eller visa nakenhet.[^9] Landskap, byggnader och mönster är tillåtna enligt båda.
 
 ## När AI pekar ut människor
 

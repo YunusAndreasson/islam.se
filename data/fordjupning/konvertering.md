@@ -5,7 +5,7 @@ description: "Den som vill bli muslim uttalar trosbekännelsen och menar den. De
 seoDescription: "Vad krävs för att bli muslim? Shahadan, rättsskolornas villkor, svensk rätt och praxis, och den svåra frågan om rätten att lämna islam."
 blurb: "Vad krävs för att bli muslim, och vad händer med familjen och äktenskapet?"
 publishedAt: "2026-08-18T00:00:00Z"
-updatedAt: "2026-12-24T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "konvertera till islam"
   - "bli muslim i Sverige"
@@ -61,8 +61,6 @@ sources:
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/religionsfrihetslag-1951680_sfs-1951-680/"
   - name: "Antikatolicism i Sverige (om dissenterlagarna)"
     url: "https://sv.wikipedia.org/wiki/Antikatolicism_i_Sverige"
-  - name: "Om Ivan Aguéli – Aguélimuseet, Sala"
-    url: "https://aguelimuseet.se/ivan-agueli/"
   - name: "Kristina Johannesson & Louise Rutikanga Ranton, Svensk, kvinna och konvertit: En intervjustudie om svenska kvinnor som valt islam (kandidatuppsats i sociologi, Linnéuniversitetet, ht 2022), DiVA diva2:1743081"
   - name: "Humanists UK om Freedom of Thought Report, 26 februari 2026"
     url: "https://humanists.uk/2026/02/26/traditional-values-and-religious-freedom-used-to-erode-human-rights-freedom-of-thought-report/"
@@ -101,7 +99,7 @@ Om någon säger orden bara för att få gifta sig ska andra ändå räkna honom
 
 ## Den första tiden som muslim
 
-När man har sagt bekännelsen brukar man tvätta hela kroppen, [*ghusl*](/svar/vad-ar-ghusl/). Hanbaliterna räknar det som en plikt, eftersom Muhammed bad Qays ibn Asim att göra det när han blev muslim. Hanafiterna ser det som en rekommendation, eftersom stora skaror blev muslimer på Muhammeds tid utan att få den uppmaningen.[^11] Män som inte är omskurna bör låta [omskära sig](/svar/manlig-omskarelse-i-islam/). Shafiiter och hanbaliter räknar det som en plikt, hanafiter och malikiter som en rekommendation. Är en man rädd att ta skada kan han enligt Ibn Qudama låta bli.[^12] Namnet kan man behålla. Muhammed bytte bara ut namn som betydde något dåligt, så att en kvinna som hette Asiya, "den olydiga", fick heta Jamila, "den vackra".[^13]
+När man har sagt bekännelsen brukar man tvätta hela kroppen, [*ghusl*](/svar/vad-ar-ghusl/). Hanbaliterna räknar det som en plikt, eftersom Muhammed bad Qays ibn Asim att göra det när han blev muslim. Hanafiterna ser det som en rekommendation, eftersom stora skaror blev muslimer på Muhammeds tid utan att få den uppmaningen.[^11] Män som inte är omskurna bör låta [omskära sig](/svar/manlig-omskarelse-i-islam/). Shafiiter och hanbaliter räknar det som en plikt, hanafiter och malikiter som en rekommendation. Är en man rädd att ta skada kan han enligt Ibn Qudama låta bli.[^12] Namnet kan man behålla. Muhammed bytte bara ut namn som betydde något dåligt, så att en kvinna vars namn betydde "den olydiga" fick heta Jamila, "den vackra".[^13]
 
 Bönen tar tid att lära sig om man inte kan arabiska, men man börjar be genast med det man kan. Muhammed rådde en man som inte kunde be att läsa något ur Koranen. Den som inte kan något utantill får i stället prisa Gud och säga att Gud är störst och att det inte finns någon gud utom Gud.[^14] Så kan man göra medan man lär sig [bönen steg för steg](/svar/sa-ber-man-steg-for-steg/). Böner och fastedagar från tiden före konverteringen behöver man inte ta igen.[^15] Islam "river ned allt som var före", sade Muhammed till ʿAmr ibn al-ʿAs, som länge hade varit hans fiende.[^16]
 
@@ -127,7 +125,7 @@ I Sverige är paret gift tills tingsrätten har dömt till [skilsmässa](/fordju
 
 Hur många svenskar som har blivit muslimer är inte känt, eftersom staten inte registrerar vad någon tror på. Ett barn som har fyllt tolv år måste själv gå med på att bli medlem i ett trossamfund.[^25] På arbetsplatsen skyddar diskrimineringslagen den som har bytt tro.[^26]
 
-När konstnären Ivan Aguéli från Sala blev muslim 1898 fick en svensk lämna statskyrkan bara för ett annat samfund som staten hade godkänt, och något muslimskt fanns inte.[^27] Först 1952 blev det tillåtet att stå utanför alla samfund.[^28]
+I slutet av 1800-talet fick en svensk lämna statskyrkan bara för ett annat samfund som staten hade godkänt, och något muslimskt fanns inte.[^27] Först 1952 blev det tillåtet att stå utanför alla samfund.[^28]
 
 Två studenter vid Linnéuniversitetet intervjuade 2022 sex svenska kvinnor som hade blivit muslimer, och flera av dem berättade att andra svenskar hade börjat bemöta dem som invandrare.[^29]
 
@@ -171,7 +169,7 @@ Den som vill komma tillbaka till islam säger trosbekännelsen igen.
 [^24]: Ibn al-Qayyim, *Zad al-maad* 5:125.
 [^25]: 4 § lagen (1998:1593) om trossamfund.
 [^26]: Diskrimineringslag (2008:567), 1 kap. 1 § och 2 kap. 1 §.
-[^27]: Aguélimuseet, Sala: Om Ivan Aguéli. Kravet på ett godkänt samfund fanns i dissenterlagarna från 1860 och 1873.
+[^27]: Kravet på ett godkänt samfund fanns i dissenterlagarna från 1860 och 1873.
 [^28]: Religionsfrihetslag (1951:680), i kraft den 1 januari 1952, ersatt den 1 januari 2000 av lagen (1998:1593) om trossamfund.
 [^29]: Kristina Johannesson & Louise Rutikanga Ranton, *Svensk, kvinna och konvertit*, kandidatuppsats i sociologi, Linnéuniversitetet, ht 2022.
 [^30]: 3 § lagen (1998:1593) om trossamfund.
