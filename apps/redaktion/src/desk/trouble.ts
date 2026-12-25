@@ -3,6 +3,18 @@
 /** What the server answers a request that has no session. */
 export const NO_SESSION = "Log in first.";
 
+/**
+ * How the pages ask the server. Cloudflare's login lies in front of the desk and runs out on
+ * its own. It answers a marked request with 401, and an unmarked one with a page from another
+ * address, which the browser reports as a broken line.
+ */
+export const ask: typeof fetch = async (url, init) => {
+	const headers = new Headers(init?.headers);
+	headers.set("x-requested-with", "XMLHttpRequest");
+	const response = await fetch(url, { ...init, headers });
+	return response.status === 401 ? new Response(NO_SESSION, { status: 401 }) : response;
+};
+
 export type Trouble = "line" | "session" | "other";
 /** The browsers' own words for a request that never arrived. */
 const NO_LINE = /failed to fetch|networkerror|network error|load failed|fetch failed/i;

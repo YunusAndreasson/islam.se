@@ -67,10 +67,10 @@ else
 	else echo "Left running."; fi
 fi
 
-say "6. An address of its own, https://$NAME, open to your home only"
-if on "test -f /etc/systemd/system/redaktion-web.service.d/address.conf"; then own=1; echo "Done already."
-elif yes "Set it up? You need a Cloudflare token with the right »Edit zone DNS« for islam.se (dash.cloudflare.com/profile/api-tokens). Run this at home."; then
-	bash "$here/home-ip.sh" && ssh -t hetzner bash /opt/redaktion/app/scripts/redaktion/address.sh && own=1
+say "6. An address of its own, https://$NAME, behind Cloudflare Access"
+if on "systemctl is-active --quiet redaktion-tunnel.service"; then own=1; echo "Done already."
+elif yes "Set it up? It asks for a Cloudflare token and shows where to make one."; then
+	bash "$here/cloudflare.sh" && own=1
 else echo "Skipped. The desk opens through ssh instead."; fi
 
 say "7. Open the desk"

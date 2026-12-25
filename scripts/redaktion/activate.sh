@@ -43,5 +43,6 @@ systemctl daemon-reload
 systemctl enable --now --quiet redaktion-firewall.service redaktion-state.path redaktion-publish.path redaktion-backup.timer
 systemctl enable --quiet redaktion-web.service redaktion-worker.service
 systemctl restart redaktion-web.service redaktion-worker.service
+[ -s /etc/redaktion/tunnel-token ] && command -v cloudflared >/dev/null && systemctl start redaktion-tunnel.service
 sleep 3
 systemctl is-active redaktion-firewall redaktion-web redaktion-worker redaktion-publish.path | paste -sd' '

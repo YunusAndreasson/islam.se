@@ -1,0 +1,31 @@
+[Unit]
+Description=Redaktionen: the line out to Cloudflare, for https://redaktion.islam.se
+ConditionPathExists=/etc/redaktion/tunnel-token
+Wants=network-online.target
+After=network-online.target redaktion-web.service
+
+[Service]
+Type=notify
+DynamicUser=true
+# systemd hands over the key, so it is neither in the command line nor readable by the
+# user that runs the models.
+LoadCredential=token:/etc/redaktion/tunnel-token
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token
+Restart=always
+RestartSec=5
+TimeoutStartSec=60
+
+CapabilityBoundingSet=
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target
