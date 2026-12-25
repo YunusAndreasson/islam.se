@@ -3,7 +3,7 @@ title: "Vad säger islam om vidskepelse och det onda ögat?"
 question: "Vad säger islam om vidskepelse, amuletter och det onda ögat?"
 description: "Lyckotal och amuletter räknas som shirk i islam, men det onda ögat är enligt Muhammed verkligt. Så resonerar de lärda, och så skyddar man sig enligt sunna."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vidskepelse islam"
   - "amuletter islam"
@@ -74,6 +74,8 @@ related:
   - "ayat-al-kursi-pa-svenska"
   - "dua-for-prov-resa-och-sjukdom"
   - "far-muslimer-ha-katt"
+  - "vad-betyder-drommar-i-islam"
+  - "vad-ar-djinner"
 essays:
   - "solen-morknar-for-ingen"
   - "skapad-ur-ingenting"
@@ -99,7 +101,7 @@ Redan följeslagarna var oeniga om amuletter som bara innehåller koranverser. �
 
 ## Är det onda ögat verkligt?
 
-"Det onda ögat är verkligt (*al-ʿaynu ḥaqq*)", sade Muhammed (Sahīh al-Bukhārī 5740; Sahīh Muslim 2188). Med det menas att en människa kan skada någon genom att se på honom med avund eller med stark beundran.
+"Det onda ögat är verkligt (*al-ʿaynu haqq*)", sade Muhammed (Sahīh al-Bukhārī 5740; Sahīh Muslim 2188). Med det menas att en människa kan skada någon genom att se på honom med avund eller med stark beundran.
 
 Den mest kända berättelsen handlar om två av Muhammeds följeslagare. ʿAmir såg Sahl bada och utbrast att han aldrig hade sett så vacker hud. Strax därefter föll Sahl ihop och kunde inte lyfta huvudet. Muhammed blev arg på ʿAmir och frågade varför han inte hade bett Gud välsigna sin vän. Sedan fick ʿAmir tvätta ansikte, armar, knän och fötter över ett kärl. När vattnet hälldes över Sahl blev han frisk (*al-Muwattaʾ*; Musnad Ahmad 15980). Ibn al-Qayyim skriver att det onda ögat börjar med beundran, att det kan verka utan att man vill det och att man till och med kan råka skada sig själv.
 

@@ -60,6 +60,7 @@ related:
   - "vad-ar-en-moske"
   - "far-muslimer-gifta-sig-med-kristna"
   - "vad-gor-en-imam"
+  - "far-muslimska-man-bara-guld"
 essays:
   - "passionens-klangvaxt"
   - "ater-ni-var-for-sig"
@@ -105,7 +106,7 @@ Efter ett bröllop i Medina kom Muhammed på besök hos bruden. Några flickor s
 
 Mycket av det som en gäst lägger märke till kommer från landet och inte från islam:
 
-- **Hennakvällen** i Turkiet hålls en dag eller två före bröllopet, och bara kvinnor är med. Bruden håller handen knuten tills svärmodern lägger ett guldmynt i den. Sedan färgas handflatan med henna.
+- **Hennakvällen** i Turkiet hålls en dag eller två före bröllopet, och bara kvinnor är med. Bruden håller handen knuten tills svärmodern lägger ett guldmynt i den. Sedan färgas handflatan med henna. Henna används också [i håret](/svar/ar-det-haram-att-farga-haret/).
 - **Brudtåget**, *zaffa*, hör till bröllopet i bland annat Irak, Jordanien och Somalia. Släkt och vänner följer paret med musik och glädjerop och kastar godis och blommor.
 - **Guldet** hör också till i Turkiet. Gästerna fäster guldmynt eller sedlar på ett band som brudparet bär.
 - **Den vita klänningen** kom till Turkiet från väst. Sultanens döttrar brukade gifta sig i rött, men 1898 gifte sig en av dem, Naime Sultan, i vitt. Från palatset spred sig modet.

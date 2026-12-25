@@ -54,6 +54,7 @@ related:
   - "vad-betyder-alhamdulillah"
   - "vad-ar-tawhid"
   - "vad-svarar-man-pa-salam-aleikum"
+  - "vad-betyder-wallah"
 essays:
   - "silvertarnans-hijra"
   - "plantan-vid-stunden"

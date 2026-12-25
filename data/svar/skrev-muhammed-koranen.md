@@ -7,7 +7,6 @@ updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "skrev Muhammed Koranen själv"
   - "vem skrev Koranen"
-  - "när skrevs Koranen"
   - "skrev profeten Koranen"
   - "var Muhammed författare till Koranen"
   - "är Koranen Guds ord"
@@ -18,8 +17,6 @@ faq:
     a: "Nej. Koranen kallar honom den olärde Profeten (7:157), och i en annan vers står det att han aldrig hade läst ur någon helig skrift eller skrivit av den (29:48)."
   - q: "Vem skrev ner Koranen?"
     a: "Skrivare som Muhammed hade utsett, bland dem Zayd ibn Thābit. De tecknade ned verserna efter hans diktamen, och efter hans död samlades bladen till en bok."
-  - q: "När skrevs Koranen?"
-    a: "Mellan år 610 och Muhammeds död 632. Kalifen Abu Bakr lät samla allt i en bok omkring år 633, och omkring år 650 lät kalifen Uthman göra de avskrifter som dagens Koraner följer."
   - q: "Hur tog profeten emot Koranen?"
     a: "Ängeln Jibrīl (Gabriel) läste upp orden för honom. Det började i grottan Hira utanför Mecka omkring år 610 och pågick i ungefär tjugotre år."
   - q: "Är Koranen Guds ord eller Muhammeds?"
@@ -66,6 +63,7 @@ related:
   - "vad-ar-koranen"
   - "vem-var-profeten-muhammed"
   - "vad-ar-sunna"
+  - "nar-skrevs-koranen"
 essays:
   - "skelettet-som-holl"
   - "poesins-kapitulation"
@@ -107,7 +105,7 @@ Koranens 114 suror, eller kapitel, kom bit för bit under omkring tjugotre år. 
 
 ![Ett ljust, platt ben format som ett blad, med rader av handskriven arabisk text i svart bläck.](../../apps/web/src/assets/images/inline/al-fatiha-pa-kamelskulderblad.webp "Al-Fātiha skriven med svart bläck på skulderbladet av en kamel, 1800-talet. Ben var ett av de underlag som de första skrivarna använde när uppenbarelsen tecknades ned. Princeton University Library.")
 
-I svaret om [Koranen](/svar/vad-ar-koranen/) står det hur bladen samlades till en bok efter hans död.
+Efter hans död samlades bladen till en bok. Hur det gick till, och när, står i svaret [När skrevs Koranen?](/svar/nar-skrevs-koranen/)
 
 ## Varför spelar det någon roll vem som skrev Koranen?
 

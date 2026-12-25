@@ -62,6 +62,7 @@ related:
   - "vad-ar-sharia"
   - "vad-ar-sunna"
   - "vad-ar-hijab"
+  - "vad-hette-muhammeds-familj"
 essays:
   - "passionens-klangvaxt"
 ---

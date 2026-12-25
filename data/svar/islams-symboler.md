@@ -57,6 +57,7 @@ related:
   - "trosbekannelsen-shahada"
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-sunna"
+  - "vad-ar-en-minaret"
 essays:
   - "spegeln-som-blev-fonster"
   - "forsta-dagen-i-shawwal"

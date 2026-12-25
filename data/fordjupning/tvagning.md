@@ -25,8 +25,8 @@ faq:
     a: "Nej. Wudu gäller tills något bryter den, till exempel ett toalettbesök, gaser eller djup sömn. Fram till dess kan man be flera böner på samma tvagning."
   - q: "Räknas en vanlig dusch som tvagning?"
     a: "Den kan göra det. Om man duschar för att uppnå rituell renhet och vattnet når hela kroppen räknas det som ghusl, och då kan man be direkt. Hanafiter och hanbaliter kräver att man också sköljer munnen och näsan. Enligt hanafiterna behöver man inte ens ha tänkt på bönen."
-  - q: "Går det att utföra wudu med nagellack, gelnaglar eller sårförband?"
-    a: "Nagellack och gelnaglar hindrar vattnet från att nå nageln och måste bort först. Henna går bra, eftersom den bara färgar. Ett sårförband eller gips får sitta kvar. Man stryker med våt hand över det och tvättar resten."
+  - q: "Går det att utföra wudu med sårförband eller gips?"
+    a: "Ja, förbandet eller gipset får sitta kvar. Man stryker med våt hand över det och tvättar resten."
   - q: "Vad gör den som saknar tillgång till vatten på arbetsplatsen?"
     a: "Ett vanligt handfat räcker. Finns det verkligen inget vatten gör man tayammum. Man slår händerna mot ren jord och stryker över ansiktet och händerna."
   - q: "Bryts tvagningen av att skaka hand med någon av motsatt kön?"
@@ -62,6 +62,8 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "islams-fem-pelare"
   - "sunni-och-shia"
+  - "far-man-be-med-nagellack"
+  - "ar-det-haram-att-farga-haret"
 essays:
   - "bannlyst-och-renad"
   - "nattbonens-ansikte"
@@ -137,7 +139,7 @@ Att ta i en människa av annan tro påverkar inte tvagningen. Koranen kallar dem
 
 ## Nagellack, strumpor och förband
 
-Vattnet ska nå huden. Redan al-Shafii, som dog år 820, skilde mellan färg som sitter i huden och harts eller något annat tjockt som lägger sig ovanpå. Färgen gör ingenting, men hartset måste bort innan tvagningen gäller.[^14] Av samma skäl går henna bra, medan nagellack och lösnaglar ska av.
+Vattnet ska nå huden. Redan al-Shafii, som dog år 820, skilde mellan färg som sitter i huden och harts eller något annat tjockt som lägger sig ovanpå. Färgen gör ingenting, men hartset måste bort innan tvagningen gäller.[^14] Av samma skäl går henna bra, medan [nagellack och lösnaglar](/svar/far-man-be-med-nagellack/) ska av.
 
 För den som har läderstövlar på sig finns en lättnad som alla fyra skolorna godtar. Har man gjort wudu innan man tog på dem behöver man inte ta av dem nästa gång, utan det räcker att stryka med våt hand över ovansidan. Det gäller i ett dygn hemma och tre dygn på resa, räknat från det att man första gången behöver göra wudu på nytt. Sedan tvättar man fötterna igen. Malik satte ingen gräns.[^15]
 

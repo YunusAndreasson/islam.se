@@ -3,7 +3,7 @@ title: "Vad säger islam om Jesus (Isa)? En av Guds sändebud"
 question: "Vad säger islam om Jesus (Isa)?"
 description: "Muslimer tror att Jesus var en av Guds största profeter och att Maria var jungfru. Men de tror inte att han är Guds son eller dog på korset."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "jesus i islam"
   - "vad säger islam om jesus"
@@ -61,6 +61,7 @@ related:
   - "vilka-profeter-finns-i-islam"
   - "far-muslimer-fira-jul-och-fodelsedagar"
   - "likheter-islam-kristendom-judendom"
+  - "adam-och-eva-i-islam"
 essays:
   - "sorgen-vid-nilen"
   - "goliat-var-ocksa-ett-barn"
@@ -84,7 +85,7 @@ Kristna tror att Gud är en i tre personer och att en av dem, Sonen, blev männi
 > Kristus Jesus, Marias son, var Guds Sändebud och Hans ord förkunnat för Maria och ande av Hans [ande]. Tro därför på Gud och Hans sändebud och säg inte: "[Gud är] tre."
 > — Koranen 4:171
 
-Koranen jämför Jesus med Adam, som Gud skapade genom att säga "Var!" (3:59) och som varken hade far eller mor. Den påpekar också att Jesus och Maria åt mat (5:75), vilket Gud inte gör. Att be till Jesus är *shirk*, att dyrka något annat än Gud. På domens dag ska Gud fråga Jesus om han har sagt åt människorna att dyrka honom och hans mor. "Hur skulle jag kunna säga vad jag inte hade rätt att säga?" svarar han då (5:116).
+Koranen jämför Jesus med [Adam](/svar/adam-och-eva-i-islam/), som Gud skapade genom att säga "Var!" (3:59) och som varken hade far eller mor. Den påpekar också att Jesus och Maria åt mat (5:75), vilket Gud inte gör. Att be till Jesus är *shirk*, att dyrka något annat än Gud. På domens dag ska Gud fråga Jesus om han har sagt åt människorna att dyrka honom och hans mor. "Hur skulle jag kunna säga vad jag inte hade rätt att säga?" svarar han då (5:116).
 
 ## Korsfästes Jesus enligt islam?
 

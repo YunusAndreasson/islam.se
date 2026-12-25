@@ -47,6 +47,9 @@ related:
   - "vad-ar-hajj"
   - "sa-ber-man-steg-for-steg"
   - "vilka-ar-islams-heliga-platser"
+  - "vad-ar-umra"
+  - "vilket-hall-ar-mecka"
+  - "vad-ar-zamzam"
 essays:
   - "kompassnalens-moske"
   - "resenaren-som-sitter-still"
@@ -86,19 +89,19 @@ Pilgrimer kysser stenen eller lyfter handen mot den, eftersom Muhammed gjorde s�
 
 ## Vad finns inuti Kaba?
 
-Nästan ingenting. Tre pelare bär taket, och mellan dem hänger lampor. Golvet och väggarna är av marmor. Dörren sitter drygt två meter över marken, och vanliga pilgrimer kommer inte in. En gång om året tvättas rummet med rosenvatten och vatten från Zamzamkällan.
+Nästan ingenting. Tre pelare bär taket, och mellan dem hänger lampor. Golvet och väggarna är av marmor. Dörren sitter drygt två meter över marken, och vanliga pilgrimer kommer inte in. En gång om året tvättas rummet med rosenvatten och vatten från [Zamzamkällan](/svar/vad-ar-zamzam/).
 
 Så tomt var det inte när Muhammed intog Mecka år 630. Då stod det avgudabilder där inne, och han gick inte in förrän de hade burits ut (Sahīh al-Bukhārī 1601). Sedan bad han mellan pelarna (Sahīh al-Bukhārī 505).
 
 ## Dyrkar muslimer Kaba?
 
-Nej, muslimer dyrkar bara Gud. Kaba är till för att alla ska be åt samma håll. Riktningen kallas *qibla*.
+Nej, muslimer dyrkar bara Gud. Kaba är till för att alla ska be åt samma håll. Riktningen kallas *qibla*, och [från Sverige](/svar/vilket-hall-ar-mecka/) är den sydostlig.
 
 De första åren bad muslimerna mot Jerusalem. Riktningen ändrades ett och ett halvt år efter att Muhammed hade flyttat till Medina. Kaba var då fortfarande full av avgudabilder, och Mecka styrdes av hans fiender.
 
 ## Hur många varv går man runt Kaba?
 
-Sju varv, motsols, med början vid Svarta stenen. Rundvandringen kallas *tawāf* och ingår både i den stora vallfärden, [hajj](/svar/vad-ar-hajj/), och i den mindre, umra. Muhammed gick de tre första varven i rask takt och de fyra sista i vanlig takt (Sahīh Muslim 1218).
+Sju varv, motsols, med början vid Svarta stenen. Rundvandringen kallas *tawāf* och ingår både i den stora vallfärden, [hajj](/svar/vad-ar-hajj/), och i den mindre, [umra](/svar/vad-ar-umra/). Muhammed gick de tre första varven i rask takt och de fyra sista i vanlig takt (Sahīh Muslim 1218).
 
 Det går att göra rundvandringen när som helst på dygnet, och det är sällan tomt på gården. Varven avbryts när det är dags för någon av de fem bönerna. Då ställer sig alla i ringar runt huset och ber.
 

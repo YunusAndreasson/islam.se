@@ -81,6 +81,7 @@ related:
   - "hur-manga-ganger-om-dagen-ber-muslimer"
   - "nar-ar-fredagsbonen"
   - "hur-ber-man-eidbonen"
+  - "vilket-hall-ar-mecka"
 essays:
   - "nar-natten-inte-faller"
   - "nattbonens-ansikte"
@@ -95,7 +96,7 @@ En bön tar bara några minuter. Den går att be nästan överallt, för hela jo
 
 ## Så ber man
 
-Innan man börjar ska bönens tid vara inne. Man har gjort [tvagningen](/fordjupning/tvagning/), har rena kläder och står på ett rent underlag. Män täcker åtminstone kroppen från naveln till knäna, kvinnor allt utom ansiktet och händerna.[^3] Sett från Sverige ligger Mecka åt sydost. Man ska också ha bestämt sig för vilken av bönerna man tänker be, men det behöver inte sägas högt. Bönen räknas i [*rakʿa*](/svar/sa-ber-man-steg-for-steg/), och en sådan går till så här:
+Innan man börjar ska bönens tid vara inne. Man har gjort [tvagningen](/fordjupning/tvagning/), har rena kläder och står på ett rent underlag. Män täcker åtminstone kroppen från naveln till knäna, kvinnor allt utom ansiktet och händerna.[^3] Sett från Sverige ligger Mecka [åt sydost](/svar/vilket-hall-ar-mecka/). Man ska också ha bestämt sig för vilken av bönerna man tänker be, men det behöver inte sägas högt. Bönen räknas i [*rakʿa*](/svar/sa-ber-man-steg-for-steg/), och en sådan går till så här:
 
 1. Stå vänd mot [Kaba](/fordjupning/kaba/), lyft händerna till axlarna eller öronen och säg *Allahu akbar*, "Gud är större".
 2. Läs al-Fatiha, Koranens första sura, och efter den några verser till.

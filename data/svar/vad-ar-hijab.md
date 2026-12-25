@@ -60,6 +60,7 @@ related:
   - "vad-ar-sharia"
   - "sa-ber-man-steg-for-steg"
   - "skillnad-niqab-burka-hijab"
+  - "varfor-har-muslimska-man-skagg"
 essays:
   - "spegeln-som-blev-fonster"
   - "det-enogda-begaret"

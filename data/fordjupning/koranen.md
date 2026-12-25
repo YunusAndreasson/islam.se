@@ -95,6 +95,7 @@ related:
   - "vilka-profeter-finns-i-islam"
   - "hur-manga-sidor-och-suror-har-koranen"
   - "koranen-pa-svenska"
+  - "nar-skrevs-koranen"
 imageAlt: "En flicka i vit hijab reciterar medan en kvinna i blå hijab lyssnar med slutna ögon."
 essays:
   - "poesins-kapitulation"
@@ -335,7 +336,7 @@ Sedan den 1 juli 2026 får polisen ändra tid eller plats för en sammankomst el
 [^6]: Sahih al-Bukhari nr 4986.
 [^7]: Sahih al-Bukhari nr 4987, från Anas ibn Malik.
 [^8]: Sunan al-Tirmidhi 5:285. Att han höll sig till de andras beslut: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:53.
-[^9]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:54; Alis ord också hos al-Suyuti, al-Itqan fi ʿulum al-Quran 1:211.
+[^9]: al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 1:54; Alis ord också hos al-Suyuti, al-Itqan fi ʿulum al-Quran 1:210–211.
 [^10]: al-Suyuti, al-Itqan 1:216. Bland dem som menade att följeslagarna ordnade surorna nämner han Malik. Andra ansåg att också den ordningen kom från Muhammed.
 [^11]: Räknat i den arabiska texten. Muhammeds namn står i 3:144, 33:40, 47:2 och 48:29.
 [^12]: al-Suyuti, al-Itqan 4:40, efter al-Ghazali. Andra räknade bara de uttryckliga reglerna och kom till 150.

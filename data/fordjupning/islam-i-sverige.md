@@ -80,6 +80,7 @@ related:
   - "muslimska-namn-som-passar-i-sverige"
   - "koranen-pa-svenska"
   - "vad-gor-en-imam"
+  - "nar-och-hur-uppstod-islam"
 essays:
   - "rosten-over-taken"
   - "nar-natten-inte-faller"

@@ -53,6 +53,7 @@ related:
   - "vad-betyder-al-fatiha"
   - "ayat-al-kursi-pa-svenska"
   - "hur-manga-sidor-och-suror-har-koranen"
+  - "nar-skrevs-koranen"
 essays:
   - "sibawayhs-brytning"
   - "passionens-klangvaxt"

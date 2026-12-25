@@ -54,6 +54,7 @@ related:
   - "vilka-profeter-finns-i-islam"
   - "hur-skapades-varlden-enligt-islam"
   - "skillnad-halal-och-kosher"
+  - "nar-och-hur-uppstod-islam"
 essays:
   - "sorgen-vid-nilen"
   - "det-tungan-inte-nar"

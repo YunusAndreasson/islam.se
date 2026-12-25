@@ -39,6 +39,7 @@ related:
   - "trosbekannelsen-shahada"
   - "ar-det-haram-att-ta-lan"
   - "skillnad-islam-och-islamism"
+  - "vad-betyder-haram"
 essays:
   - "lagen-ingen-skrev"
   - "domaren-utan-svard"

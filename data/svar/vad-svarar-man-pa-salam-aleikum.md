@@ -43,6 +43,7 @@ related:
   - "vad-sager-man-under-ramadan-och-eid"
   - "sa-ber-man-steg-for-steg"
   - "vad-betyder-alhamdulillah"
+  - "vad-betyder-wallah"
 essays:
   - "slit-den-och-not-ut-den"
   - "nagon-att-tacka"

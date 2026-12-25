@@ -50,6 +50,7 @@ related:
   - "tvagning-wudu"
   - "islams-fem-pelare"
   - "nar-ar-fredagsbonen"
+  - "vilket-hall-ar-mecka"
 essays:
   - "nar-natten-inte-faller"
   - "somnens-lilla-dod"

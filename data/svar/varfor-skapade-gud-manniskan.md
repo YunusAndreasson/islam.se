@@ -41,6 +41,8 @@ related:
   - "islams-gudssyn"
   - "tro-och-handling-i-islam"
   - "hur-skapades-varlden-enligt-islam"
+  - "vad-ar-djinner"
+  - "adam-och-eva-i-islam"
 essays:
   - "bergen-som-vagrade"
   - "traden-hade-andakt"
@@ -56,7 +58,7 @@ I sura *adh-Dhāriyāt* säger Gud:
 > "Jag har skapat de osynliga väsendena och människorna enbart för att de skall [känna Mig och] dyrka Mig."
 > — Koranen 51:56
 
-De osynliga väsendena är *jinn*, som enligt islam har förnuft och fri vilja liksom människan och därför också ansvarar för vad de gör. Orden inom klammer är översättarens tillägg. De går tillbaka på en av de tidigaste kommentatorerna, Mujahid, som ska ha förklarat "dyrka Mig" med "känna Mig".
+De osynliga väsendena är [djinner](/svar/vad-ar-djinner/), som enligt islam har förnuft och fri vilja liksom människan och därför också ansvarar för vad de gör. Orden inom klammer är översättarens tillägg. De går tillbaka på en av de tidigaste kommentatorerna, Mujahid, som ska ha förklarat "dyrka Mig" med "känna Mig".
 
 ## Betyder "dyrkan" bara bön och ritualer?
 
@@ -73,7 +75,7 @@ Nej. Ett av Guds namn i Koranen är *al-Ghaniyy*, den som inte behöver någon. 
 
 ## Vilken roll fick människan på jorden?
 
-När Gud ska skapa den första människan berättar han det för änglarna:
+När Gud ska skapa den första människan, [Adam](/svar/adam-och-eva-i-islam/), berättar han det för änglarna:
 
 > "OCH SE, din Herre sade till änglarna: 'Jag skall tillsätta en ställföreträdare på jorden.'"
 > — Koranen 2:30

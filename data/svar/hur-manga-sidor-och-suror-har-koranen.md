@@ -46,6 +46,7 @@ related:
   - "forsta-uppenbarelsen"
   - "vad-betyder-bismillah"
   - "koranen-pa-svenska"
+  - "nar-skrevs-koranen"
 essays:
   - "skelettet-som-holl"
   - "poesins-kapitulation"

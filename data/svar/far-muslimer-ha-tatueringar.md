@@ -42,9 +42,9 @@ sources:
     url: "https://shamela.ws/book/3565/1520"
   - name: "al-Buhūtī, Kashshāf al-qināʿ 1:81 och 1:292–293 (hanbalitisk rätt)"
     url: "https://shamela.ws/book/21642/285"
-  - name: "Dār al-Iftāʾ, Egypten – borttagning av tatueringar och bönens giltighet (fatwa 15286)"
+  - name: "Dār al-Iftāʾ, Egypten – borttagning av tatueringar och bönens giltighet (fatwa 4918)"
     url: "https://www.dar-alifta.org/ar/fatwa/details/15286"
-  - name: "Dār al-Iftāʾ, Egypten – microblading (fatwa 14893)"
+  - name: "Dār al-Iftāʾ, Egypten – microblading (fatwa 4655)"
     url: "https://www.dar-alifta.org/ar/fatwa/details/14893"
   - name: "ʿUwayda ʿUthmān, Dār al-Iftāʾ, om bön med tatuering, refererad i Akhbār al-Yawm (27 oktober 2026)"
     url: "https://m.akhbarelyom.com/news/NewDetails/4897926/1/%D9%87%D9%84-%D8%A7%D9%84%D9%88%D8%B4%D9%85-%D9%8A%D8%A8%D8%B7%D9%84-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%D8%9F-%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D9%81%D8%AA%D9%88%D9%89-%D9%8A%D8%AC%D9%8A%D8%A8"
@@ -72,6 +72,7 @@ related:
   - "hur-blir-man-muslim"
   - "tvagning-wudu"
   - "vad-betyder-halal"
+  - "ar-det-haram-att-farga-haret"
 essays:
   - "chipet-och-riddjuret"
 ---

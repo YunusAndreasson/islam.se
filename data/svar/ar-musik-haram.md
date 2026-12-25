@@ -61,6 +61,8 @@ related:
   - "aktenskap-i-islam"
   - "hur-gar-ett-muslimskt-brollop-till"
   - "ar-det-haram-att-spela"
+  - "vad-betyder-haram"
+  - "far-muslimska-man-bara-guld"
 essays:
   - "goliat-var-ocksa-ett-barn"
   - "eld-mot-en-rost"

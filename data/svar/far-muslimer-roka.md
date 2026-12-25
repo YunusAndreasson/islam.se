@@ -53,6 +53,7 @@ related:
   - "vad-ar-halalslakt"
   - "vad-bryter-fastan"
   - "ar-snus-haram"
+  - "vad-betyder-haram"
 essays:
   - "chipet-och-riddjuret"
   - "kaffet-infor-ratta"
@@ -62,7 +63,7 @@ essays:
 
 ## Är rökning haram i islam?
 
-Al-Azhar i Kairo och flera länders fatwaråd räknar rökning som [*harām*](/svar/vad-betyder-halal/), förbjuden. Det gör också fatwasajten islamqa.info, som grundades av Muhammad Sālih al-Munajjid.
+Al-Azhar i Kairo och flera länders fatwaråd räknar rökning som [*harām*](/svar/vad-betyder-haram/), förbjuden. Det gör också fatwasajten islamqa.info, som grundades av Muhammad Sālih al-Munajjid.
 
 Alla håller inte med. I Indonesien sade en ledare för den stora muslimska organisationen Nahdlatul Ulama 2010 att rökning är *makrūh*, alltså något som man bör avstå från men som inte är direkt förbjudet. Den bedömningen gjorde många lärda också förr i tiden, innan man visste hur farlig tobaken är.
 

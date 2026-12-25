@@ -32,9 +32,9 @@ sources:
     url: "https://www.islamweb.net/en/fatwa/421390/"
   - name: "al-ibadah.com – Vad som bryter tvagningen (Permanenta fatwakommittén)"
     url: "https://al-ibadah.com/renhet/blandade-utlatanden/vad-som-bryter-tvagningen"
-  - name: "Ibn Bāz – kaniner, duvor och höns (fatwa 13820)"
+  - name: "Ibn Bāz – kaniner, duvor och höns (binbaz.org.sa)"
     url: "https://binbaz.org.sa/fatwas/13820/%D8%AD%D9%83%D9%85-%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%84%D9%8A%D9%81%D8%A9"
-  - name: "Ibn Bāz – akvariefiskar och småfåglar (fatwa 10090)"
+  - name: "Ibn Bāz – akvariefiskar och småfåglar (binbaz.org.sa)"
     url: "https://binbaz.org.sa/fatwas/10090/%D8%AD%D9%83%D9%85-%D8%A7%D9%82%D8%AA%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B3%D9%85%D8%A7%D9%83-%D9%88%D8%A7%D9%84%D8%B7%D9%8A%D9%88%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%8A%D9%88%D8%AA-%D9%84%D9%84%D8%B2%D9%8A%D9%86%D8%A9"
   - name: "IslamQA – burfåglar (fråga 3004, Saudiarabiens fatwakommitté)"
     url: "https://islamqa.info/en/answers/3004"
@@ -88,7 +88,7 @@ Följeslagaren Abū Hurayra fick däremot sitt namn, "kattungens far", efter en 
 Pojken Abū ʿUmayr hade en fågel att leka med. När den hade dött såg Muhammed att pojken var ledsen och frågade på rim: *yā Abā ʿUmayr, mā faʿala n-nughayr*, "Abū ʿUmayr, hur gick det för den lilla fågeln?" (Sunan Abī Dāwūd 4969). Barn får alltså leka med fåglar, skriver an-Nawawī (*al-Minhāj* 14:129).
 
 ```table
-source: Ibn Bāz, fatwa 10090 och 13820; IslamQA, fråga 3004; Islamweb, fatwa 461305; Darul Uloom Deoband
+source: Ibn Bāz, binbaz.org.sa; IslamQA, fråga 3004; Islamweb, fatwa 461305; Darul Uloom Deoband
 caption: Vilka husdjur muslimer får ha.
 note: Alla djur ska ha mat, vatten och skötsel.
 columns: Djur | Får man ha det? | Vad de lärda säger

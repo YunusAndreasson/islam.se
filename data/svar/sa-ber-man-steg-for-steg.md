@@ -68,6 +68,8 @@ related:
   - "vad-ar-koranen"
   - "hur-manga-ganger-om-dagen-ber-muslimer"
   - "nar-ar-fredagsbonen"
+  - "vad-ar-tarawih"
+  - "vilket-hall-ar-mecka"
 essays:
   - "nattbonens-ansikte"
   - "nar-natten-inte-faller"
@@ -81,7 +83,7 @@ essays:
 - **Göra tvagning.** [Wudu](/svar/tvagning-wudu/) kallas det när man tvättar ansikte, armar och fötter och stryker vatten över huvudet. Finns det inget vatten, eller är man för sjuk för att använda det, gör man *tayammum* och stryker ren jord över ansikte och händer.
 - **Ha rena kläder.** En man täcker åtminstone kroppen från naveln till knäna, en kvinna allt utom ansiktet och händerna.
 - **Välja en ren plats.** Många har en matta, men ett rent golv duger.
-- **Vända sig mot [Kaba](/fordjupning/kaba/).** Från Sverige ligger Mecka åt sydost.
+- **Vända sig mot [Kaba](/fordjupning/kaba/).** Från Sverige ligger Mecka [åt sydost](/svar/vilket-hall-ar-mecka/).
 
 Man ska också ha klart för sig vilken av bönerna man tänker be, men det behöver inte sägas högt. Den som kan uppfylla kraven men låter bli har inte bett en giltig bön.
 
@@ -143,7 +145,7 @@ De fem bönerna har tillsammans sjutton *rakaʿāt*, som är flertalsformen av r
 
 ![Teckning i fem rutor av samma stav i sanden. Vid Dhuhr står solen högt och skuggan är en smal strimma, vid Asr är skuggan lika lång som staven, vid Maghrib har solen gått ned och en rodnad ligger kvar över horisonten, vid Isha är himlen mörk ända ned och vid Fajr ljusnar ett band längs horisonten.](../../apps/web/src/assets/images/egna/bonetidernas-tecken-svar.webp "Tecknen för de fem tiderna i hadithen om ängeln Jibrīl, som ledde profeten i bön vid var och en av dem. Till varje bön hörde något man kunde se.")
 
-På resa ber man två rakʿa i stället för fyra. Många ber också frivilliga böner före eller efter de fem, och sist på kvällen *witr*, som har ett udda antal rakʿa.
+På resa ber man två rakʿa i stället för fyra. Många ber också frivilliga böner före eller efter de fem, och sist på kvällen *witr*, som har ett udda antal rakʿa. Under ramadan tillkommer [tarawih](/svar/vad-ar-tarawih/).
 
 I Stockholm är det nästan tretton timmar mellan isha och fajr i december men knappt fyra i juni.
 

@@ -60,6 +60,9 @@ related:
   - "vad-ar-kaba"
   - "vad-ar-hajj"
   - "vad-ar-en-moske"
+  - "nar-och-hur-dog-profeten-muhammed"
+  - "vad-ar-umra"
+  - "vad-ar-zamzam"
 essays:
   - "resenaren-som-sitter-still"
   - "kompassnalens-moske"

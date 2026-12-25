@@ -67,6 +67,7 @@ related:
   - "vilka-profeter-finns-i-islam"
   - "hur-skapades-varlden-enligt-islam"
   - "likheter-islam-kristendom-judendom"
+  - "nar-skrevs-koranen"
 essays:
   - "goliat-var-ocksa-ett-barn"
   - "det-tungan-inte-nar"

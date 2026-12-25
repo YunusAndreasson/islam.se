@@ -65,6 +65,8 @@ related:
   - "muslimska-namn-som-passar-i-sverige"
   - "hur-skapades-varlden-enligt-islam"
   - "likheter-islam-kristendom-judendom"
+  - "vad-betyder-drommar-i-islam"
+  - "adam-och-eva-i-islam"
 essays:
   - "det-tungan-inte-nar"
   - "goliat-var-ocksa-ett-barn"
@@ -134,7 +136,7 @@ Om Dhul-Kifl säger Koranen nästan ingenting, och en del lärda tror att han va
 
 En profet, *nabī*, får uppenbarelser från Gud. Ett sändebud, *rasūl*, har också fått befallning att föra dem vidare till andra. Alla sändebud är då profeter, men alla profeter är inte sändebud. Så förklarar de lärda oftast orden.
 
-Den förste profeten var Adam. När en man frågade om Adam var profet svarade Muhammed: "Ja, en som Gud talade till" (Ibn Hibbān, i *al-Bidāya wa-n-nihāya* 1:113). Men på domens dag ska människorna enligt en annan hadith säga till Noa: "Du är den förste av sändebuden till jordens folk" (Sahīh al-Bukhārī 3340). Den lärde Ibn Battāl drog slutsatsen att Adam var profet men inte sändebud. Al-Qurtubī kallar i stället Noa det första sändebudet efter Adam (*al-Jāmiʿ* 7:232–233).
+Den förste profeten var [Adam](/svar/adam-och-eva-i-islam/). När en man frågade om Adam var profet svarade Muhammed: "Ja, en som Gud talade till" (Ibn Hibbān, i *al-Bidāya wa-n-nihāya* 1:113). Men på domens dag ska människorna enligt en annan hadith säga till Noa: "Du är den förste av sändebuden till jordens folk" (Sahīh al-Bukhārī 3340). Den lärde Ibn Battāl drog slutsatsen att Adam var profet men inte sändebud. Al-Qurtubī kallar i stället Noa det första sändebudet efter Adam (*al-Jāmiʿ* 7:232–233).
 
 ## Kan det komma fler profeter efter Muhammed?
 

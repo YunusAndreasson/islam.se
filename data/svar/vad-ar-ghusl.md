@@ -63,6 +63,8 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "vad-ar-sunna"
   - "nar-ar-fredagsbonen"
+  - "far-man-be-med-nagellack"
+  - "ar-det-haram-att-farga-haret"
 ---
 
 **Ghusl är den tvättning av hela kroppen som muslimer gör efter samlag, utlösning, mens och förlossning.** Först därefter kan man be igen. Det går lika bra i duschen som i badkaret.

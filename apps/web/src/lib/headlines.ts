@@ -140,7 +140,7 @@ export const headlines = new Map<string, string>([
 	],
 	[
 		"Muslimska uttryck och fraser: bismillah, inshallah, mashallah",
-		"Vad betyder bismillah, inshallah och wallah?",
+		"Vad betyder bismillah, inshallah och mashallah?",
 	],
 	// svar
 	[
@@ -198,7 +198,7 @@ export const headlines = new Map<string, string>([
 	["Vad är zakat? Islams obligatoriska allmosa", "Vad är zakat och vem ska betala?"],
 	["Vad betyder al-Fatiha? Koranens första sura", "Vad betyder al-Fatiha, Koranens första sura?"],
 	["Vad betyder bismillah? Orden, bruket och talet 786", "Vad betyder bismillah?"],
-	["Vad är halal och haram? Orden, maten och köttet", "Vad betyder halal och haram?"],
+	["Vad betyder halal? Ordet, maten och köttet", "Vad betyder halal?"],
 	["Vad betyder inshallah? Innebörd och rätt bruk", "Vad betyder inshallah?"],
 	["Vad betyder mashallah? När och varför muslimer säger det", "När säger man mashallah?"],
 	["Vad säger islam om abort? Gränsen vid 120 dagar", "Vad säger islam om abort?"],

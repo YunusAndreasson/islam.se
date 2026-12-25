@@ -56,6 +56,8 @@ related:
   - "vilka-ar-islams-heliga-platser"
   - "ar-boneutrop-tillatet-i-sverige"
   - "vad-gor-en-imam"
+  - "vad-ar-en-minaret"
+  - "vilket-hall-ar-mecka"
 essays:
   - "tyst-teologi"
   - "rosten-over-taken"
@@ -82,7 +84,7 @@ I moskén får man också läsa Koranen, studera eller bara sitta en stund. Muha
 
 Skorna lämnar man vid ingången, och intill finns kranar där man tvättar sig före bönen. Själva bönesalen är nästan tom. Ett mönster i mattan visar ofta var man ska stå, för raderna ska vara raka och täta. En nisch i väggen, *mihrāb*, visar åt vilket håll Mecka ligger, och bredvid den står predikstolen, *minbar*. På väggarna kan det finnas verser ur Koranen men inga bilder av människor eller djur.
 
-Minareten är tornet där böneutroparen brukade stå. Muhammeds egen moské hade ingen minaret, och det är inget krav.
+[Minareten](/svar/vad-ar-en-minaret/) är tornet där böneutroparen brukade stå. Muhammeds egen moské hade ingen minaret, och det är inget krav.
 
 ![En moskés bönesal med röd heltäckande matta i raka band, kaklade pelare och längst bort en nisch i väggen och en vit predikstol med trappa.](../../apps/web/src/assets/images/inline/fittja-moske-bonesalen-2012.webp "Bönesalen i Fittja moské i Botkyrka, oktober 2012. Mihraben i qiblaväggen, minbaren till höger om den.")
 

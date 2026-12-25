@@ -12,7 +12,6 @@ keywords:
   - "böneutrop Sverige tillstånd"
   - "hur många moskéer finns i Sverige"
   - "källarmoské"
-  - "minaret betydelse"
   - "får kvinnor gå till moskén"
   - "fredagsbön i moskén"
 about:
@@ -87,6 +86,7 @@ related:
   - "nar-ar-fredagsbonen"
   - "ar-boneutrop-tillatet-i-sverige"
   - "vad-gor-en-imam"
+  - "vad-ar-en-minaret"
 imageAlt: "En källartrappa på baksidan av ett hyreshus, kantad av blöta skor på varje trappsteg. Ett cykelbud i gul jacka med leveransväska på ryggen står på ett ben i strumplästen och drar av sig den andra skon, och genom den öppna dörren längst ned syns män som samlas i ett upplyst rum."
 imageCaption: "Trappan ned till en källarmoské. Sveriges Radio uppskattade 2005 antalet källarmoskéer i landet till omkring 120."
 essays:
@@ -125,7 +125,7 @@ Sin första moské grundade Muhammed 622 i Quba, strax utanför Medina. Han stan
 
 ![Sepiafotografi av en muromgärdad stad på en slätt, med minareter och en kupol i fjärran och berg vid horisonten.](../../apps/web/src/assets/images/inline/medina-1880-sadiq-bey.webp "Medina omkring 1880, fotograferad av Muhammad Sadiq Bey. Profetens ﷺ moské reser sig bakom stadsmuren.")
 
-Någon minaret fanns inte. Böneutroparen Bilal steg upp på taket till det högsta huset i närheten och ropade därifrån.[^19] Senare byggde man torn för samma ändamål, och på 800-talet hade moskén i Mecka fyra.[^20] Ingen rättsskola kräver dem. De svenska moskéer som har en minaret har den mest till prydnad.[^1]
+Någon [minaret](/svar/vad-ar-en-minaret/) fanns inte. Böneutroparen Bilal steg upp på taket till det högsta huset i närheten och ropade därifrån.[^19] Senare byggde man torn för samma ändamål, och på 800-talet hade moskén i Mecka fyra.[^20] Ingen rättsskola kräver dem. De svenska moskéer som har en minaret har den mest till prydnad.[^1]
 
 ## Vem äger en moské?
 
@@ -222,8 +222,8 @@ Församlingar kan söka statsbidrag för att skydda sig. Hösten 2023 föreslog 
 [^16]: Sahih al-Bukhari nr 462 och 4372, från Abu Hurayra.
 [^17]: Sahih al-Bukhari nr 3906.
 [^18]: Ibn al-Qayyim, Zad al-maʿad 3:55–56.
-[^19]: Sunan Abi Dawud nr 519; Ibn Hisham, al-Sira al-nabawiyya 1:509.
-[^20]: al-Azraqi, Akhbar Makka 2:79 och 2:98.
+[^19]: Sunan Abi Dawud nr 519; Ibn Hisham, al-Sira al-nabawiyya 1:509. Att utroparna stod högt framgår också av Sahih Muslim nr 1092.
+[^20]: al-Azraqi, Akhbar Makka 2:97–98.
 [^21]: Ibn Qudama, al-Mughni 6:28.
 [^22]: SOU 2009:52, Staten och imamerna.
 [^23]: Sorgenfrei, kapitel 5 och 11.

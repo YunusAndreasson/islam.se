@@ -3,7 +3,7 @@ title: "Varför äter muslimer inte griskött? Förbudet i islam"
 question: "Varför äter muslimer inte griskött?"
 description: "Trikiner brukar anges som förklaring, men Koranen nämner ingen sjukdom. Vad menas med att svinkött är orent, hur är det med gelatin och när får en muslim äta griskött ändå?"
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "varför äter muslimer inte griskött"
   - "är griskött haram"
@@ -53,12 +53,13 @@ related:
   - "far-muslimer-ata-vildsvin"
   - "vad-far-muslimer-inte-ata"
   - "skillnad-halal-och-kosher"
+  - "vad-betyder-haram"
 essays:
   - "ater-ni-var-for-sig"
   - "chipet-och-riddjuret"
 ---
 
-**Muslimer äter inte griskött eftersom Koranen förbjuder det.** Svinkött (*lahm al-khinzir*) är [*harām*](/svar/vad-betyder-halal/), otillåtet, och i en av verserna står det att köttet är orent. Någon annan förklaring ger Koranen inte.
+**Muslimer äter inte griskött eftersom Koranen förbjuder det.** Svinkött (*lahm al-khinzir*) är [*harām*](/svar/vad-betyder-haram/), otillåtet, och i en av verserna står det att köttet är orent. Någon annan förklaring ger Koranen inte.
 
 ## Var i Koranen förbjuds griskött?
 
