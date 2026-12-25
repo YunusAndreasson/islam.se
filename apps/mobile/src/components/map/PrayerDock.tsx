@@ -54,7 +54,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { FirstRunButton } from '@/components/intro/FirstRunButton';
 import { useNavMetrics } from '@/components/nav/metrics';
-import { GlassSurface, RESTING_TINT, SKY_TINT } from '@/components/ui/GlassSurface';
+import { GlassSurface, OPEN_TINT, RESTING_TINT, SKY_TINT } from '@/components/ui/GlassSurface';
 import { Icon } from '@/components/ui/Icon';
 import { StepperPill } from '@/components/ui/StepperPill';
 import { WeatherMark } from '@/components/weather/parts';
@@ -68,7 +68,6 @@ import { prayerCountdown, prayerDayLabel } from '@/lib/prayer-summary';
 import { formatTime, type LatLng, type NextPrayer, PRAYER_LABELS, PRAYER_ORDER, type PrayerKey } from '@/lib/prayer-times';
 import { relativeDayLabel } from '@/lib/relative-day';
 import type { PrayerSettings } from '@/lib/settings/types';
-import { DOCK_TINT_OPACITY } from '@/lib/solar/palette';
 import { edgesForPlace } from '@/lib/solar/twilight';
 import { MAX_DAY_OFFSET, type SolarClock } from '@/lib/solar/useSolarClock';
 import { useDayStepper } from '@/lib/useDayStepper';
@@ -513,7 +512,7 @@ export function PrayerDock({
   // the native glass and its ancestors keep alpha 1, as required by iOS.
   const glassTintStyle = useAnimatedStyle(() => ({
     opacity: interpolate(
-      progress.get(), [0, 1], [RESTING_TINT, DOCK_TINT_OPACITY.expanded], Extrapolation.CLAMP,
+      progress.get(), [0, 1], [RESTING_TINT, OPEN_TINT], Extrapolation.CLAMP,
     ),
   }));
   // One reversible reveal for the whole schedule. The summary never fades or swaps.

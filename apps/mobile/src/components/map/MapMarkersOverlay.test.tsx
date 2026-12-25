@@ -239,7 +239,7 @@ it('places one bare, haloed city name beside the pin without needing basemap til
 
 it('hands the name over to the basemap at the zoom where that one takes over', async () => {
   jest.useFakeTimers();
-  for (const [zoom, opacity] of [[6.5, 1], [6.875, 0.5], [7.2, 0]] as const) {
+  for (const [zoom, opacity] of [[6.5, 1], [6.95, 0.5], [7.2, 0]] as const) {
     const label = () => <FirstCityLabel camera={shared({ ...CITY, zoom })} point={[CITY.lon, CITY.lat]} name="Stockholm" maxZoom={7} />;
     const view = await render(label());
     const frame = () => screen.getByText('Stockholm', { includeHiddenElements: true }).parent!;

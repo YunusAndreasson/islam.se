@@ -1,8 +1,9 @@
 // The one glass primitive. On iOS 26+ it renders a native Liquid Glass surface
-// (expo-glass-effect's GlassView, a UIVisualEffectView); everywhere else — iOS < 26
-// and Android — it renders expo-blur's BlurView, which is a real native blur
-// (Android 12+ uses RenderEffect for true behind-content blur). No flat-fill
-// fallback: every device gets a real native glass material.
+// (expo-glass-effect's GlassView, a UIVisualEffectView), on iOS < 26 expo-blur's BlurView.
+//
+// ANDROID GETS A SOLID CARD in the same colour. Its blur samples the view tree, and MapLibre
+// draws on a surface outside it, so nothing blurred the map: the town names came through the
+// open dock sharp, among its own words, and the blur was paid for on every frame all the same.
 //
 // Two design decisions worth knowing about:
 //
@@ -28,27 +29,17 @@ import {
   isLiquidGlassAvailable,
   type GlassStyle,
 } from 'expo-glass-effect';
-import { BlurView, BlurTargetView } from 'expo-blur';
+import { BlurView } from 'expo-blur';
 import Animated from 'react-native-reanimated';
 import { DOCK_TINT_OPACITY } from '@/lib/solar/palette';
 import { useSkyGlass } from '@/theme/skyChrome';
-import {
-  createContext,
-  type ComponentProps,
-  type ReactNode,
-  type RefObject,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { type ComponentProps, type ReactNode, useEffect, useState } from 'react';
 import {
   AccessibilityInfo,
   Platform,
   type StyleProp,
   StyleSheet,
   View,
-  type ViewInstance,
   type ViewStyle,
 } from 'react-native';
 
@@ -59,46 +50,8 @@ import {
 // #40911); Expo documents checking it before using GlassView.
 export const LIQUID_GLASS = isGlassEffectAPIAvailable() && isLiquidGlassAvailable();
 
-// Android blur needs to know WHAT to blur: expo-blur's Dimezis path samples a
-// BlurTargetView's render node rather than "whatever is behind the view" (the
-// behind-content capture iOS gets for free). The two pieces below wire that up
-// without coupling call-sites to expo-blur:
-//
-//   <GlassBackdropProvider>            ← screen root (context carries one ref)
-//     <GlassBackdropTarget>…map…</GlassBackdropTarget>   ← what glass should blur
-//     …GlassSurfaces (dock, nav discs)…                  ← read the ref via context
-//   </GlassBackdropProvider>
-//
-// Screens without a provider (settings/qibla sheets sit on opaque paper, where a
-// behind-blur is invisible anyway) get `blurMethod="none"` — the same flat-tint
-// fallback expo-blur used to silently apply, now stated explicitly instead of
-// warning on every mount.
-const BlurTargetContext = createContext<RefObject<ViewInstance | null> | null>(null);
-
-/** Provides one blur-target ref to a whole screen. Must wrap BOTH the
- *  GlassBackdropTarget and every GlassSurface that should sample it. */
-export function GlassBackdropProvider({ children }: { children: ReactNode }) {
-  const ref = useRef<ViewInstance>(null);
-  return <BlurTargetContext value={ref}>{children}</BlurTargetContext>;
-}
-
-/** Marks the content that glass surfaces blur (the map + its overlays). Renders a
- *  native blur target on Android, a plain View elsewhere. Glass surfaces must live
- *  OUTSIDE this subtree — a glass inside the target would sample itself. */
-export function GlassBackdropTarget({
-  children,
-  style,
-}: {
-  children: ReactNode;
-  style?: StyleProp<ViewStyle>;
-}) {
-  const ref = useContext(BlurTargetContext);
-  return (
-    <BlurTargetView ref={ref ?? undefined} style={style}>
-      {children}
-    </BlurTargetView>
-  );
-}
+/** Cards on the map are solid here: see the top of the file. */
+export const SOLID = Platform.OS === 'android';
 
 // iOS can toggle Reduce Transparency while the app is open.
 function useReduceTransparency(): boolean {
@@ -128,11 +81,10 @@ function useReduceTransparency(): boolean {
 // colour frequently, while the blur, icons, gestures and sensors stay put.
 export const SKY_TINT = 'sky';
 
-/** The tint's opacity on glass that rests over the map: the closed dock and the nav discs.
- *  Android's blur cannot see the map, which MapLibre draws on a surface of its own, outside
- *  the view tree that BlurTargetView records. The town names under the dock therefore came
- *  through sharp, among its own words, so there the tint has to do the blur's work. */
-export const RESTING_TINT = Platform.OS === 'android' ? 0.95 : DOCK_TINT_OPACITY.collapsed;
+/** The tint's opacity on glass that rests over the map: the closed dock and the nav discs. */
+export const RESTING_TINT = SOLID ? 1 : DOCK_TINT_OPACITY.collapsed;
+/** …and on the open dock, whose rows need a firmer ground. */
+export const OPEN_TINT = SOLID ? 1 : DOCK_TINT_OPACITY.expanded;
 
 function SkyTint({ borderRadius, tintStyle }: Pick<Props, 'borderRadius' | 'tintStyle'>) {
   const { surface } = useSkyGlass();
@@ -181,7 +133,6 @@ export function GlassSurface({
   tintStyle,
 }: Props) {
   const reduce = useReduceTransparency();
-  const blurTarget = useContext(BlurTargetContext);
   const radius = { borderRadius };
 
   // The native material layer, or nothing. Reduce Transparency drops it entirely and
@@ -190,7 +141,7 @@ export function GlassSurface({
   // surface. Decorative surfaces with no `tint` (halos / pills) then render nothing of
   // their own, which is the right answer — they were pure material.
   let material: ReactNode = null;
-  if (!reduce) {
+  if (!reduce && !SOLID) {
     material = LIQUID_GLASS ? (
       <GlassView
         style={[StyleSheet.absoluteFill, radius]}
@@ -200,15 +151,11 @@ export function GlassSurface({
     ) : (
       // BlurView with a `default` tint so the blur itself is colour-neutral — the chrome
       // tint below provides the warmth/coolness. Intensity 40 is a real blurred backdrop
-      // without going opaque. On Android true behind-content blur requires a
-      // GlassBackdropTarget (see above); without one the explicit "none" renders the flat
-      // translucent fallback. blurMethod is Android-only — iOS < 26 blurs natively.
+      // without going opaque.
       <BlurView
         style={[StyleSheet.absoluteFill, radius]}
         tint="default"
         intensity={40}
-        blurMethod={blurTarget ? 'dimezisBlurViewSdk31Plus' : 'none'}
-        blurTarget={blurTarget ?? undefined}
       />
     );
   }

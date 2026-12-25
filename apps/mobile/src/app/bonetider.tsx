@@ -88,11 +88,7 @@ import {
 import { usePendingBack } from '@/components/nav/usePendingBack';
 import { MapNav } from '@/components/nav/MapNav';
 import { useNavMetrics } from '@/components/nav/metrics';
-import {
-  GlassBackdropProvider,
-  GlassBackdropTarget,
-  GlassSurface,
-} from '@/components/ui/GlassSurface';
+import { GlassSurface, SOLID } from '@/components/ui/GlassSurface';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { useOptionalIntroReplay, useOptionalIntroStatus } from '@/lib/intro-context';
 import { useLocation } from '@/lib/location/context';
@@ -806,7 +802,7 @@ export default function Bonetider() {
   // tick and every scrub step, so the raw object would be a new identity on each one and
   // re-render every card on the map for a colour that quantises to the same value anyway.
   const skyChrome = useMemo(
-    () => ({ surface: sky.surface, cardGlass: sky.cardGlass }),
+    () => ({ surface: sky.surface, cardGlass: SOLID ? sky.surface : sky.cardGlass }),
     [sky.surface, sky.cardGlass],
   );
 
@@ -1110,11 +1106,14 @@ export default function Bonetider() {
     if (previewActive) closeCityPreview();
     else if (lookup) finishLookup();
     else if (placeCardOpen) clearOverlay();
-    else if (softAsk.card) softAsk.close();
     else if (dockExpanded) prayerDockRef.current?.collapse();
+    else if (softAsk.card) softAsk.close();
     else clock.reset();
   });
 
+  // The open prayer list reaches up under these cards on a small phone, so they make way for it
+  // and are back when it closes. Faded and not unmounted: a card keeps the answer it has shown.
+  const askStyle = useAnimatedStyle(() => ({ opacity: Math.max(0, 1 - dockTravel.get() / 80) }));
   const pinStyle = useAnimatedStyle(() => {
     const point = pin.get();
     return { opacity: point ? 1 : 0, transform: [
@@ -1775,7 +1774,6 @@ export default function Bonetider() {
   const onMapPress = useCallback((event: NativeSyntheticEvent<PressEvent>) => mapPress.current(event.nativeEvent), []);
 
   return (
-    <GlassBackdropProvider>
     <SkyChromeProvider value={skyChrome}>
     <View
       style={[styles.container, { backgroundColor: basemapGroundFor(scheme) }]}
@@ -1799,10 +1797,8 @@ export default function Bonetider() {
         );
       }}
     >
-      {/* Everything the glass chrome should blur — basemap, wash, markers — lives in
-          this target; the dock/nav/reset glass below sample it on Android (true
-          behind-content blur needs an explicit render source there, unlike iOS). */}
-      <GlassBackdropTarget style={StyleSheet.absoluteFill}>
+      {/* What lies behind the glass: basemap, wash, markers. */}
+      <View collapsable={false} style={StyleSheet.absoluteFill}>
       <View
         collapsable={false}
         style={StyleSheet.absoluteFill}
@@ -2098,7 +2094,7 @@ export default function Bonetider() {
           <FirstCityLabel camera={cam} point={lonLatOf(cityPin)} name={cityPin.name} />
         </Animated.View>
       )}
-      </GlassBackdropTarget>
+      </View>
       {/* The first run's town: its name without the default's »(standard)« (the sheet says what
           is chosen), and its dot drawn again ABOVE the lines, so the line is seen to reach it. */}
       {firstRun && cameraReady && mapPainted && (
@@ -2274,10 +2270,12 @@ export default function Bonetider() {
           appears only after the schedule reveal has settled and only while its OS
           permission is still undetermined; their buttons are the only things in the app
           that fire the system dialogs, so dismissing either leaves that single lifetime
-          prompt unspent. Rendered here, OUTSIDE GlassBackdropTarget (which closed above)
-          — a glass surface inside the target would sample itself instead of the map. They
-          sit below the nav row and below the Återställ chip's lane, colliding with
-          neither, and share one `top` so the two cards are visually interchangeable. */}
+          prompt unspent. They sit below the nav row and below the Återställ chip's lane,
+          colliding with neither, and share one `top` so the cards are interchangeable. */}
+      <Animated.View collapsable={false} style={[StyleSheet.absoluteFill, askStyle]}
+        pointerEvents={dockExpanded ? 'none' : 'box-none'}
+        accessibilityElementsHidden={dockExpanded}
+        importantForAccessibility={dockExpanded ? 'no-hide-descendants' : 'auto'}>
       {!previewActive && softAsk.card === 'location' && (
         <LocationHint top={hintTop} onClose={softAsk.close} />
       )}
@@ -2296,6 +2294,7 @@ export default function Bonetider() {
       {!previewActive && softAsk.card && softAsk.card !== 'location' && softAsk.card !== 'notifications' && (
         <ReminderTroubleHint trouble={softAsk.card} top={hintTop} onClose={softAsk.close} />
       )}
+      </Animated.View>
 
       {/* The basemap could not be drawn — no network for its tiles, or (rarely) a style that
           would not load. Deliberately a NOTICE, not a card with a retry
@@ -2303,9 +2302,7 @@ export default function Bonetider() {
           tap to do that waiting doesn't. It says which half is broken — the map, not the
           times — so a user staring at a blank screen behind correct prayer lines knows
           the app is still telling the truth. Clears itself when the style arrives.
-          Rendered outside GlassBackdropTarget, like the hint cards, so the glass samples
-          the map rather than itself; `pointerEvents="none"` keeps the map draggable
-          underneath. Sits below the reset chip's row so the two never collide. */}
+          `pointerEvents="none"` keeps the map draggable underneath. Sits below the reset chip's row so the two never collide. */}
       {trouble != null && (
         // Arrives and leaves the way the hint cards below it do, instead of cutting in over
         // the map and out again when the style recovers.
@@ -2343,7 +2340,6 @@ export default function Bonetider() {
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} animated />
     </View>
     </SkyChromeProvider>
-    </GlassBackdropProvider>
   );
 }
 
