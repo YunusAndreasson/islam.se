@@ -13,14 +13,21 @@ Användning:
     python scripts/check-house-style.py data/articles/*.md
     python scripts/check-house-style.py --json data/svar/*.md
     python scripts/check-house-style.py --severity error data/svar/*.md
+    python scripts/check-house-style.py --omnamnanden data/svar/*.md
+    python scripts/check-house-style.py --godkann data/svar/vad-ar-sufism.md
 
 Slutkod 1 om någon regel med severity=error slår till.
+
+Shia och sufism: varje mening som nämner dem ska stå i shia-sufi-omnamnanden.json, annars
+fälls sidan. `--omnamnanden` skriver ut meningarna som ingen har godkänt, `--godkann` för in
+en sidas meningar som godkända. Godkännandet är redaktörens (ägarens), aldrig en agents.
 """
 
 import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ERROR, WARN, INFO = "error", "warn", "info"
@@ -111,7 +118,7 @@ class Doc:
         return bool(re.match(r"^\[\^[^\]]+\]:", line))
 
     def doctrine(self) -> list[tuple[int, str]]:
-        """Varenda textrad i brödtexten — rubriker, blockcitat och fotnoter inräknade.
+        """Varenda textrad på sidan — frontmatter, rubriker, blockcitat och fotnoter inräknade.
 
         Trosreglerna får inte läsa samma smala urval som registerreglerna. `prose()`
         sållar bort rubriker, citat och fotnotsdefinitioner, och alla tre är ställen där
@@ -124,7 +131,15 @@ class Doc:
         # ⚠️ Figurblocken räknas MED här. En radetikett i en tabell som heter »Jaʿfari« är
         # ett trosbrott precis som meningen hade varit det, och kategorifällan i
         # check-chart-sources.py är en grind till, inte i stället för den här.
-        return [(n, line) for n, line in self.body if line.strip() not in ("", "---")]
+        #
+        # Frontmatter räknas också med: `faq` och `description` är text läsaren ser, och
+        # `sources` bär länkarna. En femte rättsskola i ett FAQ-svar och en shialänk i
+        # källistan gick båda igenom så länge bara brödtexten lästes.
+        return [
+            (n, line)
+            for n, line in self.frontmatter + self.body
+            if line.strip() not in ("", "---")
+        ]
 
     def prose(self) -> list[tuple[int, str]]:
         """Författarens egen brödtext — inte citat, rubriker, fotnoter eller figurblock.
@@ -507,22 +522,37 @@ def rule_fordjupning_generic_headings(doc: Doc) -> list[dict]:
     ]
 
 
-# Shiitiska auktoriteter. Att citera en av dem som det som AVGÖR en fråga är en
-# överträdelse; att nämna en ståndpunkt och besvara den är tillåtet. Kontrollen kan
-# inte avgöra vilket, så namnen fäller och blotta omnämnandet varnar.
+# Shiitiska och sufiska auktoriteter. Att låta en av dem AVGÖRA en fråga är en överträdelse;
+# att nämna en ståndpunkt och besvara den är tillåtet. Kontrollen kan inte avgöra vilket, så
+# varje mening kräver ett godkännande (se omnamnande_status).
+#
+# Mönstren läses mot fold(): gemener, utan diakriter, ʿ och ʾ. "al-Khūʾī" blir "al-khui".
 SHIA_AUTHORITIES = (
-    r"al-Kulayn[īi]", r"al-Majlis[īi]", r"al-Ṭūs[īi]", r"al-T[ūu]s[īi]",
-    r"al-Murtaḍ[āa]", r"al-Murtad[āa]", r"al-Khūʾ[īi]", r"al-Khu'?[īi]",
-    r"Sistani", r"al-Sistani", r"Khomeini", r"al-Ṣadūq", r"al-Saduq",
+    r"al-kulayni", r"al-majlisi", r"al-tusi", r"al-murtada", r"al-khui",
+    r"sistani", r"kho?meini", r"khamenei", r"al-saduq",
 )
+SUFI_AUTHORITIES = (
+    # Utan "al-": Abū Bakr Ibn al-ʿArabī är den malikitiske juristen, inte mystikern.
+    r"\bibn arabi", r"al-hallaj", r"\brumi\b", r"al-junayd", r"al-saqati",
+    r"rabia al-adawiyya", r"al-bistami", r"al-suhrawardi", r"al-qushayri",
+    r"ibn ata allah", r"ibn ata'?illah",
+)
+SHIA_SUFI_TERMS = (
+    r"\bshia", r"shiit", r"jafari", r"\btolvshi", r"tolvimam", r"imamit", r"ismailit",
+    r"za[iy]dit", r"\balawit", r"\balevi", r"\bfemte\s+(ratts)?skola",
+    r"\bkhamsa\b", r"\bmarja\b",
+    r"\bsufi", r"tariqa", r"tasawwuf", r"\bdervisch", r"mevlevi", r"naqshbandi",
+    r"\bdhawq\b", r"muraqaba",
+)
+# Läses före fold(): utan streck är "fana" det svenska ordet för flagga.
+SUFI_TERMS_RAW = (r"\bfanāʾ?(?!\w)", r"\bbaqāʾ?(?!\w)")
 
-# Utgående länkar till shiitiska sajter. Till skillnad från ett
-# omnämnande finns det ingen läsning där en sådan länk är tillåten — den gör sajten till
-# vidare läsning. Därför ERROR, inte WARN. Matchade varken namnlistan ovan eller den
-# allmänna regeln nedan: en URL bär inga av de orden.
-SHIA_DOMAINS = (
-    r"al-islam\.org", r"sistani\.org", r"shia\.es", r"duas\.org",
-    r"imamreza\.net", r"rafed\.net", r"shiavault\.com",
+# Utgående länkar till shiitiska sajter. Till skillnad från ett omnämnande finns det ingen
+# läsning där en sådan länk är tillåten — den gör sajten till vidare läsning. Därför går den
+# inte att godkänna. Bara värdnamnet läses: mucf.se har en rapport med "shia" i adressen.
+SHIA_HOSTS = (
+    r"al-islam\.org", r"sistani\.org", r"duas\.org", r"imamreza\.net", r"rafed\.net",
+    r"khamenei\.ir", r"shia", r"ahl-?ul-?bayt",
 )
 
 # Att underkänna en auktoritet på genre, epok eller motiv i stället för på belägg.
@@ -535,12 +565,71 @@ GENRE_DISMISSAL = (
 )
 
 
-def rule_shia_sufi_mention(doc: Doc) -> list[dict]:
-    """Varje shia-/sufiomnämnande måste bedömas för hand: visar det ståndpunkten fel?"""
+def fold(text: str) -> str:
+    """Gemener utan diakriter, ʿ och ʾ, så att en stavning räcker per namn."""
+    bare = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+    return re.sub(r"[ʿʾ‘’`]", "", bare).lower()
+
+
+def sentences(line: str) -> list[str]:
+    """Raden delad i meningar. Godkännandet gäller en mening, inte ett helt stycke."""
+    parts = re.split(r"(?<=[.!?])\s+|(?<=\])\s+(?=[A-ZÅÄÖ])", line.strip())
+    return [p.strip() for p in parts if p.strip()]
+
+
+def shia_sufi_match(sentence: str) -> str | None:
+    """Regelnamnet om meningen nämner shia eller sufism, annars None."""
+    # Jämförelsesidan får länkas som vilken sida som helst. /svar/vad-ar-sufism/ får det inte.
+    folded = fold(sentence).replace("sunni-och-shia/", "").replace('"sunni-och-shia"', "")
+    if any(re.search(p, folded) for p in SHIA_AUTHORITIES):
+        return "shia-auktoritet"
+    if any(re.search(p, folded) for p in SUFI_AUTHORITIES):
+        return "sufi-auktoritet"
+    if any(re.search(p, folded) for p in SHIA_SUFI_TERMS):
+        return "shia-sufi-omnamnande"
+    if any(re.search(p, sentence, re.IGNORECASE) for p in SUFI_TERMS_RAW):
+        return "shia-sufi-omnamnande"
+    return None
+
+
+def mentions(doc: Doc) -> list[tuple[int, str, str]]:
+    """(rad, regel, mening) för varje mening som nämner shia eller sufism."""
+    return [
+        (n, rule, sentence)
+        for n, line in doc.doctrine()
+        for sentence in sentences(line)
+        if (rule := shia_sufi_match(sentence))
+    ]
+
+
+MENTIONS_FILE = Path(__file__).parent / "shia-sufi-omnamnanden.json"
+APPROVED, UNREVIEWED = "godkänd", "ogranskad"
+
+
+def page_key(path: Path) -> str:
+    """"svar/vad-ar-sufism.md", var filen än ligger, så att en stoppad sida kan godkännas
+    innan den flyttas in i data/."""
+    return "/".join(path.resolve().parts[-2:])
+
+
+def load_mentions() -> dict:
+    """{sida: {mening: "godkänd" eller "ogranskad"}}"""
+    if not MENTIONS_FILE.exists():
+        return {}
+    return json.loads(MENTIONS_FILE.read_text(encoding="utf-8"))["sidor"]
+
+
+def rule_shia_sufi_mention(doc: Doc, known: dict | None = None) -> list[dict]:
+    """En mening om shia eller sufism fäller sidan tills redaktören har godkänt den.
+
+    Meningar som låg ute när grinden infördes (2026-12-24) står som ogranskade i listan och
+    varnar i stället, så att de kan läsas igenom utan att allt annat stannar.
+    """
+    page = (load_mentions() if known is None else known).get(page_key(doc.path), {})
     hits = []
     for n, line in doc.doctrine():
-        for pat in SHIA_DOMAINS:
-            if re.search(pat, line, re.IGNORECASE):
+        for url in re.findall(r"https?://([^/\s)\"'>]+)", line, re.IGNORECASE):
+            if any(re.search(p, url, re.IGNORECASE) for p in SHIA_HOSTS):
                 hits.append(_hit("shia-lank", ERROR, n, line,
                                  "länka aldrig ut till en shiasajt — ta bort länken och "
                                  "hänvisa till en klassisk sunnitisk källa i stället"))
@@ -548,25 +637,50 @@ def rule_shia_sufi_mention(doc: Doc) -> list[dict]:
         if re.search(r"\b(de\s+)?fem\s+(rätts)?skolor", line, re.IGNORECASE):
             hits.append(_hit("fem-skolor", ERROR, n, line,
                              "rättsskolorna är fyra — hanafi, maliki, shafii, hanbali"))
-        for pat in SHIA_AUTHORITIES:
-            if re.search(pat, line, re.IGNORECASE):
-                # WARN, inte ERROR: att NAMNGE en shiitisk auktoritet för att
-                # vederlägga den är tillåtet (sunni-och-shia gör det fyra gånger).
-                # Att låta den AVGÖRA frågan är det inte, och det kan bara en
-                # människa skilja — så kontrollen tvingar fram blicken, inte fällan.
-                hits.append(_hit("shia-auktoritet", WARN, n, line,
-                                 "avgör för hand: citeras auktoriteten som det som AVGÖR "
-                                 "frågan? då ska den bort. namnges den för att vederläggas "
-                                 "är den tillåten"))
-                break
+    for n, rule, sentence in mentions(doc):
+        status = page.get(sentence)
+        if status == APPROVED:
+            continue
+        if status == UNREVIEWED:
+            hits.append(_hit(rule, WARN, n, sentence,
+                             "ligger ute men är inte granskad: visar texten att ståndpunkten "
+                             "är FEL? annars ska meningen bort"))
         else:
-            if re.search(r"shia|shiit|jaʿfar|jafarit|tolvshi|tolvimam|imamit|"
-                         r"sufi|tariqa|tasawwuf|\bkhamsa\b|\bmarjaʿ?\b", line,
-                         re.IGNORECASE):
-                hits.append(_hit("shia-sufi-omnamnande", WARN, n, line,
-                                 "bedöm för hand: visar meningen ståndpunkten FEL? "
-                                 "ett neutralt omnämnande som lämnas stående ska bort"))
+            hits.append(_hit(rule, ERROR, n, sentence,
+                             "nytt omnämnande av shia eller sufism — stryk det, eller låt "
+                             "redaktören godkänna sidan med --godkann"))
     return hits
+
+
+def approve(paths: list[Path]) -> int:
+    """För in sidornas nuvarande meningar som godkända och rensa bort dem som är borta."""
+    pages = load_mentions()
+    for path in paths:
+        found = list(dict.fromkeys(s for _, _, s in mentions(Doc(path))))
+        pages.pop(page_key(path), None)
+        if found:
+            pages[page_key(path)] = dict.fromkeys(found, APPROVED)
+        print(f"  {page_key(path)}: {len(found)} meningar godkända")
+    data = json.loads(MENTIONS_FILE.read_text(encoding="utf-8")) if MENTIONS_FILE.exists() else {}
+    data["sidor"] = dict(sorted(pages.items()))
+    MENTIONS_FILE.write_text(json.dumps(data, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+def print_unapproved(paths: list[Path]) -> int:
+    """Meningarna ingen har godkänt, i sin helhet, för genomläsning."""
+    pages = load_mentions()
+    total = 0
+    for path in paths:
+        page = pages.get(page_key(path), {})
+        left = [(n, s) for n, _, s in mentions(Doc(path)) if page.get(s) != APPROVED]
+        if left:
+            print(f"\n{page_key(path)} — {len(left)}")
+            for n, sentence in left:
+                print(f"  {n}: {sentence}")
+        total += len(left)
+    print(f"\n{total} meningar utan godkännande")
+    return 0
 
 
 def rule_genre_dismissal(doc: Doc) -> list[dict]:
@@ -651,6 +765,13 @@ DOCTRINE_CASES = [
      "marjaʿ — saknades trots att tidigare grep har det"),
     ("Begreppet khamsa hör hit.", "shia-sufi-omnamnande",
      "khamsa — samma sak"),
+    ("Ibn ʿArabī menade att allt är ett.", "sufi-auktoritet", "sufisk auktoritet"),
+    ("Så lärde al-Ḥallāj i Bagdad.", "sufi-auktoritet", "med punkt under och streck"),
+    ("Så lärde al-Hallaj i Bagdad.", "sufi-auktoritet", "samma namn utan diakriter"),
+    ("Själen når *fanāʾ*, utslocknandet.", "shia-sufi-omnamnande", "sufisk term"),
+    ("Imam Khomeini avgjorde saken.", "shia-auktoritet", "modern auktoritet"),
+    ("Se [sufism](/svar/vad-ar-sufism/).", "shia-sufi-omnamnande", "länk till sufismsidan"),
+    ("Läs [mer](https://www.shiavault.com/x).", "shia-lank", "värdnamn med shia"),
     ("De fem rättsskolorna är oense.", "fem-skolor",
      "rättsskolorna är fyra"),
     ("Svaret är hämtat ur en stridsskrift och saknar värde.", "genre-avfardande",
@@ -664,6 +785,9 @@ DOCTRINE_CASES = [
 # Rader som INTE får fällas. Utan dem kan självtestet passera med en regel som fäller allt.
 DOCTRINE_CLEAN = [
     "De fyra rättsskolorna är oense om saken.",
+    "Abū Bakr Ibn al-ʿArabī var malikitisk jurist i Sevilla.",
+    "De samlades under samma fana, sade filosofiprofessorn.",
+    "Omkring nio av tio är [sunniter](/svar/sunni-och-shia/).",
     "Ibn Taymiyya svarar att Zayd var med vid den sista genomgången.",
     "Salah al-Din grundade dynastin.",
 ]
@@ -752,6 +876,35 @@ def _self_test_doc(lines: list[str]) -> Doc:
     return doc
 
 
+def _mention_gate_cases() -> list[tuple[bool, str]]:
+    """(ok, beskrivning) för godkännandet, och för att frontmatter läses."""
+    text = "Shiiter ber vid tre tillfällen."
+    doc = _self_test_doc([text + " Andra ber vid fem."])
+
+    def severities(page: dict, d: Doc = doc) -> list[str]:
+        return [h["severity"] for h in rule_shia_sufi_mention(d, {page_key(d.path): page})]
+
+    front = _self_test_doc(["Brödtext."])
+    front.frontmatter = [
+        (4, '    a: "De fem rättsskolorna är oense."'),
+        (6, '    url: "https://www.al-islam.org/x"'),
+        (8, '  - "vad-ar-sufism"'),
+    ]
+    legit = _self_test_doc(["Brödtext."])
+    legit.frontmatter = [(6, '    url: "https://www.mucf.se/publikationer/shia-muslimer"')]
+    return [
+        (severities({}) == [ERROR], "ett nytt omnämnande fäller"),
+        (severities({text: UNREVIEWED}) == [WARN], "ett ogranskat varnar"),
+        (severities({text: APPROVED}) == [], "ett godkänt är tyst"),
+        (severities({text + ".": APPROVED}) == [ERROR], "en ändrad mening måste godkännas på nytt"),
+        ({h["rule"] for h in rule_shia_sufi_mention(front, {})}
+         == {"fem-skolor", "shia-lank", "shia-sufi-omnamnande"},
+         "FAQ, källänk och related i frontmatter läses"),
+        (not any(h["rule"] == "shia-lank" for h in rule_shia_sufi_mention(legit, {})),
+         "myndighetens rapport om shiamuslimer är ingen shialänk"),
+    ]
+
+
 def self_test() -> int:
     """Kör trosgrindarna mot kända fall. Inga filer, inget nät."""
     print("Självtest av check-house-style\n")
@@ -802,7 +955,13 @@ def self_test() -> int:
         failures += 0 if ok else 1
         print(f"  {'OK ' if ok else 'FEL'} {'(citattecken)':20s} {why}")
 
-    total = len(DOCTRINE_CASES) + len(DOCTRINE_CLEAN) + len(fence_cases) + len(quote_cases)
+    gate_cases = _mention_gate_cases()
+    for ok, why in gate_cases:
+        failures += 0 if ok else 1
+        print(f"  {'OK ' if ok else 'FEL'} {'(omnämnandegrind)':20s} {why}")
+
+    total = (len(DOCTRINE_CASES) + len(DOCTRINE_CLEAN) + len(fence_cases) + len(quote_cases)
+             + len(gate_cases))
     print()
     if failures:
         print(f"⛔ {failures} av {total} fall fel — rätta innan du litar på kontrollen")
@@ -818,9 +977,20 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Husstilskontroll för islam.se-texter")
     parser.add_argument("files", nargs="+", help="Markdownfiler att kontrollera")
     parser.add_argument("--json", action="store_true", help="JSON i stället för text")
+    parser.add_argument("--omnamnanden", action="store_true",
+                        help="Skriv ut meningarna om shia och sufism som ingen har godkänt")
+    parser.add_argument("--godkann", action="store_true",
+                        help="Godkänn sidornas meningar om shia och sufism (redaktörens beslut)")
     parser.add_argument("--severity", choices=[ERROR, WARN, INFO], default=INFO,
                         help="Lägsta allvarsgrad som rapporteras (standard: info)")
     args = parser.parse_args()
+
+    if args.godkann or args.omnamnanden:
+        paths = [Path(f) for f in args.files]
+        if missing := [str(p) for p in paths if not p.exists()]:
+            print(f"Hittar inte: {', '.join(missing)}", file=sys.stderr)
+            return 2
+        return approve(paths) if args.godkann else print_unapproved(paths)
 
     floor = SEVERITY_ORDER[args.severity]
     results = []

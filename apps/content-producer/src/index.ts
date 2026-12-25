@@ -1783,6 +1783,8 @@ program
 	.option("--save-draft", "Also save the pre-review draft to a temp file", false)
 	.option("-s, --slug <slug>", "Explicit slug (else derived from the title)")
 	.option("-l, --legacy <path>", "Legacy URL this page replaces (proposes a 301)")
+	.option("-b, --brief <file>", "Markdown file with the editor's notes for this page")
+	.option("-f, --fordjupning <slug>", "The fördjupning on the same subject, so the two agree")
 	.option("--overwrite", "Overwrite an existing data/svar/<slug>.md", false)
 	.action(async (question: string, options) => {
 		const { SvarProducer } = await import("./svar-producer.js");
@@ -1808,6 +1810,8 @@ program
 			saveDraft: options.saveDraft === true,
 			promptFile: join(__prodDir, "..", "prompts", "svar-author.md"),
 			reviewPromptFile: join(__prodDir, "..", "prompts", "svar-review.md"),
+			standardFile: join(__prodDir, "..", "prompts", "svar-standard.md"),
+			houseRulesFile: join(repoRoot, "packages", "orchestrator", "prompts", "house-rules.md"),
 			mcpConfig: join(repoRoot, ".mcp.json"),
 		});
 
@@ -1815,6 +1819,8 @@ program
 			question,
 			slug: options.slug,
 			legacyPath: options.legacy,
+			brief: options.brief ? readFileSync(options.brief, "utf-8") : undefined,
+			fordjupning: options.fordjupning,
 			overwrite: options.overwrite === true,
 		});
 
@@ -1828,6 +1834,7 @@ program
 			);
 			console.log(`   Pass 2 (review): ${res.reviewed ? "✓ applied" : "— skipped/failed"}`);
 			if (res.draftPath) console.log(`   Draft saved: ${res.draftPath}`);
+			console.log("   Still by hand: `essays` in the frontmatter, and a place in SVAR_CATEGORIES");
 			if (res.redirect) {
 				console.log("");
 				console.log("   Add to customRedirects in apps/web/astro.config.ts:");

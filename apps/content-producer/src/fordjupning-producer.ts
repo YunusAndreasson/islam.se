@@ -22,6 +22,7 @@ import {
 import { getQuote, MODEL_MAP } from "@islam-se/quotes";
 import { stringify as yamlStringify } from "yaml";
 import { type FordjupningFrontmatter, FordjupningFrontmatterSchema } from "./fordjupning-schema.js";
+import { describeStops, placePage } from "./house-gate.js";
 
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
@@ -1140,8 +1141,20 @@ export class FordjupningProducer {
 				gates,
 			};
 		}
-		mkdirSync(this.fordjupningDir, { recursive: true });
-		writeFileSync(filePath, this.serialize(fm, body, slug, svarSlugs, essaySlugs), "utf-8");
+		const placed = placePage(
+			this.opts.repoRoot,
+			"fordjupning",
+			slug,
+			this.serialize(fm, body, slug, svarSlugs, essaySlugs),
+		);
+		if (placed.stops.length > 0)
+			return {
+				success: false,
+				slug,
+				filePath: placed.filePath,
+				error: describeStops(placed),
+				gates,
+			};
 
 		return {
 			success: true,

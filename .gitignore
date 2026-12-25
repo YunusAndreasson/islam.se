@@ -87,6 +87,10 @@ data/article-rankings.json
 # Unpublished essay drafts, and the raw mosque scrape with its speculative columns:
 # both stay on the owner's machine.
 data/articles-pending/
+# Pages the house check stopped, waiting for the editor.
+data/stoppade/
+# Answer pages written but not yet read by the owner.
+data/svar-utkast/
 apps/web/src/data/moskeer-sverige.full.csv
 
 # Gradle output from the mobile app's local Expo modules

@@ -54,6 +54,12 @@ describe("checkHouseRules", () => {
 		]);
 	});
 
+	it("sees sufi names with and without diacritics, but not the Maliki judge", () => {
+		for (const name of ["Ibn ʿArabī", "Ibn Arabi", "al-Ḥallāj", "Rūmī", "al-Qushayrī"])
+			expect(rules(`Så skrev ${name} om saken.`), name).toEqual(["sect-mention"]);
+		expect(rules("Så skrev Ibn al-ʿArabī, domare i Sevilla, under samma fana.")).toEqual([]);
+	});
+
 	// The ground stage's one example taught »Det är den som …«; 54 of 111 additions began
 	// »Det är« and 19 more »Den som« or »Det vet den som«. Two openers are allowed.
 	it("counts formula openers past the budget of two", () => {

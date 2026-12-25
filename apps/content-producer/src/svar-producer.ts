@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ClaudeRunner, slugify } from "@islam-se/orchestrator";
 import { MODEL_MAP } from "@islam-se/quotes";
-import { stringify as yamlStringify } from "yaml";
+import { parse as yamlParse, stringify as yamlStringify } from "yaml";
+import { describeStops, placePage } from "./house-gate.js";
 import { type SvarFrontmatter, SvarFrontmatterSchema } from "./svar-schema.js";
 
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
@@ -12,7 +13,9 @@ type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 const MCP_TOOLS = [
 	"mcp__quotes__search_quran",
 	"mcp__quotes__search_books",
+	"mcp__quotes__get_passage_context",
 	"mcp__quotes__search_quotes",
+	"mcp__quotes__search_text",
 	"mcp__quotes__search_by_filter",
 	"mcp__quotes__get_inventory",
 	"mcp__quotes__fetch_wikipedia",
@@ -21,12 +24,23 @@ const MCP_TOOLS = [
 // or run shells; the producer writes the page from the returned text.
 const WEB_TOOLS = ["WebSearch", "WebFetch"];
 
+/**
+ * Published pages shown to the model as examples: a ruling the schools disagree on (with a
+ * table), an everyday subject with a Swedish section, and a word people misunderstand. Read
+ * from data/svar at run time, so an edit to a page is an edit to the example.
+ */
+export const EXAMPLE_SLUGS = ["far-muslimer-ha-hund", "vad-ar-en-moske", "vad-ar-jihad"];
+
 export interface SvarProducerOptions {
 	repoRoot: string;
-	/** Path to the authoring system prompt (svar-author.md). */
+	/** The author's task (svar-author.md). */
 	promptFile: string;
-	/** Path to the review/revise system prompt (svar-review.md). Enables pass 2. */
+	/** The reviewer's task (svar-review.md). Enables pass 2. */
 	reviewPromptFile?: string;
+	/** What both passes share: sources, accuracy, language, output format (svar-standard.md). */
+	standardFile: string;
+	/** The site's house rules, shared with the essay pipeline (house-rules.md). */
+	houseRulesFile: string;
 	/** Path to .mcp.json so the spawned Claude can reach the quotes MCP server. */
 	mcpConfig?: string;
 	model?: "opus" | "sonnet";
@@ -49,6 +63,10 @@ export interface SvarProduceInput {
 	slug?: string;
 	/** Legacy URL this page replaces — used to propose a redirect. */
 	legacyPath?: string;
+	/** The editor's notes for this page: what people search for, known traps. */
+	brief?: string;
+	/** Slug of the fördjupning on the same subject; its text goes in so the two agree. */
+	fordjupning?: string;
 	/** Overwrite an existing data/svar/<slug>.md. */
 	overwrite?: boolean;
 }
@@ -91,6 +109,24 @@ function orderFrontmatter(meta: Record<string, unknown>): Record<string, unknown
 	return out;
 }
 
+/** Split a manuscript into its parsed frontmatter and its body. */
+export function splitManuscript(text: string): { meta: Record<string, unknown>; body: string } {
+	const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
+	if (!match) throw new Error("manuscript has no frontmatter");
+	return { meta: yamlParse(match[1] ?? ""), body: (match[2] ?? "").trim() };
+}
+
+/**
+ * A published page in exactly the form the model must answer in. Dates and `essays` are left
+ * out because the producer or the editor adds them, and pictures because the model has none.
+ */
+export function asExample(manuscript: string): string {
+	const { meta, body } = splitManuscript(manuscript);
+	const { publishedAt: _, ...shown } = orderFrontmatter(meta);
+	const text = body.replace(/^!\[.*\n+/gm, "");
+	return `---\n${JSON.stringify(shown, null, 2)}\n---\n\n${text}`;
+}
+
 export class SvarProducer {
 	private readonly runner = new ClaudeRunner();
 	private readonly svarDir: string;
@@ -108,6 +144,44 @@ export class SvarProducer {
 		} catch {
 			return [];
 		}
+	}
+
+	/** Task, then the shared standard, the house rules and the example pages. */
+	systemPrompt(taskFile: string, slug?: string): string {
+		const examples = EXAMPLE_SLUGS.filter((s) => s !== slug)
+			.map((s) => {
+				const page = asExample(readFileSync(join(this.svarDir, `${s}.md`), "utf-8"));
+				return `<example>\n${page}\n</example>`;
+			})
+			.join("\n\n");
+		return [
+			readFileSync(taskFile, "utf-8").trim(),
+			readFileSync(this.opts.standardFile, "utf-8").trim(),
+			readFileSync(this.opts.houseRulesFile, "utf-8").trim(),
+			`Tre publicerade sidor, som mått på ton, längd och form. De är byggda på olika sätt, och din sida får den disposition som passar frågan.\n\n<examples>\n${examples}\n</examples>`,
+		].join("\n\n");
+	}
+
+	/** Everything about this page and its neighbours, shared by both passes. */
+	private context(input: SvarProduceInput, existing: string[]): string[] {
+		const parts: string[] = [];
+		if (input.fordjupning) {
+			const path = join(this.opts.repoRoot, "data", "fordjupning", `${input.fordjupning}.md`);
+			parts.push(
+				`<fordjupning adress="/fordjupning/${input.fordjupning}/">\n${readFileSync(path, "utf-8").trim()}\n</fordjupning>`,
+			);
+		}
+		const pages = existing
+			.filter((s) => s !== input.slug)
+			.map((s) => {
+				const { meta } = splitManuscript(readFileSync(join(this.svarDir, `${s}.md`), "utf-8"));
+				return `- ${s}: ${meta.question}`;
+			});
+		if (pages.length > 0)
+			parts.push(`<befintliga_svarssidor>\n${pages.join("\n")}\n</befintliga_svarssidor>`);
+		if (input.brief)
+			parts.push(`<redaktorens_anteckningar>\n${input.brief.trim()}\n</redaktorens_anteckningar>`);
+		return parts;
 	}
 
 	async produce(input: SvarProduceInput): Promise<SvarResult> {
@@ -138,13 +212,13 @@ export class SvarProducer {
 
 	/** Run one Claude stage and parse+validate its ---frontmatter---/body output. */
 	private async runStage(args: {
-		systemPromptFile: string;
+		systemPrompt: string;
 		userPrompt: string;
 		effort: Effort;
 	}): Promise<StageOk | StageErr> {
 		const run = await this.runner.run({
 			prompt: args.userPrompt,
-			systemPrompt: readFileSync(args.systemPromptFile, "utf-8"),
+			systemPrompt: args.systemPrompt,
 			model: MODEL_MAP[this.opts.model ?? "opus"],
 			builtinTools: WEB_TOOLS,
 			allowedTools: [...MCP_TOOLS, ...WEB_TOOLS],
@@ -184,7 +258,7 @@ export class SvarProducer {
 		let last: StageErr = { ok: false, error: "author did not run", raw: "" };
 		for (let attempt = 1; attempt <= maxAttempts; attempt++) {
 			const r = await this.runStage({
-				systemPromptFile: this.opts.promptFile,
+				systemPrompt: this.systemPrompt(this.opts.promptFile, input.slug),
 				userPrompt: this.buildAuthorPrompt(input, existing, attempt, last.error),
 				effort: this.opts.effort ?? "xhigh",
 			});
@@ -201,7 +275,7 @@ export class SvarProducer {
 	): Promise<StageOk | StageErr> {
 		if (!this.opts.reviewPromptFile) return { ok: false, error: "no review prompt", raw: "" };
 		return this.runStage({
-			systemPromptFile: this.opts.reviewPromptFile,
+			systemPrompt: this.systemPrompt(this.opts.reviewPromptFile, input.slug),
 			userPrompt: this.buildReviewPrompt(input, existing, draft),
 			effort: this.opts.reviewEffort ?? "max",
 		});
@@ -213,35 +287,22 @@ export class SvarProducer {
 		attempt: number,
 		lastError: string,
 	): string {
-		const lines = [`FRÅGA / SÖKINTENTION att besvara: "${input.question}"`];
-		if (input.slug) lines.push(`Föreslagen slug: ${input.slug}`);
+		const parts = this.context(input, existing);
 		if (input.legacyPath)
-			lines.push(
-				`Denna sida ärver rankingen från den gamla URL:en ${input.legacyPath} (301:as hit).`,
-			);
-		if (existing.length > 0)
-			lines.push(
-				`\nVälj 1–3 värden till \`related\` ENBART ur denna lista över befintliga svarssidor (annars utelämna):\n${existing.map((s) => `  - ${s}`).join("\n")}`,
-			);
+			parts.push(`Sidan ersätter den gamla adressen ${input.legacyPath}, som skickas vidare hit.`);
 		if (attempt > 1 && lastError)
-			lines.push(
-				`\n⚠️ FÖRRA FÖRSÖKET underkändes: ${lastError}\nRätta felet och följ utdataformatet exakt (---JSON-frontmatter--- följt av markdown-brödtext).`,
-			);
-		return lines.join("\n");
+			parts.push(`Förra försöket gick inte att spara: ${lastError}. Rätta det felet.`);
+		parts.push(`Skriv svarssidan för frågan "${input.question}".`);
+		return parts.join("\n\n");
 	}
 
 	private buildReviewPrompt(input: SvarProduceInput, existing: string[], draft: StageOk): string {
-		const draftMd = `---\n${JSON.stringify(draft.fm, null, 2)}\n---\n\n${draft.body}`;
-		const lines = [`FRÅGA / SÖKINTENTION: "${input.question}"`];
-		if (existing.length > 0)
-			lines.push(
-				`Giltiga \`related\`-slugs (ENBART dessa befintliga sidor får användas): ${existing.join(", ")}`,
-			);
-		lines.push(
-			"\nNedan följer ett UTKAST till svarssida. Granska det hårt mot kvalitetsribban i systemprompten och returnera HELA den FÖRBÄTTRADE sidan i exakt samma format (---JSON-frontmatter--- följt av markdown-brödtext). Behåll allt som redan är korrekt och välkällat.",
-			`\n--- UTKAST ---\n${draftMd}`,
-		);
-		return lines.join("\n");
+		const page = `---\n${JSON.stringify(draft.fm, null, 2)}\n---\n\n${draft.body}`;
+		return [
+			...this.context(input, existing),
+			`<utkast>\n${page}\n</utkast>`,
+			`Granska och rätta utkastet till svarssidan för frågan "${input.question}".`,
+		].join("\n\n");
 	}
 
 	private writeDraft(input: SvarProduceInput, draft: StageOk, existing: string[]): string {
@@ -291,7 +352,14 @@ export class SvarProducer {
 				raw,
 			};
 
-		writeFileSync(filePath, this.serialize(fm, body, slug, existing), "utf-8");
+		const placed = placePage(
+			this.opts.repoRoot,
+			"svar",
+			slug,
+			this.serialize(fm, body, slug, existing),
+		);
+		if (placed.stops.length > 0)
+			return { success: false, slug, filePath: placed.filePath, error: describeStops(placed), raw };
 
 		const valid = new Set(existing.filter((s) => s !== slug));
 		const related = (fm.related ?? []).filter((r) => valid.has(r));
