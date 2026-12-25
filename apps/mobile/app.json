@@ -2,7 +2,7 @@
   "expo": {
     "name": "islam.se",
     "slug": "islam-se-mobile",
-    "version": "1.3.43",
+    "version": "1.3.44",
     "orientation": "portrait",
     "scheme": "islamse",
     "userInterfaceStyle": "automatic",
@@ -213,7 +213,8 @@
       "./plugins/withPrayerWidgetCompatibility",
       "./plugins/withExactAlarmPermissions",
       "./plugins/withAndroidBackupRules",
-      "./plugins/withAndroidLinkIntent"
+      "./plugins/withAndroidLinkIntent",
+      "./plugins/withAndroidAccent"
     ],
     "experiments": {
       "typedRoutes": true,

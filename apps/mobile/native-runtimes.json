@@ -186,6 +186,10 @@
     "1.3.43": {
       "ios": "9f91f1414e68f96b423bee7475b623f3b6550e98",
       "android": "ee20f3016fc9a9aa732b829456a0ba9e383bd26d"
+    },
+    "1.3.44": {
+      "ios": "b728f047bc74490ee834fbc23bd69c5f39672e8d",
+      "android": "5afcd770530ec4994eab94dc5cbbe9484f8103ee"
     }
   }
 }
