@@ -44,7 +44,7 @@ export function upcomingFajr(coords: LatLng, settings: PrayerSettings, now: numb
 }
 
 export function alarmPlan(days: ReturnType<typeof upcomingFajr>, alarm: FajrAlarmSettings, now: number) {
-  return days.flatMap(({ day, fajr }) => {
+  const rings = days.flatMap(({ day, fajr }) => {
     const lead = leadOnDay(alarm, day);
     if (lead === null) return [];
     const at = fajr - lead * 60_000;
@@ -55,15 +55,23 @@ export function alarmPlan(days: ReturnType<typeof upcomingFajr>, alarm: FajrAlar
     const id = 'fa170001-0000-4000-8000-' + named + day.replaceAll('-', '');
     return at > now ? [{ id, at, day, fajr }] : [];
   });
+  // Only the app can set more mornings, so the last one of a daily alarm has to say that it is
+  // the last. Its ID carries that too, since the title is compared through the ID: the mark
+  // goes as soon as later mornings have been added.
+  const last = rings.at(-1);
+  if (alarm.daily && last) last.id = last.id.replace('-8000-', LAST);
+  return rings;
 }
+const LAST = '-8001-';
 
 type AlarmPlan = ReturnType<typeof alarmPlan>;
 
 /** An alarm that rings early must not read as if Fajr has begun. The clock time stays true
  *  after a snooze; »om 30 min« would not. */
-function alarmTitle({ at, fajr }: AlarmPlan[number]) {
+function alarmTitle({ id, at, fajr }: AlarmPlan[number]) {
   const time = new Date(fajr);
-  return at < fajr ? `${PRAYER_LABELS.fajr} ${formatTime(time)}` : alertContent('fajr', time, 0).title;
+  const title = at < fajr ? `${PRAYER_LABELS.fajr} ${formatTime(time)}` : alertContent('fajr', time, 0).title;
+  return id.includes(LAST) ? `${title} · Sista larmet, öppna appen` : title;
 }
 
 interface Status {
@@ -90,7 +98,7 @@ export function useAlarmStatus() { return useSyncExternalStore(subscribe, getAla
 const alternate = (id: string) => id.replace('fa170001-0000-', 'fa170001-0001-');
 /** The prayer date an alarm belongs to. */
 const owner = (id: string) => id.slice(-8);
-const sameTitle = (a: string, b: string) => a.slice(-12) === b.slice(-12);
+const sameTitle = (a: string, b: string) => a.slice(-17) === b.slice(-17);
 
 async function readAlarms(bridge: AlarmBridge) {
   try { return await bridge.snapshot(); }

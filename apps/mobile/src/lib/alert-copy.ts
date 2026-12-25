@@ -4,12 +4,13 @@
 // alert that arrives at the same moment.
 import type { PrayerTimes } from 'adhan';
 
-import { activeFajrEnd } from './prayer-summary';
+import { UNNAMED_PLACE } from './location/resolve';
+import { activeFajrEnd, placeInSentence } from './prayer-summary';
 import { formatTime, PRAYER_LABELS, type PrayerKey, selectNextPrayer } from './prayer-times';
 import type { ObligatoryPrayerKey } from './settings/types';
 
 /** Increase when the notification text contract changes, including changes to formatting.
- *  Not for {@link whatFollows} and {@link LAST_REMINDER}: see planPrayerRequest. */
+ *  Not for {@link inTown}, {@link whatFollows} and {@link LAST_REMINDER}: see planPrayerRequest. */
 export const NOTIFICATION_TEXT_VERSION: number = 1;
 
 /** What precedes a prayer's name the moment it begins. The widget sets it on a line of its own. */
@@ -51,6 +52,16 @@ export function nightAlertContent(at: Date): { title: string; body: string } {
     title: 'Nattens sista tredjedel',
     body: `Klockan ${formatTime(at)}`,
   };
+}
+
+/**
+ * The town an alert's time belongs to, added after that time: »Klockan 16:20 i Umeå«. The
+ * reminders are set in advance, so a reader who has travelled since is still reminded by the
+ * old town's times, and nothing else on the lock screen says so. Empty where no Swedish town
+ * is near enough to name.
+ */
+export function inTown(label: string): string {
+  return label === UNNAMED_PLACE ? '' : ' ' + placeInSentence(label).at;
 }
 
 /** The timetable a prayer belongs to, between the day before and the day after. */

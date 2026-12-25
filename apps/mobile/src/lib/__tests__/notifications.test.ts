@@ -254,15 +254,16 @@ describe('syncPrayerNotifications lead time', () => {
     // afterthought. The space before "min" is NBSP (fast mellanslag) so the
     // unit never wraps away from its number in a narrow banner.
     expect(content.title).toMatch(/ om 15 min$/);
-    // Body: the durable clock time and what follows, e.g. "Klockan 14:32 · därefter Maghrib 16:01".
-    expect(content.body).toMatch(/^Klockan \d{2}:\d{2} · (därefter \S+|slutar) \d{2}:\d{2}$/);
+    // Body: the durable clock time, its town, and what follows, e.g.
+    // "Klockan 14:32 i Stockholm · därefter Maghrib 16:01".
+    expect(content.body).toMatch(/^Klockan \d{2}:\d{2} i Stockholm · (därefter \S+|slutar) \d{2}:\d{2}$/);
   });
 
   it('says it is time now when there is no lead offset', async () => {
     await syncPrayerNotifications(STOCKHOLM, withUniformLead(0));
     const { content } = first(first(scheduleMock.mock.calls, 'schedule calls'), 'schedule arg');
     expect(content.title).toMatch(/^Dags för /);
-    expect(content.body).toMatch(/^Klockan \d{2}:\d{2} · (därefter \S+|slutar) \d{2}:\d{2}$/);
+    expect(content.body).toMatch(/^Klockan \d{2}:\d{2} i Stockholm · (därefter \S+|slutar) \d{2}:\d{2}$/);
   });
 
   it('schedules nothing when notifications are disabled', async () => {
@@ -530,20 +531,21 @@ describe('notification permission', () => {
     expect(scheduledTimes()).toHaveLength(0);
   });
 
-  // A same-day stamp used to hide a permission change in system settings. Pending
-  // reminders survived revocation and could not be restored on the next grant.
-  it('clears reminders after permission is revoked and schedules them again on grant', async () => {
+  // A same-day stamp used to hide a permission change in system settings, so reminders the
+  // system had dropped were not restored on the next grant. What is still in the queue stays:
+  // see »while the phone does not allow reminders« in reminder-set.test.ts.
+  it('registers nothing without permission, and fills the schedule again on grant', async () => {
     const grant = { granted: true, canAskAgain: true, status: PermissionStatus.GRANTED, expires: 'never' as const };
     const settings = withUniformLead(0);
     getPermissionsMock.mockResolvedValue(grant);
     await syncPrayerNotifications(STOCKHOLM, settings);
     expect(scheduledTimes().length).toBeGreaterThan(0);
 
+    scheduleMock.mockClear();
     getPermissionsMock.mockResolvedValueOnce({ ...grant, granted: false, status: PermissionStatus.DENIED });
     await syncPrayerNotifications(STOCKHOLM, settings);
-    expect(await AsyncStorage.getItem('prayerNotificationIds:v1')).toBeNull();
+    expect(scheduledTimes()).toHaveLength(0);
 
-    scheduleMock.mockClear();
     await syncPrayerNotifications(STOCKHOLM, settings);
     expect(scheduledTimes().length).toBeGreaterThan(0);
   });
@@ -1164,7 +1166,7 @@ describe('Fajr-window alert', () => {
     expect(warnings.length).toBeGreaterThan(0);
     // Literal NBSP before the unit, like every other numeral+unit pair in the app.
     expect(first(warnings, 'fajr-window warnings').content.title).toBe('Fajr-tiden slutar om 15 min');
-    expect(first(warnings, 'fajr-window warnings').content.body).toMatch(/^Soluppgång \d{2}:\d{2}$/);
+    expect(first(warnings, 'fajr-window warnings').content.body).toMatch(/^Soluppgång \d{2}:\d{2} i Stockholm$/);
   });
 
   it('says the window is closed when there is no lead', async () => {
@@ -1207,10 +1209,9 @@ describe('night’s-last-third alert', () => {
     const alerts = nightAlerts();
     expect(alerts.length).toBeGreaterThan(0);
     expect(first(alerts, 'night alerts').content.title).toBe('Nattens sista tredjedel');
-    expect(first(alerts, 'night alerts').content.body).toMatch(/^Klockan \d{2}:\d{2}$/);
     // The body names the trigger instant itself — there is no lead to reconcile, so any
     // divergence here means the alert is claiming a time it will not fire at.
-    expect(first(alerts, 'night alerts').content.body).toBe(`Klockan ${formatTime(triggerDate(first(alerts, 'night alerts').trigger))}`);
+    expect(first(alerts, 'night alerts').content.body).toBe(`Klockan ${formatTime(triggerDate(first(alerts, 'night alerts').trigger))} i Stockholm`);
   });
 
   it('is a formal reminder like the prayers: time-sensitive, on the chosen channel', async () => {

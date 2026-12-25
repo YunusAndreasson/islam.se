@@ -93,6 +93,19 @@ describe('the task definition', () => {
 });
 
 describe('a background wake-up', () => {
+  // Android shows nothing new from an app with 50 notifications up. Five a day, never swiped
+  // away and never opened, get there in ten days.
+  it('takes down the reminders a later prayer has replaced', async () => {
+    const shown = (id: string, hours: number) => ({ request: { identifier: id,
+      content: { data: { source: 'prayer-times', key: 'dhuhr', prayerAt: Date.now() - hours * 3600_000 } } } });
+    jest.mocked(Notifications.getPresentedNotificationsAsync).mockResolvedValueOnce(
+      [shown('old', 30), shown('older', 54), shown('current', 1)] as unknown as Notifications.Notification[]);
+    const dismiss = jest.mocked(Notifications.dismissNotificationAsync);
+    dismiss.mockClear();
+    await taskExecutor()();
+    expect(dismiss.mock.calls.flat().sort()).toEqual(['old', 'older']);
+  });
+
   it.each([true, false])('keeps the previous location on a failed GPS read (enabled %s)', async enabled => {
     await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
       ...DEFAULT_SETTINGS, notifications: { ...DEFAULT_SETTINGS.notifications, enabled },

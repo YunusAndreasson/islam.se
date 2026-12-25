@@ -65,7 +65,7 @@ it('a new lead with the same ringing time replaces the title without a silent mo
   const original = first(plan);
   await reconcileAlarms(api, [original]);
   // Fajr moves ten minutes later and the lead grows as much: the phone rings at the same moment.
-  const moved = first(alarmPlan([{ day: original.day, fajr: original.fajr + 600000 }], { ...daily, lead: 20 }, now));
+  const moved = first(alarmPlan([{ day: original.day, fajr: original.fajr + 600000 }, at(days, 1)], { ...daily, lead: 20 }, now));
   expect(moved.at).toBe(original.at);
   const cancel = api.cancel;
   const armedAtCancel: number[] = [];
@@ -90,6 +90,27 @@ it('retitles an early alarm set before alarms had titles, and leaves one at Fajr
   await api.schedule(untitled(onTime), onTime.at, 'Fajr');
   expect((await reconcileAlarms(api, [onTime])).confirmed).toEqual([onTime]);
   expect(api.schedule).toHaveBeenCalledTimes(1);
+});
+
+// Thirty mornings without opening the app, and the reader was simply not woken.
+it('the last morning of a daily alarm says so, until more have been added', async () => {
+  const api = bridge();
+  const titles = (rows: typeof plan) => rows.map(row => api.titles.get(row.id));
+  const marked = / · Sista larmet, öppna appen$/;
+  expect((await reconcileAlarms(api, plan)).confirmed).toEqual(plan);
+  expect(titles(plan).map(title => marked.test(title!))).toEqual([...Array(29).fill(false), true]);
+
+  const later = alarmPlan(upcomingFajr(coords, DEFAULT_SETTINGS, now + 86400000), daily, now + 86400000);
+  jest.mocked(api.schedule).mockClear();
+  expect((await reconcileAlarms(api, later)).confirmed).toEqual(later);
+  expect(titles(later).map(title => marked.test(title!))).toEqual([...Array(29).fill(false), true]);
+  // The new morning, and the former last one under its ordinary title.
+  expect(api.schedule).toHaveBeenCalledTimes(2);
+
+  const { day } = first(days);
+  const once = alarmPlan(days, { daily: false, lead: 0, exception: { day, lead: 10 } }, now);
+  await reconcileAlarms(api, once);
+  expect(titles(once).map(title => marked.test(title!))).toEqual([false]);
 });
 
 it('clears every predecessor of a morning, also when an interrupted change left one behind', async () => {

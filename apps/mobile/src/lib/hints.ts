@@ -83,6 +83,8 @@ export interface HintStore {
   noteShown: () => Promise<void>;
   /** The user tapped the CTA and the OS answered — granted or denied, we stop asking. */
   noteResolved: () => Promise<void>;
+  /** What the hint was about is over. If it happens again it is news again. */
+  forget: () => Promise<void>;
   /** This hint's policy, applied to a record. */
   shouldShow: (record: HintRecord) => boolean;
   /** Test seam — reset the once-per-context launch guard. */
@@ -145,6 +147,9 @@ export function createHintStore(storageKey: string, policy: HintPolicy): HintSto
     },
     noteResolved: async () => {
       await change(record => ({ ...record, resolved: true }));
+    },
+    forget: async () => {
+      await change(record => record.shown || record.launches || record.resolved ? EMPTY_HINT_RECORD : record);
     },
     shouldShow: (record) => shouldShowHint(record, policy),
     resetLaunchCountForTests: () => {

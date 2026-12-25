@@ -2,6 +2,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { FirstRunButton } from '@/components/intro/FirstRunButton';
 import { DisclosureGroup } from '@/components/settings/DisclosureGroup';
 import { ChoiceRow } from '@/components/settings/ChoiceRow';
 import { ReminderRecovery } from '@/components/settings/ReminderRecovery';
@@ -23,7 +24,9 @@ import {
   NOTIFY_PRAYERS,
   type NotifyPrayerKey,
   reminderChannelBlocked,
+  syncPrayerNotifications,
 } from '@/lib/notifications';
+import { useRemindersFailed } from '@/lib/reminder-failure';
 import { useExactAlarmPermission, useNotificationPermission } from '@/lib/notifications-permission';
 import { formatTime, PRAYER_LABELS, PRAYER_SWEDISH_NAMES } from '@/lib/prayer-times';
 import { relativeDayLabel } from '@/lib/relative-day';
@@ -94,7 +97,11 @@ export default function Notiser() {
   // refused the system prompt, syncPrayerNotifications bails at its permission check — and
   // the status line would go on promising a reminder that can never come, which is the
   // exact lie it exists to remove.
-  const { blocked, setEnabled } = useNotificationPermission(isFocused, true);
+  const { blocked, permission, setEnabled } = useNotificationPermission(isFocused, true);
+  // On, but the phone has never been asked, as after a move to a new one. Its settings have no
+  // switch for the app yet, so the question itself is the way out.
+  const unasked = n.enabled && permission === 'undetermined';
+  const failed = useRemindersFailed();
   const now = useSettingsClock(isFocused).getTime();
   const { confirmed, remaining, issue } = useAlarmStatus();
   // Two answers only the OS has: whether Android's own settings silence the reminders, and
@@ -117,6 +124,7 @@ export default function Notiser() {
     return () => { alive = false; clearTimeout(settled); };
   }, [isFocused, now, settings]);
   const nextReminder = useMemo(() => {
+    if (unasked) return `Telefonen har inte fått frågan om ${systemNotifications().toLowerCase()} får visas.`;
     if (blocked) return `${systemNotifications()} är avstängda för islam.se.`;
     if (!n.enabled) return null;
     if (muted) return 'Påminnelser stoppas av telefonens inställningar.';
@@ -128,6 +136,7 @@ export default function Notiser() {
     if (alertsPerDay(settings.notifications) === 0) {
       return 'Inga påminnelser valda';
     }
+    if (failed) return 'Påminnelserna kunde inte ställas in.';
     if (n.prayers.fajr && (issue === 'unknown' || remaining?.length)) {
       return 'Kontrollera Fajr-larmet. Tills dess kan påminnelsen om Fajr utebli.';
     }
@@ -145,7 +154,7 @@ export default function Notiser() {
       (startOfZoneDay(next.fireAt.getTime()) - startOfZoneDay(now)) / 86_400_000,
     );
     return `Nästa påminnelse ${relativeDayLabel(days)} ${formatTime(next.fireAt)}, ${what}`;
-  }, [blocked, muted, coords, settings, now, confirmed, remaining, issue, n]);
+  }, [unasked, blocked, muted, failed, coords, settings, now, confirmed, remaining, issue, n]);
 
   useAnnouncement(isFocused ? nextReminder : null);
   // With no reminders coming, a row that stands on promises one. The rows are only drawn off:
@@ -163,12 +172,18 @@ export default function Notiser() {
           {nextReminder && (
             <Text style={styles.status} accessibilityLiveRegion="polite">{nextReminder}</Text>
           )}
-          {n.enabled && !blocked && until && (
+          {n.enabled && !blocked && !failed && until && (
             <Text style={styles.until}>
               Påminnelserna är inställda till och med {formatShortDate(until)} och fylls på när du öppnar appen.
             </Text>
           )}
-          {isFocused && settingsReady && <ReminderRecovery now={now} blocked={blocked || (n.enabled && muted)} />}
+          {isFocused && settingsReady && <ReminderRecovery now={now} blocked={!unasked && (blocked || (n.enabled && muted))} />}
+          {unasked && <View style={styles.recovery}>
+            <FirstRunButton label={`Tillåt ${systemNotifications().toLowerCase()}`} onPress={() => void setEnabled(true, 'settings')} />
+          </View>}
+          {n.enabled && !blocked && !muted && failed && <View style={styles.recovery}>
+            <FirstRunButton label="Försök igen" onPress={() => void syncPrayerNotifications(coords, settings, true)} />
+          </View>}
         </SettingSection>
 
         {!blocked && <SettingSection title="Alla fem bönerna">
@@ -437,6 +452,7 @@ function makeStyles(colors: SettingsColors) {
     screen: { flex: 1, backgroundColor: colors.bg },
     content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
     status: { ...type.callout, color: colors.textMuted, paddingHorizontal: space.lg, paddingBottom: space.md },
+    recovery: { paddingHorizontal: space.lg, paddingBottom: space.lg, alignItems: 'flex-start' },
     until: { ...type.caption, color: colors.textMuted, paddingHorizontal: space.lg, paddingBottom: space.md },
     // Same metrics as the action rows on Inställningar — these lead out of the app in
     // exactly the same way, and should not look like a different kind of control.

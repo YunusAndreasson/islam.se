@@ -34,6 +34,8 @@ export function LocationHint({ top, onClose }: HintProps) {
       explanation="Din plats lämnar aldrig telefonen."
       action="Använd min plats"
       actionLabel="Använd min plats för bönetider"
+      errorTitle="Det gick inte att hämta din plats"
+      errorMessage="Kontrollera att platstjänster är på."
       deniedMessage={locationDeniedMessage(locationIsCached ? label : undefined)}
       pickCity={pickCity}
       recheck={getLocationPermissionState}

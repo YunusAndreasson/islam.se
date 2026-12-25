@@ -24,6 +24,7 @@ import { Icon } from '@/components/ui/Icon';
 import Qibla from '@/app/qibla';
 import { IntroProvider } from '@/lib/intro-context';
 import { LocationProvider } from '@/lib/location/context';
+import { setRemindersFailed } from '@/lib/reminder-failure';
 import { SettingsProvider } from '@/lib/settings/context';
 import { storage } from '@/lib/storage';
 import { qiblaBearing, greatCirclePoints, KAABA } from '@/lib/qibla';
@@ -1503,6 +1504,36 @@ describe('tab screens', () => {
     } finally {
       if (previous) permission.mockImplementation(previous);
     }
+  });
+
+  // A new phone can bring the settings along without the permission. Its own settings have no
+  // switch for an app that has never asked.
+  it('asks for the permission when the phone never has', async () => {
+    const permission = jest.mocked(Notifications.getPermissionsAsync);
+    const previous = permission.getMockImplementation();
+    permission.mockResolvedValue({ granted: false, status: 'undetermined', canAskAgain: true } as never);
+    const notifications = { ...DEFAULT_SETTINGS.notifications, enabled: true };
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, notifications }));
+    try {
+      await renderSettled(withProviders(<Notiser />));
+      expect(await screen.findByText('Telefonen har inte fått frågan om notiser får visas.')).toBeTruthy();
+      expect(screen.queryByRole('button', { name: 'Öppna telefonens inställningar' })).toBeNull();
+      await fireEvent.press(screen.getByRole('button', { name: 'Tillåt notiser' }));
+      expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    } finally {
+      if (previous) permission.mockImplementation(previous);
+    }
+  });
+
+  it('says when the reminders could not be set, and tries again', async () => {
+    const notifications = { ...DEFAULT_SETTINGS.notifications, enabled: true };
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, notifications }));
+    await renderSettled(withProviders(<Notiser />));
+    expect(screen.queryByText('Påminnelserna kunde inte ställas in.')).toBeNull();
+    await act(async () => { setRemindersFailed(true); });
+    expect(screen.getByText('Påminnelserna kunde inte ställas in.')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Försök igen' }));
+    await waitFor(() => expect(screen.queryByText('Påminnelserna kunde inte ställas in.')).toBeNull());
   });
 
   it('lets readers configure reminders without enabling delivery first', async () => {

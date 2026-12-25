@@ -6,6 +6,7 @@ import * as alertCopy from './alert-copy';
 import legacyAlerts from './__tests__/fixtures/malmo-store-alarms.json';
 import { resetSyncStateForTests, syncPrayerNotifications, verifyPrayerSchedule } from './notifications';
 import { getPlaces, namedPlace } from './places/nearest';
+import { remindersFailed } from './reminder-failure';
 import { DEFAULT_SETTINGS, PRAYER_SLOT_KEYS, type NotificationSettings, type PrayerSettings } from './settings/types';
 import { COMPUTE_KEYS, notificationSignature } from './settings/compute-signature';
 import { storage } from './storage';
@@ -264,7 +265,7 @@ it('an unchanged Android cold start arms every alarm again and reads the schedul
   expect(read.mock.calls.length).toBeGreaterThan(1);
 });
 
-describe('the last reminder iOS holds', () => {
+describe('the last reminder the phone holds', () => {
   const LAST = 'Det här är den sista inställda påminnelsen. Öppna appen så kommer fler.';
   const bodies = (queue: Awaited<ReturnType<typeof nativeQueue>>) => [...queue.armed.values()]
     .sort((a, b) => a.at - b.at).map(a => String(queue.records.get(a.id)?.content.body));
@@ -274,7 +275,7 @@ describe('the last reminder iOS holds', () => {
     const queue = await reviewQueue('ios');
     expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
     expect(bodies(queue)).toHaveLength(60);
-    expect(bodies(queue).at(-1)).toMatch(new RegExp(`^Klockan \\d{2}:\\d{2} · slutar \\d{2}:\\d{2}\\. ${LAST}$`));
+    expect(bodies(queue).at(-1)).toMatch(new RegExp(`^Klockan \\d{2}:\\d{2} i Malmö · slutar \\d{2}:\\d{2}\\. ${LAST}$`));
     expect(bodies(queue).slice(0, -1).filter(body => body.includes('sista'))).toEqual([]);
     expect((await verifyPrayerSchedule(malmo, prefs)).alerts).toHaveLength(60);
   });
@@ -294,7 +295,7 @@ describe('the last reminder iOS holds', () => {
     expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
     expect(cancelled).toEqual([]);
     expect(queue.armed.get(formerLast.id)).toEqual(formerLast);
-    expect(queue.records.get(formerLast.id)?.content.body).toMatch(/^Klockan \d{2}:\d{2} · slutar \d{2}:\d{2}$/);
+    expect(queue.records.get(formerLast.id)?.content.body).toMatch(/^Klockan \d{2}:\d{2} i Malmö · slutar \d{2}:\d{2}$/);
     expect(bodies(queue).filter(body => body.includes(LAST))).toEqual([bodies(queue).at(-1)]);
     // Five new alerts and the former last one; the other 54 are left alone.
     expect(schedule).toHaveBeenCalledTimes(6);
@@ -315,11 +316,79 @@ describe('the last reminder iOS holds', () => {
     expect(queue.armed).toEqual(before);
   });
 
-  it('is not needed on Android, which holds a month', async () => {
+  // A month is long, but it ends too.
+  it('says so on Android as well', async () => {
     const queue = await reviewQueue('android');
     expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
-    expect(bodies(queue).filter(body => body.includes(LAST))).toEqual([]);
+    expect(bodies(queue).filter(body => body.includes(LAST))).toEqual([bodies(queue).at(-1)]);
   });
+});
+
+// Set in advance, a reminder keeps ringing for the old town after a trip: 59 minutes early at
+// Maghrib for a reader from Umeå in Malmö. It has to say whose time it gives.
+describe('the town in a reminder', () => {
+  const bodies = (queue: Awaited<ReturnType<typeof nativeQueue>>) =>
+    [...queue.records.values()].map(r => String(r.content.body));
+
+  it('is the chosen one, or the nearest to the position', async () => {
+    const queue = await reviewQueue('ios');
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    expect(bodies(queue).every(body => body.includes(' i Malmö · '))).toBe(true);
+    const umea = city('Umeå');
+    const manual = { ...prefs, locationMode: 'manual' as const, manualLocation: { ...umea, name: 'Umeå' } };
+    expect(await syncPrayerNotifications(umea, manual)).toBe(true);
+    expect(bodies(queue).every(body => body.includes(' i Umeå · '))).toBe(true);
+  });
+
+  it('is left out where no Swedish town is near', async () => {
+    const queue = await reviewQueue('ios');
+    expect(await syncPrayerNotifications({ latitude: 21.42, longitude: 39.83 }, prefs)).toBe(true);
+    expect(bodies(queue)).toHaveLength(60);
+    expect(bodies(queue).filter(body => !/^Klockan \d{2}:\d{2} · /.test(body))).toEqual([]);
+  });
+});
+
+// Turning notifications off and on again in the system settings used to leave an empty queue,
+// and nothing rang until the app was opened.
+describe('while the phone does not allow reminders', () => {
+  const refuse = () => jest.mocked(Expo.getPermissionsAsync)
+    .mockResolvedValue({ granted: false, canAskAgain: false, status: 'denied', ios: { status: 1 } } as Expo.NotificationPermissionsStatus);
+
+  it.each(['ios', 'android'] as const)('%s keeps the ones that are still right', async os => {
+    const queue = await reviewQueue(os);
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    const before = new Map(queue.armed);
+    refuse();
+    resetSyncStateForTests();
+    jest.mocked(Expo.scheduleNotificationAsync).mockClear();
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    expect(queue.armed).toEqual(before);
+    expect(Expo.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+
+  it.each(['ios', 'android'] as const)('%s takes away the ones for another town, and all of them when they are turned off', async os => {
+    const queue = await reviewQueue(os);
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    refuse();
+    expect(await syncPrayerNotifications(city('Stockholm'), prefs)).toBe(true);
+    expect(queue.armed.size).toBe(0);
+    jest.mocked(Expo.getPermissionsAsync).mockResolvedValue({ granted: true, status: 'granted', ios: { status: 2 } } as Expo.NotificationPermissionsStatus);
+    expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+    expect(queue.armed.size).toBeGreaterThan(0);
+    refuse();
+    expect(await syncPrayerNotifications(malmo, { ...prefs, notifications: { ...prefs.notifications, enabled: false } })).toBe(true);
+    expect(queue.armed.size).toBe(0);
+  });
+});
+
+it('a schedule that could not be set is known until one succeeds', async () => {
+  const queue = await reviewQueue('ios');
+  queue.reject('failure');
+  expect(await syncPrayerNotifications(malmo, prefs)).toBe(false);
+  expect(remindersFailed()).toBe(true);
+  queue.reject('success');
+  expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
+  expect(remindersFailed()).toBe(false);
 });
 
 // The line about what follows was added to alerts that were already scheduled. Their IDs stay,

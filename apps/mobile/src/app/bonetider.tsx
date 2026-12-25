@@ -78,6 +78,7 @@ import { MosqueCard } from '@/components/map/MosqueCard';
 import { LocationHint } from '@/components/map/LocationHint';
 import { MosqueLayer } from '@/components/map/MosqueLayer';
 import { NotificationHint } from '@/components/map/NotificationHint';
+import { ReminderTroubleHint } from '@/components/map/ReminderTroubleHint';
 import {
   type LeanSweep,
   type PrayerArrival,
@@ -1004,10 +1005,7 @@ export default function Bonetider() {
     introStatus === 'done' && !firstRun && !finishedReading &&
     clock.dayOffset === 0 &&
     clock.mode === 'live';
-  const { locationMode } = settings;
-  const notificationsEnabled = settings.notifications.enabled;
-
-  const softAsk = useSoftAsk(armOffer, locationMode, notificationsEnabled);
+  const softAsk = useSoftAsk(armOffer, settings);
 
   // Wherever we print a place's name ourselves (FirstCityLabel), the basemap's copy is
   // filtered out, or the two overprint each other.
@@ -2295,6 +2293,10 @@ export default function Bonetider() {
         <Animated.View
           entering={reduceMotion ? undefined : FadeInUp.duration(motion.base)}
           exiting={reduceMotion ? undefined : FadeOutUp.duration(motion.fast)}
+      {!previewActive && softAsk.card && softAsk.card !== 'location' && softAsk.card !== 'notifications' && (
+        <ReminderTroubleHint trouble={softAsk.card} top={hintTop} onClose={softAsk.close} />
+      )}
+
           style={[styles.mapErrorWrap, { top: noticeTop }]}
           pointerEvents="none"
           // Reports the notice's real height so a hint card below it can clear it; the

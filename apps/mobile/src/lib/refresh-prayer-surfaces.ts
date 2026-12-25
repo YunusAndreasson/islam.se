@@ -1,7 +1,7 @@
 import { refreshDisplayZone } from '@/lib/device-zone';
 import { readStoredFix } from '@/lib/location/gps-cache';
 import { resolveLocation } from '@/lib/location/resolve';
-import { syncPrayerNotifications } from '@/lib/notifications';
+import { clearPastReminders, syncPrayerNotifications } from '@/lib/notifications';
 import { loadSettings } from '@/lib/settings/store';
 import { syncPrayerLiveActivity } from '@/widget/live-activity';
 import { syncPrayerWidget } from '@/widget/sync';
@@ -28,6 +28,9 @@ export async function refreshPrayerSurfaces(): Promise<boolean> {
   // When reminders are off, reconciliation finishes any cancellation interrupted
   // as the app backgrounded. It never asks permission or creates alerts in that case.
   const alertsReady = await syncPrayerNotifications(coords, settings);
+  // Opening the app takes down the reminders that are over. A reader who never opens it keeps
+  // every one of them, and Android shows nothing new from an app that has 50 showing.
+  await clearPastReminders();
 
   if (fix === undefined) {
     await syncAndroidPrayerNotification(coords, settings);

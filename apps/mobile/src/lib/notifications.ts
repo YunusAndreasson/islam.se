@@ -16,8 +16,11 @@ import { trackPermissionPrompt, trackPermissionResult } from '@/lib/analytics/pe
 import type { PermissionSource } from '@/lib/analytics';
 import { brand } from '@/theme/tokens';
 import { computeNightTimes } from './night-times';
-import { alertContent, type Days, LAST_REMINDER, nightAlertContent, NOTIFICATION_TEXT_VERSION, whatFollows } from './alert-copy';
+import { alertContent, type Days, inTown, LAST_REMINDER, nightAlertContent, NOTIFICATION_TEXT_VERSION, whatFollows } from './alert-copy';
+import { resolveLocation } from './location/resolve';
 import { computePrayerTimes, type LatLng, PRAYER_ORDER, type PrayerKey } from './prayer-times';
+import { reportProblem } from './report-problem';
+import { setRemindersFailed } from './reminder-failure';
 import type {
   NotificationSettings,
   NotificationSoundKey,
@@ -708,6 +711,10 @@ export async function requestNotificationPermission(
   }
 }
 
+/** A failure this file words itself, so its text can be reported as it stands. Anything else
+ *  that is thrown here comes from the system, and could quote what it was given. */
+class ReminderError extends Error {}
+
 async function loadPrayerNotificationIds(): Promise<string[]> {
   const raw = await storage.getItem(PRAYER_NOTIFICATION_IDS_KEY);
   try {
@@ -727,7 +734,7 @@ async function cancelByIds(ids: readonly string[]): Promise<void> {
   const results = await Promise.allSettled(ids.map((id) => Notifications.cancelScheduledNotificationAsync(id)));
   // Wait for every native result so a failed cancellation remains eligible for retry.
   if (results.some((result) => result.status === 'rejected')) {
-    throw new Error('Could not cancel every prayer notification');
+    throw new ReminderError('Could not cancel every prayer notification');
   }
 }
 
@@ -846,8 +853,9 @@ function classifyRequests(plans: PlannedAlert[], pending: NativeRequest[], saved
   return { slots, obsolete };
 }
 
+/** @param keepOnly Take away what is no longer right, and register nothing. */
 async function applyReminderSet(plans: PlannedAlert[], generation: number,
-  legacy?: Awaited<ReturnType<typeof legacyContext>>, preserveFajr = false) {
+  legacy?: Awaited<ReturnType<typeof legacyContext>>, preserveFajr = false, keepOnly = false) {
   const [stored, snapshot] = await Promise.allSettled([loadPrayerNotificationIds(), Notifications.getAllScheduledNotificationsAsync()]);
   if (generation !== syncGeneration) return;
   const saved = stored.status === 'fulfilled' ? stored.value : [];
@@ -865,7 +873,7 @@ async function applyReminderSet(plans: PlannedAlert[], generation: number,
   if (stored.status === 'rejected' || snapshot.status === 'rejected') {
     // With a known empty set, every identifiable prayer request can be cancelled.
     if (!plans.length && !preserveFajr) await cancelByIds([...obsolete]);
-    throw new Error('Could not read the pending reminder set');
+    throw new ReminderError('Could not read the pending reminder set');
   }
   await cancelByIds([...obsolete]);
   const known = new Set(saved.filter(id => !obsolete.has(id)));
@@ -880,6 +888,7 @@ async function applyReminderSet(plans: PlannedAlert[], generation: number,
   }
   let failed = false;
   try {
+    if (keepOnly) return;
     if (slots.length) { await ensureAndroidChannels(); await ensureNotificationCategory(); }
     // A stale alarm using the target ID cannot be the fallback for an in-place
     // write. Remove it before Expo persists the new trigger, including on a crash.
@@ -948,14 +957,15 @@ async function applyReminderSet(plans: PlannedAlert[], generation: number,
       await savePrayerNotificationIds([...known]);
     }
   }
-  if (failed) throw new Error('Some desired prayer reminders could not be registered or verified');
+  if (failed) throw new ReminderError('Some reminders could not be registered or verified');
 }
 
 /**
  * Reconcile scheduled prayer notifications with the current settings + location.
  * Keeps one matching pending request per alert, cancels obsolete prayer requests,
  * and fills the remaining slots within the platform's pending-notification budget. Idempotent — safe to call on any relevant change
- * or foreground. Returns false if the reconciliation failed.
+ * or foreground. Returns false if the reconciliation failed, and then says so to the reader
+ * (see ./reminder-failure).
  */
 export function syncPrayerNotifications(
   coords: LatLng,
@@ -971,12 +981,19 @@ export function syncPrayerNotifications(
     if (generation !== syncGeneration) return false;
     const occupied = [...(alarm?.confirmed ?? []), ...(alarm?.remaining ?? []).map(at => ({ at }))];
     await reconcilePrayerNotifications(coords, settings, generation, occupied, alarm?.issue === 'unknown');
+    if (generation === syncGeneration) setRemindersFailed(false);
     // A full alarm list ('limited') has not cost any reminder. The alarm screen reports it.
     if (alarm?.issue === 'failed' || alarm?.issue === 'unknown') return false;
     return generation === syncGeneration;
   });
   syncQueue = sync.then(() => undefined, () => undefined);
-  const result = sync.catch(() => false).finally(() => {
+  const result = sync.catch((error: unknown) => {
+    // A newer run is already putting this right.
+    if (generation !== syncGeneration) return false;
+    setRemindersFailed(true);
+    reportProblem('Reminders: ' + (error instanceof ReminderError ? error.message : 'The system refused a call'));
+    return false;
+  }).finally(() => {
     if (generation === syncGeneration) currentSync = null;
   });
   currentSync = { key, result, force };
@@ -992,9 +1009,13 @@ async function reconcilePrayerNotifications(
 ): Promise<void> {
   const n = settings.notifications;
   const perDay = alertsPerDay(n);
-  const allowed = n.enabled && perDay > 0 && isAllowed(await Notifications.getPermissionsAsync());
+  const wanted = n.enabled && perDay > 0;
+  // Only the phone says no: the reader still wants the reminders, and may allow them again in
+  // the system settings without opening the app. So the ones that are still right stay in the
+  // queue, and only the outdated ones go. No new ones can be added until it is allowed.
+  const allowed = wanted && isAllowed(await Notifications.getPermissionsAsync());
   if (generation !== syncGeneration) return;
-  if (!allowed) return applyReminderSet([], generation);
+  if (!wanted) return applyReminderSet([], generation);
 
   const exact = await getExactAlarmState();
   const budget = Platform.OS === 'ios' ? IOS_PENDING_BUDGET : ANDROID_PENDING_BUDGET;
@@ -1009,7 +1030,7 @@ async function reconcilePrayerNotifications(
   // rolls month/year boundaries exactly like the helper's own d+offset.
   const day0 = zonePrayerDate(now);
   const context = await contextToken(scheduleContext(coords, settings, true), true);
-  if (!context) throw new Error('Missing reminder context');
+  if (!context) throw new ReminderError('Missing reminder context');
   const legacy = await legacyContext(coords, settings, exact);
   // Per-prayer leads and northern nights can change delivery order within and
   // across days. Spend the limited native slots on the earliest deliveries.
@@ -1027,17 +1048,19 @@ async function reconcilePrayerNotifications(
     }
     [before, day] = [day, after];
   }
+  const { label } = resolveLocation(settings.locationMode, settings.manualLocation, coords);
+  const town = inTown(label);
   const desired = candidates
     .sort((a, b) => a.alert.fireAt.getTime() - b.alert.fireAt.getTime())
     .slice(0, budget)
     .map(({ date, alert, around }, i, all) => {
       const then = alert.key === 'sunrise' || alert.key === 'lastThird' ? null : whatFollows(alert.key, alert.at, around);
-      // iOS holds about twelve days. If nothing refills them they end, and only the last one
-      // can say so. Android has a month.
-      const last = Platform.OS === 'ios' && i === all.length - 1;
-      return planPrayerRequest(context, date, alert, n, exact, (then ? ' · ' + then : '') + (last ? '. ' + LAST_REMINDER : ''));
+      // iOS holds about twelve days and Android a month. If nothing refills them they end, and
+      // only the last one can say so.
+      const last = i === all.length - 1;
+      return planPrayerRequest(context, date, alert, n, exact, town + (then ? ' · ' + then : '') + (last ? '. ' + LAST_REMINDER : ''));
     });
 
   if (generation !== syncGeneration) return;
-  await applyReminderSet(desired, generation, legacy, unknownAlarms && n.prayers.fajr);
+  await applyReminderSet(desired, generation, legacy, unknownAlarms && n.prayers.fajr, !allowed);
 }

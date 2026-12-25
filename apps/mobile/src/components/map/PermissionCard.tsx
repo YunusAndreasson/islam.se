@@ -30,6 +30,14 @@ export interface HintProps {
 type State = 'ask' | 'denied' | 'error';
 type Props = HintProps & {
   title: string;
+  /** Said under the title before the reader has answered. */
+  explanation?: string;
+  /** A card about something the phone already stops opens on the way to its settings. */
+  initial?: State;
+  /** The card reports a fault, and is not one of the questions the statistics follow. */
+  fault?: boolean;
+  errorTitle?: string;
+  errorMessage?: string;
   action: string;
   actionLabel: string;
   deniedMessage: string;
@@ -38,24 +46,23 @@ type Props = HintProps & {
 } & (
   | {
       permission: 'location';
-      explanation: string;
       pickCity: () => void;
       request: () => Promise<'ok' | 'denied' | 'error' | 'ignore'>;
     }
   | {
       permission: 'notifications';
-      request: () => Promise<'ok' | 'denied' | 'ignore'>;
+      request: () => Promise<'ok' | 'denied' | 'error' | 'ignore'>;
     }
 );
 
 export function PermissionCard(props: Props) {
-  const { top, onClose, permission, title, action, actionLabel, deniedMessage, request, recheck } = props;
+  const { top, onClose, permission, title, action, actionLabel, deniedMessage, request, recheck, fault } = props;
   const cardInsets = useCardInsets(space.lg);
   const c = useColors();
   const sky = useSkyGlass();
   const styles = useMemo(() => makeStyles(c), [c]);
   const reduceMotion = useReducedMotion();
-  const [state, setState] = useState<State>('ask');
+  const [state, setState] = useState<State>(props.initial ?? 'ask');
   const [busy, setBusy] = useState(false);
   const beginFeedback = useHapticFeedback();
   const location = permission === 'location';
@@ -72,7 +79,8 @@ export function PermissionCard(props: Props) {
     if (!mounted.current || now === 'denied' || now === 'unknown') return;
     // A position allowed in the settings is in use by the time they are back. Reminders are
     // the reader's own choice as well as the system's: offer the button again, turn on nothing.
-    if (location && now === 'granted') onClose();
+    // In a card about a fault they are on already, so the fault is over.
+    if ((location || fault) && now === 'granted') onClose();
     else setState('ask');
   });
   useEffect(() => {
@@ -105,16 +113,15 @@ export function PermissionCard(props: Props) {
   };
 
   const close = () => {
-    void analytics.track(ANALYTICS_EVENTS.PERMISSION_CARD_CLOSED, { permission, state });
+    if (!fault) void analytics.track(ANALYTICS_EVENTS.PERMISSION_CARD_CLOSED, { permission, state });
     onClose();
   };
 
   const icon = location
     ? state === 'ask' ? 'myLocation' : 'locationOff'
-    : state === 'ask' ? 'notifications' : 'notificationsOff';
-  const heading = state === 'error' ? 'Det gick inte att hämta din plats' : title;
-  const message = state === 'denied' ? deniedMessage : state === 'error'
-    ? 'Kontrollera att platstjänster är på.' : location ? props.explanation : undefined;
+    : state === 'ask' && !fault ? 'notifications' : 'notificationsOff';
+  const heading = state === 'error' ? props.errorTitle ?? title : title;
+  const message = state === 'denied' ? deniedMessage : state === 'error' ? props.errorMessage : props.explanation;
   // The card arrives unprompted and changes in place. TalkBack has the live region below.
   useAnnouncement([heading, message].filter(Boolean).join('. '));
 

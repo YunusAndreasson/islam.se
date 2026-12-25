@@ -22,6 +22,7 @@ import { useLocation, LocationProvider } from '@/lib/location/context';
 import { subscribeNotificationRouting } from '@/lib/notification-routing';
 import { registerNotificationRefresh } from '@/lib/notification-refresh';
 import { syncPrayerNotifications } from '@/lib/notifications';
+import { useRemindersFailed } from '@/lib/reminder-failure';
 import type { LatLng } from '@/lib/prayer-times';
 import { notificationSignature, widgetSignature } from '@/lib/settings/compute-signature';
 import { SettingsProvider, useSettings } from '@/lib/settings/context';
@@ -180,6 +181,14 @@ function NotificationSync() {
     }
     void syncPrayerNotifications(coords, s);
   });
+  // A schedule that could not be set gets one more try by itself. After that it is the reader's
+  // (see ReminderTroubleHint and Påminnelser) or the next return to the app.
+  const failed = useRemindersFailed();
+  useEffect(() => {
+    if (!failed) return;
+    const retry = setTimeout(refresh, 30_000);
+    return () => clearTimeout(retry);
+  }, [failed]);
   // And once, the standing request for the OS to do the same while the app is closed —
   // without which the rolling window stops advancing for anyone who does not open the app
   // (see @/lib/notification-refresh). Registration is idempotent and unconditional: the
