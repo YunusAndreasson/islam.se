@@ -1,49 +1,39 @@
 ---
-title: "Vad är halal och haram? Orden, maten och köttet"
-question: "Vad betyder halal och haram?"
-description: "Halal betyder tillåtet och haram förbjudet, men orden gäller långt mer än kött. Vem får dra gränsen, och vad gör en muslim med det som ligger mittemellan?"
+title: "Vad betyder halal? Ordet, maten och köttet"
+question: "Vad betyder halal?"
+description: "Halal betyder tillåtet, och ordet gäller långt mer än kött. Vilken mat är halal, vem får dra gränsen och vad gör en muslim när något är oklart?"
 publishedAt: "2026-10-30T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad betyder halal"
-  - "vad betyder haram"
-  - "haram betyder"
   - "halal kött"
   - "vad är halal mat"
-  - "vad betyder haram på svenska"
   - "halal och haram"
-  - "vad är haram i islam"
   - "vad är halal"
   - "halal betydelse"
   - "vad är skillnaden mellan halal och haram"
 faq:
-  - q: "Vad är haram i islam?"
-    a: "Allt som Gud och Muhammed har förbjudit. Exempel är svinkött, blod, vin, ocker, stöld, äktenskapsbrott, lögn, förtal och shirk, att sätta något vid Guds sida."
-  - q: "Vad är skillnaden mellan haram och makruh?"
-    a: "Det som är haram är förbjudet och en synd att göra. Det som är makruh är ogillat. Man blir belönad om man avstår men inte straffad om man gör det."
-  - q: "Får en muslim äta något som är haram i en nödsituation?"
-    a: "Ja. Enligt Koranen 2:173 begår den som tvingas av hunger ingen synd, så länge man inte gör det av trots och inte äter mer än man behöver."
+  - q: "Vilken mat är halal?"
+    a: "Det mesta, till exempel bröd, frukt, olja, honung, mjölk och ägg. Kött från ko, får och höna är halal när djuret har slaktats på föreskrivet sätt. Griskött och alkohol är förbjudna."
+  - q: "Måste en muslim ta reda på hur varje köttbit har slaktats?"
+    a: "Nej. Är det oklart om Guds namn nämndes vid slakten får man äta köttet, skriver Ibn Taymiyya. Man ska avstå först när man vet att det utelämnades. Om det omärkta köttet i svenska butiker är muslimer däremot oense."
   - q: "Kan en god avsikt göra något haram tillåtet?"
     a: "Nej. Det förbjudna är förbjudet också när syftet är gott. En god avsikt kan däremot göra en vardaglig handling, som att äta eller arbeta, till något som Gud belönar."
-  - q: "Kan haram betyda något annat än förbjudet?"
-    a: "Ja. Ordet används också om det som är helgat, och Koranen använder det om Kaba. I arabiskt vardagsspråk kan utropet \"haram!\" betyda \"vilken synd\"."
 sources:
   - name: "Koranen 2:29"
   - name: "Koranen 2:168"
   - name: "Koranen 2:173"
   - name: "Koranen 2:275"
   - name: "Koranen 5:90"
-  - name: "Koranen 5:97"
   - name: "Koranen 6:138–139"
   - name: "Koranen 9:31"
   - name: "Koranen 16:116"
-  - name: "Koranen 39:53"
   - name: "Sahīh al-Bukhārī 52"
   - name: "Sahīh Muslim 1015, 1599, 1933 och 1934"
   - name: "Jāmiʿ at-Tirmidhī 3095"
   - name: "Ibn Kathīr, Tafsīr al-Qurʾān al-ʿazīm 4:609"
   - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 7:67, 21:535, 29:17, 35:240"
-  - name: "an-Nawawī, al-Minhāj sharh Sahīh Muslim 11:27–28, 17:25"
+  - name: "an-Nawawī, al-Minhāj sharh Sahīh Muslim 11:27–28"
   - name: "Ibn al-Qayyim, Madārij as-sālikīn 1:128"
   - name: "al-ibadah.com – Tillåtna och otillåtna amuletter (Ibn Bāz)"
     url: "https://al-ibadah.com/troslara/amuletter-och-talismaner/tillatna-och-otillatna-amuletter/"
@@ -63,26 +53,17 @@ related:
   - "vad-far-muslimer-inte-ata"
   - "ar-snus-haram"
   - "skillnad-halal-och-kosher"
+  - "vad-betyder-haram"
 essays:
   - "kaffet-infor-ratta"
   - "tid-till-salu"
 ---
 
-**Halal betyder tillåtet och haram betyder förbjudet.** Orden hörs mest när det gäller mat, men de används om allt man gör, till exempel hur man tjänar sina pengar och hur man talar om andra.
+**Halal betyder tillåtet. Motsatsen är [haram](/svar/vad-betyder-haram/), förbjudet.** Ordet hörs mest när det gäller mat, men det används om allt man gör, till exempel hur man tjänar sina pengar och hur man talar om andra.
 
-## Vad betyder orden halal och haram?
+## Vad betyder ordet halal?
 
-Orden är arabiska, *halāl* och *harām*, och båda betonas på sista stavelsen. Rättslärda delar in det människor gör i fem grupper:
-
-- plikt, till exempel de fem dagliga bönerna
-- rekommenderat, till exempel att fasta frivilligt
-- neutralt, till exempel att välja te eller kaffe
-- ogillat (*makrūh*), det som man bör låta bli men inte straffas för
-- förbjudet (*harām*).
-
-Allt utom det förbjudna är alltså halal.
-
-*Harām* betyder också helgad eller fredad. I Koranen kallas [Kaba](/svar/vad-ar-kaba/) för *al-bayt al-harām*, det helgade huset (5:97), och under [vallfärden](/svar/vad-ar-hajj/) befinner sig pilgrimen i ett särskilt tillstånd, *ihrām*. Svenskans *harem* är besläktat och betecknade den del av huset dit främmande män inte fick komma.
+Ordet är arabiska, *halāl*, och betonas på sista stavelsen. Allt som inte är förbjudet är halal: det man måste göra, det man gärna bör göra, det som är likgiltigt och även det som är ogillat, *makrūh*. De lärda skiljer på fem grupper, och de står i en tabell i svaret om [vad haram betyder](/svar/vad-betyder-haram/).
 
 ## Är allt tillåtet som inte är förbjudet?
 
@@ -119,16 +100,16 @@ Koranen förbjuder också rusdrycker (5:90), och Muhammed förbjöd rovdjur med 
 
 Halalkött kommer från till exempel ko, får eller höna, som en muslim, jude eller kristen har [slaktat på föreskrivet sätt](/svar/vad-ar-halalslakt/). Köparen behöver inte undersöka varje bit. Är det oklart om Guds namn nämndes vid slakten får man äta köttet, skriver Ibn Taymiyya. Man ska avstå först när man vet att det utelämnades (*Majmūʿ al-fatāwā* 35:240). Muslimer är oense om det omärkta köttet i svenska butiker, och [fördjupningen om halal](/fordjupning/halal/) förklarar varför.
 
-## Gäller halal och haram bara mat?
+## Gäller halal bara mat?
 
-Nej. När an-Nawawī räknar upp det som tydligt är haram ställer han lögn, förtal och äktenskapsbrott bredvid vin och svinkött. Orden gäller också pengar:
+Nej. Handel är halal, till exempel, men inte [ocker](/svar/ar-det-haram-att-ta-lan/):
 
 > Men Gud har förklarat handel lovlig och förbjudit ocker.
 > — Koranen 2:275
 
 Den som köper halalkött för stulna pengar äter ändå något förbjudet. Muhammed berättade om en man på resa som sträckte händerna mot himlen och bad, men det han hade ätit och druckit och kläderna han bar var haram. Hur skulle han kunna bli bönhörd? frågade Muhammed (Sahīh Muslim 1015).
 
-Också i trosfrågor används orden. Ibn Bāz, som var Saudiarabiens stormufti, räknade [amuletter som hängs på barn och sjuka](https://al-ibadah.com/troslara/amuletter-och-talismaner/tillatna-och-otillatna-amuletter/) till det förbjudna.
+Också i trosfrågor skiljer man på tillåtet och förbjudet. Ibn Bāz, som var Saudiarabiens stormufti, räknade [amuletter som hängs på barn och sjuka](https://al-ibadah.com/troslara/amuletter-och-talismaner/tillatna-och-otillatna-amuletter/) till det förbjudna.
 
 ## Vad gör en muslim med det som är oklart?
 
@@ -140,9 +121,3 @@ En av de mest kända haditherna handlar om det:
 På den tiden brukade härskare reservera betesmarker för sina egna djur. En herde som vallade sina djur nära gränsen kunde lätt råka släppa in dem på härskarens mark.
 
 Det som är oklart för de flesta kan de lärda ofta svara på, påpekar an-Nawawī. Den som är osäker kan alltså fråga någon av dem eller avstå från det oklara. Att avstå för säkerhets skull räknas som fromt men är ingen plikt.
-
-## Vad händer om en muslim ändå gör något som är haram?
-
-Då är det en synd, men synder kan bli förlåtna. Koranen säger till dem som har gjort orätt: "misströsta då inte om Guds nåd. Gud förlåter alla synder" (39:53).
-
-Tre saker krävs, enligt an-Nawawī (*al-Minhāj* 17:25). Man ska sluta med det man gör, ångra sig och bestämma sig för att aldrig göra om det. Har man skadat någon annan ska man också lämna tillbaka det man har tagit eller få den andres förlåtelse.

@@ -49,6 +49,7 @@ sources:
 related:
   - trosbekannelsen-shahada
   - sa-ber-man-steg-for-steg
+  - varfor-har-muslimska-man-skagg
 essays:
   - "somnens-lilla-dod"
   - "slit-den-och-not-ut-den"

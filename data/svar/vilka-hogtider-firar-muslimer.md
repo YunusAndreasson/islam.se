@@ -54,6 +54,8 @@ related:
   - "vad-ar-hajj"
   - "hur-ber-man-eidbonen"
   - "firar-muslimer-nyar"
+  - "vilket-ar-ar-det-enligt-islam"
+  - "vad-ar-laylat-al-qadr"
 essays:
   - "forsta-dagen-i-shawwal"
 ---
@@ -79,7 +81,7 @@ note: En månad börjar när nymånen syns, så datumen kan flytta sig en dag. V
 columns: Dag | Vad det är | Islamiskt datum | 2027 | 2028
 data:
   Ramadan: fastemånad | hela den nionde månaden | 8 februari–8 mars | 28 januari–25 februari
-  Laylat al-Qadr: natten då Koranen började uppenbaras | en av ramadans sista nätter | 28 februari–8 mars | 17–25 februari
+  Laylat al-Qadr: natten då Koranen började uppenbaras | en av ramadans sista nätter | från kvällen 27 februari till 8 mars | från kvällen 16 februari till 25 februari
   Eid al-Fitr: högtid | 1 shawwāl | 9 mars | 26 februari
   ʿArafa-dagen: fastedag, vallfärdens höjdpunkt | 9 dhū-l-hijja | 15 maj | 4 maj
   Eid al-Adha: högtid | 10–13 dhū-l-hijja | 16–19 maj | 5–8 maj
@@ -93,7 +95,7 @@ I kalendern över [det islamiska året](/det-islamiska-aret/) finns datum för f
 
 Fredagen är "den bästa dag som solen har gått upp över", sade Muhammed (Sahīh Muslim 854), och då samlas man till fredagsbönen. Ibn al-Qayyim, en lärd på 1300-talet, kallade den en högtid som återkommer varje vecka (*Zād al-maʿād* 1:369).
 
-[Ramadan](/svar/vad-ar-ramadan/) är en månad av fasta och ingen högtid. Under en av de sista nätterna, *Laylat al-Qadr*, började Koranen uppenbaras. Den natten är "mera värd än tusen månader" (97:3), och många stannar uppe och ber.
+[Ramadan](/svar/vad-ar-ramadan/) är en månad av fasta och ingen högtid. Under en av de sista nätterna, [*Laylat al-Qadr*](/svar/vad-ar-laylat-al-qadr/), började Koranen uppenbaras. Den natten är "mera värd än tusen månader" (97:3), och många stannar uppe och ber.
 
 Dagen före Eid al-Adha står [pilgrimerna](/svar/vad-ar-hajj/) vid ʿArafa utanför Mecka. Muslimer på andra håll fastar gärna då. Den fastan sonar det gångna årets och det kommande årets synder, sade Muhammed (Sahīh Muslim 1162; *al-Majmūʿ* 6:401–402).
 

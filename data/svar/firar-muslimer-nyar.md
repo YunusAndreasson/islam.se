@@ -1,7 +1,7 @@
 ---
-title: "Firar muslimer nyår? När det infaller och vilket år det är"
+title: "Firar muslimer nyår? Datum och vad de lärda säger"
 question: "Firar muslimer nyår?"
-description: "Datum för det islamiska nyåret 2026–2029, hur man räknar ut vilket år det är enligt islam och vad dagens lärda säger om att fira nyårsafton den 31 december."
+description: "Datum för det islamiska nyåret 2026–2029, varför dagen inte är någon högtid och vad dagens lärda säger om att fira nyårsafton den 31 december."
 publishedAt: "2026-12-25T00:00:00Z"
 updatedAt: "2026-12-25T00:00:00Z"
 keywords:
@@ -10,8 +10,6 @@ keywords:
   - "varför firar inte muslimer nyår"
   - "muslimskt nyår"
   - "islamiskt nyår 2027"
-  - "vilket år är det enligt islam"
-  - "vilket år är det enligt muslimsk tideräkning"
 faq:
   - q: "Får muslimer säga gott nytt år den 31 december?"
     a: "Dagens lärda är oense. Dār al-Iftāʾ i Egypten, som tillåter nyårsfirande, ser årsskiftet som ett tillfälle att glädjas och lyckönska varandra. IslamQA säger nej, eftersom hälsningen räknas som ett sätt att fira (fråga 177460)."
@@ -51,6 +49,7 @@ related:
   - "vad-ar-ramadan"
   - "vilka-hogtider-firar-muslimer"
   - "far-muslimer-fira-jul-och-fodelsedagar"
+  - "vilket-ar-ar-det-enligt-islam"
 essays:
   - "silvertarnans-hijra"
 ---
@@ -77,13 +76,7 @@ data:
 
 Åren räknas från [*hijra*](/svar/vad-var-hijra/), Muhammeds utvandring från Mecka till Medina år 622. Det bestämde den andre kalifen, ʿUmar, omkring år 637 tillsammans med Muhammeds följeslagare (*al-Bidāya wa-n-nihāya* 3:251).
 
-Man kan inte bara dra bort 622, för de islamiska åren är kortare än våra. På 32 vanliga år går det 33 islamiska. Så här räknar man om till exempel 2027:
-
-1. Dra bort 622: 2027 − 622 = 1405.
-2. Dela svaret med 32 och avrunda: 1405 delat med 32 är ungefär 44. Så många extra islamiska år har det blivit.
-3. Lägg ihop: 1405 + 44 = 1449.
-
-Svaret kan bli ett år fel, eftersom talen är avrundade och det islamiska året byts någon gång under vårt. Våren 2027 är det till exempel fortfarande år 1448.
+De islamiska åren är kortare än våra, och hur man räknar om ett årtal står i svaret [Vilket år är det enligt islam?](/svar/vilket-ar-ar-det-enligt-islam/)
 
 ## Varför firar muslimer inte nyår?
 

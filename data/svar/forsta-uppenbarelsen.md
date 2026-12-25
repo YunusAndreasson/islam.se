@@ -3,7 +3,7 @@ title: "Hur började uppenbarelsen av Koranen?"
 question: "Hur började uppenbarelsen av Koranen?"
 description: "Muhammed brukade vara ensam i en grotta på berget Hira för att tillbe Gud. Där kom ängeln Gabriel till honom en natt omkring år 610 och befallde honom att läsa."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "första uppenbarelsen"
   - "hur började uppenbarelsen av koranen"
@@ -11,7 +11,6 @@ keywords:
   - "ängeln jibril muhammed"
   - "koranens första verser"
   - "iqra läs"
-  - "laylat al-qadr"
 faq:
   - q: "Vilka var de första orden som uppenbarades i Koranen?"
     a: "\"LÄS I din Herres namn, Han som har skapat\", i Bernströms översättning. Orden inleder Koranens 96:e sura, och på arabiska är det första ordet iqra."
@@ -48,6 +47,9 @@ related:
   - "vad-ar-koranen"
   - "skrev-muhammed-koranen"
   - "hur-manga-sidor-och-suror-har-koranen"
+  - "nar-skrevs-koranen"
+  - "nar-och-hur-uppstod-islam"
+  - "vad-ar-laylat-al-qadr"
 essays:
   - "poesins-kapitulation"
   - "skelettet-som-holl"
@@ -85,7 +87,7 @@ Koranen säger att det var i ramadan men inte varför Gud valde just den månade
 > För att ge människorna vägledning [inleddes] i månaden Ramadan uppenbarelsen av Koranen
 > — Koranen 2:185
 
-I samma vers får muslimer befallningen att fasta under ramadan. Natten då Koranen sändes ned har fått en egen sura och kallas där Allmaktens natt, på arabiska *Laylat al-Qadr*. Den är "mera värd än tusen månader" (Koranen 97:3). Ingen vet säkert vilken natt det är, och därför ber många muslimer extra mycket under ramadans sista tio nätter.
+I samma vers får muslimer befallningen att fasta under ramadan. Natten då Koranen sändes ned har fått en egen sura och kallas där Allmaktens natt, på arabiska [*Laylat al-Qadr*](/svar/vad-ar-laylat-al-qadr/). Den är "mera värd än tusen månader" (Koranen 97:3). Ingen vet säkert vilken natt det är, och därför ber många muslimer extra mycket under ramadans sista tio nätter.
 
 Enligt Ibn Abbas, Muhammeds kusin, sändes hela Koranen den natten ned till den nedersta himlen. Därifrån kom den till Muhammed del för del.
 

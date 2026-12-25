@@ -61,6 +61,9 @@ related:
   - "vilka-behover-inte-fasta"
   - "hur-mycket-ar-zakat-al-fitr"
   - "vad-ar-iftar-och-suhur"
+  - "vilket-ar-ar-det-enligt-islam"
+  - "vad-ar-laylat-al-qadr"
+  - "vad-ar-tarawih"
 essays:
   - "vintern-ar-den-troendes-var"
   - "forsta-dagen-i-shawwal"
@@ -75,11 +78,11 @@ Därför att Koranen började uppenbaras då:
 > För att ge människorna vägledning [inleddes] i månaden Ramadan uppenbarelsen av Koranen i vilken vägledningen klargörs och en måttstock ges med vilken rätt kan mätas och skiljas från orätt.
 > — Koranen 2:185
 
-Natten då det hände heter *Laylat al-Qadr*, i Bernströms översättning Allmaktens Natt, och är enligt Koranen "mera värd än tusen månader" (97:3). Muhammed sade att man ska söka den under ramadans tio sista nätter, bland dem med udda nummer (Sahīh al-Bukhārī 2017). Då stannar många uppe och ber. Särskilt många gör det den 27:e natten, men ingen vet säkert vilken som är den rätta.
+Natten då det hände heter [*Laylat al-Qadr*](/svar/vad-ar-laylat-al-qadr/), i Bernströms översättning Allmaktens Natt, och är enligt Koranen "mera värd än tusen månader" (97:3). Muhammed sade att man ska söka den under ramadans tio sista nätter, bland dem med udda nummer (Sahīh al-Bukhārī 2017). Då stannar många uppe och ber. Särskilt många gör det den 27:e natten, men ingen vet säkert vilken som är den rätta.
 
 ## Vad innebär det att fasta under ramadan?
 
-Förutom mat och dryck [avstår man från att röka och ha sex](/svar/vad-bryter-fastan/). Man äter *suhūr* innan det börjar ljusna och bryter fastan med *iftār* när solen har gått ned. Muhammed åt några dadlar, och om det inte fanns några drack han vatten (Sunan Abī Dāwūd 2356). Så gör många fortfarande. På kvällen ber många *tarāwīh*, en lång bön som bara hör till ramadan och där stora delar av Koranen läses högt under månadens gång.
+Förutom mat och dryck [avstår man från att röka och ha sex](/svar/vad-bryter-fastan/). Man äter *suhūr* innan det börjar ljusna och bryter fastan med *iftār* när solen har gått ned. Muhammed åt några dadlar, och om det inte fanns några drack han vatten (Sunan Abī Dāwūd 2356). Så gör många fortfarande. På kvällen ber många [*tarāwīh*](/svar/vad-ar-tarawih/), en lång bön som bara hör till ramadan och där stora delar av Koranen läses högt under månadens gång.
 
 > […] ni får äta och dricka till dess den vita strimman av gryningsljuset kan urskiljas mot nattens mörker. Återuppta då fastan och håll den tills natten faller på.
 > — Koranen 2:187
@@ -154,7 +157,7 @@ Muhammed lovade den som fastar "av tro och i hopp om belöning" förlåtelse fö
 
 ## Hur avslutas ramadan?
 
-De sista tio dagarna flyttar en del in i moskén för att be och läsa Koranen i lugn och ro. Det kallas *iʿtikāf*, och Muhammed gjorde det varje ramadan tills han dog, berättade hans hustru ʿĀʾisha (Sahīh al-Bukhārī 2026).
+De sista tio dagarna flyttar en del in i moskén för att be och läsa Koranen i lugn och ro. Det kallas *iʿtikāf*, och Muhammed gjorde det tills han dog, berättade hans hustru ʿĀʾisha (Sahīh al-Bukhārī 2026).
 
 När månaden är slut firar man [Eid al-Fitr](/svar/eid-al-fitr-och-eid-al-adha/). På morgonen samlas alla till en gemensam bön, i Sverige ofta i en hyrd hall eller utomhus, eftersom moskéerna sällan rymmer så många. Sedan äter man, har på sig nya kläder och hälsar på släkt och vänner. Före bönen ska varje hushåll ha gett *zakāt al-fitr*, mat till fattiga så att de också kan fira.
 

@@ -108,13 +108,14 @@ related:
   - "far-muslimer-ata-skaldjur"
   - "vad-far-muslimer-inte-ata"
   - "skillnad-halal-och-kosher"
+  - "vad-betyder-haram"
 essays:
   - "kottet-och-tecknet"
   - "lagen-ingen-skrev"
 imageAlt: "Bakom disken i en köttbutik slår en slaktare i vit rock in en köttbit i papper. På andra sidan pekar en äldre kvinna i svart hijab bestämt på en bit i disken och håller upp två fingrar, medan kön väntar bakom henne: en man med ett barn på armen och en tonåring med mobilen."
 ---
 
-**Halal** kallas det som en muslim får göra, äta och använda. Motsatsen är [*haram*](/svar/vad-betyder-halal/), det som är förbjudet. I affären står ordet halal oftast på kött från djur som har slaktats enligt islams regler.
+**Halal** kallas det som en muslim får göra, äta och använda. Motsatsen är [*haram*](/svar/vad-betyder-haram/), det som är förbjudet. I affären står ordet halal oftast på kött från djur som har slaktats enligt islams regler.
 
 Halalmärken ges ut av privata organisationer som ställer olika krav, framför allt på bedövning. Två paket som båda är märkta halal kan därför innehålla kött från djur som har slaktats på olika sätt. I Sverige kräver lagen bedövning.
 

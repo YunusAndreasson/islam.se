@@ -69,6 +69,7 @@ related:
   - "vad-ar-hajj"
   - "hur-mycket-ar-zakat-al-fitr"
   - "ar-aktier-haram"
+  - "far-muslimska-man-bara-guld"
 essays:
   - "tid-till-salu"
   - "forlatelsens-pris"

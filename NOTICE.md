@@ -36,13 +36,17 @@ Each keeps its owners' terms:
 - Quotations in the texts belong to their authors and translators, among them
   Mohammed Knut Bernström, whose Swedish rendering of the Quran (*Koranens
   budskap*) the texts quote.
-- Quran recitation by Ahmad al-Nufais (murattal), cut per verse from the surah
-  recordings on Tarteel's CDN, with word timings from the
-  [Quranic Universal Library](https://qul.tarteel.ai) (recitation 461), and
-  the Uthmani Arabic text via Tarteel: `apps/web/public/audio/quran/`,
-  `apps/web/scripts/data/qul-alnufais-segments.json`,
-  `apps/web/scripts/data/qul-alnufais-surahs.json` and
+- The Arabic Quran text is the Tanzil Quran Text (Uthmani, version 1.1),
+  copyright (C) 2007-2026 [Tanzil Project](https://tanzil.net), licensed under
+  [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and reproduced
+  verbatim, as the license requires; fetched through the quran.com API:
   `apps/web/src/data/quran-verses.json`.
+- Quran recitation by Ahmad al-Nufais (murattal), one recording per verse from
+  Tarteel's CDN, with word timings from the
+  [Quranic Universal Library](https://qul.tarteel.ai) (recitation 461):
+  `apps/web/public/audio/quran/`,
+  `apps/web/scripts/data/qul-alnufais-segments.json` and
+  `apps/web/scripts/data/qul-alnufais-surahs.json`.
 - Photographs from Wikimedia Commons, each under the license named beside it
   in `apps/web/src/data/image-credits.json` (for
   `apps/web/src/assets/images/inline/`) and `apps/web/src/lib/moskeer/art.ts`

@@ -81,6 +81,9 @@ related:
   - "vad-var-hijra"
   - "de-rattledda-kaliferna"
   - "vilka-profeter-finns-i-islam"
+  - "nar-och-hur-dog-profeten-muhammed"
+  - "nar-och-hur-uppstod-islam"
+  - "vad-hette-muhammeds-familj"
 imageAlt: "En äldre man i vit virkad mössa står i folkmassan. Ovanför syns den gröna kupolen på Profetens moské i Medina."
 imageCaption: "Bland besökare vid Profetens moské i Medina. Illustration."
 essays:
@@ -127,7 +130,7 @@ Strax därpå besegrade han stammen Hawazin vid Hunayn. Stammens män blev sedan
 
 I mars 632 ledde han vallfärden till Mecka och talade till folket. "Lyssna på mig, för jag vet inte om jag får möta er här igen efter i år", började han. Ingen av dem fick ta en annans liv eller egendom, sade han. Alla ränteskulder ströks, och han började med dem som andra hade till hans egen farbror al-Abbas.[^17]
 
-Tre månader senare insjuknade han i feber. Han dog i Medina i juni 632, i Aishas hus och med huvudet mot hennes bröst. "Gud, förlåt mig, förbarma dig över mig och förena mig med det högsta sällskapet", hörde hon honom säga.[^18] Umar vägrade tro att han var död. Då talade Abu Bakr till folket: "Den som dyrkade Muhammed ska veta att Muhammed är död. Den som dyrkar Gud ska veta att Gud lever och inte dör."[^19] Abu Bakr blev den förste av [de fyra rättledda kaliferna](/svar/de-rattledda-kaliferna/).
+Knappt tre månader senare insjuknade han i feber. Han [dog i Medina i juni 632](/svar/nar-och-hur-dog-profeten-muhammed/), i Aishas hus och med huvudet mot hennes bröst. "Gud, förlåt mig, förbarma dig över mig och förena mig med det högsta sällskapet", hörde hon honom säga.[^18] Umar vägrade tro att han var död. Då talade Abu Bakr till folket: "Den som dyrkade Muhammed ska veta att Muhammed är död. Den som dyrkar Gud ska veta att Gud lever och inte dör."[^19] Abu Bakr blev den förste av [de fyra rättledda kaliferna](/svar/de-rattledda-kaliferna/).
 
 ## Hur Muhammed levde hemma
 
@@ -167,7 +170,7 @@ Muslimer avbildar i regel inte Muhammed. I Koranen finns inget uttryckligt bildf
 
 Den äldsta bevarade levnadsteckningen skrevs av Ibn Ishaq, som dog omkring 767, över hundra år efter händelserna. Den finns kvar i Ibn Hishams bearbetning från 800-talet. Från 800-talet är också de stora hadithsamlingarna, där varje berättelse har en lista över dem som har fört den vidare. De lärda litade mindre på levnadsteckningarna än på dessa samlingar. Malik ibn Anas kallade Ibn Ishaq för en bedragare, men Ahmad ibn Hanbal ansåg att hans hadither var godtagbara.[^44]
 
-På 1970-talet försökte Patricia Crone och Michael Cook skriva islams äldsta historia enbart efter källor utanför islam. Crone tog senare avstånd från flera av slutsatserna och skrev 2008 att det inte råder något tvivel om att Muhammed har funnits.[^45] En kristen präst i Syrien, Tomas, nämner "Muhammeds araber" i en krönika från omkring 640 och daterar ett slag utanför Gaza till den 4 februari 634, mindre än två år efter hans död.[^46] På svenska finns religionshistorikern Tor Andræs biografi *Muhammed: hans liv och hans tro* från 1930.
+På 1970-talet försökte Patricia Crone och Michael Cook skriva islams äldsta historia enbart efter källor utanför islam. Crone tog senare avstånd från flera av slutsatserna och skrev 2008 att det inte råder något tvivel om att Muhammed har funnits.[^45] En syrisk präst, Tomas, nämner "Muhammeds araber" i en krönika från omkring 640 och daterar ett slag utanför Gaza till den 4 februari 634, mindre än två år efter hans död.[^46] På svenska finns religionshistorikern Tor Andræs biografi *Muhammed: hans liv och hans tro* från 1930.
 
 ### Banu Qurayza
 

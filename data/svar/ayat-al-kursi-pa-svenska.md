@@ -34,7 +34,7 @@ sources:
   - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 3:270 och 3:278 (antalet ord och kursī)"
   - name: "an-Nawawī, al-Minhāj sharh Sahīh Muslim 6:94"
   - name: "an-Nawawī, al-Majmūʿ sharh al-Muhadhdhab 2:186, 2:359–360 och 3:331–332 (tvagning, mens och översättning)"
-  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 5:51 och 22:507–508"
+  - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 5:51, 6:584 och 22:507–508"
   - name: "al-ibadah.com – koranverser på väggen (Ibn Bāz)"
     url: "https://al-ibadah.com/troslara/innovationer/lagga-en-koran-i-bilen-i-hopp-om-att-den-skall-for/"
   - name: "al-ibadah.com – att läsa Koranen under månadsblödningen (Ibn ʿUthaymīn)"
@@ -50,6 +50,8 @@ related:
   - "vilka-ar-guds-99-namn"
   - "dua-for-prov-resa-och-sjukdom"
   - "koranen-pa-svenska"
+  - "vad-betyder-drommar-i-islam"
+  - "vad-ar-djinner"
 essays:
   - "somnens-lilla-dod"
   - "nattbonens-ansikte"

@@ -29,7 +29,7 @@ När många av dem som kunde Koranen utantill hade stupat i slaget vid al-Yamām
 
 Det är en egendomlig uppgift, för Zayd kunde själv sin Koran. Abū Shāma, som undervisade i Damaskus på 1200-talet, förklarar att Zayd inte hittade raderna *skrivna* hos någon annan. Att de satt i minnet räckte inte. Han ville se dem på något som hade skrivits i Profetens ﷺ närvaro.[^9]
 
-Knappt tjugo år senare fattades något igen. Kalifen ʿUthmān hade låtit hämta samlingen för att den skulle skrivas av, och Zayd var med igen. Den här gången fanns versen i minnet men inte i den skrivna samlingen. "Jag saknade en vers ur al-Aḥzāb som jag brukade höra Guds sändebud ﷺ läsa", berättar han. De letade tills de fann den hos Khuzayma ibn Thābit och satte in den på dess plats.[^10]
+Mindre än tjugo år senare fattades något igen. Kalifen ʿUthmān hade låtit hämta samlingen för att den skulle skrivas av, och Zayd var med igen. Den här gången fanns versen i minnet men inte i den skrivna samlingen. "Jag saknade en vers ur al-Aḥzāb som jag brukade höra Guds sändebud ﷺ läsa", berättar han. De letade tills de fann den hos Khuzayma ibn Thābit och satte in den på dess plats.[^10]
 
 ## Mer än tvåhundra djur
 

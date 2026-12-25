@@ -13,8 +13,6 @@ keywords:
   - "fastetider Sverige polcirkeln"
   - "måste barn fasta ramadan"
   - "ramadan arbetsplats rättigheter"
-  - "laylat al-qadr"
-  - "taraweeh antal rakat"
   - "fasta diabetes ramadan"
 about:
   name: "Ramadan"
@@ -32,8 +30,6 @@ faq:
     a: "Nej, fastan skyddas av religionsfriheten. Arbetsgivaren leder ändå arbetet och kan ge den som fastar andra uppgifter om det annars blir farligt. Rätt till ledighet på religiösa högtider följer inte av Europakonventionen."
   - q: "Bryter en astmainhalator eller en insulinspruta fastan?"
     a: "En vanlig sprejinhalator bryter inte fastan enligt Internationella islamiska fiqhakademien (2018), men det gör en nebulisator och en inhalator med pulver. Insulin bryter inte fastan enligt de flesta lärda i dag. Näringsdropp, blodtransfusion och dialys bryter den."
-  - q: "Vad är Laylat al-Qadr och när infaller den?"
-    a: "Natten då Koranen började uppenbaras. Enligt Koranen är den mer värd än tusen månader. Den är en av de udda nätterna bland ramadans tio sista, men ingen vet säkert vilken. Många håller den 27:e för den troligaste."
 sources:
   - name: "islam.se: Iftar- och suhūr-tider för svenska orter (egen beräkning)"
     url: "https://islam.se/bonetider/ramadan/"
@@ -83,6 +79,8 @@ related:
   - "hur-mycket-ar-zakat-al-fitr"
   - "vad-sager-man-under-ramadan-och-eid"
   - "vad-ar-iftar-och-suhur"
+  - "vad-ar-laylat-al-qadr"
+  - "vad-ar-tarawih"
 essays:
   - "nar-natten-inte-faller"
   - "ljusa-bla-natt"
@@ -97,7 +95,7 @@ I Sverige gör årstiden stor skillnad. I Stockholm varar fastan mindre än nio 
 
 ## Hur en dag i ramadan går till
 
-Man stiger upp före gryningen och äter *suhur*, en måltid som Muhammed uppmanade alla att äta.[^2] Man slutar äta och dricka när tiden för gryningsbönen, *fajr*, är inne. Vid solnedgången, *maghrib*, bryter man fastan med *iftar*, efter Muhammeds exempel gärna med dadlar och vatten. På kvällen samlas många i moskén till *tarawih*, en bön som bara hör till ramadan.
+Man stiger upp före gryningen och äter *suhur*, en måltid som Muhammed uppmanade alla att äta.[^2] Man slutar äta och dricka när tiden för gryningsbönen, *fajr*, är inne. Vid solnedgången, *maghrib*, bryter man fastan med *iftar*, efter Muhammeds exempel gärna med dadlar och vatten. På kvällen samlas många i moskén till [*tarawih*](/svar/vad-ar-tarawih/), en bön som bara hör till ramadan.
 
 Man ska också ha bestämt sig för att fasta. Enligt shafiiter och hanbaliter ska beslutet fattas på nytt varje natt, medan malikiterna nöjer sig med ett för hela månaden. Hanafiterna godtar att den som har försovit sig bestämmer sig på förmiddagen.
 
@@ -163,7 +161,7 @@ Att bryta fastan utan giltigt skäl är en svår synd, men Koranen nämner inget
 
 Bönen räknas i *rakat*, böneenheter. I många moskéer omfattar tarawih tjugo sådana, i andra åtta. Muhammeds hustru Aisha berättade att han själv bad elva eller tretton böneenheter under en natt, men de var långa. När Umar som kalif samlade alla bakom en och samma böneledare blev det i stället tjugo böneenheter, och de var kortare. Ibn Taymiyya ansåg att båda sätten är rätt och att antalet beror på hur länge de som ber orkar stå. Muhammed fastställde aldrig något bestämt antal, påpekade han.[^18]
 
-En av de sista nätterna är viktigare än de andra. Då började Koranen uppenbaras, och den natten är enligt sura 97 "mera värd än tusen månader".[^19] På arabiska heter den *Laylat al-Qadr*, i Bernströms översättning Allmaktens Natt. Ingen vet säkert vilken den är. Muhammed berättade att han hade fått veta vilken natt det var men sedan glömt det. Man ska söka den, sade han, under de udda nätterna bland de tio sista.[^20] Många håller den 27:e för den troligaste. En del tillbringar de sista tio dygnen i moskén, vilket kallas *iʿtikaf*.
+En av de sista nätterna är viktigare än de andra. Då började Koranen uppenbaras, och den natten är enligt sura 97 "mera värd än tusen månader".[^19] På arabiska heter den [*Laylat al-Qadr*](/svar/vad-ar-laylat-al-qadr/), i Bernströms översättning Allmaktens Natt. Ingen vet säkert vilken den är. Muhammed berättade att han hade fått veta vilken natt det var men sedan glömt det. Man ska söka den, sade han, under de udda nätterna bland de tio sista.[^20] Många håller den 27:e för den troligaste. En del tillbringar de sista tio dygnen i moskén, vilket kallas *iʿtikaf*.
 
 När nästa nymåne syns är månaden slut, och då firar man [eid al-fitr](/svar/eid-al-fitr-och-eid-al-adha/).
 

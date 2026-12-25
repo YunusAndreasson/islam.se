@@ -79,6 +79,7 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "trosbekannelsen-shahada"
   - "nar-ar-fredagsbonen"
+  - "vad-ar-en-minaret"
 essays:
   - "rosten-over-taken"
 ---
@@ -97,7 +98,7 @@ Polisen ska bara ta hänsyn till trafiken, ordningen och säkerheten (ordningsla
 - **Karlskrona** följde i november 2017. Föreningen saknade då tillstånd och fick göra uppehåll tills polisen sade ja i maj 2018.
 - **Växjö** fick tillstånd samma månad. Utropet fick pågå i 3 minuter och 45 sekunder, från klockan 13 under sommartid och klockan 12 under vintertid. Det fick låta högst 45 decibel inne i bostäder och skolor och högst 110 decibel ute på förskolornas gårdar. Hösten 2018 uppmättes 95 decibel utomhus. Inne i förskolan bredvid hördes utropet knappt, enligt föreningens egen mätning.
 
-Tillståndet i Växjö förlängdes 2021 med två år. Då hade inga klagomål kommit in sedan starten, enligt SVT. Några senare beslut har inte gått att hitta, men enligt en KD-motion från november 2026 fortsätter utropen på alla tre platserna. I december skrev Lokaltidningen Växjö att en ny moské har invigts där, med högtalare i en 26 meter hög minaret, och att många har klagat hos kommunen på utropet.
+Tillståndet i Växjö förlängdes 2021 med två år. Då hade inga klagomål kommit in sedan starten, enligt SVT. Några senare beslut har inte gått att hitta, men enligt en KD-motion från november 2026 fortsätter utropen på alla tre platserna. I december skrev Lokaltidningen Växjö att en ny moské har invigts där, med högtalare i en 26 meter hög [minaret](/svar/vad-ar-en-minaret/), och att många har klagat hos kommunen på utropet.
 
 De flesta moskéer har inte sökt tillstånd. Göteborgs moské förklarade 2018 att den avstår, eftersom muslimer har bönetiderna i mobilen och grannarna inte ska störas.
 

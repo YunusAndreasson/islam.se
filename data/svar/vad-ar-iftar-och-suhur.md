@@ -50,6 +50,7 @@ related:
   - "vad-bryter-fastan"
   - "vad-sager-man-under-ramadan-och-eid"
   - "dua-for-prov-resa-och-sjukdom"
+  - "vad-ar-tarawih"
 essays:
   - "vintern-ar-den-troendes-var"
   - "ater-ni-var-for-sig"

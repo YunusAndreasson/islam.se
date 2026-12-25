@@ -54,6 +54,7 @@ related:
   - "far-muslimer-dricka-alkohol"
   - "ar-det-haram-att-ta-lan"
   - "ar-aktier-haram"
+  - "vad-betyder-haram"
 essays:
   - "sjalens-infargning"
   - "tid-till-salu"

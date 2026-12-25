@@ -20,7 +20,7 @@ faq:
   - q: "Kan man be fredagsbönen hemma?"
     a: "Nej, inte ensam. Fredagsbönen måste bes tillsammans med andra och efter en predikan. Den som är hemma ber den vanliga middagsbönen med fyra rakʿa."
   - q: "Får man missa fredagsbönen för jobbet?"
-    a: "IslamQA svarar att arbete är ett giltigt skäl bara när uppgiften inte går att lämna, till exempel på en akutmottagning (fråga 103055). Egyptens fatwaråd Dār al-Iftāʾ ursäktade en student i Tyskland som måste arbeta för att betala sina studier och inte hade någon moské i närheten (fatwa 10511). Då ber man middagsbönen i stället."
+    a: "IslamQA svarar att arbete är ett giltigt skäl bara när uppgiften inte går att lämna, till exempel på en akutmottagning (fråga 103055). Egyptens fatwaråd Dār al-Iftāʾ ursäktade en student i Tyskland som måste arbeta för att betala sina studier och inte hade någon moské i närheten. Då ber man middagsbönen i stället."
 sources:
   - name: "Koranen 62:9"
     url: "https://quran.com/62/9?translations=48"
@@ -34,7 +34,7 @@ sources:
   - name: "Ibn Qudāma, al-Mughnī 2:230–232, 2:250, 2:253–255 och 2:263–265 (hanbalitisk rätt)"
   - name: "IslamQA – giltiga skäl att utebli från fredagsbönen (fråga 103055)"
     url: "https://islamqa.info/en/answers/103055"
-  - name: "Dār al-Iftāʾ, Egypten – Missing the Friday prayer due to office hours (fatwa 10511)"
+  - name: "Dār al-Iftāʾ, Egypten – Missing the Friday prayer due to office hours"
     url: "https://dar-alifta.org/en/fatwa/details/10511/missing-the-friday-prayer-due-to-office-hours"
   - name: "Stockholms moské – Tjänster (fredagsbönens tid och längd, läst i december 2026)"
     url: "https://stockholmsmoske.se/tjanster/"

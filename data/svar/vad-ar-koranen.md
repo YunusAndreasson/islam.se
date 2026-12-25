@@ -56,6 +56,7 @@ related:
   - "vilka-profeter-finns-i-islam"
   - "hur-manga-sidor-och-suror-har-koranen"
   - "koranen-pa-svenska"
+  - "nar-skrevs-koranen"
 essays:
   - "skelettet-som-holl"
   - "eld-mot-en-rost"
@@ -90,7 +91,7 @@ Muhammed kunde själv varken läsa eller skriva. Han lät skrivare anteckna vers
 
 Kort därefter dödades många av dem som kunde Koranen utantill i slaget vid Yamama, och kalifen Abu Bakr blev orolig. Han gav Zayd ibn Thabit, en ung man som hade varit Muhammeds skrivare, i uppdrag att samla allt. Zayd sade att det hade varit lättare att få order om att flytta ett berg. Han gick igenom palmblad, tunna stenskivor och "människors bröst", det vill säga vad de mindes, och skrev samman alltihop.
 
-Omkring tjugo år efter Muhammeds död hade muslimerna spritt sig över stora områden, och de började gräla om hur verser skulle läsas. Kalifen Uthman lät då Zayd och tre andra göra avskrifter av samlingen. En skickades till varje provins, och andra uppteckningar brändes. De koraner som trycks i dag följer Uthmans text. Enligt muslimsk tro är det Gud som har sett till att den finns kvar:
+Mindre än tjugo år efter Muhammeds död hade muslimerna spritt sig över stora områden, och de började gräla om hur verser skulle läsas. Kalifen Uthman lät då Zayd och tre andra göra avskrifter av samlingen. En skickades till varje provins, och andra uppteckningar brändes. De koraner som trycks i dag följer Uthmans text. [När Koranen skrevs](/svar/nar-skrevs-koranen/) står utförligare i ett eget svar. Enligt muslimsk tro är det Gud som har sett till att den finns kvar:
 
 > Det är Vi som har uppenbarat denna Koran steg för steg och Vi skall helt visst slå vakt om den!
 > — Koranen 15:9

@@ -56,6 +56,9 @@ related:
   - "vem-var-profeten-muhammed"
   - "sunni-och-shia"
   - "vad-ar-sunna"
+  - "nar-och-hur-dog-profeten-muhammed"
+  - "nar-skrevs-koranen"
+  - "nar-och-hur-uppstod-islam"
 essays:
   - "lagen-ingen-skrev"
   - "forlatelsens-pris"

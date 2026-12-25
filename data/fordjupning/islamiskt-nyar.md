@@ -80,6 +80,7 @@ related:
   - "vad-ar-hajj"
   - "firar-muslimer-nyar"
   - "vilka-hogtider-firar-muslimer"
+  - "vilket-ar-ar-det-enligt-islam"
 imageAlt: "På översta planet i ett parkeringshus i skymningen står en grupp män och pojkar och spanar mot den rosa västhimlen över höghusen. En äldre man i vit kalott ser i kikare, en pojke på sin pappas axlar pekar, och en tonåring håller upp mobilen."
 essays:
   - "silvertarnans-hijra"

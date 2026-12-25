@@ -50,6 +50,7 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "vad-sager-islam-om-vidskepelse"
   - "vad-ar-iftar-och-suhur"
+  - "vad-betyder-drommar-i-islam"
 essays:
   - "resenaren-som-sitter-still"
   - "det-tungan-inte-nar"

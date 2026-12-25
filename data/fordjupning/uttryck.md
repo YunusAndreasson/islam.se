@@ -1,7 +1,7 @@
 ---
 title: "Muslimska uttryck och fraser: bismillah, inshallah, mashallah"
 term: "Muslimska uttryck och fraser"
-description: "Vad betyder inshallah, mashallah, bismillah och wallah? En ordbok över muslimska uttryck: vad orden betyder, när muslimer säger dem och vad man svarar."
+description: "Vad betyder inshallah, mashallah och bismillah? En ordbok över muslimska uttryck: vad orden betyder, när muslimer säger dem och vad man svarar."
 seoDescription: "Bismillah, alhamdulillah, inshallah, mashallah och wallah: betydelse, källorna i Koranen och hadith, rättsskolornas syn och bruket i Sverige."
 blurb: "Den som säger wallah svär en ed vid Gud. Vad betyder ordet på en svensk skolgård?"
 publishedAt: "2026-08-15T00:00:00Z"
@@ -11,7 +11,6 @@ keywords:
   - "vad betyder mashallah"
   - "bismillah betydelse"
   - "vad betyder alhamdulillah"
-  - "wallah betydelse svenska"
   - "allahu akbar betyder"
   - "muslimska uttryck och fraser"
   - "arabiska uttryck i svenskan"
@@ -28,8 +27,6 @@ faq:
     a: "Nej. Orden betyder \"om Gud vill\" och säger bara att utgången beror på Gud. Språkforskare har däremot visat att inshallah ofta används för att lämna ett samtalsämne, ungefär som \"vi får väl se\"."
   - q: "Får den som inte är muslim säga inshallah eller mashallah?"
     a: "Det finns inget förbud mot det, och arabisktalande kristna använder också uttrycken. Var försiktig med wallah. Det är en ed vid Gud, och många muslimer tycker illa om att det används som slang."
-  - q: "Är det syndigt att säga wallah som slanguttryck?"
-    a: "Koranen varnar för att svära vid Gud om småsaker (2:224) men säger också att Gud inte straffar för obetänksamma eder (2:225). Den som menar allvar med eden och sedan bryter den ska däremot sona det."
   - q: "Varför säger muslimer Allahu akbar så ofta?"
     a: "Orden betyder \"Gud är större\" och ingår i böneutropet och i varje bön. De fem dagliga bönerna innehåller dem 94 gånger. Man säger dem också vid högtider och för att uttrycka glädje eller förvåning."
 sources:
@@ -55,7 +52,7 @@ sources:
   - name: "Ibn al-Qayyim, al-Wabil al-sayyib"
   - name: "Ibn Baz, fatwa om att säga sadaqa Allahu al-azim efter recitation"
     url: "https://binbaz.org.sa/fatwas/12235/%D8%AD%D9%83%D9%85-%D9%82%D9%88%D9%84-%D8%B5%D8%AF%D9%82-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%B9%D8%B8%D9%8A%D9%85-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D9%86"
-  - name: "Dar al-Ifta i Egypten, fatwa nr 16868 om sadaqa Allahu al-azim"
+  - name: "Dar al-Ifta i Egypten, fatwa nr 6306 om sadaqa Allahu al-azim"
     url: "https://www.dar-alifta.org/ar/fatwa/details/16868/"
   - name: "Rebecca Clift och Fadi Helani, \"Inshallah: Religious invocations in Arabic topic transition\", Language in Society 39:3 (2010)"
   - name: "Institutet för språk och folkminnen: Förortssvenska"
@@ -86,6 +83,7 @@ related:
   - "vad-sager-man-under-ramadan-och-eid"
   - "dua-for-prov-resa-och-sjukdom"
   - "vad-svarar-man-pa-salam-aleikum"
+  - "vad-betyder-wallah"
 imageAlt: "På en slaskig skolgård står en flicka i rosa hijab med slutna ögon, hakan i vädret och pekfingret mot himlen, den andra handen i vit vante mot bröstet. Hennes kamrat i mörkblå hijab håller i hennes arm och viker sig av skratt, och bakom dem leker andra barn i snön."
 essays:
   - "tungans-fastning"
@@ -225,17 +223,19 @@ Många avslutar en läsning ur Koranen med orden (صدق الله العظيم).
 
 ### Wallah: vid Gud
 
-*Wallah* eller *wallahi* (والله) är en ed, på arabiska *yamin*. I svensk slang har ordet blivit en förstärkning, ungefär "jag lovar" eller "på riktigt". Många muslimer tycker illa om det, eftersom man svär vid Guds namn om småsaker. Koranen varnar för det:
+*Wallah* eller *wallahi* (والله) är en ed, på arabiska *yamin*. I svensk slang har ordet blivit en förstärkning, ungefär "jag lovar" eller "på riktigt". Många muslimer tycker illa om det, eftersom man svär vid Guds namn om småsaker. Vad som gäller när ordet slinker ur en står i svaret [Vad betyder wallah?](/svar/vad-betyder-wallah/) Koranen säger om eder:
 
 > GÖR INTE Gud till måltavla för era eder så att ni [i Hans namn] hindrar er själva från att göra gott och frukta Gud och att medla i tvister mellan människor. Gud hör allt, vet allt.[^34]
 
-Är det synd att säga wallah utan att mena något med det? Nästa vers säger att Gud inte straffar för obetänksamma eder. Aisha förklarade att det gäller sådant som "nej, vid Gud" och "jo, vid Gud" i vanligt prat.[^35] Den som däremot menar allvar och sedan bryter sin ed ska sona det. Han ska ge tio behövande mat eller kläder, och den som inte har råd ska fasta i tre dagar.[^36]
+Enligt Ibn Abbas och flera andra av de tidigaste lärda betyder versen att ingen får använda en ed som ursäkt för att slippa göra gott. Malik hade hört en annan förklaring: den vänder sig mot dem som svär vid Gud om allting.[^34]
+
+Är det synd att säga wallah utan att mena något med det? Nästa vers säger att Gud inte straffar för obetänksamma eder. Aisha förklarade att det gäller sådant som "nej, vid Gud" och "jo, vid Gud" i vanligt prat.[^35] Den som däremot menar allvar och sedan bryter sin ed ska sona det, enligt hanafiterna också den som svor på skämt. Han ska ge tio behövande mat eller kläder, och den som inte har råd ska fasta i tre dagar.[^36]
 
 En muslim får inte svära vid någon annan än Gud. "Den som svär ska svära vid Gud eller tiga", sade Muhammed.[^37]
 
 ### Jalla: kom igen
 
-*Jalla* kommer av arabiskans *yalla* och betyder "kom igen" eller "skynda dig". Ordet är ingen ed och ingen bön, och det har inget med islam att göra.
+*Jalla* kommer av arabiskans *yalla* och betyder "kom igen" eller "skynda dig". Från början är det *ya Allah*, "o Gud", men i dag är ordet varken en ed eller en bön.
 
 ## Arabiska uttryck i svenskan
 
@@ -280,9 +280,9 @@ Svenskan har haft egna uttryck av samma slag. *Adjö* kommer av franskans *à Di
 [^31]: Koranen, al-Baqara 2:156–157.
 [^32]: Ibn Baz, fatwa om att säga sadaqa Allahu al-azim efter recitation.
 [^33]: Dar al-Ifta i Egypten, fatwa nr 16868.
-[^34]: Koranen, al-Baqara 2:224.
+[^34]: Koranen, al-Baqara 2:224; tolkningarna i al-Qurtubi, al-Jamiʿ li-ahkam al-Quran 3:96–97.
 [^35]: Koranen, al-Baqara 2:225; Ibn Kathir, Tafsir al-Quran al-azim 1:602.
-[^36]: Koranen, al-Maʾida 5:89. Ett tredje sätt är att frige en slav.
+[^36]: Koranen, al-Maʾida 5:89. Ett tredje sätt är att frige en slav. Om eden på skämt: al-Marghinani, al-Hidaya 2:317.
 [^37]: Sahih al-Bukhari nr 2679, från Ibn Umar.
 [^38]: Institutet för språk och folkminnen, "Förortssvenska".
 [^39]: Ellen Bijvoet och Kari Fraurud, "'Rinkebysvenska' och andra konstruktioner av språklig variation i dagens flerspråkiga Sverige", i Svenska som andraspråk, 2 uppl. (Lund 2013).

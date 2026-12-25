@@ -11,7 +11,6 @@ keywords:
   - "hur skapades jorden enligt islam"
   - "hur gammal är jorden enligt islam"
   - "hur skapades människan enligt islam"
-  - "finns adam och eva i islam"
   - "skapelseberättelsen koranen och bibeln"
 faq:
   - q: "Vad skapade Gud först?"
@@ -53,6 +52,8 @@ related:
   - "varfor-skapade-gud-manniskan"
   - "koranen-och-tidigare-skrifter"
   - "likheter-islam-kristendom-judendom"
+  - "vad-ar-djinner"
+  - "adam-och-eva-i-islam"
 essays:
   - "samma-stjarnhimmel"
   - "kottet-och-tecknet"
@@ -85,7 +86,7 @@ Koranen säger inte heller hur gammal jorden är. Geologer beräknar åldern til
 
 ## Hur skapades Adam och Eva?
 
-Före människan skapade Gud jinnerna, osynliga väsen av eld (15:27). Sedan talade han till änglarna:
+Före människan skapade Gud [djinnerna](/svar/vad-ar-djinner/), osynliga väsen av eld (15:27). Sedan talade han till änglarna:
 
 > "Jag skall skapa människan av ljudande krukmakarlera, av formbar gyttja, och när Jag har format henne och andats in i henne något av Min ande, fall då ned på era ansikten inför henne!"
 > — Koranen 15:28–29
@@ -94,7 +95,7 @@ Anden är skapad och kallas Guds för att hedra den, förklarar al-Qurtubī (*al
 
 Änglarna föll ned för att hedra Adam, inte för att dyrka honom (al-Qurtubī 1:293). [Iblīs](/svar/tror-muslimer-pa-anglar/), djävulen, var med dem men vägrade: "Jag är bättre än han; mig har Du skapat av eld, men honom skapade Du av lera" (7:12).
 
-Eva heter Hawwāʾ på arabiska men nämns inte vid namn i Koranen. Hon och Adam bodde i en lustgård och fick äta av allt utom ett träd. Djävulen lurade dem att äta av det ändå, och då bad de om förlåtelse: "Herre! Vi har gjort oss själva orätt" (7:23). Gud förlät dem, men de fick lämna lustgården och leva på jorden (2:36–38). Att [människan](/svar/varfor-skapade-gud-manniskan/) skulle bo där hade han sagt till änglarna redan innan Adam fanns (2:30).
+Eva heter Hawwāʾ på arabiska men nämns inte vid namn i Koranen. [Hon och Adam](/svar/adam-och-eva-i-islam/) bodde i en lustgård och fick äta av allt utom ett träd. Djävulen lurade dem att äta av det ändå, och då bad de om förlåtelse: "Herre! Vi har gjort oss själva orätt" (7:23). Gud förlät dem, men de fick lämna lustgården och leva på jorden (2:36–38). Att [människan](/svar/varfor-skapade-gud-manniskan/) skulle bo där hade han sagt till änglarna redan innan Adam fanns (2:30).
 
 ## Vad skiljer Koranens skapelseberättelse från Bibelns?
 

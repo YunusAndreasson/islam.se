@@ -11,9 +11,20 @@ async function setup(rejectPlay = false) {
 		removeAttribute: (key: string) => attrs.delete(key),
 	});
 	const word = { classList: { add: vi.fn(), remove: vi.fn() } };
+	const second = { classList: { add: vi.fn(), remove: vi.fn() } };
+	let frame: (() => void) | undefined;
+	vi.stubGlobal("requestAnimationFrame", (next: () => void) => {
+		frame = next;
+		return 1;
+	});
+	const paint = () => {
+		const next = frame;
+		frame = undefined;
+		next?.();
+	};
 	const arabic = {
-		dataset: { segments: "[[1,0,1000]]" },
-		querySelector: () => word,
+		dataset: { segments: "[[1,0,400],[2,450,900],[1,900,1000]]" },
+		querySelector: (s: string) => (s.includes('"1"') ? word : second),
 		setAttribute: vi.fn(),
 		removeAttribute: vi.fn(),
 	};
@@ -43,7 +54,7 @@ async function setup(rejectPlay = false) {
 	button.dispatchEvent(new Event("click"));
 	await Promise.resolve();
 	if (!audio) throw new Error("The play button did not create audio");
-	return { audio, attrs, word };
+	return { audio, attrs, word, second, paint };
 }
 
 describe("Quran player state", () => {
@@ -55,18 +66,33 @@ describe("Quran player state", () => {
 
 	it("clears the playing state and word highlight on a media error", async () => {
 		const { audio, attrs, word } = await setup();
-		audio.dispatchEvent(new Event("timeupdate"));
 		expect(word.classList.add).toHaveBeenCalledWith("is-active");
 		audio.dispatchEvent(new Event("error"));
 		expect(attrs.get("aria-pressed")).toBe("false");
 		expect(word.classList.remove).toHaveBeenCalledWith("is-active");
 	});
 
-	it("does not highlight a word after a paused seek or an ended playback resets time", async () => {
-		const { audio, word } = await setup();
+	it("follows the voice from frame to frame, back to a word he repeats", async () => {
+		const { audio, word, second, paint } = await setup();
+		expect(word.classList.add).toHaveBeenCalledTimes(1);
+		audio.currentTime = 0.42; // the gap after a word belongs to it
+		paint();
+		expect(word.classList.remove).not.toHaveBeenCalled();
+		audio.currentTime = 0.5;
+		paint();
+		expect(second.classList.add).toHaveBeenCalledWith("is-active");
+		audio.currentTime = 0.95;
+		paint();
+		expect(word.classList.add).toHaveBeenCalledTimes(2);
+	});
+
+	it("lets go of the word and stops following when the recitation pauses or ends", async () => {
+		const { audio, word, second, paint } = await setup();
 		audio.pause();
+		expect(word.classList.remove).toHaveBeenCalledWith("is-active");
 		audio.dispatchEvent(new Event("ended"));
-		audio.dispatchEvent(new Event("timeupdate"));
-		expect(word.classList.add).not.toHaveBeenCalled();
+		audio.currentTime = 0.5;
+		paint();
+		expect(second.classList.add).not.toHaveBeenCalled();
 	});
 });

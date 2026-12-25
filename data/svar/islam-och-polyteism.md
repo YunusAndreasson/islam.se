@@ -65,6 +65,7 @@ related:
   - "vad-ar-tawhid"
   - "islams-gudssyn"
   - "jesus-i-islam"
+  - "nar-och-hur-uppstod-islam"
 essays:
   - "kottet-och-tecknet"
   - "odins-blinda-flack"

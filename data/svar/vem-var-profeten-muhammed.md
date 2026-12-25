@@ -7,8 +7,6 @@ updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vem var profeten muhammed"
   - "profeten muhammed"
-  - "när dog muhammed"
-  - "hur dog profeten muhammed"
   - "muhammeds liv"
   - "islams profet"
   - "när levde muhammed"
@@ -26,8 +24,6 @@ faq:
   - q: "Vad betyder ﷺ efter Muhammeds namn?"
     a: "Tecknet är en arabisk välsignelse, salla Allahu alayhi wa sallam. Den betyder ungefär \"Guds välsignelser och frid vare med honom\", och muslimer brukar säga eller skriva den när de nämner Muhammed."
 sources:
-  - name: "Koranen 3:144"
-    url: "https://quran.com/3/144?translations=48"
   - name: "Koranen 5:3"
     url: "https://quran.com/5/3?translations=48"
   - name: "Koranen 18:110"
@@ -44,8 +40,6 @@ sources:
     url: "https://sunnah.com/bukhari:3"
   - name: "Sahīh al-Bukhārī 45 (vers 5:3 på Arafat)"
     url: "https://sunnah.com/bukhari:45"
-  - name: "Sahīh al-Bukhārī 198 (sjukdomen)"
-    url: "https://sunnah.com/bukhari:198"
   - name: "Sahīh al-Bukhārī 335 (sänd till alla människor)"
     url: "https://sunnah.com/bukhari:335"
   - name: "Sahīh al-Bukhārī 664 (Abu Bakr leder bönen)"
@@ -56,10 +50,6 @@ sources:
     url: "https://sunnah.com/bukhari:1242"
   - name: "Sahīh al-Bukhārī 1389 (Muhammeds död)"
     url: "https://sunnah.com/bukhari:1389"
-  - name: "Sahīh al-Bukhārī 4454 (Umar och versen)"
-    url: "https://sunnah.com/bukhari:4454"
-  - name: "Sahīh al-Bukhārī 4463 (de sista orden)"
-    url: "https://sunnah.com/bukhari:4463"
   - name: "Sahīh al-Bukhārī 4466 (Muhammeds ålder)"
     url: "https://sunnah.com/bukhari:4466"
   - name: "Sahīh Muslim 2328"
@@ -80,6 +70,9 @@ related:
   - "vad-ar-tawhid"
   - "vilka-profeter-finns-i-islam"
   - "hur-manga-muslimer-finns-i-varlden"
+  - "nar-och-hur-dog-profeten-muhammed"
+  - "nar-och-hur-uppstod-islam"
+  - "vad-hette-muhammeds-familj"
 essays:
   - "slit-den-och-not-ut-den"
   - "resenaren-som-sitter-still"
@@ -89,11 +82,11 @@ essays:
 
 ## När och var levde Muhammed?
 
-Muhammed föddes omkring år 570 i handelsstaden Mecka. Hans far dog före födelsen och hans mor när han var sex år. Farfadern tog hand om honom i två år, och sedan växte han upp hos sin farbror Abu Talib. Släkten hörde till stammen Quraysh, som styrde staden och vakade över gudabilderna vid helgedomen Kaba.
+Muhammed föddes omkring år 570 i handelsstaden Mecka. Hans far dog före födelsen och hans mor när han var sex år. Farfadern tog hand om honom i två år, och sedan växte han upp hos sin farbror Abu Talib. Namnen på hans [föräldrar, hustrur och barn](/svar/vad-hette-muhammeds-familj/) står i ett eget svar. Släkten hörde till stammen Quraysh, som styrde staden och vakade över gudabilderna vid helgedomen Kaba.
 
 Som vuxen arbetade han med handel, och i Mecka kallades han *al-Amin*, den pålitlige. Khadija, en förmögen kvinna i staden, anlitade honom för en resa till Syrien. Hans ärlighet gjorde intryck på henne, och hon friade. De var gifta i nästan tjugofem år, tills hon dog.
 
-Det mesta man vet om Muhammeds liv kommer från muslimska källor. Den äldsta bevarade levnadsteckningen skrevs av Ibn Ishaq på 700-talet, över hundra år efter Muhammeds död, och historiker har diskuterat hur mycket av den som går att lita på. Säkrare är de stora hadithsamlingarna, där varje berättelse har en lista över dem som har fört den vidare och de lärda har prövat personerna på listan. Patricia Crone var en av de mest kritiska, men 2008 skrev hon att det inte råder något tvivel om att Muhammed har funnits. En kristen präst i Syrien, Tomas, nämner honom i en krönika från omkring år 640. Där står det att "Muhammeds araber" stred mot bysantinska trupper utanför Gaza den 4 februari 634, mindre än två år efter Muhammeds död.
+Det mesta man vet om Muhammeds liv kommer från muslimska källor. Den äldsta bevarade levnadsteckningen skrevs av Ibn Ishaq på 700-talet, över hundra år efter Muhammeds död, och historiker har diskuterat hur mycket av den som går att lita på. Säkrare är de stora hadithsamlingarna, där varje berättelse har en lista över dem som har fört den vidare och de lärda har prövat personerna på listan. Patricia Crone var en av de mest kritiska, men 2008 skrev hon att det inte råder något tvivel om att Muhammed har funnits. En syrisk präst, Tomas, nämner honom i en krönika från omkring år 640. Där står det att "Muhammeds araber" stred mot bysantinska trupper utanför Gaza den 4 februari 634, mindre än två år efter Muhammeds död.
 
 ## Hur blev Muhammed profet?
 
@@ -133,23 +126,16 @@ I mars 632 ledde Muhammed vallfärden till Mecka. På Arafat, slätten utanför 
 > Denna dag har Jag fullbordat det religiösa regelverket för er och skänkt er Min välsignelse i fullaste mått. Jag har beslutat att Islam skall vara er religion.
 > — Koranen 5:3
 
-## När och hur dog profeten Muhammed?
+## Hur slutade Muhammeds liv?
 
-Knappt tre månader efter vallfärden blev Muhammed sjuk, med feber och svår huvudvärk. Han bad sina hustrur om lov att få vårdas hos en av dem, Aisha. Två män stödde honom dit, och hans fötter släpade i marken (Sahīh al-Bukhārī 198). När han inte längre orkade leda bönen gav han Abu Bakr uppdraget. Aisha var dotter till Abu Bakr och invände att hennes far var för känslosam, men Muhammed stod fast (Sahīh al-Bukhārī 664). De lärda ser det som ett tecken på att Abu Bakr stod främst bland Muhammeds följeslagare.
+Knappt tre månader efter vallfärden blev Muhammed sjuk. När han inte längre orkade leda bönen gav han Abu Bakr uppdraget (Sahīh al-Bukhārī 664), och de lärda ser det som ett tecken på att Abu Bakr stod främst bland Muhammeds följeslagare. Muhammed dog en måndag i juni 632, i Aishas hus och med huvudet mot hennes bröst (Sahīh al-Bukhārī 1389). Han blev 63 år. Sjukdomen, de sista orden och de olika datumen gås igenom i svaret [När och hur dog profeten Muhammed?](/svar/nar-och-hur-dog-profeten-muhammed/)
 
-Muhammed dog en måndag i juni 632, i Aishas hus och med huvudet mot hennes bröst (Sahīh al-Bukhārī 1389). Han blev 63 år. Medan han var frisk hade han sagt till henne att varje profet får se sin plats i paradiset innan han dör och sedan får välja om han vill leva vidare eller komma dit. Det sista hon hörde honom säga var "O Gud, det högsta sällskapet". Då förstod hon att han hade valt (Sahīh al-Bukhārī 4463).
-
-Umar vägrade tro att Muhammed var död. Abu Bakr talade då till folket:
+Umar vägrade tro att han var död. Abu Bakr talade då till folket:
 
 > Den som dyrkade Muhammed ska veta att Muhammed är död. Den som dyrkar Gud ska veta att Gud lever och inte dör.
 > — Sahīh al-Bukhārī 1242
 
-Sedan läste han en vers ur Koranen:
-
-> MUHAMMAD är ingenting mer än ett sändebud och [andra] sändebud har kommit och gått före honom. Om han dör eller stupar i strid, kommer ni då att göra en helomvändning? Den som vänder helt om vållar inte Gud någon skada. Men Gud skall belöna dem som visar tacksamhet.
-> — Koranen 3:144
-
-När Umar hörde versen förstod han att det var sant, och benen vek sig under honom (Sahīh al-Bukhārī 4454). Muhammed begravdes i Aishas hus. Graven ligger i dag inne i Profetens moské, bredvid Abu Bakrs och Umars. Abu Bakr tog över ledningen och blev [den förste av de rättledda kaliferna](/svar/de-rattledda-kaliferna/).
+Graven ligger i dag inne i Profetens moské i Medina, bredvid Abu Bakrs och Umars. Abu Bakr tog över ledningen och blev [den förste av de rättledda kaliferna](/svar/de-rattledda-kaliferna/).
 
 ## Varför är Muhammed ett föredöme för muslimer?
 

@@ -3,7 +3,7 @@ title: "Tror muslimer på änglar? Tron på al-malāʾika"
 question: "Tror muslimer på änglar?"
 description: "Muslimer tror att Gud har skapat änglar av ljus. Några av dem skriver ned vad människor säger och gör, och en av dem förde Koranen till Muhammed."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-12-23T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "tror muslimer på änglar"
   - "änglar i islam"
@@ -18,7 +18,7 @@ faq:
   - q: "Vad är änglarna skapade av?"
     a: "Av ljus, enligt Muhammed (Sahīh Muslim 2996). Jinnerna är skapade av eld och den första människan av lera."
   - q: "Är djävulen en fallen ängel i islam?"
-    a: "Koranen säger att Iblīs hörde till jinnerna (18:50), och att han är skapad av eld medan änglarna skapades av ljus. Flera tidiga lärda trodde ändå att han hade varit ängel, men al-Hasan al-Basrī sade att Iblīs aldrig hade varit ängel."
+    a: "Koranen säger att Iblīs hörde till djinnerna (18:50), och att han är skapad av eld medan änglarna skapades av ljus. Flera tidiga lärda trodde ändå att han hade varit ängel, men al-Hasan al-Basrī sade att Iblīs aldrig hade varit ängel."
   - q: "Vilka är de mest kända änglarna?"
     a: "Jibrīl (Gabriel), Mikāʾīl (Mikael), Isrāfīl och dödsängeln. Kända är också Mālik, som vaktar helvetet, och Munkar och Nakīr, som frågar ut de döda i graven."
   - q: "Skriver änglarna ned vad människan gör?"
@@ -79,6 +79,7 @@ related:
   - "vad-ar-koranen"
   - "vem-var-profeten-muhammed"
   - "hur-skapades-varlden-enligt-islam"
+  - "vad-ar-djinner"
 essays:
   - "lognens-bokforing"
   - "guden-som-bokfor"
@@ -97,7 +98,7 @@ Den som förnekar änglarna har enligt en annan vers "drivit synden till dess yt
 
 ## Vad är änglarna skapade av, och kan de synda?
 
-Muhammed sade att "änglarna skapades av ljus, jinnerna av rökfri eld, och Adam av det som har beskrivits för er" (Sahīh Muslim 2996), det vill säga lera. Änglarna har "två eller tre eller fyra vingpar" (35:1), men Gabriel hade sexhundra vingar när Muhammed såg honom i hans verkliga gestalt (Sahīh Muslim 174).
+Muhammed sade att "änglarna skapades av ljus, djinnerna av rökfri eld, och Adam av det som har beskrivits för er" (Sahīh Muslim 2996), det vill säga lera. Änglarna har "två eller tre eller fyra vingpar" (35:1), men Gabriel hade sexhundra vingar när Muhammed såg honom i hans verkliga gestalt (Sahīh Muslim 174).
 
 Änglar kan också se ut som människor. Några av dem kom till Abraham som gäster. Han bjöd dem på en helstekt kalv och blev rädd när de inte rörde maten (11:69–70). För Maria visade sig Gabriel "i en välskapad mans skepnad" (19:17). Änglar varken äter eller dricker, och de prisar Gud natt och dag utan att tröttna (21:19–20). Araberna i Mecka trodde att änglarna var kvinnliga väsen. "Har de kanske bevittnat deras skapelse?" frågar Koranen (43:19). Enligt de lärda har änglar inget kön.
 
@@ -121,7 +122,7 @@ I kristen tradition är djävulen en ängel som gjorde uppror mot Gud. Enligt Ko
 > … alla föll ned utom Iblees; han tillhörde skaran av osynliga väsen och han trotsade sin Herres befallning.
 > — Koranen 18:50
 
-De osynliga väsendena är *jinnerna*, som är skapade av eld och kan välja mellan gott och ont. Iblīs vägrade av högmod: "Jag är bättre än han; mig har Du skapat av eld, men honom skapade Du av lera" (7:12).
+De osynliga väsendena är [djinnerna](/svar/vad-ar-djinner/), som är skapade av eld och kan välja mellan gott och ont. Iblīs vägrade av högmod: "Jag är bättre än han; mig har Du skapat av eld, men honom skapade Du av lera" (7:12).
 
 Al-Hasan al-Basrī, en känd lärd i generationen efter följeslagarna, sade att Iblīs inte hade varit ängel ens för ett ögonblick. Andra tidiga lärda trodde att han hade hört till änglarna innan han vägrade lyda (al-Qurtubī 1:294).
 

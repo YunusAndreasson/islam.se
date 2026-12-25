@@ -26,7 +26,7 @@ sources:
     url: "https://quran.com/7/157?translations=48"
   - name: "IslamQA – shamma och snus, med svar av Saudiarabiens fatwakommitté (22:142) och Ibn Jibrīn (fråga 152586)"
     url: "https://islamqa.info/en/answers/152586"
-  - name: "Ibn Bāz – om shamma, tobak som läggs i munnen (fatwa 3410)"
+  - name: "Ibn Bāz – om shamma, tobak som läggs i munnen (binbaz.org.sa)"
     url: "https://binbaz.org.sa/fatwas/3410/%D8%AD%D9%83%D9%85-%D8%A7%D8%B3%D8%AA%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D9%85%D8%A9"
   - name: "Muhammad ibn Adam al-Kawthari, Darul Iftaa i Leicester – om niswar, rökfri tobak"
     url: "https://islamqa.org/hanafi/daruliftaa/7672/consuming-niswar/"
@@ -68,7 +68,7 @@ De arabiska svaren gäller *shamma*, tobak som läggs i munnen ungefär som snus
 Skälen är desamma som för [rökning](/svar/far-muslimer-roka/). Tobak skadar kroppen, och pengarna går till något som inte gör nytta. Enligt Koranen ska Muhammed förklara "otillåtet allt som är ont och skadligt" (7:157).
 
 ```table
-source: IslamQA, fråga 152586, 455054 och 506908; Ibn Bāz, fatwa 3410; Muhammad ibn Adam al-Kawthari; SeekersGuidance; Islamweb, fatwa 359686
+source: IslamQA, fråga 152586, 455054 och 506908; Ibn Bāz, binbaz.org.sa; Muhammad ibn Adam al-Kawthari; SeekersGuidance; Islamweb, fatwa 359686
 caption: Vad de lärda svarar om snus och andra nikotinprodukter.
 note: Svaren om tobakssnus gäller tobak som läggs i munnen, till exempel shamma och niswar. Vitt snus kallas också nikotinsnus eller nikotinpåsar.
 columns: Produkt | Säger nej | Säger ja, eller ja på villkor

@@ -49,6 +49,8 @@ related:
   - "vad-ar-kaba"
   - "vad-ar-tawhid"
   - "firar-muslimer-nyar"
+  - "vilket-ar-ar-det-enligt-islam"
+  - "nar-och-hur-uppstod-islam"
 essays:
   - "silvertarnans-hijra"
   - "resenaren-som-sitter-still"

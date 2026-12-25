@@ -27,7 +27,7 @@ sources:
   - name: "Koranen 5:5 och 5:90"
     url: "https://quran.com/5/5?translations=48"
   - name: "Ibn Qudāma, al-Mughnī 9:390 (slakt och jakt), 9:411–412 (kamel och hare) och 9:425 (havsdjur); al-Marghīnānī, al-Hidāya 4:353 (havsdjur); al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 2:222 (blod); Ibn Taymiyya, Majmūʿ al-fatāwā 21:535 (allt är tillåtet som inte är förbjudet)"
-  - name: "Dar al-Ifta, Egyptens fatwainstitut – The Ruling for eating Kosher food (fatwa 4860, 2013)"
+  - name: "Dar al-Ifta, Egyptens fatwainstitut – The Ruling for eating Kosher food (2013)"
     url: "https://dar-alifta.org/en/fatwa/details/4860/the-ruling-for-eating-kosher-food"
   - name: "Darul Uloom Trinidad & Tobago – Consumption of Kosher Meat"
     url: "https://islamqa.org/hanafi/darululoomtt/149163/consumption-of-kosher-meat/"

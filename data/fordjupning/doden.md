@@ -77,6 +77,8 @@ related:
   - "tror-muslimer-pa-anglar"
   - "vad-sager-islam-om-abort"
   - "hur-gar-en-muslimsk-begravning-till"
+  - "nar-och-hur-dog-profeten-muhammed"
+  - "vad-betyder-drommar-i-islam"
 essays:
   - "somnens-lilla-dod"
   - "stillheten-fore-slutet"
@@ -96,7 +98,7 @@ Tre dagar före sin död sade Muhammed: "Ingen av er får dö utan att tänka go
 
 De som sitter hos den döende säger *la ilaha illa Allah*, "det finns ingen gud utom Gud", så att det kan bli det sista som han eller hon säger. Man säger det lugnt, utan att pressa. När den döende har sagt orden räcker det. Talar han eller hon sedan om något annat kan man säga dem en gång till.[^5]
 
-Muhammed dog hemma hos sin hustru Aisha, lutad mot hennes bröst. Han doppade händerna i en skål med vatten och strök dem över ansiktet. "Det finns ingen gud utom Gud", sade han. "Döden har sina våndor." Till sist lyfte han handen och sade: "Bland de högsta vännerna." När Aisha hörde det förstod hon att han inte skulle stanna hos dem.[^6]
+Muhammed [dog hemma hos sin hustru Aisha](/svar/nar-och-hur-dog-profeten-muhammed/), lutad mot hennes bröst. Han doppade händerna i en skål med vatten och strök dem över ansiktet. "Det finns ingen gud utom Gud", sade han. "Döden har sina våndor." Till sist lyfte han handen och sade: "I det högsta sällskapet." När Aisha hörde det förstod hon att han inte skulle stanna hos dem.[^6]
 
 Koranen beskriver dem som sitter runt en döende och inget kan göra:
 
@@ -210,7 +212,7 @@ Svensk lag räknar en människa som död när hjärnan helt och för alltid har 
 [^3]: Muslim nr 2877, från Jabir ibn Abdullah.
 [^4]: Al-Nawawi, *al-Majmu* 5:98.
 [^5]: Muslim nr 916; al-Nawawi, *al-Minhaj sharh Sahih Muslim* 6:219.
-[^6]: Al-Bukhari nr 4437 och 4449, från Aisha. "De högsta vännerna" är de som är hos Gud, enligt Koranen 4:69 profeterna och andra rättfärdiga.
+[^6]: Al-Bukhari nr 4437 och 4449, från Aisha. "Det högsta sällskapet" är de som är hos Gud, enligt Koranen 4:69 profeterna och andra rättfärdiga.
 [^7]: Koranen, al-Waqia 56:83–87.
 [^8]: Muslim nr 920, från Umm Salama.
 [^9]: Koranen, al-Zumar 39:42.

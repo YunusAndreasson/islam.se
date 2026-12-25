@@ -55,6 +55,7 @@ related:
   - "aktenskap-i-islam"
   - "vilka-profeter-finns-i-islam"
   - "vilka-ar-guds-99-namn"
+  - "vad-hette-muhammeds-familj"
 essays:
   - "slit-den-och-not-ut-den"
   - "vid-samma-bord"
