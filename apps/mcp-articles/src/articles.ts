@@ -35,7 +35,7 @@ export function searchArticles(
 	query: string,
 	limit = 5,
 ): (Omit<Article, "body"> & { score: number })[] {
-	const results = index.search(query, { limit: Math.min(limit, 10) });
+	const results = index.search(query).slice(0, Math.min(limit, 10));
 	return results
 		.map((r) => {
 			const article = articleMap.get(r.slug as string);
