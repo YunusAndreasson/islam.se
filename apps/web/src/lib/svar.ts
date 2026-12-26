@@ -776,7 +776,7 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 	],
 	[
 		"vilka-behover-inte-fasta",
-		"Barn, sjuka, resande och gamla som inte orkar. Den som har mens får inte fasta.",
+		"Barn, sjuka, resande och gamla som inte orkar. Under mens får man inte fasta.",
 	],
 	[
 		"hur-mycket-ar-zakat-al-fitr",
