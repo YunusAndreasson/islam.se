@@ -9,6 +9,7 @@ import ArticleMeta from "../../components/ArticleMeta.astro";
 import ArticleSection from "../../components/ArticleSection.astro";
 import DefinitionList from "../../components/DefinitionList.astro";
 import LinkList from "../../components/LinkList.astro";
+import Noter from "../../components/Noter.astro";
 import EssayImage from "../../components/EssayImage.astro";
 import Rattelse from "../../components/Rattelse.astro";
 import SectionLink from "../../components/SectionLink.astro";
@@ -207,13 +208,9 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 			)}
 
 			{/* Reference apparatus closes the page, in a deliberately quieter register: notes
-			    and sources are lookup material, not something to read through. The relocated
-			    footnote block lands in the slot (see the script below); GFM's own note heading
-			    is sr-only and in English, hence a visible one. */}
+			    and sources are lookup material, not something to read through. */}
 			{hasFootnotes && (
-				<ArticleSection class="fordjupning-section fordjupning-apparat" id="fordjupning-noter-rubrik" title="Noter">
-					<div class="fordjupning-noter"></div>
-				</ArticleSection>
+				<Noter class="fordjupning-section fordjupning-apparat" />
 			)}
 
 			{/* Only sources that carry a URL: the full citations are already in the notes,
@@ -233,24 +230,6 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 		</article>
 	</main>
 </Base>
-
-<script>
-	// The popovers and the recitation players are ArticleBody's (it wires them for all
-	// three reading templates); what is this page's own is where its notes stand.
-	import { onPage } from "../../scripts/page";
-
-	onPage(() => {
-		// GFM drops the note list at the end of the body, above the FAQ. Move it into
-		// the placeholder so the reference apparatus reads notes → further reading.
-		const footnotes = document.querySelector(".fordjupning-body .footnotes");
-		const slot = document.querySelector(".fordjupning-noter");
-		if (footnotes && slot) {
-			footnotes.classList.remove("footnotes");
-			footnotes.classList.add("footnotes-relocated");
-			slot.append(footnotes);
-		}
-	});
-</script>
 
 <style>
 	.fordjupning-page {
@@ -316,13 +295,6 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 		margin: 0 0 0.35rem;
 	}
 
-
-	/* The relocated block carries .footnotes-relocated, whose own margin-top is 0 and
-	   whose bottom margin is sized for a page end — reclaim it here, the section is
-	   followed by two more. */
-	.fordjupning-noter :global(.footnotes-relocated) {
-		margin-block: var(--space-half) 0;
-	}
 
 	.fordjupning-back {
 		margin-block-start: var(--space-phi);

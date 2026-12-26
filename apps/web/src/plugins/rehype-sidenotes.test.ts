@@ -91,3 +91,30 @@ describe("rehypeSidenotes: a bare address in the margin", () => {
 		expect(textOf(link as HastElement)).toBe("SVT:s recension");
 	});
 });
+
+describe("rehypeSidenotes: a reference in a list item", () => {
+	it("is projected too, but the notes at the foot are not projected into themselves", () => {
+		const ref = (id: string) =>
+			el("sup", {}, [el("a", { href: `#user-content-fn-${id}`, dataFootnoteRef: "" }, [text(id)])]);
+		const tree = run(
+			el("root", {}, [
+				el("ul", {}, [el("li", {}, [text("Höns."), ref("1")])]),
+				el("section", { dataFootnotes: "" }, [
+					el("ol", {}, [
+						el("li", { id: "user-content-fn-1" }, [el("p", {}, [text("Källa."), ref("1")])]),
+					]),
+				]),
+			]),
+		);
+		const count = (node: HastNode): number =>
+			node.type === "element"
+				? (((node as HastElement).properties?.className as string[] | undefined)?.includes(
+						"sidenote",
+					)
+						? 1
+						: 0) + (node as HastElement).children.reduce((n, c) => n + count(c), 0)
+				: 0;
+		expect(count(tree.children[0] as HastNode)).toBe(1);
+		expect(count(tree.children[1] as HastNode)).toBe(0);
+	});
+});

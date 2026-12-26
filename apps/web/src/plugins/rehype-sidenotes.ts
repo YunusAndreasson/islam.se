@@ -26,10 +26,9 @@ import { childrenOf, type HastElement, type HastNode, isElement, isText } from "
  * <aside> spliced mid-paragraph would split the paragraph in the BUILD, not merely
  * in the browser. `float` blockifies the span, so nothing is lost by using one.
  *
- * ⚠️ SCOPED TO ESSAYS. The markdown processor in astro.config.ts is global: it also
- * renders the 64 svar and 9 fördjupning pages, which deliberately gather their notes
- * into their own "Noter" apparatus section. The path gate below is the only thing
- * keeping sidenotes out of them, and scripts/assert-full-build.mjs asserts it held.
+ * ⚠️ SCOPED BY PATH. The markdown processor in astro.config.ts is global; NOTE_PATHS
+ * below names the corpora whose templates carry `reading--notes`, and the two must agree.
+ * scripts/assert-full-build.mjs checks that they do.
  *
  * The `<section data-footnotes>` is left INTACT. It is the fallback below the
  * breakpoint, the print apparatus, and the source the footnote popover clones from.
@@ -54,10 +53,10 @@ import { childrenOf, type HastElement, type HastNode, isElement, isText } from "
  * not. That asymmetry is what makes this cost an hour instead of a minute.
  */
 
-/** The corpora that render notes in the margin. `data/svar` shares this processor and
- *  is deliberately absent: its 64 pages carry no footnotes at all — they cite through a
- *  `sources:` array in frontmatter — so there is nothing to project and the gate would
- *  only be a lie about what the page does.
+/** The corpora that render notes in the margin. Answers joined on 2026-12-26: the
+ *  newest ones cite in notes, so that the prose need not name a reference in every
+ *  paragraph. An answer without notes (the older ones cite through `sources:` alone)
+ *  is left untouched.
  *
  *  Fördjupning was added 2026-08-20. It looked too dense to work — 46 notes a page
  *  against an essay's 16,6 — but the pages are proportionally longer, so the density
@@ -66,7 +65,7 @@ import { childrenOf, type HastElement, type HastNode, isElement, isText } from "
  *  bare citations ("Koranen, al-Hijr 15:9"). In the margin of a doctrinal page that is
  *  the better object of the two — a reader sees at a glance which claim rests on the
  *  Qurʾān and which on a jurist, without leaving the line. */
-const NOTE_PATHS = ["/data/articles/", "/data/fordjupning/"];
+const NOTE_PATHS = ["/data/articles/", "/data/fordjupning/", "/data/svar/"];
 
 /** GFM's id scheme, both ends of the pair. */
 const FN_ID = /^user-content-fn-(.+)$/;
@@ -204,11 +203,11 @@ export function rehypeSidenotes() {
 			return content ? sidenote(id, content) : null;
 		};
 
-		// `inFootnotes` stops the pass from projecting notes that appear inside the
-		// footnote section itself (a note citing another note), which would recurse.
-		// `inList` is a guard, not a fix for anything live: no essay currently puts a
-		// reference inside an <li>, and there the float geometry is wrong — such a
-		// note simply stays at the bottom and keeps its popover.
+		// `blocked` stops the pass from projecting notes that appear inside the footnote
+		// section itself (a note citing another note), which would recurse. References in
+		// a list item are projected like any other: a list's right edge is the column's,
+		// and from 65rem the notes at the foot are hidden, so a skipped one was only
+		// reachable through its popover.
 		const walk = (node: HastNode, blocked: boolean): void => {
 			const children = childrenOf(node);
 			for (let i = 0; i < children.length; i++) {
@@ -227,9 +226,7 @@ export function rehypeSidenotes() {
 					}
 				}
 
-				const blocks =
-					child.tagName === "li" ||
-					(child.tagName === "section" && hasProp(child, "dataFootnotes"));
+				const blocks = child.tagName === "section" && hasProp(child, "dataFootnotes");
 				walk(child, blocked || blocks);
 			}
 		};

@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ArticleSection from "./ArticleSection.astro";
+
+type Props = Omit<HTMLAttributes<"section">, "id" | "title">;
+---
+
+{/* The notes of a reference page (an answer, a fördjupning) at its foot, for the widths
+    that have no margin to set them in. From 65rem layout.css hides the section and shows
+    the margin copies that rehype-sidenotes made; the page's `reading--notes` class is
+    what opts in to that. GFM's own note heading is sr-only, hence a visible one. */}
+<ArticleSection {...Astro.props} id="noter-rubrik" title="Noter">
+	<div class="note-slot"></div>
+</ArticleSection>
+
+<script>
+	import { onPage } from "../scripts/page";
+
+	onPage(() => {
+		// GFM drops the note list at the end of the body, above the FAQ. Move it into the
+		// slot so the reference apparatus reads notes → sources.
+		const footnotes = document.querySelector(".article-body .footnotes");
+		const slot = document.querySelector(".note-slot");
+		if (footnotes && slot) {
+			footnotes.classList.remove("footnotes");
+			footnotes.classList.add("footnotes-relocated");
+			slot.append(footnotes);
+		}
+	});
+</script>
+
+<style>
+	/* The relocated block's own margins are sized for a page end; the section is
+	   followed by more. */
+	.note-slot :global(.footnotes-relocated) {
+		margin-block: var(--space-half) 0;
+	}
+</style>

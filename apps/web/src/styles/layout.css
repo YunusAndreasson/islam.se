@@ -2820,12 +2820,12 @@
 	/* ============================================================
    Sidenotes — the apparatus in the margin.
 
-   Two corpora project their footnotes beside the line that cites them: the
+   Three corpora project their footnotes beside the line that cites them: the
    essays (mean 16,6 notes) and, since 2026-08-20, the fördjupning pillar
    pages (mean 46 — but over 2 800–4 500 words, so 1 note per 76 running
    words against the essays' 1 per 84; the margin carries the same load).
-   /svar/ is absent by nature, not by rule: those 64 pages carry no footnotes
-   at all, citing through a `sources:` array instead.
+   /svar/ joined on 2026-12-26, for the answers that carry notes; the older ones
+   cite through a `sources:` array alone and keep the centred column.
 
    The relocation happens at BUILD time in src/plugins/rehype-sidenotes.ts —
    see the reasoning there for why it is not a browser-side placement pass.
@@ -2931,14 +2931,14 @@
 
 		/* And the section that holds it: a fördjupning's »Noter« stood here as a rule and
 		   a heading over nothing on every page from 65rem (found 2026-10-16). */
-		.reading--notes .article-section:has(.fordjupning-noter) {
+		.reading--notes .article-section:has(.note-slot) {
 			display: none;
 		}
 	}
 
 	/* Without scripts the notes are never moved into the slot (they stay at the foot of
 	   the body, where GFM put them), so an empty slot takes its heading with it. */
-	.article-section:has(.fordjupning-noter:empty) {
+	.article-section:has(.note-slot:empty) {
 		display: none;
 	}
 
@@ -2954,7 +2954,7 @@
 		}
 
 		.reading--notes .footnotes-relocated,
-		.reading--notes .article-section:has(.fordjupning-noter) {
+		.reading--notes .article-section:has(.note-slot) {
 			display: block;
 		}
 	}

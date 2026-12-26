@@ -8,6 +8,7 @@ import ArticleSection from "../../components/ArticleSection.astro";
 import DefinitionList from "../../components/DefinitionList.astro";
 import LasVidare from "../../components/LasVidare.astro";
 import LinkList from "../../components/LinkList.astro";
+import Noter from "../../components/Noter.astro";
 import EssayImage from "../../components/EssayImage.astro";
 import Kicker from "../../components/Kicker.astro";
 import Rattelse from "../../components/Rattelse.astro";
@@ -63,6 +64,8 @@ const seo = svarSeoMetadata(entry.id, { title: data.title, description: swedishQ
 // Frontmatter never passes through smartypants; see swedishQuotes.
 const faq = (data.faq ?? []).map(({ q, a }) => ({ q: swedishQuotes(q), a: swedishQuotes(a) }));
 const { Content, headings } = await render(entry);
+// The newer answers cite in notes, set in the margin where there is one (Noter.astro).
+const hasNotes = /^\[\^[^\]]+\]:/m.test(entry.body ?? "");
 const recites = entry.rendered?.html.includes('class="qv-arabic"');
 const url = `${SITE_URL}/svar/${entry.id}/`;
 const sourceItems = (data.sources ?? []).map((s) => ({
@@ -148,7 +151,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	preloadFonts={["body", "sans", "display", ...(recites ? [{ face: "arabic" as const, low: true }] : [])]}
 >
 	<div class="reading-shell">
-	<main id="main" class="svar-page reading">
+	<main id="main" class:list={["svar-page reading", { "reading--notes": hasNotes }]}>
 		<article>
 			<header class="svar-header">
 				{/* The section this answer belongs to, in the same register the essay
@@ -214,6 +217,8 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 					<DefinitionList items={faq} />
 				</ArticleSection>
 			)}
+
+			{hasNotes && <Noter />}
 
 			{data.sources && data.sources.length > 0 && (
 				<ArticleSection class="svar-sources" id="svar-kallor" title="Källor och fördjupning">

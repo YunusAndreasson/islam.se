@@ -71,9 +71,8 @@ if (svarExpected > 0 && svarBuilt !== svarExpected) {
 // its apparatus to the wrong column, and a page with the projection but no class
 // carries every footnote twice.
 //
-// Essays and fördjupning project; /svar/ does not, and cannot — its 64 pages have no
-// footnotes at all (they cite through a `sources:` array), so a hit there means the
-// gate has started matching a corpus it was never meant to.
+// Essays and fördjupning project throughout. Of the answers only the newer ones carry
+// notes, so that count is taken from the source files.
 const sidenotePages = (section) => {
 	const dir = join(DIST, section);
 	if (!existsSync(dir)) return null;
@@ -86,12 +85,16 @@ const sidenotePages = (section) => {
 		.map((e) => e.name);
 };
 
-const leaked = sidenotePages("svar") ?? [];
-if (leaked.length > 0) {
+const answersWithNotes = existsSync(SVAR_SRC)
+	? readdirSync(SVAR_SRC).filter(
+			(f) => f.endsWith(".md") && /^\[\^[^\]]+\]:/m.test(readFileSync(join(SVAR_SRC, f), "utf8")),
+		).length
+	: 0;
+const answersProjected = sidenotePages("svar") ?? [];
+if (answersProjected.length !== answersWithNotes) {
 	failures.push(
-		`sidenotes leaked into dist/svar: ${leaked.slice(0, 5).join(", ")}` +
-			`${leaked.length > 5 ? ` (+${leaked.length - 5} more)` : ""}.\n` +
-			"    The path gate in src/plugins/rehype-sidenotes.ts is matching a corpus that has no footnotes.",
+		`${answersProjected.length} svar pages have margin notes, expected ${answersWithNotes} (the answers with footnotes).\n` +
+			"    See NOTE_PATHS in src/plugins/rehype-sidenotes.ts.",
 	);
 }
 
