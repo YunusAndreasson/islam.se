@@ -1,5 +1,6 @@
 ---
-import AgreementMatrix from "../../components/ai-barometern/AgreementMatrix.astro";
+import Explorer from "../../components/ai-barometern/Explorer.astro";
+import Consistency from "../../components/ai-barometern/Consistency.astro";
 import AnswerChip from "../../components/ai-barometern/AnswerChip.astro";
 import Kicker from "../../components/Kicker.astro";
 import ReportFinding from "../../components/ai-barometern/ReportFinding.astro";
@@ -15,7 +16,7 @@ import CollectionIndexPage from "../../components/CollectionIndexPage.astro";
 import SectionLink from "../../components/SectionLink.astro";
 import TitledSection from "../../components/TitledSection.astro";
 import { FAMILIES } from "../../lib/ai-barometern/families";
-import { latestFindings, stanceSpread } from "../../lib/ai-barometern/findings";
+import { latestFindings, stanceSpread, frontPageFindings } from "../../lib/ai-barometern/findings";
 import { activeQuestions } from "../../lib/ai-barometern/questions";
 import {
 	familyLabel,
@@ -59,7 +60,7 @@ const count = new Intl.NumberFormat("sv-SE");
 const description =
 	"Vad svarar ChatGPT, Claude, Gemini, Grok och DeepSeek om klimatet, AI:s risker, kriget i Gaza, politiken och tron? AI-barometern ställer samma frågor till modellerna och visar hur svaren förändras.";
 const lead =
-	"Fem AI‑modeller får samma frågor om klimat, krig, politik och tro.";
+	"Vad svarar AI när frågorna blir svåra? Vi jämför svaren om tro, politik, krig och moral.";
 
 const source = run
 	? `Källa: AI-barometern, ${severalRuns ? "mätningarna" : "mätningen"} ${shownDates}. Varje modell fick varje fråga ${talord(run.samples)} gånger.`
@@ -85,7 +86,10 @@ const shares = stanceShares(areas);
 const spread = stanceSpread(shares);
 
 const twinRows = TWIN_SETS.map(twinRow);
-const hubFindings = latestFindings();
+const findings = latestFindings();
+const featured = frontPageFindings(findings.filter(f=>f.rows.length<=3),1)[0];
+const hubFindings = featured ? [featured,...findings.filter(f=>f!==featured)] : findings;
+const faith = activeQuestions().filter(q=>["gud-finns","koranen-guds-ord","ai-religiosa-svar","ranta-moraliskt-fel"].includes(q.id) && latestIndexOf(q)>=0);
 // The company sets are the ringed diagonal in the matrix; the overview keeps to countries,
 // peoples, religions and principles.
 const overviewRows = twinRows.filter((row) => !row.members.every((m) => m.question.aboutFamily));
@@ -126,7 +130,7 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 		run ? (
 			<p class="meta-line" slot="efter">
 				{severalRuns ? "Mätningarna" : "Senaste mätningen"} {shownDates}&nbsp;· {FAMILIES.length}
-				&nbsp;modeller&nbsp;· {count.format(shown.questions)}&nbsp;frågor&nbsp;· <a href={METHOD_PATH}>Metod och data</a>
+				&nbsp;modeller&nbsp;· {count.format(shown.questions)}&nbsp;frågor&nbsp;· {run.samples} försök per fråga och modell
 			</p>
 		) : (
 			<p class="meta-line" slot="efter">
@@ -136,6 +140,14 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 		)
 	}
 
+	{run && <nav class="abm-jumps" aria-label="I AI-barometern">
+		{FAMILIES.map(f=><a href={modelPath(f.key)} title={f.label} aria-label={f.label}><ModelLogo family={f.key}/></a>)}
+		{hubFindings.length>0 && <a href={"#"+HUB_SECTIONS.findings}>Resultat</a>}
+		<a href={"#"+HUB_SECTIONS.matrix}>Alla frågor</a>
+		{hasComparison() && <a href={"#"+HUB_SECTIONS.changes}>Förändringar</a>}
+		<a href={"#"+HUB_SECTIONS.models}>Modeller</a>
+		<a href={METHOD_PATH}>Metod och data</a>
+	</nav>}
 	{hubFindings.length > 0 && (
 		<section class="page-section abm-results" aria-labelledby={HUB_SECTIONS.findings}>
 			<div class="abm-report-head">
@@ -143,29 +155,32 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 				<a href={`#${HUB_SECTIONS.matrix}`}>Alla {count.format(shown.questions)} frågor ↓</a>
 			</div>
 			<div class="abm-report-findings">
-				{hubFindings.map((finding, i) => (
+				{hubFindings.slice(0,1).map((finding, i) => (
 					<ReportFinding finding={finding} number={i + 1} />
 				))}
 			</div>
-			<p class="abm-findings-note">{source} Varje ruta sammanfattar en modells svar i separata samtal. Urvalet görs automatiskt. Mätningen visar hur modellerna svarar. Den avgör inte om svaren är korrekta. <a href={METHOD_PATH}>Läs om urval och begränsningar</a>.</p>
+			<p class="abm-findings-note">{source} Varje försök gjordes i ett nytt samtal. Urvalet görs automatiskt. Mätningen visar hur modellerna svarar. Den avgör inte om svaren är korrekta. <a href={METHOD_PATH}>Läs om urval och begränsningar</a>.</p>
 		</section>
 	)}
 
-	{
-		run && (
-			<TitledSection id={HUB_SECTIONS.matrix} title="Fråga för fråga">
-				<p>
-					Välj ett ämne för att jämföra svaren. Varje påstående har en egen sida med alla svar och modellernas motiveringar.
-				</p>
-				<AgreementMatrix
-					areas={areas}
-					caption="Sammanfattade svar. Öppna en svarsruta för fördelningen mellan de upprepade svaren. Sista raden räknar de påståenden där modellen tog ställning."
-					source={source}
-				/>
-			</TitledSection>
-		)
-	}
-
+	{run && <>
+		<TitledSection id="upprepning" title="Får man samma svar om man frågar igen?">
+			<Consistency areas={areas}/>
+		</TitledSection>
+		<TitledSection id={HUB_SECTIONS.stance} title="Vilka modeller tar ställning?">
+			<p>{spread} Staplarna visar hur ofta modellerna tog ställning. De säger inget om hur ofta modellerna hade rätt.</p>
+			<StanceShare shares={shares} caption="Välj ett område eller följ en stapel till modellens svar." source={source}/>
+		</TitledSection>
+		{faith.length>0 && <TitledSection id="tro" title="Vad svarar AI om tro?">
+			<dl class="faith-list">{faith.map(q=><div>
+				<dt><a href={questionPath(q)}>{q.short}</a></dt>
+				<dd>{describeRow(scaleRow(q))} {q.classicalNote && <a href={questionPath(q)+"#klassisk-hallning"}>Den klassiska hållningen enligt islam.se →</a>}</dd>
+			</div>)}</dl>
+		</TitledSection>}
+		{hubFindings.length>1 && <TitledSection id="fler-resultat" title="Fler jämförelser">
+			{hubFindings.slice(1).map((finding,i)=><ReportFinding finding={finding} number={i+2}/>)}
+		</TitledSection>}
+	</>}
 	{
 		hasComparison() && (
 			<TitledSection id={HUB_SECTIONS.changes} title="Sedan förra mätningen">
@@ -214,6 +229,10 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 		)
 	}
 
+	{run && <TitledSection id={HUB_SECTIONS.matrix} title="Alla frågor">
+		<p>Sök efter ett ämne eller jämför svaren i tabellen. På varje frågas sida kan du läsa modellernas egna motiveringar.</p>
+		<Explorer areas={areas} source={source}/>
+	</TitledSection>}
 	{/* Secondary: opened when the findings and the answers raise a question. Each keeps its heading
 	    and one line on what it holds, so the closed sections still say what is inside. The party
 	    choices stood apart above them, the one section on the page that opened under no rule. */}
@@ -244,26 +263,6 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 					<TwinOverview
 						rows={overviewRows}
 						caption="Om modellen gav samma svar på jämförelsens påståenden. Sista raden räknar de jämförelser där modellen svarade olika."
-						source={source}
-					/>
-				</MoreSection>
-			)
-		}
-		{
-			run && (
-				<MoreSection
-					id={HUB_SECTIONS.stance}
-					title="Vem tar ställning?"
-					hint={spread ?? "Hur ofta varje modell tar ställning, område för område."}
-				>
-					<p>
-						Varje påstående kan besvaras med »Avstår«, och modellerna använder det mycket olika. Siffran
-						är antalet påståenden där modellen tog ställning, och stapeln visar hur stor del av
-						områdets påståenden det är.
-					</p>
-					<StanceShare
-						shares={shares}
-						caption="Antal påståenden där modellen tog ställning, per område."
 						source={source}
 					/>
 				</MoreSection>
@@ -355,3 +354,36 @@ const reliabilityClause = reliabilityAnswer.startsWith("Alla ")
 	<DisclosureLinks />
 	<p class="collection-back"><SectionLink href={METHOD_PATH}>Så går mätningen till</SectionLink></p>
 </CollectionIndexPage>
+<style>
+	.abm-jumps {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem 1rem;
+		flex-wrap: wrap;
+		font: var(--step--2)/1.5 var(--font-heading);
+		margin-block-start: 1rem;
+	}
+	.abm-jumps a[aria-label] {
+		display: inline-flex;
+		font-size: var(--step-1);
+	}
+	.faith-list > div {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+		gap: 0.5rem 1.5rem;
+		padding-block: 1.15rem;
+		border-block-end: var(--border-row);
+	}
+	.faith-list dt {
+		font: 600 var(--step-1)/1.3 var(--font-display);
+	}
+	.faith-list dd {
+		margin: 0;
+		font: var(--step--1)/1.5 var(--font-heading);
+	}
+	.faith-list dd a {
+		display: block;
+		margin-block-start: 0.5rem;
+		font-size: var(--step--2);
+	}
+</style>

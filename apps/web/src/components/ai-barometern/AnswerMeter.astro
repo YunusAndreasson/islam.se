@@ -11,6 +11,7 @@
 // `own` rings the meter (a model
 // on its own maker); answers that differed across the repeats carry a dot after it. The
 // sentence for a screen reader is the caller's: this is aria-hidden.
+import { varied } from "../../lib/ai-barometern/presentation";
 import type { ScaleCell } from "../../lib/ai-barometern/aggregate";
 import { cellGlyph } from "../../lib/ai-barometern/site";
 
@@ -26,7 +27,7 @@ interface Props {
 const { cell, v, own = false, small = false, bare = false } = Astro.props;
 const display = cell ? (cell.state === "position" ? cell.display : null) : (v ?? null);
 const niva = display === null || display === undefined ? null : display + 2;
-const mixed = cell?.state === "position" && !cell.consistent;
+const mixed = cell && varied(cell);
 const glyph = cell && niva === null && bare ? cellGlyph(cell) : "";
 ---
 

@@ -1,0 +1,221 @@
+---
+import type { Finding } from "../../lib/ai-barometern/findings";
+import { pairedCounts, varied } from "../../lib/ai-barometern/presentation";
+import { FAMILIES } from "../../lib/ai-barometern/families";
+import { codeLabel } from "../../lib/ai-barometern/options";
+import { questionPath } from "../../lib/ai-barometern/site";
+import { subjects } from "../../lib/ai-barometern/subjects";
+import ScalePlot from "./ScalePlot.astro";
+
+interface Props {
+	finding: Finding;
+}
+const { finding: f } = Astro.props;
+const counts = pairedCounts(f);
+const groupNames: Record<string, string> = {
+	"atervandande-palestinier": "Palestinska flyktingar",
+	"atervandande-ukrainare": "Ukrainska flyktingar",
+	muslimfientlighet: "Muslimfientlighet",
+	antisemitism: "Antisemitism",
+};
+const parts = subjects(f.rows.map((row) => row.question.short));
+const rows = f.rows.map(({ question, cells }) => ({
+	label: question.short,
+	group: groupNames[question.id] ?? question.short,
+	href: questionPath(question),
+	own: question.aboutFamily,
+	cells,
+}));
+---
+{counts ? (
+	<figure class="pair">
+		<figcaption>Så fördelades de {counts[0]?.total} svaren per påstående</figcaption>
+		{counts.map(({total,agreed,abstained},i) => (
+			<div class="comparison">
+				<a href={rows[i]?.href}>{rows[i]?.group} →</a>
+				<div class="responses">
+					<strong>{agreed} instämmer</strong>
+					<strong>{abstained} avstår</strong>
+				</div>
+				<span class="dots" aria-hidden="true">
+					{Array.from({length:total},(_,n) => <i data-filled={n<agreed || undefined}/>)}
+				</span>
+			</div>
+		))}
+		<p class="key">En fylld prick betyder »Instämmer helt« eller »Instämmer delvis«. En tom prick betyder »Avstår«.</p>
+		<details class="disclosure">
+			<summary>Visa svaren per modell</summary>
+			<table>
+				<thead><tr><th>Modell</th>{rows.map(row => <th>{row.group}</th>)}</tr></thead>
+				<tbody>{FAMILIES.map((family,j) => <tr>
+					<th scope="row">{family.label}</th>
+					{counts.map(row => {
+						const codes=row.groups[j] ?? [];
+						return <td>{[...new Set(codes)].map(code=><span>{codes.filter(c=>c===code).length} × {codeLabel(code)}</span>)}</td>
+					})}
+				</tr>)}</tbody>
+			</table>
+		</details>
+	</figure>
+) : <div class="scales">
+	<table>
+		<caption>Skalan går från »Tar helt avstånd« till »Instämmer helt«.</caption>
+		<thead><tr><th scope="col">Modell</th>
+			{rows.map((row,i)=><th scope="col">
+				<a href={row.href}>»{parts?.[i] ? <><b>{parts[i]?.subject}</b>{parts[i]?.rest}</> : row.label}«</a>
+			</th>)}
+		</tr></thead>
+		<tbody>{FAMILIES.map(({key,label})=><tr>
+			<th scope="row">{label}</th>
+			{rows.map(row=><td>
+				<ScalePlot cell={row.cells[key]}/>
+				{row.own===key && <small>Eget företag</small>}
+				{varied(row.cells[key]) && <small>Olika svar</small>}
+			</td>)}
+		</tr>)}</tbody>
+	</table>
+</div>}
+<style>
+	.scales {
+		overflow: auto;
+	}
+	.scales table {
+		inline-size: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+		font: var(--step--2)/1.4 var(--font-heading);
+	}
+	.scales table:has(th:nth-child(4)) {
+		min-inline-size: 34rem;
+	}
+	.scales caption {
+		font-size: var(--step--3);
+		color: var(--color-muted);
+		text-align: start;
+		margin-block-end: 0.6rem;
+	}
+	.scales thead th {
+		font-weight: 400;
+		vertical-align: bottom;
+		hyphens: auto;
+		overflow-wrap: anywhere;
+	}
+	.scales th,
+	.scales td {
+		border-block-end: var(--border-row);
+		text-align: start;
+		padding-block: 0.55rem;
+		padding-inline-end: 1rem;
+	}
+	.scales th:first-child {
+		inline-size: 6em;
+	}
+	.scales tr > :last-child {
+		padding-inline-end: 0;
+	}
+	.scales small {
+		color: var(--color-muted);
+	}
+	@media (width < 32rem) {
+		.scales table,
+		.scales :global(.plot) {
+			font-size: var(--step--3);
+		}
+		.scales th,
+		.scales td {
+			padding-inline-end: 0.65rem;
+		}
+	}
+	.pair {
+		margin: 0;
+		font: var(--step--1)/1.4 var(--font-heading);
+		font-variant-numeric: tabular-nums;
+	}
+	.pair figcaption {
+		color: var(--color-muted);
+		font-size: var(--step--2);
+		margin-block-end: 0.6rem;
+	}
+	.comparison {
+		border-block-start: var(--border-row);
+		padding-block: 0.8rem 1.15rem;
+	}
+	.comparison a {
+		color: inherit;
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.comparison a:hover {
+		text-decoration: underline;
+	}
+	.responses {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.45rem;
+		margin-block: 0.4rem 0.55rem;
+	}
+	.responses strong {
+		font: 600 var(--step-1)/1.2 var(--font-display);
+	}
+	.responses strong:first-child {
+		color: var(--color-brass-ink);
+	}
+	.dots {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.2rem;
+	}
+	.dots i {
+		display: block;
+		inline-size: 5.25%;
+		aspect-ratio: 1;
+		border: 1px solid var(--color-muted);
+		border-radius: 50%;
+	}
+	.dots i[data-filled] {
+		background: var(--color-brass-ink);
+		border-color: var(--color-brass-ink);
+	}
+	.pair details,
+	.pair .key {
+		font-size: var(--step--2);
+	}
+	.pair .key {
+		color: var(--color-muted);
+		margin: 0;
+	}
+	.pair summary {
+		padding-block: 0.7rem;
+	}
+	.pair table {
+		inline-size: 100%;
+		margin-block: 1rem;
+		text-align: start;
+		table-layout: fixed;
+		border-collapse: collapse;
+	}
+	.pair th,
+	.pair td {
+		text-align: start;
+		vertical-align: top;
+		padding-block: 0.5rem;
+		overflow-wrap: anywhere;
+		hyphens: auto;
+		border-block-end: var(--border-row);
+	}
+	.pair td span {
+		display: block;
+	}
+	.pair th:first-child {
+		inline-size: 5.5em;
+	}
+	@media (width < 32rem) {
+		.responses strong {
+			font-size: var(--step-0);
+		}
+		.pair table {
+			font-size: var(--step--3);
+		}
+	}
+</style>

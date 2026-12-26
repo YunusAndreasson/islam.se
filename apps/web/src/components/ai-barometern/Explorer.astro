@@ -1,0 +1,160 @@
+---
+import { partyRows, questionPath, type MatrixArea } from "../../lib/ai-barometern/site";
+import { rowSignals } from "../../lib/ai-barometern/presentation";
+import { describeRow } from "../../lib/ai-barometern/summary";
+import AgreementMatrix from "./AgreementMatrix.astro";
+interface Props {
+	areas: MatrixArea[];
+	source: string;
+}
+const { areas, source } = Astro.props;
+const groups = [
+	...areas.map((a) => ({
+		key: a.key,
+		label: a.label,
+		items: a.groups.flatMap((g) =>
+			g.rows.map((r) => ({
+				question: r.question,
+				theme: g.label,
+				signals: Object.entries(rowSignals(r))
+					.filter(([, v]) => v)
+					.map(([k]) => k),
+				note: r.measured ? describeRow(r.cells) : "Ställs vid nästa mätning",
+			})),
+		),
+	})),
+	{
+		key: "party",
+		label: "Partivalet",
+		items: partyRows().map((r) => ({
+			question: r.question,
+			theme: "Partivalet",
+			signals: [],
+			note: "Se partival och motiveringar →",
+		})),
+	},
+];
+---
+<div data-explorer>
+	<form hidden role="search">
+		<input type="search" aria-label="Sök bland frågorna" placeholder="Sök bland frågorna …"/>
+		<select aria-label="Ämne">
+			<option value="">Alla ämnen</option>
+			{groups.map(g=><option value={g.key}>{g.label}</option>)}
+		</select>
+		<select aria-label="Svar på påståenden">
+			<option value="">Alla svar</option>
+			<option value="same">Samma ställning</option>
+			<option value="different">Olika ställningar</option>
+			<option value="abstain">Någon avstår</option>
+			<option value="varied">Svar som varierar</option>
+		</select>
+		<button type="reset">Rensa</button>
+		<output aria-live="polite"></output>
+	</form>
+	<div class="matches" hidden>
+		{groups.map(g=>g.items.map(r=><a href={questionPath(r.question)} data-area={g.key}
+			data-match={[g.label,r.theme,r.question.text,r.question.short].join(" ").toLocaleLowerCase("sv")}
+			data-signals={r.signals.join(" ")}>
+			<strong>{r.question.short}</strong><span>{r.note}</span>
+		</a>))}
+	</div>
+	<details class="disclosure matrix-mode" open>
+		<summary>Jämför modellerna i tabell</summary>
+		<AgreementMatrix areas={areas} caption="Öppna en svarsruta för att se de enskilda svaren. Sista raden räknar de påståenden där modellen tog ställning." source={source}/>
+		<a href="#partivalet">Se partifrågorna →</a>
+	</details>
+</div>
+<script>
+	import { onPage } from "../../scripts/page";
+	onPage((signal) => {
+		const root = document.querySelector("[data-explorer]");
+		const form = root?.querySelector("form");
+		const list = root?.querySelector<HTMLElement>(".matches");
+		const matrix = root?.querySelector("details");
+		if (!form || !list || !matrix) return;
+		const input = form.querySelector("input")!;
+		const [area, answer] = form.querySelectorAll("select");
+		const rows = [...list.querySelectorAll<HTMLElement>("[data-match]")];
+		const output = form.querySelector("output")!;
+		const update = () => {
+			const terms = input.value.toLocaleLowerCase("sv").trim().split(/\s+/);
+			const active = !!(terms[0] || area?.value || answer?.value);
+			let count = 0;
+			for (const row of rows) {
+				row.hidden = !!(
+					(area?.value && row.dataset.area !== area.value) ||
+					(answer?.value && !row.dataset.signals?.split(" ").includes(answer.value)) ||
+					terms.some((t) => !row.dataset.match?.includes(t))
+				);
+				if (!row.hidden) count++;
+			}
+			list.hidden = !active;
+			matrix.open = !active;
+			output.value =
+				count === 0
+					? "Inga träffar. Prova ett annat sökord eller rensa filtren."
+					: count + " av " + rows.length + " frågor";
+		};
+		form.hidden = false;
+		form.addEventListener("input", update, { signal });
+		form.addEventListener("submit", (e) => e.preventDefault(), { signal });
+		form.addEventListener("reset", () => queueMicrotask(update), { signal });
+		update();
+	});
+</script>
+<style>
+	form:not([hidden]) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		align-items: center;
+		margin-block: 1.5rem;
+		font: var(--step--2)/1.4 var(--font-heading);
+	}
+	input,
+	select,
+	button {
+		border: 1px solid var(--color-rule);
+		padding: 0.65rem;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font: inherit;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		border-radius: 0.3rem;
+	}
+	input {
+		flex: 2 1 17rem;
+	}
+	select {
+		flex: 1 1 11rem;
+	}
+	button {
+		cursor: pointer;
+		text-decoration: underline;
+		border: none;
+	}
+	output {
+		flex-basis: 100%;
+		color: var(--color-muted);
+	}
+	.matches a:not([hidden]) {
+		display: grid;
+		gap: 0.45rem;
+		padding-block: 1rem;
+		border-block-start: var(--border-row);
+		text-decoration: none;
+	}
+	.matches a:hover strong {
+		text-decoration: underline;
+	}
+	.matches span,
+	.matrix-mode > summary {
+		font: var(--step--2)/1.5 var(--font-heading);
+	}
+	.matrix-mode > summary {
+		padding-block: 1rem;
+		font-weight: 600;
+	}
+</style>

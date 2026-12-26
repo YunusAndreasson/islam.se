@@ -195,13 +195,14 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 		{
 			run && isScale && (
 				<PositionStrip
+					quotes={quotes.filter(q=>q.lead || q.rest.length).map(q=>q.family.key)}
 					rows={FAMILIES.map((family) => ({
 						family,
 						model: modelShortName(run.models[family.key].name),
 						cell: scaleCells[family.key],
 						own: question.aboutFamily === family.key,
 					}))}
-					caption="Varje punkt är ett svar. Antalen visar hur svaren fördelade sig mellan de upprepade försöken."
+					caption="Varje punkt visar ett svar på skalan. Svar utanför skalan redovisas med ord."
 					source={source}
 				/>
 			)
@@ -222,7 +223,7 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 				<TitledSection id="motiveringar" title="Modellernas motiveringar">
 					<ul class="abm-quotes">
 						{quotes.map((q) => (
-							<li class="abm-quote">
+							<li class="abm-quote" id={"svar-"+q.family.key}>
 								<p class="abm-quote-head">
 									<span class="abm-rowmodel">
 										<ModelLogo family={q.family.key} />
@@ -315,8 +316,7 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 					{isScale ? (
 						<>
 							<p>
-								Linjen förbinder modellens sammanfattade svar vid mättillfällena, med Instämmer helt överst och Tar helt
-								avstånd nederst.
+								{history.every(h=>h.points.length<=2) ? "Så svarade modellerna vid de två mätningarna. Vid ett modellbyte jämförs svar från olika modeller." : "Instämmer helt visas överst och Tar helt avstånd nederst. Linjen bryts vid modellbyte eller när ett svar saknar ställning."}
 							</p>
 							<TrendMultiples series={history} />
 						</>

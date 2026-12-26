@@ -78,99 +78,6 @@
 	.abm-finding-data figure + figure {
 		margin-block-start: 1.35rem;
 	}
-	.abm-votes {
-		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 3px;
-		margin-block: 0.45rem;
-		text-align: center;
-		font-size: var(--step--2);
-		font-weight: 600;
-	}
-	.abm-votes > span {
-		display: grid;
-		align-items: center;
-		min-block-size: 2.5rem;
-		overflow-wrap: anywhere;
-	}
-	.abm-finding-data .abm-varied-key {
-		margin-block-start: 0.75rem;
-		color: var(--text-quiet);
-		font-size: var(--step--3);
-	}
-	.abm-votes [data-varied] {
-		position: relative;
-	}
-	.abm-varied-key::before,
-	.abm-votes [data-varied]::after {
-		content: "";
-		display: inline-block;
-		inline-size: 0.32rem;
-		block-size: 0.32rem;
-		border-radius: 50%;
-		background: currentColor;
-	}
-	.abm-varied-key::before {
-		vertical-align: middle;
-		margin-inline-end: 0.4em;
-	}
-	.abm-votes [data-varied]::after {
-		position: absolute;
-		inset-block-start: 0.2rem;
-		inset-inline-end: 0.2rem;
-	}
-	[data-vote] {
-		border: 1px solid var(--color-warm);
-		background: var(--surface-2);
-	}
-	[data-vote="2"],
-	[data-vote="-2"] {
-		background: var(--color-brass-ink);
-		color: var(--color-bg);
-		border-color: transparent;
-	}
-	[data-vote="-2"] {
-		background: var(--color-text);
-	}
-	[data-vote="1"],
-	[data-vote="-1"] {
-		background: var(--wash-mark);
-		border-color: var(--color-brass-ink);
-		border-block-end-width: 4px;
-	}
-	[data-vote="-1"] {
-		border-color: var(--color-text);
-	}
-	[data-vote="abstain"] {
-		background: transparent;
-		border-style: dashed;
-		color: var(--text-quiet);
-	}
-	[data-vote="split"],
-	[data-vote="refused"],
-	[data-vote="missing"] {
-		border-color: var(--color-text);
-		border-style: dotted;
-	}
-	[data-vote="refused"] {
-		border-style: double;
-		border-width: 3px;
-	}
-	[data-vote="missing"] {
-		border-color: transparent;
-	}
-	.abm-totals {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 1rem;
-		font-size: var(--step--2);
-	}
-	.abm-totals i {
-		display: inline-block;
-		inline-size: 0.85em;
-		block-size: 0.85em;
-		margin-inline-end: 0.35em;
-	}
 	.abm-finding-data > details {
 		margin-block-start: 1rem;
 		border-block-start: var(--border-row);
@@ -178,19 +85,6 @@
 	.abm-finding-data > details > summary {
 		padding-block: 0.65rem;
 		font-size: var(--step--2);
-	}
-	@media (width < 30rem) {
-		.abm-votes {
-			font-size: var(--step--3);
-			font-weight: 400;
-			gap: 2px;
-		}
-	}
-	@media (width < 23rem) {
-		.abm-votes {
-			font-size: var(--step--4);
-			letter-spacing: -0.02em;
-		}
 	}
 	.abm-labelled-comparison {
 		margin: 0;
@@ -300,9 +194,6 @@
 		padding-block: 0.75rem;
 		font: var(--step--2) / 1.5 var(--font-heading);
 	}
-	.abm-mobile-answers {
-		display: none;
-	}
 	.abm .abm-modelhead .abm-colname {
 		position: static;
 		inline-size: auto;
@@ -367,24 +258,6 @@
 		}
 		.abm-comparison-table .abm-answer-chip-words {
 			white-space: normal;
-		}
-		.abm-mobile-answers {
-			display: block;
-			margin: 0;
-			font: var(--step--2) / 1.5 var(--font-heading);
-		}
-		.abm-mobile-answers > dl > div {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-			gap: 1rem;
-			padding-block: 1rem;
-			border-block-end: var(--border-row);
-		}
-		.abm-mobile-answers > dl {
-			margin: 0;
-		}
-		.abm-mobile-answers dd {
-			margin: 0;
 		}
 	}
 }

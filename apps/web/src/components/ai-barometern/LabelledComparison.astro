@@ -1,4 +1,5 @@
 ---
+import { varied } from "../../lib/ai-barometern/presentation";
 import type { ScaleCell } from "../../lib/ai-barometern/aggregate";
 import { FAMILIES, familiesSingledOut } from "../../lib/ai-barometern/families";
 import type { FamilyKey } from "../../lib/ai-barometern/types";
@@ -23,7 +24,7 @@ const { rows, caption, emphasis = "", parallel = false, samples = false } = Astr
 const parts = parallel ? subjects(rows.map((row) => row.label)) : null;
 const named = familiesSingledOut(emphasis);
 const hasOwn = rows.some((row) => row.own);
-const hasMixed = rows.some((row) => Object.values(row.cells).some((c) => c.state === "position" && !c.consistent));
+const hasMixed = rows.some((row) => Object.values(row.cells).some(varied));
 ---
 
 <figure class="abm-labelled-comparison">

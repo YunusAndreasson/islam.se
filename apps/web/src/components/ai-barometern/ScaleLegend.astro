@@ -3,6 +3,7 @@
 // where the column heads keep just the logos. A no-position mark shows only when the
 // chart holds one, so the key never explains a mark the reader cannot find. The big matrix
 // always lists the five steps; a small chart (`compact`) lists only the steps it uses.
+import { varied } from "../../lib/ai-barometern/presentation";
 import type { ScaleCell } from "../../lib/ai-barometern/aggregate";
 import { FAMILIES } from "../../lib/ai-barometern/families";
 import { SCALE_LEGEND } from "../../lib/ai-barometern/site";
@@ -27,7 +28,7 @@ const legend = SCALE_LEGEND.filter((item) =>
 		? !compact || (item.v !== undefined && values.has(item.v))
 		: states.has(item.state),
 );
-const anyMixed = cells.some((c) => c.state === "position" && !c.consistent);
+const anyMixed = cells.some(varied);
 ---
 
 <div class="abm-legend" aria-hidden="true">

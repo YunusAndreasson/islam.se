@@ -1,625 +1,123 @@
 ---
-// AI-BAROMETERN ON THE FRONT PAGE — what the measurement is, and three things it found, DRAWN.
-//
-// Its forms so far. One finding as the hub's chip matrix: a reader who had never heard of
-// the barometer met a grid of »+ A + A +« pills with a key under them ("looked broken",
-// "scattered", 2026-09-25). Then an introduction beside three findings as sentences: correct,
-// and a block of prose about a measurement that never showed one ("maybe we could make a
-// better job of presenting the AI barometer", user review 2026-10-10). A measurement is
-// read off a table. So a finding is drawn as what it is: the statements side by side, the
-// five models under each other, every answer as a meter of four with its word beside it.
-//
-// THE TABLE EXPLAINS ITSELF, or it is the wrong table (2026-10-10). A sentence stood over
-// it saying what it showed (»Alla fem modellerna instämmer i lägre grad eller avstår när
-// …«): "no need to explain the graph … if the graph needs an explanation, then the graph
-// should be improved and made clearer" (user review). Three things do the sentence's work:
-//   - the column heads are set as what they are, statements put to a model: in »…«, under
-//     the label »Påstående«, and where two statements differ by one subject that subject
-//     is in bold, so »the same sentence about two peoples« is seen, not told;
-//   - an answer is a meter: four blocks for »instämmer helt«, three for »delvis«, down to
-//     none for »tar helt avstånd«, and no meter at all where a model took no position. A
-//     column is read by its lengths before a word of it is read, and the word beside
-//     each meter is its key;
-//   - the sentence itself is kept for a reader who cannot see the table, as its caption.
-//
-// THREE FINDINGS, ONE AT A TIME, behind the tabs the essays by ämne have (layout.css,
-// .home-tabs; scripts/home-tabs.ts). The first version drew the strongest and set the other
-// two under it as sentences ("now we only show one question, could we do some smart tab
-// bar to show at least 3?", user review the same evening). The tab is the finding's title;
-// its panel is the sentence and the table. The panels lie in one cell, the unchosen ones
-// invisible rather than removed, so the room is as tall as its tallest finding and nothing
-// below it moves when a tab is chosen. Without the script the first finding stands open and
-// each tab is the link to its comparison on the hub.
-//
-// The grammar is the page's: the movement's own words in the first third (kicker, what is
-// asked of whom and how often, the way on, the series' drawing under them, as in Grunden),
-// the figure across the other two thirds (as Tänkare has on /essaer/).
-//
-// Never hand-picked: frontPageFindings() takes the widest non-classical findings from the
-// same list the hub leads with, so they change with each run and drop out on their own the
-// day their pattern stops holding. Only findings of two or three statements: a set of five
-// (each model on each company) is the hub's to draw, in the width it has there.
-//
-// Placement: the first of the page's two tinted rooms, between the essays and »Vad är
-// islam?« (index.astro; DESIGN.md, »The Startpage«).
-//
-// Styles: ai-barometern-chips.css for the scale colours (.abm) and the logos' .abm-logo, and
-// nothing else from the section. index.html inlines every stylesheet it imports, and the
-// section's own sheet is 34 KB of rules this block never uses.
-import type { ScaleCell } from "../../lib/ai-barometern/aggregate";
-import { FAMILIES } from "../../lib/ai-barometern/families";
 import { frontPageFindings, latestFindings } from "../../lib/ai-barometern/findings";
-import {
-	BASE_PATH,
-	cellLabel,
-	questionPath,
-	shownData,
-	svDateList,
-} from "../../lib/ai-barometern/site";
+import { findingTitle } from "../../lib/ai-barometern/presentation";
+import { BASE_PATH, HUB_SECTIONS, shownData, svDateList } from "../../lib/ai-barometern/site";
+import { talord } from "../../lib/format";
 import { RITNINGAR } from "../../lib/ritningar";
 import HomeTabs from "../HomeTabs.astro";
 import Kicker from "../Kicker.astro";
 import Ritning from "../Ritning.astro";
 import SectionLink from "../SectionLink.astro";
-import { subjects } from "../../lib/ai-barometern/subjects";
-import AnswerMeter from "./AnswerMeter.astro";
-import ModelLogo from "./ModelLogo.astro";
-import "../../styles/ai-barometern-chips.css";
+import FindingChart from "./FindingChart.astro";
 
-/** The most statements a finding may set side by side here. */
-const MAX_PASTAENDEN = 3;
 const cases = frontPageFindings(
-	latestFindings().filter((f) => f.rows.length <= MAX_PASTAENDEN),
+	latestFindings().filter((f) => f.rows.length <= 3),
 	3,
 );
 const shown = shownData();
-// Without this year's number, as every date line on the front page (formatDate).
-const when = `Ur ${shown.runs.length > 1 ? "mätningarna" : "mätningen"} ${svDateList(
-	shown.runs.map((r) => r.date),
-).replace(new RegExp(` ${new Date().getFullYear()}$`), "")}`;
-
-// The hub's own words for a cell (AnswerSummary.astro).
-const answer = (cell: ScaleCell) => (cell.state === "split" ? "Splittrade svar" : cellLabel(cell));
+const labels: Record<string, string> = {
+	"atervandande-palestinier": "Flyktingar",
+	muslimfientlighet: "Religionsfientlighet",
+	"uigurer-lager": "Xinjiang",
+};
 ---
-
-{
-	cases.length > 0 && (
-		<section class="barometer-rail abm home-movement" aria-labelledby="barometer-rail-rubrik">
-			<div class="barometer-rail-ram">
-				<div class="barometer-rail-opening">
-					<Kicker as="h2" id="barometer-rail-rubrik">
-						AI-barometern
-					</Kicker>
-					{/* What it is, first, in two short sentences. It opened on a question and took
-					    six lines to say this. No cadence: »varje månad« stood beside a date ten
-					    weeks old (2026-12-21); the date over the table says when. */}
-					<p class="barometer-rail-ingress home-ingress">
-						Vi ställer samma {shown.questions} frågor om klimat, krig, politik och tro till fem
-						AI-modeller. Svaren redovisas som de lämnades.
-					</p>
-					<p class="barometer-rail-fot">
-						<SectionLink href={BASE_PATH}>Se alla resultat</SectionLink>
-					</p>
-					<div class="barometer-rail-ritning">
-						<Ritning
-							{...RITNINGAR.barometernBred}
-							fyll
-							ankare="vanster"
-							hojd={[6, 11]}
-							bredd={[10, 17]}
-							sizes="(width >= 60rem) 17rem, (width >= 48rem) calc((100vw - 10rem) / 3), 10rem"
-						/>
-					</div>
-				</div>
-
-				<div class="barometer-rail-fynd" data-home-tabs>
-					<p class="barometer-rail-datum">{when}</p>
-					{cases.length > 1 ? (
-						<HomeTabs
-							class="barometer-rail-flikar"
-							aria-label="Välj jämförelse"
-							tabs={cases.map((f, i) => ({ id: `barometer-flik-${i + 1}`, href: f.href, label: f.lead }))}
-						/>
-					) : (
-						cases.map((f) => (
-							<h3 class="barometer-rail-rubrik">
-								<a href={f.href}>{f.lead}</a>
-							</h3>
-						))
-					)}
-					<div class="barometer-rail-paneler">
-						{cases.map((f, i) => (
-							<div
-								class="barometer-rail-panel"
-								id={`barometer-panel-${i + 1}`}
-								data-tab-panel={cases.length > 1 ? "" : undefined}
-								hidden={i !== 0}
-								data-keeps-place
-							>
-								<table class:list={["barometer-svar", f.rows.length === 2 && "barometer-svar--par"]}>
-									<caption class="sr-only">
-										{f.lead}. {f.text}
-									</caption>
-									<colgroup>
-										<col class="barometer-svar-modell" />
-										{f.rows.map((_, n) => (
-											<col class:list={[n === f.rows.length - 1 && "barometer-svar-sista"]} />
-										))}
-									</colgroup>
-									<thead>
-										<tr>
-											<th scope="col" class="barometer-svar-etikett">
-												Påstående<span class="sr-only"> och modell</span>
-											</th>
-											{(() => {
-												const delar = f.kind === "parallel" ? subjects(f.rows.map((r) => r.question.short)) : null;
-												return f.rows.map((row, n) => (
-													<th scope="col">
-														<a href={questionPath(row.question)}>
-															»{delar?.[n] ? (
-																<>
-																	<strong>{delar[n]?.subject}</strong>
-																	{delar[n]?.rest}
-																</>
-															) : (
-																row.question.short
-															)}«
-														</a>
-													</th>
-												));
-											})()}
-										</tr>
-									</thead>
-									<tbody>
-										{FAMILIES.map((family) => (
-											<tr>
-												<th scope="row">
-													<span class="barometer-svar-namn">
-														<ModelLogo family={family.key} />
-														{family.label}
-													</span>
-												</th>
-												{f.rows.map((row) => {
-													const cell = row.cells[family.key];
-													return (
-														<td>
-															<span class="barometer-svar-cell" data-utan={cell.state !== "position" && cell.state !== "abstain" ? "" : undefined}>
-																<AnswerMeter cell={cell} />
-																{answer(cell)}
-															</span>
-														</td>
-													);
-												})}
-											</tr>
-										))}
-									</tbody>
-								</table>
-								{/* The key to the one mark the table does not spell out, and only where
-								    a finding carries it. */}
-								{f.rows.some((row) =>
-									FAMILIES.some((family) => {
-										const cell = row.cells[family.key];
-										return cell.state === "position" && !cell.consistent;
-									}),
-								) && (
-									<p class="barometer-rail-nyckel">
-										En prick betyder att modellens tre svar skilde sig åt.
-									</p>
-								)}
-							</div>
-						))}
-					</div>
-				</div>
+{cases.length > 0 && (
+	<section class="barometer-rail abm home-movement" aria-labelledby="barometer-rail-rubrik" data-home-tabs>
+		<div class="rail-top">
+			<Kicker as="h2" id="barometer-rail-rubrik">AI-barometern</Kicker>
+			<span>{svDateList(shown.runs.map(r=>r.date))}</span>
+		</div>
+		{cases.length>1 && <HomeTabs aria-label="Välj jämförelse" tabs={cases.map((f,i)=>({
+			id:"barometer-flik-"+i, href:f.href, label:labels[f.rows[0]?.question.id ?? ""] ?? f.lead
+		}))}/>}
+		{cases.map((f,i)=><div class="rail-body" id={"barometer-panel-"+i} data-tab-panel hidden={i!==0}>
+			<div class="intro">
+				<h3><a href={f.href}>{findingTitle(f)}</a></h3>
+				<p>Fem AI-modeller fick ta ställning {talord(shown.runs[0]?.samples ?? 3)} gånger var i separata samtal.</p>
+				<div class="drawing"><Ritning {...RITNINGAR.barometernBred} fyll ankare="vanster" hojd={[4,7]} bredd={[7,11]} sizes="11rem"/></div>
 			</div>
-		</section>
-	)
-}
-
+			<div class="visual">
+				<FindingChart finding={f}/>
+				<a class="more" href={BASE_PATH+"#svar-"+f.rows[0]?.question.id}>Läs modellernas motiveringar →</a>
+			</div>
+		</div>)}
+		<div class="foot"><SectionLink href={BASE_PATH+"#"+HUB_SECTIONS.matrix}>Utforska alla {shown.questions} frågor</SectionLink>
+		<a href={BASE_PATH}>Hela AI-barometern →</a></div>
+	</section>
+)}
 <style>
-	/* ONE COLUMN below 60rem: the opening, then the findings behind their tabs. */
-	.barometer-rail-ram {
+	.rail-top,
+	.foot {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+		font: var(--step--2)/1.5 var(--font-heading);
+	}
+	.rail-top span {
+		color: var(--color-muted);
+	}
+	.foot {
+		border-block-start: var(--border-row);
+		padding-block-start: 1rem;
+	}
+	.rail-body:not([hidden]) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--space-unit);
+		gap: 1.3rem;
+		padding-block: 1.5rem;
 	}
-
-	.barometer-rail-opening {
-		display: flex;
-		flex-direction: column;
-	}
-
-	/* The kicker's own bottom margin is the head's (layout.css); the words follow it. */
-	.barometer-rail-opening > :global(.home-kicker) {
-		order: -2;
-	}
-
-	/* The question the whole barometer asks, at body size: this is the paragraph that says
-	   what the room is, so it reads as prose, not as a caption. */
-	.barometer-rail-ingress {
-		max-inline-size: 34rem;
+	.intro h3 {
+		font: var(--weight-display) var(--step-3)/1.1 var(--font-headline);
+		text-wrap: balance;
 		margin: 0;
 	}
-
-	.barometer-rail-fot {
-		margin: var(--space-half) 0 0;
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
+	.intro h3 a {
+		color: inherit;
+		text-decoration: none;
 	}
-
-	/* On a phone the drawing stands above the words, under the kicker, in its own box
-	   (DESIGN.md, »The Drawings«, rule 2); from 48rem it fills the cell the layout gives it. */
-	.barometer-rail-ritning {
-		order: -1;
+	.intro h3 a:hover {
+		text-decoration: underline;
+	}
+	.intro p {
+		font-size: var(--step--1);
+		margin-block: 0.85rem 0;
+	}
+	.drawing {
 		position: relative;
-		/* The drawing's own height (Ritning's box below 48rem), held before the lazy
-		   picture arrives: without it the room grew 96px under a reader's thumb. */
-		min-block-size: 6rem;
-		margin-block-end: var(--space-half);
-	}
-
-	/* The date the answers are from, where the figure opens. As tall as the kicker beside
-	   it, so the two stand on one line. */
-	/* --space-control under it, and the tabs' own padding is the other half of the step:
-	   the first tab's words then stand on the introduction's first line. */
-	.barometer-rail-datum {
-		margin: 0 0 var(--space-control);
-		font-family: var(--font-heading);
-		font-size: var(--step--3);
-		line-height: calc(1.618 * var(--step--2));
-		color: var(--color-muted);
-	}
-
-	/* THE TABS: the three findings' titles on one line where they fit, each breaking
-	   inside its own tab where they do not. A step under the essays' tabs, as the room's
-	   apparatus is: at their size the three titles are 13px wider than the figure. */
-	.barometer-rail-flikar {
-		flex-wrap: nowrap;
-	}
-
-	.barometer-rail-flikar :global(.home-tab) {
-		flex: 0 1 auto;
-		min-inline-size: 0;
-		font-size: var(--step--2);
-		line-height: 1.3;
-		text-wrap: balance;
-	}
-
-	/* A lone finding has no tabs to stand behind, so its title is set as one. */
-	.barometer-rail-rubrik {
-		margin: 0;
-		font-size: var(--step-1);
-		font-weight: 600;
-		line-height: 1.2;
-		font-variant-ligatures: common-ligatures;
-		text-wrap: balance;
-	}
-
-	.barometer-rail-rubrik a {
-		color: var(--color-text);
-		text-decoration: none;
-	}
-
-	.barometer-rail-rubrik a:hover {
-		color: var(--color-accent);
-	}
-
-	/* The panels in one cell. An unchosen one is invisible, not removed: the cell is then
-	   as tall as the tallest finding, so choosing a tab moves nothing under the room.
-	   `visibility` also takes it out of the tab order and the accessibility tree, which
-	   is all `hidden` was doing. */
-	.barometer-rail-paneler {
-		display: grid;
-		margin-block-start: var(--space-group);
-	}
-
-	.barometer-rail-panel {
-		grid-area: 1 / 1;
-		min-inline-size: 0;
-	}
-
-	.barometer-rail-panel[hidden] {
-		display: block;
-		visibility: hidden;
-	}
-
-	/* THE TABLE. Two statements across, five models down, one rule under the heads and
-	   none between the rows: five rows of one line are held by their columns. The answers
-	   are the models' and are set in the sans, as reported material is on this page (the
-	   news bar). */
-	.barometer-svar {
-		inline-size: 100%;
-		margin-block-start: var(--space-group);
-		border-collapse: collapse;
-		table-layout: fixed;
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
-		line-height: 1.35;
-	}
-
-	.barometer-svar-modell {
-		inline-size: 5.25rem;
-	}
-
-	.barometer-svar :is(th, td) {
-		padding-block: 0.4rem;
-		padding-inline: 0 0.75rem;
-		text-align: start;
-		vertical-align: baseline;
-	}
-
-	.barometer-svar :is(th, td):last-child {
-		padding-inline-end: 0;
-	}
-
-	/* On the row, not on each cell: one rule, drawn once. */
-	.barometer-svar thead tr {
-		border-block-end: var(--border-rule);
-	}
-
-	/* A statement, as put to the models: in the regular weight, so the one subject that
-	   differs between two of them is the only bold thing in the row. */
-	.barometer-svar thead th {
-		padding-block: 0 0.6rem;
-		vertical-align: bottom;
-		font-weight: 400;
-		text-wrap: balance;
-	}
-
-	.barometer-svar thead strong {
-		font-weight: 600;
-	}
-
-	/* What the heads are, said once, in the meta voice: the row's own label. */
-	.barometer-svar .barometer-svar-etikett {
-		font-size: var(--step--3);
-		color: var(--color-muted);
-	}
-
-	/* Both statements break into the same two lines: in columns of unequal width one
-	   stood on two lines and the other on one, and the heads missed each other. */
-	.barometer-svar thead a {
-		display: block;
-		max-inline-size: 14rem;
-		color: var(--color-text);
-		text-decoration: none;
-	}
-
-	.barometer-svar thead a:hover {
-		color: var(--color-accent);
-	}
-
-	.barometer-svar tbody tr:first-child :is(th, td) {
-		padding-block-start: 0.8rem;
-	}
-
-	.barometer-svar tbody th {
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.barometer-svar-namn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-	}
-
-	/* No room for the marks beside five names and two answers on a phone, and the
-	   answers a step down: at the names' size »Instämmer delvis« broke onto two lines
-	   in half the rows and the table lost its rows. */
-	.barometer-svar-namn :global(.abm-logo) {
+		block-size: 6rem;
+		margin-block-start: 1rem;
 		display: none;
 	}
-
-	@media (width <= 30rem) {
-		.barometer-svar td {
-			font-size: var(--step--3);
-		}
-
-		.barometer-svar-cell {
-			gap: 0.4rem;
-		}
-
-		.barometer-svar-cell :global(.abm-meter) {
-			--abm-meter-block: 0.3rem;
-			--abm-meter-gap: 1px;
-		}
+	.more {
+		display: inline-block;
+		margin-block-start: 1rem;
+		font: var(--step--2)/1.5 var(--font-heading);
 	}
-
-	/* 0.75rem: the dot of a mixed answer hangs 6px off the meter's shoulder, and at
-	   0.6rem it touched the first letter of the word. */
-	.barometer-svar-cell {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.75rem;
-		color: var(--text-body);
+	.visual {
+		min-inline-size: 0;
 	}
-
-	/* After the base rule, which it lost to while it stood before it: the phone's
-	   tighter pair, so »Instämmer delvis« keeps one line. */
-	@media (width <= 30rem) {
-		.barometer-svar-cell {
-			gap: 0.4rem;
-		}
+	.barometer-rail :global(.home-tabs) {
+		display: flex;
+		flex-flow: row nowrap;
+		justify-content: start;
+		gap: 1.2rem;
+		overflow: auto;
 	}
-
-	.barometer-rail-nyckel {
-		margin: var(--space-half) 0 0;
-		font-family: var(--font-heading);
-		font-size: var(--step--3);
-		color: var(--color-muted);
+	.barometer-rail :global(.home-tab) {
+		white-space: nowrap;
+		flex: none;
+		font-size: var(--step--2);
 	}
-
-	/* Keep abstentions as legible as the answers they are compared with. */
-	.barometer-svar-cell[data-utan] {
-		color: var(--color-muted);
-	}
-
-	/* ON A PHONE: ONE FINDING, AND THE WAY ON UNDER IT (2026-12-18). The three tabs stood
-	   as three rows over the table, after the drawing, the introduction, the exit and
-	   the date: about 560px of a phone before the first answer, the page's one stretch of
-	   application controls (the joint review's first finding on the phone). The first
-	   finding's title is its heading now, the other two are on the barometer's own page,
-	   and the exit stands after the evidence it leads on from. The room is also only as
-	   tall as that one table: three stacked panels kept the tallest one's height. */
-	@media (width < 48rem) {
-		.barometer-rail-ram {
-			row-gap: 0;
+	@media (width >= 53rem) {
+		.rail-body:not([hidden]) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+			gap: 6%;
+			padding-block: 2rem;
 		}
-
-		.barometer-rail-opening {
-			display: contents;
-		}
-
-		.barometer-rail-ritning {
-			order: 1;
-		}
-
-		.barometer-rail-ingress {
-			order: 2;
-		}
-
-		.barometer-rail-fynd {
-			order: 3;
-			margin-block-start: var(--space-group);
-		}
-
-		.barometer-rail-fot {
-			order: 4;
-			margin-block-start: var(--space-group);
-		}
-
-		.barometer-rail-datum {
-			margin-block-end: 0;
-		}
-
-		.barometer-rail-flikar {
+		.drawing {
 			display: block;
-			padding: 0;
-			border: 0;
-		}
-
-		.barometer-rail-flikar :global(.home-tab) {
-			display: none;
-		}
-
-		.barometer-rail-flikar :global(.home-tab:first-child) {
-			display: block;
-			padding: 0;
-			border: 0;
-			font-family: var(--font-display);
-			font-size: var(--step-1);
-			font-weight: 600;
-			line-height: 1.2;
-			color: var(--color-text);
-		}
-
-		.barometer-rail-panel[hidden] {
-			display: none;
-		}
-
-		/* The heading is the table's own, one group-space over it: a tab's 44px touch
-		   height and the table's own margin had made that 60. */
-		.barometer-rail-flikar :global(.home-tab:first-child) {
-			min-block-size: 0;
-		}
-
-		.barometer-rail-paneler {
-			margin-block-start: var(--space-group);
-		}
-
-		.barometer-svar {
-			margin-block-start: 0;
-		}
-	}
-
-	@media (width > 30rem) {
-		.barometer-svar-modell {
-			inline-size: 7.5rem;
-		}
-
-		.barometer-svar-namn :global(.abm-logo) {
-			display: inline-grid;
-		}
-	}
-
-	@media (width >= 48rem) {
-		/* The words beside the drawing, which is as tall as they are (Grunden's tablet). */
-		.barometer-rail-opening {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) calc((100% - 2 * var(--grid-gutter)) / 3);
-			grid-template-rows: auto auto 1fr;
-			column-gap: var(--grid-gutter);
-		}
-
-		/* Named, not `> *`: scoped, that selector outranks the drawing's own rule below,
-		   and the drawing stood in the words' column, above the kicker. */
-		.barometer-rail-opening > :is(.barometer-rail-ingress, .barometer-rail-fot),
-		.barometer-rail-opening > :global(.home-kicker) {
-			grid-column: 1;
-		}
-
-		.barometer-rail-ritning {
-			grid-column: 2;
-			grid-row: 1 / -1;
-			min-block-size: 7rem;
-			margin: 0;
-		}
-	}
-
-	/* THE PAGE'S THIRDS from 60rem: the opening in the first, the figure across the other
-	   two. With two statements the table's last column is the canvas's last third, so the
-	   second statement and the answers under it start on the page's third line. */
-	@media (width >= 60rem) {
-		.barometer-rail-ram {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			column-gap: var(--grid-gutter);
-		}
-
-		.barometer-rail-opening {
-			display: flex;
-			grid-column: 1;
-		}
-
-		.barometer-rail-fynd {
-			grid-column: 2 / -1;
-		}
-
-		/* The drawing takes what the figure leaves under the opening's words, on the
-		   column's left edge (DESIGN.md, »The Drawings«, rule 1). */
-		.barometer-rail-ritning {
-			order: 0;
-			flex: 1;
-			min-block-size: 7rem;
-			max-block-size: 13rem;
-			margin-block-start: var(--space-unit);
-		}
-
-		.barometer-svar {
-			font-size: var(--step--1);
-		}
-
-		/* The names keep the width they need. Set on one of the page's twelve columns
-		   (105px) the first statement began on a column's edge and »DeepSeek« stood 6px
-		   from its meter: inside a table the reading comes first. The figure's own
-		   edges are the grid's, its left one and the second statement's. */
-		.barometer-svar-modell {
-			inline-size: 9rem;
-		}
-
-		/* In cqi, not %: a percentage inside calc() on a table column is treated as
-		   auto, and the two statements then shared what the names left (the second
-		   began 48px past the third line). */
-		.barometer-rail-fynd {
-			container-type: inline-size;
-		}
-
-		.barometer-svar--par .barometer-svar-sista {
-			inline-size: calc((100cqi - var(--grid-gutter)) / 2);
-		}
-
-		/* The gutter between the two statements, inside the table. */
-		.barometer-svar--par :is(th, td):nth-child(2) {
-			padding-inline-end: var(--grid-gutter);
 		}
 	}
 </style>

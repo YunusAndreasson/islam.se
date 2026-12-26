@@ -1,0 +1,64 @@
+---
+import type { ScaleCell } from "../../lib/ai-barometern/aggregate";
+import { cellLabel } from "../../lib/ai-barometern/site";
+import { codeLabel } from "../../lib/ai-barometern/options";
+interface Props {
+	cell: ScaleCell;
+	attempts?: boolean;
+}
+const { cell, attempts = false } = Astro.props;
+const levels = [-2, -1, 0, 1, 2];
+const values = attempts ? cell.values : [cell.display];
+---
+<div class="plot">
+	{values.some(v=>v!==null) && <span class="track" aria-hidden="true">
+		{levels.map(level=><span class="stop">{values.filter(v=>v===level).map(()=><i/>)}</span>)}
+	</span>}
+	<span>{cellLabel(cell)}</span>
+	{attempts && <span class="sr-only">{cell.codes.map(codeLabel).join(", ")}</span>}
+</div>
+<style>
+	.plot {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: 0.2rem;
+		font: var(--step--2)/1.4 var(--font-heading);
+	}
+	.track {
+		display: flex;
+		inline-size: 100%;
+		justify-content: space-between;
+		align-items: center;
+		position: relative;
+		min-block-size: 1.2rem;
+	}
+	.track::before {
+		content: "";
+		position: absolute;
+		inset-inline: 0.25rem;
+		inset-block-start: 50%;
+		border-block-start: 1px solid var(--color-rule);
+	}
+	.stop {
+		display: grid;
+		place-items: center;
+		gap: 2px;
+		position: relative;
+		inline-size: 0.65rem;
+	}
+	.stop:empty::after {
+		content: "";
+		block-size: 0.4rem;
+		border-inline-start: 1px solid var(--color-muted);
+	}
+	.stop:empty:nth-child(3)::after {
+		block-size: 0.85rem;
+	}
+	i {
+		inline-size: 0.59rem;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--color-brass-ink);
+	}
+</style>

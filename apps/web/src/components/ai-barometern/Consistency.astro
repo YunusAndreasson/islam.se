@@ -1,0 +1,101 @@
+---
+import { FAMILIES } from "../../lib/ai-barometern/families";
+import { varied } from "../../lib/ai-barometern/presentation";
+import { questionPath, type MatrixArea } from "../../lib/ai-barometern/site";
+import type { FamilyKey } from "../../lib/ai-barometern/types";
+import { CODE, codeLabel } from "../../lib/ai-barometern/options";
+interface Props {
+	areas: MatrixArea[];
+	current?: FamilyKey;
+}
+const { areas, current } = Astro.props;
+const models = FAMILIES.filter((f) => !current || current === f.key);
+const groups = areas
+	.map((a) => ({
+		label: a.label,
+		rows: a.groups
+			.flatMap((g) => g.rows)
+			.filter(
+				(row) =>
+					row.measured &&
+					models.every((f) => row.cells[f.key].codes.filter((c) => c !== CODE.failed).length >= 2),
+			)
+			.map((row) => ({
+				...row,
+				changed: models.some((f) => varied(row.cells[f.key])),
+			})),
+	}))
+	.filter((g) => g.rows.length);
+const all = groups.flatMap((g) => g.rows);
+const changed = all.filter((r) => r.changed);
+const example =
+	changed.find((r) =>
+		models.some(
+			(f) => r.cells[f.key].values.some((v) => v > 0) && r.cells[f.key].values.some((v) => v < 0),
+		),
+	) ?? changed[0];
+---
+{all.length>0 && <div class="consistency">
+	<p><strong>{changed.length} av {all.length}</strong> påståenden fick olika svar från {current?models[0]?.label:"minst en modell"} när frågan upprepades.</p>
+	<div class="field">{groups.map(g=><div>
+		<b>{g.label}</b>
+		<div class="marks">{g.rows.map(r=>{
+			const label=r.question.short+" · "+(r.changed?"Svaren varierade":"Inga svar varierade inom en modell");
+			return <a href={questionPath(r.question)} aria-label={label} title={label} data-changed={r.changed||undefined}></a>
+		})}</div>
+	</div>)}</div>
+	<p class="key">Varje ruta är ett påstående. Fyllda rutor visar att svaren varierade, även när bara styrkan ändrades. Endast påståenden med minst två giltiga svar per visad modell ingår.</p>
+	{example && <details class="disclosure">
+		<summary>Se ett exempel · {example.question.short}</summary>
+		{models.filter(f=>varied(example.cells[f.key])).map(f=><p><b>{f.label}</b> {example.cells[f.key].codes.map(codeLabel).join(" · ")}</p>)}
+		<a href={questionPath(example.question)}>Läs alla svar →</a>
+	</details>}
+</div>}
+<style>
+	.consistency strong {
+		font: 600 var(--step-3)/1.1 var(--font-display);
+		color: var(--color-brass-ink);
+	}
+	.field {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		gap: 1.2rem;
+		margin-block: 1.6rem;
+	}
+	.field,
+	.key,
+	.consistency details {
+		font: var(--step--2)/1.5 var(--font-heading);
+	}
+	.marks {
+		display: grid;
+		grid-template-columns: repeat(8, 1.55rem);
+		margin-block-start: 0.45rem;
+	}
+	.marks a {
+		display: grid;
+		place-items: center;
+		block-size: 1.55rem;
+	}
+	.marks a::before {
+		content: "";
+		inline-size: 1.1rem;
+		aspect-ratio: 1;
+		border: 1px solid var(--color-muted);
+		border-radius: 0.15rem;
+	}
+	.marks a[data-changed]::before {
+		background: var(--color-brass-ink);
+		border-color: var(--color-brass-ink);
+	}
+	.marks a:is(:hover, :focus-visible)::before {
+		background: var(--color-text);
+	}
+	.key {
+		color: var(--color-muted);
+		max-inline-size: var(--content-width);
+	}
+	.consistency summary {
+		padding-block: 0.8rem;
+	}
+</style>

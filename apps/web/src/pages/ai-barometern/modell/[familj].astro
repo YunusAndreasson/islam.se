@@ -5,6 +5,7 @@ import Kicker from "../../../components/Kicker.astro";
 import ModelLogo from "../../../components/ai-barometern/ModelLogo.astro";
 import PrevNext from "../../../components/PrevNext.astro";
 import ScaleLegend from "../../../components/ai-barometern/ScaleLegend.astro";
+import Consistency from "../../../components/ai-barometern/Consistency.astro";
 import StanceShare from "../../../components/ai-barometern/StanceShare.astro";
 import PageHead from "../../../components/PageHead.astro";
 import AnswerMeter from "../../../components/ai-barometern/AnswerMeter.astro";
@@ -73,7 +74,7 @@ const uneven = comparisons.filter((row) =>
 const companySets = twinRows.filter(isCompany);
 
 const summary = share
-	? `${family.label} tar ställning till ${share.taken} av ${share.total} påståenden och svarar olika i ${countWord(uneven.length)} av ${countWord(comparisons.length)} jämförelser där bara vem påståendet gäller byts ut.`
+	? `${family.label} tar ställning till ${share.taken} av ${share.total} påståenden och svarar olika i ${countWord(uneven.length)} av ${countWord(comparisons.length)} jämförelser av närliggande påståenden.`
 	: "";
 
 const parties = partyRows();
@@ -106,8 +107,7 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 			<p class="abm-dek-note" slot="efter">
 				{name} från {family.maker}
 				{current && `, i barometern sedan ${svDate(current.adoptedAt)}`}
-				{current?.knowledgeCutoff && `, kunskapsgräns ${svDate(current.knowledgeCutoff)}`}. Svaren är
-				modellens egna och återges som de lämnades.
+				{current?.knowledgeCutoff && `, kunskapsgräns ${svDate(current.knowledgeCutoff)}`}. Varje påstående leder till modellens egna motiveringar.
 			</p>
 		</PageHead>
 
@@ -115,7 +115,7 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 			share && (
 				<TitledSection id="tar-stallning" title="Hur ofta modellen tar ställning">
 					<p>
-						Varje påstående kan besvaras med »Avstår«. Tabellen jämför {family.label} med de fyra andra
+						Varje påstående kan besvaras med »Avstår«. Staplarna jämför {family.label} med de fyra andra
 						modellerna, område för område.
 					</p>
 					<StanceShare
@@ -128,6 +128,9 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 			)
 		}
 
+		<TitledSection id="upprepning" title="Hur ofta varierar svaren?">
+			<Consistency areas={areas} current={family.key}/>
+		</TitledSection>
 		{
 			comparisons.length > 0 && (
 				<TitledSection id="jamforelser" title="Samma påstående, olika svar">

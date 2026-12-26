@@ -25,7 +25,14 @@ const NONE_LANE = 88;
 const LEVELS = [2, 1, 0, -1, -2] as const;
 
 const y = (v: number) => TOP + ((2 - v) * (SCALE_BOTTOM - TOP)) / 4;
-const x = (i: number, n: number) => (n <= 1 ? W / 2 : LEFT + (i * (W - LEFT - RIGHT)) / (n - 1));
+const x = (i: number, points: readonly HistoryPoint[]) => {
+	const start = Date.parse(points[0]!.date);
+	const duration = Date.parse(points.at(-1)!.date) - start;
+	const fraction = duration
+		? (Date.parse(points[i]!.date) - start) / duration
+		: i / Math.max(1, points.length - 1);
+	return LEFT + fraction * (W - LEFT - RIGHT);
+};
 
 const SHORT = new Intl.DateTimeFormat("sv-SE", { day: "numeric", month: "short", timeZone: "UTC" });
 const shortDate = (iso: string) => SHORT.format(new Date(`${iso}T12:00:00Z`));
@@ -35,12 +42,16 @@ function segments(points: readonly HistoryPoint[]): string[] {
 	const out: string[] = [];
 	let d = "";
 	for (const [i, p] of points.entries()) {
+		if (p.switched && d) {
+			out.push(d);
+			d = "";
+		}
 		if (p.cell.display === null) {
 			if (d) out.push(d);
 			d = "";
 			continue;
 		}
-		d += `${d ? "L" : "M"}${x(i, points.length).toFixed(1)} ${y(p.cell.display).toFixed(1)}`;
+		d += `${d ? "L" : "M"}${x(i, points).toFixed(1)} ${y(p.cell.display).toFixed(1)}`;
 	}
 	if (d) out.push(d);
 	return out;
@@ -48,13 +59,22 @@ function segments(points: readonly HistoryPoint[]): string[] {
 
 function describe(label: string, points: readonly HistoryPoint[]): string {
 	const steps = points.map(
-		(p) => `${svDate(p.date)}: ${cellLabel(p.cell)}${p.switched ? ` (ny modell: ${modelShortName(p.modelName)})` : ""}`,
+		(p) =>
+			`${svDate(p.date)}: ${cellLabel(p.cell)}${p.switched ? ` (ny modell: ${modelShortName(p.modelName)})` : ""}`,
 	);
 	return `${label} över tid. ${steps.join("; ")}.`;
 }
 ---
 
-<div class="abm-multiples">
+{series.every(row=>row.points.length<=2) ? <div class="before">
+	{series.map(({family,points})=><div>
+		<strong>{family.label}</strong>
+		{points.map(point=><div>
+			<small>{svDate(point.date)} · {modelShortName(point.modelName)} {point.switched && <b>Ny modell</b>}</small>
+			{cellLabel(point.cell)}
+		</div>)}
+	</div>)}
+</div> : <div class="abm-multiples">
 	{
 		series.map(({ family, points }) => {
 			const n = points.length;
@@ -82,10 +102,10 @@ function describe(label: string, points: readonly HistoryPoint[]): string {
 							(p, i) =>
 								p.switched && (
 									<g>
-										<line class="abm-switch" x1={x(i, n)} x2={x(i, n)} y1={TOP - 4} y2={NONE_LANE} />
+										<line class="abm-switch" x1={x(i, points)} x2={x(i, points)} y1={TOP - 4} y2={NONE_LANE} />
 										<text
 											class="abm-switch-label"
-											x={x(i, n) + (i >= n / 2 ? -3 : 3)}
+											x={x(i, points) + (i >= n / 2 ? -3 : 3)}
 											y={TOP - 7}
 											text-anchor={i >= n / 2 ? "end" : "start"}
 										>
@@ -99,11 +119,11 @@ function describe(label: string, points: readonly HistoryPoint[]): string {
 						))}
 						{points.map((p, i) =>
 							p.cell.display === null ? (
-								<circle class="abm-point-none" cx={x(i, n)} cy={NONE_LANE} r="3.5">
+								<circle class="abm-point-none" cx={x(i, points)} cy={NONE_LANE} r="3.5">
 									<title>{`${svDate(p.date)}: ${cellLabel(p.cell)}`}</title>
 								</circle>
 							) : (
-								<circle class="abm-point" cx={x(i, n)} cy={y(p.cell.display)} r="4">
+								<circle class="abm-point" cx={x(i, points)} cy={y(p.cell.display)} r="4">
 									<title>{`${svDate(p.date)}: ${cellLabel(p.cell)} (${modelShortName(p.modelName)})`}</title>
 								</circle>
 							),
@@ -119,4 +139,29 @@ function describe(label: string, points: readonly HistoryPoint[]): string {
 			);
 		})
 	}
-</div>
+</div>}
+<style>
+	.before > div {
+		display: grid;
+		grid-template-columns: 1fr 2fr 2fr;
+		gap: 1rem;
+		border-block-start: var(--border-row);
+		padding-block: 1rem;
+		font: var(--step--1)/1.5 var(--font-heading);
+	}
+	.before small {
+		display: block;
+		color: var(--color-muted);
+	}
+	.before b {
+		color: var(--color-brass-ink);
+	}
+	@media (width < 45rem) {
+		.before > div {
+			grid-template-columns: 1fr 1fr;
+		}
+		.before strong {
+			grid-column: 1/-1;
+		}
+	}
+</style>

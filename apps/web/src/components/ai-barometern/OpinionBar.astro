@@ -1,9 +1,4 @@
 ---
-// One survey's answer as a single bar of 100 %, beside the models' chart and never inside it.
-// Each segment wears the matrix colour of the step it stands for on the statement's own scale
-// (opinion.ts places it), so brass still means agreement and blue disagreement; »ingen
-// uppfattning« is an outline. Every share is printed in the key too, so colour never carries it
-// alone.
 import type { Poll } from "../../lib/ai-barometern/opinion";
 
 interface Props {
@@ -13,11 +8,7 @@ interface Props {
 const { poll } = Astro.props;
 const pct = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 });
 const summary = poll.shares.map((s) => `${s.label} ${pct.format(s.percent)} procent`).join(", ");
-const asked = [
-	poll.fieldwork,
-	poll.population,
-	poll.sample ? `${pct.format(poll.sample)} svarande` : "",
-]
+const asked = [poll.fieldwork, poll.population, poll.sample ? `${pct.format(poll.sample)} svarande` : ""]
 	.filter(Boolean)
 	.join(", ");
 ---
@@ -27,22 +18,10 @@ const asked = [
 		<span class="abm-opinion-pollster">{poll.pollster} frågade</span>
 		»{poll.wording}«{poll.translated && <span class="abm-opinion-note"> (islam.se:s översättning)</span>}
 	</p>
-	<div class="abm-opinion-bar" role="img" aria-label={summary}>
-		{
-			poll.shares.map((s) => (
-				<span class="abm-opinion-seg" data-v={s.v ?? "none"} style={`--w: ${s.percent}`} />
-			))
-		}
-	</div>
-	<ul class="abm-opinion-key">
-		{
-			poll.shares.map((s) => (
-				<li>
-					<span class="abm-opinion-swatch" data-v={s.v ?? "none"} aria-hidden="true" />
-					{s.label} <strong>{pct.format(s.percent)} %</strong>
-				</li>
-			))
-		}
+	<ul class="poll-results" aria-label={summary}>
+		{poll.shares.map(s=><li><span>{s.label}</span>
+			<span class="rail" aria-hidden="true"><i style={{inlineSize:s.percent+"%"}}/></span>
+			<b>{pct.format(s.percent)} %</b></li>)}
 	</ul>
 	<figcaption class="chart-cap">
 		{poll.note && <span class="chart-cap-lead">{poll.note}</span>}
@@ -51,3 +30,30 @@ const asked = [
 		</span>
 	</figcaption>
 </figure>
+<style>
+	.poll-results {
+		padding: 0;
+		max-inline-size: var(--content-width);
+		font: var(--step--2)/1.5 var(--font-heading);
+	}
+	.poll-results li {
+		display: grid;
+		grid-template-columns: 2fr 3fr 3.5rem;
+		gap: 0.8rem;
+		margin-block: 0.6rem;
+		align-items: center;
+	}
+	.poll-results b {
+		text-align: end;
+		font-variant-numeric: tabular-nums;
+	}
+	.rail {
+		background: var(--surface-2);
+		block-size: 0.6rem;
+	}
+	.rail i {
+		display: block;
+		block-size: 100%;
+		background: var(--color-muted);
+	}
+</style>
