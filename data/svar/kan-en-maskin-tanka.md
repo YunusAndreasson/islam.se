@@ -33,11 +33,12 @@ sources:
     url: "https://doi.org/10.48550/arXiv.2602.21012"
   - name: "Lindsey m.fl., On the Biology of a Large Language Model, Anthropic 2025"
     url: "https://transformer-circuits.pub/2025/attribution-graphs/biology.html"
-  - name: "Nisbett och Wilson, Telling more than we can know, Psychological Review 84 (1977)"
   - name: "AbuTaleb m.fl., Toward an Islamic Ethics and Fiqh of Artificial Intelligence, Yaqeen Institute 2026"
     url: "https://yaqeeninstitute.org/read/paper/toward-an-islamic-ethics-and-fiqh-of-artificial-intelligence"
   - name: "International Islamic Fiqh Academy, resolution nr 258 (3/26) om artificiell intelligens, Doha 2025"
     url: "https://iifa-aifi.org/en/56035.html"
+  - name: "Johansson m.fl., Failure to Detect Mismatches Between Intention and Outcome in a Simple Decision Task, Science 310 (2005)"
+    url: "https://www.lucs.lu.se/fileadmin/user_upload/lucs/2011/01/Johansson-et-al.-2005-Failure-to-Detect-Mismatches-Between-Intention-and-Outcome-in-a-Simple-Decision-Task.pdf"
 related:
   - "kan-en-ai-fa-en-sjal"
   - "vad-ar-singulariteten"
@@ -56,7 +57,9 @@ I juli 2025 löste språkmodeller från Google Deepmind och OpenAI fem av sex up
 
 Hur modellerna bär sig åt går till en del att undersöka. Företaget Anthropic, som bygger språkmodeller, lät 2025 en av sina egna räkna ut 36 + 59. Den svarade 95. På frågan hur den hade gjort beskrev den en vanlig uppställning: sex plus nio är femton, ett i minnet. Forskarna hade följt räkningen inne i modellen, och så hade det inte gått till. En del av den hade uppskattat summan medan en annan tog fram slutsiffran. Modellen har lärt sig av texter där människor beskriver hur de räknar, och därför lät förklaringen så mänsklig.
 
-Människor kan också ta miste på hur de själva har tänkt. Det visade två amerikanska psykologer 1977. En felaktig förklaring bevisar alltså inte att ingen har tänkt.
+Människor kan också ta miste på hur de själva har tänkt. Forskare vid Lunds universitet lät 2005 försökspersoner välja det mest tilltalande av två porträtt. Ibland bytte forskarna i smyg ut det valda kortet och bad personen förklara sitt val. De flesta bytena gick obemärkta förbi, och somliga försökspersoner hänvisade till ett drag som bara fanns hos den som de hade valt bort. En felaktig förklaring bevisar alltså inte att ingen har tänkt.
+
+![Tre teckningar. Ett finger pekar på det svarta av två kort. Bakom det svarta kortet ligger ett dolt mässingsfärgat kort. En hand skjuter fram det mässingsfärgade kortet medan ärmen täcker det svarta.](../../apps/web/src/assets/images/egna/det-dolda-kortet.webp "Så gick bytet till i Lund. Färgerna står för de två porträtten. I försöket sköts kortet fram med baksidan upp.")
 
 ## Vad har förnuftet med en kamel att göra?
 

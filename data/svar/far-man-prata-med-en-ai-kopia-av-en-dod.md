@@ -33,6 +33,10 @@ sources:
     url: "https://arxiv.org/html/2603.01017v1"
   - name: "Reuters i Khaleej Times, 'It feels like, almost, he's here' (2025)"
     url: "https://www.khaleejtimes.com/business/tech/how-ai-changing-the-way-we-grieve"
+  - name: "Sveriges museum om Förintelsen – Om Dimensions in Testimony"
+    url: "https://museumforintelsen.se/om-museet/om-dimensions-in-testimony/"
+  - name: "Sveriges museum om Förintelsen – lärarhandledning till Dimensions in Testimony"
+    url: "https://museumforintelsen.se/skola/lararhandledning/lararhandledning-dimensions-in-testimony/"
 related:
   - "kan-en-ai-fa-en-sjal"
   - "vad-sager-islam-om-livet-efter-doden"
@@ -60,6 +64,8 @@ En kvinna som ville utveckla en app för samtal med döda anhöriga frågade Isl
 Till Egyptens fatwamyndighet, Dar al-Ifta, skrev en programmerare. En kund ville ha en film av sin döde far och skulle skicka bilder, ljud och en beskrivning av något de två hade varit med om. Myndigheten svarade i januari 2026 att det är tillåtet, om filmen visar fadern som han brukade tala och röra sig och är tänkt som minne och tröst eller för att väcka lusten att be för honom. Det är förbjudet om man gör filmen för att slippa erkänna att han är död, eller om den river upp sorgen. Och får den döde säga något han aldrig har sagt är det att ljuga om honom.
 
 Fatwan gäller film och nämner inga chattbotar. I ett samtal med en sådan är nästan varje replik ny.
+
+Det går att göra på ett annat sätt. Sedan 2022 kan man hos Sveriges museum om Förintelsen ställa frågor till Elisabeth Citrom och Tobias Rawet, två överlevande som har filmats medan de svarade på omkring tusen frågor var. En AI letar fram det inspelade svar som bäst motsvarar frågan. Bara det som de själva har berättat i intervjuerna finns att höra.
 
 ## Får man längta efter en röst?
 

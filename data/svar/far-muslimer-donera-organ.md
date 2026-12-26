@@ -61,6 +61,8 @@ sources:
     url: "https://www.socialstyrelsen.se/sv/donationsregistret/statistik/"
   - name: "1177 – Organdonation"
     url: "https://www.1177.se/sa-fungerar-varden/donation/organdonation/"
+  - name: "Socialstyrelsen – HSLF-FS 2022:34, om kriterier för bestämmande av människans död"
+    url: "https://www.socialstyrelsen.se/contentassets/b1d5b8ce984f4290b1e8a45610bdcb6e/2022-6-7916.pdf"
 related:
   - "vad-sager-islam-om-livet-efter-doden"
   - "hur-gar-en-muslimsk-begravning-till"
@@ -92,9 +94,9 @@ Egyptens fatwainstitut, Dar al-Ifta, svarar att hadithen inte hindrar en varsam 
 
 ## När är en människa död?
 
-Sedan den 1 januari 1988 är svaret i svensk lag att en människa är död när hjärnans alla funktioner totalt och oåterkalleligt har fallit bort. Det gäller också om en respirator håller blodet i omlopp.
+Sedan den 1 januari 1988 är svaret i svensk lag att en människa är död när hjärnans alla funktioner totalt och oåterkalleligt har fallit bort. Det gäller också om en respirator håller blodet i omlopp. Enligt Socialstyrelsens föreskrifter från 2022 krävs då två neurologiska undersökningar med minst två timmar emellan. Samma läkare får göra båda.
 
-Fiqhakademin hade kommit fram till nästan samma sak i Amman i oktober 1986, efter att ha hört medicinska specialister. En människa är död när hjärta och andning har stannat för gott, eller när alla hjärnans funktioner har upphört för alltid och hjärnan har börjat brytas ned.
+Fiqhakademin hade kommit fram till nästan samma definition av döden i Amman i oktober 1986, efter att ha hört medicinska specialister. En människa är död när hjärta och andning har stannat för gott, eller när alla hjärnans funktioner har upphört för alltid och hjärnan har börjat brytas ned.
 
 Ett år senare, i oktober 1987, låg beslutet från Amman på bordet hos fiqhrådet i Mecka, som också hade tagit in uppgifter från läkare. Respiratorn får stängas av, sade rådet, om tre specialister är överens om att hjärnan aldrig kommer att fungera igen. Men död är patienten först när hjärtat och andningen har stannat efter det.
 

@@ -121,6 +121,6 @@ Skulden är aldrig barnets. "[P]å ingen bärare av bördor skall läggas en ann
 
 Spermier och ägg från en död donator får inte användas. Men en make är ingen donator, och om parets egna embryon säger lagen inget uttryckligt, konstaterade Statens medicinsk-etiska råd i februari 2026. Mannen ska skriftligen samtycka till behandlingen. Har embryot varit fryst måste samtycket förnyas, enligt Socialstyrelsens föreskrifter. Det kan ingen göra efter sin död. Socialstyrelsen har fått många frågor men inte tagit ställning.
 
-Rådets majoritet vill att det ska vara tillåtet för den vars partner har sagt ja till det i förväg. En minoritet vill förbjuda det, bland annat för barnets skull.
+Rådets majoritet vill att änkan ska få fullfölja behandlingen om mannen skriftligen har gått med på att bli förälder efter sin död. Ett samtycke som bara gäller behandling under hans livstid räcker inte. En minoritet vill förbjuda det, bland annat för barnets skull.
 
 I juli 2025 avgjorde Högsta domstolen ett mål om faderskap. En man hade dött i covid mellan två besök på en klinik utomlands, och änkan reste tillbaka ett halvår senare. Ägget var donerat, men spermierna var hans. Domstolen slog fast att han var far till sonen som sedan föddes.

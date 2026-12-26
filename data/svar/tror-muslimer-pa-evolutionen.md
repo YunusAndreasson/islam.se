@@ -52,6 +52,10 @@ sources:
     url: "https://humanorigins.si.edu/evidence/genetics"
   - name: "Skolverket – kursplanen i biologi för grundskolan (Lgr22)"
     url: "https://www.skolverket.se/undervisning/grundskolan/laroplan-lgr22-for-grundskolan-samt-for-forskoleklassen-och-fritidshemmet"
+  - name: "Nationella provet i biologi, årskurs 9, vårterminen 2018, delprov A1, uppgift 4"
+    url: "https://arkiv.edusci.umu.se/npno9/tidigare-prov/vt18/npno9-vt18-biologi-delprov-a1.pdf"
+  - name: "Bedömningsanvisningar till samma prov"
+    url: "https://arkiv.edusci.umu.se/npno9/tidigare-prov/vt18/npno9-vt18-biologi-bedomningsanvisning.pdf"
 related:
   - "adam-och-eva-i-islam"
   - "islam-och-big-bang"
@@ -127,4 +131,4 @@ En biologistudent i Tyskland skrev till IslamQA inför en tentamen. I provet sku
 
 Hon kunde stanna kvar, blev svaret 2021. Biologin är en nyttig vetenskap. På provet får man skriva "enligt Darwin", och går inte det svarar man som kursboken säger. Den som återger en lära har inte bekänt sig till den. Hon fick också veta att hon kan bli biologilärare, men att hon då ska visa vad som är fel i teorin.
 
-I Sverige läser eleverna om evolutionen från mellanstadiet. Det är kunskaperna som bedöms, inte tron. I kursplanen står det att biologin ska lära eleverna att "skilja mellan naturvetenskapliga och andra sätt att beskriva och förklara omvärlden".
+I Sverige läser eleverna om evolutionen från mellanstadiet. Det är kunskaperna som bedöms, inte tron. På det nationella provet i biologi för nian 2018 löd en uppgift: "Förklara hur lövgrodans långa och klibbiga tunga har utvecklats." Eleverna skulle använda fyra begrepp: variation, urval, arv och tid. Läraren bedömde hur många av dem som förklaringen byggde på.

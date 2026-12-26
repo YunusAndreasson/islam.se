@@ -21,7 +21,7 @@ faq:
   - q: "Hur mycket vatten använde Muhammed när han tvättade sig före bönen?"
     a: "Ungefär en mudd, ett mått som motsvarar två kupade händer (Sahīh al-Bukhārī 201). Enligt an-Nawawī är de lärda eniga om att man inte ska slösa med vattnet, inte ens vid havet."
   - q: "Vem äger vattnet i Sverige?"
-    a: "Den som äger en fastighet råder enligt lag över vattnet där. Vid allvarlig vattenbrist som beror på torka måste han lämna ifrån sig det som är absolut nödvändigt för den allmänna vattenförsörjningen, mot skälig ersättning."
+    a: "Den som äger en fastighet råder enligt lag över vattnet där. Rinner en å mellan två fastigheter råder ägarna över hälften var, även om det mesta av vattnet rinner på den enes sida. Vid allvarlig vattenbrist som beror på torka måste ägaren lämna ifrån sig det som är absolut nödvändigt för den allmänna vattenförsörjningen, mot skälig ersättning."
 sources:
   - name: "Koranen 67:30"
     url: "https://quran.com/67/30?translations=48"
@@ -43,7 +43,7 @@ sources:
     url: "https://tribunaldelasaguas.org/en/"
   - name: "Víctor Fairén Guillén, om vattendomstolen i Valencia och Jakob I:s privilegium"
     url: "https://www.uv.es/777BR07PCY5OgU=/coloquio/ponencias/3aguafai2.pdf"
-  - name: "Lag (1998:812) med särskilda bestämmelser om vattenverksamhet, 2 kap. 2 och 10 §§"
+  - name: "Lag (1998:812) med särskilda bestämmelser om vattenverksamhet, 2 kap. 2, 3 och 10 §§"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1998812-med-sarskilda-bestammelser-om_sfs-1998-812/"
 related:
   - "har-djur-rattigheter"

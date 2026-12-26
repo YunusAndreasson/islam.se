@@ -32,12 +32,12 @@ sources:
   - name: "adh-Dhahabī, Siyar aʿlām an-nubalāʾ 7:162 (Mālik om de fyra)"
   - name: "Sunan Ibn Mājah 1333 (orden om den som ber om natten)"
   - name: "Ibn ʿAdī, al-Kāmil fī duʿafāʾ ar-rijāl, under Thābit ibn Mūsā"
-  - name: "Internetstiftelsen – pressmeddelande om Svenskarna och internet: Valspecial 2026"
-    url: "https://www.mynewsdesk.com/se/internetstiftelsen/pressreleases/ny-rapport-tiktok-och-ai-kan-paaverka-valet-3443917"
   - name: "Internetstiftelsen – pressmeddelande om rapporten Källkritik i Sverige 2025"
     url: "https://www.mynewsdesk.com/se/internetstiftelsen/pressreleases/internetstiftelsen-vill-goera-fler-svenskar-kaellkritiska-3390025"
   - name: "C2PA – Content Credentials Explainer, version 2.2"
     url: "https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html"
+  - name: "Myndigheten för psykologiskt försvar – Malmö bygger motståndskraft mot felaktig information (2025)"
+    url: "https://mpf.se/kunskap-och-stod/formageportalen/hantera/malmo-bygger-motstandskraft-mot-felaktig-information"
 related:
   - "vad-ar-sunna"
   - "har-man-ratt-till-privatliv"
@@ -90,7 +90,7 @@ Muhammed sade: "Det är lögn nog för en människa att hon berättar allt hon h
 - Stämmer tid och plats, eller är bilden från ett annat år?
 - Har avsändaren haft rätt förut, också i småsaker?
 
-Kring årsskiftet 2025–2026 frågade Internetstiftelsen vuxna svenskar om politiska inlägg, och 41 procent tyckte att det är svårt att avgöra om de är gjorda med AI. Enligt en undersökning som stiftelsen gav ut 2025 hade färre än hälften av dem som använder sociala medier kontrollerat datumet på en uppgift under det senaste året.
+Under Eurovision i Malmö 2024 spreds en film som sades visa hur demonstranter kastade sten på polisen medan Israel uppträdde. Filmen var femton år gammal. Den kom från en demonstration under Davis Cup i tennis 2009, berättar Myndigheten för psykologiskt försvar. Enligt en undersökning som Internetstiftelsen gav ut 2025 hade färre än hälften av dem som använder sociala medier kontrollerat datumet på en uppgift under det senaste året.
 
 ## Räcker det med en äkthetsmärkning?
 

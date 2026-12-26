@@ -46,6 +46,8 @@ sources:
     url: "https://islamqa.info/en/answers/220949"
   - name: "IslamQA – ånger efter förtal, med an-Nawawīs ord ur al-Adhkār (fråga 6308)"
     url: "https://islamqa.info/en/answers/6308"
+  - name: "Lag (1927:56) om nedsättning av pengar hos myndighet, 1 §"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-192756-om-nedsattning-av-pengar-hos_sfs-1927-56/"
 related:
   - "tro-och-handling-i-islam"
   - "vad-ar-domedagen"
@@ -90,7 +92,7 @@ Det beror på vem som har drabbats. "Gud förlåter alla synder", säger Koranen
 
 **Pengar och saker** lämnar man tillbaka. Har ägaren dött går de till arvingarna, även när det är besvärligt att få tag på dem.
 
-**Går ägaren inte att hitta** ger man bort summan som allmosa för hans räkning. Det berättas att Ibn Masʿūd hade köpt en slavinna och gick in för att väga upp betalningen, men när han kom ut var säljaren borta. Han väntade tills han gav upp hoppet. Då skänkte han pengarna och sade ungefär så här: Gud, det här är från säljaren. Godtar han det är lönen hans. Annars är den min, och då får han lika mycket av mina goda gärningar (*Madārij as-sālikīn* 1:391). Dyker ägaren upp och vill ha sina pengar ska han få dem.
+**Går ägaren inte att hitta** ger man bort summan som allmosa för hans räkning. Det berättas att Ibn Masʿūd hade köpt en slavinna och gick in för att väga upp betalningen, men när han kom ut var säljaren borta. Han väntade tills han gav upp hoppet. Då skänkte han pengarna och sade ungefär så här: Gud, det här är från säljaren. Godtar han det är lönen hans. Annars är den min, och då får han lika mycket av mina goda gärningar (*Madārij as-sālikīn* 1:391). Dyker ägaren upp och vill ha sina pengar ska han få dem. Enligt en svensk lag från 1927 kan den som inte får tag på mottagaren betala en förfallen skuld genom att sätta in pengarna hos länsstyrelsen för hans räkning.
 
 **Elaka ord** är svårare, för det kan göra ont att få veta vad som har sagts. Vet den andre om det ber man om förlåtelse. Vet han det inte är de lärda oense. Enligt Ibn al-Qayyim brukar hanafiter, malikiter och shafiiter kräva att man berättar. Hans lärare Ibn Taymiyya ansåg att det räcker att göra upp saken med Gud, och skälet är att ett avslöjande bara skulle skada en gång till. Då ska man be Gud förlåta den man har talat illa om och säga gott om honom inför samma människor som fick höra det onda. IslamQA ger samma råd. Så gör man också när den man har förtalat är död.
 

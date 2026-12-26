@@ -66,6 +66,8 @@ sources:
     url: "https://www.arabnews.com/node/304528"
   - name: "Wikipedia, Abdul Ahad Momand"
     url: "https://en.wikipedia.org/wiki/Abdul_Ahad_Momand"
+  - name: "Institutet för språk och folkminnen – Friggarocken eller stjärnorna i Orions bälte (2021)"
+    url: "https://www.isof.se/dialekter/pa-gang/dialektbloggen/inlagg/2021-01-01-friggarocken-eller-stjarnorna-i-orions-balte"
 related:
   - "hur-ber-man-i-rymden"
   - "finns-det-liv-pa-andra-planeter"
@@ -123,9 +125,11 @@ Hur han i så fall fick veta det har ingen kunnat visa. Någon latinsk översät
 
 ## Stjärnor med arabiska namn
 
-En klar vinterkväll i Sverige är Orion lätt att hitta, och två av stjärnorna där har arabiska namn, Betelgeuse och Rigel. Snett ovanför lyser Aldebaran. I andra delar av himlen finns Vega och Deneb, som aldrig går ned under horisonten i vårt land.
+En klar vinterkväll i Sverige känner man lätt igen Orion på de tre stjärnorna i rad, Orions bälte. I flera dialekter i Götaland kallas de friggarocken, gudinnan Friggs spinnkäpp.[^17] Två andra stjärnor i Orion har arabiska namn, Betelgeuse och Rigel. Snett ovanför lyser Aldebaran. I andra delar av himlen finns Vega och Deneb, som aldrig går ned under horisonten i vårt land.
 
-En del av namnen kommer från arabernas egna stjärnbilder och är antagligen äldre än islam. Andra är översatta från grekiskan. Från 900-talet och framåt lärde sig kristna astronomer i Spanien av arabiska böcker och instrument, och där gick namnen över till latinet. Enligt språkforskaren Paul Kunitzsch bär åtminstone 210 av de stjärnor som syns med blotta ögat namn ur arabiskan.[^17]
+![Himlen i söder en vinterkväll över ett lågt skogsbryn och en stuga med ljus i fönstret. Tre stjärnor i rad bildar Orions bälte. Betelgeuse står snett ovanför till vänster och Rigel nedanför till höger. Högre upp till höger lyser Aldebaran, och ovanför den syns Plejaderna.](../../apps/web/src/assets/images/egna/vinterhimlen.webp "Himlen i söder från Stockholm i mitten av januari, omkring halv tio på kvällen. De tre mässingsfärgade stjärnorna har arabiska namn. Stjärnornas lägen är uträknade.")
+
+En del av namnen kommer från arabernas egna stjärnbilder och är antagligen äldre än islam. Andra är översatta från grekiskan. Från 900-talet och framåt lärde sig kristna astronomer i Spanien av arabiska böcker och instrument, och där gick namnen över till latinet. Enligt språkforskaren Paul Kunitzsch bär åtminstone 210 av de stjärnor som syns med blotta ögat namn ur arabiskan.[^18]
 
 ```table
 source: Arabic in the Sky, Saudi Aramco World 61:5 (2010), efter Paul Kunitzsch, samt StarDate (2022)
@@ -141,39 +145,39 @@ data:
   Vega: an-nasr al-waqi | örnen som störtar ned
 ```
 
-Betelgeuse har fått sitt namn genom en felläsning. I arabisk skrift skiljer sig bokstäverna för *y* och *b* i början av ett ord bara på antalet prickar under linjen, och på 1200-talet blev *yad* till *bad* i en latinsk stjärntabell. Senare lärda i Europa gissade att det betydde "jättens armhåla".[^17]
+Betelgeuse har fått sitt namn genom en felläsning. I arabisk skrift skiljer sig bokstäverna för *y* och *b* i början av ett ord bara på antalet prickar under linjen, och på 1200-talet blev *yad* till *bad* i en latinsk stjärntabell. Senare lärda i Europa gissade att det betydde "jättens armhåla".[^18]
 
-I de svenska städerna syns bara de ljusaste av dem. Sex av tio européer kan inte längre [se Vintergatan där de bor](/vintergatan-vi-slackte/), enligt en kartläggning från 2016.[^25]
+I de svenska städerna syns bara de ljusaste av dem. Sex av tio européer kan inte längre [se Vintergatan där de bor](/vintergatan-vi-slackte/), enligt en kartläggning från 2016.[^19]
 
 ## Får man tro på månlandningen?
 
 I juli 1969 landade två amerikaner på månen. I Saudiarabien frågade folk de lärda om det kunde vara sant. Koranen säger ju att månen är i himlen, och himlen är bevakad. En del kallade den som trodde på nyheten för otrogen.
 
-Samma höst svarade Abd al-Aziz ibn Baz i de saudiska tidningarna. Han var teolog, blind sedan ungdomen och senare landets stormufti. Koranen förbjuder människor att uttala sig om det de inte vet, började han, och det gäller också den som förnekar. Han hade gått igenom alla verser om solen, månen och stjärnorna. Ingen av dem sade att det är omöjligt att ta sig dit.[^18]
+Samma höst svarade Abd al-Aziz ibn Baz i de saudiska tidningarna. Han var teolog, blind sedan ungdomen och senare landets stormufti. Koranen förbjuder människor att uttala sig om det de inte vet, började han, och det gäller också den som förnekar. Han hade gått igenom alla verser om solen, månen och stjärnorna. Ingen av dem sade att det är omöjligt att ta sig dit.[^20]
 
 Motståndarna hänvisade till att stjärnorna enligt Koranen är himlens prydnad och därför måste sitta i den. På arabiska kan *himmel* betyda allt som är högt upp, svarade Ibn Baz. När någon hänger tyg och elektriska ljuskronor under taket säger man att han har prytt taket, fast det är luft emellan. Dessutom säger Koranen att solen och månen simmar i sina banor, och det gör inte något som sitter fast.
 
 En del tyckte sig hitta rymdfärderna i vers 55:33, om att lämna himlarnas och jordens gränser. Där talar Gud om att ingen kan fly från honom, invände Ibn Baz, och den versen bevisar ingenting om raketer. Själv hänvisade han till vers 72:8–9, där djinner berättar att de har varit uppe vid himlen. Kunde de det, varför skulle det då vara omöjligt för människor? Men om landningen verkligen hade ägt rum var en fråga om fakta. Hade man fått goda belägg kunde man tro på den. Annars borde man vänta med att både tro och förneka.
 
-En lärd skrev till honom och protesterade. I svaret förklarade Ibn Baz varför han hade skrivit artikeln. Muslimer som blev övertygade om att astronauterna hade landat skulle inte behöva tro att Koranen hade sagt något som verkligheten motbevisar. Om en säker iakttagelse och en vers tycks säga emot varandra, skrev han, har människan antingen misstagit sig om iakttagelsen eller missförstått texten.[^19] För Ibn Baz var det en utgångspunkt att Koranen inte kan ha fel. Det som kan behöva omprövas är människans tolkning av den.
+En lärd skrev till honom och protesterade. I svaret förklarade Ibn Baz varför han hade skrivit artikeln. Muslimer som blev övertygade om att astronauterna hade landat skulle inte behöva tro att Koranen hade sagt något som verkligheten motbevisar. Om en säker iakttagelse och en vers tycks säga emot varandra, skrev han, har människan antingen misstagit sig om iakttagelsen eller missförstått texten.[^21] För Ibn Baz var det en utgångspunkt att Koranen inte kan ha fel. Det som kan behöva omprövas är människans tolkning av den.
 
-I artikeln från hösten 1969 tog han också upp de sju himlarna, som Koranen säger ligger över varandra. Medeltida astronomer hade placerat månen i den första, Merkurius i den andra och så vidare till Saturnus i den sjunde. Det var gissningar, menade Ibn Baz. Han stödde sig på äldre korantolkare, av vilka de flesta hade förstått det så att solen, månen och stjärnorna finns nedanför den första himlen. Hur långt bort den är säger Koranen inte.[^18]
+I artikeln från hösten 1969 tog han också upp de sju himlarna, som Koranen säger ligger över varandra. Medeltida astronomer hade placerat månen i den första, Merkurius i den andra och så vidare till Saturnus i den sjunde. Det var gissningar, menade Ibn Baz. Han stödde sig på äldre korantolkare, av vilka de flesta hade förstått det så att solen, månen och stjärnorna finns nedanför den första himlen. Hur långt bort den är säger Koranen inte.[^20]
 
 ## Muslimer i omloppsbana
 
-Sexton år senare bad den saudiske prinsen Sultan bin Salman Ibn Baz om råd inför sin rymdresa. Han fastade när rymdfärjan Discovery lyfte den 17 juni 1985, en av ramadans sista dagar. Han läste hela Koranen under resan, till en del på den tid då han skulle ha sovit.[^20]
+Sexton år senare bad den saudiske prinsen Sultan bin Salman Ibn Baz om råd inför sin rymdresa. Han fastade när rymdfärjan Discovery lyfte den 17 juni 1985, en av ramadans sista dagar. Han läste hela Koranen under resan, till en del på den tid då han skulle ha sovit.[^22]
 
-Tre år därefter reste afghanen Abdul Ahad Momand till den sovjetiska rymdstationen Mir och hade med sig Koranen. När han läste ur den framför kameran fick en kollega utanför bild hålla fast hans ben, så att han inte flöt i väg.[^21]
+Tre år därefter reste afghanen Abdul Ahad Momand till den sovjetiska rymdstationen Mir och hade med sig Koranen. När han läste ur den framför kameran fick en kollega utanför bild hålla fast hans ben, så att han inte flöt i väg.[^23]
 
 Hur man vänder sig mot Mecka när man färdas i omkring 28 000 kilometer i timmen, och vad man gör när solen går upp sexton gånger om dagen, har de lärda svarat på i flera omgångar. Svaren finns på sidan om [hur man ber i rymden](/svar/hur-ber-man-i-rymden/).
 
 ## Är det rätt att lägga pengar på rymden?
 
-Att utforska rymden är tillåtet, skrev IslamQA 1998, och Koranen uppmanar människor att se på det som Gud har skapat. Men tid, arbete och pengar ska vägas mot nyttan. "Människan bör först lära sig att gå och uppföra sig på jorden innan hon försöker ta sig ut i rymden", tillade Muhammad al-Munajjid, som skrev svaret.[^22]
+Att utforska rymden är tillåtet, skrev IslamQA 1998, och Koranen uppmanar människor att se på det som Gud har skapat. Men tid, arbete och pengar ska vägas mot nyttan. "Människan bör först lära sig att gå och uppföra sig på jorden innan hon försöker ta sig ut i rymden", tillade Muhammad al-Munajjid, som skrev svaret.[^24]
 
-Islamweb resonerar på ungefär samma sätt. Det går bra att använda satelliter och att landa på månen, om det är till nytta och ingen kommer till stor skada, och om man inte försummar något som är viktigare.[^23] Hur mycket ett rymdprogram får kosta när pengarna också behövs till mat och sjukvård säger ingen av dem.
+Islamweb resonerar på ungefär samma sätt. Det går bra att använda satelliter och att landa på månen, om det är till nytta och ingen kommer till stor skada, och om man inte försummar något som är viktigare.[^25] Hur mycket ett rymdprogram får kosta när pengarna också behövs till mat och sjukvård säger ingen av dem.
 
-Ett nej kom 2014. Ett nederländskt företag sökte frivilliga som ville flytta till Mars och aldrig komma tillbaka, och enligt *Khaleej Times* hade omkring 500 saudier och andra araber anmält sig. En fatwakommitté i Förenade Arabemiraten förbjöd resan. Att utan giltigt skäl ge sig av till en plats där man troligen dör liknar självmord, menade kommittén. Den antog också att några kunde vilja undkomma Guds dom genom att byta planet. I tidningens referat finns inget exempel på någon som hade sagt så.[^24]
+Ett nej kom 2014. Ett nederländskt företag sökte frivilliga som ville flytta till Mars och aldrig komma tillbaka, och enligt *Khaleej Times* hade omkring 500 saudier och andra araber anmält sig. En fatwakommitté i Förenade Arabemiraten förbjöd resan. Att utan giltigt skäl ge sig av till en plats där man troligen dör liknar självmord, menade kommittén. Den antog också att några kunde vilja undkomma Guds dom genom att byta planet. I tidningens referat finns inget exempel på någon som hade sagt så.[^26]
 
 Koranen säger inte om det finns [liv på andra planeter](/svar/finns-det-liv-pa-andra-planeter/). En vers talar om levande varelser både i himlarna och på jorden, och de lärda har förstått den på flera sätt.
 
@@ -195,12 +199,13 @@ Koranen säger inte om det finns [liv på andra planeter](/svar/finns-det-liv-pa
 [^14]: David A. King, "Ibn al-Shatir", *The Biographical Encyclopedia of Astronomers*, 2007.
 [^15]: King, "Ibn al-Shatir"; Noel Swerdlow och Otto Neugebauer, citerade i *Stanford Encyclopedia of Philosophy*, "Nicolaus Copernicus", not 4.
 [^16]: Viktor Blåsjö och André Goddu, återgivna i samma not.
-[^17]: "Arabic in the Sky", *Saudi Aramco World* 61:5, 2010.
-[^18]: Ibn Baz, *al-Adilla an-naqliyya wa-l-hissiyya ala imkan as-suud ila al-kawakib* (Belägg ur texterna och erfarenheten för att det går att resa till himlakropparna), *Majmu fatawa wa-maqalat* 1:254. Artikeln trycktes i tidningarna i månaden shaban 1389, oktober eller november 1969. Texten följer andra bokutgåvan från 1395 efter hijra (1975).
-[^19]: Ibn Baz, svar på ett brev av den 8 shawwal 1389, *Majmu fatawa wa-maqalat* 1:266.
-[^20]: Arab News, 12 oktober 2007.
-[^21]: Wikipedia, "Abdul Ahad Momand", efter bland annat BBC Pashto.
-[^22]: IslamQA, fråga nr 1887, 28 april 1998.
-[^23]: Islamweb, fatwa nr 88275, 15 juli 2004.
-[^24]: Khaleej Times, februari 2014. Kommittén hörde till landets myndighet för islamiska frågor och donationer. Resan blev aldrig av.
-[^25]: Falchi m.fl., "The New World Atlas of Artificial Night Sky Brightness", *Science Advances* 2:6, 2016.
+[^17]: Annika Karlholm, Institutet för språk och folkminnen, 1 januari 2021.
+[^18]: "Arabic in the Sky", *Saudi Aramco World* 61:5, 2010.
+[^19]: Falchi m.fl., "The New World Atlas of Artificial Night Sky Brightness", *Science Advances* 2:6, 2016.
+[^20]: Ibn Baz, *al-Adilla an-naqliyya wa-l-hissiyya ala imkan as-suud ila al-kawakib* (Belägg ur texterna och erfarenheten för att det går att resa till himlakropparna), *Majmu fatawa wa-maqalat* 1:254. Artikeln trycktes i tidningarna i månaden shaban 1389, oktober eller november 1969. Texten följer andra bokutgåvan från 1395 efter hijra (1975).
+[^21]: Ibn Baz, svar på ett brev av den 8 shawwal 1389, *Majmu fatawa wa-maqalat* 1:266.
+[^22]: Arab News, 12 oktober 2007.
+[^23]: Wikipedia, "Abdul Ahad Momand", efter bland annat BBC Pashto.
+[^24]: IslamQA, fråga nr 1887, 28 april 1998.
+[^25]: Islamweb, fatwa nr 88275, 15 juli 2004.
+[^26]: Khaleej Times, februari 2014. Kommittén hörde till landets myndighet för islamiska frågor och donationer. Resan blev aldrig av.

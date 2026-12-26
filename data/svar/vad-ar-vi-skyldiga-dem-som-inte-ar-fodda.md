@@ -40,6 +40,8 @@ sources:
     url: "https://skb.se/projekt-for-framtiden/karnbransleforvaret/"
   - name: "SKB – Informationsbevarande"
     url: "https://skb.se/forskning-och-teknik/informationsbevarande/"
+  - name: "SKB – intervju med arkeologen Cornelius Holtorf (2021)"
+    url: "https://skb.se/nyheter/framtidsarkeologen-cornelius-holtorf-lar-oss-prata-med-eftervarlden/"
 related:
   - "kan-man-aga-vatten"
   - "har-djur-rattigheter"
@@ -89,4 +91,4 @@ I Forsmark förbereder Svensk Kärnbränslehantering, SKB, ett förvar för omkr
 
 Bland muslimska lärda har frågan om skadligt avfall behandlats av Internationella islamiska fiqhakademin, ett råd för islamisk rätt. År 2009 beslutade rådet i Sharjah att det är förbjudet att dumpa sådant avfall, var som helst i världen. Ett land som har skapat avfallet måste ta hand om det inom sina egna gränser utan att skada miljön. Förbjudet är också allt som rubbar naturens balans, slösar med dess tillgångar eller "inte tar hänsyn till kommande generationers väl". Kärnavfall nämns inte för sig. Vad de lärda säger om klimatet står i fördjupningen om [klimat och miljö](/fordjupning/klimat-och-miljo/).
 
-Förvaret ska stängas någon gång mot slutet av århundradet och sedan klara sig utan vakter. SKB har tagit hjälp av en språkexpert och två arkeologer för att fundera över hur man berättar för människor i en avlägsen framtid vad som ligger där nere. Ingen ska gräva där av misstag. Men de som lever då ska också kunna välja själva, om de någon gång vill ta upp bränslet igen.
+Förvaret ska stängas någon gång mot slutet av århundradet och sedan klara sig utan vakter. SKB har tagit hjälp av en språkexpert och två arkeologer för att fundera över hur man berättar för människor i en avlägsen framtid vad som ligger där nere. En av arkeologerna, Cornelius Holtorf, sade 2021 att en skylt med orden "Fara! Gräv inte här" skulle göra honom nyfiken. Han skulle vilja undersöka varför den satt där. Ingen ska av misstag gräva sig ned till förvaret. Men framtidens människor ska också kunna välja själva om de någon gång vill ta upp bränslet igen.

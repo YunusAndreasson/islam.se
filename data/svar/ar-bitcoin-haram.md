@@ -47,6 +47,8 @@ sources:
     url: "https://islamqa.info/en/answers/106094"
   - name: "Skatteverket – kryptotillgångar"
     url: "https://www.skatteverket.se/privat/skatter/vardepapper/andratillgangar/kryptovalutor"
+  - name: "Högsta förvaltningsdomstolen – HFD 2018 ref. 72"
+    url: "https://www.domstol.se/globalassets/filer/domstol/hogstaforvaltningsdomstolen/2018/hfd-2018-ref.-72.pdf"
 related:
   - "ar-aktier-haram"
   - "ar-det-haram-att-ta-lan"
@@ -104,4 +106,4 @@ Han ska betala zakat, den årliga allmosan. Så svarade IslamQA 2024 någon som 
 
 År 2021 avstod samma fatwatjänst från att ge något besked om bitcoin och avrådde från handel, eftersom så mycket var oklart. Den som vill undvika det tveksamma har alltså stöd för att låta bli. Några saker är alla överens om: handel mot ränta, ren vadslagning och bedrägeri är förbjudna vilken valuta man än använder.
 
-I Sverige ska den som säljer, byter eller betalar med bitcoin ta upp det i deklarationen. Sidan är ingen ekonomisk rådgivning, och hela värdet kan gå förlorat. Läs också om [aktier och fonder](/svar/ar-aktier-haram/) och om vad islam säger om att tjäna [pengar](/fordjupning/pengar/).
+I Sverige prövade Högsta förvaltningsdomstolen 2018 om bitcoin är en utländsk valuta när man räknar ut skatten. Svaret blev nej, för den saknade utgivare och var inte lagligt betalningsmedel i någon stat. Bitcoin beskattas i stället som övriga tillgångar, och den som säljer, byter eller betalar med bitcoin ska ta upp det i deklarationen. Sidan är ingen ekonomisk rådgivning, och hela värdet kan gå förlorat. Läs också om [aktier och fonder](/svar/ar-aktier-haram/) och om vad islam säger om att tjäna [pengar](/fordjupning/pengar/).

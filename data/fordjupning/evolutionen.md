@@ -196,7 +196,7 @@ Något om att en art blir till en annan står där inte. Forskaren Shoaib Ahmed 
 
 ## Duvorna i Göteborg och Uppsala
 
-Den första svenska presentationen av Darwins teori stod i Göteborgs Handels- och Sjöfarts-Tidning fredagen den 2 februari 1860, drygt två månader efter att boken hade kommit ut i London. Artikeln var osignerad och tog duvor som exempel. Uppfödare hade fått fram raser som inte finns i naturen, och på liknande sätt väljer naturen själv.[^28] I Lund var zoologiprofessorn August Quennerstedt kritisk. Han fruktade att läran skulle leda till materialism.
+Den första svenska presentationen av Darwins teori stod i Göteborgs Handels- och Sjöfarts-Tidning i början av februari 1860, drygt två månader efter att boken hade kommit ut i London. Artikeln var osignerad och tog duvor som exempel. Uppfödare hade fått fram raser som inte finns i naturen, och på liknande sätt väljer naturen själv.[^28] I Lund var zoologiprofessorn August Quennerstedt kritisk. Han fruktade att läran skulle leda till materialism.
 
 Uppsalaprofessorn Frithiof Holmgren ville se utvecklingen med egna ögon. Under flera år matade han duvor med kött och rovfåglar med vegetarisk kost för att få dem att byta natur. Duvorna dog. Gustaf Fröding skrev en dikt om saken: "Förädla duvan till en hök, förädla höken till en duva".[^29] Enligt teorin om det naturliga urvalet hade Holmgrens försök inte heller kunnat lyckas. En fågel byter inte natur av maten. Det som ändras, från en generation till nästa, är hur vanliga olika ärvda egenskaper är i gruppen.
 

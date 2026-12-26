@@ -51,6 +51,8 @@ sources:
     url: "https://www.transportstyrelsen.se/sv/om-oss/det-har-ar-transportstyrelsen/forskning-och-innovation/automatiserade-vagtransporter/teslas-forarassistanssystem-tad/"
   - name: "Riksdagen – En ny produktansvarslag, betänkande 2026/27:CU4"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/en-ny-produktansvarslag_he01cu4/"
+  - name: "Förordning (2017:309) om försöksverksamhet med automatiserade fordon, 7 §"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2017309-om-forsoksverksamhet-med_sfs-2017-309/"
 related:
   - "far-en-maskin-avgora-vem-som-ska-do"
   - "kan-en-maskin-tanka"
@@ -107,7 +109,7 @@ Det är forskares förslag och inga fatwor. Internationella islamiska fiqhakadem
 
 Skadas en människa i trafiken betalar trafikförsäkringen, även om ingen har gjort fel. Fordonets ägare är skyldig att ha en sådan. Enligt en promemoria från Regeringskansliet 2021 passar lagen redan för bilar som kör själva. För skador på andra bilar krävs däremot att någon har kört vårdslöst eller att det var fel på fordonet.
 
-Helt självkörande bilar får än så länge bara köras på allmän väg som försök, med tillstånd från Transportstyrelsen. I bilar med förarstöd är det alltid föraren som ansvarar för körningen. Den 1 januari 2027 börjar dessutom en ny produktansvarslag gälla, och då kan även den som har gjort ett program få ersätta skador som beror på brister i säkerheten.
+Helt självkörande bilar får än så länge bara köras på allmän väg som försök, med tillstånd från Transportstyrelsen. Vid försöken räknas den som sätter i gång den automatiska körningen som förare tills den stängs av, även om han står utanför bilen. I bilar med förarstöd är det alltid föraren som ansvarar för körningen. Den 1 januari 2027 börjar dessutom en ny produktansvarslag gälla, och då kan även den som har gjort ett program få ersätta skador som beror på brister i säkerheten.
 
 ## Är den som betalar också skyldig inför Gud?
 

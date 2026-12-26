@@ -48,6 +48,8 @@ sources:
     url: "https://lagen.nu/1949:381"
   - name: "Hovrätten över Skåne och Blekinge, RH 1995:85"
     url: "https://lagen.nu/dom/rh/1995:85"
+  - name: "Högsta domstolen – beslut den 12 december 2023 (Ö 93-23)"
+    url: "https://www.domstol.se/globalassets/filer/domstol/hogstadomstolen/avgoranden/2023/o-93-23.pdf"
 related:
   - "aktenskap-i-islam"
   - "har-man-ratt-till-privatliv"
@@ -103,6 +105,8 @@ Barnet har ingen del i det som de vuxna har gjort. "[P]å ingen bärare av börd
 ## Hur gör man i Sverige?
 
 Är mamman gift räknas hennes man som barnets far (1 kap. 1 § föräldrabalken). Också svensk rätt börjar i äktenskapet. En hovrätt slog 1995 fast att en man som säger sig vara far till ett barn inte själv kan få saken prövad i domstol. Men maken eller barnet kan, och då räcker barnets arvsanlag för att häva faderskapet. Där går lagarna isär.
+
+Är mannen död spelar det däremot roll också i Sverige om släktbandet ska knytas eller lösas. År 2023 tillät Högsta domstolen att ett prov togs från en avliden, trots att graven måste öppnas, för att pröva om han var far till den som hade begärt det. För att häva ett faderskap får rätten inte besluta om prov från en död. Skälet är att en familj som redan finns ska kunna lita på att den består.
 
 ## Får ett barn veta sitt ursprung?
 
