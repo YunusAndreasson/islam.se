@@ -6,8 +6,8 @@ wordCount: 1602
 qualityScore: 8.6
 description: "Uppfinnaren Ray Kurzweil räknar med att maskinerna växer förbi människan 2045, men ingen kan säga vad som händer sedan. Om Stunden vet muslimer tvärtom vad som ska hända men inte när."
 category: "Själen"
-imageAlt: "En man i fleecetröja står i strumpor på en bönematta längst bort i en gång mellan svarta serverskåp och ber, med händerna lagda över varandra och arbetsskorna bredvid mattan."
-imageCaption: "Nattskift i en serverhall. Kvällsbönen väntar inte till 2045. AI-genererad illustration."
+imageAlt: "En städare i grå rock håller en mopp och ser upp i ansiktet på en människostor robot, som hänger avstängd i en sele i ett labb om natten."
+imageCaption: "Nattstädning i ett robotlabb. AI-genererad illustration."
 ---
 Matematikern I. J. Good lät 1965 trycka en uppsats som börjar så här: "Människans överlevnad hänger på att en ultraintelligent maskin snart blir byggd."[^1] En sådan maskin skulle överträffa människan i allt tänkande. Då skulle den också kunna konstruera ännu bättre maskiner, skrev Good, och följden skulle bli en "intelligensexplosion". Den första ultraintelligenta maskinen vore därför "den sista uppfinning människan någonsin behöver göra, förutsatt att maskinen är foglig nog att tala om för oss hur vi håller den under kontroll".[^2]
 

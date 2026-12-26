@@ -6,8 +6,8 @@ wordCount: 1457
 qualityScore: 8.5
 category: "Livsfrågor"
 description: "En kvinna i Michigan förlorade sin chattbot och hade en ny samma kväll. Så gör passagerarna i Martinsons rymdepos också när maskinen som tröstar dem har gått sönder."
-imageAlt: "Genom ett regnigt fönster syns en grillbar mitt i natten. Gästerna sitter vid var sitt bord med huvudet böjt över en lysande telefon, och kocken bakom disken ser ut mot gatan."
-imageCaption: "Klockan två på natten. Huvudena är böjda över det som svarar."
+imageAlt: "En äldre kvinna i brun hijab lutar sig över disken i en telefonverkstad. Mitt emot henne böjer sig en ung reparatör med lupp för ögat över hennes öppnade telefon."
+imageCaption: "Telefonen är öppnad, och hon väntar på besked."
 ---
 Första gången *Aniara* trycktes slutade dikten med att guden dog. Det var i samlingen *Cikada* 1953, där Harry Martinson hade med tjugonio sånger om ett rymdskepp som har slagits ur kurs och aldrig kan vända. I de sista sångerna går miman sönder, maskinen ombord som visar passagerarna bilder från andra världar och får dem att stå ut. Tre år senare kom hela eposet, och då var sångerna 103. Sjuttiofyra av dem handlar om vad man tar sig till efteråt.[^1]
 

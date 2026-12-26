@@ -8,7 +8,7 @@ import { requireBySlug } from "../lib/content-refs";
 import { resolveHero } from "../lib/fordjupning";
 import { leadSentences, readingMinutes, swedishQuotes } from "../lib/format";
 import { LAS_VIDARE_ANTAL, lasVidare } from "../lib/las-vidare";
-import { SVAR_BILD } from "../lib/svar";
+import { lanadBild } from "../lib/svar";
 import CardList, { type CardItem } from "./CardList.astro";
 import HomeHead from "./HomeHead.astro";
 
@@ -21,13 +21,12 @@ const { id, essays } = Astro.props;
 const pages = await Promise.all(
 	(await getCollection("fordjupning")).map(async (page) => ({ page, hero: await resolveHero(page) })),
 );
-const borrowed = SVAR_BILD.get(id);
 const chosen = lasVidare(
 	{ id, essays },
 	pages.map(({ page }) => ({ id: page.id, related: page.data.related })),
 	{
 		pictured: new Set(pages.filter(({ hero }) => hero).map(({ page }) => page.id)),
-		shown: borrowed && ("essay" in borrowed ? borrowed.essay : borrowed.fordjupning),
+		shown: lanadBild(id),
 	},
 );
 

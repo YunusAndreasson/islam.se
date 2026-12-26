@@ -20,6 +20,10 @@ export interface SvarBild {
 	caption?: string;
 }
 
+const EGNA = import.meta.glob<{ default: ImageMetadata }>("../assets/images/svar/*.webp", {
+	eager: true,
+});
+
 async function essayBild(id: string, slug: string): Promise<SvarBild> {
 	const article = (await getArticles()).find((a) => a.slug === slug);
 	if (!article?.heroImage) {
@@ -40,6 +44,11 @@ export async function svarBild(id: string): Promise<SvarBild | null> {
 
 	const borrow = SVAR_BILD.get(id);
 	if (!borrow) return null;
+	if ("alt" in borrow) {
+		const own = EGNA[`../assets/images/svar/${id}.webp`]?.default;
+		if (!own) throw new Error(`The answer "${id}" has no picture in assets/images/svar/.`);
+		return { image: own, src: own, alt: borrow.alt };
+	}
 	if ("essay" in borrow) return essayBild(id, borrow.essay);
 
 	const page = (await getCollection("fordjupning")).find((f) => f.id === borrow.fordjupning);

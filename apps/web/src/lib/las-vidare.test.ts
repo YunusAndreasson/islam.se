@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { LAS_VIDARE_ANTAL, lasVidare } from "./las-vidare";
-import { SVAR_BILD } from "./svar";
+import { lanadBild } from "./svar";
 
 const DATA = new URL("../../../../data/", import.meta.url);
 const IMAGES = new URL("../assets/images/", import.meta.url);
@@ -34,14 +34,13 @@ const FORDJUPNINGAR = manuscripts("fordjupning").map(({ id, front }) => ({
 const PHOTO = new Map(FORDJUPNINGAR.map((f) => [f.id, f.photo]));
 
 const ROWS = manuscripts("svar").map(({ id, front }) => {
-	const borrowed = SVAR_BILD.get(id);
-	const shown = borrowed && ("essay" in borrowed ? borrowed.essay : borrowed.fordjupning);
+	const shown = lanadBild(id);
 	const row = lasVidare({ id, essays: list(front, "essays") }, FORDJUPNINGAR, {
 		pictured: new Set(FORDJUPNINGAR.filter((f) => f.photo).map((f) => f.id)),
 		shown,
 	});
 	const photos = [...row.essays, ...row.fordjupningar.map((slug) => PHOTO.get(slug) ?? "")];
-	const top = borrowed && ("essay" in borrowed ? borrowed.essay : PHOTO.get(borrowed.fordjupning));
+	const top = shown && (PHOTO.get(shown) ?? shown);
 	return { id, photos, essays: row.essays, listed: list(front, "essays"), top };
 });
 

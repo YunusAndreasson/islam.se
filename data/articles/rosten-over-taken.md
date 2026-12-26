@@ -5,8 +5,8 @@ updatedAt: "2026-12-24T12:00:00.000Z"
 wordCount: 1235
 qualityScore: 8.7
 description: "Böneutropet består av ord, kyrkklockan bara ringer. På den skillnaden vill riksdagsledamöter bygga ett förbud. Profetens följeslagare i Medina kände till den och valde orden."
-imageAlt: "En äldre kvinna i mörk hijab och kofta tar in tvätt på balkongen i ett hyreshus en höstkväll. Bortom björkarna lyser en moskés minaret, och längre bort står ett kyrktorn mot den sista rodnaden på himlen."
-imageCaption: "En minaret och ett kyrktorn i samma skymning."
+imageAlt: "En montör i sele lutar sig ut över räcket högt uppe på en minaret och skruvar fast en högtalare, med en skruv mellan tänderna. Långt nedanför ligger snötäckta hustak och en gata med parkerade bilar."
+imageCaption: "En högtalare sätts upp över taken."
 category: "Samhälle"
 ---
 Hans Eklind har varit församlingsherde och vet vad en kyrkklocka är till för. I sina motioner om böneutrop, och de är många vid det här laget, förklarar han det ändå. Ringningen är "ett ringande ljud som informerar om att något (dop, vigsel, begravning, gudstjänst med eller utan nattvard) påbörjas i en lokal (kyrka)".[^1] Böneutropet är en trosbekännelse, och sådana ska enligt kristdemokraten Eklind inte ropas ut från taken, vem som än ropar. Om en kristen församling ville sätta upp högtalare och ropa "Jesus är vägen, sanningen och livet" skulle den också få nej.[^2]

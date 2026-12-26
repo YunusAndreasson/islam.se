@@ -316,17 +316,22 @@ export const VANLIGA_FRAGOR = [
 	"vad-sager-islam-om-livet-efter-doden",
 ] as const;
 
-/** The photograph a question shares with a fördjupning or an essay on the same subject:
+/** The photograph of a question: shared with a fördjupning or an essay on the same subject,
+ *  or its own (`alt` says what it shows, the file is `src/assets/images/svar/<id>.webp`),
  *  on the index and at the top of the answer (lib/svar-bild.ts). No photograph is named
  *  twice, so none can stand twice on the index. The cornerstone answers have their own
  *  art in lib/fakta.ts. */
-export const SVAR_BILD: ReadonlyMap<string, { fordjupning: string } | { essay: string }> = new Map<
-	string,
-	{ fordjupning: string } | { essay: string }
->([
+type SvarBildKalla = { fordjupning: string } | { essay: string } | { alt: string };
+
+export const SVAR_BILD: ReadonlyMap<string, SvarBildKalla> = new Map<string, SvarBildKalla>([
 	["varfor-ater-muslimer-inte-griskott", { fordjupning: "griskott" }],
 	["vad-ar-hijab", { fordjupning: "hijab" }],
-	["vad-sager-islam-om-livet-efter-doden", { fordjupning: "doden" }],
+	[
+		"vad-sager-islam-om-livet-efter-doden",
+		{
+			alt: "En gammal man i stickad mössa sitter på huk i en nedbränd skog och ser på en liten rosa blomma som har kommit upp ur den svarta marken.",
+		},
+	],
 	["finns-bevis-for-gud", { essay: "skogen-ar-inte-min-kyrka" }],
 	["vad-ar-koranen", { fordjupning: "koranen" }],
 	["hur-blir-man-muslim", { fordjupning: "konvertering" }],
@@ -334,8 +339,20 @@ export const SVAR_BILD: ReadonlyMap<string, { fordjupning: string } | { essay: s
 	["aktenskap-i-islam", { fordjupning: "aktenskap" }],
 	["vad-ar-jihad", { fordjupning: "jihad" }],
 	["islam-och-big-bang", { essay: "samma-stjarnhimmel" }],
-	["de-rattledda-kaliferna", { fordjupning: "kalifatet" }],
+	[
+		"de-rattledda-kaliferna",
+		{
+			alt: "En man leder bönen framför en rad män i en enkel bymoské med lerväggar och tak av palmblad.",
+		},
+	],
 ]);
+
+/** The essay or fördjupning whose photograph already stands over the answer, if any. */
+export function lanadBild(id: string): string | undefined {
+	const bild = SVAR_BILD.get(id);
+	if (!bild || "alt" in bild) return undefined;
+	return "essay" in bild ? bild.essay : bild.fordjupning;
+}
 
 /** The fördjupningar /svar/ closes on: three whose photographs stand nowhere above them. */
 export const SVAR_FORDJUPNINGAR = ["islam-i-sverige", "sharia", "muhammed"] as const;
