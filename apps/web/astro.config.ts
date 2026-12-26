@@ -735,6 +735,12 @@ const customRedirects: [string, string][] = [
 	["/allah-gud-namn-arabiska", "/svar/islams-gudssyn/"],
 	["/hur-man-ber", "/svar/sa-ber-man-steg-for-steg/"],
 	["/kvinnosyn/hedersmordstannade", "/svar/vad-sager-islam-om-hedersmord/"],
+	// Cited by Swedish Wikipedia (Abaya, Hijab, Slöja, Gud, Ibn Taymiyya and Shahada).
+	["/kvinnosyn/slojan", "/svar/vad-ar-hijab/"],
+	["/slojan-i-koranen", "/svar/vad-ar-hijab/"],
+	["/jesus-enligt-islam", "/svar/jesus-i-islam/"],
+	["/ibn-taymiyyah", "/tankare/ibn-taymiyya/"],
+	["/andra-religioners-syn-pa-gud/shia", "/svar/sunni-och-shia/"],
 ];
 
 // Astro hashes the scripts it compiles, but not an `is:inline` one — it never touches those.
