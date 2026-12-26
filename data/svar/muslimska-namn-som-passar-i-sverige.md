@@ -21,7 +21,7 @@ faq:
   - q: "Kan man ha ett arabiskt namn utan att vara muslim?"
     a: "Ja. Namnlagen säger ingenting om religion, och Leila och Fatima står redan i den svenska almanackan."
   - q: "Får muslimer ge barnet ett svenskt namn?"
-    a: "Ja, om namnet har en god betydelse och inte är ett sådant som bara används inom en annan religion, svarar IslamQA. Det behöver inte vara arabiskt."
+    a: "Ja, om namnet har en god betydelse och inte är ett sådant som bara används inom en annan religion. Det behöver inte vara arabiskt."
 sources:
   - name: "Ibn Manzūr, Lisān al-ʿarab (betydelserna, under varje ords rot)"
     url: "https://www.lesanarab.com/"
@@ -129,24 +129,34 @@ data:
 
 ## Måste ett muslimskt namn vara arabiskt?
 
-Nej, de flesta av profeternas namn är inte ens arabiska. Språkmannen al-Jawālīqī räknade bara Adam, Sālih, Shuʿayb och Muhammed som arabiska (as-Suyūtī, *al-Itqān* 4:67). Den som [blir muslim](/svar/hur-blir-man-muslim/) behöver inte heller byta namn. Den lärde al-Māwardī rådde föräldrar att välja ett namn med god betydelse som passar barnet och är vanligt i dess omgivning.
+Nej, de flesta av profeternas namn är inte ens arabiska. Språkmannen al-Jawālīqī räknade bara Adam, Sālih, Shuʿayb och Muhammed som arabiska.[^1] Den som [blir muslim](/svar/hur-blir-man-muslim/) behöver inte heller byta namn. Den lärde al-Māwardī rådde föräldrar att välja ett namn med god betydelse som passar barnet och är vanligt i dess omgivning.
 
 ## Vilka namn är bäst, och vilka undviker man?
 
-Abdullah, "Guds tjänare", och Abdurrahman, "den Nåderikes tjänare", är de namn som Gud tycker mest om, sade Muhammed (Sahīh Muslim 2132). Sin egen son gav han en profets namn: "I natt fick jag en son, och jag gav honom min fader Abrahams namn" (Sahīh Muslim 2315).
+Abdullah, "Guds tjänare", och Abdurrahman, "den Nåderikes tjänare", är de namn som Gud tycker mest om, sade Muhammed.[^2] Sin egen son gav han en profets namn: "I natt fick jag en son, och jag gav honom min fader Abrahams namn".[^3]
 
-Namn med dålig betydelse bytte han ut. ʿUmar hade en dotter som hette ʿĀsiya, "olydig". "Du är Jamila", sade Muhammed (Sahīh Muslim 2139). Asiya (آسية), som Faraos hustru hette, är ett annat namn, och henne räknade han till de främsta kvinnorna (Sahīh al-Bukhārī 3411).
+Namn med dålig betydelse bytte han ut. ʿUmar hade en dotter som hette ʿĀsiya, "olydig". "Du är Jamila", sade Muhammed.[^4] Asiya (آسية), som Faraos hustru hette, är ett annat namn, och henne räknade han till de främsta kvinnorna.[^5]
 
-Namn som bara tillkommer Gud får ingen människa bära, till exempel al-Khāliq, Skaparen. Inte heller använder man namn där *ʿabd*, "tjänare", följs av något annat än ett av Guds namn, som ʿAbd al-Kaʿba, "Kabas tjänare" (Ibn al-Qayyim, *Tuhfat al-mawdūd* 1:113 och 1:125). Namn som Karim går bra utan artikeln al-, så länge man inte syftar på Guds egenskap, svarar Ibn ʿUthaymīn.
+Namn som bara tillkommer Gud får ingen människa bära, till exempel al-Khāliq, Skaparen. Inte heller använder man namn där *ʿabd*, "tjänare", följs av något annat än ett av Guds namn, som ʿAbd al-Kaʿba, "Kabas tjänare".[^6] Namn som Karim går bra utan artikeln al-, så länge man inte syftar på Guds egenskap, svarar Ibn ʿUthaymīn.
 
 ## När ska barnet få sitt namn?
 
-Genast, så som Muhammeds son fick sitt, eller på sjunde dagen. Då ska barnet enligt en hadith få sitt namn, håret rakas och ett djur slaktas (Jāmiʿ at-Tirmidhī 1522). Det går också bra en annan dag, skrev Ibn al-Qayyim (*Tuhfat al-mawdūd* 1:111). Slakten kallas *ʿaqīqa*, och de flesta lärda räknar den som sunna, alltså rekommenderad efter Muhammeds exempel (1:38).
+Genast, så som Muhammeds son fick sitt, eller på sjunde dagen. Då ska barnet enligt en hadith få sitt namn, håret rakas och ett djur slaktas.[^7] Det går också bra en annan dag, skrev Ibn al-Qayyim.[^8] Slakten kallas *ʿaqīqa*, och de flesta lärda räknar den som sunna, alltså rekommenderad efter Muhammeds exempel (1:38).
 
 ## Vilka regler gäller för namn i Sverige?
 
 Föräldrarna ansöker om förnamnet hos Skatteverket inom tre månader från födelsen. Blanketten kommer med posten, och första gången kostar det ingenting. Den som inte ansöker får påminnelser och kan till slut behöva betala en avgift, så kallat vite.
 
-Ett förnamn får inte kunna väcka anstöt, antas leda till obehag för barnet eller vara olämpligt av någon annan anledning (28 § lagen om personnamn), till exempel för att det innehåller siffror.
+Ett förnamn får inte kunna väcka anstöt, antas leda till obehag för barnet eller vara olämpligt av någon annan anledning,[^9] till exempel för att det innehåller siffror.
 
 Yusuf, Yousef och Josef skrivs likadant på arabiska, så stavningen får föräldrarna välja själva.
+
+[^1]: as-Suyūtī, *al-Itqān* 4:67.
+[^2]: Sahīh Muslim 2132.
+[^3]: Sahīh Muslim 2315.
+[^4]: Sahīh Muslim 2139.
+[^5]: Sahīh al-Bukhārī 3411.
+[^6]: Ibn al-Qayyim, *Tuhfat al-mawdūd* 1:113 och 1:125.
+[^7]: Jāmiʿ at-Tirmidhī 1522.
+[^8]: Ibn al-Qayyim, *Tuhfat al-mawdūd* 1:111.
+[^9]: 28 § lagen om personnamn.

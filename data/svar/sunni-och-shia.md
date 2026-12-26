@@ -72,9 +72,9 @@ De flesta shiiter är tolvshiiter, och det är deras lära som beskrivs här. Mi
 
 ## Hur uppstod splittringen mellan sunni och shia?
 
-När Muhammed hade dött samlades en grupp muslimer i Medina för att välja en ledare ur sin egen krets. Abu Bakr, profetens närmaste vän, och Umar gick dit, och mötet slutade med att Abu Bakr blev *kalif*, efterträdare. Dagen därpå svor folket honom trohet i moskén (Sahīh al-Bukhārī 7219). Ali var inte med på mötet. Enligt profetens hustru Aisha dröjde det ett halvår innan han svor Abu Bakr trohet. Då sade Ali att han inte missunnade Abu Bakr ämbetet men att profetens släkt borde ha fått vara med och bestämma (Sahīh al-Bukhārī 4240). Ibn Kathir menar att Ali hade svurit eden redan från början och nu förnyade den.
+När Muhammed hade dött samlades en grupp muslimer i Medina för att välja en ledare ur sin egen krets. Abu Bakr, profetens närmaste vän, och Umar gick dit, och mötet slutade med att Abu Bakr blev *kalif*, efterträdare. Dagen därpå svor folket honom trohet i moskén.[^1] Ali var inte med på mötet. Enligt profetens hustru Aisha dröjde det ett halvår innan han svor Abu Bakr trohet. Då sade Ali att han inte missunnade Abu Bakr ämbetet men att profetens släkt borde ha fått vara med och bestämma.[^2] Ibn Kathir menar att Ali hade svurit eden redan från början och nu förnyade den.
 
-Efter Abu Bakr kom Umar och Uthman, och år 656 blev Ali den fjärde kalifen. Han mördades 661. Nitton år senare dödades hans son Husayn med sina följeslagare av kalifens trupper vid Karbala i dagens Irak. Också sunniter räknar Husayn som martyr. Shiiterna samlas varje år och sörjer honom på *ʿĀshūrāʾ*, den tionde dagen i månaden muharram. Klagoriterna avvisar sunnitiska lärda, eftersom Muhammed tog avstånd från den som slår sig för kinderna och river sönder sina kläder (Sahīh al-Bukhārī 1294). Många sunniter fastar samma dag, eftersom Muhammed gjorde det till minne av att Gud räddade Mose och hans folk (Sahīh al-Bukhārī 2004).
+Efter Abu Bakr kom Umar och Uthman, och år 656 blev Ali den fjärde kalifen. Han mördades 661. Nitton år senare dödades hans son Husayn med sina följeslagare av kalifens trupper vid Karbala i dagens Irak. Också sunniter räknar Husayn som martyr. Shiiterna samlas varje år och sörjer honom på *ʿĀshūrāʾ*, den tionde dagen i månaden muharram. Klagoriterna avvisar sunnitiska lärda, eftersom Muhammed tog avstånd från den som slår sig för kinderna och river sönder sina kläder.[^3] Många sunniter fastar samma dag, eftersom Muhammed gjorde det till minne av att Gud räddade Mose och hans folk.[^4]
 
 ## Vad är den största teologiska skillnaden?
 
@@ -82,7 +82,7 @@ Tolvshiiterna tror att Gud har utsett tolv imamer att leda muslimerna efter Muha
 
 Sunniterna menar att ingen människa efter Muhammed har varit ofelbar. Kalifen var en vald ledare som kunde göra fel. Vad religionen kräver får man veta ur Koranen, profetens *sunna* och det som de lärda är eniga om. Någon tolfte imam har enligt dem aldrig funnits, eftersom den elfte dog utan barn.
 
-Båda känner till vad Muhammed sade vid Ghadir Khumm, en vattensamling mellan Mecka och Medina, några månader före sin död: "Den som har mig till *mawlā* har Ali till *mawlā*" (Sunan at-Tirmidhī 3713). Enligt shiiterna utsåg han där sin efterträdare. Ordet kan betyda herre, och så förstår shiiterna det. Men det kan också betyda vän och beskyddare, och det är så sunniterna läser det.
+Båda känner till vad Muhammed sade vid Ghadir Khumm, en vattensamling mellan Mecka och Medina, några månader före sin död: "Den som har mig till *mawlā* har Ali till *mawlā*".[^5] Enligt shiiterna utsåg han där sin efterträdare. Ordet kan betyda herre, och så förstår shiiterna det. Men det kan också betyda vän och beskyddare, och det är så sunniterna läser det.
 
 Synen på profetens följeslagare skiljer sig också åt. Tolvshiiterna anser att de tre första kaliferna tog ifrån Ali hans rätt och att många andra lät det ske. De godtar därför inte allt som följeslagarna har berättat om profeten och har egna hadithsamlingar, som de för tillbaka på imamerna. Sunniterna håller dem alla i ära, med stöd i Koranen:
 
@@ -91,7 +91,7 @@ Synen på profetens följeslagare skiljer sig också åt. Tolvshiiterna anser at
 
 ## Spelar skillnaden någon roll när så mycket är gemensamt?
 
-Koranen är densamma, och båda uttalar trosbekännelsen, ber mot Kaba, fastar i ramadan och reser till Mecka på samma vallfärd. Shiiter slår ofta ihop middagsbönen med eftermiddagsbönen och kvällsbönen med nattbönen, så att de fem bönerna bes vid tre tillfällen. Sunniter ber varje bön på dess egen tid och slår ihop böner bara i vissa fall, till exempel på resa. När de faller ned lägger de pannan mot en liten platta av jord. Deras rättslära tillåter också tidsbegränsat äktenskap, *mutʿa*. De fyra sunnitiska rättsskolorna förbjuder det, eftersom profeten först tillät det men sedan upphävde tillåtelsen.
+Koranen är densamma, och båda uttalar trosbekännelsen, ber mot Kaba, fastar i ramadan och reser till Mecka på samma vallfärd. Shiiter slår ofta ihop middagsbönen med eftermiddagsbönen och kvällsbönen med nattbönen, så att de fem bönerna bes vid tre tillfällen. Sunniter ber varje bön på dess egen tid och slår ihop böner bara i vissa fall, till exempel på resa. När shiiterna faller ned lägger de pannan mot en liten platta av jord. Den shiitiska rättsläran tillåter också tidsbegränsat äktenskap, *mutʿa*. De fyra sunnitiska rättsskolorna förbjuder det, eftersom profeten först tillät det men sedan upphävde tillåtelsen.
 
 Viktigare än sådana skillnader är för sunnitiska lärda synen på imamerna och följeslagarna. Koranen nämner inga ofelbara imamer. Ibn Taymiyya påpekar att profeten inte heller nämnde några när människor kom till honom för att bli muslimer. Koranen och berättelserna om Muhammed fördes dessutom vidare av följeslagarna. Om man inte kan lita på dem blir det osäkert vad han lärde ut. Därför räknas skillnaden som en trosfråga. När Koranen uppmanar till enighet förstås det som en uppmaning att samlas kring det som Muhammed lämnade efter sig:
 
@@ -105,6 +105,14 @@ Ali är en av de tio som profeten lovade paradiset. Sunniterna vördar honom som
 > Vi ansåg under Guds sändebuds livstid Abu Bakr vara den främste, därefter Umar och därefter Uthman.
 > — Sahīh al-Bukhārī 3655
 
-Att profeten inte hade utsett någon framgår enligt sunniterna av vad Ali själv sade. När Muhammed var döende ville farbrodern al-Abbas att de två skulle gå in och fråga vem som skulle ta över. Ali vägrade. Om de fick ett nej, sade han, skulle folket aldrig ge dem ledarskapet (Sahīh al-Bukhārī 4447).
+Att profeten inte hade utsett någon framgår enligt sunniterna av vad Ali själv sade. När Muhammed var döende ville farbrodern al-Abbas att de två skulle gå in och fråga vem som skulle ta över. Ali vägrade. Om de fick ett nej, sade han, skulle folket aldrig ge dem ledarskapet.[^6]
 
-Långt senare frågade en av Alis söner vem som hade varit den bäste efter profeten. "Abu Bakr", svarade Ali, och därefter Umar. "Och därefter du?" frågade sonen. "Jag är bara en av muslimerna", sade Ali (Sahīh al-Bukhārī 3671).
+Långt senare frågade en av Alis söner vem som hade varit den bäste efter profeten. "Abu Bakr", svarade Ali, och därefter Umar. "Och därefter du?" frågade sonen. "Jag är bara en av muslimerna", sade Ali.[^7]
+
+[^1]: Sahīh al-Bukhārī 7219.
+[^2]: Sahīh al-Bukhārī 4240.
+[^3]: Sahīh al-Bukhārī 1294.
+[^4]: Sahīh al-Bukhārī 2004.
+[^5]: Sunan at-Tirmidhī 3713.
+[^6]: Sahīh al-Bukhārī 4447.
+[^7]: Sahīh al-Bukhārī 3671.

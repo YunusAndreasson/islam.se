@@ -23,7 +23,7 @@ faq:
   - q: "Är mashallah och tabarakallah samma sak?"
     a: "Nej. Mashallah betyder att det goda beror på Guds vilja. Tabarakallah betyder \"välsignad är Gud\". Många säger båda efter varandra, och den lärde Ibn al-ʿUthaymīn råder den som beundrar något att göra så."
   - q: "Får en muslim be om välsignelse över något som tillhör en icke-muslim?"
-    a: "Ja, det är tillåtet men inget krav, enligt fatwasajten IslamQA. Undantaget är den som för krig mot muslimer."
+    a: "Ja, det är tillåtet men inget krav."
   - q: "Vad svarar man när någon säger mashallah?"
     a: "Det finns inget fast svar. Man kan tacka eller säga barakallahu fik, \"Gud välsigne dig\"."
 sources:
@@ -72,9 +72,9 @@ De tidiga lärda tänkte främst på det man själv har. Man skulle säga orden 
 
 ## Skyddar mashallah mot det onda ögat?
 
-Många muslimer säger orden just därför. "Det onda ögat är verkligt", sade Muhammed (Sahīh Muslim 2188). Med det menas att en människa kan skada någon genom att se på honom med avund eller beundran, om Gud låter det ske. Ibn al-Qayyim räknar mashallah till det som skyddar mot sådana blickar.
+Många muslimer säger orden just därför. "Det onda ögat är verkligt", sade Muhammed.[^1] Med det menas att en människa kan skada någon genom att se på honom med avund eller beundran, om Gud låter det ske. Ibn al-Qayyim räknar mashallah till det som skyddar mot sådana blickar.
 
-När Muhammed själv gav ett råd om det onda ögat nämnde han andra ord. En av hans följeslagare, ʿĀmir, såg vännen Sahl tvätta sig och utbrast att han aldrig hade sett så vacker hud. Strax därefter föll Sahl ihop. "Varför dödar någon av er sin broder?" sade Muhammed. "När någon av er ser något hos sin broder som behagar honom, låt honom be om välsignelse för honom" (Sunan Ibn Māja 3509). Det kan man göra med orden *allāhumma bārik ʿalayhi*, "Gud, välsigna honom". Al-Qurtubī anser att det är en plikt för den som beundrar något, medan andra lärda begränsar plikten till den som är rädd att göra skada.
+När Muhammed själv gav ett råd om det onda ögat nämnde han andra ord. En av hans följeslagare, ʿĀmir, såg vännen Sahl tvätta sig och utbrast att han aldrig hade sett så vacker hud. Strax därefter föll Sahl ihop. "Varför dödar någon av er sin broder?" sade Muhammed. "När någon av er ser något hos sin broder som behagar honom, låt honom be om välsignelse för honom".[^2] Det kan man göra med orden *allāhumma bārik ʿalayhi*, "Gud, välsigna honom". Al-Qurtubī anser att det är en plikt för den som beundrar något, medan andra lärda begränsar plikten till den som är rädd att göra skada.
 
 Det finns också en hadith som lovar att den som säger mashallah om en gåva från Gud aldrig ska få se den ta skada, men den är svag.
 
@@ -91,11 +91,11 @@ Kort därefter ligger vingården i ruiner, och mannen ångrar sig.
 
 ## Får man skriva mashallah på huset?
 
-Redan på 700-talet ska orden ha stått på dörren hos Wahb ibn Munabbih, en lärd i Jemen. Men alla gillar inte seden. Den saudiske lärde ʿAbd ar-Rahmān al-Barrāk har avrått från att sätta upp dem på fasaden, särskilt som skydd mot det onda ögat. Den som säger orden tänker på Gud, menar han, men ingen tänker på Gud för att de står på en skylt.
+Redan på 700-talet ska orden ha stått på dörren hos Wahb ibn Munabbih, en lärd i Jemen. Men alla gillar inte seden. En nutida saudisk lärd har avrått från att sätta upp dem på fasaden, särskilt som skydd mot det onda ögat.[^3] Den som säger orden tänker på Gud, menar han, men ingen tänker på Gud för att de står på en skylt.
 
 ## Vilken form av orden förbjöd profeten?
 
-En man sade en gång till Muhammed: "Det Gud vill och du vill." Han fick till svar: "Har du gjort mig till Guds like? Säg: Det Gud ensam vill." I en annan hadith tillät han att man säger "Det Gud vill och därefter det Muhammed vill" (Sunan Ibn Māja 2118). Då framgår det att Guds vilja kommer först. Rådet hänger ihop med [*tawhīd*](/svar/vad-ar-tawhid/), tron att ingen är Guds like.
+En man sade en gång till Muhammed: "Det Gud vill och du vill." Han fick till svar: "Har du gjort mig till Guds like? Säg: Det Gud ensam vill." I en annan hadith tillät han att man säger "Det Gud vill och därefter det Muhammed vill".[^4] Då framgår det att Guds vilja kommer först. Rådet hänger ihop med [*tawhīd*](/svar/vad-ar-tawhid/), tron att ingen är Guds like.
 
 ## Betyder mashallah att Gud älskar allt som sker?
 
@@ -103,3 +103,8 @@ Nej. Muslimer tror att ingenting händer utan att Gud har velat det, inte heller
 
 > Men ni kan bara vilja [det] i den mån Gud, världarnas Herre, vill [att ni följer denna väg].
 > — Koranen 81:29
+
+[^1]: Sahīh Muslim 2188.
+[^2]: Sunan Ibn Māja 3509.
+[^3]: IslamQA, [fråga 267316](https://islamqa.info/en/answers/267316).
+[^4]: Sunan Ibn Māja 2118.

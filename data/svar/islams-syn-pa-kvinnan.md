@@ -81,11 +81,11 @@ essays:
   - "den-starkaste-tjanaren"
 ---
 
-**Enligt Koranen har mannen och kvinnan samma värde inför Gud och får samma lön för det goda de gör, men i familjen har de delvis olika plikter.** Mannen ska försörja familjen och har huvudansvaret för den. Kvinnan äger själv sina pengar, har rätt till arv och ska tillfrågas innan hon gifts bort.
+**Enligt Koranen har mannen och kvinnan samma värde inför Gud och får samma lön för det goda de gör, men i familjen har de delvis olika plikter.** Mannen ska försörja familjen och har huvudansvaret för den. Kvinnan äger själv sina pengar, har rätt till arv och ska själv tillfrågas innan hon gifter sig.
 
 ## Är kvinnan jämlik mannen i islam?
 
-Umm Salama, en av Muhammeds hustrur, frågade honom en gång varför Koranen nämner männen men inte kvinnorna. En dag när hon kammade sig hörde hon hans röst från talarstolen i moskén. Hon gick närmare för att lyssna, och då läste han en vers som räknar upp tio goda egenskaper och nämner både män och kvinnor vid var och en (Musnad Ahmad 26603):
+Umm Salama, en av Muhammeds hustrur, frågade honom en gång varför Koranen nämner männen men inte kvinnorna. En dag när hon kammade sig hörde hon hans röst från talarstolen i moskén. Hon gick närmare för att lyssna, och då läste han en vers som räknar upp tio goda egenskaper och nämner både män och kvinnor vid var och en:[^1]
 
 > FÖR DE män och de kvinnor som har underkastat sig Guds vilja, de troende männen och de troende kvinnorna […] – [för dem alla] har Gud i beredskap förlåtelse för deras synder och en rik belöning.
 > — Koranen 33:35
@@ -101,25 +101,25 @@ Det som en kvinna äger och tjänar är hennes eget, också när hon är gift, o
 
 Hur stor andelen är beror på släktskapet. En dotter ärver hälften så mycket som en son, som i gengäld ska försörja sin familj. Men modern och fadern får lika mycket, en sjättedel var, om den döde lämnar en son efter sig (Koranen 4:11).
 
-Muhammed sade att ingen kvinna får giftas bort utan att tillfrågas. Al-Khansa, som hade varit gift tidigare, klagade hos honom över att hennes far hade gift bort henne mot hennes vilja. Muhammed upphävde äktenskapet (Sahīh al-Bukhārī 5136 och 5138). Rättsskolorna är eniga om att en kvinna som har varit gift måste säga ja. När det gäller döttrar som gifter sig för första gången är de oense. Abu Hanifa krävde deras samtycke, och Ibn Taymiyya skriver att det stämmer bäst med profetens exempel.
+Muhammed sade att ingen kvinna får giftas bort utan att tillfrågas. Al-Khansa, som hade varit gift tidigare, klagade hos honom över att hennes far hade gift bort henne mot hennes vilja. Muhammed upphävde äktenskapet.[^2] Rättsskolorna är eniga om att en kvinna som har varit gift måste säga ja. När det gäller döttrar som gifter sig för första gången är de oense. Abu Hanifa krävde deras samtycke, och Ibn Taymiyya skriver att det stämmer bäst med profetens exempel. I Sverige är det ett brott att tvinga någon att gifta sig.
 
 ## Vad säger islam om modern och hustrun?
 
-En man frågade Muhammed vem han borde vara allra bäst mot. "Din mor", sade profeten. Mannen frågade vem som kom sedan och fick samma svar två gånger till, innan profeten nämnde fadern (Sahīh al-Bukhārī 5971). En annan man ville följa med ut i krig. Muhammed frågade om hans mor levde och rådde honom att stanna hos henne, "för paradiset är under hennes fötter" (Sunan an-Nasāʾī 3104).
+En man frågade Muhammed vem han borde vara allra bäst mot. "Din mor", sade profeten. Mannen frågade vem som kom sedan och fick samma svar två gånger till, innan profeten nämnde fadern.[^3] En annan man ville följa med ut i krig. Muhammed frågade om hans mor levde och rådde honom att stanna hos henne, "för paradiset är under hennes fötter".[^4]
 
-Om äktenskapet säger Koranen att mannen ska leva med sin hustru "i vänskap och samförstånd" (Koranen 4:19). "Den bäste av er är den som är bäst mot sin familj, och jag är den av er som är bäst mot min", sade Muhammed (Sunan at-Tirmidhī 3895). Han och Aisha sprang i kapp. Första gången vann hon, och när han långt senare vann sade han att nu var de kvitt.
+Om äktenskapet säger Koranen att mannen ska leva med sin hustru "i vänskap och samförstånd" (Koranen 4:19). "Den bäste av er är den som är bäst mot sin familj, och jag är den av er som är bäst mot min", sade Muhammed.[^5] Han och Aisha sprang i kapp. Första gången vann hon, och när han långt senare vann sade han att nu var de kvitt.
 
 ## Betyder olika roller att kvinnan är underordnad?
 
 I familjen har mannen huvudansvaret. Koranen säger att männen ska "ha ansvar för och omsorg om kvinnorna", bland annat därför att de är "försörjare" (Koranen 4:34). Mannen ska stå för mat, kläder och bostad också när hustrun är rikare än han. Hustrun ska enligt klassisk rätt lyda honom i det som rör familjen, men inte om han vill att hon gör något som Gud har förbjudit. Enligt Koranen har hustrun "rättigheter [mot mannen] motsvarande [dem han har] mot henne". Samma vers säger att mannens rätt ligger "ett steg framför hennes" (Koranen 2:228).
 
-Mest omdiskuterat är slutet av vers 4:34. Om hustrun visar "illvilja" ska mannen först förmana henne och sedan sova för sig, och bara om det inte hjälper får han som sista utväg tillrättavisa henne "handgripligen". Ett slag får aldrig skada henne, sade Muhammed, och enligt Aisha slog han själv aldrig någon kvinna (Sahīh Muslim 1218 och 2328). Det är bättre att låta bli helt, skriver an-Nawawi i sin kommentar. Enligt svensk lag är det misshandel att slå sin hustru.
+Mest omdiskuterat är slutet av vers 4:34. Om hustrun visar "illvilja" ska mannen enligt versen först förmana henne och sedan sova för sig, och som sista utväg nämns att tillrättavisa henne "handgripligen". Muhammed sade att ett slag aldrig får skada henne, och enligt Aisha slog han själv aldrig någon kvinna.[^6] Det är bättre att låta bli helt, skriver an-Nawawi i sin kommentar. Enligt svensk lag är det misshandel att slå sin hustru.
 
 ## Hade kvinnor inflytande och kunskap i islams historia?
 
-Den första som trodde på Muhammed var hans hustru Khadija, som drev egen handel. I Medina klagade kvinnorna en gång över att männen tog all hans tid och bad om en egen dag för undervisning. Det fick de (Sahīh al-Bukhārī 101).
+Den första som trodde på Muhammed var hans hustru Khadija, som drev egen handel. I Medina klagade kvinnorna en gång över att männen tog all hans tid och bad om en egen dag för undervisning. Det fick de.[^7]
 
-Efter profetens död blev hans hustru Aisha en av dem som visste mest om vad han hade sagt och gjort. Hon återberättade fler än 2 000 hadither, och följeslagaren Abu Musa sade att hon alltid visste något när de andra var osäkra (Sunan at-Tirmidhī 3883). Kvinnor fortsatte att undervisa. På 1000-talet lärde Karima i Mecka ut hadithsamlingen *Sahīh al-Bukhārī* till män som kom dit på vallfärd. När en av dem ville kontrollera sin avskrift på egen hand sade hon nej. Det skulle de göra tillsammans.
+Efter profetens död blev hans hustru Aisha en av dem som visste mest om vad han hade sagt och gjort. Hon återberättade fler än 2 000 hadither, och följeslagaren Abu Musa sade att hon alltid visste något när de andra var osäkra.[^8] Kvinnor fortsatte att undervisa. På 1000-talet lärde Karima i Mecka ut hadithsamlingen *Sahīh al-Bukhārī* till män som kom dit på vallfärd. När en av dem ville kontrollera sin avskrift på egen hand sade hon nej. Det skulle de göra tillsammans.
 
 I dag är det stora skillnader mellan muslimska länder i hur många kvinnor som kan läsa.
 
@@ -129,7 +129,7 @@ unit: procent
 caption: Läskunnighet bland kvinnor från 15 år, i muslimska majoritetsländer.
 source: Världsbanken, World Development Indicators, SE.ADT.LITR.FE.ZS, hämtad 2026
 sourceUrl: https://api.worldbank.org/v2/country/all/indicator/SE.ADT.LITR.FE.ZS?format=json&date=2024
-note: Senast tillgängliga år för varje land, mellan 2020 och 2024, så talen är inte helt jämförbara. Spännvidden på sjuttio enheter mellan länderna visar att utfallet följer skolsystem och lag och inte trosläran – vilket också syns på att listan toppas av Saudiarabien.
+note: Senast tillgängliga år för varje land, mellan 2020 och 2024, så talen är inte helt jämförbara.
 data:
   Saudiarabien: 96,7
   Turkiet: 95,3
@@ -142,3 +142,12 @@ data:
   Pakistan: 48,5
   Afghanistan: 26,6
 ```
+
+[^1]: Musnad Ahmad 26603.
+[^2]: Sahīh al-Bukhārī 5136 och 5138.
+[^3]: Sahīh al-Bukhārī 5971.
+[^4]: Sunan an-Nasāʾī 3104.
+[^5]: Sunan at-Tirmidhī 3895.
+[^6]: Sahīh Muslim 1218 och 2328.
+[^7]: Sahīh al-Bukhārī 101.
+[^8]: Sunan at-Tirmidhī 3883.

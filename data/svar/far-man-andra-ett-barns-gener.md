@@ -105,11 +105,11 @@ I Koranen säger djävulen vad han tänker göra med människorna:
 
 De första korantolkarna förstod raden olika. En del tänkte på djur som kastrerades, andra på tatueringar. Många menade att den handlar om religionen, alltså den tro som människan är skapad med. Akademin åberopade förbudet mot att ändra skapelsen när den 2013 sade nej till genterapi för utseendets skull. Den nämnde också människans värdighet.
 
-Var gränsen går hade juristerna diskuterat långt tidigare. I hadithen de utgick från förbannas kvinnor som filar isär sina tänder "för skönhetens skull" (Sahīh al-Bukhārī 5931). De tre orden avgör, menade an-Nawawī på 1200-talet: gör man det som behandling eller för att tanden har ett fel är det tillåtet. Qādī ʿIyād, domare på 1100-talet, tog upp den som är född med ett extra finger. Korantolkaren at-Tabarī hade förbjudit alla ändringar för skönhetens skull, och följde man honom fick fingret sitta kvar, skrev ʿIyād. Men om det gjorde ont gick det bra att ta bort det.
+Var gränsen går hade juristerna diskuterat långt tidigare. I hadithen de utgick från förbannas kvinnor som filar isär sina tänder "för skönhetens skull".[^1] De tre orden avgör, menade an-Nawawī på 1200-talet: gör man det som behandling eller för att tanden har ett fel är det tillåtet. Qādī ʿIyād, domare på 1100-talet, tog upp den som är född med ett extra finger. Korantolkaren at-Tabarī hade förbjudit alla ändringar för skönhetens skull, och följde man honom fick fingret sitta kvar, skrev ʿIyād. Men om det gjorde ont gick det bra att ta bort det.
 
 ## Varför är härstamningen så viktig?
 
-En beduin kom till Muhammed och var orolig. Hans fru hade fött en pojke med svart hud, och han antydde att barnet inte var hans. Muhammed frågade om mannens kameler. De var röda, men det fanns en askgrå bland dem. "Var kommer den ifrån?" Mannen funderade. "Kanske har en gammal rot dragit den till sig." Då kan det vara likadant med pojken, svarade Muhammed, och mannen fick inte förneka barnet (Sahīh al-Bukhārī 5305, Sahīh Muslim 1500). Med roten menas släkten bakåt i tiden, förklarar an-Nawawī.
+En beduin kom till Muhammed och var orolig. Hans fru hade fött en pojke med svart hud, och han antydde att barnet inte var hans. Muhammed frågade om mannens kameler. De var röda, men det fanns en askgrå bland dem. "Var kommer den ifrån?" Mannen funderade. "Kanske har en gammal rot dragit den till sig." Då kan det vara likadant med pojken, svarade Muhammed, och mannen fick inte förneka barnet.[^2] Med roten menas släkten bakåt i tiden, förklarar an-Nawawī.
 
 Ett barn har rätt till sin härstamning, även om det inte ser ut som pappan hade tänkt sig. Av omsorg om härstamningen sade akademin 2019 nej till en metod där friska mitokondrier, cellens kraftverk, hämtas från en annan kvinnas ägg. Barnet får då arvsmassa från tre personer.
 
@@ -117,8 +117,13 @@ Ett barn har rätt till sin härstamning, även om det inte ser ut som pappan ha
 
 De ändringar som går i arv är fortfarande omdiskuterade. Akademin förbjöd 2013 genterapi på könsceller "i dess nuvarande form", för att den är farlig och inte tar hänsyn till reglerna om härstamning. Vad som skulle gälla för en säkrare metod sägs inte. Beslutet 2019 godkände gensaxen också för att förebygga ärftliga sjukdomar, men det tidigare beslutet fick stå kvar.
 
-IslamQA fick en direkt fråga om genterapi på ägg, spermier och embryon. Den är tillåten mot ärftlig sjukdom, löd svaret, om den inte skadar eller om skadan är obetydlig bredvid nyttan. Samma svar återger också en rekommendation från ett symposium i Kuwait 1998 om att genteknik på könsceller bör förhindras. Mohammed Ghaly, professor i islam och medicinsk etik i Qatar, beskrev 2019 hur de flesta lärda ser på saken: de har inget emot tanken i sig men vill vänta tills man vet att metoden är säker.
+I en fatwa som gäller just genterapi på ägg, spermier och embryon är svaret att den är tillåten mot ärftlig sjukdom, om den inte skadar eller om skadan är obetydlig bredvid nyttan.[^3] Samma svar återger också en rekommendation från ett symposium i Kuwait 1998 om att genteknik på könsceller bör förhindras. Mohammed Ghaly, professor i islam och medicinsk etik i Qatar, beskrev 2019 hur de flesta lärda ser på saken: de har inget emot tanken i sig men vill vänta tills man vet att metoden är säker.
 
 ## Vad gäller i Sverige?
 
-Det är förbjudet med behandlingar som syftar till ärftliga ändringar och med försök som leder till sådana (2 kap. 3–4 §§ lagen om genetisk integritet). Statens medicinsk-etiska råd ville 2022 behålla förbudet. Rådet ansåg att tekniken inte var tillräckligt säker men trodde att forskningen snart kunde visa något annat. Att behandla ett sjukt barns egna kroppsceller såg rådet som vilken sjukvård som helst.
+Det är förbjudet med behandlingar som syftar till ärftliga ändringar och med försök som leder till sådana.[^4] Statens medicinsk-etiska råd ville 2022 behålla förbudet. Rådet ansåg att tekniken inte var tillräckligt säker men trodde att forskningen snart kunde visa något annat. Att behandla ett sjukt barns egna kroppsceller såg rådet som vilken sjukvård som helst.
+
+[^1]: Sahīh al-Bukhārī 5931.
+[^2]: Sahīh al-Bukhārī 5305, Sahīh Muslim 1500.
+[^3]: IslamQA, [fråga 308325](https://islamqa.info/en/answers/308325).
+[^4]: 2 kap. 3–4 §§ lagen om genetisk integritet.

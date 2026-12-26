@@ -14,11 +14,11 @@ keywords:
   - "hur lång tid tar en bön"
 faq:
   - q: "Får man slå ihop två böner?"
-    a: "På resa får man det enligt de flesta lärda: zuhr med ʿasr och maghrib med ʿishāʾ. Så gjorde Muhammed (Sahīh Muslim 704). Hanafiterna tillåter det bara under vallfärden. På resa kortas också böner med fyra rakʿa till två (Sahīh Muslim 685)."
+    a: "På resa får man det enligt de flesta lärda: zuhr med ʿasr och maghrib med ʿishāʾ. Så gjorde Muhammed. Hanafiterna tillåter det bara under vallfärden. På resa kortas också böner med fyra rakʿa till två."
   - q: "Måste man be fler böner än de fem?"
-    a: "En man från Najd frågade Muhammed just det. \"Nej, om du inte vill be frivilligt\", blev svaret (Sahīh al-Bukhārī 46). Abū Hanīfa räknade ändå witr, en kort bön sist på kvällen, som nödvändig. Enligt de andra rättsskolorna är den rekommenderad."
+    a: "En man från Najd frågade Muhammed just det. \"Nej, om du inte vill be frivilligt\", blev svaret. Abū Hanīfa räknade ändå witr, en kort bön sist på kvällen, som nödvändig. Enligt de andra rättsskolorna är den rekommenderad."
   - q: "Vem behöver inte be?"
-    a: "Kvinnor som har mens eller blöder efter en förlossning ber inte, och de tar inte igen bönerna (Sahīh Muslim 335). Annars gäller plikten alla vuxna med förståndet i behåll, också den som är sjuk. Den som inte kan stå ber sittande, och i sista hand liggande på sidan (Sahīh al-Bukhārī 1117)."
+    a: "Kvinnor som har mens eller blöder efter en förlossning ber inte, och de tar inte igen bönerna. Annars gäller plikten alla vuxna med förståndet i behåll, också den som är sjuk. Den som inte kan stå ber sittande, och i sista hand liggande på sidan."
   - q: "Ber alla muslimer fem gånger om dagen?"
     a: "Nej, det varierar mycket. Pew Research Center frågade muslimer i 39 länder (rapport 2012): i Afghanistan sade 88 procent att de ber alla fem, i Egypten 53 procent och i Kazakstan 2 procent. I en svensk webbenkät 2024 svarade 168 personer som kallade sig muslimer. Av dem sade 44 procent att de ber varje dag, 23 procent mer sällan och 28 procent aldrig, men så få svar säger inget säkert om alla muslimer i Sverige."
 sources:
@@ -75,11 +75,11 @@ data:
   ʿIshāʾ: när kvällsrodnaden är borta | när fajr börjar | 4
 ```
 
-Fram till sluttiden räknas bönen som bedd i tid. Utan skäl ska man ändå inte vänta med ʿasr tills solen gulnar eller med ʿishāʾ tills halva natten har gått (Sahīh Muslim 612; *al-Mughnī* 1:273). Natten börjar vid solnedgången, så i december är halva natten över före klockan tolv i Stockholm.
+Fram till sluttiden räknas bönen som bedd i tid. Utan skäl ska man ändå inte vänta med ʿasr tills solen gulnar eller med ʿishāʾ tills halva natten har gått.[^1] Natten börjar vid solnedgången, så i december är halva natten över före klockan tolv i Stockholm.
 
-De fem bönerna har tillsammans sjutton rakʿa (*Majmūʿ al-fatāwā* 18:341). Högre tal, som tio för zuhr, räknar in frivilliga böner: fyra rakʿa före och två efter (Sunan at-Tirmidhī 415).
+De fem bönerna har tillsammans sjutton rakʿa.[^2] Högre tal, som tio för zuhr, räknar in frivilliga böner: fyra rakʿa före och två efter.[^3]
 
-Enligt Abū Hanīfa börjar ʿasr först när skuggan har vuxit med dubbla längden, och ʿishāʾ när också det vita skenet efter rodnaden är borta. Hans två främsta elever räknade som i tabellen (*al-Hidāya* 1:40–41), och för ʿasr gör Turkiets religionsmyndighet Diyanet likadant i dag. Mālik och ash-Shāfiʿī ansåg enligt den mest kända uppgiften att maghrib ska bes genast efter solnedgången (*Bidāyat al-mujtahid* 1:103). Shafiiten an-Nawawī höll sig till hadithen, som ger tabellens tid (Sahīh Muslim 612; *al-Majmūʿ* 3:33–34).
+Enligt Abū Hanīfa börjar ʿasr först när skuggan har vuxit med dubbla längden, och ʿishāʾ när också det vita skenet efter rodnaden är borta. Hans två främsta elever räknade som i tabellen,[^4] och för ʿasr gör Turkiets religionsmyndighet Diyanet likadant i dag. Mālik och ash-Shāfiʿī ansåg enligt den mest kända uppgiften att maghrib ska bes genast efter solnedgången.[^5] Shafiiten an-Nawawī höll sig till hadithen, som ger tabellens tid.[^6]
 
 ## Vilka klockslag blir det i Sverige?
 
@@ -104,13 +104,13 @@ På sommaren blir natten aldrig riktigt mörk. Kvällsrodnad och gryning flyter 
 
 ## Varför ber muslimer just fem gånger?
 
-Talet kommer från den natt då Muhammed fördes upp genom himlarna. Gud ålade hans folk femtio böner om dygnet. På vägen tillbaka mötte han Mose. "Gå tillbaka till din Herre", sade Mose, "för ditt folk orkar inte med det." Muhammed fick antalet sänkt, men Mose skickade tillbaka honom gång på gång. "De är fem, och de är femtio", sade Gud till slut (Sahīh al-Bukhārī 349). De fem räknas som femtio, eftersom varje bön är värd tio (Sahīh Muslim 162).
+Talet kommer från den natt då Muhammed fördes upp genom himlarna. Gud ålade hans folk femtio böner om dygnet. På vägen tillbaka mötte han Mose. "Gå tillbaka till din Herre", sade Mose, "för ditt folk orkar inte med det." Muhammed fick antalet sänkt, men Mose skickade tillbaka honom gång på gång. "De är fem, och de är femtio", sade Gud till slut.[^7] De fem räknas som femtio, eftersom varje bön är värd tio.[^8]
 
 Koranen kallar bönen "alla troendes plikt, knuten till bestämda tider" (4:103). Ibn Kathīr läste ut alla fem ur en enda vers, om bön från det att solen börjar sjunka tills mörkret faller och om bönen i gryningen (17:78).
 
 ## Hur lång tid tar en bön?
 
-Omkring tio till femton minuter med [tvättningen](/svar/tvagning-wudu/) före, enligt råd till arbetsgivare från den amerikanska organisationen Islamic Networks Group. Mest beror det på hur mycket man läser ur Koranen. En kväll ledde Muhammeds följeslagare Muʿādh bönen, och när han läste ur en av de längsta surorna gav en man upp och gick. "Bakom dig ber gamla, svaga och sådana som har något att uträtta", fick Muʿādh höra av Muhammed (Sahīh al-Bukhārī 705).
+Omkring tio till femton minuter med [tvättningen](/svar/tvagning-wudu/) före, enligt råd till arbetsgivare från den amerikanska organisationen Islamic Networks Group. Mest beror det på hur mycket man läser ur Koranen. En kväll ledde Muhammeds följeslagare Muʿādh bönen, och när han läste ur en av de längsta surorna gav en man upp och gick. "Bakom dig ber gamla, svaga och sådana som har något att uträtta", fick Muʿādh höra av Muhammed.[^9]
 
 ## Hur hinner man be på jobbet eller i skolan?
 
@@ -118,6 +118,19 @@ I juni är zuhr den enda bön som börjar under en arbetsdag mellan åtta och fe
 
 ## Vad gör man om man har försovit sig eller missat en bön?
 
-En natt på resa försov sig Muhammed och hans sällskap. Solen var redan uppe när de vaknade, och då bad de gryningsbönen. Några undrade hur de skulle gottgöra det. "Det är ingen försummelse att sova", sade Muhammed. "Försummelse är att låta bli att be tills tiden för nästa bön har kommit" (Sahīh Muslim 681).
+En natt på resa försov sig Muhammed och hans sällskap. Solen var redan uppe när de vaknade, och då bad de gryningsbönen. Några undrade hur de skulle gottgöra det. "Det är ingen försummelse att sova", sade Muhammed. "Försummelse är att låta bli att be tills tiden för nästa bön har kommit".[^10]
 
-Den som har glömt en bön ska be den när han minns den, och någon annan gottgörelse finns inte (Sahīh al-Bukhārī 597). Också den som har låtit bli med flit ska ta igen bönen, enligt de flesta lärda (*Bidāyat al-mujtahid* 1:193).
+Den som har glömt en bön ska be den när han minns den, och någon annan gottgörelse finns inte.[^11] Också den som har låtit bli med flit ska ta igen bönen, enligt de flesta lärda.[^12]
+
+[^1]: Sahīh Muslim 612; Ibn Qudāma, *al-Mughnī* 1:273.
+[^2]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 18:341.
+[^3]: Sunan at-Tirmidhī 415.
+[^4]: al-Marghīnānī, *al-Hidāya* 1:40–41.
+[^5]: Ibn Rushd, *Bidāyat al-mujtahid* 1:103.
+[^6]: Sahīh Muslim 612; an-Nawawī, *al-Majmūʿ* 3:33–34.
+[^7]: Sahīh al-Bukhārī 349.
+[^8]: Sahīh Muslim 162.
+[^9]: Sahīh al-Bukhārī 705.
+[^10]: Sahīh Muslim 681.
+[^11]: Sahīh al-Bukhārī 597.
+[^12]: Ibn Rushd, *Bidāyat al-mujtahid* 1:193.

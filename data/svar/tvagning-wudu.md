@@ -71,9 +71,9 @@ essays:
 
 ## Vad är wudu och varför behövs den?
 
-"Ingen bön godtas utan rening", sade Muhammed (Sahīh Muslim 224). Det handlar inte om smuts. Man kan komma direkt ur duschen och ändå behöva göra wudu.
+"Ingen bön godtas utan rening", sade Muhammed.[^1] Det handlar inte om smuts. Man kan komma direkt ur duschen och ändå behöva göra wudu.
 
-Man måste också ha gjort wudu för att få hålla i ett exemplar av Koranen på arabiska. Muhammed sade också att vattnet tar med sig synder. När man tvättar ansiktet rinner ögonens synder bort, och när man tvättar händerna och fötterna går det likadant (Sahīh Muslim 244).
+Man måste också ha gjort wudu för att få hålla i ett exemplar av Koranen på arabiska. Muhammed sade också att vattnet tar med sig synder. När man tvättar ansiktet rinner ögonens synder bort, och när man tvättar händerna och fötterna går det likadant.[^2]
 
 ## Hur gör man wudu steg för steg?
 
@@ -88,7 +88,7 @@ Man måste också ha gjort wudu för att få hålla i ett exemplar av Koranen p�
 9. Stryk med våta fingrar över öronen, en gång.
 10. Tvätta höger fot till och med ankeln, tre gånger. Tvätta sedan vänster fot likadant.
 
-Så gjorde ʿUthmān ibn ʿAffān, den tredje kalifen, när han bad om ett kärl med vatten för att visa hur Muhammed hade gjort (Sahīh al-Bukhārī 159, Sunan Abī Dāwūd 108). Efteråt läser många [trosbekännelsen](/svar/trosbekannelsen-shahada/).
+Så gjorde ʿUthmān ibn ʿAffān, den tredje kalifen, när han bad om ett kärl med vatten för att visa hur Muhammed hade gjort.[^3] Efteråt läser många [trosbekännelsen](/svar/trosbekannelsen-shahada/).
 
 ## Vilka moment är obligatoriska och vilka rekommenderade?
 
@@ -108,14 +108,21 @@ Resten är rekommenderat: att säga *bismillāh*, börja med händerna, ta höge
 - svimning, berusning och annan medvetslöshet
 - kamelkött, enligt hanbaliterna
 
-Muhammed svarade ja när en man frågade om han måste tvätta sig efter att ha ätit kamelkött (Sahīh Muslim 360). De andra tre skolorna anser att den regeln upphävdes senare. Skolorna är också oense om blod ur ett sår, och alla sådana fall står i en tabell i fördjupningen om [tvagning](/fordjupning/tvagning/).
+Muhammed svarade ja när en man frågade om han måste tvätta sig efter att ha ätit kamelkött.[^4] De andra tre skolorna anser att den regeln upphävdes senare. Skolorna är också oense om blod ur ett sår, och alla sådana fall står i en tabell i fördjupningen om [tvagning](/fordjupning/tvagning/).
 
 Om wudu bryts av att en man och en kvinna rör vid varandra beror på ett ord längre fram i samma vers, *lāmastum*, som betyder ungefär "haft beröring med". Hanafiterna läser det som samlag, och för dem bryter en vanlig beröring ingenting. Shafiiterna tar ordet bokstavligt, och för dem räcker det att hud rör vid hud. Malikiter och hanbaliter säger att beröringen måste ske med begär.
 
-Är man osäker på om tvagningen är bruten gäller den fortfarande. Man ska inte avbryta bönen, sade Muhammed, "förrän man hör ett ljud eller känner en lukt" (Sahīh al-Bukhārī 137).
+Är man osäker på om tvagningen är bruten gäller den fortfarande. Man ska inte avbryta bönen, sade Muhammed, "förrän man hör ett ljud eller känner en lukt".[^5]
 
 ## Måste man göra ny tvagning inför varje bön?
 
-Nej, men det är bra att göra det. Muhammed tvättade sig oftast före varje bön. Hans tjänare Anas fick en gång frågan hur de andra gjorde. "För oss räckte det med en wudu, tills den bröts", svarade han (Sahīh al-Bukhārī 214).
+Nej, men det är bra att göra det. Muhammed tvättade sig oftast före varje bön. Hans tjänare Anas fick en gång frågan hur de andra gjorde. "För oss räckte det med en wudu, tills den bröts", svarade han.[^6]
 
 Efter samlag, utlösning, mens eller förlossning räcker inte wudu. Då måste man göra [*ghusl*](/svar/vad-ar-ghusl/), en tvagning av hela kroppen. Den som inte har något vatten, eller som är sjuk och inte tål det, gör *tayammum* i stället. Man slår handflatorna lätt mot ren jord och stryker sig sedan över ansiktet och händerna. "Gud vill inte lägga på er tunga bördor", står det i versen.
+
+[^1]: Sahīh Muslim 224.
+[^2]: Sahīh Muslim 244.
+[^3]: Sahīh al-Bukhārī 159; Sunan Abī Dāwūd 108.
+[^4]: Sahīh Muslim 360.
+[^5]: Sahīh al-Bukhārī 137.
+[^6]: Sahīh al-Bukhārī 214.

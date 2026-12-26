@@ -14,13 +14,13 @@ keywords:
   - "får man snusa under ramadan"
 faq:
   - q: "Får man snusa under ramadan?"
-    a: "Inte på dagen. Både brunt och vitt snus bryter fastan, eftersom en del löses upp och följer med saliven ned i magen (IslamQA, fråga 152586 och 506908)."
+    a: "Inte på dagen. Både brunt och vitt snus bryter fastan, eftersom en del löses upp och följer med saliven ned i magen."
   - q: "Är vejp haram?"
-    a: "Ja, enligt Indonesiens ulamaråd. I november 2026 förklarade rådet att det är haram både att använda och att sälja e-cigaretter, bland annat för att de skadar hälsan (fatwa 131/2026). Egyptens Dār al-Iftāʾ tillåter dem för den som försöker sluta röka, om de är mindre skadliga än cigaretter och en läkare följer upp (fatwa 4730)."
+    a: "Ja, enligt Indonesiens ulamaråd. I november 2026 förklarade rådet att det är haram både att använda och att sälja e-cigaretter, bland annat för att de skadar hälsan. Egyptens Dār al-Iftāʾ tillåter dem för den som försöker sluta röka, om de är mindre skadliga än cigaretter och en läkare följer upp."
   - q: "Får en muslim sälja snus i en butik?"
-    a: "Den saudiske lärde Ibn Bāz svarade att det är förbjudet att sälja tobak av alla slag, och IslamQA säger detsamma om cigaretter till den som är anställd i butiken (fråga 87800). Hanafiten Ilyas Patel anser däremot att man får arbeta i en butik som säljer tobak bland andra varor."
+    a: "Den saudiske lärde Ibn Bāz svarade att det är förbjudet att sälja tobak av alla slag, och enligt en fatwa gäller det också den som är anställd i en butik som säljer cigaretter. Hanafiten Ilyas Patel anser däremot att man får arbeta i en butik som säljer tobak bland andra varor."
   - q: "Får man tugga nikotintuggummi om man inte röker eller snusar?"
-    a: "IslamQA avråder. Tuggummit är ett läkemedel för den som vill sluta röka, och den som använder det för att koppla av riskerar att bli beroende (fråga 455054)."
+    a: "En fatwa avråder. Tuggummit är ett läkemedel för den som vill sluta röka, och den som använder det för att koppla av riskerar att bli beroende."
 sources:
   - name: "Koranen 7:157"
     url: "https://quran.com/7/157?translations=48"
@@ -59,11 +59,11 @@ essays:
   - "kaffet-infor-ratta"
 ---
 
-**Ja, de flesta lärda i dag räknar tobak som haram, alltså förbjuden, och Saudiarabiens fatwakommitté har sagt detsamma om tobak som läggs i munnen.** En del lärda i den hanafitiska rättsskolan kallar den ogillad men tillåten. Om vitt snus, som innehåller nikotin men ingen tobak, finns det få svar. Fatwasajten IslamQA säger nej om det är styrkt att det skadar, och en hanafitisk lärd tillåter det bara som hjälp att sluta röka.
+**Ja, de flesta lärda i dag räknar tobak som haram, alltså förbjuden, och Saudiarabiens fatwakommitté har sagt detsamma om tobak som läggs i munnen.** En del lärda i den hanafitiska rättsskolan kallar den ogillad men tillåten. Om vitt snus, som innehåller nikotin men ingen tobak, finns det få svar. En fatwa säger nej om det är styrkt att det skadar, och en hanafitisk lärd tillåter det bara som hjälp att sluta röka.
 
 ## Vad säger de lärda om snus?
 
-De arabiska svaren gäller *shamma*, tobak som läggs i munnen ungefär som snus. Domen är densamma som för cigaretter, skriver IslamQA, som på engelska kallar shamma just snus (fråga 152586). Den saudiske lärde Ibn Bāz svarade att all tobak är förbjuden, vare sig det är shamma eller något annat.
+De arabiska svaren gäller *shamma*, tobak som läggs i munnen ungefär som snus. Domen är densamma som för cigaretter, står det i en fatwa som på engelska kallar shamma just snus.[^1] Den saudiske lärde Ibn Bāz svarade att all tobak är förbjuden, vare sig det är shamma eller något annat.
 
 Skälen är desamma som för [rökning](/svar/far-muslimer-roka/). Tobak skadar kroppen, och pengarna går till något som inte gör nytta. Enligt Koranen ska Muhammed förklara "otillåtet allt som är ont och skadligt" (7:157).
 
@@ -73,9 +73,9 @@ caption: Vad de lärda svarar om snus och andra nikotinprodukter.
 note: Svaren om tobakssnus gäller tobak som läggs i munnen, till exempel shamma och niswar. Vitt snus kallas också nikotinsnus eller nikotinpåsar.
 columns: Produkt | Säger nej | Säger ja, eller ja på villkor
 data:
-  Tobakssnus: Saudiarabiens fatwakommitté, Ibn Bāz, IslamQA | Hanafitiska lärda i Indien och Pakistan: tillåtet men ogillat
-  Vitt snus: IslamQA, om det är styrkt att det skadar | Ilyas Patel: bara som hjälp att sluta röka
-  Nikotintuggummi: IslamQA avråder den som inte röker | Islamweb: för att sluta röka
+  Tobakssnus: Saudiarabiens fatwakommitté, Ibn Bāz | Hanafitiska lärda i Indien och Pakistan: tillåtet men ogillat
+  Vitt snus: En fatwa, om det är styrkt att det skadar | Ilyas Patel: bara som hjälp att sluta röka
+  Nikotintuggummi: En fatwa avråder den som inte röker | En annan: för att sluta röka
 ```
 
 Ledande hanafiter i Indien och Pakistan har varit mildare. De tillåter tuggtobak men ogillar den, skriver en mufti i Leicester, som ändå tycker att det säkraste är att låta bli. Det hanafitiska lärosätet Deoband i Indien svarar att tobak är förbjuden om den skadar kroppen och annars tillåten. Då beror svaret på vad snus gör med kroppen.
@@ -88,7 +88,7 @@ Institutet räknar också med ökad risk för cancer i munhålan, matstrupen och
 
 ## Är vitt snus haram?
 
-Enligt IslamQA beror det på om skadorna är styrkta. Sajten varnar för beroende och för problem med hjärta och blodkärl. Om det stämmer är påsarna förbjudna på samma sätt som cigaretter (fråga 506908).
+Enligt en fatwa beror det på om skadorna är styrkta. Den varnar för beroende och för problem med hjärta och blodkärl. Om det stämmer är påsarna förbjudna på samma sätt som cigaretter.[^2]
 
 Ilyas Patel, hanafitisk lärd på webbplatsen SeekersGuidance, tillåter vitt snus för den som försöker sluta röka, under uppsikt av läkare. Den som redan har slutat får enligt honom inte fortsätta för nöjes skull eller mot stress.
 
@@ -96,12 +96,17 @@ Det finns mycket lite forskning om vitt snus. Karolinska institutet anser ändå
 
 ## Kan man be med snus under läppen?
 
-Säkrast är att ta ut prillan först. Islam.se har inte hittat någon fatwa om just snus under bönen, men IslamQA har svarat om tuggummi. Man bör inte ha något i munnen när man ber, och löses det upp så att man sväljer av det blir bönen ogiltig (fråga 21272).
+Säkrast är att ta ut prillan först. Islam.se har inte hittat någon fatwa om just snus under bönen, men det finns en om tuggummi. Man bör inte ha något i munnen när man ber, och löses det upp så att man sväljer av det blir bönen ogiltig.[^3]
 
 [Tvagningen](/svar/tvagning-wudu/) bryts inte av tuggtobak, svarar hanafiten Faraz A. Khan, men man bör skölja munnen före bönen.
 
 ## Får man använda nikotintuggummi för att sluta?
 
-Ja, svarar Islamweb, om man inte kan sluta röka på annat sätt och tuggummit till slut leder dit. Den saudiske lärde Ibn ʿUthaymīn sade att det till och med kan vara en plikt att använda nikotinplåster, och att man får sluta steg för steg.
+Ja, enligt en fatwa,[^4] om man inte kan sluta röka på annat sätt och tuggummit till slut leder dit. Den saudiske lärde Ibn ʿUthaymīn sade att det till och med kan vara en plikt att använda nikotinplåster, och att man får sluta steg för steg.
 
 Den som är under 18 år måste få nikotinläkemedel utskrivna av en läkare, enligt 1177. Sluta-röka-linjen hjälper också den som vill sluta snusa. Hjälpen är gratis, och numret är 020-84 00 00.
+
+[^1]: IslamQA, [fråga 152586](https://islamqa.info/en/answers/152586).
+[^2]: IslamQA, [fråga 506908](https://islamqa.info/ar/answers/506908).
+[^3]: IslamQA, fråga 21272.
+[^4]: Islamweb, [fatwa 359686](https://www.islamweb.net/en/fatwa/359686/quitting-smoking-with-nicotine-gum-and-pills).

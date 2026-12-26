@@ -16,9 +16,9 @@ faq:
   - q: "Vad svarar en muslim när någon säger god jul?"
     a: "Den som följer de lärda som säger nej till julhälsningar kan svara i allmänna ordalag utan att nämna högtiden, skriver ett forskningscentrum för nutida rättsfrågor på islamicfiqh.net. Europeiska fatwarådet låter muslimer hälsa tillbaka."
   - q: "Får den som har blivit muslim hälsa på sin familj på jul?"
-    a: "Muhammed sade åt Asmāʾ att hålla kontakten med sin mor, som inte var muslim (Sahīh al-Bukhārī 2620). Islamweb råder en konvertit att helst hälsa på sin mor en annan dag än juldagen. Blir det ändå då är det ingen synd, om man inte deltar i firandet eller gratulerar till det (fatwa 99821)."
+    a: "Muhammed sade åt Asmāʾ att hålla kontakten med sin mor, som inte var muslim. En konvertit fick rådet att helst hälsa på sin mor en annan dag än juldagen. Blir det ändå då är det ingen synd, om man inte deltar i firandet eller gratulerar till det."
   - q: "Är det haram att ha julgran?"
-    a: "Ja, enligt fatwasajten IslamQA, även för den som inte firar jul. Granen räknas där som en symbol för den kristna högtiden (fråga 161539)."
+    a: "Ja, enligt en fatwa, även för den som inte firar jul. Granen räknas där som en symbol för den kristna högtiden."
   - q: "Får muslimer fira nyår?"
     a: "Där är dagens lärda oense. Dār al-Iftāʾ, Egyptens fatwaämbete, tillåter nyårsfirande utan religiösa riter och utan något som är förbjudet. Den saudiska Permanenta fatwakommittén sade inför år 2000 nej till att fira millennieskiftet och andra högtider som inte har någon grund i islam."
   - q: "Får muslimska barn gå bus eller godis på halloween?"
@@ -87,17 +87,17 @@ essays:
 
 ## Varför får muslimer inte fira jul?
 
-På en [eid-dag](/svar/eid-al-fitr-och-eid-al-adha/) besökte Abū Bakr sin dotter ʿĀʾisha, som var gift med Muhammed. Två flickor sjöng där, och han protesterade. "Varje folk har sin högtid, och det här är vår", svarade Muhammed (Sahīh al-Bukhārī 952).
+På en [eid-dag](/svar/eid-al-fitr-och-eid-al-adha/) besökte Abū Bakr sin dotter ʿĀʾisha, som var gift med Muhammed. Två flickor sjöng där, och han protesterade. "Varje folk har sin högtid, och det här är vår", svarade Muhammed.[^1]
 
-Ibn Taymiyya, som levde omkring år 1300, byggde vidare på de orden. En högtid hör till det som mest kännetecknar en religion, skrev han, och att fira andras högtider är därför som att delta i deras övriga riter (*Iqtidāʾ as-sirāt al-mustaqīm* 1:528–529). Jurister ur alla fyra rättsskolorna säger i sina böcker nej till att vara med, och enligt Ibn Taymiyyas elev Ibn al-Qayyim är de lärda eniga (*Ahkām ahl al-dhimma* 3:1245).
+Ibn Taymiyya, som levde omkring år 1300, byggde vidare på de orden. En högtid hör till det som mest kännetecknar en religion, skrev han, och att fira andras högtider är därför som att delta i deras övriga riter.[^2] Jurister ur alla fyra rättsskolorna säger i sina böcker nej till att vara med, och enligt Ibn Taymiyyas elev Ibn al-Qayyim är de lärda eniga.[^3]
 
-Muhammed sade också: "Den som efterliknar ett folk hör till dem" (Sunan Abī Dāwūd 4031). Med stöd av den hadithen, som han kallade god, förbjöd Ibn Taymiyya muslimer att ta efter det som utmärker andras högtider, som särskild mat, kläder och pynt (*Majmūʿ al-fatāwā* 25:329–331).
+Muhammed sade också: "Den som efterliknar ett folk hör till dem".[^4] Med stöd av den hadithen, som han kallade god, förbjöd Ibn Taymiyya muslimer att ta efter det som utmärker andras högtider, som särskild mat, kläder och pynt.[^5]
 
 Kristna tror att Jesus är Guds son och firar hans födelse på julen, men muslimer [tror på Jesus](/svar/jesus-i-islam/) som en av de största profeterna och inte som Guds son.
 
 ## Får man säga god jul?
 
-De lärda är eniga om att man inte får gratulera till en annan religions högtid, skrev Ibn al-Qayyim (*Ahkām* 1:441). Samma nej står i shafiitiska lagböcker (*Mughnī al-muhtāj* 5:526). Den som gratulerar till högtiden godtar den, menade den saudiske lärde Ibn ʿUthaymīn, även utan att själv dela tron.
+De lärda är eniga om att man inte får gratulera till en annan religions högtid, skrev Ibn al-Qayyim.[^6] Samma nej står i shafiitiska lagböcker.[^7] Den som gratulerar till högtiden godtar den, menade den saudiske lärde Ibn ʿUthaymīn, även utan att själv dela tron.
 
 Europeiska fatwarådet säger också att muslimer inte får fira jul, men tillåter att man gratulerar släktingar, grannar och arbetskamrater. Hälsningen är en artighet och säger inget om vad man själv tror på, menar rådet. Gud förbjuder inte muslimer "att visa godhet mot dem som inte bekämpar er på grund av [er] tro", påminner rådet (60:8). En av ledamöterna reserverade sig.
 
@@ -105,9 +105,9 @@ De som säger nej svarar att godhet är en sak och att gratulera till en religi�
 
 ## Får man ta emot en julklapp och gå på julbordet?
 
-En julklapp får man ta emot, svarar både Europeiska fatwarådet och fatwasajten IslamQA. Undantaget är alkohol och annat förbjudet, enligt IslamQA också sådant som hör till själva firandet. Det berättas att en kvinna fick gåvor av zoroastrier på deras högtid. Ät inte av det som är slaktat för den dagen, sade ʿĀʾisha till henne, men ät av deras frukt. Högtiden hindrar alltså inte att man tar emot en gåva, skrev Ibn Taymiyya (*Iqtidāʾ* 2:51–52).
+En julklapp får man ta emot, svarar både Europeiska fatwarådet och en annan fatwa.[^8] Undantaget är alkohol och annat förbjudet, enligt den andra också sådant som hör till själva firandet. Det berättas att en kvinna fick gåvor av zoroastrier på deras högtid. Ät inte av det som är slaktat för den dagen, sade ʿĀʾisha till henne, men ät av deras frukt. Högtiden hindrar alltså inte att man tar emot en gåva, skrev Ibn Taymiyya.[^9]
 
-På julbordet är [skinkan](/svar/varfor-ater-muslimer-inte-griskott/) och [snapsen](/svar/far-muslimer-dricka-alkohol/) alltid förbjudna. Egyptens fatwaämbete, Dār al-Iftāʾ, låter muslimer dela kristna vänners och släktingars firande, utan religiösa riter och annat som strider mot islam. Det går emot rättsskolornas nej, och IslamQA räknar även en julmiddag med julklappar på jobbet som julfirande. Gå inte, blev rådet till en anställd, men förklara för arbetsgivaren att det beror på religionen.
+På julbordet är [skinkan](/svar/varfor-ater-muslimer-inte-griskott/) och [snapsen](/svar/far-muslimer-dricka-alkohol/) alltid förbjudna. Egyptens fatwaämbete, Dār al-Iftāʾ, låter muslimer dela kristna vänners och släktingars firande, utan religiösa riter och annat som strider mot islam. Det går emot rättsskolornas nej, och en annan fatwa räknar även en julmiddag med julklappar på jobbet som julfirande.[^10] Gå inte, blev rådet till en anställd, men förklara för arbetsgivaren att det beror på religionen.
 
 ## Får muslimer fira födelsedagar?
 
@@ -115,8 +115,20 @@ Den saudiske muftin Ibn Bāz sade nej. Han kallade firandet ett tillägg till re
 
 Andra räknar födelsedagen som en sed och inte som gudsdyrkan. Den saudiske lärde Qays al-Mubārak sade 2022 att ingen text i Koranen eller hadith förbjuder den. Dār al-Iftāʾ tillåter den om man inte gör något förbjudet och inte kallar dagen en högtid.
 
-Ibn ʿUthaymīn ansåg att en fest som kommer tillbaka varje år blir en högtid, även om den är en sed, och islams högtider är redan bestämda. Så var det, påpekade han, med de två dagar om året då folket i Medina roade sig. "Gud har gett er något bättre i stället: offrets dag och fastebrytandets dag", sade Muhammed till dem (Sunan Abī Dāwūd 1134). En bröllops- eller examensfest hade Ibn ʿUthaymīn däremot inget emot.
+Ibn ʿUthaymīn ansåg att en fest som kommer tillbaka varje år blir en högtid, även om den är en sed, och islams högtider är redan bestämda. Så var det, påpekade han, med de två dagar om året då folket i Medina roade sig. "Gud har gett er något bättre i stället: offrets dag och fastebrytandets dag", sade Muhammed till dem.[^11] En bröllops- eller examensfest hade Ibn ʿUthaymīn däremot inget emot.
 
 ## Firar muslimer i Sverige jul ändå?
 
 Ja, ganska många. I en enkät från 2020 uppgav 47 procent av dem som kallade sig muslimer att de hade firat jul eller deltagit i firandet det senaste året. För Eid al-Fitr var andelen 76 procent. Siffrorna är osäkra. De muslimska grupper som valdes ut hade rötter i Irak, Iran, Turkiet och forna Jugoslavien, och bland dem svarade bara 12–23 procent.
+
+[^1]: Sahīh al-Bukhārī 952.
+[^2]: Ibn Taymiyya, *Iqtidāʾ as-sirāt al-mustaqīm* 1:528–529.
+[^3]: Ibn al-Qayyim, *Ahkām ahl al-dhimma* 3:1245.
+[^4]: Sunan Abī Dāwūd 4031.
+[^5]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 25:329–331.
+[^6]: Ibn al-Qayyim, *Ahkām* 1:441.
+[^7]: ash-Shirbīnī, *Mughnī al-muhtāj* 5:526.
+[^8]: IslamQA, [fråga 85108](https://islamqa.info/en/answers/85108).
+[^9]: Ibn Taymiyya, *Iqtidāʾ* 2:51–52.
+[^10]: IslamQA, [fråga 145986](https://islamqa.info/en/answers/145986).
+[^11]: Sunan Abī Dāwūd 1134.

@@ -69,9 +69,9 @@ Sufierna vill rena själen från sådant som högmod, avund och girighet, och de
 > Helt visst skall det gå den väl i händer som [i detta liv] strävar efter att rena [sin själ], men den som begraver den [i synd och mörker] skall gå mot fördärvet.
 > — Koranen 91:9–10
 
-Målet är enligt sufierna det som beskrivs i en känd hadith. En främling i vita kläder kom till Muhammed och frågade bland annat vad *ihsān* är, ett ord som ungefär betyder att göra något väl. Svaret blev "att du dyrkar Gud som om du ser Honom, för även om du inte ser Honom så ser Han dig" (Sahīh Muslim 8). Främlingen visade sig vara ängeln Gabriel, som hade kommit för att lära muslimerna deras religion. *Ihsān* är alltså något för alla muslimer, inte bara för sufier.
+Målet är enligt sufierna det som beskrivs i en känd hadith. En främling i vita kläder kom till Muhammed och frågade bland annat vad *ihsān* är, ett ord som ungefär betyder att göra något väl. Svaret blev "att du dyrkar Gud som om du ser Honom, för även om du inte ser Honom så ser Han dig".[^1] Främlingen visade sig vara ängeln Gabriel, som hade kommit för att lära muslimerna deras religion. *Ihsān* är alltså något för alla muslimer, inte bara för sufier.
 
-Vägen dit går genom ånger, tålamod och tacksamhet och framför allt genom *dhikr*, åminnelse av Gud. Alla muslimer minns Gud med de lovprisningar som Muhammed lärde ut. Somliga sufier upprepar bara Guds namn, "Allah, Allah", men det har enligt Ibn Taymiyya inget stöd i Koranen eller sunna (*Majmūʿ al-fatāwā* 10:556). Al-Junayd i Bagdad (d. 910) räknas av sufierna som en av de främsta. Han sade att ingen duger som ledare utan att kunna Koranen och ha studerat hadither, eftersom sufiernas väg är bunden till Koranen och sunnan.
+Vägen dit går genom ånger, tålamod och tacksamhet och framför allt genom *dhikr*, åminnelse av Gud. Alla muslimer minns Gud med de lovprisningar som Muhammed lärde ut. Somliga sufier upprepar bara Guds namn, "Allah, Allah", men det har enligt Ibn Taymiyya inget stöd i Koranen eller sunna.[^2] Al-Junayd i Bagdad (d. 910) räknas av sufierna som en av de främsta. Han sade att ingen duger som ledare utan att kunna Koranen och ha studerat hadither, eftersom sufiernas väg är bunden till Koranen och sunnan.
 
 ## Vad är en sufiorden (tariqa)?
 
@@ -81,11 +81,16 @@ I Senegal uppgav 92 procent av muslimerna att de tillhörde en orden när Pew Re
 
 ## Är sufism tillåtet enligt islam?
 
-Ibn Taymiyya fick frågan på 1300-talet. Somliga fördömer alla sufier, svarade han, och andra anser att de är de bästa människorna näst efter profeterna. Båda har fel. Sufierna anstränger sig att lyda Gud som andra fromma, skrev han, och bland dem finns både de som lyckas, de som misstar sig och de som syndar. Men också grupper med nyheter i religionen och kätterska läror räknar sig dit, tillade han (*Majmūʿ al-fatāwā* 11:18).
+Ibn Taymiyya fick frågan på 1300-talet. Somliga fördömer alla sufier, svarade han, och andra anser att de är de bästa människorna näst efter profeterna. Båda har fel. Sufierna anstränger sig att lyda Gud som andra fromma, skrev han, och bland dem finns både de som lyckas, de som misstar sig och de som syndar. Men också grupper med nyheter i religionen och kätterska läror räknar sig dit, tillade han.[^3]
 
 Därför bedöms varje bruk för sig. Det som Muhammed själv lärde ut, som ånger, tålamod och *dhikr*, hör till islam vad man än kallar det. Att dyrka Gud på sätt som Muhammed inte kände till, till exempel *dhikr* med musik och dans, räknas som *bidʿa*, otillåten nyhet. Att be en död shaykh om hjälp är *shirk*, avgudadyrkan. Många sufier invänder att de bara ber helgonet lägga ett gott ord för dem hos Gud. Ibn Taymiyya svarar att profeten inte heller har tillåtit att man ber en död om det. Läran om "varats enhet", som förknippas med Ibn Arabi (d. 1240), kallade han otro, eftersom den suddar ut skillnaden mellan Skaparen och det skapade.
 
-En av följeslagarna berättade att Muhammed en gång drog ett streck och sade att det var Guds väg. Sedan drog han flera streck åt sidorna och sade att de var andra vägar. Därefter läste han (Musnad Ahmad 4142):
+En av följeslagarna berättade att Muhammed en gång drog ett streck och sade att det var Guds väg. Sedan drog han flera streck åt sidorna och sade att de var andra vägar. Därefter läste han:[^4]
 
 > Detta är Min väg, en rak [väg]; följ den och följ inte [andra] vägar; annars kan ni förlora Hans väg ur sikte!
 > — Koranen 6:153
+
+[^1]: Sahīh Muslim 8.
+[^2]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:556.
+[^3]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 11:18.
+[^4]: Musnad Ahmad 4142.

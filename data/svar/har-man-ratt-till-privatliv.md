@@ -14,9 +14,9 @@ keywords:
   - "tajassus"
 faq:
   - q: "Får man titta i sin mans eller hustrus mobil?"
-    a: "Nej, inte i smyg. Förbudet mot att spionera gäller också inom äktenskapet, och IslamQA räknar dold övervakning av en hustru som spioneri (fråga 280577)."
+    a: "Nej, inte i smyg. Förbudet mot att spionera gäller också inom äktenskapet, och att övervaka sin hustru i smyg räknas som spioneri."
   - q: "Får man lägga ut en bild på någon utan lov?"
-    a: "Nej. Islamweb svarar att det är förbjudet både att fotografera någon och att lägga ut bilden på nätet utan personens samtycke, och att det är värre när bilden sprids (fatwa 357895)."
+    a: "Nej. Det är förbjudet både att fotografera någon och att lägga ut bilden på nätet utan personens samtycke, och det är värre när bilden sprids."
   - q: "Ska man berätta om man vet att någon har gjort något fel?"
     a: "Den som skyler en annan människas fel får sina egna skylda av Gud på domedagen, sade Muhammed (Sahīh Muslim 2590). Att anmäla något för att skydda någons rättigheter eller hindra skada är en annan sak, och det är tillåtet enligt Egyptens fatwaämbete Dar al-Ifta."
   - q: "Behöver man lov för att gå in i ett tomt hus?"
@@ -71,20 +71,20 @@ essays:
 
 Det var ʿAbd al-Rahmān ibn ʿAwf som berättade om det efteråt. Han och ʿUmar gick vakt genom staden och såg ljus i ett hus. Dörren var stängd, och där inne hördes höga röster. "Vet du vems hus det är?" frågade ʿUmar. Det visste inte ʿAbd al-Rahmān. "Det är Rabīʿa ibn Umayyas, och nu sitter de där och dricker. Vad anser du?"
 
-"Jag anser att vi har gjort det som Gud har förbjudit oss", svarade ʿAbd al-Rahmān. "Vi har spionerat." Då lät ʿUmar dem vara (al-Hākim, *al-Mustadrak* 8136).
+"Jag anser att vi har gjort det som Gud har förbjudit oss", svarade ʿAbd al-Rahmān. "Vi har spionerat." Då lät ʿUmar dem vara.[^1]
 
 Vin är förbjudet i islam, och kalifen hade rätt att straffa den som drack. Vad han inte hade rätt till var att skaffa sig kunskapen på det sättet. Versen som ʿAbd al-Rahmān hänvisade till lyder:
 
 > [...] Och spionera inte på varandra och tala inte illa om andra bakom deras rygg. [...]
 > — Koranen 49:12
 
-En mer känd version har fatwatjänsten Islamweb inte funnit belagd. Där klättrar ʿUmar över muren och överraskar mannen med vinet. Mannen svarar att han själv har syndat en gång men kalifen tre: han har spionerat, kommit in över muren och inte hälsat.
+En mer känd version har inte gått att belägga.[^2] Där klättrar ʿUmar över muren och överraskar mannen med vinet. Mannen svarar att han själv har syndat en gång men kalifen tre: han har spionerat, kommit in över muren och inte hälsat.
 
 ## Varför måste man knacka?
 
-En man kikade en gång in till Muhammed genom ett hål. Muhammed satt där inne och kliade sig i huvudet med en spetsig kam. "Om jag hade vetat att du tittade hade jag stuckit dig i ögat med den", sade han när han fick syn på mannen. "Man ber om lov just för blickens skull" (Sahīh al-Bukhārī 6241).
+En man kikade en gång in till Muhammed genom ett hål. Muhammed satt där inne och kliade sig i huvudet med en spetsig kam. "Om jag hade vetat att du tittade hade jag stuckit dig i ögat med den", sade han när han fick syn på mannen. "Man ber om lov just för blickens skull."[^3]
 
-Det är alltså inte bara dörren som är skyddad. En man som ville hälsa på Hudhayfa, en av Muhammeds följeslagare, tittade in och frågade om han fick komma in. "Ditt öga är redan inne", sade Hudhayfa, "men din bak är det inte" (*al-Adab al-mufrad* 1090).
+Det är alltså inte bara dörren som är skyddad. En man som ville hälsa på Hudhayfa, en av Muhammeds följeslagare, tittade in och frågade om han fick komma in. "Ditt öga är redan inne", sade Hudhayfa, "men din bak är det inte".[^4]
 
 Lovet behövs också när det inte finns något att se:
 
@@ -95,11 +95,11 @@ Den som säger nej i dörren behöver inte förklara varför.
 
 ## Får myndigheterna leta efter brott?
 
-Ja, men inte hur som helst. "Om du letar efter människors fel fördärvar du dem, eller är nära att göra det." Så hade Muʿāwiya, som senare blev kalif, hört Muhammed säga (Sunan Abī Dāwūd 4888).
+Ja, men inte hur som helst. "Om du letar efter människors fel fördärvar du dem, eller är nära att göra det." Så hade Muʿāwiya, som senare blev kalif, hört Muhammed säga.[^5]
 
 På 1000-talet beskrev domaren al-Māwardī vad marknadsinspektören fick göra. Det var den ämbetsman som skulle hålla ordning på torget och stoppa det som var förbjudet. Han fick ingripa mot det som syntes. Det dolda fick han inte leta efter. Hördes det oljud från ett hus skulle han säga till utifrån och inte tränga sig in.
 
-Ett undantag gällde när skadan inte gick att reparera efteråt. Om en trovärdig person berättade att en man hade gått avsides med en kvinna för att ha sex utanför äktenskapet, eller med en man för att döda honom, då fick inspektören spana och slå till. Al-Māwardī räknade också sex utanför äktenskapet som en kränkning som inte går att göra ogjord. Ett dryckeslag bakom stängd dörr räknade han inte dit (*al-Ahkām as-sultāniyya* 1:365–366).
+Ett undantag gällde när skadan inte gick att reparera efteråt. Om en trovärdig person berättade att någon hade tagit med sig en man avsides för att döda honom, då fick inspektören spana och slå till. Ett dryckeslag bakom stängd dörr räknade han inte dit.[^6]
 
 ## Hur är det med chattkontroll och kameror?
 
@@ -111,10 +111,20 @@ I Sverige slopades kravet på tillstånd för kamerabevakning den 1 april 2025. 
 
 Något beslut från ett islamiskt rättsråd om just chattkontroll är inte känt. Dar al-Ifta i Egypten har behandlat det närliggande fallet att någon spionerar med kamera eller inspelning och sprider det. Där citeras en äldre jurist: man får inte tjuvlyssna, inte lukta sig fram till en synd och inte söka igenom det någon gömmer i handen, i kläderna, i butiken eller hemma.
 
-Al-Māwardīs regel kan prövas på frågan, men tillämpningen är redaktionens egen. En trovärdig uppgift om att någon förgriper sig på ett barn räcker för att söka hos den personen, för skadan går inte att reparera. Att gå igenom allas meddelanden är att leta efter det dolda, och det fick inspektören inte.
+Al-Māwardī skrev om torg och hus och inte om sådan teknik. Hos honom räckte en trovärdig uppgift om ett grovt brott för att söka upp den misstänkte, medan andra skulle lämnas i fred. Hur det ska vägas när barn far illa och ingen vet var, det avgör inte hans regel.
 
 ## Får föräldrar läsa sitt barns mobil?
 
-Föräldrar har ansvar för sina barn, och därför är svaret ett annat än för grannen. Men allt är inte tillåtet. IslamQA förbjuder program som övervakar barnet i hemlighet. Pappan ska berätta att programmet finns, men han behöver inte visa var. Att spärra olämpliga sidor räknas inte som spioneri.
+Föräldrar har ansvar för sina barn, och därför är svaret ett annat än för grannen. Men allt är inte tillåtet. Program som övervakar barnet i hemlighet är förbjudna, enligt en fatwa.[^7] Pappan ska berätta att programmet finns, men han behöver inte visa var. Att spärra olämpliga sidor räknas inte som spioneri.
 
-I ett äldre svar säger samma sajt att föräldrar kan gå igenom barnets saker utan att säga till, om något tyder på att det är på väg att fara illa. Sköter sig barnet har ingen rätt att leta. Islamweb svarar på samma sätt om privata meddelanden: utgångspunkten är nej, och undantaget gäller den som vet att något är fel.
+Enligt ett äldre svar kan föräldrar gå igenom barnets saker utan att säga till, om något tyder på att det är på väg att fara illa.[^8] Sköter sig barnet har ingen rätt att leta. För privata meddelanden är det likadant: utgångspunkten är nej, och undantaget gäller den som vet att något är fel.[^9]
+
+[^1]: al-Hākim, *al-Mustadrak* 8136.
+[^2]: Islamweb, [fatwa 2724](https://www.islamweb.net/ar/fatwa/2724/).
+[^3]: Sahīh al-Bukhārī 6241.
+[^4]: al-Bukhārī, *al-Adab al-mufrad* 1090.
+[^5]: Sunan Abī Dāwūd 4888.
+[^6]: al-Māwardī, *al-Ahkām as-sultāniyya* 1:365–366.
+[^7]: IslamQA, [fråga 280577](https://islamqa.info/en/answers/280577).
+[^8]: IslamQA, [fråga 8858](https://islamqa.info/en/answers/8858).
+[^9]: Islamweb, [fatwa 46982](https://www.islamweb.net/en/fatwa/46982/).

@@ -52,9 +52,9 @@ Ordagrant betyder *al-hamdu li-Llāh* (الحمد لله) "lov och pris tillkomm
 > Lov och pris tillkommer Gud, världarnas Herre
 > — Koranen 1:2
 
-Den som får frågan hur läget är kan svara alhamdulillah även när livet är svårt. Enligt en hadith brukade Muhammed säga "Gud ske lov i alla lägen" när han såg något som han inte tyckte om (Sunan Ibn Māja 3803). Om någon säger alhamdulillah efter en nysning svarar den som hör det *yarhamuk Allāh*, "Gud förbarme sig över dig".
+Den som får frågan hur läget är kan svara alhamdulillah även när livet är svårt. Enligt en hadith brukade Muhammed säga "Gud ske lov i alla lägen" när han såg något som han inte tyckte om.[^1] Om någon säger alhamdulillah efter en nysning svarar den som hör det *yarhamuk Allāh*, "Gud förbarme sig över dig".
 
-Muhammed sade också att "alhamdulillah fyller vågskålen" (Sahīh Muslim 223). På domens dag läggs människans goda gärningar i den vågskålen.
+Muhammed sade också att "alhamdulillah fyller vågskålen".[^2] På domens dag läggs människans goda gärningar i den vågskålen.
 
 ## Vilka andra uttryck använder muslimer?
 
@@ -69,4 +69,8 @@ Muhammed sade också att "alhamdulillah fyller vågskålen" (Sahīh Muslim 223).
 
 Flera av dem hör till bönen. De fem dagliga bönerna består av sammanlagt sjutton omgångar. I varje omgång läser man al-Fatiha och säger alltså alhamdulillah.
 
-Efter bönen säger många subhanallah, alhamdulillah och Allahu akbar trettiotre gånger var. Muhammed lärde ut det till några fattiga muslimer som hade klagat över att bara de rika hade råd att ge allmosor och vallfärda (Sahīh al-Bukhārī 843). Att påminna sig om Gud med sådana ord kallas *dhikr*.
+Efter bönen säger många subhanallah, alhamdulillah och Allahu akbar trettiotre gånger var. Muhammed lärde ut det till några fattiga muslimer som hade klagat över att bara de rika hade råd att ge allmosor och vallfärda.[^3] Att påminna sig om Gud med sådana ord kallas *dhikr*.
+
+[^1]: Sunan Ibn Māja 3803.
+[^2]: Sahīh Muslim 223.
+[^3]: Sahīh al-Bukhārī 843.

@@ -76,17 +76,17 @@ Tillåtelsen ges i en enda vers, i den fjärde suran, "Kvinnorna":
 > Om ni är rädda att inte kunna behandla de faderlösa med rättvisa, tag då [andra] kvinnor som är tillåtna för er till hustrur – två eller tre eller fyra; men [begränsa er till] en enda om ni inte tror er om att kunna behandla dem alla lika […]
 > — Koranen 4:3
 
-Varför börjar versen med de faderlösa? Muhammeds hustru ʿĀʾisha fick den frågan och svarade att versen handlade om män som var förmyndare för föräldralösa flickor. De ville gifta sig med flickorna för deras förmögenhets skull utan att ge dem den brudgåva som andra skulle ha gett. Versen sade åt dem att gifta sig med andra kvinnor i stället (Sahīh al-Bukhārī 4574).
+Varför börjar versen med de faderlösa? Muhammeds hustru ʿĀʾisha fick den frågan och svarade att versen handlade om män som var förmyndare för föräldralösa flickor. De ville gifta sig med flickorna för deras förmögenhets skull utan att ge dem den brudgåva som andra skulle ha gett. Versen sade åt dem att gifta sig med andra kvinnor i stället.[^1]
 
-Före islam fanns ingen övre gräns i Arabien. När Ghaylān, en man från stammen Thaqīf, blev muslim ska han ha haft tio hustrur, och Muhammed sade åt honom att välja fyra (Jāmiʿ at-Tirmidhī 1128).
+Före islam fanns ingen övre gräns i Arabien. När Ghaylān, en man från stammen Thaqīf, blev muslim ska han ha haft tio hustrur, och Muhammed sade åt honom att välja fyra.[^2]
 
 ## Måste en muslimsk man ha flera fruar?
 
-Nej, ingen av de fyra rättsskolorna gör det till en plikt. Ash-Shāfiʿī rådde mannen att nöja sig med en hustru, eftersom han då får färre att försörja (*al-Umm* 5:114). Några nutida lärda, bland dem den saudiske muftin Ibn Bāz, har tvärtom rekommenderat den som klarar kraven att ha flera hustrur.
+Nej, ingen av de fyra rättsskolorna gör det till en plikt. Ash-Shāfiʿī rådde mannen att nöja sig med en hustru, eftersom han då får färre att försörja.[^3] Några nutida lärda har tvärtom rekommenderat månggifte för den som klarar kraven, men någon plikt är det inte.
 
 Muhammed levde i omkring 25 år med en enda hustru, Khadīja. Efter hennes död gifte han sig flera gånger, och nio hustrur överlevde honom. Gränsen på fyra gällde inte honom (33:50).
 
-Mannen behöver enligt rättsskolorna inte fråga sin första hustru om lov. Hon kan däremot skriva in i äktenskapsavtalet att han inte får gifta sig med fler. Bryter han mot det har hon enligt hanbaliterna rätt att lämna honom, medan de andra tre skolorna inte ser villkoret som bindande (*al-Mughnī* 7:92–93).
+Mannen behöver enligt rättsskolorna inte fråga sin första hustru om lov. Hon kan däremot skriva in i äktenskapsavtalet att han inte får gifta sig med fler. Bryter han mot det har hon enligt hanbaliterna rätt att lämna honom, medan de andra tre skolorna inte ser villkoret som bindande.[^4]
 
 ## Vad innebär kravet på rättvisa?
 
@@ -100,7 +100,7 @@ Att känna lika mycket för alla klarar däremot ingen, säger [Koranen](/fordju
 > Det är inte möjligt för er att ge era hustrur lika behandling i allt, hur uppriktigt ni än önskar det; men ge inte era känslor [för en] så tydliga uttryck att ni lämnar den [andra] i ovisshet [om vad ni känner för henne]. […]
 > — Koranen 4:129
 
-ʿĀʾisha berättade att Muhammed fördelade sina nätter rättvist och sedan bad Gud att inte klandra honom för det som han inte rådde över (Sunan Abi Dawud 2134).
+ʿĀʾisha berättade att Muhammed fördelade sina nätter rättvist och sedan bad Gud att inte klandra honom för det som han inte rådde över.[^5]
 
 ## Varför tillåter islam månggifte?
 
@@ -117,3 +117,9 @@ Turkiet avskaffade månggiftet 1926 och Tunisien förbjöd det 1956. I Marocko k
 Omkring två procent av världens befolkning bor i hushåll där någon har flera makar, de flesta i Väst- och Centralafrika. I Burkina Faso är andelen 36 procent, och där har också en del kristna flera hustrur. I Egypten, Iran och Pakistan lever mindre än en procent av de muslimska männen med flera hustrur.
 
 I Sverige får den som redan är gift inte gifta sig igen. Tvegifte ger böter eller fängelse i högst två år. Sverige erkänner inte heller månggiften från andra länder, och de reglerna skärptes både 2021 och 2026. Skatteverket gick igenom folkbokföringen 2024 och fann 171 fall där någon medvetet hade gift sig trots att ett tidigare äktenskap fortfarande gällde. I en tredjedel av fallen hade månggiftet redan hunnit upplösas.
+
+[^1]: Sahīh al-Bukhārī 4574.
+[^2]: Jāmiʿ at-Tirmidhī 1128.
+[^3]: ash-Shāfiʿī, *al-Umm* 5:114.
+[^4]: Ibn Qudāma, *al-Mughnī* 7:92–93.
+[^5]: Sunan Abi Dawud 2134.

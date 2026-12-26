@@ -67,7 +67,7 @@ essays:
 
 ## Säger Koranen att universum hade en början?
 
-Ja, himlarna och jorden är skapade och har inte alltid funnits. Några män från Jemen frågade Muhammed hur allt började. Först fanns bara Gud, svarade han, och sedan skapade Gud himlarna och jorden (Sahīh al-Bukhārī 3191).
+Ja, himlarna och jorden är skapade och har inte alltid funnits. Några män från Jemen frågade Muhammed hur allt började. Först fanns bara Gud, svarade han, och sedan skapade Gud himlarna och jorden.[^1]
 
 Filosofer som följde Aristoteles menade däremot att världen är evig. Mot dem skrev al-Ghazālī i slutet av 1000-talet. Allt som börjar finnas har en orsak, resonerade han, och eftersom världen har börjat finnas måste den också ha en.
 
@@ -113,3 +113,5 @@ Man kan också vara för snabb att ta vetenskapen till hjälp. Georges Lemaître
 Namnet Big Bang hittade astronomen Fred Hoyle på i ett radioprogram 1949. Själv trodde han inte på teorin, bland annat för att han tyckte att en början lät som ett argument för en skapare. Han ansåg att universum alltid har funnits och ändrade sig aldrig.
 
 Varför det över huvud taget finns ett universum kan inga mätningar svara på. En ateist kan mena att det inte behöver finnas någon förklaring. En muslim svarar att Gud har skapat det av fri vilja, och det svaret behöver inte ändras om Big Bang en dag byts ut mot en bättre teori.
+
+[^1]: Sahīh al-Bukhārī 3191.

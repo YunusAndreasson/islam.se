@@ -90,7 +90,7 @@ Det mesta man vet om Muhammeds liv kommer från muslimska källor. Den äldsta b
 
 ## Hur blev Muhammed profet?
 
-Muhammed brukade dra sig undan till en grotta på berget Hira utanför Mecka för att vara ensam och be. Där kom ängeln Gabriel till honom omkring år 610. "Läs!" sade ängeln. "Jag kan inte läsa", svarade Muhammed. Gabriel upprepade befallningen två gånger och läste sedan [de första verserna ur Koranen](/svar/forsta-uppenbarelsen/) för honom (Sahīh al-Bukhārī 3). Muhammed skyndade hem till Khadija och bad henne svepa in honom. Hon lugnade honom och blev den första som trodde på honom.
+Muhammed brukade dra sig undan till en grotta på berget Hira utanför Mecka för att vara ensam och be. Där kom ängeln Gabriel till honom omkring år 610. "Läs!" sade ängeln. "Jag kan inte läsa", svarade Muhammed. Gabriel upprepade befallningen två gånger och läste sedan [de första verserna ur Koranen](/svar/forsta-uppenbarelsen/) för honom.[^1] Muhammed skyndade hem till Khadija och bad henne svepa in honom. Hon lugnade honom och blev den första som trodde på honom.
 
 ![Ett brant, kalt berg med en spetsig topp reser sig över ett bostadsområde, med fler bergskedjor i diset bakom.](../../apps/web/src/assets/images/inline/jabal-an-nur-mecka-2017.webp "Jabal an-Nūr utanför Mecka, berget där grottan Hira ligger. September 2017.")
 
@@ -108,7 +108,7 @@ Muhammed sade till meckaborna att det bara finns en Gud, att de skulle sluta dyr
 > Troende! Muhammad är inte fader till någon av era män. Han är Guds Sändebud och Profetlängdens Sigill.
 > — Koranen 33:40
 
-Tidigare profeter hade sänts till sitt eget folk, men Muhammed sade att han var sänd till alla människor (Sahīh al-Bukhārī 335). I Koranen säger Gud till honom:
+Tidigare profeter hade sänts till sitt eget folk, men Muhammed sade att han var sänd till alla människor.[^2] I Koranen säger Gud till honom:
 
 > Vi har sänt dig [Muhammad] enbart av nåd till alla folk.
 > — Koranen 21:107
@@ -121,14 +121,14 @@ Kriget med Mecka pågick i flera år. Vid Badr år 624 besegrade muslimerna en h
 
 ![Karta över Hijaz vid Röda havet, med bergen längs kusten. En prickad linje går från Mecka i söder norrut till Medina, den ungefärliga vägen för utvandringen 622. Badr ligger nära kusten mellan städerna, Hudaybiyya strax väster om Mecka, och öster om bergen ligger lavafält.](../../apps/web/src/assets/images/egna/hijaz-mecka-och-medina.webp "Profetens liv utspelade sig mellan två städer omkring 340 kilometer från varandra. Vägen för utvandringen, hijra, är ungefärlig.")
 
-I mars 632 ledde Muhammed vallfärden till Mecka. På Arafat, slätten utanför staden, fick han en vers som säger att religionen är fullbordad. Det var en fredag, mindes Umar, en av hans närmaste män (Sahīh al-Bukhārī 45):
+I mars 632 ledde Muhammed vallfärden till Mecka. På Arafat, slätten utanför staden, fick han en vers som säger att religionen är fullbordad. Det var en fredag, mindes Umar, en av hans närmaste män:[^3]
 
 > Denna dag har Jag fullbordat det religiösa regelverket för er och skänkt er Min välsignelse i fullaste mått. Jag har beslutat att Islam skall vara er religion.
 > — Koranen 5:3
 
 ## Hur slutade Muhammeds liv?
 
-Knappt tre månader efter vallfärden blev Muhammed sjuk. När han inte längre orkade leda bönen gav han Abu Bakr uppdraget (Sahīh al-Bukhārī 664), och de lärda ser det som ett tecken på att Abu Bakr stod främst bland Muhammeds följeslagare. Muhammed dog en måndag i juni 632, i Aishas hus och med huvudet mot hennes bröst (Sahīh al-Bukhārī 1389). Han blev 63 år. Sjukdomen, de sista orden och de olika datumen gås igenom i svaret [När och hur dog profeten Muhammed?](/svar/nar-och-hur-dog-profeten-muhammed/)
+Knappt tre månader efter vallfärden blev Muhammed sjuk. När han inte längre orkade leda bönen gav han Abu Bakr uppdraget,[^4] och de lärda ser det som ett tecken på att Abu Bakr stod främst bland Muhammeds följeslagare. Muhammed dog en måndag i juni 632, i Aishas hus och med huvudet mot hennes bröst.[^5] Han blev 63 år. Sjukdomen, de sista orden och de olika datumen gås igenom i svaret [När och hur dog profeten Muhammed?](/svar/nar-och-hur-dog-profeten-muhammed/)
 
 Umar vägrade tro att han var död. Abu Bakr talade då till folket:
 
@@ -144,10 +144,18 @@ I Koranen står det:
 > I GUDS Sändebud har ni ett gott föredöme för alla som [med bävan och hopp] ser fram mot [mötet med] Gud och den Yttersta dagen och som ständigt har Gud för ögonen.
 > — Koranen 33:21
 
-Muslimer ber, fastar och vallfärdar så som Muhammed gjorde. Det kan de göra tack vare *hadither*, berättelser om vad han sade och gjorde. Där står också hur han var mot andra. Aisha berättade att han hjälpte till med sysslorna hemma (Sahīh al-Bukhārī 676) och att han aldrig slog en kvinna eller en tjänare (Sahīh Muslim 2328). Hans föredöme kallas [sunna](/svar/vad-ar-sunna/) och är efter Koranen den viktigaste källan i islam.
+Muslimer ber, fastar och vallfärdar så som Muhammed gjorde. Det kan de göra tack vare *hadither*, berättelser om vad han sade och gjorde. Där står också hur han var mot andra. Aisha berättade att han hjälpte till med sysslorna hemma[^6] och att han aldrig slog en kvinna eller en tjänare.[^7] Hans föredöme kallas [sunna](/svar/vad-ar-sunna/) och är efter Koranen den viktigaste källan i islam.
 
 I trosbekännelsen vittnar en muslim först om att bara Gud ska dyrkas och sedan om att Muhammed är hans sändebud. Muhammed själv ska alltså inte dyrkas. "Jag är bara en vanlig människa som ni", befaller Koranen honom att säga (18:110).
 
 ## Hur många följer Muhammed i dag?
 
 Omkring två miljarder människor är muslimer, ungefär en fjärdedel av jordens befolkning. Bara kristendomen är större. Nästan sex av tio muslimer bor i Asien och Stillahavsområdet, och de största muslimska befolkningarna finns i Indonesien, Pakistan och Indien (Pew Research Center).
+
+[^1]: Sahīh al-Bukhārī 3.
+[^2]: Sahīh al-Bukhārī 335.
+[^3]: Sahīh al-Bukhārī 45.
+[^4]: Sahīh al-Bukhārī 664.
+[^5]: Sahīh al-Bukhārī 1389.
+[^6]: Sahīh al-Bukhārī 676.
+[^7]: Sahīh Muslim 2328.

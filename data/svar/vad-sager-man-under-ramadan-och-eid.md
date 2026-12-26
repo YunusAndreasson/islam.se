@@ -14,17 +14,17 @@ keywords:
   - "glad eid"
 faq:
   - q: "Hur säger man grattis på eid på svenska?"
-    a: "Glad eid. På arabiska finns samma önskan, eid said. Några bestämda ord krävs inte, varken på eid eller när ramadan börjar, utan man kan säga det som är brukligt (IslamQA, fråga 49021 och 37930)."
+    a: "Glad eid. På arabiska finns samma önskan, eid said. Några bestämda ord krävs inte, varken på eid eller när ramadan börjar, utan man kan säga det som är brukligt."
   - q: "När börjar man säga eid mubarak?"
-    a: "Helst efter eid-bönen på högtidens morgon, för då önskade Muhammeds följeslagare varandra en god högtid. Att vara ute tidigare är inget fel, och många fortsätter dagarna efteråt (IslamQA, fråga 192665)."
+    a: "Helst efter eid-bönen på högtidens morgon, för då önskade Muhammeds följeslagare varandra en god högtid. Att vara ute tidigare är inget fel, och många fortsätter dagarna efteråt."
   - q: "Säger man eid mubarak också på Eid al-Adha?"
     a: "Ja. Eid betyder högtid, och hälsningen används både på Eid al-Fitr efter ramadan och på offerhögtiden Eid al-Adha."
   - q: "Måste man svara på en eid-hälsning?"
-    a: "Ibn Taymiyya skrev att det är en plikt att besvara en hälsning. Så förklarade han varför Ahmad ibn Hanbal alltid svarade på eid-hälsningen (Majmūʿ al-fatāwā 24:253). Att hälsa först är varken påbjudet eller förbjudet."
+    a: "Ibn Taymiyya skrev att det är en plikt att besvara en hälsning. Så förklarade han varför Ahmad ibn Hanbal alltid svarade på eid-hälsningen. Att hälsa först är varken påbjudet eller förbjudet."
   - q: "Stavas det eid eller id?"
     a: "Båda är accepterade. Institutet för språk och folkminnen rekommenderar id, som ligger närmast uttalet, men skriver att eid är vanligare. Ramadan skrivs med liten bokstav."
   - q: "Vad svarar den som fastar om någon söker bråk?"
-    a: "\"Jag fastar.\" Så ska man säga till den som smädar en eller vill slåss, sade Muhammed (Sahīh al-Bukhārī 1904). I en annan version säger man det två gånger (1894)."
+    a: "\"Jag fastar.\" Så ska man säga till den som smädar en eller vill slåss, sade Muhammed. I en annan version säger man det två gånger."
 sources:
   - name: "Koranen 4:86"
     url: "https://quran.com/4/86?translations=48"
@@ -127,7 +127,7 @@ data:
 
 Ja. Islamic Networks Group, som undervisar om islam i USA, uppmuntrar arbetsgivare att önska sina anställda ramadan mubarak. Till en muslim som firar Eid al-Fitr kan man säga eid mubarak eller bara "Happy Eid", skriver organisationen.
 
-En muslim kan svara som på andra hälsningar: tacka, önska något gott tillbaka eller upprepa orden. Så löd beskedet när fatwatjänsten Islamweb fick frågan av någon som en kristen hade önskat en god ramadan (fatwa 399298). Grunden är en vers i Koranen:
+En muslim kan svara som på andra hälsningar: tacka, önska något gott tillbaka eller upprepa orden. Så löd beskedet när en fatwatjänst fick frågan av någon som en kristen hade önskat en god ramadan.[^1] Grunden är en vers i Koranen:
 
 > När någon riktar en hälsning till er, besvara den då med en hövligare hälsning eller med samma ord. Gud håller räkning på allt.
 > — Koranen 4:86
@@ -154,20 +154,31 @@ På den bosniska hälsningen svarar man *Allah razi olsun*, "må Gud vara nöjd 
 
 ## Har hälsningarna stöd hos Muhammed och hans följeslagare?
 
-När följeslagarna möttes på högtidsdagen sade de till varandra: "Må Gud ta emot det från oss och från dig." Ibn Hajar, som på 1400-talet kommenterade al-Bukhārīs hadithsamling, bedömde berättarkedjan som god. Två berättelser om vad Muhammed själv ska ha sagt om hälsningen kallade han däremot svaga (*Fath al-bārī* 2:517).
+När följeslagarna möttes på högtidsdagen sade de till varandra: "Må Gud ta emot det från oss och från dig." Ibn Hajar, som på 1400-talet kommenterade al-Bukhārīs hadithsamling, bedömde berättarkedjan som god. Två berättelser om vad Muhammed själv ska ha sagt om hälsningen kallade han däremot svaga.[^2]
 
-Ahmad ibn Hanbal såg inget fel i hälsningen. Själv sade han den aldrig först, men han besvarade den (*al-Mughnī* 2:295–296). Ibn Taymiyya fick frågan om hälsningar som eid mubarak har någon grund i religionen. Flera följeslagare önskade varandra en god högtid, svarade han, så den som gör det har förebilder. Det har även den som låter bli (*Majmūʿ al-fatāwā* 24:253).
+Ahmad ibn Hanbal såg inget fel i hälsningen. Själv sade han den aldrig först, men han besvarade den.[^3] Ibn Taymiyya fick frågan om hälsningar som eid mubarak har någon grund i religionen. Flera följeslagare önskade varandra en god högtid, svarade han, så den som gör det har förebilder. Det har även den som låter bli.[^4]
 
-Om fastemånaden sade Muhammed själv: "Ramadan har kommit till er, en välsignad månad" (Sunan an-Nasāʾī 2106). På arabiska står det *mubarak*, samma ord som i hälsningen. En länk i berättarkedjan är osäker, men al-Albānī, en hadithkännare från 1900-talet, godtog hadithen. En del lärda har sett den som grunden för att önska varandra en god ramadan, skriver Ibn Rajab (*Latāʾif al-maʿārif*, s. 148).
+Om fastemånaden sade Muhammed själv: "Ramadan har kommit till er, en välsignad månad".[^5] På arabiska står det *mubarak*, samma ord som i hälsningen. En länk i berättarkedjan är osäker, men al-Albānī, en hadithkännare från 1900-talet, godtog hadithen. En del lärda har sett den som grunden för att önska varandra en god ramadan, skriver Ibn Rajab.[^6]
 
 ## Får man säga ramadan karim?
 
-Den saudiske lärde Ibn ʿUthaymīn avrådde. Han hade fått en fråga om dem som syndar under fastan och slår ifrån sig med "ramadan karim" när någon säger till dem. Uttrycket är fel, svarade han, för månaden ger ingenting. Det är Gud som ger, och därför ska man säga ramadan mubarak (*Majmūʿ fatāwā* 20:93).
+Den saudiske lärde Ibn ʿUthaymīn avrådde. Han hade fått en fråga om dem som syndar under fastan och slår ifrån sig med "ramadan karim" när någon säger till dem. Uttrycket är fel, svarade han, för månaden ger ingenting. Det är Gud som ger, och därför ska man säga ramadan mubarak.[^7]
 
 Jordaniens fatwaämbete svarade 2014 att uttrycket går bra. Inget förbud finns, och månaden kan kallas generös för det goda som Gud ger i den. *Karim* betyder dessutom ädel, och i Koranen används ordet om ett brev (27:29). Hälsningen är vanlig i arabvärlden, men den som vill vara på den säkra sidan säger ramadan mubarak.
 
 ## Vad säger man när man bryter fastan?
 
-När Muhammed hade brutit fastan sade han: "Törsten är borta, ådrorna har fuktats och lönen är säkrad, om Gud vill" (Sunan Abī Dāwūd 2357). Hadithkännaren ad-Dāraqutnī bedömde berättarkedjan som god. En annan vanlig bön är: "Gud, för dig har jag fastat, och med det du har gett mig bryter jag fastan." Den rekommenderas i den shafiitiska skolan, fast an-Nawawī påpekade att dess berättarkedjor har brister (*al-Majmūʿ* 6:382–383).
+När Muhammed hade brutit fastan sade han: "Törsten är borta, ådrorna har fuktats och lönen är säkrad, om Gud vill".[^8] Hadithkännaren ad-Dāraqutnī bedömde berättarkedjan som god. En annan vanlig bön är: "Gud, för dig har jag fastat, och med det du har gett mig bryter jag fastan." Den rekommenderas i den shafiitiska skolan, fast an-Nawawī påpekade att dess berättarkedjor har brister.[^9]
 
-Den som är bjuden på *iftar*, måltiden när fastan bryts, kan också be för värden. Hos Saʿd ibn ʿUbāda fick Muhammed bröd och olja, och när han hade ätit sade han: "Må de som fastar bryta fastan hos er, må de goda äta er mat och må änglarna be för er" (Sunan Abī Dāwūd 3854).
+Den som är bjuden på *iftar*, måltiden när fastan bryts, kan också be för värden. Hos Saʿd ibn ʿUbāda fick Muhammed bröd och olja, och när han hade ätit sade han: "Må de som fastar bryta fastan hos er, må de goda äta er mat och må änglarna be för er".[^10]
+
+[^1]: Islamweb, [fatwa 399298](https://www.islamweb.net/ar/fatwa/399298/).
+[^2]: Ibn Hajar, *Fath al-bārī* 2:517.
+[^3]: Ibn Qudāma, *al-Mughnī* 2:295–296.
+[^4]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 24:253.
+[^5]: Sunan an-Nasāʾī 2106.
+[^6]: Ibn Rajab, *Latāʾif al-maʿārif*, s. 148.
+[^7]: Ibn ʿUthaymīn, *Majmūʿ fatāwā* 20:93.
+[^8]: Sunan Abī Dāwūd 2357.
+[^9]: an-Nawawī, *al-Majmūʿ* 6:382–383.
+[^10]: Sunan Abī Dāwūd 3854.

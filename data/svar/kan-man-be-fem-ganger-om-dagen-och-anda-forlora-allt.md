@@ -17,7 +17,7 @@ faq:
   - q: "Vad gör man om den man har gjort illa inte vill förlåta?"
     a: "Man lämnar tillbaka det man är skyldig, ber ärligt om ursäkt och ber Gud om förlåtelse. Den andre är inte tvungen att förlåta, men Koranen lovar att den som gör det ska få sin lön av Gud (42:40)."
   - q: "Måste man berätta att man har stulit?"
-    a: "Nej, om det skulle göra mer skada än nytta. Pengarna måste tillbaka, men enligt IslamQA kan man sätta in dem på personens konto eller låta någon annan lämna dem (fråga 220949)."
+    a: "Nej, om det skulle göra mer skada än nytta. Pengarna måste tillbaka, men man kan sätta in dem på personens konto eller låta någon annan lämna dem."
   - q: "Gäller det också orätt mot den som inte är muslim?"
     a: "Ja. Orätt är förbjuden mot alla. Muhammed varnade särskilt för att göra orätt mot en icke-muslim som lever under muslimernas skydd och sade att han själv skulle föra den personens talan på domedagen (Sunan Abī Dāwūd 3052)."
 sources:
@@ -64,13 +64,13 @@ essays:
 
 "Vet ni vem som är bankrutt?" frågade Muhammed sina följeslagare. Den som varken har pengar eller ägodelar, svarade de. Då beskrev han en man som på domedagen har allt som en from muslim kan önska sig: han har bett, fastat och gett allmosor. Men han har skymfat en, förtalat en annan, tagit en tredjes pengar, spillt någons blod och slagit någon.
 
-De står också där. En av dem får av hans goda gärningar, sedan nästa. Tar gärningarna slut innan skulden är betald får han i stället ta på sig en del av deras synder, och så kastas han i Elden (Sahīh Muslim 2581).
+De står också där. En av dem får av hans goda gärningar, sedan nästa. Tar gärningarna slut innan skulden är betald får han i stället ta på sig en del av deras synder, och så kastas han i Elden.[^1]
 
-An-Nawawī, som kommenterade hadithen på 1200-talet, påpekar att den fattige kan få det bättre i morgon och att fattigdomen i alla fall tar slut när han dör. Den som är bankrutt på domedagen får ingen ny chans. Några hade invänt att ingen enligt Koranen ska bära en annans börda. Det gör mannen inte heller, svarar al-Māzarī, som an-Nawawī citerar. Han betalar för sin egen orätt, och det är så skulden räknas av (16:135–136).
+An-Nawawī, som kommenterade hadithen på 1200-talet, påpekar att den fattige kan få det bättre i morgon och att fattigdomen i alla fall tar slut när han dör. Den som är bankrutt på domedagen får ingen ny chans. Några hade invänt att ingen enligt Koranen ska bära en annans börda. Det gör mannen inte heller, svarar al-Māzarī, som an-Nawawī citerar. Han betalar för sin egen orätt, och det är så skulden räknas av.[^2]
 
 ## Vad hjälper det att be om man är elak mot grannen?
 
-En gång berättade man för Muhammed om en kvinna som bad om nätterna, fastade om dagarna och gav allmosor men som sårade sina grannar med det hon sade. "Det finns inget gott i henne", svarade han. "Hon hör till Eldens folk." En annan kvinna bad bara de böner som är plikt och skänkte små bitar torkad ost. Hon gjorde ingen illa. "Hon hör till paradisets folk", sade Muhammed (*al-Adab al-mufrad* 119).
+En gång berättade man för Muhammed om en kvinna som bad om nätterna, fastade om dagarna och gav allmosor men som sårade sina grannar med det hon sade. "Det finns inget gott i henne", svarade han. "Hon hör till Eldens folk." En annan kvinna bad bara de böner som är plikt och skänkte små bitar torkad ost. Hon gjorde ingen illa. "Hon hör till paradisets folk", sade Muhammed.[^3]
 
 I Koranen finns en varning som riktar sig just till människor som ber:
 
@@ -84,20 +84,33 @@ Vad är den minsta hjälpen? Ibn Masʿūd, som kände Muhammed väl, gav exempel
 
 ## Räcker det att ångra sig?
 
-Det beror på vem som har drabbats. "Gud förlåter alla synder", säger Koranen till den som har syndat och vänder om (39:53). Men har en annan människa förlorat något hör det till ångern att hon får tillbaka det. Om det är de rättslärda eniga, skriver IslamQA. Inte ens en martyr slipper undan. "Martyren får allt förlåtet utom skulden", sade Muhammed (Sahīh Muslim 1886), och enligt de lärda gäller det allt man är skyldig andra.
+Det beror på vem som har drabbats. "Gud förlåter alla synder", säger Koranen till den som har syndat och vänder om.[^4] Men har en annan människa förlorat något hör det till ångern att hon får tillbaka det. Om det är de rättslärda eniga.[^5] Inte ens en martyr slipper undan. "Martyren får allt förlåtet utom skulden", sade Muhammed,[^6] och enligt de lärda gäller det allt man är skyldig andra.
 
-"Den som har gjort sin broder orätt, mot hans heder eller något annat, ska göra upp med honom i dag", sade han också, "innan det varken finns dinarer eller dirhamer" (Sahīh al-Bukhārī 2449). Så länge man lever går det att betala med pengar eller med en ursäkt. Efteråt finns bara gärningarna att betala med.
+"Den som har gjort sin broder orätt, mot hans heder eller något annat, ska göra upp med honom i dag", sade han också, "innan det varken finns dinarer eller dirhamer".[^7] Så länge man lever går det att betala med pengar eller med en ursäkt. Efteråt finns bara gärningarna att betala med.
 
 ## Hur ställer man det till rätta?
 
 **Pengar och saker** lämnar man tillbaka. Har ägaren dött går de till arvingarna, även när det är besvärligt att få tag på dem.
 
-**Går ägaren inte att hitta** ger man bort summan som allmosa för hans räkning. Det berättas att Ibn Masʿūd hade köpt en slavinna och gick in för att väga upp betalningen, men när han kom ut var säljaren borta. Han väntade tills han gav upp hoppet. Då skänkte han pengarna och sade ungefär så här: Gud, det här är från säljaren. Godtar han det är lönen hans. Annars är den min, och då får han lika mycket av mina goda gärningar (*Madārij as-sālikīn* 1:391). Dyker ägaren upp och vill ha sina pengar ska han få dem. Enligt en svensk lag från 1927 kan den som inte får tag på mottagaren betala en förfallen skuld genom att sätta in pengarna hos länsstyrelsen för hans räkning.
+**Går ägaren inte att hitta** ger man bort summan som allmosa för hans räkning. Det berättas att Ibn Masʿūd hade gjort ett köp och gick in för att väga upp betalningen, men när han kom ut var säljaren borta. Han väntade tills han gav upp hoppet. Då skänkte han pengarna och sade ungefär så här: Gud, det här är från säljaren. Godtar han det är lönen hans. Annars är den min, och då får han lika mycket av mina goda gärningar.[^8] Dyker ägaren upp och vill ha sina pengar ska han få dem. Enligt en svensk lag från 1927 kan den som inte får tag på mottagaren betala en förfallen skuld genom att sätta in pengarna hos länsstyrelsen för hans räkning.
 
-**Elaka ord** är svårare, för det kan göra ont att få veta vad som har sagts. Vet den andre om det ber man om förlåtelse. Vet han det inte är de lärda oense. Enligt Ibn al-Qayyim brukar hanafiter, malikiter och shafiiter kräva att man berättar. Hans lärare Ibn Taymiyya ansåg att det räcker att göra upp saken med Gud, och skälet är att ett avslöjande bara skulle skada en gång till. Då ska man be Gud förlåta den man har talat illa om och säga gott om honom inför samma människor som fick höra det onda. IslamQA ger samma råd. Så gör man också när den man har förtalat är död.
+**Elaka ord** är svårare, för det kan göra ont att få veta vad som har sagts. Vet den andre om det ber man om förlåtelse. Vet han det inte är de lärda oense. Enligt Ibn al-Qayyim brukar hanafiter, malikiter och shafiiter kräva att man berättar. Hans lärare Ibn Taymiyya ansåg att det räcker att göra upp saken med Gud, och skälet är att ett avslöjande bara skulle skada en gång till. Då ska man be Gud förlåta den man har talat illa om och säga gott om honom inför samma människor som fick höra det onda.[^9] Så gör man också när den man har förtalat är död.
 
 ## Är bönen onödig om man ändå kan förlora allt?
 
-Nej. Bönen är det första av gärningarna som människor får svara för på domedagen (Sunan Abī Dāwūd 864), och ingen snällhet mot grannar ersätter den. Kvinnan med osten bad sina fem böner.
+Nej. Bönen är det första av gärningarna som människor får svara för på domedagen,[^10] och ingen snällhet mot grannar ersätter den. Kvinnan med osten bad sina fem böner.
 
-Bönen är också till för att förändra den som ber. Koranen säger att den "avhåller [den bedjande] från skamlösa handlingar" (29:45). En man kom till Muhammed och klagade på någon som bad om natten och stal när det blev morgon. Muhammed sade inte att mannen skulle sluta be. "Det du talar om kommer att hindra honom", svarade han (Ahmad 9778), och han menade bönen.
+Bönen är också till för att förändra den som ber. Koranen säger att den "avhåller [den bedjande] från skamlösa handlingar".[^11] En man kom till Muhammed och klagade på någon som bad om natten och stal när det blev morgon. Muhammed sade inte att mannen skulle sluta be. "Det du talar om kommer att hindra honom", svarade han,[^12] och han menade bönen.
+
+[^1]: Sahīh Muslim 2581.
+[^2]: an-Nawawī, *al-Minhāj* 16:135–136.
+[^3]: al-Bukhārī, *al-Adab al-mufrad* 119.
+[^4]: Koranen 39:53.
+[^5]: IslamQA, [fråga 65649](https://islamqa.info/en/answers/65649).
+[^6]: Sahīh Muslim 1886.
+[^7]: Sahīh al-Bukhārī 2449.
+[^8]: Ibn al-Qayyim, *Madārij as-sālikīn* 1:391.
+[^9]: IslamQA, [fråga 6308](https://islamqa.info/en/answers/6308).
+[^10]: Sunan Abī Dāwūd 864.
+[^11]: Koranen 29:45.
+[^12]: Ahmad ibn Hanbal, *Musnad* 9778.

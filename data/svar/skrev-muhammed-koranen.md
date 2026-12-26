@@ -75,13 +75,13 @@ essays:
 
 I Koranen är det Gud som talar, ofta i vi-form, och Muhammed är en av dem som blir tilltalade. Många verser börjar med uppmaningen "Säg", och också det ordet läste han upp för andra. Ordet *qurʾān* betyder just uppläsning.
 
-En av hans följeslagare undrade hur det gick till. Ibland kom ängeln till honom som en man och talade, svarade Muhammed. Andra gånger kom orden som klangen av en klocka, och det var svårast. Hans hustru Aisha såg hur svetten rann från hans panna, fast det var en kall dag (Sahīh al-Bukhārī 2).
+En av hans följeslagare undrade hur det gick till. Ibland kom ängeln till honom som en man och talade, svarade Muhammed. Andra gånger kom orden som klangen av en klocka, och det var svårast. Hans hustru Aisha såg hur svetten rann från hans panna, fast det var en kall dag.[^1]
 
 ## Kunde profeten Muhammed läsa och skriva?
 
-Koranen kallar honom "den olärde Profeten" (7:157). När Jibrīl kom till honom första gången och sade åt honom att läsa svarade han att han inte kunde (Sahīh al-Bukhārī 3).
+Koranen kallar honom "den olärde Profeten" (7:157). När Jibrīl kom till honom första gången och sade åt honom att läsa svarade han att han inte kunde.[^2]
 
-Det märktes också långt senare, när muslimerna slöt fred med Mecka. ʿAlī, som skrev ned avtalet, kallade Muhammed för Guds sändebud i texten. Meckaborna ville ha bort de orden, men ʿAlī vägrade. Muhammed fick be honom peka på stället och suddade ut dem själv (Sahīh Muslim 1783).
+Det märktes också långt senare, när muslimerna slöt fred med Mecka. ʿAlī, som skrev ned avtalet, kallade Muhammed för Guds sändebud i texten. Meckaborna ville ha bort de orden, men ʿAlī vägrade. Muhammed fick be honom peka på stället och suddade ut dem själv.[^3]
 
 Redan då fanns det de som trodde att Muhammed hade skrivit Koranen själv. En vers som är riktad till honom svarar på det:
 
@@ -90,7 +90,7 @@ Redan då fanns det de som trodde att Muhammed hade skrivit Koranen själv. En v
 
 ## Kan Muhammed ha hittat på Koranen själv?
 
-Det trodde många i Mecka. Några påstod att Muhammed hade lärt sig allt av en ung kristen slav som sålde varor nära Kaba och som han brukade prata med. Koranen svarar att slaven talar ett främmande språk, medan texten är på ren arabiska (16:103; Ibn Kathir 4:603–604). Andra bad Muhammed att byta ut det som de inte tyckte om. Då fick han detta svar att ge dem:
+Det trodde många i Mecka. Några påstod att Muhammed hade lärt sig allt av en ung kristen slav som sålde varor nära Kaba och som han brukade prata med. Koranen svarar att slaven talar ett främmande språk, medan texten är på ren arabiska.[^4] Andra bad Muhammed att byta ut det som de inte tyckte om. Då fick han detta svar att ge dem:
 
 > Det tillkommer inte mig att ändra denna [text] efter mitt huvud. Jag följer bara vad som uppenbaras för mig.
 > — Koranen 10:15
@@ -101,7 +101,7 @@ Historiker som inte är muslimer utgår i allmänhet från att Koranen är skriv
 
 ## Hur bevarades Koranen om profeten inte skrev den?
 
-Koranens 114 suror, eller kapitel, kom bit för bit under omkring tjugotre år. När nya verser hade kommit kallade Muhammed på någon av sina skrivare och sade i vilken sura de skulle stå (Musnad Ahmad 399). En av dem var Zayd ibn Thābit. De skrev på palmblad, skinn och ben. Många lärde sig också verserna utantill, och varje ramadan gick Muhammed igenom hela texten med ängeln, det sista året två gånger (Sahīh al-Bukhārī 4998).
+Koranens 114 suror, eller kapitel, kom bit för bit under omkring tjugotre år. När nya verser hade kommit kallade Muhammed på någon av sina skrivare och sade i vilken sura de skulle stå.[^5] En av dem var Zayd ibn Thābit. De skrev på palmblad, skinn och ben. Många lärde sig också verserna utantill, och varje ramadan gick Muhammed igenom hela texten med ängeln, det sista året två gånger.[^6]
 
 ![Ett ljust, platt ben format som ett blad, med rader av handskriven arabisk text i svart bläck.](../../apps/web/src/assets/images/inline/al-fatiha-pa-kamelskulderblad.webp "Al-Fātiha skriven med svart bläck på skulderbladet av en kamel, 1800-talet. Ben var ett av de underlag som de första skrivarna använde när uppenbarelsen tecknades ned. Princeton University Library.")
 
@@ -111,4 +111,12 @@ Efter hans död samlades bladen till en bok. Hur det gick till, och när, står 
 
 Enligt den klassiska läran är Koranen Guds eget tal och inte något som har skapats. Ingen kan då ändra orden, och därför läser muslimer dem på arabiska i bönen var de än bor. En översättning räknas som en förklaring av Koranen.
 
-Vad Muhammed själv sade finns i andra böcker, hadithsamlingarna. En tid förbjöd han sina följeslagare att skriva ned något annat än Koranen (Sahīh Muslim 3004), enligt många lärda för att hans egna ord inte skulle blandas ihop med Koranens.
+Vad Muhammed själv sade finns i andra böcker, hadithsamlingarna. En tid förbjöd han sina följeslagare att skriva ned något annat än Koranen,[^7] enligt många lärda för att hans egna ord inte skulle blandas ihop med Koranens.
+
+[^1]: Sahīh al-Bukhārī 2.
+[^2]: Sahīh al-Bukhārī 3.
+[^3]: Sahīh Muslim 1783.
+[^4]: Koranen 16:103; Ibn Kathīr, *Tafsīr* 4:603–604.
+[^5]: Musnad Ahmad 399.
+[^6]: Sahīh al-Bukhārī 4998.
+[^7]: Sahīh Muslim 3004.

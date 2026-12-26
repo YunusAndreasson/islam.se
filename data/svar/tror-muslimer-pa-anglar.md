@@ -16,7 +16,7 @@ faq:
   - q: "Ber muslimer till änglarna?"
     a: "Nej. Muslimer ber bara till Gud. Att be till änglar, som själva tjänar Gud, är att ge dem en plats som bara han har."
   - q: "Vad är änglarna skapade av?"
-    a: "Av ljus, enligt Muhammed (Sahīh Muslim 2996). Jinnerna är skapade av eld och den första människan av lera."
+    a: "Av ljus, enligt Muhammed. Jinnerna är skapade av eld och den första människan av lera."
   - q: "Är djävulen en fallen ängel i islam?"
     a: "Koranen säger att Iblīs hörde till djinnerna (18:50), och att han är skapad av eld medan änglarna skapades av ljus. Flera tidiga lärda trodde ändå att han hade varit ängel, men al-Hasan al-Basrī sade att Iblīs aldrig hade varit ängel."
   - q: "Vilka är de mest kända änglarna?"
@@ -89,7 +89,7 @@ essays:
 
 ## Är tron på änglar obligatorisk i islam?
 
-En dag satte sig en främling i kritvita kläder framför Muhammed och frågade vad tro är. Muhammed svarade att det är att tro på Gud, hans änglar, hans skrifter, hans sändebud, den yttersta dagen och förutbestämmelsen, både när den för med sig gott och när den för med sig ont. När mannen hade gått berättade Muhammed att det var ängeln Gabriel (Sahīh Muslim 8). Listan brukar kallas islams sex trosartiklar, och änglarna står på andra plats, liksom i Koranen:
+En dag satte sig en främling i kritvita kläder framför Muhammed och frågade vad tro är. Muhammed svarade att det är att tro på Gud, hans änglar, hans skrifter, hans sändebud, den yttersta dagen och förutbestämmelsen, både när den för med sig gott och när den för med sig ont. När mannen hade gått berättade Muhammed att det var ängeln Gabriel.[^1] Listan brukar kallas islams sex trosartiklar, och änglarna står på andra plats, liksom i Koranen:
 
 > Sändebudet tror på vad hans Herre har uppenbarat för honom och de troende med honom. De tror alla på Gud och Hans änglar och Hans uppenbarelser och Hans sändebud …
 > — Koranen 2:285
@@ -98,7 +98,7 @@ Den som förnekar änglarna har enligt en annan vers "drivit synden till dess yt
 
 ## Vad är änglarna skapade av, och kan de synda?
 
-Muhammed sade att "änglarna skapades av ljus, djinnerna av rökfri eld, och Adam av det som har beskrivits för er" (Sahīh Muslim 2996), det vill säga lera. Änglarna har "två eller tre eller fyra vingpar" (35:1), men Gabriel hade sexhundra vingar när Muhammed såg honom i hans verkliga gestalt (Sahīh Muslim 174).
+Muhammed sade att "änglarna skapades av ljus, djinnerna av rökfri eld, och Adam av det som har beskrivits för er",[^2] det vill säga lera. Änglarna har "två eller tre eller fyra vingpar" (35:1), men Gabriel hade sexhundra vingar när Muhammed såg honom i hans verkliga gestalt.[^3]
 
 Änglar kan också se ut som människor. Några av dem kom till Abraham som gäster. Han bjöd dem på en helstekt kalv och blev rädd när de inte rörde maten (11:69–70). För Maria visade sig Gabriel "i en välskapad mans skepnad" (19:17). Änglar varken äter eller dricker, och de prisar Gud natt och dag utan att tröttna (21:19–20). Araberna i Mecka trodde att änglarna var kvinnliga väsen. "Har de kanske bevittnat deras skapelse?" frågar Koranen (43:19). Enligt de lärda har änglar inget kön.
 
@@ -111,9 +111,9 @@ Muhammed sade att "änglarna skapades av ljus, djinnerna av rökfri eld, och Ada
 - **Isrāfīl** ska blåsa i hornet när de döda uppstår.
 - **Dödsängeln** hämtar människans själ (32:11). Ofta kallas han Azrael, men Ibn Kathīr påpekar att det namnet varken står i Koranen eller i de säkra haditherna.
 - **Mālik** vaktar helvetet (43:77).
-- **Munkar** och **Nakīr** kommer till den döde i graven och frågar vad han ansåg om Muhammed (Jāmiʿ at-Tirmidhī 1071).
+- **Munkar** och **Nakīr** kommer till den döde i graven och frågar vad han ansåg om Muhammed.[^4]
 
-Hur många änglar det finns vet bara Gud (74:31). I den sjunde himlen finns en helgedom där sjuttiotusen av dem ber varje dag, och de som har varit där en gång kommer aldrig tillbaka dit (Sahīh al-Bukhārī 3207).
+Hur många änglar det finns vet bara Gud (74:31). I den sjunde himlen finns en helgedom där sjuttiotusen av dem ber varje dag, och de som har varit där en gång kommer aldrig tillbaka dit.[^5]
 
 ## Är djävulen (Iblīs) en fallen ängel?
 
@@ -124,7 +124,7 @@ I kristen tradition är djävulen en ängel som gjorde uppror mot Gud. Enligt Ko
 
 De osynliga väsendena är [djinnerna](/svar/vad-ar-djinner/), som är skapade av eld och kan välja mellan gott och ont. Iblīs vägrade av högmod: "Jag är bättre än han; mig har Du skapat av eld, men honom skapade Du av lera" (7:12).
 
-Al-Hasan al-Basrī, en känd lärd i generationen efter följeslagarna, sade att Iblīs inte hade varit ängel ens för ett ögonblick. Andra tidiga lärda trodde att han hade hört till änglarna innan han vägrade lyda (al-Qurtubī 1:294).
+Al-Hasan al-Basrī, en känd lärd i generationen efter följeslagarna, sade att Iblīs inte hade varit ängel ens för ett ögonblick. Andra tidiga lärda trodde att han hade hört till änglarna innan han vägrade lyda.[^6]
 
 ## Vad betyder tron på änglarna i praktiken?
 
@@ -133,4 +133,12 @@ Muslimer tror att allt de säger och gör skrivs ned. Två änglar sitter hos va
 > … kommer inte ett ord över hennes läppar utan att en övervakare är hos henne, färdig [att skriva].
 > — Koranen 50:18
 
-Andra änglar kommer och går. Några är hos människorna på natten och andra på dagen, och de möts vid bönerna i gryningen och på eftermiddagen. När nattens änglar återvänder frågar Gud: "Hur lämnade ni mina tjänare?" Änglarna svarar: "Vi lämnade dem medan de bad, och vi kom till dem medan de bad" (Sahīh al-Bukhārī 555). De änglar som bär Guds tron ber honom att förlåta de troende (40:7).
+Andra änglar kommer och går. Några är hos människorna på natten och andra på dagen, och de möts vid bönerna i gryningen och på eftermiddagen. När nattens änglar återvänder frågar Gud: "Hur lämnade ni mina tjänare?" Änglarna svarar: "Vi lämnade dem medan de bad, och vi kom till dem medan de bad".[^7] De änglar som bär Guds tron ber honom att förlåta de troende (40:7).
+
+[^1]: Sahīh Muslim 8.
+[^2]: Sahīh Muslim 2996.
+[^3]: Sahīh Muslim 174.
+[^4]: Jāmiʿ at-Tirmidhī 1071.
+[^5]: Sahīh al-Bukhārī 3207.
+[^6]: al-Qurtubī, *al-Jāmiʿ* 1:294.
+[^7]: Sahīh al-Bukhārī 555.

@@ -13,7 +13,7 @@ keywords:
   - "halal bolån sverige"
 faq:
   - q: "Vad säger de lärda om den som redan har ett lån med ränta?"
-    a: "Man ska ångra sig, be Gud om förlåtelse och föresätta sig att inte göra om det, svarar IslamQA. Sedan får man bo kvar i bostaden eller hyra ut den. Ju förr lånet är betalt, desto bättre, men ingen är skyldig att betala av det i förtid."
+    a: "Man ska ångra sig, be Gud om förlåtelse och föresätta sig att inte göra om det. Sedan får man bo kvar i bostaden eller hyra ut den. Ju förr lånet är betalt, desto bättre, men ingen är skyldig att betala av det i förtid."
   - q: "Vad gör man med räntan på ett sparkonto?"
     a: "Den får man inte använda för egen del eller till familjen. Den ska gå till något som är till nytta för alla, till exempel skolor och sjukhus, beslutade Muslimska världsförbundets fiqhråd i Mecka 1986. Som allmosa räknas den inte."
   - q: "Är kreditkort haram?"
@@ -21,7 +21,7 @@ faq:
   - q: "Är avgifter på lån också ränta?"
     a: "Inte om avgiften bara täcker vad det kostar långivaren att hantera lånet. Allt därutöver är ränta, enligt Islamiska fiqhrådet i Jidda."
   - q: "Får man köpa på avbetalning?"
-    a: "Ja, enligt Islamiska fiqhrådet i Jidda, även om varan då kostar mer än vid kontant betalning. Priset ska vara bestämt när köpet görs. Betalar köparen för sent får säljaren inte ta ut något extra, för det vore ränta (beslut nr 51)."
+    a: "Ja, enligt Islamiska fiqhrådet i Jidda, även om varan då kostar mer än vid kontant betalning. Priset ska vara bestämt när köpet görs. Betalar köparen för sent får säljaren inte ta ut något extra, för det vore ränta."
   - q: "Gäller förbudet bara ocker och inte vanlig bankränta?"
     a: "Nej, det gäller också bankränta, enligt både Islamiska fiqhrådet i Jidda och Europeiska fatwarådet. En del nutida muslimer menar att Koranen bara syftar på dåtidens ocker. Fiqhrådet slog däremot 1985 fast att även ränta som avtalas redan när lånet tas är förbjuden."
 sources:
@@ -65,18 +65,18 @@ essays:
 
 ## Varför är ränta haram?
 
-Före islam brukade en långivare i Arabien fråga på förfallodagen: "Betalar du, eller ökar du?" Den som inte kunde betala fick mer tid, och skulden växte (*Majmūʿ al-fatāwā* 29:418). De som levde på detta kallade det handel, och Koranen svarar dem:
+Före islam brukade en långivare i Arabien fråga på förfallodagen: "Betalar du, eller ökar du?" Den som inte kunde betala fick mer tid, och skulden växte.[^1] De som levde på detta kallade det handel, och Koranen svarar dem:
 
 > De säger nämligen: "Handel är inte annorlunda än ocker." Men Gud har förklarat handel lovlig och förbjudit ocker.
 > — Koranen 2:275
 
-Där Bernström skriver ocker står det på arabiska *ribā*, "ökning". De lärda räknar dit all ränta, det vill säga varje tillägg som avtalas på ett lån, om så bara en näve foder (al-Qurtubī 3:241, *al-Mughnī* 4:240). Muhammed förbannade den som tar ränta, den som betalar den och dem som skriver och bevittnar avtalet. "De är lika", sade han (Sahīh Muslim 1598).
+Där Bernström skriver ocker står det på arabiska *ribā*, "ökning". De lärda räknar dit all ränta, det vill säga varje tillägg som avtalas på ett lån, om så bara en näve foder.[^2] Muhammed förbannade den som tar ränta, den som betalar den och dem som skriver och bevittnar avtalet. "De är lika", sade han.[^3]
 
-Gud förbjöd räntan för att den skadar människor i nöd, skrev Ibn Taymiyya (*Majmūʿ al-fatāwā* 29:419). Mer om det står i essän "[Vad köper du när du betalar ränta?](/tid-till-salu/)".
+Gud förbjöd räntan för att den skadar människor i nöd, skrev Ibn Taymiyya.[^4] Mer om det står i essän "[Vad köper du när du betalar ränta?](/tid-till-salu/)".
 
 ## Är bolån haram?
 
-Ja, enligt de flesta lärda. Islamiska fiqhrådet i Jidda, ett råd av rättslärda från muslimska länder, slog 1990 fast att alla behöver ett hem men att lån med ränta är förbjudna, hur låg räntan än är (beslut nr 50).
+Ja, enligt de flesta lärda. Islamiska fiqhrådet i Jidda, ett råd av rättslärda från muslimska länder, slog 1990 fast att alla behöver ett hem men att lån med ränta är förbjudna, hur låg räntan än är.[^5]
 
 Europeiska fatwarådet räknar också bankränta som förbjuden men gjorde 1999 ett undantag. Finns det ingen lösning utan ränta får man ta ett bolån på tre villkor:
 
@@ -86,7 +86,7 @@ Europeiska fatwarådet räknar också bankränta som förbjuden men gjorde 1999 
 
 Rådet menade främst att ett starkt behov kan jämställas med nöd och att en hyresbostad inte ger samma trygghet som en egen. Arton ledamöter röstade för och fyra emot. De fyra svarade att ingen nöd råder, eftersom det finns gott om hyresbostäder i Europa.
 
-AMJA, ett råd av muslimska jurister i USA, beslutade 2004 att den som inte kan köpa utan ränta ska hyra i stället. Är det mycket svårt att hyra, till exempel för en stor familj, kan ett bolån tillåtas efter att en lärd har bedömt saken. Ungefär så svarade fatwasajten Islamweb en familj i Sverige i november 2026. Att det är billigare att äga än att hyra räcker inte som skäl.
+AMJA, ett råd av muslimska jurister i USA, beslutade 2004 att den som inte kan köpa utan ränta ska hyra i stället. Är det mycket svårt att hyra, till exempel för en stor familj, kan ett bolån tillåtas efter att en lärd har bedömt saken. Ungefär det svaret fick en familj i Sverige i november 2026.[^6] Att det är billigare att äga än att hyra räcker inte som skäl.
 
 ## Är CSN-lån haram?
 
@@ -94,13 +94,13 @@ Under 2027 är räntan på CSN:s studielån 2,002 procent. Man kan också ta emo
 
 Lån med ränta är enligt de lärda förbjudna även för studier, men AMJA gör ett undantag:
 
-- **IslamQA** sade nej till en student som klarade sig utan lånet, trots att räntan var låg.
+- **En fatwa** säger nej till en student som klarade sig utan lånet, trots att räntan var låg.[^7]
 - **Europeiska fatwarådet** godkände 2008 studielån från staten, men bara om de är utan ränta.
 - **AMJA** beslutade 2009 att lån med ränta är förbjudna men att synden faller bort om det inte finns någon annan väg till en universitetsutbildning. Först ska man ha prövat stipendier, bidrag och arbete och låtit en lärd bedöma behovet.
 
 ## Får man låna utan ränta?
 
-Ja, och för den som lånar ut är det en god gärning (*al-Mughnī* 4:236). Muhammed lånade själv en ung kamel av en man. När lånet skulle betalas fanns bara en äldre och finare kamel. "Ge honom den", sade Muhammed. "De bästa människorna är de som betalar tillbaka på bästa sätt" (Sahīh Muslim 1600). En sådan gåva efteråt är tillåten, men ett tillägg som avtalas i förväg är ränta.
+Ja, och för den som lånar ut är det en god gärning.[^8] Muhammed lånade själv en ung kamel av en man. När lånet skulle betalas fanns bara en äldre och finare kamel. "Ge honom den", sade Muhammed. "De bästa människorna är de som betalar tillbaka på bästa sätt".[^9] En sådan gåva efteråt är tillåten, men ett tillägg som avtalas i förväg är ränta.
 
 Har låntagaren svårt att betala ska han få anstånd "till dess han med lätthet kan betala", säger Koranen, och ännu bättre är att stryka skulden (2:280).
 
@@ -108,4 +108,15 @@ Har låntagaren svårt att betala ska han få anstånd "till dess han med lätth
 
 År 2020 fanns ingen islamisk bank i Norden, skrev två forskare, och flera försök att starta islamiska bolån hade misslyckats, bland annat i Sverige.
 
-Islamiska banker använder ofta *murābaha*. Banken köper bostaden, bär risken så länge den äger den och säljer den till kunden för ett högre pris, som bestäms vid köpet och betalas lite i taget. Banken och kunden kan också köpa bostaden ihop. Då hyr kunden bankens del och köper den steg för steg. Fiqhrådet i Jidda godkänner båda sätten på vissa villkor (beslut nr 40–41 och 136).
+Islamiska banker använder ofta *murābaha*. Banken köper bostaden, bär risken så länge den äger den och säljer den till kunden för ett högre pris, som bestäms vid köpet och betalas lite i taget. Banken och kunden kan också köpa bostaden ihop. Då hyr kunden bankens del och köper den steg för steg. Fiqhrådet i Jidda godkänner båda sätten på vissa villkor.[^10]
+
+[^1]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 29:418.
+[^2]: al-Qurtubī, *al-Jāmiʿ* 3:241; Ibn Qudāma, *al-Mughnī* 4:240.
+[^3]: Sahīh Muslim 1598.
+[^4]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 29:419.
+[^5]: Islamiska fiqhrådet i Jidda, beslut nr 50.
+[^6]: Islamweb, [fatwa 540241](https://www.islamweb.net/en/fatwa/540241).
+[^7]: IslamQA, fråga 249369.
+[^8]: Ibn Qudāma, *al-Mughnī* 4:236.
+[^9]: Sahīh Muslim 1600.
+[^10]: Islamiska fiqhrådet i Jidda, beslut nr 40–41 och 136.

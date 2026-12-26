@@ -61,7 +61,7 @@ essays:
 
 I äldre arabiska var *sunna* ett invant sätt att göra något på. Muslimer använder ordet om det sätt att leva och dyrka Gud som Muhammed visade. Man känner till det genom vad han sade, vad han gjorde och vad han såg andra göra utan att invända.
 
-Ett exempel på det sista är när Muhammed skickade i väg en grupp män och sade att ingen skulle be eftermiddagsbönen förrän de var framme. På vägen höll tiden för bönen på att gå ut. Somliga stannade och bad, eftersom de trodde att han bara ville att de skulle skynda sig. Andra väntade tills de var framme. När Muhammed fick höra om det klandrade han ingen av dem (Sahīh al-Bukhārī 946). Därför räknas båda sätten att förstå honom som godtagbara.
+Ett exempel på det sista är när Muhammed skickade i väg en grupp män och sade att ingen skulle be eftermiddagsbönen förrän de var framme. På vägen höll tiden för bönen på att gå ut. Somliga stannade och bad, eftersom de trodde att han bara ville att de skulle skynda sig. Andra väntade tills de var framme. När Muhammed fick höra om det klandrade han ingen av dem.[^1] Därför räknas båda sätten att förstå honom som godtagbara.
 
 ## Vad är skillnaden mellan sunna och hadith?
 
@@ -81,7 +81,7 @@ Därför att Koranen flera gånger befaller muslimer att lyda Muhammed:
 > Tag alltså emot vad [Hans] Sändebud ger er [av detta] och avstå [villigt] från det som han nekar er; och frukta Gud; Gud straffar med stränghet.
 > — Koranen 59:7
 
-Koranen kallar också Muhammed "ett gott föredöme" (33:21). Dessutom skulle mycket i Koranen inte gå att följa utan hans förklaringar. Den säger åt muslimer att be, men inte hur många gånger de ska böja sig eller vad de ska läsa. "Be som ni har sett mig be", sade Muhammed (Sahīh al-Bukhārī 631). Alla fyra rättsskolorna bygger på både Koranen och sunna.
+Koranen kallar också Muhammed "ett gott föredöme" (33:21). Dessutom skulle mycket i Koranen inte gå att följa utan hans förklaringar. Den säger åt muslimer att be, men inte hur många gånger de ska böja sig eller vad de ska läsa. "Be som ni har sett mig be", sade Muhammed.[^2] Alla fyra rättsskolorna bygger på både Koranen och sunna.
 
 ## Är det obligatoriskt att följa sunnan?
 
@@ -101,3 +101,6 @@ I rättsläran, *fiqh*, har ordet också en snävare betydelse. Där kallas en h
 ## Hur hänger sunna ihop med ordet sunnit?
 
 Sunniter kallar sig på arabiska *ahl as-sunna wa-l-jamāʿa*, ungefär "de som följer sunna och håller samman". Med det menar de att de följer Muhammed så som hans egna följeslagare gjorde, utan att lägga till något nytt i religionen. Omkring nio av tio muslimer i världen är [sunniter](/svar/sunni-och-shia/).
+
+[^1]: Sahīh al-Bukhārī 946.
+[^2]: Sahīh al-Bukhārī 631.

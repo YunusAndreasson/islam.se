@@ -93,18 +93,23 @@ I den sista versen nämns tre slags människor. De som Gud har välsignat är en
 
 På arabiska kallar man ofta det viktigaste för "moder". Mecka kallas till exempel städernas moder. En del lärda menar att suran har fått namnet därför att den inleder både Koranen och läsningen i bönen. Andra menar att resten av Koranen bygger ut det som redan nämns där, nämligen vem Gud är, varför bara han ska dyrkas, vad som händer på domens dag och hur man följer den raka vägen.
 
-Muhammed lovade en gång en man att lära honom Koranens största sura innan de lämnade moskén. När de var på väg ut påminde mannen om löftet. Den största suran är al-Fatiha, svarade Muhammed (Sahīh al-Bukhārī 5006).
+Muhammed lovade en gång en man att lära honom Koranens största sura innan de lämnade moskén. När de var på väg ut påminde mannen om löftet. Den största suran är al-Fatiha, svarade Muhammed.[^1]
 
 ## Måste man läsa al-Fatiha i varje bön?
 
-Ja, nästan alltid. "Det finns ingen bön för den som inte läser bokens öppning", sade Muhammed (Sahīh al-Bukhārī 756). De dagliga bönerna består av två, tre eller fyra omgångar, och i varje omgång läser man suran.
+Ja, nästan alltid. "Det finns ingen bön för den som inte läser bokens öppning", sade Muhammed.[^2] De dagliga bönerna består av två, tre eller fyra omgångar, och i varje omgång läser man suran.
 
 Enligt tre av de fyra rättsskolorna är bönen ogiltig utan suran. Även den hanafitiska skolan ser det som en plikt att läsa den, men där är bönen giltig också om man bara har läst något annat ur Koranen. Ber man bakom en imam räcker det att han läser, utom enligt den shafiitiska skolan.
 
-Efter suran säger man *amin*, "bönhör oss". Änglarna säger också amin, sade Muhammed, och om man säger det samtidigt med dem får man sina tidigare synder förlåtna (Sahīh al-Bukhārī 780).
+Efter suran säger man *amin*, "bönhör oss". Änglarna säger också amin, sade Muhammed, och om man säger det samtidigt med dem får man sina tidigare synder förlåtna.[^3]
 
 ## Vad lär en hadith qudsi om al-Fatiha?
 
-En *hadith qudsi* är en hadith där Muhammed återger något som Gud har sagt. I en av dem säger Gud: "Jag har delat bönen mellan Mig och Min tjänare i två hälfter, och Min tjänare ska få vad han ber om" (Sahīh Muslim 395). Med bönen menas här al-Fatiha.
+En *hadith qudsi* är en hadith där Muhammed återger något som Gud har sagt. I en av dem säger Gud: "Jag har delat bönen mellan Mig och Min tjänare i två hälfter, och Min tjänare ska få vad han ber om".[^4] Med bönen menas här al-Fatiha.
 
 Sedan berättar Muhammed vad Gud svarar den som läser. Efter "Lov och pris tillkommer Gud, världarnas Herre" säger Gud: "Min tjänare har prisat Mig." Efter "Dig tillber vi; Dig anropar vi om hjälp" säger han: "Detta är mellan Mig och Min tjänare." Och när suran är slut: "Detta tillhör Min tjänare, och han ska få vad han bett om."
+
+[^1]: Sahīh al-Bukhārī 5006.
+[^2]: Sahīh al-Bukhārī 756.
+[^3]: Sahīh al-Bukhārī 780.
+[^4]: Sahīh Muslim 395.

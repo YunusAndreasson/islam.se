@@ -16,9 +16,9 @@ faq:
   - q: "Är agnosticism samma sak som ateism?"
     a: "Nej. En ateist tror inte att Gud finns. En agnostiker menar att man inte kan veta om han finns eller inte."
   - q: "Får en muslim tvivla på Gud?"
-    a: "Tvivel som plötsligt tränger sig på (waswasa) är ingen synd. Muhammed rådde den som drabbas att söka skydd hos Gud och sluta grubbla (Sahīh al-Bukhārī 3276). Att göra tvivlet till sin övertygelse är en annan sak och går inte att förena med tron."
+    a: "Tvivel som plötsligt tränger sig på (waswasa) är ingen synd. Muhammed rådde den som drabbas att söka skydd hos Gud och sluta grubbla. Att göra tvivlet till sin övertygelse är en annan sak och går inte att förena med tron."
   - q: "Vad är fitra?"
-    a: "Fitra är den läggning som människan föds med och som får henne att känna sin Skapare (Koranen 30:30). Muhammed sade att varje barn föds i enlighet med den (Sahīh al-Bukhārī 1385)."
+    a: "Fitra är den läggning som människan föds med och som får henne att känna sin Skapare (Koranen 30:30). Muhammed sade att varje barn föds i enlighet med den."
   - q: "Räknas en agnostiker som otrogen i islam?"
     a: "En agnostiker bekänner inte att Gud finns och att Muhammed är hans sändebud, och räknas därför inte som troende. Den som har nåtts av islams budskap och avvisat det ska svara för det inför Gud. Hur Gud dömer en bestämd människa vet ingen."
   - q: "Vilka bevis för Gud lyfter islam fram?"
@@ -97,9 +97,9 @@ På ett annat ställe citeras några som ville lämna frågan öppen. De hade f�
 
 ## Är det synd att tvivla på Gud i islam?
 
-Några av Muhammeds följeslagare kom till honom och sade att de hade tankar som de knappt vågade tala om. "Har ni verkligen känt så?" frågade han. När de sade ja svarade han: "Det är ren tro" (Sahīh Muslim 132). Att de blev så förskräckta visade att de trodde, förklarar an-Nawawī.
+Några av Muhammeds följeslagare kom till honom och sade att de hade tankar som de knappt vågade tala om. "Har ni verkligen känt så?" frågade han. När de sade ja svarade han: "Det är ren tro".[^1] Att de blev så förskräckta visade att de trodde, förklarar an-Nawawī.
 
-En annan gång beskrev Muhammed hur en sådan tanke kan komma. Djävulen frågar vem som har skapat det ena och det andra, och till sist vem som har skapat Gud. Då ska man söka skydd hos Gud och sluta grubbla (Sahīh al-Bukhārī 3276; Sahīh Muslim 134). En påträngande tanke av det slaget kallas *waswasa*, "viskning", och är ingen synd. Annorlunda är det om en muslim bestämmer sig för att det inte går att veta om Gud finns. Då har han eller hon inte längre den tro som islam kräver.
+En annan gång beskrev Muhammed hur en sådan tanke kan komma. Djävulen frågar vem som har skapat det ena och det andra, och till sist vem som har skapat Gud. Då ska man söka skydd hos Gud och sluta grubbla.[^2] En påträngande tanke av det slaget kallas *waswasa*, "viskning", och är ingen synd. Annorlunda är det om en muslim bestämmer sig för att det inte går att veta om Gud finns. Då har han eller hon inte längre den tro som islam kräver.
 
 Tvivel har också drabbat lärda. Al-Ghazālī berättar i sin självbiografi att han under nästan två månader varken kunde lita på sina sinnen eller på sitt förnuft. Utåt sade han inget om det. Han kallar tvivlet en sjukdom, och till sist blev han frisk från den. Det var inte argument som hjälpte honom, skriver han, utan ett ljus som Gud lade i hans bröst.
 
@@ -108,3 +108,6 @@ Tvivel har också drabbat lärda. Al-Ghazālī berättar i sin självbiografi at
 Ingen får tvingas till tro (Koranen 2:256), och att fråga är tillåtet. Det gjorde till och med en av profeterna. Abraham bad Gud att få se hur de döda får liv. "Tror du då inte?" frågade Gud, och Abraham svarade: "Jo, jag tror, men jag vill att mitt hjärta skall få ro" (Koranen 2:260). Han fick ingen tillrättavisning. Han fick se det han bad om.
 
 En agnostikers frågor ska därför tas på allvar. Man kan berätta varför man själv tror och vad i naturen som talar för en Skapare. Ett annat ämne att tala om är hur man ska leva så länge man är osäker. Även den som tvivlar väljer varje dag om han ska be eller låta bli.
+
+[^1]: Sahīh Muslim 132.
+[^2]: Sahīh al-Bukhārī 3276; Sahīh Muslim 134.

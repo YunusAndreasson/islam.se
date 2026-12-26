@@ -14,7 +14,7 @@ faq:
   - q: "Vad betyder la ilaha illa Allah?"
     a: "Det betyder \"ingen gud utom Gud\" och är första ledet i trosbekännelsen, shahada. Med orden säger man att ingen annan än Gud förtjänar att dyrkas."
   - q: "Hur många namn har Gud i islam?"
-    a: "Muhammed nämnde nittionio namn (Sahīh al-Bukhārī 2736), men enligt de allra flesta lärda har Gud fler. Vilka de nittionio är finns det olika uppgifter om."
+    a: "Muhammed nämnde nittionio namn, men enligt de allra flesta lärda har Gud fler. Vilka de nittionio är finns det olika uppgifter om."
   - q: "Vilka är tawhids tre kategorier?"
     a: "Herraväldets enhet (rubūbiyya), dyrkans enhet (ulūhiyya) och namnens och egenskapernas enhet (asmāʾ wa-sifāt). De innebär att Gud ensam styr världen, att bara han ska dyrkas och att ingen delar hans egenskaper."
   - q: "Vad är motsatsen till tawhid?"
@@ -61,14 +61,14 @@ essays:
 
 ## Vad betyder tawhid?
 
-Ordet kommer av ett arabiskt verb som betyder "göra till ett" eller "förklara att något är ett". När Muhammed skickade sin följeslagare Muʿādh till Jemen skulle han först uppmana folket att tro på en enda Gud. Därefter skulle han berätta om bönen och allmosan (Sahīh al-Bukhārī 7372).
+Ordet kommer av ett arabiskt verb som betyder "göra till ett" eller "förklara att något är ett". När Muhammed skickade sin följeslagare Muʿādh till Jemen skulle han först uppmana folket att tro på en enda Gud. Därefter skulle han berätta om bönen och allmosan.[^1]
 
 Vad tron på en enda Gud innebär står i en av Koranens kortaste suror, *al-Ikhlās*:
 
 > Säg: "Han är Gud – En, Gud, den Evige, den av skapelsen Oberoende, av vilken alla beror. Han har inte avlat och inte blivit avlad, och ingen finns som kan liknas vid Honom."
 > — Koranen 112:1–4
 
-En man som ledde sina kamrater i bönen slutade alltid med den suran, och de undrade varför. Den beskriver den Nåderike, svarade han, och därför tyckte han om att läsa den. "Hälsa honom att Gud älskar honom", sade Muhammed (Sahīh al-Bukhārī 7375).
+En man som ledde sina kamrater i bönen slutade alltid med den suran, och de undrade varför. Den beskriver den Nåderike, svarade han, och därför tyckte han om att läsa den. "Hälsa honom att Gud älskar honom", sade Muhammed.[^2]
 
 ## Vilka är tawhids tre kategorier?
 
@@ -87,9 +87,9 @@ Koranen har många namn på Gud. Två av dem, den Nåderike och den Barmhärtige
 > Guds är fullkomlighetens sköna namn; anropa Honom alltså med dessa [namn] och håll er på avstånd från dem som missbrukar dem.
 > — Koranen 7:180
 
-Muhammed sade: "Gud har nittionio namn, hundra minus ett; den som räknar dem träder in i paradiset" (Sahīh al-Bukhārī 2736; Sahīh Muslim 2677). I en annan version står det "lär sig dem utantill" i stället för "räknar". Somliga lärda menar att man också ska förstå namnen och leva efter dem.
+Muhammed sade: "Gud har nittionio namn, hundra minus ett; den som räknar dem träder in i paradiset".[^3] I en annan version står det "lär sig dem utantill" i stället för "räknar". Somliga lärda menar att man också ska förstå namnen och leva efter dem.
 
-De lärda är överens om att Gud har fler namn än så, skriver an-Nawawī på 1200-talet. I en bön som Muhammed lärde ut åkallas Gud vid alla sina namn, även dem som han inte har avslöjat för någon (Musnad Ahmad 3712). Det finns [listor med nittionio namn](/svar/vilka-ar-guds-99-namn/), men de skiljer sig något åt.
+De lärda är överens om att Gud har fler namn än så, skriver an-Nawawī på 1200-talet. I en bön som Muhammed lärde ut åkallas Gud vid alla sina namn, även dem som han inte har avslöjat för någon.[^4] Det finns [listor med nittionio namn](/svar/vilka-ar-guds-99-namn/), men de skiljer sig något åt.
 
 ## Hur ska Guds egenskaper förstås?
 
@@ -105,3 +105,8 @@ Först står det att Gud inte liknar något, sedan att han verkligen hör och se
 ## Vad är motsatsen till tawhid?
 
 Motsatsen heter *shirk* och innebär att någon annan får del i det som tillhör Gud, till exempel när man ber till en avgud. Det är den enda synd som Gud inte förlåter den som dör utan att ha ångrat sig (Koranen 4:48). Det finns också en mindre form, som en troende kan göra sig skyldig till utan att tänka på det. Den tas upp i svaret om [månggudadyrkan](/svar/islam-och-polyteism/).
+
+[^1]: Sahīh al-Bukhārī 7372.
+[^2]: Sahīh al-Bukhārī 7375.
+[^3]: Sahīh al-Bukhārī 2736; Sahīh Muslim 2677.
+[^4]: Musnad Ahmad 3712.

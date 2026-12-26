@@ -22,7 +22,7 @@ faq:
   - q: "Betyder inshallah nej?"
     a: "Nej, även om många använder det så. Ordet betyder \"om Gud vill\" och ska sägas om det som man verkligen tänker göra. Den som säger inshallah men menar nej ljuger."
   - q: "Säger muslimer inshallah även om sådant som är säkert?"
-    a: "Ja, det händer. När Muhammed besökte en gravplats hälsade han de döda med orden \"Vi ska, om Gud vill, förena oss med er\" (Sahīh Muslim 249). I Koranen använder Gud själv orden i ett löfte (48:27)."
+    a: "Ja, det händer. När Muhammed besökte en gravplats hälsade han de döda med orden \"Vi ska, om Gud vill, förena oss med er\". I Koranen använder Gud själv orden i ett löfte (48:27)."
   - q: "Får en muslim säga \"jag är troende, inshallah\"?"
     a: "Ja, enligt många lärda, bland dem Ahmad ibn Hanbal, så länge man inte tvivlar på det man tror på. Man menar då att man hoppas leva upp till sin tro. Andra lärda förbjöd det, eftersom det låter som tvivel."
   - q: "Vad svarar man på inshallah?"
@@ -79,13 +79,13 @@ Man säger det om allt som ännu inte har hänt: en resa, en middag, ett prov, e
 
 Om det som redan finns eller har hänt säger man [mashallah](/svar/vad-betyder-mashallah/), "det Gud har velat", eller [alhamdulillah](/svar/vad-betyder-alhamdulillah/), som är ett tack.
 
-Det går också att säga inshallah om sådant som är säkert. När Muhammed besökte en gravplats hälsade han de döda med orden: "Vi ska, om Gud vill, förena oss med er" (Sahīh Muslim 249).
+Det går också att säga inshallah om sådant som är säkert. När Muhammed besökte en gravplats hälsade han de döda med orden: "Vi ska, om Gud vill, förena oss med er".[^1]
 
 ## Vad säger inshallah om Guds vilja och människans?
 
 Muslimer tror att ingenting händer utan att Gud vill det. Det kallas [*qadar*](/svar/vad-ar-odet-qadar/), ödet. Människan har ändå en egen vilja och ansvarar för vad hon gör. Därför räcker det inte att säga inshallah och sedan vänta. Den som har ett prov i morgon får läsa på som vanligt.
 
-Muhammed berättade om profeten Salomo, som var säker på att han skulle få en hel skara söner. En ängel påminde Salomo om att säga "om Gud vill", men han glömde det. Han fick bara ett enda barn, och det föddes som "en halv människa". Hade Salomo sagt orden hade han haft större hopp om att få det han önskade, sade Muhammed (Sahīh al-Bukhārī 5242).
+Muhammed berättade om profeten Salomo, som var säker på att han skulle få en hel skara söner. En ängel påminde Salomo om att säga "om Gud vill", men han glömde det. Det blev inte som han hade hoppats. Hade Salomo sagt orden hade han haft större hopp om att få det han önskade, sade Muhammed.[^2]
 
 ## Påverkar inshallah ett löfte eller en ed?
 
@@ -97,4 +97,8 @@ Ett vanligt löfte är något annat. Har man lovat en vän att komma och sagt in
 
 Ja. Många gör det, även arabisktalande kristna. Då betyder ordet ungefär "vi får väl se".
 
-Men enligt de lärda ska man säga inshallah bara om det som man faktiskt tänker göra. Har man redan bestämt sig för att låta bli är det en lögn. Att bryta sina löften räknade Muhammed till hycklarens kännetecken (Sahīh al-Bukhārī 33).
+Men enligt de lärda ska man säga inshallah bara om det som man faktiskt tänker göra. Har man redan bestämt sig för att låta bli är det en lögn. Att bryta sina löften räknade Muhammed till hycklarens kännetecken.[^3]
+
+[^1]: Sahīh Muslim 249.
+[^2]: Sahīh al-Bukhārī 5242.
+[^3]: Sahīh al-Bukhārī 33.

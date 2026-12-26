@@ -22,7 +22,7 @@ faq:
   - q: "Är det obligatoriskt att göra ghusl efter shahada?"
     a: "Rättsskolorna har olika svar. Enligt malikiter och de flesta hanbaliter är det en plikt, enligt hanafiter och shafiiter är det rekommenderat. Man är muslim redan innan man har tvättat sig."
   - q: "Förlåts ens tidigare synder när man konverterar?"
-    a: "Ja. Muhammed sade att islam utplånar det som var före (Sahīh Muslim 121). Det goda som man har gjort tidigare räknas däremot fortfarande (Sahīh Muslim 123)."
+    a: "Ja. Muhammed sade att islam utplånar det som var före. Det goda som man har gjort tidigare räknas däremot fortfarande."
 sources:
   - name: "Koranen 3:19"
     url: "https://quran.com/3/19?translations=48"

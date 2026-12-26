@@ -20,7 +20,7 @@ faq:
   - q: "Är pommes frites halal?"
     a: "Potatisen är tillåten, så frågan gäller oljan. Burger King skriver att pommes frites delar filtersystem med andra produkter och kan friteras i samma olja som en del av sortimentet Flexi, där halloumi och växtburgare ingår. Hos Max kan pommes frites friteras ihop med andra produkter."
   - q: "Är osten på burgarna halal?"
-    a: "Det beror på löpen, enzymet som får mjölken att stelna. Halloumin på Burger King görs med mikrobiell löpe och grillosten på Max med vegetabilisk, medan parmesanen på Max innehåller löpe från djur. Kommer sådan löpe från ett djur som inte är slaktat enligt islams regler säger de flesta i Islamiska fiqhrådet i Jidda nej (beslut nr 210)."
+    a: "Det beror på löpen, enzymet som får mjölken att stelna. Halloumin på Burger King görs med mikrobiell löpe och grillosten på Max med vegetabilisk, medan parmesanen på Max innehåller löpe från djur. Kommer sådan löpe från ett djur som inte är slaktat enligt islams regler säger de flesta i Islamiska fiqhrådet i Jidda nej."
 sources:
   - name: "Koranen 5:5"
     url: "https://quran.com/5/5?translations=48"
@@ -90,7 +90,7 @@ data:
 
 Det är de lärda oense om. Koranen säger att "födan hos dem som fick del av uppenbarelsen [i äldre tid] är tillåten för er" (5:5), och därför får muslimer äta kött från djur som judar och kristna har slaktat. Men gäller det också ett modernt slakteri, där kunden inte vet vem som slaktade eller hur?
 
-Ja, ansåg den saudiske lärde Ibn ʿUthaymīn, om köttet kommer från ett land där de flesta är kristna. Hur djuret slaktades behöver man inte ta reda på, men vet man att det gick fel till är köttet förbjudet. IslamQA, som återger honom, svarade om danskt kött att det inte säkert är förbjudet, men att muslimer bör avstå så långt det går, eftersom det finns starka tvivel om slakten (fråga 143630).
+Ja, ansåg den saudiske lärde Ibn ʿUthaymīn, om köttet kommer från ett land där de flesta är kristna. Hur djuret slaktades behöver man inte ta reda på, men vet man att det gick fel till är köttet förbjudet. En fatwa om danskt kött säger att det inte säkert är förbjudet, men att muslimer bör avstå så långt det går, eftersom det finns starka tvivel om slakten.[^1]
 
 Europeiska fatwarådet fann att en hel del djur i Europa, framför allt kycklingar, dör på ett sätt som bryter mot islams regler. Rådet sade nej till kyckling och nötkött men godtog får och ung kalv från vissa länder. Mycket av oenigheten gäller [bedövningen](/svar/vad-ar-halalslakt/), som är obligatorisk i Sverige.
 
@@ -98,14 +98,19 @@ Den som följer Ibn ʿUthaymīn kan alltså äta kött utan halalmärke, om det 
 
 ## Får man äta fisk och vegetariskt som har lagats ihop med kött?
 
-Mat som är tillåten kan bli oren av det den lagas med. Följeslagaren Abū Thaʿlaba hade grannar som inte var muslimer och kokade svinkött i sina grytor. Muhammed sade åt honom att använda andra kärl om det fanns några, och annars skölja grytorna med vatten och äta ur dem (Sunan Abī Dāwūd 3839).
+Mat som är tillåten kan bli oren av det den lagas med. Följeslagaren Abū Thaʿlaba hade grannar som inte var muslimer och kokade svinkött i sina grytor. Muhammed sade åt honom att använda andra kärl om det fanns några, och annars skölja grytorna med vatten och äta ur dem.[^2]
 
-Nötkött som har stekts på samma häll som fläsk får man inte äta, svarar Saudiarabiens fatwakommitté. Detsamma gäller mat ur olja som fläsk har friterats i, om man är säker på saken. Annars är den tillåten (IslamQA, fråga 194052).
+Nötkött som har stekts på samma häll som fläsk får man inte äta, svarar Saudiarabiens fatwakommitté. Detsamma gäller mat ur olja som fläsk har friterats i, om man är säker på saken. Annars är den tillåten.[^3]
 
-Ibn ʿUthaymīn fick frågan om fisk och pommes frites ur en fritös där det också lagas kött som inte är halal. Han svarade att man måste fråga om man vet att det mesta i fritösen är orent, till exempel fläsk eller kött av självdöda djur, men annars inte (IslamQA, fråga 4342). Hur man ser på fisken hos Burger King beror därför på om man räknar kycklingen som tillåten.
+Ibn ʿUthaymīn fick frågan om fisk och pommes frites ur en fritös där det också lagas kött som inte är halal. Han svarade att man måste fråga om man vet att det mesta i fritösen är orent, till exempel fläsk eller kött av självdöda djur, men annars inte.[^4] Hur man ser på fisken hos Burger King beror därför på om man räknar kycklingen som tillåten.
 
 ## Vad kan man fråga i restaurangen?
 
 Är köttet halalcertifierat, och i så fall av vem? Vad mer friteras i samma olja? Steks bacon på samma yta?
 
 Ett halalcertifikat betyder att en organisation har godkänt köttet. Organisationerna har olika regler, framför allt om bedövning.
+
+[^1]: IslamQA, [fråga 143630](https://islamqa.info/en/answers/143630).
+[^2]: Sunan Abī Dāwūd 3839.
+[^3]: IslamQA, [fråga 194052](https://islamqa.info/en/answers/194052).
+[^4]: IslamQA, [fråga 4342](https://islamqa.info/en/answers/4342).

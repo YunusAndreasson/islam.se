@@ -18,7 +18,7 @@ faq:
   - q: "Hur länge håller festen på?"
     a: "Det beror på familjen och landet. I Turkiet kan ett traditionellt bröllop hålla på i flera dagar, särskilt på landsbygden."
   - q: "Har muslimer vigselringar?"
-    a: "En ring behövs inte för att vigseln ska gälla. Guldring är förbjuden för män, men Muhammed bar själv en ring av silver (Sahīh al-Bukhārī 5864 och 5866). Fatwasajten IslamQA räknar ringväxlingen till det som paret ska undvika (fråga 11446)."
+    a: "En ring behövs inte för att vigseln ska gälla. Guldring är förbjuden för män, men Muhammed bar själv en ring av silver. En fatwa räknar ringväxlingen till det som paret ska undvika."
   - q: "Vilket språk hålls vigseln på?"
     a: "Vid en vigsel som gäller enligt svensk lag ska paret förklaras för makar på svenska, eftersom vigsel är myndighetsutövning, skriver Förenade Islamiska Föreningar i Sverige. Orden får sedan översättas till andra språk."
   - q: "Måste en muslim tacka ja till en bröllopsinbjudan?"
@@ -72,12 +72,12 @@ essays:
 
 *Nikāh* (نكاح, på svenska ofta nikah) betyder äktenskap och är också namnet på vigseln. Den kan hållas i en moské, men det är inget krav.
 
-1. **Båda säger ja.** Ingen ska giftas bort mot sin vilja. Kvinnan ska tillfrågas, sade Muhammed, och han upphävde ett äktenskap som en far hade ordnat fast dottern inte ville (Sahīh al-Bukhārī 5136 och 5138). Enligt svensk lag ska båda svara ja på vigselförrättarens fråga.
+1. **Båda säger ja.** Ingen ska giftas bort mot sin vilja. Kvinnan ska tillfrågas, sade Muhammed, och han upphävde ett äktenskap som en far hade ordnat fast dottern inte ville.[^1] Enligt svensk lag ska båda svara ja på vigselförrättarens fråga.
 2. **Målsman och vittnen är på plats.** Bruden företräds av en målsman, oftast hennes far, och två vittnen hör på. Hanafiterna låter en vuxen kvinna [ingå avtalet själv](/svar/aktenskap-i-islam/).
-3. **Brudgåvan bestäms.** Mannen ger bruden en gåva, *mahr*, som blir hennes egen. Den får vara liten. "Leta, om så bara efter en ring av järn", sade Muhammed till en man som inte ägde något att ge (Sahīh al-Bukhārī 5149).
-4. **Någon håller ett kort tal**, ofta imamen. Den som talar prisar Gud och läser några verser ur Koranen, så som Muhammed lärde ut (Sunan Abī Dāwūd 2118). Vigseln gäller även utan tal (*al-Mughnī* 7:82).
-5. **Avtalet ingås.** "Jag gifter bort min dotter med dig", säger fadern. "Jag tar emot", svarar brudgummen (*al-Mughnī* 7:78). Enligt islam är de nu gifta.
-6. **Gästerna bjuds på mat.** "Ställ till med fest, om så bara med ett får", sade Muhammed till en nygift vän (Sahīh al-Bukhārī 5167). Själv bjöd han en gång på mat av två små mått korn (Sahīh al-Bukhārī 5172).
+3. **Brudgåvan bestäms.** Mannen ger bruden en gåva, *mahr*, som blir hennes egen. Den får vara liten. "Leta, om så bara efter en ring av järn", sade Muhammed till en man som inte ägde något att ge.[^2]
+4. **Någon håller ett kort tal**, ofta imamen. Den som talar prisar Gud och läser några verser ur Koranen, så som Muhammed lärde ut.[^3] Vigseln gäller även utan tal.[^4]
+5. **Avtalet ingås.** "Jag gifter bort min dotter med dig", säger fadern. "Jag tar emot", svarar brudgummen.[^5] Enligt islam är de nu gifta.
+6. **Gästerna bjuds på mat.** "Ställ till med fest, om så bara med ett får", sade Muhammed till en nygift vän.[^6] Själv bjöd han en gång på mat av två små mått korn.[^7]
 
 En av verserna i talet påminner om släkten:
 
@@ -88,19 +88,19 @@ En av verserna i talet påminner om släkten:
 
 I en moské passar kläder som täcker armar och ben. Stockholms moské ber besökare att inte komma i shorts, kort kjol eller djup urringning, men lånar ut ett heltäckande plagg vid entrén. Skorna ställer man på en hylla vid ingången. En sjal är bra att ha med sig ifall moskén vill att kvinnor täcker håret. Hålls festen någon annanstans är det enklast att fråga paret.
 
-Presenten väljer man fritt, och pengar går också bra. När Muhammed gifte sig skickade en kvinna i Medina en gryta med mat, och gästerna åt ur den tio i taget (Sahīh al-Bukhārī 5163). Vin hör däremot inte hemma på festen, inte heller som present, eftersom [alkohol är förbjudet](/svar/far-muslimer-dricka-alkohol/) i islam.
+Presenten väljer man fritt, och pengar går också bra. När Muhammed gifte sig skickade en kvinna i Medina en gryta med mat, och gästerna åt ur den tio i taget.[^8] Vin hör däremot inte hemma på festen, inte heller som present, eftersom [alkohol är förbjudet](/svar/far-muslimer-dricka-alkohol/) i islam.
 
 ## Vad säger man till brudparet?
 
-Ett vanligt "grattis" räcker gott. Till den som hade gift sig brukade Muhammed säga: "Må Gud välsigna dig, låta sin välsignelse vila över dig och förena er båda i det som är gott" (Sunan Abī Dāwūd 2130).
+Ett vanligt "grattis" räcker gott. Till den som hade gift sig brukade Muhammed säga: "Må Gud välsigna dig, låta sin välsignelse vila över dig och förena er båda i det som är gott".[^9]
 
 På arabiska säger man till brudgummen *bāraka Allāhu laka wa-bāraka ʿalayka wa-jamaʿa baynakumā fī khayr* (بارك الله لك وبارك عليك وجمع بينكما في خير).
 
 ## Firar män och kvinnor var för sig, och får man dansa?
 
-Det skiljer sig mellan familjer. Enligt fatwasajten IslamQA ska män och kvinnor fira var för sig (fråga 11446).
+Det skiljer sig mellan familjer. Enligt en fatwa ska män och kvinnor fira var för sig.[^10]
 
-Efter ett bröllop i Medina kom Muhammed på besök hos bruden. Några flickor slog på ramtrumma och sjöng, och han lät dem hålla på (Sahīh al-Bukhārī 5147). [Andra instrument](/svar/ar-musik-haram/) är förbjudna enligt de fyra rättsskolorna, men många familjer har musik ändå. Fatwasajten Islamweb låter kvinnor dansa till ramtrumman när bara kvinnor ser på (fatwa 84486), men IslamQA säger nej även då (fråga 9290).
+Efter ett bröllop i Medina kom Muhammed på besök hos bruden. Några flickor slog på ramtrumma och sjöng, och han lät dem hålla på.[^11] [Andra instrument](/svar/ar-musik-haram/) är förbjudna enligt de fyra rättsskolorna, men många familjer har musik ändå. En fatwa låter kvinnor dansa till ramtrumman när bara kvinnor ser på,[^12] men en annan säger nej även då.[^13]
 
 ## Vilka bröllopsseder är kultur och inte religion?
 
@@ -113,8 +113,23 @@ Mycket av det som en gäst lägger märke till kommer från landet och inte frå
 
 ## Gäller vigseln enligt svensk lag?
 
-Bara om den som viger har rätt till det. Annars är vigseln ogiltig, och paret räknas som ogift (äktenskapsbalken 4 kap. 2 §).
+Bara om den som viger har rätt till det. Annars är vigseln ogiltig, och paret räknas som ogift.[^14] Båda måste ha fyllt arton år.
 
 Före vigseln ansöker paret om hindersprövning hos Skatteverket. Den är gratis och gäller i fyra månader. Intyget lämnar de till den som ska viga dem.
 
 På Kammarkollegiets lista över samfund med vigselrätt står i december 2026 bland andra Bosniakiska Islamiska Samfundet och Förenade Islamiska Föreningar i Sverige. Imamen måste dessutom själv ha ett förordnande. Ett par kan också gifta sig borgerligt och hålla *nikāh* för sig. Mer om villkoren står i fördjupningen om [äktenskapet](/fordjupning/aktenskap/).
+
+[^1]: Sahīh al-Bukhārī 5136 och 5138.
+[^2]: Sahīh al-Bukhārī 5149.
+[^3]: Sunan Abī Dāwūd 2118.
+[^4]: Ibn Qudāma, *al-Mughnī* 7:82.
+[^5]: Ibn Qudāma, *al-Mughnī* 7:78.
+[^6]: Sahīh al-Bukhārī 5167.
+[^7]: Sahīh al-Bukhārī 5172.
+[^8]: Sahīh al-Bukhārī 5163.
+[^9]: Sunan Abī Dāwūd 2130.
+[^10]: IslamQA, [fråga 11446](https://islamqa.info/en/answers/11446).
+[^11]: Sahīh al-Bukhārī 5147.
+[^12]: Islamweb, [fatwa 84486](https://islamweb.net/en/fatwa/84486).
+[^13]: IslamQA, [fråga 9290](https://islamqa.info/en/answers/9290).
+[^14]: Äktenskapsbalken 4 kap. 2 §.

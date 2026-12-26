@@ -67,7 +67,7 @@ Ordet är arabiska, *halāl*, och betonas på sista stavelsen. Allt som inte är
 
 ## Är allt tillåtet som inte är förbjudet?
 
-Ja, i vardagslivet. Koranen säger att Gud har skapat allt på jorden åt människorna (2:29), och Ibn Taymiyya drar slutsatsen att allt som finns här är tillåtet så länge inget visar motsatsen (*Majmūʿ al-fatāwā* 21:535). Den som påstår att en maträtt är förbjuden måste kunna visa varför.
+Ja, i vardagslivet. Koranen säger att Gud har skapat allt på jorden åt människorna (2:29), och Ibn Taymiyya drar slutsatsen att allt som finns här är tillåtet så länge inget visar motsatsen.[^1] Den som påstår att en maträtt är förbjuden måste kunna visa varför.
 
 > MÄNNISKOR! Ät av det som jorden ger och som är tillåtet och hälsosamt, och följ inte i Djävulens spår; han är sannerligen er svurne fiende.
 > — Koranen 2:168
@@ -85,20 +85,20 @@ Före islam hade araberna själva hittat på regler för sin boskap och sagt att
 > Låt därför ingen osanning komma över era läppar då ni talar om [dessa ting och kallar] det ena lovligt och det andra förbjudet, så att ni lögnaktigt påbördar Gud era egna idéer.
 > — Koranen 16:116
 
-ʿAdī ibn Hātim, som var kristen, hörde en gång Muhammed läsa en vers om dem som "har tagit sina rabbiner och klosterbröder till herrar och beskyddare i Guds ställe" (9:31). Folk bad inte till rabbinerna och munkarna, förklarade Muhammed, men de rättade sig efter dem i allt som dessa förbjöd och tillät (Jāmiʿ at-Tirmidhī 3095). Att låta någon annan än Gud bestämma vad som är synd strider alltså mot [tron på en enda Gud](/svar/vad-ar-tawhid/).
+ʿAdī ibn Hātim, som var kristen, hörde en gång Muhammed läsa en vers om dem som "har tagit sina rabbiner och klosterbröder till herrar och beskyddare i Guds ställe" (9:31). Folk bad inte till rabbinerna och munkarna, förklarade Muhammed, men de rättade sig efter dem i allt som dessa förbjöd och tillät.[^2] Att låta någon annan än Gud bestämma vad som är synd strider alltså mot [tron på en enda Gud](/svar/vad-ar-tawhid/).
 
 När något nytt dyker upp jämför de lärda det med sådant som redan är avgjort. Narkotika räknas till exempel som förbjudet därför att det berusar som [vin](/svar/far-muslimer-dricka-alkohol/). I andra fall kommer de fram till olika svar på samma fråga.
 
 ## Vilken mat är halal?
 
-Det mesta man kan äta är halal. An-Nawawī nämner bröd, frukt, olja, honung, mjölk och ägg som självklara exempel (*al-Minhāj* 11:27). Koranens lista över det förbjudna är kort:
+Det mesta man kan äta är halal. An-Nawawī nämner bröd, frukt, olja, honung, mjölk och ägg som självklara exempel.[^3] Koranens lista över det förbjudna är kort:
 
 > Vad Han har förbjudit er är kött av självdöda djur, blod och svinkött och sådant som offrats åt en annan än Gud.
 > — Koranen 2:173
 
-Koranen förbjuder också rusdrycker (5:90), och Muhammed förbjöd rovdjur med huggtänder och rovfåglar med klor (Sahīh Muslim 1933–1934). Läs mer om [griskött](/svar/varfor-ater-muslimer-inte-griskott/), [alkohol](/svar/far-muslimer-dricka-alkohol/) och [vinäger](/svar/ar-vinager-halal/).
+Koranen förbjuder också rusdrycker (5:90), och Muhammed förbjöd rovdjur med huggtänder och rovfåglar med klor.[^4] Läs mer om [griskött](/svar/varfor-ater-muslimer-inte-griskott/), [alkohol](/svar/far-muslimer-dricka-alkohol/) och [vinäger](/svar/ar-vinager-halal/).
 
-Halalkött kommer från till exempel ko, får eller höna, som en muslim, jude eller kristen har [slaktat på föreskrivet sätt](/svar/vad-ar-halalslakt/). Köparen behöver inte undersöka varje bit. Är det oklart om Guds namn nämndes vid slakten får man äta köttet, skriver Ibn Taymiyya. Man ska avstå först när man vet att det utelämnades (*Majmūʿ al-fatāwā* 35:240). Muslimer är oense om det omärkta köttet i svenska butiker, och [fördjupningen om halal](/fordjupning/halal/) förklarar varför.
+Halalkött kommer från till exempel ko, får eller höna, som en muslim, jude eller kristen har [slaktat på föreskrivet sätt](/svar/vad-ar-halalslakt/). Köparen behöver inte undersöka varje bit. Är det oklart om Guds namn nämndes vid slakten får man äta köttet, skriver Ibn Taymiyya. Man ska avstå först när man vet att det utelämnades.[^5] Muslimer är oense om det omärkta köttet i svenska butiker, och [fördjupningen om halal](/fordjupning/halal/) förklarar varför.
 
 ## Gäller halal bara mat?
 
@@ -107,7 +107,7 @@ Nej. Handel är halal, till exempel, men inte [ocker](/svar/ar-det-haram-att-ta-
 > Men Gud har förklarat handel lovlig och förbjudit ocker.
 > — Koranen 2:275
 
-Den som köper halalkött för stulna pengar äter ändå något förbjudet. Muhammed berättade om en man på resa som sträckte händerna mot himlen och bad, men det han hade ätit och druckit och kläderna han bar var haram. Hur skulle han kunna bli bönhörd? frågade Muhammed (Sahīh Muslim 1015).
+Den som köper halalkött för stulna pengar äter ändå något förbjudet. Muhammed berättade om en man på resa som sträckte händerna mot himlen och bad, men det han hade ätit och druckit och kläderna han bar var haram. Hur skulle han kunna bli bönhörd? frågade Muhammed.[^6]
 
 Också i trosfrågor skiljer man på tillåtet och förbjudet. Ibn Bāz, som var Saudiarabiens stormufti, räknade [amuletter som hängs på barn och sjuka](https://al-ibadah.com/troslara/amuletter-och-talismaner/tillatna-och-otillatna-amuletter/) till det förbjudna.
 
@@ -121,3 +121,10 @@ En av de mest kända haditherna handlar om det:
 På den tiden brukade härskare reservera betesmarker för sina egna djur. En herde som vallade sina djur nära gränsen kunde lätt råka släppa in dem på härskarens mark.
 
 Det som är oklart för de flesta kan de lärda ofta svara på, påpekar an-Nawawī. Den som är osäker kan alltså fråga någon av dem eller avstå från det oklara. Att avstå för säkerhets skull räknas som fromt men är ingen plikt.
+
+[^1]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 21:535.
+[^2]: Jāmiʿ at-Tirmidhī 3095.
+[^3]: an-Nawawī, *al-Minhāj* 11:27.
+[^4]: Sahīh Muslim 1933–1934.
+[^5]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 35:240.
+[^6]: Sahīh Muslim 1015.

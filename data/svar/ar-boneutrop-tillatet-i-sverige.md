@@ -20,9 +20,9 @@ faq:
   - q: "Kan grannarna överklaga ett böneutrop?"
     a: "Ja, den som bor nära kan överklaga polisens beslut till förvaltningsrätten. Det gjorde flera i Växjö 2018, men de förlorade. Den som störs av ljudet kan också klaga hos kommunen, som kan ingripa mot buller."
   - q: "Vad säger en muslim som hör böneutropet?"
-    a: "Man upprepar varje mening efter böneutroparen. Efter \"kom till bönen\" och \"kom till framgången\" säger man i stället lā hawla wa-lā quwwata illā billāh, ingen makt och ingen kraft finns utom genom Gud (Sahīh Muslim 385)."
+    a: "Man upprepar varje mening efter böneutroparen. Efter \"kom till bönen\" och \"kom till framgången\" säger man i stället lā hawla wa-lā quwwata illā billāh, ingen makt och ingen kraft finns utom genom Gud."
   - q: "Är bönen giltig utan böneutrop?"
-    a: "Ja, det anser nästan alla lärda (al-Mughnī 1:303). Utropet hör ändå till bönen. Hanafiterna räknar det som sunna, och de flesta hanbaliter som en plikt som någon i församlingen måste fullgöra."
+    a: "Ja, det anser nästan alla lärda. Utropet hör ändå till bönen. Hanafiterna räknar det som sunna, och de flesta hanbaliter som en plikt som någon i församlingen måste fullgöra."
 sources:
   - name: "Kammarrätten i Göteborg, dom den 24 april 2019 (mål 5873-18 och 5907-18), med Förvaltningsrätten i Malmös dom den 21 november 2018"
     url: "https://www.domstol.se/nyheter/2019/04/polisens-beslut-att-under-begransad-tid-tilllata-boneutrop-star-fast/"
@@ -90,7 +90,7 @@ essays:
 
 Polisen, med stöd av ordningslagen och kommunens egna ordningsföreskrifter. I Växjö får ingen använda högtalare för att sprida "information, reklam, musik, propaganda eller andra budskap" till folk på offentlig plats utan polisens tillstånd.
 
-Polisen ska bara ta hänsyn till trafiken, ordningen och säkerheten (ordningslagen 3 kap. 14 §). Vad som sägs i högtalaren får inte påverka beslutet. Däremot kan polisen ställa villkor om tid, ljudnivå och åt vilket håll högtalarna ska riktas.
+Polisen ska bara ta hänsyn till trafiken, ordningen och säkerheten.[^1] Vad som sägs i högtalaren får inte påverka beslutet. Däremot kan polisen ställa villkor om tid, ljudnivå och åt vilket håll högtalarna ska riktas.
 
 ## Var i Sverige hörs böneutrop utomhus?
 
@@ -110,7 +110,7 @@ Förvaltningsrätten svarade att den som bor i en tätort måste räkna med en d
 
 ## Vad gäller för kyrkklockor?
 
-Reglerna om högtalare gäller inte klockor. Ringningen prövas i stället efter miljöbalkens regler om buller, när någon klagar. En man i Halmstad klagade på att timslagen från S:t Nikolai kyrka väckte honom varje natt. År 2002 bestämde Miljööverdomstolen att de fick höras med högst 35 decibel i grannarnas sovrum mellan klockan 22 och 7. På dagen fick klockan slå som förut (MÖD 2002:3).
+Reglerna om högtalare gäller inte klockor. Ringningen prövas i stället efter miljöbalkens regler om buller, när någon klagar. En man i Halmstad klagade på att timslagen från S:t Nikolai kyrka väckte honom varje natt. År 2002 bestämde Miljööverdomstolen att de fick höras med högst 35 decibel i grannarnas sovrum mellan klockan 22 och 7. På dagen fick klockan slå som förut.[^2]
 
 ## Kan böneutrop förbjudas?
 
@@ -120,7 +120,7 @@ Ledamöter från Sverigedemokraterna och Kristdemokraterna föreslår ett förbu
 
 Riksdagen har avslagit liknande motioner flera gånger, senast den 11 mars 2026. De nya hade inte behandlats den 24 december, och regeringsförklaringen den 4 december nämner inte böneutrop.
 
-Enligt regeringsformen kan religionsfriheten inte begränsas genom lag, men den friheten är snävt avgränsad. Ett religiöst uttryck som också är ett yttrande prövas mot yttrandefriheten (HFD 2022 ref. 51), och den får riksdagen begränsa. Lagen måste då ha ett godtagbart syfte, får inte gå längre än nödvändigt och får inte införas enbart på grund av en religiös åskådning (2 kap. 20 och 21 §§). Europakonventionen ställer liknande krav och nämner skyddet för andras rättigheter som ett möjligt skäl.
+Enligt regeringsformen kan religionsfriheten inte begränsas genom lag, men den friheten är snävt avgränsad. Ett religiöst uttryck som också är ett yttrande prövas mot yttrandefriheten,[^3] och den får riksdagen begränsa. Lagen måste då ha ett godtagbart syfte, får inte gå längre än nödvändigt och får inte införas enbart på grund av en religiös åskådning.[^4] Europakonventionen ställer liknande krav och nämner skyddet för andras rättigheter som ett möjligt skäl.
 
 ## Vad säger man i böneutropet?
 
@@ -142,4 +142,10 @@ data:
   Lā ilāha illā Allāh (لا إله إلا الله): det finns ingen gud utom Gud | en gång
 ```
 
-Orden kom till en muslim i Medina i en dröm, och Muhammed sade att drömmen var sann (Sunan Abī Dāwūd 499). Hur det gick till berättas i essän "[Rösten över taken](/rosten-over-taken/)".
+Orden kom till en muslim i Medina i en dröm, och Muhammed sade att drömmen var sann.[^5] Hur det gick till berättas i essän "[Rösten över taken](/rosten-over-taken/)".
+
+[^1]: Ordningslagen 3 kap. 14 §.
+[^2]: MÖD 2002:3.
+[^3]: HFD 2022 ref. 51.
+[^4]: Regeringsformen 2 kap. 20 och 21 §§.
+[^5]: Sunan Abī Dāwūd 499.

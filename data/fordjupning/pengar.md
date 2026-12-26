@@ -27,7 +27,7 @@ faq:
   - q: "Hur stor vinst får man ta?"
     a: "Det finns inget tak. Internationella islamiska fiqhakademin beslutade 1988 att säljaren och köparen själva kommer överens om priset, så länge ingen luras och varan inte hålls undan."
   - q: "Är det haram att skriva falska recensioner?"
-    a: "Ja. Fatwatjänsten Islamweb jämför det med ett lurendrejeri som Muhammed förbjöd, att bjuda på en vara bara för att få en annan att betala mer. Ett betalt omdöme är tillåtet om det är ärligt och bygger på egen erfarenhet."
+    a: "Ja. En fatwa jämför det med ett lurendrejeri som Muhammed förbjöd, att bjuda på en vara bara för att få en annan att betala mer. Ett betalt omdöme är tillåtet om det är ärligt och bygger på egen erfarenhet."
   - q: "Får man ladda ned piratkopior?"
     a: "Internationella islamiska fiqhakademin slog 1988 fast att upphovsrätt och patent är rättigheter med ett ekonomiskt värde som sharia skyddar. De får inte kränkas."
   - q: "Betalar man zakat på lönen?"
@@ -97,7 +97,7 @@ På en auktion kan säljaren ha en vän i publiken som bjuder utan att vilja kö
 
 När en bostadsrätt i Solna såldes 2011 bjöd säljarnas dotter tre gånger under påhittat namn. Köparna betalade till slut 3 260 000 kronor. Högsta domstolen dömde dottern för bedrägeri 2016, och hon fick betala köparna 200 000 kronor i skadestånd.[^11]
 
-Fatwatjänsten Islamweb i Qatar har fått frågan om att skriva påhittade omdömen på nätet mot betalning. Svaret var nej. De liknar enligt Islamweb det gamla knepet att låtsas vilja ha en vara för att locka andra, och pengarna man får är inte rättmätigt tjänade. En handlare får inte heller köpa sina egna varor för att se ut som en storsäljare.[^12] Däremot får man skriva ett omdöme mot betalning, om man känner till varan och säger vad man tycker. Fatwan säger ingenting om ifall skribenten måste berätta att han har fått betalt.[^13] I Sverige ska det synas tydligt när något är reklam, och falska konsumentrecensioner har sedan 2022 en egen punkt på listan över marknadsföring som alltid är förbjuden.[^14]
+En fatwatjänst i Qatar har fått frågan om att skriva påhittade omdömen på nätet mot betalning. Svaret var nej. De liknar det gamla knepet att låtsas vilja ha en vara för att locka andra, och pengarna man får är inte rättmätigt tjänade. En handlare får inte heller köpa sina egna varor för att se ut som en storsäljare.[^12] Däremot får man skriva ett omdöme mot betalning, om man känner till varan och säger vad man tycker. Fatwan säger ingenting om ifall skribenten måste berätta att han har fått betalt.[^13] I Sverige ska det synas tydligt när något är reklam, och falska konsumentrecensioner har sedan 2022 en egen punkt på listan över marknadsföring som alltid är förbjuden.[^14]
 
 ## När priserna stiger: hamstring och pristak
 

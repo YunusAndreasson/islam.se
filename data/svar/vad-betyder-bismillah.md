@@ -19,7 +19,7 @@ faq:
   - q: "Får man säga bismillah på svenska?"
     a: "Ja, när man äter eller börjar med något kan man säga \"i Guds namn\" på vilket språk som helst. I bönen läser man på arabiska."
   - q: "Säger man bismillah innan man går in på toaletten?"
-    a: "Ja, det är rekommenderat att säga det innan man går in. Sedan ber man Gud om skydd: allāhumma innī aʿūdhu bika mina l-khubthi wa-l-khabāʾith, \"Gud, jag söker skydd hos dig mot de onda andarna\" (Sahīh al-Bukhārī 142)."
+    a: "Ja, det är rekommenderat att säga det innan man går in. Sedan ber man Gud om skydd: allāhumma innī aʿūdhu bika mina l-khubthi wa-l-khabāʾith, \"Gud, jag söker skydd hos dig mot de onda andarna\"."
   - q: "Läser man bismillah före varje sura?"
     a: "Ja, före alla utom sura 9. Innan man börjar läsa ber man också Gud om skydd mot Satan (Koranen 16:98). Den som börjar mitt i en sura kan välja själv."
   - q: "Vad är skillnaden mellan bismillah och alhamdulillah?"
@@ -83,9 +83,9 @@ Man säger det bland annat:
 - när man börjar läsa i Koranen
 - när ett djur ska slaktas.
 
-Vid maten räcker det med det korta bismillah. Om man kommer på mitt i måltiden att man har glömt det säger man *bismillāhi awwalahu wa ākhirahu*, "i Guds namn, i början och i slutet" (Sunan Abī Dāwūd 3767).
+Vid maten räcker det med det korta bismillah. Om man kommer på mitt i måltiden att man har glömt det säger man *bismillāhi awwalahu wa ākhirahu*, "i Guds namn, i början och i slutet".[^1]
 
-Muhammeds styvson ʿUmar berättade att han som pojke lät handen fara runt i matfatet. "Pojke", sade Muhammed, "nämn Guds namn, ät med höger hand och ät av det som ligger närmast dig." ʿUmar åt på det sättet resten av sitt liv (Sahīh al-Bukhārī 5376).
+Muhammeds styvson ʿUmar berättade att han som pojke lät handen fara runt i matfatet. "Pojke", sade Muhammed, "nämn Guds namn, ät med höger hand och ät av det som ligger närmast dig." ʿUmar åt på det sättet resten av sitt liv.[^2]
 
 ## Måste bismillah sägas vid slakt?
 
@@ -95,7 +95,7 @@ Ja, enligt de flesta lärda. Koranen säger:
 >
 > — Koranen 6:121
 
-Om slaktaren glömmer orden får man ändå äta köttet, enligt den hanafitiska, den malikitiska och den hanbalitiska rättsskolan. Har slaktaren hoppat över dem med flit är köttet förbjudet. Enligt den shafiitiska skolan är orden rekommenderade men inget krav, så där får man äta köttet i båda fallen. Den som bjuds på kött av en muslim behöver inte fråga. Några nyblivna muslimer kom en gång med kött, och ingen visste om de hade nämnt Guds namn när de slaktade. Man frågade Muhammed. "Nämn det själva och ät", svarade han (Sahīh al-Bukhārī 5507). Om köttet i svenska butiker, se [halalslakt](/svar/vad-ar-halalslakt/).
+Om slaktaren glömmer orden får man ändå äta köttet, enligt den hanafitiska, den malikitiska och den hanbalitiska rättsskolan. Har slaktaren hoppat över dem med flit är köttet förbjudet. Enligt den shafiitiska skolan är orden rekommenderade men inget krav, så där får man äta köttet i båda fallen. Den som bjuds på kött av en muslim behöver inte fråga. Några nyblivna muslimer kom en gång med kött, och ingen visste om de hade nämnt Guds namn när de slaktade. Man frågade Muhammed. "Nämn det själva och ät", svarade han.[^3] Om köttet i svenska butiker, se [halalslakt](/svar/vad-ar-halalslakt/).
 
 ## Var i Koranen står bismillah?
 
@@ -119,4 +119,9 @@ Oenigheten märks i moskéerna. En shafiitisk imam läser bismillah högt i bör
 
 Nej. Talet 786 får man om man lägger ihop siffervärdena för bokstäverna i basmalan, för varje arabisk bokstav har också ett värde som tal. Särskilt i Sydasien skriver en del 786 överst i brev och på skyltar i stället för orden. De vill undvika att Guds namn hamnar i soporna.
 
-Några lärda tycker att det är ett godtagbart skäl. Andra säger nej, eftersom varken Koranen eller Muhammed har lärt ut något sådant. Muhammed skrev själv ut hela basmalan i sitt brev till kejsaren Herakleios i Bysans, som inte var muslim (Sahīh al-Bukhārī 7).
+Några lärda tycker att det är ett godtagbart skäl. Andra säger nej, eftersom varken Koranen eller Muhammed har lärt ut något sådant. Muhammed skrev själv ut hela basmalan i sitt brev till kejsaren Herakleios i Bysans, som inte var muslim.[^4]
+
+[^1]: Sunan Abī Dāwūd 3767.
+[^2]: Sahīh al-Bukhārī 5376.
+[^3]: Sahīh al-Bukhārī 5507.
+[^4]: Sahīh al-Bukhārī 7.

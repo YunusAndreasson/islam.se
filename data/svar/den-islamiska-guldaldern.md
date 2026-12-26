@@ -99,7 +99,7 @@ Ibn al-Haytham, som dog omkring 1040, visade att synen beror på att ljus kommer
 
 ## Varför uppmuntrar islam kunskap?
 
-Den första uppenbarelsen började med ordet "läs" (96:1), och Koranen ställer frågan: "Kan de som vet likställas med de som inte vet?" (39:9). Den uppmanar också människor att se på himlen. Stjärnorna hjälper dem att hitta vägen (6:97), och månens faser finns "så att ni kan räkna åren och mäta [tiden]" (10:5). Muhammed sade att det är en plikt för varje muslim att söka kunskap (Sunan Ibn Mājah 224) och att den som ger sig av för att göra det får en lättare väg till paradiset (Sahīh Muslim 2699). Enligt de lärda menade han i första hand kunskap om religionen.
+Den första uppenbarelsen började med ordet "läs" (96:1), och Koranen ställer frågan: "Kan de som vet likställas med de som inte vet?" (39:9). Den uppmanar också människor att se på himlen. Stjärnorna hjälper dem att hitta vägen (6:97), och månens faser finns "så att ni kan räkna åren och mäta [tiden]" (10:5). Muhammed sade att det är en plikt för varje muslim att söka kunskap[^1] och att den som ger sig av för att göra det får en lättare väg till paradiset.[^2] Enligt de lärda menade han i första hand kunskap om religionen.
 
 Religionen gav också matematiker och astronomer arbete. Någon måste räkna ut åt vilket håll Mecka låg, när det var dags för de fem bönerna och när den nya månen kunde synas i början av ramadan.
 
@@ -112,3 +112,6 @@ En vanlig förklaring är att teologen al-Ghazali (död 1111) vände muslimerna 
 Astronomin utvecklades också långt efter honom. På 1300-talet arbetade Ibn al-Shatir med att räkna ut bönetiderna vid stora moskén i Damaskus. Hans modell för hur månen rör sig är densamma som Copernicus använde på 1500-talet. Ingen vet säkert om Copernicus kände till den.
 
 I februari 1258 intog mongolerna Bagdad, dödade kalifen och en stor del av invånarna och plundrade staden. Kort därefter lät deras härförare Hülegü bygga ett av tidens främsta observatorier, i Maragha i dagens Iran. Vetenskapen fortsatte på andra håll. Senare fick Europa ett försprång, men historiker är inte ense om när det skedde och varför.
+
+[^1]: Sunan Ibn Mājah 224.
+[^2]: Sahīh Muslim 2699.

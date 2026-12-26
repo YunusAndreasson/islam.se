@@ -16,11 +16,11 @@ faq:
   - q: "Är det haram att ha nagellack?"
     a: "Nej, Egyptens fatwaämbete Dār al-Iftāʾ räknar nagellack till det tillåtna, och Ibn Bāz kände inte till något förbud. Han tyckte ändå att det var bättre att låta bli, och Ibn ʿUthaymīn sade nej för den som ber, eftersom lacket hindrar vattnet från att nå nageln."
   - q: "Vad gäller om en liten flaga nagellack sitter kvar?"
-    a: "Den ska bort före tvagningen. Är det en mycket liten rest, eller en som inte går att få bort utan att nageln skadas, kan man enligt Islamweb hoppas att tvagningen gäller ändå (fatwa 440458). Så såg också Ibn Taymiyya på mycket små rester."
+    a: "Den ska bort före tvagningen. Är det en mycket liten rest, eller en som inte går att få bort utan att nageln skadas, kan man enligt en fatwa hoppas att tvagningen gäller ändå. Så såg också Ibn Taymiyya på mycket små rester."
   - q: "Vad gäller för medicinskt nagellack?"
-    a: "Behövs lacket som behandling och måste sitta kvar får man stryka med våt hand över det, som över ett förband, svarar IslamQA (fråga 144045). Den som kan bör göra wudu innan lacket läggs på. Också lösnaglar som skyddar en sjuk nagel får man stryka över, enligt Dār al-Iftāʾ."
+    a: "Behövs lacket som behandling och måste sitta kvar får man stryka med våt hand över det, som över ett förband. Den som kan bör göra wudu innan lacket läggs på. Också lösnaglar som skyddar en sjuk nagel får man stryka över, enligt Dār al-Iftāʾ."
   - q: "Hur långa får naglarna vara?"
-    a: "Man klipper dem när de har blivit långa och väntar högst 40 dagar, förklarar an-Nawawī. Den gränsen hade de fått, berättade Muhammeds tjänare Anas (Sahīh Muslim 258)."
+    a: "Man klipper dem när de har blivit långa och väntar högst 40 dagar, förklarar an-Nawawī. Den gränsen hade de fått, berättade Muhammeds tjänare Anas."
 sources:
   - name: "Koranen 5:6"
     url: "https://quran.com/5/6?translations=48"
@@ -100,7 +100,7 @@ Tills tvagningen bryts, till exempel av sömn eller ett toalettbesök. Fram till
 
 En del har hört att nagellack får sitta kvar i ett dygn eller fem böner om man stryker med våt hand över det. "Det har ingen grund", svarade Ibn Bāz. Så får man göra med läderstövlar och strumpor men inte med handskar, påpekade den saudiske rättslärde Ibn ʿUthaymīn.
 
-Under strumporna kan tånaglarna däremot vara målade. Har man gjort wudu, målat dem och tagit på strumporna innan tvagningen bröts, räcker det vid nästa wudu att stryka med våt hand över strumporna (IslamQA, fråga 194243). Det går i ett dygn hemma och tre på resa, eller tills man tar av sig strumporna. Vilka strumpor som duger står i fördjupningen om [tvagning](/fordjupning/tvagning/).
+Under strumporna kan tånaglarna däremot vara målade. Har man gjort wudu, målat dem och tagit på strumporna innan tvagningen bröts, räcker det vid nästa wudu att stryka med våt hand över strumporna.[^1] Det går i ett dygn hemma och tre på resa, eller tills man tar av sig strumporna. Vilka strumpor som duger står i fördjupningen om [tvagning](/fordjupning/tvagning/).
 
 Under mensen ber en kvinna inte de fem dagliga bönerna, och då kan lacket sitta kvar. När mensen är slut tar hon bort det innan hon gör [*ghusl*](/svar/vad-ar-ghusl/), tvättningen av hela kroppen.
 
@@ -111,21 +111,21 @@ Koranen beskriver wudu så här:
 > TROENDE! När ni går till bön, två då ansikte och händer samt armarna upp till armbågarna och stryk med [de våta] händerna över huvudet och [två] fötterna upp till fotknölarna.
 > — Koranen 5:6
 
-Naglarna hör till händerna och fötterna, och vattnet ska nå överallt. En man hade en gång missat en fläck på foten, lika stor som en nagel. "Gå tillbaka och gör din wudu ordentligt", sade Muhammed. Mannen gick, och sedan bad han (Sahīh Muslim 243).
+Naglarna hör till händerna och fötterna, och vattnet ska nå överallt. En man hade en gång missat en fläck på foten, lika stor som en nagel. "Gå tillbaka och gör din wudu ordentligt", sade Muhammed. Mannen gick, och sedan bad han.[^2]
 
-På 1200-talet skrev an-Nawawī om den som har vax, deg eller henna på huden. Kommer vattnet inte åt, om så bara på en liten fläck, gäller inte tvagningen. Är det bara hennans färg som är kvar gör det ingenting (*al-Majmūʿ* 1:529). Dār al-Iftāʾ räknar nagellack till samma sort som vaxet, eftersom det lägger sig som en hinna på nageln. Alla fyra rättsskolorna kräver att en sådan hinna tas bort, och i deras böcker är vax ett vanligt exempel.
+På 1200-talet skrev an-Nawawī om den som har vax, deg eller henna på huden. Kommer vattnet inte åt, om så bara på en liten fläck, gäller inte tvagningen. Är det bara hennans färg som är kvar gör det ingenting.[^3] Dār al-Iftāʾ räknar nagellack till samma sort som vaxet, eftersom det lägger sig som en hinna på nageln. Alla fyra rättsskolorna kräver att en sådan hinna tas bort, och i deras böcker är vax ett vanligt exempel.
 
-Samma sak gäller vid ghusl. Också de som tvättar en kvinna som har dött ska ta bort hennes nagellack, om det går (Islamweb, fatwa 86607).
+Samma sak gäller vid ghusl. Också de som tvättar en kvinna som har dött ska ta bort hennes nagellack, om det går.[^4]
 
 ## Fungerar halalmärkt eller andningsbart nagellack?
 
-Bara om vattnet verkligen når nageln, och där går svaren isär. Dār al-Iftāʾ säger ja till andningsbart lack, eftersom det är gjort för att släppa igenom luft och fukt, och jämför det med henna. Islamweb godtar det om det är bekräftat att vattnet kommer fram (fatwa 264721). Det betvivlar IslamQA, som också påpekar att fukt inte räcker. Vatten ska rinna över nageln (fråga 202971).
+Bara om vattnet verkligen når nageln, och där går svaren isär. Dār al-Iftāʾ säger ja till andningsbart lack, eftersom det är gjort för att släppa igenom luft och fukt, och jämför det med henna. En annan fatwa godtar det om det är bekräftat att vattnet kommer fram.[^5] En tredje betvivlar det och påpekar också att fukt inte räcker. Vatten ska rinna över nageln.[^6]
 
 I en studie från 2023 provade forskare vid University of Toledo i USA fem nagellack med sju metoder. Tre av dem såldes som genomsläppliga, men inget av de fem visade tydliga tecken på att släppa igenom vatten. Det avgör inte saken för alla märken, och forskarna skriver själva att det behövs bättre testmetoder. Hemmatest med kaffefilter eller hushållspapper säger inte mycket, för på papper blir hinnan ojämn. Säkrast är att ta bort också sådant lack före wudu.
 
 ## Vad gäller för gelnaglar, mascara, henna och solkräm?
 
-Gel, akryl och lösnaglar täcker nageln så som lack gör. De måste av före både wudu och ghusl. Gel och akryl är gjorda för att sitta i flera veckor och passar därför dåligt för den som ber varje dag. Gel kan man lösa upp hemma med aceton, påpekar Darul Ifta Birmingham, som följer hanafitisk rätt. Som prydnad är lösnaglar omstridda. IslamQA tillåter dem inte (fråga 120850), och Islamweb kallar dem i grunden ogillade (fatwa 93968).
+Gel, akryl och lösnaglar täcker nageln så som lack gör. De måste av före både wudu och ghusl. Gel och akryl är gjorda för att sitta i flera veckor och passar därför dåligt för den som ber varje dag. Gel kan man lösa upp hemma med aceton, påpekar Darul Ifta Birmingham, som följer hanafitisk rätt. Som prydnad är lösnaglar omstridda. En fatwa tillåter dem inte,[^7] och en annan kallar dem i grunden ogillade.[^8]
 
 ```table
 source: IslamQA, frågorna 113725, 120850, 240518 och 426969; Darul Ifta Birmingham; an-Nawawī, al-Majmūʿ 1:529
@@ -141,6 +141,19 @@ data:
 
 ## Måste man göra om de böner man har bett med nagellack?
 
-Den som glömde lacket när hon gjorde wudu har inte syndat. Hon tar bort det, gör ny wudu och ber en gång till (IslamQA, fråga 144695).
+Den som glömde lacket när hon gjorde wudu har inte syndat. Hon tar bort det, gör ny wudu och ber en gång till.[^9]
 
-Om den som inte kände till regeln svarar de lärda olika. IslamQA skriver att okunskapen kan fria henne från synd men att bönerna ändå ska göras om (fråga 103738). Ibn Bāz skilde på kort och lång tid. En eller två böner ska man göra om, sade han, men det som ligger månader eller år tillbaka har Gud förlåtit. Han påminde om mannen som bad så hastigt att Muhammed skickade tillbaka honom tre gånger (Sahīh al-Bukhārī 757). Den bönen fick mannen göra om, men inte de böner han hade bett tidigare i livet. Redan på 1300-talet ansåg den lärde Ibn Taymiyya att den som inte kände till en plikt slipper ta igen den efteråt (*Majmūʿ al-fatāwā* 21:633–634).
+Om den som inte kände till regeln svarar de lärda olika. Enligt en fatwa kan okunskapen fria henne från synd, men bönerna ska ändå göras om.[^10] Ibn Bāz skilde på kort och lång tid. En eller två böner ska man göra om, sade han, men det som ligger månader eller år tillbaka har Gud förlåtit. Han påminde om mannen som bad så hastigt att Muhammed skickade tillbaka honom tre gånger.[^11] Den bönen fick mannen göra om, men inte de böner han hade bett tidigare i livet. Redan på 1300-talet ansåg den lärde Ibn Taymiyya att den som inte kände till en plikt slipper ta igen den efteråt.[^12]
+
+[^1]: IslamQA, [fråga 194243](https://islamqa.info/ar/answers/194243).
+[^2]: Sahīh Muslim 243.
+[^3]: an-Nawawī, *al-Majmūʿ* 1:529.
+[^4]: Islamweb, [fatwa 86607](https://www.islamweb.net/en/fatwa/86607).
+[^5]: Islamweb, [fatwa 264721](https://www.islamweb.net/en/fatwa/264721/ruling-on-wearing-breathable-nail-polish-during-ablution).
+[^6]: IslamQA, [fråga 202971](https://islamqa.info/en/answers/202971).
+[^7]: IslamQA, [fråga 120850](https://islamqa.info/en/answers/120850).
+[^8]: Islamweb, [fatwa 93968](https://www.islamweb.net/en/fatwa/93968).
+[^9]: IslamQA, [fråga 144695](https://islamqa.info/en/answers/144695).
+[^10]: IslamQA, [fråga 103738](https://islamqa.info/en/answers/103738).
+[^11]: Sahīh al-Bukhārī 757.
+[^12]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 21:633–634.

@@ -29,12 +29,10 @@ sources:
   - name: "Koranen 5:32"
     url: "https://quran.com/5/32?translations=48"
   - name: "Sahīh Muslim 96 (Usāma ibn Zayd)"
-  - name: "Sahīh al-Bukhārī 4269 (Usāma ibn Zayd), 4339 (Banū Jadhīma) och 4591 (herden)"
+  - name: "Sahīh al-Bukhārī 4269 (Usāma ibn Zayd) och 4591 (herden)"
   - name: "an-Nawawī, al-Minhāj sharh Sahīh Muslim 2:104"
   - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 5:324 (till 4:92) och 5:336–339 (till 4:94)"
   - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm 2:375 (till 4:92) och 2:382–384 (till 4:94)"
-  - name: "Ibn Hishām, as-Sīra an-nabawiyya 2:429–430"
-  - name: "Ibn Kathir, al-Bidāya wa-n-nihāya 4:358–360"
   - name: "Taj Muhammad och Zia Ullah Rahmani, Autonomous Weapons without Responsibility, The Dialogue 21:2 (2026)"
     url: "https://journals.qurtuba.edu.pk/ojs/index.php/thedialogue/article/view/86374"
   - name: "IslamQA – boten för den som har dödat av misstag (fråga 429557)"
@@ -67,7 +65,7 @@ essays:
 
 ## Mannen som Usāma inte trodde på
 
-Usāma ibn Zayd var en ung man som stod Muhammed nära. Efter en strid mot stammen Juhayna hann han och en man från Medina ifatt en av fienderna. "Det finns ingen gud utom Gud", sade mannen när de var framme vid honom. Med de orden blir man muslim. Mannen från Medina hejdade sig. Usāma stötte spjutet i fienden och dödade honom (Sahīh al-Bukhārī 4269).
+Usāma ibn Zayd var en ung man som stod Muhammed nära. Efter en strid mot stammen Juhayna hann han och en man från Medina ifatt en av fienderna. "Det finns ingen gud utom Gud", sade mannen när de var framme vid honom. Med de orden blir man muslim. Mannen från Medina hejdade sig. Usāma stötte spjutet i fienden och dödade honom.[^1]
 
 Efteråt fick han ingen ro och berättade det för Muhammed.
 
@@ -77,36 +75,26 @@ Efteråt fick han ingen ro och berättade det för Muhammed.
 
 "Öppnade du hans hjärta, så att du vet om han menade det?"
 
-Muhammed upprepade frågan så många gånger att Usāma önskade att han hade blivit muslim först den dagen (Sahīh Muslim 96).
+Muhammed upprepade frågan så många gånger att Usāma önskade att han hade blivit muslim först den dagen.[^2]
 
-De två männen hade sett och hört samma sak. Usāma trodde sig veta vad fienden tänkte, men det kan ingen människa veta. Man får gå efter det som sägs, förklarar an-Nawawī, för till hjärtat finns ingen väg (*al-Minhāj* 2:104). Enligt al-Qurtubī svor Usāma att aldrig mer strida mot någon som säger de orden.
+De två männen hade sett och hört samma sak. Usāma trodde sig veta vad fienden tänkte, men det kan ingen människa veta. Man får gå efter det som sägs, förklarar an-Nawawī, för till hjärtat finns ingen väg.[^3] Enligt al-Qurtubī svor Usāma att aldrig mer strida mot någon som säger de orden.
 
 ## Vad säger Koranen om att förvissa sig?
 
-En man som vaktade sina får hälsade "fred vare med er" på en grupp muslimska krigare. De trodde att han bara ville rädda sig, dödade honom och tog fåren. Då kom den här versen, berättar Muhammeds kusin Ibn ʿAbbās (Sahīh al-Bukhārī 4591):
+En man som vaktade sina får hälsade "fred vare med er" på en grupp muslimska krigare. De trodde att han bara ville rädda sig, dödade honom och tog fåren. Då kom den här versen, berättar Muhammeds kusin Ibn ʿAbbās:[^4]
 
 > Troende! När ni går ut för [att kämpa för] Guds sak, säg inte till den som hälsar er med fredshälsningen, utan att ha förvissat er [om rätta förhållandet]: "Du är inte en av de troende" - i förhoppning om att göra en lättfången vinst. […] Förvissa er därför [om rätta förhållandet]. Gud är väl underrättad om vad ni gör.
 > — Koranen 4:94
 
 Enligt andra berättelser gällde det en annan man, kanske just den som Usāma dödade. Al-Qurtubī, som skrev på 1200-talet, tror att flera sådana händelser låg nära varandra och att versen gällde dem alla.
 
-Det som här är översatt med "förvissa er" läses på två sätt i arabiskan. Det ena betyder att kontrollera, det andra att få klarhet. Det andra säger mer, enligt al-Qurtubī, för man kan kontrollera en sak utan att den blir klar. När ett liv står på spel är det en plikt att förvissa sig, hemma lika väl som på resa, och om det är de lärda eniga (*al-Jāmiʿ* 5:337–338). Mālik fick ta ställning till en främling som greps och sade att han hade kommit för att be om skydd. Sådant är oklart, svarade han, och därför ska mannen föras till en plats där han är trygg.
-
-## Vem fick svara för de dödade i Banū Jadhīma?
-
-En annan gång skickade Muhammed ut Khālid ibn al-Walīd till stammen Banū Jadhīma för att kalla dem till islam. De ville säga att de hade blivit muslimer men hittade inte rätt ord. "Vi har bytt tro", ropade de i stället. Khālid förstod det inte som ett ja. Han dödade några av dem och tog andra till fånga, och en dag befallde han att var och en skulle döda sin fånge. De flesta av fångarna dödades, skriver Ibn Kathir. "Vid Gud, jag dödar inte min fånge", sade Ibn ʿUmar, "och ingen av mina män dödar sin."
-
-När Muhammed fick höra det lyfte han händerna. "Gud, jag är oskyldig till det som Khālid har gjort", sade han två gånger (Sahīh al-Bukhārī 4339).
-
-Enligt Ibn Hishāms biografi skickade Muhammed sedan sin kusin ʿAlī till stammen med pengar. ʿAlī betalade ersättning för de dödade och för allt som hade gått förlorat, ända ned till hundens matskål. De fick också pengarna som blev över, ifall något hade glömts bort (2:430). Kedjan av berättare har luckor, men Ibn Kathir räknar med att ersättningen betalades. Khālid hade begått ett misstag i tron att han försvarade islam, skriver han, och fick behålla sitt befäl.
+Det som här är översatt med "förvissa er" läses på två sätt i arabiskan. Det ena betyder att kontrollera, det andra att få klarhet. Det andra säger mer, enligt al-Qurtubī, för man kan kontrollera en sak utan att den blir klar. När ett liv står på spel är det en plikt att förvissa sig, hemma lika väl som på resa, och om det är de lärda eniga.[^5] Mālik fick ta ställning till en främling som greps och sade att han hade kommit för att be om skydd. Sådant är oklart, svarade han, och därför ska mannen föras till en plats där han är trygg.
 
 ## Varför kan ansvaret inte ligga hos maskinen?
 
-Att döda en enda oskyldig människa är som att döda "hela människosläktet", säger Koranen (5:32). Också för ett misstag måste någon svara. Har man av misstag dödat en troende ska man betala blodspengar till familjen, om den inte avstår från dem, och dessutom göra bot (4:92). I dag sker det genom att man fastar två månader i följd.
+Att döda en enda oskyldig människa är som att döda "hela människosläktet", säger Koranen.[^6] Också för ett misstag måste någon svara. Har man av misstag dödat en troende ska man betala blodspengar till familjen, om den inte avstår från dem, och dessutom göra bot.[^7] I dag sker det genom att man fastar två månader i följd.
 
-Två jurister i Pakistan, Taj Muhammad vid Bahria-universitetet och Zia Ullah Rahmani, rådgivare åt Internationella rödakorskommittén, tog upp saken i en artikel 2026. Ett vapen har varken vilja eller avsikt, skriver de, och kan inte välja att avstå. Det kan inte heller ångra sig. Men reglerna om straff, blodspengar, lön och synd förutsätter att det finns någon att ställa till svars. Att anfalla med vapen som väljer målen själva är därför förbjudet enligt islamisk rätt, menar de. Sådana som bara skyddar människor och byggnader godtar de.
-
-Att tillverka dem är en annan fråga. När ett sådant vapen väl har spritts i världen är det enligt en del lärda en gemensam plikt för muslimer att tillverka det, skriver de, med hänvisning till Koranens ord om att rusta sig (8:60). Själva vill de att länderna avstår, eller åtminstone att en människa styr valet av mål.
+Två jurister i Pakistan, Taj Muhammad vid Bahria-universitetet och Zia Ullah Rahmani, rådgivare åt Internationella rödakorskommittén, tog upp saken i en artikel 2026. Ett vapen har varken vilja eller avsikt, skriver de, och kan inte välja att avstå. Det kan inte heller ångra sig. Men reglerna om straff, blodspengar, lön och synd förutsätter att det finns någon att ställa till svars. Att anfalla med vapen som väljer målen själva är därför förbjudet enligt islamisk rätt, menar de. Sådana som bara skyddar människor och byggnader godtar de. De vill att länderna avstår från att tillverka de andra, eller åtminstone att en människa styr valet av mål.
 
 Om systemet Lavender, som pekade ut människor i Gaza, står det i fördjupningen om [artificiell intelligens](/fordjupning/artificiell-intelligens/).
 
@@ -115,3 +103,11 @@ Om systemet Lavender, som pekade ut människor i Gaza, står det i fördjupninge
 I oktober 2026 röstade 163 stater i ett av FN:s utskott för en resolution om att autonoma vapen måste hanteras gemensamt. Fem röstade emot: USA, Ryssland, Israel, Belarus och Nordkorea. En månad senare enades 128 stater i Genève om att arbeta fram ett regelverk på två år. Om det ska bli bindande är inte avgjort. I rapporten som arbetet bygger på står det att "kontroll och mänskligt omdöme" behövs. Många stater hade velat skriva "mänsklig kontroll", men det gick USA inte med på.
 
 Sverige vill förbjuda de vapen som inte kan användas lagligt och reglera de andra. Tillsammans med ett fyrtiotal stater, bland dem Pakistan och Algeriet, har Sverige sagt att expertgruppens utkast från i juni duger som grund för förhandlingar. I sitt yttrande till FN 2024 skrev regeringen att människor måste ha ansvaret för beslut om vapen, "eftersom ansvar inte kan överföras på maskiner".
+
+[^1]: Sahīh al-Bukhārī 4269.
+[^2]: Sahīh Muslim 96.
+[^3]: an-Nawawī, *al-Minhāj* 2:104.
+[^4]: Sahīh al-Bukhārī 4591.
+[^5]: al-Qurtubī, *al-Jāmiʿ* 5:337–338.
+[^6]: Koranen 5:32.
+[^7]: Koranen 4:92.

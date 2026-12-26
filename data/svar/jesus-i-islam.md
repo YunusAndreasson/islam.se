@@ -100,12 +100,17 @@ Kristna tror att människan kan få förlåtelse tack vare att Jesus dog på kor
 
 ## Kommer Jesus tillbaka enligt islam?
 
-Ja, strax före domedagen. Då ska en bedragare som kallas *Dajjāl*, den falske Messias, ha fått många att tro att han är Gud. Muhammed berättade att Jesus stiger ned vid en vit minaret i östra Damaskus med händerna på två änglars vingar, hinner upp Dajjāl och dödar honom (Sahīh Muslim 2937).
+Ja, strax före domedagen. Då ska en bedragare som kallas *Dajjāl*, den falske Messias, ha fått många att tro att han är Gud. Muhammed berättade att Jesus stiger ned vid en vit minaret i östra Damaskus med händerna på två änglars vingar, hinner upp Dajjāl och dödar honom.[^1]
 
-Sedan ska Jesus styra rättvist och "bryta korset och döda svinet" (Sahīh al-Bukhārī 3448). Att bryta korset betyder att göra slut på vördnaden för det. Efter fyrtio år dör Jesus, och muslimerna ber begravningsbönen för honom (Sunan Abī Dāwūd 4324).
+Sedan ska Jesus styra rättvist och göra slut på vördnaden för korset.[^2] Efter fyrtio år dör Jesus, och muslimerna ber begravningsbönen för honom.[^3]
 
 ## Varför vördar muslimer Jesus?
 
 Alla profeter kom enligt islam med samma budskap, att bara Gud ska dyrkas, och i Koranen står det att "vi gör ingen åtskillnad mellan dem" (2:136). Man kan inte vara muslim och förneka Jesus, och det är förbjudet att tala illa om honom.
 
-Muhammed kallade profeterna bröder och sade att ingen människa stod Jesus närmare än han själv (Sahīh al-Bukhārī 3443). Enligt Koranen hade Jesus förutsagt honom med orden "ett sändebud skall komma efter mig vars namn skall vara Ahmad" (61:6). Ahmad är ett av Muhammeds namn.
+Muhammed kallade profeterna bröder och sade att ingen människa stod Jesus närmare än han själv.[^4] Enligt Koranen hade Jesus förutsagt honom med orden "ett sändebud skall komma efter mig vars namn skall vara Ahmad" (61:6). Ahmad är ett av Muhammeds namn.
+
+[^1]: Sahīh Muslim 2937.
+[^2]: Sahīh al-Bukhārī 3448.
+[^3]: Sunan Abī Dāwūd 4324.
+[^4]: Sahīh al-Bukhārī 3443.

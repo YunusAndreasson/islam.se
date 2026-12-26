@@ -73,7 +73,7 @@ Bara i sura 6 finns ett skäl:
 > I det som har uppenbarats för mig finner jag ingenting ätbart som är förbjudet utom självdöda djur, spillt blod eller svinkött – det är orent.
 > — Koranen 6:145
 
-Verserna talar om köttet, men rättslärda är eniga om att förbudet också gäller fettet och resten av djuret (al-Qurtubī 2:223).
+Verserna talar om köttet, men rättslärda är eniga om att förbudet också gäller fettet och resten av djuret.[^1]
 
 ## Är det av hälsoskäl muslimer avstår från griskött?
 
@@ -83,13 +83,13 @@ Många svenskar har hört att det beror på trikiner, parasiter som kan finnas i
 
 I versen används ordet *rijs*, som betyder något smutsigt eller motbjudande. Rättslärda talar om *najis*, det som gör en människa eller hennes kläder orena inför bönen. Får man fläskfett på händerna eller tröjan ska det alltså tvättas bort innan man ber.
 
-De flesta lärda räknar hela grisen som oren, även medan den lever. Mālik ansåg däremot att en levande gris är ren (an-Nawawī, *al-Majmūʿ* 2:524). För köttet spelar det ingen roll. Ett får eller en ko blir tillåten mat genom *halalslakt*, men det finns inget sätt att slakta en gris som gör köttet halal.
+De flesta lärda räknar hela grisen som oren, även medan den lever. Mālik ansåg däremot att en levande gris är ren.[^2] För köttet spelar det ingen roll. Ett får eller en ko blir tillåten mat genom *halalslakt*, men det finns inget sätt att slakta en gris som gör köttet halal.
 
 ## Gäller förbudet även gelatin och fläsk i charkvaror?
 
 Skinka, bacon, ister och korv med fläsk i är förbjudna. Det gäller också små mängder, till exempel fläsk i en köttfärsblandning. Svårare är ämnen som har utvunnits ur grisen och bearbetats, framför allt gelatin, som finns i godis, efterrätter och kapslar, men också vissa enzymer.
 
-Om dem är de lärda oense. Frågan är vad som händer när ett orent ämne omvandlas till något helt annat. Abū Hanīfa ansåg att det då blir rent, och Ibn Taymiyya höll med honom (*Majmūʿ al-fatāwā* 21:478). Med det argumentet har Islamic Organization for Medical Sciences godkänt gelatin från gris. Islamiska fiqhrådet i Jidda och Saudiarabiens fatwakommitté förbjuder det. Rådet i Jidda påpekar att det går bra att framställa gelatin av halalslaktade djur eller använda växter i stället. Därför läser många muslimer innehållsförteckningen noga eller letar efter *halāl*-märkning.
+Om dem är de lärda oense. Frågan är vad som händer när ett orent ämne omvandlas till något helt annat. Abū Hanīfa ansåg att det då blir rent, och Ibn Taymiyya höll med honom.[^3] Med det argumentet har Islamic Organization for Medical Sciences godkänt gelatin från gris. Islamiska fiqhrådet i Jidda och Saudiarabiens fatwakommitté förbjuder det. Rådet i Jidda påpekar att det går bra att framställa gelatin av halalslaktade djur eller använda växter i stället. Därför läser många muslimer innehållsförteckningen noga eller letar efter *halāl*-märkning. Den som har fått medicin i gelatinkapslar ska inte sluta ta den på egen hand, utan kan fråga läkaren eller apoteket om det finns ett alternativ.
 
 Gelatin är lätt att hitta, för det står som "gelatin" i förteckningen. Med emulgeringsmedel är det knepigare. E 471 kan till exempel vara gjort på fett från gris eller från växter, och det syns inte på förpackningen. Livsmedelsverket råder den som vill veta att fråga tillverkaren.
 
@@ -98,3 +98,7 @@ Gelatin är lätt att hitta, för det står som "gelatin" i förteckningen. Med 
 Vers 2:173 fortsätter med att den som av hunger tvingas äta det förbjudna "begår ingen synd", så länge han inte gör det av trots och inte äter mer än han behöver. Det gäller den som riskerar att dö och inte har något annat. Att vara hungrig en vanlig dag eller tycka att det är pinsamt att tacka nej räcker inte.
 
 Har man ätit griskött av misstag har man inte syndat. I ett annat sammanhang säger Koranen om misstag att det avgörande är "vad ni innerst inne syftar till" (33:5).
+
+[^1]: al-Qurtubī, *al-Jāmiʿ* 2:223.
+[^2]: an-Nawawī, *al-Majmūʿ* 2:524.
+[^3]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 21:478.

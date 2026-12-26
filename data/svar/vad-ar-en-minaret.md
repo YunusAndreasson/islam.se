@@ -17,11 +17,11 @@ faq:
   - q: "Vilken är världens högsta minaret?"
     a: "Den vid Stora moskén i Alger, Djamaa el Djazaïr. Den är drygt 264 meter hög och stod klar 2019 (Guinness World Records)."
   - q: "Varför sitter det ofta en halvmåne på minareten?"
-    a: "Det är en sed. Halvmånen blev förknippad med islam genom Osmanska riket, och varken Koranen eller Muhammed har sagt att den ska sitta på en moské. Flera lärda avråder från den (IslamQA, fråga 575)."
+    a: "Det är en sed. Halvmånen blev förknippad med islam genom Osmanska riket, och varken Koranen eller Muhammed har sagt att den ska sitta på en moské. Flera lärda avråder från den."
   - q: "Finns det kyrktorn som har varit minareter?"
     a: "Ja, i Spanien. La Giralda i Sevilla byggdes som minaret på 1100-talet och fick sin klockvåning på 1500-talet. I Córdoba finns resterna av 900-talets minaret kvar inuti katedralens klocktorn."
   - q: "Nämns minareten i någon hadith?"
-    a: "Ja. Muhammed berättade att Jesus ska komma tillbaka före domedagen och stiga ned vid en vit minaret i östra Damaskus (Sahīh Muslim 2937)."
+    a: "Ja. Muhammed berättade att Jesus ska komma tillbaka före domedagen och stiga ned vid en vit minaret i östra Damaskus."
 sources:
   - name: "Sahīh Muslim 1092 och 2937"
   - name: "an-Nawawī, al-Majmūʿ sharh al-Muhadhdhab 3:114"
@@ -88,15 +88,15 @@ I Sverige är minareten mest till prydnad. När Riksantikvarieämbetet beskrev U
 
 ## Måste en moské ha minaret?
 
-Nej. Muhammeds egen moské i Medina hade ingen, men böneutroparna stod ändå högt. De var två, Bilāl och Ibn Umm Maktūm. Vid gryningen ropade de efter varandra, och däremellan gick bara så mycket tid att den ene hann gå ned och den andre gå upp (Sahīh Muslim 1092).
+Nej. Muhammeds egen moské i Medina hade ingen, men böneutroparna stod ändå högt. De var två, Bilāl och Ibn Umm Maktūm. Vid gryningen ropade de efter varandra, och däremellan gick bara så mycket tid att den ene hann gå ned och den andre gå upp.[^1]
 
-De lärda rekommenderar att böneutroparen står högt, på en minaret eller någon annanstans, så att rösten når längre (*al-Majmūʿ* 3:114, *al-Mughnī* 1:308). Den som bygger en minaret gör något bra, och den som låter bli gör inget fel, svarar Islamweb (fatwa 120469).
+De lärda rekommenderar att böneutroparen står högt, på en minaret eller någon annanstans, så att rösten når längre.[^2] Den som bygger en minaret gör något bra, och den som låter bli gör inget fel, enligt en fatwa.[^3]
 
 ## När byggdes de första minareterna?
 
 Det är osäkert. Omkring år 673 lät Egyptens ståthållare Maslama bygga fyra minareter vid moskén i Fustat, i dagens Kairo, på order av kalifen Muʿāwiya. Det skrev den egyptiske historikern al-Maqrīzī på 1400-talet. Hur de såg ut vet man inte. Konsthistorikern Jonathan Bloom anser att de första riktiga tornen byggdes vid Muhammeds moské i Medina i början av 700-talet. De var omkring 25 meter höga, och han tror att de skulle märka ut en helig plats.
 
-På 800-talet ropades det till bön från tornen i Mecka. Moskén där hade fyra, ett i varje hörn. Från ett av dem väckte böneutroparen folk till måltiden före gryningen i ramadan (al-Azraqī, *Akhbār Makka* 2:97–98).
+På 800-talet ropades det till bön från tornen i Mecka. Moskén där hade fyra, ett i varje hörn. Från ett av dem väckte böneutroparen folk till måltiden före gryningen i ramadan.[^4]
 
 Hur en minaret ser ut beror på var den byggdes. I Kairouan i Tunisien står en bred och fyrkantig från 800-talet, och Bloom menar att ett romerskt fyrtorn i närheten var förebilden. I Istanbul är de höga och smala som pennor.
 
@@ -120,8 +120,14 @@ data:
 
 I Karlskrona byggde fyrtio medlemmar minareten på tre veckor, utan lön. De leddes av en man som redan hade byggt 170 minareter på Balkan, berättade föreningen för SVT.
 
-En ny moské kräver bygglov av kommunen. Det gör också en minaret som byggs till senare, eftersom den blir högre än taket (plan- och bygglagen 9 kap. 3, 9 och 10 §§).
+En ny moské kräver bygglov av kommunen. Det gör också en minaret som byggs till senare, eftersom den blir högre än taket.[^5]
 
 ## Vad är skillnaden mellan minaret, kupol, mihrab och minbar?
 
 Minareten och kupolen syns utifrån. Kupolen är det välvda taket, oftast över bönesalen, och den är inte heller något krav. De två andra finns inne i salen. *Mihrāb* är nischen som visar riktningen mot Mecka, och *minbar* är predikstolen som används på fredagen. Mer om byggnaden och vad den används till står på sidan om [moskén](/svar/vad-ar-en-moske/).
+
+[^1]: Sahīh Muslim 1092.
+[^2]: an-Nawawī, *al-Majmūʿ* 3:114; Ibn Qudāma, *al-Mughnī* 1:308.
+[^3]: Islamweb, [fatwa 120469](https://www.islamweb.net/ar/fatwa/120469/).
+[^4]: al-Azraqī, *Akhbār Makka* 2:97–98.
+[^5]: Plan- och bygglagen 9 kap. 3, 9 och 10 §§.

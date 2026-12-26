@@ -59,7 +59,7 @@ essays:
 
 ## Var och när började uppenbarelsen?
 
-Först kom drömmar som slog in, berättade Muhammeds hustru Aisha långt senare (Sahih al-Bukhari 3). Sedan ville Muhammed vara ensam. Han gick till en grotta på berget Hira och stannade där flera nätter i taget för att tillbe Gud. När maten tog slut gick han hem till sin hustru Khadija och hämtade mer.
+Först kom drömmar som slog in, berättade Muhammeds hustru Aisha långt senare.[^1] Sedan ville Muhammed vara ensam. Han gick till en grotta på berget Hira och stannade där flera nätter i taget för att tillbe Gud. När maten tog slut gick han hem till sin hustru Khadija och hämtade mer.
 
 En natt i ramadan kom ängeln till grottan. "Läs!" sade han. "Jag kan inte läsa", svarade Muhammed. Då tryckte ängeln honom så hårt intill sig att han knappt stod ut. Sedan släppte ängeln honom och sade en gång till: "Läs!" Tre gånger tryckte ängeln honom så.
 
@@ -93,9 +93,12 @@ Enligt Ibn Abbas, Muhammeds kusin, sändes hela Koranen den natten ned till den 
 
 ## Hur fortsatte uppenbarelsen efter den första natten?
 
-Det dröjde innan Muhammed fick höra något mer. En dag när han var ute och gick hörde han en röst från himlen. Han såg upp, och där satt samma ängel på en stol mellan himlen och jorden. Muhammed blev rädd, gick hem och bad att få bli insvept igen. Då fick han höra de här verserna (Sahih al-Bukhari 4):
+Det dröjde innan Muhammed fick höra något mer. En dag när han var ute och gick hörde han en röst från himlen. Han såg upp, och där satt samma ängel på en stol mellan himlen och jorden. Muhammed blev rädd, gick hem och bad att få bli insvept igen. Då fick han höra de här verserna:[^2]
 
 > DU SOM sveper in dig [i din ensamhet]! Stå upp och varna!
 > — Koranen 74:1–2
 
 Sedan kom uppenbarelserna tätt. De sista kom kort före Muhammeds död år 632.
+
+[^1]: Sahīh al-Bukhārī 3.
+[^2]: Sahīh al-Bukhārī 4.

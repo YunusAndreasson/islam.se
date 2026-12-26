@@ -18,11 +18,11 @@ faq:
   - q: "Kan en muslim vara sekulär?"
     a: "En muslim kan leva i ett sekulärt land och följa dess lagar. Men tron gäller hela livet, också arbete, pengar och samhälle, och går inte att begränsa till det privata."
   - q: "Är deism och sekularism former av otro?"
-    a: "Att förneka profeterna, eller Guds rätt att avgöra vad som är tillåtet och förbjudet, går inte att förena med islam. Det är en bedömning av åsikterna. En enskild muslim som har sådana tankar får man inte döma utan noggrann prövning."
+    a: "Att förneka profeterna, eller Guds rätt att avgöra vad som är tillåtet och förbjudet, går inte att förena med islam. Det är en bedömning av åsikterna. Ingen får för den skull på egen hand kalla en enskild muslim otrogen."
   - q: "Tror islam att Gud ingriper i världen?"
     a: "Ja. Gud håller hela tiden världen vid liv, han har sänt profeter och han hör den som ber (Koranen 2:186)."
   - q: "Skiljer sig islams syn på sekularism från kristendomens?"
-    a: "Ja. Många kristna har läst Jesus ord om att ge kejsaren det som tillhör kejsaren som stöd för att skilja kyrkan från staten. I islam finns ingen sådan uppdelning."
+    a: "Ja. Många kristna har läst Jesus ord om att ge kejsaren det som tillhör kejsaren som stöd för att skilja kyrkan från staten. Islam har ingen kyrka att skilja från staten, och Guds bud gäller också livet i samhället. En muslim i ett sekulärt land följer ändå landets lagar."
 sources:
   - name: "Koranen 39:38"
     url: "https://quran.com/39/38?translations=48"
@@ -32,8 +32,6 @@ sources:
     url: "https://quran.com/74/52?translations=48"
   - name: "Koranen 2:186"
     url: "https://quran.com/2/186?translations=48"
-  - name: "Koranen 12:40"
-    url: "https://quran.com/12/40?translations=48"
   - name: "Koranen 12:55"
     url: "https://quran.com/12/55?translations=48"
   - name: "Ibn Taymiyya, Majmūʿ al-Fatāwā 12:466 (om att döma en enskild muslim) och 20:56–57 (om Josef i Egypten)"
@@ -87,18 +85,15 @@ Med förnuftet kan en människa enligt islam förstå att det finns en skapare. 
 
 George Holyoake, en brittisk skribent, började använda ordet *sekularism* 1851. Han letade efter ett namn som inte lät som ateism, för han ville kunna samarbeta med troende. I dag betyder ordet oftast att staten inte ska styras av någon religion. Ibland menar man i stället en livsåskådning som klarar sig utan Gud.
 
-En sådan livsåskådning kan en muslim inte ha, för islam har regler också för handel, arv och äktenskap. I Medina var Muhammed dessutom både sändebud, domare och statsöverhuvud, och de äldre rättslärda räknade med att en härskare skulle döma efter Guds lag:
-
-> Ingen dömer utom Gud; Han befaller er att dyrka Honom ensam.
-> — Koranen 12:40
+En sådan livsåskådning kan en muslim inte ha, för islam har regler också för handel, arv och äktenskap. I Medina var Muhammed dessutom både sändebud, domare och statsöverhuvud, och de äldre rättslärda räknade med att en härskare skulle döma efter Guds lag. De skrev för länder med muslimska härskare.
 
 Många kristna har velat skilja kyrkan från staten med stöd av Jesus ord om att man ska "ge kejsaren det som tillhör kejsaren och Gud det som tillhör Gud". Men i Sverige var kyrkan statskyrka från 1500-talet till år 2000.
 
 ## Kan en muslim leva i ett sekulärt land?
 
-Den svenska grundlagen ger var och en frihet att utöva sin religion, ensam eller tillsammans med andra. Muslimer kan be, fasta och ge allmosor här och samtidigt vara laglydiga medborgare.
+Den svenska grundlagen ger var och en frihet att utöva sin religion, ensam eller tillsammans med andra. Muslimer ber, fastar och ger allmosor här och följer landets lagar som alla andra.
 
-Också profeten Josef tjänade ett land med en annan tro. Han bad själv kungen av Egypten att få ansvar för landets förråd (Koranen 12:55). Ibn Taymiyya skriver att Josef inte hade makt att införa allt som Gud har befallt men handlade så rättvist som han kunde.
+Också profeten Josef tjänade ett land med en annan tro. Han bad själv kungen av Egypten att få ansvar för landets förråd (Koranen 12:55). Ibn Taymiyya skriver att Josef handlade så rättvist som han kunde i det ämbete han hade.
 
 ## Slutar man vara muslim om man tänker som en deist?
 

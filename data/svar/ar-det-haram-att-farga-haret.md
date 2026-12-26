@@ -14,17 +14,17 @@ keywords:
   - "är det haram att bleka håret"
 faq:
   - q: "Bryter det fastan att färga håret?"
-    a: "Nej. Henna påverkar inte fastan, svarade Ibn ʿUthaymīn (al-ibadah.com), och Islamweb säger detsamma om hårfärg, eftersom man varken äter eller dricker något (fatwa 24776)."
+    a: "Nej. Henna påverkar inte fastan, svarade Ibn ʿUthaymīn, och detsamma gäller hårfärg, eftersom man varken äter eller dricker något."
   - q: "Får man färga håret i ihrām, under vallfärden?"
-    a: "Den saudiske lärde Ibn Bāz lät kvinnor använda ren henna utan parfym (binbaz.org.sa). Hanafiterna räknar henna som parfym, och den som färgar huvudet med den i ihrām ska enligt dem offra ett djur (al-Hidāya 1:157). Enklast är att färga håret före resan."
+    a: "Den saudiske lärde Ibn Bāz lät kvinnor använda ren henna utan parfym. Hanafiterna räknar henna som parfym, och den som färgar huvudet med den i ihrām ska enligt dem offra ett djur. Enklast är att färga håret före resan."
   - q: "Färgade Muhammed håret?"
-    a: "Uppgifterna går isär. Hans hustru Umm Salama visade upp färgade hårstrån från honom (Sahīh al-Bukhārī 5897), medan Anas mindes att han knappt hade något grått hår (5894). An-Nawawī drog slutsatsen att han färgade det ibland men oftast lät bli (al-Minhāj 15:95)."
+    a: "Uppgifterna går isär. Hans hustru Umm Salama visade upp färgade hårstrån från honom, medan Anas mindes att han knappt hade något grått hår. An-Nawawī drog slutsatsen att han färgade det ibland men oftast lät bli."
   - q: "Får man dra ut grå hårstrån?"
-    a: "Nej, det ska man låta bli. Muhammed sade nej till det och kallade det grå håret \"muslimens ljus\" (Jāmiʿ at-Tirmidhī 2821). Shafiiterna och hanbaliterna räknar det som ogillat, inte som förbjudet (al-Majmūʿ 1:359, Kashshāf al-qināʿ 1:77)."
+    a: "Nej, det ska man låta bli. Muhammed sade nej till det och kallade det grå håret \"muslimens ljus\". Shafiiterna och hanbaliterna räknar det som ogillat, inte som förbjudet."
   - q: "Får man färga håret svart om man inte har något grått?"
-    a: "IslamQA avråder för säkerhets skull, även när ingen ska luras (fråga 47652). Ibn Bāz lät däremot kvinnor utan grå hårstrån använda en mjukgörande hårkur med en ört som färgar svart (binbaz.org.sa)."
+    a: "En fatwa avråder för säkerhets skull, även när ingen ska luras. Ibn Bāz lät däremot kvinnor utan grå hårstrån använda en mjukgörande hårkur med en ört som färgar svart."
   - q: "Är löshår och hårförlängning tillåtet i islam?"
-    a: "Nej, man får inte fästa löst hår i sitt eget. Muhammed förbjöd det även för en nygift kvinna som hade tappat håret när hon var sjuk (Sahīh al-Bukhārī 5934). Band som håller ihop håret är däremot tillåtna, skriver hanbaliten Ibn Qudāma (al-Mughnī 1:70)."
+    a: "Nej, man får inte fästa löst hår i sitt eget. Det förbjöd Muhammed. Band som håller ihop håret är däremot tillåtna, skriver hanbaliten Ibn Qudāma."
 sources:
   - name: "Sahīh al-Bukhārī 3920, 5894, 5897 och 5934"
   - name: "Sahīh Muslim 2102"
@@ -88,11 +88,11 @@ essays:
 
 ## Får man färga grått hår?
 
-Ja. När [Mecka intogs](/svar/erovringen-av-mecka/) år 630 fördes Abū Quhāfa fram till Muhammed. Han var far till Abū Bakr, som senare blev den förste kalifen, och hans hår och skägg var så vita att de liknade en ört med vita blommor. "Förändra detta med något, men undvik svart", sade Muhammed (Sahīh Muslim 2102).
+Ja. När [Mecka intogs](/svar/erovringen-av-mecka/) år 630 fördes Abū Quhāfa fram till Muhammed. Han var far till Abū Bakr, som senare blev den förste kalifen, och hans hår och skägg var så vita att de liknade en ört med vita blommor. "Förändra detta med något, men undvik svart", sade Muhammed.[^1]
 
-Bäst är henna och *katam*, enligt en annan hadith (Jāmiʿ at-Tirmidhī 1753). Henna färgar rött, och katam är en växt som gör färgen mörkare. Blandningen använde Abū Bakr i skägget (Sahīh al-Bukhārī 3920).
+Bäst är henna och *katam*, enligt en annan hadith.[^2] Henna färgar rött, och katam är en växt som gör färgen mörkare. Blandningen använde Abū Bakr i skägget.[^3]
 
-Juristen Mālik, som levde i Medina på 700-talet, berättar om en man med alldeles vitt hår och skägg. En kväll skickade Muhammeds hustru ʿĀʾisha bud till honom. Hon bad honom enträget att färga det och hälsade att hennes far Abū Bakr brukade göra så. Nästa morgon var håret rött, och vännerna tyckte att det var vackrare. Men det är ingen plikt. Den som hellre låter bli får göra det, tillägger Mālik (*al-Muwattaʾ*), och på den punkten är de lärda eniga (*al-Minhāj* 14:80).
+Juristen Mālik, som levde i Medina på 700-talet, berättar om en man med alldeles vitt hår och skägg. En kväll skickade Muhammeds hustru ʿĀʾisha bud till honom. Hon bad honom enträget att färga det och hälsade att hennes far Abū Bakr brukade göra så. Nästa morgon var håret rött, och vännerna tyckte att det var vackrare. Men det är ingen plikt. Den som hellre låter bli får göra det, tillägger Mālik,[^4] och på den punkten är de lärda eniga.[^5]
 
 ## Är det haram att färga håret svart?
 
@@ -110,32 +110,49 @@ data:
   Hanbalī: Ogillat | Förbjudet om det ska lura någon till äktenskap
 ```
 
-Samma oenighet finns i dag. Saudiarabiens permanenta fatwakommitté förbjuder rent svart för både män och kvinnor (IslamQA, fråga 45191). Egyptens fatwaämbete, Dār al-Iftāʾ, fick år 2004 frågan av en ung man som hade lika många vita hårstrån som svarta. Man kan följa vilken av åsikterna man vill, löd svaret (fatwa 4249). Den som vill vara på den säkra sidan väljer en annan färg.
+Samma oenighet finns i dag. Saudiarabiens permanenta fatwakommitté förbjuder rent svart för både män och kvinnor.[^6] Egyptens fatwaämbete, Dār al-Iftāʾ, fick år 2004 frågan av en ung man som hade lika många vita hårstrån som svarta. Man kan följa vilken av åsikterna man vill, löd svaret.[^7] Den som vill vara på den säkra sidan väljer en annan färg.
 
 ## Varför ska man undvika svart?
 
-Muhammed gav inget skäl när han talade om Abū Quhāfas hår. De lärda har ofta förklarat orden med att svart hår får en gammal människa att se ung ut, så att någon kan bli lurad, till exempel inför ett äktenskap. De som förbjuder svart hänvisar också till en hadith med en sträng varning till dem som färgar håret svart (Sunan Abī Dāwūd 4212).
+Muhammed gav inget skäl när han talade om Abū Quhāfas hår. De lärda har ofta förklarat orden med att svart hår får en gammal människa att se ung ut, så att någon kan bli lurad, till exempel inför ett äktenskap. De som förbjuder svart hänvisar också till en hadith med en sträng varning till dem som färgar håret svart.[^8]
 
-Ibn al-Qayyim, som levde på 1300-talet, såg två sätt att förstå orden. Kanske gäller förbudet bara den som vill lura någon. Flera av de första muslimerna färgade nämligen håret svart, bland dem Muhammeds dottersöner al-Hasan och al-Husayn. Troligare är enligt honom att Muhammed menade det helsvarta. Henna med katam ger en färg mellan rött och svart, och den är tillåten (*Zād al-maʿād* 4:337).
+Ibn al-Qayyim, som levde på 1300-talet, såg två sätt att förstå orden. Kanske gäller förbudet bara den som vill lura någon. Flera av de första muslimerna färgade nämligen håret svart, bland dem Muhammeds dottersöner al-Hasan och al-Husayn. Troligare är enligt honom att Muhammed menade det helsvarta. Henna med katam ger en färg mellan rött och svart, och den är tillåten.[^9]
 
-Brunt går bra. Jordaniens fatwaämbete tillåter alla bruna nyanser som inte är så mörka att de blir svarta (fatwa 307).
+Brunt går bra. Jordaniens fatwaämbete tillåter alla bruna nyanser som inte är så mörka att de blir svarta.[^10]
 
 ## Får man bleka håret eller färga det blont, rött eller blått?
 
-Ja, i grunden är alla färger utom svart tillåtna. Så svarade den saudiske lärde Ibn ʿUthaymīn på en fråga om brunt och blont (IslamQA, fråga 111860), och en kvinna som undrade om blekmedel fick samma svar (fråga 6455).
+Ja, i grunden är alla färger utom svart tillåtna. Så svarade den saudiske lärde Ibn ʿUthaymīn på en fråga om brunt och blont,[^11] och en kvinna som undrade om blekmedel fick samma svar.[^12]
 
 Hans landsman Ibn Bāz var försiktigare. Utan grått hår gör man bäst i att behålla sin egen färg, tyckte han, men något förbud mot blått eller andra färger kände han inte till (binbaz.org.sa).
 
-Män får färga både hår och skägg. Den saudiska fatwakommittén gör ingen skillnad på unga och gamla män, så länge färgen inte är svart (IslamQA, fråga 45191).
+Män får färga både hår och skägg. Den saudiska fatwakommittén gör ingen skillnad på unga och gamla män, så länge färgen inte är svart.[^13]
 
 ## Bryter hårfärg tvagningen?
 
-Nej. För att [*wudūʾ*](/svar/tvagning-wudu/), tvättningen före bönen, ska gälla måste vattnet nå fram. Sitter det hennapasta kvar i håret ska den sköljas bort, men själva färgen gör ingenting (*al-Majmūʿ* 1:529). Detsamma gäller vid [*ghusl*](/svar/vad-ar-ghusl/), då man tvättar hela kroppen.
+Nej. För att [*wudūʾ*](/svar/tvagning-wudu/), tvättningen före bönen, ska gälla måste vattnet nå fram. Sitter det hennapasta kvar i håret ska den sköljas bort, men själva färgen gör ingenting.[^14] Detsamma gäller vid [*ghusl*](/svar/vad-ar-ghusl/), då man tvättar hela kroppen.
 
-De flesta hårfärger lägger ingen hinna på håret, enligt Jordaniens fatwaämbete (fatwa 264). Gör färgen det måste den bort före tvagningen. Är man osäker på en produkt kan man fråga frisören.
+De flesta hårfärger lägger ingen hinna på håret, enligt Jordaniens fatwaämbete.[^15] Gör färgen det måste den bort före tvagningen. Är man osäker på en produkt kan man fråga frisören.
 
 ## Är hårfärg och svart henna farligt?
 
 Hårfärg kan ge allergi, och en sådan allergi har man kvar hela livet. I Sverige hade omkring 8 procent av de kvinnor och 5 procent av de män som har färgat håret fått hudbesvär av det, enligt en enkät från 2015 som Karolinska Institutet hänvisar till. I december 2026 varnade Läkemedelsverket för hårfärgningsschampon som säljs på nätet. De kan innehålla ämnen som inte är tillåtna i schampo, bland annat PPD (parafenylendiamin), som är starkt allergiframkallande. Permanent hårfärg ska inte användas på barn under 16 år. Myndigheten avråder också från "svart henna" som [målas på huden](/svar/far-muslimer-ha-tatueringar/), eftersom färgen troligen innehåller PPD.
 
-Ibn ʿUthaymīn rådde den som använder kemisk hårfärg att fråga läkare. Visar det sig att färgen skadar håret eller hårbotten är den inte tillåten (IslamQA, fråga 235954).
+Ibn ʿUthaymīn rådde den som använder kemisk hårfärg att fråga läkare. Visar det sig att färgen skadar håret eller hårbotten är den inte tillåten.[^16]
+
+[^1]: Sahīh Muslim 2102.
+[^2]: Jāmiʿ at-Tirmidhī 1753.
+[^3]: Sahīh al-Bukhārī 3920.
+[^4]: Mālik, *al-Muwattaʾ*.
+[^5]: an-Nawawī, *al-Minhāj* 14:80.
+[^6]: IslamQA, [fråga 45191](https://islamqa.info/en/answers/45191).
+[^7]: Dār al-Iftāʾ, [fatwa 4249](https://www.dar-alifta.org/ar/fatwa/details/14233).
+[^8]: Sunan Abī Dāwūd 4212.
+[^9]: Ibn al-Qayyim, *Zād al-maʿād* 4:337.
+[^10]: Jordaniens fatwaämbete, [fatwa 307](https://aliftaa.jo/en-fatwas/307/ZkahEn.aspx).
+[^11]: IslamQA, [fråga 111860](https://islamqa.info/en/answers/111860).
+[^12]: IslamQA, [fråga 6455](https://islamqa.info/en/answers/6455).
+[^13]: IslamQA, [fråga 45191](https://islamqa.info/en/answers/45191).
+[^14]: an-Nawawī, *al-Majmūʿ* 1:529.
+[^15]: Jordaniens fatwaämbete, [fatwa 264](https://aliftaa.jo/en-fatwas/264/ZkahEn.aspx).
+[^16]: IslamQA, [fråga 235954](https://islamqa.info/en/answers/235954).

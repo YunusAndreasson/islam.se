@@ -61,44 +61,62 @@ essays:
 
 ## Hur såg Muhammed på avgudadyrkare som gjorde gott?
 
-När Muhammed hade blivit bortdriven från staden Taif kunde han inte gå hem till Mecka utan beskydd. Två män sade nej innan en hövding, al-Mutʿim ibn ʿAdī, sade ja. Han och hans familj tog sina vapen och vaktade vid helgedomen medan Muhammed bad där (Ibn Hishām 1:380–381). Al-Mutʿim dog utan att ha blivit muslim. Efter slaget vid Badr år 624 satt sjuttio män från Mecka fångna hos muslimerna. Om al-Mutʿim hade levt och lagt ett ord för dem, sade Muhammed, hade han släppt dem för hans skull (Sahīh al-Bukhārī 3139).
+När Muhammed hade blivit bortdriven från staden Taif kunde han inte gå hem till Mecka utan beskydd. Två män sade nej innan en hövding, al-Mutʿim ibn ʿAdī, sade ja. Han och hans familj tog sina vapen och vaktade vid helgedomen medan Muhammed bad där.[^1] Al-Mutʿim dog utan att ha blivit muslim. Efter slaget vid Badr år 624 satt sjuttio män från Mecka fångna hos muslimerna. Om al-Mutʿim hade levt och lagt ett ord för dem, sade Muhammed, hade han släppt dem för hans skull.[^2]
 
-Som ung hade Muhammed varit med hemma hos en rik man, Ibn Judʿān, när flera släkter svor en ed. Blev någon behandlad orätt i Mecka, även en främling, skulle de hjälpa honom tills han fick sin rätt. Långt senare sade Muhammed att han inte ville byta bort den eden mot de dyraste kameler, och att han skulle ha svarat om någon kallade på honom i dess namn. Hos Ibn Hishām fattas ett led i kedjan av berättare, men en hadith hos Ahmad ibn Hanbal stöder uppgiften (*Musnad* 1655).
+Som ung hade Muhammed varit med hemma hos en rik man, Ibn Judʿān, när flera släkter svor en ed. Blev någon behandlad orätt i Mecka, även en främling, skulle de hjälpa honom tills han fick sin rätt. Långt senare sade Muhammed att han inte ville byta bort den eden mot de dyraste kameler, och att han skulle ha svarat om någon kallade på honom i dess namn. Hos Ibn Hishām fattas ett led i kedjan av berättare, men en hadith hos Ahmad ibn Hanbal stöder uppgiften.[^3]
 
-Om dem som inte för krig mot muslimerna för deras tros skull eller driver ut dem ur deras hem säger Koranen att Gud inte förbjuder någon "att visa godhet mot dem" (60:8).
+Om dem som inte för krig mot muslimerna för deras tros skull eller driver ut dem ur deras hem säger Koranen att Gud inte förbjuder någon "att visa godhet mot dem".[^4]
 
 ## Varifrån kommer känslan för rätt och fel?
 
-Varje barn föds i *fitra*, den natur som Gud har gett människan, sade Muhammed (Sahīh al-Bukhārī 1385; Koranen 30:30). Gud har också visat själen vad som är gott och ont. Så förklarade Muhammeds kusin Ibn ʿAbbās en vers i sura 91. Därför kan också den som aldrig har hört talas om islam skämmas för en lögn.
+Varje barn föds i *fitra*, den natur som Gud har gett människan, sade Muhammed.[^5] Gud har också visat själen vad som är gott och ont. Så förklarade Muhammeds kusin Ibn ʿAbbās en vers i sura 91. Därför kan också den som aldrig har hört talas om islam skämmas för en lögn.
 
-En man frågade Muhammed vad synd är. "Det som skaver i ditt bröst", blev svaret, "och som du inte vill att folk får veta" (Sahīh Muslim 2553).
+En man frågade Muhammed vad synd är. "Det som skaver i ditt bröst", blev svaret, "och som du inte vill att folk får veta".[^6]
 
 ## Kan förnuftet avgöra vad som är gott?
 
 Om det har de lärda varit oense i tusen år. Ashʿariterna menade att en handling blir god eller ond genom att Gud påbjuder eller förbjuder den. Med förnuftet kan man se att något är till nytta eller skada, men inte att det förtjänar straff hos Gud. Māturīditerna, dit de flesta hanafiter hör, ansåg att förnuftet ofta kan känna igen det goda, eftersom Gud har skapat handlingarna sådana. Människan låter sig ändå lätt luras av vanor och begär, och därför behöver hon uppenbarelsen.
 
-Ibn Taymiyya (d. 1328) höll med om att förnuftet ser att rättvisa är god och förtryck ont. Men Gud straffar ingen för det förrän ett sändebud har kommit, tillade han (*Majmūʿ al-fatāwā* 8:434–435).
+Ibn Taymiyya (d. 1328) höll med om att förnuftet ser att rättvisa är god och förtryck ont. Men Gud straffar ingen för det förrän ett sändebud har kommit, tillade han.[^7]
 
 Då återstår vad som gör det goda bindande. Den som inte tror på Gud kan peka på medkänslan eller på vad människor har kommit överens om. En ateist kan också mena att det är fel att plåga ett barn även om alla vuxna godtog det, och att det gäller utan någon gud. En muslim delar domen över handlingen men menar att människan är skyldig Gud att låta bli. Det är han som har skapat medkänslan, och inför honom ska hon stå till svars också för det som ingen såg.
 
 ## Räknas goda gärningar utan tro?
 
-Ibn Judʿān, i vars hus eden svors, var känd för att ge folk mat. Han dog före islam. Muhammeds hustru ʿĀʾisha, som var släkt med honom, frågade om allt detta skulle hjälpa honom inför Gud. Nej, svarade Muhammed, "han sade aldrig en enda dag: Herre, förlåt mig mina synder på domens dag" (Sahīh Muslim 214). Han trodde alltså inte på uppståndelsen, förklarar an-Nawawī (d. 1277). Enligt honom kunde Meckas avgudadyrkare inte heller åberopa okunnighet, för de hade nåtts av det som Abraham lärde (*al-Minhāj* 3:79).
+Ibn Judʿān, i vars hus eden svors, var känd för att ge folk mat. Han dog före islam. Muhammeds hustru ʿĀʾisha, som var släkt med honom, frågade om allt detta skulle hjälpa honom inför Gud. Nej, svarade Muhammed, "han sade aldrig en enda dag: Herre, förlåt mig mina synder på domens dag".[^8] Han trodde alltså inte på uppståndelsen, förklarar an-Nawawī (d. 1277). Enligt honom kunde Meckas avgudadyrkare inte heller åberopa okunnighet, för de hade nåtts av det som Abraham lärde.[^9]
 
-Bortkastat är det goda ändå inte. Gud lönar det i det här livet, också hos den som inte tror, sade Muhammed (Sahīh Muslim 2808). Men om någon dör som förnekare blir det ingen lön i nästa liv och inget paradis, och det är de lärda ense om. Al-Bayhaqī (d. 1066) höll det för möjligt att goda gärningar gör straffet lättare. Qādī ʿIyād (d. 1149) skrev att de lärda är eniga om motsatsen (*al-Minhāj* 3:87).
+Bortkastat är det goda ändå inte. Gud lönar det i det här livet, också hos den som inte tror, sade Muhammed.[^10] Men om någon dör som förnekare blir det ingen lön i nästa liv och inget paradis, och det är de lärda ense om. Al-Bayhaqī (d. 1066) höll det för möjligt att goda gärningar gör straffet lättare. Qādī ʿIyād (d. 1149) skrev att de lärda är eniga om motsatsen.[^11]
 
 ## Vad händer med den som aldrig fick höra om islam?
 
-"Vi straffar inte [ett folk] förrän Vi sänt Vårt sändebud [till dem]", säger Gud i Koranen (17:15). I en hadith är det fyra som försvarar sig på domens dag: en som var döv, en som saknade förstånd, en som var för gammal för att förstå och en som levde när det inte fanns något sändebud. Gud prövar dem då på nytt, och den som lyder blir räddad (*Musnad Ahmad* 16301). De lärda har haft olika meningar om dessa människor. Ibn Kathīr (d. 1373) ansåg att prövningen är det svar som får alla beläggen att stämma, och IslamQA svarar likadant i dag.
+"Vi straffar inte [ett folk] förrän Vi sänt Vårt sändebud [till dem]", säger Gud i Koranen.[^12] I en hadith är det fyra som försvarar sig på domens dag: en som var döv, en som saknade förstånd, en som var för gammal för att förstå och en som levde när det inte fanns något sändebud. Gud prövar dem då på nytt, och den som lyder blir räddad.[^13] De lärda har haft olika meningar om dessa människor. Ibn Kathīr (d. 1373) ansåg att prövningen är det svar som får alla beläggen att stämma, och så svarar lärda också i dag.[^14]
 
 ## Och den som har läst om islam men inte blivit övertygad?
 
-En hadith säger att den som hör talas om Muhammed och dör utan att tro på hans budskap hör till eldens folk (Sahīh Muslim 153). Den nämner judar och kristna, men enligt an-Nawawī gäller den alla.
+En hadith säger att den som hör talas om Muhammed och dör utan att tro på hans budskap hör till eldens folk.[^15] Den nämner judar och kristna, men enligt an-Nawawī gäller den alla.
 
-Ibn al-Qayyim (d. 1350) räknar alla som har en annan religion än islam som otroende. Gud straffar ändå bara den som har fått beviset genom sändebuden, skriver han. Kunde någon ta reda på sanningen men vände sig bort finns det ingen ursäkt. Om någon ville ha vägledning men inte hade någon som kunde ge den, är det som om budskapet aldrig hade kommit fram. Om en viss människa har fått beviset är Guds sak att avgöra (*Tarīq al-hijratayn*, s. 412–413).
+Ibn al-Qayyim (d. 1350) räknar alla som har en annan religion än islam som otroende. Gud straffar ändå bara den som har fått beviset genom sändebuden, skriver han. Kunde någon ta reda på sanningen men vände sig bort finns det ingen ursäkt. Om någon ville ha vägledning men inte hade någon som kunde ge den, är det som om budskapet aldrig hade kommit fram. Om en viss människa har fått beviset är Guds sak att avgöra.[^16]
 
 Han tar inte särskilt upp den som söker ärligt men till sist ändå tvivlar. Texten lovar inte att en sådan människa går fri, och den ger ingen rätt att uttala domen över henne.
 
 ## Vad händer om den som har gjort gott blir muslim?
 
-Hakīm ibn Hizām hade frigett hundra slavar och skänkt hundra kameler medan han ännu dyrkade avgudar. När han blev muslim gjorde han om alltsammans, hundra slavar och hundra kameler till. Sedan frågade han Muhammed om han fick någon lön för det han hade gjort förut. "Du blev muslim med det goda som du redan hade gjort", svarade Muhammed (Sahīh al-Bukhārī 1436 och 2538).
+Hakīm ibn Hizām hade frigett hundra slavar och skänkt hundra kameler medan han ännu dyrkade avgudar. När han blev muslim gjorde han om alltsammans, hundra slavar och hundra kameler till. Sedan frågade han Muhammed om han fick någon lön för det han hade gjort förut. "Du blev muslim med det goda som du redan hade gjort", svarade Muhammed.[^17]
+
+[^1]: Ibn Hishām, *as-Sīra an-nabawiyya* 1:380–381.
+[^2]: Sahīh al-Bukhārī 3139.
+[^3]: Ahmad ibn Hanbal, *Musnad* 1655.
+[^4]: Koranen 60:8.
+[^5]: Sahīh al-Bukhārī 1385; Koranen 30:30.
+[^6]: Sahīh Muslim 2553.
+[^7]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 8:434–435.
+[^8]: Sahīh Muslim 214.
+[^9]: an-Nawawī, *al-Minhāj* 3:79.
+[^10]: Sahīh Muslim 2808.
+[^11]: an-Nawawī, *al-Minhāj* 3:87.
+[^12]: Koranen 17:15.
+[^13]: Ahmad ibn Hanbal, *Musnad* 16301.
+[^14]: IslamQA, [fråga 98714](https://islamqa.info/en/answers/98714).
+[^15]: Sahīh Muslim 153.
+[^16]: Ibn al-Qayyim, *Tarīq al-hijratayn*, s. 412–413.
+[^17]: Sahīh al-Bukhārī 1436 och 2538.

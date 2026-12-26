@@ -101,8 +101,10 @@ Därför att bönen, allmosan, fastan och vallfärden är till för Gud och inte
 > Islam är byggd på fem [pelare]: vittnesbördet att ingen har rätt att dyrkas utom Gud och att Muhammed är Guds sändebud, att förrätta bönen, att ge allmoseskatten, att vallfärda till Huset och att fasta under ramadan.
 > — Sahīh al-Bukhārī 8
 
-En muslim hör orden varje dag, i böneutropet och i bönen. Muhammed lovade paradiset åt den vars sista ord i livet är att det inte finns någon gud utom Gud (Sunan Abī Dāwūd 3116). Därför brukar anhöriga säga orden för den som ligger för döden.
+En muslim hör orden varje dag, i böneutropet och i bönen. Muhammed lovade paradiset åt den vars sista ord i livet är att det inte finns någon gud utom Gud.[^1] Därför brukar anhöriga säga orden för den som ligger för döden.
 
 I Klippdomen i Jerusalem står trosbekännelsen i en inskrift från år 691 eller 692. Den har också hittats i svensk jord. I silverskatter från 800-talet och det tidiga 900-talet är de flesta mynten arabiska, och på dem är orden präglade. I Spillingsskatten på Gotland, den största vikingatida silverskatt som är känd, fanns omkring 14 300 mynt.
 
 ![Rader av arabiska silvermynt med kufisk skrift mot blå botten, vart och ett med en liten skylt som anger präglingsåret.](../../apps/web/src/assets/images/inline/spillingsskatten-arabiska-silvermynt.webp "Arabiska silvermynt ur Spillingsskatten på Gotland, präglade mellan 738 och 861. Gotlands museum, Visby.")
+
+[^1]: Sunan Abī Dāwūd 3116.

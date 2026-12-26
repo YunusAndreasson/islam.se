@@ -132,7 +132,7 @@ Bland biologer är detta ingen stridsfråga. Muslimska invändningar gäller fra
 
 ## Telefonen som Gud har skapat
 
-En familj satt i bilen och hörde en lärd säga på radio att Gud har skapat mobiltelefonen. Sonen protesterade. Telefonen har människor satt ihop bit för bit, sade han. Hans mor frågade om han själv inte var skapad. Nej, svarade han, för han hade börjat som ett ägg och en sädescell och sedan vuxit, och på samma sätt var bröd bara mjöl och vatten som hade bytt form. Skapelse var för honom när något kom av ingenting. Han skrev till IslamQA för att få veta om han hade rätt.
+En familj satt i bilen och hörde en lärd säga på radio att Gud har skapat mobiltelefonen. Sonen protesterade. Telefonen har människor satt ihop bit för bit, sade han. Hans mor frågade om han själv inte var skapad. Nej, svarade han, för han hade börjat som ett ägg och en sädescell och sedan vuxit, och på samma sätt var bröd bara mjöl och vatten som hade bytt form. Skapelse var för honom när något kom av ingenting. Han bad om en fatwa för att få veta om han hade rätt.
 
 Svaret kom 2022. Gud skapar på två sätt, direkt och genom något annat. Adam skapades direkt. Alla efter honom skapas genom sina föräldrar, brödet av skapat mjöl och telefonen av människor som Gud har gett förmågan att bygga den. Den som kan förklara hur det går till har beskrivit ett led i skapelsen.[^11] Koranen frågar bonden om samma sak:
 
@@ -158,11 +158,11 @@ data:
   David Solomon Jalajel: Adam skapades genom ett under | Texterna tiger, och därför ska teologen inte säga något om saken
 ```
 
-När IslamQA avvisar evolutionen hos djuren stöder sig svaret mest på vetenskapliga invändningar. De flesta biologer håller inte med om dem. Någon vers eller hadith som säger att arterna alltid har sett ut som nu anförs inte.[^16]
+Den fatwa som avvisar evolutionen också hos djuren stöder sig mest på vetenskapliga invändningar. De flesta biologer håller inte med om dem. Någon vers eller hadith som säger att arterna alltid har sett ut som nu anförs inte.[^16]
 
 Jalajel, forskare vid King Saud-universitetet i Riyadh, använder i stället ett gammalt redskap. Om det dolda vet man bara vad uppenbarelsen säger. Där den tiger ska man avstå från att ta ställning, och det kallas *tawaqquf*. Abu Hanifa gjorde det i frågan om fromma människor har högre rang än änglarna. På samma sätt, menar Jalajel, kan en teolog varken godkänna eller förkasta biologernas beskrivning av djurens historia. Den frågan får avgöras med biologins egna metoder.[^17]
 
-Jalajel går längre än så. En muslim kan enligt honom godta att arten Homo sapiens har utvecklats, så länge Adam skapades utan föräldrar och alla nu levande människor härstammar från honom. Arten är för Jalajel en biologisk indelning efter hur kroppen är beskaffad, medan Adams släkt är en fråga om vem man härstammar från. Därför kan arten vara äldre än Adam, som skapades för sig. Det är hans egen slutsats, och Ibn Baz och IslamQA avvisar evolutionen.
+Jalajel går längre än så. En muslim kan enligt honom godta att arten Homo sapiens har utvecklats, så länge Adam skapades utan föräldrar och alla nu levande människor härstammar från honom. Arten är för Jalajel en biologisk indelning efter hur kroppen är beskaffad, medan Adams släkt är en fråga om vem man härstammar från. Därför kan arten vara äldre än Adam, som skapades för sig. Det är hans egen slutsats, och bland andra Ibn Baz avvisar evolutionen.
 
 ## Adam och biologernas släktträd
 
@@ -174,7 +174,7 @@ Mot det kan man invända att Gud i så fall har lagt ut ett falskt spår. Khan o
 
 De äldsta kända skeletten av *Homo sapiens* är omkring 300 000 år gamla. I Europa levde då neandertalarna, som gjorde redskap, jagade stora djur och ibland begravde sina döda.[^19] Svensken Svante Pääbo lyckades läsa deras arvsmassa och fick Nobelpriset för det 2022. Han fann att de hade fått barn med *Homo sapiens*. Människor med rötter i Europa och Asien har mellan 1 och 4 procent av sin arvsmassa från neandertalare.[^20]
 
-En muslim som hade läst om saken skrev till Islamweb och undrade hur det gick ihop med Adam. Att alla människor kommer från Adam är säkert, blev svaret, medan resten är en uppgift för geologer och paleontologer. Islamweb trodde själv att neandertalarna var Adams ättlingar och tog begravningarna som tecken på det, för Koranen berättar att Adams son fick lära sig av en korp att begrava sin bror.[^21]
+En muslim som hade läst om saken bad om en fatwa och undrade hur det gick ihop med Adam. Att alla människor kommer från Adam är säkert, blev svaret, medan resten är en uppgift för geologer och paleontologer. Den som svarade trodde själv att neandertalarna var Adams ättlingar och tog begravningarna som tecken på det, för Koranen berättar att Adams son fick lära sig av en korp att begrava sin bror.[^21]
 
 Khan, Qadhi och Jalajel menar att texterna inte utesluter att det har funnits människoliknande varelser utanför Adams släkt. Redan tidiga kommentatorer läste i änglarnas fråga till Gud, om jorden skulle få någon som "utgjuter blod", att djinner hade bott där före människan. Al-Muallimi, en hadithlärd från Jemen som dog 1966, menade att versen kan förstås så att varelser levde på jorden länge före Adam.[^22] Al-Alusi i Bagdad skrev på 1800-talet att Adam hade föregåtts av änglar, djinner, många djur och annat som bara Gud känner till, "men inte av en skapelse som var hans like".[^23]
 
@@ -204,7 +204,7 @@ Uppsalaprofessorn Frithiof Holmgren ville se utvecklingen med egna ögon. Under 
 
 Svenska elever möter evolutionsteorin från mellanstadiet, och i årskurs 7–9 ingår "livets uppkomst, utveckling och mångfald samt evolutionens mekanismer". Undervisningen ska vara icke-konfessionell också i en friskola med religiös inriktning.[^30] Syftet med biologin är enligt kursplanen bland annat att eleverna ska kunna "skilja mellan naturvetenskapliga och andra sätt att beskriva och förklara omvärlden". Skillnaden ligger i vilka frågor man ställer och hur man går till väga för att svara, förklarar Skolverket.[^31]
 
-För en muslimsk elev går det att arbeta med. Kunskaperna prövas, och tron är hennes egen. IslamQA kallar biologin en nyttig vetenskap och låter studenter svara på provet efter vad kursen lär ut, gärna med orden "enligt Darwin". Att återge teorin innebär enligt svaret inte att man bekänner sig till den.[^32]
+För en muslimsk elev går det att arbeta med. Kunskaperna prövas, och tron är hennes egen. En fatwa från 2021 kallar biologin en nyttig vetenskap och låter studenter svara på provet efter vad kursen lär ut, gärna med orden "enligt Darwin". Att återge teorin innebär enligt svaret inte att man bekänner sig till den.[^32]
 
 ---
 

@@ -159,7 +159,9 @@
 			"Enligt shiiterna utsåg han där sin efterträdare.": "godkänd",
 			"Ordet kan betyda herre, och så förstår shiiterna det.": "godkänd",
 			"Tolvshiiterna anser att de tre första kaliferna tog ifrån Ali hans rätt och att många andra lät det ske.": "godkänd",
-			"Shiiter slår ofta ihop middagsbönen med eftermiddagsbönen och kvällsbönen med nattbönen, så att de fem bönerna bes vid tre tillfällen.": "godkänd"
+			"Shiiter slår ofta ihop middagsbönen med eftermiddagsbönen och kvällsbönen med nattbönen, så att de fem bönerna bes vid tre tillfällen.": "godkänd",
+			"När shiiterna faller ned lägger de pannan mot en liten platta av jord.": "godkänd",
+			"Den shiitiska rättsläran tillåter också tidsbegränsat äktenskap, *mutʿa*.": "godkänd"
 		},
 		"svar/vad-ar-sufism.md": {
 			"title: \"Vad är sufism?": "godkänd",
@@ -194,7 +196,7 @@
 			"Sufierna vill rena själen från sådant som högmod, avund och girighet, och de hänvisar till Koranen:": "godkänd",
 			"Målet är enligt sufierna det som beskrivs i en känd hadith.": "godkänd",
 			"*Ihsān* är alltså något för alla muslimer, inte bara för sufier.": "godkänd",
-			"Somliga sufier upprepar bara Guds namn, \"Allah, Allah\", men det har enligt Ibn Taymiyya inget stöd i Koranen eller sunna (*Majmūʿ al-fatāwā* 10:556).": "godkänd",
+			"Somliga sufier upprepar bara Guds namn, \"Allah, Allah\", men det har enligt Ibn Taymiyya inget stöd i Koranen eller sunna.[^2]": "godkänd",
 			"Al-Junayd i Bagdad (d.": "godkänd",
 			"910) räknas av sufierna som en av de främsta.": "godkänd",
 			"Han sade att ingen duger som ledare utan att kunna Koranen och ha studerat hadither, eftersom sufiernas väg är bunden till Koranen och sunnan.": "godkänd",

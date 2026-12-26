@@ -71,7 +71,7 @@ I maj 2025 tog Internationella islamiska fiqhakademin upp saken i Doha. Den har 
 
 ## Vad har en fårsvans med saken att göra?
 
-När Muhammed kom till Medina skar folk pucklarna av levande kameler och de feta svansarna av levande får. "Det som skärs av ett djur medan det lever är självdött", sade han (Sunan at-Tirmidhī 1480). Kött av självdöda djur är [förbjudet](/fordjupning/halal/) i Koranen (5:3). Ett landdjur måste alltså [slaktas](/svar/vad-ar-halalslakt/) innan man får äta av det.
+När Muhammed kom till Medina skar folk pucklarna av levande kameler och de feta svansarna av levande får. "Det som skärs av ett djur medan det lever är självdött", sade han.[^1] Kött av självdöda djur är [förbjudet](/fordjupning/halal/) i Koranen.[^2] Ett landdjur måste alltså [slaktas](/svar/vad-ar-halalslakt/) innan man får äta av det.
 
 Gäller det även en enda cell? Ja, svarade den indonesiska organisationen Nahdlatul Ulama 2021. En cell som tas från en levande ko eller höna är självdöd i rättslig mening, och det är också allt kött som växer ur den. American Fiqh Academy i USA hade sagt detsamma 2018, även om den första cellen inte finns kvar i köttet. Är djuret slaktat på rätt sätt innan cellen tas får köttet däremot ätas.
 
@@ -95,4 +95,8 @@ Celler från gris är uteslutna. Ett förbjudet ämne kan visserligen bli tillå
 
 Nej. I EU måste nya livsmedel godkännas innan de får säljas, och den 1 november 2026 hade inget kött från djurceller blivit godkänt. Längst har Gourmeys ankceller kommit. EU:s livsmedelsmyndighet Efsa ska lämna sitt utlåtande senast i februari 2027, och därefter röstar medlemsländerna.
 
-Den dag köttet kommer räcker det inte att det står "odlat" på paketet, och en fatwa om odlat kött i allmänhet är inget halalmärke på en viss vara. En muslim behöver veta vilket djur cellen kom från, om det levde eller var slaktat och vad cellen fick för näring. IslamQA ville 2017 inte ge något besked förrän man visste var cellerna kom ifrån och vad som tillsattes.
+Den dag köttet kommer räcker det inte att det står "odlat" på paketet, och en fatwa om odlat kött i allmänhet är inget halalmärke på en viss vara. En muslim behöver veta vilket djur cellen kom från, om det levde eller var slaktat och vad cellen fick för näring. I en fatwa från 2017 ville den som svarade inte ge något besked förrän man visste var cellerna kom ifrån och vad som tillsattes.[^3]
+
+[^1]: Sunan at-Tirmidhī 1480.
+[^2]: Koranen 5:3.
+[^3]: IslamQA, [fråga 252773](https://islamqa.info/ar/answers/252773).

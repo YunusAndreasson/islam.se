@@ -63,13 +63,13 @@ Koranen nämner inte abort, men den förbjuder föräldrar att döda sina barn:
 > Döda inte era barn av rädsla för fattigdom; Vi sörjer för dem och för er. Att döda [dem] är en svår synd.
 > — Koranen 17:31
 
-I Arabien före islam hände det att nyfödda flickor begravdes levande, av fattigdom eller skam. Det är de barnen som versen gäller. Rättslärda har sedan använt den också om foster. Ibn Taymiyya jämför abort med den gamla seden och citerar samma vers (*Majmūʿ al-fatāwā* 34:160). Bakom förbudet ligger tron att livet tillhör Gud, så att ingen människa har rätt att avsluta det.
+I Arabien före islam hände det att nyfödda flickor begravdes levande, av fattigdom eller skam. Det är de barnen som versen gäller. Rättslärda har sedan använt den också om foster. Bakom förbudet ligger tron att livet tillhör Gud, så att ingen människa har rätt att avsluta det.
 
 ## Vad innebär "själens inblåsning" efter 120 dagar?
 
-Muhammed beskrev hur ett barn blir till i tre skeden om fyrtio dagar vardera. Först är det en droppe (*nutfa*), sedan något som hänger fast (*ʿalaqa*) och därefter en köttklump (*mudgha*). Så sänds en ängel som blåser in själen (Sahīh al-Bukhārī 3208; Sahīh Muslim 2643). I Koranen följer skedena på varandra i samma ordning, tills människan stiger fram "som en ny skapelse" (23:14). Ibn Kathīr förklarar de orden med att själen då har blåsts in.
+Muhammed beskrev hur ett barn blir till i tre skeden om fyrtio dagar vardera. Först är det en droppe (*nutfa*), sedan något som hänger fast (*ʿalaqa*) och därefter en köttklump (*mudgha*). Så sänds en ängel som blåser in själen.[^1] I Koranen följer skedena på varandra i samma ordning, tills människan stiger fram "som en ny skapelse" (23:14). Ibn Kathīr förklarar de orden med att själen då har blåsts in.
 
-Från den dagen räknas fostret som en människa, och de lärda är eniga om att abort är förbjuden. På Muhammeds tid kastade en kvinna en sten på en gravid kvinna, så att både den gravida och fostret dog. Muhammed dömde till ersättning för kvinnan och till en särskild ersättning, *ghurra*, för fostret (Sahīh al-Bukhārī 6910).
+Från den dagen räknas fostret som en människa, och de lärda är eniga om att abort är förbjuden. På Muhammeds tid kastade en kvinna en sten på en gravid kvinna, så att både den gravida och fostret dog. Muhammed dömde till ersättning för kvinnan och till en särskild ersättning, *ghurra*, för fostret.[^2]
 
 ## Vad säger de fyra lagskolorna om abort före 120 dagar?
 
@@ -83,6 +83,9 @@ Mest eniga är de lärda när moderns liv är hotat. Bedömer läkarna att hon k
 
 Om fostret har en svår skada som inte går att behandla är abort tillåten inom 120 dagar, enligt ett beslut som Islamiska fiqhrådet fattade i Mecka 1990. Flera läkare måste ha fastställt skadan, och båda föräldrarna ska ha gått med på aborten. Alla lärda delar inte den uppfattningen. Också efter en våldtäkt är de oense om abort är tillåten. Några tillåter abort före 120 dagar, helst inom de första fyrtio. Andra säger nej, eftersom fostret inte bär någon skuld till hur det blev till.
 
-I Sverige får en gravid kvinna göra abort till och med graviditetsvecka 18 utan att ange något skäl. Därefter krävs tillstånd av Socialstyrelsen. Vården räknar veckorna från den senaste mensens första dag, ungefär två veckor före befruktningen, medan de 120 dagarna räknas från själva befruktningen. Dag 120 infaller därför när drygt 19 graviditetsveckor har gått, någon vecka efter den svenska gränsen. Fyrtio dagar motsvarar på samma sätt knappt åtta veckor.
+I Sverige bestämmer den gravida kvinnan själv om hon vill göra abort till och med graviditetsvecka 18, och hon behöver inte ange något skäl. Därefter krävs tillstånd av Socialstyrelsen. Vården räknar veckorna från den senaste mensens första dag, ungefär två veckor före befruktningen, medan de 120 dagarna räknas från själva befruktningen. Dag 120 infaller därför när drygt 19 graviditetsveckor har gått, någon vecka efter den svenska gränsen. Fyrtio dagar motsvarar på samma sätt knappt åtta veckor.
 
 Enligt lagen ska kvinnan erbjudas stödsamtal både före och efter en abort. En längre genomgång av rättsskolorna och den svenska lagen finns i fördjupningen om [abort i islam](/fordjupning/abort/).
+
+[^1]: Sahīh al-Bukhārī 3208; Sahīh Muslim 2643.
+[^2]: Sahīh al-Bukhārī 6910.

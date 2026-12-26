@@ -14,15 +14,15 @@ keywords:
   - "skapelseberättelsen koranen och bibeln"
 faq:
   - q: "Vad skapade Gud först?"
-    a: "De lärda svarar antingen pennan eller Guds tron. \"Det första Gud skapade var Pennan\", sade Muhammed, och med den skrevs allt ned som ska hända (Sunan Abī Dāwūd 4700). Ibn Abī al-ʿIzz skrev på 1300-talet att tronen ändå är äldre, eftersom den redan fanns på vattnet (Koranen 11:7) när Gud lät skriva."
+    a: "De lärda svarar antingen pennan eller Guds tron. \"Det första Gud skapade var Pennan\", sade Muhammed, och med den skrevs allt ned som ska hända. Ibn Abī al-ʿIzz skrev på 1300-talet att tronen ändå är äldre, eftersom den redan fanns på vattnet (Koranen 11:7) när Gud lät skriva."
   - q: "Hur skapades Eva enligt islam?"
-    a: "Gud skapade människorna \"av en enda varelse\", säger Koranen, och av den skapade han \"dess make\" (4:1). Ibn Kathīr förklarar att det är Adam och hans hustru Hawwāʾ, Eva. Att kvinnan är skapad av ett revben står inte i Koranen men i en hadith (Sahīh al-Bukhārī 3331)."
+    a: "Gud skapade människorna \"av en enda varelse\", säger Koranen, och av den skapade han \"dess make\" (4:1). Ibn Kathīr förklarar att det är Adam och hans hustru Hawwāʾ, Eva. Att kvinnan är skapad av ett revben står inte i Koranen men i en hadith."
   - q: "Vilken frukt åt Adam och Eva?"
-    a: "Det säger Koranen inte. De tidiga korantolkarna gissade på bland annat vete, vindruvor och fikon. At-Tabarī menade att ingen vet vilket träd det var och att man inte förlorar något på att inte veta det (Ibn Kathīr, Tafsīr 1:235)."
+    a: "Det säger Koranen inte. De tidiga korantolkarna gissade på bland annat vete, vindruvor och fikon. At-Tabarī menade att ingen vet vilket träd det var och att man inte förlorar något på att inte veta det."
   - q: "Var låg lustgården?"
-    a: "I himlen, enligt de flesta lärda. Andra har menat att Adam och hans hustru bodde i en trädgård på jorden (Ibn Kathīr, Tafsīr 1:238)."
+    a: "I himlen, enligt de flesta lärda. Andra har menat att Adam och hans hustru bodde i en trädgård på jorden."
   - q: "På vilken veckodag skapades Adam?"
-    a: "På en fredag, sade Muhammed. Det var också en fredag när Adam fördes in i lustgården och när han fick lämna den (Sahīh Muslim 854)."
+    a: "På en fredag, sade Muhammed. Det var också en fredag när Adam fördes in i lustgården och när han fick lämna den."
 sources:
   - name: "Koranen 41:9–12"
     url: "https://quran.com/41/9-12?translations=48"
@@ -47,6 +47,7 @@ sources:
     url: "https://www.svenskakyrkan.se/filer/1649574/Augsburg%20(utdrag).pdf"
   - name: "Store norske leksikon – Syndefallet (kristen och judisk tolkning)"
     url: "https://snl.no/syndefallet"
+  - name: "Ibn Kathīr, Tafsīr 1:238"
 related:
   - "islam-och-big-bang"
   - "varfor-skapade-gud-manniskan"
@@ -63,24 +64,24 @@ essays:
 
 ## Vad fanns innan världen skapades?
 
-Några män från Jemen frågade Muhammed hur allt började. "Gud fanns, och ingenting annat än han fanns", svarade han, "och hans tron var på vattnet." Gud skrev ned allt som [skulle ske](/svar/vad-ar-odet-qadar/), fortsatte han, och skapade himlarna och jorden. Mer fick ʿImrān ibn Husayn, som berättar om samtalet, inte höra. Hans kamel hade slitit sig, och han gav sig av efter den. Efteråt önskade han att han hade låtit den vara (Sahīh al-Bukhārī 3191).
+Några män från Jemen frågade Muhammed hur allt började. "Gud fanns, och ingenting annat än han fanns", svarade han, "och hans tron var på vattnet." Gud skrev ned allt som [skulle ske](/svar/vad-ar-odet-qadar/), fortsatte han, och skapade himlarna och jorden. Mer fick ʿImrān ibn Husayn, som berättar om samtalet, inte höra. Hans kamel hade slitit sig, och han gav sig av efter den. Efteråt önskade han att han hade låtit den vara.[^1]
 
 ## Vad skapade Gud på de sex dagarna?
 
-Utförligast är sura 41. På två dagar skapade Gud jorden. På ytterligare två satte han bergen på plats och gav jorden det som alla behöver för att leva. Det blir "jämnt fyra dagar", säger Koranen, för de två första är inräknade (Ibn Kathīr, *Tafsīr* 7:166). Sedan kom turen till himlen:
+Utförligast är sura 41. På två dagar skapade Gud jorden. På ytterligare två satte han bergen på plats och gav jorden det som alla behöver för att leva. Det blir "jämnt fyra dagar", säger Koranen, för de två första är inräknade.[^2] Sedan kom turen till himlen:
 
 > Och Han vände sig mot rymden, som var rök, och sade till den och till jorden: "Kom, villigt eller nödda och tvungna!" – och de svarade: "Vi kommer villigt!"
 > — Koranen 41:11
 
 Under de två sista av de sex dagarna formade han sju himlar. Jorden kom först, skrev Ibn Kathīr på 1300-talet, precis som man lägger grunden till ett hus före taket.
 
-En annan vers säger att himlarna och jorden en gång var "en enda, sammanhållen massa" som Gud skilde åt, och att han har låtit "allt liv uppstå ur vatten" (21:30). I dag får den versen många att tänka på [Big Bang](/svar/islam-och-big-bang/). Muhammeds kusin Ibn ʿAbbās förklarade den med att Gud öppnade himlen för regn och jorden för växter (*Tafsīr* 5:339).
+En annan vers säger att himlarna och jorden en gång var "en enda, sammanhållen massa" som Gud skilde åt, och att han har låtit "allt liv uppstå ur vatten" (21:30). I dag får den versen många att tänka på [Big Bang](/svar/islam-och-big-bang/). Muhammeds kusin Ibn ʿAbbās förklarade den med att Gud öppnade himlen för regn och jorden för växter.[^3]
 
 ## Hur långa var dagarna, och hur gammal är jorden?
 
-Koranen säger inte hur långa dagarna var. De flesta korantolkare räknade med vanliga dagar. Andra, bland dem Ibn ʿAbbās och Ahmad ibn Hanbal, menade att varje dag var tusen år (Ibn Kathīr, *al-Bidāya wa-n-nihāya* 1:16), för "en dag är för din Herre detsamma som tusen år" (22:47).
+Koranen säger inte hur långa dagarna var. De flesta korantolkare räknade med vanliga dagar. Andra, bland dem Ibn ʿAbbās och Ahmad ibn Hanbal, menade att varje dag var tusen år,[^4] för "en dag är för din Herre detsamma som tusen år" (22:47).
 
-Gud behöver bara säga "Var!" för att något ska finnas (2:117). Att det ändå tog sex dagar skulle lära människorna att inte ha för bråttom, skrev al-Qurtubī på 1200-talet (*al-Jāmiʿ* 7:219).
+Gud behöver bara säga "Var!" för att något ska finnas (2:117). Att det ändå tog sex dagar skulle lära människorna att inte ha för bråttom, skrev al-Qurtubī på 1200-talet.[^5]
 
 Koranen säger inte heller hur gammal jorden är. Geologer beräknar åldern till 4,54 miljarder år.
 
@@ -91,9 +92,9 @@ Före människan skapade Gud [djinnerna](/svar/vad-ar-djinner/), osynliga väsen
 > "Jag skall skapa människan av ljudande krukmakarlera, av formbar gyttja, och när Jag har format henne och andats in i henne något av Min ande, fall då ned på era ansikten inför henne!"
 > — Koranen 15:28–29
 
-Anden är skapad och kallas Guds för att hedra den, förklarar al-Qurtubī (*al-Jāmiʿ* 10:24). Adam skapades av en handfull jord från hela världen, sade Muhammed, och därför har människor olika hudfärg och olika lynne (Jāmiʿ at-Tirmidhī 2955).
+Anden är skapad och kallas Guds för att hedra den, förklarar al-Qurtubī.[^6] Adam skapades av en handfull jord från hela världen, sade Muhammed, och därför har människor olika hudfärg och olika lynne.[^7]
 
-Änglarna föll ned för att hedra Adam, inte för att dyrka honom (al-Qurtubī 1:293). [Iblīs](/svar/tror-muslimer-pa-anglar/), djävulen, var med dem men vägrade: "Jag är bättre än han; mig har Du skapat av eld, men honom skapade Du av lera" (7:12).
+Änglarna föll ned för att hedra Adam, inte för att dyrka honom.[^8] [Iblīs](/svar/tror-muslimer-pa-anglar/), djävulen, var med dem men vägrade: "Jag är bättre än han; mig har Du skapat av eld, men honom skapade Du av lera" (7:12).
 
 Eva heter Hawwāʾ på arabiska men nämns inte vid namn i Koranen. [Hon och Adam](/svar/adam-och-eva-i-islam/) bodde i en lustgård och fick äta av allt utom ett träd. Djävulen lurade dem att äta av det ändå, och då bad de om förlåtelse: "Herre! Vi har gjort oss själva orätt" (7:23). Gud förlät dem, men de fick lämna lustgården och leva på jorden (2:36–38). Att [människan](/svar/varfor-skapade-gud-manniskan/) skulle bo där hade han sagt till änglarna redan innan Adam fanns (2:30).
 
@@ -117,3 +118,12 @@ data:
 ```
 
 Många kristna kyrkor lär att alla människor föds med synd sedan Adam och Eva åt av trädet. Det kallas arvsynd, och den läran delas varken av judendomen eller av islam.
+
+[^1]: Sahīh al-Bukhārī 3191.
+[^2]: Ibn Kathīr, *Tafsīr* 7:166.
+[^3]: Ibn Kathīr, *Tafsīr* 5:339.
+[^4]: Ibn Kathīr, *al-Bidāya wa-n-nihāya* 1:16.
+[^5]: al-Qurtubī, *al-Jāmiʿ* 7:219.
+[^6]: al-Qurtubī, *al-Jāmiʿ* 10:24.
+[^7]: Jāmiʿ at-Tirmidhī 2955.
+[^8]: al-Qurtubī, *al-Jāmiʿ* 1:293.

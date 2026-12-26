@@ -68,17 +68,17 @@ Araberna drack vin före islam, och förbudet kom inte på en gång. Den första
 >
 > — Koranen 5:90
 
-Den dagen satt några av Muhammeds följeslagare i ett hus i Medina och drack jäst dadeldryck, som en ung man vid namn Anas serverade. Någon kom in och berättade om förbudet. "Res dig, Anas, och slå sönder krukorna", sade värden (Sahīh al-Bukhārī 7253).
+Den dagen satt några av Muhammeds följeslagare i ett hus i Medina och drack jäst dadeldryck, som en ung man vid namn Anas serverade. Någon kom in och berättade om förbudet. "Res dig, Anas, och slå sönder krukorna", sade värden.[^1]
 
 ## Gäller förbudet all alkohol?
 
-Det arabiska ordet i versen är *khamr*, som Bernström översätter med "rusdrycker". ʿUmar, den andre kalifen, räknade i en predikan upp vad sådana drycker gjordes av på hans tid: druvor, dadlar, honung, vete och korn. *Khamr*, sade han, är det som täcker över förnuftet (Sahīh al-Bukhārī 5581). Öl och sprit räknas alltså dit lika väl som vin. Muhammed hade redan sagt det i en mening:
+Det arabiska ordet i versen är *khamr*, som Bernström översätter med "rusdrycker". ʿUmar, den andre kalifen, räknade i en predikan upp vad sådana drycker gjordes av på hans tid: druvor, dadlar, honung, vete och korn. *Khamr*, sade han, är det som täcker över förnuftet.[^2] Öl och sprit räknas alltså dit lika väl som vin. Muhammed hade redan sagt det i en mening:
 
 > Varje berusningsmedel är khamr, och varje berusningsmedel är förbjudet.
 >
 > — Sahīh Muslim 2003
 
-Man får inte ens dricka så lite att man inte blir berusad, för "det som berusar i stor mängd är förbjudet även i liten mängd" (Jāmiʿ at-Tirmidhī 1865).
+Man får inte ens dricka så lite att man inte blir berusad, för "det som berusar i stor mängd är förbjudet även i liten mängd".[^3]
 
 ## Varför är alkohol förbjudet i islam?
 
@@ -110,10 +110,15 @@ data:
 
 ## Är det bara att dricka som är förbjudet, eller även att sälja och servera?
 
-Muhammed förbannade enligt en hadith tio personer som har med vinet att göra (Sunan Ibn Mājah 3380). Den som dricker är bara en av dem. Där finns också den som pressar druvorna, den som bär fram vinet, den som häller upp, den som säljer, den som köper och den som lever på pengarna. En muslim ska alltså inte tillverka alkohol eller försörja sig på att sälja den.
+Muhammed förbannade enligt en hadith tio personer som har med vinet att göra.[^4] Den som dricker är bara en av dem. Där finns också den som pressar druvorna, den som bär fram vinet, den som häller upp, den som säljer, den som köper och den som lever på pengarna. En muslim ska alltså inte tillverka alkohol eller försörja sig på att sälja den.
 
 ## Får muslimer dricka alkoholfri öl eller använda alkohol i parfym?
 
 Alkoholfri öl är i regel tillåten, eftersom ingen blir berusad av den, hur mycket han än dricker. I Sverige kan en öl som säljs som alkoholfri innehålla upp till 0,5 procent alkohol, och därför avstår somliga muslimer ändå.
 
 Också [vinäger](/svar/ar-vinager-halal/) är tillåten när vinet av sig självt har blivit ättika. Parfym och handsprit dricker man inte. Många nutida lärda tillåter dem, även när de innehåller alkohol.
+
+[^1]: Sahīh al-Bukhārī 7253.
+[^2]: Sahīh al-Bukhārī 5581.
+[^3]: Jāmiʿ at-Tirmidhī 1865.
+[^4]: Sunan Ibn Mājah 3380.

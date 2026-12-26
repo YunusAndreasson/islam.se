@@ -93,17 +93,17 @@ Zakat är den tredje av islams fem pelare:
 > Islam är byggd på fem [pelare]: vittnesbördet att ingen har rätt att dyrkas utom Gud och att Muhammed är Guds sändebud, att förrätta bönen, att ge allmoseskatten, att vallfärda till Huset och att fasta under ramadan.
 > — Sahīh al-Bukhārī 8
 
-Koranen nämner zakat i ett trettiotal verser, oftast i samma andetag som bönen: "Förrätta bönen och ge åt de behövande" (2:43). När Muhammed skickade Muʿadh ibn Jabal till Jemen sade han åt honom att lära folket "att Gud har gjort en allmosa obligatorisk för dem, tagen från de rika bland dem och given till de fattiga" (Sahīh al-Bukhārī 1395).
+Koranen nämner zakat i ett trettiotal verser, oftast i samma andetag som bönen: "Förrätta bönen och ge åt de behövande" (2:43). När Muhammed skickade Muʿadh ibn Jabal till Jemen sade han åt honom att lära folket "att Gud har gjort en allmosa obligatorisk för dem, tagen från de rika bland dem och given till de fattiga".[^1]
 
-Efter Muhammeds död fanns det stammar som ville fortsätta att be men slippa allmosan. Kalifen Abu Bakr bestämde sig för att med vapen tvinga dem att betala. ʿUmar invände att de ju hade bekänt sig till islam. "Vid Gud, jag skall strida mot den som skiljer bönen från allmosan", svarade Abu Bakr, och till slut gav ʿUmar honom rätt (Sahīh al-Bukhārī 1399–1400).
+Efter Muhammeds död fanns det stammar som ville fortsätta att be men slippa allmosan. Kalifen Abu Bakr bestämde sig för att med vapen tvinga dem att betala. ʿUmar invände att de ju hade bekänt sig till islam. "Vid Gud, jag skall strida mot den som skiljer bönen från allmosan", svarade Abu Bakr, och till slut gav ʿUmar honom rätt.[^2]
 
-Att förneka att zakat är en plikt innebär enligt de lärda att man lämnar islam. Att erkänna plikten men låta bli att betala är en svår synd. Muhammed sade att en sådan människas rikedom ska bli till en giftorm som slingrar sig runt hennes hals på uppståndelsens dag och säger: "Jag är din rikedom, jag är din skatt" (Sahīh al-Bukhārī 1403).
+Att förneka att zakat är en plikt innebär enligt de lärda att man lämnar islam. Att erkänna plikten men låta bli att betala är en svår synd. Muhammed sade att en sådan människas rikedom ska bli till en giftorm som slingrar sig runt hennes hals på uppståndelsens dag och säger: "Jag är din rikedom, jag är din skatt".[^3]
 
 ![Fram- och baksidan av ett guldmynt som är helt fyllt med arabisk skrift i raka rader, med en skriftrad längs kanten.](../../apps/web/src/assets/images/inline/gulddinar-abd-al-malik-damaskus.webp "Gulddinar präglad i Damaskus 697–698 under kalifen ʿAbd al-Malik. Tjugo sådana mynt är den klassiska gränsen för zakat.")
 
 ## Hur mycket zakat ska man betala?
 
-På pengar är satsen 2,5 procent, en fyrtiondel. Gränsen kallas *nisāb* och var på Muhammeds tid 20 dinarer i guld eller 200 dirhamer i silver, omkring 85 gram guld eller 595 gram silver. De två summorna var då ungefär lika mycket värda. Den 23 december 2026 motsvarade guldet omkring 103 000 kronor och silvret drygt 8 000. Båda gränserna används i dag. Fatwasajten islamqa.info rekommenderar silvergränsen för sparade pengar. Då är man säker på att inte betala för lite, och de fattiga får mer.
+På pengar är satsen 2,5 procent, en fyrtiondel. Gränsen kallas *nisāb* och var på Muhammeds tid 20 dinarer i guld eller 200 dirhamer i silver, omkring 85 gram guld eller 595 gram silver. De två summorna var då ungefär lika mycket värda. Den 23 december 2026 motsvarade guldet omkring 103 000 kronor och silvret drygt 8 000. Båda gränserna används i dag. En fatwa rekommenderar silvergränsen för sparade pengar.[^4] Då är man säker på att inte betala för lite, och de fattiga får mer.
 
 Så här räknar man:
 
@@ -113,7 +113,7 @@ Så här räknar man:
 
 På lönen betalar man ingenting när den kommer, bara på det som finns kvar när det har gått ett år. Enligt de flesta lärda får man först dra av sina skulder, men ash-Shafiʿi godtog inte det. Guldsmycken som en kvinna själv bär är fria från zakat enligt de malikitiska, shafiitiska och hanbalitiska skolorna, medan Abu Hanifa räknade in dem.
 
-Den som odlar betalar en tiondel av skörden om grödan vattnas av regn eller källor, och en tjugondel om den måste konstbevattnas (Sahīh al-Bukhārī 1483). Zakat betalas också på kameler, kor, får och getter. Har man mellan 40 och 120 får ger man ett av dem (Sahīh al-Bukhārī 1454).
+Den som odlar betalar en tiondel av skörden om grödan vattnas av regn eller källor, och en tjugondel om den måste konstbevattnas.[^5] Zakat betalas också på kameler, kor, får och getter. Har man mellan 40 och 120 får ger man ett av dem.[^6]
 
 ![Teckning i två delar. Till vänster en stapel med tjugo guldmynt bredvid tio lika höga staplar med silvermynt, tvåhundra mynt; de är lika mycket värda. Till höger fyrtio mynt i fem rader om åtta, där ett mynt har flyttats ut ur raderna och tecknats svart.](../../apps/web/src/assets/images/egna/zakat-nisab-och-en-fyrtiondel.webp "Zakat förfaller först när förmögenheten når nisāb, i klassisk rätt 20 dinarer guld eller 200 dirhamer silver. Av det som ägts ett helt månår ges då en fyrtiondel.")
 
@@ -132,4 +132,12 @@ Zakat till släktingar är tillåten om de är behövande och man inte redan är
 
 Koranen använder ibland ordet *sadaqa* också om zakat, som i versen om de åtta grupperna. I dag menar man med sadaqa oftast en frivillig gåva. Den kan ges när som helst och till vem som helst, och det finns ingen lägsta eller högsta summa. Låter man bli att ge sadaqa går man miste om en belöning men begår ingen synd.
 
-*Zakat al-fitr* är en egen allmosa som hör till slutet av ramadan. Familjens överhuvud ger ett bestämt mått mat, till exempel dadlar eller korn, för varje person i hushållet. Maten ska vara lämnad innan man går till eid-bönen (Sahīh al-Bukhārī 1503).
+*Zakat al-fitr* är en egen allmosa som hör till slutet av ramadan. Familjens överhuvud ger ett bestämt mått mat, till exempel dadlar eller korn, för varje person i hushållet. Maten ska vara lämnad innan man går till eid-bönen.[^7]
+
+[^1]: Sahīh al-Bukhārī 1395.
+[^2]: Sahīh al-Bukhārī 1399–1400.
+[^3]: Sahīh al-Bukhārī 1403.
+[^4]: IslamQA, [fråga 64](https://islamqa.info/en/answers/64).
+[^5]: Sahīh al-Bukhārī 1483.
+[^6]: Sahīh al-Bukhārī 1454.
+[^7]: Sahīh al-Bukhārī 1503.

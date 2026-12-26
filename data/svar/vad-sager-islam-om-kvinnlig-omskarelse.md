@@ -70,13 +70,13 @@ Motståndare till könsstympning brukar däremot hänvisa till en vers där Djä
 > och jag skall befalla dem att skära öronen av boskapen och jag skall befalla dem att förvanska [och fördärva] Guds skapelse.
 > — Koranen 4:119
 
-Före islam skar araberna upp öronen på djur som de hade helgat åt sina gudar. Det är den seden versen syftar på. Många tidiga kommentatorer trodde att "förvanska" här betyder att kastrera djur, andra att det gäller tatueringar (Ibn Kathīr, *Tafsīr* 2:415). Könsstympning nämner de inte. I dag används versen ändå mot könsstympning, med argumentet att en frisk kropp skadas utan nytta.
+Före islam skar araberna upp öronen på djur som de hade helgat åt sina gudar. Det är den seden versen syftar på. Många tidiga kommentatorer trodde att "förvanska" här betyder att kastrera djur, andra att det gäller tatueringar.[^1] Könsstympning nämner de inte. I dag används versen ändå mot könsstympning, med argumentet att en frisk kropp skadas utan nytta.
 
 ## Vad menade de klassiska lärda med khitān al-nisāʾ?
 
-*Khitān al-nisāʾ* betyder omskärelse av kvinnor. De gamla rättsböckerna beskriver hur man skär i ett hudveck ovanför urinröret. An-Nawawī, som dog 1277, skriver att bara ett litet stycke bör tas bort (*al-Majmūʿ* 1:367). Rättsskolorna hade olika syn på hur viktigt det var. Hanafiterna och malikiterna såg det som något hedrande men frivilligt. Hanbaliten Ibn Qudāma skriver att det inte är någon plikt för kvinnor (*al-Mughnī* 1:64), medan shafiiterna räknade det som en plikt.
+*Khitān al-nisāʾ* betyder omskärelse av kvinnor. De gamla rättsböckerna beskriver hur man skär i ett hudveck ovanför urinröret. An-Nawawī, som dog 1277, skriver att bara ett litet stycke bör tas bort.[^2] Rättsskolorna hade olika syn på hur viktigt det var. Hanafiterna och malikiterna såg det som något hedrande men frivilligt. Hanbaliten Ibn Qudāma skriver att det inte är någon plikt för kvinnor,[^3] medan shafiiterna räknade det som en plikt.
 
-Stödet hämtade de bland annat ur två hadither. I den ena räknar Muhammed upp fem saker som hör till människans naturliga läggning, och omskärelse är en av dem (Sahīh al-Bukhārī 5889; Sahīh Muslim 257). Om kvinnor säger den ingenting särskilt. I den andra ska han ha uppmanat en kvinna i Medina som omskar flickor: "skär inte djupt" (Sunan Abī Dāwūd 5271). Abū Dāwūd, som tog med berättelsen i sin samling, skriver själv att den är svag och att en av berättarna är okänd.
+Stödet hämtade de bland annat ur två hadither. I den ena räknar Muhammed upp fem saker som hör till människans naturliga läggning, och omskärelse är en av dem.[^4] Om kvinnor säger den ingenting särskilt. I den andra ska han ha uppmanat en kvinna i Medina som omskar flickor: "skär inte djupt".[^5] Abū Dāwūd, som tog med berättelsen i sin samling, skriver själv att den är svag och att en av berättarna är okänd.
 
 Världshälsoorganisationen (WHO) räknar också det lilla ingreppet som könsstympning.
 
@@ -84,7 +84,7 @@ Världshälsoorganisationen (WHO) räknar också det lilla ingreppet som könsst
 
 Ja, svarar Egyptens fatwaämbete, Dar al-Iftaʾ. Landets dåvarande stormufti skriver att det rör sig om en social sedvänja och ingen religiös plikt. När man nu vet hur mycket den skadar flickorna måste den förbjudas, menar han. En internationell konferens vid al-Azhar i november 2006 kom fram till att könsstympning varken har stöd i Koranen eller i sunnan, och 2007 upprepade stormuftin förbudet i en fatwa.
 
-Förbudet grundas på Muhammeds ord "ingen skada får tillfogas och ingen besvaras med skada" (Sunan Ibn Mājah 2341). Han förbjöd också lemlästning, *muthla* (Sahīh al-Bukhārī 5516). Enligt WHO har könsstympning inga hälsofördelar, bara skadeverkningar, både på kort och på lång sikt. Stormuftin påminner dessutom om att Muhammed inte lät omskära sina egna döttrar.
+Förbudet grundas på Muhammeds ord "ingen skada får tillfogas och ingen besvaras med skada".[^6] Han förbjöd också lemlästning, *muthla*.[^7] Enligt WHO har könsstympning inga hälsofördelar, bara skadeverkningar, både på kort och på lång sikt. Stormuftin påminner dessutom om att Muhammed inte lät omskära sina egna döttrar.
 
 ## Hur vanlig är seden, och var praktiseras den?
 
@@ -96,7 +96,7 @@ unit: procent
 caption: Andel kvinnor 15–49 år som utsatts för könsstympning, i muslimska majoritetsländer.
 source: UNICEF, global databas om kvinnlig könsstympning, hämtad 2026
 sourceUrl: https://sdmx.data.unicef.org/
-note: Alla länder i diagrammet har muslimsk majoritet, och spännvidden är själva beviset – följde seden tron skulle talen ligga nära varandra. Mätåren skiljer sig (2012–2024). UNICEF redovisar de länder där seden förekommer i mätbar omfattning; Turkiet, Iran, Saudiarabien och Pakistan ingår inte i underlaget.
+note: Alla länder i diagrammet har muslimsk majoritet, men skillnaderna mellan dem är stora. Mätåren skiljer sig (2012–2024). UNICEF redovisar de länder där seden förekommer i mätbar omfattning; Turkiet, Iran, Saudiarabien och Pakistan ingår inte i underlaget.
 data:
   Somalia: 99,2
   Egypten: 87,2
@@ -116,3 +116,11 @@ I Turkiet och Marocko förekommer den knappast alls. I Sverige kan omkring 68 00
 Lagen (1982:316) förbjuder alla ingrepp som görs för att stympa de yttre könsorganen eller förändra dem för gott. Det gäller även om flickan eller kvinnan själv har samtyckt. Straffet är fängelse i lägst två och högst sex år, och för grovt brott i lägst fem och högst tio år. Den som bor här kan sedan den 1 juli 1999 dömas även för ingrepp i ett land där det är tillåtet. När lagen kom 1982 var Sverige först i västvärlden med att kriminalisera könsstympning.
 
 Flickor och kvinnor som har könsstympats kan få både vård och samtalsstöd. Det finns särskilda mottagningar i Stockholm, Uppsala och Göteborg, och på telefonnummer 1177 får man veta vart man kan vända sig. Vid oro för att en flicka ska könsstympas går det att kontakta socialtjänsten eller polisen.
+
+[^1]: Ibn Kathīr, *Tafsīr* 2:415.
+[^2]: an-Nawawī, *al-Majmūʿ* 1:367.
+[^3]: Ibn Qudāma, *al-Mughnī* 1:64.
+[^4]: Sahīh al-Bukhārī 5889; Sahīh Muslim 257.
+[^5]: Sunan Abī Dāwūd 5271.
+[^6]: Sunan Ibn Mājah 2341.
+[^7]: Sahīh al-Bukhārī 5516.

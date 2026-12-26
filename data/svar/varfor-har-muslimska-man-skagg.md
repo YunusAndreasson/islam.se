@@ -16,9 +16,9 @@ faq:
   - q: "Står det något om skägg i Koranen?"
     a: "Bara på ett ställe, och där är det ingen regel. Mose har blivit upprörd, och hans bror Aron säger: \"Grip mig inte i skägget och inte heller i håret!\" (20:94). Uppmaningen att låta skägget växa kommer från Muhammed. Det han sade och gjorde kallas sunna och är islams andra källa, efter Koranen."
   - q: "Varför har en del muslimer skägg men ingen mustasch?"
-    a: "Muhammed sade att mustaschen ska klippas kort. Många i de första generationerna klippte den ända ned mot huden eller rakade av den, medan an-Nawawī föredrog att bara klippa så mycket att kanten på läppen syns (al-Minhāj 3:151). Att raka av den är ingen synd men inte heller Muhammeds sunna, svarade den saudiske lärde Ibn Bāz (al-ibadah.com)."
+    a: "Muhammed sade att mustaschen ska klippas kort. Många i de första generationerna klippte den ända ned mot huden eller rakade av den, medan an-Nawawī föredrog att bara klippa så mycket att kanten på läppen syns. Att raka av den är ingen synd men inte heller Muhammeds sunna, svarade den saudiske lärde Ibn Bāz."
   - q: "Vad gäller för den som inte får något skägg?"
-    a: "Han gör inget fel, för alla får inte lika mycket skägg. Hos unga män kommer det ofta ojämnt, och då är det bäst att vänta, svarade den saudiske lärde Ibn ʿUthaymīn. Är det säkert att håret aldrig kommer av sig självt får man använda medicin, men stör det inte utseendet är det bättre att låta bli (IslamQA, fråga 112047)."
+    a: "Han gör inget fel, för alla får inte lika mycket skägg. Hos unga män kommer det ofta ojämnt, och då är det bäst att vänta, svarade den saudiske lärde Ibn ʿUthaymīn. Är det säkert att håret aldrig kommer av sig självt får man använda medicin, men stör det inte utseendet är det bättre att låta bli."
   - q: "Får man raka sig om arbetet kräver andningsskydd?"
     a: "Ja, om inget annat skydd är lika bra. Då får man först försöka korta skägget och i sista hand raka av det, svarade AMJA, en förening för muslimska rättslärda i Nordamerika, när läkare frågade i mars 2020. En tätsittande mask skyddar sämre över skägg och skäggstubb, och den som har skägg och arbetar i kvartsdamm bör enligt Arbetsmiljöverket använda fläktmatad mask eller andningsapparat."
 sources:
@@ -63,6 +63,7 @@ sources:
     url: "https://en.wikipedia.org/wiki/Thawb"
   - name: "Wikipedia – Taqiyah (mössans namn)"
     url: "https://en.wikipedia.org/wiki/Taqiyah_(cap)"
+  - name: "an-Nawawī, al-Minhāj 3:151"
 related:
   - "vad-ar-sunna"
   - "ar-det-haram-att-farga-haret"
@@ -77,11 +78,11 @@ essays:
 
 ## Vad sade Muhammed om skägg?
 
-"Skilj er från avgudadyrkarna: låt skägget växa och klipp mustaschen kort", sade han (Sahīh al-Bukhārī 5892). En annan version nämner zoroastrierna, som bodde i Persien (Sahīh Muslim 260). Perserna brukade göra tvärtom, klippa skägget och låta mustaschen växa (*al-Majmūʿ* 1:357).
+"Skilj er från avgudadyrkarna: låt skägget växa och klipp mustaschen kort", sade han.[^1] En annan version nämner zoroastrierna, som bodde i Persien.[^2] Perserna brukade göra tvärtom, klippa skägget och låta mustaschen växa.[^3]
 
-En annan hadith räknar upp tio saker som hör till *fitra*. De flesta lärda förstår ordet här som profeternas sed. Att låta skägget växa nämns där tillsammans med att klippa naglarna, skölja näsan och göra rent tänderna (Sahīh Muslim 261, *al-Minhāj* 3:147–148).
+En annan hadith räknar upp tio saker som hör till *fitra*. De flesta lärda förstår ordet här som profeternas sed. Att låta skägget växa nämns där tillsammans med att klippa naglarna, skölja näsan och göra rent tänderna.[^4]
 
-Själv hade Muhammed ett tätt skägg (Sahīh Muslim 2344). I bönerna vid middagstid och på eftermiddagen läste han tyst ur Koranen. Khabbāb, en av dem som bad bakom honom, fick frågan hur de märkte att han läste. "På att skägget rörde sig", svarade Khabbāb (Sahīh al-Bukhārī 746).
+Själv hade Muhammed ett tätt skägg.[^5] I bönerna vid middagstid och på eftermiddagen läste han tyst ur Koranen. Khabbāb, en av dem som bad bakom honom, fick frågan hur de märkte att han läste. "På att skägget rörde sig", svarade Khabbāb.[^6]
 
 ## Är det haram att raka sig?
 
@@ -99,28 +100,48 @@ data:
   Hanbalī: Förbjudet | Ja, ned till en näve
 ```
 
-Svaren skiljer sig åt även i dag. Egyptens fatwaämbete, Dār al-Iftāʾ, svarade år 2022 som de senare shafiiterna, att den som rakar sig inte syndar (fatwa 7320). Webbplatsen IslamQA svarar som de flesta lärda, att det är förbjudet att raka av skägget (fråga 1189).
+Svaren skiljer sig åt även i dag. Egyptens fatwaämbete, Dār al-Iftāʾ, svarade år 2022 som de senare shafiiterna, att den som rakar sig inte syndar.[^7] En annan fatwa svarar som de flesta lärda, att det är förbjudet att raka av skägget.[^8]
 
 ## Hur långt ska skägget vara?
 
-Muhammed nämnde ingen längd. Följeslagaren Ibn ʿUmar, som förde hans ord om skägget vidare, brukade vid vallfärden gripa om sitt eget skägg och klippa av det som stack ut nedanför handen (Sahīh al-Bukhārī 5892). Därför har en näve blivit ett vanligt mått. Andra lärda vill inte att man klipper alls, eftersom Muhammed inte gjorde något undantag.
+Muhammed nämnde ingen längd. Följeslagaren Ibn ʿUmar, som förde hans ord om skägget vidare, brukade vid vallfärden gripa om sitt eget skägg och klippa av det som stack ut nedanför handen.[^9] Därför har en näve blivit ett vanligt mått. Andra lärda vill inte att man klipper alls, eftersom Muhammed inte gjorde något undantag.
 
-Skägget ska också skötas. "Den som har hår ska vårda det", sade Muhammed (Sunan Abī Dāwūd 4163). Enligt an-Nawawī är det därför bra att kamma skägget (*al-Majmūʿ* 1:360).
+Skägget ska också skötas. "Den som har hår ska vårda det", sade Muhammed.[^10] Enligt an-Nawawī är det därför bra att kamma skägget.[^11]
 
 ## Varför har en del muslimer rött eller orange skägg?
 
-De har färgat det med henna, en växtfärg som gör grått hår rött. Muhammed rekommenderade henna till den som har blivit grå (Jāmiʿ at-Tirmidhī 1753), och de två första kaliferna, Abū Bakr och ʿUmar, använde den (Sahīh Muslim 2341).
+De har färgat det med henna, en växtfärg som gör grått hår rött. Muhammed rekommenderade henna till den som har blivit grå,[^12] och de två första kaliferna, Abū Bakr och ʿUmar, använde den.[^13]
 
 För en del handlar det också om att se yngre ut. När nyhetsbyrån AFP skrev om modet 2019 syntes röda och orange skägg nästan överallt i Dhaka, Bangladeshs huvudstad. En sextioårig man som arbetade på en grönsaksmarknad berättade att familjen tyckte att han såg mycket yngre ut. På sidan om att [färga håret](/svar/ar-det-haram-att-farga-haret/) står mer om vilka färger som är tillåtna.
 
 ## Varför bär en del muslimska män fotsid skjorta och mössa?
 
-Det som kan se ut som en klänning är en fotsid skjorta med långa ärmar, ofta vit. Den är vanlig i arabvärlden och heter där *thawb* eller *thobe*, men har också andra namn. Många bär den för att man gör så där de kommer ifrån. Andra vill klä sig som Muhammed, som enligt sin hustru Umm Salama tyckte bäst om att bära skjorta (Jāmiʿ at-Tirmidhī 1762). Han sade också: "Bär vita kläder, för de hör till era bästa" (Jāmiʿ at-Tirmidhī 994).
+Det som kan se ut som en klänning är en fotsid skjorta med långa ärmar, ofta vit. Den är vanlig i arabvärlden och heter där *thawb* eller *thobe*, men har också andra namn. Många bär den för att man gör så där de kommer ifrån. Andra vill klä sig som Muhammed, som enligt sin hustru Umm Salama tyckte bäst om att bära skjorta.[^14] Han sade också: "Bär vita kläder, för de hör till era bästa".[^15]
 
-Någon särskild dräkt är inte föreskriven för muslimska män, men [siden och guld](/svar/far-muslimska-man-bara-guld/) ska de låta bli (*ar-Risāla*, s. 156). Muhammed bar det som fanns till hands, ibland ylle, ibland bomull eller linne. Det skriver Ibn al-Qayyim, som levde på 1300-talet och ogillade att somliga höll fast vid en enda klädstil och såg allt annat som fel (*Zād al-maʿād* 1:137–138).
+Någon särskild dräkt är inte föreskriven för muslimska män, men [siden och guld](/svar/far-muslimska-man-bara-guld/) ska de låta bli.[^16] Muhammed bar det som fanns till hands, ibland ylle, ibland bomull eller linne. Det skriver Ibn al-Qayyim, som levde på 1300-talet och ogillade att somliga höll fast vid en enda klädstil och såg allt annat som fel.[^17]
 
-Den lilla runda mössan har flera namn, bland annat *kufi*. Bönen gäller även utan den, men många lärda rekommenderar män att ha något på huvudet när de ber (Islamweb, fatwa 89242).
+Den lilla runda mössan har flera namn, bland annat *kufi*. Bönen gäller även utan den, men många lärda rekommenderar män att ha något på huvudet när de ber.[^18]
 
 ## Säger skägget hur troende någon är?
 
-Nej. En del har skägg för att följa Muhammed, andra för att de trivs med det, och det finns gott om troende män som rakar sig. "Gud ser inte till ert utseende och era ägodelar utan till era hjärtan och era gärningar", sade Muhammed (Sahīh Muslim 2564). Den som låter skägget växa för Guds skull får lön för det. Men varför en viss man har skägg eller är slätrakad kan ingen annan se på honom.
+Nej. En del har skägg för att följa Muhammed, andra för att de trivs med det, och det finns gott om troende män som rakar sig. "Gud ser inte till ert utseende och era ägodelar utan till era hjärtan och era gärningar", sade Muhammed.[^19] Den som låter skägget växa för Guds skull får lön för det. Men varför en viss man har skägg eller är slätrakad kan ingen annan se på honom.
+
+[^1]: Sahīh al-Bukhārī 5892.
+[^2]: Sahīh Muslim 260.
+[^3]: an-Nawawī, *al-Majmūʿ* 1:357.
+[^4]: Sahīh Muslim 261; an-Nawawī, *al-Minhāj* 3:147–148.
+[^5]: Sahīh Muslim 2344.
+[^6]: Sahīh al-Bukhārī 746.
+[^7]: Dār al-Iftāʾ, [fatwa 7320](https://www.dar-alifta.org/ar/fatwa/details/18034).
+[^8]: IslamQA, [fråga 1189](https://islamqa.info/en/answers/1189).
+[^9]: Sahīh al-Bukhārī 5892.
+[^10]: Sunan Abī Dāwūd 4163.
+[^11]: an-Nawawī, *al-Majmūʿ* 1:360.
+[^12]: Jāmiʿ at-Tirmidhī 1753.
+[^13]: Sahīh Muslim 2341.
+[^14]: Jāmiʿ at-Tirmidhī 1762.
+[^15]: Jāmiʿ at-Tirmidhī 994.
+[^16]: Ibn Abī Zayd al-Qayrawānī, *ar-Risāla*, s. 156.
+[^17]: Ibn al-Qayyim, *Zād al-maʿād* 1:137–138.
+[^18]: Islamweb, [fatwa 89242](https://www.islamweb.net/en/fatwa/89242/).
+[^19]: Sahīh Muslim 2564.

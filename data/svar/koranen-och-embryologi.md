@@ -16,7 +16,7 @@ faq:
   - q: "Vilka stadier av fosterutveckling nämner Koranen?"
     a: "I sura 23:12–14 nämns en droppe, en grodd som sätter sig fast och en köttklump. Sedan kommer benen, som kläs med kött, och till sist blir fostret \"en ny skapelse\"."
   - q: "När får fostret en själ enligt islam?"
-    a: "Omkring 120 dagar efter befruktningen. Då har fostret enligt en hadith varit fyrtio dagar i vart och ett av de tre första stadierna (Sahīh al-Bukhārī 3208)."
+    a: "Omkring 120 dagar efter befruktningen. Då har fostret enligt en hadith varit fyrtio dagar i vart och ett av de tre första stadierna."
   - q: "Är Koranens beskrivning av fostret ett vetenskapligt mirakel?"
     a: "Många muslimer tror det, men tanken är från 1980-talet. Äldre kommentatorer läste verserna som ett bevis för att Gud kan väcka de döda."
   - q: "Vad betyder nutfa, ʿalaqa och mudgha?"
@@ -78,11 +78,11 @@ Om Gud har kunnat skapa en människa av en droppe kan han också väcka henne fr
 
 ## När blåses själen in i fostret?
 
-Efter 120 dagar, enligt en hadith. Muhammed berättade att människan är en droppe i fyrtio dagar, en *ʿalaqa* i fyrtio och en *mudgha* i fyrtio. Sedan skickar Gud en ängel som blåser in själen. Ängeln skriver också ned hur länge barnet ska leva, vad det ska få att leva av, hur det kommer att handla och om det blir lyckligt eller olyckligt i nästa liv (Sahīh al-Bukhārī 3208; Sahīh Muslim 2643).
+Efter 120 dagar, enligt en hadith. Muhammed berättade att människan är en droppe i fyrtio dagar, en *ʿalaqa* i fyrtio och en *mudgha* i fyrtio. Sedan skickar Gud en ängel som blåser in själen. Ängeln skriver också ned hur länge barnet ska leva, vad det ska få att leva av, hur det kommer att handla och om det blir lyckligt eller olyckligt i nästa liv.[^1]
 
 Al-Qurtubī skrev på 1200-talet att alla lärda var överens om att det sker då. Gränsen har fått stor betydelse i frågan om [abort](/svar/vad-sager-islam-om-abort/). Många av de äldsta kommentatorerna trodde att det var själen som gjorde fostret till "en ny skapelse", som det heter i sura 23.
 
-Enligt en annan hadith kommer en ängel redan efter 42 nätter och formar hörsel, syn, hud, kött och ben (Sahīh Muslim 2645). An-Nawawī trodde att ängeln då bara skriver ned hur barnet ska bli, eftersom ett så litet foster inte brukar ha någon synlig form (*al-Minhāj* 16:191).
+Enligt en annan hadith kommer en ängel redan efter 42 nätter och formar hörsel, syn, hud, kött och ben.[^2] An-Nawawī trodde att ängeln då bara skriver ned hur barnet ska bli, eftersom ett så litet foster inte brukar ha någon synlig form.[^3]
 
 ## Är detta ett "vetenskapligt mirakel"?
 
@@ -90,6 +90,11 @@ Många muslimer tror det. De menar att en man på 600-talet, som dessutom inte k
 
 Kritikerna invänder att ungefär samma stadier var kända långt före Muhammed. Den grekiske läkaren Galenos skrev på 170-talet att fostret först är säd och sedan en oformad massa, och att hjärna, hjärta och lever framträder före resten av kroppen. Flera av hans böcker fanns på syriska redan på 500-talet. Men ordningen hos Galenos är en annan än i Koranen, som dessutom använder vanliga arabiska ord och inga översatta facktermer. Ingen har heller kunnat visa hur grekisk medicin skulle ha nått Muhammed.
 
-Verserna är så kortfattade att de inte kan prövas mot en modern lärobok. Det stämmer att fostret fäster i livmodern och får sin form efter hand. Mot hadithen om de tre perioderna på fyrtio dagar invänder en del att alla viktiga organ är anlagda redan efter åtta veckor. Men den hadithen säger ingenting om när barnet får sin form, påpekade Ibn al-Qayyim på 1300-talet, utan om stadierna och själen. Formen talar den andra hadithen om, och där sker det efter 42 nätter (*Tuhfat al-mawdūd* 1:259).
+Verserna är så kortfattade att de inte kan prövas mot en modern lärobok. Det stämmer att fostret fäster i livmodern och får sin form efter hand. Mot hadithen om de tre perioderna på fyrtio dagar invänder en del att alla viktiga organ är anlagda redan efter åtta veckor. Men den hadithen säger ingenting om när barnet får sin form, påpekade Ibn al-Qayyim på 1300-talet, utan om stadierna och själen. Formen talar den andra hadithen om, och där sker det efter 42 nätter.[^4]
 
 Ibn Kathir och al-Qurtubī skrev långt innan någon hade sett ett foster i mikroskop. De läste verserna som ett bevis för att Gud, som har skapat människan en gång, kan göra det igen.
+
+[^1]: Sahīh al-Bukhārī 3208; Sahīh Muslim 2643.
+[^2]: Sahīh Muslim 2645.
+[^3]: an-Nawawī, *al-Minhāj* 16:191.
+[^4]: Ibn al-Qayyim, *Tuhfat al-mawdūd* 1:259.

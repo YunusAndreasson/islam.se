@@ -16,7 +16,7 @@ faq:
   - q: "Hur gammal är islam?"
     a: "Drygt 1 400 år, räknat från den första uppenbarelsen omkring år 610. Den islamiska kalendern börjar tolv år senare, med Muhammeds flytt till Medina. Själva tron på en enda Gud är enligt islam lika gammal som människan."
   - q: "Kom islam före eller efter kristendomen?"
-    a: "Efter, om man räknar från Muhammed. Mellan Jesus och Muhammed gick det omkring sexhundra år, enligt Muhammeds följeslagare Salmān (Sahīh al-Bukhārī 3948). Muslimer tror att Jesus var en av Guds profeter och lärde ut samma tro på en enda Gud."
+    a: "Efter, om man räknar från Muhammed. Mellan Jesus och Muhammed gick det omkring sexhundra år, enligt Muhammeds följeslagare Salmān. Muslimer tror att Jesus var en av Guds profeter och lärde ut samma tro på en enda Gud."
   - q: "Fanns det muslimer före Muhammed?"
     a: "Ja, enligt Koranen. Ordet muslim betyder \"den som underkastar sig Gud\", och på arabiska kallas både Abraham (3:67) och Jesus lärjungar (3:52) så."
   - q: "Vem gav islam dess namn?"
@@ -49,13 +49,13 @@ essays:
 
 ## Hur uppstod islam?
 
-Muhammed var köpman och omkring fyrtio år. Han hade dragit sig undan till en grotta utanför Mecka när ängeln Gabriel kom till honom med [de första verserna ur Koranen](/svar/forsta-uppenbarelsen/) (Sahīh al-Bukhārī 3 och 3851). Den första som trodde på honom var hans hustru Khadīja. Snart följde vännen Abū Bakr, den unge kusinen ʿAlī och den frigivne slaven Zayd ibn Hāritha. Genom Abū Bakr blev flera till muslimer (*al-Bidāya* 3:39).
+Muhammed var köpman och omkring fyrtio år. Han hade dragit sig undan till en grotta utanför Mecka när ängeln Gabriel kom till honom med [de första verserna ur Koranen](/svar/forsta-uppenbarelsen/).[^1] Den första som trodde på honom var hans hustru Khadīja. Snart följde vännen Abū Bakr, den unge kusinen ʿAlī och den frigivne slaven Zayd ibn Hāritha. Genom Abū Bakr blev flera till muslimer.[^2]
 
-I tre år spreds budskapet i det tysta. Sedan fick Muhammed Guds befallning att tala öppet, och han uppmanade folket i staden att bara dyrka Gud (Ibn Hishām 1:262). Hans egen stam, Quraysh, som styrde Mecka och vakade över gudabilderna där, svarade med hån och våld.
+I tre år spreds budskapet i det tysta. Sedan fick Muhammed Guds befallning att tala öppet, och han uppmanade folket i staden att bara dyrka Gud.[^3] Hans egen stam, Quraysh, som styrde Mecka och vakade över gudabilderna där, svarade med hån och våld.
 
-Omkring år 615 flydde en grupp muslimer till det kristna Abessinien, i dagens Etiopien och Eritrea. När kungen frågade om deras religion svarade Jaʿfar, en kusin till Muhammed, att de förr hade dyrkat gudabilder och att den starke hade levt på den svage. Sedan hade Gud sänt dem en man som de visste var ärlig, och han hade lärt dem att bara dyrka Gud, tala sanning och ta väl hand om släkt och grannar. Kungen lät dem stanna (Ibn Hishām 1:336–338).
+Omkring år 615 flydde en grupp muslimer till det kristna Abessinien, i dagens Etiopien och Eritrea. När kungen frågade om deras religion svarade Jaʿfar, en kusin till Muhammed, att de förr hade dyrkat gudabilder och att den starke hade levt på den svage. Sedan hade Gud sänt dem en man som de visste var ärlig, och han hade lärt dem att bara dyrka Gud, tala sanning och ta väl hand om släkt och grannar. Kungen lät dem stanna.[^4]
 
-I Medina, över trettio mil norr om Mecka, hade några blivit muslimer efter att ha träffat Muhammed under en vallfärd till Mecka. Han sände dit sin följeslagare Musʿab för att lära dem Koranen. En av stadens klanledare kom med spjutet i handen för att köra bort honom. "Sätt dig och lyssna", sade Musʿab. "Tycker du om det du hör kan du anta det. Annars slutar vi." Det lät rättvist, tyckte mannen och stack ned spjutet i marken. När han hade lyssnat blev han muslim (Ibn Hishām 1:428–436).
+I Medina, över trettio mil norr om Mecka, hade några blivit muslimer efter att ha träffat Muhammed under en vallfärd till Mecka. Han sände dit sin följeslagare Musʿab för att lära dem Koranen. En av stadens klanledare kom med spjutet i handen för att köra bort honom. "Sätt dig och lyssna", sade Musʿab. "Tycker du om det du hör kan du anta det. Annars slutar vi." Det lät rättvist, tyckte mannen och stack ned spjutet i marken. När han hade lyssnat blev han muslim.[^5]
 
 När Quraysh år 622 planerade att döda Muhammed [flyttade han till Medina](/svar/vad-var-hijra/) och blev stadens ledare. År 630 [intog han Mecka](/svar/erovringen-av-mecka/) nästan utan strid, och när han dog två år senare hade större delen av Arabien slutit sig till honom.
 
@@ -83,20 +83,32 @@ I historieböcker kallas Muhammed ofta islams grundare, eftersom det första mus
 > Han har föreskrivit för er samma [regel för] tron som Han anbefallde Noa – detta har Vi uppenbarat för dig [Muhammad] – och som Vi anbefallde Abraham och Moses och Jesus, nämligen att hålla fast vid [den sanna] trons [principer] och att aldrig tillåta söndring. [...]
 > — Koranen 42:13
 
-Ordet *islām* betyder att underkasta sig Gud. Det gjorde alla människor under tio släktled efter Adam, berättade Muhammeds kusin Ibn ʿAbbās. Sedan började människor dyrka gudabilder, och då sände Gud Noa (*Tafsīr* 4:285). Lagarna har skilt sig åt mellan profeterna, men inte tron (*Tafsīr* 3:129).
+Ordet *islām* betyder att underkasta sig Gud. Det gjorde alla människor under tio släktled efter Adam, berättade Muhammeds kusin Ibn ʿAbbās. Sedan började människor dyrka gudabilder, och då sände Gud Noa.[^6] Lagarna har skilt sig åt mellan profeterna, men inte tron.[^7]
 
-Muhammed liknade sig själv och de tidigare profeterna vid ett vackert hus där en tegelsten fattas i ett hörn. Folk beundrar huset men undrar varför stenen inte är på plats. "Jag är den stenen", sade han, "och jag är den siste av profeterna" (Sahīh al-Bukhārī 3535).
+Muhammed liknade sig själv och de tidigare profeterna vid ett vackert hus där en tegelsten fattas i ett hörn. Folk beundrar huset men undrar varför stenen inte är på plats. "Jag är den stenen", sade han, "och jag är den siste av profeterna".[^8]
 
 ## Vad trodde man på i Arabien före islam?
 
-De flesta dyrkade många gudar. Runt [Kaba](/svar/vad-ar-kaba/) i Mecka stod 360 gudabilder (Sahīh al-Bukhārī 4287), fast Abraham enligt Koranen hade byggt helgedomen åt den ende Guden (2:127). Frågade man meckaborna vem som hade skapat världen svarade de "Gud" (39:38). De andra gudarna skulle föra dem närmare honom, sade de (39:3). I Medina bodde judiska klaner, och i Najran i söder fanns kristna.
+De flesta dyrkade många gudar. Runt [Kaba](/svar/vad-ar-kaba/) i Mecka stod 360 gudabilder,[^9] fast Abraham enligt Koranen hade byggt helgedomen åt den ende Guden (2:127). Frågade man meckaborna vem som hade skapat världen svarade de "Gud" (39:38). De andra gudarna skulle föra dem närmare honom, sade de (39:3). I Medina bodde judiska klaner, och i Najran i söder fanns kristna.
 
-Några få sökte sig tillbaka till Abrahams tro. Meckabon Zayd ibn ʿAmr reste till Syrien och frågade en lärd jude och en lärd kristen till råds. Båda berättade om Abraham, som bara dyrkade Gud, och Zayd valde hans religion (Sahīh al-Bukhārī 3827).
+Några få sökte sig tillbaka till Abrahams tro. Meckabon Zayd ibn ʿAmr reste till Syrien och frågade en lärd jude och en lärd kristen till råds. Båda berättade om Abraham, som bara dyrkade Gud, och Zayd valde hans religion.[^10]
 
 ## När började islam spridas utanför Arabien?
 
 Det började på allvar efter Muhammeds död år 632. Under [de fyra första kaliferna](/svar/de-rattledda-kaliferna/), hans efterträdare, besegrade muslimska härar de två stormakterna i norr, Bysantinska riket och Persien, i flera stora slag. År 661 stod Syrien, Irak, Egypten och större delen av Persien under muslimskt styre. Stora delar av området gav sig genom fredsavtal, enligt läroboken *World History*. År 711 nådde härarna [Spanien](/svar/det-muslimska-spanien-al-andalus/) i väster och ungefär samtidigt Indusdalen, i dagens Pakistan, i öster.
 
-Men människorna där blev inte muslimer på en gång. Judar och kristna fick behålla sin religion mot att de betalade en särskild skatt. När ʿUmar, den andre kalifen, låg för döden bad han sin efterträdare att hålla avtalen med dem, försvara dem och inte kräva mer än de klarade (Sahīh al-Bukhārī 3700). På de flesta håll verkar andelen muslimer ha vuxit snabbast i slutet av 800-talet och på 900-talet, skriver historikern Mercedes García-Arenal. I början av 1000-talet var de flesta som levde under muslimskt styre muslimer.
+Men människorna där blev inte muslimer på en gång. Judar och kristna fick behålla sin religion mot att de betalade en särskild skatt. När ʿUmar, den andre kalifen, låg för döden bad han sin efterträdare att hålla avtalen med dem, försvara dem och inte kräva mer än de klarade.[^11] På de flesta håll verkar andelen muslimer ha vuxit snabbast i slutet av 800-talet och på 900-talet, skriver historikern Mercedes García-Arenal. I början av 1000-talet var de flesta som levde under muslimskt styre muslimer.
 
 Till Sverige kom det första kända muslimska sändebudet 1556, och sedan slutet av 1890-talet har det hela tiden bott [muslimer i landet](/fordjupning/islam-i-sverige/). I hela världen är de i dag [omkring två miljarder](/svar/hur-manga-muslimer-finns-i-varlden/).
+
+[^1]: Sahīh al-Bukhārī 3 och 3851.
+[^2]: Ibn Kathīr, *al-Bidāya* 3:39.
+[^3]: Ibn Hishām 1:262.
+[^4]: Ibn Hishām 1:336–338.
+[^5]: Ibn Hishām 1:428–436.
+[^6]: Ibn Kathīr, *Tafsīr* 4:285.
+[^7]: Ibn Kathīr, *Tafsīr* 3:129.
+[^8]: Sahīh al-Bukhārī 3535.
+[^9]: Sahīh al-Bukhārī 4287.
+[^10]: Sahīh al-Bukhārī 3827.
+[^11]: Sahīh al-Bukhārī 3700.

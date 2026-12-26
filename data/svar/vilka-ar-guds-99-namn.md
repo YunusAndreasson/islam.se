@@ -19,7 +19,7 @@ faq:
   - q: "Vad heter Guds namn på arabiska?"
     a: "Al-asmāʾ al-husnā, \"de skönaste namnen\". Uttrycket står fyra gånger i Koranen (7:180, 17:110, 20:8 och 59:24)."
   - q: "Får man ge ett barn ett av Guds namn?"
-    a: "Inte namn som bara tillkommer Gud, som al-Khāliq (Skaparen) och as-Samad (den Oberoende), skriver Ibn al-Qayyim, men med ʿAbd, \"tjänare\", framför går det bra: Abdullah och Abdurrahman är de namn Gud tycker bäst om (Sahīh Muslim 2132). Namn som också används om människor, till exempel Karim och Hakim, får man ha utan artikeln al- så länge man inte syftar på Guds egenskap, svarar Ibn ʿUthaymīn. Muhammeds egen kusin hette Ali."
+    a: "Inte namn som bara tillkommer Gud, som al-Khāliq (Skaparen) och as-Samad (den Oberoende), skriver Ibn al-Qayyim, men med ʿAbd, \"tjänare\", framför går det bra: Abdullah och Abdurrahman är de namn Gud tycker bäst om. Namn som också används om människor, till exempel Karim och Hakim, får man ha utan artikeln al- så länge man inte syftar på Guds egenskap, svarar Ibn ʿUthaymīn. Muhammeds egen kusin hette Ali."
 sources:
   - name: "Ibn ʿUthaymīn, al-Qawāʿid al-muthlā (2001), s. 13–14 (antalet och vad räkna betyder) och 15–16 (listan)"
     url: "https://usul.ai/t/the-fundamental-principles-on-the-names-and-attributes-of-allah/14"
@@ -66,11 +66,11 @@ essays:
   - "nagon-att-tacka"
 ---
 
-**Guds nittionio namn är till exempel den Nåderike, Konungen och Skaparen. Den som räknar dem träder in i paradiset, sade Muhammed (Sahīh al-Bukhārī 2736).** Alla nittionio står i tabellerna här nedanför, ordnade efter betydelse. Listan är sammanställd av den saudiske lärde Ibn ʿUthaymīn (d. 2001), som fann 81 av namnen i Koranen och 18 i hadith.
+**Guds nittionio namn är till exempel den Nåderike, Konungen och Skaparen. Den som räknar dem träder in i paradiset, sade Muhammed.[^1]** Alla nittionio står i tabellerna här nedanför, ordnade efter betydelse. Listan är sammanställd av den saudiske lärde Ibn ʿUthaymīn (d. 2001), som fann 81 av namnen i Koranen och 18 i hadith.
 
 ## Vilka namn säger att Gud är en och evig?
 
-Fyra av namnen förklarade Muhammed själv i en bön vid läggdags: "Du är den Förste, inget är före dig. Du är den Siste, inget är efter dig. Du är den Uppenbare, inget är över dig. Du är den Dolde, inget är närmare än du" (Sahīh Muslim 2713).
+Fyra av namnen förklarade Muhammed själv i en bön vid läggdags: "Du är den Förste, inget är före dig. Du är den Siste, inget är efter dig. Du är den Uppenbare, inget är över dig. Du är den Dolde, inget är närmare än du".[^2]
 
 ```table
 source: Ibn ʿUthaymīn, al-Qawāʿid al-muthlā (2001), s. 15–16
@@ -98,7 +98,7 @@ data:
 
 ## Vilka namn säger att Gud är hög och helig?
 
-Två av namnen säger muslimer i varje [bön](/svar/sa-ber-man-steg-for-steg/): *al-ʿAzīm* när de bugar och *al-Aʿlā* när de har pannan mot marken (Sahīh Muslim 772).
+Två av namnen säger muslimer i varje [bön](/svar/sa-ber-man-steg-for-steg/): *al-ʿAzīm* när de bugar och *al-Aʿlā* när de har pannan mot marken.[^3]
 
 ```table
 source: Ibn ʿUthaymīn, al-Qawāʿid al-muthlā (2001), s. 15–16
@@ -151,7 +151,7 @@ data:
 
 ## Vilka namn säger att Gud vet, hör och ser allt?
 
-En man kallades Abū al-Hakam, eftersom hans folk gick till honom med sina tvister. Gud är domaren, *al-Hakam*, sade Muhammed och gav mannen namnet Abū Shurayh efter hans äldste son (Sunan Abī Dāwūd 4955).
+En man kallades Abū al-Hakam, eftersom hans folk gick till honom med sina tvister. Gud är domaren, *al-Hakam*, sade Muhammed och gav mannen namnet Abū Shurayh efter hans äldste son.[^4]
 
 ```table
 source: Ibn ʿUthaymīn, al-Qawāʿid al-muthlā (2001), s. 15–16
@@ -200,7 +200,7 @@ data:
 
 ## Vilka namn säger att Gud skapar och ger?
 
-*Al-Qābid* och *al-Bāsit* kommer från en dag då priserna hade stigit och folk ville att Muhammed skulle bestämma dem. Han svarade att det är Gud som sätter priset, håller inne och ger rikligt (Sunan Abī Dāwūd 3451).
+*Al-Qābid* och *al-Bāsit* kommer från en dag då priserna hade stigit och folk ville att Muhammed skulle bestämma dem. Han svarade att det är Gud som sätter priset, håller inne och ger rikligt.[^5]
 
 ```table
 source: Ibn ʿUthaymīn, al-Qawāʿid al-muthlā (2001), s. 15–16
@@ -248,17 +248,17 @@ data:
 
 ## Varför ser andra listor annorlunda ut?
 
-Muhammed sade inte vilka de nittionio är, så de lärda har fått leta själva. Den mest kända listan står i en version av hadithen där namnen räknas upp (Jāmiʿ at-Tirmidhī 3507). Hadithkännarna är överens om att uppräkningen är gjord av tidiga lärda och inte är Muhammeds ord, skriver Ibn Taymiyya.
+Muhammed sade inte vilka de nittionio är, så de lärda har fått leta själva. Den mest kända listan står i en version av hadithen där namnen räknas upp.[^6] Hadithkännarna är överens om att uppräkningen är gjord av tidiga lärda och inte är Muhammeds ord, skriver Ibn Taymiyya.
 
 Den listan har 69 namn gemensamt med Ibn ʿUthaymīns. Bland de övriga trettio finns *ar-Rashīd*, som i Koranen aldrig används om Gud, och *as-Sabūr*, som inte står där alls. *Al-Muʿizz* och *al-Mudhill* finns där bara som verb: "Du upphöjer den Du vill och Du förnedrar den Du vill" (3:26). *An-Nūr* står i uttrycket "himlarnas och jordens ljus" (24:35), och Ibn al-Qayyim räknade det som ett namn. Sammansatta namn som *Mālik al-mulk*, "all makts Herre" (3:26), nämner Ibn ʿUthaymīn vid sidan av de nittionio.
 
 ## Har Gud bara nittionio namn?
 
-Nej, säger de allra flesta lärda. I en bön som Muhammed lärde ut ber man vid varje namn som Gud har uppenbarat, lärt någon eller behållit för sig själv i det dolda (Musnad Ahmad 3712, äkta enligt Ibn ʿUthaymīn). Den som har lagt undan hundra silvermynt till allmosor kan ju äga fler, förklarade han. Ibn Hazm höll däremot fast vid att namnen är exakt nittionio.
+Nej, säger de allra flesta lärda. I en bön som Muhammed lärde ut ber man vid varje namn som Gud har uppenbarat, lärt någon eller behållit för sig själv i det dolda.[^7] Den som har lagt undan hundra silvermynt till allmosor kan ju äga fler, förklarade han. Ibn Hazm höll däremot fast vid att namnen är exakt nittionio.
 
 ## Vad betyder det att räkna namnen?
 
-Al-Bukhārī och andra lärda förstod det som att man lär sig dem utantill, för så står det i en annan version (Sahīh Muslim 2677). Ibn ʿUthaymīn tog med mer: att man också förstår namnen och dyrkar Gud så som de kräver.
+Al-Bukhārī och andra lärda förstod det som att man lär sig dem utantill, för så står det i en annan version.[^8] Ibn ʿUthaymīn tog med mer: att man också förstår namnen och dyrkar Gud så som de kräver.
 
 ## Hur använder man namnen när man ber?
 
@@ -268,3 +268,12 @@ Al-Bukhārī och andra lärda förstod det som att man lär sig dem utantill, f�
 Man väljer ett namn som passar bönen: "Du som ständigt förlåter, förlåt mig." När Abraham och Ismael byggde [Kaba](/svar/vad-ar-kaba/) bad de Gud ta emot arbetet och slutade med två av namnen: "Du är den som hör allt, vet allt" (2:127).
 
 Namnen gör inte Gud lik en människa. Det säger Koranen i en vers där två av dem står: "Ingenting är som Han – Han som hör allt, ser allt" (42:11).
+
+[^1]: Sahīh al-Bukhārī 2736.
+[^2]: Sahīh Muslim 2713.
+[^3]: Sahīh Muslim 772.
+[^4]: Sunan Abī Dāwūd 4955.
+[^5]: Sunan Abī Dāwūd 3451.
+[^6]: Jāmiʿ at-Tirmidhī 3507.
+[^7]: Musnad Ahmad 3712, äkta enligt Ibn ʿUthaymīn.
+[^8]: Sahīh Muslim 2677.

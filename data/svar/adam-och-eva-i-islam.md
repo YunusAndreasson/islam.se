@@ -21,7 +21,7 @@ faq:
   - q: "Vad hette Adams och Evas barn?"
     a: "Koranen berättar om två söner, av vilka den ene dödade den andre, men nämner inte deras namn (5:27–31). Hos korantolkarna heter de Hābīl och Qābīl, Bibelns Abel och Kain. En tredje son hette Shīth, Set i Bibeln."
   - q: "Hur gammal blev Adam?"
-    a: "Gud hade bestämt hans livstid till tusen år, men Adam skänkte en del av åren till sin ättling David, enligt en hadith som at-Tirmidhī bedömde som god (3368). I Bibeln blir Adam 930 år (Första Moseboken 5:5)."
+    a: "Gud hade bestämt hans livstid till tusen år, men Adam skänkte en del av åren till sin ättling David, enligt en hadith som at-Tirmidhī bedömde som god. I Bibeln blir Adam 930 år (Första Moseboken 5:5)."
 sources:
   - name: "Koranen 2:30–38"
     url: "https://quran.com/2/30-38?translations=48"
@@ -58,28 +58,28 @@ essays:
 
 ## Vad heter Eva i islam?
 
-Hon heter *Hawwāʾ* (حواء), som på svenska ofta stavas Hawwa eller Hawa. W låter som i engelskans *we*, och tonvikten ligger på slutet. Muhammeds kusin Ibn ʿAbbās förklarade namnet med att hon är mor till allt levande (an-Nawawī, *al-Minhāj* 10:59). Bibeln har nästan samma förklaring: Eva "blev moder till alla som lever" (Första Moseboken 3:20).
+Hon heter *Hawwāʾ* (حواء), som på svenska ofta stavas Hawwa eller Hawa. W låter som i engelskans *we*, och tonvikten ligger på slutet. Muhammeds kusin Ibn ʿAbbās förklarade namnet med att hon är mor till allt levande.[^1] Bibeln har nästan samma förklaring: Eva "blev moder till alla som lever" (Första Moseboken 3:20).
 
-Namnet finns i hadith, berättelserna om vad Muhammed sade och gjorde, men inte i Koranen. Där säger Gud till Adam "du och din hustru" (2:35). Den enda kvinna som Koranen nämner vid namn är [Maria](/svar/jesus-i-islam/). Bland araberna ansågs det finkänsligt att inte säga en kvinnas namn, skrev as-Suyūtī på 1400-talet (*al-Itqān* 3:159).
+Namnet finns i hadith, berättelserna om vad Muhammed sade och gjorde, men inte i Koranen. Där säger Gud till Adam "du och din hustru" (2:35). Den enda kvinna som Koranen nämner vid namn är [Maria](/svar/jesus-i-islam/). Bland araberna ansågs det finkänsligt att inte säga en kvinnas namn, skrev as-Suyūtī på 1400-talet.[^2]
 
 ## Var Adam den första människan och den förste profeten?
 
-Ja. Alla andra människor härstammar från honom och hans hustru (4:1). På domens dag ska människorna säga till honom: "Adam, du är människornas far. Gud skapade dig med sin hand" (Sahīh al-Bukhārī 3340).
+Ja. Alla andra människor härstammar från honom och hans hustru (4:1). På domens dag ska människorna säga till honom: "Adam, du är människornas far. Gud skapade dig med sin hand".[^3]
 
 Adam hade varken far eller mor, för Gud [formade honom av lera](/svar/hur-skapades-varlden-enligt-islam/) (38:71–72). Koranen liknar Jesus, som inte hade någon far, vid Adam. Båda blev till genom att Gud sade "Var!" (3:47 och 3:59). Av Adam skapade Gud sedan hans hustru (4:1).
 
-Gud lärde Adam "alla tings namn", och när änglarna inte kunde säga vad allt hette fick Adam göra det (2:31–33). En man frågade Muhammed om Adam var profet och fick svaret: "Ja, en som Gud talade till" (Ibn Hibbān, i Ibn Kathīr, *al-Bidāya wa-n-nihāya* 1:113).
+Gud lärde Adam "alla tings namn", och när änglarna inte kunde säga vad allt hette fick Adam göra det (2:31–33). En man frågade Muhammed om Adam var profet och fick svaret: "Ja, en som Gud talade till".[^4]
 
 ## Vad hände i lustgården?
 
-När Adam var skapad befallde Gud änglarna att falla ned inför honom, inte för att dyrka honom utan för att hedra honom (al-Qurtubī, *al-Jāmiʿ* 1:293). Änglarna lydde, men djävulen, Iblīs, vägrade av högmod (2:34). Adam och hans hustru fick bo i en lustgård, där de slapp hunger, törst och brännande sol (20:118–119). De fick äta av allt utom ett träd (2:35), och Gud varnade dem för djävulen (20:117).
+När Adam var skapad befallde Gud änglarna att falla ned inför honom, inte för att dyrka honom utan för att hedra honom.[^5] Änglarna lydde, men djävulen, Iblīs, vägrade av högmod (2:34). Adam och hans hustru fick bo i en lustgård, där de slapp hunger, törst och brännande sol (20:118–119). De fick äta av allt utom ett träd (2:35), och Gud varnade dem för djävulen (20:117).
 
 Djävulen viskade om "det eviga livets träd" (20:120) och svor på att han ville dem väl (7:21). Adam glömde varningen (20:115), och de åt båda två (20:121). Då märkte de att de var nakna och försökte skyla sig med blad. Gud frågade om han inte hade förbjudit dem trädet, och båda bad om förlåtelse:
 
 > De svarade: "Herre! Vi har gjort oss själva orätt. Om Du inte ger oss Din förlåtelse och förbarmar Dig över oss är vi helt visst [för alltid] förlorade."
 > — Koranen 7:23
 
-Gud förlät Adam och gav honom vägledning (20:122). Versen nämner bara Adam, men förlåtelsen gällde också hans hustru, förklarade den tidige korantolkaren al-Hasan al-Basrī (al-Qurtubī 1:325).
+Gud förlät Adam och gav honom vägledning (20:122). Versen nämner bara Adam, men förlåtelsen gällde också hans hustru, förklarade den tidige korantolkaren al-Hasan al-Basrī.[^6]
 
 De fick lämna lustgården för jorden, där människan ska leva, dö och en dag uppstå (7:24–25). Med sig fick de ett löfte från Gud: "de som följer Min vägledning skall inte känna fruktan och ingen sorg skall tynga dem" (2:38).
 
@@ -100,7 +100,7 @@ data:
   Efteråt: Förlåtelse, vägledning och ett liv på jorden (20:122, 7:24) | Möda, smärta och ett liv utanför trädgården, men också kläder från Gud (1 Mos 3:16–23)
 ```
 
-Något äpple nämns inte, varken i Koranen eller i Första Moseboken. Korantolkaren at-Tabarī skrev att ingen vet vilket träd det var, eftersom varken Koranen eller någon säker hadith säger det (Ibn Kathīr, *Tafsīr* 1:235).
+Något äpple nämns inte, varken i Koranen eller i Första Moseboken. Korantolkaren at-Tabarī skrev att ingen vet vilket träd det var, eftersom varken Koranen eller någon säker hadith säger det.[^7]
 
 ## Ärver människan Adams och Evas synd?
 
@@ -109,10 +109,22 @@ Nej. Många kristna kyrkor lär att alla föds med synd sedan Adam och Eva åt a
 > […] Det [onda] som en människa har gjort skall läggas henne ensam till last; och på ingen bärare av bördor skall läggas en annans börda. […]
 > — Koranen 6:164
 
-Att Adam fick lämna lustgården var inget straff, skrev al-Qurtubī på 1200-talet, för då hade Gud redan förlåtit honom. På jorden skulle Adams efterkommande födas och prövas (*al-Jāmiʿ* 1:321). Att människan skulle bo där hade Gud sagt till änglarna redan innan Adam fanns (2:30).
+Att Adam fick lämna lustgården var inget straff, skrev al-Qurtubī på 1200-talet, för då hade Gud redan förlåtit honom. På jorden skulle Adams efterkommande födas och prövas.[^8] Att människan skulle bo där hade Gud sagt till änglarna redan innan Adam fanns (2:30).
 
 ## Var Adam och Eva muslimer?
 
-Ja, i ordets grundbetydelse. *Muslim* betyder "den som underkastar sig Gud", och på arabiska kallar Koranen Abraham *muslim*, fast han levde långt före Muhammed (3:67). Enligt Ibn ʿAbbās följde människorna islam ända från Adam till Noas tid (Ibn Kathīr, *al-Bidāya wa-n-nihāya* 1:113). Lagarna har skilt sig åt mellan [profeterna](/svar/vilka-profeter-finns-i-islam/) (5:48), men "deras religion är en", sade Muhammed (Sahīh al-Bukhārī 3443).
+Ja, i ordets grundbetydelse. *Muslim* betyder "den som underkastar sig Gud", och på arabiska kallar Koranen Abraham *muslim*, fast han levde långt före Muhammed (3:67). Enligt Ibn ʿAbbās följde människorna islam ända från Adam till Noas tid.[^9] Lagarna har skilt sig åt mellan [profeterna](/svar/vilka-profeter-finns-i-islam/) (5:48), men "deras religion är en", sade Muhammed.[^10]
 
-Muslimernas hälsning är lika gammal som människan. När Gud hade skapat Adam sade han åt honom att gå och hälsa på några änglar och lyssna på svaret. "Frid över er", sade Adam. "Frid över dig och Guds nåd", svarade änglarna. Så skulle Adam och hans efterkommande hälsa på varandra (Sahīh al-Bukhārī 6227), och det gör muslimer än i dag med [salam aleikum](/svar/vad-svarar-man-pa-salam-aleikum/).
+Muslimernas hälsning är lika gammal som människan. När Gud hade skapat Adam sade han åt honom att gå och hälsa på några änglar och lyssna på svaret. "Frid över er", sade Adam. "Frid över dig och Guds nåd", svarade änglarna. Så skulle Adam och hans efterkommande hälsa på varandra,[^11] och det gör muslimer än i dag med [salam aleikum](/svar/vad-svarar-man-pa-salam-aleikum/).
+
+[^1]: an-Nawawī, *al-Minhāj* 10:59.
+[^2]: as-Suyūtī, *al-Itqān* 3:159.
+[^3]: Sahīh al-Bukhārī 3340.
+[^4]: Ibn Hibbān, i Ibn Kathīr, *al-Bidāya wa-n-nihāya* 1:113.
+[^5]: al-Qurtubī, *al-Jāmiʿ* 1:293.
+[^6]: al-Qurtubī, *al-Jāmiʿ* 1:325.
+[^7]: Ibn Kathīr, *Tafsīr* 1:235.
+[^8]: al-Qurtubī, *al-Jāmiʿ* 1:321.
+[^9]: Ibn Kathīr, *al-Bidāya wa-n-nihāya* 1:113.
+[^10]: Sahīh al-Bukhārī 3443.
+[^11]: Sahīh al-Bukhārī 6227.

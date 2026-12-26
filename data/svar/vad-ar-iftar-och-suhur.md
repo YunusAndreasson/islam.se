@@ -14,11 +14,11 @@ keywords:
   - "bjuden på iftar"
 faq:
   - q: "Måste man äta suhur?"
-    a: "Nej. De lärda är eniga om att suhur är rekommenderad och att den som hoppar över den inte begår någon synd (al-Majmūʿ 6:379). Lite mat eller bara vatten räknas också."
+    a: "Nej. De lärda är eniga om att suhur är rekommenderad och att den som hoppar över den inte begår någon synd. Lite mat eller bara vatten räknas också."
   - q: "Vad betyder imsak i en ramadankalender?"
-    a: "Imsak är när man slutar äta och dricka. En del kalendrar sätter tiden omkring tio minuter före fajr. Så tidigt behöver man inte sluta, utan man får äta ända till gryningen, svarar IslamQA (fråga 12602)."
+    a: "Imsak är när man slutar äta och dricka. En del kalendrar sätter tiden omkring tio minuter före fajr. Så tidigt behöver man inte sluta, utan man får äta ända till gryningen."
   - q: "Kan man bjuda muslimska kollegor på iftar?"
-    a: "Ja. Det är inget fel i att muslimer tar emot iftar av någon som inte är muslim, svarar IslamQA (fråga 221611). Maten ska vara halal, och dadlar och vatten passar bra att ställa fram till solnedgången."
+    a: "Ja. Det är inget fel i att muslimer tar emot iftar av någon som inte är muslim. Maten ska vara halal, och dadlar och vatten passar bra att ställa fram till solnedgången."
   - q: "När är första iftar 2027?"
     a: "Vid solnedgången måndagen den 8 februari, om ramadan börjar den dagen. Den första suhur äts samma dag före gryningen. Datumet kan flyttas en dag, och då ändras klockslagen med några minuter."
 sources:
@@ -65,7 +65,7 @@ Koranen anger båda gränserna i samma vers:
 > […] ni får äta och dricka till dess den vita strimman av gryningsljuset kan urskiljas mot nattens mörker. Återuppta då fastan och håll den tills natten faller på.
 > — Koranen 2:187
 
-Suhur slutar när tiden för gryningsbönen, *fajr*, börjar, långt före soluppgången. Iftar börjar vid solnedgången, samtidigt som bönen *maghrib*, även om det fortfarande är ljust. En gång när Muhammed fastade på en resa bad han en man att blanda till en dryck så snart solen hade gått ned. Mannen invände att det ännu var dag, men Muhammed stod på sig och drack. Fastan är bruten när man ser natten komma från öster, sade han (Sahīh al-Bukhārī 1955 och 1956).
+Suhur slutar när tiden för gryningsbönen, *fajr*, börjar, långt före soluppgången. Iftar börjar vid solnedgången, samtidigt som bönen *maghrib*, även om det fortfarande är ljust. En gång när Muhammed fastade på en resa bad han en man att blanda till en dryck så snart solen hade gått ned. Mannen invände att det ännu var dag, men Muhammed stod på sig och drack. Fastan är bruten när man ser natten komma från öster, sade han.[^1]
 
 På arabiska betyder *iftār* (إفطار) att bryta fastan. *Suhūr* (سحور) skrivs också suhoor och kallas även sahur och sehri.
 
@@ -88,9 +88,9 @@ Den första dagen varar fastan drygt nio timmar i Kiruna och drygt elva i Malmö
 
 ## Hur bryter man fastan, och vad säger man?
 
-Muhammed bröt fastan innan han bad, helst med färska dadlar. Fanns det inga tog han torkade, och annars några klunkar vatten (Sunan Abī Dāwūd 2356). Han ville inte att man skulle dröja: "Det går människorna väl så länge de skyndar sig att bryta fastan" (Sahīh al-Bukhārī 1957).
+Muhammed bröt fastan innan han bad, helst med färska dadlar. Fanns det inga tog han torkade, och annars några klunkar vatten.[^2] Han ville inte att man skulle dröja: "Det går människorna väl så länge de skyndar sig att bryta fastan".[^3]
 
-När han hade brutit fastan sade han (Sunan Abī Dāwūd 2357):
+När han hade brutit fastan sade han:[^4]
 
 ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ  
 *dhahaba z-zamaʾu wa-btallati l-ʿurūqu wa-thabata l-ajru in shāʾa llāh*  
@@ -102,14 +102,22 @@ Hadithkännaren ad-Dāraqutnī bedömde berättarkedjan som god. En annan vanlig
 
 Efter dadlarna kommer ofta en soppa. I Marocko är det *harira*, en tomatsoppa med linser, kikärter och kött. I Turkiet köar folk vid bagerierna för *ramazan pidesi*, ett runt och mjukt bröd. Somaliska familjer friterar *sambuus*, trekantiga knyten med köttfärs. I Egypten, Syrien och grannländerna är den fyllda pannkakan *qatayef* en omtyckt efterrätt.
 
-"Ät suhur, för i suhur finns välsignelse", sade Muhammed (Sahīh al-Bukhārī 1923). Själv åt han så sent att man hann läsa ungefär femtio koranverser mellan måltiden och böneutropet (Sahīh al-Bukhārī 1921).
+"Ät suhur, för i suhur finns välsignelse", sade Muhammed.[^5] Själv åt han så sent att man hann läsa ungefär femtio koranverser mellan måltiden och böneutropet.[^6]
 
 Svenska institutet ger ägg, bönor, yoghurt, nötter och havre som exempel på vad man äter till suhur. Fiberrik mat, som gröt och fullkornsbröd, mättar och gör att blodsockret stiger långsammare, skriver 1177 i sina allmänna matråd. Vad som gäller vid diabetes står i fördjupningen om [ramadan](/fordjupning/ramadan/).
 
 ## Vad ska man tänka på som gäst på iftar?
 
-Att bjuda på iftar är en god gärning. "Den som ger en fastande mat att bryta fastan med får lika stor lön som den fastande, utan att dennes lön minskar", sade Muhammed (Sunan at-Tirmidhī 807).
+Att bjuda på iftar är en god gärning. "Den som ger en fastande mat att bryta fastan med får lika stor lön som den fastande, utan att dennes lön minskar", sade Muhammed.[^7]
 
 Gästen behöver varken vara muslim eller ha fastat men bör vara på plats när solen går ned, för då börjar alla äta. Tio till femton minuter före är lagom, skriver tidningen The National i Förenade Arabemiraten. Efter dadlarna går många undan och ber en kort bön medan gästen sitter kvar. Sedan äter man tillsammans.
 
 Dadlar, choklad eller en efterrätt är en vänlig gest men inget krav. Alkohol tar man inte med. Kött ska vara [halal](/svar/vad-betyder-halal/), och godis kan innehålla [gelatin](/svar/ar-gelatin-haram/) från gris.
+
+[^1]: Sahīh al-Bukhārī 1955 och 1956.
+[^2]: Sunan Abī Dāwūd 2356.
+[^3]: Sahīh al-Bukhārī 1957.
+[^4]: Sunan Abī Dāwūd 2357.
+[^5]: Sahīh al-Bukhārī 1923.
+[^6]: Sahīh al-Bukhārī 1921.
+[^7]: Sunan at-Tirmidhī 807.

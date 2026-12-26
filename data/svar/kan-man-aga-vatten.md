@@ -65,23 +65,23 @@ När det regnade på lavafältet ovanför Medina rann vattnet ned i kanaler till
 
 "Är det för att han är din kusin?" frågade grannen argt.
 
-Muhammed bytte färg i ansiktet. Så dömde han en gång till: "Vattna, Zubayr, och håll kvar vattnet tills det når upp till vallarna." Det blev ungefär ankelhögt (Sahīh al-Bukhārī 2359–2362).
+Muhammed bytte färg i ansiktet. Så dömde han en gång till: "Vattna, Zubayr, och håll kvar vattnet tills det når upp till vallarna." Det blev ungefär ankelhögt.[^1]
 
-I en annan version förklaras skillnaden. Det första var ett förslag som gav båda utrymme. När grannen inte ville ha det fick al-Zubayr hela den rätt som han hade från början (Sahīh al-Bukhārī 2708). Den som bor högst upp får alltså vattna först, men när vattnet når anklarna ska det vidare.
+I en annan version förklaras skillnaden. Det första var ett förslag som gav båda utrymme. När grannen inte ville ha det fick al-Zubayr hela den rätt som han hade från början.[^2] Den som bor högst upp får alltså vattna först, men när vattnet når anklarna ska det vidare.
 
 ![En oas i genomskärning. En bäck rinner nedför svarta lavastenar till en övre odling, där vattnet står lågt kring tre palmer. Genom en öppen lucka rinner det vidare till en lägre odling, där det nyss har börjat breda ut sig.](../../apps/web/src/assets/images/egna/bevattning.webp "Den övre odlingen vattnas först. När vattnet når anklarna öppnas luckan mot grannen.")
 
 ## Får man neka någon vatten?
 
-"Muslimerna är delägare i tre saker: bete, vatten och eld", sade Muhammed (Sunan Abī Dāwūd 3477). Han berättade också om en man som har vatten över vid vägen men inte låter en resande få något. På domedagen säger Gud till honom: "I dag håller jag inne min nåd från dig, så som du höll inne överskottet av något som dina händer inte hade gjort" (Sahīh al-Bukhārī 2358 och 2369).
+"Muslimerna är delägare i tre saker: bete, vatten och eld", sade Muhammed.[^3] Han berättade också om en man som har vatten över vid vägen men inte låter en resande få något. På domedagen säger Gud till honom: "I dag håller jag inne min nåd från dig, så som du höll inne överskottet av något som dina händer inte hade gjort."[^4]
 
-När Muhammed kom till Medina fanns det sött vatten bara i brunnen Rūma, och den som ville dricka fick betala. Han frågade vem som ville köpa den och låta sin hink vara en bland alla andras. ʿUthmān, som senare blev kalif, köpte brunnen och lät rika, fattiga och resande dricka gratis (Sunan al-Tirmidhī 3699 och 3703).
+När Muhammed kom till Medina fanns det sött vatten bara i brunnen Rūma, och den som ville dricka fick betala. Han frågade vem som ville köpa den och låta sin hink vara en bland alla andras. ʿUthmān, som senare blev kalif, köpte brunnen och lät rika, fattiga och resande dricka gratis.[^5]
 
 Många år senare omringade upprorsmän hans hus och lät honom inte dricka av den. Han fick påminna dem om vem som hade köpt brunnen.
 
 ## Vem äger en flod, en brunn och en kanna?
 
-*Al-Hidāya*, en hanafitisk lagbok från 1100-talet, delar in vattnet i fyra slag (4:387–388). Havet är till för alla, som solen och luften. Ur de stora floderna får vem som helst dricka och leda vatten till sin åker, om det inte skadar andra. Den som har fyllt en kanna äger det som är i den. Han får också sälja det, och om det är de lärda eniga (*al-Mughnī* 4:62).
+*Al-Hidāya*, en hanafitisk lagbok från 1100-talet, delar in vattnet i fyra slag.[^6] Havet är till för alla, som solen och luften. Ur de stora floderna får vem som helst dricka och leda vatten till sin åker, om det inte skadar andra. Den som har fyllt en kanna äger det som är i den. Han får också sälja det, och om det är de lärda eniga.[^7]
 
 Svårast är vattnet i en brunn på egen mark, för det fylls på av sig självt.
 
@@ -96,19 +96,29 @@ data:
   Hanbali: Äger inte vattnet men går före andra | Överskottet ska lämnas gratis till människor och djur som behöver dricka
 ```
 
-Vägrar brunnsägaren att släppa fram någon som håller på att törsta ihjäl, får den törstige enligt *al-Hidāya* kämpa mot honom med vapen. Boken nämner också åsikten att en käpp är bättre. Gäller det vatten i en kanna, som någon faktiskt äger, får han försöka ta det men inte med vapen.
+Den som håller på att törsta ihjäl har rätt till vattnet även om brunnsägaren vägrar, enligt *al-Hidāya*.
 
 ## Kan man sälja en halvtimme vatten?
 
 Så långt de fyra rättsskolorna. I Oman, där nästan hälften av invånarna är ibaditer och inte följer någon av dem, rinner vattnet till många byar genom en *falaj*, en kanal från källor eller grundvatten i bergen. I byn Al Farfarah har ett femtiotal ägare var sin tid i veckan, från en halvtimme upp till femton timmar. En dag i veckan är vattnet till salu. Då hålls det auktion framför moskén, och en halvtimme kostar i snitt omkring fem dollar, enligt ett reportage i tidskriften Yale Environment 360 från 2015.
 
-Ahmad ibn Hanbal i Bagdad fick en fråga om något liknande på 800-talet. Några bönder delade en bäck och hade var sin dag. Fick den som inte behövde sin dag hyra ut den? "Jag vet inte", svarade han. "Profeten förbjöd försäljning av vatten." Men de kallar det uthyrning, invände någon. "Det har de hittat på för att det ska se bra ut", sade Ahmad. "Vad är det annat än en försäljning?" (*al-Mughnī* 4:61).
+Ahmad ibn Hanbal i Bagdad fick en fråga om något liknande på 800-talet. Några bönder delade en bäck och hade var sin dag. Fick den som inte behövde sin dag hyra ut den? "Jag vet inte", svarade han. "Profeten förbjöd försäljning av vatten." Men de kallar det uthyrning, invände någon. "Det har de hittat på för att det ska se bra ut", sade Ahmad. "Vad är det annat än en försäljning?"[^8]
 
 I Valencia i Spanien finns en domstol som bara dömer om bevattning. Bönderna väljer själva domarna, och varje torsdag klockan tolv möts de vid katedralens port. När kung Jakob I hade erövrat staden från muslimerna på 1230-talet lät han invånarna ta vatten så som det var "fastställt och brukligt på saracenernas tid".
 
 ## Vad gäller för dammar och vatten på flaska?
 
-Företaget som fyller en flaska äger vattnet i den och får sälja det, svarar IslamQA. Källan och floden blir inte företagets för det. Får en stat dämma en flod som rinner vidare till ett annat land? Något beslut om det från de stora fiqhråden har islam.se inte hittat.
+Företaget som fyller en flaska äger vattnet i den och får sälja det.[^9] Källan och floden blir inte företagets för det. Får en stat dämma en flod som rinner vidare till ett annat land? Något beslut om det från de stora fiqhråden har islam.se inte hittat.
 
 > Säg: "Vad tror ni? Om allt ert vatten skulle försvinna i jordens djup, vem skulle då kunna ge er vatten ur rena och klara källor?"
 > — Koranen 67:30
+
+[^1]: Sahīh al-Bukhārī 2359–2362.
+[^2]: Sahīh al-Bukhārī 2708.
+[^3]: Sunan Abī Dāwūd 3477.
+[^4]: Sahīh al-Bukhārī 2358 och 2369.
+[^5]: Sunan al-Tirmidhī 3699 och 3703.
+[^6]: al-Marghīnānī, *al-Hidāya* 4:387–388.
+[^7]: Ibn Qudāma, *al-Mughnī* 4:62.
+[^8]: Ibn Qudāma, *al-Mughnī* 4:61.
+[^9]: IslamQA, [fråga 102609](https://islamqa.info/en/answers/102609).

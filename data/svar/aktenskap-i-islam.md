@@ -68,19 +68,19 @@ Avtalet gör det tillåtet för paret att leva ihop och ger dem rättigheter och
 
 ## Är det obligatoriskt att gifta sig i islam?
 
-För de flesta är det en stark rekommendation. "Och välj hustru eller man bland dem av er som är ensamstående", säger Koranen (24:32). Ibn Qudāma skriver att det blir en plikt för den som annars riskerar att bryta mot förbudet mot sex utanför äktenskapet (*al-Mughnī* 7:4). Den som inte kan försörja en familj får däremot rådet att vänta.
+För de flesta är det en stark rekommendation. "Och välj hustru eller man bland dem av er som är ensamstående", säger Koranen (24:32). Ibn Qudāma skriver att det blir en plikt för den som annars riskerar att bryta mot förbudet mot sex utanför äktenskapet.[^1] Den som inte kan försörja en familj får däremot rådet att vänta.
 
-Att leva ensam för Guds skull är inget ideal. Tre män bestämde sig en gång för att be hela nätterna, fasta varje dag och aldrig gifta sig. När Muhammed fick höra det svarade han: "…jag ber och jag sover, jag fastar och jag bryter fastan, och jag gifter mig med kvinnor. Den som vänder sig bort från min *sunna* hör inte till mig" (Sahīh al-Bukhārī 5063). Med *sunna* menas hans sätt att leva.
+Att leva ensam för Guds skull är inget ideal. Tre män bestämde sig en gång för att be hela nätterna, fasta varje dag och aldrig gifta sig. När Muhammed fick höra det svarade han: "…jag ber och jag sover, jag fastar och jag bryter fastan, och jag gifter mig med kvinnor. Den som vänder sig bort från min *sunna* hör inte till mig".[^2] Med *sunna* menas hans sätt att leva.
 
 ## Vad krävs för ett giltigt äktenskap (nikah)?
 
 Äktenskapet ingås genom att den ena parten föreslår det och den andra säger ja. De flesta lärda kräver att två vittnen är med, medan malikiterna i första hand kräver att äktenskapet blir allmänt känt. Tre av de fyra rättsskolorna kräver också att bruden företräds av en målsman, *walī*, oftast hennes far. Hanafiterna låter en vuxen kvinna ingå avtalet själv.
 
-Mannen ska ge bruden en brudgåva, *mahr*. Den kan vara liten. En fattig man som ville gifta sig fick rådet att leta efter något att ge kvinnan, om så bara en järnring. Han hittade ingen. Då fick han gifta sig med henne mot att han lärde henne det han kunde av Koranen (Sahīh al-Bukhārī 5087).
+Mannen ska ge bruden en brudgåva, *mahr*. Den kan vara liten. En fattig man som ville gifta sig fick rådet att leta efter något att ge kvinnan, om så bara en järnring. Han hittade ingen. Då fick han gifta sig med henne mot att han lärde henne det han kunde av Koranen.[^3]
 
-Folk ska få veta att paret har gift sig, och därför spelar man på [ramtrumman *daff*](/svar/ar-musik-haram/) på bröllopet. "Det som skiljer det förbjudna från det tillåtna är daffen och rösten", sade Muhammed (Jāmiʿ at-Tirmidhī 1088).
+Folk ska få veta att paret har gift sig, och därför spelar man på [ramtrumman *daff*](/svar/ar-musik-haram/) på bröllopet. "Det som skiljer det förbjudna från det tillåtna är daffen och rösten", sade Muhammed.[^4]
 
-Ingen ska giftas bort mot sin vilja. Khansāʾ bint Khidām, som hade varit gift förut, blev bortgift av sin far med en man som hon inte ville ha. Hon gick till Muhammed, och han upphävde äktenskapet (Sahīh al-Bukhārī 5138). Om dottern aldrig hade varit gift ansåg däremot många äldre lärda att fadern fick gifta bort henne utan hennes ja, även om hon var vuxen. Hanafiterna höll inte med. Det gjorde inte heller Ibn Taymiyya, som påpekade att Muhammed hade sagt att också hon ska tillfrågas (*Majmūʿ al-fatāwā* 32:22–25).
+Ingen ska giftas bort mot sin vilja. Khansāʾ bint Khidām, som hade varit gift förut, blev bortgift av sin far med en man som hon inte ville ha. Hon gick till Muhammed, och han upphävde äktenskapet.[^5] Han sade att också en dotter som aldrig har varit gift ska tillfrågas. Många äldre lärda lät ändå fadern bestämma, men hanafiterna och Ibn Taymiyya krävde hennes ja.[^6] I Sverige är det ett brott att tvinga någon att gifta sig, även när vigseln bara är religiös.
 
 ## Gäller ett nikah enligt svensk lag?
 
@@ -95,10 +95,20 @@ Koranen talar om ro, kärlek och ömhet:
 > Och till Hans under hör att Han har skapat hustrur åt er av er egen art, så att ni kan finna ro hos dem, och Han har låtit kärlek och ömhet uppstå mellan er. I detta ligger helt visst budskap till människor som tänker.
 > — Koranen 30:21
 
-Äktenskapet ger också sexualiteten en plats: "Den av er unga män som har möjlighet bör gifta sig, ty det hjälper honom att sänka blicken och bevara sin kyskhet" (Sahīh al-Bukhārī 5066). Dessutom gifter man sig för att få barn och uppfostra dem tillsammans.
+Äktenskapet ger också sexualiteten en plats: "Den av er unga män som har möjlighet bör gifta sig, ty det hjälper honom att sänka blicken och bevara sin kyskhet".[^7] Dessutom gifter man sig för att få barn och uppfostra dem tillsammans.
 
 ## Vilka får en muslim gifta sig med?
 
-En muslimsk man får gifta sig med en muslimsk kvinna och enligt Koranen 5:5 också med en ärbar judisk eller [kristen kvinna](/svar/far-muslimer-gifta-sig-med-kristna/). En muslimsk kvinna får enligt klassisk rättslära bara gifta sig med en muslim. Koranen förbjuder äktenskap med män som dyrkar avgudar och säger att de "inbjuder till Elden" (2:221). Den hanafitiske rättslärde al-Kāsānī skrev att samma skäl gäller kristna och judiska män, eftersom en man vill vinna sin hustru för sin egen religion (*Badāʾiʿ as-sanāʾiʿ* 2:271–272).
+En muslimsk man får gifta sig med en muslimsk kvinna och enligt Koranen 5:5 också med en ärbar judisk eller [kristen kvinna](/svar/far-muslimer-gifta-sig-med-kristna/). En muslimsk kvinna får enligt klassisk rättslära bara gifta sig med en muslim. Koranen förbjuder äktenskap med män som dyrkar avgudar (2:221). Den hanafitiske rättslärde al-Kāsānī skrev att detsamma gäller kristna och judiska män, eftersom en man vill vinna sin hustru för sin egen religion.[^8]
 
-Muhammed sade att män brukar välja hustru efter fyra saker: förmögenhet, släkt, skönhet och tro. Han rådde männen att välja en kvinna för hennes tro (Sahīh al-Bukhārī 5090).
+Muhammed sade att män brukar välja hustru efter fyra saker: förmögenhet, släkt, skönhet och tro. Han rådde männen att välja en kvinna för hennes tro.[^9]
+
+[^1]: Ibn Qudāma, *al-Mughnī* 7:4.
+[^2]: Sahīh al-Bukhārī 5063.
+[^3]: Sahīh al-Bukhārī 5087.
+[^4]: Jāmiʿ at-Tirmidhī 1088.
+[^5]: Sahīh al-Bukhārī 5138.
+[^6]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 32:22–25.
+[^7]: Sahīh al-Bukhārī 5066.
+[^8]: al-Kāsānī, *Badāʾiʿ as-sanāʾiʿ* 2:271–272.
+[^9]: Sahīh al-Bukhārī 5090.

@@ -22,7 +22,7 @@ faq:
   - q: "Kan man avbilda Gud i islam?"
     a: "Nej. Ingen vet hur Gud ser ut, och inget som är skapat liknar honom. Därför finns det inga bilder eller statyer av Gud i islam."
   - q: "Vad är Guds 99 namn?"
-    a: "Det är namn som beskriver hur Gud är, till exempel den Nåderike och den Barmhärtige. Att de är nittionio står i en hadith (Sahīh al-Bukhārī 2736)."
+    a: "Det är namn som beskriver hur Gud är, till exempel den Nåderike och den Barmhärtige. Att de är nittionio står i en hadith."
 sources:
   - name: "Koranen 2:255"
     url: "https://quran.com/2/255?translations=48"
@@ -92,7 +92,7 @@ Den mest kända versen om Gud är tronversen, *Āyat al-Kursī*, som många musl
 > GUD – det finns ingen gud utom Han, den Levande, skapelsens evige Vidmakthållare. Slummer överraskar Honom inte och inte heller sömn. [...] Hans allmakts tron omsluter himlarna och jorden. Att värna och bevara dem är för Honom ingen börda. Han är den Höge, den Härlige.
 > — Koranen 2:255
 
-En gång när några krigsfångar just hade kommit till Medina jämförde Muhammed Guds barmhärtighet med en mors. En av fångarna var en kvinna som letade efter sitt barn. Varje spädbarn hon hittade tryckte hon intill sig och gav bröstet. Skulle hon kunna kasta sitt eget barn i elden? frågade Muhammed. Nej, sade de som var med. Gud är barmhärtigare mot sina tjänare än hon är mot sitt barn, svarade han då (Sahīh al-Bukhārī 5999).
+Muhammed jämförde en gång Guds barmhärtighet med en mors. Han såg en kvinna som letade efter sitt barn. Varje spädbarn hon hittade tryckte hon intill sig och gav bröstet. Skulle hon kunna kasta sitt eget barn i elden? frågade Muhammed. Nej, sade de som var med. Gud är barmhärtigare mot sina tjänare än hon är mot sitt barn, svarade han då.[^1]
 
 Muslimer lär sig Guds namn för att veta vem de ber till. Ibn Taymiyya skriver:
 
@@ -109,13 +109,13 @@ Därför finns det inga bilder eller statyer av Gud, och moskéer är smyckade m
 
 Att dyrka något vid sidan av Gud kallas *shirk* och är den allvarligaste synden. Ahmad ibn Fadlan såg det på nära håll. Han var sändebud för kalifen i Bagdad och mötte år 922 vid Volga handelsmän som han kallar *rūs* och som i allmänhet anses ha varit nordbor. När en av dem hade kommit i land gick han till en hög trästolpe med ett ansikte som en människas, föll ned inför den och sade:
 
-> Herre, jag har kommit från ett avlägset land med så och så många trälinnor och så och så många sobelskinn. [...] Jag har med mig den här gåvan till dig, och jag önskar att du sänder mig en köpman med gott om dinarer och dirhemer, som köper allt jag vill sälja utan att pruta.
+> Herre, jag har kommit från ett avlägset land [...]. Jag har med mig den här gåvan till dig, och jag önskar att du sänder mig en köpman med gott om dinarer och dirhemer, som köper allt jag vill sälja utan att pruta.
 
 Gick handeln bra slaktade han boskap och lade köttet framför stolpen. Om natten åt hundarna upp det, och då sade han att hans herre hade tagit emot gåvan.
 
 ## Hur nära är Gud människan?
 
-På en resa prisade Muhammeds följeslagare Gud med höga rop varje gång de kom till en dal. Muhammed bad dem dämpa sig. Den de ropade på var varken döv eller frånvarande utan hörde dem och var nära, sade han (Sahīh al-Bukhārī 2992). Koranen uttrycker det så här:
+På en resa prisade Muhammeds följeslagare Gud med höga rop varje gång de kom till en dal. Muhammed bad dem dämpa sig. Den de ropade på var varken döv eller frånvarande utan hörde dem och var nära, sade han.[^2] Koranen uttrycker det så här:
 
 > Vi har skapat människan och Vi vet vad hennes själ viskar till henne; ja, Vi är närmare henne än hennes egen halspulsåder.
 > — Koranen 50:16
@@ -123,3 +123,6 @@ På en resa prisade Muhammeds följeslagare Gud med höga rop varje gång de kom
 Många lärda förklarar att Gud är nära genom att han vet allt om människan. Ibn Kathir menar att "Vi" i just den här versen står för änglarna, som finns hos varje människa på Guds uppdrag. Gud själv är upphöjd över sin skapelse och finns inte inuti den.
 
 Muslimer vänder sig direkt till honom när de ber, utan präst eller helgon emellan. De hoppas på hans barmhärtighet och fruktar hans dom. En personlig bön, *duʿā*, kan man be när som helst, och det räcker att viska den.
+
+[^1]: Sahīh al-Bukhārī 5999.
+[^2]: Sahīh al-Bukhārī 2992.

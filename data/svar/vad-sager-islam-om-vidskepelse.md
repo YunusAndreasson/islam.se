@@ -15,7 +15,7 @@ keywords:
   - "magi islam"
 faq:
   - q: "Är det onda ögat verkligt enligt islam?"
-    a: "Ja. Muhammed sade att 'det onda ögat är verkligt' (al-Bukhārī 5740, Muslim 2188). En människa kan med sin avund eller beundran skada det hon ser på, men bara om Gud låter det ske."
+    a: "Ja. Muhammed sade att 'det onda ögat är verkligt'. En människa kan med sin avund eller beundran skada det hon ser på, men bara om Gud låter det ske."
   - q: "Är det shirk att bära en amulett med koranverser?"
     a: "Redan Muhammeds följeslagare var oeniga om det. Ibn Bāz och Saudiarabiens permanenta fatwakommitté avråder från dem, eftersom Muhammed förbjöd amuletter utan att nämna något undantag. Amuletter som innehåller annat än Koranen är förbjudna enligt alla lärda."
   - q: "Vad är skillnaden mellan ruqya och en amulett?"
@@ -85,31 +85,31 @@ essays:
 
 ## Vad räknas som vidskepelse i islam?
 
-Före islam brukade araberna skrämma upp fåglar eller gaseller när de skulle ut på en resa. Flydde djuren åt höger reste man, och flydde de åt vänster stannade man hemma. Det arabiska ordet för att tro på onda omen, *tiyara*, kommer av ordet för fågel. "*Tiyara* är *shirk*", sade Muhammed (at-Tirmidhī 1614; Abū Dāwūd 3910). Detsamma gäller om man undviker talet 13 eller vänder om för en svart katt.
+Före islam brukade araberna skrämma upp fåglar eller gaseller när de skulle ut på en resa. Flydde djuren åt höger reste man, och flydde de åt vänster stannade man hemma. Det arabiska ordet för att tro på onda omen, *tiyara*, kommer av ordet för fågel. "*Tiyara* är *shirk*", sade Muhammed.[^1] Detsamma gäller om man undviker talet 13 eller vänder om för en svart katt.
 
-En man berättade för Muhammed att en del i hans folk trodde på sådana tecken. Oron kommer av sig själv, svarade Muhammed, men man ska inte låta den hindra en från det man har tänkt göra (Sahīh Muslim 537). Man rår inte för känslan, skriver an-Nawawi i sin kommentar. Det man klandras för är att handla efter den.
+En man berättade för Muhammed att en del i hans folk trodde på sådana tecken. Oron kommer av sig själv, svarade Muhammed, men man ska inte låta den hindra en från det man har tänkt göra.[^2] Man rår inte för känslan, skriver an-Nawawi i sin kommentar. Det man klandras för är att handla efter den.
 
-Muhammed tyckte däremot om goda förebud, till exempel att höra ett uppmuntrande ord: "Ingen smitta [av sig själv] och inget omen (*tiyara*), men jag tycker om det goda ordet (*al-faʾl*)" (Sahīh al-Bukhārī 5776; Sahīh Muslim 2224). Orden om smitta betyder enligt de flesta lärda att en sjukdom inte sprids av egen kraft utan för att Gud låter det ske. Muhammed sade också att sjuka kameler ska hållas borta från friska.
+Muhammed tyckte däremot om goda förebud, till exempel att höra ett uppmuntrande ord: "Ingen smitta [av sig själv] och inget omen (*tiyara*), men jag tycker om det goda ordet (*al-faʾl*)".[^3] Orden om smitta betyder enligt de flesta lärda att en sjukdom inte sprids av egen kraft utan för att Gud låter det ske. Muhammed sade också att sjuka kameler ska hållas borta från friska.
 
 ## Är det tillåtet att bära amuletter (*tamāʾim*)?
 
-Tio män kom en gång till Muhammed för att svära honom trohet. Nio av dem fick göra det men inte den tionde, eftersom han bar en amulett. När mannen hade skurit av den fick också han svära trohet. "Den som bär en amulett har begått *shirk*", sade Muhammed (Musnad Ahmad 17422).
+Tio män kom en gång till Muhammed för att svära honom trohet. Nio av dem fick göra det men inte den tionde, eftersom han bar en amulett. När mannen hade skurit av den fick också han svära trohet. "Den som bär en amulett har begått *shirk*", sade Muhammed.[^4]
 
-Följeslagaren Ibn Masʿud upptäckte att hans hustru bar en tråd som skulle bota en hudsjukdom. Han skar av den och citerade Muhammed: "Besvärjelser, amuletter och kärleksamuletter (*ruqā*, *tamāʾim* och *tiwala*) är *shirk*" (Abū Dāwūd 3883; Ibn Mājah 3530). Med besvärjelser menas där formler som ingen förstår eller som vänder sig till någon annan än Gud.
+Följeslagaren Ibn Masʿud upptäckte att hans hustru bar en tråd som skulle bota en hudsjukdom. Han skar av den och citerade Muhammed: "Besvärjelser, amuletter och kärleksamuletter (*ruqā*, *tamāʾim* och *tiwala*) är *shirk*".[^5] Med besvärjelser menas där formler som ingen förstår eller som vänder sig till någon annan än Gud.
 
 Redan följeslagarna var oeniga om amuletter som bara innehåller koranverser. ʿAbdullah ibn ʿAmr hängde en skriven bön om halsen på sina minsta barn, som ännu inte kunde lära sig den utantill. Ibn Masʿud och flera andra sade nej till alla amuletter. Det gör också Ibn Bāz och Saudiarabiens permanenta fatwakommitté. De påpekar att Muhammed inte nämnde något undantag. Den som bär koranverser kan dessutom lätt börja bära andra amuletter.
 
 ## Är det onda ögat verkligt?
 
-"Det onda ögat är verkligt (*al-ʿaynu haqq*)", sade Muhammed (Sahīh al-Bukhārī 5740; Sahīh Muslim 2188). Med det menas att en människa kan skada någon genom att se på honom med avund eller med stark beundran.
+"Det onda ögat är verkligt (*al-ʿaynu haqq*)", sade Muhammed.[^6] Med det menas att en människa kan skada någon genom att se på honom med avund eller med stark beundran.
 
-Den mest kända berättelsen handlar om två av Muhammeds följeslagare. ʿAmir såg Sahl bada och utbrast att han aldrig hade sett så vacker hud. Strax därefter föll Sahl ihop och kunde inte lyfta huvudet. Muhammed blev arg på ʿAmir och frågade varför han inte hade bett Gud välsigna sin vän. Sedan fick ʿAmir tvätta ansikte, armar, knän och fötter över ett kärl. När vattnet hälldes över Sahl blev han frisk (*al-Muwattaʾ*; Musnad Ahmad 15980). Ibn al-Qayyim skriver att det onda ögat börjar med beundran, att det kan verka utan att man vill det och att man till och med kan råka skada sig själv.
+Den mest kända berättelsen handlar om två av Muhammeds följeslagare. ʿAmir såg Sahl bada och utbrast att han aldrig hade sett så vacker hud. Strax därefter föll Sahl ihop och kunde inte lyfta huvudet. Muhammed blev arg på ʿAmir och frågade varför han inte hade bett Gud välsigna sin vän. Sedan fick ʿAmir tvätta ansikte, armar, knän och fötter över ett kärl. När vattnet hälldes över Sahl blev han frisk.[^7] Ibn al-Qayyim skriver att det onda ögat börjar med beundran, att det kan verka utan att man vill det och att man till och med kan råka skada sig själv.
 
 Tron på det onda ögat är äldre än islam och fanns både hos grekerna och hos romarna. Många hänger fortfarande upp ett öga av blått glas, en nazar, eller en så kallad Fatimas hand som skydd. Sådana föremål räknas också som amuletter.
 
 ## Hur skyddar man sig mot det onda ögat enligt sunna?
 
-När Muhammed hade lagt sig för natten höll han ihop händerna, blåste i dem, läste Koranens tre sista suror och strök händerna över kroppen (Sahīh al-Bukhārī 5017). Den näst sista av dem lyder:
+När Muhammed hade lagt sig för natten höll han ihop händerna, blåste i dem, läste Koranens tre sista suror och strök händerna över kroppen.[^8] Den näst sista av dem lyder:
 
 > Säg: "Jag söker skydd hos gryningens Herre,  
 > mot det onda i det som Han har skapat,  
@@ -118,9 +118,9 @@ När Muhammed hade lagt sig för natten höll han ihop händerna, blåste i dem,
 > och mot det onda i avunden från den som avundas."  
 > — Koranen 113:1–5
 
-För sina dottersöner al-Hasan och al-Husayn bad han om skydd i "Guds fullkomliga ord, mot varje djävul och varje skadedjur och mot varje ont öga", och han berättade att Abraham hade läst samma bön över sina söner (Sahīh al-Bukhārī 3371). Att läsa Koranen eller en bön över någon som är sjuk kallas *ruqya*. Det är tillåtet så länge man bara vänder sig till Gud (Sahīh Muslim 2200).
+För sina dottersöner al-Hasan och al-Husayn bad han om skydd i "Guds fullkomliga ord, mot varje djävul och varje skadedjur och mot varje ont öga", och han berättade att Abraham hade läst samma bön över sina söner.[^9] Att läsa Koranen eller en bön över någon som är sjuk kallas *ruqya*. Det är tillåtet så länge man bara vänder sig till Gud.[^10]
 
-När man beundrar något ber man Gud att välsigna det, som ʿAmir borde ha gjort. Enligt Ibn al-Qayyim skyddar det också att säga [mashallah](/svar/vad-betyder-mashallah/). Om någon ändå drabbas, och man vet vems blick det var, kan den som tittade tvätta sig som ʿAmir gjorde. Den som blir ombedd får inte säga nej, sade Muhammed (Sahīh Muslim 2188).
+När man beundrar något ber man Gud att välsigna det, som ʿAmir borde ha gjort. Enligt Ibn al-Qayyim skyddar det också att säga [mashallah](/svar/vad-betyder-mashallah/). Om någon ändå drabbas, och man vet vems blick det var, kan den som tittade tvätta sig som ʿAmir gjorde. Den som blir ombedd får inte säga nej, sade Muhammed.[^11]
 
 ## Varför är vidskepelse och amuletter *shirk*?
 
@@ -132,3 +132,15 @@ Koranen säger till Muhammed:
 De lärda skiljer mellan två fall. Tror man att amuletten själv har kraft att skydda är det *shirk* i egentlig mening, och då har man lämnat islam. Tror man att skyddet kommer från Gud, fast genom amuletten, är det en mindre form av *shirk*. Man är då fortfarande muslim men begår en allvarlig synd, eftersom man tillskriver föremålet en verkan som Gud inte har gett det.
 
 Att ta medicin är inte vidskepelse. Den har en verkan som går att pröva, och Muhammed uppmanade själv sjuka att söka bot. En muslim får alltså ta hjälp av det som verkar men litar ytterst på Gud. Den tilliten heter *tawakkul*.
+
+[^1]: at-Tirmidhī 1614; Abū Dāwūd 3910.
+[^2]: Sahīh Muslim 537.
+[^3]: Sahīh al-Bukhārī 5776; Sahīh Muslim 2224.
+[^4]: Musnad Ahmad 17422.
+[^5]: Abū Dāwūd 3883; Ibn Mājah 3530.
+[^6]: Sahīh al-Bukhārī 5740; Sahīh Muslim 2188.
+[^7]: Mālik, *al-Muwattaʾ*; Musnad Ahmad 15980.
+[^8]: Sahīh al-Bukhārī 5017.
+[^9]: Sahīh al-Bukhārī 3371.
+[^10]: Sahīh Muslim 2200.
+[^11]: Sahīh Muslim 2188.

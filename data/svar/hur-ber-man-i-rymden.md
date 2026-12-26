@@ -76,7 +76,7 @@ Man följer klockan på en plats på jorden, men de lärda har valt olika platse
 
 Också Hazzaa al-Mansouri från Förenade Arabemiraten sköts upp från Bajkonur, 2019. Men Dubais islamiska myndighet rådde honom att följa tiderna i Mecka. Rymdstationen följer ju inte landet den sköts upp från, skrev myndigheten i ett häfte till honom, och Mecka går före eftersom uppenbarelsen kom där.
 
-Muhammed fick själv frågan hur man ber när dagen är ovanligt lång. Han hade berättat om en dag mot tidens slut som ska bli lång som ett år. Räcker det då med en dags böner? "Nej, uppskatta dess mått", svarade han (Sahīh Muslim 2937). Saudiska lärda hänvisade 1978 till det svaret när de fick frågan om [hur man ber under midnattssolen](/nar-natten-inte-faller/).
+Muhammed fick själv frågan hur man ber när dagen är ovanligt lång. Han hade berättat om en dag mot tidens slut som ska bli lång som ett år. Räcker det då med en dags böner? "Nej, uppskatta dess mått", svarade han.[^1] Saudiska lärda hänvisade 1978 till det svaret när de fick frågan om [hur man ber under midnattssolen](/nar-natten-inte-faller/).
 
 ## Åt vilket håll ligger Mecka i rymden?
 
@@ -87,9 +87,9 @@ Malaysias riktlinje har fyra steg. Helst vänder man sig mot Kaba i [Mecka](/sva
 > Öst och väst tillhör Gud och vart ni än vänder er [finner ni] Guds anlete.
 > — Koranen 2:115
 
-På resor bad Muhammed frivilliga böner sittande på sitt riddjur, åt det håll dit djuret gick, och böjde bara på huvudet (Sahīh al-Bukhārī 1000). Vid de fem obligatoriska bönerna ska man vara vänd mot Mecka om man kan. Om den som inte kan vända sig sade ʿAtāʾ, en lärd i Mecka på 700-talet, att han får be åt det håll han är vänd.
+På resor bad Muhammed frivilliga böner sittande på sitt riddjur, åt det håll dit djuret gick, och böjde bara på huvudet.[^2] Vid de fem obligatoriska bönerna ska man vara vänd mot Mecka om man kan. Om den som inte kan vända sig sade ʿAtāʾ, en lärd i Mecka på 700-talet, att han får be åt det håll han är vänd.
 
-Vad gäller på en annan planet? Den frågan fick fatwatjänsten Islamweb 2002 av någon som hade sett filmen *Pitch Black*, där muslimer på en främmande planet lyfter blicken mot himlen när de ber. Man ska försöka ta reda på åt vilket håll Mecka ligger, svarade Islamweb. Har man gjort så gott man kan är bönen giltig även om det senare visar sig att man hade fel. Titta upp ska man däremot inte göra, eftersom Muhammed förbjöd det under bönen (Sahīh al-Bukhārī 750).
+Vad gäller på en annan planet? Den frågan fick en fatwatjänst 2002 av någon som hade sett filmen *Pitch Black*, där muslimer på en främmande planet lyfter blicken mot himlen när de ber. Man ska försöka ta reda på åt vilket håll Mecka ligger, blev svaret.[^3] Har man gjort så gott man kan är bönen giltig även om det senare visar sig att man hade fel. Titta upp ska man däremot inte göra, eftersom Muhammed förbjöd det under bönen.[^4]
 
 ## Hur tvättar man sig när vattnet inte rinner?
 
@@ -101,7 +101,7 @@ Om vattnet behövs till annat, eller om man inte får det att täcka huden, gör
 
 Jordens dragningskraft når rymdstationen också. Men stationen och alla ombord faller fritt runt jorden, och därför svävar man.
 
-ʿImrān ibn Husayn, en av Muhammeds följeslagare, hade hemorrojder och undrade hur han skulle be. "Be stående", svarade Muhammed. "Kan du inte det, så sittande, och kan du inte det, så liggande på sidan" (Sahīh al-Bukhārī 1117).
+ʿImrān ibn Husayn, en av Muhammeds följeslagare, hade hemorrojder och undrade hur han skulle be. "Be stående", svarade Muhammed. "Kan du inte det, så sittande, och kan du inte det, så liggande på sidan."[^5]
 
 Att stå, sitta och ligga nämns tillsammans också i Koranen, om människor som ser på himlen:
 
@@ -123,3 +123,9 @@ data:
 ```
 
 Den malaysiska riktlinjen börjar med samma tre ställningar. Därefter kommer att ligga på rygg, sedan att markera rörelserna med ögonlocken och till sist att bara föreställa sig dem.
+
+[^1]: Sahīh Muslim 2937.
+[^2]: Sahīh al-Bukhārī 1000.
+[^3]: Islamweb, [fatwa 85171](https://islamweb.net/en/fatwa/85171/muslims-out-of-this-world).
+[^4]: Sahīh al-Bukhārī 750.
+[^5]: Sahīh al-Bukhārī 1117.

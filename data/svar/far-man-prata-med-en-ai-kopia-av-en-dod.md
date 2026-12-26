@@ -12,7 +12,7 @@ keywords:
   - "göra film av en död med AI"
 faq:
   - q: "Får man göra en AI-film av en död släkting?"
-    a: "Ja, enligt Egyptens fatwamyndighet, om filmen visar hur den döde brukade tala och röra sig och är till tröst eller får någon att be. Den får inte lägga ord i den dödes mun eller göra att man fastnar i sorgen. IslamQA är strängare när det gäller bilder av människor."
+    a: "Ja, enligt Egyptens fatwamyndighet, om filmen visar hur den döde brukade tala och röra sig och är till tröst eller får någon att be. Den får inte lägga ord i den dödes mun eller göra att man fastnar i sorgen. Andra lärda är strängare när det gäller bilder av människor."
   - q: "Får muslimer gråta över en död?"
     a: "Ja. Muhammed grät själv och sade att Gud inte straffar för tårar eller för sorg i hjärtat. Högljudd klagan, som när man river sönder sina kläder och skriker, är däremot förbjuden."
   - q: "Hur länge sörjer man i islam?"
@@ -47,7 +47,7 @@ essays:
   - "somnens-lilla-dod"
 ---
 
-**Fatwatjänsten IslamQA avråder från att samtala med en AI som spelar en död människa, och Egyptens fatwamyndighet förbjuder att man låter den döde säga något som han aldrig har sagt.** Att längta efter en röst är inte fel. Muhammed ryckte själv till när en besökare lät som hans döda hustru.
+**En fatwa från 2024 avråder från att samtala med en AI som spelar en död människa, och Egyptens fatwamyndighet förbjuder att man låter den döde säga något som han aldrig har sagt.** Att längta efter en röst är inte fel. Muhammed ryckte själv till när en besökare lät som hans döda hustru.
 
 ## Vad är det som svarar?
 
@@ -59,7 +59,7 @@ En gång visade hon programmet ett gammalt foto. Det svarade: "Det blåste mycke
 
 ## Vad säger de lärda?
 
-En kvinna som ville utveckla en app för samtal med döda anhöriga frågade IslamQA om råd 2024. Hon fick rådet att låta bli. Sorgen rivs upp på nytt, hette det i svaret, särskilt när dödsfallet är färskt. Man berättar nyheter för någon som inte finns där, väntar på svar som inte är verkliga och riskerar att dra sig undan från levande människor. Någon kunde till och med börja be till den döde, och det får man bara göra till Gud. Innehåller appen bilder av den döde räcker det, enligt IslamQA, för att den ska vara förbjuden. Hur de lärda ser på AI-bilder står i fördjupningen om [artificiell intelligens](/fordjupning/artificiell-intelligens/).
+En kvinna som ville utveckla en app för samtal med döda anhöriga frågade en fatwatjänst om råd 2024. Hon fick rådet att låta bli.[^1] Sorgen rivs upp på nytt, hette det i svaret, särskilt när dödsfallet är färskt. Man berättar nyheter för någon som inte finns där, väntar på svar som inte är verkliga och riskerar att dra sig undan från levande människor. Någon kunde till och med börja be till den döde, och det får man bara göra till Gud. Innehåller appen bilder av den döde räcker det enligt svaret för att den ska vara förbjuden. Hur de lärda ser på AI-bilder står i fördjupningen om [artificiell intelligens](/fordjupning/artificiell-intelligens/).
 
 Till Egyptens fatwamyndighet, Dar al-Ifta, skrev en programmerare. En kund ville ha en film av sin döde far och skulle skicka bilder, ljud och en beskrivning av något de två hade varit med om. Myndigheten svarade i januari 2026 att det är tillåtet, om filmen visar fadern som han brukade tala och röra sig och är tänkt som minne och tröst eller för att väcka lusten att be för honom. Det är förbjudet om man gör filmen för att slippa erkänna att han är död, eller om den river upp sorgen. Och får den döde säga något han aldrig har sagt är det att ljuga om honom.
 
@@ -69,9 +69,9 @@ Det går att göra på ett annat sätt. Sedan 2022 kan man hos Sveriges museum o
 
 ## Får man längta efter en röst?
 
-När Khadīja hade varit död i flera år kom hennes syster Hāla till Muhammeds hus och bad att få stiga in. Han kände igen Khadījas sätt att fråga. Enligt den ena av de två stora hadithsamlingarna ryckte han till, enligt den andra blev han glad. "O Gud, Hāla!" sade han (Sahīh al-Bukhārī 3821; Sahīh Muslim 2437).
+När Khadīja hade varit död i flera år kom hennes syster Hāla till Muhammeds hus och bad att få stiga in. Han kände igen Khadījas sätt att fråga. Enligt den ena av de två stora hadithsamlingarna ryckte han till, enligt den andra blev han glad. "O Gud, Hāla!" sade han.[^2]
 
-Vid en svårt sjuk väns säng brast han i gråt, och de andra grät med honom. Gud straffar inte för tårar eller för sorg i hjärtat, sade han då, men för det här, "eller så förbarmar han sig". Han pekade på sin tunga (Sahīh al-Bukhārī 1304). Förbjuden är den högljudda klagan, när människor slår sig för ansiktet och river sönder sina kläder (Sahīh al-Bukhārī 1294).
+Vid en svårt sjuk väns säng brast han i gråt, och de andra grät med honom. Gud straffar inte för tårar eller för sorg i hjärtat, sade han då, men för det här, "eller så förbarmar han sig". Han pekade på sin tunga.[^3] Förbjuden är den högljudda klagan, när människor slår sig för ansiktet och river sönder sina kläder.[^4]
 
 ## Kan en död höra av sig?
 
@@ -84,8 +84,18 @@ Ordet som har översatts med hinder är *barzakh*, och så kallas också tiden m
 
 ## Vad kan man göra i stället?
 
-En man kom till Muhammed och berättade att hans mor hade dött plötsligt. "Jag tror att hon skulle ha gett en gåva om hon hade kunnat tala", sade han. Fick hon lön för det om han gav den åt henne? "Ja" (Sahīh al-Bukhārī 1388). Det som fortsätter att komma en död till godo är enligt en annan hadith en varaktig gåva, kunskap som andra har nytta av och ett rättskaffens barn som ber (Sahīh Muslim 1631). Skulder som den döde har lämnat efter sig ska betalas (Sunan at-Tirmidhī 1079).
+En man kom till Muhammed och berättade att hans mor hade dött plötsligt. "Jag tror att hon skulle ha gett en gåva om hon hade kunnat tala", sade han. Fick hon lön för det om han gav den åt henne? "Ja."[^5] Det som fortsätter att komma en död till godo är enligt en annan hadith en varaktig gåva, kunskap som andra har nytta av och ett rättskaffens barn som ber.[^6] Skulder som den döde har lämnat efter sig ska betalas.[^7]
 
-Man kan också visa sin kärlek till en död genom att vara god mot dem som han eller hon tyckte om. När Muhammed lät slakta ett får skickade han ofta kött till Khadījas väninnor (Sahīh al-Bukhārī 3818).
+Man kan också visa sin kärlek till en död genom att vara god mot dem som han eller hon tyckte om. När Muhammed lät slakta ett får skickade han ofta kött till Khadījas väninnor.[^8]
 
-Kalifen ʿUmars son ʿAbdallāh var på väg till Mecka. Han hade med sig en åsna att vila på när han blev trött på kamelen, och om huvudet bar han en turban. En beduin kom förbi, och ʿAbdallāh frågade om han inte var son till den och den. Det var han. Då fick han åsnan att rida på och turbanen att binda om huvudet. De som var med tyckte att det var väl mycket, för beduiner brukar nöja sig med lite. Mannens far var min fars vän, svarade ʿAbdallāh, och han hade hört Muhammed säga att det finaste en son kan göra för sin far är att hålla kontakten med dem som fadern höll av (Sahīh Muslim 2552).
+Kalifen ʿUmars son ʿAbdallāh var på väg till Mecka. Han hade med sig en åsna att vila på när han blev trött på kamelen, och om huvudet bar han en turban. En beduin kom förbi, och ʿAbdallāh frågade om han inte var son till den och den. Det var han. Då fick han åsnan att rida på och turbanen att binda om huvudet. De som var med tyckte att det var väl mycket, för beduiner brukar nöja sig med lite. Mannens far var min fars vän, svarade ʿAbdallāh, och han hade hört Muhammed säga att det finaste en son kan göra för sin far är att hålla kontakten med dem som fadern höll av.[^9]
+
+[^1]: IslamQA, [fråga 539551](https://islamqa.info/ar/answers/539551).
+[^2]: Sahīh al-Bukhārī 3821; Sahīh Muslim 2437.
+[^3]: Sahīh al-Bukhārī 1304.
+[^4]: Sahīh al-Bukhārī 1294.
+[^5]: Sahīh al-Bukhārī 1388.
+[^6]: Sahīh Muslim 1631.
+[^7]: Sunan at-Tirmidhī 1079.
+[^8]: Sahīh al-Bukhārī 3818.
+[^9]: Sahīh Muslim 2552.

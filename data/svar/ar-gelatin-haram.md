@@ -102,7 +102,7 @@ Haribo har en lista som visar vilka sorter som innehåller gelatin från gris oc
 - **Pektin, stärkelse och agar** (E 406) används i stället för gelatin. De kommer från växter och alger.
 - **Karmin** (E 120) är ett rött färgämne från sköldlöss. De lärda är [oense om det](/fordjupning/halal/).
 - **E 471** görs av fett från växter eller djur, till exempel gris. Vilket det är får man fråga tillverkaren om.
-- **Alkohol, konjak och rom** finns i en del praliner. Islamiska fiqhrådet i Jidda förbjuder mat med rusdrycker i, hur liten mängden än är, och nämner bland annat choklad (beslut nr 210).
+- **Alkohol, konjak och rom** finns i en del praliner. Islamiska fiqhrådet i Jidda förbjuder mat med rusdrycker i, hur liten mängden än är, och nämner bland annat choklad.[^1]
 
 Godis som är märkt "vegan" ska varken innehålla gelatin eller karmin, men det kan innehålla alkohol.
 
@@ -110,16 +110,23 @@ Godis som är märkt "vegan" ska varken innehålla gelatin eller karmin, men det
 
 Frågan är om grishuden förvandlas till ett nytt ämne när den kokas till gelatin. Rättslärda var [oense om sådana förvandlingar](/fordjupning/griskott/) redan på medeltiden. Islamic Organization for Medical Sciences i Kuwait anser att hud, ben och senor har blivit något annat, och att gelatinet därför får ätas.
 
-Islamiska fiqhrådet i Jidda förbjöd 1986 gelatin från gris i mat, eftersom det finns gelatin från tillåtna djur och ersättning från växter (beslut nr 23). Saudiarabiens fatwakommitté säger också nej. Wafiq ash-Sharqawi, som har lett ett gelatinbolag i Egypten, påpekar att ett prov kan visa vilket djur gelatinet kommer från. Han menar att förvandlingen därför inte är fullständig, och det måste den vara enligt rådet i Jidda (beslut nr 198). År 2015 ville rådet utreda gelatinet vidare (beslut nr 210).
+Islamiska fiqhrådet i Jidda förbjöd 1986 gelatin från gris i mat, eftersom det finns gelatin från tillåtna djur och ersättning från växter.[^2] Saudiarabiens fatwakommitté säger också nej. Wafiq ash-Sharqawi, som har lett ett gelatinbolag i Egypten, påpekar att ett prov kan visa vilket djur gelatinet kommer från. Han menar att förvandlingen därför inte är fullständig, och det måste den vara enligt rådet i Jidda.[^3] År 2015 ville rådet utreda gelatinet vidare.[^4]
 
 ## Är gelatin från nöt alltid tillåtet?
 
-Nej, enligt IslamQA ska djuret också ha slaktats enligt islams regler (fråga 219137). Fatwakontoret Darul Ifta Birmingham kallar gelatinet tveksamt när ingen vet hur kon har slaktats. Vad de lärda säger om vanligt svenskt nötkött står i fördjupningen om [halal](/fordjupning/halal/). Fisk behöver inte slaktas, så gelatin från fisk är tillåtet.
+Nej, enligt en fatwa ska djuret också ha slaktats enligt islams regler.[^5] Fatwakontoret Darul Ifta Birmingham kallar gelatinet tveksamt när ingen vet hur kon har slaktats. Vad de lärda säger om vanligt svenskt nötkött står i fördjupningen om [halal](/fordjupning/halal/). Fisk behöver inte slaktas, så gelatin från fisk är tillåtet.
 
 ## Får man ta medicin i gelatinkapslar?
 
-De flesta hårda kapslar innehåller gelatin från nötkreatur, medan gelatinet i tabletter för det mesta kommer från gris, enligt 1177. IslamQA tillåter en medicin med förbjudet gelatin om gelatinet har förvandlats eller inte lämnar några spår i den, och annars i nödfall när ingen annan medicin finns (fråga 289422). Den som har fått en medicin utskriven ska inte sluta med den utan att ha talat med läkare eller apotek.
+De flesta hårda kapslar innehåller gelatin från nötkreatur, medan gelatinet i tabletter för det mesta kommer från gris, enligt 1177. En medicin med förbjudet gelatin är enligt en fatwa tillåten om gelatinet har förvandlats eller inte lämnar några spår i den, och annars i nödfall när ingen annan medicin finns.[^6] Den som har fått en medicin utskriven ska inte sluta med den utan att ha talat med läkare eller apotek.
 
 ## Vad kan man köpa till barnkalaset eller klassen?
 
 Fråga gärna föräldrarna. En del familjer undviker bara gris, andra köper bara halalmärkt. Går det inte att fråga är en förpackad påse med veganskt godis utan alkohol ett bra val. Då kan barnet eller föräldrarna också läsa listan själva. Köper man tårta på ett konditori får man fråga om den innehåller gelatin eller alkohol.
+
+[^1]: Islamiska fiqhrådet i Jidda, beslut nr 210.
+[^2]: Islamiska fiqhrådet i Jidda, beslut nr 23.
+[^3]: Islamiska fiqhrådet i Jidda, beslut nr 198.
+[^4]: Islamiska fiqhrådet i Jidda, beslut nr 210.
+[^5]: IslamQA, [fråga 219137](https://islamqa.info/en/answers/219137).
+[^6]: IslamQA, [fråga 289422](https://islamqa.info/en/answers/289422).

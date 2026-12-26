@@ -18,13 +18,13 @@ faq:
   - q: "Heter det niqab eller nikab?"
     a: "Båda stavningarna förekommer på svenska. På arabiska skrivs ordet نقاب och uttalas niqāb, med långt a. Bokstaven q står för ett k-ljud som bildas långt bak i munnen."
   - q: "Står niqab i Koranen?"
-    a: "Nej. Koranen nämner huvudduken, khimār (24:31), och ytterplagget, jilbāb (33:59). Niqab nämns däremot i en hadith om vallfärden (Sahīh al-Bukhārī 1838)."
+    a: "Nej. Koranen nämner huvudduken, khimār (24:31), och ytterplagget, jilbāb (33:59). Niqab nämns däremot i en hadith om vallfärden."
   - q: "Hur många bär niqab i Sverige?"
     a: "Det vet ingen säkert. SVT skrev 2010 att antalet uppskattades till 150–200 kvinnor, men inte vem som hade gjort uppskattningen. I Danmark kom forskare vid Köpenhamns universitet 2009 fram till 100–200."
   - q: "Får man bära niqab under vallfärden?"
-    a: "Inte så länge man är klädd för vallfärden, för det förbjöd Muhammed (Sahīh al-Bukhārī 1838). Kommer främmande män nära får kvinnan låta ett tyg falla ned från huvudet över ansiktet (al-Mughnī 3:301)."
+    a: "Inte så länge man är klädd för vallfärden, för det förbjöd Muhammed. Kommer främmande män nära får kvinnan låta ett tyg falla ned från huvudet över ansiktet."
   - q: "Måste ansiktet vara täckt när en kvinna ber?"
-    a: "Nej, i bönen får ansiktet vara bart. Ibn Qudāma kände inte till någon lärd som ansåg något annat. I bönen måste hon däremot täcka håret (al-Mughnī 1:430)."
+    a: "Nej, i bönen får ansiktet vara bart. Ibn Qudāma kände inte till någon lärd som ansåg något annat. I bönen måste hon däremot täcka håret."
 sources:
   - name: "Koranen 24:31 och 33:59"
     url: "https://quran.com/24/31?translations=48"
@@ -108,7 +108,7 @@ Ordet burka kommer från arabiskans *burquʿ*. Enligt ordboken *Lisān al-ʿarab
 
 ## Varifrån kommer niqab och burka?
 
-Niqab fanns redan när Muhammed levde. En kvinna som är klädd för [vallfärden](/svar/vad-ar-hajj/) ska inte bära niqab eller handskar, sade han (Sahīh al-Bukhārī 1838). Det tyder på att andra kvinnor brukade ha båda, skrev Ibn Taymiyya, och att de alltså täckte ansiktet (*Majmūʿ al-fatāwā* 15:371–372). Muhammeds hustru ʿĀʾisha gick runt [Kaba](/svar/vad-ar-kaba/) i niqab, och det får en kvinna göra när hon inte är klädd för vallfärden (*al-Mughnī* 3:302).
+Niqab fanns redan när Muhammed levde. En kvinna som är klädd för [vallfärden](/svar/vad-ar-hajj/) ska inte bära niqab eller handskar, sade han.[^1] Det tyder på att andra kvinnor brukade ha båda, skrev Ibn Taymiyya, och att de alltså täckte ansiktet.[^2] Muhammeds hustru ʿĀʾisha gick runt [Kaba](/svar/vad-ar-kaba/) i niqab, och det får en kvinna göra när hon inte är klädd för vallfärden.[^3]
 
 Burkans äldsta historia är osäker. I Afghanistan var den obligatorisk fram till 1959, då kravet togs bort i tysthet och många kvinnor i städerna gick över till enklare huvuddukar. På 1990-talet tvingade talibanerna kvinnor att bära burka igen. I en förordning från 2022 kallar de burkan den bästa formen av hijab, men svarta kläder och sjal godtas också. Sedan 2024 står det i lag att kvinnor ska dölja både kropp och ansikte för främmande män.
 
@@ -116,11 +116,11 @@ Burkans äldsta historia är osäker. I Afghanistan var den obligatorisk fram ti
 
 Om det är de lärda oense. Att håret ska täckas är alla fyra rättsskolorna eniga om, och skälen står på sidan om [hijab](/svar/vad-ar-hijab/). Koranen säger att kvinnor inte ska visa mer av sina behag "än vad som [anständigtvis] kan vara synligt" (24:31). Hör ansiktet till det som får synas?
 
-Enligt malikiten al-Qurtubī svarar de flesta lärda ja. Själv höll han med dem, men han återgav också en lärd i sin skola som krävde att en vacker kvinna täcker ansiktet, om det annars kan locka män (*al-Jāmiʿ* 7:183 och 12:229). Hanafiten al-Marghīnānī förklarade att en kvinna måste kunna visa ansiktet och händerna när hon gör affärer med män (*al-Hidāya* 1:45 och 4:368).
+Enligt malikiten al-Qurtubī svarar de flesta lärda ja. Själv höll han med dem, men han återgav också en lärd i sin skola som i vissa fall krävde att ansiktet täcks.[^4] Hanafiten al-Marghīnānī förklarade att en kvinna måste kunna visa ansiktet och händerna när hon gör affärer med män.[^5]
 
-Shafiiten an-Nawawī återgav vad malikiten Qādī ʿIyād hade skrivit: enligt de lärda är kvinnan inte skyldig att täcka ansiktet ute på gatan, men det är en rekommenderad sunna (*al-Minhāj* 14:139). Mannen får däremot inte se på henne utan giltigt skäl, till exempel när de gör upp om ett köp (4:31).
+Shafiiten an-Nawawī återgav vad malikiten Qādī ʿIyād hade skrivit: enligt de lärda är kvinnan inte skyldig att täcka ansiktet ute på gatan, men det är en rekommenderad sunna.[^6] Mannen får däremot inte se på henne utan giltigt skäl, till exempel när de gör upp om ett köp (4:31).
 
-Hanbaliterna är strängast. Deras vanligaste uppfattning är att hela kvinnan ska vara täckt inför främmande män, också ansiktet. Så tolkade hanbaliten Ibn Taymiyya versen om ytterplagget, 33:59 (*Majmūʿ al-fatāwā* 22:110–111).
+Hanbaliterna är strängast. Deras vanligaste uppfattning är att hela kvinnan ska vara täckt inför främmande män, också ansiktet. Så tolkade hanbaliten Ibn Taymiyya versen om ytterplagget, 33:59.[^7]
 
 ## Är niqab och burka förbjudet i Sverige?
 
@@ -135,3 +135,11 @@ Hösten 2026 föreslog riksdagsledamöter från Moderaterna, Kristdemokraterna o
 I december 2026 förbjuder minst sju länder alla att dölja ansiktet på offentliga platser: Frankrike och Belgien sedan 2011, Bulgarien sedan 2016, Österrike sedan 2017, Danmark sedan 2018, Schweiz sedan januari 2025 och Portugal sedan september 2026. Lagarna gäller kläder som döljer ansiktet och berör alltså inte hijab. I Portugal kan böterna bli 3 000 euro, men i gudstjänstlokaler gäller förbudet inte.
 
 I Nederländerna och Luxemburg gäller förbudet bara på vissa platser, som skolor, sjukhus och bussar. Europadomstolen godtog det franska förbudet 2014.
+
+[^1]: Sahīh al-Bukhārī 1838.
+[^2]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 15:371–372.
+[^3]: Ibn Qudāma, *al-Mughnī* 3:302.
+[^4]: al-Qurtubī, *al-Jāmiʿ* 7:183 och 12:229.
+[^5]: al-Marghīnānī, *al-Hidāya* 1:45 och 4:368.
+[^6]: an-Nawawī, *al-Minhāj* 14:139.
+[^7]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 22:110–111.

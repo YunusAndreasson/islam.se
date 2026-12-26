@@ -73,12 +73,12 @@ Hären fick bara strida mot dem som gjorde motstånd. Det blev strid på ett end
 
 ## Vad hände med Kaba och avgudarna?
 
-Runt Kaba stod 360 gudabilder. Muhammed stötte till dem med en stav och läste en vers ur Koranen (Sahīh al-Bukhārī 4287):
+Runt Kaba stod 360 gudabilder. Muhammed stötte till dem med en stav och läste en vers ur Koranen:[^1]
 
 > Och säg: "Sanningen har kommit och då har lögnen vikit; ja, lögnen är dömd att vika!"
 > — Koranen 17:81
 
-Även inne i Kaba fanns bilder. En av dem visade Abraham och hans son Ismael med lottpilar, som araberna använde för att spå. Abraham och Ismael hade aldrig spått med pilar, sade Muhammed och lät bära ut bilden (Sahīh al-Bukhārī 4288). Enligt Koranen hade de byggt Kaba åt den ende Guden.
+Även inne i Kaba fanns bilder. En av dem visade Abraham och hans son Ismael med lottpilar, som araberna använde för att spå. Abraham och Ismael hade aldrig spått med pilar, sade Muhammed och lät bära ut bilden.[^2] Enligt Koranen hade de byggt Kaba åt den ende Guden.
 
 Sedan steg Bilal upp på Kabas tak och ropade till bön. Han hade en gång varit slav i Mecka och torterats för sin tro.
 
@@ -91,13 +91,18 @@ Meckaborna samlades vid Kaba. "Vad tror ni att jag ska göra med er?" frågade M
 > I dag skall ingen förebråelse riktas mot er.
 > — Koranen 12:92
 
-Några få undantogs, och källorna är inte överens om hur många. Flera av dem bad om nåd och fick den. Andra avrättades, bland dem Ibn Khatal, som hade mördat sin tjänare och övergett islam.
+Några få undantogs, och källorna är inte överens om hur många. Flera av dem bad om nåd och fick den. Andra avrättades, bland dem Ibn Khatal, som hade mördat sin tjänare.
 
 ## Vilken betydelse fick erövringen för islam?
 
-Många stammar i Arabien hade väntat med att ta ställning. Om Muhammed besegrade sitt eget folk var han en sann profet, menade de. När nyheten om Mecka kom skyndade sig den ena stammen efter den andra att bli muslimer (Sahīh al-Bukhārī 4302). Sura 110, en av de sista som uppenbarades, handlar om erövringen, förklarade Muhammeds kusin Ibn Abbas:
+Många stammar i Arabien hade väntat med att ta ställning. Om Muhammed besegrade sitt eget folk var han en sann profet, menade de. När nyheten om Mecka kom skyndade sig den ena stammen efter den andra att bli muslimer.[^3] Sura 110, en av de sista som uppenbarades, handlar om erövringen, förklarade Muhammeds kusin Ibn Abbas:
 
 > DÅ GUDS hjälp kommer med segern, och du ser människorna i oräkneliga skaror flocka sig till Guds religion, lova och prisa då din Herres namn och sök Hans förlåtelse! Han är alltid beredd att ta emot den [uppriktigt] ångerfulles ånger.
 > — Koranen 110:1–3
 
-Vid vallfärden året därpå kungjordes att ingen som dyrkade flera gudar längre fick vallfärda till Mecka (Sahīh al-Bukhārī 1622).
+Vid vallfärden året därpå kungjordes att ingen som dyrkade flera gudar längre fick vallfärda till Mecka.[^4]
+
+[^1]: Sahīh al-Bukhārī 4287.
+[^2]: Sahīh al-Bukhārī 4288.
+[^3]: Sahīh al-Bukhārī 4302.
+[^4]: Sahīh al-Bukhārī 1622.

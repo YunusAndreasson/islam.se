@@ -12,11 +12,11 @@ keywords:
   - "islamiskt nyår 2027"
 faq:
   - q: "Får muslimer säga gott nytt år den 31 december?"
-    a: "Dagens lärda är oense. Dār al-Iftāʾ i Egypten, som tillåter nyårsfirande, ser årsskiftet som ett tillfälle att glädjas och lyckönska varandra. IslamQA säger nej, eftersom hälsningen räknas som ett sätt att fira (fråga 177460)."
+    a: "Dagens lärda är oense. Dār al-Iftāʾ i Egypten, som tillåter nyårsfirande, ser årsskiftet som ett tillfälle att glädjas och lyckönska varandra. En annan fatwa säger nej, eftersom hälsningen räknas som ett sätt att fira."
   - q: "Får muslimer skjuta fyrverkerier?"
-    a: "Fyrverkerier är i sig tillåtna, svarar Islamweb, men inte om de vållar skada eller rädsla, går ut över ens religiösa plikter eller blir slöseri med pengar (fatwa 92678). Svaret gäller fyrverkerier i allmänhet och säger inget om nyår."
+    a: "Fyrverkerier är i sig tillåtna, enligt en fatwa, men inte om de vållar skada eller rädsla, går ut över ens religiösa plikter eller blir slöseri med pengar. Svaret gäller fyrverkerier i allmänhet och säger inget om nyår."
   - q: "Vad säger man på det islamiska nyåret?"
-    a: "En vanlig arabisk hälsning är \"kull ʿām wa-antum bi-khayr\", ungefär \"må ni ha det bra varje år\". Den saudiske lärde Ibn ʿUthaymīn föreslog svaret \"må Gud göra det till ett gott och välsignat år för dig\" (IslamQA, fråga 21290)."
+    a: "En vanlig arabisk hälsning är \"kull ʿām wa-antum bi-khayr\", ungefär \"må ni ha det bra varje år\". Den saudiske lärde Ibn ʿUthaymīn föreslog svaret \"må Gud göra det till ett gott och välsignat år för dig\"."
   - q: "Kan det islamiska nyåret infalla i januari?"
     a: "Ja, det vandrar genom hela almanackan på ungefär 33 år. År 2008 började två islamiska år, det ena den 10 januari och det andra den 29 december. Nästa gång det händer är 2041, enligt Umm al-Qura-kalendern."
   - q: "Vilket islamiskt år motsvarar 2010?"
@@ -74,13 +74,13 @@ data:
 
 ## Vilket år är det enligt islam?
 
-Åren räknas från [*hijra*](/svar/vad-var-hijra/), Muhammeds utvandring från Mecka till Medina år 622. Det bestämde den andre kalifen, ʿUmar, omkring år 637 tillsammans med Muhammeds följeslagare (*al-Bidāya wa-n-nihāya* 3:251).
+Åren räknas från [*hijra*](/svar/vad-var-hijra/), Muhammeds utvandring från Mecka till Medina år 622. Det bestämde den andre kalifen, ʿUmar, omkring år 637 tillsammans med Muhammeds följeslagare.[^1]
 
 De islamiska åren är kortare än våra, och hur man räknar om ett årtal står i svaret [Vilket år är det enligt islam?](/svar/vilket-ar-ar-det-enligt-islam/)
 
 ## Varför firar muslimer inte nyår?
 
-Muhammed gav muslimerna två högtider. När han kom till Medina hade invånarna två dagar om året då de lekte och roade sig. "Gud har gett er något bättre i stället: offrets dag och fastebrytandets dag", sade han (Sunan Abī Dāwūd 1134). Det är de dagarna som kallas [eid](/svar/eid-al-fitr-och-eid-al-adha/).
+Muhammed gav muslimerna två högtider. När han kom till Medina hade invånarna två dagar om året då de lekte och roade sig. "Gud har gett er något bättre i stället: offrets dag och fastebrytandets dag", sade han.[^2] Det är de dagarna som kallas [eid](/svar/eid-al-fitr-och-eid-al-adha/).
 
 Åren började numreras först efter hans död, och 1 muharram har ingen egen bön eller måltid. Följeslagarna räknade åren från hijra utan något firande, påpekar Saudiarabiens Permanenta fatwakommitté.
 
@@ -88,16 +88,24 @@ Muhammed gav muslimerna två högtider. När han kom till Medina hade invånarna
 
 Dagens lärda är oense. Dār al-Iftāʾ, Egyptens fatwaämbete, säger ja och ger tre skäl. Man tackar Gud för att ett nytt år har börjat, man minns Jesus födelse, som årtalen räknas från, och man delar dagen med landsmän av annan tro. Villkoret är att man inte deltar i religiösa riter som strider mot islam och inte gör något förbjudet. Till det förbjudna hör [alkohol](/svar/far-muslimer-dricka-alkohol/).
 
-Andra lärda säger nej. Inför år 2000 skrev Permanenta fatwakommittén att muslimer inte får fira högtider som saknar grund i islam, och dit räknade den millennieskiftet. Kommittén hänvisade till Muhammeds ord om de två högtiderna och till att muslimer inte ska ta efter andra religioners högtider. Fatwasajten IslamQA säger nej till varje nyårsafton, eftersom den som firar efterliknar icke-muslimer (fråga 177460).
+Andra lärda säger nej. Inför år 2000 skrev Permanenta fatwakommittén att muslimer inte får fira högtider som saknar grund i islam, och dit räknade den millennieskiftet. Kommittén hänvisade till Muhammeds ord om de två högtiderna och till att muslimer inte ska ta efter andra religioners högtider. En annan fatwa säger nej till varje nyårsafton, eftersom den som firar efterliknar icke-muslimer.[^3]
 
 ## Hur uppmärksammas det islamiska nyåret?
 
 I Marocko är dagen ledig för alla anställda, precis som den 1 januari. En del muslimer önskar varandra gott nytt år.
 
-Om man får göra det har man alltid varit oense, svarade hadithkännaren al-Maqdisī omkring år 1200. Själv ansåg han att det är tillåtet. Det hör inte till sunna men är inte heller en otillåten nyhet i religionen (Ibn Hajar, *Juzʾ fī t-tahniʾa* s. 26). Dār al-Iftāʾ rekommenderar hälsningen, eftersom den påminner om utvandringen. Den saudiske lärde Ibn ʿUthaymīn rådde folk att svara på den men inte börja själva.
+Om man får göra det har man alltid varit oense, svarade hadithkännaren al-Maqdisī omkring år 1200. Själv ansåg han att det är tillåtet. Det hör inte till sunna men är inte heller en otillåten nyhet i religionen.[^4] Dār al-Iftāʾ rekommenderar hälsningen, eftersom den påminner om utvandringen. Den saudiske lärde Ibn ʿUthaymīn rådde folk att svara på den men inte börja själva.
 
 ## Varför fastar många den tionde muharram?
 
-Nio dagar efter nyåret kommer *ʿāshūrāʾ*, den tionde muharram. I Medina såg Muhammed att judarna fastade då. Den dagen hade Gud räddat Israels barn från deras fiende, berättade de, och därför hade Mose fastat. "Jag står Mose närmare än ni", svarade Muhammed. Han fastade också och uppmanade muslimerna att göra det (Sahīh al-Bukhārī 2004). Fastan är frivillig (Sahīh al-Bukhārī 2003).
+Nio dagar efter nyåret kommer *ʿāshūrāʾ*, den tionde muharram. I Medina såg Muhammed att judarna fastade då. Den dagen hade Gud räddat Israels barn från deras fiende, berättade de, och därför hade Mose fastat. "Jag står Mose närmare än ni", svarade Muhammed. Han fastade också och uppmanade muslimerna att göra det.[^5] Fastan är frivillig.[^6]
 
-Nästa år skulle de fasta den nionde, sade han senare, men han dog innan dess (Sahīh Muslim 1134). Därför fastar många båda dagarna.
+Nästa år skulle de fasta den nionde, sade han senare, men han dog innan dess.[^7] Därför fastar många båda dagarna.
+
+[^1]: Ibn Kathīr, *al-Bidāya wa-n-nihāya* 3:251.
+[^2]: Sunan Abī Dāwūd 1134.
+[^3]: IslamQA, [fråga 177460](https://islamqa.info/en/answers/177460).
+[^4]: Ibn Hajar, *Juzʾ fī t-tahniʾa* s. 26.
+[^5]: Sahīh al-Bukhārī 2004.
+[^6]: Sahīh al-Bukhārī 2003.
+[^7]: Sahīh Muslim 1134.

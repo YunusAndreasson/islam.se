@@ -49,7 +49,6 @@ sources:
   - name: "Ibn al-Qayyim, ad-Dāʾ wa-d-dawāʾ"
   - name: "Ibn Kathir, al-Bidāya wa-n-nihāya 2:119 (evangelierna) och 6:199 (förutsägelsen till Mose)"
   - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 13:103–104"
-  - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 10:5–6 (till 15:9)"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Har Toran och Evangeliet ändrats?"
     url: "https://islamqa.info/en/answers/2001"
   - name: "al-ibadah.com – Troslära"
@@ -77,7 +76,7 @@ essays:
 
 ## Vad är Toran och Bibeln enligt islam?
 
-Koranen nämner tre äldre skrifter vid namn. Mose fick Toran, David fick Psaltaren och Jesus fick Evangeliet. Budskapet var enligt islam detsamma som i Koranen, att Gud är en och att bara han ska dyrkas. Att tro på Guds böcker är en av de sex trosartiklarna (Sahīh Muslim 8), så en muslim kan inte förneka att de har funnits.
+Koranen nämner tre äldre skrifter vid namn. Mose fick Toran, David fick Psaltaren och Jesus fick Evangeliet. Budskapet var enligt islam detsamma som i Koranen, att Gud är en och att bara han ska dyrkas. Att tro på Guds böcker är en av de sex trosartiklarna,[^1] så en muslim kan inte förneka att de har funnits.
 
 Bibeln innehåller mer än Toran, Psaltaren och Evangeliet. Toran motsvarar ungefär de fem Moseböckerna, medan Gamla testamentet innehåller många fler skrifter. Med Evangeliet, *al-injīl*, menar muslimer det budskap som Jesus själv fick. De fyra evangelierna i Nya testamentet berättar i stället om hans liv, och de skrevs av andra. Ibn Kathir påpekar att två av författarna, Matteus och Johannes, hade träffat Jesus, medan Markus och Lukas var lärjungar till hans lärjungar.
 
@@ -90,7 +89,7 @@ Koranen bekräftar de skrifter som Gud en gång sände men inte allt som står i
 > [Muhammad!] Vi har uppenbarat Koranen för dig med sanningen, som bekräftar det som består av [äldre tiders] uppenbarade Skrifter och vars uppgift det är att vaka över det
 > — Koranen 5:48
 
-Muslimer tror på det i Bibeln som Koranen bekräftar men inte på det som den säger emot. Om mycket i Bibeln säger Koranen ingenting. Redan i Medina undrade muslimerna vad de skulle tro om sådant, för där läste judar Toran på hebreiska och förklarade den på arabiska för dem. "Tro inte Bokens folk och beskyll dem inte heller för lögn, utan säg: Vi tror på Gud och på det som uppenbarats för oss och det som uppenbarats för er", svarade Muhammed (Sahīh al-Bukhārī 7362). Bokens folk, *ahl al-kitāb*, är judar och kristna.
+Muslimer tror på det i Bibeln som Koranen bekräftar men inte på det som den säger emot. Om mycket i Bibeln säger Koranen ingenting. Redan i Medina undrade muslimerna vad de skulle tro om sådant, för där läste judar Toran på hebreiska och förklarade den på arabiska för dem. "Tro inte Bokens folk och beskyll dem inte heller för lögn, utan säg: Vi tror på Gud och på det som uppenbarats för oss och det som uppenbarats för er", svarade Muhammed.[^2] Bokens folk, *ahl al-kitāb*, är judar och kristna.
 
 ## Varför anser muslimer att de äldre skrifterna förvanskats?
 
@@ -109,9 +108,7 @@ Svaret är att Gud själv har lovat det:
 
 Något sådant löfte finns inte om Toran. Att bevara den var rabbinernas och de lärdas uppdrag (5:44).
 
-Al-Qurtubī återger en berättelse om en jude med vacker handstil som ville pröva religionerna. Han skrev av Toran, Evangeliet och Koranen i tre exemplar var och smög in fel i alla. I synagogan och kyrkan köpte man hans avskrifter. Men bokhandlarna som fick koranerna bläddrade i dem, upptäckte felen och ville inte ha dem. Därför blev han muslim, berättade han.
-
-Felen gick att upptäcka eftersom så många kunde texten utantill, och så är det än i dag. Den skrevs också ned tidigt. Omkring år 650 hörde Hudhayfa, en av Muhammeds följeslagare, soldater från olika trakter tvista om hur Koranen skulle läsas. "Rädda detta samfund innan de blir oense om Boken så som judarna och de kristna blev före dem", sade han till kalifen ʿUthmān. Kalifen lät då göra likadana avskrifter och skickade ut dem i riket (Sahīh al-Bukhārī 4987).
+Många muslimer har kunnat texten utantill ända sedan Muhammeds tid, och så är det än i dag. Den skrevs också ned tidigt. Omkring år 650 hörde Hudhayfa, en av Muhammeds följeslagare, soldater från olika trakter tvista om hur Koranen skulle läsas. "Rädda detta samfund innan de blir oense om Boken så som judarna och de kristna blev före dem", sade han till kalifen ʿUthmān. Kalifen lät då göra likadana avskrifter och skickade ut dem i riket.[^3]
 
 ```timeline
 source: Sahīh al-Bukhārī 3, 4986 och 4987
@@ -138,3 +135,7 @@ Nej, och en muslim får inte håna dem, eftersom det kan finnas ord från Gud i 
 Den största skillnaden gäller Jesus. Enligt Koranen är han en profet och inte Guds son, och han dog inte på korset (4:157). Läs mer i svaret [Vem är Jesus i islam?](/svar/jesus-i-islam/)
 
 När muslimer talar med judar och kristna om sin tro ska de göra det "på det hövligaste och mest hänsynsfulla sätt". Koranen föreslår också vad de kan säga: "Vi tror på det som har uppenbarats för oss och det som har uppenbarats för er, och vår Gud och er Gud är en och samme Gud" (29:46).
+
+[^1]: Sahīh Muslim 8.
+[^2]: Sahīh al-Bukhārī 7362.
+[^3]: Sahīh al-Bukhārī 4987.

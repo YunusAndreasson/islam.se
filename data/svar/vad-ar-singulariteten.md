@@ -84,15 +84,15 @@ Hösten 2025 krävde bland andra Geoffrey Hinton och Yoshua Bengio, två av den 
 
 Mose höll en gång ett tal för sitt folk och fick frågan vem som visste mest av alla människor. "Jag", svarade han. Gud förebrådde honom för att han inte hade överlåtit svaret åt Gud. Där de två haven möts, fick han veta, fanns en man som visste mer än han.
 
-Mose gav sig i väg för att lära sig av honom. Mannen, som i haditherna heter Khidr, sade att Gud hade gett dem var sin kunskap som den andre inte hade. De steg ombord på en båt, och en liten fågel satte sig på relingen och doppade näbben i havet. Så lite, sade Khidr, var deras kunskap tillsammans mot Guds (Sahīh al-Bukhārī 122). Mose var lika mycket profet efteråt.
+Mose gav sig i väg för att lära sig av honom. Mannen, som i haditherna heter Khidr, sade att Gud hade gett dem var sin kunskap som den andre inte hade. De steg ombord på en båt, och en liten fågel satte sig på relingen och doppade näbben i havet. Så lite, sade Khidr, var deras kunskap tillsammans mot Guds.[^1] Mose var lika mycket profet efteråt.
 
-Berättelsen handlar inte om maskiner. Men den säger något om att möta någon som vet mer, och det gör Koranen också: "över alla som äger kunskap står En som äger all kunskap" (12:76). Över varje lärd finns en som är mer lärd, förklarade al-Hasan al-Basrī på 700-talet, och så fortsätter det ända upp till Gud.
+Berättelsen handlar inte om maskiner. Men den säger något om att möta någon som vet mer, och det gör Koranen också: "över alla som äger kunskap står En som äger all kunskap".[^2] Över varje lärd finns en som är mer lärd, förklarade al-Hasan al-Basrī på 700-talet, och så fortsätter det ända upp till Gud.
 
 ## Vad ger människan hennes värde?
 
-Koranen säger att Gud har gett Adams barn en hedersplats bland det skapade (17:70). Al-Qurtubī, en korantolkare på 1200-talet, gick igenom vad det kunde bero på. Hästen springer fortare och hör och ser bättre. Elefanten är starkare och lejonet modigare. Vad människan har är förnuftet, kom han fram till. Han menade det förnuft som gör henne ansvarig och som hon lär känna Gud med.
+Koranen säger att Gud har gett Adams barn en hedersplats bland det skapade.[^3] Al-Qurtubī, en korantolkare på 1200-talet, gick igenom vad det kunde bero på. Hästen springer fortare och hör och ser bättre. Elefanten är starkare och lejonet modigare. Vad människan har är förnuftet, kom han fram till. Han menade det förnuft som gör henne ansvarig och som hon lär känna Gud med.
 
-Kunskap i sig hade änglarna gott om, men bara den som Gud hade gett dem, säger de själva (2:32). Ansvaret är något annat. Himlarna, jorden och bergen ville inte ha det, och människan tog på sig det (33:72). Vad förnuft betyder på arabiska förklaras i svaret på frågan [om en AI kan tänka som en människa](/svar/kan-en-maskin-tanka/).
+Kunskap i sig hade änglarna gott om, men bara den som Gud hade gett dem, säger de själva.[^4] Ansvaret är något annat. Himlarna, jorden och bergen ville inte ha det, och människan tog på sig det.[^5] Vad förnuft betyder på arabiska förklaras i svaret på frågan [om en AI kan tänka som en människa](/svar/kan-en-maskin-tanka/).
 
 ## Vad säger dagens muslimska lärda?
 
@@ -105,6 +105,15 @@ Koranen beskriver vad som händer när människan tror sig klara sig utan Gud:
 
 ## Väntar muslimer på något liknande?
 
-Nej. Muslimer väntar på Stunden, då världen går under och de döda uppstår. Den är ingen följd av tekniken utan kommer när Gud vill. Men också Muhammed fick frågan om när det skulle ske. När ängeln Gabriel ställde den svarade han att han inte visste mer om det än den som frågade (Sahīh Muslim 8). Tiden är enligt Koranen känd bara av Gud (7:187).
+Nej. Muslimer väntar på Stunden, då världen går under och de döda uppstår. Den är ingen följd av tekniken utan kommer när Gud vill. Men också Muhammed fick frågan om när det skulle ske. När ängeln Gabriel ställde den svarade han att han inte visste mer om det än den som frågade.[^6] Tiden är enligt Koranen känd bara av Gud.[^7]
 
-En annan gång var det en vanlig man som ville veta. "Vad har du förberett för den?" frågade Muhammed tillbaka. Ingenting, sade mannen, utom att han älskade Gud och Guds sändebud. Då fick han höra att han skulle få vara med dem han älskade (Sahīh al-Bukhārī 3688).
+En annan gång var det en vanlig man som ville veta. "Vad har du förberett för den?" frågade Muhammed tillbaka. Ingenting, sade mannen, utom att han älskade Gud och Guds sändebud. Då fick han höra att han skulle få vara med dem han älskade.[^8]
+
+[^1]: Sahīh al-Bukhārī 122.
+[^2]: Koranen 12:76.
+[^3]: Koranen 17:70.
+[^4]: Koranen 2:32.
+[^5]: Koranen 33:72.
+[^6]: Sahīh Muslim 8.
+[^7]: Koranen 7:187.
+[^8]: Sahīh al-Bukhārī 3688.

@@ -22,9 +22,9 @@ faq:
   - q: "Är sushi halal?"
     a: "Sushi med fisk är tillåten om inget annat i den är förbjudet. Innehåller riset eller såsen mirin, ett japanskt risvin, är den däremot inte tillåten, svarar webbplatsen SeekersGuidance. Det är alltså bra att fråga restaurangen. Hanafiter väljer också bort bitarna med krabba och bläckfisk."
   - q: "Måste fisk slaktas för att vara halal?"
-    a: "Nej, fisk får ätas utan slakt, och det spelar ingen roll vem som har fångat den. Om båda sakerna är de lärda eniga, skriver Ibn Qudāma (al-Mughnī 9:393–394 och 9:425)."
+    a: "Nej, fisk får ätas utan slakt, och det spelar ingen roll vem som har fångat den. Om båda sakerna är de lärda eniga, skriver Ibn Qudāma."
   - q: "Får man koka krabbor och kräftor levande?"
-    a: "IslamQA fick 2026 en fråga om krabbor och svarade att de ska dödas på det sätt som går lättast och fortast, till exempel genom att frysas. Ahmad ibn Hanbal ogillade att man lade levande fisk på elden, men fisken blev inte förbjuden av det (al-Mughnī 9:395)."
+    a: "Krabbor ska enligt en fatwa från 2026 dödas på det sätt som går lättast och fortast, till exempel genom att frysas. Ahmad ibn Hanbal ogillade att man lade levande fisk på elden, men fisken blev inte förbjuden av det."
 sources:
   - name: "Koranen 5:96 och 7:157"
     url: "https://quran.com/5/96?translations=48"
@@ -51,6 +51,7 @@ sources:
     url: "https://www.sverigesradio.se/artikel/6226905"
   - name: "Tredje Moseboken 11:9–12, Bibel 2000"
     url: "https://www.bible.com/sv/bible/154/LEV.11.B2000"
+  - name: "Ibn Qudāma, al-Mughnī 9:393–395 och 9:425"
 related:
   - "vad-betyder-halal"
   - "vad-ar-halalslakt"
@@ -84,7 +85,7 @@ data:
   Bläckfisk: Nej | Ja | Ja
 ```
 
-Shafiiterna räknar krabban till djuren som lever både på land och i vatten, och därför säger de flesta av dem nej till den (*al-Majmūʿ* 9:29–30).
+Shafiiterna räknar krabban till djuren som lever både på land och i vatten, och därför säger de flesta av dem nej till den.[^1]
 
 ## Vad kan man bjuda på vid en buffé eller kräftskiva?
 
@@ -101,13 +102,13 @@ Under vallfärden får man inte jaga på land. Det som havet ger är däremot ti
 > Det som fiske i hav [och andra vatten] kan ge och allt ätligt som kan hämtas därifrån är tillåtet för er, till nytta och glädje för er och för dem som befinner sig på resa […].
 > — Koranen 5:96
 
-Till Muhammed kom en man som bara brukade ha lite dricksvatten med sig till sjöss. Fick man tvätta sig med vatten ur havet före bönen? Muhammed svarade på mer än mannen hade frågat om: "Dess vatten är rent och dess döda djur tillåtna" (Sunan Abī Dāwūd 83; Sunan at-Tirmidhī 69). Djur från havet behöver alltså inte slaktas. Muhammed åt själv av ett [jättelikt havsdjur](/fordjupning/halal/) som hans män hade hittat dött på en strand (Sahīh Muslim 1935).
+Till Muhammed kom en man som bara brukade ha lite dricksvatten med sig till sjöss. Fick man tvätta sig med vatten ur havet före bönen? Muhammed svarade på mer än mannen hade frågat om: "Dess vatten är rent och dess döda djur tillåtna".[^2] Djur från havet behöver alltså inte slaktas. Muhammed åt själv av ett [jättelikt havsdjur](/fordjupning/halal/) som hans män hade hittat dött på en strand.[^3]
 
-Varken versen eller Muhammeds svar skiljer mellan olika havsdjur, och därför tillåter tre av skolorna nästan allt ur havet. Grodan undantar både shafiiter och hanbaliter (*al-Mughnī* 9:425).
+Varken versen eller Muhammeds svar skiljer mellan olika havsdjur, och därför tillåter tre av skolorna nästan allt ur havet. Grodan undantar både shafiiter och hanbaliter.[^4]
 
 ## Varför äter hanafiter bara fisk?
 
-Hanafiterna utgår från en annan vers. Den säger att Muhammed ska förklara "otillåtet allt som är ont och skadligt" (7:157). Dit hör alla vattendjur utom fisken, skrev hanafiten al-Marghīnānī på 1100-talet. Versen om havet handlar enligt honom om vad man får fånga, inte om vad man får äta, och Muhammeds ord om de döda djuren gäller bara fisk. Fisk som har dött av sig själv och flyter på ytan ska man enligt hanafiterna inte heller äta (*al-Hidāya* 4:353–354).
+Hanafiterna utgår från en annan vers. Den säger att Muhammed ska förklara "otillåtet allt som är ont och skadligt" (7:157). Dit hör alla vattendjur utom fisken, skrev hanafiten al-Marghīnānī på 1100-talet. Versen om havet handlar enligt honom om vad man får fånga, inte om vad man får äta, och Muhammeds ord om de döda djuren gäller bara fisk. Fisk som har dött av sig själv och flyter på ytan ska man enligt hanafiterna inte heller äta.[^5]
 
 ## Är räkor halal eller haram?
 
@@ -118,3 +119,9 @@ Gamla arabiska ordböcker kallar räkan en fisk, och därför säger en del hana
 ## Varför tror en del att skaldjur är förbjudna för muslimer?
 
 Ett sådant förbud finns i judendomen. Av det som lever i vatten är bara djur med fenor och fjäll tillåtna, enligt Tredje Moseboken (11:9–12). [Griskött](/svar/varfor-ater-muslimer-inte-griskott/) är förbjudet både i judendomen och i islam, och kanske tror en del att reglerna är desamma [också för skaldjur](/svar/skillnad-halal-och-kosher/). Andra kan ha hört det av en hanafit, vars skola bara tillåter fisk.
+
+[^1]: an-Nawawī, *al-Majmūʿ* 9:29–30.
+[^2]: Sunan Abī Dāwūd 83; Sunan at-Tirmidhī 69.
+[^3]: Sahīh Muslim 1935.
+[^4]: Ibn Qudāma, *al-Mughnī* 9:425.
+[^5]: al-Marghīnānī, *al-Hidāya* 4:353–354.

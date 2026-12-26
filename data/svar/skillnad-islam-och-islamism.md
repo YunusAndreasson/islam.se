@@ -19,7 +19,7 @@ faq:
   - q: "Är den som vill följa sharia islamist?"
     a: "Inte för att följa den i sitt eget liv, för där handlar sharia mest om bön, fasta, mat och familj. Den som arbetar för att staten ska införa sharia som lag räknas däremot till politisk islam enligt regeringens direktiv från 2026."
   - q: "Är islamism förbjudet i Sverige?"
-    a: "Nej, det är inte förbjudet att ha islamistiska åsikter. Däremot är det ett brott att delta i en terroristorganisations verksamhet och att offentligt uppmana till terrorism. För att dömas för deltagande måste man ha en konkret anknytning till organisationen, och det räcker inte att ha uttryckt sympati för den, slog Svea hovrätt fast i juni 2025."
+    a: "Nej, det är inte förbjudet att ha islamistiska åsikter. Däremot är det ett brott att delta i en terroristorganisations verksamhet och att offentligt uppmana till terrorism."
 sources:
   - name: "Svensk ordbok (Svenska Akademien), islamism"
     url: "https://svenska.se/so/?sok=islamism"
@@ -52,8 +52,6 @@ sources:
     url: "https://foreignpolicy.com/2013/04/06/if-i-can-call-a-muslim-an-islamist-can-i-call-a-christian-a-christianist/"
   - name: "Dār al-Iftāʾ i Egypten – alla troende delar namnet muslimer (11 februari 2019, på arabiska)"
     url: "https://www.dar-alifta.org/ar/articles/details/6322"
-  - name: "Svea hovrätt, dom den 5 juni 2025 om deltagande i terroristorganisation"
-    url: "https://www.domstol.se/nyheter/2025/06/hovratten-frikanner-tre-personer-fran-deltagande-i-terroristorganisation-grovt-brott/"
   - name: "Terroristbrottslag (2022:666), 4 a och 7 §§"
     url: "https://lagen.nu/2022:666"
 related:
@@ -84,12 +82,12 @@ Man behöver inte heller vara islamist för att anse att islam ska ha en central
 
 ## Har islam inget att säga om samhälle och styre?
 
-Jo. Grunden är [de fem pelarna](/svar/islams-fem-pelare/), som Muhammed räknade upp när ängeln Gabriel frågade vad islam är: trosbekännelsen, bönen, allmosan, fastan och vallfärden (Sahīh Muslim 8). Men Koranen har också regler om köp, arv, vittnen och domar:
+Jo. Grunden är [de fem pelarna](/svar/islams-fem-pelare/), som Muhammed räknade upp när ängeln Gabriel frågade vad islam är: trosbekännelsen, bönen, allmosan, fastan och vallfärden.[^1] Men Koranen har också regler om köp, arv, vittnen och domar:
 
 > GUD befaller er att till den rättmätige ägaren återlämna det som ni fått er anförtrott och att, när ni dömer mellan människor, döma rättvist. […]
 > — Koranen 4:58
 
-I Medina styrde Muhammed också staten. Efter honom räknade de rättslärda det som en gemensam plikt att muslimerna har en ledare, en [kalif](/fordjupning/kalifatet/) (al-Māwardī, *al-Ahkām as-sultāniyya* 1:15–17). Den vanligaste hållningen hos *ahl as-sunna*, de som håller sig till Muhammeds sunna, är däremot att man inte gör väpnat uppror ens mot en orättfärdig härskare. Striden gör större skada än förtrycket, skriver Ibn Taymiyya (*Minhāj as-sunna* 3:391).
+I Medina styrde Muhammed också staten. Efter honom räknade de rättslärda det som en gemensam plikt att muslimerna har en ledare, en [kalif](/fordjupning/kalifatet/).[^2] Plikten gällde samfundet som helhet och inte den enskilde. Den vanligaste hållningen hos *ahl as-sunna*, de som håller sig till Muhammeds sunna, är däremot att man inte gör väpnat uppror ens mot en orättfärdig härskare. Striden gör större skada än förtrycket, skriver Ibn Taymiyya.[^3]
 
 Islamismen hör till den moderna tiden, menar Hamid. Förr präglade islam hela det offentliga livet, och då hade ingen haft skäl att kalla sig islamist. Muslimska brödraskapet, som vissa forskare räknar till världens äldsta islamistiska rörelser, bildades i Egypten 1928.
 
@@ -106,3 +104,7 @@ Till de våldsbejakande rörelserna hör al-Qaida och IS, och dem har muslimska 
 Säkerhetspolisen tog 2010 upp två invändningar: ordet är för likt *islam*, och det används om ideologier som skiljer sig mycket åt. Förr betydde *islam* och *islamism* dessutom samma sak. Psalmdiktaren Johan Olof Wallin skrev *islamism* om själva religionen 1815, men 1933 kallade Svenska Akademiens ordbok bruket ovanligt. I dagens betydelse är *islamism* belagt sedan 1992, enligt *Svensk ordbok*.
 
 I april 2013 ändrade den amerikanska nyhetsbyrån AP sina skrivregler, så att *islamist* inte får användas som synonym för militanta eller extremister. Egyptens statliga fatwaämbete, Dār al-Iftāʾ, vände sig 2019 mot grupper, bland dem terrorgrupper, som själva skiljer mellan "muslim" och "islamist" (*islāmī*). Gud har gett alla troende namnet muslimer (Koranen 22:78), skrev ämbetet, och ingen grupp har islam för sig själv.
+
+[^1]: Sahīh Muslim 8.
+[^2]: al-Māwardī, *al-Ahkām as-sultāniyya* 1:15–17.
+[^3]: Ibn Taymiyya, *Minhāj as-sunna* 3:391.

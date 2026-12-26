@@ -17,7 +17,7 @@ faq:
   - q: "Hur länge varade de rättledda kalifernas tid?"
     a: "I tjugonio år, från valet av Abu Bakr 632 till mordet på Ali 661. Sedan tog umayyaderna över, och makten började gå i arv."
   - q: "Varför kallas kaliferna 'rättledda'?"
-    a: "Uttrycket kommer från Muhammed, som sade åt muslimerna att hålla fast vid ’de rättledda, vägledda kalifernas sunna’, alltså deras exempel (Sunan Abī Dāwūd 4607)."
+    a: "Uttrycket kommer från Muhammed, som sade åt muslimerna att hålla fast vid ’de rättledda, vägledda kalifernas sunna’, alltså deras exempel."
   - q: "Räknar shiamuslimer de fyra som rättledda kalifer?"
     a: "Nej. De anser att Muhammed själv hade utsett Ali och att de tre första kaliferna tog Alis plats. Men det finns ingen säker hadith där Muhammed utser Ali, och Ali svor själv Abu Bakr trohet."
   - q: "Hur dog de fyra kaliferna?"
@@ -68,14 +68,14 @@ essays:
 
 ## Vad är en rättledd kalif?
 
-*Kalif* kommer av arabiskans *khalīfa*, som betyder efterträdare eller ställföreträdare. [Kalifen](/fordjupning/kalifatet/) skulle styra landet och skydda religionen i Muhammeds ställe, men han var ingen profet. "Jag har fått makten över er, och jag är inte den bäste av er", sade Abu Bakr när han hade blivit vald. "Gör jag rätt, så hjälp mig. Gör jag fel, så rätta mig" (Ibn Hisham 2:661).
+*Kalif* kommer av arabiskans *khalīfa*, som betyder efterträdare eller ställföreträdare. [Kalifen](/fordjupning/kalifatet/) skulle styra landet och skydda religionen i Muhammeds ställe, men han var ingen profet. "Jag har fått makten över er, och jag är inte den bäste av er", sade Abu Bakr när han hade blivit vald. "Gör jag rätt, så hjälp mig. Gör jag fel, så rätta mig".[^1]
 
-Uttrycket "rättledda" kommer från Muhammed. Han förutsade att muslimerna skulle bli oense efter hans död och sade åt dem att då hålla fast "vid min *sunna* och de rättledda, vägledda kalifernas sunna" (Sunan Abī Dāwūd 4607). Enligt en annan hadith skulle kalifatet vara i trettio år och sedan bli kungadöme. Safina, som återgav hadithen, räknade ihop de fyra kalifernas tid och kom fram till ungefär trettio år (Jāmiʿ at-Tirmidhī 2226). Bland sunnimuslimer räknas den tiden som den mest förebildliga efter Muhammeds egen. Därefter gick makten i arv, först i släkten Umayya.
+Uttrycket "rättledda" kommer från Muhammed. Han förutsade att muslimerna skulle bli oense efter hans död och sade åt dem att då hålla fast "vid min *sunna* och de rättledda, vägledda kalifernas sunna".[^2] Enligt en annan hadith skulle kalifatet vara i trettio år och sedan bli kungadöme. Safina, som återgav hadithen, räknade ihop de fyra kalifernas tid och kom fram till ungefär trettio år.[^3] Bland sunnimuslimer räknas den tiden som den mest förebildliga efter Muhammeds egen. Därefter gick makten i arv, först i släkten Umayya.
 
 ## Hur länge styrde de fyra kaliferna?
 
 - **Abu Bakr (632–634)** var Muhammeds närmaste vän. Han förde krig mot arabiska stammar som lämnade islam eller vägrade betala allmosan *zakat*. När många av dem som kunde Koranen utantill hade stupat lät han samla hela texten i skrift. Han dog av sjukdom.
-- **Umar ibn al-Khattab (634–644)** utsågs av Abu Bakr. De flesta erövringarna gjordes under Umar, som också införde den islamiska tideräkningen. En slav knivhögg honom under morgonbönen.
+- **Umar ibn al-Khattab (634–644)** utsågs av Abu Bakr. De flesta erövringarna gjordes under Umar, som också införde den islamiska tideräkningen. Han knivhöggs under morgonbönen och dog av skadorna.
 - **Uthman ibn Affan (644–656)** valdes av sex män som Umar hade utsett. Han lät skriva av den samling av Koranen som Abu Bakr hade låtit göra och skickade likadana avskrifter till olika delar av riket. Det är den texten som muslimer läser än i dag. Upprorsmän dödade honom i hans hem.
 - **Ali ibn Abi Talib (656–661)** var Muhammeds kusin och gift med hans dotter Fatima. Under hela hans tid som kalif pågick inbördeskriget efter mordet på Uthman. Ali mördades av en kharijit, en av dem som hade lämnat Alis läger i protest.
 
@@ -94,14 +94,24 @@ data:
 
 ## Vem av de fyra räknas som främst?
 
-Tre av kaliferna rangordnades redan medan Muhammed levde. "Vi brukade under profetens livstid räkna Abu Bakr som den främste, därefter Umar och därefter Uthman", berättade Umars son ʿAbdullah (Sahīh al-Bukhārī 3655). När Muhammed låg sjuk för sista gången lät han Abu Bakr leda bönen i sitt ställe. Han sade också till Aisha, Abu Bakrs dotter, att Gud och de troende inte skulle godta någon annan ledare än hennes far (Sahīh Muslim 2387).
+Tre av kaliferna rangordnades redan medan Muhammed levde. "Vi brukade under profetens livstid räkna Abu Bakr som den främste, därefter Umar och därefter Uthman", berättade Umars son ʿAbdullah.[^4] När Muhammed låg sjuk för sista gången lät han Abu Bakr leda bönen i sitt ställe. Han sade också till Aisha, Abu Bakrs dotter, att Gud och de troende inte skulle godta någon annan ledare än hennes far.[^5]
 
-Ali själv satte Abu Bakr främst och Umar därefter (Sahīh al-Bukhārī 3671). Om Uthman och Ali fanns det tidigt olika åsikter, och en sådan har tillskrivits Abu Hanifa. Men hans kända hållning är att Uthman kommer före Ali, och så rangordnar *ahl as-sunna* dem.
+Ali själv satte Abu Bakr främst och Umar därefter.[^6] Om Uthman och Ali fanns det tidigt olika åsikter, och en sådan har tillskrivits Abu Hanifa. Men hans kända hållning är att Uthman kommer före Ali, och så rangordnar *ahl as-sunna* dem.
 
 ## Varför ser shiamuslimer annorlunda på kaliferna?
 
-[Shiamuslimer](/fordjupning/sunni-och-shia/) anser att Muhammed redan hade utsett Ali. Några månader före sin död stannade Muhammed vid vattensamlingen Ghadir Khumm och sade: "Den som har mig till *mawlā* har Ali till *mawlā*" (Jāmiʿ at-Tirmidhī 3713). Shiiterna förstår *mawlā* som herre och anser att de tre första kaliferna tog Alis plats.
+[Shiamuslimer](/fordjupning/sunni-och-shia/) anser att Muhammed redan hade utsett Ali. Några månader före sin död stannade Muhammed vid vattensamlingen Ghadir Khumm och sade: "Den som har mig till *mawlā* har Ali till *mawlā*".[^7] Shiiterna förstår *mawlā* som herre och anser att de tre första kaliferna tog Alis plats.
 
-Men *mawlā* betyder också vän och beskyddare, och så förstår sunnimuslimer det. Det finns ingen säker hadith där Muhammed utser Ali till efterträdare. När Muhammed låg för döden föreslog en släkting att de skulle gå in och fråga vem som skulle leda muslimerna. Ali sade nej (Sahīh al-Bukhārī 4447). Sunnimuslimer påpekar att han inte hade behövt fråga om han redan hade varit utsedd. Ali svor också Abu Bakr trohet, enligt Aisha efter ett halvår (Sahīh al-Bukhārī 4240).
+Men *mawlā* betyder också vän och beskyddare, och så förstår sunnimuslimer det. Det finns ingen säker hadith där Muhammed utser Ali till efterträdare. När Muhammed låg för döden föreslog en släkting att de skulle gå in och fråga vem som skulle leda muslimerna. Ali sade nej.[^8] Sunnimuslimer påpekar att han inte hade behövt fråga om han redan hade varit utsedd. Ali svor också Abu Bakr trohet.[^9]
 
 Under inbördeskriget stred Ali mot andra av Muhammeds följeslagare, bland dem Aisha. Sunnitiska lärda fördömer ingen av dem utan ber om Guds nåd över dem alla.
+
+[^1]: Ibn Hisham 2:661.
+[^2]: Sunan Abī Dāwūd 4607.
+[^3]: Jāmiʿ at-Tirmidhī 2226.
+[^4]: Sahīh al-Bukhārī 3655.
+[^5]: Sahīh Muslim 2387.
+[^6]: Sahīh al-Bukhārī 3671.
+[^7]: Jāmiʿ at-Tirmidhī 3713.
+[^8]: Sahīh al-Bukhārī 4447.
+[^9]: Sahīh al-Bukhārī 4240.

@@ -14,9 +14,9 @@ keywords:
   - "de stora tecknen"
 faq:
   - q: "Vad är de sex trosartiklarna i islam?"
-    a: "Tron på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen och ödet (qadar). Muhammed räknade upp dem när ängeln Jibrīl (Gabriel) frågade honom vad tro är (Sahīh Muslim 8)."
+    a: "Tron på Gud, hans änglar, hans böcker, hans sändebud, den yttersta dagen och ödet (qadar). Muhammed räknade upp dem när ängeln Jibrīl (Gabriel) frågade honom vad tro är."
   - q: "Vilka är de stora tecknen på domedagen?"
-    a: "Muhammed nämnde tio: röken, Dajjāl (Antikrist), vilddjuret, solens uppgång i väster, Jesu återkomst, Gog och Magog, tre jordskred och en eld som driver människorna samman (Sahīh Muslim 2901)."
+    a: "Muhammed nämnde tio: röken, Dajjāl (Antikrist), vilddjuret, solens uppgång i väster, Jesu återkomst, Gog och Magog, tre jordskred och en eld som driver människorna samman."
   - q: "Vad är al-mīzān, vågen på domedagen?"
     a: "Vågen där människans gärningar vägs på domedagen. Enligt Koranen 21:47 räknas till och med det som väger så lite som ett senapskorn, och ingen ska lida orätt."
   - q: "Vad händer med människan i graven enligt islam?"
@@ -79,17 +79,17 @@ Gud finns kvar när allt annat är borta, och då väcker han de döda.
 
 ## Varför är tron på den yttersta dagen så viktig?
 
-En man frågade Muhammed när Stunden skulle komma och fick en motfråga. Vad hade han förberett för den? Inte mycket, svarade mannen, men han älskade Gud och hans sändebud. "Du kommer att vara med dem du älskar", sade Muhammed då. Anas, som var med, berättade att ingenting hade gjort följeslagarna så glada som det svaret (Sahīh al-Bukhārī 3688).
+En man frågade Muhammed när Stunden skulle komma och fick en motfråga. Vad hade han förberett för den? Inte mycket, svarade mannen, men han älskade Gud och hans sändebud. "Du kommer att vara med dem du älskar", sade Muhammed då. Anas, som var med, berättade att ingenting hade gjort följeslagarna så glada som det svaret.[^1]
 
-Tron på dagen är en av de sex trosartiklarna. Att vänta på domen är också att vänta på rättvisa. Muhammed återgav att Gud har förbjudit sig själv att göra någon orätt och att människor inte heller får göra varandra orätt (Sahīh Muslim 2577).
+Tron på dagen är en av de sex trosartiklarna. Att vänta på domen är också att vänta på rättvisa. Muhammed återgav att Gud har förbjudit sig själv att göra någon orätt och att människor inte heller får göra varandra orätt.[^2]
 
 ## Vilka är tecknen på att domedagen närmar sig?
 
-I Koranen får Muhammed befallningen att svara dem som vill veta tidpunkten: "Min Herre ensam har kunskap om detta" (Koranen 7:187). Inte ens ängeln Jibrīl (Gabriel) fick något annat svar. "Den tillfrågade vet inte mer om saken än den som frågar", sade Muhammed till honom (Sahīh Muslim 8).
+I Koranen får Muhammed befallningen att svara dem som vill veta tidpunkten: "Min Herre ensam har kunskap om detta" (Koranen 7:187). Inte ens ängeln Jibrīl (Gabriel) fick något annat svar. "Den tillfrågade vet inte mer om saken än den som frågar", sade Muhammed till honom.[^3]
 
-Tecknen kan man däremot känna igen, och de lärda delar in dem i små och stora. De små kommer efter hand, och många anses redan ha inträffat. Ett är att Muhammed själv har kommit. Andra är att kunskapen minskar, att tiden tycks gå fortare och att många blir dödade (Sahīh Muslim 157).
+Tecknen kan man däremot känna igen, och de lärda delar in dem i små och stora. De små kommer efter hand, och många anses redan ha inträffat. Ett är att Muhammed själv har kommit. Andra är att kunskapen minskar, att tiden tycks gå fortare och att många blir dödade.[^4]
 
-De stora kommer tätt på varandra strax före slutet. Muhammed räknade upp tio när han hörde några av sina följeslagare prata om saken (Sahīh Muslim 2901):
+De stora kommer tätt på varandra strax före slutet. Muhammed räknade upp tio när han hörde några av sina följeslagare prata om saken:[^5]
 
 - rök
 - *Dajjāl* (Antikrist)
@@ -102,21 +102,32 @@ De stora kommer tätt på varandra strax före slutet. Muhammed räknade upp tio
 
 ## Vad händer på själva domedagen?
 
-En ängel blåser i ett horn, och alla dör utom de som Gud vill skona. Vid nästa stöt vaknar de döda (Koranen 39:68). Människorna samlas barfota och nakna. Aisha, Muhammeds hustru, undrade om män och kvinnor då skulle se på varandra. Stunden är alltför allvarlig för att någon ska tänka på det, svarade han (Sahīh al-Bukhārī 6527).
+En ängel blåser i ett horn, och alla dör utom de som Gud vill skona. Vid nästa stöt vaknar de döda (Koranen 39:68). Människorna samlas barfota och nakna. Aisha, Muhammeds hustru, undrade om män och kvinnor då skulle se på varandra. Stunden är alltför allvarlig för att någon ska tänka på det, svarade han.[^6]
 
-Väntan blir så svår att människorna går till den ene profeten efter den andre och ber honom tala med Gud, så att domen kan börja. Ingen av dem vågar, men till sist går människorna till Muhammed, och han gör det (Sahīh al-Bukhārī 7510). Sedan får varje människa en bok där det står allt som hon har gjort. "Läs nu din bok!" heter det (Koranen 17:14). Handlingarna vägs:
+Väntan blir så svår att människorna går till den ene profeten efter den andre och ber honom tala med Gud, så att domen kan börja. Ingen av dem vågar, men till sist går människorna till Muhammed, och han gör det.[^7] Sedan får varje människa en bok där det står allt som hon har gjort. "Läs nu din bok!" heter det (Koranen 17:14). Handlingarna vägs:
 
 > På Uppståndelsens dag skall Vi ställa fram rättvisande vågar och ingen skall då lida den minsta orätt. [Allt,] till och med det som väger så litet som ett senapskorn, skall Vi dra fram i ljuset.
 > — Koranen 21:47
 
-Till sist ska alla gå över en bro som är spänd över helvetet. Följeslagaren Abū Saʿīd al-Khudrī hade hört att den är tunnare än ett hårstrå och vassare än ett svärd (Sahīh Muslim 183).
+Till sist ska alla gå över en bro som är spänd över helvetet. Följeslagaren Abū Saʿīd al-Khudrī hade hört att den är tunnare än ett hårstrå och vassare än ett svärd.[^8]
 
 ## Vad avgör paradiset eller helvetet?
 
-Det viktigaste är tron på en enda Gud. Muhammed berättade om en man som får se nittionio rullar fyllda med det onda han har gjort. Han har ingen ursäkt. Då tas en liten lapp fram där hans trosbekännelse står. Den läggs i den andra vågskålen, och rullarna far i väg uppåt (Jāmiʿ at-Tirmidhī 2639).
+Det viktigaste är tron på en enda Gud. Muhammed berättade om en man som får se nittionio rullar fyllda med det onda han har gjort. Han har ingen ursäkt. Då tas en liten lapp fram där hans trosbekännelse står. Den läggs i den andra vågskålen, och rullarna far i väg uppåt.[^9]
 
 Men också det man gör har betydelse. En troende kan straffas för sina synder, men straffet tar slut. Ibn al-Qayyim skriver:
 
 > Ingen av dem som bekänt Guds enhet men syndat blir kvar i helvetet, för när de har straffats i mån av sin skuld förs de ut ur elden och in i paradiset.
 
-Ingen kan heller räkna ihop sina goda gärningar och kräva att få komma in. Det gäller mig också, sade Muhammed. Bara Guds barmhärtighet kunde föra honom dit (Sahīh al-Bukhārī 5673). Hur det sedan är i paradiset och helvetet står i svaret om [livet efter döden](/svar/vad-sager-islam-om-livet-efter-doden/).
+Ingen kan heller räkna ihop sina goda gärningar och kräva att få komma in. Det gäller mig också, sade Muhammed. Bara Guds barmhärtighet kunde föra honom dit.[^10] Hur det sedan är i paradiset och helvetet står i svaret om [livet efter döden](/svar/vad-sager-islam-om-livet-efter-doden/).
+
+[^1]: Sahīh al-Bukhārī 3688.
+[^2]: Sahīh Muslim 2577.
+[^3]: Sahīh Muslim 8.
+[^4]: Sahīh Muslim 157.
+[^5]: Sahīh Muslim 2901.
+[^6]: Sahīh al-Bukhārī 6527.
+[^7]: Sahīh al-Bukhārī 7510.
+[^8]: Sahīh Muslim 183.
+[^9]: Jāmiʿ at-Tirmidhī 2639.
+[^10]: Sahīh al-Bukhārī 5673.

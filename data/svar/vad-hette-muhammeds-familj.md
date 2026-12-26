@@ -14,17 +14,17 @@ keywords:
   - "muhammeds barnbarn"
 faq:
   - q: "Hade Muhammed några syskon?"
-    a: "Nej, men han hade disyskon, barn som hade ammats av samma kvinna (IslamQA, fråga 640577). När Halīmas dotter ash-Shaymāʾ kom till honom många år senare bredde han ut sin mantel så att hon fick sitta på den (Zād al-maʿād 1:82)."
+    a: "Nej, men han hade disyskon, barn som hade ammats av samma kvinna. När Halīmas dotter ash-Shaymāʾ kom till honom många år senare bredde han ut sin mantel så att hon fick sitta på den."
   - q: "Hade Muhammed någon son som blev vuxen?"
-    a: "Nej, alla tre sönerna dog som små. Zayd ibn Hāritha, som Muhammed hade frigivit och adopterat, kallades länge Zayd, Muhammeds son. Det upphörde när Koranen sade att adoptivsöner ska kallas efter sina egna fäder (33:5; Sahīh al-Bukhārī 4782)."
+    a: "Nej, alla tre sönerna dog som små. Zayd ibn Hāritha, som Muhammed hade frigivit och adopterat, kallades länge Zayd, Muhammeds son. Det upphörde när Koranen sade att adoptivsöner ska kallas efter sina egna fäder."
   - q: "Vad hette Muhammed i efternamn?"
     a: "Han hade inget efternamn. Araberna lade i stället till faderns namn, och han hette Muhammad ibn ʿAbd Allāh, ʿAbd Allāhs son. Släkten kallades Hāshim efter hans farfars far och hörde till stammen Quraysh."
   - q: "Vad hette Muhammeds farfar, farmor, morfar och mormor?"
-    a: "Farfar hette ʿAbd al-Muttalib och farmor Fātima bint ʿAmr. Morfar hette Wahb och mormor Barra (Ibn Hishām 1:108–110)."
+    a: "Farfar hette ʿAbd al-Muttalib och farmor Fātima bint ʿAmr. Morfar hette Wahb och mormor Barra."
   - q: "Finns det ättlingar till Muhammed i dag?"
-    a: "Ja, genom dottern Fātima. De andra barnens släkt dog ut, skrev historikern adh-Dhahabī på 1300-talet (Siyar aʿlām an-nubalāʾ 3:417). Den som härstammar från Fātimas söner Hasan eller Husayn tituleras ibland sayyid (IslamQA, fråga 12625)."
+    a: "Ja, genom dottern Fātima. De andra barnens släkt dog ut, skrev historikern adh-Dhahabī på 1300-talet. Den som härstammar från Fātimas söner Hasan eller Husayn tituleras ibland sayyid."
   - q: "Vilka räknas till ahl al-bayt, profetens familj?"
-    a: "Hans hustrur, hans barn och hans släkt, Hāshims ättlingar (IslamQA, fråga 10055). När Koranen talar till ahl al-bayt vänder den sig till hustrurna (33:32–33), och därför hör de dit, skriver Ibn Kathīr (Tafsīr 6:410)."
+    a: "Hans hustrur, hans barn och hans släkt, Hāshims ättlingar. När Koranen talar till ahl al-bayt vänder den sig till hustrurna (33:32–33), och därför hör de dit, skriver Ibn Kathīr."
 sources:
   - name: "Koranen 33:5, 33:6, 33:32–33 och 33:53"
     url: "https://quran.com/33/6?translations=48"
@@ -46,6 +46,7 @@ sources:
     url: "https://islamqa.info/en/answers/12625"
   - name: "Nationalencyklopedin – Muhammed (död 8 juni 632)"
     url: "https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/muhammed"
+  - name: "Ibn al-Qayyim, Zād al-maʿād 1:82"
 related:
   - "vem-var-profeten-muhammed"
   - "nar-och-hur-dog-profeten-muhammed"
@@ -59,21 +60,21 @@ essays:
 
 ## Vad hette Muhammeds föräldrar, och vem uppfostrade honom?
 
-Fadern, ʿAbd Allāh, dog medan Āmina väntade barnet. Som spädbarn lämnades Muhammed till en amma ute på landet. Kvinnor från stammen Saʿd hade kommit till Mecka för att hämta barn att amma, men ingen ville ha en faderlös, för det var fadern som brukade betala. En av dem, Halīma, tog honom till slut för att slippa åka hem utan barn. Så berättade hon själv, enligt den äldsta bevarade levnadsteckningen (Ibn Hishām 1:160–165).
+Fadern, ʿAbd Allāh, dog medan Āmina väntade barnet. Som spädbarn lämnades Muhammed till en amma ute på landet. Kvinnor från stammen Saʿd hade kommit till Mecka för att hämta barn att amma, men ingen ville ha en faderlös, för det var fadern som brukade betala. En av dem, Halīma, tog honom till slut för att slippa åka hem utan barn. Så berättade hon själv, enligt den äldsta bevarade levnadsteckningen.[^1]
 
-När Muhammed var sex år och bodde hos sin mor igen dog hon på hemvägen från Medina. Farfadern ʿAbd al-Muttalib tog då hand om honom. I skuggan av helgedomen Kaba hade farfadern en matta som hans egna söner av respekt aldrig satte sig på, men sonsonen fick sitta där bredvid honom. Två år senare dog farfadern, och Muhammed växte upp hos sin farbror Abū Tālib (Ibn Hishām 1:168–169 och 1:179). Umm Ayman från Abessinien hade också tagit hand om honom när han var liten (*Zād al-maʿād* 1:82).
+När Muhammed var sex år och bodde hos sin mor igen dog hon på hemvägen från Medina. Farfadern ʿAbd al-Muttalib tog då hand om honom. I skuggan av helgedomen Kaba hade farfadern en matta som hans egna söner av respekt aldrig satte sig på, men sonsonen fick sitta där bredvid honom. Två år senare dog farfadern, och Muhammed växte upp hos sin farbror Abū Tālib.[^2] Umm Ayman från Abessinien hade också tagit hand om honom när han var liten.[^3]
 
 ## Vem var Khadīja, Muhammeds första fru?
 
-Khadīja var en förmögen köpkvinna i Mecka. Hon lät Muhammed resa till Syrien med hennes varor, och hans ärlighet gjorde intryck på henne. Det var hon som friade (Ibn Hishām 1:187–189). De var gifta i omkring tjugofem år, och han hade ingen annan hustru så länge hon levde.
+Khadīja var en förmögen köpkvinna i Mecka. Hon lät Muhammed resa till Syrien med hennes varor, och hans ärlighet gjorde intryck på henne. Det var hon som friade.[^4] De var gifta i omkring tjugofem år, och han hade ingen annan hustru så länge hon levde.
 
-Efter [den första uppenbarelsen](/svar/forsta-uppenbarelsen/) kom Muhammed hem med bultande hjärta. "Gud skulle aldrig förödmjuka dig", sade Khadīja (Sahīh al-Bukhārī 3). Hon blev den första som trodde på honom (Ibn Hishām 1:240). En gång när hon var på väg till honom med mat bad ängeln Gabriel honom hälsa henne från Gud (Sahīh al-Bukhārī 3820).
+Efter [den första uppenbarelsen](/svar/forsta-uppenbarelsen/) kom Muhammed hem med bultande hjärta. "Gud skulle aldrig förödmjuka dig", sade Khadīja.[^5] Hon blev den första som trodde på honom.[^6] En gång när hon var på väg till honom med mat bad ängeln Gabriel honom hälsa henne från Gud.[^7]
 
-Hon dog omkring år 619, tre år före utvandringen till Medina. Muhammed talade ofta om henne, och när han slaktade ett får skickade han kött till hennes väninnor, berättade hans hustru ʿĀʾisha (Sahīh al-Bukhārī 3816).
+Hon dog omkring år 619, tre år före utvandringen till Medina. Muhammed talade ofta om henne, och när han slaktade ett får skickade han kött till hennes väninnor, berättade hans hustru ʿĀʾisha.[^8]
 
 ## Vad hette Muhammeds fruar?
 
-Muhammed levde med elva hustrur, och av dem dog Khadīja och Zaynab bint Khuzayma före honom (Ibn Hishām 2:643–648). Koranen kallar dem de troendes "mödrar" (33:6). Muslimer är därför skyldiga att hedra dem alla, och ingen fick gifta sig med dem efter Muhammeds död (33:53; al-Qurtubī 14:123).
+Muhammed levde med elva hustrur, och av dem dog Khadīja och Zaynab bint Khuzayma före honom.[^9] Koranen kallar dem de troendes "mödrar" (33:6). Muslimer är därför skyldiga att hedra dem alla, och ingen fick gifta sig med dem efter Muhammeds död.[^10]
 
 ```table
 source: Ibn Hishām, as-Sīra an-nabawiyya 2:295 och 2:643–648; Ibn al-Qayyim, Zād al-maʿād 1:102–110; Ibn Kathīr, al-Bidāya wa-n-nihāya 5:321; al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 14:164–167; Sahīh al-Bukhārī 2731 och 4986; Sahīh Muslim 2452
@@ -94,9 +95,9 @@ data:
   Maymūna bint al-Hārith: Den sista som Muhammed gifte sig med
 ```
 
-En följeslagare frågade Muhammed vem han älskade mest. "ʿĀʾisha", svarade han. Och av männen? "Hennes far", alltså Abū Bakr (Sahīh al-Bukhārī 3662).
+En följeslagare frågade Muhammed vem han älskade mest. "ʿĀʾisha", svarade han. Och av männen? "Hennes far", alltså Abū Bakr.[^11]
 
-Māriya, sonen Ibrāhīms mor, räknas inte till hustrurna utan var slavinna (*Zād al-maʿād* 1:111). Både äktenskapen och slaveriet tas upp i fördjupningen om [Muhammed](/fordjupning/muhammed/).
+Māriya, sonen Ibrāhīms mor, räknas inte till hustrurna utan var slavinna.[^12] Både äktenskapen och slaveriet tas upp i fördjupningen om [Muhammed](/fordjupning/muhammed/).
 
 ## Hur många barn hade Muhammed?
 
@@ -117,22 +118,49 @@ data:
   Ibrāhīm: Māriya | Dog i Medina, omkring ett och ett halvt år gammal
 ```
 
-Zaynabs man, som ännu inte var muslim, stred på Meckas sida i slaget vid Badr och togs till fånga. För att köpa honom fri skickade hon ett halsband som hon hade fått av Khadīja till bröllopet. När Muhammed såg det blev han djupt rörd. Han frågade sina följeslagare om de ville släppa mannen och skicka tillbaka halsbandet, och det gjorde de (Sunan Abī Dāwūd 2692; Ibn Hishām 1:651–653).
+Zaynabs man, som ännu inte var muslim, stred på Meckas sida i slaget vid Badr och togs till fånga. För att köpa honom fri skickade hon ett halsband som hon hade fått av Khadīja till bröllopet. När Muhammed såg det blev han djupt rörd. Han frågade sina följeslagare om de ville släppa mannen och skicka tillbaka halsbandet, och det gjorde de.[^13]
 
-Ibrāhīm bodde hos sin amma i utkanten av Medina, och Muhammed brukade gå dit för att kyssa honom (Sahīh Muslim 2316). När pojken låg för döden grät Muhammed. "Ögat gråter och hjärtat sörjer", sade han, "men vi säger bara det som vår Herre är nöjd med" (Sahīh al-Bukhārī 1303). Samma dag förmörkades solen, och folk sade att det var för Ibrāhīms skull. Nej, svarade Muhammed, solen och månen förmörkas inte för att någon dör (Sahīh al-Bukhārī 1043).
+Ibrāhīm bodde hos sin amma i utkanten av Medina, och Muhammed brukade gå dit för att kyssa honom.[^14] När pojken låg för döden grät Muhammed. "Ögat gråter och hjärtat sörjer", sade han, "men vi säger bara det som vår Herre är nöjd med".[^15] Samma dag förmörkades solen, och folk sade att det var för Ibrāhīms skull. Nej, svarade Muhammed, solen och månen förmörkas inte för att någon dör.[^16]
 
 ## Vad hette Muhammeds barnbarn?
 
-De mest kända är Hasan och Husayn, söner till Fātima och ʿAlī. De hade två systrar, Zaynab och Umm Kulthūm. Umm Kulthūm gifte sig med ʿUmar, den andre kalifen (adh-Dhahabī, *Siyar* 2:387). Muhammeds dotter Zaynab fick barnen ʿAlī och Umāma, och Ruqayya fick sonen ʿAbd Allāh, som dog när han var sex år (*al-Bidāya* 5:329–330).
+De mest kända är Hasan och Husayn, söner till Fātima och ʿAlī. De hade två systrar, Zaynab och Umm Kulthūm. Umm Kulthūm gifte sig med ʿUmar, den andre kalifen.[^17] Muhammeds dotter Zaynab fick barnen ʿAlī och Umāma, och Ruqayya fick sonen ʿAbd Allāh, som dog när han var sex år.[^18]
 
-En gång när Muhammed ledde bönen låg han så länge med pannan mot marken att de andra undrade om något hade hänt. Hasan eller Husayn hade klättrat upp på hans rygg, och Muhammed ville inte skynda på honom (Sunan an-Nasāʾī 1141). Dotterdottern Umāma bar han medan han bad, och han satte ned henne innan han lade pannan mot marken (Sahīh al-Bukhārī 516).
+En gång när Muhammed ledde bönen låg han så länge med pannan mot marken att de andra undrade om något hade hänt. Hasan eller Husayn hade klättrat upp på hans rygg, och Muhammed ville inte skynda på honom.[^19] Dotterdottern Umāma bar han medan han bad, och han satte ned henne innan han lade pannan mot marken.[^20]
 
-Efter Muhammeds död fick Abū Bakr en dag syn på Hasan bland barnen som lekte. Han lyfte upp pojken på axlarna. "Lik profeten, inte lik ʿAlī", sade han, och ʿAlī skrattade (Sahīh al-Bukhārī 3542).
+Efter Muhammeds död fick Abū Bakr en dag syn på Hasan bland barnen som lekte. Han lyfte upp pojken på axlarna. "Lik profeten, inte lik ʿAlī", sade han, och ʿAlī skrattade.[^21]
 
 ## Vad hette Muhammeds farbröder?
 
-Ibn Hishām räknar upp nio: al-ʿAbbās, Hamza, Abū Tālib, az-Zubayr, al-Hārith, Hajl, al-Muqawwim, Dirār och Abū Lahab (1:108). Andra historiker har med några till. Två av farbröderna blev muslimer, Hamza och al-ʿAbbās (*Zād al-maʿād* 1:101–102).
+Ibn Hishām räknar upp nio: al-ʿAbbās, Hamza, Abū Tālib, az-Zubayr, al-Hārith, Hajl, al-Muqawwim, Dirār och Abū Lahab (1:108). Andra historiker har med några till. Två av farbröderna blev muslimer, Hamza och al-ʿAbbās.[^22]
 
-Abū Tālib beskyddade Muhammed mot resten av stammen så länge han levde (Ibn Hishām 1:416). Muhammed kom till hans dödsbädd och bad honom säga: "Det finns ingen gud utom Gud." Abū Tālib höll fast vid sin fars religion och dog utan att bli muslim (Sahīh al-Bukhārī 1360 och 3884).
+Abū Tālib beskyddade Muhammed mot resten av stammen så länge han levde.[^23] Muhammed kom till hans dödsbädd och bad honom säga: "Det finns ingen gud utom Gud." Abū Tālib höll fast vid sin fars religion och dog utan att bli muslim.[^24]
 
-Hamza stupade i slaget vid Uhud (Ibn Hishām 2:122). Från al-ʿAbbās härstammade [de abbasidiska kaliferna](/svar/den-islamiska-guldaldern/) i Bagdad. Abū Lahab var en av Muhammeds motståndare, och sura 111 handlar om honom (Sahīh al-Bukhārī 4971).
+Hamza stupade i slaget vid Uhud.[^25] Från al-ʿAbbās härstammade [de abbasidiska kaliferna](/svar/den-islamiska-guldaldern/) i Bagdad. Abū Lahab var en av Muhammeds motståndare, och sura 111 handlar om honom.[^26]
+
+[^1]: Ibn Hishām 1:160–165.
+[^2]: Ibn Hishām 1:168–169 och 1:179.
+[^3]: Ibn al-Qayyim, *Zād al-maʿād* 1:82.
+[^4]: Ibn Hishām 1:187–189.
+[^5]: Sahīh al-Bukhārī 3.
+[^6]: Ibn Hishām 1:240.
+[^7]: Sahīh al-Bukhārī 3820.
+[^8]: Sahīh al-Bukhārī 3816.
+[^9]: Ibn Hishām 2:643–648.
+[^10]: Koranen 33:53; al-Qurtubī, *al-Jāmiʿ* 14:123.
+[^11]: Sahīh al-Bukhārī 3662.
+[^12]: Ibn al-Qayyim, *Zād al-maʿād* 1:111.
+[^13]: Sunan Abī Dāwūd 2692; Ibn Hishām 1:651–653.
+[^14]: Sahīh Muslim 2316.
+[^15]: Sahīh al-Bukhārī 1303.
+[^16]: Sahīh al-Bukhārī 1043.
+[^17]: adh-Dhahabī, *Siyar* 2:387.
+[^18]: Ibn Kathīr, *al-Bidāya* 5:329–330.
+[^19]: Sunan an-Nasāʾī 1141.
+[^20]: Sahīh al-Bukhārī 516.
+[^21]: Sahīh al-Bukhārī 3542.
+[^22]: Ibn al-Qayyim, *Zād al-maʿād* 1:101–102.
+[^23]: Ibn Hishām 1:416.
+[^24]: Sahīh al-Bukhārī 1360 och 3884.
+[^25]: Ibn Hishām 2:122.
+[^26]: Sahīh al-Bukhārī 4971.

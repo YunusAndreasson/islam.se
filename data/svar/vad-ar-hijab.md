@@ -18,7 +18,7 @@ keywords:
   - "slöjan i koranen"
 faq:
   - q: "Från vilken ålder bär en flicka hijab?"
-    a: "Från puberteten, då hon enligt islamisk rätt blir ansvarig för sina plikter. För yngre flickor är slöjan ingen plikt, men en del familjer låter dem vänja sig vid den tidigare."
+    a: "Från puberteten, då hon enligt islamisk rätt blir ansvarig för sina plikter. För yngre flickor är slöjan ingen plikt."
   - q: "Måste muslimska män också täcka sig?"
     a: "Ja, men mindre av kroppen. Koranen uppmanar männen först att sänka blicken och lägga band på sin sinnlighet (24:30). Enligt de flesta lärda ska en man alltid vara täckt mellan naveln och knäna inför andra. Huvudduken gäller bara kvinnor."
   - q: "Står burka i Koranen?"
@@ -78,7 +78,7 @@ På arabiska betyder *hijāb* förhänge eller avskärmning. När följeslagarna
 > Och säg till de troende kvinnorna att de bör sänka blicken och lägga band på sin sinnlighet och inte visa mera av sina behag än vad som [anständigtvis] kan vara synligt; låt dem därför fästa slöjan så att den täcker barmen.
 > — Koranen 24:31
 
-Kvinnorna i Medina hade redan huvudduk, men de lät den hänga ned över ryggen så att öronen, halsen och en del av bröstet syntes. Al-Qurtubi, som skrev en av de stora korankommentarerna på 1200-talet, förklarar att versen sade åt dem att dra den fram över halsen och bröstet. Aisha berättade att de genast rev loss tyg från sina höftskynken och gjorde huvuddukar av det (Sahīh al-Bukhārī 4759).
+Kvinnorna i Medina hade redan huvudduk, men de lät den hänga ned över ryggen så att öronen, halsen och en del av bröstet syntes. Al-Qurtubi, som skrev en av de stora korankommentarerna på 1200-talet, förklarar att versen sade åt dem att dra den fram över halsen och bröstet. Aisha berättade att de genast rev loss tyg från sina höftskynken och gjorde huvuddukar av det.[^1]
 
 Versen före vänder sig till männen, som också ska "sänka blicken och lägga band på sin sinnlighet" (24:30). I en annan sura står det att kvinnorna utanför hemmet ska se till att de "noga sveper om sig sina ytterplagg", för då blir de "lättare igenkända [som anständiga kvinnor] och undgår att bli ofredade" (33:59).
 
@@ -96,7 +96,7 @@ Inför alla andra män ska hon vara täckt, också inför kusiner och svågrar.
 
 ## Hur ska en hijab se ut?
 
-Någon bestämd modell eller färg finns inte. Hadithkännaren al-Albani, som dog 1999, gick igenom vad Koranen och haditherna säger om kvinnans klädsel och ställde upp ett antal krav. De återges på webbplatsen islamqa.info. Några av dem är:
+Någon bestämd modell eller färg finns inte. Hadithkännaren al-Albani, som dog 1999, gick igenom vad Koranen och haditherna säger om kvinnans klädsel och ställde upp ett antal krav.[^2] Några av dem är:
 
 - Tyget ska vara så tjockt att huden inte syns igenom.
 - Plagget ska vara löst och inte visa kroppens former.
@@ -104,7 +104,7 @@ Någon bestämd modell eller färg finns inte. Hadithkännaren al-Albani, som do
 - Det ska inte likna manskläder.
 - Kvinnan ska inte bära parfym när hon går ut.
 
-I en hadith varnar Muhammed för kvinnor som är "klädda men nakna" (Sahīh Muslim 2128). An-Nawawi nämner flera förklaringar till uttrycket, bland annat att det syftar på tyg så tunt att man ser hudens färg.
+I en hadith varnar Muhammed för kvinnor som är "klädda men nakna".[^3] An-Nawawi nämner flera förklaringar till uttrycket, bland annat att det syftar på tyg så tunt att man ser hudens färg.
 
 ## Vad är skillnaden mellan hijab, niqab och burka?
 
@@ -117,10 +117,16 @@ I en hadith varnar Muhammed för kvinnor som är "klädda men nakna" (Sahīh Mus
 
 Redan Muhammeds följeslagare var oense om orden "vad som [anständigtvis] kan vara synligt". Ibn ʿAbbas ansåg att de syftade på ansiktet och händerna. Ibn Masʿud menade att bara ytterkläderna fick synas.
 
-Enligt Abu Hanifa, Malik och ash-Shafiʿi får ansiktet visas, men många senare lärda i deras rättsskolor krävde att en kvinna skulle täcka ansiktet om det annars väckte mäns begär. Enligt Ahmad ibn Hanbals skola ska kvinnan täcka hela kroppen inför främmande män, också ansiktet. Det anser också Ibn Bāz och Saudiarabiens permanenta fatwakommitté.
+Enligt Abu Hanifa, Malik och ash-Shafiʿi får ansiktet visas, men många senare lärda i deras rättsskolor krävde att ansiktet täcks när det finns risk för frestelse. Enligt Ahmad ibn Hanbals skola ska kvinnan täcka hela kroppen inför främmande män, också ansiktet. Så säger också flera saudiska lärda i vår tid.[^4]
 
 ## Varför bär muslimska kvinnor slöja?
 
-Det främsta skälet är att Gud har befallt det. Koranen uppmanar männen att sänka blicken och behärska sig, för "det leder till större renhet i deras liv" (24:30). Därefter får kvinnorna samma uppmaning. Ytterplagget ska dessutom skydda dem från att bli ofredade. Muhammed räknade blygsamhet till trons grenar, för män lika väl som för kvinnor (Sahīh Muslim 35).
+Det främsta skälet är att Gud har befallt det. Koranen uppmanar männen att sänka blicken och behärska sig, för "det leder till större renhet i deras liv" (24:30). Därefter får kvinnorna samma uppmaning. Om ytterplagget säger Koranen att kvinnorna då lättare känns igen och undgår att bli ofredade (33:59). Mannens ansvar är ändå hans eget. Muhammed räknade blygsamhet till trons grenar, för män lika väl som för kvinnor.[^5]
 
 För många muslimska kvinnor i Sverige är slöjan också ett sätt att visa att de är muslimer. En del bär den bara när de ber.
+
+[^1]: Sahīh al-Bukhārī 4759.
+[^2]: IslamQA, [fråga 6991](https://islamqa.info/en/answers/6991).
+[^3]: Sahīh Muslim 2128.
+[^4]: IslamQA, [fråga 12525](https://islamqa.info/en/answers/12525).
+[^5]: Sahīh Muslim 35.

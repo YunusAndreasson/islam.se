@@ -63,7 +63,7 @@ essays:
 
 ## Är rökning haram i islam?
 
-Al-Azhar i Kairo och flera länders fatwaråd räknar rökning som [*harām*](/svar/vad-betyder-haram/), förbjuden. Det gör också fatwasajten islamqa.info, som grundades av Muhammad Sālih al-Munajjid.
+Al-Azhar i Kairo och flera länders fatwaråd räknar rökning som [*harām*](/svar/vad-betyder-haram/), förbjuden.
 
 Alla håller inte med. I Indonesien sade en ledare för den stora muslimska organisationen Nahdlatul Ulama 2010 att rökning är *makrūh*, alltså något som man bör avstå från men som inte är direkt förbjudet. Den bedömningen gjorde många lärda också förr i tiden, innan man visste hur farlig tobaken är.
 
@@ -75,9 +75,9 @@ En vers åberopas nästan alltid:
 >
 > — Koranen 2:195
 
-Från början gällde den något annat. Abū Ayyūb, en av Muhammeds följeslagare, berättade att den riktades till muslimerna i Medina när de ville stanna hemma och sköta sina egendomar i stället för att dra ut i strid (Jāmiʿ at-Tirmidhī 2972). Rättslärda har ändå låtit orden gälla allt som en människa kan skada sig själv med.
+Från början gällde den något annat. Abū Ayyūb, en av Muhammeds följeslagare, berättade att den riktades till muslimerna i Medina när de ville stanna hemma och sköta sina egendomar i stället för att dra ut i strid.[^1] Rättslärda har ändå låtit orden gälla allt som en människa kan skada sig själv med.
 
-Till det kommer en kort hadith som används i många rättsfrågor: "ingen skada och ingen skadegörelse" (*lā darar wa-lā dirār*, an-Nawawīs fyrtio hadīther nr 32). Den anförs också mot passiv rökning, som skadar dem som råkar vara i närheten. Enligt Koranen ska Muhammed förklara "alla goda och nyttiga ting" tillåtna och "allt som är ont och skadligt" otillåtet (7:157). Tobak hör enligt de lärda till det skadliga.
+Till det kommer en kort hadith som används i många rättsfrågor: "ingen skada och ingen skadegörelse" (*lā darar wa-lā dirār*).[^2] Den anförs också mot passiv rökning, som skadar dem som råkar vara i närheten. Enligt Koranen ska Muhammed förklara "alla goda och nyttiga ting" tillåtna och "allt som är ont och skadligt" otillåtet (7:157). Tobak hör enligt de lärda till det skadliga.
 
 ## Varför har muslimska lärda inte alltid varit eniga?
 
@@ -113,7 +113,7 @@ För den som vill sluta kan månaden vara ett bra tillfälle, eftersom man redan
 
 ## Gäller förbudet även snus, vattenpipa och vejp?
 
-Många lärda gör ingen skillnad. Islamqa.info skriver att tobak är förbjuden i alla former, vare sig den röks eller tuggas, och då omfattas också vattenpipa. Om tobakssnus och vitt snus står det mer i svaret [Är snus haram?](/svar/ar-snus-haram/) Malaysias fatwaråd förklarade 2015 att även e-cigaretter är *harām*, bland annat för att de är skadliga.
+Många lärda gör ingen skillnad. Enligt en fatwa är tobak förbjuden i alla former, vare sig den röks eller tuggas,[^3] och då omfattas också vattenpipa. Om tobakssnus och vitt snus står det mer i svaret [Är snus haram?](/svar/ar-snus-haram/) Malaysias fatwaråd förklarade 2015 att även e-cigaretter är *harām*, bland annat för att de är skadliga.
 
 Till det kommer vad tobaken kostar. Koranen tar starkt avstånd från slöseri:
 
@@ -126,3 +126,7 @@ Till det kommer vad tobaken kostar. Koranen tar starkt avstånd från slöseri:
 Nikotin är starkt beroendeframkallande, och det är svårt att sluta även om man anser att rökning är fel. I Indonesien, där omkring sex av tio män brukar tobak men bara ett par procent av kvinnorna röker, har de lärda dessutom gett olika besked. Tobaksbolagen sponsrade där 1 350 evenemang för unga bara mellan januari och oktober 2007, och ofta delade de ut cigaretter gratis.
 
 Hur mycket en fatwa betyder är osäkert. En egyptisk studie från 2003 visade att de som kände till förbudet inte rökte mindre än andra. I Malaysia tycks det religiösa motståndet däremot ha fått fler att försöka sluta.
+
+[^1]: Jāmiʿ at-Tirmidhī 2972.
+[^2]: an-Nawawīs fyrtio hadither, nr 32.
+[^3]: IslamQA, [fråga 9083](https://islamqa.info/en/answers/9083).

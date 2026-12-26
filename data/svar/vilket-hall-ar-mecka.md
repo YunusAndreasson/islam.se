@@ -24,7 +24,7 @@ faq:
   - q: "Åt vilket håll ber man i Mecka?"
     a: "Mot Kaba, var man än står. I moskén runt huset ställer sig de som ber i ringar, vända inåt."
   - q: "Får man sova med fötterna mot Mecka?"
-    a: "Ja. Den saudiske lärde Ibn ʿUthaymīn svarade att det inte är någon synd. Några hanafitiska lärda har ogillat det, men de anger inget belägg, skriver Islamweb."
+    a: "Ja. Den saudiske lärde Ibn ʿUthaymīn svarade att det inte är någon synd. Några hanafitiska lärda har ogillat det, men de anger inget belägg, enligt en fatwa."
 sources:
   - name: "Koranen 2:127 och 2:144"
     url: "https://quran.com/2/144?translations=48"
@@ -101,29 +101,44 @@ Två gånger om året blir det exakt, för då står solen rakt över Kaba. År 
 
 ## Hur noga måste det vara?
 
-De lärda är eniga om att bönen kräver att man vänder sig mot Kaba (*Bidāyat al-mujtahid* 1:118). Ser man Kaba ska man stå vänd mot själva huset. På långt håll räcker det enligt hanafiter, malikiter och hanbaliter att vända sig i rätt riktning (*al-Hidāya* 1:47, al-Qurtubī 2:160 och *al-Mughnī* 1:318). I Medina, där Muhammed bodde, ligger Mecka söderut. Han sade: "Det som ligger mellan öster och väster är böneriktning" (Sunan at-Tirmidhī 344). Man ska ändå försöka hålla mitten, ansåg Ahmad ibn Hanbal.
+De lärda är eniga om att bönen kräver att man vänder sig mot Kaba.[^1] Ser man Kaba ska man stå vänd mot själva huset. På långt håll räcker det enligt hanafiter, malikiter och hanbaliter att vända sig i rätt riktning.[^2] I Medina, där Muhammed bodde, ligger Mecka söderut. Han sade: "Det som ligger mellan öster och väster är böneriktning".[^3] Man ska ändå försöka hålla mitten, ansåg Ahmad ibn Hanbal.
 
-Shafiiterna säger att man ska sikta på själva huset. Men också hos dem gäller bönen om man gjorde så gott man kunde och ändå kom att stå lite snett (*al-Majmūʿ* 3:199–203).
+Shafiiterna säger att man ska sikta på själva huset. Men också hos dem gäller bönen om man gjorde så gott man kunde och ändå kom att stå lite snett.[^4]
 
 ## Vad gör man om man har bett åt fel håll?
 
-Att ha stått lite snett räknas inte som fel håll. Hade man däremot ryggen eller sidan mot Mecka svarar rättsskolorna olika. Om man hade försökt ta reda på riktningen är bönen giltig, säger hanafiter, malikiter och hanbaliter (*al-Hidāya* 1:47, al-Qurtubī 2:80 och *al-Mughnī* 1:325). Malikiterna råder ändå den som upptäcker felet medan bönens tid pågår att be om den. Enligt shafiiterna måste den göras om när man är säker på att riktningen var fel (*al-Majmūʿ* 3:214).
+Att ha stått lite snett räknas inte som fel håll. Hade man däremot ryggen eller sidan mot Mecka svarar rättsskolorna olika. Om man hade försökt ta reda på riktningen är bönen giltig, säger hanafiter, malikiter och hanbaliter.[^5] Malikiterna råder ändå den som upptäcker felet medan bönens tid pågår att be om den. Enligt shafiiterna måste den göras om när man är säker på att riktningen var fel.[^6]
 
-Men man måste ha försökt. Kan man fråga någon och låter bli är bönen ogiltig, skriver hanbaliten Ibn Qudāma. I en stad, där man oftast har någon att fråga, godtar han inte heller ett ärligt misstag: då ska bönen göras om (*al-Mughnī* 1:326–327).
+Men man måste ha försökt. Kan man fråga någon och låter bli är bönen ogiltig, skriver hanbaliten Ibn Qudāma. I en stad, där man oftast har någon att fråga, godtar han inte heller ett ärligt misstag: då ska bönen göras om.[^7]
 
-Märker man felet mitt i bönen vänder man sig rätt och fortsätter, enligt hanafiter och hanbaliter. Så gjorde muslimerna i Quba utanför Medina, när de mitt i morgonbönen fick höra att riktningen hade ändrats från Jerusalem till Kaba (Sahīh al-Bukhārī 403). Hos shafiiterna får den som är säker på felet börja om från början (*al-Majmūʿ* 3:202).
+Märker man felet mitt i bönen vänder man sig rätt och fortsätter, enligt hanafiter och hanbaliter. Så gjorde muslimerna i Quba utanför Medina, när de mitt i morgonbönen fick höra att riktningen hade ändrats från Jerusalem till Kaba.[^8] Hos shafiiterna får den som är säker på felet börja om från början.[^9]
 
 ## Hur gör man på tåg och flyg?
 
-På resa bad Muhammed på sin kamel, åt det håll den gick. När det var dags för en av de fem bönerna steg han av och vände sig mot Kaba (Sahīh al-Bukhārī 400). Därför får man be frivilliga böner i flygplanssätet, vilket håll det än är vänt åt, svarade den saudiske lärde Ibn ʿUthaymīn (IslamQA 10945).
+På resa bad Muhammed på sin kamel, åt det håll den gick. När det var dags för en av de fem bönerna steg han av och vände sig mot Kaba.[^10] Därför får man be frivilliga böner i flygplanssätet, vilket håll det än är vänt åt, svarade den saudiske lärde Ibn ʿUthaymīn.[^11]
 
-De fem bönerna väntar man helst med tills man är framme om tiden räcker, och de flesta lärda låter en resande [slå samman](/fordjupning/bonen/) två av dem. Annars ber man ombord så gott man kan, vänd mot Mecka om det går. Så svarar Saudiarabiens permanenta fatwakommitté om flyget (IslamQA 21874) och Islamweb även om tåget (fatwa 86228). På flyget frågar man personalen om riktningen. Bönen behöver inte göras om efteråt, skriver Islamweb.
+De fem bönerna väntar man helst med tills man är framme om tiden räcker, och de flesta lärda låter en resande [slå samman](/fordjupning/bonen/) två av dem. Annars ber man ombord så gott man kan, vänd mot Mecka om det går. Så svarar Saudiarabiens permanenta fatwakommitté om flyget,[^12] och en annan fatwa säger detsamma om tåget.[^13] På flyget frågar man personalen om riktningen. Bönen behöver inte göras om efteråt.
 
 ## Varför ber muslimer mot Mecka?
 
-När Muhammed hade flyttat till Medina år 622 bad han mot Jerusalem i sexton eller sjutton månader. Själv önskade han att få vända sig mot Kaba. Då kom versen (Sahīh al-Bukhārī 40 och 399):
+När Muhammed hade flyttat till Medina år 622 bad han mot Jerusalem i sexton eller sjutton månader. Själv önskade han att få vända sig mot Kaba. Då kom versen:[^14]
 
 > Ofta har Vi sett dig [Muhammad] vända ansiktet mot himlen [i väntan på ledning], och Vi skall låta dig vända dig i en böneriktning som skall göra dig nöjd. Vänd alltså nu ditt ansikte mot den heliga Moskén; ja, var ni än befinner er, vänd era ansikten mot denna [Moské].
 > — Koranen 2:144
 
 [Kaba](/svar/vad-ar-kaba/) är huset som Abraham och hans son Ismael byggde (2:127). Muslimer dyrkar inte huset. Bönen riktas till Gud, och Kaba är den gemensamma riktningen.
+
+[^1]: Ibn Rushd, *Bidāyat al-mujtahid* 1:118.
+[^2]: al-Marghīnānī, *al-Hidāya* 1:47; al-Qurtubī, *al-Jāmiʿ* 2:160; Ibn Qudāma, *al-Mughnī* 1:318.
+[^3]: Sunan at-Tirmidhī 344.
+[^4]: an-Nawawī, *al-Majmūʿ* 3:199–203.
+[^5]: al-Marghīnānī, *al-Hidāya* 1:47; al-Qurtubī, *al-Jāmiʿ* 2:80; Ibn Qudāma, *al-Mughnī* 1:325.
+[^6]: an-Nawawī, *al-Majmūʿ* 3:214.
+[^7]: Ibn Qudāma, *al-Mughnī* 1:326–327.
+[^8]: Sahīh al-Bukhārī 403.
+[^9]: an-Nawawī, *al-Majmūʿ* 3:202.
+[^10]: Sahīh al-Bukhārī 400.
+[^11]: IslamQA, [fråga 10945](https://islamqa.info/en/answers/10945).
+[^12]: IslamQA, [fråga 21874](https://islamqa.info/en/answers/21874).
+[^13]: Islamweb, [fatwa 86228](https://www.islamweb.net/en/fatwa/86228/).
+[^14]: Sahīh al-Bukhārī 40 och 399.

@@ -22,7 +22,7 @@ faq:
   - q: "Vad menas med en medelväg mellan tro och handling?"
     a: "Den går mellan två grupper från islams första tid. Kharijiterna sade att en muslim som begår en svår synd inte längre är muslim. Murjiiterna sade att handlingarna inte har med tron att göra. Medelvägen är att den som syndar fortfarande är muslim, men enligt de flesta lärda med svagare tro."
   - q: "Vilken är trons högsta och lägsta gren?"
-    a: "Den högsta är att bekänna att ingen gud finns utom Gud, lā ilāha illā-llāh. Den lägsta är att ta bort något skadligt från vägen (Sahīh Muslim 35)."
+    a: "Den högsta är att bekänna att ingen gud finns utom Gud, lā ilāha illā-llāh. Den lägsta är att ta bort något skadligt från vägen."
 sources:
   - name: "Koranen 2:143"
     url: "https://quran.com/2/143?translations=48"
@@ -65,7 +65,7 @@ Orden är trosbekännelsen. Med den vittnar man om att ingen har rätt att dyrka
 
 ## Hör de goda handlingarna till tron eller följer de av den?
 
-I början vände sig muslimerna mot Jerusalem när de bad. När böneriktningen ändrades till Mecka undrade många hur det gick för dem som hade dött dessförinnan. Svaret kom i Koranen: "Det är rätt och rimligt att Gud inte låter er tro bli utan belöning" (2:143). Det var de gamla bönerna som Gud kallade "er tro" (Sahīh al-Bukhārī 40). Al-Bukhari använde versen som bevis för att bönen är en del av tron.
+I början vände sig muslimerna mot Jerusalem när de bad. När böneriktningen ändrades till Mecka undrade många hur det gick för dem som hade dött dessförinnan. Svaret kom i Koranen: "Det är rätt och rimligt att Gud inte låter er tro bli utan belöning" (2:143). Det var de gamla bönerna som Gud kallade "er tro".[^1] Al-Bukhari använde versen som bevis för att bönen är en del av tron.
 
 Muhammed sade att tron har mer än sextio grenar, eller enligt en annan version mer än sjuttio:
 
@@ -92,7 +92,7 @@ Flera koranverser talar om en tro som växer, bland annat den här:
 > Troende är enbart de som bävar i sina hjärtan då de hör Guds namn nämnas, och som känner sig stärkta i tron då de hör Hans budskap läsas upp …
 > — Koranen 8:2
 
-En av följeslagarna, Hanzala, märkte att hans egen tro gick upp och ned. När han hörde Muhammed tala om paradiset och helvetet såg han dem nästan framför sig, men hemma skrattade han med barnen och glömde bort vad han hade hört. Han blev rädd att han var en hycklare. Abu Bakr sade att han själv hade det likadant, och tillsammans gick de till Muhammed. Om de alltid kände som de gjorde när de satt hos honom, svarade han, skulle änglarna ta dem i hand ute på vägarna. Men allt har sin tid, lade han till (Sahīh Muslim 2750).
+En av följeslagarna, Hanzala, märkte att hans egen tro gick upp och ned. När han hörde Muhammed tala om paradiset och helvetet såg han dem nästan framför sig, men hemma skrattade han med barnen och glömde bort vad han hade hört. Han blev rädd att han var en hycklare. Abu Bakr sade att han själv hade det likadant, och tillsammans gick de till Muhammed. Om de alltid kände som de gjorde när de satt hos honom, svarade han, skulle änglarna ta dem i hand ute på vägarna. Men allt har sin tid, lade han till.[^2]
 
 För att stärka tron råder de lärda till bön, koranläsning och goda gärningar. Synder och slarv med bönen gör den svagare.
 
@@ -103,3 +103,6 @@ För att stärka tron råder de lärda till bön, koranläsning och goda gärnin
 Hur mycket kan man då försumma och ändå vara muslim? Erkänner man sina plikter men låter bli att uppfylla dem har man syndat, och Gud förlåter den som ångrar sig. Det gäller till exempel den som inte fastar eller inte betalar allmosan. De lärda är däremot oeniga om den som inte ber. Enligt Malik, Abu Hanifa och ash-Shafiʿi är en muslim som av lättja slutar be en syndare men fortfarande muslim. Flera andra tidiga lärda menade att han då har lämnat islam. Från Ahmad ibn Hanbal finns båda uppfattningarna bevarade.
 
 Däremot är alla eniga om att man lämnar islam om man medvetet förkastar trosbekännelsen eller förnekar något som otvetydigt hör till religionen, till exempel att bönen är en plikt.
+
+[^1]: Sahīh al-Bukhārī 40.
+[^2]: Sahīh Muslim 2750.

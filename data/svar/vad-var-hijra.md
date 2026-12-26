@@ -21,7 +21,7 @@ faq:
   - q: "Vilka var muhajirun och ansar?"
     a: "Muhajirun, utvandrarna, var muslimerna som hade lämnat Mecka. Ansar, hjälparna, var de muslimer i Medina som tog emot dem och delade med sig av det de ägde."
   - q: "Gäller hijra fortfarande i dag?"
-    a: "Ingen behöver längre utvandra från Mecka, som har varit muslimskt sedan år 630. Enligt många klassiska rättslärda är en muslim ändå skyldig att flytta från en plats där det inte går att utöva religionen öppet, om det är möjligt."
+    a: "Ingen behöver längre utvandra från Mecka, som har varit muslimskt sedan år 630. Enligt många klassiska rättslärda är en muslim ändå skyldig att flytta från en plats där det inte går att utöva religionen öppet, om det är möjligt. Den som kan be och fasta i fred där han bor har ingen sådan plikt."
 sources:
   - name: "Koranen 4:100"
     url: "https://quran.com/4/100?translations=48"
@@ -76,13 +76,13 @@ I tre nätter gömde de sig i en grotta på berget Thawr utanför Mecka medan f�
 > Ger ni inte [Sändebudet] ert stöd, [skall] Gud hjälpa honom [så som skedde] när förnekarna jagade bort honom. [Han var] den andre av de två [som tog skydd] i en grotta och han sade till sin följeslagare: "Var inte rädd – Gud är med oss!"
 > — Koranen 9:40
 
-Sedan red de över trettio mil norrut. Quraysh hade lovat en stor belöning för var och en av dem, död eller levande. En ryttare vid namn Suraqa var nära att hinna i kapp dem, men hästen sjönk ned i sanden till knäna, och han gav upp (Sahīh al-Bukhārī 3906).
+Sedan red de över trettio mil norrut. Quraysh hade lovat en stor belöning för var och en av dem, död eller levande. En ryttare vid namn Suraqa var nära att hinna i kapp dem, men hästen sjönk ned i sanden till knäna, och han gav upp.[^1]
 
 ## Vad förändrade hijra i Medina?
 
 I Medina blev Muhammed domare och befälhavare för en hel stad. Han lät skriva ett avtal för utvandrarna, medinaborna och de judiska klanerna. Det brukar kallas Medinas konstitution. De skulle försvara staden tillsammans, och judarna fick behålla sin religion.
 
-Utvandrarna, *al-muhājirūn*, hade fått lämna det mesta hemma. Muhammed lät därför var och en av dem få en medinabo som broder. Medinaborna kallades *al-ansār*, hjälparna. Medinabon Saʿd erbjöd sin nye broder Abd ar-Rahman hälften av allt han ägde. Abd ar-Rahman tackade nej men undrade var marknaden låg. Där började han sälja ost och smör (Sahīh al-Bukhārī 2049). Koranen säger om de båda grupperna:
+Utvandrarna, *al-muhājirūn*, hade fått lämna det mesta hemma. Muhammed lät därför var och en av dem få en medinabo som broder. Medinaborna kallades *al-ansār*, hjälparna. Medinabon Saʿd erbjöd sin nye broder Abd ar-Rahman hälften av allt han ägde. Abd ar-Rahman tackade nej men undrade var marknaden låg. Där började han sälja ost och smör.[^2] Koranen säger om de båda grupperna:
 
 > DE SOM har antagit tron och utvandrar från ondskans rike … och de som har gett [utvandrarna] husrum och hjälp – de är varandras [sanna] vänner och beskyddare.
 > — Koranen 8:72
@@ -95,6 +95,11 @@ Omkring år 637 fick Umar, den andre kalifen, se en skuldsedel som förföll i m
 
 ## Gäller hijra fortfarande i dag?
 
-År 630 intog Muhammed Mecka, och staden blev muslimsk. "Det finns ingen hijra efter erövringen", sade han (Sahīh al-Bukhārī 2783). Ingen behövde längre flytta därifrån. Men han använde också ordet i en annan betydelse. En utvandrare är den som lämnar det som Gud har förbjudit, sade han (Sahīh al-Bukhārī 10).
+År 630 intog Muhammed Mecka, och staden blev muslimsk. "Det finns ingen hijra efter erövringen", sade han.[^3] Ingen behövde längre flytta därifrån. Men han använde också ordet i en annan betydelse. En utvandrare är den som lämnar det som Gud har förbjudit, sade han.[^4]
 
-På andra håll kan plikten finnas kvar, enligt många klassiska rättslärda. En muslim som inte kan utöva sin religion öppet ska flytta till en plats där det går, om han har möjlighet. Den som redan kan be och fasta i fred har ingen plikt att flytta till ett muslimskt land, men flera lärda rekommenderar det.
+På andra håll kan plikten finnas kvar, enligt många klassiska rättslärda. En muslim som inte kan utöva sin religion öppet ska flytta till en plats där det går, om han har möjlighet. Den som kan be, fasta och leva som muslim i fred, som i Sverige, har ingen plikt att flytta.
+
+[^1]: Sahīh al-Bukhārī 3906.
+[^2]: Sahīh al-Bukhārī 2049.
+[^3]: Sahīh al-Bukhārī 2783.
+[^4]: Sahīh al-Bukhārī 10.

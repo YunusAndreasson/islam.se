@@ -91,7 +91,7 @@ Den viktigaste är tron på en enda Gud. När en lärd man frågade vilket bud s
 
 Judarnas bibel, Tanach, är en del av de kristnas bibel och kallas där Gamla testamentet. Flera av personerna i den är [profeter i Koranen](/svar/vilka-profeter-finns-i-islam/), till exempel Noa, Mose och David. Muslimer tror att Gud gav Toran till Mose och Evangeliet till Jesus, men att [texterna har ändrats](/svar/koranen-och-tidigare-skrifter/) sedan dess och att Koranen är Guds sista bok.
 
-Alla tre har bön, fasta och gåvor till fattiga. I islam hör de till de [fem pelarna](/svar/islams-fem-pelare/) (Sahīh al-Bukhārī 8), och i judendomen är det en plikt att ge till den som behöver. I Bibeln lär Jesus ut hur man ger, ber och fastar (Matteusevangeliet 6:1–18).
+Alla tre har bön, fasta och gåvor till fattiga. I islam hör de till de [fem pelarna](/svar/islams-fem-pelare/),[^1] och i judendomen är det en plikt att ge till den som behöver. I Bibeln lär Jesus ut hur man ger, ber och fastar (Matteusevangeliet 6:1–18).
 
 ## Vad är den största skillnaden?
 
@@ -108,7 +108,7 @@ Kristna tror också att Gud är en och tre på samma gång: Fadern, Sonen och de
 Alla tre ser Abraham som en förebild i tron på en enda Gud. Mose, Jesus och Muhammed var dessutom hans ättlingar, genom två olika söner:
 
 - **Isak** var son till Sara. Från hans son Jakob kommer det judiska folket, och till det hörde Mose och Jesus.
-- **Ismael** var son till Hagar. Från honom kommer enligt islam Muhammed (Sahīh Muslim 2276).
+- **Ismael** var son till Hagar. Från honom kommer enligt islam Muhammed.[^2]
 
 Bröderna begravde sin far tillsammans, berättar Bibeln (Första Moseboken 25:9). För kristna är det tron som räknas och inte släkten: den som tillhör Kristus är också Abrahams ättling, skrev Paulus (Galaterbrevet 3:29). Koranen beskriver islam som "den rena, ursprungliga tro som var er fader Abrahams" (22:78).
 
@@ -122,3 +122,6 @@ Koranen kallar judar och kristna Bokens folk, eftersom de fick skrifter före Mu
 
 > "Vi tror på det som har uppenbarats för oss och det som har uppenbarats för er, och vår Gud och er Gud är en och samme Gud och vi underkastar oss Hans vilja."
 > — Koranen 29:46
+
+[^1]: Sahīh al-Bukhārī 8.
+[^2]: Sahīh Muslim 2276.

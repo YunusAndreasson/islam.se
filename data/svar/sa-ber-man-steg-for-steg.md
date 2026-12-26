@@ -13,13 +13,13 @@ keywords:
   - "muslimsk bön"
 faq:
   - q: "Vad händer om man inte läser al-Fātiha i bönen?"
-    a: "Då måste den delen av bönen göras om, enligt de flesta lärda. Muhammed sade: 'Den som inte läser Bokens öppning har ingen bön' (Sahīh al-Bukhārī 756). Hanafiterna anser att bönen gäller ändå men att den är bristfällig."
+    a: "Då måste den delen av bönen göras om, enligt de flesta lärda. Muhammed sade: 'Den som inte läser Bokens öppning har ingen bön'. Hanafiterna anser att bönen gäller ändå men att den är bristfällig."
   - q: "Måste man kunna arabiska för att be?"
-    a: "Koranen läses på arabiska i bönen, men en nybörjare kan lära sig orden efter hand. Till en man som inte kunde något ur Koranen sade Muhammed att han fick säga några korta lovprisningar så länge, bland dem 'ära åt Gud' och 'Gud är större' (Sunan Abī Dāwūd 832)."
+    a: "Koranen läses på arabiska i bönen, men en nybörjare kan lära sig orden efter hand. Till en man som inte kunde något ur Koranen sade Muhammed att han fick säga några korta lovprisningar så länge, bland dem 'ära åt Gud' och 'Gud är större'."
   - q: "Kan man be sittande om man är sjuk?"
-    a: "Ja. Muhammed sade till en sjuk man att han skulle be stående om han kunde, annars sittande och i sista hand liggande på sidan (Sahīh al-Bukhārī 1117)."
+    a: "Ja. Muhammed sade till en sjuk man att han skulle be stående om han kunde, annars sittande och i sista hand liggande på sidan."
   - q: "Vad gör man om man missar en bön?"
-    a: "Man ber den så snart man kommer ihåg den eller har vaknat (Sahīh Muslim 684). Också böner som man har låtit bli med flit ska tas igen, enligt de fyra rättsskolorna."
+    a: "Man ber den så snart man kommer ihåg den eller har vaknat. Också böner som man har låtit bli med flit ska tas igen, enligt de fyra rättsskolorna."
 sources:
   - name: "islam.se, bönetider för svenska orter (egen beräkning 2027)"
     url: "https://islam.se/bonetider/"
@@ -110,9 +110,9 @@ En bön består av två, tre eller fyra *rakʿa*, omgångar som är nästan lika
 
 ![Män sitter på knä i långa rader på en röd bönematta mellan vita marmorpelare; framför dem sitter en pojke ensam på knä.](../../apps/web/src/assets/images/inline/fredagsbon-kairo-2023.webp "Fredagsbön i az-Zāhir Baybars moské i Kairo den 9 juni 2023.")
 
-Några delar får enligt de flesta lärda inte saknas. Man måste stå, säga det första *Allāhu akbar*, läsa al-Fātiha, buga och resa sig. Man måste också falla ned två gånger, sitta däremellan och till sist sitta och säga fridshälsningen. Resten bör man göra, eftersom Muhammed gjorde så. Glömmer man att sitta efter den andra rakʿan faller man ned två extra gånger i slutet av bönen. Så gjorde han när det hände honom själv (Sahīh al-Bukhārī 1224).
+Några delar får enligt de flesta lärda inte saknas. Man måste stå, säga det första *Allāhu akbar*, läsa al-Fātiha, buga och resa sig. Man måste också falla ned två gånger, sitta däremellan och till sist sitta och säga fridshälsningen. Resten bör man göra, eftersom Muhammed gjorde så. Glömmer man att sitta efter den andra rakʿan faller man ned två extra gånger i slutet av bönen. Så gjorde han när det hände honom själv.[^1]
 
-I varje ställning ska kroppen hinna bli stilla. En man som hade bett för fort skickades tre gånger tillbaka av Muhammed med orden "Gå tillbaka och be, för du har inte bett" (Sahīh al-Bukhārī 757). En smula bröd mättar inte kroppen, skrev Ibn Taymiyya, och en bön som hackas fram mättar inte hjärtat.
+I varje ställning ska kroppen hinna bli stilla. En man som hade bett för fort skickades tre gånger tillbaka av Muhammed med orden "Gå tillbaka och be, för du har inte bett".[^2] En smula bröd mättar inte kroppen, skrev Ibn Taymiyya, och en bön som hackas fram mättar inte hjärtat.
 
 Det finns också små skillnader mellan rättsskolorna. Shafiiter och hanbaliter lyfter händerna också när de bugar och när de reser sig, hanafiter bara i början. När en imam leder bönen läser shafiiter ändå al-Fātiha själva. Hanafiter låter imamen läsa åt dem, och malikiter och hanbaliter läser själva bara när han läser tyst.
 
@@ -173,7 +173,11 @@ data:
 
 ## Varför ber muslimer på just detta sätt?
 
-För att Muhammed bad så. Koranen säger åt muslimer att be, buga och falla ned men beskriver inte bönen steg för steg. "Be så som ni har sett mig be", sade han till några unga män som hade bott hos honom i tjugo dagar och skulle hem till sina familjer (Sahīh al-Bukhārī 631). Till Mose säger Gud vad bönen är till för:
+För att Muhammed bad så. Koranen säger åt muslimer att be, buga och falla ned men beskriver inte bönen steg för steg. "Be så som ni har sett mig be", sade han till några unga män som hade bott hos honom i tjugo dagar och skulle hem till sina familjer.[^3] Till Mose säger Gud vad bönen är till för:
 
 > Jag är Gud. Ingen gudom finns utom Jag. Dyrka Mig därför och förrätta bönen för att minnas Mig!
 > — Koranen 20:14
+
+[^1]: Sahīh al-Bukhārī 1224.
+[^2]: Sahīh al-Bukhārī 757.
+[^3]: Sahīh al-Bukhārī 631.

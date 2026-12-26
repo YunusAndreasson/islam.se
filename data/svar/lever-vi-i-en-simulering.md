@@ -89,9 +89,9 @@ Jo, det visste mannen säkert.
 
 "Det här är inget att tänka efter om. Jag tvivlar inte på att jag kom ridande."
 
-Hur kunde han då påstå, undrade den lärde, att ingenting är verkligt och att den som är vaken har det som den som sover? Mannen teg och gav upp sin lära (*Talbīs Iblīs* 1:39).
+Hur kunde han då påstå, undrade den lärde, att ingenting är verkligt och att den som är vaken har det som den som sover? Mannen teg och gav upp sin lära.[^1]
 
-Ibn Taymiyya, som dog år 1328, trodde inte att det fanns någon som på allvar förnekade allt. En sådan människa skulle inte kunna leva. Hon måste veta när hon är hungrig, vad som går att äta och vilket hus som är hennes och vilket som är grannens. Tvivel på uppenbara saker såg han mer som en sjukdom. Den kan drabba vem som helst på någon punkt, och behandlingen får anpassas efter patienten (*ar-Radd ʿalā l-mantiqiyyīn* 1:329–330).
+Ibn Taymiyya, som dog år 1328, trodde inte att det fanns någon som på allvar förnekade allt. En sådan människa skulle inte kunna leva. Hon måste veta när hon är hungrig, vad som går att äta och vilket hus som är hennes och vilket som är grannens. Tvivel på uppenbara saker såg han mer som en sjukdom. Den kan drabba vem som helst på någon punkt, och behandlingen får anpassas efter patienten.[^2]
 
 ## Träffar det svaret Bostrom?
 
@@ -108,16 +108,24 @@ Två slags verser kan se ut att säga emot varandra. I den ena sorten är värld
 > Vi har inte skapat himlarna och jorden och allt som finns däremellan för Vårt nöjes skull; nej, Vi har inte skapat dem utan en plan och ett syfte, men de flesta [människor] inser det inte.
 > — Koranen 44:38–39
 
-I den andra är livet "lek och förströelse", och det ger "enbart flyktig och bedräglig glädje" (57:20). Det bedrägliga är att man tror att glädjen ska bestå. Qatāda, som levde på 700-talet, beskrev det jordiska som ägodelar som snart går ägaren ur händerna.
+I den andra är livet "lek och förströelse", och det ger "enbart flyktig och bedräglig glädje".[^3] Det bedrägliga är att man tror att glädjen ska bestå. Qatāda, som levde på 700-talet, beskrev det jordiska som ägodelar som snart går ägaren ur händerna.
 
-Muhammed sade att det sannaste någon diktare hade sagt var Labīds rad "Allt utom Gud är *bātil*" (Sahīh al-Bukhārī 3841). Ordet kan betyda falskt eller tomt, och här tolkade an-Nawawī det som förgängligt. En del ville läsa raden som att bara Gud finns och att allt annat är sken. Det avvisade Ibn Taymiyya. Det som är verkligt är av två slag, skrev han, det som skapar och det som är skapat (*Majmūʿ al-fatāwā* 2:420).
+Muhammed sade att det sannaste någon diktare hade sagt var Labīds rad "Allt utom Gud är *bātil*".[^4] Ordet kan betyda falskt eller tomt, och här tolkade an-Nawawī det som förgängligt. En del ville läsa raden som att bara Gud finns och att allt annat är sken. Det avvisade Ibn Taymiyya. Det som är verkligt är av två slag, skrev han, det som skapar och det som är skapat.[^5]
 
 ## Är en simulerad värld detsamma som en skapad?
 
 Likheten är lätt att se. I båda fallen har världen sitt ursprung i något utanför den, och Bostrom noterar det själv.
 
-Men Bostroms byggare lyder under naturlagarna i sin egen värld. De vet inte allt, de kan inte göra allt och de kan själva vara simulerade. Gud har enligt islam skapat allt, också varje tänkbar byggare, och han behöver varken material eller maskiner. Ett datorprogram kan lämnas att gå på egen hand, medan allt i himlarna och på jorden hela tiden är beroende av Gud (55:29).
+Men Bostroms byggare lyder under naturlagarna i sin egen värld. De vet inte allt, de kan inte göra allt och de kan själva vara simulerade. Gud har enligt islam skapat allt, också varje tänkbar byggare, och han behöver varken material eller maskiner. Ett datorprogram kan lämnas att gå på egen hand, medan allt i himlarna och på jorden hela tiden är beroende av Gud.[^6]
 
 Argumentet bevisar alltså inte att det finns en skapare. Bostrom skriver själv att det inte har någon direkt logisk koppling till tron på en allsmäktig Gud, och en muslim har andra [skäl för sin tro](/svar/finns-bevis-for-gud/).
 
-Koranen beskriver människor som minns Gud när de står, sitter och ligger och som funderar över hur himlarna och jorden är skapade. De kommer fram till en bön: "Herre! Du har inte skapat [allt] detta i blindo" (3:191).
+Koranen beskriver människor som minns Gud när de står, sitter och ligger och som funderar över hur himlarna och jorden är skapade. De kommer fram till en bön: "Herre! Du har inte skapat [allt] detta i blindo."[^7]
+
+[^1]: Ibn al-Jawzī, *Talbīs Iblīs* 1:39.
+[^2]: Ibn Taymiyya, *ar-Radd ʿalā l-mantiqiyyīn* 1:329–330.
+[^3]: Koranen 57:20.
+[^4]: Sahīh al-Bukhārī 3841.
+[^5]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 2:420.
+[^6]: Koranen 55:29.
+[^7]: Koranen 3:191.

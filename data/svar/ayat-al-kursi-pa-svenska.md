@@ -18,7 +18,7 @@ faq:
   - q: "Hur lång tid tar det att läsa Ayat al-Kursi?"
     a: "Ungefär en minut i lugn takt. På arabiska har versen femtio ord."
   - q: "Måste man ha gjort wudu för att läsa Ayat al-Kursi?"
-    a: "Nej. Alla muslimer är eniga om att man får läsa ur minnet utan wudu, men det är bättre att ha gjort den, skriver an-Nawawī. För att hålla i ett koranexemplar krävs däremot wudu. En mobil räknas inte som ett sådant, svarar de saudiska lärda al-Barrāk och al-Fawzān."
+    a: "Nej. Alla muslimer är eniga om att man får läsa ur minnet utan wudu, men det är bättre att ha gjort den, skriver an-Nawawī. För att hålla i ett koranexemplar krävs däremot wudu. En mobil räknas inte som ett sådant, svarar två saudiska lärda."
   - q: "Får man läsa Ayat al-Kursi när man har mens?"
     a: "De lärda är oense. De flesta äldre lärda sade nej, men enligt en uppgift tillät Mālik det, och Ibn ʿUthaymīn tillåter det när det behövs, till exempel för att inte glömma vad man har lärt sig. Att läsa versen i tankarna, utan att röra tungan, är tillåtet, skriver an-Nawawī."
   - q: "Kan man läsa Ayat al-Kursi på svenska?"
@@ -100,28 +100,40 @@ Varje rad slutar där man får göra en paus. Under arabiskan står uttalet och 
 
 ## Vad säger versen om Gud?
 
-Versen säger först att bara Gud ska dyrkas. Han är *al-Hayy*, den som lever och aldrig dör, och *al-Qayyūm*, den som allt annat behöver för att finnas till. Därför blir han inte ens dåsig (Ibn Kathīr 1:678).
+Versen säger först att bara Gud ska dyrkas. Han är *al-Hayy*, den som lever och aldrig dör, och *al-Qayyūm*, den som allt annat behöver för att finnas till. Därför blir han inte ens dåsig.[^1]
 
-På domens dag får ingen tala för någon annan utan Guds tillstånd, inte ens Muhammed. Han berättade att han då ska falla ned och vänta tills han får höra: "Lyft ditt huvud. Tala, så blir du hörd" (Ibn Kathīr 1:679).
+På domens dag får ingen tala för någon annan utan Guds tillstånd, inte ens Muhammed. Han berättade att han då ska falla ned och vänta tills han får höra: "Lyft ditt huvud. Tala, så blir du hörd".[^2]
 
 ## Vad betyder kursī?
 
 Ordet betyder stol eller tron, och "allmakts" är Bernströms tillägg. Guds *ʿarsh*, som också brukar översättas med tron, är enligt al-Qurtubī något annat och ännu större (3:278).
 
-Ibn ʿAbbās, Muhammeds kusin, sade att *kursī* är platsen för de två fötterna. Enligt en annan uppgift förklarade han ordet som Guds kunskap (Ibn Kathīr 1:679–680), men den förklaringen är svag, skrev Ibn Taymiyya (*Majmūʿ al-fatāwā* 6:584). Den tidige lärde Abū ʿUbayd kallade orden om fötterna sanna men ville inte förklara dem (*Majmūʿ al-fatāwā* 5:51). Gud [liknar inget av det han har skapat](/svar/islams-gudssyn/): "Ingenting är som Han" (42:11).
+Ibn ʿAbbās, Muhammeds kusin, sade att *kursī* är platsen för de två fötterna. Enligt en annan uppgift förklarade han ordet som Guds kunskap,[^3] men den förklaringen är svag, skrev Ibn Taymiyya.[^4] Den tidige lärde Abū ʿUbayd kallade orden om fötterna sanna men ville inte förklara dem.[^5] Gud [liknar inget av det han har skapat](/svar/islams-gudssyn/): "Ingenting är som Han" (42:11).
 
 ## Varför är den Koranens största vers?
 
-Muhammed frågade en gång följeslagaren Ubayy ibn Kaʿb vilken vers i Guds bok som är störst. "Gud och hans sändebud vet bäst", svarade Ubayy. Muhammed frågade igen, och då läste Ubayy början av tronversen. "Må kunskapen vara dig till glädje", sade Muhammed (Sahīh Muslim 810).
+Muhammed frågade en gång följeslagaren Ubayy ibn Kaʿb vilken vers i Guds bok som är störst. "Gud och hans sändebud vet bäst", svarade Ubayy. Muhammed frågade igen, och då läste Ubayy början av tronversen. "Må kunskapen vara dig till glädje", sade Muhammed.[^6]
 
-De lärda förklarar det med att versen samlar det viktigaste om Gud: att han är en, lever, vet allt och råder över allt (an-Nawawī, *al-Minhāj* 6:94).
+De lärda förklarar det med att versen samlar det viktigaste om Gud: att han är en, lever, vet allt och råder över allt.[^7]
 
 ## När läser man Ayat al-Kursi?
 
-Framför allt innan man somnar. Följeslagaren Abū Hurayra vaktade en gång mat som hade samlats in som allmosa. Två nätter i rad grep han samma tjuv men släppte honom av medlidande. Den tredje natten köpte tjuven sig fri med ett råd: den som läser tronversen när han går till sängs får en väktare från Gud, och ingen djävul kommer nära honom före morgonen. "Han talade sanning, fast han är en lögnare", sade Muhammed. Tjuven var själv en djävul (Sahīh al-Bukhārī 2311).
+Framför allt innan man somnar. Följeslagaren Abū Hurayra vaktade en gång mat som hade samlats in som allmosa. Två nätter i rad grep han samma tjuv men släppte honom av medlidande. Den tredje natten köpte tjuven sig fri med ett råd: den som läser tronversen när han går till sängs får en väktare från Gud, och ingen djävul kommer nära honom före morgonen. "Han talade sanning, fast han är en lögnare", sade Muhammed. Tjuven var själv en djävul.[^8]
 
-Många läser den också efter de fem dagliga bönerna. Enligt en hadith är det bara döden som skiljer den som gör det från paradiset (an-Nasāʾī, *as-Sunan al-kubrā* 9848). De lärda är oense om hur säker hadithen är. Ibn Kathīr godtog berättarkedjan (1:677). Ibn Taymiyya höll hadithen för svag men skrev att det ändå är en god gärning att läsa versen tyst för sig själv efter bönen (*Majmūʿ al-fatāwā* 22:508).
+Många läser den också efter de fem dagliga bönerna. Enligt en hadith är det bara döden som skiljer den som gör det från paradiset.[^9] De lärda är oense om hur säker hadithen är. Ibn Kathīr godtog berättarkedjan (1:677). Ibn Taymiyya höll hadithen för svag men skrev att det ändå är en god gärning att läsa versen tyst för sig själv efter bönen.[^10]
 
 ## Får man ha versen som halsband eller tavla?
 
-IslamQA avråder från guldsmycken med tronversen, eftersom det är respektlöst mot versen att bära den så (fråga 91370). På väggen får en vers hänga som påminnelse, svarar den saudiske lärde Ibn Bāz, men inte som skydd. Redan Muhammeds följeslagare var oeniga om [amuletter med koranverser](/svar/vad-sager-islam-om-vidskepelse/).
+En fatwa avråder från guldsmycken med tronversen, eftersom det är respektlöst mot versen att bära den så.[^11] På väggen får en vers hänga som påminnelse, svarar den saudiske lärde Ibn Bāz, men inte som skydd. Redan Muhammeds följeslagare var oeniga om [amuletter med koranverser](/svar/vad-sager-islam-om-vidskepelse/).
+
+[^1]: Ibn Kathīr, *Tafsīr* 1:678.
+[^2]: Ibn Kathīr, *Tafsīr* 1:679.
+[^3]: Ibn Kathīr, *Tafsīr* 1:679–680.
+[^4]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 6:584.
+[^5]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 5:51.
+[^6]: Sahīh Muslim 810.
+[^7]: an-Nawawī, *al-Minhāj* 6:94.
+[^8]: Sahīh al-Bukhārī 2311.
+[^9]: an-Nasāʾī, *as-Sunan al-kubrā* 9848.
+[^10]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 22:508.
+[^11]: IslamQA, [fråga 91370](https://islamqa.info/en/answers/91370).

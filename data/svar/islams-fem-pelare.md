@@ -19,7 +19,7 @@ faq:
   - q: "Måste alla muslimer göra hajj?"
     a: "Nej. Vallfärden är en plikt en gång i livet, och bara ’för var och en som har möjlighet att genomföra den’ (Koranen 3:97). Det kräver både hälsa och pengar."
   - q: "Står de fem pelarna uppräknade i Koranen?"
-    a: "Inte på ett och samma ställe. Koranen talar till exempel om bönen och allmosan i 2:43, fastan i 2:183 och vallfärden i 3:97. Det är Muhammed som räknar upp alla fem tillsammans (Sahīh al-Bukhārī 8 och Sahīh Muslim 16)."
+    a: "Inte på ett och samma ställe. Koranen talar till exempel om bönen och allmosan i 2:43, fastan i 2:183 och vallfärden i 3:97. Det är Muhammed som räknar upp alla fem tillsammans."
   - q: "Vad är skillnaden mellan islams fem pelare och trons sex pelare?"
     a: "De fem pelarna är sådant man gör. Trons sex pelare är det man tror på: Gud, hans änglar, hans skrifter, hans sändebud, Domedagen och ödet."
 sources:
@@ -75,13 +75,13 @@ essays:
 4. **Fastan (*sawm*).** Under månaden ramadan fastar man varje dag från gryningen till solnedgången.
 5. **Vallfärden (*hajj*).** Man reser till Mecka en gång i livet, om man har råd och orkar.
 
-Alla fem finns i Koranen, men på olika ställen. Muhammed räknade upp dem tillsammans och sade att islam "är byggd på fem" (Sahīh al-Bukhārī 8). Därför talar man om pelare. ʿAbdullah ibn ʿUmar, som återgav Muhammeds ord, var noga med ordningen. När en man upprepade orden men nämnde vallfärden före fastan rättade ʿAbdullah honom: "Nej, fastan under ramadan och vallfärden. Så hörde jag det av Guds sändebud" (Sahīh Muslim 16).
+Alla fem finns i Koranen, men på olika ställen. Muhammed räknade upp dem tillsammans och sade att islam "är byggd på fem".[^1] Därför talar man om pelare. ʿAbdullah ibn ʿUmar, som återgav Muhammeds ord, var noga med ordningen. När en man upprepade orden men nämnde vallfärden före fastan rättade ʿAbdullah honom: "Nej, fastan under ramadan och vallfärden. Så hörde jag det av Guds sändebud".[^2]
 
-Plikterna infördes inte på en gång. De fem dagliga bönerna kom medan Muhammed ännu bodde i Mecka. Fastan under ramadan infördes andra året efter flytten till Medina år 622, och vallfärden enligt de flesta lärda först det nionde eller tionde året (Ibn Taymiyya, *Majmūʿ al-fatāwā* 7:605–606).
+Plikterna infördes inte på en gång. De fem dagliga bönerna kom medan Muhammed ännu bodde i Mecka. Fastan under ramadan infördes andra året efter flytten till Medina år 622, och vallfärden enligt de flesta lärda först det nionde eller tionde året.[^3]
 
 ## Varför är trosbekännelsen den första pelaren?
 
-Man måste tro på Gud för att kunna be till honom. När Muhammed skickade Muʿadh ibn Jabal till Jemen sade han därför åt honom att börja med trosbekännelsen. Om folket tog emot den skulle Muʿadh berätta om de fem bönerna, och sedan om allmosan (Sahīh al-Bukhārī 1395).
+Man måste tro på Gud för att kunna be till honom. När Muhammed skickade Muʿadh ibn Jabal till Jemen sade han därför åt honom att börja med trosbekännelsen. Om folket tog emot den skulle Muʿadh berätta om de fem bönerna, och sedan om allmosan.[^4]
 
 Bekännelsen har två delar. Att ingen gud finns utom Gud (*Lā ilāha illā Allāh*) innebär att bara han får dyrkas. Att Muhammed är hans sändebud innebär att Gud ska dyrkas på det sätt som Muhammed visade. Säger man orden och menar dem är man muslim.
 
@@ -111,8 +111,15 @@ Vallfärden pågår under några dagar i den islamiska kalenderns sista månad. 
 
 ## Räcker de fem pelarna för att vara muslim?
 
-En man med rufsigt hår kom en gång från Najd i det inre av Arabien och frågade Muhammed vad islam är. Han fick höra om de fem bönerna, fastan och allmosan, och varje gång undrade han om han måste göra något mer. "Nej, om du inte gör det frivilligt", svarade Muhammed. Mannen gick och lovade att varken lägga till något eller dra ifrån. "Han har lyckats, om han talar sanning", sade Muhammed (Sahīh al-Bukhārī 46).
+En man med rufsigt hår kom en gång från Najd i det inre av Arabien och frågade Muhammed vad islam är. Han fick höra om de fem bönerna, fastan och allmosan, och varje gång undrade han om han måste göra något mer. "Nej, om du inte gör det frivilligt", svarade Muhammed. Mannen gick och lovade att varken lägga till något eller dra ifrån. "Han har lyckats, om han talar sanning", sade Muhammed.[^5]
 
-Det betyder inte att pelarna är allt. Muhammed räknade inte upp alla plikter och förbud för mannen, påpekar an-Nawawī, som har kommenterat hadithen. Dessutom förutsätter pelarna att man tror på Gud, hans änglar, hans skrifter, hans sändebud, Domedagen och ödet. När ängeln Gabriel frågade Muhammed om islam och tron frågade han också om *ihsān*, som betyder att göra något så väl man kan. Muhammed svarade: "Att du dyrkar Gud som om du såg honom; ty även om du inte ser honom, så ser han dig" (Sahīh Muslim 8).
+Det betyder inte att pelarna är allt. Muhammed räknade inte upp alla plikter och förbud för mannen, påpekar an-Nawawī, som har kommenterat hadithen. Dessutom förutsätter pelarna att man tror på Gud, hans änglar, hans skrifter, hans sändebud, Domedagen och ödet. När ängeln Gabriel frågade Muhammed om islam och tron frågade han också om *ihsān*, som betyder att göra något så väl man kan. Muhammed svarade: "Att du dyrkar Gud som om du såg honom; ty även om du inte ser honom, så ser han dig".[^6]
 
 Om man av lättja struntar i fastan eller allmosan har man begått en svår synd, men man är fortfarande muslim. När det gäller bönen är de lärda oeniga. Malik, Abu Hanifa och ash-Shafiʿi ansåg att en muslim som slutar be är en syndare, medan flera andra tidiga lärda ansåg att han har lämnat islam.
+
+[^1]: Sahīh al-Bukhārī 8.
+[^2]: Sahīh Muslim 16.
+[^3]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 7:605–606.
+[^4]: Sahīh al-Bukhārī 1395.
+[^5]: Sahīh al-Bukhārī 46.
+[^6]: Sahīh Muslim 8.

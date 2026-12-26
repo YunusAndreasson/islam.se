@@ -62,15 +62,15 @@ essays:
 
 ## Vilka aktier får man inte äga?
 
-De lärda är överens om att två personer får lägga ihop sina pengar, driva en handel och dela på vinsten (*al-Mughnī* 5:12). Den som köper en aktie blir delägare på samma sätt.
+De lärda är överens om att två personer får lägga ihop sina pengar, driva en handel och dela på vinsten.[^1] Den som köper en aktie blir delägare på samma sätt.
 
-Därför får man inte äga aktier i till exempel en bank som tar ränta, ett bryggeri eller ett spelbolag. I den frågan finns ingen oenighet, skrev ett av råden, Islamiska fiqhrådet i Jidda, 1992 (beslut nr 63).
+Därför får man inte äga aktier i till exempel en bank som tar ränta, ett bryggeri eller ett spelbolag. I den frågan finns ingen oenighet, skrev ett av råden, Islamiska fiqhrådet i Jidda, 1992.[^2]
 
 ## Vad gäller om företaget har banklån?
 
 Många vanliga företag har ett banklån eller pengar på ett räntekonto. Muslimska världsförbundets fiqhråd i Mecka sade 1995 nej till aktier i alla sådana företag. De som sköter företaget lånar på ägarnas vägnar, skrev rådet, och då har varje ägare del i räntan. Rådet i Jidda förklarade 1992 att aktierna i princip är förbjudna men sköt sedan två gånger upp ett närmare beslut.
 
-AAOIFI, som skriver regler för islamiska banker, gör ett undantag, för ett helt förbud skulle bli för svårt för många. Villkoren är bland annat dessa (standard 21, 2004):
+AAOIFI, som skriver regler för islamiska banker, gör ett undantag, för ett helt förbud skulle bli för svårt för många. Villkoren är bland annat dessa:[^3]
 
 - Räntelånen får vara högst 30 procent av företagets värde på börsen.
 - Detsamma gäller pengar som företaget har satt in mot ränta.
@@ -78,7 +78,7 @@ AAOIFI, som skriver regler för islamiska banker, gör ett undantag, för ett he
 
 Räntan är ändå förbjuden, hur liten den än är. Europeiska fatwarådet gör ett liknande undantag för muslimer i väst, men där får lånen vara högst en tredjedel av tillgångarna.
 
-Fatwasajten IslamQA skriver att de flesta nutida lärda säger nej, medan AAOIFI skriver att de flesta fatwaorgan godtar undantaget.
+Enligt en fatwa säger de flesta nutida lärda nej,[^4] medan AAOIFI skriver att de flesta fatwaorgan godtar undantaget.
 
 ## Vad betyder det att rena vinsten?
 
@@ -98,7 +98,7 @@ data:
   Indexfonder: Bara de som är granskade enligt sharia, svarar Darul Iftaa i Chicago | Förbjudna företag och företag med för mycket ränta ska väljas bort
   Obligationer och räntefonder: Förbjudna | En obligation är ett lån med ränta
   Sukuk, värdepapper som ger del i en tillgång: Tillåtna på vissa villkor | Man delar både vinst och förlust i stället för att få ränta
-  Daghandel, att köpa och sälja samma dag: Islamweb säger ja, om aktien hinner registreras på köparen innan den säljs. Ekonomen Monzer Kahf säger nej | Kahf kallar det ren spekulation
+  Daghandel, att köpa och sälja samma dag: En fatwa säger ja, om aktien hinner registreras på köparen innan den säljs. Ekonomen Monzer Kahf säger nej | Kahf kallar det ren spekulation
   Kryptovaluta: Egyptens fatwaämbete säger nej, sharia-rådet vid Malaysias finansinspektion ja | Egypten pekar på osäkert värde och brist på tillsyn. Malaysia räknar den som egendom
 ```
 
@@ -109,4 +109,10 @@ Den som inte själv väljer fonder för sin premiepension får AP7 Såfa, en akt
 Om just den svenska pensionen har islam.se inte hittat något svar. Men det finns svar om andra obligatoriska pensioner:
 
 - **AMJA**, ett råd av muslimska jurister i USA, rekommenderade 2019 att den som måste delta får ta emot pensionen utan att fråga var pengarna kommer ifrån. På frivilliga konton ska man så långt det går välja det som följer sharia.
-- **Islamweb** svarade 2017 om en pension i Indien som placeras på börsen. Den anställde får behålla det som har betalats in, men vinst som han vet är förbjuden ska gå till fattiga.
+- **En fatwa från 2017** gäller en pension i Indien som placeras på börsen.[^5] Den anställde får behålla det som har betalats in, men vinst som han vet är förbjuden ska gå till fattiga.
+
+[^1]: Ibn Qudāma, *al-Mughnī* 5:12.
+[^2]: Islamiska fiqhrådet i Jidda, beslut nr 63.
+[^3]: AAOIFI, standard 21 (2004).
+[^4]: IslamQA, [fråga 112445](https://islamqa.info/en/answers/112445).
+[^5]: Islamweb, [fatwa 352687](https://www.islamweb.net/en/fatwa/352687/).

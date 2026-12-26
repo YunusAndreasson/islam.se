@@ -76,7 +76,7 @@ Därefter nämns djur som har strypts, stångats, fallit utför ett stup eller r
 
 ## Hur går en halalslakt till steg för steg?
 
-Djuret ska vara vid liv och behandlas lugnt. An-Nawawī skriver att man inte bör slipa kniven medan djuret ser på, inte slakta ett djur inför ett annat och inte släpa det till slaktplatsen (*al-Minhāj* 13:107).
+Djuret ska vara vid liv och behandlas lugnt. An-Nawawī skriver att man inte bör slipa kniven medan djuret ser på, inte slakta ett djur inför ett annat och inte släpa det till slaktplatsen.[^1]
 
 Sedan nämner slaktaren Guds namn och drar en mycket vass kniv över strupen i ett enda drag. Han skär av luftstrupen, matstrupen och de stora blodkärlen på halsens båda sidor men inte ryggraden. Djuret förblöder, och det får inte styckas förrän det är dött.
 
@@ -90,13 +90,13 @@ Muhammed krävde att djuret skulle lida så lite som möjligt:
 
 I Koranen står det "ät inte av det som Guds namn inte har uttalats över" (6:121). Slaktaren säger därför "[Bismillah](/svar/vad-betyder-bismillah/)", i Guds namn, för varje djur och ofta också "Allāhu akbar", Gud är större.
 
-Shafiiterna anser att orden är rekommenderade och att köttet är tillåtet även utan dem. Enligt de tre andra rättsskolorna blir köttet förbjudet om slaktaren låter bli med flit, men inte om han glömmer. Ibn Taymiyya var strängare och förbjöd köttet också när slaktaren hade glömt (*Majmūʿ al-fatāwā* 35:239).
+Shafiiterna anser att orden är rekommenderade och att köttet är tillåtet även utan dem. Enligt de tre andra rättsskolorna blir köttet förbjudet om slaktaren låter bli med flit, men inte om han glömmer. Ibn Taymiyya var strängare och förbjöd köttet också när slaktaren hade glömt.[^2]
 
-Den som köper kött vet sällan vad slaktaren sade. Några frågade Muhammed vad de skulle göra med kött som de hade fått av folk som nyss hade blivit muslimer. Han svarade att de själva skulle säga Guds namn över köttet och äta det (Sahīh al-Bukhārī 5507).
+Den som köper kött vet sällan vad slaktaren sade. Några frågade Muhammed vad de skulle göra med kött som de hade fått av folk som nyss hade blivit muslimer. Han svarade att de själva skulle säga Guds namn över köttet och äta det.[^3]
 
 ## Vem får utföra halalslakt?
 
-Slaktaren ska vara muslim, jude eller kristen och förstå vad han gör. Det kan lika gärna vara en kvinna. En ung herdinna slaktade en gång ett skadat djur med en vass sten, och Muhammed lät folk äta köttet (Sahīh al-Bukhārī 5505).
+Slaktaren ska vara muslim, jude eller kristen och förstå vad han gör. Det kan lika gärna vara en kvinna. En ung herdinna slaktade en gång ett skadat djur med en vass sten, och Muhammed lät folk äta köttet.[^4]
 
 Om judar och kristna säger Koranen att "födan hos dem som fick del av uppenbarelsen [i äldre tid] är tillåten för er" (5:5). En muslim kan alltså äta kött av ett djur som en kristen granne har slaktat. Men har djuret offrats åt en avgud eller ett helgon är köttet förbjudet, vem som än höll i kniven. De lärda är oense om huruvida versen också gäller vanligt butikskött i Sverige.
 
@@ -111,3 +111,8 @@ Muslimer är oense om bedövning. Många lärda godtar den om djuret fortfarande
 Inte enligt alla. Märkena ges ut av privata organisationer, och de har olika regler, framför allt om bedövning. Fråga den organisation som står på märket hur djuren har slaktats.
 
 I korv och färdigmat räcker det inte att köttet kommer från rätt slaktade djur. Maten får inte heller innehålla fläsk, blod eller alkohol.
+
+[^1]: an-Nawawī, *al-Minhāj* 13:107.
+[^2]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 35:239.
+[^3]: Sahīh al-Bukhārī 5507.
+[^4]: Sahīh al-Bukhārī 5505.

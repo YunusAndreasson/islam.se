@@ -106,7 +106,7 @@ I Femte Moseboken står ett bud om getungar: "Du skall inte koka en killing i mo
 
 ## Får muslimer äta koshermat?
 
-Ja, så länge det inte är [vin eller annan alkohol](/fordjupning/halal/) i den. Koranen säger om judar och kristna att "födan hos dem som fick del av uppenbarelsen [i äldre tid] är tillåten för er" (5:5). Med födan menas djur som de har slaktat. De lärda är eniga om att köttet är tillåtet, skrev juristen Ibn Qudāma (*al-Mughnī* 9:390). Egyptens fatwainstitut Dar al-Ifta har svarat ja på en fråga om just kosherkött.
+Ja, så länge det inte är [vin eller annan alkohol](/fordjupning/halal/) i den. Koranen säger om judar och kristna att "födan hos dem som fick del av uppenbarelsen [i äldre tid] är tillåten för er" (5:5). Med födan menas djur som de har slaktat. De lärda är eniga om att köttet är tillåtet, skrev juristen Ibn Qudāma.[^1] Egyptens fatwainstitut Dar al-Ifta har svarat ja på en fråga om just kosherkött.
 
 En del nutida lärda säger ändå nej, till exempel vid institutet Darul Uloom på Trinidad. De kräver att slaktaren säger Guds namn över varje djur.
 
@@ -119,3 +119,5 @@ Nej, inte de som håller kosher. För dem måste slaktaren vara jude, enligt Mis
 Ett vanligt märke är OU, ett U i en ring. Ett D bredvid betyder att varan räknas som mjölkmat. Mycket är kosher utan att vara märkt. På Judiska församlingen i Stockholms [kosherlista](https://kosher.jfst.se/) står bland annat alla hönsägg i Sverige och vanlig torkad pasta, men inte godis med gelatin.
 
 Kosherslakt görs utan bedövning och är därför förbjuden i Sverige, så köttet importeras. En butik som säljer koshervaror är Makolet i Stockholm, enligt församlingens lista. [Halalslakt](/svar/vad-ar-halalslakt/) är tillåten om djuret bedövas först.
+
+[^1]: Ibn Qudāma, *al-Mughnī* 9:390.

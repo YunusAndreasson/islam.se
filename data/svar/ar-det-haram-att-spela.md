@@ -64,7 +64,7 @@ essays:
 
 ## Vilka spel är haram och vilka är tillåtna?
 
-Den första frågan är om någon satsar pengar. Då är spelet förbjudet, "vilket spel det än är", skrev Ibn Qudāma, som dog 1223. Utan insats är spel i grunden tillåtna, men han undantog tärning och schack (*al-Mughnī* 10:150–153).
+Den första frågan är om någon satsar pengar. Då är spelet förbjudet, "vilket spel det än är", skrev Ibn Qudāma, som dog 1223. Utan insats är spel i grunden tillåtna, men han undantog tärning och schack.[^1]
 
 ```table
 source: Ibn Qudāma, al-Mughnī; al-Marghīnānī, al-Hidāya; an-Nawawī, al-Minhāj; Islamiska fiqhrådet i Jidda, beslut nr 127 och 260; Jordaniens fatwaämbete, fatwa 4000; IslamQA, fråga 120806; Muftiämbetet för de federala territorierna, Malaysia; Dār al-Iftāʾ, Egypten; Waseem Khan; Islamweb, fatwa 379243; SeekersGuidance
@@ -75,7 +75,7 @@ data:
   Trisslott och Lotto: Haram | Köparen vinner ett pris eller förlorar sina pengar (Jordaniens fatwaämbete)
   Betting och poker om pengar: Haram | Man satsar pengar och kan förlora dem (Ibn Qudāma, Islamiska fiqhrådet)
   Tombola för välgörenhet: Haram | Ett gott ändamål gör inte lotteriet tillåtet (Jordaniens fatwaämbete)
-  Lootlådor: Haram | Man betalar utan att veta vad man får (Islamweb)
+  Lootlådor: Haram | Man betalar utan att veta vad man får
   Kortspel utan pengar: Olika svar | Nej: Saudiarabiens fatwakommitté. Ja: ett muftiämbete i Malaysia
   Schack: Olika svar | Nej: grundarna av tre rättsskolor. Ogillat: den fjärde skolan (shafiiterna). Ja: Egyptens fatwaämbete
   Monopol, Fia och Yatzy: Olika svar | De flesta säger nej, för tärningens skull. Ja: Waseem Khan i Trinidad och ett muftiämbete i Malaysia
@@ -90,7 +90,7 @@ data:
 > TROENDE! Rusdrycker och spel om pengar, alla hedniska bruk och spådomskonst är ingenting annat än Djävulens skamliga påfund; håll er borta från allt sådant, för att det skall gå er väl i händer.
 > — Koranen 5:90
 
-I nästa vers står skälet. Djävulen vill väcka "fiendskap och hat" och få människor att "glömma Gud och plikten att förrätta bönen" (5:91). Till och med den som bara säger till en vän "kom så spelar vi om pengar" ska ge en allmosa, sade Muhammed (Sahīh al-Bukhārī 6107).
+I nästa vers står skälet. Djävulen vill väcka "fiendskap och hat" och få människor att "glömma Gud och plikten att förrätta bönen" (5:91). Till och med den som bara säger till en vän "kom så spelar vi om pengar" ska ge en allmosa, sade Muhammed.[^2]
 
 ## Är tv-spel som Roblox haram?
 
@@ -98,24 +98,36 @@ Inte i sig. Islamiska fiqhrådet i Jidda, med lärda från många muslimska län
 
 På Roblox är det användarna som gör spelen. Ahmad Kutty, islamisk lärd i Toronto, godtar dem som är fria från oanständigheter, hasardinslag, avgudadyrkan och våld som förhärligar det onda. Han råder föräldrar att titta på spelen i förväg. Musiken i spelen är [en fråga för sig](/svar/ar-musik-haram/).
 
-En lootlåda köper man i spelet utan att veta vad den innehåller. Fatwasajten Islamweb kallar det rent hasardspel, men den som låter bli lådorna får spela själva spelet. Den europeiska åldersmärkningen PEGI höjde i juni 2026 gränsen för spel med lootlådor till 16 år, i vissa fall till 18.
+En lootlåda köper man i spelet utan att veta vad den innehåller. En fatwa från 2018 kallar det rent hasardspel,[^3] men den som låter bli lådorna får spela själva spelet. Den europeiska åldersmärkningen PEGI höjde i juni 2026 gränsen för spel med lootlådor till 16 år, i vissa fall till 18.
 
 ## Får man spela schack och tärning utan pengar?
 
-Om tärning finns en tydlig hadith: "Den som spelar *nardashīr* är som den som har färgat sin hand i kött och blod av svin" (Sahīh Muslim 2260). *Nardashīr* är ett persiskt tärningsspel. De fyra rättsskolorna förbjuder därför tärning också utan insats, även om några shafiiter bara ogillade det (*al-Minhāj* 15:15).
+Om tärning finns en tydlig hadith: "Den som spelar *nardashīr* är som den som har färgat sin hand i kött och blod av svin".[^4] *Nardashīr* är ett persiskt tärningsspel. De fyra rättsskolorna förbjuder därför tärning också utan insats, även om några shafiiter bara ogillade det.[^5]
 
-Waseem Khan, mufti i Trinidad, menar att förbudet gäller hasardspel och låter barn spela Fia och Monopol. Al-Qurtubī, som dog 1273, såg den tolkningen som möjlig men tyckte att det var säkrast att låta förbudet gälla all tärning (*al-Jāmiʿ* 8:338).
+Waseem Khan, mufti i Trinidad, menar att förbudet gäller hasardspel och låter barn spela Fia och Monopol. Al-Qurtubī, som dog 1273, såg den tolkningen som möjlig men tyckte att det var säkrast att låta förbudet gälla all tärning.[^6]
 
-Om schack finns ingen säker hadith, påpekar Egyptens fatwaämbete, som tillåter spelet. De som försvarar schack säger att det övar strategi och bygger på skicklighet, medan slumpen styr tärningen. Ibn Qudāma svarade att allt tänkande bara uppslukar spelaren ännu mer, så att han glömmer bönen (*al-Mughnī* 10:151–152).
+Om schack finns ingen säker hadith, påpekar Egyptens fatwaämbete, som tillåter spelet. De som försvarar schack säger att det övar strategi och bygger på skicklighet, medan slumpen styr tärningen. Ibn Qudāma svarade att allt tänkande bara uppslukar spelaren ännu mer, så att han glömmer bönen.[^7]
 
 ## Får man tävla om pris?
 
-"Inget pris utom för pil, kamel eller häst", sade Muhammed (Sunan Abī Dāwūd 2574). Mālik och Ibn Qudāma tillät därför pris bara i bågskytte och i kapplöpning med kamel eller häst. Andra tillät det också i löpning och brottning (*al-Mughnī* 9:467–468).
+"Inget pris utom för pil, kamel eller häst", sade Muhammed.[^8] Mālik och Ibn Qudāma tillät därför pris bara i bågskytte och i kapplöpning med kamel eller häst. Andra tillät det också i löpning och brottning.[^9]
 
 Fiqhrådet godtog 2003 pris i fler tävlingar, om syftet är gott och priset inte kommer från alla som tävlar. En sponsor får alltså skänka pokalen, men lagens avgifter får inte bli prispengar.
 
 ## Brukade Muhammed själv leka och tävla?
 
-Ja. På en resa sprang han i kapp med sin hustru ʿĀʾisha, och hon vann. Senare sprang de igen, och då vann han. "Det här är för den gången", sade han (Sunan Abī Dāwūd 2578).
+Ja. På en resa sprang han i kapp med sin hustru ʿĀʾisha, och hon vann. Senare sprang de igen, och då vann han. "Det här är för den gången", sade han.[^10]
 
-En annan gång tävlade några män i bågskytte, och Muhammed sade att han höll på det ena laget. Då slutade det andra laget skjuta. "Skjut", sade han, "jag är med er alla" (Sahīh al-Bukhārī 2899).
+En annan gång tävlade några män i bågskytte, och Muhammed sade att han höll på det ena laget. Då slutade det andra laget skjuta. "Skjut", sade han, "jag är med er alla".[^11]
+
+[^1]: Ibn Qudāma, *al-Mughnī* 10:150–153.
+[^2]: Sahīh al-Bukhārī 6107.
+[^3]: Islamweb, [fatwa 379243](https://www.islamweb.net/en/fatwa/379243/playing-video-games-with-loot-boxes).
+[^4]: Sahīh Muslim 2260.
+[^5]: an-Nawawī, *al-Minhāj* 15:15.
+[^6]: al-Qurtubī, *al-Jāmiʿ* 8:338.
+[^7]: Ibn Qudāma, *al-Mughnī* 10:151–152.
+[^8]: Sunan Abī Dāwūd 2574.
+[^9]: Ibn Qudāma, *al-Mughnī* 9:467–468.
+[^10]: Sunan Abī Dāwūd 2578.
+[^11]: Sahīh al-Bukhārī 2899.

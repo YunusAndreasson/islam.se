@@ -77,9 +77,9 @@ Allt som en människa gör skrivs upp av änglar, och på domens dag får hon se
 > Den Dagen skall människorna stiga fram i spridda skaror för att se sina handlingar. Och den som har gjort så litet som ett stoftkorns vikt av gott skall se det, och den som har gjort så litet som ett stoftkorns vikt av ont skall se det.
 > — Koranen 99:6–8
 
-Gott och ont räknas inte lika. En god handling belönas tiofalt, medan en dålig bara får det straff den motsvarar (Koranen 6:160). Det spelar också stor roll varför man gjorde det man gjorde. "Handlingarna [bedöms] endast efter avsikterna", sade Muhammed (Sahīh al-Bukhārī 1). Också Buddha ska ha sagt att det är avsikten som är karma, men enligt islam är det Gud som dömer efter den.
+Gott och ont räknas inte lika. En god handling belönas tiofalt, medan en dålig bara får det straff den motsvarar (Koranen 6:160). Det spelar också stor roll varför man gjorde det man gjorde. "Handlingarna [bedöms] endast efter avsikterna", sade Muhammed.[^1] Också Buddha ska ha sagt att det är avsikten som är karma, men enligt islam är det Gud som dömer efter den.
 
-Har man gjort andra illa står man i skuld till dem. Muhammed frågade en gång sina följeslagare vem som är bankrutt. Någon utan pengar, svarade de. Nej, sade Muhammed, det är den som kommer till domens dag med sina böner, sin fasta och sina allmosor men som har förolämpat en människa, slagit en annan och tagit en tredjes pengar. Hans goda gärningar delas ut till dem, och räcker de inte får han ta över deras synder (Sahīh Muslim 2581).
+Har man gjort andra illa står man i skuld till dem. Muhammed frågade en gång sina följeslagare vem som är bankrutt. Någon utan pengar, svarade de. Nej, sade Muhammed, det är den som kommer till domens dag med sina böner, sin fasta och sina allmosor men som har förolämpat en människa, slagit en annan och tagit en tredjes pengar. Hans goda gärningar delas ut till dem, och räcker de inte får han ta över deras synder.[^2]
 
 ## Tror muslimer på återfödelse?
 
@@ -94,7 +94,7 @@ Skillnaden märks när man frågar varför ett barn föds sjukt eller i svår fa
 
 ## Kan man arbeta bort dålig karma i islam?
 
-Synder kan man bli av med, både genom ånger och genom att göra gott, och så länge man lever är det inte för sent. Några avgudadyrkare som hade begått många mord och äktenskapsbrott kom en gång till Muhammed. De tyckte om hans budskap men undrade om det gick att sona vad de hade gjort (Sahīh al-Bukhārī 4810). Svaret kom i några verser. Om dem som ångrar sig, tror och börjar leva rätt står det:
+Synder kan man bli av med, både genom ånger och genom att göra gott, och så länge man lever är det inte för sent. Några avgudadyrkare som hade begått många mord och äktenskapsbrott kom en gång till Muhammed. De tyckte om hans budskap men undrade om det gick att sona vad de hade gjort.[^3] Svaret kom i några verser. Om dem som ångrar sig, tror och börjar leva rätt står det:
 
 > I stället för deras dåliga handlingar skall Gud sätta goda handlingar, därför att Gud är ständigt förlåtande, barmhärtig [...]
 > — Koranen 25:70
@@ -103,4 +103,9 @@ Synder kan man bli av med, både genom ånger och genom att göra gott, och så 
 
 Talesättet kommer från Bibeln, närmare bestämt Paulus brev till galaterna, och i stort sett kan en muslim hålla med. I vardagen säger många "karma" när någon som har burit sig illa åt själv råkar illa ut. En vers i Koranen är inte långt ifrån: "Ingen motgång drabbar er som inte är en följd av era egna händers verk; ändå är det mycket som Han förlåter" (Koranen 42:30).
 
-Men man kan inte räkna baklänges, från en annan människas olycka till hennes synder. Muhammed själv låg en gång i mycket svår feber. Då sade han att en muslim som plågas av något, om det så bara är ett stick av en tagg, får sina synder borttagna. De faller av som löven från ett träd (Sahīh al-Bukhārī 5648).
+Men man kan inte räkna baklänges, från en annan människas olycka till hennes synder. Muhammed själv låg en gång i mycket svår feber. Då sade han att en muslim som plågas av något, om det så bara är ett stick av en tagg, får sina synder borttagna. De faller av som löven från ett träd.[^4]
+
+[^1]: Sahīh al-Bukhārī 1.
+[^2]: Sahīh Muslim 2581.
+[^3]: Sahīh al-Bukhārī 4810.
+[^4]: Sahīh al-Bukhārī 5648.

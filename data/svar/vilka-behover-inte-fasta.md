@@ -14,9 +14,9 @@ keywords:
   - "fasta när man är sjuk"
 faq:
   - q: "Får man bryta fastan för att man har ett tungt arbete?"
-    a: "De saudiska lärda Ibn Bāz och Ibn Humayd svarade att man ska börja dagen med att fasta. Går det inte längre får man äta och dricka så mycket som behövs, och dagen tar man igen senare (IslamQA, fråga 43772). Egyptens fatwaråd Dār al-Iftāʾ låter den som inte har någon annan inkomst avstå, om fastan riskerar att leda till sjukdom eller göra arbetet omöjligt."
+    a: "De saudiska lärda Ibn Bāz och Ibn Humayd svarade att man ska börja dagen med att fasta. Går det inte längre får man äta och dricka så mycket som behövs, och dagen tar man igen senare. Egyptens fatwaråd Dār al-Iftāʾ låter den som inte har någon annan inkomst avstå, om fastan riskerar att leda till sjukdom eller göra arbetet omöjligt."
   - q: "När ska man ha tagit igen dagarna?"
-    a: "Före nästa ramadan, enligt malikiter, shafiiter och hanbaliter. Muhammeds hustru ʿĀʾisha hann inte förrän i månaden innan (Sahīh al-Bukhārī 1950). Hanafiterna sätter ingen bortre gräns. Dagarna behöver inte komma i följd."
+    a: "Före nästa ramadan, enligt malikiter, shafiiter och hanbaliter. Muhammeds hustru ʿĀʾisha hann inte förrän i månaden innan. Hanafiterna sätter ingen bortre gräns. Dagarna behöver inte komma i följd."
   - q: "Ska man fasta den dag mensen tar slut?"
     a: "Slutar blödningen före gryningen fastar kvinnan den dagen, och hon kan vänta med att tvätta sig till efter gryningen. Slutar den på dagen tar hon igen dagen senare. Hanafiterna anser att hon då ska låta bli att äta fram till solnedgången, men det kräver inte malikiter och shafiiter."
   - q: "Får man låta bli att fasta samma dag som man reser?"
@@ -97,36 +97,49 @@ data:
 
 ## Hur sjuk ska man vara för att få låta bli att fasta?
 
-Man får låta bli om fastan förvärrar sjukdomen, drar ut på den eller blir mycket svår att stå ut med (*al-Mughnī* 3:155–156; *al-Majmūʿ* 6:257). Fastar man ändå skadar man sig själv och tackar nej till en lättnad från Gud, skrev hanbaliten Ibn Qudāma. Blir man sjuk mitt på dagen får man avbryta. Tandvärk eller ett sår på fingret räcker inte i sig, anser de flesta lärda.
+Man får låta bli om fastan förvärrar sjukdomen, drar ut på den eller blir mycket svår att stå ut med.[^1] Fastar man ändå skadar man sig själv och tackar nej till en lättnad från Gud, skrev hanbaliten Ibn Qudāma. Blir man sjuk mitt på dagen får man avbryta. Tandvärk eller ett sår på fingret räcker inte i sig, anser de flesta lärda.
 
 Vad kroppen tål är en fråga för läkaren. Vid diabetes får man inte fasta om läkare bedömer att risken för svåra komplikationer är stor, enligt Internationella islamiska fiqhakademien, ett råd av rättslärda. Personer med typ 1-diabetes bör avstå, och andra diabetiker som vill fasta bör tala med vården sex till åtta veckor före ramadan, enligt en översikt i Läkartidningen.
 
 ## Ska man fasta när man har mens, är gravid eller ammar?
 
-En kvinna som har mens ska inte fasta, och gör hon det ändå räknas inte dagen. Detsamma gäller blödningen efter en förlossning, och om det är alla lärda eniga (*al-Mughnī* 3:152). Kommer mensen under dagen är fastan bruten, även strax före solnedgången.
+En kvinna som har mens ska inte fasta, och gör hon det ändå räknas inte dagen. Detsamma gäller blödningen efter en förlossning, och om det är alla lärda eniga.[^2] Kommer mensen under dagen är fastan bruten, även strax före solnedgången.
 
-Dagarna tar hon igen, men inte bönerna. När en kvinna undrade varför svarade Muhammeds hustru ʿĀʾisha: "När det hände oss blev vi tillsagda att ta igen fastan men inte bönen" (Sahīh Muslim 335). An-Nawawī förklarade det med att bönerna är många och tunga att ta igen, medan [ramadan](/svar/vad-ar-ramadan/) kommer en gång om året.
+Dagarna tar hon igen, men inte bönerna. När en kvinna undrade varför svarade Muhammeds hustru ʿĀʾisha: "När det hände oss blev vi tillsagda att ta igen fastan men inte bönen".[^3] An-Nawawī förklarade det med att bönerna är många och tunga att ta igen, medan [ramadan](/svar/vad-ar-ramadan/) kommer en gång om året.
 
 Gravida och ammande tar också igen dagarna, men skolorna är oense om de [dessutom ska ge mat åt fattiga](/svar/maste-gravida-fasta/).
 
 ## Får man låta bli att fasta på resa?
 
-Ja. Hamza ibn ʿAmr orkade fasta när han reste och frågade Muhammed om det var fel av honom. "Det är en lättnad från Gud", svarade Muhammed. "Den som tar emot den gör väl, och den som hellre vill fasta gör inget fel" (Sahīh Muslim 1121).
+Ja. Hamza ibn ʿAmr orkade fasta när han reste och frågade Muhammed om det var fel av honom. "Det är en lättnad från Gud", svarade Muhammed. "Den som tar emot den gör väl, och den som hellre vill fasta gör inget fel".[^4]
 
-Mālik, hanafiterna och shafiiterna anser att man helst bör fasta om man orkar. Hanbaliterna råder alla resande att låta bli. Under en resa såg Muhammed hur folk trängdes kring en fastande man för att ge honom skugga. "Det hör inte till fromheten att fasta på resa", sade han (Sahīh al-Bukhārī 1946). Enligt de andra skolorna gäller orden den som far illa av att fasta.
+Mālik, hanafiterna och shafiiterna anser att man helst bör fasta om man orkar. Hanbaliterna råder alla resande att låta bli. Under en resa såg Muhammed hur folk trängdes kring en fastande man för att ge honom skugga. "Det hör inte till fromheten att fasta på resa", sade han.[^5] Enligt de andra skolorna gäller orden den som far illa av att fasta.
 
-Resan ska vara lång nog. Malikiter, shafiiter och hanbaliter sätter gränsen vid ungefär 80 kilometer, vare sig man kör bil eller flyger (IslamQA, fråga 38079). Hanafiterna kräver tre dagsresor, enligt den indiska högskolan i Deoband 77 kilometer.
+Resan ska vara lång nog. Malikiter, shafiiter och hanbaliter sätter gränsen vid ungefär 80 kilometer, vare sig man kör bil eller flyger.[^6] Hanafiterna kräver tre dagsresor, enligt den indiska högskolan i Deoband 77 kilometer.
 
 ## När ska barn börja fasta?
 
-Plikten börjar med puberteten. Muhammed sade att "pennan är lyft" från barnet tills dess, det vill säga att inget räknas barnet till last (Sunan Abī Dāwūd 4403). Mens eller utlösning är ett säkert tecken. Syns inga tecken börjar plikten vid femton års ålder enligt shafiiter, hanbaliter och Abū Hanīfas främsta lärjungar. Mālik satte gränsen vid sjutton, Abū Hanīfa själv vid sjutton för flickor och arton för pojkar.
+Plikten börjar med puberteten. Muhammed sade att "pennan är lyft" från barnet tills dess, det vill säga att inget räknas barnet till last.[^7] Mens eller utlösning är ett säkert tecken. Syns inga tecken börjar plikten vid femton års ålder enligt shafiiter, hanbaliter och Abū Hanīfas främsta lärjungar. Mālik satte gränsen vid sjutton, Abū Hanīfa själv vid sjutton för flickor och arton för pojkar.
 
-Barn får gärna öva sig före dess. Rubayyiʿ bint Muʿawwidh i Medina lät sina barn vara med på en fastedag i månaden muharram. "Vi gjorde en leksak av ull åt dem", berättade hon, och den fick de när de grät efter mat (Sahīh al-Bukhārī 1960). Ett barn får inte tvingas att fasta, och tar det skada av fastan ska föräldrarna se till att det slutar, på ett vänligt sätt, svarade Ibn ʿUthaymīn (IslamQA, fråga 65558). Vad som gäller i skolan står i fördjupningen om [ramadan](/fordjupning/ramadan/).
+Barn får gärna öva sig före dess. Rubayyiʿ bint Muʿawwidh i Medina lät sina barn vara med på en fastedag i månaden muharram. Hon hade gjort en leksak av ull åt dem.[^8] Ett barn får inte tvingas att fasta, och mår det dåligt ska det få äta och dricka. Tar barnet skada av fastan ska föräldrarna se till att det slutar, på ett vänligt sätt, svarade Ibn ʿUthaymīn.[^9] Vad som gäller i skolan står i fördjupningen om [ramadan](/fordjupning/ramadan/).
 
 ## Vad gör den som aldrig kommer att kunna fasta?
 
-Är man för gammal för att orka, eller har man en sjukdom som inte går över, ger man en fattig mat för varje dag. Det kallas *fidya* och är en plikt enligt hanafiter, shafiiter och hanbaliter. Ibn ʿAbbās förklarade att Koranens ord om att ge en nödställd att äta handlar om gamla män och kvinnor som inte klarar att fasta (Sahīh al-Bukhārī 4505).
+Är man för gammal för att orka, eller har man en sjukdom som inte går över, ger man en fattig mat för varje dag. Det kallas *fidya* och är en plikt enligt hanafiter, shafiiter och hanbaliter. Ibn ʿAbbās förklarade att Koranens ord om att ge en nödställd att äta handlar om gamla män och kvinnor som inte klarar att fasta.[^10]
 
-När Muhammeds följeslagare Anas hade blivit för gammal för att fasta gav han varje dag en fattig bröd och kött, berättar al-Bukhārī. Mālik, som malikiterna följer, tyckte att det var bra att göra så men räknade det inte som en plikt (*al-Muwattaʾ*).
+När Muhammeds följeslagare Anas hade blivit för gammal för att fasta gav han varje dag en fattig bröd och kött, berättar al-Bukhārī. Mālik, som malikiterna följer, tyckte att det var bra att göra så men räknade det inte som en plikt.[^11]
 
-Man kan dela ut ris eller bjuda på middag, svarade Ibn ʿUthaymīn. Har man inte råd behöver man inte ge något (*al-Mughnī* 3:151).
+Man kan dela ut ris eller bjuda på middag, svarade Ibn ʿUthaymīn. Har man inte råd behöver man inte ge något.[^12]
+
+[^1]: Ibn Qudāma, *al-Mughnī* 3:155–156; an-Nawawī, *al-Majmūʿ* 6:257.
+[^2]: Ibn Qudāma, *al-Mughnī* 3:152.
+[^3]: Sahīh Muslim 335.
+[^4]: Sahīh Muslim 1121.
+[^5]: Sahīh al-Bukhārī 1946.
+[^6]: IslamQA, [fråga 38079](https://islamqa.info/en/answers/38079).
+[^7]: Sunan Abī Dāwūd 4403.
+[^8]: Sahīh al-Bukhārī 1960.
+[^9]: IslamQA, [fråga 65558](https://islamqa.info/en/answers/65558).
+[^10]: Sahīh al-Bukhārī 4505.
+[^11]: Mālik, *al-Muwattaʾ*.
+[^12]: Ibn Qudāma, *al-Mughnī* 3:151.

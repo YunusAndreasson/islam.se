@@ -25,7 +25,7 @@ sources:
   - name: "Koranen 22:46"
     url: "https://quran.com/22/46?translations=48"
   - name: "Sahīh al-Bukhārī 1 (avsikten)"
-  - name: "Sunan Abī Dāwūd 4401 och 4403 (kvinnan, ʿAlī och ʿUmar)"
+  - name: "Sunan Abī Dāwūd 4403 (pennan)"
   - name: "Ibn Taymiyya, Majmūʿ al-fatāwā 9:286–287 (vad förnuft är) och 9:303–304 (hjärnan och hjärtat)"
   - name: "Ibn al-Qayyim, Madārij as-sālikīn 3:90 (ordet ʿaql)"
   - name: "al-Qurtubī, al-Jāmiʿ li-ahkām al-Qurʾān 1:369 (till 2:44)"
@@ -78,14 +78,18 @@ Ibn Taymiyya, en av de stora lärda omkring år 1300, tog upp frågan vad förnu
 
 Men han räknade in mer. Förnuftig är den som förstår vad som är till nytta och skada för honom själv. Ibn Taymiyya vill inte tala om förnuft när någon har kunskap men inte handlar efter den, och inte heller när någon handlar utan kunskap. Han skrev om människor. En maskin har själv ingenting att vinna eller förlora på sitt svar.
 
-I samma verk får han frågan var i kroppen förnuftet sitter. En del lärda sade hjärtat, medan läkarna sade hjärnan. Ibn Taymiyya gav båda rätt på sitt sätt. Tanken har enligt honom sin början i hjärnan och viljan i hjärtat. Med hjärtat kunde han mena både organet och människans innersta, så som man talar om kärnan i en mandel. Om dem som inte vill förstå säger Koranen: "Det är inte deras ögon som är blinda, nej, det är hjärtana i deras bröst!" (22:46)
+I samma verk får han frågan var i kroppen förnuftet sitter. En del lärda sade hjärtat, medan läkarna sade hjärnan. Ibn Taymiyya gav båda rätt på sitt sätt. Tanken har enligt honom sin början i hjärnan och viljan i hjärtat. Med hjärtat kunde han mena både organet och människans innersta, så som man talar om kärnan i en mandel. Om dem som inte vill förstå säger Koranen: "Det är inte deras ögon som är blinda, nej, det är hjärtana i deras bröst!"[^1]
 
 ## Varför måste den som bär ansvar ha förnuft?
 
-Kalifen ʿUmar hade gett order om att en sinnessjuk kvinna skulle stenas för otukt. ʿAlī, Muhammeds kusin och svärson, mötte henne på vägen och lät föra henne tillbaka. Sedan gick han till ʿUmar. Mindes han inte att pennan är lyft från tre, från den som sover tills han vaknar, från barnet tills det blir vuxet och från den sinnessjuke tills han blir frisk? Jo, sade ʿUmar, och kvinnan släpptes (Sunan Abī Dāwūd 4401 och 4403).
+Pennan är lyft från tre, sade Muhammed: från den som sover tills han vaknar, från barnet tills det blir vuxet och från den sinnessjuke tills han blir frisk.[^2]
 
-Pennan är den som skriver upp vad en människa gör. Den som saknar förnuft får ingen synd uppskriven, för ansvar kräver att man har förstått och kunnat välja. Handlingar bedöms dessutom efter avsikten bakom dem, sade Muhammed (Sahīh al-Bukhārī 1).
+Pennan är den som skriver upp vad en människa gör. Den som saknar förnuft får ingen synd uppskriven, för ansvar kräver att man har förstått och kunnat välja. Handlingar bedöms dessutom efter avsikten bakom dem, sade Muhammed.[^3]
 
 Muslimska forskare vid Yaqeen-institutet i USA har gått igenom hur islamisk rätt kan tillämpas på AI. Enligt deras rapport från 2026 har systemen ingen vilja och är inga moraliska varelser. Ändå kan en så kallad AI-agent planera och genomföra en resebokning i många steg nästan utan hjälp. Då arbetar den mot ett mål, men oftast är det användaren som har satt upp det. Forskarna vid Yaqeen jämför med en lärd som svarar på en fråga om islam. Han bildar en avsikt, kan redogöra för hur han har resonerat och ansvarar för svaret inför Gud och människor. Det gör inte modellen. Forskarna ser därför systemen som verktyg. Ansvaret för en skada ligger hos människor: de som har byggt, infört eller använt systemet. Mer om vad de rättslärda har beslutat står i fördjupningen om [artificiell intelligens](/fordjupning/artificiell-intelligens/).
 
 Hur mycket av tänkandet som maskiner kan ta över vet ingen ännu. Man kan låta en AI skriva kärleksbrevet, eller beskedet till den som ska sägas upp. Den dag brevet får svar är det ändå avsändaren som ska stå för det.
+
+[^1]: Koranen 22:46.
+[^2]: Sunan Abī Dāwūd 4403.
+[^3]: Sahīh al-Bukhārī 1.

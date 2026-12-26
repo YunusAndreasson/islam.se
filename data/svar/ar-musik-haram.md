@@ -22,7 +22,7 @@ faq:
   - q: "Är trummor haram?"
     a: "Daffen är tillåten vid bröllop och högtider, men andra trummor räknas till det förbjudna. En del lärda gör undantag för krigstrumman."
   - q: "Är det tillåtet att recitera Koranen melodiskt?"
-    a: "Ja, så länge melodin inte förvränger orden. Muhammed sade: \"Den hör inte till oss som inte reciterar Koranen melodiskt\" (Sahīh al-Bukhārī 7527). Att dra ut vokalerna så att det blir nya bokstäver räknas däremot som ogillat eller förbjudet."
+    a: "Ja, så länge melodin inte förvränger orden. Muhammed sade: \"Den hör inte till oss som inte reciterar Koranen melodiskt\". Att dra ut vokalerna så att det blir nya bokstäver räknas däremot som ogillat eller förbjudet."
 sources:
   - name: "Koranen 31:6"
     url: "https://quran.com/31/6?translations=48"
@@ -79,44 +79,63 @@ Koranen nämner inga musikinstrument. Men flera av de tidigaste korantolkarna l�
 >
 > — Koranen 31:6
 
-Det som här översätts med "historier" heter på arabiska *lahw al-hadīth*, ungefär "tal som förströr". Ibn Masʿūd, en av Muhammeds närmaste följeslagare, fick frågan vad som menas och svarade tre gånger: "Det är sång, vid Gud, förutom vilken ingen gud finns" (Ibn Kathīr, *Tafsīr* 6:330).
+Det som här översätts med "historier" heter på arabiska *lahw al-hadīth*, ungefär "tal som förströr". Ibn Masʿūd, en av Muhammeds närmaste följeslagare, fick frågan vad som menas och svarade tre gånger: "Det är sång, vid Gud, förutom vilken ingen gud finns".[^1]
 
-Enligt andra uppgifter handlar versen om an-Nadr ibn al-Hārith i Mecka. Han berättade sagor om persiska kungar och sade att de var bättre än det Muhammed hade att komma med. När han hörde att en man tänkte bli muslim tog han med honom till en sångerska, som fick sjunga och servera mat och vin (al-Qurtubī, *al-Jāmiʿ* 14:52). Också 17:64 och 53:61 har lästs som varningar mot sång.
+Enligt andra uppgifter handlar versen om an-Nadr ibn al-Hārith i Mecka. Han berättade sagor om persiska kungar och sade att de var bättre än det Muhammed hade att komma med. När han hörde att en man tänkte bli muslim tog han med honom till en sångerska, som fick sjunga och servera mat och vin.[^2] Också 17:64 och 53:61 har lästs som varningar mot sång.
 
 ## Vilken hadith förbjuder musikinstrument?
 
-De lärda stöder sig framför allt på en förutsägelse av Muhammed: "Det kommer att finnas människor i min *umma* som betraktar otukt, siden, vin och musikinstrument som tillåtna" (Sahīh al-Bukhārī 5590). Med *umma* menas alla muslimer. Otukt och vin är förbjudna, och siden är det för män. Därför drar de lärda slutsatsen att också instrumenten är förbjudna. Människorna i förutsägelsen får också ett straff. Gud låter ett berg falla över några av dem och förvandlar andra "till apor och svin fram till Uppståndelsens dag". Ibn Taymiyya, som dog 1328, sammanfattade: "de fyra imamernas lära är att alla instrument för förströelse är förbjudna" (*Majmūʿ al-fatāwā* 11:576).
+De lärda stöder sig framför allt på en förutsägelse av Muhammed: "Det kommer att finnas människor i min *umma* som betraktar otukt, siden, vin och musikinstrument som tillåtna".[^3] Med *umma* menas alla muslimer. Otukt och vin är förbjudna, och siden är det för män. Därför drar de lärda slutsatsen att också instrumenten är förbjudna. Ibn Taymiyya, som dog 1328, sammanfattade: "de fyra imamernas lära är att alla instrument för förströelse är förbjudna".[^4]
 
-Ibn Hazm (994–1064) från [al-Andalus](/svar/det-muslimska-spanien-al-andalus/) underkände hadithen. Al-Bukhārī inleder hadithen med "Hishām ibn ʿAmmār sade" i stället för att skriva att han själv hörde det. Ibn Hazm drog slutsatsen att en länk saknades i kedjan av berättare, och om hadither mot musik skrev han: "Inget i detta ämne är autentiskt" (*al-Muhallā* 7:565). Hade en enda av dem kunnat föras tillbaka till Muhammed genom pålitliga berättare skulle han ha följt den, tillade han. Hadithkännaren Ibn as-Salāh svarade att al-Bukhārī hade träffat Hishām och lyssnat på honom, och att samma hadith finns i andra samlingar, där ingen länk saknas (an-Nawawī, *al-Minhāj* 1:18).
+Ibn Hazm (994–1064) från [al-Andalus](/svar/det-muslimska-spanien-al-andalus/) underkände hadithen. Al-Bukhārī inleder hadithen med "Hishām ibn ʿAmmār sade" i stället för att skriva att han själv hörde det. Ibn Hazm drog slutsatsen att en länk saknades i kedjan av berättare, och om hadither mot musik skrev han: "Inget i detta ämne är autentiskt".[^5] Hade en enda av dem kunnat föras tillbaka till Muhammed genom pålitliga berättare skulle han ha följt den, tillade han. Hadithkännaren Ibn as-Salāh svarade att al-Bukhārī hade träffat Hishām och lyssnat på honom, och att samma hadith finns i andra samlingar, där ingen länk saknas.[^6]
 
 Också i modern tid har lärda tillåtit musik. Egyptens fatwaämbete, Dār al-Iftāʾ, gav 1980 ut en fatwa som lutar åt att musik är tillåten "oavsett instrument", så länge den inte väcker begär eller hör ihop med vin och dans. Fatwan bygger på Ibn Hazms tanke att avsikten avgör men tar inte upp hadithen hos al-Bukhārī. Den åberopar också al-Ghazālī, trots att han själv räknade pipor och stränginstrument som förbjudna.
 
 ## Varför är musik haram?
 
-De lärda har oftast motiverat förbudet med att den som fyller sina dagar med musik får svårare att ta till sig Koranen. Ibn al-Qayyim skrev på 1300-talet: "Aldrig har kärleken till sång och kärleken till Koranen samlats i en tjänares hjärta utan att den ena har drivit ut den andra" (*Madārij as-sālikīn* 1:483).
+De lärda har oftast motiverat förbudet med att den som fyller sina dagar med musik får svårare att ta till sig Koranen. Ibn al-Qayyim skrev på 1300-talet: "Aldrig har kärleken till sång och kärleken till Koranen samlats i en tjänares hjärta utan att den ena har drivit ut den andra".[^7]
 
-Musik får inte heller användas för att dyrka Gud. Koranen säger om avgudadyrkarna vid [Kaba](/svar/vad-ar-kaba/): "Deras gudstjänst framför Helgedomen består av enbart visslingar och handklappning" (8:35). Ibn Taymiyya påpekade att de tre första generationerna muslimer aldrig dyrkade Gud på det sättet (*al-Wasiyya al-kubrā* 1:123–124). I moskén används inga instrument vid bönen. Där hörs bara den mänskliga rösten, i böneutropet och när Koranen läses.
+Musik får inte heller användas för att dyrka Gud. Koranen säger om avgudadyrkarna vid [Kaba](/svar/vad-ar-kaba/): "Deras gudstjänst framför Helgedomen består av enbart visslingar och handklappning" (8:35). Ibn Taymiyya påpekade att de tre första generationerna muslimer aldrig dyrkade Gud på det sättet.[^8] I moskén används inga instrument vid bönen. Där hörs bara den mänskliga rösten, i böneutropet och när Koranen läses.
 
 ## Är sång och *nashīd* halal?
 
-Enkel sång har muslimer ägnat sig åt sedan Muhammeds tid. Hans följeslagare sjöng när de drev på kamelerna och när de grävde vallgraven vid Medina (al-Qurtubī, *al-Jāmiʿ* 14:54). På en [högtidsdag](/svar/eid-al-fitr-och-eid-al-adha/) sjöng två flickor hemma hos hans hustru ʿĀʾisha om en gammal strid mellan Medinas stammar. Hennes far Abū Bakr kallade det "Satans flöjter", men Muhammed svarade: "Varje folk har sin högtid, och detta är vår högtid" (Sahīh al-Bukhārī 952).
+Enkel sång har muslimer ägnat sig åt sedan Muhammeds tid. Hans följeslagare sjöng när de drev på kamelerna och när de grävde vallgraven vid Medina.[^9] På en [högtidsdag](/svar/eid-al-fitr-och-eid-al-adha/) sjöng två flickor hemma hos hans hustru ʿĀʾisha om en gammal strid mellan Medinas stammar. Hennes far Abū Bakr kallade det "Satans flöjter", men Muhammed svarade: "Varje folk har sin högtid, och detta är vår högtid".[^10]
 
-"De var inga sångerskor", tillade ʿĀʾisha, och där drar många lärda gränsen. Yrkesmässig sång om vin eller kvinnors skönhet räknar de som förbjuden. Om yrkesmässig sång med oskyldiga ord är de oense, även när inga instrument används. Abū Hanīfa förbjöd även sådan sång. Mālik sade om sången i sin hemstad Medina: "Hos oss är det bara de syndiga som gör det" (*Majmūʿ al-fatāwā* 11:577). De malikitiska och shafiitiska skolorna räknar ändå oftast sådan sång som *makrūh*, ogillad. Hanbaliterna är oense om den är tillåten, ogillad eller förbjuden.
+"De var inga sångerskor", tillade ʿĀʾisha, och där drar många lärda gränsen. Yrkesmässig sång om vin eller kvinnors skönhet räknar de som förbjuden. Om yrkesmässig sång med oskyldiga ord är de oense, även när inga instrument används. Abū Hanīfa förbjöd även sådan sång. Mālik sade om sången i sin hemstad Medina: "Hos oss är det bara de syndiga som gör det".[^11] De malikitiska och shafiitiska skolorna räknar ändå oftast sådan sång som *makrūh*, ogillad. Hanbaliterna är oense om den är tillåten, ogillad eller förbjuden.
 
-En *nashīd* är en sång med religiöst innehåll. Fatwasajten IslamQA godtar sådana, om de framförs utan förbjudna instrument och rösterna inte har bearbetats så att de låter som instrument (fråga 11563). En nashīd med trumljud, inspelat eller gjort i en dator, är enligt sajten inte tillåten.
+En *nashīd* är en sång med religiöst innehåll. En fatwa godtar sådana, om de framförs utan förbjudna instrument och rösterna inte har bearbetats så att de låter som instrument.[^12] En nashīd med trumljud, inspelat eller gjort i en dator, är enligt samma fatwa inte tillåten.
 
 ## När är trumman *daff* tillåten?
 
-En *daff* har skinn på ena sidan av en rund träram. Man slår på den framför allt vid bröllop, så att alla ska få veta att två människor har gift sig. Muhammed sade: "Det som skiljer det förbjudna från det tillåtna är daffen och rösten" (Jāmiʿ at-Tirmidhī 1088). Det förbjudna är här en hemlig förbindelse och det tillåtna ett [äktenskap](/svar/aktenskap-i-islam/).
+En *daff* har skinn på ena sidan av en rund träram. Man slår på den framför allt vid bröllop, så att alla ska få veta att två människor har gift sig. Muhammed sade: "Det som skiljer det förbjudna från det tillåtna är daffen och rösten".[^13] Det förbjudna är här en hemlig förbindelse och det tillåtna ett [äktenskap](/svar/aktenskap-i-islam/).
 
-Efter ar-Rubayyiʿ bint Muʿawwidhs bröllop kom Muhammed på besök. Några flickor slog på daff och sjöng om hennes far och andra släktingar som hade stupat i slaget vid Badr. Då sjöng en av dem: "Bland oss finns en profet som vet vad som sker i morgon." Muhammed avbröt henne: "Låt bli det, och säg det du sade förut" (Sahīh al-Bukhārī 5147). Bara Gud vet vad som ska hända. Att flickorna spelade och sjöng hade han inget emot.
+Efter ar-Rubayyiʿ bint Muʿawwidhs bröllop kom Muhammed på besök. Några flickor slog på daff och sjöng om hennes far och andra släktingar som hade stupat i slaget vid Badr. Då sjöng en av dem: "Bland oss finns en profet som vet vad som sker i morgon." Muhammed avbröt henne: "Låt bli det, och säg det du sade förut".[^14] Bara Gud vet vad som ska hända. Att flickorna spelade och sjöng hade han inget emot.
 
-De lärda är oense om man får spela daff vid andra glada tillfällen. Ibn Qudāma tillåter den till exempel när någon kommer hem från en resa. Han anser däremot att män inte bör slå på den, eftersom det på Muhammeds tid var något som kvinnor gjorde (*al-Mughnī* 10:154–155).
+De lärda är oense om man får spela daff vid andra glada tillfällen. Ibn Qudāma tillåter den till exempel när någon kommer hem från en resa. Han anser däremot att män inte bör slå på den, eftersom det på Muhammeds tid var något som kvinnor gjorde.[^15]
 
 ## Får muslimer lyssna på musik?
 
-Förbudet gäller den som väljer att lyssna. Den som råkar höra musik i en butik eller på bussen har inte syndat. "Befallning och förbud gäller bara det som tjänaren har avsikt med och gör", skrev Ibn Taymiyya (*Majmūʿ al-fatāwā* 11:566–567). De troende i Koranen 28:55 vänder sig bort från lättsinnigt tal, men de täpper inte till öronen, påpekar Ibn Qudāma.
+Förbudet gäller den som väljer att lyssna. Den som råkar höra musik i en butik eller på bussen har inte syndat. "Befallning och förbud gäller bara det som tjänaren har avsikt med och gör", skrev Ibn Taymiyya.[^16] De troende i Koranen 28:55 vänder sig bort från lättsinnigt tal, men de täpper inte till öronen, påpekar Ibn Qudāma.
 
 Många muslimer lyssnar ändå på musik. Pew Research Center frågade 2013 muslimer runt om i världen om västerländsk musik, film och tv. I 18 av 38 länder svarade minst hälften att de tyckte om sådan underhållning.
 
-I den svenska grundskolan är musik ett obligatoriskt ämne (skollagen 10 kap. 4 §). Rektorn kan befria en elev från delar av undervisningen om vårdnadshavaren begär det och "om det finns synnerliga skäl", men beslutet "får endast avse enstaka tillfällen under ett läsår" (7 kap. 19 §). Hela ämnet kan man inte välja bort.
+I den svenska grundskolan är musik ett obligatoriskt ämne.[^17] Rektorn kan befria en elev från delar av undervisningen om vårdnadshavaren begär det och "om det finns synnerliga skäl", men beslutet "får endast avse enstaka tillfällen under ett läsår".[^18] Hela ämnet kan man inte välja bort.
+
+[^1]: Ibn Kathīr, *Tafsīr* 6:330.
+[^2]: al-Qurtubī, *al-Jāmiʿ* 14:52.
+[^3]: Sahīh al-Bukhārī 5590.
+[^4]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 11:576.
+[^5]: Ibn Hazm, *al-Muhallā* 7:565.
+[^6]: an-Nawawī, *al-Minhāj* 1:18.
+[^7]: Ibn al-Qayyim, *Madārij as-sālikīn* 1:483.
+[^8]: Ibn Taymiyya, *al-Wasiyya al-kubrā* 1:123–124.
+[^9]: al-Qurtubī, *al-Jāmiʿ* 14:54.
+[^10]: Sahīh al-Bukhārī 952.
+[^11]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 11:577.
+[^12]: IslamQA, [fråga 11563](https://islamqa.info/en/answers/11563).
+[^13]: Jāmiʿ at-Tirmidhī 1088.
+[^14]: Sahīh al-Bukhārī 5147.
+[^15]: Ibn Qudāma, *al-Mughnī* 10:154–155.
+[^16]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 11:566–567.
+[^17]: Skollagen 10 kap. 4 §.
+[^18]: Skollagen 7 kap. 19 §.

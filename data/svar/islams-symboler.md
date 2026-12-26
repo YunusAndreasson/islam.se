@@ -67,7 +67,7 @@ essays:
 
 ## Har islam någon officiell symbol?
 
-Nej, ingen som Koranen eller Muhammed har bestämt. Muhammeds trupper bar en svart och en vit fana (Jāmiʿ at-Tirmidhī 1681). Halvmånen var inte i bruk då, och inte heller under de första kaliferna. Den saudiske lärde Muhammad Sālih al-Munajjid skriver: "Varken halvmånen eller stjärnorna är muslimernas symboler, även om somliga muslimer använder dem så."
+Nej, ingen som Koranen eller Muhammed har bestämt. Muhammeds trupper bar en svart och en vit fana.[^1] Halvmånen var inte i bruk då, och inte heller under de första kaliferna. En nutida lärd skriver: "Varken halvmånen eller stjärnorna är muslimernas symboler, även om somliga muslimer använder dem så."[^2]
 
 I dag sätter många muslimer ändå märket på flaggor, smycken och skyltar.
 
@@ -80,7 +80,7 @@ I dag sätter många muslimer ändå märket på flaggor, smycken och skyltar.
 
 Med månens hjälp vet man när fastan börjar och slutar, skriver Ibn Kathir, men också när en skuld ska betalas och hur länge en frånskild kvinna ska vänta innan hon gifter om sig. I många länder går folk fortfarande ut och letar efter skäran på kvällen före ramadan. Månåret är ungefär elva dagar kortare än solåret, och därför flyttar sig fastemånaden bakåt genom årstiderna.
 
-När Muhammed själv fick syn på skäran bad han om en månad med trygghet och tro. Sedan talade han till månen: "Min Herre och din Herre är Gud" (Jāmiʿ at-Tirmidhī 3451).
+När Muhammed själv fick syn på skäran bad han om en månad med trygghet och tro. Sedan talade han till månen: "Min Herre och din Herre är Gud".[^3]
 
 ![En smal månskära högt på en rosa och orange skymningshimmel ovanför två palmer och en rad gatlyktor.](../../apps/web/src/assets/images/inline/nymane-over-manama-2006.webp "Den nya månskäran över Manama, Bahrain, i skymningen den 24 september 2006, i ramadans början.")
 
@@ -94,15 +94,21 @@ Att tecknet inte alltid har hört ihop med islam ser man i Wien. Högst upp på 
 
 ## Är det tillåtet att använda halvmånen som symbol?
 
-Det är ingen synd att ha halvmånen på en flagga eller ett halsband. Men man kan inte säga att islam föreskriver den. Flera lärda är emot att halvmånen sätts på moskéer, eftersom det kan se ut som en del av religionen. En sådan nyhet kallas *bidʿa* (al-Munajjid, fatwa 575). Att vörda månen vore däremot avguderi, och det varnar Koranen för:
+Det är ingen synd att ha halvmånen på en flagga eller ett halsband. Men man kan inte säga att islam föreskriver den. Flera lärda är emot att halvmånen sätts på moskéer, eftersom det kan se ut som en del av religionen. En sådan nyhet kallas *bidʿa*.[^4] Att vörda månen vore däremot avguderi, och det varnar Koranen för:
 
 > Fall inte ned på ert ansikte inför solen, inte heller inför månen; fall ned i tillbedjan inför Gud som har skapat dem
 > — Koranen 41:37
 
 ## Vilka tecken använde de tidiga muslimerna?
 
-Färger och ord, men inga bilder. Grönt är färgen på paradisets kläder i Koranen (18:31), och en följeslagare hade sett Muhammed i två gröna plagg (Jāmiʿ at-Tirmidhī 2812). Enligt en hadith var grönt också hans favoritfärg. De lärda är oense om uppgiften går att lita på, men al-Albānī godtog den.
+Färger och ord, men inga bilder. Grönt är färgen på paradisets kläder i Koranen (18:31), och en följeslagare hade sett Muhammed i två gröna plagg.[^5] Enligt en hadith var grönt också hans favoritfärg. De lärda är oense om uppgiften går att lita på, men al-Albānī godtog den.
 
 Skriften har fått den plats som bilder har i många andra religioner. På det svarta tyget över [Kaba](/fordjupning/kaba/) är verser ur Koranen broderade i guld. Ofta ser man också Guds namn eller trosbekännelsen, *shahada*, skriven på väggarna i en moské.
 
 ![Uppåtvänd bild av en svart vägg täckt av tyg med broderad arabisk skrift i guld och silver; ett rikt broderat förhänge hänger över en förgylld dubbeldörr.](../../apps/web/src/assets/images/inline/kabas-dorrforhange-2024.webp "Förhänget över Kabas dörr, februari 2024. Bland orden i guld- och silverbroderiet står al-Fātihas Dig tillber vi; Dig anropar vi om hjälp.")
+
+[^1]: Jāmiʿ at-Tirmidhī 1681.
+[^2]: IslamQA, [fråga 1528](https://islamqa.info/en/answers/1528).
+[^3]: Jāmiʿ at-Tirmidhī 3451.
+[^4]: IslamQA, [fråga 575](https://islamqa.info/en/answers/575/putting-a-crescent-on-top-of-the-minaret-of-a-mosque).
+[^5]: Jāmiʿ at-Tirmidhī 2812.

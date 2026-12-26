@@ -17,7 +17,7 @@ faq:
   - q: "Varför samlade inte Muhammed själv Koranen till en bok?"
     a: "För att uppenbarelsen pågick så länge han levde. Gud kunde sända ned en ny vers som ersatte en äldre regel, förklarade den lärde al-Khattābī på 900-talet. När Muhammed hade dött var uppenbarelsen avslutad, och då samlades texten."
   - q: "Vilka kunde Koranen utantill på Muhammeds tid?"
-    a: "Många av hans följeslagare kunde hela eller delar av den. Muhammed rådde folk att lära sig Koranen av fyra av dem: ʿAbdallāh ibn Masʿūd, Sālim, Muʿādh ibn Jabal och Ubayy ibn Kaʿb (Sahīh al-Bukhārī 4999)."
+    a: "Många av hans följeslagare kunde hela eller delar av den. Muhammed rådde folk att lära sig Koranen av fyra av dem: ʿAbdallāh ibn Masʿūd, Sālim, Muʿādh ibn Jabal och Ubayy ibn Kaʿb."
   - q: "Finns ʿUthmāns eget exemplar av Koranen kvar?"
     a: "Det vet ingen säkert. Minst fem gamla handskrifter sägs vara hans, bland annat i Tasjkent, Istanbul och Kairo. Forskarna är oense om hur gammal den i Tasjkent är, men François Déroche daterar den till 775–785, mer än hundra år efter ʿUthmāns död."
   - q: "Är Koranen äldre än Bibeln?"
@@ -63,7 +63,7 @@ essays:
 
 ## När kom Koranen till Muhammed?
 
-Muslimer tror att ängeln Gabriel läste upp Guds ord för Muhammed. Uppenbarelsen pågick i omkring tjugotre år, tretton i Mecka och tio i Medina (Sahīh al-Bukhārī 3902). Först kom fem verser, i [en grotta utanför Mecka](/svar/forsta-uppenbarelsen/), och sedan kom resten lite i taget. Muhammeds motståndare undrade varför han inte hade fått allt på en gång. Koranen svarar:
+Muslimer tror att ängeln Gabriel läste upp Guds ord för Muhammed. Uppenbarelsen pågick i omkring tjugotre år, tretton i Mecka och tio i Medina.[^1] Först kom fem verser, i [en grotta utanför Mecka](/svar/forsta-uppenbarelsen/), och sedan kom resten lite i taget. Muhammeds motståndare undrade varför han inte hade fått allt på en gång. Koranen svarar:
 
 > Och de som förnekar sanningen säger: "Varför har inte [hela] Koranen uppenbarats för honom i ett sammanhang?" Så [har Vi gått till väga] för att stärka din övertygelse; ja, Vi har fogat ihop dess stycken i den bästa ordning till ett väl sammanhållet helt.
 > — Koranen 25:32
@@ -84,27 +84,27 @@ data:
 
 ## Vem skrev ned Koranen, och på vad?
 
-Muhammed kunde [varken läsa eller skriva](/svar/skrev-muhammed-koranen/). När en vers hade kommit kallade han på en skrivare, oftast Zayd ibn Thābit. "Kalla hit Zayd", sade han en gång, "och låt honom ta med sig skrivtavlan, bläckhornet och skulderbladet" (Sahīh al-Bukhārī 4990). Skulderblad från kameler och får gick bra att skriva på när benet hade torkat. Man använde också skinnbitar, tunna stenskivor och den breda änden av palmbladens skaft (*al-Itqān* 1:207).
+Muhammed kunde [varken läsa eller skriva](/svar/skrev-muhammed-koranen/). När en vers hade kommit kallade han på en skrivare, oftast Zayd ibn Thābit. "Kalla hit Zayd", sade han en gång, "och låt honom ta med sig skrivtavlan, bläckhornet och skulderbladet".[^2] Skulderblad från kameler och får gick bra att skriva på när benet hade torkat. Man använde också skinnbitar, tunna stenskivor och den breda änden av palmbladens skaft.[^3]
 
-Bland de andra skrivarna fanns de fyra män som ledde muslimerna efter Muhammeds död, de första kaliferna: Abū Bakr, ʿUmar, ʿUthmān och ʿAlī (*Zād al-maʿād* 1:113).
+Bland de andra skrivarna fanns de fyra män som ledde muslimerna efter Muhammeds död, de första kaliferna: Abū Bakr, ʿUmar, ʿUthmān och ʿAlī.[^4]
 
-Många lärde sig också verserna utantill. En gång om året gick Muhammed igenom Koranen med Gabriel, och det år han dog gjorde de det två gånger (Sahīh al-Bukhārī 4997 och 4998).
+Många lärde sig också verserna utantill. En gång om året gick Muhammed igenom Koranen med Gabriel, och det år han dog gjorde de det två gånger.[^5]
 
 ## Vem samlade Koranen till en bok?
 
-Strax efter Muhammeds död utkämpades ett slag vid Yamāma på Arabiska halvön, och många som kunde Koranen utantill stupade. ʿUmar blev rädd att delar av den skulle gå förlorade om fler dog i kommande strider. Han bad Abū Bakr, den förste kalifen, att låta samla den. Abū Bakr tvekade, eftersom Muhammed inte hade gjort det. Men ʿUmar stod på sig, och till slut höll Abū Bakr med. Uppdraget gick till Zayd. "Vid Gud, om de hade ålagt mig att flytta ett berg hade det inte varit tyngre för mig", berättade han (Sahīh al-Bukhārī 4986).
+Strax efter Muhammeds död utkämpades ett slag vid Yamāma på Arabiska halvön, och många som kunde Koranen utantill stupade. ʿUmar blev rädd att delar av den skulle gå förlorade om fler dog i kommande strider. Han bad Abū Bakr, den förste kalifen, att låta samla den. Abū Bakr tvekade, eftersom Muhammed inte hade gjort det. Men ʿUmar stod på sig, och till slut höll Abū Bakr med. Uppdraget gick till Zayd. "Vid Gud, om de hade ålagt mig att flytta ett berg hade det inte varit tyngre för mig", berättade han.[^6]
 
-Zayd kunde själv Koranen, men han nöjde sig inte med minnet. Varje vers skulle också finnas nedskriven, och två personer skulle vittna om den (*al-Itqān* 1:205–206). De färdiga bladen förvarades hos Abū Bakr, sedan hos ʿUmar och till sist hos ʿUmars dotter Hafsa, som var änka efter Muhammed.
+Zayd kunde själv Koranen, men han nöjde sig inte med minnet. Varje vers skulle också finnas nedskriven, och två personer skulle vittna om den.[^7] De färdiga bladen förvarades hos Abū Bakr, sedan hos ʿUmar och till sist hos ʿUmars dotter Hafsa, som var änka efter Muhammed.
 
 ## Varför lät ʿUthmān skriva av Koranen?
 
 När ʿUthmān blev kalif hade islam spritt sig långt utanför Arabien. Under ett fälttåg i Armenien och Azerbajdzjan märkte Hudhayfa, en av Muhammeds följeslagare, att soldater från Syrien och Irak läste Koranen på olika sätt.
 
-Muhammed hade själv lärt ut mer än ett sätt. Gabriel hade gett honom [sju sätt att läsa](/fordjupning/koranen/), berättade han, och var och en fick läsa det som var lättast (Sahīh al-Bukhārī 4991 och 4992). Men nu hade en del börjat säga att deras sätt var bättre än andras (*al-Itqān* 1:210). Hudhayfa for till ʿUthmān och bad honom göra något innan muslimerna blev oense om sin skrift.
+Muhammed hade själv lärt ut mer än ett sätt. Gabriel hade gett honom [sju sätt att läsa](/fordjupning/koranen/), berättade han, och var och en fick läsa det som var lättast.[^8] Men nu hade en del börjat säga att deras sätt var bättre än andras.[^9] Hudhayfa for till ʿUthmān och bad honom göra något innan muslimerna blev oense om sin skrift.
 
-ʿUthmān lånade bladen av Hafsa och lät Zayd och tre män till skriva av dem. Ett exemplar skickades till varje landsdel, och andra uppteckningar brändes, så att alla skulle läsa efter samma text (Sahīh al-Bukhārī 4987). ʿUthmān hade frågat följeslagarna till råds, och de tyckte att det var en god tanke. "Säg inget annat än gott om ʿUthmān", sade ʿAlī senare (*al-Itqān* 1:210).
+ʿUthmān lånade bladen av Hafsa och lät Zayd och tre män till skriva av dem. Ett exemplar skickades till varje landsdel, och andra uppteckningar brändes, så att alla skulle läsa efter samma text.[^10] ʿUthmān hade frågat följeslagarna till råds, och de tyckte att det var en god tanke. "Säg inget annat än gott om ʿUthmān", sade ʿAlī senare.[^11]
 
-Året för avskrifterna är inte helt säkert. Den lärde Ibn Hajar kom fram till 645 eller 646, medan andra har angett omkring 650 (*al-Itqān* 1:209).
+Året för avskrifterna är inte helt säkert. Den lärde Ibn Hajar kom fram till 645 eller 646, medan andra har angett omkring 650.[^12]
 
 ## Vilka är de äldsta koranhandskrifterna?
 
@@ -128,8 +128,23 @@ Bladen i Birmingham innehåller delar av tre suror, alltså kapitel: 18, 19 och 
 
 Texten är densamma. I fjorton tidiga handskrifter växlar stavningen av orden "Guds nåd" på exakt samma ställen. De måste därför gå tillbaka på ett och samma skrivna original, enligt språkforskaren Marijn van Putten.
 
-Däremot är texten lättare att läsa i dag. Prickar skiljer bokstäver som *b*, *t* och *n* från varandra, och små tecken över och under raden visar vokalerna. De första muslimerna hade arabiska som modersmål och klarade sig nästan helt utan sådana tecken. När det blev vanligt att folk läste fel, omkring år 700, började man sätta ut vokalerna med rött bläck: en prick över bokstaven för *a* och en under den för *i* (*al-Itqān* 4:184; *Majmūʿ al-fatāwā* 12:100–101).
+Däremot är texten lättare att läsa i dag. Prickar skiljer bokstäver som *b*, *t* och *n* från varandra, och små tecken över och under raden visar vokalerna. De första muslimerna hade arabiska som modersmål och klarade sig nästan helt utan sådana tecken. När det blev vanligt att folk läste fel, omkring år 700, började man sätta ut vokalerna med rött bläck: en prick över bokstaven för *a* och en under den för *i*.[^13]
 
-[Surorna](/svar/hur-manga-sidor-och-suror-har-koranen/) står i samma ordning som i ʿUthmāns avskrifter (*al-Itqān* 1:210). De längsta kommer i stort sett först, oavsett när de uppenbarades.
+[Surorna](/svar/hur-manga-sidor-och-suror-har-koranen/) står i samma ordning som i ʿUthmāns avskrifter.[^14] De längsta kommer i stort sett först, oavsett när de uppenbarades.
 
 Den äldsta kända tryckta Koranen på arabiska kom i Venedig 1537–1538. Den första översättningen av hela Koranen [till svenska](/svar/koranen-pa-svenska/) trycktes 1843.
+
+[^1]: Sahīh al-Bukhārī 3902.
+[^2]: Sahīh al-Bukhārī 4990.
+[^3]: as-Suyūtī, *al-Itqān* 1:207.
+[^4]: Ibn al-Qayyim, *Zād al-maʿād* 1:113.
+[^5]: Sahīh al-Bukhārī 4997 och 4998.
+[^6]: Sahīh al-Bukhārī 4986.
+[^7]: as-Suyūtī, *al-Itqān* 1:205–206.
+[^8]: Sahīh al-Bukhārī 4991 och 4992.
+[^9]: as-Suyūtī, *al-Itqān* 1:210.
+[^10]: Sahīh al-Bukhārī 4987.
+[^11]: as-Suyūtī, *al-Itqān* 1:210.
+[^12]: as-Suyūtī, *al-Itqān* 1:209.
+[^13]: as-Suyūtī, *al-Itqān* 4:184; Ibn Taymiyya, *Majmūʿ al-fatāwā* 12:100–101.
+[^14]: as-Suyūtī, *al-Itqān* 1:210.

@@ -15,7 +15,7 @@ faq:
   - q: "Får ett gift par frysa in embryon enligt islam?"
     a: "Egyptens fatwainstans Dar al-Ifta tillåter det, om embryona förvaras säkert och förs in medan paret är gift. Internationella islamiska fiqhakademin är strängare och vill att läkarna bara befruktar så många ägg som ska användas."
   - q: "Får änkan använda mannens frysta spermier?"
-    a: "Nej, enligt bland andra IslamQA och Islamweb. En del lärda som godtar ett embryo från mannens livstid säger också nej här, eftersom själva befruktningen skulle ske efter hans död."
+    a: "Nej, enligt de flesta fatwor. En del lärda som godtar ett embryo från mannens livstid säger också nej här, eftersom själva befruktningen skulle ske efter hans död."
   - q: "Får embryona ges till ett annat par?"
     a: "Nej. Fiqhakademin beslutade 1990 att ett befruktat ägg aldrig får föras in i en annan kvinna än den som ägget kommer från."
   - q: "Hur länge får embryon vara frysta i Sverige?"
@@ -84,9 +84,9 @@ Jordaniens fatwainstans fick 2020 en fråga om ett par vars behandling hade skju
 
 ## Är äktenskapet helt slut när mannen dör?
 
-En änka får tvätta sin mans kropp före begravningen, och det är de lärda eniga om (*al-Mughnī* 2:390). Abū Bakr, den förste kalifen, ska ha tvättats av sin hustru Asmāʾ bint ʿUmays, men berättelsens kedja är bruten (Mālik, *al-Muwattaʾ*; an-Nawawī, *al-Majmūʿ* 5:114). En änka ärver också sin man, och om hon inte är gravid väntar hon fyra månader och tio dagar innan hon får gifta om sig (Koranen 2:234).
+En änka får tvätta sin mans kropp före begravningen, och det är de lärda eniga om.[^1] Abū Bakr, den förste kalifen, ska ha tvättats av sin hustru Asmāʾ bint ʿUmays, men berättelsens kedja är bruten.[^2] En änka ärver också sin man, och om hon inte är gravid väntar hon fyra månader och tio dagar innan hon får gifta om sig.[^3]
 
-Några nutida lärda menar att äktenskapet i någon mening varar tills väntetiden är över. Islamweb håller inte med. Tvättningen och arvet är följder av äktenskapet, står det i fatwan, och visar inte att det finns kvar. En änkling får genast gifta sig med sin döda hustrus syster, och det är förbjudet så länge äktenskapet varar.
+Några nutida lärda menar att äktenskapet i någon mening varar tills väntetiden är över. Andra håller inte med. Tvättningen och arvet är följder av äktenskapet, svarar de, och visar inte att det finns kvar.[^4] En änkling får genast gifta sig med sin döda hustrus syster, och det är förbjudet så länge äktenskapet varar.
 
 ## Vilka lärda säger ja?
 
@@ -111,11 +111,11 @@ data:
 
 ## Vad ska hända med embryona?
 
-Fiqhakademin beslutade 1990 att överblivna befruktade ägg ska lämnas utan vård tills deras liv tar slut av sig självt. De får inte användas av någon annan. Islamweb och IslamQA säger också att änkan inte ska spara dem.
+Fiqhakademin beslutade 1990 att överblivna befruktade ägg ska lämnas utan vård tills deras liv tar slut av sig självt. De får inte användas av någon annan. Inte heller änkan ska spara dem, enligt två andra fatwor.[^5]
 
 ## Vad gäller om barnet redan är fött?
 
-Skulden är aldrig barnets. "[P]å ingen bärare av bördor skall läggas en annans börda", säger Koranen (53:38). Om släktskapet är de lärda oense. ʿAtiyya Saqr vid al-Azhar i Kairo ansåg att barnet hör till sin mor och inte räknas som den döde mannens. ʿAbd al-ʿAzīm al-Matʿanī, också vid al-Azhar, tillät behandlingen och menade att barnet är mannens och ärver honom.
+Skulden är aldrig barnets. "[P]å ingen bärare av bördor skall läggas en annans börda", säger Koranen.[^6] Om släktskapet är de lärda oense. ʿAtiyya Saqr vid al-Azhar i Kairo ansåg att barnet hör till sin mor och inte räknas som den döde mannens. ʿAbd al-ʿAzīm al-Matʿanī, också vid al-Azhar, tillät behandlingen och menade att barnet är mannens och ärver honom.
 
 ## Vad säger svensk lag?
 
@@ -124,3 +124,10 @@ Spermier och ägg från en död donator får inte användas. Men en make är ing
 Rådets majoritet vill att änkan ska få fullfölja behandlingen om mannen skriftligen har gått med på att bli förälder efter sin död. Ett samtycke som bara gäller behandling under hans livstid räcker inte. En minoritet vill förbjuda det, bland annat för barnets skull.
 
 I juli 2025 avgjorde Högsta domstolen ett mål om faderskap. En man hade dött i covid mellan två besök på en klinik utomlands, och änkan reste tillbaka ett halvår senare. Ägget var donerat, men spermierna var hans. Domstolen slog fast att han var far till sonen som sedan föddes.
+
+[^1]: Ibn Qudāma, *al-Mughnī* 2:390.
+[^2]: Mālik, *al-Muwattaʾ*; an-Nawawī, *al-Majmūʿ* 5:114.
+[^3]: Koranen 2:234.
+[^4]: Islamweb, [fatwa 32748](https://www.islamweb.net/ar/fatwa/32748/).
+[^5]: IslamQA, [fråga 243146](https://islamqa.info/ar/answers/243146). Islamweb, [fatwa 131999](https://islamweb.net/en/fatwa/131999/a-widow-using-a-frozen-embryo-fertilized-by-her-husband-before-his-death).
+[^6]: Koranen 53:38.

@@ -75,7 +75,7 @@ Huset är [Kaba](/svar/vad-ar-kaba/) i Mecka, som Abraham enligt Koranen byggde 
 > Kungör för människorna [plikten att fullgöra] vallfärden. De skall komma till dig till fots och ridande på alla slag av snabbfotade riddjur och de skall komma från alla håll och från avlägsna trakter.
 > — Koranen 22:27
 
-Pilgrimerna svarar på den kallelsen med ett rop som de upprepar många gånger under vägen: "Här är jag, o Gud, här är jag; du har ingen medhjälpare, här är jag" (Sahīh al-Bukhārī 1549).
+Pilgrimerna svarar på den kallelsen med ett rop som de upprepar många gånger under vägen: "Här är jag, o Gud, här är jag; du har ingen medhjälpare, här är jag".[^1]
 
 ## När och var utförs vallfärden?
 
@@ -96,7 +96,7 @@ På vägen till Mecka finns bestämda platser där pilgrimen går in i *ihrām*,
 - **Den 10** kastar de småsten mot en pelare i Mina, klipper eller rakar håret och låter i de flesta fall slakta ett djur. Samma dag firar muslimer i hela världen [eid al-adha](/svar/eid-al-fitr-och-eid-al-adha/). Då, eller någon av de följande dagarna, går pilgrimerna också sju varv runt Kaba. Utan de varven är vallfärden inte fullgjord.
 - **Den 11–13** är de kvar i Mina och kastar sten mot alla tre pelarna. Den som vill får resa redan den 12.
 
-Till hajj hör också att gå sju gånger mellan höjderna Safa och Marwa. Där sprang Hagar fram och tillbaka och letade efter hjälp när hennes lille son Ismael höll på att törsta ihjäl (Sahīh al-Bukhārī 3364). Det sista man gör innan man lämnar Mecka är att gå sju varv runt Kaba.
+Till hajj hör också att gå sju gånger mellan höjderna Safa och Marwa. Där sprang Hagar fram och tillbaka och letade efter hjälp när hennes lille son Ismael höll på att törsta ihjäl.[^2] Det sista man gör innan man lämnar Mecka är att gå sju varv runt Kaba.
 
 ![En klippig kulle täckt av pilgrimer i vita dräkter, många med parasoll; på krönet står en vit pelare.](../../apps/web/src/assets/images/inline/arafat-vallfardens-viktigaste-dag.webp "Pilgrimer på ʿArafat den 31 augusti 2017, dagen för vallfärdens viktigaste rit.")
 
@@ -119,4 +119,8 @@ De som reser långt gör ofta båda på samma resa. Vanligast är att man gör u
 
 ## Vad är belöningen för en godtagen hajj?
 
-Att få sina synder förlåtna. "Den som utför hajj och varken har samlag eller begår synd återvänder så som den dag då hans mor födde honom", sade Muhammed (Sahīh al-Bukhārī 1521). Koranen förbjuder också gräl under vallfärden (2:197), och det budet kan vara svårt att hålla i värme och trängsel bland mer än en miljon människor.
+Att få sina synder förlåtna. "Den som utför hajj och varken har samlag eller begår synd återvänder så som den dag då hans mor födde honom", sade Muhammed.[^3] Koranen förbjuder också gräl under vallfärden (2:197), och det budet kan vara svårt att hålla i värme och trängsel bland mer än en miljon människor.
+
+[^1]: Sahīh al-Bukhārī 1549.
+[^2]: Sahīh al-Bukhārī 3364.
+[^3]: Sahīh al-Bukhārī 1521.

@@ -76,7 +76,7 @@ essays:
 
 ## Vilka är de tjugofem profeterna i Koranen?
 
-Koranen har ingen samlad lista, men arton av namnen står i fyra verser efter varandra (6:83–86). De sju andra finns på andra ställen. På 1300-talet räknade korantolkaren Ibn Kathīr upp alla namnen (*Tafsīr* 2:469), och tabellen följer hans ordning.
+Koranen har ingen samlad lista, men arton av namnen står i fyra verser efter varandra (6:83–86). De sju andra finns på andra ställen. På 1300-talet räknade korantolkaren Ibn Kathīr upp alla namnen,[^1] och tabellen följer hans ordning.
 
 ```table
 source: Ibn Kathīr, Tafsīr al-Qurʾān al-ʿazīm 2:469 (namnen); Koranen på de angivna ställena
@@ -120,7 +120,7 @@ Koranen anger inget antal. Gud säger där till Muhammed:
 
 Ofta nämns talet 124 000. Det kommer från en hadith, en berättelse om vad Muhammed har sagt. Hans följeslagare Abū Dharr ska ha frågat hur många profeterna var och fått det svaret. Ibn Hibbān, som samlade hadither på 900-talet, ansåg att berättelsen var äkta, men Ibn al-Jawzī räknade den på 1100-talet till de påhittade.
 
-I en annan version är tre av berättarna svaga, det vill säga opålitliga, skriver Ibn Kathīr (*Tafsīr* 2:470). Ahmad ibn Hanbal tog med den i sin samling (Musnad Ahmad 22288), men enligt den lärde Ibn Taymiyya ansåg han inte att talet var belagt (*Majmūʿ al-fatāwā* 7:409).
+I en annan version är tre av berättarna svaga, det vill säga opålitliga, skriver Ibn Kathīr.[^2] Ahmad ibn Hanbal tog med den i sin samling,[^3] men enligt den lärde Ibn Taymiyya ansåg han inte att talet var belagt.[^4]
 
 ## Vilka av profeterna finns inte i Bibeln?
 
@@ -128,24 +128,38 @@ Sex av namnen saknas i Bibeln: Idris, Hud, Salih, Shuayb, Dhul-Kifl och Muhammed
 
 Många menar att Idris är Bibelns Enok, en av Noas förfäder, medan andra tror att han levde efter Noa.
 
-Shuayb sändes till folket i Madyan, dit också Mose flydde. Många korantolkare har trott att Shuayb blev Moses svärfar, som i Bibeln heter Jetro. Men Koranen säger inte vad svärfadern hette, och andra anser att Shuayb levde långt före Mose (*Tafsīr* 6:228).
+Shuayb sändes till folket i Madyan, dit också Mose flydde. Många korantolkare har trott att Shuayb blev Moses svärfar, som i Bibeln heter Jetro. Men Koranen säger inte vad svärfadern hette, och andra anser att Shuayb levde långt före Mose.[^5]
 
-Om Dhul-Kifl säger Koranen nästan ingenting, och en del lärda tror att han var en rättfärdig man men inte profet. Ibn Kathīr menade att han var profet, eftersom Koranen räknar upp honom bland profeter (*Tafsīr* 5:363). Utan honom blir namnen tjugofyra.
+Om Dhul-Kifl säger Koranen nästan ingenting, och en del lärda tror att han var en rättfärdig man men inte profet. Ibn Kathīr menade att han var profet, eftersom Koranen räknar upp honom bland profeter.[^6] Utan honom blir namnen tjugofyra.
 
 ## Vad är skillnaden mellan en profet och ett sändebud?
 
 En profet, *nabī*, får uppenbarelser från Gud. Ett sändebud, *rasūl*, har också fått befallning att föra dem vidare till andra. Alla sändebud är då profeter, men alla profeter är inte sändebud. Så förklarar de lärda oftast orden.
 
-Den förste profeten var [Adam](/svar/adam-och-eva-i-islam/). När en man frågade om Adam var profet svarade Muhammed: "Ja, en som Gud talade till" (Ibn Hibbān, i *al-Bidāya wa-n-nihāya* 1:113). Men på domens dag ska människorna enligt en annan hadith säga till Noa: "Du är den förste av sändebuden till jordens folk" (Sahīh al-Bukhārī 3340). Den lärde Ibn Battāl drog slutsatsen att Adam var profet men inte sändebud. Al-Qurtubī kallar i stället Noa det första sändebudet efter Adam (*al-Jāmiʿ* 7:232–233).
+Den förste profeten var [Adam](/svar/adam-och-eva-i-islam/). När en man frågade om Adam var profet svarade Muhammed: "Ja, en som Gud talade till".[^7] Men på domens dag ska människorna enligt en annan hadith säga till Noa: "Du är den förste av sändebuden till jordens folk".[^8] Den lärde Ibn Battāl drog slutsatsen att Adam var profet men inte sändebud. Al-Qurtubī kallar i stället Noa det första sändebudet efter Adam.[^9]
 
 ## Kan det komma fler profeter efter Muhammed?
 
-Nej. Koranen kallar honom "Profetlängdens Sigill" (33:40), och ett sigill sätts sist, när ett brev är färdigt. Själv liknade [Muhammed](/svar/vem-var-profeten-muhammed/) profeterna vid ett hus. Det var så vackert att folk gick runt det och beundrade det, men i ett hörn fattades en sten. Varför har den inte satts dit? undrade de. "Jag är den stenen, och jag är profeternas sigill", sade Muhammed (Sahīh al-Bukhārī 3535).
+Nej. Koranen kallar honom "Profetlängdens Sigill" (33:40), och ett sigill sätts sist, när ett brev är färdigt. Själv liknade [Muhammed](/svar/vem-var-profeten-muhammed/) profeterna vid ett hus. Det var så vackert att folk gick runt det och beundrade det, men i ett hörn fattades en sten. Varför har den inte satts dit? undrade de. "Jag är den stenen, och jag är profeternas sigill", sade Muhammed.[^10]
 
 ## Tror muslimer på alla profeter?
 
 Ja, på alla "utan att göra åtskillnad mellan Hans sändebud" (2:285). Den som godtar några och avvisar andra är enligt Koranen inte troende (4:150–151). Alla kom med samma budskap: "Det finns ingen annan gud än Jag – tillbe Mig!" (21:25).
 
-Gud har ändå gett några profeter högre rang än andra (17:55). Främst står de som kallas *ulū al-ʿazm*, "fasta i sina föresatser" (46:35). Koranen säger inte vilka de är, men enligt den vanligaste uppfattningen är det de fem som räknas upp i 33:7: Noa, Abraham, Mose, [Jesus](/svar/jesus-i-islam/) och Muhammed. Av dem är Muhammed den främste, och om det är de lärda eniga, skriver Ibn Kathīr (*Tafsīr* 5:88).
+Gud har ändå gett några profeter högre rang än andra (17:55). Främst står de som kallas *ulū al-ʿazm*, "fasta i sina föresatser" (46:35). Koranen säger inte vilka de är, men enligt den vanligaste uppfattningen är det de fem som räknas upp i 33:7: Noa, Abraham, Mose, [Jesus](/svar/jesus-i-islam/) och Muhammed. Av dem är Muhammed den främste, och om det är de lärda eniga, skriver Ibn Kathīr.[^11]
 
-En muslim slog en gång en jude i ansiktet för att juden hade sagt att Gud har utvalt Mose framför alla människor. Juden klagade hos Muhammed, som frågade muslimen varför han hade slagit honom. När han fick höra skälet blev han arg och sade: "Sätt ingen av Guds profeter över de andra" (Sahīh al-Bukhārī 3414). Det han förbjöd var enligt Ibn Kathīr att rangordna profeterna för att hävda den egna gruppen (*Tafsīr* 5:87).
+En muslim slog en gång en jude i ansiktet för att juden hade sagt att Gud har utvalt Mose framför alla människor. Juden klagade hos Muhammed, som frågade muslimen varför han hade slagit honom. När han fick höra skälet blev han arg och sade: "Sätt ingen av Guds profeter över de andra".[^12] Det han förbjöd var enligt Ibn Kathīr att rangordna profeterna för att hävda den egna gruppen.[^13]
+
+[^1]: Ibn Kathīr, *Tafsīr* 2:469.
+[^2]: Ibn Kathīr, *Tafsīr* 2:470.
+[^3]: Musnad Ahmad 22288.
+[^4]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 7:409.
+[^5]: Ibn Kathīr, *Tafsīr* 6:228.
+[^6]: Ibn Kathīr, *Tafsīr* 5:363.
+[^7]: Ibn Hibbān, i *al-Bidāya wa-n-nihāya* 1:113.
+[^8]: Sahīh al-Bukhārī 3340.
+[^9]: al-Qurtubī, *al-Jāmiʿ* 7:232–233.
+[^10]: Sahīh al-Bukhārī 3535.
+[^11]: Ibn Kathīr, *Tafsīr* 5:88.
+[^12]: Sahīh al-Bukhārī 3414.
+[^13]: Ibn Kathīr, *Tafsīr* 5:87.

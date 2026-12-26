@@ -58,17 +58,17 @@ essays:
 
 ## Vad gjorde Muhammed när hans son dog?
 
-Ibrāhīm var så liten att han ännu bodde hos sin amma, som var gift med en smed. Muhammed satt hos honom när han drog sina sista andetag, och tårarna rann. "Du också, Guds sändebud?" sade en av vännerna. Muhammed kallade tårarna barmhärtighet. "Ögat gråter och hjärtat sörjer", sade han, "men vi säger bara det som vår Herre är nöjd med. Och vi sörjer över att skiljas från dig, Ibrāhīm" (Sahīh al-Bukhārī 1303).
+Ibrāhīm var så liten att han ännu bodde hos sin amma, som var gift med en smed. Muhammed satt hos honom när han drog sina sista andetag, och tårarna rann. "Du också, Guds sändebud?" sade en av vännerna. Muhammed kallade tårarna barmhärtighet. "Ögat gråter och hjärtat sörjer", sade han, "men vi säger bara det som vår Herre är nöjd med. Och vi sörjer över att skiljas från dig, Ibrāhīm".[^1]
 
-Långt senare berättades det om en from man som skrattade den dag hans son dog. Han ville visa att han godtog Guds beslut. Några lärda blev brydda, för då verkade mannen ju ha kommit längre än Muhammed. Ibn Taymiyya (d. 1328) höll inte med. Muhammeds hjärta rymde både nöjdhet med Guds beslut och ömhet för barnet, sade han, medan den andres var för trångt för båda (*Zād al-maʿād* 1:480).
+Långt senare berättades det om en from man som skrattade den dag hans son dog. Han ville visa att han godtog Guds beslut. Några lärda blev brydda, för då verkade mannen ju ha kommit längre än Muhammed. Ibn Taymiyya (d. 1328) höll inte med. Muhammeds hjärta rymde både nöjdhet med Guds beslut och ömhet för barnet, sade han, medan den andres var för trångt för båda.[^2]
 
 ## Vad svarar Koranen den som frågar varför?
 
-De första som frågar i Koranen är änglarna. De får veta att människan ska skapas och undrar varför Gud vill ha någon på jorden som "utgjuter blod". Enligt Ibn Kathīr (d. 1373) var det ingen protest, de ville förstå meningen. Gud säger inte emot dem om blodet. Han svarar: "Jag vet vad ni inte vet" (2:30).
+De första som frågar i Koranen är änglarna. De får veta att människan ska skapas och undrar varför Gud vill ha någon på jorden som "utgjuter blod". Enligt Ibn Kathīr (d. 1373) var det ingen protest, de ville förstå meningen. Gud säger inte emot dem om blodet. Han svarar: "Jag vet vad ni inte vet."[^3]
 
-I sura 18 följer Mose med en vis man som Gud har gett särskild kunskap. Några fattiga sjömän tar dem ombord, och den vise slår hål på deras båt. Mose blir upprörd. Först efteråt får han veta att en kung tog alla hela båtar med våld, och att skadan räddade sjömännens levebröd. I Muhammeds version av berättelsen säger den vise att deras kunskap är lika liten mot Guds som det en sparv får i näbben är mot havet (Sahīh al-Bukhārī 4725).
+I sura 18 följer Mose med en vis man som Gud har gett särskild kunskap. Några fattiga sjömän tar dem ombord, och den vise slår hål på deras båt. Mose blir upprörd. Först efteråt får han veta att en kung tog alla hela båtar med våld, och att skadan räddade sjömännens levebröd. I Muhammeds version av berättelsen säger den vise att deras kunskap är lika liten mot Guds som det en sparv får i näbben är mot havet.[^4]
 
-Sedan händer något värre. Den vise dödar en pojke, och Mose ropar att pojken var oskyldig. Föräldrarna var troende, får han veta, och om pojken hade fått leva skulle han ha drivit dem till uppror mot Gud och otro (18:80; Sahīh Muslim 2661). De hade följt honom för att de älskade honom, förklarar Ibn Kathīr. Pojken hade ännu inte gjort något av detta, och det gör berättelsen svår. Den vise hoppas att Gud ska ge föräldrarna ett annat barn och säger att han inte handlade av egen drift (18:81–82). Förklaringen gäller den pojken och säger ingenting om andra barn som dör. Ingen får heller göra detsamma. När ledaren för en väpnad sekt frågade om barn får dödas i krig svarade Muhammeds kusin Ibn ʿAbbās nej, om man inte vet om dem vad Moses följeslagare visste (Sahīh Muslim 1812). Och det kan ingen veta, förklarar an-Nawawī (d. 1277).
+Sedan händer något värre. Den vise dödar en pojke, och Mose ropar att pojken var oskyldig. Föräldrarna var troende, får han veta, och om pojken hade fått leva skulle han ha drivit dem till uppror mot Gud och otro.[^5] De hade följt honom för att de älskade honom, förklarar Ibn Kathīr. Pojken hade ännu inte gjort något av detta, och det gör berättelsen svår. Den vise hoppas att Gud ska ge föräldrarna ett annat barn och säger att han inte handlade av egen drift.[^6] Förklaringen gäller den pojken och säger ingenting om andra barn som dör. Ingen får heller göra detsamma. När ledaren för en väpnad sekt frågade om barn får dödas i krig svarade Muhammeds kusin Ibn ʿAbbās nej, om man inte vet om dem vad Moses följeslagare visste.[^7] Och det kan ingen veta, förklarar an-Nawawī (d. 1277).
 
 Mose fick till slut höra skälen. Den som har mist någon får det sällan i det här livet.
 
@@ -76,20 +76,38 @@ Mose fick till slut höra skälen. Den som har mist någon får det sällan i de
 
 I Dostojevskijs *Bröderna Karamazov* räknar Ivan upp barn som har plågats av vuxna. Även om allt en gång slutar i harmoni är priset för högt, säger han, och lämnar tillbaka sin biljett. En människa som kan rädda ett barn och låter bli är inte god, och invändningen är att samma mått måste gälla Gud. Den står kvar även om barnet självt får upprättelse. En allsmäktig Gud kunde ha gett barnet samma lycka utan att det först plågades.
 
-Ibn Taymiyya avvisade måttet. Gud är fri från varje brist, skrev han, men hans handlingar kan inte mätas med människans (*Majmūʿ al-fatāwā* 8:431). Inget som Gud skapar är ont alltigenom, menade Ibn Taymiyya också. I allt finns en vishet, men för den som drabbas kan det vara ont (14:266).
+Ibn Taymiyya avvisade måttet. Gud är fri från varje brist, skrev han, men hans handlingar kan inte mätas med människans.[^8] Inget som Gud skapar är ont alltigenom, menade Ibn Taymiyya också. I allt finns en vishet, men för den som drabbas kan det vara ont.[^9]
 
-Enligt islam får den som har lidit själv upprättelse. På domens dag ska varje orätt gottgöras, till och med den som ett får utan horn har lidit av ett med horn (Sahīh Muslim 2582). Muhammed berättade också om den människa i paradiset som har haft det svårast av alla på jorden. Efter ett enda ögonblick där får hon frågan om hon någonsin har haft det svårt. "Nej, vid Gud, min Herre", svarar hon (Sahīh Muslim 2807). Men att lidandet gottgörs förklarar inte varför det behövdes.
+Enligt islam får den som har lidit själv upprättelse. På domens dag ska varje orätt gottgöras, till och med den som ett får utan horn har lidit av ett med horn.[^10] Muhammed berättade också om den människa i paradiset som har haft det svårast av alla på jorden. Efter ett enda ögonblick där får hon frågan om hon någonsin har haft det svårt. "Nej, vid Gud, min Herre", svarar hon.[^11] Men att lidandet gottgörs förklarar inte varför det behövdes.
 
-Livet är en prövning, säger Koranen (29:2–3). Varför prövningen är så olika tung för olika människor vet bara Gud. Att lita på att han har ett skäl är en annan sak än att kunna säga vilket det är. Den som frågar som Ivan får inget sådant skäl av islam, bara försäkran att Gud är vis och inte gör någon orätt.
+Livet är en prövning, säger Koranen.[^12] Varför prövningen är så olika tung för olika människor vet bara Gud. Att lita på att han har ett skäl är en annan sak än att kunna säga vilket det är. Den som frågar som Ivan får inget sådant skäl av islam, bara försäkran att Gud är vis och inte gör någon orätt.
 
 ## Vart kommer barnen som dör?
 
-I en dröm såg Muhammed en trädgård med vårens alla blommor. Där stod en mycket lång man, och runt honom fanns fler barn än Muhammed någonsin hade sett. Mannen var Abraham och barnen de som hade dött små. Också avgudadyrkarnas barn? undrade någon. "Också avgudadyrkarnas barn", svarade Muhammed (Sahīh al-Bukhārī 7047). De lärda har ändå varit oense om just de barnen. De flesta menade enligt an-Nawawī att de följer sina föräldrar till elden, och somliga lät frågan stå öppen. Själv ansåg han att de är i paradiset.
+I en dröm såg Muhammed en trädgård med vårens alla blommor. Där stod en mycket lång man, och runt honom fanns fler barn än Muhammed någonsin hade sett. Mannen var Abraham och barnen de som hade dött små. Också avgudadyrkarnas barn? undrade någon. "Också avgudadyrkarnas barn", svarade Muhammed.[^13] De lärda har ändå varit oense om just de barnen. An-Nawawī ansåg att de är i paradiset.
 
-En man brukade ha sin lille son med sig till Muhammed. En dag uteblev mannen, och Muhammed fick veta att pojken var död. Då frågade han fadern om det inte skulle glädja honom att pojken kom springande och öppnade för honom vid vilken av paradisets portar han än kom till (Sunan an-Nasāʾī 1870).
+En man brukade ha sin lille son med sig till Muhammed. En dag uteblev mannen, och Muhammed fick veta att pojken var död. Då frågade han fadern om det inte skulle glädja honom att pojken kom springande och öppnade för honom vid vilken av paradisets portar han än kom till.[^14]
 
 ## Är den som lider straffad av Gud?
 
-Vilka prövas hårdast? frågade någon Muhammed. "Profeterna", svarade han, "och sedan de som liknar dem mest" (Jāmiʿ at-Tirmidhī 2398). Av någons olycka går det alltså inte att läsa ut vad Gud tycker om honom. För en troende sonar varje smärta synder, ända ned till törnet som sticker (Sahīh al-Bukhārī 5641). Små barn har inga synder, och bland de lärda som al-Qurtubī återger säger några att smärtan i stället ger dem lön.
+Vilka prövas hårdast? frågade någon Muhammed. "Profeterna", svarade han, "och sedan de som liknar dem mest".[^15] Av någons olycka går det alltså inte att läsa ut vad Gud tycker om honom. För en troende sonar varje smärta synder, ända ned till törnet som sticker.[^16] Små barn har inga synder, och bland de lärda som al-Qurtubī återger säger några att smärtan i stället ger dem lön.
 
-Att Gud har en mening med lidandet befriar ingen från att lindra det. På domens dag säger Gud till en människa: "Jag var sjuk, och du besökte mig inte." Människan undrar hur någon skulle kunna besöka världarnas Herre. En av Guds tjänare låg sjuk, blir svaret, och det kände människan till. "Om du hade besökt honom hade du funnit mig hos honom" (Sahīh Muslim 2569).
+Att Gud har en mening med lidandet befriar ingen från att lindra det. På domens dag säger Gud till en människa: "Jag var sjuk, och du besökte mig inte." Människan undrar hur någon skulle kunna besöka världarnas Herre. En av Guds tjänare låg sjuk, blir svaret, och det kände människan till. "Om du hade besökt honom hade du funnit mig hos honom."[^17]
+
+[^1]: Sahīh al-Bukhārī 1303.
+[^2]: Ibn al-Qayyim, *Zād al-maʿād* 1:480.
+[^3]: Koranen 2:30.
+[^4]: Sahīh al-Bukhārī 4725.
+[^5]: Koranen 18:80; Sahīh Muslim 2661.
+[^6]: Koranen 18:81–82.
+[^7]: Sahīh Muslim 1812.
+[^8]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 8:431.
+[^9]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 14:266.
+[^10]: Sahīh Muslim 2582.
+[^11]: Sahīh Muslim 2807.
+[^12]: Koranen 29:2–3.
+[^13]: Sahīh al-Bukhārī 7047.
+[^14]: Sunan an-Nasāʾī 1870.
+[^15]: Jāmiʿ at-Tirmidhī 2398.
+[^16]: Sahīh al-Bukhārī 5641.
+[^17]: Sahīh Muslim 2569.

@@ -18,7 +18,7 @@ faq:
   - q: "Vilken är den första och den sista suran i boken?"
     a: "Först står al-Fātiha, Inledningen, med sju verser. Sist står sura 114, an-Nās, Människorna, med sex verser."
   - q: "Vilken sura uppenbarades först, och vilken kom sist?"
-    a: "Först kom fem verser i sura 96. Den sista suran som kom i sin helhet var sura 110, enligt Muhammeds kusin Ibn ʿAbbās (Sahīh Muslim 3024). Om vilken vers som kom sist gav Muhammeds följeslagare olika svar (al-Itqān 1:101–104)."
+    a: "Först kom fem verser i sura 96. Den sista suran som kom i sin helhet var sura 110, enligt Muhammeds kusin Ibn ʿAbbās. Om vilken vers som kom sist gav Muhammeds följeslagare olika svar."
   - q: "Hur många gånger nämns Muhammed, Jesus och Maria i Koranen?"
     a: "I den arabiska texten nämns Muhammed vid namn fyra gånger, och en gång kallas han Ahmad (61:6). Jesus nämns 25 gånger och hans mor Maria 34. Den profet som nämns oftast är Mose, med 136 gånger."
   - q: "Vad heter kapitel och vers på arabiska?"
@@ -73,9 +73,9 @@ data:
   Längsta versen: 128 ord | Vers 282 i sura 2, om att skriva ned lån inför vittnen
 ```
 
-Siffran 6 236 kommer från Kufa i Irak. I Basra räknade man till 6 204 verser, i Mecka till 6 219 och i Syrien till 6 226. Från Medina finns två räkningar, och den senare gav 6 214 (al-Qurtubī 1:65). Talet 6 666, som man ibland ser, är inget av dem.
+Siffran 6 236 kommer från Kufa i Irak. I Basra räknade man till 6 204 verser, i Mecka till 6 219 och i Syrien till 6 226. Från Medina finns två räkningar, och den senare gav 6 214.[^1] Talet 6 666, som man ibland ser, är inget av dem.
 
-Texten är densamma, men gränserna mellan verserna går ibland på olika ställen. I Kufa och Mecka är "I Guds, den Nåderikes, den Barmhärtiges namn" den första versen i al-Fātiha. De andra räknar inte de orden som en vers men delar surans sista vers i två, så al-Fātiha får sju verser på båda sätten (*al-Itqān* 1:234).
+Texten är densamma, men gränserna mellan verserna går ibland på olika ställen. I Kufa och Mecka är "I Guds, den Nåderikes, den Barmhärtiges namn" den första versen i al-Fātiha. De andra räknar inte de orden som en vers men delar surans sista vers i två, så al-Fātiha får sju verser på båda sätten.[^2]
 
 ## Hur många sidor är Koranen?
 
@@ -87,13 +87,13 @@ I den skrift som är vanlig i Indien och Pakistan finns utgåvor på 548 och 847
 
 Med orden "I Guds, den Nåderikes, den Barmhärtiges namn", som kallas [*basmala*](/svar/vad-betyder-bismillah/). Bara sura 9 saknar dem. I sura 27 står de två gånger, eftersom kung Salomo inleder ett brev med dem (27:30).
 
-I 29 suror följer sedan en eller flera arabiska bokstäver som läses med sina namn, i sura 2 till exempel *alif*, *lām* och *mīm*. De lärda har aldrig enats om vad bokstäverna betyder. Korankommentatorn Ibn Kathīr såg dem som en påminnelse: Koranen består av samma bokstäver som människor själva använder, och ändå kan ingen skriva något liknande (*Tafsīr* 1:160).
+I 29 suror följer sedan en eller flera arabiska bokstäver som läses med sina namn, i sura 2 till exempel *alif*, *lām* och *mīm*. De lärda har aldrig enats om vad bokstäverna betyder. Korankommentatorn Ibn Kathīr såg dem som en påminnelse: Koranen består av samma bokstäver som människor själva använder, och ändå kan ingen skriva något liknande.[^3]
 
 ## I vilken ordning står surorna?
 
 I stora drag efter längd, med de längsta först, och inte i den ordning de uppenbarades. Allra först står dock al-Fātiha, fast den är kort. De första verserna som Muhammed fick höra, i [en grotta utanför Mecka](/svar/forsta-uppenbarelsen/), kommer inte förrän i sura 96.
 
-Enligt de flesta lärda var det Muhammeds följeslagare som ordnade surorna så. Ordningen mellan verserna i varje sura kom från [Muhammed själv](/fordjupning/koranen/) (*al-Itqān* 1:216).
+Enligt de flesta lärda var det Muhammeds följeslagare som ordnade surorna så. Ordningen mellan verserna i varje sura kom från [Muhammed själv](/fordjupning/koranen/).[^4]
 
 ## Hur lång tid tar det att läsa hela Koranen?
 
@@ -101,4 +101,11 @@ Omkring 30 timmar, om man läser högt på arabiska i lugn takt. Mishārī al-ʿ
 
 I många moskéer läser man en av de trettio delarna varje natt under ramadan. Den som gör samma sak hemma läser drygt 20 sidor om dagen, omkring fyra vid var och en av de fem bönerna. Det tar ungefär en timme i al-ʿAfāsīs takt.
 
-ʿAbdallāh ibn ʿAmr, en av följeslagarna, läste hela Koranen varje natt. Muhammed rådde honom att ta en månad på sig och gick till slut med på en vecka, men inte fortare (Sahīh Muslim 1159). I en annan hadith säger Muhammed att den som läser Koranen på mindre än tre dagar inte har förstått den (Sunan at-Tirmidhī 2949).
+ʿAbdallāh ibn ʿAmr, en av följeslagarna, läste hela Koranen varje natt. Muhammed rådde honom att ta en månad på sig och gick till slut med på en vecka, men inte fortare.[^5] I en annan hadith säger Muhammed att den som läser Koranen på mindre än tre dagar inte har förstått den.[^6]
+
+[^1]: al-Qurtubī, *al-Jāmiʿ* 1:65.
+[^2]: as-Suyūtī, *al-Itqān* 1:234.
+[^3]: Ibn Kathīr, *Tafsīr* 1:160.
+[^4]: as-Suyūtī, *al-Itqān* 1:216.
+[^5]: Sahīh Muslim 1159.
+[^6]: Sunan at-Tirmidhī 2949.

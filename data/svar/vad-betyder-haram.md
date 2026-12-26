@@ -15,15 +15,15 @@ faq:
   - q: "Hur uttalas haram på svenska?"
     a: "Med betoning på sista stavelsen. Nationalencyklopedin anger ett långt a där, som på arabiska, medan Bonniers svenska ordbok anger ett kort. Ordet böjs inte: man säger att något är haram eller inte haram."
   - q: "Är det en synd om man inte visste att något var haram?"
-    a: "Nej. En man gav Muhammed vin i present utan att veta att det hade förbjudits. Muhammed talade om för honom att det varken får drickas eller säljas, och mannen hällde ut det (Sahīh Muslim 1579). Den som inte känner till ett förbud har inte syndat, skriver an-Nawawī, som menar att vinförbudet troligen var nytt (al-Minhāj 11:4)."
+    a: "Nej. En man gav Muhammed vin i present utan att veta att det hade förbjudits. Muhammed talade om för honom att det varken får drickas eller säljas, och mannen hällde ut det. Den som inte känner till ett förbud har inte syndat, skriver an-Nawawī, som menar att vinförbudet troligen var nytt."
   - q: "Får man i nöd äta något som är haram?"
-    a: "Ja. Den som annars skulle svälta ihjäl får äta till exempel svinkött, så mycket som behövs för att överleva (Koranen 2:173 och 5:3). Det är de lärda eniga om (al-Mughnī 9:415)."
+    a: "Ja. Den som annars skulle svälta ihjäl får äta till exempel svinkött, så mycket som behövs för att överleva (Koranen 2:173 och 5:3). Det är de lärda eniga om."
   - q: "Är det en synd att tänka på något som är haram?"
-    a: "Nej, inte när tanken bara dyker upp. \"Gud har överseende med det som mina efterföljare tänker för sig själva, så länge de inte säger det eller gör det\", sade Muhammed (Sahīh Muslim 127). Den som har tänkt göra något förbjudet men låter bli för Guds skull får det till och med skrivet som en god gärning (Sahīh Muslim 129)."
+    a: "Nej, inte när tanken bara dyker upp. \"Gud har överseende med det som mina efterföljare tänker för sig själva, så länge de inte säger det eller gör det\", sade Muhammed. Den som har tänkt göra något förbjudet men låter bli för Guds skull får det till och med skrivet som en god gärning."
   - q: "Är allt som är haram lika allvarligt?"
-    a: "Nej, det finns stora och mindre synder (Koranen 53:32). Till de allra största räknade Muhammed att dyrka något vid sidan av Gud, att behandla sina föräldrar illa och att ljuga eller vittna falskt (Sahīh al-Bukhārī 5976)."
+    a: "Nej, det finns stora och mindre synder (Koranen 53:32). Till de allra största räknade Muhammed att dyrka något vid sidan av Gud, att behandla sina föräldrar illa och att ljuga eller vittna falskt."
   - q: "Kan något vara haram för en person men inte för en annan?"
-    a: "Ja. Siden och guld är till exempel förbjudet för män att bära men tillåtet för kvinnor (Jāmiʿ at-Tirmidhī 1720)."
+    a: "Ja. Siden och guld är till exempel förbjudet för män att bära men tillåtet för kvinnor."
 sources:
   - name: "Koranen 7:33"
     url: "https://quran.com/7/33?translations=48"
@@ -68,7 +68,7 @@ Många tänker först på mat och dryck. En vers i Koranen samlar förbuden unde
 > Säg: "Min Herre förbjuder ingenting annat än skamlösa handlingar, både det som sker öppet och det som sker i hemlighet och [all annan] synd och orättmätigt våld. Och [Han förbjuder er] att sätta vid Guds sida det som Han aldrig gett bemyndigande till och att påstå om Gud det ni inte kan veta."
 > — Koranen 7:33
 
-Haram är också att ljuga och att tala illa om någon som inte är med. An-Nawawī, en lärd som dog 1277, räknade upp det tillsammans med vin och svinkött (*al-Minhāj* 11:27).
+Haram är också att ljuga och att tala illa om någon som inte är med. An-Nawawī, en lärd som dog 1277, räknade upp det tillsammans med vin och svinkött.[^1]
 
 Så här är det med sådant som många undrar över:
 
@@ -101,26 +101,39 @@ data:
   Förbjudet (haram): Syndar | Belönas | Ljuga
 ```
 
-Den som sitter uppe och pratar efter dagens sista bön kan försova sig till morgonbönen, och därför är det ogillat. Att prata med en gäst eller med sin familj räknas däremot inte som onödigt (*al-Minhāj* 5:146–147).
+Den som sitter uppe och pratar efter dagens sista bön kan försova sig till morgonbönen, och därför är det ogillat. Att prata med en gäst eller med sin familj räknas däremot inte som onödigt.[^2]
 
-I den hanafitiska rättsskolan väger ordet makruh ofta tyngre. Skolans grundare, Abū Hanīfa, menade att det ogillade ligger närmare det förbjudna än det tillåtna, och hans elev ash-Shaybānī räknade det rent av som förbjudet (*al-Hidāya* 4:363).
+I den hanafitiska rättsskolan väger ordet makruh ofta tyngre. Skolans grundare, Abū Hanīfa, menade att det ogillade ligger närmare det förbjudna än det tillåtna, och hans elev ash-Shaybānī räknade det rent av som förbjudet.[^3]
 
 ## Vem får säga att något är haram?
 
-Bara Gud kan göra något förbjudet, och det har han gjort i Koranen och genom Muhammed. Det är de lärda eniga om, skrev Ibn Taymiyya på 1300-talet (*Majmūʿ al-fatāwā* 22:226). De lärdas egen uppgift är att ta reda på vad som gäller, och i nya frågor kommer de ibland fram till olika svar.
+Bara Gud kan göra något förbjudet, och det har han gjort i Koranen och genom Muhammed. Det är de lärda eniga om, skrev Ibn Taymiyya på 1300-talet.[^4] De lärdas egen uppgift är att ta reda på vad som gäller, och i nya frågor kommer de ibland fram till olika svar.
 
-Ett förbud måste alltså kunna beläggas. Mat, kläder, resor och annat i vardagen är tillåtet så länge det inte finns något förbud. När det gäller att dyrka Gud är det tvärtom. Där gör man bara det som han har föreskrivit (*Majmūʿ al-fatāwā* 29:17).
+Ett förbud måste alltså kunna beläggas. Mat, kläder, resor och annat i vardagen är tillåtet så länge det inte finns något förbud. När det gäller att dyrka Gud är det tvärtom. Där gör man bara det som han har föreskrivit.[^5]
 
-Koranen varnar den som på egen hand kallar saker tillåtna eller förbjudna och säger att det kommer från Gud (16:116). Därför var de lärda förr försiktiga med ordet. Mālik, som en av rättsskolorna är uppkallad efter, berättade att de inte brukade svara "det här är halal och det där är haram". Hellre sade de "akta er för det där" eller "det skulle jag inte göra". Var beläggen starka kunde Mālik ändå säga rent ut att något är haram (*al-Jāmiʿ* 10:196–197).
+Koranen varnar den som på egen hand kallar saker tillåtna eller förbjudna och säger att det kommer från Gud (16:116). Därför var de lärda förr försiktiga med ordet. Mālik, som en av rättsskolorna är uppkallad efter, berättade att de inte brukade svara "det här är halal och det där är haram". Hellre sade de "akta er för det där" eller "det skulle jag inte göra". Var beläggen starka kunde Mālik ändå säga rent ut att något är haram.[^6]
 
 ## Vad gör man om man har gjort något som är haram?
 
-Man slutar, ångrar sig och bestämmer sig för att aldrig göra om det. Har man gjort någon annan orätt ska man också lämna tillbaka det man har tagit eller få den andres förlåtelse (*al-Minhāj* 17:25). Gör man ändå om det senare var den första ångern inte förgäves, och man får ångra sig igen (*al-Minhāj* 17:60).
+Man slutar, ångrar sig och bestämmer sig för att aldrig göra om det. Har man gjort någon annan orätt ska man också lämna tillbaka det man har tagit eller få den andres förlåtelse.[^7] Gör man ändå om det senare var den första ångern inte förgäves, och man får ångra sig igen.[^8]
 
-Muhammed berättade om en man som reste genom öknen. Hans kamel sprang bort med all mat och dryck, och till slut gav han upp och lade sig i skuggan av ett träd. Då stod kamelen plötsligt bredvid honom. Han grep tyglarna och sade: "Gud, du är min tjänare och jag är din herre!" Så glad var han att orden kom fel. Gud blir ännu gladare när en människa ångrar sig, sade Muhammed (Sahīh Muslim 2747).
+Muhammed berättade om en man som reste genom öknen. Hans kamel sprang bort med all mat och dryck, och till slut gav han upp och lade sig i skuggan av ett träd. Då stod kamelen plötsligt bredvid honom. Han grep tyglarna och sade: "Gud, du är min tjänare och jag är din herre!" Så glad var han att orden kom fel. Gud blir ännu gladare när en människa ångrar sig, sade Muhammed.[^9]
 
 ## Varför heter moskén i Mecka al-Masjid al-Haram?
 
-Det är samma ord. Haram, på arabiska حَرَام (*harām*), kan också betyda helig eller okränkbar, och moskén runt [Kaba](/svar/vad-ar-kaba/) heter alltså den heliga moskén. Också staden Mecka är okränkbar, säger Koranen (27:91). Där får ingen människa dödas, inget vilt jagas och inga träd huggas ned (*al-Jāmiʿ* 13:246). Ordet är också släkt med *ihrām*, det tillstånd som pilgrimen går in i under [vallfärden](/svar/vad-ar-hajj/). Det heter så för att pilgrimen då avstår från bland annat parfym och samliv (*al-Jāmiʿ* 6:36).
+Det är samma ord. Haram, på arabiska حَرَام (*harām*), kan också betyda helig eller okränkbar, och moskén runt [Kaba](/svar/vad-ar-kaba/) heter alltså den heliga moskén. Också staden Mecka är okränkbar, säger Koranen (27:91). Där får ingen människa dödas, inget vilt jagas och inga träd huggas ned.[^10] Ordet är också släkt med *ihrām*, det tillstånd som pilgrimen går in i under [vallfärden](/svar/vad-ar-hajj/). Det heter så för att pilgrimen då avstår från bland annat parfym och samliv.[^11]
 
-Muhammed använde ordet i båda betydelserna under sin sista vallfärd. "Vet ni vilken dag det är?" frågade han. "Det är en *harām* dag." Han frågade likadant om staden och månaden, och båda kallade han *harām*. Till sist sade han: "Gud har gjort ert blod, er egendom och er heder *harām* för er, så som den här dagen är helig, i den här månaden och i den här staden" (Sahīh al-Bukhārī 1742). Ingen får alltså skada en annan människa, ta det som är hennes eller dra hennes namn i smutsen.
+Muhammed använde ordet i båda betydelserna under sin sista vallfärd. "Vet ni vilken dag det är?" frågade han. "Det är en *harām* dag." Han frågade likadant om staden och månaden, och båda kallade han *harām*. Till sist sade han: "Gud har gjort ert blod, er egendom och er heder *harām* för er, så som den här dagen är helig, i den här månaden och i den här staden".[^12] Ingen får alltså skada en annan människa, ta det som är hennes eller dra hennes namn i smutsen.
+
+[^1]: an-Nawawī, *al-Minhāj* 11:27.
+[^2]: an-Nawawī, *al-Minhāj* 5:146–147.
+[^3]: al-Marghīnānī, *al-Hidāya* 4:363.
+[^4]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 22:226.
+[^5]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 29:17.
+[^6]: al-Qurtubī, *al-Jāmiʿ* 10:196–197.
+[^7]: an-Nawawī, *al-Minhāj* 17:25.
+[^8]: an-Nawawī, *al-Minhāj* 17:60.
+[^9]: Sahīh Muslim 2747.
+[^10]: al-Qurtubī, *al-Jāmiʿ* 13:246.
+[^11]: al-Qurtubī, *al-Jāmiʿ* 6:36.
+[^12]: Sahīh al-Bukhārī 1742.

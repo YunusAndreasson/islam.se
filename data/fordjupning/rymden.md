@@ -173,9 +173,9 @@ Hur man vänder sig mot Mecka när man färdas i omkring 28 000 kilometer i timm
 
 ## Är det rätt att lägga pengar på rymden?
 
-Att utforska rymden är tillåtet, skrev IslamQA 1998, och Koranen uppmanar människor att se på det som Gud har skapat. Men tid, arbete och pengar ska vägas mot nyttan. "Människan bör först lära sig att gå och uppföra sig på jorden innan hon försöker ta sig ut i rymden", tillade Muhammad al-Munajjid, som skrev svaret.[^24]
+Att utforska rymden är tillåtet, står det i en fatwa från 1998, och Koranen uppmanar människor att se på det som Gud har skapat. Men tid, arbete och pengar ska vägas mot nyttan. "Människan bör först lära sig att gå och uppföra sig på jorden innan hon försöker ta sig ut i rymden", tillade den som skrev svaret.[^24]
 
-Islamweb resonerar på ungefär samma sätt. Det går bra att använda satelliter och att landa på månen, om det är till nytta och ingen kommer till stor skada, och om man inte försummar något som är viktigare.[^25] Hur mycket ett rymdprogram får kosta när pengarna också behövs till mat och sjukvård säger ingen av dem.
+En annan fatwa resonerar på ungefär samma sätt. Det går bra att använda satelliter och att landa på månen, om det är till nytta och ingen kommer till stor skada, och om man inte försummar något som är viktigare.[^25] Hur mycket ett rymdprogram får kosta när pengarna också behövs till mat och sjukvård säger ingen av dem.
 
 Ett nej kom 2014. Ett nederländskt företag sökte frivilliga som ville flytta till Mars och aldrig komma tillbaka, och enligt *Khaleej Times* hade omkring 500 saudier och andra araber anmält sig. En fatwakommitté i Förenade Arabemiraten förbjöd resan. Att utan giltigt skäl ge sig av till en plats där man troligen dör liknar självmord, menade kommittén. Den antog också att några kunde vilja undkomma Guds dom genom att byta planet. I tidningens referat finns inget exempel på någon som hade sagt så.[^26]
 
@@ -206,6 +206,6 @@ Koranen säger inte om det finns [liv på andra planeter](/svar/finns-det-liv-pa
 [^21]: Ibn Baz, svar på ett brev av den 8 shawwal 1389, *Majmu fatawa wa-maqalat* 1:266.
 [^22]: Arab News, 12 oktober 2007.
 [^23]: Wikipedia, "Abdul Ahad Momand", efter bland annat BBC Pashto.
-[^24]: IslamQA, fråga nr 1887, 28 april 1998.
+[^24]: IslamQA (Muhammad al-Munajjid), fråga nr 1887, 28 april 1998.
 [^25]: Islamweb, fatwa nr 88275, 15 juli 2004.
 [^26]: Khaleej Times, februari 2014. Kommittén hörde till landets myndighet för islamiska frågor och donationer. Resan blev aldrig av.

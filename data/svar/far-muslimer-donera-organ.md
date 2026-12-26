@@ -88,7 +88,7 @@ Tre år senare gav Internationella islamiska fiqhakademin, som har sitt säte i 
 
 ## Varför säger några lärda nej?
 
-Muhammed sade: "Att bryta benet på en död är som att bryta det på en levande" (Sunan Abī Dāwūd 3207). Hadithen står i ett kapitel om dödgrävaren som stöter på ett skelett och undrar om han ska gräva någon annanstans. Den dödes kropp är alltså fredad, och därför förbjuder några lärda att man tar organ ur den. Sālih al-Fawzān satt med i Mecka 1985 och lät anteckna att han inte ville tillåta organ från döda. Pakistans stormufti Muhammad Shafi hade 1967 ett annat skäl: han befarade att de fattiga skulle utnyttjas.
+Muhammed sade: "Att bryta benet på en död är som att bryta det på en levande."[^1] Hadithen står i ett kapitel om dödgrävaren som stöter på ett skelett och undrar om han ska gräva någon annanstans. Den dödes kropp är alltså fredad, och därför förbjuder några lärda att man tar organ ur den. Sālih al-Fawzān satt med i Mecka 1985 och lät anteckna att han inte ville tillåta organ från döda. Pakistans stormufti Muhammad Shafi hade 1967 ett annat skäl: han befarade att de fattiga skulle utnyttjas.
 
 Egyptens fatwainstitut, Dar al-Ifta, svarar att hadithen inte hindrar en varsam operation som räddar liv. När den levandes behov står mot den dödes går den levande före. Institutet kräver däremot att hjärtat och andningen har stannat. Att bara hjärnan är död räcker inte.
 
@@ -100,7 +100,7 @@ Fiqhakademin hade kommit fram till nästan samma definition av döden i Amman i 
 
 Ett år senare, i oktober 1987, låg beslutet från Amman på bordet hos fiqhrådet i Mecka, som också hade tagit in uppgifter från läkare. Respiratorn får stängas av, sade rådet, om tre specialister är överens om att hjärnan aldrig kommer att fungera igen. Men död är patienten först när hjärtat och andningen har stannat efter det.
 
-De flesta av dagens jurister håller enligt IslamQA med rådet i Mecka. De hänvisar bland annat till några unga män som enligt Koranen sov i en grotta i mer än trehundra år:
+De flesta av dagens jurister uppges hålla med rådet i Mecka.[^2] De hänvisar bland annat till några unga män som enligt Koranen sov i en grotta i mer än trehundra år:
 
 > Du kunde ha trott att de låg där vakna, fastän de var försänkta i sömn.
 > — Koranen 18:18
@@ -111,7 +111,7 @@ Den andra sidan jämför med ett nyfött barn. Enligt en del jurister räknas de
 
 ## Vad betyder oenigheten för den som ligger i respirator?
 
-Båda råden låter läkarna avsluta behandlingen när hjärnan är död. Det som skiljer är tidpunkten för döden, och den avgör när arvet får delas och när [änkan](/fordjupning/doden/) får gifta om sig. Den avgör också när hjärtat och levern får tas. IslamQA följer Mecka och säger att en hjärndöd patient inte får bli donator av livsviktiga organ.
+Båda råden låter läkarna avsluta behandlingen när hjärnan är död. Det som skiljer är tidpunkten för döden, och den avgör när arvet får delas och när [änkan](/fordjupning/doden/) får gifta om sig. Den avgör också när hjärtat och levern får tas. Den som följer Mecka låter inte en hjärndöd patient bli donator av livsviktiga organ.[^3]
 
 I Sverige sker organdonation på två sätt. Av 218 avlidna donatorer 2025 hade 147 dödförklarats på grund av hjärndöd medan hjärtat ännu slog. För de andra 71 hade läkarna avslutat en behandling som inte längre hjälpte och väntat tills hjärtat stannade. Därefter måste det gå fem minuter utan puls och andning innan döden fastställs.
 
@@ -124,3 +124,7 @@ Svensk lag utgår från att den som inte har sagt något vill donera. Sedan 2022
 Både fiqhrådet i Mecka och Dar al-Ifta kräver däremot att den döde själv har sagt ja. En muslim som vet vad han vill, ja eller nej, gör därför klokt i att anmäla det till Donationsregistret. Där finns omkring 1,9 miljoner människor, och ungefär 80 procent av dem är positiva. Den som säger ja kan undanta enskilda organ, till exempel hjärtat. Ett ja gäller också den behandling som håller organen friska före döden, normalt i högst 72 timmar.
 
 Registret frågar vilka organ man vill ge, inte hur döden ska ha fastställts. Den som bara vill donera efter att hjärtat har stannat bör därför berätta det för sin familj, för det är de närstående som läkarna frågar.
+
+[^1]: Sunan Abī Dāwūd 3207.
+[^2]: IslamQA, [fråga 230086](https://islamqa.info/en/answers/230086).
+[^3]: IslamQA, [fråga 230086](https://islamqa.info/en/answers/230086).

@@ -15,7 +15,7 @@ faq:
   - q: "Bevisar Koranen att Gud finns?"
     a: "Ja, enligt islam, men inte med formella bevis som i filosofin. Koranen hänvisar gång på gång till tecken (āyāt) i naturen och i människan och uppmanar läsaren att tänka efter vem som har skapat dem."
   - q: "Vad är fitra?"
-    a: "Fitra är den läggning som varje människa enligt islam föds med, och till den hör en naturlig kännedom om Skaparen. Profeten Muhammed sade att varje barn föds i enlighet med fitra (Sahīh al-Bukhari 1385)."
+    a: "Fitra är den läggning som varje människa enligt islam föds med, och till den hör en naturlig kännedom om Skaparen. Profeten Muhammed sade att varje barn föds i enlighet med fitra."
   - q: "Måste en muslim kunna bevisa Gud filosofiskt?"
     a: "Nej. Enligt islam är tron på Gud medfödd, och man behöver inte känna till några filosofiska argument för att vara muslim."
   - q: "Erkände araberna före islam en skapare?"
@@ -60,7 +60,7 @@ essays:
 
 De flesta som Koranen först vände sig till trodde redan på en Skapare. Meckaborna höll med om att det var Allah som hade skapat himlarna och jorden, men de dyrkade andra gudar vid hans sida. Koranen behöver därför sällan bevisa att Gud finns. Den påminner meckaborna om det de redan medger och frågar varför de då dyrkar andra än honom. Den frågar också om de aldrig har "ägnat någon eftertanke" åt varför himlarna och jorden är skapade (30:8).
 
-Ibn Taymiyya skriver att människan är född med kunskapen om sin Skapare. Det finns också många bevis, tillägger han, och de behövs för dem som har förlorat den kunskapen (*Majmūʿ al-Fatāwā* 6:73).
+Ibn Taymiyya skriver att människan är född med kunskapen om sin Skapare. Det finns också många bevis, tillägger han, och de behövs för dem som har förlorat den kunskapen.[^1]
 
 ## Hur använder Koranen skapelsen som bevis?
 
@@ -69,7 +69,7 @@ Det mest koncentrerade argumentet står i sura 52, Berget:
 > Skapades de kanske av en slump? Eller är de själva skaparna? Har de [också] skapat himlarna och jorden? Nej, de är inte säkra på något!
 > — Koranen 52:35–36
 
-Frågorna rymmer tre möjligheter. Antingen har människan blivit till utan orsak, eller har hon skapat sig själv, eller också har någon annan skapat henne. Det första strider mot all erfarenhet, eftersom ingenting uppstår utan orsak. Det andra går inte ihop, för den som inte finns kan inte skapa något. Då återstår det tredje. En man från Mecka, Jubayr ibn Mutʿim, hörde Muhammed läsa verserna i bönen innan han själv var muslim, och han berättade senare att hjärtat nästan flög ur bröstet på honom (Sahīh al-Bukhari 4854).
+Frågorna rymmer tre möjligheter. Antingen har människan blivit till utan orsak, eller har hon skapat sig själv, eller också har någon annan skapat henne. Det första strider mot all erfarenhet, eftersom ingenting uppstår utan orsak. Det andra går inte ihop, för den som inte finns kan inte skapa något. Då återstår det tredje. En man från Mecka, Jubayr ibn Mutʿim, hörde Muhammed läsa verserna i bönen innan han själv var muslim, och han berättade senare att hjärtat nästan flög ur bröstet på honom.[^2]
 
 Andra verser hänvisar till ordningen i naturen: "I skapelsen av himlarna och jorden och i växlingen mellan natt och dag ligger helt visst budskap till dem som vill använda sitt förstånd" (Koranen 3:190). Ordningen i naturen övertygade också Carl von Linné, som var kristen. Han skrev i sina egenhändiga anteckningar, här i moderniserad språkdräkt:
 
@@ -106,3 +106,6 @@ Med förnuftet kan människan komma fram till att det finns en Skapare. Vad han 
 I Koranen för Abraham ett sådant resonemang inför sitt folk. Han ser en stjärna, sedan månen och till sist solen, och säger om var och en att den är hans Herre. När stjärnan går ned säger han: "Jag kan inte dyrka något som sjunker och försvinner" (Koranen 6:76). Månen och solen går också ned, och då tar han avstånd från sitt folks avgudar. Han tvivlade inte själv, skriver Ibn Kathir, utan ville visa folket hur orimlig deras tro var.
 
 Man behöver inte känna till något av de här argumenten för att vara muslim. De är till för den som undrar.
+
+[^1]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 6:73.
+[^2]: Sahīh al-Bukhari 4854.

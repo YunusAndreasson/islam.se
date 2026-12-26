@@ -13,7 +13,7 @@ keywords:
   - "är ivars kyckling halal"
 faq:
   - q: "Kan muslimer äta kyckling?"
-    a: "Ja, fågeln i sig är tillåten. Följeslagaren Abū Mūsā berättade att han hade sett Muhammed äta kyckling (Sahīh al-Bukhārī 5517). Det de lärda är oense om är hur den har bedövats och slaktats."
+    a: "Ja, fågeln i sig är tillåten. Följeslagaren Abū Mūsā berättade att han hade sett Muhammed äta kyckling. Det de lärda är oense om är hur den har bedövats och slaktats."
   - q: "Är Guldfågelns kyckling halal?"
     a: "En sökning på halal på Guldfågelns webbplats gav ingen träff den 25 december 2026. Kycklingen har Svensk Fågels märke, och organisationen uppger att inget av dess slakterier halalslaktar."
   - q: "Är svensk kalkon halal?"
@@ -23,7 +23,7 @@ faq:
   - q: "Är svenskt nötkött och lamm halal?"
     a: "Saknas halalmärket är köttet inte halalslaktat, enligt Axfood, som äger Willys och Hemköp. Nötkreatur måste i Sverige bedövas med bultpistol eller motsvarande. Islamiska fiqhrådet i Jidda säger nej till bultpistoler där bulten går in i skallen men godtar el för får, om djuret lever när halsen skärs av."
   - q: "Måste varje kyckling slaktas för hand?"
-    a: "Nej, enligt Islamiska fiqhrådet. I princip ska djur slaktas för hand, men fjäderfän får slaktas med maskin, och Guds namn kan sägas en gång för en hel serie. Andra lärda godtar ingen maskin, eftersom de anser att Guds namn då inte kan sägas på rätt sätt (IslamQA, fråga 172296)."
+    a: "Nej, enligt Islamiska fiqhrådet. I princip ska djur slaktas för hand, men fjäderfän får slaktas med maskin, och Guds namn kan sägas en gång för en hel serie. Andra lärda godtar ingen maskin, eftersom de anser att Guds namn då inte kan sägas på rätt sätt."
 sources:
   - name: "Koranen 5:3 och 5:5"
     url: "https://quran.com/5/5?translations=48"
@@ -98,15 +98,15 @@ Hur Guldfågeln bedövar står inte på företagets webbplats. Kronfågel använ
 
 ## Vad säger de lärda om bedövad kyckling?
 
-En fågel som dör av bedövningen får inte ätas. Det är de lärda eniga om, skriver fatwasajten IslamQA (fråga 172296). Koranen förbjuder djur som har strypts eller dödats med ett hårt slag "om ni inte har slaktat djuret på föreskrivet sätt [medan det var vid liv]" (5:3).
+En fågel som dör av bedövningen får inte ätas. Det är de lärda eniga om.[^1] Koranen förbjuder djur som har strypts eller dödats med ett hårt slag "om ni inte har slaktat djuret på föreskrivet sätt [medan det var vid liv]" (5:3).
 
-Islamiska fiqhrådet i Jidda sade 1997 nej till att bedöva fjäderfän med el, eftersom många dör innan de slaktas. Koldioxid blandad med luft eller syre godtog rådet, så länge djuret inte dör av den. Beslutet säger inte om en fågel ska räknas som död när hjärtat har stannat. IslamQA vill att man undviker el men godtar köttet om strömmen är så svag att fåglarna inte dör av den.
+Islamiska fiqhrådet i Jidda sade 1997 nej till att bedöva fjäderfän med el, eftersom många dör innan de slaktas. Koldioxid blandad med luft eller syre godtog rådet, så länge djuret inte dör av den. Beslutet säger inte om en fågel ska räknas som död när hjärtat har stannat. En fatwa råder muslimer att undvika el men godtar köttet om strömmen är så svag att fåglarna inte dör av den.[^2]
 
 ## Får man äta kyckling som inte är halalmärkt?
 
-Koranen tillåter kött från djur som judar och kristna har slaktat (5:5). En jude eller kristen ska slakta på samma villkor som en muslim, skrev juristen Ibn Qudāma. Vet man inte om slaktaren sade Guds namn är köttet ändå tillåtet, för ingen kan hålla reda på varje slaktare (*al-Mughnī* 9:402–403).
+Koranen tillåter kött från djur som judar och kristna har slaktat (5:5). En jude eller kristen ska slakta på samma villkor som en muslim, skrev juristen Ibn Qudāma. Vet man inte om slaktaren sade Guds namn är köttet ändå tillåtet, för ingen kan hålla reda på varje slaktare.[^3]
 
-Den saudiske lärde Ibn ʿUthaymīn resonerade likadant om kött från länder där de flesta är kristna. Det får ätas om man inte vet att slakten gick fel till, och man behöver inte ta reda på det. IslamQA, som återger honom, räknar Danmark dit men nämner inte Sverige. Sajten råder ändå muslimer att avstå så långt det går. Det är inte säkert att köttet är förbjudet, men tvivlen om slakten är starka (fråga 143630).
+Den saudiske lärde Ibn ʿUthaymīn resonerade likadant om kött från länder där de flesta är kristna. Det får ätas om man inte vet att slakten gick fel till, och man behöver inte ta reda på det. En fatwa som återger honom räknar Danmark dit men nämner inte Sverige. Den råder ändå muslimer att avstå så långt det går. Det är inte säkert att köttet är förbjudet, men tvivlen om slakten är starka.[^4]
 
 Europeiska fatwarådet sade nej till kyckling. Rådet gick igenom hur djur slaktas i Europa och fann att en hel del av dem, framför allt kycklingar, dör på ett sätt som bryter mot islams regler.
 
@@ -116,4 +116,9 @@ Den som följer Europeiska fatwarådet väljer kyckling med halalmärke. Märket
 
 Den som följer Ibn ʿUthaymīn behöver inte fråga. Omärkt kyckling från länder där de flesta är kristna är tillåten, om man inte vet att slakten gick fel till.
 
-Den som hellre avstår, som IslamQA råder till, kan äta fisk, som [inte behöver slaktas](/fordjupning/halal/).
+Den som hellre avstår, som fatwan råder till, kan äta fisk, som [inte behöver slaktas](/fordjupning/halal/).
+
+[^1]: IslamQA, [fråga 172296](https://islamqa.info/en/answers/172296).
+[^2]: IslamQA, [fråga 172296](https://islamqa.info/en/answers/172296).
+[^3]: Ibn Qudāma, *al-Mughnī* 9:402–403.
+[^4]: IslamQA, [fråga 143630](https://islamqa.info/en/answers/143630).

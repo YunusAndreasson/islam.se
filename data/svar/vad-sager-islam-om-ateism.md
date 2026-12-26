@@ -18,7 +18,7 @@ faq:
   - q: "Vad är skillnaden mellan ateism och agnosticism i islam?"
     a: "Ateisten tror inte att Gud finns, medan agnostikern menar att man inte kan veta det. Ingen av dem har den tro som islam kräver, men agnostikern lämnar frågan öppen."
   - q: "Föds alla människor som muslimer?"
-    a: "Enligt en känd hadith föds varje barn i enlighet med fitra, en medfödd läggning att tro på en enda Gud, och formas sedan av sina föräldrar (Sahīh al-Bukhārī 1385). Barnet kan ingenting om islam när det föds. Det måste det lära sig."
+    a: "Enligt en känd hadith föds varje barn i enlighet med fitra, en medfödd läggning att tro på en enda Gud, och formas sedan av sina föräldrar. Barnet kan ingenting om islam när det föds. Det måste det lära sig."
   - q: "Hur bevisar islam att Gud finns?"
     a: "Koranen hänvisar främst till skapelsen och frågar om människorna har kommit till av en slump eller skapat sig själva (Koranen 52:35–36). Den räknar med att de flesta i grunden redan tror på en Skapare."
 sources:
@@ -79,7 +79,7 @@ I Koranen beskrivs gudstron som en del av människans natur:
 > GE DIG hän med hela din själ, [du som söker sanningen,] åt den rena, ursprungliga tron, den tro som Gud vid skapelsen lade ned som en naturens norm i människan [...]
 > — Koranen 30:30
 
-Muhammed uttryckte det så här: "Inget barn föds annat än i enlighet med *fitra*; det är dess föräldrar som gör det till jude, kristen eller zoroastrier" (Sahīh al-Bukhārī 1385; Sahīh Muslim 2658, berättad av Abū Hurayra). Han jämförde med en kamelunge som föds med hela öron. Det är människor som sedan skär i dem.
+Muhammed uttryckte det så här: "Inget barn föds annat än i enlighet med *fitra*; det är dess föräldrar som gör det till jude, kristen eller zoroastrier".[^1] Han jämförde med en kamelunge som föds med hela öron. Det är människor som sedan skär i dem.
 
 En ateist kan invända att barnet är utan tro tills någon lär det att tro. Delvis håller de lärda med. Barnet vet ingenting när det föds, skriver Ibn Rajab, och måste få lära sig vad islam är. Det medfödda är en läggning som gör att människan har lätt att tro på Gud om inget kommer i vägen.
 
@@ -105,3 +105,5 @@ Ingen kan tvingas att tro. Har man föräldrar som inte är troende ska man ta v
 Svaret beror på hur man frågar. SOM-institutet vid Göteborgs universitet frågar varje år "Tror du på Gud?", och man kan bara svara ja eller nej. År 2010 svarade 47 procent ja. År 2025 var det 36 procent, och 64 procent svarade nej.
 
 Alla som svarar nej är inte ateister. I en EU-undersökning från 2010 fanns ett tredje svar. Då sade 18 procent av svenskarna att de trodde på en Gud, medan 45 procent trodde på "någon form av ande eller livskraft" och 34 procent varken på det ena eller det andra. En muslim kan se den stora mellangruppen som ett tecken på att gudstron är medfödd och inte försvinner så lätt.
+
+[^1]: Sahīh al-Bukhārī 1385; Sahīh Muslim 2658, berättad av Abū Hurayra.

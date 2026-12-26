@@ -18,7 +18,7 @@ faq:
   - q: "Finns Koranen på lättläst svenska?"
     a: "Någon lättläst utgåva gick inte att hitta i bibliotekskatalogen Libris i december 2026. Den ädla Koranen är enligt förordet tänkt att vara lätt att förstå också för den som inte har svenska som modersmål."
   - q: "Måste man ha tvagning för att röra vid en svensk koran?"
-    a: "Det är de lärda oense om. Islamweb svarar nej, eftersom en översättning inte räknas som Koranen, men kräver tvagning om boken innehåller mer arabisk korantext än översättning. Hanafitiska lärda kräver tvagning även för enbart översättningen."
+    a: "Det är de lärda oense om. En fatwa svarar nej, eftersom en översättning inte räknas som Koranen, men kräver tvagning om boken innehåller mer arabisk korantext än översättning. Hanafitiska lärda kräver tvagning även för enbart översättningen."
   - q: "Vem var Knut Bernström?"
     a: "En svensk diplomat (1919–2009) som bland annat tjänstgjorde i Marocko. Han blev muslim 1986 och tog namnet Mohammed. Hans översättning av Koranen kom ut 1998."
 sources:
@@ -100,14 +100,17 @@ Bernström passar den som vill ha förklaringar på vägen, men parenteserna kan
 
 ## Är en översättning samma sak som Koranen?
 
-Nej. "En översättning av Koranen är inte Koranen, det är muslimerna eniga om", skrev den lärde al-Juwaynī på 1000-talet (citerad i an-Nawawīs *al-Majmūʿ* 3:332). Muslimer tror att Gud uppenbarade de arabiska orden. En översättning återger vad de betyder, så som översättaren har förstått dem, och därför valde Bernström titeln *Koranens budskap*. I bönen läser man på arabiska.
+Nej. "En översättning av Koranen är inte Koranen, det är muslimerna eniga om", skrev den lärde al-Juwaynī på 1000-talet.[^1] Muslimer tror att Gud uppenbarade de arabiska orden. En översättning återger vad de betyder, så som översättaren har förstått dem, och därför valde Bernström titeln *Koranens budskap*. I bönen läser man på arabiska.
 
 ## Var i Koranen ska man börja läsa?
 
 Den som börjar från början kommer snart till sura 2, den längsta av alla. Tre andra kan vara lättare att börja med:
 
 - [Al-Fātiha](/svar/vad-betyder-al-fatiha/), sura 1, är sju verser lång och ingår i varje bön.
-- Sura 112 säger på fyra verser vem Gud är. En man på Muhammeds tid läste den om och om igen en natt, och en annan tyckte att det var lite. Den "motsvarar en tredjedel av Koranen", svarade Muhammed (Sahīh al-Bukhārī 5013).
+- Sura 112 säger på fyra verser vem Gud är. En man på Muhammeds tid läste den om och om igen en natt, och en annan tyckte att det var lite. Den "motsvarar en tredjedel av Koranen", svarade Muhammed.[^2]
 - Sura 12 berättar hela historien om Josef och hans bröder. Den som har läst Bibeln känner igen mycket.
 
 Hur boken kom till står i fördjupningen om [Koranen](/fordjupning/koranen/).
+
+[^1]: Citerad i an-Nawawīs *al-Majmūʿ* 3:332.
+[^2]: Sahīh al-Bukhārī 5013.

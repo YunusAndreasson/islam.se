@@ -64,7 +64,7 @@ De som kom från Arabien och Nordafrika var få i förhållande till befolkninge
 
 När släkten umayyaderna förlorade makten i Damaskus år 750 flydde en av dem, Abd ar-Rahman, till Spanien. Han tog makten i Córdoba 756 och styrde sedan utan att lyda kalifen i Bagdad. Hans ättling Abd ar-Rahman III kallade sig själv [kalif](/fordjupning/kalifatet/) från 929.
 
-Córdoba var då en av Europas största städer. Abd ar-Rahman III:s son al-Hakam II skickade köpmän till andra länder för att köpa böcker. En gång sände han tusen gulddinarer till Abu l-Faraj al-Isfahani i Irak för att få hans *Sångernas bok* innan den gavs ut där. Bara förteckningen över böckerna i al-Hakams bibliotek fyllde fyrtiofyra band (Ibn Khaldun 4:146).
+Córdoba var då en av Europas största städer. Abd ar-Rahman III:s son al-Hakam II skickade köpmän till andra länder för att köpa böcker. En gång sände han tusen gulddinarer till Abu l-Faraj al-Isfahani i Irak för att få hans *Sångernas bok* innan den gavs ut där. Bara förteckningen över böckerna i al-Hakams bibliotek fyllde fyrtiofyra band.[^1]
 
 ![En hästskoformad båge kring en ljus nisch, omgiven av guldmosaik med växtslingor och band av blå och guldfärgad skrift, i en vägg av snidad sten.](../../apps/web/src/assets/images/inline/cordoba-mihraben-al-hakam-ii.webp "Mihraben i stora moskén i Córdoba, byggd under kalifen al-Hakam II på 960-talet. April 2017.")
 
@@ -91,3 +91,5 @@ De kristna rikena i norr erövrade Toledo 1085, Córdoba 1236 och Sevilla 1248. 
 I avtalet om stadens överlämnande stod det att muslimerna fick behålla sin religion. Redan 1499 började muslimer tvingas att döpa sig, och 1502 fick de som var kvar i Kastilien välja mellan dopet och att lämna landet. Åren 1609–1614 fördrevs också *moriskerna*, ättlingar till dem som hade låtit döpa sig. De var omkring 300 000.
 
 Stora moskén i Córdoba är i dag katedral. I spanskan finns många arabiska lånord kvar, till exempel *aceite* (olja) och *azúcar* (socker).
+
+[^1]: Ibn Khaldun 4:146.

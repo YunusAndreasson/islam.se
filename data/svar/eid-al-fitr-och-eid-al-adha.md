@@ -19,7 +19,7 @@ faq:
   - q: "Vad betyder Eid mubarak?"
     a: "Ungefär ’välsignad högtid’. Så hälsar muslimer på varandra under högtiden. En äldre hälsning är taqabbala Allāhu minnā wa minkum, ’må Gud ta emot det från oss och från er’."
   - q: "Måste man ge zakat al-fitr före Eid al-Fitr?"
-    a: "Ja. Allmosan ska vara lämnad innan man går till eid-bönen på högtidens morgon (Sahīh al-Bukhārī 1503)."
+    a: "Ja. Allmosan ska vara lämnad innan man går till eid-bönen på högtidens morgon."
 sources:
   - name: "Koranen 22:37"
     url: "https://quran.com/22/37?translations=48"
@@ -60,9 +60,9 @@ essays:
 
 ## Vad är Eid al-Fitr?
 
-*Fitr* betyder att bryta fastan. Högtiden infaller den första dagen i månaden *shawwāl*, direkt efter ramadan, och den dagen är det förbjudet att fasta. Muhammed brukade äta några dadlar innan han gick till bönen på högtidens morgon (Sahīh al-Bukhārī 953).
+*Fitr* betyder att bryta fastan. Högtiden infaller den första dagen i månaden *shawwāl*, direkt efter ramadan, och den dagen är det förbjudet att fasta. Muhammed brukade äta några dadlar innan han gick till bönen på högtidens morgon.[^1]
 
-Före bönen ska man också ha gett [*zakat al-fitr*](/svar/hur-mycket-ar-zakat-al-fitr/), en allmosa som gör att även fattiga får mat till högtiden. För varje person i hushållet ger man ett bestämt mått av till exempel dadlar eller korn. Plikten vilar "på varje muslim, slav eller fri, man eller kvinna, ung eller gammal" (Sahīh al-Bukhārī 1503).
+Före bönen ska man också ha gett [*zakat al-fitr*](/svar/hur-mycket-ar-zakat-al-fitr/), en allmosa som gör att även fattiga får mat till högtiden. För varje person i hushållet ger man ett bestämt mått av till exempel dadlar eller korn. Plikten gäller alla muslimer, både män och kvinnor, unga och gamla.[^2]
 
 ## Vad är Eid al-Adha?
 
@@ -72,7 +72,7 @@ Namnet betyder offerhögtiden. Den börjar den tionde dagen i månaden dhū-l-hi
 
 ## Varför firar muslimer just dessa två högtider?
 
-När Muhammed kom till Medina hade invånarna två dagar om året då de lekte och roade sig. Han frågade vad det var för dagar, och invånarna svarade att de hade firat dem redan före islam. "Allah har gett er något bättre i stället: offrets dag och fastebrytandets dag", sade Muhammed (Sunan Abi Dawud 1134).
+När Muhammed kom till Medina hade invånarna två dagar om året då de lekte och roade sig. Han frågade vad det var för dagar, och invånarna svarade att de hade firat dem redan före islam. "Allah har gett er något bättre i stället: offrets dag och fastebrytandets dag", sade Muhammed.[^3]
 
 På många håll firas också Muhammeds födelsedag, [*mawlid*](/fordjupning/muhammed/). Den seden började flera hundra år efter hans död och räknas inte till islams högtider.
 
@@ -83,7 +83,7 @@ Offret påminner om Abraham, som drömde att han offrade sin son. Han förstod d
 > Som lösen för [sonen] tog Vi emot ett präktigt offerdjur.
 > — Koranen 37:107
 
-Till minne av Abrahams offer slaktar man ett får, en get, en ko eller en kamel. För den som har råd är offret en plikt enligt Abu Hanifa. Malik och ash-Shafiʿi rekommenderar det starkt. Slaktar man före eid-bönen räknas det inte som offer (Sahīh al-Bukhārī 954). Köttet delas ofta i tre delar, en till hushållet, en till släkt och vänner och en till fattiga.
+Till minne av Abrahams offer slaktar man ett får, en get, en ko eller en kamel. För den som har råd är offret en plikt enligt Abu Hanifa. Malik och ash-Shafiʿi rekommenderar det starkt. Slaktar man före eid-bönen räknas det inte som offer.[^4] Köttet delas ofta i tre delar, en till hushållet, en till släkt och vänner och en till fattiga.
 
 I Sverige kan man också betala en hjälporganisation för att slakta ett djur i ett fattigare land och dela ut köttet där.
 
@@ -96,10 +96,17 @@ Offret är bara till för Gud. Att slakta till ett helgons eller en andes ära r
 
 ## Hur firar man Eid?
 
-På morgonen tvättar man sig, tar på sig sina bästa kläder och går till [eid-bönen](/svar/hur-ber-man-eidbonen/). På vägen säger man *takbīr*: "Allāhu akbar, Allāhu akbar, lā ilāha illā Allāh…" ("Gud är större, Gud är större, ingen gud finns utom Gud"). Bönen hålls gärna utomhus, och efteråt följer en kort predikan. Muhammed ville att alla skulle vara med. Kvinnor med mens deltar inte i bönen men ska ändå komma dit (Sahīh al-Bukhārī 351).
+På morgonen tvättar man sig, tar på sig sina bästa kläder och går till [eid-bönen](/svar/hur-ber-man-eidbonen/). På vägen säger man *takbīr*: "Allāhu akbar, Allāhu akbar, lā ilāha illā Allāh…" ("Gud är större, Gud är större, ingen gud finns utom Gud"). Bönen hålls gärna utomhus, och efteråt följer en kort predikan. Muhammed ville att alla skulle vara med. Kvinnor med mens deltar inte i bönen men ska ändå komma dit.[^5]
 
 ![Hundratals män står i långa rader på färggranna bönemattor ute på en sandslätt i låg morgonsol, med berg i bakgrunden och långa skuggor framför sig.](../../apps/web/src/assets/images/inline/eid-bon-sanddyner-parangkusumo-2022.webp "Eid-bön på sanddynerna vid Parangkusumo söder om Yogyakarta, morgonen den 9 juli 2022, vid offerhögtiden.")
 
 Efter bönen önskar man varandra "Eid mubarak", välsignad högtid. Sedan äter man, hälsar på släkt och vänner och ger barnen presenter eller pengar. Högtiderna är inte helgdagar i Sverige, så många tar ledigt från arbetet.
 
-Man får gärna roa sig också. Under Eid al-Adha kom Abu Bakr en gång hem till sin dotter ʿAisha, Muhammeds hustru, där två flickor sjöng och slog på [handtrumma](/svar/ar-musik-haram/). Han ville tysta dem. "Låt dem vara, Abū Bakr, för detta är högtidsdagar", sade Muhammed (Sahīh al-Bukhārī 987).
+Man får gärna roa sig också. Under Eid al-Adha kom Abu Bakr en gång hem till sin dotter ʿAisha, Muhammeds hustru, där två flickor sjöng och slog på [handtrumma](/svar/ar-musik-haram/). Han ville tysta dem. "Låt dem vara, Abū Bakr, för detta är högtidsdagar", sade Muhammed.[^6]
+
+[^1]: Sahīh al-Bukhārī 953.
+[^2]: Sahīh al-Bukhārī 1503.
+[^3]: Sunan Abi Dawud 1134.
+[^4]: Sahīh al-Bukhārī 954.
+[^5]: Sahīh al-Bukhārī 351.
+[^6]: Sahīh al-Bukhārī 987.

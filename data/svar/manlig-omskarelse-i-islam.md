@@ -61,21 +61,21 @@ Vid omskärelse, på arabiska *khitān*, tar man bort förhuden. Koranen nämner
 >
 > — Sahīh al-Bukhārī 5889; Sahīh Muslim 257
 
-Enligt en annan hadith omskar Abraham sig själv när han var åttio år gammal (Sahīh al-Bukhārī 6298; Sahīh Muslim 2370). Därför har också den här versen fått betydelse för frågan:
+Enligt en annan hadith omskar Abraham sig själv när han var åttio år gammal.[^1] Därför har också den här versen fått betydelse för frågan:
 
 > Och tiden kom då Vi gav dig, [Muhammad, ingivelsen] att följa Abraham i hans rena, ursprungliga tro, han som inte var en sådan som ger avgudar sin dyrkan.
 >
 > — Koranen 16:123
 
-Qatāda, en av de tidiga kommentatorerna, menade att det var just omskärelsen som Muhammed skulle ta efter (al-Qurtubī 2:99).
+Qatāda, en av de tidiga kommentatorerna, menade att det var just omskärelsen som Muhammed skulle ta efter.[^2]
 
 ## Är omskärelse av pojkar obligatorisk eller en rekommendation?
 
 Enligt hanafiterna och malikiterna är omskärelsen *sunna*, något som Muhammed starkt har rekommenderat. Malikiten al-Qurtubī tillägger att en man ändå inte bör låta bli. Shafiiterna och hanbaliterna räknar den som en plikt, *wājib*.
 
-De som talar för en plikt har också ett annat argument. Man får inte visa sina könsorgan för andra. Vore omskärelsen bara frivillig skulle det förbudet inte få brytas för dess skull (Ibn Qudāma, *al-Mughnī* 1:64). Al-Qurtubī återger en invändning mot det. Hos läkaren får man klä av sig, fast ingen är skyldig att söka vård.
+De som talar för en plikt har också ett annat argument. Man får inte visa sina könsorgan för andra. Vore omskärelsen bara frivillig skulle det förbudet inte få brytas för dess skull.[^3] Al-Qurtubī återger en invändning mot det. Hos läkaren får man klä av sig, fast ingen är skyldig att söka vård.
 
-Samma fråga gäller vuxna män som blir muslimer. Hanbaliten Ibn Qudāma anser att de ska låta omskära sig, men att plikten faller bort för den som är rädd att ta skada av det. Al-Hasan al-Basrī, som levde ett halvt årtusende tidigare, såg mildare på saken. Han påminde om att bysantiner, perser och etiopier blev muslimer på Muhammeds tid utan att någon undersökte dem (Ibn al-Qayyim, *Tuhfat al-mawdūd* 1:168).
+Samma fråga gäller vuxna män som blir muslimer. Hanbaliten Ibn Qudāma anser att de ska låta omskära sig, men att plikten faller bort för den som är rädd att ta skada av det. Al-Hasan al-Basrī, som levde ett halvt årtusende tidigare, såg mildare på saken. Han påminde om att bysantiner, perser och etiopier blev muslimer på Muhammeds tid utan att någon undersökte dem.[^4]
 
 ## Varför omskärs muslimska pojkar?
 
@@ -99,10 +99,16 @@ data:
 
 ## När ska en pojke omskäras?
 
-Ingen ålder är bestämd, och det finns ingen säker hadith som anger när det ska ske. När någon frågade Ibn ʿAbbās hur gammal han var när Muhammed dog svarade han att han redan var omskuren. På den tiden väntade man tills pojkarna närmade sig vuxen ålder (Sahīh al-Bukhārī 6299). Senare lärda har ofta förordat att det görs tidigt, eftersom det är lindrigare för ett litet barn. An-Nawawī rekommenderar den sjunde dagen om barnet är starkt nog, medan Mālik ogillade just den dagen. I dag varierar åldern mellan länder och familjer, och många ordnar en fest.
+Ingen ålder är bestämd, och det finns ingen säker hadith som anger när det ska ske. När någon frågade Ibn ʿAbbās hur gammal han var när Muhammed dog svarade han att han redan var omskuren. På den tiden väntade man tills pojkarna närmade sig vuxen ålder.[^5] Senare lärda har ofta förordat att det görs tidigt, eftersom det är lindrigare för ett litet barn. An-Nawawī rekommenderar den sjunde dagen om barnet är starkt nog, medan Mālik ogillade just den dagen. I dag varierar åldern mellan länder och familjer, och många ordnar en fest.
 
 I Sverige gäller lagen (2001:499) om omskärelse av pojkar. Ingreppet får göras om vårdnadshavarna har sagt ja och fått veta vad det innebär. Har pojken två vårdnadshavare måste båda gå med på det. Bara en legitimerad läkare får omskära. Under pojkens två första månader får också en person med särskilt tillstånd från Inspektionen för vård och omsorg göra det. Pojken ska få smärtlindring av läkare eller sjuksköterska. Är han gammal nog att förstå ska han också få information, och ingreppet får aldrig göras mot hans vilja.
 
 ## Är manlig omskärelse detsamma som kvinnlig omskärelse?
 
 Arabiskan har ett ord, *khitān*, för båda, men det är två olika ingrepp och de bedöms helt olika. Könsstympning av flickor är ett brott i Sverige, även om föräldrarna eller flickan själv har gått med på det, och Egyptens fatwaämbete har förklarat den förbjuden i islam. Mer om det finns i svaret på frågan "[Vad säger islam om kvinnlig omskärelse?](/svar/vad-sager-islam-om-kvinnlig-omskarelse/)".
+
+[^1]: Sahīh al-Bukhārī 6298; Sahīh Muslim 2370.
+[^2]: al-Qurtubī, *al-Jāmiʿ* 2:99.
+[^3]: Ibn Qudāma, *al-Mughnī* 1:64.
+[^4]: Ibn al-Qayyim, *Tuhfat al-mawdūd* 1:168.
+[^5]: Sahīh al-Bukhārī 6299.

@@ -79,9 +79,9 @@ Islam har ingen [nyårshögtid](/svar/firar-muslimer-nyar/), så året byts utan
 
 Året då Muhammed [utvandrade](/svar/vad-var-hijra/), 622, räknas som år 1. Men det var ingen som kallade det så då. Araberna numrerade inte åren utan mindes dem efter stora händelser.
 
-Omkring femton år senare fick den andre kalifen, ʿUmar, se en skuldsedel som skulle betalas i månaden *shaʿbān*. Vilket års shaʿbān, undrade han, det här årets, förra årets eller nästa års? Han samlade Muhammeds följeslagare för att bestämma hur åren skulle räknas. Några ville räkna från Muhammeds födelse, andra från den första uppenbarelsen eller från hans död. De enades om utvandringen, som alla kände till (*al-Bidāya wa-n-nihāya* 3:251).
+Omkring femton år senare fick den andre kalifen, ʿUmar, se en skuldsedel som skulle betalas i månaden *shaʿbān*. Vilket års shaʿbān, undrade han, det här årets, förra årets eller nästa års? Han samlade Muhammeds följeslagare för att bestämma hur åren skulle räknas. Några ville räkna från Muhammeds födelse, andra från den första uppenbarelsen eller från hans död. De enades om utvandringen, som alla kände till.[^1]
 
-Året fick börja med muharram. Den var redan arabernas första månad, och det är då pilgrimerna är på väg hem från vallfärden. Muhammed hade kommit fram till Medina i den tredje månaden (Sahīh al-Bukhārī 3906), så år 1 började ett par månader före hans ankomst. Räknar man bakåt hamnar den första dagen på den 16 juli 622, enligt den tidens julianska kalender.
+Året fick börja med muharram. Den var redan arabernas första månad, och det är då pilgrimerna är på väg hem från vallfärden. Muhammed hade kommit fram till Medina i den tredje månaden,[^2] så år 1 började ett par månader före hans ankomst. Räknar man bakåt hamnar den första dagen på den 16 juli 622, enligt den tidens julianska kalender.
 
 ## Hur räknar man om ett årtal?
 
@@ -97,7 +97,7 @@ Svaret kan bli ett år fel, eftersom det islamiska året byts någon gång under
 
 Skillnaden beror på månen. En islamisk månad börjar när den nya månskäran syns på himlen, och den får 29 eller 30 dagar. Tolv månader blir 354 eller 355.
 
-Koranen berättar om några unga män som sov i en grotta "i trehundra år, och till detta tal har lagts nio" (18:25). Enligt Ibn Kathīr är det samma tid räknad på två sätt: trehundra solår är 309 månår (*Tafsīr* 5:150).
+Koranen berättar om några unga män som sov i en grotta "i trehundra år, och till detta tal har lagts nio" (18:25). Enligt Ibn Kathīr är det samma tid räknad på två sätt: trehundra solår är 309 månår.[^3]
 
 ## Vad heter de islamiska månaderna?
 
@@ -128,10 +128,16 @@ Koranen säger om de helgade månaderna:
 > ANTALET månader är tolv enligt Guds dekret – vilket Han fastställde den dag då Han skapade himlarna och jorden. Av dem är fyra helgade; detta är [Guds] evigt sanna lag. Vanhelga därför inte dessa [månader] till skada för er själva. […]
 > — Koranen 9:36
 
-Muhammed räknade upp de fyra: dhū-l-qaʿda, dhū-l-hijja, muharram och rajab (Sahīh al-Bukhārī 4662). Redan före islam lät de flesta araber bli att strida då. Tre av månaderna ligger i följd, så att pilgrimerna kunde resa till Mecka, vallfärda och komma hem i trygghet. Rajab ligger för sig själv mitt i året, för dem som ville besöka Kaba då. Det som är orätt väger tyngre under de fyra månaderna än annars, skrev Ibn Kathīr (*Tafsīr* 4:148).
+Muhammed räknade upp de fyra: dhū-l-qaʿda, dhū-l-hijja, muharram och rajab.[^4] Redan före islam lät de flesta araber bli att strida då. Tre av månaderna ligger i följd, så att pilgrimerna kunde resa till Mecka, vallfärda och komma hem i trygghet. Rajab ligger för sig själv mitt i året, för dem som ville besöka Kaba då. Det som är orätt väger tyngre under de fyra månaderna än annars, skrev Ibn Kathīr.[^5]
 
 ## Använder muslimer den islamiska kalendern till vardags?
 
 Mest för det som hör till religionen. Ramadan, eid och vallfärden följer den, och [zakat](/svar/vad-ar-zakat/), den obligatoriska allmosan, betalar man när förmögenheten har legat över ett visst gränsbelopp i ett helt månår. På jobbet och i skolan följer muslimer i Sverige samma almanacka som alla andra. Även i flera muslimska länder används den vanliga, gregorianska kalendern i första hand, enligt det danska uppslagsverket Lex.
 
 Saudiarabien har den islamiska kalendern som sin första officiella, men också där används den gregorianska mer än förr. Sedan oktober 2016 får de statsanställda sin lön efter den, och året blev då elva dagar längre för samma lön. Hösten 2023 bestämde regeringen att också tidsfrister i officiella ärenden ska räknas så, men frister som hör till islamisk lag följer fortfarande månåret.
+
+[^1]: Ibn Kathīr, *al-Bidāya wa-n-nihāya* 3:251.
+[^2]: Sahīh al-Bukhārī 3906.
+[^3]: Ibn Kathīr, *Tafsīr* 5:150.
+[^4]: Sahīh al-Bukhārī 4662.
+[^5]: Ibn Kathīr, *Tafsīr* 4:148.

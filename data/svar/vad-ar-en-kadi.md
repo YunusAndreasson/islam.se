@@ -19,7 +19,7 @@ faq:
   - q: "Vilka mål dömer en kadi i?"
     a: "Förr alla slags mål: tvister om egendom, skulder och arv, äktenskap och skilsmässa samt brott. I dag har de ofta bara hand om familjerätten, i Kenya till exempel äktenskap, skilsmässa och arv."
   - q: "Kan en kvinna vara kadi?"
-    a: "Tre av de fyra rättsskolorna säger nej. Hanafiterna låter en kvinna döma i de mål där hon får vittna, alltså inte i brottmål, och historikern at-Tabari ansåg att hon kan döma i alla mål."
+    a: "Tre av de fyra rättsskolorna säger nej. Hanafiterna låter en kvinna döma i andra mål än brottmål, och historikern at-Tabari ansåg att hon kan döma i alla mål."
   - q: "Kan en kadis dom överklagas?"
     a: "Länge gick det inte. En dom kunde bara rivas upp om den stred mot Koranen eller sunna eller mot det som alla lärda var överens om. Högre domstolar att överklaga till infördes först på 1800-talet."
   - q: "Är kadi samma sak som imam?"
@@ -89,7 +89,7 @@ Kung David, som är profet i islam, får höra samma sak:
 > [Och Vi sade:] "David! Vi har gett dig makt och myndighet på jorden. Döm därför mellan människor med sanning och rättvisa och låt dig inte påverkas av känslor [för eller emot en part]; då kan du lockas att överge Guds väg."
 > — Koranen 38:26
 
-Muhammed dömde själv i tvister och sände Ali till Jemen som domare. Han sade att det finns tre slags domare. Bara en av dem hamnar i paradiset, den som vet vad som är rätt och dömer efter det. De andra två hamnar i Elden: den som vet vad som är rätt men dömer annorlunda, och den som dömer utan att veta (Sunan Abi Dawud 3573).
+Muhammed dömde själv i tvister och sände Ali till Jemen som domare. Han sade att det finns tre slags domare. Bara en av dem hamnar i paradiset, den som vet vad som är rätt och dömer efter det. De andra två hamnar i Elden: den som vet vad som är rätt men dömer annorlunda, och den som dömer utan att veta.[^1]
 
 ## Vilka krav ställer den klassiska rätten på en kadi?
 
@@ -103,19 +103,19 @@ Umar, den andre kalifen, skrev ett berömt brev till sin domare Abu Musa al-Asha
 
 Det berättas om en domare i det gamla Israel som hade bett att få sin grav öppnad en tid efter sin död. Kroppen var hel, men det ena örat hade blivit till jord. Han hade aldrig dömt orätt, men en gång hade en av parterna varit hans vän, och då hade han lyssnat lite mer på vännen, med just det örat.
 
-Umar skrev också att den som kräver något ska lägga fram bevis, till exempel vittnen. Finns det inga, får motparten svära på att kravet är falskt och slipper då betala. En domare kan bara gå efter det han får höra, och den som vinner ett mål kan ha gjort det bara för att han är bättre på att tala för sig. Det varnade Muhammed för. Den som på det sättet får något som tillhör en annan ska inte ta emot det, sade han, för det är "ett stycke av Elden" (Sahīh al-Bukhārī 7169).
+Umar skrev också att den som kräver något ska lägga fram bevis, till exempel vittnen. Finns det inga, får motparten svära på att kravet är falskt och slipper då betala. En domare kan bara gå efter det han får höra, och den som vinner ett mål kan ha gjort det bara för att han är bättre på att tala för sig. Det varnade Muhammed för. Den som på det sättet får något som tillhör en annan ska inte ta emot det, sade han, för det är "ett stycke av Elden".[^2]
 
-Kadin skulle sitta på en öppen plats mitt i staden så att alla kunde komma till honom. Han fick inte döma när han var arg (Sahīh al-Bukhārī 7158), och helst inte heller när han var hungrig, sjuk eller ledsen. Han fick inte döma i sin egen sak, och enligt de flesta inte heller i en tvist där hans barn eller föräldrar var part.
+Kadin skulle sitta på en öppen plats mitt i staden så att alla kunde komma till honom. Han fick inte döma när han var arg,[^3] och helst inte heller när han var hungrig, sjuk eller ledsen. Han fick inte döma i sin egen sak, och enligt de flesta inte heller i en tvist där hans barn eller föräldrar var part.
 
 ## Varför vägrade många lärda att bli kadi?
 
-De var rädda för att döma fel och få stå till svars för det inför Gud. "Den som har satts att döma mellan människor har slaktats utan kniv", sade Muhammed (Sunan Abi Dawud 3571).
+De var rädda för att döma fel och få stå till svars för det inför Gud. "Den som har satts att döma mellan människor har slaktats utan kniv", sade Muhammed.[^4]
 
 När den lärde Abu Qilaba skulle bli domare i Basra flydde han till al-Yamama på Arabiska halvön. Där ville man också göra honom till domare, och då flydde han vidare till Syrien. En domare är som en simmare som har fallit i havet, förklarade han. Han simmar en dag och en dag till, men den tredje dagen orkar armarna inte mer.
 
 Abu Hanifa, som den hanafitiska skolan är uppkallad efter, sattes i fängelse av kalifen al-Mansur för att han vägrade. "Jag duger inte till domare", sade han. "Du ljuger", svarade kalifen. "Då har du själv sagt att jag inte duger", sade Abu Hanifa, för en lögnare kan inte vara domare. Han fördes tillbaka till fängelset, där han senare ska ha dött.
 
-En domare som gör sitt bästa får ändå lön av Gud, två belöningar om han dömer rätt och en om han dömer fel (Sahīh al-Bukhārī 7352). Man får inte bli domare om man saknar kunskap. Den som är kunnig får tacka nej, om det finns någon annan som kan bli kadi.
+En domare som gör sitt bästa får ändå lön av Gud, två belöningar om han dömer rätt och en om han dömer fel.[^5] Man får inte bli domare om man saknar kunskap. Den som är kunnig får tacka nej, om det finns någon annan som kan bli kadi.
 
 ## Finns det kadier i dag?
 
@@ -124,3 +124,9 @@ Ja. I Saudiarabien finns ämbetet kvar. I Kenya har muslimer egna kadidomstolar 
 I Sverige finns ingen kadi som kan döma. Bara tingsrätten kan upplösa ett äktenskap, och svenska församlingar gör olika när det gäller [den religiösa skilsmässan](/fordjupning/skilsmassa/).
 
 Redan på 700-talet hade kadierna i Bagdad en egen chef, överdomaren. Den förste hette Abu Yusuf och var elev till samme Abu Hanifa som hade vägrat. På 1260-talet fick Kairo och Damaskus fyra överdomare var, en för varje rättsskola. Filosofen Ibn Rushd, i Europa känd som Averroës, var kadi i Córdoba, och i Osmanska riket fanns det en kadi i varje distrikt. På 1800-talet tog statliga domstolar med nya lagböcker över de flesta av kadiernas mål.
+
+[^1]: Sunan Abi Dawud 3573.
+[^2]: Sahīh al-Bukhārī 7169.
+[^3]: Sahīh al-Bukhārī 7158.
+[^4]: Sunan Abi Dawud 3571.
+[^5]: Sahīh al-Bukhārī 7352.

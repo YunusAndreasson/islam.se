@@ -54,7 +54,7 @@ essays:
 
 På 700-talet kom en man till den lärde Ibn al-Mubārak med några vackra ord som han sade kom från Muhammed: den som vill vara god mot sina föräldrar ska be för deras räkning när han ber för sin egen.
 
-"Vem har du det från?" frågade Ibn al-Mubārak. Mannen nämnde ett namn. Han är pålitlig, sade Ibn al-Mubārak, och vem hade han det från? Mannen nämnde ett namn till, al-Hajjāj ibn Dīnār. Också han var pålitlig, men vem hade han hört det av? "Guds sändebud har sagt", svarade mannen. Där tog det stopp. Mellan al-Hajjāj och Muhammed ligger ödemarker så vida att kamelerna stupar på vägen, sade Ibn al-Mubārak (Sahīh Muslim, inledningen, 1:16–17).
+"Vem har du det från?" frågade Ibn al-Mubārak. Mannen nämnde ett namn. Han är pålitlig, sade Ibn al-Mubārak, och vem hade han det från? Mannen nämnde ett namn till, al-Hajjāj ibn Dīnār. Också han var pålitlig, men vem hade han hört det av? "Guds sändebud har sagt", svarade mannen. Där tog det stopp. Mellan al-Hajjāj och Muhammed ligger ödemarker så vida att kamelerna stupar på vägen, sade Ibn al-Mubārak.[^1]
 
 Al-Hajjāj hade levt alldeles för sent för att ha hört Muhammed. Alla de nämnda var hederliga och budskapet var fromt, men i kedjan fattades minst två namn. Ibn al-Mubārak hade inget emot att man gör gott för sina föräldrar. Ge allmosor för dem, tillade han, för om det är alla överens.
 
@@ -77,13 +77,13 @@ En vers handlar om den som får en nyhet av någon opålitlig:
 > TROENDE! Om en människa som inte åtnjuter stadgat rykte [för tillförlitlighet] kommer till er med en upplysning, försök då reda ut [vad som är sanning], så att ni inte utan att inse det tillfogar [andra] skada och sedan måste ångra vad ni gjort.
 > — Koranen 49:6
 
-Det mest kända ryktet i Koranen drabbade ʿĀʾisha, Muhammeds hustru. Hon hade blivit efter på hemvägen från ett fälttåg, och en man som red sist i hären hittade henne, lät henne rida på sin kamel och ledde den ifatt de andra. I Medina började folk prata. Själv låg hon sjuk i en månad och visste ingenting. När hon till slut fick höra det gick hon till sina föräldrar för att få veta säkert vad som sades, och hon grät hela natten (Sahīh al-Bukhārī 2661).
+Det mest kända ryktet i Koranen drabbade ʿĀʾisha, Muhammeds hustru. Hon hade blivit efter på hemvägen från ett fälttåg, och en man som red sist i hären hittade henne, lät henne rida på sin kamel och ledde den ifatt de andra. I Medina började folk prata. Själv låg hon sjuk i en månad och visste ingenting. När hon till slut fick höra det gick hon till sina föräldrar för att få veta säkert vad som sades, och hon grät hela natten.[^2]
 
-Koranen friade henne. Den som bar huvudansvaret får en hård dom, men verserna vänder sig också till dem som bara hade fört det vidare "med era munnar" utan att veta något. De borde ha trott det bästa om de utpekade och sagt: "Det är inte rätt av oss att tala om detta" (24:12–16).
+Koranen friade henne. Den som bar huvudansvaret får en hård dom, men verserna vänder sig också till dem som bara hade fört det vidare "med era munnar" utan att veta något. De borde ha trott det bästa om de utpekade och sagt: "Det är inte rätt av oss att tala om detta."[^3]
 
 ## Vad kan man fråga innan man delar något?
 
-Muhammed sade: "Det är lögn nog för en människa att hon berättar allt hon hör" (Sahīh Muslim, inledningen, 5). Med telefonen i handen kan samma prövning se ut så här:
+Muhammed sade: "Det är lögn nog för en människa att hon berättar allt hon hör."[^4] Med telefonen i handen kan samma prövning se ut så här:
 
 - Vem såg det själv? Finns det ett namn?
 - Hur vet den som berättar det? Var han på plats, eller har han det från någon annan?
@@ -97,3 +97,8 @@ Under Eurovision i Malmö 2024 spreds en film som sades visa hur demonstranter k
 Nej, men den kan hjälpa. Teknikföretag och medier har enats om en standard, C2PA, som låter en bild bära med sig uppgifter om hur den har kommit till och ändrats. Uppgifterna är signerade så att det märks om någon rör dem. De talar däremot inte om ifall det som bilden sägs visa är sant, påpekar organisationen själv, och de går att ta bort. En bild utan märkning kan vara äkta.
 
 Också hadithkännarnas metod har gränser. En ärlig människa kan minnas fel, och de lärda har ibland satt olika betyg på samma berättare. Går det inte att avgöra om en uppgift stämmer ska man inte heller föra den vidare som sann.
+
+[^1]: Sahīh Muslim, inledningen, 1:16–17.
+[^2]: Sahīh al-Bukhārī 2661.
+[^3]: Koranen 24:12–16.
+[^4]: Sahīh Muslim, inledningen, 5.

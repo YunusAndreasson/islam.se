@@ -14,15 +14,15 @@ keywords:
   - "umrah mubarak"
 faq:
   - q: "Vad säger man till den som ska resa på umra?"
-    a: "\"Umrah mubarak\", på arabiska عمرة مباركة (ʿumra mubāraka), betyder \"välsignad umra\" och är en vanlig lyckönskan. När någon skulle ut på en resa brukade Muhammed säga: \"Jag anförtror åt Gud din religion, det du har ansvar för och dina sista gärningar\" (Sunan at-Tirmidhī 3443). Till den som har kommit hem kan man säga \"må Gud ta emot din umra\"."
+    a: "\"Umrah mubarak\", på arabiska عمرة مباركة (ʿumra mubāraka), betyder \"välsignad umra\" och är en vanlig lyckönskan. När någon skulle ut på en resa brukade Muhammed säga: \"Jag anförtror åt Gud din religion, det du har ansvar för och dina sista gärningar\". Till den som har kommit hem kan man säga \"må Gud ta emot din umra\"."
   - q: "När på året kan man göra umra?"
-    a: "Hela året, men hanafiterna avråder från den 9–13 dhū-l-hijja, när hajj pågår (al-Hidāya 1:178). I praktiken stänger Saudiarabien för umra under veckorna kring hajj. Den som har umravisum måste 2027 resa in senast den 23 mars."
+    a: "Hela året, men hanafiterna avråder från den 9–13 dhū-l-hijja, när hajj pågår. I praktiken stänger Saudiarabien för umra under veckorna kring hajj. Den som har umravisum måste 2027 resa in senast den 23 mars."
   - q: "Hur många gånger får man göra umra?"
-    a: "Så många man vill, enligt de flesta lärda. Mālik ansåg att man inte bör göra det mer än en gång om året (al-Mughnī 3:220)."
+    a: "Så många man vill, enligt de flesta lärda. Mālik ansåg att man inte bör göra det mer än en gång om året."
   - q: "Behöver en kvinna ha en manlig släkting med sig på umra?"
     a: "Rättsskolorna är oense. Hanafiter och hanbaliter kräver att maken eller en nära manlig släkting (mahram) följer med. Malikiter och shafiiter godtar ett tryggt ressällskap på den hajj som är en plikt, och shafiiterna även på den första umran. På frivilliga resor kräver de flesta av dem också make eller mahram."
   - q: "Kan en kvinna göra umra när hon har mens?"
-    a: "Hon går in i ihrām som de andra och är kvar i det, men varven runt Kaba och det som följer efter dem får vänta tills blödningen är över och hon har badat (Sahīh al-Bukhārī 1650). Kommer mensen först efter varven kan hon göra klart umran (al-Mughnī 3:356). Kan hon varken vänta i Mecka eller komma tillbaka finns det lättnader, och då bör hon fråga en lärd."
+    a: "Hon går in i ihrām som de andra och är kvar i det, men varven runt Kaba och det som följer efter dem får vänta tills blödningen är över och hon har badat. Kommer mensen först efter varven kan hon göra klart umran. Kan hon varken vänta i Mecka eller komma tillbaka finns det lättnader, och då bör hon fråga en lärd."
 sources:
   - name: "Koranen 2:196"
     url: "https://quran.com/2/196?translations=48"
@@ -68,6 +68,7 @@ sources:
     url: "https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf"
   - name: "1177 – Vaccination mot epidemisk hjärnhinneinflammation"
     url: "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-epidemisk-hjarnhinneinflammation/"
+  - name: "Ibn Qudāma, al-Mughnī 3:220"
 related:
   - "vad-ar-hajj"
   - "vad-ar-kaba"
@@ -82,9 +83,9 @@ essays:
 
 ## Vad gör man under umra?
 
-1. **Ihrām.** På vägen till Mecka finns bestämda platser där man går in i *ihrām*, ett tillstånd med särskilda regler. Man fattar avsikten att göra umra och säger: "Här är jag, o Gud, här är jag" (Sahīh al-Bukhārī 1549). Männen har då bytt om till två vita tygstycken, och kvinnorna har vanliga kläder. Så länge ihrām varar får man bland annat inte använda parfym, klippa hår eller naglar eller ha samlag.
-2. **Varven runt Kaba.** Man gör [tvagningen](/svar/tvagning-wudu/) som före bönen och går sju varv motsols runt [Kaba](/svar/vad-ar-kaba/). Efteråt ber man två böneenheter, helst bakom Abrahams plats, stenen som Abraham stod på när han byggde huset (Sahīh al-Bukhārī 3364).
-3. **Gången mellan Safa och Marwa.** Man börjar på Safa och går sträckan sju gånger, så att man slutar på Marwa. Här sprang Hagar fram och tillbaka och letade efter hjälp när hennes lille son Ismael törstade, enligt samma hadith. Då kom källan [Zamzam](/svar/vad-ar-zamzam/) fram. Muhammed gjorde varven, bönen och gången i den här ordningen (Sahīh al-Bukhārī 1793).
+1. **Ihrām.** På vägen till Mecka finns bestämda platser där man går in i *ihrām*, ett tillstånd med särskilda regler. Man fattar avsikten att göra umra och säger: "Här är jag, o Gud, här är jag".[^1] Männen har då bytt om till två vita tygstycken, och kvinnorna har vanliga kläder. Så länge ihrām varar får man bland annat inte använda parfym, klippa hår eller naglar eller ha samlag.
+2. **Varven runt Kaba.** Man gör [tvagningen](/svar/tvagning-wudu/) som före bönen och går sju varv motsols runt [Kaba](/svar/vad-ar-kaba/). Efteråt ber man två böneenheter, helst bakom Abrahams plats, stenen som Abraham stod på när han byggde huset.[^2]
+3. **Gången mellan Safa och Marwa.** Man börjar på Safa och går sträckan sju gånger, så att man slutar på Marwa. Här sprang Hagar fram och tillbaka och letade efter hjälp när hennes lille son Ismael törstade, enligt samma hadith. Då kom källan [Zamzam](/svar/vad-ar-zamzam/) fram. Muhammed gjorde varven, bönen och gången i den här ordningen.[^3]
 4. **Håret.** Männen rakar huvudet eller klipper sig, och kvinnorna klipper av en liten bit. Sedan är umran klar, och reglerna för ihrām gäller inte längre.
 
 ## Vad är skillnaden mellan umra och hajj?
@@ -110,17 +111,17 @@ Koranen nämner de båda vallfärderna tillsammans:
 > OCH FULLGÖR vallfärden, såväl den större som den mindre, till Guds ära […]
 > — Koranen 2:196
 
-Därför ansåg ash-Shāfiʿī att umra är en plikt (*al-Umm* 2:144). Hanbaliterna säger detsamma (*al-Mughnī* 3:218). Plikten gäller en gång i livet, för den som har möjlighet.
+Därför ansåg ash-Shāfiʿī att umra är en plikt.[^4] Hanbaliterna säger detsamma.[^5] Plikten gäller en gång i livet, för den som har möjlighet.
 
-Hanafiter och malikiter räknar umra som starkt rekommenderad men inte som en plikt (*al-Hidāya* 1:178, al-Qurtubī 2:368). Versen betyder enligt dem att man ska fullfölja den vallfärd man har påbörjat. De påpekar också att Muhammed bara nämnde hajj när han räknade upp islams fem pelare (*Bidāyat al-mujtahid* 2:87–88).
+Hanafiter och malikiter räknar umra som starkt rekommenderad men inte som en plikt.[^6] Versen betyder enligt dem att man ska fullfölja den vallfärd man har påbörjat. De påpekar också att Muhammed bara nämnde hajj när han räknade upp islams fem pelare.[^7]
 
-Själv gjorde Muhammed umra fyra gånger (Sahīh al-Bukhārī 1780). Den första räknas med fast han aldrig kom fram. År 628 stoppade meckaborna honom vid Hudaybiyya utanför staden. Han slaktade sina offerdjur där och fick göra umra året därpå i stället (Sahīh al-Bukhārī 4252).
+Själv gjorde Muhammed umra fyra gånger.[^8] Den första räknas med fast han aldrig kom fram. År 628 stoppade meckaborna honom vid Hudaybiyya utanför staden. Han slaktade sina offerdjur där och fick göra umra året därpå i stället.[^9]
 
 ## Varför gör så många umra i ramadan?
 
-En kvinna i Medina hade inte kunnat följa med Muhammed på hajj, för familjen hade bara två kameler. Hennes man och son hade tagit den ena, och den andra behövdes för att bära vatten. "När ramadan kommer, gör då umra, för en umra i den månaden motsvarar en hajj", sade Muhammed (Sahīh Muslim 1256).
+En kvinna i Medina hade inte kunnat följa med Muhammed på hajj, för familjen hade bara två kameler. Hennes man och son hade tagit den ena, och den andra behövdes för att bära vatten. "När ramadan kommer, gör då umra, för en umra i den månaden motsvarar en hajj", sade Muhammed.[^10]
 
-Orden gäller lönen hos Gud, förklarar an-Nawawī (d. 1277). Den som inte har gjort hajj är fortfarande skyldig att göra den (*al-Minhāj* 9:2). Också resten av året är lönen stor: "Från en umra till nästa sonas det som har skett däremellan" (Sahīh al-Bukhārī 1773). Löftet avser de mindre synderna. De stora förlåts genom ånger eller av Guds nåd (*al-Minhāj* 3:112).
+Orden gäller lönen hos Gud, förklarar an-Nawawī (d. 1277). Den som inte har gjort hajj är fortfarande skyldig att göra den.[^11] Också resten av året är lönen stor: "Från en umra till nästa sonas det som har skett däremellan".[^12] Löftet avser de mindre synderna. De stora förlåts genom ånger eller av Guds nåd.[^13]
 
 ## Hur reser man på umra från Sverige?
 
@@ -134,10 +135,29 @@ Den som flyger till Jidda går in i ihrām redan ombord, strax innan planet pass
 
 ## Kan man göra umra åt någon annan?
 
-Ja, och det kallas *umra badal*. En man berättade att hans far var för gammal för att klara hajj, umra eller ens resan. "Gör hajj och umra åt din far", svarade Muhammed (Sunan at-Tirmidhī 930).
+Ja, och det kallas *umra badal*. En man berättade att hans far var för gammal för att klara hajj, umra eller ens resan. "Gör hajj och umra åt din far", svarade Muhammed.[^14]
 
-Det går bara om den andre är död, eller så gammal eller sjuk att en resa aldrig mer blir möjlig, svarar IslamQA (fråga 65641). Om den andre lever och umran är frivillig är de lärda oense.
+Det går bara om den andre är död, eller så gammal eller sjuk att en resa aldrig mer blir möjlig, enligt en fatwa.[^15] Om den andre lever och umran är frivillig är de lärda oense.
 
-Enligt shafiiter och hanbaliter måste den som reser först ha gjort sin egen umra (*al-Majmūʿ* 7:84, *al-Mughnī* 3:235–236). De stöder sig på berättelsen om en man som gjorde hajj åt en släkting, Shubruma, innan han hade gjort sin egen. "Låt då den här gälla dig själv, och gör sedan hajj åt Shubruma", sade Muhammed (Sunan Ibn Mājah 2903). Andra lärda säger att det är bäst så men inget krav (*Bidāyat al-mujtahid* 2:85).
+Enligt shafiiter och hanbaliter måste den som reser först ha gjort sin egen umra.[^16] De stöder sig på berättelsen om en man som gjorde hajj åt en släkting, Shubruma, innan han hade gjort sin egen. "Låt då den här gälla dig själv, och gör sedan hajj åt Shubruma", sade Muhammed.[^17] Andra lärda säger att det är bäst så men inget krav.[^18]
 
 En umra räknas bara för en person, så åt båda föräldrarna måste man göra två. Det svarade den saudiske lärde Ibn ʿUthaymīn (d. 2001), och han tillade att det är bättre att be för sina föräldrar.
+
+[^1]: Sahīh al-Bukhārī 1549.
+[^2]: Sahīh al-Bukhārī 3364.
+[^3]: Sahīh al-Bukhārī 1793.
+[^4]: ash-Shāfiʿī, *al-Umm* 2:144.
+[^5]: Ibn Qudāma, *al-Mughnī* 3:218.
+[^6]: al-Marghīnānī, *al-Hidāya* 1:178; al-Qurtubī, *al-Jāmiʿ* 2:368.
+[^7]: Ibn Rushd, *Bidāyat al-mujtahid* 2:87–88.
+[^8]: Sahīh al-Bukhārī 1780.
+[^9]: Sahīh al-Bukhārī 4252.
+[^10]: Sahīh Muslim 1256.
+[^11]: an-Nawawī, *al-Minhāj* 9:2.
+[^12]: Sahīh al-Bukhārī 1773.
+[^13]: an-Nawawī, *al-Minhāj* 3:112.
+[^14]: Sunan at-Tirmidhī 930.
+[^15]: IslamQA, [fråga 65641](https://islamqa.info/en/answers/65641).
+[^16]: an-Nawawī, *al-Majmūʿ* 7:84; Ibn Qudāma, *al-Mughnī* 3:235–236.
+[^17]: Sunan Ibn Mājah 2903.
+[^18]: Ibn Rushd, *Bidāyat al-mujtahid* 2:85.
