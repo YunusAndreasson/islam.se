@@ -24,6 +24,12 @@ const EGNA = import.meta.glob<{ default: ImageMetadata }>("../assets/images/svar
 	eager: true,
 });
 
+/** The picture made for this answer alone, if it has one. The image sitemap lists only
+ *  these: a borrowed picture belongs to the page it was borrowed from. */
+export function egenSvarBild(id: string): ImageMetadata | undefined {
+	return EGNA[`../assets/images/svar/${id}.webp`]?.default;
+}
+
 async function essayBild(id: string, slug: string): Promise<SvarBild> {
 	const article = (await getArticles()).find((a) => a.slug === slug);
 	if (!article?.heroImage) {
@@ -45,7 +51,7 @@ export async function svarBild(id: string): Promise<SvarBild | null> {
 	const borrow = SVAR_BILD.get(id);
 	if (!borrow) return null;
 	if ("alt" in borrow) {
-		const own = EGNA[`../assets/images/svar/${id}.webp`]?.default;
+		const own = egenSvarBild(id);
 		if (!own) throw new Error(`The answer "${id}" has no picture in assets/images/svar/.`);
 		return { image: own, src: own, alt: borrow.alt };
 	}

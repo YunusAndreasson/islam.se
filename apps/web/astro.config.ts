@@ -715,6 +715,26 @@ const customRedirects: [string, string][] = [
 	["/svar/vad-betyder-alhamdulillah-inshallah-och-mashallah", "/svar/vad-betyder-alhamdulillah/"],
 	["/svar/vem-was-profeten-muhammed", "/svar/vem-var-profeten-muhammed/"],
 	["/svar/vad-betydelse-inshallah", "/svar/vad-betyder-inshallah/"],
+	// === Still 404 in Search Console's page-indexing report (2026-12-26) ===
+	// Addresses from the older WordPress and PHP sites that Google keeps coming back to.
+	// What each page held was read from its Wayback title; /hur-man-ber and
+	// /kvinnosyn/hedersmordstannade have no copy there and go by their names.
+	// Left as 404: /livsaskadning/religionen-i-historien, on religion as opium of the people,
+	// which no page here answers.
+	["/index.php", "/"],
+	["/islams-fem-pelare", "/svar/islams-fem-pelare/"],
+	["/halsa/halalslakt", "/svar/vad-ar-halalslakt/"],
+	["/andra-religioners-syn-pa-gud/islams-gudssyn", "/svar/islams-gudssyn/"],
+	["/moske", "/svar/vad-ar-en-moske/"],
+	[
+		"/en-grundlaggande-forklaring-av-koranens-forsta-kapitel-al-fatihah",
+		"/svar/vad-betyder-al-fatiha/",
+	],
+	["/terrorism", "/svar/vad-ar-jihad/"],
+	["/meningen-med-livet", "/svar/varfor-skapade-gud-manniskan/"],
+	["/allah-gud-namn-arabiska", "/svar/islams-gudssyn/"],
+	["/hur-man-ber", "/svar/sa-ber-man-steg-for-steg/"],
+	["/kvinnosyn/hedersmordstannade", "/svar/vad-sager-islam-om-hedersmord/"],
 ];
 
 // Astro hashes the scripts it compiles, but not an `is:inline` one — it never touches those.

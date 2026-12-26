@@ -121,6 +121,29 @@ const fast = ramadan ? fastRows(ramadan.startISO, ramadan.endISO ?? ramadan.star
 const fastSouth = fast[0];
 const fastNorth = fast.at(-1);
 
+// »eid 2027« and its relatives: 5 475 impressions and 17 clicks from 27 Nov to 24 Dec 2026,
+// landing here, where eid had only a row in each year and two answers at the foot. One row
+// per civil year, because that is the year people search for.
+const weekdayDate = (iso: string) =>
+	new Date(`${iso}T12:00:00Z`).toLocaleDateString("sv-SE", {
+		weekday: "long",
+		day: "numeric",
+		month: "long",
+		timeZone: "UTC",
+	});
+const eidOn = (name: string, year: string) =>
+	events.find((e) => e.name === name && e.startISO.startsWith(year))?.startISO;
+const eidYears = [
+	...new Set(events.filter((e) => e.name.startsWith("Eid al-")).map((e) => e.startISO.slice(0, 4))),
+]
+	.map((year) => ({ year, fitr: eidOn("Eid al-fitr", year), adha: eidOn("Eid al-adha", year) }))
+	// The table of observances ends in the middle of its last year; a year without its
+	// Eid al-adha is that cut, not a year without one.
+	.filter((y) => y.adha);
+const eidNext = eidYears[0];
+/** »tisdagen den 9 mars«, for running text. */
+const onTheDay = (iso: string) => weekdayDate(iso).replace(" ", "en den ");
+
 const pageTitle = ramadan
 	? `Ramadan ${ramadanYear} börjar ${gregorianShort(ramadan.startISO)} – fastans längd i din stad`
 	: "Det islamiska året";
@@ -198,6 +221,43 @@ const description =
 					{" "}<a href="/fordjupning/ramadan/">Fördjupningen om ramadan</a> går igenom hur den ordningen
 					kom till, och <a href="/bonetider/ramadan/">iftar och suhūr ort för ort</a> ger klockslagen
 					för fler orter än de fem här.
+				</p>
+			</TitledSection>
+		)}
+
+		{eidNext && (
+			<TitledSection class="md-fast" id="md-eid-head" title={`När är eid ${eidNext.year}?`}>
+				<p class="md-fast-answer">
+					{eidNext.fitr && (
+						<>Eid al-fitr väntas <strong>{onTheDay(eidNext.fitr)}</strong>, dagen efter ramadans sista fastedag.{" "}</>
+					)}
+					{eidNext.adha && (
+						<>Eid al-adha, offerhögtiden, väntas <strong>{onTheDay(eidNext.adha)}</strong>, under dagarna för vallfärden till Mecka.{" "}</>
+					)}
+					Båda börjar redan vid solnedgången kvällen före.
+				</p>
+				<table class="data-table md-fast-table md-eid-table">
+					<thead>
+						<tr>
+							<th scope="col">År</th>
+							<th scope="col">Eid al-fitr</th>
+							<th scope="col">Eid al-adha</th>
+						</tr>
+					</thead>
+					<tbody>
+						{eidYears.map((y) => (
+							<tr>
+								<th scope="row">{y.year}</th>
+								<td>{y.fitr ? weekdayDate(y.fitr) : "–"}</td>
+								<td>{y.adha ? weekdayDate(y.adha) : "–"}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+				<p class="md-fast-note">
+					Ingen av dagarna är helgdag i Sverige, så den som vill vara ledig får ansöka om det. Läs mer om
+					{" "}<a href="/svar/eid-al-fitr-och-eid-al-adha/">varför muslimer firar eid</a> och
+					{" "}<a href="/svar/hur-ber-man-eidbonen/">hur man ber eidbönen</a>.
 				</p>
 			</TitledSection>
 		)}
@@ -293,6 +353,12 @@ const description =
 		display: flex;
 		flex-direction: column;
 		gap: 0.05rem;
+	}
+
+	/* The eid table's row header is a lone year: nothing to stack, and as a flex box it
+	   falls short of a wrapped date and breaks the row's rule. */
+	.md-eid-table tbody th[scope="row"] {
+		display: table-cell;
 	}
 
 	/* At the narrowest supported viewport the three no-wrap columns were 39px wider
