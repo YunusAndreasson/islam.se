@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { Link, Text } from "mdast";
 import { describe, expect, it } from "vitest";
 import { remarkHeadlineLinks } from "../plugins/remark-headline-links";
 import { headlines, withHeadlineLinks } from "./headlines";
@@ -30,8 +31,8 @@ describe("headlines", () => {
 			`essän "[${cited}](/guden-som-gick-sonder/)"`,
 		);
 
-		const label = { type: "text", value: "Guden som gick sönder" };
-		const link = { type: "link", url: "/guden-som-gick-sonder/", children: [label] };
+		const label: Text = { type: "text", value: "Guden som gick sönder" };
+		const link: Link = { type: "link", url: "/guden-som-gick-sonder/", children: [label] };
 		remarkHeadlineLinks()({ type: "root", children: [link] });
 		expect(label.value).toBe(cited);
 	});

@@ -14,6 +14,7 @@
 // <head> by `inlineStylesheets: "always"` — a 456 kB document on the page that has to
 // rank for "moskéer i sverige". Keep every top-level maplibre import type-only.
 
+import type { FeatureCollection } from "geojson";
 import type * as maplibregl from "maplibre-gl";
 import type {
 	ExpressionSpecification,
@@ -314,12 +315,6 @@ async function mount(sig: AbortSignal) {
 
 	// Typed as what `setData` accepts; this was built `as const` and forced through
 	// with `as never`, which silenced checking on exactly the argument v6 could change.
-	// Read off maplibre's own signature: @types/geojson is only a transitive dep, so
-	// the global `GeoJSON` namespace is not reliably in scope.
-	type FeatureCollection = Extract<
-		Parameters<GeoJSONSource["setData"]>[0],
-		{ type: "FeatureCollection" }
-	>;
 	const fc = (
 		rows: readonly Pick<MosqueDatum, "id" | "name" | "lng" | "lat">[],
 	): FeatureCollection => ({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HastElement, HastNode } from "./hast";
+import type { HastChild, HastElement, HastNode } from "./hast";
 import { rehypeSidenotes } from "./rehype-sidenotes";
 
 /**
@@ -10,11 +10,11 @@ import { rehypeSidenotes } from "./rehype-sidenotes";
  * whole. Plain link text is never rewritten.
  */
 
-const text = (value: string): HastNode => ({ type: "text", value });
+const text = (value: string): HastChild => ({ type: "text", value });
 const el = (
 	tagName: string,
-	properties: Record<string, unknown>,
-	children: HastNode[],
+	properties: HastElement["properties"],
+	children: HastChild[],
 ): HastElement => ({
 	type: "element",
 	tagName,
@@ -24,7 +24,7 @@ const el = (
 
 const URL_ = "https://www.svt.se/kultur/tuffare-laleh-pa-nya-albumet";
 
-function essay(noteChildren: HastNode[]): HastElement {
+function essay(noteChildren: HastChild[]): HastElement {
 	return el("root", {}, [
 		el("p", {}, [
 			text("Sången har ett omdöme."),

@@ -2,7 +2,14 @@ import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import sharp from "sharp";
 import { imageKey } from "../lib/image-credits";
-import { type HastElement, type HastNode, isElement, isText } from "./hast";
+import {
+	childrenOf,
+	type HastChild,
+	type HastElement,
+	type HastNode,
+	isElement,
+	isText,
+} from "./hast";
 
 /**
  * rehype-photo-figure: a photograph on its own line becomes a <figure> with a caption.
@@ -82,13 +89,13 @@ async function fileDimensions(
  *  past the picture to find the sentence it was set beside. Eighteen of the 75 inline
  *  pictures are taller than wide. */
 function markUpright(figureNode: HastElement): void {
-	const classes = figureNode.properties?.className;
+	const classes = figureNode.properties.className;
 	figureNode.properties = {
 		...figureNode.properties,
 		className: [...(Array.isArray(classes) ? classes : []), "prose-figure--upright"],
 	};
 	const image = figureNode.children[0];
-	if (image && isElement(image) && image.properties?.sizes) {
+	if (image && isElement(image) && image.properties.sizes) {
 		image.properties = { ...image.properties, sizes: UPRIGHT_SIZES };
 	}
 }
@@ -151,14 +158,19 @@ function loneImage(paragraph: HastElement): HastElement | null {
 }
 
 function figure(image: HastElement): HastElement {
-	const title = String(image.properties?.title ?? "").trim();
-	if (image.properties) delete image.properties.title;
+	const title = String(image.properties.title ?? "").trim();
+	delete image.properties.title;
 	// Only a file under src/assets/images/ is one Astro resizes. On any other image
 	// `widths` would come out as a stray HTML attribute and no srcset at all.
-	if (imageKey(String(image.properties?.src ?? ""))) {
-		image.properties = { ...image.properties, widths: FIGURE_WIDTHS, sizes: FIGURE_SIZES };
+	if (imageKey(String(image.properties.src ?? ""))) {
+		// Astro's own `widths` is a list; hast knows only an HTML attribute of that name.
+		const sizing: Record<string, string | number[]> = {
+			widths: FIGURE_WIDTHS,
+			sizes: FIGURE_SIZES,
+		};
+		image.properties = { ...image.properties, ...sizing };
 	}
-	const children: HastNode[] = [image];
+	const children: HastChild[] = [image];
 	if (title) {
 		children.push({
 			type: "element",
@@ -176,15 +188,15 @@ function figure(image: HastElement): HastElement {
 }
 
 function walk(node: HastNode, figures: HastElement[]): void {
-	if (!("children" in node && Array.isArray(node.children))) return;
-	for (let i = 0; i < node.children.length; i++) {
-		const child = node.children[i];
+	const children = childrenOf(node);
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
 		if (!child) continue;
 		if (isElement(child) && child.tagName === "p") {
 			const image = loneImage(child);
 			if (image) {
 				const lifted = figure(image);
-				node.children[i] = lifted;
+				children[i] = lifted;
 				figures.push(lifted);
 				continue;
 			}
@@ -202,7 +214,7 @@ export function rehypePhotoFigure(options: PhotoFigureOptions = {}) {
 		for (const figureNode of figures) {
 			const image = figureNode.children[0];
 			if (!(image && isElement(image))) continue;
-			const phone = phoneSrc(String(image.properties?.src ?? ""));
+			const phone = phoneSrc(String(image.properties.src ?? ""));
 			if (phone && hasPhoneDrawing(phone, file?.path))
 				addPhoneDrawing(figureNode, image, phone, file);
 		}
@@ -212,7 +224,7 @@ export function rehypePhotoFigure(options: PhotoFigureOptions = {}) {
 			figures.map(async (figureNode) => {
 				const image = figureNode.children[0];
 				if (!(image && isElement(image))) return;
-				const size = await dimensions(String(image.properties?.src ?? ""), file?.path);
+				const size = await dimensions(String(image.properties.src ?? ""), file?.path);
 				if (size && size.height > size.width) markUpright(figureNode);
 			}),
 		).then(() => undefined);

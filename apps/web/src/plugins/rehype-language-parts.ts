@@ -1,4 +1,4 @@
-import type { HastElement, HastNode, HastText } from "./hast";
+import type { HastChild, HastElement, HastNode, HastText } from "./hast";
 import { childrenOf, isElement, isText } from "./hast";
 
 /** Arabic letters, without the two honorifics (rehype-honorific labels those). */
@@ -18,8 +18,8 @@ function arabicSpan(value: string): HastElement {
 	};
 }
 
-function split(node: HastText): HastNode[] | null {
-	const parts: HastNode[] = [];
+function split(node: HastText): HastChild[] | null {
+	const parts: HastChild[] = [];
 	let last = 0;
 	for (const match of node.value.matchAll(RUN)) {
 		if (match.index > last)
@@ -43,7 +43,7 @@ function walk(node: HastNode): void {
 				children.splice(i, 1, ...parts);
 				i += parts.length - 1;
 			}
-		} else if (!(isElement(child) && (SKIP_TAGS.has(child.tagName) || child.properties?.lang))) {
+		} else if (!(isElement(child) && (SKIP_TAGS.has(child.tagName) || child.properties.lang))) {
 			walk(child);
 		}
 	}

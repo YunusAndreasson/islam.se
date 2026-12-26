@@ -31,7 +31,7 @@ const textOf = (node: HastNode): string =>
 
 function isFootnotesSection(node: HastNode): node is HastElement {
 	if (!isElement(node) || node.tagName !== "section") return false;
-	const { dataFootnotes, className } = node.properties ?? {};
+	const { dataFootnotes, className } = node.properties;
 	return (
 		dataFootnotes !== undefined || (Array.isArray(className) && className.includes("footnotes"))
 	);
@@ -45,7 +45,7 @@ function citingNotes(section: HastElement): Map<string, VerseCitation> {
 			for (const child of childrenOf(node)) walk(child);
 			return;
 		}
-		const id = node.properties?.id;
+		const id = node.properties.id;
 		if (typeof id !== "string" || !id.includes("fn-")) return;
 		const cited = verseInNote(textOf(node).trim());
 		if (cited) notes.set(id, cited);
@@ -79,7 +79,7 @@ function versesInBlock(block: HastNode, notes: Map<string, VerseCitation>): Vers
 			return;
 		}
 		const el = isElement(node) ? node : null;
-		if (el?.tagName === "a" && el.properties?.dataFootnoteRef !== undefined) {
+		if (el?.tagName === "a" && el.properties.dataFootnoteRef !== undefined) {
 			const { href } = el.properties;
 			const cited = notes.get(typeof href === "string" ? href.replace(/^#/, "") : "");
 			if (cited && !out.has(cited.ayahKey) && (inQuote || QUOTE_MARK.test(span))) {
@@ -131,7 +131,7 @@ const missing = new Set<string>();
 
 export function rehypeQuranVerse() {
 	return (tree: HastNode): void => {
-		if (!("children" in tree && tree.children)) return;
+		if (!("children" in tree)) return;
 		const quoted = quotedVerses(tree);
 		tree.children = tree.children.flatMap((block) => [
 			block,

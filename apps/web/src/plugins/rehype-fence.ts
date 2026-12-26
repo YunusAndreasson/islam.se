@@ -1,3 +1,5 @@
+import { childrenOf, type HastElement, type HastNode, isElement, isText } from "./hast";
+
 /**
  * The shared machinery behind rehype-chart and rehype-table.
  *
@@ -19,14 +21,6 @@
  * `rm -f apps/web/.astro/data-store.json` or you will verify stale HTML.
  */
 
-export interface HastNode {
-	type: string;
-	tagName?: string;
-	value?: string;
-	properties?: Record<string, unknown>;
-	children?: HastNode[];
-}
-
 interface VFileLike {
 	path?: string;
 }
@@ -37,13 +31,13 @@ export interface FencePluginOptions<Spec> {
 	/** Throws on a malformed spec. The error should carry a `.line`. */
 	parse: (source: string) => Spec;
 	/** Builds the replacement node. */
-	build: (spec: Spec) => unknown;
+	build: (spec: Spec) => HastElement;
 	/** Recognises this parser's own error type, so the line number reaches the build log. */
 	isSpecError: (error: unknown) => error is Error & { line: number };
 }
 
-function classNames(node: HastNode): string[] {
-	const raw = node.properties?.className;
+function classNames(node: HastElement): string[] {
+	const raw: unknown = node.properties.className;
 	if (Array.isArray(raw)) return raw.map(String);
 	if (typeof raw === "string") return raw.split(/\s+/);
 	return [];
@@ -51,14 +45,13 @@ function classNames(node: HastNode): string[] {
 
 /** The fence body. Collected recursively so a stray wrapper cannot swallow the spec. */
 function textOf(node: HastNode): string {
-	if (node.type === "text") return node.value ?? "";
-	return (node.children ?? []).map(textOf).join("");
+	return isText(node) ? node.value : childrenOf(node).map(textOf).join("");
 }
 
 /** `<pre><code class="language-{lang}">` — and nothing else. */
 function fenceSource(node: HastNode, lang: string): string | null {
-	if (node.tagName !== "pre") return null;
-	const code = (node.children ?? []).find((c) => c.tagName === "code");
+	if (!(isElement(node) && node.tagName === "pre")) return null;
+	const code = node.children.filter(isElement).find((c) => c.tagName === "code");
 	if (!code) return null;
 	if (!classNames(code).includes(`language-${lang}`)) return null;
 	return textOf(code);
@@ -89,16 +82,14 @@ function parseOrExplain<Spec>(
 }
 
 function walk<Spec>(node: HastNode, options: FencePluginOptions<Spec>, path?: string): void {
-	const children = node.children;
-	if (!Array.isArray(children)) return;
-
+	const children = childrenOf(node);
 	for (let i = 0; i < children.length; i++) {
 		const child = children[i];
 		if (!child) continue;
 
 		const source = fenceSource(child, options.lang);
 		if (source !== null) {
-			children[i] = options.build(parseOrExplain(source, options, path)) as HastNode;
+			children[i] = options.build(parseOrExplain(source, options, path));
 			continue;
 		}
 

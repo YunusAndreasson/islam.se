@@ -33,7 +33,6 @@ import { unified } from "unified";
 import { type Segment, wordLengths } from "../src/lib/arabic";
 import { parseVerseKey } from "../src/lib/verse-citation";
 import type { RecitedVerse } from "../src/lib/verse-player";
-import type { HastNode } from "../src/plugins/hast";
 import { quotedVerses } from "../src/plugins/rehype-quran-verse";
 import { cleanTiming, FRAME_MS, setOnClip, voiceStarts } from "./lib/word-timing";
 
@@ -64,7 +63,7 @@ async function quotedKeys(): Promise<string[]> {
 	for (const path of (await Promise.all(texts.map((dir) => filesIn(dir, ".md")))).flat()) {
 		const body = (await readFile(path, "utf8")).replace(/^---\n[\s\S]*?\n---\n/, "");
 		const tree = await markdown.run(markdown.parse(body));
-		for (const { ayahKey } of quotedVerses(tree as HastNode)) keys.add(ayahKey);
+		for (const { ayahKey } of quotedVerses(tree)) keys.add(ayahKey);
 	}
 	for (const path of await filesIn(join(web, "src/pages"), ".astro")) {
 		const page = await readFile(path, "utf8");

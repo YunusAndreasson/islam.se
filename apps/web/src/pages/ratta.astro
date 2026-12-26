@@ -128,11 +128,8 @@ const description =
 	// protocol-relative URL, not a path on this site.
 	const isSitePath = (value: string) => value.startsWith("/") && !value.startsWith("//");
 
-	interface TurnstileGlobal {
-		render(el: Element, opts: { sitekey?: string; language?: string }): string;
-		getResponse(widgetId?: string): string | undefined;
-		reset(widgetId?: string): void;
-	}
+	/** Cloudflare's widget, once its own script has loaded. */
+	const turnstileApi = () => (window as { turnstile?: Turnstile.Turnstile }).turnstile;
 
 	function setup() {
 		const form = document.getElementById("ratta-form") as HTMLFormElement | null;
@@ -152,12 +149,12 @@ const description =
 
 		let widgetId: string | undefined;
 		const renderWidget = () => {
-			const turnstile = (window as { turnstile?: TurnstileGlobal }).turnstile;
+			const turnstile = turnstileApi();
 			if (!turnstile || !widget || widget.dataset.rendered === "true") return;
 			const sitekey = widget.dataset.sitekey;
 			if (!sitekey) return;
 			widget.dataset.rendered = "true";
-			widgetId = turnstile.render(widget, { sitekey, language: "sv" });
+			widgetId = turnstile.render(widget, { sitekey, language: "sv" }) ?? undefined;
 		};
 		renderWidget();
 		// The widget's script loads async and may still be in flight: on a cold visit this
@@ -186,7 +183,7 @@ const description =
 
 		form.addEventListener("submit", async (event) => {
 			event.preventDefault();
-			const turnstile = (window as { turnstile?: TurnstileGlobal }).turnstile;
+			const turnstile = turnstileApi();
 			const token = turnstile?.getResponse(widgetId) ?? "";
 
 			const data = new FormData(form);

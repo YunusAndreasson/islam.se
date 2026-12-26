@@ -1,4 +1,11 @@
-import { childrenOf, type HastElement, type HastNode, isElement, isText } from "./hast";
+import {
+	childrenOf,
+	type HastChild,
+	type HastElement,
+	type HastNode,
+	isElement,
+	isText,
+} from "./hast";
 
 /**
  * rehype-sidenotes: project each footnote into the margin beside the line that cites it.
@@ -71,17 +78,17 @@ const NOTE_PATHS = ["/data/articles/", "/data/fordjupning/", "/data/svar/"];
 const FN_ID = /^user-content-fn-(.+)$/;
 
 function hasProp(node: HastElement, key: string): boolean {
-	return node.properties !== undefined && key in node.properties;
+	return key in node.properties;
 }
 
 /** Deep clone, dropping the ↩ backref (it points at a marker, and in the margin the
  *  note is already beside it) and every `id` (the originals stay in the document, so
  *  copying ids would duplicate them). */
-function cloneNote(node: HastNode): HastNode | null {
-	if (!isElement(node)) return structuredClone(node) as HastNode;
+function cloneNote(node: HastChild): HastChild | null {
+	if (!isElement(node)) return structuredClone(node);
 	if (hasProp(node, "dataFootnoteBackref")) return null;
-	const { id: _drop, ...properties } = node.properties ?? {};
-	const children = node.children.map(cloneNote).filter((c): c is HastNode => c !== null);
+	const { id: _drop, ...properties } = node.properties;
+	const children = node.children.map(cloneNote).filter((c) => c !== null);
 	if (node.tagName === "a") showHost(children, properties.href);
 	return {
 		type: "element",
@@ -95,7 +102,7 @@ function cloneNote(node: HastNode): HastNode | null {
  *  in the margin: »svt.se«, not four lines of path at 38 characters a line, which stood
  *  beside the prose like a block of code (2026-10-16). The href is untouched, and the
  *  notes at the foot of the page keep the whole address. */
-function showHost(children: HastNode[], href: unknown): void {
+function showHost(children: HastChild[], href: unknown): void {
 	const first = children[0];
 	if (typeof href !== "string" || !first || !isText(first) || first.value.trim() !== href) return;
 	try {
@@ -106,8 +113,8 @@ function showHost(children: HastNode[], href: unknown): void {
 }
 
 /** The note body, unwrapped from its <li> and its single <p>. */
-function noteContent(li: HastElement): HastNode[] {
-	const cloned = li.children.map(cloneNote).filter((c): c is HastNode => c !== null);
+function noteContent(li: HastElement): HastChild[] {
+	const cloned = li.children.map(cloneNote).filter((c) => c !== null);
 	const elements = cloned.filter(isElement);
 	// The overwhelmingly common shape is one <p>; lift it so the span carries inline
 	// content and the float behaves as a single block. A multi-paragraph note keeps
@@ -117,7 +124,7 @@ function noteContent(li: HastElement): HastNode[] {
 	return cloned;
 }
 
-function sidenote(id: string, content: HastNode[]): HastElement {
+function sidenote(id: string, content: HastChild[]): HastElement {
 	return {
 		type: "element",
 		tagName: "span",
@@ -135,11 +142,11 @@ function sidenote(id: string, content: HastNode[]): HastElement {
 }
 
 /** slug → note body, read from the trailing <section data-footnotes>. */
-function indexNotes(tree: HastNode): Map<string, HastNode[]> {
-	const notes = new Map<string, HastNode[]>();
+function indexNotes(tree: HastNode): Map<string, HastChild[]> {
+	const notes = new Map<string, HastChild[]>();
 	const visit = (node: HastNode): void => {
 		if (isElement(node) && node.tagName === "li") {
-			const id = typeof node.properties?.id === "string" ? node.properties.id : "";
+			const id = typeof node.properties.id === "string" ? node.properties.id : "";
 			const m = FN_ID.exec(id);
 			const noteId = m?.[1];
 			if (noteId) notes.set(noteId, noteContent(node));
@@ -162,7 +169,7 @@ function indexNotes(tree: HastNode): Map<string, HastNode[]> {
  *  stood with no heading at all (2026-10-16). The site's word is »Noter«. */
 function relabelNotes(tree: HastNode): void {
 	const visit = (node: HastNode): void => {
-		if (isElement(node) && node.properties?.id === "footnote-label") {
+		if (isElement(node) && node.properties.id === "footnote-label") {
 			node.children = [{ type: "text", value: "Noter" }];
 			return;
 		}
@@ -176,7 +183,7 @@ function refIdOf(sup: HastElement): string | null {
 	for (const child of sup.children) {
 		if (!isElement(child) || child.tagName !== "a") continue;
 		if (!hasProp(child, "dataFootnoteRef")) continue;
-		const href = typeof child.properties?.href === "string" ? child.properties.href : "";
+		const href = typeof child.properties.href === "string" ? child.properties.href : "";
 		const m = FN_ID.exec(href.replace(/^#/, ""));
 		const noteId = m?.[1];
 		if (noteId) return noteId;

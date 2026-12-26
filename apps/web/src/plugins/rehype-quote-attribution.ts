@@ -82,7 +82,7 @@ function markWholeParagraph(paras: HastElement[], last: HastElement): boolean {
 	if (paras.length <= 1 || last.children.length !== 1) return false;
 	const only = last.children[0];
 	if (!(only && isText(only) && WHOLE_ATTRIBUTION.test(only.value.trim()))) return false;
-	last.properties = { ...(last.properties ?? {}), className: ["q-attr-p"] };
+	last.properties = { ...last.properties, className: ["q-attr-p"] };
 	return true;
 }
 
@@ -154,7 +154,7 @@ function markSpanningMarkup(last: HastElement): boolean {
 
 /** Split the closing attribution out of a blockquote's last paragraph. */
 function markAttribution(block: HastElement): void {
-	const paras = childrenOf(block).filter((c) => isElement(c) && c.tagName === "p") as HastElement[];
+	const paras = block.children.filter(isElement).filter((c) => c.tagName === "p");
 	const last = paras.at(-1);
 	if (!last) return;
 	// Idempotent — the pipeline may run twice in dev.

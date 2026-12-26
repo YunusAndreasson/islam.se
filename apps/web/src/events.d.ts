@@ -1,3 +1,5 @@
+/// <reference types="cloudflare-turnstile" />
+
 // The site's own DOM events that carry a payload, by name, so a listener gets `e.detail`
 // typed instead of casting the event it was handed.
 interface DocumentEventMap {

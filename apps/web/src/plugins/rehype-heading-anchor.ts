@@ -1,4 +1,4 @@
-import { type HastElement, type HastNode, type HastText, isElement } from "./hast";
+import { childrenOf, type HastElement, type HastNode, isElement, isText } from "./hast";
 
 /**
  * rehype-heading-anchor: gives every section heading a permalink the reader can see.
@@ -32,24 +32,22 @@ const LEVELS = new Set(["h2", "h3"]);
 const SKIP_IDS = new Set(["footnote-label"]);
 
 function textOf(node: HastNode): string {
-	if (node.type === "text") return (node as HastText).value;
-	const kids = (node as { children?: HastNode[] }).children;
-	return kids ? kids.map(textOf).join("") : "";
+	return isText(node) ? node.value : childrenOf(node).map(textOf).join("");
 }
 
 function hasAnchor(heading: HastElement): boolean {
 	return heading.children.some(
 		(c) =>
 			isElement(c) &&
-			Array.isArray(c.properties?.className) &&
+			Array.isArray(c.properties.className) &&
 			c.properties.className.includes("heading-anchor"),
 	);
 }
 
 /** The permalink for one heading, or nothing if it is not a heading that takes one. */
-function anchorFor(node: HastNode): HastElement | null {
-	if (!(isElement(node) && LEVELS.has(node.tagName))) return null;
-	const id = node.properties?.id;
+function anchorFor(node: HastElement): HastElement | null {
+	if (!LEVELS.has(node.tagName)) return null;
+	const id = node.properties.id;
 	if (typeof id !== "string" || !id || SKIP_IDS.has(id)) return null;
 	if (hasAnchor(node)) return null;
 	const label = textOf(node).trim();
@@ -69,11 +67,9 @@ function anchorFor(node: HastNode): HastElement | null {
 export function rehypeHeadingAnchor() {
 	return (tree: HastNode): void => {
 		const walk = (node: HastNode): void => {
-			const children = (node as { children?: HastNode[] }).children;
-			if (!children) return;
-			for (const child of children) {
-				const anchor = anchorFor(child);
-				if (anchor) (child as HastElement).children.push(anchor);
+			for (const child of childrenOf(node)) {
+				const anchor = isElement(child) ? anchorFor(child) : null;
+				if (anchor && isElement(child)) child.children.push(anchor);
 				walk(child);
 			}
 		};

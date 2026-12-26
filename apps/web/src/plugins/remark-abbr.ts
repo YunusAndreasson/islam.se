@@ -1,3 +1,5 @@
+import type { Html, Nodes, Parents, PhrasingContent, Text } from "mdast";
+
 /**
  * remark-abbr: wraps sequences of 2+ uppercase letters (including Swedish Å/Ä/Ö)
  * in <abbr> tags so the CSS `abbr { font-variant-caps: all-small-caps }` rule
@@ -7,22 +9,16 @@
  * Handles Swedish possessive suffix: "FN:s" → <abbr>FN:s</abbr>
  */
 
-interface MdastNode {
-	type: string;
-	value?: string;
-	children?: MdastNode[];
-}
-
 // Matches 2+ consecutive uppercase letters, optionally followed by :suffix (FN:s, MSB:s)
 const ACRONYM_RE =
 	/(?<![A-Za-z\u00C0-\u024F])([A-Z\u00C5\u00C4\u00D6]{2,}(?::[a-z\u00E5\u00E4\u00F6]+)?)(?![A-Za-z\u00C0-\u024F])/g;
 
-function splitAcronyms(text: string): { type: string; value: string }[] | null {
+function splitAcronyms(text: string): (Text | Html)[] | null {
 	ACRONYM_RE.lastIndex = 0;
 	if (!ACRONYM_RE.test(text)) return null;
 	ACRONYM_RE.lastIndex = 0;
 
-	const nodes: { type: string; value: string }[] = [];
+	const nodes: (Text | Html)[] = [];
 	let last = 0;
 	let m: RegExpExecArray | null = ACRONYM_RE.exec(text);
 
@@ -49,23 +45,17 @@ function splitAcronyms(text: string): { type: string; value: string }[] | null {
 }
 
 // Minimal AST walker — no external deps needed
-function walk(node: MdastNode, index: number | null, parent: MdastNode | null): void {
-	if (
-		node.type === "text" &&
-		index !== null &&
-		parent &&
-		parent.type !== "heading" &&
-		parent.type !== "code" &&
-		parent.type !== "inlineCode"
-	) {
-		const replacement = node.value ? splitAcronyms(node.value) : null;
-		if (replacement && parent.children) {
-			parent.children.splice(index, 1, ...replacement);
+function walk(node: Nodes, index: number | null, parent: Parents | null): void {
+	if (node.type === "text" && index !== null && parent && parent.type !== "heading") {
+		const replacement = splitAcronyms(node.value);
+		if (replacement) {
+			// Whatever holds a text node holds phrasing.
+			(parent.children as PhrasingContent[]).splice(index, 1, ...replacement);
 			return; // html nodes have no children; no need to recurse
 		}
 	}
 
-	if (Array.isArray(node.children)) {
+	if ("children" in node) {
 		for (let i = 0; i < node.children.length; i++) {
 			const before = node.children.length;
 			const child = node.children[i];
@@ -77,5 +67,5 @@ function walk(node: MdastNode, index: number | null, parent: MdastNode | null): 
 }
 
 export function remarkAbbr() {
-	return (tree: MdastNode) => walk(tree, null, null);
+	return (tree: Nodes) => walk(tree, null, null);
 }
