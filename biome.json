@@ -36,7 +36,12 @@
 			}
 		}
 	},
+	"css": { "parser": { "tailwindDirectives": true } },
 	"overrides": [
+		{
+			"includes": ["apps/redaktion/src/components/ui/**", "apps/redaktion/src/hooks/**"],
+			"linter": { "enabled": false }
+		},
 		{
 			"includes": ["apps/web/src/**"],
 			"linter": {
@@ -73,6 +78,7 @@
 			"!**/data",
 			"!**/output",
 			"!**/.astro",
+			"!**/routeTree.gen.ts",
 			"!**/*.astro",
 			"!**/.wrangler",
 			"!**/.cloudflare",

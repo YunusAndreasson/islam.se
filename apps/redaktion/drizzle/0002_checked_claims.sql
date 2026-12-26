@@ -1,0 +1,1 @@
+ALTER TABLE `patches` ADD `checked` text DEFAULT '' NOT NULL;

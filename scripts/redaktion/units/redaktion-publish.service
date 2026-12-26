@@ -1,0 +1,8 @@
+[Unit]
+Description=Redaktionen: put approved essays on islam.se
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /opt/redaktion/app/scripts/redaktion/publish.py
+# It waits for a site build that may already be running, and then for its own.
+TimeoutStartSec=5400

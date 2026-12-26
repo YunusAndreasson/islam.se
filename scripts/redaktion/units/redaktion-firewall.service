@@ -1,0 +1,14 @@
+[Unit]
+Description=Redaktionen: port 443 is open to the home address and closed to everyone else
+Before=redaktion-web.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Its own table. Docker's tables and the rest of the box are not touched.
+ExecStart=/usr/sbin/nft -f /etc/redaktion/firewall.nft
+ExecReload=/usr/sbin/nft -f /etc/redaktion/firewall.nft
+ExecStop=/usr/sbin/nft delete table inet redaktion
+
+[Install]
+WantedBy=multi-user.target

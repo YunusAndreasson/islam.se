@@ -1,0 +1,6 @@
+[Unit]
+Description=Redaktionen: nightly copy of the database
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/redaktion/app/scripts/redaktion/backup.sh

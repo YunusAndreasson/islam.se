@@ -19,6 +19,16 @@
 		"apps/mcp-articles": {
 			"project": ["src/**/*.ts", "scripts/**/*.ts"]
 		},
+		"apps/redaktion": {
+			"entry": ["src/{router,start}.{ts,tsx}!", "src/routes/**/*.{ts,tsx}!"],
+			"project": ["src/**/*.{ts,tsx}"],
+			"ignoreDependencies": [
+				"@fontsource-variable/schibsted-grotesk",
+				"tailwindcss",
+				"tw-animate-css"
+			],
+			"ignoreBinaries": ["codex"]
+		},
 		"apps/web": {
 			"entry": ["functions/api/{rattelse,moske-rattelse}.js!", "scripts/*.{ts,mjs}"],
 			"project": [
@@ -32,5 +42,6 @@
 		}
 	},
 	"ignore": [".markdownlint-rules/**", "data/install-*.cjs"],
+	"ignoreIssues": { "apps/redaktion/src/components/ui/**": ["exports", "types"] },
 	"ignoreBinaries": ["expo"]
 }
