@@ -534,3 +534,40 @@ describe("an error the CLI reports with exit code 1", () => {
 		expect((await runner.runWithStreaming(ask)).error).toBe(said);
 	});
 });
+
+describe("the live preview of a streamed run", () => {
+	const quote = `"${"Tålamodet är ljuset i mörkret. ".repeat(2).trim()}"`;
+	const passage = `Ur boken: ${quote}`;
+	const preview = async (content: unknown): Promise<string[]> => {
+		const dir = mkdtempSync(join(tmpdir(), "fake-claude-"));
+		const path = process.env.PATH;
+		try {
+			const event = { type: "user", message: { content: [{ type: "tool_result", content }] } };
+			const done = { type: "result", result: "Klart" };
+			writeFileSync(join(dir, "events"), `${JSON.stringify(event)}\n${JSON.stringify(done)}\n`);
+			const script = `#!/bin/sh\ncat >/dev/null\ncat "${join(dir, "events")}"\n`;
+			writeFileSync(join(dir, "claude"), script, { mode: 0o755 });
+			process.env.PATH = `${dir}:${path}`;
+			const seen: string[] = [];
+			const ask: ClaudeRunOptions = { prompt: "Hej", model: getModelId("opus"), timeout: 10_000 };
+			const run = await new ClaudeRunner().runWithStreaming(ask, (chunk) => {
+				seen.push(chunk.content);
+			});
+			expect(run.output).toBe("Klart");
+			return seen;
+		} finally {
+			process.env.PATH = path;
+			rmSync(dir, { recursive: true, force: true });
+		}
+	};
+
+	it("shows a tool result, whether it comes as text or as a list of blocks", async () => {
+		expect(await preview(passage)).toEqual([quote]);
+		expect(await preview([{ type: "text", text: passage }])).toEqual([quote]);
+	});
+
+	it("keeps a result of many blocks out of the answer itself", async () => {
+		const blocks = Array.from({ length: 60 }, () => ({ type: "text", text: "kort" }));
+		expect(await preview(blocks)).toHaveLength(1);
+	});
+});

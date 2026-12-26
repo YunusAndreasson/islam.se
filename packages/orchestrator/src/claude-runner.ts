@@ -11,6 +11,14 @@ interface ClaudeStreamChunk {
 	content: string;
 }
 
+/** What a tool handed back: plain text, or a list of blocks (every MCP tool sends a list). */
+type ToolResultContent = string | Array<{ type: string; text?: string }>;
+
+function toolResultText(content: ToolResultContent): string {
+	if (typeof content === "string") return content;
+	return content.map((block) => block.text ?? "").join("\n");
+}
+
 export interface ClaudeRunOptions {
 	/** Path to prompt file or prompt content */
 	prompt: string;
@@ -573,11 +581,13 @@ export class ClaudeRunner extends EventEmitter {
 
 		// Handle tool results - this is where the good content is!
 		if (event.type === "user" && event.message) {
-			const message = event.message as { content?: Array<{ type: string; content?: string }> };
+			const message = event.message as {
+				content?: Array<{ type: string; content?: ToolResultContent }>;
+			};
 			if (message.content) {
 				for (const block of message.content) {
 					if (block.type === "tool_result" && block.content) {
-						const snippets = this.extractToolResultSnippets(block.content);
+						const snippets = this.extractToolResultSnippets(toolResultText(block.content));
 						for (const snippet of snippets) {
 							onChunk({ type: "tool_result", content: snippet });
 						}
