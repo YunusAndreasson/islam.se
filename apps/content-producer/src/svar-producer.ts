@@ -130,8 +130,10 @@ export function asExample(manuscript: string): string {
 export class SvarProducer {
 	private readonly runner = new ClaudeRunner();
 	private readonly svarDir: string;
+	private readonly opts: SvarProducerOptions;
 
-	constructor(private readonly opts: SvarProducerOptions) {
+	constructor(opts: SvarProducerOptions) {
+		this.opts = opts;
 		this.svarDir = join(opts.repoRoot, "data", "svar");
 	}
 

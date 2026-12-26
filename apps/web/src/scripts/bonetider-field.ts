@@ -199,7 +199,7 @@ function mountOne(el: HTMLElement): void {
 		inst.visible = false;
 		inst.startRenderer = () => {
 			delete inst.startRenderer;
-			whenIdle(() => loadRenderer(inst, canvas, variant));
+			whenIdle(() => void loadRenderer(inst, canvas, variant));
 		};
 		visObserver.observe(canvas);
 		const toggle = el.querySelector<HTMLButtonElement>(".bf-map-toggle");
@@ -287,10 +287,11 @@ async function loadRenderer(
 		// The lakes, rivers and names come after the first paint: the coarse outline is
 		// already a whole map, and the detail is a 64 kB chunk every city page shares.
 		requestAnimationFrame(() =>
-			whenIdle(async () => {
+			whenIdle(() => {
 				if (!inst.el.isConnected) return;
-				if ((await loadPageDetail()) && inst.el.isConnected && inst.visible)
-					paint(inst, new Date());
+				void loadPageDetail().then((loaded) => {
+					if (loaded && inst.el.isConnected && inst.visible) paint(inst, new Date());
+				});
 			}),
 		);
 	} catch {
@@ -425,7 +426,7 @@ function writeReadout(inst: Instance, now: Date, st: PrayerState, location: Fiel
 	}
 	inst.renderedNextKey = st.nextKey;
 	const weather = inst.el.querySelector<HTMLElement>("[data-prayer-weather]");
-	if (weather) updateWeather(weather, st, location);
+	if (weather) void updateWeather(weather, st, location);
 }
 
 async function updateWeather(panel: HTMLElement, st: PrayerState, location: FieldLocation) {

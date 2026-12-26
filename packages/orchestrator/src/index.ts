@@ -2871,7 +2871,7 @@ ${JSON.stringify(opts.independent.findings)}
 			const surah = Number(parsed[1]);
 			const from = Number(parsed[2]);
 			const to = parsed[3] ? Number(parsed[3]) : from;
-			let bernstrom: string | null = null;
+			let bernstrom: string | null;
 			try {
 				bernstrom = getBernstromRange(surah, from, to);
 			} catch {
@@ -2883,7 +2883,7 @@ ${JSON.stringify(opts.independent.findings)}
 	}
 
 	private verseKeyFromName(surah: string, ayah: string): string | undefined {
-		let number: number | null = null;
+		let number: number | null;
 		try {
 			number = resolveSurahNumber(surah);
 		} catch {

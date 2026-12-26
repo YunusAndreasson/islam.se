@@ -6,7 +6,7 @@ import {
 	figureNumbers,
 	numbersInText,
 	parseSwedishNumber,
-} from "./figure-guard";
+} from "./figure-guard.js";
 
 const PROSE = `## Muslimer i Sverige
 

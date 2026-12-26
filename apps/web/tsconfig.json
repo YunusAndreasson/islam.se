@@ -14,7 +14,9 @@
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"allowUnreachableCode": false,
-		"allowUnusedLabels": false
+		"allowUnusedLabels": false,
+		// A mistyped `import "./x"` binds nothing, so without this it is not an error.
+		"noUncheckedSideEffectImports": true
 	},
 	// Generated build variants contain bundled vendor JavaScript, not source to check.
 	"exclude": ["dist", "dist-*", "node_modules"]

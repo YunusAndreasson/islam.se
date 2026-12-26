@@ -19,7 +19,7 @@ const el = (tagName: string, ...children: Node[]): Node => ({ type: "element", t
 const root = (...children: Node[]): Node => ({ type: "root", children });
 
 const run = (tree: Node): Node => {
-	rehypePhotoFigure()(tree);
+	void rehypePhotoFigure()(tree);
 	return tree;
 };
 
@@ -50,7 +50,7 @@ describe("rehypePhotoFigure", () => {
 		photo.properties.src = "../../apps/web/src/assets/images/inline/foto.webp";
 		const tree = root(el("p", plate), el("p", photo));
 		const page = { data: { astro: { localImagePaths: [src] } } };
-		rehypePhotoFigure({ hasPhoneDrawing: () => true })(tree, page);
+		void rehypePhotoFigure({ hasPhoneDrawing: () => true })(tree, page);
 		const [wide, phone, caption] = tree.children[0].children;
 		expect(wide.properties.className).toEqual(["is-wide"]);
 		expect(phone.properties.className).toEqual(["is-phone"]);

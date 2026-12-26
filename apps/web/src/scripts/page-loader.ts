@@ -104,7 +104,7 @@ export class PageStore {
 	ahead(url: string, init: RequestInit = {}): boolean {
 		const key = pageKey(url);
 		if (this.flights.has(key) || this.inHand(key, FRESH)) return false;
-		this.start(url, init);
+		void this.start(url, init);
 		return true;
 	}
 
