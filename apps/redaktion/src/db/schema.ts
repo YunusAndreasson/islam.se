@@ -1,4 +1,5 @@
 import { sql } from "drizzle-orm";
+// biome-ignore lint/suspicious/noDeprecatedImports: only the old call form is deprecated, not primaryKey({ columns }).
 import { blob, index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import type {
 	Assignment,

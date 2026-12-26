@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Lightbulb, Plus, Sparkles } from "lucide-react";
-import { type FormEvent, useEffect, useState } from "react";
+import { type SubmitEvent, useEffect, useState } from "react";
 import { useAct, useDraft, useFollowed, useKeys, useWalk } from "../components/act.ts";
 import { Job } from "../components/jobs.tsx";
 import {
@@ -76,7 +76,7 @@ function Ideas() {
 	useEffect(() => setHeld(now), [now]);
 	useWalk("[data-idea]", (by) => {
 		const next = all[at + by];
-		if (next) navigate({ search: { id: next.id }, replace: true });
+		if (next) void navigate({ search: { id: next.id }, replace: true });
 	});
 	useFollowed(`[data-idea="${now}"]`);
 	/** On to the next idea once one is answered. A phone goes back to the list. */
@@ -276,7 +276,7 @@ function OwnIdea({ open, close }: { open: boolean; close: () => void }) {
 	const navigate = useNavigate();
 	const [title, setTitle, forgetTitle] = useDraft("own-title", "");
 	const [text, setText, forgetText] = useDraft("own-text", "");
-	const submit = async (event: FormEvent<HTMLFormElement>) => {
+	const submit = async (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const type = EssayType.parse(new FormData(event.currentTarget).get("type"));
 		const result = await run(() => ownIdea({ data: { title, text, type } }));

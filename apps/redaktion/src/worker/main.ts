@@ -83,6 +83,7 @@ async function work(job: Job): Promise<void> {
 }
 
 async function lane(name: "long" | "short"): Promise<void> {
+	// biome-ignore lint/nursery/noUnmodifiedLoopCondition: the signal handler sets it.
 	while (!stopping) {
 		const night = Boolean(process.env.REDAKTION_BUILD_UNIT) && nightBuildNear(Date.now());
 		const wait = building() || (name === "long" && night);
@@ -97,6 +98,7 @@ async function lane(name: "long" | "short"): Promise<void> {
 }
 
 async function ahead(): Promise<void> {
+	// biome-ignore lint/nursery/noUnmodifiedLoopCondition: the signal handler sets it.
 	while (!stopping) {
 		try {
 			if (process.env.REDAKTION_AHEAD === "1") prepareAhead(db);

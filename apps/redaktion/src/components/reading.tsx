@@ -396,8 +396,8 @@ export function ReadingRoom({ essay, editable, aside }: RoomProps) {
 		const key = (event: globalThis.KeyboardEvent) => {
 			if (isElsewhere(event)) return;
 			const kind = COMMENT_KINDS[Number(event.key) - 1];
-			if (kind) begin(kind);
-			else if (event.key === "6") begin("rewrite");
+			if (kind) void begin(kind);
+			else if (event.key === "6") void begin("rewrite");
 			else if (event.key === "Escape") unmark();
 			else return;
 			event.preventDefault();

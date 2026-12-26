@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, BookMarked, Plus, TriangleAlert } from "lucide-react";
-import { type FormEvent, type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, type SubmitEvent, useEffect, useState } from "react";
 import { useAct, useDraft, useFollowed, useWalk } from "../components/act.ts";
 import { Choice, Dot, Facts, GroupHead, KIND, Page, Proof, Split } from "../components/parts.tsx";
 import { Alert, AlertDescription } from "../components/ui/alert.tsx";
@@ -150,7 +150,7 @@ function Lessons() {
 		});
 	useWalk("[data-lesson]", (by) => {
 		const next = all[at + by];
-		if (next) go(next.key);
+		if (next) void go(next.key);
 	});
 	useFollowed(`[data-lesson="${now}"]`);
 	const onwards = () =>
@@ -567,7 +567,7 @@ function Repeats({ data }: { data: LessonsView }) {
 function NewRule({ open, close }: { open: boolean; close: () => void }) {
 	const { run, busy, problem } = useAct();
 	const [rule, setRule, forget] = useDraft("own-rule", "");
-	const submit = async (event: FormEvent<HTMLFormElement>) => {
+	const submit = async (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const data = new FormData(event.currentTarget);
 		const saved = await run(
