@@ -15,6 +15,7 @@ import Bonetider from '@/app/bonetider';
 import SokPlats from '@/app/sok-plats';
 import Berakning from '@/app/(settings)/berakning';
 import BytPlats from '@/app/(settings)/byt-plats';
+import Karta from '@/app/(settings)/karta';
 import Installningar from '@/app/(settings)/installningar';
 import Notiser from '@/app/(settings)/notiser';
 import Om from '@/app/(settings)/om';
@@ -535,7 +536,6 @@ describe('tab screens', () => {
       await openSearch();
       expect(screen.getByRole('header', { name: 'Sök ort' })).toBeTruthy();
       const close = screen.getByRole('button', { name: 'Stäng' });
-      expect(StyleSheet.flatten(close.props.style)).toMatchObject({ height: 56, paddingHorizontal: 16 });
       await fireEvent.press(close);
       expect(router.back).toHaveBeenCalledTimes(1);
       await returnFromSearch(false);
@@ -1103,7 +1103,7 @@ describe('tab screens', () => {
     { source: 'burial-grounds', layer: BurialGroundLayer, toggle: 'Gravkvarter',
       place: () => first(getBurialGrounds(), 'burial ground') },
   ])('dismisses the selected place when the $source layer is hidden and restored', async (poi) => onForegroundMap(async (flushFrame) => {
-    await renderSettled(withProviders(<><Bonetider /><Installningar /></>));
+    await renderSettled(withProviders(<><Bonetider /><Karta /></>));
     const map = screen.getByTestId('sweden-map');
     await fireEvent(map, 'didFinishRenderingMapFully');
     await fireEvent(map, 'regionDidChange', { nativeEvent: {
@@ -1202,7 +1202,8 @@ describe('tab screens', () => {
   it('renders the Qibla sheet content', async () => {
     await renderSettled(withProviders(<Qibla />));
 
-    expect(screen.getByRole('header', { name: 'Qibla' })).toBeTruthy();
+    const title = screen.getByRole('header', { name: 'Qibla' });
+    expect(StyleSheet.flatten(title.props.style)).toMatchObject({ fontSize: 28, fontWeight: '700' });
     expect(screen.getByRole('button', { name: 'Stäng' })).toBeTruthy();
     expect(screen.getByText('från norr')).toBeTruthy();
     expect(screen.getByText(/Mecka ·/)).toBeTruthy();
@@ -1326,17 +1327,13 @@ describe('tab screens', () => {
     'renders the Inställningar screen once settings load',
     async () => {
       await renderSettled(withProviders(<Installningar />));
-      // The header appears after the async settings hydration flips `loaded` (settled above).
-      await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
+      const title = screen.getByRole('header', { name: 'Inställningar' });
+      expect(StyleSheet.flatten(title.props.style)).toMatchObject({ fontSize: 28, fontWeight: '700' });
       const close = screen.getByRole('button', { name: 'Stäng' });
       expect(StyleSheet.flatten(close.props.style)).toMatchObject({ height: 48, width: 48 });
       await fireEvent.press(close);
       expect(router.back).toHaveBeenCalled();
-      // The "Förhandsvisning" strip is open — no disclosure to expand. Finding a prayer
-      // label with no interaction at all is the claim: the live preview (and thus the
-      // calculation module) ran end-to-end inside the screen, and a user sees it without
-      // having to discover a fold first.
-      expect(screen.getAllByText(/Fajr/).length).toBeGreaterThan(0);
+      expect(screen.getByLabelText('Beräkning: Turkiet (Diyanet)')).toBeTruthy();
     },
     MAP_RENDER_TIMEOUT,
   );
@@ -1415,6 +1412,7 @@ describe('tab screens', () => {
           screen.getByRole('switch', { name: 'Påminn om bönetider. Notiser är avstängda för islam.se' }),
         ).toBeTruthy(),
       );
+      expect(screen.getByLabelText('Tider och ljud: Vid bönetid · Standardljud')).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Öppna telefonens inställningar för notiser' })).toBeTruthy();
     });
   });
@@ -1462,7 +1460,7 @@ describe('tab screens', () => {
 
     await renderSettled(withProviders(<Installningar />));
     const row = await waitFor(() =>
-      screen.getByLabelText(/^Tider och ljud: Alla böner · vid bönetid$/),
+      screen.getByLabelText(/^Tider och ljud: Vid bönetid · Standardljud$/),
     );
     await fireEvent.press(row);
     expect(router.navigate).toHaveBeenCalledWith('/(settings)/notiser');
@@ -1797,13 +1795,9 @@ describe('tab screens', () => {
     expect(router.dismissTo).toHaveBeenCalledWith('/(settings)/installningar');
   });
 
-  // The qibla arc's switch, now in the "Karta" section and reachable with no disclosure
-  // to open first. What matters is that the control reaches persistence: the map reads
-  // settings.showQibla straight off the store, so a toggle that renders but writes
-  // nothing would look completely correct on screen while the arc never moved.
-  it('persists the qibla-arc switch from Karta', async () => {
-    await renderSettled(withProviders(<Installningar />));
-    await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
+  it('persists the qibla-arc switch from Karta and updates the parent summary', async () => {
+    await renderSettled(withProviders(<><Installningar /><Karta /></>));
+    await waitFor(() => expect(screen.getByLabelText('Karta: Alla')).toBeTruthy());
 
     // On by default — the arc is a feature, not an opt-in.
     const toggle = screen.getByRole('switch', { name: /Qiblalinje/ });
@@ -1814,6 +1808,7 @@ describe('tab screens', () => {
     await waitFor(async () => {
       const saved = JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY)) ?? '{}');
       expect(saved.showQibla).toBe(false);
+      expect(screen.getByLabelText('Karta: 4 av 5')).toBeTruthy();
     });
   });
 
@@ -1822,7 +1817,7 @@ describe('tab screens', () => {
   // reach-persistence claim as the qibla switch — the dock reads settings.showNightTimes
   // straight off the store, so a toggle that renders but writes nothing would look right
   // and change nothing.
-  it('persists the night-times switch from Förhandsvisning, and it starts off', async () => {
+  it('persists the night-times switch from Bönetider, and it starts off', async () => {
     await renderSettled(withProviders(<Installningar />));
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
 
@@ -1837,27 +1832,25 @@ describe('tab screens', () => {
     });
   });
 
-  // THE BUG THIS GUARDS: these four switches used to sit inside a collapsed "Utseende"
-  // group, so the only thing announcing them was that header's summary line — and when a
-  // toggle was added to the card but not to the summary, it became unreachable by
-  // recognition entirely. Recognition over recall means the control itself is on the
-  // screen, not a promise that it exists behind a fold. If a future change hides any of
-  // these again, this fails.
-  it('shows every display switch without opening anything first', async () => {
+  it('keeps frequent controls on the main screen and opens Karta for map layers', async () => {
     await renderSettled(withProviders(<Installningar />));
-    await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
-
-    expect(screen.getByRole('switch', { name: /Moskéer/ })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: /Qiblalinje/ })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: /Nattens tider/ })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: /Haptik/ })).toBeTruthy();
-    // The theme picker and the Hijri stepper likewise — both were behind the same fold.
-    // All three now share one "Appen" card rather than a titled section each; the pin is
-    // that they are on screen, not which heading they sit under. The stepper is
-    // "Hijri-dagar" since that merge: its section title used to supply the "Hijri", and a
-    // row called "Dagar" among a theme picker and a haptics switch names nothing.
-    expect(screen.getByRole('radio', { name: /Auto/ })).toBeTruthy();
+    expect(screen.queryByRole('switch', { name: 'Moskéer' })).toBeNull();
+    expect(screen.queryByTestId('preview-time-asr')).toBeNull();
+    expect(screen.getByRole('switch', { name: 'Nattens tider' })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: 'Haptik' })).toBeTruthy();
     expect(screen.getByLabelText(/^Hijri-datum/)).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Karta: Alla'));
+    expect(router.navigate).toHaveBeenCalledWith('/(settings)/karta');
+  });
+
+  it('shows the saved theme in the native menu row', async () => {
+    await renderSettled(withProviders(<Installningar />));
+    await fireEvent.press(screen.getByLabelText('Tema: System'));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Mörkt' }));
+    expect(screen.getByLabelText('Tema: Mörkt')).toBeTruthy();
+    await waitFor(async () => {
+      expect(JSON.parse((await AsyncStorage.getItem(SETTINGS_KEY)) ?? '{}').theme).toBe('dark');
+    });
   });
 
   it('updates the Hijri date with the day offset in the same adjustable control', async () => {
@@ -1880,13 +1873,6 @@ describe('tab screens', () => {
     await renderSettled(withProviders(<Installningar />));
     await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
 
-    // A Toggle is ONE accessibility node, so its label and description are its accessible
-    // NAME — that is what to assert on, not loose text.
-    //
-    // The two place layers carried the same sentence with one noun swapped, each naming
-    // the switch above it. Both descriptions are gone: the names are now bare.
-    expect(screen.getByRole('switch', { name: 'Moskéer' })).toBeTruthy();
-    expect(screen.getByRole('switch', { name: 'Gravkvarter' })).toBeTruthy();
     expect(screen.getByRole('switch', { name: 'Nattens tider' })).toBeTruthy();
     expect(screen.getByText('Appen')).toBeTruthy();
     for (const gone of ['Utseende', 'Förhandsvisning', 'Hijri-kalender']) {

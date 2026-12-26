@@ -1,57 +1,13 @@
-// The first run's own small vocabulary: one button in three weights, the four-part progress
-// mark, and the two text voices every beat is written in. Kept in one file so that the four
+// The first run's own small vocabulary: the four-part progress mark, and the two text voices every beat is written in. Kept in one file so that the four
 // beats cannot drift apart: a beat composes these and adds nothing of its own to the list.
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, type StyleProp, StyleSheet, Text, type TextStyle, View, type ViewStyle } from 'react-native';
+import { type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
 
-import { Icon, type IconName } from '@/components/ui/Icon';
 import { BEATS, type Beat, beatIndex } from '@/lib/first-run-flow';
 import { useAnnouncement } from '@/lib/useAnnouncement';
 import { touchTarget } from '@/theme/touch';
-import { radius, space, type } from '@/theme/tokens';
+import { space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
-
-/**
- * `filled` is the beat's one answer and appears once per beat. `second` is another real answer
- * of the same kind (search for a town instead of using the position): the same weight of
- * type with nothing drawn around it. `plain` is a way to something smaller: a link, a retry,
- * a way out to the system's settings. `quiet` is a fact that happens to be tappable.
- */
-export function IntroButton({ label, onPress, tone = 'filled', icon, trailingIcon, disabled, busy, accessibilityHint, maxScale, style }: {
-  label: string; onPress: () => void; tone?: 'filled' | 'second' | 'plain' | 'quiet';
-  icon?: IconName; trailingIcon?: IconName; disabled?: boolean; busy?: boolean; accessibilityHint?: string;
-  /** A ceiling on the label's text scaling, for a label in a bar that cannot grow. */
-  maxScale?: number;
-  style?: StyleProp<ViewStyle>;
-}) {
-  const c = useColors();
-  const color = tone === 'filled' ? c.onAccent : tone === 'quiet' ? c.inkMuted : c.accent;
-  const solid = tone === 'filled' || tone === 'second';
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: !!disabled, busy: !!busy }}
-      disabled={disabled || busy}
-      onPress={onPress}
-      style={({ pressed }) => [
-        solid ? styles.solid : styles.plain,
-        tone === 'second' && styles.second,
-        tone === 'filled' && { backgroundColor: c.accent },
-        (disabled || busy) && styles.dimmed,
-        pressed && (tone === 'filled' ? styles.pressedFilled : styles.pressed),
-        style,
-      ]}
-    >
-      {busy
-        ? <ActivityIndicator size="small" color={color} />
-        : icon && <Icon name={icon} size={tone === 'quiet' ? 16 : 20} color={color} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />}
-      <Text maxFontSizeMultiplier={maxScale} numberOfLines={maxScale ? 1 : undefined} style={[solid ? type.bodyStrong : tone === 'quiet' ? type.footnote : type.callout, styles.label, { color }]}>{label}</Text>
-      {trailingIcon && <Icon name={trailingIcon} size={tone === 'quiet' ? 14 : 18} color={color} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />}
-    </Pressable>
-  );
-}
 
 /** Four short strokes, the ones up to and including this beat inked. Read out as "Steg 2 av 4". */
 export function BeatProgress({ beat }: { beat: Beat }) {
@@ -95,21 +51,8 @@ export function BeatNote({ children, live, tone = 'faint', style }: {
 }
 
 const styles = StyleSheet.create({
-  solid: {
-    minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm,
-    paddingHorizontal: space.xxl, borderRadius: radius.round,
-  },
-  plain: {
-    minHeight: touchTarget, minWidth: touchTarget, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: space.xs, paddingHorizontal: space.xs,
-  },
-  second: { minHeight: touchTarget },
-  label: { flexShrink: 1, textAlign: 'center' },
   // The serif's g and j reach below these tight lines, and a Text clips at its box on Android.
   title: { overflow: 'visible' },
-  dimmed: { opacity: 0.55 },
-  pressed: { opacity: 0.6 },
-  pressedFilled: { opacity: 0.85 },
   progress: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: touchTarget },
   stroke: { width: 22, height: 3, borderRadius: 2 },
 });

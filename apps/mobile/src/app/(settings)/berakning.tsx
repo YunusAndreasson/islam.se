@@ -1,8 +1,8 @@
-import { touchTarget } from '@/theme/touch';
 import { useEffect, useMemo, useState } from 'react';
 import { useIsFocused } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { NavRow } from '@/components/settings/NavRow';
 import { ChoiceRow } from '@/components/settings/ChoiceRow';
 import { PreviewStrip } from '@/components/settings/PreviewStrip';
 import { SettingSection } from '@/components/settings/SettingSection';
@@ -28,7 +28,7 @@ import {
 import { DEFAULT_SETTINGS, PRAYER_ADJUSTMENT_MAX, PRAYER_ADJUSTMENT_MIN } from '@/lib/settings/types';
 import { usePrayerPreview } from '@/lib/settings/usePrayerPreview';
 import { zonePrayerDate } from '@/lib/zone-time';
-import { space, type } from '@/theme/tokens';
+import { page, space } from '@/theme/tokens';
 
 const ZERO_ADJUSTMENTS = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 } as const;
 
@@ -121,17 +121,10 @@ export default function Berakning() {
             />
           ))}
           {hasAdjustments ? (
-            <Pressable
-              onPress={() => {
-                hapticLight();
-                update({ adjustments: { ...ZERO_ADJUSTMENTS } });
-              }}
-              accessibilityRole="button"
-              accessibilityLabel="Återställ alla justeringar"
-              style={({ pressed }) => [styles.resetRow, pressed && styles.resetPressed]}
-            >
-              <Text style={styles.resetText}>Återställ alla</Text>
-            </Pressable>
+            <NavRow divider variant="action" label="Återställ alla" accessibilityLabel="Återställ alla justeringar" onPress={() => {
+              hapticLight();
+              update({ adjustments: { ...ZERO_ADJUSTMENTS } });
+            }} />
           ) : null}
         </SettingSection>
       </ScrollView>
@@ -142,7 +135,7 @@ export default function Berakning() {
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.bg },
-    content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
+    content: { ...page, paddingTop: space.lg },
     // The pinned verifier reads as chrome, not as the first card of the list: it sits on
     // the screen ground (no card fill) and a hairline draws the line under it that the
     // scrolling content passes beneath.
@@ -150,19 +143,5 @@ function makeStyles(colors: SettingsColors) {
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.separator,
     },
-    // Foot-of-section "Återställ alla" — accent verb on the card's separator
-    // hairline, centered so it reads as a row affordance, not a left-anchored
-    // setting label.
-    resetRow: {
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: colors.separator,
-      paddingVertical: space.md,
-      paddingHorizontal: space.lg,
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: touchTarget,
-    },
-    resetPressed: { backgroundColor: colors.accentSoft },
-    resetText: { ...type.body, color: colors.accent },
   });
 }

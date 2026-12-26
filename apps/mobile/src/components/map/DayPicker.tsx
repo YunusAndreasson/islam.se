@@ -13,7 +13,7 @@ import { relativeDayLabel } from '@/lib/relative-day';
 import { MAX_DAY_OFFSET } from '@/lib/solar/useSolarClock';
 import { useAnnouncement } from '@/lib/useAnnouncement';
 import { addZoneDays, getDisplayZone, zonePrayerDate, zoneParts } from '@/lib/zone-time';
-import { motion, type Palette, radius, space, type } from '@/theme/tokens';
+import { dim, motion, type Palette, radius, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
 import { useColors } from '@/theme/useColors';
 import { GlassSurface } from '@/components/ui/GlassSurface';
@@ -273,7 +273,7 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
       accessibilityLabel="I dag"
       accessibilityHint="Visar dagens bönetider och återgår till aktuell tid."
       onPress={() => pick(todayStart)}
-      style={({ pressed }) => [styles.todayButton, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.todayButton, pressed && dim.pressed]}
     >
       <Text style={styles.todayLabel}>I dag</Text>
     </Pressable>
@@ -318,7 +318,7 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
               accessibilityLabel={year === null ? `${title}, välj månad och år` : `${year}, visa dagar`}
               accessibilityState={{ expanded: year !== null }}
               onPress={() => setYear(year === null ? viewed.y : null)}
-              style={({ pressed }) => [styles.titleBlock, pressed && styles.pressed]}
+              style={({ pressed }) => [styles.titleBlock, pressed && dim.pressed]}
             >
               <Text
                 testID="calendar-month-title"
@@ -376,7 +376,7 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
                         styles.monthCell,
                         { height: monthHeight },
                         disabled && styles.off,
-                        pressed && styles.pressed,
+                        pressed && dim.pressed,
                       ]}
                     >
                       <View style={[styles.monthBubble, current && styles.monthToday, selected && styles.daySelected]}>
@@ -416,7 +416,7 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
                       accessibilityValue={{ text: `${WEEKDAYS[i % 7]}, ${cell.hijri}` }}
                       accessibilityState={{ selected, disabled: outOfRange }}
                       // Distinct cells: expanding hit slop would select neighboring days.
-                      style={({ pressed }) => [styles.cell, { height: cellHeight }, outOfRange && styles.off, pressed && styles.pressed]}
+                      style={({ pressed }) => [styles.cell, { height: cellHeight }, outOfRange && styles.off, pressed && dim.pressed]}
                     >
                       <View style={[styles.dayBubble, { width: bubbleHeight, height: bubbleHeight }, selected && styles.daySelected]}>
                         <Text
@@ -516,6 +516,5 @@ function makeStyles(c: Palette) {
     dayText: { fontSize: type.lead.fontSize, fontWeight: '500', width: '100%', includeFontPadding: false, textAlign: 'center', color: c.ink, fontVariant: ['tabular-nums'] },
     dayMarked: { color: c.accent, fontWeight: '700' },
     off: { opacity: 0.3 },
-    pressed: { opacity: 0.6 },
   });
 }

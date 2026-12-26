@@ -1,13 +1,15 @@
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { RowChrome, rowStyles, pressDelay } from './RowChrome';
+import type { IconName } from '@/components/ui/Icon';
 import { AppSwitch } from '@/components/ui/AppSwitch';
 import { hapticToggle } from '@/lib/haptics';
-import { space, type } from '@/theme/tokens';
+import { dim, space, type } from '@/theme/tokens';
 import { type SettingsColors, useSettingsColors } from './theme';
 
 // A labelled switch row for boolean settings (notifications on/off, per-prayer
-// alerts). Matches the Stepper/OptionGroup rhythm: 48pt min height, hairline
+// alerts). Matches the Stepper/OptionGroup rhythm: 52pt min height, hairline
 // divider between stacked rows, the app's accent as the "on" track.
 //
 // THE WHOLE ROW FLIPS IT, not just the switch. This used to be a plain View, so the only
@@ -19,9 +21,9 @@ import { type SettingsColors, useSettingsColors } from './theme';
 // A11Y: the row is now ONE node that declares itself a switch, and its children are
 // hidden. Before, the label Text and the Switch were two nodes, so a screen reader read
 // the label, then read it again as part of the switch's own accessibilityLabel. The name
-// is spelled out here rather than composed from the children for the reason OptionGroup
-// documents at length: composition picks up icon-font glyphs and empty fragments.
+// is explicit so screen readers skip decorative glyphs.
 export function Toggle({
+  icon,
   label,
   description,
   value,
@@ -29,6 +31,7 @@ export function Toggle({
   divider = false,
   disabled = false,
 }: {
+  icon?: IconName;
   label: string;
   description?: string;
   value: boolean;
@@ -58,24 +61,24 @@ export function Toggle({
 
   return (
     <Pressable
+      unstable_pressDelay={pressDelay}
       onPress={pressRow}
       disabled={disabled}
       accessibilityRole="switch"
       accessibilityState={{ checked: value, disabled }}
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [
-        styles.row,
-        divider && styles.divider,
-        disabled && styles.dim,
+        rowStyles.row, styles.row,
         pressed && styles.pressed,
       ]}
     >
+      <RowChrome icon={icon} divider={divider} top={!!description} />
       <View
         style={styles.text}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        <Text style={styles.label}>{label}</Text>
+        <Text style={[styles.label, disabled && dim.disabled]}>{label}</Text>
         {description ? <Text style={styles.description}>{description}</Text> : null}
       </View>
       <AppSwitch
@@ -91,19 +94,9 @@ export function Toggle({
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
-    row: {
-      minHeight: 48,
-      paddingVertical: space.sm,
-      paddingHorizontal: space.lg,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: space.md,
-    },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
+    row: { paddingVertical: space.sm },
     // The same tint every other pressable settings row uses under the finger.
     pressed: { backgroundColor: colors.accentSoft },
-    dim: { opacity: 0.5 }, // disabled-control dimming — one step shared with Stepper's `disabled`
     text: { flex: 1 },
     label: { ...type.body, color: colors.text },
     description: { ...type.caption, color: colors.textMuted, marginTop: 2 },

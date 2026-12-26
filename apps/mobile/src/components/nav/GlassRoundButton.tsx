@@ -1,10 +1,10 @@
-// Shared glass controls for the map, modal headers and lesson cards.
-// Map buttons track the available width and text scale. Sheet and card controls
+// Shared glass controls for the map and its cards.
+// Map buttons track the available width and text scale. Card controls
 // keep a compact disc inside a larger touch target.
 import type { ReactNode, Ref } from 'react';
 import { Platform, Pressable, StyleSheet, type ViewInstance } from 'react-native';
 
-import { shadow, space } from '@/theme/tokens';
+import { dim, shadow, space } from '@/theme/tokens';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import { type NavMetrics, NAV_SIDE_INSET, NAV_TOP_GAP } from './metrics';
 
@@ -33,7 +33,7 @@ interface ButtonProps {
 }
 
 type Props = ButtonProps & (
-  | { target: 'inline' | 'modal'; metrics?: never }
+  | { target: 'inline'; metrics?: never }
   | { target: 'nav' | 'navStart' | 'navEnd'; metrics: NavMetrics }
 );
 
@@ -83,8 +83,8 @@ export function GlassRoundButton({
             styles.button,
             { width: size, height: size, borderRadius: radius, borderColor: rim },
             // Keep press feedback on platforms without interactive glass.
-            pressed && styles.pressed,
-            disabled && styles.disabled,
+            pressed && dim.pressed,
+            disabled && dim.disabled,
           ]}
           borderRadius={radius}
           interactive
@@ -106,13 +106,10 @@ const styles = StyleSheet.create({
   navEnd: { ...nav, paddingEnd: NAV_SIDE_INSET },
   target: { alignItems: 'center', justifyContent: 'center' },
   inline: { width: 48, height: 48 },
-  modal: { height: 56, paddingHorizontal: space.lg },
   button: {
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: StyleSheet.hairlineWidth,
     ...shadow.button,
   },
-  pressed: { opacity: 0.6 },
-  disabled: { opacity: 0.3 },
 });

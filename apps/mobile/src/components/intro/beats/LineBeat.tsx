@@ -11,12 +11,13 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
+import { Button } from '@/components/ui/Button';
 import { prayerCountdown, prayerDayLabel } from '@/lib/prayer-summary';
 import { formatTime, type NextPrayer, PRAYER_LABELS } from '@/lib/prayer-times';
 import { mono, motion, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
-import { BeatNote, BeatTitle, IntroButton } from '../parts';
+import { BeatNote, BeatTitle } from '../parts';
 import type { ArrivalRehearsal } from '../useArrivalRehearsal';
 
 const ARRIVAL_HOLD_MS = 600;
@@ -72,18 +73,18 @@ export function LineBeat({ prayer, town, rehearsal, drawn, now, todayStart, meth
       </View>
 
       <View style={styles.links}>
-        <IntroButton tone="quiet" label={`Beräkningsmetod: ${method}`} trailingIcon="chevronRight" onPress={onMethod}
+        <Button tone="quiet" label={`Beräkningsmetod: ${method}`} trailingIcon="chevronRight" onPress={onMethod}
           accessibilityHint="Öppnar valet av beräkningsmetod" />
         {/* The arrival is held for a moment before anything is offered about it. */}
         {drawn && rehearsal.moves && rehearsal.phase === 'arrived' && (
           <Animated.View entering={FadeIn.duration(motion.base).delay(ARRIVAL_HOLD_MS)}>
-            <IntroButton tone="plain" icon="replay" label="Visa igen" onPress={rehearsal.replay} />
+            <Button tone="plain" icon="replay" label="Visa igen" onPress={rehearsal.replay} />
           </Animated.View>
         )}
       </View>
 
       {!!note && <BeatNote live tone="ink">{note}</BeatNote>}
-      <IntroButton label="Fortsätt" onPress={onNext} />
+      <Button label="Fortsätt" onPress={onNext} />
     </View>
   );
 }

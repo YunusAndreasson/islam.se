@@ -12,7 +12,7 @@ import { useColors } from '@/theme/useColors';
 import { radius, space, type } from '@/theme/tokens';
 import { useReadingColumn } from '@/theme/window-layout';
 import { PreviewPhoto } from './PreviewPhoto';
-import { FirstRunButton } from './FirstRunButton';
+import { Button } from '@/components/ui/Button';
 import { ANDROID_WIDGET_STEPS, IOS_WIDGET_STEPS } from './widget-steps';
 import { WidgetSample, type WidgetSize } from './WidgetSample';
 
@@ -106,8 +106,8 @@ export function WidgetGuide({ simple, now, onClose, occasion, embedded, placed }
           </Text>}
         </ScrollView>
         {placed && <Text accessibilityLiveRegion="polite" style={[type.callout, { color: c.highlightText, textAlign: 'center', marginBottom: space.md }]}>Widgeten finns på {google ? 'startskärmen' : 'hemskärmen'}.</Text>}
-        {!placed && mode === 'pin' && <FirstRunButton filled label="Lägg till widget" disabled={busy} onPress={() => void pin()} />}
-        {(placed || mode === 'manual' && (simple || google || embedded)) && <FirstRunButton filled label={embedded ? 'Fortsätt' : 'Klar'} onPress={close} />}
+        {!placed && mode === 'pin' && <Button label="Lägg till widget" disabled={busy} onPress={() => void pin()} />}
+        {(placed || mode === 'manual' && (simple || google || embedded)) && <Button label={embedded ? 'Fortsätt' : 'Klar'} onPress={close} />}
       </View>
   );
   if (embedded) return content;

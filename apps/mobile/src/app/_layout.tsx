@@ -5,7 +5,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { AppState, Platform } from 'react-native';
+import { AppState, Platform, useWindowDimensions } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -313,6 +313,16 @@ function AppStack() {
     ...base,
     colors: { ...base.colors, background: c.paper, card: c.paper },
   };
+  // Reserve the native toolbar from the first frame, before ModalHeader mounts.
+  const sheet = {
+    presentation: 'modal', headerShown: true, headerTitle: '', headerBackVisible: false,
+    headerShadowVisible: false, headerTintColor: c.ink, headerStyle: { backgroundColor: c.paper },
+  } as const;
+  // The one-time Fajr alarm is as tall as what it says. Where large text could outgrow the
+  // screen it opens as a full sheet, which scrolls to its end; a fitted one does not.
+  const { height, fontScale } = useWindowDimensions();
+  const fitted = height / fontScale >= 640
+    ? { presentation: 'formSheet', sheetAllowedDetents: 'fitToContents' } as const : undefined;
   const [launchScreenAppeared, setLaunchScreenAppeared] = useState(false);
   return (
     <ThemeProvider value={theme}>
@@ -323,7 +333,7 @@ function AppStack() {
           // iOS can present a cold-linked modal over the map anchor as the stack mounts.
           animation: launchScreenAppeared ? 'default' : 'none',
         }}
-        screenListeners={launchScreenAppeared ? undefined : ({ navigation }) => ({
+        screenListeners={launchScreenAppeared ? undefined : ({ navigation }: { navigation: { isFocused: () => boolean } }) => ({
           transitionEnd: ({ data }) => {
             if (!data.closing && navigation.isFocused()) setLaunchScreenAppeared(true);
           },
@@ -335,23 +345,22 @@ function AppStack() {
             dismissTo(), a pop: with the default animation the map slid in from the
             left on every launch. A popped screen uses its own animation, so none. */}
         <Stack.Screen name="index" options={{ animation: 'none' }} />
-        <Stack.Screen name="fajr-larm" options={{
-          presentation: 'formSheet', sheetAllowedDetents: [0.65, 1], sheetGrabberVisible: true,
-        }} />
-        <Stack.Screen name="qibla" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="fajr-larm" options={alarmKit
+          ? { ...sheet, ...fitted, title: 'Nästa Fajr' } : { presentation: 'modal' }} />
+        <Stack.Screen name="qibla" options={{ ...sheet, title: 'Qibla' }} />
         {/* The map's other instrument. Same presentation as Qibla, from the disc
             directly under it — the two are a pair and must behave as one. */}
-        <Stack.Screen name="manen" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="manen" options={{ ...sheet, title: 'Månen' }} />
         {/* The third disc in that row, and the same presentation as the two above it. */}
-        <Stack.Screen name="vader" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="sok-plats" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="vader" options={{ ...sheet, title: 'Väder' }} />
+        <Stack.Screen name="sok-plats" options={{ ...sheet, title: 'Sök ort' }} />
         <Stack.Screen name="(settings)" options={{ presentation: 'modal' }} />
         {/* Opened from the mosque detail card on the map, so it presents as a sheet
             over it and dismissing returns to the map — same as Qibla and Settings. */}
         <Stack.Screen
           name="moske-rattelse"
           dangerouslySingular={(_name, params) => typeof params.id === 'string' ? params.id : ''}
-          options={{ presentation: 'modal' }}
+          options={{ ...sheet, title: 'Rapportera fel' }}
         />
       </Stack>
     </ThemeProvider>

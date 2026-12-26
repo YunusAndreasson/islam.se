@@ -13,7 +13,7 @@ import { degrees, type Weather } from '@/lib/weather/forecast';
 import type { HilalSky } from '@/lib/weather/hilal-sky';
 import { spokenWind } from '@/lib/weather/derive';
 import { addZoneDays, startOfZoneDay } from '@/lib/zone-time';
-import { mono, radius, space, type } from '@/theme/tokens';
+import { card, mono, space, type } from '@/theme/tokens';
 import { touchTarget } from '@/theme/touch';
 import { useActiveScheme, useColors } from '@/theme/useColors';
 import { weatherInk } from '@/theme/weather';
@@ -153,8 +153,8 @@ export function WeatherDua({ dhikr }: { dhikr: Dhikr }) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.xl, padding: space.lg },
-  readings: { flexDirection: 'row', borderRadius: radius.xl, paddingVertical: space.md, paddingHorizontal: space.lg, gap: space.lg },
+  card: { ...card, padding: space.lg },
+  readings: { ...card, flexDirection: 'row', paddingVertical: space.md, paddingHorizontal: space.lg, gap: space.lg },
   readingsLarge: { flexDirection: 'column', gap: space.md },
   reading: { flexGrow: 1, flexShrink: 1, flexBasis: 0, gap: 2 },
   figure: { flexShrink: 1 },

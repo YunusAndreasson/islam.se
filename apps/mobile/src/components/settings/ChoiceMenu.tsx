@@ -16,6 +16,7 @@ import { type ReactNode, type Ref, useImperativeHandle, useMemo, useState } from
 import { Pressable, View } from 'react-native';
 
 import { useActiveScheme } from '@/theme/useColors';
+import { pressDelay } from './RowChrome';
 import { useSettingsColors } from './theme';
 
 export interface ChoiceMenuRef { show: () => void }
@@ -28,7 +29,6 @@ export interface ChoiceMenuProps {
 }
 
 // A copy of the check mark MenuView draws: the package does not export its own.
-// eslint-disable-next-line @typescript-eslint/no-require-imports -- An asset, as Metro takes them.
 const CHECK = require('../../../assets/icons/check.xml');
 // Clipped popups drop the status bar offset, so menus near the bottom come away from their row.
 const POPUP = { clippingEnabled: false };
@@ -50,7 +50,9 @@ export function ChoiceMenu({ ref, choices, onChoose, children }: ChoiceMenuProps
         <Box>
           <RNHostView matchContents>
             {/* The row inside declares its own role, so this is only the touch. */}
-            <Pressable onPress={() => setOpen(true)} android_disableSound focusable={false} accessible={false}>
+            <Pressable onPress={() => setOpen(true)} android_disableSound focusable={false} accessible={false}
+              unstable_pressDelay={pressDelay}
+              style={({ pressed }) => pressed && { backgroundColor: c.accentSoft }}>
               {children}
             </Pressable>
           </RNHostView>

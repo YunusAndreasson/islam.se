@@ -23,7 +23,7 @@
 import { touchTarget } from '@/theme/touch';
 import { useCardInsets } from '@/theme/window-layout';
 import { useEffect, useMemo, useRef } from 'react';
-import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, type TextInstance, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, type TextInstance, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -31,7 +31,7 @@ import { MoonNoteRow } from '@/components/moon/MoonNoteRow';
 import { useMoonInk } from '@/components/moon/moonInk';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import { MOON_SECTIONS, type MoonNote } from '@/lib/moon/readout';
-import { mono, motion, type Palette, radius, shadow, space, type } from '@/theme/tokens';
+import { dim, mono, motion, type Palette, radius, shadow, space, type } from '@/theme/tokens';
 
 export function MoonAlmanacSheet({
   notes,
@@ -74,11 +74,10 @@ export function MoonAlmanacSheet({
   // nothing to scroll to reach them. Two to three rows is the ordinary day, but the day a
   // hilāl, an eclipse and the calendar drift are all live it is five, some of them wrapping,
   // and Dynamic Type multiplies the lot. Keep content sizing with a ceiling and the rows
-  // scrolling inside it once they reach it.
+  // scrolling inside it once they reach it. The ceiling is the frame's own height, not the
+  // window's: the native header above this screen takes room that no inset reports.
   const cardInsets = useCardInsets(space.md);
-  const { height } = useWindowDimensions();
   const bottom = Math.max(space.lg, insets.bottom + space.sm);
-  const maxHeight = height - bottom - insets.top - space.lg;
 
   return (
     <Animated.View
@@ -99,8 +98,10 @@ export function MoonAlmanacSheet({
       />
       {/* OPAQUE, for the reason the month sheet is: this covers the readout, and at any
           translucency the hero numeral and the phase line read straight through the rows. */}
+      <View pointerEvents="box-none" testID="almanac-frame"
+        style={[styles.frame, { paddingHorizontal: cardInsets.left, paddingBottom: bottom }]}>
       <GlassSurface
-        style={[styles.sheet, cardInsets, { bottom, maxHeight }]}
+        style={styles.sheet}
         borderRadius={radius.xl}
         tint={c.surface}
       >
@@ -143,11 +144,12 @@ export function MoonAlmanacSheet({
           onPress={onClose}
           accessibilityRole="button"
           accessibilityLabel="Stäng månens detaljer"
-          style={({ pressed }) => [styles.close, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.close, pressed && dim.pressed]}
         >
           <Text style={styles.closeText}>Stäng</Text>
         </Pressable>
       </GlassSurface>
+      </View>
     </Animated.View>
   );
 }
@@ -157,9 +159,9 @@ function makeStyles(c: Palette) {
     // Bottom-anchored and sized by its content — there are between two and five rows in
     // here, and a card that reserved a screenful for them would be a worse answer than the
     // list it replaced.
+    frame: { ...StyleSheet.absoluteFill, justifyContent: 'flex-end', paddingTop: space.lg },
     sheet: {
-      position: 'absolute',
-      // `bottom` is set at the call site from the safe-area inset — see the note there.
+      flexShrink: 1,
       borderRadius: radius.xl,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: c.hairline,
@@ -178,6 +180,5 @@ function makeStyles(c: Palette) {
     sectionRows: { gap: space.xs },
     close: { alignSelf: 'center', minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: space.lg, marginTop: space.xs },
     closeText: { ...type.bodyStrong, color: c.accent },
-    pressed: { opacity: 0.6 },
   });
 }

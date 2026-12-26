@@ -11,13 +11,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { AppState, Platform, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/components/ui/Button';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { markSetupHandoff } from '@/lib/analytics/return-setup';
 import { space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 import { requestWidgetPin, supportsWidgetPin } from '@/widget/placement';
 
-import { BeatLead, BeatNote, BeatTitle, IntroButton } from '../parts';
+import { BeatLead, BeatNote, BeatTitle } from '../parts';
 import { Plate } from '../Plate';
 import { ANDROID_WIDGET_STEPS, IOS_WIDGET_STEPS } from '../widget-steps';
 import { WidgetSample } from '../WidgetSample';
@@ -94,8 +95,8 @@ export function WidgetBeat({ now, placed, occasion, onDone }: {
         </View>
       )}
       {!placed && mode === 'pin'
-        ? <IntroButton label="Lägg till widget" busy={busy} onPress={() => void pin()} />
-        : <IntroButton label="Klar" disabled={mode === 'loading' && !placed} onPress={done} />}
+        ? <Button label="Lägg till widget" busy={busy} onPress={() => void pin()} />
+        : <Button label="Klar" disabled={mode === 'loading' && !placed} onPress={done} />}
     </View>
   );
 }

@@ -12,7 +12,7 @@ import { Coordinates } from 'adhan';
 import { useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { InstrumentSheet } from '@/components/ui/InstrumentSheet';
 import { HilalSkyRow, Readings, WalkCard, WeatherDua } from '@/components/weather/cards';
@@ -39,7 +39,7 @@ import { ahead, walk } from '@/lib/weather/summary';
 import { useWeather } from '@/lib/weather/useWeather';
 import { addZoneDays, startOfZoneDay, zonePrayerDate } from '@/lib/zone-time';
 import { hexToRgba } from '@/theme/rgba';
-import { mono, radius, space, type } from '@/theme/tokens';
+import { card, dim, mono, radius, space, type } from '@/theme/tokens';
 import { touchTarget } from '@/theme/touch';
 import { useColors } from '@/theme/useColors';
 import { sky } from '@/theme/weather';
@@ -186,7 +186,7 @@ export default function Vader() {
   const sceneHeight = Math.round(Math.min(320, Math.max(220, height * 0.32)));
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: c.paper }]} edges={['top']}>
+    <View style={[styles.safe, { backgroundColor: c.paper }]}>
       <InstrumentSheet
         title="Väder"
         place={lookedUp ? params.plats || undefined : undefined}
@@ -211,7 +211,7 @@ export default function Vader() {
               {selected !== null && (
                 <Pressable accessibilityRole="button" accessibilityLabel="Nu" accessibilityHint="Visar vädret just nu"
                   hitSlop={8} onPress={() => { hapticSelection(); select(null); }}
-                  style={({ pressed }) => [styles.now, { top: space.md, minHeight: 32 * Math.min(fontScale, 1.4) }, pressed && { opacity: 0.7 }]}>
+                  style={({ pressed }) => [styles.now, { top: space.md, minHeight: 32 * Math.min(fontScale, 1.4) }, pressed && dim.pressed]}>
                   <Text maxFontSizeMultiplier={1.4} style={[type.label, { color: sky.light }]}>Nu</Text>
                 </Pressable>
               )}
@@ -244,7 +244,7 @@ export default function Vader() {
           )}
         </View>
       </InstrumentSheet>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -256,7 +256,7 @@ function Source({ created }: { created: number }) {
     <View>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)}
         accessibilityLabel={'Prognos från SMHI, ' + made} accessibilityHint="Visar hur prognosen är gjord"
-        style={({ pressed }) => [styles.source, pressed && { opacity: 0.6 }]}>
+        style={({ pressed }) => [styles.source, pressed && dim.pressed]}>
         <Text style={[type.caption, mono, { color: c.inkMuted, flexShrink: 1 }]}>
           SMHI · {made} · CC BY 4.0
         </Text>
@@ -273,7 +273,7 @@ function Source({ created }: { created: number }) {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   content: { paddingHorizontal: space.lg, paddingTop: space.lg, gap: space.md },
-  scene: { borderRadius: radius.xl, overflow: 'hidden', justifyContent: 'flex-end' },
+  scene: { ...card, justifyContent: 'flex-end' },
   reading: { padding: space.xl, maxWidth: '78%' },
   light: { color: sky.light, textShadowColor: hexToRgba(sky.night, 0.45), textShadowRadius: 6 },
   // The screen's one display numeral.

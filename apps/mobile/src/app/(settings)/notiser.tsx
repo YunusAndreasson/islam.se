@@ -1,15 +1,15 @@
 import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { FirstRunButton } from '@/components/intro/FirstRunButton';
+import { NavRow } from '@/components/settings/NavRow';
+import { Button } from '@/components/ui/Button';
 import { DisclosureGroup } from '@/components/settings/DisclosureGroup';
 import { ChoiceRow } from '@/components/settings/ChoiceRow';
 import { ReminderRecovery } from '@/components/settings/ReminderRecovery';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { Toggle } from '@/components/settings/Toggle';
 import { type SettingsColors, useSettingsColors } from '@/components/settings/theme';
-import { Icon } from '@/components/ui/Icon';
 import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import { HAS_ADHAN_AUDIO, useAdhanPreview } from '@/lib/adhan-audio';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
@@ -54,7 +54,7 @@ import {
   openNotificationSettings,
   systemNotifications,
 } from '@/lib/system-settings';
-import { space, type } from '@/theme/tokens';
+import { space, subpage, type } from '@/theme/tokens';
 
 type PatchNotifications = (change: (prev: NotificationSettings) => Partial<NotificationSettings>) => void;
 
@@ -88,8 +88,7 @@ export default function Notiser() {
   // only echo the settings back. So the screen says the one fact that closes the loop —
   // when the next reminder actually arrives. It moves the moment a lead or a toggle
   // moves, which is what makes those controls judgeable at all. Ticked by the minute
-  // while focused (same reason as the Inställningar preview: a screen left open must not
-  // go on naming a time that has passed), and paused off-focus.
+  // while focused so it never reports a reminder that has already passed.
   const { coords } = useLocation();
   const isFocused = useIsFocused();
   // The OS's answer, not just our own switch. Without it this line names a precise arrival
@@ -179,10 +178,10 @@ export default function Notiser() {
           )}
           {isFocused && settingsReady && <ReminderRecovery now={now} blocked={!unasked && (blocked || (n.enabled && muted))} />}
           {unasked && <View style={styles.recovery}>
-            <FirstRunButton label={`Tillåt ${systemNotifications().toLowerCase()}`} onPress={() => void setEnabled(true, 'settings')} />
+            <Button tone="second" label={`Tillåt ${systemNotifications().toLowerCase()}`} onPress={() => void setEnabled(true, 'settings')} />
           </View>}
           {n.enabled && !blocked && !muted && failed && <View style={styles.recovery}>
-            <FirstRunButton label="Försök igen" onPress={() => void syncPrayerNotifications(coords, settings, true)} />
+            <Button tone="second" label="Försök igen" onPress={() => void syncPrayerNotifications(coords, settings, true)} />
           </View>}
         </SettingSection>
 
@@ -192,7 +191,7 @@ export default function Notiser() {
             onChange={(minutes) => patch((prev) => ({ lead: setAllPrayerLeads(prev.lead, Number(minutes)) }))} />
           <ChoiceRow label="Ljud" divider options={SOUND_OPTIONS} value={sharedSound}
             onChange={(sound) => patch((prev) => ({ sound: setAllSounds(prev.sound, sound) }))} />
-          {HAS_ADHAN_AUDIO ? <AdhanPreviewRow styles={styles} colors={colors} /> : null}
+          {HAS_ADHAN_AUDIO ? <AdhanPreviewRow /> : null}
         </SettingSection>}
 
         <SettingSection title="Bön för bön">
@@ -260,8 +259,6 @@ export default function Notiser() {
         </SettingSection>}
 
         <DeliveryTroubleshooting
-          styles={styles}
-          colors={colors}
           active={isFocused}
           alarmClock={n.alarmClock}
           onAlarmClockChange={(alarmClock) => patch(() => ({ alarmClock }))}
@@ -286,27 +283,14 @@ export default function Notiser() {
  * Renders NOTHING when the build carries no adhan — which is every build until an audio
  * file ships. A disabled play button would be a promise of a feature that is not there.
  */
-function AdhanPreviewRow({
-  styles,
-  colors,
-}: {
-  styles: ReturnType<typeof makeStyles>;
-  colors: SettingsColors;
-}) {
+function AdhanPreviewRow() {
   const { available, playing, toggle } = useAdhanPreview();
   // Belt and braces: the call site already gates on HAS_ADHAN_AUDIO, so this only fires if
   // someone renders the row directly.
   if (!available) return null;
   return (
-    <Pressable
-      onPress={toggle}
-      accessibilityRole="button"
-      accessibilityLabel={playing ? 'Stoppa uppspelningen av adhan' : 'Lyssna på adhan'}
-      style={({ pressed }) => [styles.row, styles.rowDivider, pressed && styles.rowPressed]}
-    >
-      <Text style={styles.rowAction}>{playing ? 'Stoppa' : 'Lyssna på adhan'}</Text>
-      <Icon name={playing ? 'stop' : 'play'} size={18} color={colors.accent} />
-    </Pressable>
+    <NavRow divider variant="action" icon={playing ? 'stop' : 'play'} label={playing ? 'Stoppa' : 'Lyssna på adhan'}
+      accessibilityLabel={playing ? 'Stoppa uppspelningen av adhan' : 'Lyssna på adhan'} onPress={toggle} />
   );
 }
 
@@ -326,14 +310,10 @@ function AdhanPreviewRow({
  * a setting that does not exist.
  */
 function DeliveryTroubleshooting({
-  styles,
-  colors,
   active,
   alarmClock,
   onAlarmClockChange,
 }: {
-  styles: ReturnType<typeof makeStyles>;
-  colors: SettingsColors;
   active: boolean;
   alarmClock: boolean;
   onAlarmClockChange: (alarmClock: boolean) => void;
@@ -353,34 +333,13 @@ function DeliveryTroubleshooting({
           : undefined
       }
     >
-      <Pressable
-        onPress={openNotificationSettings}
-        accessibilityRole="button"
-        accessibilityLabel="Öppna telefonens aviseringar för islam.se"
-        style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
-      >
-        <Text style={styles.rowAction}>Aviseringar</Text>
-        <Icon name="externalLink" size={18} color={colors.accent} />
-      </Pressable>
-      <Pressable
-        onPress={openBatteryOptimizationSettings}
-        accessibilityRole="button"
-        accessibilityLabel="Öppna Androids batterioptimering"
-        style={({ pressed }) => [styles.row, styles.rowDivider, pressed && styles.rowPressed]}
-      >
-        <Text style={styles.rowAction}>Batterioptimering</Text>
-        <Icon name="externalLink" size={18} color={colors.accent} />
-      </Pressable>
+      <NavRow variant="external" label="Aviseringar"
+        accessibilityLabel="Öppna telefonens aviseringar för islam.se" onPress={openNotificationSettings} />
+      <NavRow divider variant="external" label="Batterioptimering"
+        accessibilityLabel="Öppna Androids batterioptimering" onPress={openBatteryOptimizationSettings} />
       {denied ? (
-        <Pressable
-          onPress={openExactAlarmSettings}
-          accessibilityRole="button"
-          accessibilityLabel="Öppna Androids inställning för alarm och påminnelser"
-          style={({ pressed }) => [styles.row, styles.rowDivider, pressed && styles.rowPressed]}
-        >
-          <Text style={styles.rowAction}>Alarm och påminnelser</Text>
-          <Icon name="externalLink" size={18} color={colors.accent} />
-        </Pressable>
+        <NavRow divider variant="external" label="Alarm och påminnelser"
+          accessibilityLabel="Öppna Androids inställning för alarm och påminnelser" onPress={openExactAlarmSettings} />
       ) : (
         // Opt-in because its price lands outside this app: see NotificationSettings.alarmClock.
         <Toggle
@@ -450,23 +409,9 @@ function PrayerAlertGroup({
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.bg },
-    content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
+    content: subpage,
     status: { ...type.callout, color: colors.textMuted, paddingHorizontal: space.lg, paddingBottom: space.md },
     recovery: { paddingHorizontal: space.lg, paddingBottom: space.lg, alignItems: 'flex-start' },
     until: { ...type.caption, color: colors.textMuted, paddingHorizontal: space.lg, paddingBottom: space.md },
-    // Same metrics as the action rows on Inställningar — these lead out of the app in
-    // exactly the same way, and should not look like a different kind of control.
-    row: {
-      minHeight: 48,
-      paddingVertical: space.sm,
-      paddingHorizontal: space.lg,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: space.md,
-    },
-    rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
-    rowPressed: { opacity: 0.6 },
-    rowAction: { ...type.body, color: colors.accent, flexShrink: 0 },
   });
 }

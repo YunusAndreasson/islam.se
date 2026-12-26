@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import { chipStyles } from '@/components/ui/chip';
 import { SCRUB_RADIUS } from '@/lib/map/scrub-grab';
-import { type Palette, radius, shadow, space, type } from '@/theme/tokens';
+import { dim, type Palette, radius, shadow, space, type } from '@/theme/tokens';
 import { touchTarget } from '@/theme/touch';
 import { DOCK_FOOTER_PAD, DOCK_HERO_GAP, dockMetrics, TRACK_BAND_H } from './dock-metrics';
 
@@ -124,7 +124,7 @@ export function makeDockStyles(c: Palette, fontScale = 1) {
     // matches the caption's own (see nightCaption). Shurūq and the post-midnight prayer rows
     // are unpressable too, but they sit INSIDE the prayer list's rhythm and keep its pitch.
     listRowCompact: { minHeight: 0, paddingVertical: space.xs },
-    listRowPressed: { opacity: 0.55 },
+    listRowPressed: dim.pressed,
     // The default ink is for rows with no prayer hue to wear; the five obligations and
     // Shurūq override the colour per row (see ScheduleRow's nameColor).
     listLabel: { ...type.callout, flex: 1, color: c.ink },
@@ -158,7 +158,7 @@ export function makeDockStyles(c: Palette, fontScale = 1) {
     // the name the hue that says WHICH prayer it is.
     nextWeight: { fontWeight: '700' as const },
 
-    pressed: { opacity: 0.55 }, // same pressed step as listRowPressed — one dimming voice
+    pressed: dim.pressed,
 
     // Both hero states reserve the same font-scaled height, keeping the slider stationary.
     hero: { height: metrics.hero, marginHorizontal: space.lg, marginBottom: DOCK_HERO_GAP, justifyContent: 'center' },

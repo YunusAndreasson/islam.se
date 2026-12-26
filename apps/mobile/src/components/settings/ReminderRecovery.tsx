@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AppState, Platform, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
-import { FirstRunButton } from '@/components/intro/FirstRunButton';
+import { Button } from '@/components/ui/Button';
 import { ReminderPreview } from '@/components/intro/ReminderPreview';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { recoveryVisit } from '@/lib/analytics/return-setup';
@@ -11,7 +11,7 @@ import { claimReminderRecovery } from '@/lib/notification-hint';
 import { useSettings } from '@/lib/settings/context';
 import { openNotificationSettings, openNotificationSettingsLabel, systemNotifications } from '@/lib/system-settings';
 import { useColors } from '@/theme/useColors';
-import { radius, space, type } from '@/theme/tokens';
+import { space, type } from '@/theme/tokens';
 import { widgetSnapshot } from '@/widget/placement';
 
 // Mounted only for a deliberate, focused visit to Påminnelser, after hydration.
@@ -48,10 +48,10 @@ export function ReminderRecovery({ blocked, now }: { blocked: boolean; now: numb
   }, [enabled, source]);
   if (!offer && !blocked) return null;
   return <>
-    <View style={{ backgroundColor: c.surface, borderRadius: radius.md, padding: space.lg, gap: space.sm, alignItems: 'flex-start' }}>
+    <View style={{ paddingHorizontal: space.lg, paddingBottom: space.lg, gap: space.sm, alignItems: 'flex-start' }}>
       {offer && !blocked && !askable && <Text style={[type.body, { color: c.inkMuted }]}>{systemNotifications()} är avstängda för islam.se.</Text>}
-      {offer && askable && <FirstRunButton label="Välj påminnelser" onPress={() => setPreview(true)} />}
-      {(blocked || (offer && !askable)) && <FirstRunButton label={openNotificationSettingsLabel()} trailingIcon="externalLink" onPress={openNotificationSettings} />}
+      {offer && askable && <Button tone="second" label="Välj påminnelser" onPress={() => setPreview(true)} />}
+      {(blocked || (offer && !askable)) && <Button tone="second" label={openNotificationSettingsLabel()} trailingIcon="externalLink" onPress={openNotificationSettings} />}
     </View>
     {preview && <ReminderPreview source="settings_recovery" initial={settings.notifications.prayers} placeKey="" now={now}
       occasion="later" onClose={() => setPreview(false)} onMethod={() => { setPreview(false); router.navigate('/berakning'); }}

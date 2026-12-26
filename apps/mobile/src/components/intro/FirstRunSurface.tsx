@@ -13,14 +13,15 @@ import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 're
 import Animated, { Easing, Extrapolation, FadeIn, interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import type { Beat } from '@/lib/first-run-flow';
 import { touchTarget } from '@/theme/touch';
-import { motion, shadow, space } from '@/theme/tokens';
+import { dim, motion, shadow, space } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 import { useReadingColumn } from '@/theme/window-layout';
 
-import { BeatProgress, IntroButton } from './parts';
+import { BeatProgress } from './parts';
 
 /** The sheet's corner. Larger than a card's (radius.xl): it is the edge of a page, not a
  *  control floating on one. */
@@ -129,7 +130,7 @@ export function FirstRunSurface({ beat, view, fill, onBack, skip, onHeight, chil
                 accessibilityLabel="Tillbaka"
                 hitSlop={space.xs}
                 onPress={onBack}
-                style={({ pressed }) => [styles.back, pressed && styles.pressed]}
+                style={({ pressed }) => [styles.back, pressed && dim.pressed]}
               >
                 <Icon name="back" size={22} color={c.ink} />
               </Pressable>
@@ -137,7 +138,7 @@ export function FirstRunSurface({ beat, view, fill, onBack, skip, onHeight, chil
           </View>
           <BeatProgress beat={beat} />
           <View style={[styles.side, styles.end]}>
-            {skip && <IntroButton tone="plain" label={skip.label} onPress={skip.onPress} maxScale={CHROME_TEXT_LIMIT} />}
+            {skip && <Button tone="plain" label={skip.label} onPress={skip.onPress} maxScale={CHROME_TEXT_LIMIT} />}
           </View>
         </View>
         {body}
@@ -158,5 +159,4 @@ const styles = StyleSheet.create({
   end: { justifyContent: 'flex-end' },
   back: { width: touchTarget, height: touchTarget, marginLeft: -space.md, alignItems: 'center', justifyContent: 'center' },
   body: { flex: 1 },
-  pressed: { opacity: 0.6 },
 });

@@ -19,7 +19,7 @@ import { almanacTilt, MoonDisc } from '@/components/moon/MoonDisc';
 import type { MoonInk } from '@/components/moon/moonInk';
 import { Icon } from '@/components/ui/Icon';
 import type { MoonNote } from '@/lib/moon/readout';
-import { type Palette, space, type } from '@/theme/tokens';
+import { dim, type Palette, space, type } from '@/theme/tokens';
 
 /** The bullet Moon. Small enough to read as a mark beside a sentence rather than as a second
  *  drawing competing with the dial's. */
@@ -74,7 +74,7 @@ export function MoonNoteRow({
       accessibilityRole="button"
       accessibilityLabel={note.text}
       accessibilityHint={hint}
-      style={({ pressed }) => [styles.row, listed && styles.listed, styles.rowTap, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.row, listed && styles.listed, styles.rowTap, pressed && dim.pressed]}
     >
       {mark}
       <Text style={[styles.text, styles.link]}>{displayText}</Text>
@@ -105,6 +105,5 @@ function makeStyles(c: Palette) {
     // without leaning in.
     text: { ...type.caption, color: c.inkMuted, flexShrink: 1 },
     link: { color: c.accent },
-    pressed: { opacity: 0.6 },
   });
 }

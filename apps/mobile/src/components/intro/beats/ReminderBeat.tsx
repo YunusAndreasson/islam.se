@@ -16,6 +16,7 @@ import { AppState, Image, Platform, Pressable, StyleSheet, Text, View } from 're
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { usePendingBack } from '@/components/nav/usePendingBack';
+import { Button } from '@/components/ui/Button';
 import { AppSwitch } from '@/components/ui/AppSwitch';
 import { Icon } from '@/components/ui/Icon';
 import { alertContent } from '@/lib/alert-copy';
@@ -30,10 +31,10 @@ import { useSettings } from '@/lib/settings/context';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { openExactAlarmSettings, openNotificationSettings, openNotificationSettingsLabel, systemNotifications } from '@/lib/system-settings';
 import { useAnnouncement } from '@/lib/useAnnouncement';
-import { mono, motion, radius, shadow, space, type } from '@/theme/tokens';
+import { dim, mono, motion, radius, shadow, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
-import { BeatLead, BeatNote, BeatTitle, IntroButton } from '../parts';
+import { BeatLead, BeatNote, BeatTitle } from '../parts';
 import { Plate } from '../Plate';
 import { dayWord } from '../ReminderPreview';
 import { useVerifiedReminders } from '../useVerifiedReminders';
@@ -182,24 +183,24 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
           </View>
           {first && evidence.missing && <BeatNote tone="muted">Några påminnelser kunde inte bekräftas.</BeatNote>}
           {!evidence.checking && (!first || evidence.missing) && (
-            <IntroButton tone="plain" style={styles.link} icon="replay" label="Försök igen" onPress={evidence.retry} />
+            <Button tone="plain" style={styles.link} icon="replay" label="Försök igen" onPress={evidence.retry} />
           )}
           {/* Switched off in the system after it was allowed: trying again cannot help, the
               settings can. `channelBlocked` is Android's word for it, `blocked` covers iOS. */}
           {(evidence.channelBlocked || blocked) && (
-            <IntroButton tone="plain" style={styles.link} trailingIcon="externalLink" label={openNotificationSettingsLabel()} onPress={openNotificationSettings} />
+            <Button tone="plain" style={styles.link} trailingIcon="externalLink" label={openNotificationSettingsLabel()} onPress={openNotificationSettings} />
           )}
           {first && Platform.OS === 'android' && evidence.exact === 'denied' && (
             <View>
               <BeatNote tone="muted">Påminnelserna kan bli försenade utan åtkomst till alarm.</BeatNote>
-              <IntroButton tone="plain" style={styles.link} trailingIcon="externalLink" label="Alarm och påminnelser" onPress={openExactAlarmSettings} />
+              <Button tone="plain" style={styles.link} trailingIcon="externalLink" label="Alarm och påminnelser" onPress={openExactAlarmSettings} />
             </View>
           )}
         </View>
       ) : refused ? (
         <View style={styles.group}>
           <BeatNote live tone="ink">{`${systemNotifications()} är avstängda för islam.se i telefonens inställningar.`}</BeatNote>
-          <IntroButton tone="plain" style={styles.link} trailingIcon="externalLink" label={openNotificationSettingsLabel()} onPress={openNotificationSettings} />
+          <Button tone="plain" style={styles.link} trailingIcon="externalLink" label={openNotificationSettingsLabel()} onPress={openNotificationSettings} />
         </View>
       ) : (
         <View>
@@ -208,7 +209,7 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
             accessibilityState={{ expanded: choosing }}
             accessibilityLabel={`${count === NOTIFY_PRAYERS.length ? 'Alla fem bönerna' : `${COUNT_WORDS[count]} av fem böner`}. ${choosing ? 'Klar' : 'Ändra'}`}
             onPress={() => { hapticSelection(); setChoosing(open => !open); }}
-            style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.row, pressed && dim.pressed]}
           >
             <Text style={[type.body, styles.grow, { color: c.ink }]}>
               {count === NOTIFY_PRAYERS.length ? 'Alla fem bönerna' : `${COUNT_WORDS[count]} av fem böner`}
@@ -248,8 +249,8 @@ export function ReminderBeat({ now, initial, placeKey, declined, occasion, onMas
 
       {!!note && <BeatNote live tone="ink" style={styles.note}>{note}</BeatNote>}
       {enabled || refused
-        ? <IntroButton label="Fortsätt" onPress={onNext} />
-        : <IntroButton label="Slå på påminnelser" busy={busy} disabled={!count} onPress={() => void submit()} />}
+        ? <Button label="Fortsätt" onPress={onNext} />
+        : <Button label="Slå på påminnelser" busy={busy} disabled={!count} onPress={() => void submit()} />}
     </View>
   );
 }
@@ -274,5 +275,4 @@ const styles = StyleSheet.create({
   // Out by the button's own padding, so its words start where the text above does.
   link: { alignSelf: 'flex-start', marginLeft: -space.xs },
   note: { textAlign: 'center' },
-  pressed: { opacity: 0.6 },
 });

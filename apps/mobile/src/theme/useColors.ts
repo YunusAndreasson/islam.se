@@ -5,7 +5,7 @@
 // Apple Maps-style theming with a user escape hatch:
 //   • Default `theme: 'system'` → follows the OS appearance setting (useColorScheme).
 //   • `theme: 'light'` / `'dark'` → locked override stored in PrayerSettings, set
-//     via Inställningar → Visning → Utseende.
+//     via Inställningar → Appen → Tema.
 //
 // Both palettes are module constants, so the returned reference is stable per
 // theme — a `useMemo(() => makeStyles(c), [c])` only recomputes when the active

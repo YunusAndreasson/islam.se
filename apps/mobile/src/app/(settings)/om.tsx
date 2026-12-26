@@ -13,7 +13,7 @@
 // developer's manifest — no real user recognises those names. The attribution that's
 // actually required now lives as one muted footnote at the very bottom, where map
 // credits belong; everything above it is human-facing.
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { setReporting, useReporting } from '@/lib/reporting';
@@ -34,14 +34,28 @@ import {
   OSM_URL,
   PRIVACY_URL,
   rateApp,
+  readStoreEnvironmentLabel,
 } from '@/lib/about';
 import { TERRAIN_PROVIDER, TILES_PROVIDER } from '@/lib/map/nordicStyle';
-import { type Palette, radius, space, type } from '@/theme/tokens';
+import { type Palette, radius, space, subpage, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 const ICON = require('../../../assets/images/icon.png');
 
 export default function Om() {
+  // »Testversion« in the colophon on a TestFlight build, so a tester's screenshot says which
+  // build it came from. Async on iOS (StoreKit's AppTransaction), null everywhere else.
+  const [storeLabel, setStoreLabel] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void readStoreEnvironmentLabel().then((next) => {
+      if (live) setStoreLabel(next);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
   const c = useColors();
   const consent = useReporting();
   function change(kind: 'usage' | 'diagnostics', enabled: boolean) {
@@ -87,6 +101,8 @@ export default function Om() {
           <View style={styles.integrityRow}>
             <Icon
               name="shieldCheck"
+              accessibilityElementsHidden
+              importantForAccessibility="no"
               size={22}
               color={c.accent}
               style={styles.integrityIcon}
@@ -115,7 +131,7 @@ export default function Om() {
           <NavRow label="Betygsätt appen" variant="external" role="link" onPress={rateApp} divider />
         </SettingSection>
 
-        <Text style={styles.colophon}>islam.se · Version {APP_VERSION}</Text>
+        <Text style={styles.colophon}>islam.se · Version {APP_VERSION}{storeLabel ? ` · ${storeLabel}` : ''}</Text>
 
         {/* The required map attribution, as quiet fine print (where map credits belong).
             The provider names link out for anyone curious, but they read as a footnote,
@@ -155,7 +171,7 @@ export default function Om() {
 function makeStyles(c: Palette) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: c.paper },
-    content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
+    content: subpage,
 
     // --- Masthead -------------------------------------------------------
     masthead: { alignItems: 'center', paddingTop: space.lg, paddingBottom: space.xl },
@@ -185,17 +201,13 @@ function makeStyles(c: Palette) {
       flexDirection: 'row',
       alignItems: 'flex-start',
       paddingHorizontal: space.lg,
-      paddingTop: space.xs,
-      paddingBottom: space.md,
+      paddingVertical: space.md,
       gap: space.md,
     },
     integrityIcon: { marginTop: 1 },
     integrityBody: { ...type.body, color: c.ink, flex: 1 },
 
     // --- Imprint + credits ----------------------------------------------
-    // Faintest ink, no chrome — imprint position at the paper's edge. Mirrors
-    // Inställningar's colophon so the two screens share a sign-off; the faint
-    // ink TIER (not an opacity over muted) keeps the text ladder consistent.
     colophon: {
       ...type.micro,
       color: c.inkFaint,

@@ -2,6 +2,7 @@ import { type ReactNode, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { pressDelay, RowChrome, rowStyles } from '@/components/settings/RowChrome';
 import { Icon } from '@/components/ui/Icon';
 import { useReveal } from '@/components/ui/useReveal';
 import { type Palette, space, type } from '@/theme/tokens';
@@ -49,15 +50,17 @@ export function FaqItem({
   } as const;
 
   return (
-    <View style={[styles.wrap, divider && styles.divider]}>
+    <View style={styles.wrap}>
+      <RowChrome divider={divider} />
       <Pressable
+        unstable_pressDelay={pressDelay}
         // No haptic: revealing an answer is a content reveal, treated like navigation —
         // the animated open/close is the feedback. See the lib/haptics policy.
         onPress={() => setExpanded((v) => !v)}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
         accessibilityLabel={question}
-        style={({ pressed }) => [styles.header, pressed && styles.headerPressed]}
+        style={({ pressed }) => [rowStyles.row, pressed && styles.headerPressed]}
       >
         <Text style={styles.question}>{question}</Text>
         <Animated.View style={chevronStyle}>
@@ -87,15 +90,6 @@ export function FaqItem({
 function makeStyles(c: Palette) {
   return StyleSheet.create({
     wrap: { overflow: 'hidden' },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.separator },
-    header: {
-      minHeight: 56,
-      paddingVertical: space.md,
-      paddingHorizontal: space.lg,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: space.md,
-    },
     headerPressed: { backgroundColor: c.accentSoft },
     // The question is the prominent cue — readable weight, allowed to wrap, ink (not
     // muted) so it reads as a heading rather than a label.

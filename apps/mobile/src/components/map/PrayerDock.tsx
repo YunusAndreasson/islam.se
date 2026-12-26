@@ -52,7 +52,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { FirstRunButton } from '@/components/intro/FirstRunButton';
+import { Button } from '@/components/ui/Button';
 import { useNavMetrics } from '@/components/nav/metrics';
 import { GlassSurface, OPEN_TINT, RESTING_TINT, SKY_TINT } from '@/components/ui/GlassSurface';
 import { Icon } from '@/components/ui/Icon';
@@ -852,7 +852,7 @@ export function PrayerDock({
                         at this card must be able to see where the obligations stop. */}
                     {showSchedule && showNight ? <NightGroup styles={styles} night={night} visible={expanded} /> : null}
                     {alarmButton}
-                    {expanded && onWidget && !widgetPlaced && <FirstRunButton label="Lägg till widget" trailingIcon="chevronRight" onPress={() => onWidget(Date.now())} />}
+                    {expanded && onWidget && !widgetPlaced && <Button tone="second" label="Lägg till widget" trailingIcon="chevronRight" onPress={() => onWidget(Date.now())} />}
                   </Animated.View>
                 </Animated.ScrollView>
               </GestureDetector>

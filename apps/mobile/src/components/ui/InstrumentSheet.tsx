@@ -1,14 +1,13 @@
 // Qibla, Moon and Weather keep the close button fixed while the location
 // and readings scroll together in the same column.
 import { useRouter } from 'expo-router';
-import { useMemo } from 'react';
 import { Pressable, ScrollView, type ScrollViewProps, StyleSheet, Text, View } from 'react-native';
 
 import { useReadingColumn } from '@/theme/window-layout';
-import { ModalBar } from './ModalBar';
+import { ModalHeader, ModalSubtitle } from './ModalHeader';
 import { Icon } from './Icon';
 import { useLocation } from '@/lib/location/context';
-import { type Palette, space, type } from '@/theme/tokens';
+import { dim, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 interface Props {
@@ -21,67 +20,54 @@ interface Props {
   place?: string;
 }
 
-type SheetProps = Props & Pick<ScrollViewProps, 'children' | 'onScroll' | 'scrollEventThrottle' | 'contentContainerStyle'>;
+type SheetProps = Props & { covered?: boolean } & Pick<ScrollViewProps, 'children' | 'onScroll' | 'scrollEventThrottle' | 'contentContainerStyle'>;
 
-export function InstrumentSheet({ title, what, place, children, contentContainerStyle, ...scroll }: SheetProps) {
+export function InstrumentSheet({ title, covered, what, place, children, contentContainerStyle, ...scroll }: SheetProps) {
   const column = useReadingColumn();
+
   return (
-    <>
-      <ModalBar />
-      <ScrollView {...scroll} contentContainerStyle={[{ flexGrow: 1 }, column, contentContainerStyle]}>
-        <PlaceHeader title={title} what={what} place={place} />
-        {children}
-      </ScrollView>
-    </>
+    <ScrollView {...scroll} contentContainerStyle={[{ flexGrow: 1 }, column, contentContainerStyle]}>
+      <View style={styles.header}>
+        <ModalHeader title={title} covered={covered} subtitle={<PlaceHeader what={what} place={place} />} />
+      </View>
+      {children}
+    </ScrollView>
   );
 }
 
-function PlaceHeader({ title, what, place }: Props) {
+function PlaceHeader({ what, place }: Omit<Props, 'title'>) {
   const router = useRouter();
   const c = useColors();
-  const styles = useMemo(() => makeStyles(c), [c]);
   const { label, source } = useLocation();
   const isFallback = !place && source === 'default';
   const placeLabel = place ?? label.replace(/\s*\([^)]*\)\s*$/, '');
 
-  return (
-    <View style={styles.header}>
-      <Text accessibilityRole="header" style={styles.title}>{title}</Text>
-      {isFallback ? (
-        <Pressable
-          // Navigation to byt-plats — no haptic (lib/haptics policy).
-          onPress={() => router.navigate('/(settings)/byt-plats')}
-          // 12 rather than 10 top/bottom: with the ~20 dp row that is exactly the 44 dp
-          // target the sibling settings link reserves with minHeight — bought here through
-          // hit area instead, so the header doesn't grow a gap in the state where this
-          // control is absent.
-          hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
-          style={({ pressed }) => [styles.placePick, pressed && styles.pressed]}
-          accessibilityRole="button"
-          accessibilityLabel="Välj ort"
-          accessibilityHint={what && `${what[0]!.toUpperCase()}${what.slice(1)} gäller Stockholm tills du väljer.`}
-        >
-          <Icon name="place" size={14} color={c.accent} />
-          <Text style={styles.placePickText} numberOfLines={1}>
-            Välj ort
-          </Text>
-        </Pressable>
-      ) : (
-        <Text style={styles.subtitle} numberOfLines={1}>
-          {placeLabel}
-        </Text>
-      )}
-    </View>
+  return isFallback ? (
+    <Pressable
+      // Navigation to byt-plats — no haptic (lib/haptics policy).
+      onPress={() => router.navigate('/(settings)/byt-plats')}
+      // 12 rather than 10 top/bottom: with the ~20 dp row that is exactly the 44 dp
+      // target the sibling settings link reserves with minHeight — bought here through
+      // hit area instead, so the header doesn't grow a gap in the state where this
+      // control is absent.
+      hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
+      style={({ pressed }) => [styles.placePick, pressed && dim.pressed]}
+      accessibilityRole="button"
+      accessibilityLabel="Välj ort"
+      accessibilityHint={what && `${what[0]!.toUpperCase()}${what.slice(1)} gäller Stockholm tills du väljer.`}
+    >
+      <Icon name="place" size={14} color={c.accent} />
+      <Text style={[styles.placePickText, { color: c.accent }]} numberOfLines={1}>
+        Välj ort
+      </Text>
+    </Pressable>
+  ) : (
+    <ModalSubtitle numberOfLines={1}>{placeLabel}</ModalSubtitle>
   );
 }
 
-function makeStyles(c: Palette) {
-  return StyleSheet.create({
-    header: { paddingHorizontal: space.lg, paddingTop: space.xs },
-    title: { ...type.title, color: c.ink },
-    subtitle: { ...type.callout, color: c.inkMuted, marginTop: 2 },
-    placePick: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 2 },
-    placePickText: { ...type.callout, color: c.accent, fontWeight: '600', flexShrink: 1 },
-    pressed: { opacity: 0.6 },
-  });
-}
+const styles = StyleSheet.create({
+  header: { paddingHorizontal: space.lg },
+  placePick: { flexDirection: 'row', alignItems: 'center', gap: 3 },
+  placePickText: { ...type.callout, fontWeight: '600', flexShrink: 1 },
+});

@@ -21,7 +21,9 @@ export default function SettingsLayout() {
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: background,
-        }} />
+        }}>
+          <Stack.Screen name="installningar" options={{ title: 'Inställningar', headerTitle: '' }} />
+        </Stack>
       </View>
     </View>
   );

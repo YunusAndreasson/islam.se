@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 
 import type { MoonNote } from '@/lib/moon/readout';
 import { lightPalette } from '@/theme/tokens';
@@ -29,6 +29,14 @@ describe('MoonAlmanacSheet', () => {
   it('prints the sections in the almanac’s order, each under a heading of its own', async () => {
     await show();
     expect(screen.getAllByRole('header').map((h) => h.children[0])).toEqual(['Månens detaljer', 'Fas', 'I dag', 'Kommande']);
+  });
+
+  it('is held inside the room under the header, however long the list', async () => {
+    await show();
+    const frame = screen.getByTestId('almanac-frame');
+    expect(StyleSheet.flatten(frame.props.style)).toMatchObject({ position: 'absolute', top: 0, bottom: 0 });
+    const card = screen.getByText('Månens detaljer').parent!;
+    expect(StyleSheet.flatten(card.props.style)).toMatchObject({ flexShrink: 1 });
   });
 
   it('takes a screen reader’s focus when it opens, and closes on its escape gesture', async () => {

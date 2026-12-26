@@ -1,7 +1,6 @@
-import { touchTarget } from '@/theme/touch';
 import { useCardInsets } from '@/theme/window-layout';
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
-import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInUp, FadeOutUp, useReducedMotion } from 'react-native-reanimated';
 
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
@@ -19,6 +18,7 @@ import { motion, type Palette, radius, shadow, space, type } from '@/theme/token
 import { useSkyGlass } from '@/theme/skyChrome';
 import { useColors } from '@/theme/useColors';
 import { GlassSurface } from '@/components/ui/GlassSurface';
+import { Button } from '@/components/ui/Button';
 import { CloseButton } from '@/components/ui/CloseButton';
 import { Icon } from '@/components/ui/Icon';
 
@@ -146,39 +146,20 @@ export function PermissionCard(props: Props) {
 
         {message && <Text style={styles.body}>{message}</Text>}
         {state !== 'denied' && (
-          <Pressable
-            onPress={() => { void onAllow(); }}
-            disabled={busy}
-            accessibilityRole="button"
+          <Button label={state === 'error' ? 'Försök igen' : action} disabled={busy}
             accessibilityLabel={state === 'error' ? undefined : actionLabel}
-            accessibilityState={{ disabled: busy }}
-            style={({ pressed }) => [styles.cta, pressed && styles.ctaPressed]}
-          >
-            <Text style={styles.ctaText}>{state === 'error' ? 'Försök igen' : action}</Text>
-          </Pressable>
+            onPress={() => { void onAllow(); }} />
         )}
 
         {state === 'denied' && (
-          <Pressable
-            onPress={location ? openSystemSettings : openNotificationSettings}
-            accessibilityRole="button"
+          <Button tone="second" trailingIcon="externalLink"
+            label={location ? openSystemSettingsLabel() : openNotificationSettingsLabel()}
             accessibilityLabel={openSystemSettingsA11yLabel(location ? 'plats' : 'notiser')}
-            style={({ pressed }) => [styles.link, pressed && styles.linkPressed]}
-          >
-            <Text style={styles.linkText}>{location ? openSystemSettingsLabel() : openNotificationSettingsLabel()}</Text>
-            <Icon name="externalLink" size={18} color={c.accent} />
-          </Pressable>
+            onPress={location ? openSystemSettings : openNotificationSettings} />
         )}
 
         {location && (
-          <Pressable
-            onPress={props.pickCity}
-            accessibilityRole="button"
-            style={({ pressed }) => [styles.link, pressed && styles.linkPressed]}
-          >
-            <Text style={styles.linkText}>Välj en ort i stället</Text>
-            <Icon name="chevronRight" size={18} color={c.accent} />
-          </Pressable>
+          <Button tone="second" trailingIcon="chevronRight" label="Välj en ort i stället" onPress={props.pickCity} />
         )}
       </GlassSurface>
     </Animated.View>
@@ -208,25 +189,5 @@ function makeStyles(c: Palette) {
     icon: { marginTop: 1 },
     title: { ...type.headline, color: c.ink, flex: 1 },
     body: { ...type.caption, color: c.inkMuted },
-    // Filled indigo action — the app's interactive accent, same as NotificationHint's.
-    cta: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: touchTarget,
-      paddingHorizontal: space.lg,
-      borderRadius: radius.round,
-      backgroundColor: c.accent,
-    },
-    ctaPressed: { opacity: 0.85 },
-    ctaText: { ...type.bodyStrong, color: c.onAccent },
-    link: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: space.sm,
-      minHeight: touchTarget,
-    },
-    linkPressed: { opacity: 0.6 },
-    linkText: { ...type.bodyStrong, color: c.accent },
   });
 }

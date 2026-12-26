@@ -38,8 +38,6 @@ describe('Toggle', () => {
       />,
     );
 
-    // Label and description join with a full stop, not a comma — the grammar OptionGroup
-    // documents, so a description never runs on into the label as one more list item.
     const row = screen.getByRole('switch', {
       name: 'Visa nattens tider. Räknas från Maghrib till nästa Fajr.',
     });

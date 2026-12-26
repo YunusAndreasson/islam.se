@@ -4,7 +4,7 @@
 // one who knows it. This screen is the shortest honest path from "that's wrong" to a
 // triageable report, and it is built out of the app's existing parts rather than a new
 // visual language: the settings card (SettingSection), the settings radio list
-// (OptionGroup), the sheet's own top bar (ModalBar) and the tokens. Familiar beats novel
+// (OptionGroup), the sheets' shared header (ModalHeader) and the tokens. Familiar beats novel
 // — the user has filled this exact shape in a hundred other apps.
 //
 // The composition, and why each piece earns its place:
@@ -25,14 +25,13 @@
 //
 // Failure never loses work: an error keeps everything typed and offers the button again.
 import { useCanGoBack, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { HeaderHeightContext } from 'expo-router/react-navigation';
+import { use, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
-  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -40,13 +39,14 @@ import {
   type TextInstance,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { OptionGroup } from '@/components/settings/OptionGroup';
 import { Icon } from '@/components/ui/Icon';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { useCloseRoute } from '@/components/nav/useCloseRoute';
-import { ModalBar, ModalTitle } from '@/components/ui/ModalBar';
+import { Button } from '@/components/ui/Button';
+import { ModalTitle, ModalToolbar } from '@/components/ui/ModalHeader';
+import { Notice } from '@/components/ui/Notice';
 import { ANALYTICS_EVENTS, analytics } from '@/lib/analytics';
 import { useAnnouncement } from '@/lib/useAnnouncement';
 import { useHapticFeedback } from '@/lib/useHapticFeedback';
@@ -61,7 +61,7 @@ import {
   validateReport,
   type ReportReason,
 } from '@/lib/mosques/report';
-import { type Palette, radius, space, type } from '@/theme/tokens';
+import { page, type Palette, radius, space, type } from '@/theme/tokens';
 import { usePendingBack } from '@/components/nav/usePendingBack';
 import { useReadingColumn } from '@/theme/window-layout';
 import { useColors } from '@/theme/useColors';
@@ -83,16 +83,18 @@ export default function MoskeRattelse() {
   const mosque = typeof id === 'string' ? mosqueById(id) : undefined;
   const c = useColors();
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['top']}>
-      <ModalBar />
+    <View style={{ flex: 1, backgroundColor: c.paper }}>
+      {/* Outside the form, so the way out is there on the thanks and missing-mosque views too. */}
+      <ModalToolbar title="Rapportera fel" />
       <MosqueReport key={mosque?.id} mosque={mosque} />
-    </SafeAreaView>
+    </View>
   );
 }
 
 function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   const close = useCloseRoute();
   const column = useReadingColumn();
+  const headerHeight = use(HeaderHeightContext) ?? 0;
   const c = useColors();
   const styles = useMemo(() => makeStyles(c), [c]);
 
@@ -200,14 +202,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
         <Text style={styles.doneBody}>
           Vi läser varje rättelse och uppdaterar kartan när uppgiften är bekräftad.
         </Text>
-        <Pressable
-          onPress={close}
-          accessibilityRole="button"
-          accessibilityLabel="Stäng"
-          style={({ pressed }) => [styles.submit, pressed && styles.submitPressed]}
-        >
-          <Text style={styles.submitText}>Stäng</Text>
-        </Pressable>
+        <Button label="Stäng" onPress={close} />
       </View>
     );
   }
@@ -221,6 +216,8 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
       // view's own insets know where the sheet stands.
       behavior="padding"
       enabled={Platform.OS === 'android'}
+      // The form is measured from below the native header, the keyboard from the top of the screen.
+      keyboardVerticalOffset={headerHeight}
     >
       <ScrollView
         contentContainerStyle={styles.content}
@@ -228,7 +225,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
       >
-        <ModalTitle>Rapportera fel</ModalTitle>
+        <View style={styles.heading}><ModalTitle>Rapportera fel</ModalTitle></View>
 
         {/* What is being corrected. Read-only — this screen fixes the dataset, it does
             not let anyone rewrite a record in place. */}
@@ -337,34 +334,10 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
           </View>
         </SettingSection>
 
-        {phase.state === 'editing' && phase.error ? (
-          <View style={styles.error} accessibilityLiveRegion="polite">
-            <Icon name="errorOutline" size={18} color={c.highlightText} />
-            <Text style={styles.errorText}>{phase.error}</Text>
-          </View>
-        ) : null}
+        {phase.state === 'editing' && phase.error ? <Notice>{phase.error}</Notice> : null}
 
-        <Pressable
-          onPress={() => void submit()}
-          disabled={!valid || sending}
-          accessibilityRole="button"
-          accessibilityLabel="Skicka rättelse"
-          accessibilityState={{ disabled: !valid || sending, busy: sending }}
-          style={({ pressed }) => [
-            styles.submit,
-            (!valid || sending) && styles.submitDisabled,
-            pressed && styles.submitPressed,
-          ]}
-        >
-          {sending ? (
-            <>
-              <ActivityIndicator size="small" color={c.onAccent} />
-              <Text style={styles.submitText}>Skickar…</Text>
-            </>
-          ) : (
-            <Text style={styles.submitText}>Skicka rättelse</Text>
-          )}
-        </Pressable>
+        <Button label={sending ? 'Skickar…' : 'Skicka rättelse'} accessibilityLabel="Skicka rättelse"
+          disabled={!valid} busy={sending} style={phase.state === 'editing' && phase.error ? styles.afterNotice : undefined} onPress={() => void submit()} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -374,7 +347,7 @@ function makeStyles(c: Palette) {
   return StyleSheet.create({
     flex: { flex: 1 },
     // No top padding — see the note on `content` in installningar.tsx: one title line for every sheet.
-    content: { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.lg },
+    content: page,
 
     missing: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xl },
     missingText: { ...type.body, color: c.inkMuted, textAlign: 'center' },
@@ -414,37 +387,8 @@ function makeStyles(c: Palette) {
     disclosure: { paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.sm },
     disclosureBody: { ...type.caption, color: c.inkMuted },
 
-    // --- Error -----------------------------------------------------------
-    // Brass, not red: the app has no destructive-red token, and brass is already its
-    // "look here" signal. Sits directly above the button that will be pressed again.
-    error: {
-      flexDirection: 'row',
-      alignItems: 'flex-start',
-      gap: space.sm,
-      backgroundColor: c.highlightSoft,
-      borderRadius: radius.md,
-      padding: space.md,
-      marginBottom: space.lg,
-    },
-    errorText: { ...type.caption, color: c.highlightText, flex: 1 },
-
-    // --- Submit ----------------------------------------------------------
-    // The same filled indigo action as MosqueCard's Vägbeskrivning, so the form's primary
-    // control is visibly the same kind of thing as the card's.
-    submit: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: space.sm,
-      minHeight: 48,
-      paddingHorizontal: space.lg,
-      borderRadius: radius.round,
-      backgroundColor: c.accent,
-    },
-    submitPressed: { opacity: 0.85 },
-    // One dimming step, shared with the settings controls' disabled state.
-    submitDisabled: { opacity: 0.5 },
-    submitText: { ...type.bodyStrong, color: c.onAccent },
+    heading: { marginBottom: space.lg },
+    afterNotice: { marginTop: space.lg },
 
     // --- Success ---------------------------------------------------------
     done: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xl, gap: space.md },

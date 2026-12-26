@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { HeaderHeightContext } from 'expo-router/react-navigation';
 import { AccessibilityInfo, Alert, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, type AlertButton } from 'react-native';
 
 import MoskeRattelse from '@/app/moske-rattelse';
@@ -275,6 +276,11 @@ describe('mosque correction form', () => {
     } finally {
       Platform.OS = real;
     }
+  });
+
+  it('counts the native header when it makes room for the keyboard', async () => {
+    await render(<HeaderHeightContext value={88}><MoskeRattelse /></HeaderHeightContext>);
+    expect(oneOfType(KeyboardAvoidingView, 'keyboard spacer').props.keyboardVerticalOffset).toBe(88);
   });
 
   it('says why the button is dimmed until something is chosen', async () => {
