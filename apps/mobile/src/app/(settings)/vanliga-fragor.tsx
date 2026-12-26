@@ -10,8 +10,7 @@ import { PrayerLegend } from '@/components/map/PrayerLegend';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import { FAQ } from '@/lib/about';
-import { space } from '@/theme/tokens';
-import { type Palette } from '@/theme/tokens';
+import { type Palette, subpage } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 export default function VanligaFragor() {
@@ -40,6 +39,6 @@ export default function VanligaFragor() {
 function makeStyles(c: Palette) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: c.paper },
-    content: { paddingTop: space.sm, paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.lg },
+    content: subpage,
   });
 }

@@ -157,7 +157,7 @@ function kopplaDelning(rot: HTMLElement): void {
 			navigator.share({ title: titel, url }).catch(tillbaka);
 			return;
 		}
-		copyText(url).then((kopierad) => {
+		void copyText(url).then((kopierad) => {
 			if (kopierad) flashText(lank, "Kopierad");
 			else tillbaka();
 		});
@@ -264,5 +264,5 @@ async function boot(signal: AbortSignal): Promise<void> {
 }
 
 onPage((signal) => {
-	boot(signal);
+	void boot(signal);
 });

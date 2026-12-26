@@ -43,19 +43,9 @@ import { oracleTimes } from '@/test-utils/prayer-oracle';
 const STOCKHOLM: LatLng = { latitude: DEFAULT_COORDS.latitude, longitude: DEFAULT_COORDS.longitude };
 const MALMO: LatLng = { latitude: 55.605, longitude: 13.0038 }; // from SWEDISH_CITIES
 
-// The time the screen actually displays for a prayer (its preview cell's testID).
-//
-// renderSettingsWithBerakning() mounts BOTH screens under one SettingsProvider, and both
-// now draw a PreviewStrip — so a testID legitimately matches twice. They must AGREE: two
-// screens rendering different times for the same setting and the same location would be
-// exactly the wiring bug this file exists to catch. So read every match, assert they are
-// one value, and return it.
+// Beräkning is the only settings screen with a prayer-time preview.
 function shown(key: PrayerKey | NightKey): string {
-  const values = screen
-    .getAllByTestId(`preview-time-${key}`)
-    .map((n) => n.props.children as string);
-  expect(new Set(values).size).toBe(1);
-  return values[0] as string;
+  return screen.getByTestId(`preview-time-${key}`).props.children as string;
 }
 
 /** Is this preview cell on screen at all? (The night rows are conditional.) */
@@ -79,26 +69,12 @@ function toMin(hhmm: string): number {
   return h * 60 + m;
 }
 
-async function renderSettings(): Promise<void> {
-  await render(
-    <SettingsProvider>
-      <IntroProvider>
-      <LocationProvider>
-        <Installningar />
-      </LocationProvider>
-    </IntroProvider>
-    </SettingsProvider>,
-  );
-  // The header appears only after settings hydrate (loaded flips true).
-  await waitFor(() => expect(screen.getByText('Inställningar')).toBeTruthy());
-}
-
 // Renders Installningar AND the Beräkning sub-screen side by side so a test
 // can drive both UIs against one shared SettingsProvider — the screens are
 // separate routes in the app, but the wiring (settings update → useLocation →
 // prayer times) is the same across them. Without router context we can't
 // actually push between them, so we mount both at once.
-async function renderSettingsWithBerakning(): Promise<void> {
+async function renderSettings(): Promise<void> {
   await render(
     <SettingsProvider>
       <IntroProvider>
@@ -162,13 +138,7 @@ describe('settings plumbing matches adhan-direct', () => {
 
 describe('changing a setting recomputes the displayed times (the core user flow)', () => {
   it('madhab → Hanafi moves only Asr (later), through the real control', async () => {
-    // Beräkning's controls now live in their own pushed screen (since the
-    // refactor that gave Beräkning a peer treatment with the Byt plats picker).
-    // We render Inställningar AND Berakning under one SettingsProvider so the
-    // Hanafi radio (on Berakning) flips the preview times rendered by
-    // Installningar — the same wiring contract the original test verified, just
-    // across the now-split UI.
-    await renderSettingsWithBerakning();
+    await renderSettings();
     const before = snapshot();
 
     await fireEvent.press(screen.getByLabelText(/^ʿAṣr:/));
@@ -225,14 +195,7 @@ describe('changing a setting recomputes the displayed times (the core user flow)
   // on any date — and it exercises the Stepper control + the nested-object update path.
   describe('a manual minute adjustment shifts only its own prayer', () => {
     it.each(PRAYER_ORDER)('+1 min on %s moves only that prayer', async (key) => {
-      // The minute steppers moved to Beräkning when "Visning & finjustering" was
-      // split: Manuella justeringar now sits alongside method/madhab on the
-      // Beräkning screen, since it conceptually tweaks the calculation output
-      // (adhan's CalculationParameters.adjustments). The Installningar preview
-      // is still where the resulting times render, so we mount both under one
-      // SettingsProvider and drive the Stepper on Berakning while reading the
-      // preview rows on Installningar.
-      await renderSettingsWithBerakning();
+      await renderSettings();
       const before = snapshot();
 
       await fireEvent(screen.getByRole('adjustable', { name: new RegExp('^' + PRAYER_LABELS[key]) }),

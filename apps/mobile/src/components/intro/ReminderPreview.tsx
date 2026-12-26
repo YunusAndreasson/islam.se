@@ -18,11 +18,11 @@ import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { relativeDayLabel } from '@/lib/relative-day';
 import { openNotificationSettings, openNotificationSettingsLabel } from '@/lib/system-settings';
 import { startOfZoneDay } from '@/lib/zone-time';
-import { mono, radius, space, type } from '@/theme/tokens';
+import { card, mono, radius, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 import { useReadingColumn } from '@/theme/window-layout';
 import { PreviewPhoto } from './PreviewPhoto';
-import { FirstRunButton } from './FirstRunButton';
+import { Button } from '@/components/ui/Button';
 
 export function dayWord(at: Date, now: number) {
   return relativeDayLabel(Math.round((startOfZoneDay(at.getTime()) - startOfZoneDay(now)) / 86400_000));
@@ -101,7 +101,7 @@ export function ReminderPreview({ setup, embedded, now, initial, placeKey, onClo
   const android = Platform.OS === 'android';
   const content = (
       <View style={[{ flex: 1, paddingHorizontal: space.xl }, column]} onAccessibilityEscape={back}>
-        {!embedded && <View style={{ alignItems: 'flex-start' }}><FirstRunButton label="Tillbaka" icon="back" onPress={back} /></View>}
+        {!embedded && <View style={{ alignItems: 'flex-start' }}><Button tone="second" label="Tillbaka" icon="back" onPress={back} /></View>}
         <ScrollView contentContainerStyle={{ gap: space.md, paddingBottom: space.xl }}>
           <Text accessibilityRole="header" style={[type.title, { color: c.ink }, embedded && styles.title]}>{embedded ? 'Påminnelser i ' + label : 'Påminnelser · ' + label}</Text>
           {embedded && <Text style={[type.body, { color: c.inkMuted }]}>Välj vilka böner du vill bli påmind om.</Text>}
@@ -115,7 +115,7 @@ export function ReminderPreview({ setup, embedded, now, initial, placeKey, onClo
                   <Text style={[type.caption, styles.white]}>{sample.body}</Text></View></View>
             </View>
           </View>}
-          <View style={{ backgroundColor: c.surface, borderRadius: radius.md }}>
+          <View style={[card, { backgroundColor: c.surface }]}>
             {NOTIFY_PRAYERS.map((key, index) => {
               const slot = choices.find(a => a.key === key);
               const day = slot && dayWord(slot.at, now);
@@ -135,11 +135,11 @@ export function ReminderPreview({ setup, embedded, now, initial, placeKey, onClo
               </Pressable>;
             })}
           </View>
-          {showCalculation && <FirstRunButton label={'Beräkning på höga breddgrader · ' + methodLabel(settings)} trailingIcon="chevronRight" onPress={onMethod} />}
-          {blocked && <FirstRunButton label={openNotificationSettingsLabel()} trailingIcon="externalLink" onPress={openNotificationSettings} />}
+          {showCalculation && <Button tone="second" label={'Beräkning på höga breddgrader · ' + methodLabel(settings)} trailingIcon="chevronRight" onPress={onMethod} />}
+          {blocked && <Button tone="second" label={openNotificationSettingsLabel()} trailingIcon="externalLink" onPress={openNotificationSettings} />}
         </ScrollView>
         {writeFailed && <Text accessibilityLiveRegion="polite" style={[type.body, { color: c.ink }]}>Det gick inte att spara ditt val. Försök igen.</Text>}
-        <FirstRunButton filled disabled={busy} label={count ? embedded || setup ? 'Slå på påminnelser' : 'Fortsätt' : embedded ? 'Fortsätt' : 'Till bönetiderna'} onPress={() => void submit()} />
+        <Button disabled={busy} label={count ? embedded || setup ? 'Slå på påminnelser' : 'Fortsätt' : embedded ? 'Fortsätt' : 'Till bönetiderna'} onPress={() => void submit()} />
       </View>
   );
   if (embedded) return content;

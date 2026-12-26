@@ -52,7 +52,7 @@ import {
   View,
   type ViewInstance,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MoonAlmanacSheet } from '@/components/moon/MoonAlmanacSheet';
 import { MoonDial, type MoonDialMode } from '@/components/moon/MoonDial';
@@ -93,7 +93,7 @@ import { useAnnouncement } from '@/lib/useAnnouncement';
 import { useSettings } from '@/lib/settings/context';
 import { startOfZoneDay, zoneDayLength, zonePrayerDate } from '@/lib/zone-time';
 import { DIAL_MAX } from '@/theme/dial';
-import { mono, motion, type Palette, space, type } from '@/theme/tokens';
+import { dim, mono, motion, type Palette, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 /** How often the screen's own clock rolls. A minute, rather than the ten the map's nav disc
@@ -378,7 +378,7 @@ export default function Manen() {
           onPress={askPermission}
           accessibilityRole="button"
           accessibilityLabel="Tillåt platsåtkomst för kompassen"
-          style={({ pressed }) => [styles.link, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.link, pressed && dim.pressed]}
         >
           <Text style={styles.linkText}>Tillåt platsåtkomst</Text>
           <Icon name="myLocation" size={18} color={c.accent} />
@@ -388,7 +388,7 @@ export default function Manen() {
           onPress={openSystemSettings}
           accessibilityRole="button"
           accessibilityLabel={openSystemSettingsA11yLabel('plats')}
-          style={({ pressed }) => [styles.link, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.link, pressed && dim.pressed]}
         >
           <Text style={styles.linkText}>{openSystemSettingsLabel()}</Text>
           <Icon name="externalLink" size={18} color={c.accent} />
@@ -433,7 +433,7 @@ export default function Manen() {
   }, [mode, status.calibrating]);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.safe}>
       {aiming && hasReading && !permissionDenied && !noCompass ? <AimKeepAwake /> : null}
       {/* `collapsable`: see ScheduleRow in components/map/DockSchedule. */}
       <View style={styles.background}
@@ -441,7 +441,7 @@ export default function Manen() {
         accessibilityElementsHidden={readingAlmanac}
         importantForAccessibility={readingAlmanac ? 'no-hide-descendants' : 'auto'}
         pointerEvents={readingAlmanac ? 'none' : 'auto'}>
-      <InstrumentSheet title="Månen" what="tiderna">
+      <InstrumentSheet covered={readingAlmanac} title="Månen" what="tiderna">
 
       {/* THE INSTRUMENT, and the switch that says what it is pointed at, as one block. The
           switch used to head the readout, which left it floating forty points under the dial
@@ -528,7 +528,7 @@ export default function Manen() {
             accessibilityRole="button"
             accessibilityLabel={`${hijri.day} ${HIJRI_MONTHS[hijri.month - 1]} ${hijri.year}, ${civilLine}. ${facts}. Öppna kalendern.`}
             accessibilityHint="Öppnar samma kalender som i bönetiderna."
-            style={({ pressed }) => [styles.dateTap, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.dateTap, pressed && dim.pressed]}
           >
             <View style={styles.factsRow}>
               {/* An invisible twin of the calendar glyph on the far side, so the row centres
@@ -583,7 +583,7 @@ export default function Manen() {
               accessibilityRole="button"
               accessibilityLabel="Månens detaljer"
               accessibilityHint="Upp- och nedgång, kommande faser och förmörkelser."
-              style={({ pressed }) => [styles.almanacTap, pressed && styles.pressed]}
+              style={({ pressed }) => [styles.almanacTap, pressed && dim.pressed]}
             >
               <Text style={styles.almanacText}>Månens detaljer</Text>
               <Icon name="chevronRight" size={14} color={c.accent} />
@@ -608,7 +608,7 @@ export default function Manen() {
           c={c}
         />
       ) : null}
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -706,6 +706,5 @@ function makeStyles(c: Palette) {
     // The permission offer. Borrows Qibla's link shape rather than inventing a third.
     link: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: touchTarget, paddingHorizontal: space.sm },
     linkText: { ...type.bodyStrong, color: c.accent, flexShrink: 1 },
-    pressed: { opacity: 0.6 },
   });
 }

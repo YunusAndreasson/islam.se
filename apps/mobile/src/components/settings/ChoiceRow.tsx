@@ -1,18 +1,20 @@
 import { useRef, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
-import { Icon } from '@/components/ui/Icon';
+import { RowChrome, rowStyles } from './RowChrome';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { space, type } from '@/theme/tokens';
 import { ChoiceMenu, type ChoiceMenuRef } from './ChoiceMenu';
-import type { Option } from './OptionGroup';
+import type { MenuOption } from '@/lib/settings/options';
 import { useSettingsColors } from './theme';
 import { useCompactLayout } from './useCompactLayout';
 
 export function ChoiceRow<T extends string>({
-  label, options, value, onChange, divider, showDetail, standard,
+  icon, label, options, value, onChange, divider, showDetail, standard,
 }: {
+  icon?: IconName;
   label: string;
-  options: readonly Option<T>[];
+  options: readonly MenuOption<T>[];
   value: T | null;
   onChange: (value: T) => void;
   divider?: boolean;
@@ -28,8 +30,7 @@ export function ChoiceRow<T extends string>({
   const title = current?.label ?? value ?? 'Olika per bön';
   const detail = showDetail && current?.description;
   return (
-    <View onLayout={e => setWidth(e.nativeEvent.layout.width)}
-      style={divider && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.separator }}>
+    <View onLayout={e => setWidth(e.nativeEvent.layout.width)}>
       <ChoiceMenu ref={menu} title={label}
         choices={options.map(o => ({
           id: o.value,
@@ -45,10 +46,11 @@ export function ChoiceRow<T extends string>({
           onAccessibilityAction={({ nativeEvent }) => {
             if (Platform.OS === 'android' && nativeEvent.actionName === 'activate') menu.current?.show();
           }}
-          style={[styles.row, { width }]}>
+          style={[rowStyles.row, { width }]}>
+          <RowChrome icon={icon} divider={divider} top={stacked} />
           <View style={[styles.fields, stacked && styles.stacked]}>
-            <Text style={{ ...type.body, color: c.text }}>{label}</Text>
-            <Text style={{ ...type.body, flexShrink: 1, color: c.textMuted, textAlign: stacked ? 'left' : 'right' }}>
+            <Text style={{ ...type.body, flexShrink: 1, color: c.text }}>{label}</Text>
+            <Text style={{ ...rowStyles.value, flexShrink: 1, color: c.textMuted, textAlign: stacked ? 'left' : 'right' }}>
               {title}
             </Text>
           </View>
@@ -61,11 +63,7 @@ export function ChoiceRow<T extends string>({
 }
 
 const styles = StyleSheet.create({
-  row: {
-    minHeight: 50, paddingHorizontal: space.lg, paddingVertical: space.md,
-    flexDirection: 'row', alignItems: 'center', gap: space.sm,
-  },
-  fields: { flex: 1, flexDirection: 'row', justifyContent: 'space-between', gap: space.md },
-  stacked: { flexDirection: 'column', gap: space.xs },
+  fields: { flex: 1, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.sm },
+  stacked: { flexDirection: 'column', alignItems: 'stretch', gap: space.xs },
   detail: { ...type.caption, paddingHorizontal: space.lg, paddingBottom: space.md },
 });

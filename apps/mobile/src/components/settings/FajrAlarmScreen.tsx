@@ -1,10 +1,11 @@
 import { SettingsHeader } from './SettingsHeader';
 import { useIsFocused, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Icon } from '@/components/ui/Icon';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { Button } from '@/components/ui/Button';
+import { ModalHeader, ModalSubtitle } from '@/components/ui/ModalHeader';
+import { Notice } from '@/components/ui/Notice';
 import { alarmKit, alarmPlan, leadOnDay, upcomingFajr, useAlarmStatus } from '@/lib/fajr-alarm';
 import { formatShortDate, toHijri } from '@/lib/hijri';
 import { useLocation } from '@/lib/location/context';
@@ -16,7 +17,7 @@ import type { FajrAlarmSettings } from '@/lib/settings/types';
 import { useSettingsClock } from '@/lib/settings/useSettingsClock';
 import { openSystemSettings, openSystemSettingsA11yLabel, openSystemSettingsLabel } from '@/lib/system-settings';
 import { useAnnouncement } from '@/lib/useAnnouncement';
-import { mono, radius, space, type } from '@/theme/tokens';
+import { card, mono, space, subpage, type } from '@/theme/tokens';
 import { NavRow } from './NavRow';
 import { SettingSection } from './SettingSection';
 import { Stepper } from './Stepper';
@@ -122,7 +123,6 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
   const action = once ? (!existing ? 'Ställ in larm' : 'Spara bara den här gången')
     : alarm.daily ? 'Spara tiden' : 'Spara tiden, larmet är av';
   const showAction = (changed || (once && !existing && !skipped)) && !blocked && !(once && consumed);
-  const disabled = unavailable || !wake || wake <= now;
   const regular = !once && alarm.daily && !!exception;
   const suhurAtRisk = !problem && lead === 0 && !!preview && !(once && (skipped || consumed)) &&
     inRamadan(preview.day, settings.hijriOffset);
@@ -131,16 +131,19 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
     ? date(preview.fajr) + ' kl. ' + time(preview.fajr)
     : preview && time(preview.fajr);
 
+  const place = <ModalSubtitle>{label}{wake ? ' · ' + date(wake) : ''}</ModalSubtitle>;
+
   return (
-    <View style={{ flex: 1, backgroundColor: c.bg }}>
-      {once ? <ModalBar /> : <SettingsHeader title="Fajr-larm" />}
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.heading}>
-          {once && <Text accessibilityRole="header" style={[type.title, { color: c.text }]}>Nästa Fajr</Text>}
-          <Text style={[type.body, { color: c.textMuted }]}>{label}{wake ? ' · ' + date(wake) : ''}</Text>
+    <>
+      {!once && <SettingsHeader title="Fajr-larm" />}
+      {/* No view around it: the one-time sheet takes its height from this scroll view. */}
+      <ScrollView style={{ backgroundColor: c.bg }} alwaysBounceVertical={!once}
+        contentContainerStyle={[styles.content, once && styles.fitted]}>
+        <View style={once && styles.sheetHeading}>
+          {once ? <ModalHeader title="Nästa Fajr" subtitle={place} /> : place}
         </View>
 
-        <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
+        <View style={[card, { backgroundColor: c.card }]}>
           <View style={styles.hero}>
             {(wakeLabel || (prayerTime && lead > 0)) && (
               <Text style={[type.label, styles.center, { color: c.textMuted }]}>
@@ -162,12 +165,7 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
             onValueChange={daily => save({ daily, lead, exception: daily ? alarm.exception : null }, daily)} />}
         </View>
 
-        {!!problem && (
-          <View style={[styles.notice, { backgroundColor: c.highlightSoft }]}>
-            <Icon name="errorOutline" size={20} color={c.highlightText} />
-            <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={[type.body, { flex: 1, color: c.text }]}>{problem}</Text>
-          </View>
-        )}
+        {!!problem && <Notice>{problem}</Notice>}
         {suhurAtRisk && (
           <Text style={[type.caption, styles.note, { color: c.textMuted }]}>{SUHUR_HINT}</Text>
         )}
@@ -175,12 +173,8 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
           accessibilityLabel={openSystemSettingsA11yLabel('larm')} onPress={openSystemSettings} />}
         {failed && <NavRow variant="action" label="Försök igen" onPress={() => void syncPrayerNotifications(coords, settings)} />}
         {showAction && (
-          <Pressable accessibilityRole="button" disabled={disabled}
-            accessibilityState={{ disabled, busy: pending }}
-            onPress={once ? saveOnce : () => save({ lead })}
-            style={({ pressed }) => [styles.primary, { backgroundColor: c.accent, opacity: pressed || disabled ? 0.5 : 1 }]}>
-            <Text style={[type.bodyStrong, styles.center, { color: c.onAccent }]}>{action}</Text>
-          </Pressable>
+          <Button label={action} disabled={!wake || wake <= now || !settingsReady || !locationReady} busy={pending}
+            onPress={once ? saveOnce : () => save({ lead })} />
         )}
         {!once && <Text style={[type.caption, styles.note, { color: c.textMuted }]}>
           Larmet hörs även i tyst läge och när ett fokus är på. Du kan snooza i 5 minuter.
@@ -205,18 +199,18 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
           </Text>
         )}
       </ScrollView>
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.xl, gap: space.md },
-  heading: { gap: space.xs },
-  card: { borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  content: { ...subpage, gap: space.md },
+  // The last group brings its own margin, and iOS adds the home indicator's space.
+  fitted: { paddingTop: 0, paddingBottom: 0 },
+  // With the column's own gap, 24 between the title block and the card.
+  sheetHeading: { marginBottom: space.md },
   hero: { alignItems: 'center', padding: space.lg, gap: space.xs },
-  notice: { flexDirection: 'row', gap: space.sm, padding: space.md, borderRadius: radius.md },
   note: { marginHorizontal: space.xs, marginBottom: space.sm },
   time: { ...type.readout, ...mono, letterSpacing: -1 },
   center: { textAlign: 'center', flexShrink: 1 },
-  primary: { alignItems: 'center', justifyContent: 'center', minHeight: 50, borderRadius: radius.lg, padding: space.md },
 });

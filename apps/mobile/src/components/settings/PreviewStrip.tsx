@@ -8,29 +8,16 @@ import { mono, space, type } from '@/theme/tokens';
 import { type SettingsColors, useSettingsColors } from './theme';
 import { useCompactLayout } from './useCompactLayout';
 
-// The verifier, compact enough to stay on screen WHILE the settings it answers to are
-// being changed. An earlier introduction had a method step that proved the principle with
-// a one-line "I dag i Malmö: Fajr 03:12 · Maghrib 21:47": with that line below the fold,
-// tapping a method changed numbers that were off-screen, so the lists answered nothing.
-// Beräkning needs the same thing widened to every slot, because it also moves ʿAṣr
-// (madhab), Fajr/ʿIshāʾ (höga breddgrader, shafaq, polcirkel) and any single time
-// (manuella justeringar).
-//
-// Deliberately dumb: it takes the computed PrayerPreview rather than calling
-// usePrayerPreview itself, so each caller keeps owning its clock — both settings screens
-// tick once a minute while focused and on foreground return. See
-// lib/settings/usePrayerPreview for why that ownership belongs to the caller.
-//
+// Beräkning owns the clock and the baseline for comparing adjusted times.
 // Layout: six obligatory slots in a 3×2 grid, or two columns for compact/large
 // text layouts so prayer names remain readable, then the night's
 // voluntary landmarks as full-width rows underneath. They are NOT mixed into the grid:
 // their names run several times longer than any prayer's, and more importantly the
 // reader must be able to see where the obligations stop (the same rule
 // usePrayerPreview follows when it appends rather than merges them).
-export function PreviewStrip({ preview, inline = false }: { preview: PrayerPreview; inline?: boolean }) {
+export function PreviewStrip({ preview }: { preview: PrayerPreview }) {
   const roomy = useCompactLayout();
   const { width, fontScale } = useWindowDimensions();
-  const singleLine = inline && !roomy && (width - 4 * space.lg) / fontScale >= 336;
   const cellWidth = (width - 2 * space.lg) / 3 / fontScale;
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -66,13 +53,13 @@ export function PreviewStrip({ preview, inline = false }: { preview: PrayerPrevi
   ].join(', ');
 
   return (
-    <View style={[styles.wrap, inline && styles.inline]} accessible accessibilityLabel={spoken}>
-      {!inline && <Text style={styles.caption} numberOfLines={roomy ? undefined : 1}>
+    <View style={styles.wrap} accessible accessibilityLabel={spoken}>
+      <Text style={styles.caption} numberOfLines={roomy ? undefined : 1}>
         {preview.gregorian}
-      </Text>}
+      </Text>
       <View style={styles.grid}>
         {prayers.map((p) => (
-          <View key={p.key} style={[styles.cell, singleLine && styles.singleCell, roomy && styles.wideCell]}>
+          <View key={p.key} style={[styles.cell, roomy && styles.wideCell]}>
             <Text style={[styles.label, p.muted && styles.mutedText]} numberOfLines={roomy ? undefined : 1}>
               {p.label}
             </Text>
@@ -95,8 +82,6 @@ export function PreviewStrip({ preview, inline = false }: { preview: PrayerPrevi
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
     wrap: { paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.sm },
-    inline: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
-    singleCell: { width: '16.666%', alignItems: 'center', paddingBottom: space.xs },
     caption: { ...type.caption, color: colors.textMuted, marginBottom: space.sm },
     grid: { flexDirection: 'row', flexWrap: 'wrap' },
     // A third of the width, so six slots read as two chronological rows of three

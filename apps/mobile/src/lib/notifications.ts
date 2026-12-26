@@ -785,7 +785,7 @@ async function legacyContext(coords: LatLng, settings: PrayerSettings, exact: Ex
   let token: string | undefined;
   try {
     const [, zone, signature, position, delivery] = JSON.parse(stamp ?? 'null') ?? [];
-    const [calculation, notifications] = JSON.parse(signature);
+    const [calculation, notifications] = JSON.parse(signature as string);
     store = compatible && notifications.enabled &&
       notifications.alarmClock === settings.notifications.alarmClock && delivery === (exact === 'denied' ? 'inexact' : 'exact') &&
       zone === getDisplayZone() && position === [coords.latitude.toFixed(3), coords.longitude.toFixed(3)].join(',') &&

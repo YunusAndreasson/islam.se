@@ -39,7 +39,7 @@ import Animated, {
   type SharedValue,
   useReducedMotion,
 } from 'react-native-reanimated';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DialSight } from '@/components/ui/DialSight';
 import { Icon } from '@/components/ui/Icon';
@@ -63,7 +63,7 @@ import { readLocationPermission, useAim } from '@/lib/useAim';
 import { CompassMarkings, useRoseRotation } from '@/components/ui/CompassMarkings';
 import { DIAL_MAX, makeDialStyles, rotate as rot, useBrassStyles } from '@/theme/dial';
 import { hexToRgba } from '@/theme/rgba';
-import { mono, type Palette, shadow, space, type } from '@/theme/tokens';
+import { dim, mono, type Palette, shadow, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 export default function Qibla() {
@@ -218,7 +218,7 @@ export default function Qibla() {
         // dismissTo also opens the destination when this screen was entered directly.
         onPress={() => router.dismissTo('/bonetider')}
         accessibilityRole="button"
-        style={({ pressed }) => [styles.link, pressed && styles.pressed]}
+        style={({ pressed }) => [styles.link, pressed && dim.pressed]}
       >
         <Text style={styles.linkText}>Se qiblalinjen på kartan</Text>
         <Icon name="map" size={18} color={c.accent} />
@@ -226,7 +226,7 @@ export default function Qibla() {
     ) : null;
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.safe}>
       {aiming && hasReading && !permissionDenied && !noCompass ? <AimKeepAwake /> : null}
       <InstrumentSheet title="Qibla" what="riktningen">
 
@@ -292,7 +292,7 @@ export default function Qibla() {
                   onPress={openSystemSettings}
                   accessibilityRole="button"
                   accessibilityLabel={openSystemSettingsA11yLabel('plats')}
-                  style={({ pressed }) => [styles.link, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.link, pressed && dim.pressed]}
                 >
                   <Text style={styles.linkText}>{openSystemSettingsLabel()}</Text>
                   <Icon name="externalLink" size={18} color={c.accent} />
@@ -322,7 +322,7 @@ export default function Qibla() {
         </View>
       </View>
       </InstrumentSheet>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -547,6 +547,5 @@ function makeStyles(c: Palette) {
     // cards' existing shapes rather than inventing a third.
     link: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: touchTarget, paddingHorizontal: space.sm },
     linkText: { ...type.bodyStrong, color: c.accent, flexShrink: 1 },
-    pressed: { opacity: 0.6 },
   });
 }

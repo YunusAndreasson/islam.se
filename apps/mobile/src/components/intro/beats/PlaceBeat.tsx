@@ -7,13 +7,14 @@
 // map. The next beat explains it with the reader's own town.
 import { StyleSheet, View } from 'react-native';
 
+import { Button } from '@/components/ui/Button';
 import { PlacePicker } from '@/components/settings/PlacePicker';
 import { formatCoords } from '@/lib/coordinates';
 import { useSettings } from '@/lib/settings/context';
 import { openSystemSettings, openSystemSettingsLabel } from '@/lib/system-settings';
 import { space } from '@/theme/tokens';
 
-import { BeatLead, BeatNote, BeatTitle, IntroButton } from '../parts';
+import { BeatLead, BeatNote, BeatTitle } from '../parts';
 import type { useFirstRunPlace } from '../useFirstRunPlace';
 
 export function PlaceBeat({ place, searching, onSearch, current, onKeep }: {
@@ -52,15 +53,15 @@ export function PlaceBeat({ place, searching, onSearch, current, onKeep }: {
         </View>
         {!!place.error && <BeatNote live tone="ink">{place.error}</BeatNote>}
         <View style={styles.actions}>
-          <IntroButton label="Använd platsen" onPress={() => void place.acceptFix(fix)} />
-          <IntroButton tone="second" icon="search" label="Sök ort" onPress={() => { place.declineFix(); onSearch(true); }} />
+          <Button label="Använd platsen" onPress={() => void place.acceptFix(fix)} />
+          <Button tone="second" icon="search" label="Sök ort" onPress={() => { place.declineFix(); onSearch(true); }} />
         </View>
       </View>
     );
   }
 
   const locate = (
-    <IntroButton
+    <Button
       tone={current ? 'plain' : 'filled'}
       icon="myLocation"
       label={place.locating ? 'Hämtar plats…' : 'Använd min plats'}
@@ -75,22 +76,22 @@ export function PlaceBeat({ place, searching, onSearch, current, onKeep }: {
       {place.blocked && (
         <View>
           <BeatNote live tone="ink">Appen har inte tillgång till din plats.</BeatNote>
-          <IntroButton tone="plain" style={styles.link} trailingIcon="externalLink" label={openSystemSettingsLabel()} onPress={openSystemSettings} />
+          <Button tone="plain" style={styles.link} trailingIcon="externalLink" label={openSystemSettingsLabel()} onPress={openSystemSettings} />
         </View>
       )}
       {!!place.error && <BeatNote live tone="ink">{place.error}</BeatNote>}
       {current ? (
         <View style={styles.actions}>
-          <IntroButton label={`Fortsätt med ${current}`} onPress={onKeep} />
+          <Button label={`Fortsätt med ${current}`} onPress={onKeep} />
           <View style={styles.pair}>
             {!place.blocked && locate}
-            <IntroButton tone="plain" icon="search" label="Byt ort" onPress={() => onSearch(true)} />
+            <Button tone="plain" icon="search" label="Byt ort" onPress={() => onSearch(true)} />
           </View>
         </View>
       ) : (
         <View style={styles.actions}>
           {!place.blocked && locate}
-          <IntroButton tone={place.blocked ? 'filled' : 'second'} icon="search" label="Sök ort" onPress={() => onSearch(true)} />
+          <Button tone={place.blocked ? 'filled' : 'second'} icon="search" label="Sök ort" onPress={() => onSearch(true)} />
         </View>
       )}
       <BeatNote tone="muted" style={styles.promise}>Din plats lämnar aldrig telefonen.</BeatNote>

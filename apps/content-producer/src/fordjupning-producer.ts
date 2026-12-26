@@ -408,8 +408,10 @@ export class FordjupningProducer {
 	private readonly fordjupningDir: string;
 	private readonly outputDir: string;
 	private readonly log: (msg: string) => void;
+	private readonly opts: FordjupningProducerOptions;
 
-	constructor(private readonly opts: FordjupningProducerOptions) {
+	constructor(opts: FordjupningProducerOptions) {
+		this.opts = opts;
 		this.fordjupningDir = join(opts.repoRoot, "data", "fordjupning");
 		this.outputDir = opts.outputDir ?? join(tmpdir(), "fordjupning-output");
 		this.log = opts.quiet ? () => undefined : (msg) => console.log(msg);

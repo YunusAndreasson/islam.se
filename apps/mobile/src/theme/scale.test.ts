@@ -145,3 +145,10 @@ describe('the corner radii', () => {
     expect(new Set(steps).size).toBe(steps.length);
   });
 });
+
+it('leaves how a control dims to the shared steps in tokens.ts', () => {
+  const own = sourceFiles(SRC).filter((file) => !file.endsWith(path.join('theme', 'tokens.ts'))).flatMap((file) =>
+    (readFileSync(file, 'utf8').match(/(?:pressed|disabled)\w*(?:: | && )\{ opacity: [^}]*\}/gi) ?? [])
+      .map((style) => `${path.relative(SRC, file)}: ${style}`));
+  expect(own).toEqual([]);
+});

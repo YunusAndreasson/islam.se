@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"bundle-articles": "tsx scripts/bundle-articles.ts",
-		"build": "pnpm bundle-articles && wrangler deploy --dry-run --outdir dist",
+		"build": "pnpm bundle-articles && tsc --noEmit && wrangler deploy --dry-run --outdir dist",
 		"dev": "pnpm bundle-articles && wrangler dev",
 		"deploy": "pnpm bundle-articles && wrangler deploy"
 	},

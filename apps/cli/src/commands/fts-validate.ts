@@ -17,7 +17,7 @@ export function registerFtsValidateCommand(program: Command): void {
 
 				// Test if FTS5 index has actual tokenized content
 				// (external content tables report row count even when empty)
-				let hasContent = false;
+				let hasContent: boolean;
 				try {
 					const testResult = database
 						.prepare(

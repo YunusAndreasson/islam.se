@@ -1,18 +1,7 @@
-// Today's six times for the resolved location, formatted for display. Just the label,
-// the time, and whether the row is an obligation — the Swedish translation and the
-// solar glyph went out with the full-row preview card that used to render them
-// (see components/settings/PreviewStrip, which is compact by design).
-//
-// Lifted out of (settings)/installningar so the introduction's calculation step can show
-// the same numbers under the method picker — a setting the user cannot see land is a
-// setting they cannot judge. One memo, one set of rules about which Date goes into
-// formatHijri, two callers.
-//
-// The caller supplies its clock so the preview and the surrounding screen
-// always agree on the date, including on return from the background.
+// Beräkning supplies the clock so the preview follows the selected day on resume.
 import { useMemo } from 'react';
 
-import { formatGregorian, formatHijri } from '@/lib/hijri';
+import { formatGregorian } from '@/lib/hijri';
 import {
   computeNightTimes,
   NIGHT_LABELS,
@@ -44,7 +33,6 @@ export interface PrayerPreviewRow {
 export interface PrayerPreview {
   /** "onsdag 10 augusti · Malmö (GPS)" */
   gregorian: string;
-  hijri: string;
   times: PrayerPreviewRow[];
 }
 
@@ -69,10 +57,6 @@ export function usePrayerPreview(
     }
     return {
       gregorian: `${formatGregorian(now)} · ${label}`,
-      // formatHijri reads local date FIELDS, so it gets the Stockholm-calendar-day
-      // Date (prayerDate), not the raw instant — keeps the Hijri line on the same
-      // civil day as the Stockholm-pinned Gregorian line on a travelling device.
-      hijri: formatHijri(prayerDate, settings.hijriOffset),
       times: [
         ...PRAYER_ORDER.map((key) => ({
           key,

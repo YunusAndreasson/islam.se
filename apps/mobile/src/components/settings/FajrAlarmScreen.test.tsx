@@ -181,3 +181,12 @@ it('opens the next alarm once however quickly it is tapped', async () => {
   await fireEvent.press(screen.getByLabelText(/^Nästa Fajr/));
   expect(router.navigate).toHaveBeenCalledWith('/fajr-larm');
 });
+
+it('closes the one-time sheet from the shared header, with the scroll view as its outermost view', async () => {
+  await render(<SettingsProvider><FajrAlarmScreen once /></SettingsProvider>);
+  expect(screen.getByRole('header', { name: 'Nästa Fajr' })).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Stäng' }));
+  expect(router.back).toHaveBeenCalledTimes(1);
+  // react-native-screens sizes a fitted sheet from a scroll view with nothing around it.
+  expect(screen.root?.type).toBe('RCTScrollView');
+});

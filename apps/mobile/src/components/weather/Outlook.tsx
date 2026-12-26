@@ -5,7 +5,7 @@ import { formatShortDate } from '@/lib/hijri';
 import { type Day, signed } from '@/lib/weather/forecast';
 import { occasion, weekday } from '@/lib/weather/occasions';
 import { hexToLab, labToHex, mixLab } from '@/theme/oklab';
-import { mono, radius, space, type } from '@/theme/tokens';
+import { card, mono, radius, space, type } from '@/theme/tokens';
 import { useActiveScheme, useColors } from '@/theme/useColors';
 import { PRAYER_COLORS } from '@/lib/solar/palette';
 import { weatherInk } from '@/theme/weather';
@@ -93,7 +93,7 @@ export function Outlook({ days, hijriOffset, jumuah }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.xl, overflow: 'hidden' },
+  card,
   heading: { paddingHorizontal: space.lg, paddingTop: space.lg, paddingBottom: space.md },
   row: {
     justifyContent: 'center', gap: 2, minHeight: 48,

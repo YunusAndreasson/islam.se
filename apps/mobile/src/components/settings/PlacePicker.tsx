@@ -35,6 +35,7 @@ import { countyName, getPlaces, haversineKm } from '@/lib/places/nearest';
 import type { NamedLocation } from '@/lib/settings/types';
 import { useAnnouncement } from '@/lib/useAnnouncement';
 import { touchTarget } from '@/theme/touch';
+import { pressDelay } from './RowChrome';
 import { radius, space, type } from '@/theme/tokens';
 
 /** Lower-case + strip combining marks so å/ä/ö match a/a/o for search. */
@@ -152,6 +153,7 @@ export function PlacePicker({ selected, onPick, children, plain }: Props) {
     const county = countyName(item.county);
     return (
       <Pressable
+        unstable_pressDelay={pressDelay}
         onPress={() => pick(item)}
         accessibilityRole="button"
         accessibilityLabel={county ? `${item.name}, ${county}` : item.name}
@@ -237,7 +239,7 @@ function makeStyles(colors: SettingsColors) {
       alignItems: 'center',
       gap: space.sm,
       backgroundColor: colors.card,
-      borderRadius: radius.md,
+      borderRadius: radius.lg,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
       paddingStart: space.md,
@@ -253,7 +255,7 @@ function makeStyles(colors: SettingsColors) {
       gap: space.md,
       paddingHorizontal: space.lg,
       backgroundColor: colors.card,
-      borderRadius: radius.md,
+      borderRadius: radius.lg,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
     },

@@ -127,6 +127,14 @@ const ICONS = {
   errorOutline: { ios: 'exclamationmark.circle', android: 'error', ink: 0.83 },
   lock: { ios: 'lock', android: 'lock', ink: 0.88 },
   shieldCheck: { ios: 'checkmark.shield', android: 'verified_user', ink: 0.92 },
+  // Settings
+  sound: { ios: 'speaker.wave.2', android: 'volume_up', ink: 0.83 },
+  calculation: { ios: 'slider.horizontal.3', android: 'tune', ink: 0.83 },
+  appearance: { ios: 'circle.lefthalf.filled', android: 'contrast', ink: 0.83 },
+  haptics: { ios: 'hand.tap', android: 'vibration', ink: 0.88 },
+  help: { ios: 'questionmark.circle', android: 'help', ink: 0.83 },
+  email: { ios: 'envelope', android: 'mail', ink: 0.83 },
+  info: { ios: 'info.circle', android: 'info', ink: 0.83 },
   // Dates
   calendar: { ios: 'calendar', android: 'calendar_month', ink: 0.83 },
   today: { ios: 'calendar.badge.clock', android: 'today', ink: 0.83 },

@@ -499,7 +499,7 @@ function mount(root: HTMLElement): void {
 			})
 		)
 			return;
-		reloadIfReachable();
+		void reloadIfReachable();
 	}
 
 	/** Positive proof before touching the wall. navigator.onLine is true on a router with
@@ -566,7 +566,7 @@ function mount(root: HTMLElement): void {
 		// isReloadSafe is deliberately NOT consulted here. Its guards exist to keep a HEALTHY
 		// screen from reloading at a bad moment; waiting out a 20-minute prayer window with a
 		// frozen wall is the thing it was protecting against.
-		if (!preview) reloadIfReachable();
+		if (!preview) void reloadIfReachable();
 	}, 5000);
 
 	// ---- boot ------------------------------------------------------------
@@ -580,12 +580,12 @@ function mount(root: HTMLElement): void {
 			renderer = mod.createFieldRenderer(canvas);
 			const at = now();
 			paintCanvas(ensureDay(at), at);
-			loadDetail();
+			void loadDetail();
 		} catch {
 			/* the screen is still a working prayer-time board without the canvas */
 		}
 	}
-	if (root.dataset.view !== "stor") loadRenderer();
+	if (root.dataset.view !== "stor") void loadRenderer();
 
 	/** A wall clock quietly showing the wrong Maghrib is a religious problem, not a
 	 *  cosmetic one, so the screen corrects itself against the server rather than
@@ -663,7 +663,7 @@ function mount(root: HTMLElement): void {
 	)
 		storeHash(incoming);
 	if (!preview) {
-		applySkew();
+		void applySkew();
 		// ...and again every hour (applySkew books its own next run), because a single boot-time
 		// measurement does not meet the premise. The nightly reload is the only other thing that
 		// would re-run this, and it is conditional on isReloadSafe AND a successful reachability
@@ -954,9 +954,9 @@ function keepAwake(report: (status: string) => void): void {
 			pending = false;
 		}
 	};
-	take();
+	void take();
 	document.addEventListener("visibilitychange", () => {
-		if (!document.hidden) take();
+		if (!document.hidden) void take();
 	});
 }
 

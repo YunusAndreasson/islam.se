@@ -1,69 +1,28 @@
-import { type ReactNode, useContext, useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { radius, space, type } from '@/theme/tokens';
+import { dim, space, type } from '@/theme/tokens';
+import { pressDelay, RowChrome, rowStyles } from '@/components/settings/RowChrome';
 import { AppSwitch } from '@/components/ui/AppSwitch';
 import { Icon } from '@/components/ui/Icon';
 import { useReveal } from '@/components/ui/useReveal';
-import { InsideCard } from './SettingSection';
 import { type SettingsColors, useSettingsColors } from './theme';
 import { useCompactLayout } from './useCompactLayout';
 
-// A collapsible card for advanced settings. Collapsed, it shows its category title
-// plus a one-line SUMMARY of the current value (recognition over recall) — so the
-// user reads the state at a glance and only opens what they need. This is the
-// progressive-disclosure primitive that keeps the settings screen welcoming:
-// essentials stay visible above, everything technical folds away in here.
-//
-// The reveal is state-driven, so it runs on CSS transitions (ui/useReveal, which also says
-// why the first measurement must not animate). Height is MEASURED from the children rather
-// than a fixed constant: the body content is laid out absolutely so it never forces the
-// card open, reports its natural height via onLayout, and the visible body transitions
-// between 0 and that height. Keeping children mounted (just clipped) means a collapsed
-// group is still hidden from the screen reader but its rows exist — no re-measure flash on
-// first open.
-//
-// ⚠️ INSIDE A SettingSection IT IS A ROW, NOT A CARD. Every group on Påminnelser sits in a
-// section's card ("Bön för bön", "Övriga påminnelser"), and each used to draw its own bordered,
-// rounded card in there too, with a section's worth of margin under it: five cards in a
-// card, their edges doubling the outer one's a pixel apart, and 24 dp stripes of the outer
-// card showing between them. In a card it now drops its own chrome and separates from the
-// group above by the same hairline every other row in the app uses (`divider`).
+// A reminder row inside SettingSection. Keep the switch beside the disclosure
+// button so screen readers can focus and operate them independently.
 export function DisclosureGroup({
   title,
   summary,
-  defaultExpanded = false,
   divider = false,
   toggle,
   children,
 }: {
   title: string;
   summary: string;
-  defaultExpanded?: boolean;
-  /** A hairline above — for every group but the first in a card, as on Toggle and NavRow. */
   divider?: boolean;
-  /**
-   * Puts the thing's ON/OFF on the HEADER, beside the reveal.
-   *
-   * ⚠️ THE FIX THIS EXISTS FOR. Every alert on Påminnelser used to keep its switch
-   * INSIDE the fold: the collapsed row said "Av", and turning a prayer back on meant
-   * expanding the group and finding a switch labelled "Påminnelse" — two taps and a
-   * hidden control for the most common action on the screen. The row reported a state
-   * it would not let you change.
-   *
-   * The switch is a SIBLING of the header's Pressable, never a child of it: a Pressable
-   * is `accessible` by default and would swallow the switch into its own node, leaving a
-   * screen reader no way to reach it. Two controls, two nodes, two labels.
-   *
-   * When it is off there is no chevron and the header does not expand — a fold whose
-   * body renders nothing for an off alert is a dead affordance. Switch it on and the
-   * chevron appears with the detail behind it.
-   *
-   * `disabled` dims the whole row, as on Toggle: a bright switch reads as an alert that
-   * will arrive, and a disabled one belongs to a list where none will.
-   */
-  toggle?: {
+  toggle: {
     disabled?: boolean;
     value: boolean;
     onValueChange: (value: boolean) => void;
@@ -75,13 +34,12 @@ export function DisclosureGroup({
   const compact = useCompactLayout();
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
-  const inCard = useContext(InsideCard);
 
   // An alert that is off has nothing behind its fold, so it gets no fold — and switching
   // one off takes its detail away with it: `isExpanded` goes false, so the body closes
   // rather than being left open over nothing.
-  const expandable = !toggle || (!toggle.disabled && toggle.value);
-  const [expanded, setExpanded] = useState(defaultExpanded);
+  const expandable = !toggle.disabled && toggle.value;
+  const [expanded, setExpanded] = useState(false);
   const isExpanded = expanded && expandable;
   const reveal = useReveal(isExpanded);
   // Seed with a one-line estimate (paddingTop 2 + caption lineHeight 18) so the value
@@ -113,10 +71,11 @@ export function DisclosureGroup({
   };
 
   return (
-    <View style={inCard ? null : styles.wrap}>
-      <View style={[inCard ? styles.rowGroup : styles.card, inCard && divider && styles.divider]}>
-        <View style={[styles.headerRow, toggle?.disabled && styles.dim]}>
+    <View style={styles.rowGroup}>
+      <RowChrome divider={divider} />
+      <View style={[styles.headerRow, toggle.disabled && dim.disabled]}>
         <Pressable
+          unstable_pressDelay={pressDelay}
           // No haptic: expanding a section is a content reveal, treated like navigation —
           // the animated open/close is the feedback. See the lib/haptics policy.
           onPress={() => setExpanded((v) => !v)}
@@ -125,7 +84,7 @@ export function DisclosureGroup({
           accessibilityState={{ expanded: isExpanded }}
           accessibilityLabel={summary ? `${title}, ${summary}` : title}
           style={({ pressed }) => [
-            styles.header,
+            rowStyles.row,
             styles.headerGrow,
             pressed && expandable && styles.headerPressed,
           ]}
@@ -161,64 +120,42 @@ export function DisclosureGroup({
             </Animated.View>
           ) : null}
         </Pressable>
-        {toggle ? (
-          <View style={styles.headerSwitch}>
-            <AppSwitch
-              disabled={toggle.disabled}
-              accessibilityState={{ checked: toggle.value, disabled: !!toggle.disabled }}
-              value={toggle.value}
-              onValueChange={toggle.onValueChange}
-              accessibilityLabel={toggle.label}
-            />
-          </View>
-        ) : null}
+        <View style={styles.headerSwitch}>
+          <AppSwitch
+            disabled={toggle.disabled}
+            accessibilityState={{ checked: toggle.value, disabled: !!toggle.disabled }}
+            value={toggle.value}
+            onValueChange={toggle.onValueChange}
+            accessibilityLabel={toggle.label}
+          />
         </View>
-
-        <Animated.View
-          style={[styles.body, reveal.body]}
-          accessibilityElementsHidden={!isExpanded}
-          importantForAccessibility={isExpanded ? 'auto' : 'no-hide-descendants'}
-          pointerEvents={isExpanded ? 'auto' : 'none'}
-        >
-          <View
-            style={styles.measure}
-            onLayout={reveal.onLayout}
-          >
-            {children}
-          </View>
-        </Animated.View>
       </View>
+
+      <Animated.View
+        style={[styles.body, reveal.body]}
+        accessibilityElementsHidden={!isExpanded}
+        importantForAccessibility={isExpanded ? 'auto' : 'no-hide-descendants'}
+        pointerEvents={isExpanded ? 'auto' : 'none'}
+      >
+        <View
+          style={styles.measure}
+          onLayout={reveal.onLayout}
+        >
+          {children}
+        </View>
+      </Animated.View>
     </View>
   );
 }
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
-    wrap: { marginBottom: space.xxl },
-    card: {
-      backgroundColor: colors.card,
-      borderRadius: radius.md,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
-      overflow: 'hidden',
-    },
-    // In a card: no chrome of its own, only the clip the reveal needs.
     rowGroup: { overflow: 'hidden' },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
     headerRow: { flexDirection: 'row', alignItems: 'center' },
-    dim: { opacity: 0.5 },
     headerGrow: { flex: 1 },
     // Holds the switch off the card's right edge by the same inset the header uses, and
     // keeps the 56 dp row height when the switch is the tallest thing in it.
     headerSwitch: { paddingRight: space.lg, paddingLeft: space.sm, justifyContent: 'center' },
-    header: {
-      minHeight: 56, // touch target — paddingVertical 14 is the 56-min-height math, kept
-      paddingVertical: 14,
-      paddingHorizontal: space.lg,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: space.md,
-    },
     headerPressed: { backgroundColor: colors.accentSoft },
     // The title + its value subtitle, stacked; takes the row's flexible width so the
     // chevron stays pinned right and the value can run the full card width.

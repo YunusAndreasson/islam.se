@@ -4,7 +4,7 @@ import { Keyboard, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PlacePicker } from '@/components/settings/PlacePicker';
-import { ModalBar, ModalTitle } from '@/components/ui/ModalBar';
+import { ModalHeader } from '@/components/ui/ModalHeader';
 import { usePlaceSearch } from '@/lib/location/place-search';
 import type { SwedishPlace } from '@/lib/places/data';
 import { namedPlace } from '@/lib/places/nearest';
@@ -29,15 +29,14 @@ export default function SokPlats() {
   }
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={[styles.sheet, { backgroundColor: colors.paper }]}>
+    <SafeAreaView edges={['left', 'right']} style={[styles.sheet, { backgroundColor: colors.paper }]}>
       <View
         testID="prayer-place-search-content"
         style={[styles.sheet, column]}
         onAccessibilityEscape={() => router.dismissTo('/bonetider')}
       >
-        <ModalBar />
         <View style={styles.content}>
-          <ModalTitle>Sök ort</ModalTitle>
+          <ModalHeader title="Sök ort" />
           <PlacePicker selected={selected} onPick={pick} />
         </View>
       </View>

@@ -17,7 +17,7 @@
 import { useMemo } from 'react';
 import { I18nManager, Pressable, StyleSheet, View } from 'react-native';
 
-import { type Palette, radius } from '@/theme/tokens';
+import { dim, type Palette, radius } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 import { Icon } from './Icon';
 
@@ -68,7 +68,7 @@ function Half({
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
-      style={({ pressed }) => [styles.half, disabled && styles.off, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.half, disabled && styles.off, pressed && dim.pressed]}
     >
       <Icon name={(direction === 1) !== I18nManager.isRTL ? 'chevronRight' : 'chevronLeft'} size={26} color={c.accent} />
     </Pressable>
@@ -95,6 +95,5 @@ function makeStyles(c: Palette) {
     half: { width: STEPPER_TARGET, height: STEPPER_TARGET, alignItems: 'center', justifyContent: 'center' },
     divider: { width: StyleSheet.hairlineWidth, height: 18, backgroundColor: c.hairline },
     off: { opacity: 0.3 },
-    pressed: { opacity: 0.55 },
   });
 }

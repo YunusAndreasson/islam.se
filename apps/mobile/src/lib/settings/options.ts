@@ -2,7 +2,6 @@
 // reverse-look-up the *current* value's label for a collapsed group's summary line.
 // Extracted from the settings screen so the screen file stays thin and either an
 // inline control or (later) a sub-screen can share one source of truth.
-import type { Option } from '@/components/settings/OptionGroup';
 
 import { PRAYER_LABELS } from '@/lib/prayer-times';
 import { alertsPerDay, HAS_ADHAN_SOUND, NOTIFY_PRAYERS } from '@/lib/notifications';
@@ -21,6 +20,12 @@ import type {
 } from './types';
 import { DEFAULT_SETTINGS } from './types';
 
+export interface MenuOption<T extends string> {
+  value: T;
+  label: string;
+  description?: string;
+}
+
 // Sweden-first and Sweden-only by intent: a Swedish-Muslim user is realistically
 // served by one of Diyanet / MWL / Umm al-Qura / Egyptian / Moonsighting / ISNA.
 // Region-specific presets (Karachi, Dubai, Qatar, Kuwait, Singapore, Tehran) are
@@ -28,7 +33,7 @@ import { DEFAULT_SETTINGS } from './types';
 // in CalculationMethodKey for back-compat: a user with an older saved value still
 // computes correctly via adhan; they just can't re-pick that method from the picker.
 //
-// Which row is the default is NOT said here: OptionGroup's `standard` tag says it, fed
+// Which row is the default is NOT said here: ChoiceRow's `standard` marker says it, fed
 // from DEFAULT_SETTINGS. The first two rows share their angles, so their descriptions
 // carry the one thing that tells them apart — Diyanet's temkin, the fixed safety minutes
 // adhan adds to its sunrise (−7), Dhuhr (+5), ʿAṣr (+4) and Maghrib (+7). They used to
@@ -36,7 +41,7 @@ import { DEFAULT_SETTINGS } from './types';
 // bönetidstjänster": two identical rows, the second of which sounded like the standard.
 // MWL says "utan Diyanets marginal", not "utan säkerhetsmarginal": adhan still gives MWL
 // (like Egyptian) +1 min on Dhuhr, so "no margin at all" would be false.
-export const METHOD_OPTIONS: readonly Option<CalculationMethodKey>[] = [
+export const METHOD_OPTIONS: readonly MenuOption<CalculationMethodKey>[] = [
   {
     value: 'Turkey',
     label: 'Turkiet (Diyanet)',
@@ -60,12 +65,12 @@ export const METHOD_OPTIONS: readonly Option<CalculationMethodKey>[] = [
 // Named by school, both of them. The first row used to be LABELLED "Standard", which on
 // the same screen as the method list's "Standard" tag made the word mean two things — and
 // cast one of the four madhabs as the deviation from a norm rather than as a school.
-export const MADHAB_OPTIONS: readonly Option<Madhab>[] = [
+export const MADHAB_OPTIONS: readonly MenuOption<Madhab>[] = [
   { value: 'shafi', label: 'Shafiʿi, Maliki, Hanbali', description: 'Tidigare ʿAṣr' },
   { value: 'hanafi', label: 'Hanafi', description: 'Senare ʿAṣr' },
 ];
 
-export const HIGHLAT_OPTIONS: readonly Option<HighLatitudeRuleKey>[] = [
+export const HIGHLAT_OPTIONS: readonly MenuOption<HighLatitudeRuleKey>[] = [
   // Beräkning adds which rule this picks for the reader's own place (autoRule).
   { value: 'auto', label: 'Automatiskt' },
   { value: 'middleOfTheNight', label: 'Nattens mitt' },
@@ -73,19 +78,19 @@ export const HIGHLAT_OPTIONS: readonly Option<HighLatitudeRuleKey>[] = [
   { value: 'twilightAngle', label: 'Skymningsvinkel' },
 ];
 
-export const POLAR_OPTIONS: readonly Option<PolarCircleResolutionKey>[] = [
+export const POLAR_OPTIONS: readonly MenuOption<PolarCircleResolutionKey>[] = [
   { value: 'aqrabBalad', label: 'Närmaste lämpliga plats', description: 'Aqrab al-balad' },
   { value: 'aqrabYaum', label: 'Närmaste lämpliga dag', description: 'Aqrab al-yawm' },
   { value: 'unresolved', label: 'Ingen tid', description: 'Visa ingen tid när den inte kan beräknas' },
 ];
 
-export const SHAFAQ_OPTIONS: readonly Option<Shafaq>[] = [
+export const SHAFAQ_OPTIONS: readonly MenuOption<Shafaq>[] = [
   { value: 'general', label: 'Allmän', description: 'Röd och vit skymning' },
   { value: 'ahmer', label: 'Aḥmar (röd)', description: 'Tidigare ʿIshāʾ' },
   { value: 'abyad', label: 'Abyaḍ (vit)', description: 'Senare ʿIshāʾ' },
 ];
 
-export const ROUNDING_OPTIONS: readonly Option<Rounding>[] = [
+export const ROUNDING_OPTIONS: readonly MenuOption<Rounding>[] = [
   { value: 'nearest', label: 'Närmaste minut' },
   { value: 'up', label: 'Uppåt' },
   // The app never renders seconds, so adhan's Rounding.None is not "unrounded" on screen —
@@ -100,9 +105,8 @@ export const ROUNDING_OPTIONS: readonly Option<Rounding>[] = [
 // following the OS Display setting. The locked options are quiet escape hatches
 // for users who keep their phone on the other mode (a dark-phone reader who
 // still wants the warm parchment basemap for the daytime map, or vice versa).
-export const THEME_OPTIONS: readonly Option<ThemePreference>[] = [
-  // Not »Automatiskt«: beside its check mark, a third of a 360 dp phone breaks it in two.
-  { value: 'system', label: 'Auto' },
+export const THEME_OPTIONS: readonly MenuOption<ThemePreference>[] = [
+  { value: 'system', label: 'System' },
   { value: 'light', label: 'Ljust' },
   { value: 'dark', label: 'Mörkt' },
 ];
@@ -118,6 +122,7 @@ const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}
 
 /** Stepper display formatters: "+5 min" / "−3 min", "+1 dag" / "−2 dagar". */
 export const signedMinutes = (v: number) => `${signed(v)}${NBSP}min`;
+export const signedDayOffset = signed;
 export const signedDays = (v: number) => `${signed(v)}${NBSP}${Math.abs(v) === 1 ? 'dag' : 'dagar'}`;
 
 // --- Notification alerts: sounds, lead times, and the bulk ("gäller alla") helpers. ---
@@ -125,7 +130,7 @@ export const signedDays = (v: number) => `${signed(v)}${NBSP}${Math.abs(v) === 1
 /** The sound choices, mirroring the METHOD_OPTIONS pattern: the TYPE carries every key
  *  ever offered, this list only the ones THIS BUILD can play. "Adhan" appears solely
  *  when an audio file is bundled — which needs an `eas build`, not an OTA update. */
-export const SOUND_OPTIONS: readonly Option<NotificationSoundKey>[] = [
+export const SOUND_OPTIONS: readonly MenuOption<NotificationSoundKey>[] = [
   {
     value: 'default',
     label: 'Standardljud',
@@ -163,7 +168,7 @@ export const LEAD_CHOICES = [0, 5, 10, 15, 30] as const;
  *  sitting on 20, 25, 45 or 60. Dropping them to a fixed list would show those readers a
  *  group with nothing checked and silently rewrite their choice on the first tap. The
  *  saved value keeps its row until they pick another. */
-export const leadOptions = (current: number): readonly Option<string>[] => {
+export const leadOptions = (current: number): readonly MenuOption<string>[] => {
   const minutes: number[] = [...LEAD_CHOICES];
   if (!minutes.includes(current)) minutes.push(current);
   minutes.sort((a, b) => a - b);
@@ -172,7 +177,7 @@ export const leadOptions = (current: number): readonly Option<string>[] => {
 
 /** The same, for the Fajr-window marker, whose zero means "at sunrise" rather than
  *  "at the prayer time". */
-export const sunriseLeadOptions = (current: number): readonly Option<string>[] =>
+export const sunriseLeadOptions = (current: number): readonly MenuOption<string>[] =>
   leadOptions(current).map((o) =>
     o.value === '0' ? { ...o, label: sunriseLeadLabel(0) } : o,
   );
@@ -239,7 +244,7 @@ export const notificationSummary = (s: PrayerSettings): string => {
 
 // --- Summary helpers: the current value's label, for a collapsed group's header. ---
 
-const labelOf = <T extends string>(options: readonly Option<T>[], value: T): string =>
+const labelOf = <T extends string>(options: readonly MenuOption<T>[], value: T): string =>
   options.find((o) => o.value === value)?.label ?? '';
 
 export const methodLabel = (s: PrayerSettings): string =>
@@ -275,3 +280,36 @@ export const calculationSummary = (s: PrayerSettings): string => {
   if (adjusted > 0) parts.push(adjusted === 1 ? '1 justerad tid' : `${adjusted} justerade tider`);
   return parts.filter(Boolean).join(' · ');
 };
+
+export const MAP_LAYERS = [
+  { key: 'showMosques', label: 'Moskéer' },
+  { key: 'showBurialGrounds', label: 'Gravkvarter' },
+  { key: 'showQibla', label: 'Qiblalinje' },
+  { key: 'showMoon', label: 'Månen' },
+  { key: 'showWeather', label: 'Väder' },
+] as const;
+
+export function mapSummary(settings: PrayerSettings): string {
+  const count = MAP_LAYERS.filter(({ key }) => settings[key]).length;
+  if (!count) return 'Ingen';
+  return count === MAP_LAYERS.length ? 'Alla' : `${count} av ${MAP_LAYERS.length}`;
+}
+
+export function compactCalculationSummary(settings: PrayerSettings): string {
+  const method = methodLabel(settings) || settings.calculationMethod;
+  if (calculationSummary(settings) === method) return method;
+  const name = settings.calculationMethod === 'Turkey' ? 'Diyanet' : method;
+  return `${name} · Anpassad`;
+}
+
+/** The "Tider och ljud" row's value: the saved time and sound, as its label promises. */
+export function reminderTimeAndSound(settings: PrayerSettings): string {
+  const n = settings.notifications;
+  if (!n.enabled) return 'Av';
+  const active = NOTIFY_PRAYERS.filter(k => n.prayers[k]);
+  const first = active[0];
+  if (!first) return notificationSummary(settings);
+  const time = active.every(k => n.lead[k] === n.lead[first]) ? leadLabel(n.lead[first]) : 'Blandade tider';
+  const sound = active.every(k => n.sound[k] === n.sound[first]) ? soundLabel(n.sound[first]) : 'Blandade ljud';
+  return `${time} · ${sound}`;
+}

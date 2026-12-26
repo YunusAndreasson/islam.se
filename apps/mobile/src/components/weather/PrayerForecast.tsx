@@ -13,7 +13,7 @@ import { prayerTextColorFor } from '@/lib/solar/palette';
 import { degrees, type Forecast, signed, type Weather } from '@/lib/weather/forecast';
 import { prayerSlots } from '@/lib/weather/hourly';
 import { between } from '@/lib/weather/summary';
-import { mono, radius, space, type } from '@/theme/tokens';
+import { card, mono, space, type } from '@/theme/tokens';
 import { useActiveScheme, useColors } from '@/theme/useColors';
 import { touchTarget } from '@/theme/touch';
 import { weatherInk } from '@/theme/weather';
@@ -110,7 +110,7 @@ export function PrayerForecast({ forecast, days, from, until, heading, range, ne
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.xl, overflow: 'hidden' },
+  card,
   heading: {
     flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between',
     columnGap: space.md, paddingHorizontal: space.lg, paddingTop: space.lg, paddingBottom: space.md,

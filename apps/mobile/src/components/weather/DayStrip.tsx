@@ -20,7 +20,7 @@ import { weekday } from '@/lib/weather/occasions';
 import { skyBand, sunAt } from '@/lib/weather/sky-model';
 import { startOfZoneDay } from '@/lib/zone-time';
 import { hexToRgba } from '@/theme/rgba';
-import { mono, radius, space, type } from '@/theme/tokens';
+import { card, mono, radius, space, type } from '@/theme/tokens';
 import { useActiveScheme, useColors } from '@/theme/useColors';
 import { weatherInk } from '@/theme/weather';
 
@@ -264,7 +264,7 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
 
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.xl, paddingVertical: space.lg, overflow: 'hidden' },
+  card: { ...card, paddingVertical: space.lg },
   label: { position: 'absolute', textAlign: 'center' },
   reading: { position: 'absolute' },
   extreme: { position: 'absolute', alignItems: 'center' },

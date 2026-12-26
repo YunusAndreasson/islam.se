@@ -90,7 +90,7 @@
     "@jest/globals": "^30.5.2",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/jest-runner": "^10.1.1",
-    "@swmansion/argent": "0.39.0",
+    "@swmansion/argent": "0.40.0",
     "@testing-library/react-native": "^14.1.1",
     "@types/node": "^26.6.12",
     "@types/react": "~19.3.4",

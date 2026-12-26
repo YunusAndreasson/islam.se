@@ -25,6 +25,24 @@ export const radius = {
   round: 999,
 } as const;
 
+/** A card that lies ON a screen's ground, in settings, weather and forms. The cards that
+ *  float over the map are glass, with `radius.xl` and a shadow. */
+export const card = {
+  borderRadius: radius.lg, borderCurve: 'continuous', overflow: 'hidden',
+} as const satisfies ViewStyle;
+
+/** The gutters and foot of a scrolling screen. `page` starts with its own title;
+ *  `subpage` stands under a native header that carries the title. */
+export const page = { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.lg } as const;
+export const subpage = { ...page, paddingTop: space.sm } as const;
+
+/** How a control answers a finger, or says that it cannot. */
+export const dim = {
+  pressed: { opacity: 0.6 },
+  pressedFill: { opacity: 0.85 },
+  disabled: { opacity: 0.5 },
+} as const;
+
 /**
  * THE MARK'S OWN COLOURS — the blue/gold concentric rings of the islam.se logo.
  * These are the SAME values as `--mark-blue` / `--mark-gold` in
@@ -86,7 +104,6 @@ export const lightPalette = {
   // 2026 refinement: shifted from `#3a4684` toward Prussian/sapphire (H 230°→226°,
   // L 37%→34%) — the May 2026 "refined jewel tone" centre, away from periwinkle.
   accent: '#33437a',
-  accentDeep: '#26315e',
   accentSoft: '#e7e8f1',
   // Accent ink ON its own tint — the "Nu" / "Standard" chip, the quiet intro button. In
   // light that is simply `accent` (Lc 78 on the tint). It is a token of its own because in
@@ -208,10 +225,8 @@ export const darkPalette: Palette = {
   // Dark accent mirrors the light token's Prussian shift (green-ward, not just dimmer),
   // so light↔dark sits on one hue axis. Lifted from #94a2dd (Lc 51 → 65) because it is
   // read as TEXT here, not just drawn as an icon — "Återställ", the Om links, the qibla
-  // status line. `accentDeep` is the PRESSED fill under it and keeps the same OKLab-L
-  // press delta (0.082) it always had, so the press still reads as one step down.
+  // status line.
   accent: '#adbcf8',
-  accentDeep: '#90a1e5',
   accentSoft: 'rgba(173,188,248,0.16)',
   // `accent` on its own tint measured Lc 58 here against light's 78: the tint lifts the
   // ground toward the very colour the text is, and no alpha fixes it (Lc 61.5 at 0.08, by

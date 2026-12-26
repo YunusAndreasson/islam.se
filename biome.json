@@ -10,7 +10,6 @@
 					"level": "warn",
 					"options": { "maxAllowedComplexity": 25 }
 				},
-				"noVoid": "error",
 				"useSimplifiedLogicExpression": "error",
 				"noForEach": "error",
 				"noUselessStringConcat": "error",
@@ -31,8 +30,47 @@
 				"useShorthandAssign": "error",
 				"noDescendingSpecificity": "off"
 			},
+			"correctness": {
+				"noUndeclaredVariables": "error"
+			},
 			"suspicious": {
-				"noEmptyBlockStatements": "error"
+				"noDeprecatedImports": "error",
+				"noEmptyBlockStatements": "error",
+				"noImportCycles": "error",
+				"noParametersOnlyUsedInRecursion": "error",
+				"noTemplateCurlyInString": "error",
+				"noUnassignedVariables": "error",
+				"noUnusedExpressions": "error",
+				"useGuardForIn": "error"
+			},
+			"nursery": {
+				"noAccidentalBitwiseOperators": "error",
+				"noArrayDelete": "error",
+				"noAsyncPromiseFinally": "error",
+				"noAwaitInPromiseMethods": "error",
+				"noConfusingArraySplice": "error",
+				"noConstantComparisons": "error",
+				"noDuplicateLogicalOperands": "error",
+				"noErasingOperation": "error",
+				"noFloatingPromises": "error",
+				"noInvalidFetchOptions": "error",
+				"noInvalidRemoveEventListener": "error",
+				"noMismatchedArraySpreadFallback": "error",
+				"noMismatchedMapKey": "error",
+				"noMissingThrow": "error",
+				"noMisusedPromises": "error",
+				"noObjectLiteralComparison": "error",
+				"noNumberArgumentOutOfRange": "error",
+				"noReturnInFinally": "error",
+				"noUninvokedArrayCallback": "error",
+				"noUnmodifiedLoopCondition": "error",
+				"noUnsafePlusOperands": "error",
+				"noUnsafeSqliteInterpolation": "error",
+				"noUselessAssignment": "error",
+				"noXorAsExponentiation": "error",
+				"useAwaitThenable": "error",
+				"useExhaustiveSwitchCases": "error",
+				"usePromiseRejectErrors": "error"
 			}
 		}
 	},
@@ -62,6 +100,7 @@
 		"lineWidth": 100
 	},
 	"javascript": {
+		"globals": ["HTMLRewriter"],
 		"formatter": {
 			"quoteStyle": "double",
 			"semicolons": "always"
@@ -80,6 +119,7 @@
 			"!**/.astro",
 			"!**/routeTree.gen.ts",
 			"!**/*.astro",
+			"!apps/web/*.html",
 			"!**/.wrangler",
 			"!**/.cloudflare",
 			"!**/articles-data.json",

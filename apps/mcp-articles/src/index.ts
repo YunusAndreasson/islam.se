@@ -13,7 +13,7 @@ function createServer() {
 
 // Cloudflare Worker entry point
 export default {
-	fetch: async (request: Request, env: Env, ctx: ExecutionContext) => {
+	fetch: async (request: Request, env: unknown, ctx: ExecutionContext) => {
 		// Health check / info endpoint
 		if (new URL(request.url).pathname === "/") {
 			return new Response(

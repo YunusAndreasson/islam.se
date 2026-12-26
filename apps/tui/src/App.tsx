@@ -542,6 +542,8 @@ export function App(): React.ReactElement {
 
 	const handleBack = useCallback(() => {
 		switch (state.screen) {
+			case "home":
+				break;
 			case "topics":
 				setState((s) => ({ ...s, screen: "home" }));
 				break;

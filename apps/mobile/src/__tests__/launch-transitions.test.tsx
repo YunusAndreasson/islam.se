@@ -2,7 +2,7 @@ import { expect, it, jest } from '@jest/globals';
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import { Stack, ThemeProvider } from 'expo-router';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
-import { Platform } from 'react-native';
+import { Dimensions, Platform } from 'react-native';
 
 import RootLayout from '@/app/_layout';
 import SettingsLayout from '@/app/(settings)/_layout';
@@ -11,6 +11,10 @@ import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { storage } from '@/lib/storage';
 import { darkPalette } from '@/theme/tokens';
 
+jest.mock('@/lib/fajr-alarm', () => ({
+  ...jest.requireActual<typeof import('@/lib/fajr-alarm')>('@/lib/fajr-alarm'),
+  alarmKit: { authorize: jest.fn() },
+}));
 jest.mock('expo-router', () => ({
   DefaultTheme: { dark: false, colors: {} },
   DarkTheme: { dark: true, colors: {} },
@@ -69,13 +73,32 @@ it('suppresses cold entrances and restores in-app animations after the focused s
   expect(animationFor('bonetider')).toBe('none');
 });
 
-it('presents Search and Settings as matching native modal screens', async () => {
+it('presents Settings as a modal whose own stack draws the header, and reserves it on the other sheets', async () => {
   await render(<RootLayout />);
   const { children, screenOptions } = stackProps();
   expect(screenOptions).toMatchObject({ headerShown: false });
-  for (const name of ['sok-plats', '(settings)']) {
-    const route = (children as ReactElement<ScreenProps>[]).find((child) => child.props.name === name);
-    expect(route?.props.options).toEqual({ presentation: 'modal' });
+  const optionsFor = (name: string) =>
+    (children as ReactElement<ScreenProps>[]).find((child) => child.props.name === name)?.props.options;
+  expect(optionsFor('(settings)')).toEqual({ presentation: 'modal' });
+  for (const name of ['qibla', 'manen', 'vader', 'sok-plats', 'moske-rattelse']) {
+    expect(optionsFor(name)).toMatchObject({
+      presentation: 'modal', headerShown: true, headerTitle: '', headerBackVisible: false,
+    });
+  }
+});
+
+it.each([
+  [1, { presentation: 'formSheet', sheetAllowedDetents: 'fitToContents' }],
+  [2, { presentation: 'modal' }],
+])('fits the one-time alarm sheet to its content unless the text is large (×%s)', async (fontScale, expected) => {
+  const window = Dimensions.get('window');
+  Dimensions.set({ window: { width: 393, height: 852, scale: 3, fontScale } });
+  try {
+    await render(<RootLayout />);
+    const route = (stackProps().children as ReactElement<ScreenProps>[]).find(child => child.props.name === 'fajr-larm');
+    expect(route?.props.options).toMatchObject({ ...expected, headerShown: true });
+  } finally {
+    await act(() => Dimensions.set({ window }));
   }
 });
 

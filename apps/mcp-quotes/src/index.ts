@@ -569,7 +569,8 @@ Returns the article summary and optionally full content for fact-checking.`,
 		try {
 			// Parse Wikipedia URL to extract language and title
 			const match = url.match(/https?:\/\/([a-z]{2,3})\.wikipedia\.org\/wiki\/(.+?)(?:#.*)?$/);
-			if (!match) {
+			const [, lang, rawTitle] = match ?? [];
+			if (!(lang && rawTitle)) {
 				return {
 					content: [
 						{
@@ -580,7 +581,6 @@ Returns the article summary and optionally full content for fact-checking.`,
 				};
 			}
 
-			const [, lang, rawTitle] = match;
 			const title = decodeURIComponent(rawTitle);
 
 			if (full) {

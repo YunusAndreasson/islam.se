@@ -26,7 +26,7 @@ jest.mock('expo-router', () => ({
       const React = require('react');
       const { Text } = require('react-native');
       return React.createElement(React.Fragment, null,
-        React.createElement(Text, { accessibilityRole: 'header' }, options.title),
+        options.headerTitle === '' ? null : React.createElement(Text, { accessibilityRole: 'header' }, options.title),
         options.headerRight?.());
     },
   },

@@ -9,14 +9,13 @@ interface Props {
   accessibilityLabel?: string;
   testID?: string;
   tint?: string;
-  target?: 'inline' | 'modal';
 }
 
-export function CloseButton({ onPress, accessibilityLabel = CLOSE_LABEL, testID, tint, target = 'inline' }: Props) {
+export function CloseButton({ onPress, accessibilityLabel = CLOSE_LABEL, testID, tint }: Props) {
   const c = useColors();
   return (
     <GlassRoundButton
-      target={target}
+      target="inline"
       tint={tint ?? c.cardGlass}
       rim={c.hairline}
       accessibilityLabel={accessibilityLabel}

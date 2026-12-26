@@ -345,8 +345,8 @@ importers:
         specifier: ^10.1.1
         version: 10.1.1(@stryker-mutator/core@10.1.1(@types/node@26.6.12))
       '@swmansion/argent':
-        specifier: 0.39.0
-        version: 0.39.0(supports-color@8.1.1)(zod@4.6.7)
+        specifier: 0.40.0
+        version: 0.40.0(supports-color@8.1.1)(zod@4.6.7)
       '@testing-library/react-native':
         specifier: ^14.1.1
         version: 14.1.1(jest@30.5.2(@types/node@26.6.12)(supports-color@8.1.1))(react-native@0.88.2(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(test-renderer@1.3.3(@types/react@19.3.4)(react@19.3.0))
@@ -2421,8 +2421,8 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@swmansion/argent@0.39.0':
-    resolution: {integrity: sha512-W8LHIpFb6EAdmfZYV43y9POeI+5OSa9BBho0yiqeJMCzRnIfH77IEXyzIa7qbtaNKBuiUXx5tqDtVByul6QluA==}
+  '@swmansion/argent@0.40.0':
+    resolution: {integrity: sha512-d0G6CHsunI0loJ6gZsqs7onLMzxgpkld/IGJgYIvZ91DQONrxdVwV3bTsEMYwMpeEUwuIWKenjUbE6cvGMjiEw==}
     engines: {node: ^22.18.0 || >=23.8.0}
     hasBin: true
 
@@ -9035,7 +9035,7 @@ snapshots:
   '@swmansion/argent-cloud-linux-x64@1.9.2':
     optional: true
 
-  '@swmansion/argent@0.39.0(supports-color@8.1.1)(zod@4.6.7)':
+  '@swmansion/argent@0.40.0(supports-color@8.1.1)(zod@4.6.7)':
     dependencies:
       '@fails-components/webtransport': 1.6.11(supports-color@8.1.1)
       '@fails-components/webtransport-transport-http3-quiche': 1.6.11(supports-color@8.1.1)
