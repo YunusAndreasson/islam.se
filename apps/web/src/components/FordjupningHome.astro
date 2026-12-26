@@ -26,23 +26,23 @@ import HomeHead from "./HomeHead.astro";
 // (editorial.css, »A rule opens a section«): paper has no edges to be pressed into.
 
 // CURATED, not ranked. An earlier version chose by art and then by date, which is
-// the right instinct for a feed and the wrong one here: these four are the topics
-// a Swedish reader actually arrives with, and that is an editorial judgement no
-// sort key encodes. Marriage and hijab sit alongside responsibility for AI and
-// the history of Islam in Sweden. AI replaces halal to broaden the subjects
-// represented in this opening selection (user, 2026-09-26).
+// the right instinct for a feed and the wrong one here: which three subjects stand for
+// islam on its front page is an editorial judgement no sort key encodes. Marriage and
+// hijab gave way to the climate and money on 2026-12-26, as pork and hijab did on /svar/: the
+// topics a Swedish reader already connects with islam are found through search, and stand
+// on the index. AI came in for halal on the user's word (2026-09-26).
 //
 // THREE, EACH WITH ITS PICTURE (2026-10-10). The list was four: two as picture cards
 // and two under them in words. "It just look unbalanced with two large images then two
 // without … maybe 3 images in one row for the most important, the link to the subpage"
 // (user review). So three, alike, and »Alla fördjupningar« for the other twenty. The
 // order here is the order on the page; to show another topic, put it in this list and
-// take one out. »Islam i Sverige« was the fourth and is one tap away, first on the
+// take one out. »Islam i Sverige« was the fourth and is one tap away, on the
 // index page.
 //
 // Ramadan is deliberately absent: the Islamic year on this page already opens on
 // it, and the front page should not name the same thing twice in two registers.
-const VALDA = ["aktenskap", "hijab", "artificiell-intelligens"] as const;
+const VALDA = ["klimat-och-miljo", "pengar", "artificiell-intelligens"] as const;
 const alla = await getCollection("fordjupning");
 
 // Hard failure on a slug that names nothing, rather than a block that quietly

@@ -1,0 +1,188 @@
+---
+// THE QUESTIONS on the front page: one over its answer, with a large photograph, and three
+// in words alone. The front page had no way into /svar/ but a line under »Vad är islam?«,
+// and named none of its questions (2026-12-26).
+//
+// The words stand in the page's first third and the photograph across the other two: the
+// lead package's proportions, turned round, so that the page's two largest pictures do not
+// stand under each other. Level by construction, as the essäserie is (SeriePaket): the
+// photograph fills its row and the words decide how tall the row is. Below 60rem the
+// question stands over the photograph, as the lead's headline does: a man lying across a
+// cabin needs it.
+import { getCollection } from "astro:content";
+import { requireBySlug } from "../lib/content-refs";
+import { publication } from "../lib/editorial";
+import { leadSentences } from "../lib/format";
+import { PAGE_HERO_WIDTHS } from "../lib/hero";
+import { frageTitel, kortSvar, SVAR_FORSTASIDAN, svarIngress } from "../lib/svar";
+import { svarBild } from "../lib/svar-bild";
+import EssayImage from "./EssayImage.astro";
+import HomeHead from "./HomeHead.astro";
+
+const byId = new Map((await getCollection("svar")).map((e) => [e.id, e]));
+const pick = (ids: readonly string[]) =>
+	requireBySlug(byId, ids, {
+		sourceFile: "lib/svar.ts",
+		field: "SVAR_FORSTASIDAN",
+		dataDir: "data/svar/",
+	});
+
+const [lead] = pick([SVAR_FORSTASIDAN.lead]);
+const bild = lead && (await svarBild(lead.id));
+if (!(lead && bild)) {
+	throw new Error(`lib/svar.ts opens the front page's questions on "${SVAR_FORSTASIDAN.lead}", which has no photograph.`);
+}
+const rader = pick(SVAR_FORSTASIDAN.ord);
+const href = `/svar/${lead.id}/`;
+---
+
+<section class="fragor-home home-movement" aria-labelledby="fragor-kicker">
+	<HomeHead label={publication.answer} id="fragor-kicker" href="/svar/" linkLabel="Alla frågor och svar" />
+	<div class="fragor-home-grid">
+		<h3 class="fragor-home-title"><a href={href}>{frageTitel(lead.data.title)}</a></h3>
+		<a class="fragor-home-media media-frame" href={href} tabindex="-1" aria-hidden="true">
+			<EssayImage
+				src={bild.image}
+				alt=""
+				widths={PAGE_HERO_WIDTHS}
+				sizes="(width >= 79rem) 49.67rem, (width >= 60rem) 64vw, 100vw"
+			/>
+		</a>
+		<div class="fragor-home-words">
+			<p class="fragor-home-text">{leadSentences(svarIngress(lead.body ?? ""), 170)}</p>
+			<ul class="fragor-home-rader" role="list">
+				{rader.map((e) => (
+					<li>
+						<a href={`/svar/${e.id}/`}>
+							<span class="fragor-home-fraga">{frageTitel(e.data.title)}</span>
+							<span class="fragor-home-svar">{kortSvar(e.id, e.data.description)}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.fragor-home-media {
+		display: block;
+		margin-block-start: var(--space-unit);
+		margin-block-end: var(--card-media-gap);
+	}
+
+	/* The <img> carries EssayImage's scope, hence :global. */
+	.fragor-home-media :global(img) {
+		aspect-ratio: 3 / 2;
+	}
+
+	/* The Secondary tier, as the essäserie's title under it. */
+	.fragor-home-title {
+		margin: 0;
+		font-family: var(--font-headline);
+		font-size: var(--step-3);
+		font-weight: var(--weight-display);
+		line-height: 1.12;
+		letter-spacing: -0.012em;
+		text-wrap: balance;
+	}
+
+	:is(.fragor-home-title, .fragor-home-rader) a {
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.fragor-home-title a:hover,
+	.fragor-home-rader a:hover .fragor-home-fraga {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: var(--underline-offset-title);
+	}
+
+	.fragor-home-text {
+		margin: 0;
+		font-size: var(--step--1);
+		line-height: 1.5;
+		color: var(--text-body);
+		text-wrap: pretty;
+	}
+
+	.fragor-home-rader {
+		margin: var(--space-group) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.fragor-home-rader > li {
+		padding-block: var(--space-half);
+		border-block-start: var(--border-row);
+	}
+
+	.fragor-home-rader > li:last-child {
+		padding-block-end: 0;
+	}
+
+	.fragor-home-rader a {
+		display: block;
+	}
+
+	.fragor-home-fraga {
+		display: block;
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		font-weight: 600;
+		line-height: var(--card-title-leading);
+		text-wrap: balance;
+	}
+
+	.fragor-home-svar {
+		display: block;
+		margin-block-start: 0.35rem;
+		font-size: var(--step--1);
+		line-height: var(--card-text-leading);
+		color: var(--text-body);
+		text-wrap: pretty;
+	}
+
+	@media (width >= 60rem) {
+		.fragor-home-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			column-gap: var(--grid-gutter);
+		}
+
+		.fragor-home-words {
+			grid-area: 2 / 1;
+			margin-block-start: var(--space-control);
+		}
+
+		/* The strut is the photograph's floor, 16:9 of its width; the image is out of
+		   flow, so the words set the height and never the file. */
+		.fragor-home-media {
+			position: relative;
+			grid-area: 1 / 2 / 3 / 4;
+			margin-block: 0;
+		}
+
+		.fragor-home-media::before {
+			content: "";
+			display: block;
+			padding-block-start: 56.25%;
+		}
+
+		.fragor-home-media :global(img) {
+			position: absolute;
+			inset: 0;
+			block-size: 100%;
+			aspect-ratio: auto;
+		}
+	}
+
+	@supports (text-box-trim: trim-start) {
+		.fragor-home-title {
+			text-box-trim: trim-start;
+			text-box-edge: cap alphabetic;
+		}
+	}
+</style>

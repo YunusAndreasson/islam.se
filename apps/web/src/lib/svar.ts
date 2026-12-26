@@ -92,37 +92,148 @@ export interface SvarCategory {
 	short?: string;
 	/** One-sentence framing shown under the section heading. */
 	intro: string;
-	/** The question the section opens on, under its photograph (SVAR_BILD). */
+	/** A THEME of the edited half carries pictures; a category without them is reference and
+	 *  stands in the index alone. `lead` opens the theme, `cards` stand under it, each with
+	 *  its photograph (SVAR_BILD), and `form` is how they are laid out, so that no theme is
+	 *  built like the one before it (FrageTema.astro). */
 	lead?: string;
+	cards?: readonly string[];
+	form?: "ledare" | "halvor" | "bredbild" | "spegel";
 	ids: string[];
 }
 
-// Ordered belief → sources → practice → daily life → society → concepts →
-// comparative → history. The cornerstone Five Pillars + six Articles of Faith are
-// NOT listed here — they live in the image-led FAKTA hub (lib/fakta.ts) and are
-// filtered out of this index by `groupSvar` so the two sections never duplicate
-// each other. Every remaining /svar/ id appears in exactly one section; any new
-// answer not listed (and not a FAKTA slug) falls into a trailing "Övriga frågor"
-// group so it can never silently vanish from the list.
+// THE THEMES COME FIRST (2026-12-26): five groups of questions that a person in Sweden,
+// religious or not, could want to put to islam: about machines, the universe, the body,
+// power and doubt. Until then the page opened on pork, hijab and death and told every
+// visitor that islam is a set of customs to be explained. Those answers are all here still,
+// at the same addresses, in the reference categories after the themes: belief → sources →
+// practice → daily life → society → concepts → comparative → history.
+// The cornerstone Five Pillars and six Articles of Faith are NOT listed here: they live in
+// the image-led FAKTA hub (lib/fakta.ts) and `groupSvar` filters them out, so the two
+// sections never duplicate each other. Every other /svar/ id appears in exactly one
+// category; an answer in none falls into a trailing »Övriga frågor«, so it cannot vanish.
 export const SVAR_CATEGORIES: SvarCategory[] = [
+	{
+		slug: "universum-och-naturen",
+		name: "Universum och naturen",
+		short: "Universum",
+		intro: "Om stjärnorna, livets ursprung och allt annat som lever här.",
+		lead: "lever-vi-i-en-simulering",
+		cards: [
+			"finns-det-liv-pa-andra-planeter",
+			"tror-muslimer-pa-evolutionen",
+			"har-djur-rattigheter",
+		],
+		form: "bredbild",
+		ids: [
+			"lever-vi-i-en-simulering",
+			"finns-det-liv-pa-andra-planeter",
+			"tror-muslimer-pa-evolutionen",
+			"har-djur-rattigheter",
+			"hur-ber-man-i-rymden",
+			"islam-och-big-bang",
+			"hur-skapades-varlden-enligt-islam",
+			"adam-och-eva-i-islam",
+		],
+	},
+	{
+		slug: "kropp-och-liv",
+		name: "Kropp och liv",
+		short: "Kroppen",
+		intro: "Vad man får göra med sin kropp, med sina gener och med tiden man har fått.",
+		lead: "kan-ett-dna-test-avgora-vem-som-ar-pappa",
+		cards: [
+			"far-man-andra-ett-barns-gener",
+			"far-muslimer-donera-organ",
+			"far-manniskan-forsoka-leva-for-evigt",
+			"far-muslimer-ata-odlat-kott",
+		],
+		form: "halvor",
+		ids: [
+			"kan-ett-dna-test-avgora-vem-som-ar-pappa",
+			"far-man-andra-ett-barns-gener",
+			"far-muslimer-donera-organ",
+			"far-manniskan-forsoka-leva-for-evigt",
+			"far-muslimer-ata-odlat-kott",
+			"far-en-anka-bli-gravid-med-frysta-embryon",
+			"vad-sager-islam-om-abort",
+			"koranen-och-embryologi",
+			"vad-betyder-drommar-i-islam",
+		],
+	},
+	{
+		slug: "maskiner-och-manniskor",
+		name: "Maskiner och människor",
+		short: "Maskiner",
+		intro: "Vad en människa är, när maskiner kan tala, köra bil och döma.",
+		lead: "kan-en-maskin-tanka",
+		cards: [
+			"far-man-prata-med-en-ai-kopia-av-en-dod",
+			"vad-ar-singulariteten",
+			"far-en-maskin-avgora-vem-som-ska-do",
+		],
+		form: "ledare",
+		ids: [
+			"kan-en-maskin-tanka",
+			"far-man-prata-med-en-ai-kopia-av-en-dod",
+			"vad-ar-singulariteten",
+			"far-en-maskin-avgora-vem-som-ska-do",
+			"kan-en-ai-fa-en-sjal",
+			"vem-bar-skulden-nar-en-sjalvkorande-bil-krockar",
+		],
+	},
+	{
+		slug: "pengar-makt-och-ansvar",
+		name: "Pengar, makt och ansvar",
+		short: "Samhället",
+		intro: "Vad vi är skyldiga varandra, också dem som vi aldrig möter.",
+		lead: "vad-ar-vi-skyldiga-dem-som-inte-ar-fodda",
+		cards: [
+			"har-man-ratt-till-privatliv",
+			"hur-vet-man-om-en-nyhet-ar-sann",
+			"varfor-ar-det-svart-att-lagga-ifran-sig-mobilen",
+		],
+		form: "spegel",
+		ids: [
+			"vad-ar-vi-skyldiga-dem-som-inte-ar-fodda",
+			"har-man-ratt-till-privatliv",
+			"hur-vet-man-om-en-nyhet-ar-sann",
+			"varfor-ar-det-svart-att-lagga-ifran-sig-mobilen",
+			"kan-man-aga-vatten",
+			"ar-bitcoin-haram",
+			"ar-aktier-haram",
+			"ar-det-haram-att-ta-lan",
+		],
+	},
+	{
+		slug: "tro-och-tvivel",
+		name: "Tro och tvivel",
+		short: "Tvivel",
+		intro: "Frågor som både troende och andra kan ligga vakna med.",
+		lead: "varfor-later-gud-oskyldiga-lida",
+		cards: [
+			"kan-man-vara-god-utan-gud",
+			"finns-bevis-for-gud",
+			"vad-sager-islam-om-livet-efter-doden",
+		],
+		form: "ledare",
+		ids: [
+			"varfor-later-gud-oskyldiga-lida",
+			"kan-man-vara-god-utan-gud",
+			"finns-bevis-for-gud",
+			"vad-sager-islam-om-livet-efter-doden",
+			"varfor-skapade-gud-manniskan",
+			"ar-man-ansvarig-for-sina-tankar",
+			"kan-man-be-fem-ganger-om-dagen-och-anda-forlora-allt",
+			"far-man-offra-en-for-att-radda-flera",
+		],
+	},
 	{
 		slug: "tron",
 		name: "Tro och tänkande",
 		short: "Tro",
-		intro: "Guds enhet (tawhid), meningen med skapelsen, bevisen för Gud och livet efter döden.",
-		lead: "finns-bevis-for-gud",
-		ids: [
-			"vad-ar-tawhid",
-			"vilka-ar-guds-99-namn",
-			"vad-sager-islam-om-livet-efter-doden",
-			"hur-skapades-varlden-enligt-islam",
-			"adam-och-eva-i-islam",
-			"varfor-skapade-gud-manniskan",
-			"vad-ar-djinner",
-			"finns-bevis-for-gud",
-			"tro-och-handling-i-islam",
-			"vad-betyder-drommar-i-islam",
-		],
+		intro: "Guds enhet (tawhid) och Guds namn, tro och handling, djinner.",
+		ids: ["vad-ar-tawhid", "vilka-ar-guds-99-namn", "vad-ar-djinner", "tro-och-handling-i-islam"],
 	},
 	{
 		slug: "koranen-och-profeten",
@@ -130,7 +241,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		short: "Koranen",
 		intro:
 			"Var uppenbarelsen kommer ifrån, hur profetens liv såg ut och vad hans exempel (sunna) betyder.",
-		lead: "vad-ar-koranen",
 		ids: [
 			"vad-ar-koranen",
 			"nar-skrevs-koranen",
@@ -138,7 +248,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 			"hur-manga-sidor-och-suror-har-koranen",
 			"vad-betyder-al-fatiha",
 			"ayat-al-kursi-pa-svenska",
-			"koranen-och-embryologi",
 			"forsta-uppenbarelsen",
 			"skrev-muhammed-koranen",
 			"vad-ar-sunna",
@@ -152,7 +261,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		name: "Dyrkan i praktiken",
 		short: "Dyrkan",
 		intro: "Att bli muslim, rening och bön, moskén, fastan och högtiderna.",
-		lead: "hur-blir-man-muslim",
 		ids: [
 			"hur-blir-man-muslim",
 			"hur-manga-ganger-om-dagen-ber-muslimer",
@@ -188,7 +296,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		short: "Mat",
 		intro:
 			"Vad som är tillåtet och förbjudet (halal och haram) i mat och vardag, och skillnaden mellan sedvänja och religiösa regler.",
-		lead: "vad-ar-halalslakt",
 		ids: [
 			"varfor-ater-muslimer-inte-griskott",
 			"vad-far-muslimer-inte-ata",
@@ -205,8 +312,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 			"ar-vinager-halal",
 			"far-muslimer-roka",
 			"ar-snus-haram",
-			"ar-det-haram-att-ta-lan",
-			"ar-aktier-haram",
 			"ar-det-haram-att-spela",
 			"far-muslimer-ha-tatueringar",
 			"ar-det-haram-att-farga-haret",
@@ -231,7 +336,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		name: "Familj och samhälle",
 		short: "Familj",
 		intro: "Om äktenskap, kvinnans ställning, klädsel, begravning och muslimer i Sverige.",
-		lead: "aktenskap-i-islam",
 		ids: [
 			"aktenskap-i-islam",
 			"hur-gar-ett-muslimskt-brollop-till",
@@ -243,7 +347,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 			"skillnad-niqab-burka-hijab",
 			"varfor-har-muslimska-man-skagg",
 			"far-muslimska-man-bara-guld",
-			"vad-sager-islam-om-abort",
 			"manlig-omskarelse-i-islam",
 			"vad-sager-islam-om-kvinnlig-omskarelse",
 			"vad-sager-islam-om-hedersmord",
@@ -260,7 +363,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		short: "Begrepp",
 		intro:
 			"Vad betyder sharia, jihad och sufism? Vad skiljer sunni från shia och islam från islamism?",
-		lead: "vad-ar-jihad",
 		// The kadi, sharia's judge, joined from the trailing »Övriga frågor«, where it stood
 		// alone as the index's last section (2026-11-20).
 		ids: [
@@ -278,7 +380,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		short: "Jämförelse",
 		intro:
 			"Hur islam förhåller sig till judendomen, kristendomen, ateismen och andra sätt att se på Gud, skapelsen och världen.",
-		lead: "islam-och-big-bang",
 		ids: [
 			"likheter-islam-kristendom-judendom",
 			"jesus-i-islam",
@@ -286,7 +387,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 			"vad-sager-islam-om-agnosticism",
 			"islam-deism-och-sekularism",
 			"islam-och-polyteism",
-			"islam-och-big-bang",
 			"tror-muslimer-pa-karma",
 		],
 	},
@@ -296,7 +396,6 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 		short: "Historia",
 		intro:
 			"Om hur islam uppstod, utvandringen till Medina, de första kaliferna och det muslimska Spanien.",
-		lead: "de-rattledda-kaliferna",
 		ids: [
 			"nar-och-hur-uppstod-islam",
 			"vad-var-hijra",
@@ -308,13 +407,32 @@ export const SVAR_CATEGORIES: SvarCategory[] = [
 	},
 ];
 
-/** The three questions /svar/ opens on, among the most read of those it lists (Search
- *  Console, November 2026). Each keeps its line in its own section too. */
-export const VANLIGA_FRAGOR = [
-	"varfor-ater-muslimer-inte-griskott",
-	"vad-ar-hijab",
-	"vad-sager-islam-om-livet-efter-doden",
-] as const;
+/** What /svar/ opens on, before any theme: one question with a large photograph, two in
+ *  words alone, three with a card each. Chosen as a set, so that the six cover as much of a
+ *  life as they can: the soul, one's own thoughts, how one treats people, the sky, the law
+ *  and the water. None is repeated
+ *  under its theme; the register has them all. */
+export const SVAR_OPPNING = {
+	lead: "kan-en-ai-fa-en-sjal",
+	ord: [
+		"far-man-offra-en-for-att-radda-flera",
+		"ar-man-ansvarig-for-sina-tankar",
+		"kan-man-be-fem-ganger-om-dagen-och-anda-forlora-allt",
+	],
+	cards: [
+		"hur-ber-man-i-rymden",
+		"vem-bar-skulden-nar-en-sjalvkorande-bil-krockar",
+		"kan-man-aga-vatten",
+	],
+} as const;
+
+/** The questions the front page names (FragorHome.astro): one with its photograph, three in
+ *  words. The photograph is not one of a machine: the newest essays, AI-barometern and a
+ *  fördjupning already speak of AI on that page. */
+export const SVAR_FORSTASIDAN = {
+	lead: "hur-ber-man-i-rymden",
+	ord: ["ar-man-ansvarig-for-sina-tankar", "kan-en-ai-fa-en-sjal", "kan-man-aga-vatten"],
+} as const;
 
 /** The photograph of a question: shared with a fördjupning or an essay on the same subject,
  *  or its own (`alt` says what it shows, the file is `src/assets/images/svar/<id>.webp`),
@@ -345,6 +463,175 @@ export const SVAR_BILD: ReadonlyMap<string, SvarBildKalla> = new Map<string, Sva
 			alt: "En man leder bönen framför en rad män i en enkel bymoské med lerväggar och tak av palmblad.",
 		},
 	],
+	// The questions of 2026-12-26.
+	[
+		"kan-en-ai-fa-en-sjal",
+		{
+			alt: "En sjuksköterska i mörkblå sjal lutar sig över en övningsdocka i en sjukhussäng och lyssnar med stetoskop mot dess bröst.",
+		},
+	],
+	[
+		"far-man-prata-med-en-ai-kopia-av-en-dod",
+		{
+			alt: "En äldre kvinna i sjal står vid en garderob i en trång hall och håller en rock mot ansiktet. På golvet står flyttkartonger.",
+		},
+	],
+	[
+		"vem-bar-skulden-nar-en-sjalvkorande-bil-krockar",
+		{
+			alt: "En man har stannat sin vita bil på en ökenväg i skymningen. Mitt på vägen, i ljuset från strålkastarna, står en kamel.",
+		},
+	],
+	[
+		"har-djur-rattigheter",
+		{
+			alt: "En veterinär i sjal lägger förband om benet på en mager åsna, medan ägaren sitter på huk och lutar pannan mot djurets huvud.",
+		},
+	],
+	[
+		"tror-muslimer-pa-evolutionen",
+		{
+			alt: "En pojke i gul regnjacka och en äldre kvinna i sjal sitter på huk på en stenstrand och ser på ett fossil som han håller upp.",
+		},
+	],
+	[
+		"far-manniskan-forsoka-leva-for-evigt",
+		{
+			alt: "En gammal man med hatten i handen står i en hall och ser på en stor ståltank, medan kall ånga väller ut över golvet.",
+		},
+	],
+	[
+		"far-man-andra-ett-barns-gener",
+		{
+			alt: "En ung pappa i t-tröja håller ett nyfött barn nära ansiktet och ler. Bådas öron har samma form.",
+		},
+	],
+	[
+		"finns-det-liv-pa-andra-planeter",
+		{
+			alt: "En man i röd jacka sopar snö inne i skålen på ett stort radioteleskop vid en snöig kust.",
+		},
+	],
+	[
+		"far-muslimer-ata-odlat-kott",
+		{
+			alt: "En slaktare håller upp en liten bit kött i en pincett och granskar den, medan en kund ser på. Bakom honom hänger lammkött på krokar.",
+		},
+	],
+	[
+		"varfor-later-gud-oskyldiga-lida",
+		{
+			alt: "En räddningsarbetare i orange overall knyter skorna på en gammal man i pyjamas som sitter på en stol framför ett hus som har rasat.",
+		},
+	],
+	[
+		"varfor-ar-det-svart-att-lagga-ifran-sig-mobilen",
+		{
+			alt: "En pappa ligger i mörkret med ansiktet upplyst av mobilen. Hans lilla dotter ligger vaken i sängen bredvid och ser på honom.",
+		},
+	],
+	[
+		"far-en-maskin-avgora-vem-som-ska-do",
+		{
+			alt: "En herde och en pojke står på en stenig sluttning bland sina getter och ser upp mot en klarblå himmel. Mannen skuggar ögonen med handen.",
+		},
+	],
+	[
+		"vad-ar-vi-skyldiga-dem-som-inte-ar-fodda",
+		{
+			alt: "En ensam arbetare i varselkläder lyser med lampa på bergväggen i en stor mörk tunnel. Marken är våt och full av hjulspår.",
+		},
+	],
+	[
+		"hur-vet-man-om-en-nyhet-ar-sann",
+		{
+			alt: "Fem äldre män sitter på en bänk mot en solbelyst vägg. En av dem viskar i grannens öra, en annan lutar sig fram för att höra.",
+		},
+	],
+	[
+		"far-muslimer-donera-organ",
+		{
+			alt: "En man i varselkläder springer med en vit låda i famnen genom snöstormen mot ett väntande flygplan. Bakom står en ambulans.",
+		},
+	],
+	[
+		"kan-man-vara-god-utan-gud",
+		{
+			alt: "En bärgare byter däck i snöfall på en mörk landsväg medan en äldre man håller ett paraply över honom.",
+		},
+	],
+	[
+		"har-man-ratt-till-privatliv",
+		{
+			alt: "En man på en stege skruvar upp en övervakningskamera på ett hyreshus. Bredvid drar en äldre kvinna i sjal undan gardinen i sitt köksfönster och tittar upp på honom.",
+		},
+	],
+	[
+		"hur-ber-man-i-rymden",
+		{
+			alt: "En man i strumpor och t-shirt står vågrätt i en rymdstation med fötterna under en bygel, höger hand över vänster på bröstet och blicken sänkt. I fönstret bakom honom syns jorden.",
+		},
+	],
+	[
+		"kan-en-maskin-tanka",
+		{
+			alt: "En båtbyggare står stilla inne i spanten till ett stort träskrov, med handen på ett av dem och en planka mot höften, och funderar.",
+		},
+	],
+	[
+		"vad-ar-singulariteten",
+		{
+			alt: "En renhjord och en renskötare på snöskoter passerar i snön framför en lång fönsterlös hall med rader av stora fläktar.",
+		},
+	],
+	[
+		"lever-vi-i-en-simulering",
+		{
+			alt: "En man i strumplästen, sedd rakt uppifrån, målar moln på en himmel av duk med en lång borste. Till höger är duken ännu vit.",
+		},
+	],
+	[
+		"kan-ett-dna-test-avgora-vem-som-ar-pappa",
+		{
+			alt: "En mörkhårig man och en rödhårig pojke i likadana arbetsbyxor sover lutade mot varandra på en nästan tom buss.",
+		},
+	],
+	[
+		"kan-man-aga-vatten",
+		{
+			alt: "En äldre bonde står barfota i en bevattningskanal under palmer och lyfter en stenlucka så att vattnet strömmar ut. En yngre man väntar med hackan i sin odling.",
+		},
+	],
+	[
+		"ar-man-ansvarig-for-sina-tankar",
+		{
+			alt: "En man med grått skägg sitter i en stol med en mössa full av elektroder och sladdar på huvudet och ler lite. Bakom en glasruta följer två forskare en skärm.",
+		},
+	],
+	[
+		"kan-man-be-fem-ganger-om-dagen-och-anda-forlora-allt",
+		{
+			alt: "Utanför en moské skäller en man med bönematta under armen ut ett ungt cykelbud. Cykeln har ramlat mot en bil, och maten ligger utspilld i snön.",
+		},
+	],
+	[
+		"finns-bevis-for-gud",
+		{
+			alt: "En gammal man med röd huvudduk och käpp står ensam bland sanddyner och ser på en rad fotspår som någon annan har lämnat över krönet.",
+		},
+	],
+	[
+		"far-man-offra-en-for-att-radda-flera",
+		{
+			alt: "En överlastad träbåt på en brun flod. Omkring trettio passagerare står tätt och sneglar på varandra, flera av dem mot en kraftig man som kramar sin väska och ser ned.",
+		},
+	],
+	[
+		"far-en-anka-bli-gravid-med-frysta-embryon",
+		{
+			alt: "En kvinna i mörk hijab sitter på passagerarplatsen i en parkerad bil med handen om säkerhetsbältet och ser mot förarplatsen, som är tom.",
+		},
+	],
 ]);
 
 /** The essay or fördjupning whose photograph already stands over the answer, if any. */
@@ -354,8 +641,16 @@ export function lanadBild(id: string): string | undefined {
 	return "essay" in bild ? bild.essay : bild.fordjupning;
 }
 
-/** The fördjupningar /svar/ closes on: three whose photographs stand nowhere above them. */
-export const SVAR_FORDJUPNINGAR = ["islam-i-sverige", "sharia", "muhammed"] as const;
+/** The fördjupningar /svar/ shows: those on the themes' subjects, whose photographs stand
+ *  nowhere above them. */
+export const SVAR_FORDJUPNINGAR = [
+	"rymden",
+	"sjalen",
+	"klimat-och-miljo",
+	"evolutionen",
+	"pengar",
+	"artificiell-intelligens",
+] as const;
 
 /** The answer in one sentence, for the index. A line there is the description's first
  *  sentence, and for these it promised an answer instead of giving one (»Vad händer när
@@ -684,7 +979,125 @@ const KORTA_SVAR: ReadonlyMap<string, string> = new Map([
 		"varfor-har-muslimska-man-skagg",
 		"För att Muhammed hade skägg och sade åt andra män att låta skägget växa.",
 	],
+	// The questions of 2026-12-26.
+	[
+		"varfor-later-gud-oskyldiga-lida",
+		"Ingen vet varför just ett visst barn dör, men ingen orätt glöms bort, och Muhammed grät själv över sin son.",
+	],
+	[
+		"kan-man-vara-god-utan-gud",
+		"Den som inte tror kan göra mycket gott, men inför Gud räcker goda gärningar inte utan tro.",
+	],
+	[
+		"kan-en-ai-fa-en-sjal",
+		"Nej, själen kommer från Gud, och att en maskin säger att den känner något bevisar ingenting.",
+	],
+	[
+		"far-muslimer-donera-organ",
+		"Flera stora fatwaråd säger ja, men de är oense om när en hjärndöd människa är död.",
+	],
+	[
+		"far-muslimer-ata-odlat-kott",
+		"Ja, enligt fiqhakademin i Jidda, om cellen kommer från ett tillåtet djur och inget förbjudet blandas in.",
+	],
+	[
+		"finns-det-liv-pa-andra-planeter",
+		"Koranen talar om levande varelser i himlarna, men om de finns på andra planeter lämnar islam öppet.",
+	],
+	[
+		"lever-vi-i-en-simulering",
+		"Ingen har kunnat visa det, och enligt islam är världen verklig och skapad av Gud.",
+	],
+	[
+		"hur-ber-man-i-rymden",
+		"Fem böner på 24 timmar, vänd mot jorden om det går, och med de rörelser som tyngdlösheten tillåter.",
+	],
+	[
+		"far-manniskan-forsoka-leva-for-evigt",
+		"Man får söka bot mot sjukdomar och försöka leva länge, men döden går inte att bota.",
+	],
+	[
+		"far-man-andra-ett-barns-gener",
+		"Man får ändra gener för att bota ett sjukt barn, men inte för att ge barnet bättre anlag.",
+	],
+	[
+		"kan-en-maskin-tanka",
+		"En AI kan räkna ut svåra svar, men den vill ingenting och kan inte stå till svars.",
+	],
+	[
+		"far-man-prata-med-en-ai-kopia-av-en-dod",
+		"De lärda avråder från samtalet, och att lägga nya ord i en död människas mun är förbjudet.",
+	],
+	[
+		"vad-ar-singulariteten",
+		"En tänkt punkt då maskinerna växer förbi människan, och för en muslim rubbar den inte tron.",
+	],
+	[
+		"vad-ar-vi-skyldiga-dem-som-inte-ar-fodda",
+		"De levande får inte ta allt. Därför delade kalifen ʿUmar aldrig ut Iraks åkrar till sina soldater.",
+	],
+	[
+		"har-man-ratt-till-privatliv",
+		"Ja. Koranen förbjuder människor att spionera på varandra, och den som gör det gör fel också när misstanken stämmer.",
+	],
+	[
+		"ar-man-ansvarig-for-sina-tankar",
+		"Nej, inte för tankar som kommer av sig själva, bara för dem man håller fast vid, uttalar eller handlar efter.",
+	],
+	[
+		"hur-vet-man-om-en-nyhet-ar-sann",
+		"Man frågar vem som såg det, hur berättaren kan veta det och om han brukar tala sanning.",
+	],
+	[
+		"varfor-ar-det-svart-att-lagga-ifran-sig-mobilen",
+		"Apparna är byggda för att hålla kvar den som tittar, och det man gör ofta blir en vana.",
+	],
+	[
+		"kan-man-be-fem-ganger-om-dagen-och-anda-forlora-allt",
+		"Ja, den som har gjort andra illa kan få betala med sina goda gärningar på domedagen.",
+	],
+	[
+		"tror-muslimer-pa-evolutionen",
+		"Muslimer avvisar att människan har utvecklats ur djur, men om djurens ursprung är de lärda oense.",
+	],
+	[
+		"vem-bar-skulden-nar-en-sjalvkorande-bil-krockar",
+		"Människor svarar för skadan, aldrig maskinen, och de gamla reglerna om skenande hästar har börjat prövas på bilar.",
+	],
+	[
+		"far-en-maskin-avgora-vem-som-ska-do",
+		"Nej, ett beslut om någons liv kräver en människa som har förvissat sig och som får svara för det.",
+	],
+	[
+		"ar-bitcoin-haram",
+		"De lärda är oense: Egyptens fatwaämbete säger nej, Malaysias shariaråd säger ja på vissa villkor.",
+	],
+	[
+		"kan-ett-dna-test-avgora-vem-som-ar-pappa",
+		"Testet kan visa vem som är biologisk pappa, men inte ta ifrån barnet pappan i äktenskapet.",
+	],
+	[
+		"kan-man-aga-vatten",
+		"Vattnet i kannan men inte i floden, och den som har en brunn måste låta den törstige dricka.",
+	],
+	[
+		"har-djur-rattigheter",
+		"Ja, till mat, vila och skydd, och på domedagen ska också de få sin rätt.",
+	],
+	[
+		"far-man-offra-en-for-att-radda-flera",
+		"Nej, svarade al-Ghazālī och flera andra: en oskyldig får inte dödas för att andra ska leva, hur många de än är.",
+	],
+	[
+		"far-en-anka-bli-gravid-med-frysta-embryon",
+		"Nej, enligt de flesta fatwor, för äktenskapet upphör när mannen dör. Några lärda tillåter det under väntetiden.",
+	],
 ]);
+
+/** The question alone: what a title adds after its question mark is for the search engines. */
+export function frageTitel(title: string): string {
+	return title.replace(/\?\s.*$/, "?");
+}
 
 /** An answer's one line on the index: its own short answer, else the description's first
  *  sentence (a max of 0 keeps exactly one; with a second the list grew 41 %). */

@@ -163,7 +163,7 @@ Keep the text column at its current comfortable measure. Essays, answers and dee
 
 ### Reference and Practical Pages
 
-Frågor och svar opens on search and the theme row (sticky, in sentence case), then **Vanliga frågor**: three much-read questions as picture cards. Each theme has its title, its framing line and one lead question with a large photograph and its answer, then the rest on thirds, each with one sentence that answers it. Three fördjupningar close the page. No photograph stands there twice (`lib/svar.test.ts`), and none is made for it: they are the fördjupningar's own and two essays' (`SVAR_BILD`, `lib/svar.ts`).
+Frågor och svar opens on **the questions a reader does not expect** (`SVAR_OPPNING`, `FrageOppning.astro`): one with a large photograph and its headline above it, two or three in words alone beside it, three on cards. Then five themes, each in a layout of its own (`FrageTema.astro`: a lead with text beside it, a wide picture, two halves, the mirrored lead), a shelf of fördjupningar, and last **Alla frågor**, the register: every theme and reference category as a fold, one line each, with the searched-for basics (griskött, hijab, bön) inside. Search stands beside the title and opens the folds that match. No question or photograph stands twice above the register, a theme's text row is shown only when it fills its three columns, and what a title adds after its question mark is for the search engines and left off here. Every address, internal link and structured-data entry of the reference answers is unchanged.
 
 An answer whose question has a photograph opens on the same one. Every answer ends in **Läs vidare**: three picture cards on the canvas, after the sources, essays chosen by hand (`essays` in `data/svar/`) and then fördjupningar (`lib/las-vidare.ts`). A row is three or nothing, and a test holds every answer to three. The palette (⌘K) is the search. Keep query URLs and filtering behavior.
 
@@ -415,6 +415,20 @@ The player under a quoted verse was right in form and wrong in three of the thin
 - **While it plays**, the roundels dim with the words, and the light follows the sound frame by frame instead of four times a second.
 - **The label** on the answer pages names the reciter; the quotation above has just given the reference. Paper gets the verse without its controls.
 - **Which verses.** The page and `pnpm sync-verses` now find them with one function, so a range in a footnote and »Koranen 7:187« without the sura's name get their player too: 295 → 441. The build warns about a quoted verse with no recitation.
+
+## The questions one did not know Muslims asked (2026-12-26)
+
+The brief: Muslims often present themselves as victims or as types. /svar/ opened on pork and hijab; it should open on questions that lead forward, and leave a visitor thinking »I did not know Muslims were thinking about this«.
+
+- **Exposure, not removal.** The old answers bring nearly all search traffic and lose nothing: same addresses, same links from articles, same place in the structured data, in the page's HTML inside folds. What changed is what the page chooses to say first.
+- **New texts carry it**, not a new frame around old ones: 28 answers and five fördjupningar, each built on a scene from the sources that a secular reader can retell (a palm trunk that cried, a kicked hoof and a self-driving car, water sold by the half hour), and each open about where the scholars differ or have not answered.
+- **Codex as the opposing editor.** It read every text blind and judged the page from screenshots. Its best objections were about honesty: the answer to suffering had dodged Ivan Karamazov's point, and two pages claimed that Islam had known it already. Its rewrites of single sentences were mostly flatter than the originals and were taken sparingly. Its proposal to drop the most-searched links over the register was taken; its wish for a warehouse of robots instead of the reindeer was not.
+- **Pictures: one idea in a situation that could have been photographed.** A nurse listens for a heart in a practice dummy; a camel in the headlights of a driverless car; a boy the only one awake on a night train. Rejected: a glassblower for the soul (read as God's breath), a man under a car (read as a body), a rubbish tip for bitcoin.
+- **Explanatory plates** where a drawing explains what a sentence cannot: the four directions of prayer in orbit, two ways to read »seven earths«, the chain with two links missing, inherited and uninherited gene changes, a shared channel. A plate of three fossil limbs was dropped because the bones were wrong.
+
+- **The front page names the questions** (`FragorHome.astro`): first in chapter 1, one question with its photograph across two thirds and three in words beside it. It had no way into /svar/ but a line under »Vad är islam?«. The first draft led with the soul of an AI and stood directly under an essay on a robot; with AI-barometern and a fördjupning further down, the page spoke of one thing. It leads with prayer in space. The answers are cut to their first sentences, so that the photograph stays near the lead's own size. In Fördjupning, marriage and hijab gave way to the climate and money.
+
+Compare Search Console for the reference answers and the new ones about 2027-01-26.
 
 ## Summary of Constraints
 

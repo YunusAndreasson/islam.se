@@ -5,6 +5,7 @@ import BookPod from "../components/BookPod.astro";
 import FaktaBand from "../components/FaktaBand.astro";
 import FeatureEssay from "../components/FeatureEssay.astro";
 import FordjupningHome from "../components/FordjupningHome.astro";
+import FragorHome from "../components/FragorHome.astro";
 import FrontInks from "../components/FrontInks.astro";
 import Kicker from "../components/Kicker.astro";
 import PoddAppHome from "../components/PoddAppHome.astro";
@@ -95,7 +96,7 @@ const heroPreload = feature?.heroImage
 		    chapters on paper, each followed by a tinted room, and a close:
 
 		      the opening   the lead and the latest essays, the day's news as one bar
-		      chapter 1     one essäserie as a package, two essays from the archive
+		      chapter 1     the questions, one essäserie as a package, two essays from the archive
 		      room          AI-barometern: what was measured
 		      chapter 2     what Islam is, then the same territory taken all the way down
 		      room          the day and the year as two lines, and the mosques' map
@@ -113,7 +114,8 @@ const heroPreload = feature?.heroImage
 
 		<Nyheter />
 
-		{/* CHAPTER 1. The essays two more ways, and neither behind a tab: one essäserie as
+		{/* CHAPTER 1. The questions first (2026-12-26): one with its photograph, three in
+		    words, and the way to the rest. Then the essays two more ways, and neither behind a tab: one essäserie as
 		    a package (its photograph, its framing, its first parts in reading order), then
 		    two essays from the archive in halves. Until 2026-12-18 both were tabbed shelves
 		    of three picture cards, the same shape twice; browsing by ämne and by essäserie
@@ -121,6 +123,7 @@ const heroPreload = feature?.heroImage
 		    has since 2026-10-10. The series is picked by hand: »most parts« or »newest
 		    part« can never be trusted to surface the one on something happening now. */}
 		<div class="home-chapter">
+			<FragorHome />
 			<SeriePaket id={SERIE} />
 			<UrArkivet exclude={used} />
 		</div>

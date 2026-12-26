@@ -1,0 +1,190 @@
+---
+// A THEME OF /svar/: its name, one line of framing, a question that leads and three or four
+// with cards, then the rest in words. Four layouts, because five sections built alike read
+// as a catalogue: after two of them a reader knows what the rest will look like.
+//
+//   ledare     the photograph in two thirds, the words beside it, three cards
+//   spegel     the same with the photograph on the right
+//   bredbild   the photograph across the whole canvas, the words under it, three cards
+//   halvor     two large cards abreast, three under them
+import type { ImageMetadata } from "astro";
+import { type Article, inlineMarkdown } from "../lib/articles";
+import CardList from "./CardList.astro";
+import EssayImage from "./EssayImage.astro";
+import HomeHead from "./HomeHead.astro";
+import LeadPackage from "./LeadPackage.astro";
+import TextRowList from "./TextRowList.astro";
+
+interface Kort {
+	href: string;
+	title: string;
+	description: string;
+	image: { src?: ImageMetadata; article?: Article; alt?: string } | null;
+}
+
+interface Props {
+	slug: string;
+	name: string;
+	intro: string;
+	form: "ledare" | "halvor" | "bredbild" | "spegel";
+	lead: Kort & { text: string; bild: ImageMetadata; alt: string };
+	cards: readonly Kort[];
+	rows: readonly { href: string; title: string; description: string }[];
+	cardSizes: string;
+}
+
+const { slug, name, intro, form, lead, cards, rows, cardSizes } = Astro.props;
+const halves = form === "halvor" ? [lead, ...cards.slice(0, 1)] : [];
+const row = form === "halvor" ? cards.slice(1) : cards;
+---
+
+<section
+	class:list={["frage-tema", `frage-tema--${form}`, "page-section", "section-nav-target"]}
+	id={slug}
+	aria-labelledby={`tema-${slug}`}
+>
+	<HomeHead label={name} id={`tema-${slug}`} rank="title" />
+	<p class="home-tab-framing">{intro}</p>
+
+	{(form === "ledare" || form === "spegel") && (
+		<LeadPackage
+			item={{ href: lead.href, title: lead.title, text: lead.text, image: lead.bild, alt: lead.alt }}
+			mirrored={form === "spegel"}
+		/>
+	)}
+
+	{form === "bredbild" && (
+		<a class="bredbild" href={lead.href} data-page-ahead>
+			<span class="bredbild-media lead-package-media media-frame">
+				<EssayImage
+					src={lead.bild}
+					alt={lead.alt}
+					widths={[640, 960, 1280, 1536]}
+					sizes="(width >= 79rem) 76rem, 100vw"
+				/>
+			</span>
+			<h3 class="bredbild-title">{lead.title}</h3>
+			<p class="bredbild-text" set:html={inlineMarkdown(lead.text)} />
+		</a>
+	)}
+
+	{halves.length > 0 && (
+		<div class="halvor">
+			<CardList
+				items={halves}
+				headingLevel={3}
+				compact
+				sizes="(width >= 79rem) 36.5rem, (width >= 40rem) 46vw, 100vw"
+			/>
+		</div>
+	)}
+
+	<div class="svar-kort frage-rad">
+		<CardList items={row} headingLevel={3} compact sizes={cardSizes} />
+	</div>
+
+	{rows.length > 0 && <TextRowList class="svar-list" variant="question" items={rows} />}
+</section>
+
+<style>
+	.frage-rad {
+		margin-block-start: var(--space-unit);
+	}
+
+	@media (width >= 60rem) {
+		.frage-rad {
+			margin-block-start: var(--space-group);
+			padding-block-start: var(--space-group);
+			border-block-start: var(--border-row);
+		}
+	}
+
+	.bredbild {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+
+		&:hover .bredbild-title {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: var(--underline-offset-title);
+		}
+	}
+
+	.bredbild-media {
+		display: block;
+		margin-block-end: var(--space-half);
+	}
+
+	.bredbild-media :global(img) {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+
+	.bredbild-title {
+		margin: 0;
+		font-family: var(--font-headline);
+		font-size: var(--step-4);
+		font-weight: var(--weight-display);
+		line-height: 1.08;
+		letter-spacing: -0.012em;
+		color: var(--color-text);
+		text-wrap: balance;
+	}
+
+	.bredbild-text {
+		margin: var(--space-half) 0 0;
+		font-size: var(--step-0);
+		line-height: 1.5;
+		color: var(--text-body);
+		text-wrap: pretty;
+	}
+
+	@media (width >= 48rem) {
+		.bredbild-media :global(img) {
+			aspect-ratio: 5 / 2;
+		}
+	}
+
+	/* The title in one third, the answer in two: the words use the width the picture took. */
+	@media (width >= 64rem) {
+		.bredbild {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+		}
+
+		.bredbild-media {
+			grid-column: 1 / -1;
+		}
+
+		.bredbild-text {
+			grid-column: 2 / 4;
+			max-inline-size: 42rem;
+			margin-block-start: 0.2rem;
+		}
+	}
+
+	.halvor :global(.card-list) {
+		margin: 0;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.halvor :global(.card-list-title) {
+		font-size: var(--step-2);
+		line-height: 1.18;
+	}
+
+	.halvor :global(.card-list-framing) {
+		font-size: var(--step--1);
+		text-wrap: pretty;
+	}
+
+	@media (width >= 40rem) {
+		.halvor :global(.card-list) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

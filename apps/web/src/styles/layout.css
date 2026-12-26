@@ -804,6 +804,11 @@
 	/* Re-measured 2026-12-18, when the two tabbed shelves became the series package and
 	   the archive pair, the pillars one line of gloss to a term, and a phone's barometer
 	   one finding. */
+	/* The questions and the redrawn barometer measured 2026-12-26. */
+	.fragor-home {
+		/* The words in a third, the photograph across two. */
+		--civ-h: 588px;
+	}
 	.serie-paket {
 		/* The photograph and the words in halves. */
 		--civ-h: 475px;
@@ -813,8 +818,8 @@
 		--civ-h: 596px;
 	}
 	.barometer-rail {
-		/* A room. Three findings behind tabs, one table shown, and the dot's key. */
-		--civ-h: 432px;
+		/* A room. Three findings behind tabs, one shown. */
+		--civ-h: 611px;
 	}
 	.fakta-band {
 		/* Three columns, on paper. */
@@ -836,8 +841,11 @@
 		.ur-arkivet {
 			--civ-h: 508px;
 		}
+		.fragor-home {
+			--civ-h: 995px;
+		}
 		.barometer-rail {
-			--civ-h: 614px;
+			--civ-h: 727px;
 		}
 		.fakta-band {
 			--civ-h: 948px;
@@ -860,8 +868,11 @@
 		.tankare-home {
 			--civ-h: 654px;
 		}
+		.fragor-home {
+			--civ-h: 813px;
+		}
 		.barometer-rail {
-			--civ-h: 701px;
+			--civ-h: 743px;
 		}
 		.fakta-band {
 			--civ-h: 871px;

@@ -7,9 +7,9 @@ import {
 	SVAR_BILD,
 	SVAR_CATEGORIES,
 	SVAR_FORDJUPNINGAR,
+	SVAR_OPPNING,
 	svarIngress,
 	svarSeoMetadata,
-	VANLIGA_FRAGOR,
 } from "./svar";
 
 const ANSWERS = readdirSync(new URL("../../../../data/svar/", import.meta.url))
@@ -40,17 +40,25 @@ describe("svar sections", () => {
 });
 
 describe("the question index", () => {
-	const leads = SVAR_CATEGORIES.map((c) => c.lead);
+	const themes = SVAR_CATEGORIES.filter((c) => c.form);
+	const leads = themes.map((c) => c.lead);
+	const opening = [SVAR_OPPNING.lead, ...SVAR_OPPNING.ord, ...SVAR_OPPNING.cards];
 	const manuscript = (id: string) =>
 		readFileSync(new URL(`../../../../data/svar/${id}.md`, import.meta.url), "utf8");
 	const body = (id: string) => manuscript(id).split(/^---$/m).slice(2).join("---");
 
-	it("opens every theme on one of its own questions", () => {
-		for (const { slug, lead, ids } of SVAR_CATEGORIES) expect(ids, slug).toContain(lead);
+	it("sets only a theme's own questions in its pictures", () => {
+		for (const { slug, lead, cards, ids } of themes) {
+			for (const id of [lead, ...(cards ?? [])]) expect(ids, slug).toContain(id);
+		}
 	});
 
 	it("shows no photograph twice", () => {
-		const shown = [...VANLIGA_FRAGOR, ...leads].map((id) => {
+		const shown = [
+			SVAR_OPPNING.lead,
+			...SVAR_OPPNING.cards,
+			...themes.flatMap((c) => [c.lead, ...(c.cards ?? [])]),
+		].map((id) => {
 			const bild = SVAR_BILD.get(id ?? "");
 			expect(bild, `${id} stands with a photograph on /svar/ and has none`).toBeDefined();
 			return JSON.stringify(bild);
@@ -59,8 +67,14 @@ describe("the question index", () => {
 		expect(new Set(shown).size).toBe(shown.length);
 	});
 
+	it("opens on questions it has, and links the most searched", () => {
+		for (const id of opening) {
+			expect(ANSWERS, id).toContain(id);
+		}
+	});
+
 	it("sets a lead question over its answer, in plain prose", () => {
-		for (const id of leads) {
+		for (const id of [SVAR_OPPNING.lead, ...SVAR_OPPNING.ord, ...leads]) {
 			const answer = svarIngress(body(id ?? ""));
 			expect(answer.length, id).toBeGreaterThan(120);
 			expect(answer.length, id).toBeLessThan(420);
