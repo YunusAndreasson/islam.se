@@ -39,18 +39,19 @@ export async function acceptedGpsForResume(): Promise<LatLng | null> {
   try {
     const raw = await storage.getItem(DRAFT);
     if (!raw) return await readCachedFix();
-    const place = JSON.parse(JSON.parse(raw).place);
+    const place = JSON.parse((JSON.parse(raw) as { place: string }).place);
     return place.mode === 'gps' && isValidLatLng(place) ? { latitude: place.latitude, longitude: place.longitude } : null;
   } catch { return null; }
 }
 
+type PlaceKey = Partial<Record<'optOutId' | 'method' | 'mode' | 'place', unknown>>;
 function samePlace(saved: string, current: string) {
   try {
-    const a = JSON.parse(saved);
-    const b = JSON.parse(current);
+    const a = JSON.parse(saved) as PlaceKey;
+    const b = JSON.parse(current) as PlaceKey;
     return a.optOutId === b.optOutId && a.method === b.method && a.mode === b.mode &&
       (a.mode === 'gps' && isValidLatLng(b) && withinGpsHandoff(a, b) ||
-       a.mode === 'manual' && a.place && JSON.stringify(a.place) === JSON.stringify(b.place));
+       a.mode === 'manual' && !!a.place && JSON.stringify(a.place) === JSON.stringify(b.place));
   } catch { return saved === current; } // Older drafts use a plain place key.
 }
 
@@ -73,7 +74,7 @@ async function matchingDraft(input: string | PrayerSettings) {
   // second GPS cache read when there is no place to compare.
   const place = typeof input === 'string' ? input : await persistedReminderPlace(input);
   const draft = JSON.parse(raw);
-  if (!samePlace(draft.place, place)) return null;
+  if (!samePlace(draft.place as string, place)) return null;
   // Older saved preferences have only the separate deliberate-disable marker.
   if (!draft.afterDisable && await wereRemindersDisabled()) return null;
   const age = Date.now() - draft.savedAt;

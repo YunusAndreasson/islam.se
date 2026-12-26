@@ -10,7 +10,7 @@ export interface PendingFirstOpen {
   development: boolean;
 }
 
-interface SavedAssignment {
+export interface SavedAssignment {
   install_kind?: unknown;
   pendingFirstOpen?: unknown;
   setupStartedAt?: unknown;
@@ -41,7 +41,7 @@ export function onSetupAssignment(observe: () => void) {
 
 let upload: Promise<void> | undefined;
 async function send(saved?: PendingFirstOpen) {
-  const pending = saved ?? pendingFirstOpen(JSON.parse(await storage.getItem(FIRST_OPEN_KEY) ?? 'null'));
+  const pending = saved ?? pendingFirstOpen(JSON.parse(await storage.getItem(FIRST_OPEN_KEY) ?? 'null') as SavedAssignment | null);
   if (!pending) return;
   const accepted = await enqueueSetupEvent([ANALYTICS_EVENTS.FIRST_OPEN, {
     install_kind: 'new', flow_version: 'map_2', development: pending.development,

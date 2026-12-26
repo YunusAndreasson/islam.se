@@ -6,8 +6,19 @@ const globals = require('globals');
 const HERMES_V1_MISSING =
   'Missing from the Hermes v1 VM RN 0.88 ships — typechecks and passes jest, crashes on device;';
 
+// eslint-config-expo reports about thirty bug rules (unreachable code, `==`, unused
+// variables) as warnings, and `expo lint` passes with warnings. Here they fail the gate.
+const asError = (setting) => {
+  const [level, ...options] = Array.isArray(setting) ? setting : [setting];
+  return level === 'warn' || level === 1 ? ['error', ...options] : setting;
+};
+const strictExpoConfig = expoConfig.map((config) => config.rules
+  ? { ...config, rules: Object.fromEntries(Object.entries(config.rules).map(([name, setting]) => [name, asError(setting)])) }
+  : config);
+
 module.exports = defineConfig([
-  expoConfig,
+  strictExpoConfig,
+  { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   {
     ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*', 'expo-env.d.ts'],
   },
@@ -15,6 +26,50 @@ module.exports = defineConfig([
   // file through context.getFilename(), which ESLint 10 removed: every react/* rule then
   // crashes the run. Reading the installed React here is the same answer without that call.
   { settings: { react: { version: require('react/package.json').version } } },
+
+  // ESLint's own recommended bug rules. eslint-config-expo leaves these out.
+  {
+    rules: {
+      'for-direction': 'error',
+      'no-async-promise-executor': 'error',
+      'no-case-declarations': 'error',
+      'no-compare-neg-zero': 'error',
+      'no-cond-assign': 'error',
+      'no-constant-condition': 'error',
+      'no-control-regex': 'error',
+      'no-debugger': 'error',
+      'no-dupe-else-if': 'error',
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      'no-ex-assign': 'error',
+      'no-extra-boolean-cast': 'error',
+      'no-fallthrough': 'error',
+      'no-global-assign': 'error',
+      'no-invalid-regexp': 'error',
+      // The Swedish copy holds real no-break spaces, so text is exempt; code is not.
+      'no-irregular-whitespace': ['error', { skipStrings: true, skipTemplates: true, skipRegExps: true, skipJSXText: true, skipComments: true }],
+      'no-loss-of-precision': 'error',
+      'no-misleading-character-class': 'error',
+      'no-prototype-builtins': 'error',
+      'no-self-assign': 'error',
+      'no-shadow-restricted-names': 'error',
+      'no-sparse-arrays': 'error',
+      'no-unassigned-vars': 'error',
+      'no-unsafe-finally': 'error',
+      'no-unsafe-optional-chaining': 'error',
+      'no-useless-backreference': 'error',
+      'no-useless-catch': 'error',
+      'no-useless-escape': 'error',
+      // A rethrown error keeps its cause, so Sentry shows where it began.
+      'preserve-caught-error': 'error',
+      'require-yield': 'error',
+      // Not 'import/no-cycle': it found nothing (2026-12-26) and took more than half of the
+      // whole lint run.
+      'import/no-mutable-exports': 'error',
+    },
+  },
+
+  // The config plugins are Node scripts; a `useAccent` there is not a React hook.
+  { files: ['plugins/**'], rules: { 'react-hooks/rules-of-hooks': 'off' } },
 
   // CommonJS config/setup files run in Node — give them `__dirname`, `module`,
   // `require`, `process`, etc. so they don't trip `no-undef`.
@@ -61,7 +116,7 @@ module.exports = defineConfig([
   // The expo config already wires up the @typescript-eslint plugin and parser;
   // we only add the project service + the rules that read type information.
   {
-    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    files: ['index.ts', 'src/**/*.ts', 'src/**/*.tsx'],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -126,6 +181,26 @@ module.exports = defineConfig([
       // narrowing usually means a type moved and nobody noticed.
       '@typescript-eslint/no-redundant-type-constituents': 'error',
       '@typescript-eslint/no-duplicate-type-constituents': 'error',
+      // Spreading a string, Map or function where an object was meant, `for…in` over an
+      // array, and calling something its package marks @deprecated.
+      '@typescript-eslint/no-misused-spread': 'error',
+      '@typescript-eslint/no-for-in-array': 'error',
+      '@typescript-eslint/no-deprecated': 'error',
+      '@typescript-eslint/no-unsafe-unary-minus': 'error',
+      // A useMemo whose callback returns nothing, and state copied from props in an effect.
+      'react-hooks/void-use-memo': 'error',
+      'react-hooks/no-deriving-state-in-effects': 'error',
+      // More core rules eslint-config-expo leaves out. Each catches code that runs and gives a
+      // wrong answer: a comparison that is always the same, a `.map` callback that forgets
+      // to return, a loop that can only run once, a value written and never read.
+      'array-callback-return': 'error',
+      'no-self-compare': 'error',
+      'no-constant-binary-expression': 'error',
+      'no-unreachable-loop': 'error',
+      'no-template-curly-in-string': 'error',
+      'no-constructor-return': 'error',
+      'no-unused-private-class-members': 'error',
+      'no-useless-assignment': 'error',
       // Off for TypeScript, as typescript-eslint advises: tsc already fails on a member a
       // namespace import does not have, and this rule re-derives the same answer from the
       // package's compiled JS — badly. Expo SDK 58 compiles enums to
@@ -149,6 +224,21 @@ module.exports = defineConfig([
       // `||` is load-bearing: with noUncheckedIndexedAccess an unknown error code reads
       // as undefined AND an empty message should fall back to the generic text. `??`
       // would let an empty string through as if it were a message.
+    },
+  },
+
+  // `any` must not travel. JSON.parse and untyped native events return it, and a function
+  // that receives it is no longer checked. Give the value a type where it is read. App
+  // source only: the tests' mocks are full of `any` that never ships.
+  {
+    files: ['index.ts', 'src/**/*.ts', 'src/**/*.tsx'],
+    ignores: ['**/*.test.ts', '**/*.test.tsx', 'src/__tests__/**', 'src/test-utils/**'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-unsafe-argument': 'error',
+      '@typescript-eslint/no-unsafe-call': 'error',
+      '@typescript-eslint/no-unsafe-return': 'error',
+      'no-promise-executor-return': 'error',
     },
   },
 

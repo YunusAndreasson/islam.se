@@ -29,7 +29,7 @@ import {
   type SuperProperties,
 } from './index';
 import { appLaunch, type LaunchKind } from './lifecycle';
-import { FIRST_OPEN_KEY, pendingFirstOpen, publishSetupAssignment, retryFirstOpen, type PendingFirstOpen } from './first-open';
+import { FIRST_OPEN_KEY, pendingFirstOpen, publishSetupAssignment, retryFirstOpen, type PendingFirstOpen, type SavedAssignment } from './first-open';
 import { isoDay, superPropertiesFor, usesAdhan } from './properties';
 
 export { FIRST_OPEN_KEY } from './first-open';
@@ -95,7 +95,7 @@ async function claimFirstOpen(status: IntroStatus, openedAt: number): Promise<Fi
   try {
     const raw = await storage.getItem(FIRST_OPEN_KEY);
     if (raw) {
-      const saved = JSON.parse(raw);
+      const saved = JSON.parse(raw) as SavedAssignment | null;
       const kind = saved?.install_kind;
       const pending = pendingFirstOpen(saved);
       return { fresh: false, assigned: kind === 'new' && Number.isFinite(saved?.setupStartedAt), kind: kind === 'new' || kind === 'existing' ? kind : undefined, pending };

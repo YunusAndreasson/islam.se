@@ -10,7 +10,7 @@ export function placeForLabels(hits: readonly Feature[], touch: LonLat): Swedish
   let best: SwedishPlace | undefined;
   let bestDistance = Infinity;
   for (const { properties, geometry } of hits) {
-    if (!properties || !['city', 'town', 'village'].includes(properties.class) || geometry?.type !== 'Point') continue;
+    if (!properties || !['city', 'town', 'village'].includes(properties.class as string) || geometry?.type !== 'Point') continue;
     const [lon, lat] = geometry.coordinates;
     if (lon == null || lat == null || !isValidLatLng({ latitude: lat, longitude: lon })) continue;
     // Keep the spelling and language priority of SV_LABEL, including å, ä and ö.
