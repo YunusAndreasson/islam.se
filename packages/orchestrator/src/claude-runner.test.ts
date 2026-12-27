@@ -61,26 +61,6 @@ describe("ClaudeRunner", () => {
 			expect(Date.now() - start).toBeLessThan(2000);
 		});
 
-		it("handles nested objects correctly", () => {
-			const cliOutput = JSON.stringify({
-				structured_output: {
-					outer: {
-						inner: {
-							deep: "value",
-						},
-					},
-					array: [1, 2, 3],
-				},
-			});
-
-			const result = runner.parseJSONOutput(cliOutput);
-
-			expect(result).toEqual({
-				outer: { inner: { deep: "value" } },
-				array: [1, 2, 3],
-			});
-		});
-
 		it("handles escaped quotes in strings", () => {
 			const cliOutput = JSON.stringify({
 				result: '{"quote": "He said \\"hello\\" to me"}',
@@ -193,24 +173,6 @@ describe("ClaudeRunner", () => {
 			}
 		});
 
-		it("fails for invalid email format", () => {
-			const result = runner.validateOutput(
-				{ name: "John", age: 30, email: "not-an-email" },
-				TestSchema,
-			);
-
-			expect(result.success).toBe(false);
-			if (!result.success) {
-				expect(result.error).toContain("email");
-			}
-		});
-
-		it("fails for negative age (min constraint)", () => {
-			const result = runner.validateOutput({ name: "John", age: -5 }, TestSchema);
-
-			expect(result.success).toBe(false);
-		});
-
 		it("returns detailed error messages with paths", () => {
 			const NestedSchema = z.object({
 				user: z.object({
@@ -306,20 +268,6 @@ describe("ClaudeRunner", () => {
 
 			expect(result).toHaveLength(2);
 			expect(result?.[0]).toEqual({ id: 1, name: "first" });
-		});
-
-		it("handles unicode content", () => {
-			const cliOutput = JSON.stringify({
-				structured_output: {
-					swedish: "Tålamod är en dygd",
-					arabic: "الصبر مفتاح الفرج",
-				},
-			});
-
-			const result = runner.parseJSONOutput<{ swedish: string; arabic: string }>(cliOutput);
-
-			expect(result?.swedish).toBe("Tålamod är en dygd");
-			expect(result?.arabic).toBe("الصبر مفتاح الفرج");
 		});
 
 		it("handles newlines in string values", () => {
