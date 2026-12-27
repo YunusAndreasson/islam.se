@@ -1294,14 +1294,12 @@
 
 	@keyframes page-from-end {
 		from {
-			opacity: 0;
 			translate: 1.75rem 0;
 		}
 	}
 
 	@keyframes page-from-start {
 		from {
-			opacity: 0;
 			translate: -1.75rem 0;
 		}
 	}
@@ -1913,25 +1911,8 @@
 		}
 	}
 
-	/* PRESSED. A finger does not hover (plugins/postcss-hover.ts keeps the hover rules from
-	   it), so the press itself has to answer. A link, a card or a row dims while it is held,
-	   and stays dimmed until its page is there (`data-pending`, scripts/page-loader.ts).
-	   A drawing is blended with the page, which a dimmed link would cut it off from. */
-	@media (hover: none) {
-		:where(a[href]:not(:has(.ritning)), button, summary):where(:active, [data-pending]) {
-			opacity: 0.55;
-		}
-
-		/* A row in the menu or a search is as wide as the screen: it lights, as a chosen row
-		   does, and its words stay readable while the page is fetched. */
-		:is(.palette-dest, .palette-row):is(:active, [data-pending]) {
-			opacity: 1;
-		}
-	}
-
-	/* A control with a shape of its own gives way instead, on every device. The scale snaps
-	   (no transition) like a native pressed state. (.resume-pill excluded — it owns a
-	   translateX transform.) */
+	/* Keep cards and links opaque through the press and page load. Shaped controls
+	   give way on press with an immediate change of scale. */
 	.search-trigger:active,
 	.palette-chip:active,
 	.pill:active,
