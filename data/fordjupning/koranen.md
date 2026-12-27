@@ -71,7 +71,7 @@ sources:
   - name: "Förvaltningsrätten i Stockholm, koranmålen 4 april 2023 (mål 2741-23, 2925-23)"
     url: "https://www.domstol.se/nyheter/2023/04/domar-i-de-s.k.-koranmalen---polisen-har-inte-haft-ratt-att-neka-tillstand-for-allman-sammankomst/"
   - name: "Kammarrätten i Stockholm, dom 12 juni 2023 (mål 2079-23, 2080-23)"
-    url: "https://www.domstol.se/en/nyheter/2023/06/dom-i-de-sa-kallade-koranmalen/"
+    url: "https://www.domstol.se/nyheter/2023/06/dom-i-de-sa-kallade-koranmalen/"
   - name: "SVT Nyheter: domen mot Salwan Najem, 3 februari 2025"
     url: "https://www.svt.se/nyheter/lokalt/stockholm/nu-faller-domen-efter-koranbranningar-i-stockholm"
   - name: "Telge Nytt: HD säger nej till koranbrännaren, 16 januari 2026"

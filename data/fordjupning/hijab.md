@@ -63,7 +63,7 @@ sources:
   - name: "Högsta förvaltningsdomstolen: Förbud mot huvudduk saknar lagstöd (2022-12-08)"
     url: "https://www.domstol.se/hogsta-forvaltningsdomstolen/nyheter/2022/12/forbud-mot-huvudduk-pa-forskolor-och-grundskolor-saknar-lagstod/"
   - name: "HFD 2022 ref. 51, mål 4266-21 (domskäl)"
-    url: "https://lagen.nu/dv/generated/HFD/4266-21.html"
+    url: "https://lagen.nu/dom/hfd/2022:51"
   - name: "Betänkande 2025/26:KU28 (riksdagen avslår motioner om slöjförbud)"
     url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/fri-och-rattigheter-m-m_hd01ku28/"
   - name: "Nyheter24/TT: Pourmokhtari vill förbjuda slöja i skolan (2026-12-14)"

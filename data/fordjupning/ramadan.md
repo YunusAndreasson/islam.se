@@ -47,7 +47,7 @@ sources:
   - name: "Fatwa om bönetiderna och fastan i nordiska länder – Islamiska Förbundet i Sverige"
     url: "https://www.islamiskaforbundet.se/fatwa-om-boenetiderna-och-fastan-i-nordiska-laender/"
   - name: "Större tydlighet om fasta i norr – Ibn Rushd studieförbund"
-    url: "https://www.ibnrushd.se/storre-tydlighet-om-fasta-norr/"
+    url: "https://web.archive.org/web/20260612113732/https://www.ibnrushd.se/storre-tydlighet-om-fasta-norr/"
   - name: "Skola ber om ursäkt efter sms om att ramadan inte var tillåtet – SVT Nyheter"
     url: "https://www.svt.se/nyheter/lokalt/vastmanland/skola-ber-om-ursakt-efter-sms-om-att-ramadan-inte-var-tillatet"
   - name: "Interpellation 2024/25:472 Fasta för barn i skolan under ramadan – Sveriges riksdag"
