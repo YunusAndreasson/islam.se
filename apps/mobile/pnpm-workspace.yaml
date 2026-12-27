@@ -120,6 +120,8 @@ skills:
 # Patched releases for transitive tools and Expo CLI certificate handling.
 overrides:
   'qs@6.15.1': 6.17.1
-  'node-forge@<1.4.3': 1.4.3
-  'glob@>=9 <14.0.2': 14.0.2
-  'minimatch@>=7 <11.0.1': 11.0.1
+  'node-forge@<1.4.4': 1.4.4
+  'glob@>=9 <14.0.6': 14.0.6
+  'minimatch@>=7 <11.0.10': 11.0.10
+  # cmake-js (argent's optional native build) still asks for tar 7, which has no fix.
+  'tar@<8.0.2': 8.0.2
