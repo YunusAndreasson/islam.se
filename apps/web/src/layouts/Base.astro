@@ -8,6 +8,7 @@ import Header from "../components/Header.astro";
 import SearchOverlay from "../components/SearchOverlay.astro";
 import { SMART_APP_BANNER_CONTENT } from "../lib/app";
 import { type FontFace, locate } from "../lib/fonts";
+import { markdownTwinPath } from "../lib/markdown-twin";
 import { articleJsonLd, breadcrumbList, organization, webSite } from "../lib/jsonld";
 import "../styles/tokens.css";
 import "../styles/font-fallbacks.css";
@@ -120,15 +121,8 @@ const fontPreloads = preloadFonts.map((entry) => {
 	return { href, media, low };
 });
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-// Every page's markdown twin, advertised so an agent reading the HTML finds the cheaper
-// copy: essays have a hand-authored /{slug}.md, every other directory page gets
-// /<path>/index.md from scripts/generate-markdown.ts (assert-full-build.mjs checks
-// that each advertised twin exists). 404 and other non-directory pages have none.
-const markdownTwin = articleMeta
-	? `/${articleMeta.slug}.md`
-	: Astro.url.pathname.endsWith("/")
-		? `${Astro.url.pathname}index.md`
-		: undefined;
+// The page's markdown twin, advertised so an agent reading the HTML finds the cheaper copy.
+const markdownTwin = markdownTwinPath(Astro.url.pathname, articleMeta?.slug);
 const ogImageUrl = ogImage
 	? new URL(ogImage, Astro.site).href
 	: new URL("/og-default.png", Astro.site).href;

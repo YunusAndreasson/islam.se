@@ -171,7 +171,7 @@ const scanHtml = (dir) => {
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {
 		const full = join(dir, entry.name);
 		if (entry.isDirectory()) scanHtml(full);
-		else if (entry.name === "index.html") {
+		else if (entry.name.endsWith(".html")) {
 			const html = readFileSync(full, "utf8");
 			const twin = html.match(
 				/<link rel="alternate" type="text\/markdown"[^>]*href="([^"]+)"/,
