@@ -82,12 +82,12 @@ describe("hashIp", () => {
 
 describe("notifyMailer", () => {
 	it("posts the payload as JSON to the service binding", async () => {
-		const fetchMock = vi.fn(async () => ({ ok: true, status: 200 }));
+		const fetchMock = vi.fn(async (_url: string, _init: RequestInit) => new Response());
 		await notifyMailer({ MAILER: { fetch: fetchMock } }, { id: 3, page: "/x/" }, "test");
 
-		const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
-		expect(init.method).toBe("POST");
-		expect(JSON.parse(String(init.body))).toEqual({ id: 3, page: "/x/" });
+		const init = fetchMock.mock.lastCall?.[1];
+		expect(init?.method).toBe("POST");
+		expect(JSON.parse(String(init?.body))).toEqual({ id: 3, page: "/x/" });
 	});
 
 	// THE INVARIANT: the correction is already committed to D1 before this runs. If a mail

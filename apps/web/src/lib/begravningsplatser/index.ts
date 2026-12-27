@@ -41,7 +41,7 @@ export interface BurialGround {
 	readonly source: string;
 }
 
-const BURIAL_GROUNDS = burialGroundsRaw as unknown as readonly BurialGround[];
+const BURIAL_GROUNDS: readonly BurialGround[] = burialGroundsRaw;
 
 export function getBurialGrounds(): readonly BurialGround[] {
 	return BURIAL_GROUNDS;

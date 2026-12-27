@@ -30,7 +30,7 @@ export interface Mosque {
 	readonly postalCode?: string;
 }
 
-const MOSQUES = mosquesRaw as unknown as readonly Mosque[];
+const MOSQUES: readonly Mosque[] = mosquesRaw;
 
 export function getMosques(): readonly Mosque[] {
 	return MOSQUES;

@@ -54,8 +54,7 @@ export const WHOLE_IMAGE_BOX = { width: 500, height: 502 } as const;
 // expect React's ReactNode. Build the tree as plain objects and cast on call.
 type SatoriNode = Parameters<typeof satori>[0];
 
-// biome-ignore lint/suspicious/noExplicitAny: satori's plain-object VDOM
-function el(type: string, style: Record<string, unknown>, children: any): any {
+function el(type: string, style: Record<string, unknown>, children: unknown) {
 	return { type, props: { style, children } };
 }
 

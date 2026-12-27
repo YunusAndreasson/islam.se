@@ -13,7 +13,8 @@ import index from "../../../data/ai-barometern/index.json";
 const RUNS = join(process.cwd(), "src/data/ai-barometern/runs");
 
 export function getStaticPaths() {
-	return (index as unknown as { runs: string[] }).runs.map((run) => ({ params: { run } }));
+	const runs: string[] = index.runs;
+	return runs.map((run) => ({ params: { run } }));
 }
 
 export const GET: APIRoute = ({ params }) => {
