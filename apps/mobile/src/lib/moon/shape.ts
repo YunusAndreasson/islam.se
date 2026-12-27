@@ -70,7 +70,7 @@ export function skyReach(altitudeDeg: number): number {
 
 /** How far in from the rim a day's number starts on the month ring: the slot's own margin,
  *  the bed of the tallest notch and the gap under it (styles in components/moon/MoonDial). */
-export const RING_LABEL_INSET = 32;
+const RING_LABEL_INSET = 32;
 /** The numbers' font size, and the least air between one digit and the next. */
 const RING_LABEL_SIZE = 13;
 const RING_LABEL_GAP = 2;

@@ -28,10 +28,10 @@ const fields = [
 // Temperature, both winds and the sky byte change little from one hour to the
 // next, so the hourly difference compresses better than the value (see `delta`).
 // Measured on a December run: 776 kB of Brotli without, 645 kB with.
-export const DELTA = [0, 3, 4, 6];
+const DELTA = [0, 3, 4, 6];
 
 // Include neighbouring cells across the border so coastal forecasts can use the nearest cell.
-export function covered([x, y]) {
+function covered([x, y]) {
 	if (x < 10 || x > 25 || y < 55 || y > 70) return false;
 	const scale = Math.cos((y * Math.PI) / 180);
 	return SWEDEN_OUTLINE.some((ring) => {

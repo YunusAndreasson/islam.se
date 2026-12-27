@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { terminate } from "./claude-runner.js";
 import { loadOutput, saveOutput } from "./utils.js";
 
-export type CodexEffort = "low" | "medium" | "high" | "xhigh" | "max";
+type CodexEffort = "low" | "medium" | "high" | "xhigh" | "max";
 export interface CodexOptions {
 	enabled?: boolean;
 	required?: boolean;

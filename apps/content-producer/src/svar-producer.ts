@@ -110,7 +110,7 @@ function orderFrontmatter(meta: Record<string, unknown>): Record<string, unknown
 }
 
 /** Split a manuscript into its parsed frontmatter and its body. */
-export function splitManuscript(text: string): { meta: Record<string, unknown>; body: string } {
+function splitManuscript(text: string): { meta: Record<string, unknown>; body: string } {
 	const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
 	if (!match) throw new Error("manuscript has no frontmatter");
 	return { meta: yamlParse(match[1] ?? ""), body: (match[2] ?? "").trim() };

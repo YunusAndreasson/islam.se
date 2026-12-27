@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 export type Collection = "svar" | "fordjupning";
 
 /** One reason the house check stops a page. */
-export interface HouseStop {
+interface HouseStop {
 	rule: string;
 	line: number;
 	excerpt: string;
@@ -19,7 +19,7 @@ export interface PlacedPage {
 }
 
 /** The errors `pnpm lint:house` would raise on this file. Throws if the check cannot run. */
-export function houseStops(repoRoot: string, filePath: string): HouseStop[] {
+function houseStops(repoRoot: string, filePath: string): HouseStop[] {
 	const script = join(repoRoot, "scripts", "check-house-style.py");
 	const run = spawnSync("python3", [script, "--json", "--severity", "error", filePath], {
 		encoding: "utf-8",

@@ -17,7 +17,7 @@ import { sleep } from "./json-utils.js";
  * 5.5's default, written out so that a change of default does not silently change how
  * the quotes are chosen.
  */
-export const EXTRACTION_REQUEST = {
+const EXTRACTION_REQUEST = {
 	max_tokens: 16_000,
 	output_config: { effort: "medium" },
 } as const satisfies Pick<
