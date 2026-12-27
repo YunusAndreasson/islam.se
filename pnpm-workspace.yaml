@@ -34,3 +34,9 @@ overrides:
   # Only Jimp's image plugins still request Zod 3. Their terminal-image decoding and
   # resize schemas also work on the patched Zod used by the rest of the workspace.
   'zod@3.25.76': 4.6.7
+  # domutils below 4.1.0 is vulnerable and 3.x has no fix. css-select 7 is the
+  # release that takes domutils 4 (and the patched css-what 8); node-html-parser
+  # and svgo still ask for older ones. Drop both once their ranges reach it.
+  'css-select@<7': 7.0.0
+  'domutils@<4.1.0': 4.1.0
+  'css-what@<8.1.0': 8.1.0
