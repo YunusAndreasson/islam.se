@@ -190,6 +190,10 @@
     "1.3.44": {
       "ios": "b728f047bc74490ee834fbc23bd69c5f39672e8d",
       "android": "5afcd770530ec4994eab94dc5cbbe9484f8103ee"
+    },
+    "1.3.45": {
+      "ios": "6b3d91b1c1f88326b797f19b292c6aa196cb35e8",
+      "android": "d37c0cebc6d0e3a874bbb43bbb93424346965ced"
     }
   }
 }
