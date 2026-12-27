@@ -136,9 +136,7 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
   return (
     <>
       {!once && <SettingsHeader title="Fajr-larm" />}
-      {/* No view around it: the one-time sheet takes its height from this scroll view. */}
-      <ScrollView style={{ backgroundColor: c.bg }} alwaysBounceVertical={!once}
-        contentContainerStyle={[styles.content, once && styles.fitted]}>
+      <ScrollView style={{ backgroundColor: c.bg }} contentContainerStyle={[styles.content, once && styles.sheet]}>
         <View style={once && styles.sheetHeading}>
           {once ? <ModalHeader title="Nästa Fajr" subtitle={place} /> : place}
         </View>
@@ -205,8 +203,8 @@ export function FajrAlarmScreen({ once = false }: { once?: boolean }) {
 
 const styles = StyleSheet.create({
   content: { ...subpage, gap: space.md },
-  // The last group brings its own margin, and iOS adds the home indicator's space.
-  fitted: { paddingTop: 0, paddingBottom: 0 },
+  // ModalHeader sets the distance to the toolbar, as on the other sheets.
+  sheet: { paddingTop: 0 },
   // With the column's own gap, 24 between the title block and the card.
   sheetHeading: { marginBottom: space.md },
   hero: { alignItems: 'center', padding: space.lg, gap: space.xs },

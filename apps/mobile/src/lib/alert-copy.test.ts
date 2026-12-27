@@ -13,23 +13,23 @@ function follows(place: LatLng, y: number, mo: number, d: number, key: Obligator
   return { line: whatFollows(key, days[1][key], days), day: days[1], next: days[2] };
 }
 
-it('names the next prayer, or for Fajr its end, in the words of the widget', () => {
+it('names the next prayer, or for Fajr its end', () => {
   const at = (key: ObligatoryPrayerKey) => follows(STOCKHOLM, 2026, 12, 23, key);
   const { day, next } = at('fajr');
   expect(at('fajr').line).toBe(`slutar ${formatTime(day.sunrise)}`);
-  expect(at('dhuhr').line).toBe(`därefter ʿAṣr ${formatTime(day.asr)}`);
-  expect(at('asr').line).toBe(`därefter Maghrib ${formatTime(day.maghrib)}`);
-  expect(at('maghrib').line).toBe(`därefter ʿIshāʾ ${formatTime(day.isha)}`);
+  expect(at('dhuhr').line).toBe(`sedan ʿAṣr ${formatTime(day.asr)}`);
+  expect(at('asr').line).toBe(`sedan Maghrib ${formatTime(day.maghrib)}`);
+  expect(at('maghrib').line).toBe(`sedan ʿIshāʾ ${formatTime(day.isha)}`);
   // Said as a time that comes, not as an end of ʿIshāʾ: the schools differ.
-  expect(at('isha').line).toBe(`därefter Fajr ${formatTime(next.fajr)}`);
+  expect(at('isha').line).toBe(`sedan Fajr ${formatTime(next.fajr)}`);
 });
 
 it('skips a slot without a time, and follows ʿIshāʾ past midnight in the far north', () => {
   const days = [7, 8, 9].map((d) => computePrayerTimes(KIRUNA, new Date(2027, 0, d, 12), DEFAULT_SETTINGS)) as Days;
   days[1].asr = new Date(NaN);
-  expect(whatFollows('dhuhr', days[1].dhuhr, days)).toBe(`därefter Maghrib ${formatTime(days[1].maghrib)}`);
+  expect(whatFollows('dhuhr', days[1].dhuhr, days)).toBe(`sedan Maghrib ${formatTime(days[1].maghrib)}`);
   const summer = follows(KIRUNA, 2026, 6, 15, 'maghrib');
-  expect(summer.line).toBe(`därefter ʿIshāʾ ${formatTime(summer.day.isha)}`);
+  expect(summer.line).toBe(`sedan ʿIshāʾ ${formatTime(summer.day.isha)}`);
 });
 
 it('says nothing when nothing else has a time', () => {

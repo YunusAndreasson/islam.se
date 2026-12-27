@@ -255,15 +255,15 @@ describe('syncPrayerNotifications lead time', () => {
     // unit never wraps away from its number in a narrow banner.
     expect(content.title).toMatch(/ om 15 min$/);
     // Body: the durable clock time, its town, and what follows, e.g.
-    // "Klockan 14:32 i Stockholm · därefter Maghrib 16:01".
-    expect(content.body).toMatch(/^Klockan \d{2}:\d{2} i Stockholm · (därefter \S+|slutar) \d{2}:\d{2}$/);
+    // "14:32 i Stockholm · sedan Maghrib 16:01".
+    expect(content.body).toMatch(/^\d{2}:\d{2} i Stockholm · (sedan \S+|slutar) \d{2}:\d{2}$/);
   });
 
   it('says it is time now when there is no lead offset', async () => {
     await syncPrayerNotifications(STOCKHOLM, withUniformLead(0));
     const { content } = first(first(scheduleMock.mock.calls, 'schedule calls'), 'schedule arg');
     expect(content.title).toMatch(/^Dags för /);
-    expect(content.body).toMatch(/^Klockan \d{2}:\d{2} i Stockholm · (därefter \S+|slutar) \d{2}:\d{2}$/);
+    expect(content.body).toMatch(/^\d{2}:\d{2} i Stockholm · (sedan \S+|slutar) \d{2}:\d{2}$/);
   });
 
   it('schedules nothing when notifications are disabled', async () => {
@@ -1211,7 +1211,7 @@ describe('night’s-last-third alert', () => {
     expect(first(alerts, 'night alerts').content.title).toBe('Nattens sista tredjedel');
     // The body names the trigger instant itself — there is no lead to reconcile, so any
     // divergence here means the alert is claiming a time it will not fire at.
-    expect(first(alerts, 'night alerts').content.body).toBe(`Klockan ${formatTime(triggerDate(first(alerts, 'night alerts').trigger))} i Stockholm`);
+    expect(first(alerts, 'night alerts').content.body).toBe(`${formatTime(triggerDate(first(alerts, 'night alerts').trigger))} i Stockholm`);
   });
 
   it('is a formal reminder like the prayers: time-sensitive, on the chosen channel', async () => {

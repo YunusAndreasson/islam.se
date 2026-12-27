@@ -5,7 +5,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { AppState, Platform, useWindowDimensions } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -318,11 +318,6 @@ function AppStack() {
     presentation: 'modal', headerShown: true, headerTitle: '', headerBackVisible: false,
     headerShadowVisible: false, headerTintColor: c.ink, headerStyle: { backgroundColor: c.paper },
   } as const;
-  // The one-time Fajr alarm is as tall as what it says. Where large text could outgrow the
-  // screen it opens as a full sheet, which scrolls to its end; a fitted one does not.
-  const { height, fontScale } = useWindowDimensions();
-  const fitted = height / fontScale >= 640
-    ? { presentation: 'formSheet', sheetAllowedDetents: 'fitToContents' } as const : undefined;
   const [launchScreenAppeared, setLaunchScreenAppeared] = useState(false);
   return (
     <ThemeProvider value={theme}>
@@ -345,8 +340,10 @@ function AppStack() {
             dismissTo(), a pop: with the default animation the map slid in from the
             left on every launch. A popped screen uses its own animation, so none. */}
         <Stack.Screen name="index" options={{ animation: 'none' }} />
+        {/* An ordinary sheet like the rest. As a form sheet its close button did not answer on
+            iOS and the title sat against the top edge. */}
         <Stack.Screen name="fajr-larm" options={alarmKit
-          ? { ...sheet, ...fitted, title: 'Nästa Fajr' } : { presentation: 'modal' }} />
+          ? { ...sheet, title: 'Nästa Fajr' } : { presentation: 'modal' }} />
         <Stack.Screen name="qibla" options={{ ...sheet, title: 'Qibla' }} />
         {/* The map's other instrument. Same presentation as Qibla, from the disc
             directly under it — the two are a pair and must behave as one. */}

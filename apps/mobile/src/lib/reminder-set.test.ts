@@ -275,7 +275,7 @@ describe('the last reminder the phone holds', () => {
     const queue = await reviewQueue('ios');
     expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
     expect(bodies(queue)).toHaveLength(60);
-    expect(bodies(queue).at(-1)).toMatch(new RegExp(`^Klockan \\d{2}:\\d{2} i Malmö · slutar \\d{2}:\\d{2}\\. ${LAST}$`));
+    expect(bodies(queue).at(-1)).toMatch(new RegExp(`^\\d{2}:\\d{2} i Malmö · slutar \\d{2}:\\d{2}\\. ${LAST}$`));
     expect(bodies(queue).slice(0, -1).filter(body => body.includes('sista'))).toEqual([]);
     expect((await verifyPrayerSchedule(malmo, prefs)).alerts).toHaveLength(60);
   });
@@ -295,7 +295,7 @@ describe('the last reminder the phone holds', () => {
     expect(await syncPrayerNotifications(malmo, prefs)).toBe(true);
     expect(cancelled).toEqual([]);
     expect(queue.armed.get(formerLast.id)).toEqual(formerLast);
-    expect(queue.records.get(formerLast.id)?.content.body).toMatch(/^Klockan \d{2}:\d{2} i Malmö · slutar \d{2}:\d{2}$/);
+    expect(queue.records.get(formerLast.id)?.content.body).toMatch(/^\d{2}:\d{2} i Malmö · slutar \d{2}:\d{2}$/);
     expect(bodies(queue).filter(body => body.includes(LAST))).toEqual([bodies(queue).at(-1)]);
     // Five new alerts and the former last one; the other 54 are left alone.
     expect(schedule).toHaveBeenCalledTimes(6);
@@ -344,7 +344,7 @@ describe('the town in a reminder', () => {
     const queue = await reviewQueue('ios');
     expect(await syncPrayerNotifications({ latitude: 21.42, longitude: 39.83 }, prefs)).toBe(true);
     expect(bodies(queue)).toHaveLength(60);
-    expect(bodies(queue).filter(body => !/^Klockan \d{2}:\d{2} · /.test(body))).toEqual([]);
+    expect(bodies(queue).filter(body => !/^\d{2}:\d{2} · /.test(body))).toEqual([]);
   });
 });
 

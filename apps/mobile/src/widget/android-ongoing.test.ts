@@ -44,7 +44,7 @@ describe('the ongoing countdown on Android', () => {
     expect(shown()).toMatchObject({
       channel: 'prayer-upcoming-v1',
       title: `ʿIshāʾ ${clock(times.isha)}`,
-      text: expect.stringMatching(/^Därefter Fajr \d\d:\d\d$/),
+      text: expect.stringMatching(/^Sedan Fajr \d\d:\d\d$/),
       atMs: times.isha.getTime(),
       url: 'islamse:///countdown/prayer-times',
     });

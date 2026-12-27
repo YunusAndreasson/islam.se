@@ -2,7 +2,7 @@ import { expect, it, jest } from '@jest/globals';
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import { Stack, ThemeProvider } from 'expo-router';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
-import { Dimensions, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
 import RootLayout from '@/app/_layout';
 import SettingsLayout from '@/app/(settings)/_layout';
@@ -80,25 +80,10 @@ it('presents Settings as a modal whose own stack draws the header, and reserves 
   const optionsFor = (name: string) =>
     (children as ReactElement<ScreenProps>[]).find((child) => child.props.name === name)?.props.options;
   expect(optionsFor('(settings)')).toEqual({ presentation: 'modal' });
-  for (const name of ['qibla', 'manen', 'vader', 'sok-plats', 'moske-rattelse']) {
+  for (const name of ['fajr-larm', 'qibla', 'manen', 'vader', 'sok-plats', 'moske-rattelse']) {
     expect(optionsFor(name)).toMatchObject({
       presentation: 'modal', headerShown: true, headerTitle: '', headerBackVisible: false,
     });
-  }
-});
-
-it.each([
-  [1, { presentation: 'formSheet', sheetAllowedDetents: 'fitToContents' }],
-  [2, { presentation: 'modal' }],
-])('fits the one-time alarm sheet to its content unless the text is large (×%s)', async (fontScale, expected) => {
-  const window = Dimensions.get('window');
-  Dimensions.set({ window: { width: 393, height: 852, scale: 3, fontScale } });
-  try {
-    await render(<RootLayout />);
-    const route = (stackProps().children as ReactElement<ScreenProps>[]).find(child => child.props.name === 'fajr-larm');
-    expect(route?.props.options).toMatchObject({ ...expected, headerShown: true });
-  } finally {
-    await act(() => Dimensions.set({ window }));
   }
 });
 

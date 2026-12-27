@@ -37,7 +37,7 @@ export function alertContent(
     // Lead with the glanceable answer in the bold title — which prayer, how soon — and
     // demote the exact clock time to the lighter body as the durable fact.
     title: lead > 0 ? `${label} om ${lead} min` : `${ARRIVAL_LABEL} ${label}`,
-    body: `Klockan ${formatTime(at)}`,
+    body: formatTime(at),
   };
 }
 
@@ -50,12 +50,12 @@ export function alertContent(
 export function nightAlertContent(at: Date): { title: string; body: string } {
   return {
     title: 'Nattens sista tredjedel',
-    body: `Klockan ${formatTime(at)}`,
+    body: formatTime(at),
   };
 }
 
 /**
- * The town an alert's time belongs to, added after that time: »Klockan 16:20 i Umeå«. The
+ * The town an alert's time belongs to, added after that time: »16:20 i Umeå«. The
  * reminders are set in advance, so a reader who has travelled since is still reminded by the
  * old town's times, and nothing else on the lock screen says so. Empty where no Swedish town
  * is near enough to name.
@@ -68,19 +68,18 @@ export function inTown(label: string): string {
 export type Days = [PrayerTimes, PrayerTimes, PrayerTimes];
 
 /**
- * What comes after a prayer, added to the body of its alert: »därefter ʿAṣr 12:47«, or for
+ * What comes after a prayer, added to the body of its alert: »sedan ʿAṣr 12:47«, or for
  * Fajr when it ends. In December Ẓuhr and ʿAṣr are under an hour apart, and whether it can
- * wait is the question the reader has. The words are the widget's. Null when nothing follows
- * that has a time.
+ * wait is the question the reader has. Null when nothing follows that has a time.
  */
 export function whatFollows(key: ObligatoryPrayerKey, at: Date, days: Days): string | null {
   const next = selectNextPrayer(days[1], days[2], at.getTime() + 1, days[0]);
   const fajrEnd = activeFajrEnd(at.getTime(), days);
   if (fajrEnd && (!next || fajrEnd.at < next.at)) {
     const time = formatTime(new Date(fajrEnd.at));
-    return key === 'fajr' ? `slutar ${time}` : `därefter slutar Fajr ${time}`;
+    return key === 'fajr' ? `slutar ${time}` : `sedan slutar Fajr ${time}`;
   }
-  return next && next.key !== key ? `därefter ${PRAYER_LABELS[next.key]} ${formatTime(new Date(next.at))}` : null;
+  return next && next.key !== key ? `sedan ${PRAYER_LABELS[next.key]} ${formatTime(new Date(next.at))}` : null;
 }
 
 /** Closes the body of the last reminder the phone is holding. A reader who relies on the

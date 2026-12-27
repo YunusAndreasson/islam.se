@@ -60,7 +60,7 @@ export async function syncAndroidPrayerNotification(
       `${props.nextKey} ${new Date(props.nextAtMs).toDateString()}`,
       CHANNEL_ID,
       `${props.isMarker ? 'Fajr slutar' : props.nextArabic} ${props.nextTime}`,
-      props.followingArabic && props.followingTime ? `Därefter ${props.followingArabic} ${props.followingTime}` : null,
+      props.followingArabic && props.followingTime ? `Sedan ${props.followingArabic} ${props.followingTime}` : null,
       props.nextAtMs,
       PRAYER_COUNTDOWN_URL,
     );
