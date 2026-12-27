@@ -29,7 +29,7 @@ import {
 	statusHtml,
 	tidsetiketter,
 } from "../../functions/nyheter/_nyheter.js";
-import { copyText, flashText } from "./clipboard";
+import { flashText, shareOrCopy } from "./clipboard";
 import { onPage } from "./page";
 
 /** The payload shape is declared once, as a JSDoc typedef beside the renderer. */
@@ -147,19 +147,12 @@ function kopplaDelning(rot: HTMLElement): void {
 		if (!lank) return;
 		const url = new URL(lank.getAttribute("href") ?? "", location.href).href;
 		const titel = lank.closest("li")?.querySelector(".nyhet-titel")?.textContent ?? "";
-		const tillbaka = () => {
-			// The anchor's own behaviour is the fallback throughout: the fragment
-			// lands in the address bar and the link has still done its job.
-			location.hash = `#nyhet-${lank.dataset.dela}`;
-		};
 		e.preventDefault();
-		if (navigator.share) {
-			navigator.share({ title: titel, url }).catch(tillbaka);
-			return;
-		}
-		void copyText(url).then((kopierad) => {
-			if (kopierad) flashText(lank, "Kopierad");
-			else tillbaka();
+		void shareOrCopy({ title: titel, url }).then((utfall) => {
+			if (utfall === "copied") flashText(lank, "Kopierad");
+			// The anchor's own behaviour is the last fallback: the fragment lands in the
+			// address bar and the link has still done its job.
+			else if (utfall === "failed") location.hash = `#nyhet-${lank.dataset.dela}`;
 		});
 	});
 }

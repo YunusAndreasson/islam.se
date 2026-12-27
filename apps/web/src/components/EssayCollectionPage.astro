@@ -55,6 +55,7 @@ interface Props {
 	/** A series' own picture (lib/tradar.ts, threadArt), beside its words. */
 	cover?: { src: ImageMetadata; alt: string } | undefined;
 	ogImage?: string;
+	ogImageAlt?: string;
 	jsonLd: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -71,6 +72,7 @@ const {
 	allCards = false,
 	cover,
 	ogImage,
+	ogImageAlt,
 	jsonLd,
 } = Astro.props;
 
@@ -91,6 +93,7 @@ const delar = numbered ? " collection-delar" : "";
 	title={title}
 	description={description}
 	{...(ogImage === undefined ? {} : { ogImage })}
+	{...(ogImageAlt === undefined ? {} : { ogImageAlt })}
 	jsonLd={jsonLd}
 	preloadFonts={["body", "sans", "display"]}
 >

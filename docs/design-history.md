@@ -435,3 +435,14 @@ Compare Search Console for the reference answers and the new ones about 2027-01-
 | Element | Constraint |
 |---|---|
 | News on the front page | Three one-line headlines under the lead, under one hairline, place held before the fetch, layout shift 0; »Nyheter från zuhd.news«, never »Senaste nytt« |
+
+## A shared link shows the page's picture (2026-12-27)
+
+Every essay was already shared with its cover. The answers, fördjupningar and essay series were shared as a title on cream even where the page opens on a photograph.
+
+- *One rule for what a link shows* (`lib/share-card.ts`): the page's own picture, or else the first photograph set in the text, or else the title card. Drawings (`egna/`) are passed over: their labels are too small on a card.
+- *Nothing is written over scripture.* A reproduction of a written page (»Bild« in `image-credits.json`) is shown whole beside the title. The automatic crop laid »Hur började uppenbarelsen av Koranen?« across sura al-ʿAlaq.
+- *Three pictures the automatic crop failed* are named in `CROP`: the new moon it cut away, and two people it left under the title. A new picture's card needs a look.
+- *A CC BY photograph carries its credit on the card*, which travels without the page.
+- *The address changes with the picture* (`og.png?v=<hash>`): Facebook keeps a card by its address. The essays' cards still have a fixed address.
+- *»Dela« stands on answers and fördjupningar too.* It shares the link alone, never the picture as a file: the receiving app fetches the card, and on an iPhone a file beside a link has cost one or the other.

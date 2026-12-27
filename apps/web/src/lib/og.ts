@@ -40,7 +40,15 @@ export interface OgInput {
 	 * trådar) the card falls back to the warm text layout.
 	 */
 	bgImage?: Buffer;
+	/** The photographer and licence, small at the foot of the card, on a photograph that is not ours. */
+	credit?: string;
+	/** Instead of `bgImage`: a picture shown whole beside the words, with nothing over it, at
+	 *  most WHOLE_IMAGE_BOX. For a page of the Quran or of hadith, where a title across the
+	 *  lines would be a title across the verse. */
+	wholeImage?: { jpeg: Buffer; width: number; height: number };
 }
+
+export const WHOLE_IMAGE_BOX = { width: 500, height: 502 } as const;
 
 // Satori accepts a lightweight VDOM object at runtime, but its published types
 // expect React's ReactNode. Build the tree as plain objects and cast on call.
@@ -72,21 +80,22 @@ function titleEms(title: string): number {
  * second line climbs over the photograph's subject (the father and son in »Soluppgången
  * i Kiruna är lånad«). The rest take two lines at 78, or three at 68.
  */
-function titleSize(title: string): number {
+function titleSize(title: string, width: number): number {
+	if (width < TITLE_WIDTH) return title.length > 40 ? 50 : 58;
 	const oneLine = Math.floor((TITLE_WIDTH - 8) / titleEms(title));
 	if (oneLine >= 64) return Math.min(oneLine, 104);
 	return title.length > 40 ? 68 : 78;
 }
 
 /** The title as the site sets an h1: the display cut, tight, its lines balanced. */
-const titleStyle = (title: string) => ({
+const titleStyle = (title: string, width = TITLE_WIDTH) => ({
 	display: "flex",
 	fontFamily: "Literata Display",
-	fontSize: titleSize(title),
+	fontSize: titleSize(title, width),
 	fontWeight: 600,
-	letterSpacing: titleSize(title) * TITLE_TRACKING,
+	letterSpacing: titleSize(title, width) * TITLE_TRACKING,
 	lineHeight: 1.06,
-	maxWidth: TITLE_WIDTH,
+	maxWidth: width,
 	textWrap: "balance",
 });
 
@@ -196,9 +205,53 @@ function textCard({ kicker, title, framing }: OgInput) {
 	);
 }
 
+// The card of a picture that must be seen whole: the text card's surface, the words on the
+// left, the picture uncropped on the right.
+function wholeImageCard({ kicker, title, credit, wholeImage }: OgInput) {
+	const { jpeg, width, height } = wholeImage as NonNullable<OgInput["wholeImage"]>;
+	const textWidth = 1200 - 88 - 56 - width - 64;
+	return el(
+		"div",
+		{
+			width: "100%",
+			height: "100%",
+			display: "flex",
+			position: "relative",
+			alignItems: "center",
+			justifyContent: "space-between",
+			// Satori adds padding to the width otherwise, and the picture runs off the card.
+			boxSizing: "border-box",
+			padding: "64px 64px 64px 88px",
+			backgroundColor: BG,
+			color: TEXT,
+			fontFamily: "Source Sans 3",
+		},
+		[
+			el("div", { display: "flex", flexDirection: "column", width: textWidth }, [
+				el(
+					"div",
+					{ fontSize: 26, fontWeight: 600, letterSpacing: 4, color: MUTED, marginBottom: 24 },
+					kicker.toUpperCase(),
+				),
+				el("div", { ...titleStyle(title, textWidth), color: TEXT }, title),
+				...(credit
+					? [el("div", { fontSize: 18, color: MUTED, marginTop: 28, maxWidth: textWidth }, credit)]
+					: []),
+			]),
+			{
+				type: "img",
+				props: { src: `data:image/jpeg;base64,${jpeg.toString("base64")}`, width, height },
+			},
+			el("div", { position: "absolute", bottom: 60, left: 88, display: "flex" }, [
+				wordmark(28, MUTED),
+			]),
+		],
+	);
+}
+
 // The photo card (essays with a hero): full-bleed image, a bottom-weighted dark
 // scrim for legibility, kicker + title in white, wordmark top-right.
-function photoCard({ kicker, title, bgImage }: OgInput) {
+function photoCard({ kicker, title, bgImage, credit }: OgInput) {
 	const dataUri = `data:image/jpeg;base64,${(bgImage as Buffer).toString("base64")}`;
 	return el(
 		"div",
@@ -270,12 +323,32 @@ function photoCard({ kicker, title, bgImage }: OgInput) {
 			el("div", { position: "absolute", top: 64, right: 88, display: "flex" }, [
 				wordmark(28, `rgba(${HERO_WHITE},0.82)`, true),
 			]),
+			...(credit
+				? [
+						el(
+							"div",
+							{
+								position: "absolute",
+								left: 88,
+								bottom: 34,
+								display: "flex",
+								fontSize: 18,
+								color: `rgba(${HERO_WHITE},0.72)`,
+							},
+							credit,
+						),
+					]
+				: []),
 		],
 	);
 }
 
 export async function renderOg(input: OgInput): Promise<Buffer> {
-	const tree = input.bgImage ? photoCard(input) : textCard(input);
+	const tree = input.wholeImage
+		? wholeImageCard(input)
+		: input.bgImage
+			? photoCard(input)
+			: textCard(input);
 
 	const svg = await satori(tree as SatoriNode, {
 		width: 1200,

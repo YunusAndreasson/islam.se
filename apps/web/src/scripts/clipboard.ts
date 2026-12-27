@@ -24,8 +24,13 @@ export function flashText(el: HTMLElement, text: string, ms = 2000): void {
 	}, ms);
 }
 
-/** The device's share sheet where it has one; elsewhere the address on the clipboard.
- *  »shared« covers a sheet the reader dismissed too: nothing more is owed then. */
+/** The device's share sheet where it has one; elsewhere the address on the clipboard, and
+ *  there too when the sheet refuses to open. »shared« covers a sheet the reader dismissed:
+ *  nothing more is owed then.
+ *
+ *  The picture is not sent along as a file. The app that gets the link fetches the page's
+ *  og:image itself (lib/share-card.ts), and on an iPhone a file beside a link has cost one
+ *  or the other (WebKit bug 251500). */
 export async function shareOrCopy(data: {
 	title: string;
 	url: string;
@@ -33,10 +38,10 @@ export async function shareOrCopy(data: {
 	if (navigator.share) {
 		try {
 			await navigator.share(data);
-		} catch {
-			// Dismissed, or the sheet failed: the reader has seen it either way.
+			return "shared";
+		} catch (error) {
+			if (error instanceof DOMException && error.name === "AbortError") return "shared";
 		}
-		return "shared";
 	}
 	return (await copyText(data.url)) ? "copied" : "failed";
 }

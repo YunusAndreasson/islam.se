@@ -3,6 +3,7 @@ import type { InferGetStaticPropsType } from "astro";
 import { getCollection } from "astro:content";
 import EssayCollectionPage from "../../components/EssayCollectionPage.astro";
 import { breadcrumbList, collectionPageJsonLd } from "../../lib/jsonld";
+import { tradCard } from "../../lib/share-card";
 import { seriesLength } from "../../lib/series";
 import { seriesParts, threadArt } from "../../lib/tradar";
 
@@ -17,6 +18,7 @@ export async function getStaticPaths() {
 				imageAlt: thread.data.imageAlt ?? "",
 				// The curated thread order, not the feed's date order.
 				essays: await seriesParts(thread),
+				card: tradCard(thread),
 			},
 		})),
 	);
@@ -24,7 +26,7 @@ export async function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { title, framing, imageAlt, essays } = Astro.props;
+const { title, framing, imageAlt, essays, card } = Astro.props;
 const slug = Astro.params.slug;
 // The series' own picture, the one /tradar/ and the front page show it by.
 const art = threadArt(slug ?? "");
@@ -40,7 +42,8 @@ const art = threadArt(slug ?? "");
 	cover={art && { src: art, alt: imageAlt }}
 	backHref="/tradar/"
 	backLabel="Alla essäserier"
-	ogImage={`/tradar/${slug}/og.png`}
+	ogImage={card.href}
+	ogImageAlt={card.alt}
 	jsonLd={[
 		collectionPageJsonLd({
 			name: title,

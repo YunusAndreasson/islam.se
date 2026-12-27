@@ -1,17 +1,15 @@
 import { getCollection } from "astro:content";
-import type { InferGetStaticPropsType } from "astro";
-import { ogEndpoint } from "../../../lib/og-endpoints";
+import { fordjupningCard, shareCardEndpoint } from "../../../lib/share-card";
 
-// A title card per pillar page, in place of the shared /og-default.png.
+// One share card per fördjupning: its picture where it has one, a title card where it has none.
 export async function getStaticPaths() {
 	const entries = await getCollection("fordjupning");
-	return entries.map((entry) => ({
-		params: { slug: entry.id },
-		props: { title: entry.data.title, framing: entry.data.blurb ?? entry.data.description },
-	}));
+	return Promise.all(
+		entries.map(async (entry) => ({
+			params: { slug: entry.id },
+			props: { card: await fordjupningCard(entry) },
+		})),
+	);
 }
 
-export const GET = ogEndpoint<InferGetStaticPropsType<typeof getStaticPaths>>(
-	(p) => ({ kicker: "Fördjupning", title: p.title, framing: p.framing }),
-	(p) => `fordjupning|${p.title}|${p.framing}`,
-);
+export const GET = shareCardEndpoint;

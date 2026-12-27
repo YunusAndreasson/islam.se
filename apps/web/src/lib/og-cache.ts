@@ -27,6 +27,7 @@ function cardSources(): string[] {
 	const files = [
 		"src/lib/og.ts",
 		"src/lib/og-endpoints.ts",
+		"src/lib/share-card.ts",
 		"src/lib/amnen.ts",
 		"src/lib/traditions.ts",
 		"scripts/fonts/SourceSans3-SemiBold.ttf",

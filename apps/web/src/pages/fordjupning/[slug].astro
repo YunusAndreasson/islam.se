@@ -20,6 +20,7 @@ import { resolveHero } from "../../lib/fordjupning";
 import { readingMinutes, swedishQuotes } from "../../lib/format";
 import { figureJsonLd } from "../../lib/inline-images";
 import { articleJsonLd, breadcrumbList, faqPageJsonLd, imageObject } from "../../lib/jsonld";
+import { fordjupningCard } from "../../lib/share-card";
 import { PAGE_HERO_SIZES, PAGE_HERO_WIDTHS } from "../../lib/hero";
 import { pageHeroPreload } from "../../lib/hero-preload";
 import { SITE_URL } from "../../lib/config";
@@ -83,6 +84,10 @@ if (heroSource) {
 // the notes simply stay at the end of the body, which still reads correctly.
 const hasFootnotes = /^\[\^[^\]]+\]:/m.test(entry.body ?? "");
 
+const card = await fordjupningCard(entry);
+// The photographs set inside the text, each with its licence and credit.
+const figures = await figureJsonLd(entry.body, url, Astro.site);
+
 const crumbs = [
 	{ name: "Hem", url: "/" },
 	{ name: "Fördjupning", url: "/fordjupning/" },
@@ -96,7 +101,7 @@ const jsonLd: Record<string, unknown>[] = [
 		url,
 		publishedAt: data.publishedAt,
 		...(data.updatedAt === undefined ? {} : { updatedAt: data.updatedAt }),
-		image: heroImageObject ?? new URL(`/fordjupning/${entry.id}/og.png`, Astro.site).href,
+		image: heroImageObject ?? figures[0] ?? new URL(card.href, Astro.site).href,
 		// Grounds the page to the global entity so an LLM resolves "Hijab" here to the
 		// same thing Wikidata means by it. Organization.sameAs is still empty site-wide.
 		about: {
@@ -111,15 +116,14 @@ const jsonLd: Record<string, unknown>[] = [
 // Frontmatter never passes through smartypants; see swedishQuotes.
 const faq = data.faq.map(({ q, a }) => ({ q: swedishQuotes(q), a: swedishQuotes(a) }));
 if (faq.length > 0) jsonLd.push(faqPageJsonLd(faq));
-// The photographs set inside the text, each with its licence and credit.
-jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
+jsonLd.push(...figures);
 ---
 
 <Base
 	title={`${data.title}`}
 	description={data.seoDescription ?? data.description}
-	ogImage={`/fordjupning/${entry.id}/og.png`}
-	ogImageAlt={data.title}
+	ogImage={card.href}
+	ogImageAlt={card.alt}
 	ogArticle={{
 		publishedAt: data.publishedAt,
 		...(data.updatedAt === undefined ? {} : { updatedAt: data.updatedAt }),

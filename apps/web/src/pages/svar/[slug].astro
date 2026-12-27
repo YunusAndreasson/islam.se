@@ -18,6 +18,7 @@ import { requireBySlug } from "../../lib/content-refs";
 import { FAKTA_SLUGS } from "../../lib/fakta";
 import { readingMinutes, swedishQuotes } from "../../lib/format";
 import { answerSection, svarSeoMetadata } from "../../lib/svar";
+import { svarCard } from "../../lib/share-card";
 import { svarBild } from "../../lib/svar-bild";
 import { pillarBySvar } from "../../lib/svar-fordjupning";
 import { figureJsonLd } from "../../lib/inline-images";
@@ -81,8 +82,8 @@ const isFakta = FAKTA_SLUGS.has(entry.id);
 
 // The same photograph as the answer's card, on the hub or on the index. It is the
 // Article's representative image, as on the essays and fördjupning pages. Without it
-// Google has no image to show for these answers in Discover or as a thumbnail; the OG
-// title card below is the fallback for the answers with no picture.
+// Google has no image to show for these answers in Discover or as a thumbnail; the first
+// photograph in the text stands in for it, and the title card where there is none.
 const hero = await svarBild(entry.id);
 // Bespoke art has no phone crop; a borrowed essay hero may (EssayImage decides the same way).
 const heroPreload = await pageHeroPreload(hero?.image, hero?.article?.mobileHeroImage);
@@ -99,7 +100,9 @@ if (hero) {
 		height: Math.round((1200 * hero.image.height) / hero.image.width),
 	});
 }
-const ogImage = `/svar/${entry.id}/og.png`;
+const card = await svarCard(entry);
+// The photographs set inside the answer, each with its licence and credit.
+const figures = await figureJsonLd(entry.body, url, Astro.site);
 
 // The section this answer sits in, for the header kicker. Cornerstone answers are
 // clustered in the FAKTA hub; every other question belongs to a /svar/ category.
@@ -120,7 +123,7 @@ const jsonLd: Record<string, unknown>[] = [
 		url,
 		publishedAt: data.publishedAt,
 		...(data.updatedAt === undefined ? {} : { updatedAt: data.updatedAt }),
-		image: heroImageObject ?? new URL(ogImage, Astro.site).href,
+		image: heroImageObject ?? figures[0] ?? new URL(card.href, Astro.site).href,
 		citations: data.sources ?? [],
 	}),
 	breadcrumbList([
@@ -132,15 +135,14 @@ const jsonLd: Record<string, unknown>[] = [
 	]),
 ];
 if (faq.length > 0) jsonLd.push(faqPageJsonLd(faq));
-// The photographs set inside the answer, each with its licence and credit.
-jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
+jsonLd.push(...figures);
 ---
 
 <Base
 	title={`${seo.title}`}
 	description={seo.description}
-	ogImage={ogImage}
-	ogImageAlt={data.title}
+	ogImage={card.href}
+	ogImageAlt={card.alt}
 	ogArticle={{
 		publishedAt: data.publishedAt,
 		...(data.updatedAt === undefined ? {} : { updatedAt: data.updatedAt }),

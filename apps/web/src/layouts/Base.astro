@@ -406,8 +406,8 @@ if (articleMeta) {
 		<slot />
 		<Footer {...(essaySectionHref === undefined ? {} : { activeHref: essaySectionHref })} />
 		<div class="fixed-actions">
-			{articleMeta && (
-				<button class="share-btn label" type="button" aria-label="Dela essä" data-title={pageTitle} data-url={canonicalUrl.href}>Dela</button>
+			{ogArticle && (
+				<button class="share-btn label" type="button" aria-label={articleMeta ? "Dela essä" : "Dela sidan"} data-title={pageTitle} data-url={canonicalUrl.href}>Dela</button>
 			)}
 			<button class="btn-circle back-to-top" type="button" aria-label="Tillbaka till toppen">
 				<ChevronUp size={20} stroke-width={1.75} />
