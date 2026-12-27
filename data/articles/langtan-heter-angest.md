@@ -5,8 +5,8 @@ updatedAt: "2026-12-25T12:00:00.000Z"
 wordCount: 936
 qualityScore: 8.6
 description: "På en död gör inget sår ont, citerade Ibn Qayyim al-Jawziyya när han skrev om hjärtats sjukdomar. Så länge det värker finns det något kvar att rädda."
-imageAlt: "En man i grå t-tröja sitter framåtböjd på bänken i en tvättstuga om natten och ser på maskinen, där något rött snurrar. Han har tagit ut den ena hörsnäckan och håller den i handen."
-imageCaption: "Sent på kvällen i tvättstugan. Det enda som hörs är maskinen."
+imageAlt: "En ensam löpare med skägg har stannat ytterst på en pir i snöblandat regn. Han håller handen mot bröstet och ser ut över ett grått hav."
+imageCaption: "Längre ut går det inte att springa."
 category: "Själen"
 ---
 På en död gör inget sår ont. Så lyder en halv vers av 900-talsdiktaren al-Mutanabbī, och Ibn Qayyim al-Jawziyya återkommer till den gång på gång när han skriver om hjärtat. I *Madārij al-Sālikīn* räknar han upp vad som skadar det, och sedan vänder han sig till den som läser listan utan att känna sig träffad. Den människans hjärta är dött, skriver han, och citerar raden.[^1]

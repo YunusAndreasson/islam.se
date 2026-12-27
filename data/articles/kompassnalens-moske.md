@@ -5,8 +5,8 @@ updatedAt: "2026-12-23T12:00:00.000Z"
 wordCount: 1049
 qualityScore: 8.9
 description: "I hundratrettiotvå år var det olagligt i Sverige att samlas till bön utan präst. I islam kan nästan vilken markbit som helst bli böneplats, bara man vet åt vilket håll man ska vända sig."
-imageAlt: "En man i blå sjukhuskläder sitter på knä i bön på sin utbredda jacka på ett trapplan. Ett par foppatofflor står bredvid honom, och strumpan har ett hål."
-imageCaption: "En jacka på ett trapplan räcker."
+imageAlt: "En timmerbilschaufför med skägg står i bön på sin jacka i snön bredvid lastbilens stora framhjul. Kängorna står intill, och på vägen bakom drar en långtradare förbi i ett moln av snö."
+imageCaption: "En jacka i snön räcker."
 category: "Samhälle"
 ---
 En kompassnål i Malmö pekar mot norr, som alla andra kompassnålar. Den som ska be får räkna vidare därifrån, ungefär 140 grader åt höger, tills ansiktet är vänt mot sydost. I Kiruna blir det 155.[^1] Sedan behövs en ren fläck att stå på i några minuter. Någon byggnad ingår inte i kraven.
