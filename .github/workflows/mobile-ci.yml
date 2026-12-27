@@ -43,10 +43,10 @@ jobs:
         with:
           package_json_file: apps/mobile/package.json
 
-      # Expo SDK 58 needs Node 22.13+ / 24.3+, and so does RNTL 14 (engines ^22.13 || >=24).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # The Node line used for local work (Expo SDK 58 and RNTL 14 need 22.13+ or 24.3+).
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: '26'
           cache: pnpm
           cache-dependency-path: apps/mobile/pnpm-lock.yaml
 
