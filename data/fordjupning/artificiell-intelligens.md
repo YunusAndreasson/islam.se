@@ -1,7 +1,7 @@
 ---
 title: "Artificiell intelligens i islam: fatwor, ansvar och EU:s regler"
 term: "Artificiell intelligens"
-imageAlt: "I en moské efter bönen sträcker en tonårspojke i luvtröja fram sin mobil mot en äldre man med vitt skägg och virkad kalott, som har skjutit upp glasögonen i pannan och höjer ett ögonbryn. Mannen har en bok under handen, och bakom dem går andra mot skohyllan."
+imageAlt: "I en moské efter bönen sträcker en tonårspojke i luvtröja fram sin mobil mot en ung imam med mörkt skägg och virkad kalott, som har skjutit upp glasögonen i pannan och höjer ett ögonbryn. Imamen har en bok under handen, och bakom dem går andra mot skohyllan."
 imageCaption: "Maskinens svar visas för imamen efter bönen. Illustration."
 description: "Får man fråga en chattbot om islam, och får man göra AI-bilder av människor? Vad de lärda har svarat, vem som bär ansvaret när maskinen har fel och hur tekniken har riktats mot muslimer."
 seoDescription: "Får muslimer använda ChatGPT, göra AI-bilder av människor och lita på en AI-fatwa? Så svarar de lärda, och så skyddar EU:s regler."

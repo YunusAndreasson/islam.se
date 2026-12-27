@@ -7,7 +7,7 @@ qualityScore: 8.5
 description: "På 1960-talet revs nästan hela koloniområdet i Dalen för ett storsjukhus som aldrig byggdes. Om hadithen om en palmplanta i världens sista stund, och om vem man planterar åt."
 audioFile: "plantan-vid-stunden.mp3"
 audioDuration: 783
-imageAlt: "En äldre man i keps och lappad blå arbetsjacka står på knä på en bräda i sin kolonilott och trycker ned en sättlök i jorden, alldeles intill en mätpinne med orange band. En rad likadana pinnar går tvärs över landet, och bakom stugorna står en grävmaskin framför nybyggda flerfamiljshus."
+imageAlt: "En äldre man med vitt skägg, keps och lappad blå arbetsjacka står på knä på en bräda i sin kolonilott och trycker ned en sättlök i jorden, alldeles intill en mätpinne med orange band. En rad likadana pinnar går tvärs över landet, och bakom stugorna står en grävmaskin framför nybyggda flerfamiljshus."
 imageCaption: "Mätpinnarna står redan i landet. Han sätter löken ändå."
 category: "Skapelsen"
 ---

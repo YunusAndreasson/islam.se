@@ -1,8 +1,8 @@
 ---
 title: "Pengar i islam: ärlig handel, rätt lön och när man har nog"
 term: "Pengar"
-imageAlt: "En äldre man sticker ned armen till armbågen i en hög med vete och känner efter, medan en yngre man bredvid tittar på."
-imageCaption: "Köparen känner efter hur vetet är längst in. Illustration."
+imageAlt: "Tidig vintermorgon på ett torg. En ung handlare med skägg visar en gammal kvinna i pälsmössa att granatäpplet är ruttet på undersidan, och lägger ett helt i hennes påse."
+imageCaption: "Handlaren visar själv upp det ruttna granatäpplet. Illustration."
 description: "Får man dölja ett fel på det man säljer, köpa omdömen på nätet eller vänta med en faktura? Så ser islam på vinst, lön och priser, och på när man har nog."
 seoDescription: "Vad får man tjäna pengar på enligt islam? Om dolda fel, falska omdömen, hamstring, löner, skulder och zakat, och om när man har nog."
 blurb: "Vad får man tjäna pengar på, och när har man nog?"

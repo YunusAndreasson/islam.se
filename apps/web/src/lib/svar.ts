@@ -467,7 +467,7 @@ export const SVAR_BILD: ReadonlyMap<string, SvarBildKalla> = new Map<string, Sva
 	[
 		"kan-en-ai-fa-en-sjal",
 		{
-			alt: "En sjuksköterska i mörkblå sjal lutar sig över en övningsdocka i en sjukhussäng och lyssnar med stetoskop mot dess bröst.",
+			alt: "En ung man med skägg sitter vid fönstret på en spårvagn med ett robothuvud i knäet. Han håller handen på robotens hjässa och ser ut i mörkret och regnet.",
 		},
 	],
 	[
@@ -521,13 +521,13 @@ export const SVAR_BILD: ReadonlyMap<string, SvarBildKalla> = new Map<string, Sva
 	[
 		"varfor-later-gud-oskyldiga-lida",
 		{
-			alt: "En räddningsarbetare i orange overall knyter skorna på en gammal man i pyjamas som sitter på en stol framför ett hus som har rasat.",
+			alt: "En man med skägg går till midjan i brunt översvämningsvatten med en sovande pojke på axlarna. Bakom honom hjälper två män gamla människor i en gummibåt, och bilarna står under vatten.",
 		},
 	],
 	[
 		"varfor-ar-det-svart-att-lagga-ifran-sig-mobilen",
 		{
-			alt: "En pappa ligger i mörkret med ansiktet upplyst av mobilen. Hans lilla dotter ligger vaken i sängen bredvid och ser på honom.",
+			alt: "På en full buss i regnet står och sitter folk böjda över sina mobiler. Bara en ung man med skägg och en bebis i röd mössa på sin pappas axel har lyft blicken, och de ser på varandra.",
 		},
 	],
 	[
@@ -545,7 +545,7 @@ export const SVAR_BILD: ReadonlyMap<string, SvarBildKalla> = new Map<string, Sva
 	[
 		"hur-vet-man-om-en-nyhet-ar-sann",
 		{
-			alt: "Fem äldre män sitter på en bänk mot en solbelyst vägg. En av dem viskar i grannens öra, en annan lutar sig fram för att höra.",
+			alt: "Fem äldre män sitter på en bänk mot en solbelyst vägg. En av dem viskar i grannens öra, en annan lutar sig fram för att höra, och mannen längst till höger, med vitt skägg, ser skeptisk ut.",
 		},
 	],
 	[
@@ -569,7 +569,7 @@ export const SVAR_BILD: ReadonlyMap<string, SvarBildKalla> = new Map<string, Sva
 	[
 		"hur-ber-man-i-rymden",
 		{
-			alt: "En man i strumpor och t-shirt står vågrätt i en rymdstation med fötterna under en bygel, höger hand över vänster på bröstet och blicken sänkt. I fönstret bakom honom syns jorden.",
+			alt: "En man med skägg, i strumpor och långärmad tröja, står vågrätt i en rymdstation med fötterna under en bygel, höger hand över vänster på bröstet och blicken sänkt. I fönstret bakom honom syns jorden.",
 		},
 	],
 	[
