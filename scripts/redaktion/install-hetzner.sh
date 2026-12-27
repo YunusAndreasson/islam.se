@@ -10,8 +10,8 @@ set -euo pipefail
 
 NODE_VERSION=24.13.1
 NODE_SOURCE=/root/.local/share/mise/installs/node/$NODE_VERSION
-CLAUDE_VERSION=2.1.357
-CODEX_VERSION=0.179.0
+CLAUDE_VERSION=2.1.358
+CODEX_VERSION=0.180.0
 ROOT=/opt/redaktion
 
 id redaktion >/dev/null 2>&1 ||
