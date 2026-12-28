@@ -6,7 +6,7 @@ export default defineConfig({
 		entrypoint: "src/index.js",
 		compatibilityDate: "2026-07-01",
 
-		// Reachable only through the Pages service binding — no workers.dev host, no route.
+		// Reachable only through the site's service binding (../site) — no workers.dev host, no route.
 		workersDev: false,
 
 		env: {

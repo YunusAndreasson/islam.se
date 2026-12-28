@@ -1,13 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 // A plain JS module — it runs on the Workers runtime; types are inferred via `allowJs`.
-import {
-	clampField,
-	hashIp,
-	MAX_JSON_BYTES,
-	notifyMailer,
-	readJsonObject,
-} from "./_corrections.js";
+import { clampField, hashIp, MAX_JSON_BYTES, notifyMailer, readJsonObject } from "./corrections.js";
 
 describe("clampField", () => {
 	it("trims and truncates to the caller's limit", () => {
@@ -34,7 +28,7 @@ describe("readJsonObject", () => {
 
 	// ⚠️ THE BUG THIS EXISTS FOR: `null` is valid JSON, so `request.json()` resolved and the
 	// try/catch never fired — then the first field read threw TypeError ("Cannot read
-	// properties of null"), and an unhandled throw in a Pages Function is a 500. One
+	// properties of null"), and an unhandled throw in a Worker is a 500. One
 	// `curl -d null` produced a server error on BOTH correction endpoints where a 400 was
 	// intended. Anything that is not a JSON object must come back as null so the caller
 	// answers bad_json.

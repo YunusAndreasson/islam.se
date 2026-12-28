@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { onRequest } from "./_middleware.js";
+import { onRequest } from "./markdown.js";
 
 function setup(path = "/essay/", accept = "text/markdown", method = "GET") {
 	const fetch = vi.fn(

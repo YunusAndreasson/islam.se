@@ -15,7 +15,7 @@ import {
 	statusHtml,
 	tid,
 	tidsetiketter,
-} from "./_nyheter.js";
+} from "./nyheter.js";
 
 const NU = Date.parse("2026-08-22T15:00:00Z");
 

@@ -6,7 +6,7 @@
 // whole domain, and the doctrinal pages are what this site is for.
 //
 // But a page whose entire content arrives by `fetch()` after load is a page a
-// crawler sees empty, so this Function renders the current list into the real
+// crawler sees empty, so this handler renders the current list into the real
 // built HTML. Nothing about the layout is reimplemented here: it fetches the
 // page Astro built — head, fonts, theme script, mast, footer and all — and
 // rewrites one empty `<ol>` inside it. The only thing that lives in this file
@@ -15,7 +15,7 @@
 // Every failure path returns the built page untouched, and the client script
 // fills the list instead. A news band is never worth a 500 on a reference site.
 
-import { FEED_URL, FONSTER_H, inomFonster, listaHtml, parseFeed, statusHtml } from "./_nyheter.js";
+import { FEED_URL, FONSTER_H, inomFonster, listaHtml, parseFeed, statusHtml } from "./nyheter.js";
 
 /** Long enough that a slow origin cannot hold a page render, short enough that
  *  the reader never notices. The list is progressive enhancement: if this
@@ -27,24 +27,18 @@ const FEED_TIMEOUT_MS = 2500;
  *  it is sized for "a reader who reloads sees the same thing", not for freshness. */
 const PAGE_TTL = "public, max-age=300, stale-while-revalidate=3600";
 
-async function hamtaSidan(context) {
-	const { env, request } = context;
-	const url = new URL(request.url);
-	// ASSETS serves the built file directly, bypassing Functions. A plain
-	// `fetch()` of our own origin would re-enter this handler and loop, so
-	// there is deliberately no fetch fallback here.
-	if (env.ASSETS && typeof env.ASSETS.fetch === "function") {
-		return env.ASSETS.fetch(
-			new Request(new URL("/nyheter/", url.origin), { headers: request.headers }),
-		);
-	}
-	return context.next();
+async function hamtaSidan({ env, request }) {
+	// ASSETS serves the built file directly. A plain `fetch()` of our own address
+	// would re-enter this handler and loop, so there is no fetch fallback here.
+	return env.ASSETS.fetch(
+		new Request(new URL("/nyheter/index.html", request.url), { headers: request.headers }),
+	);
 }
 
 /**
  * @param {string} url  `env.NYHETER_FEED` when set, so the endpoint can be
  *   repointed — at a local file while developing, or at a mirror — without a
- *   deploy. Unset in production, which is the constant in `_nyheter.js`.
+ *   deploy. Unset in production, which is the constant in `nyheter.js`.
  */
 async function hamtaFlodet(url) {
 	const styr = new AbortController();

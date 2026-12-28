@@ -13,7 +13,7 @@ export interface MailerEnvironment {
 	};
 }
 
-interface CorrectionEnvironment extends MailerEnvironment {
+export interface CorrectionEnvironment extends MailerEnvironment {
 	RATTELSER: CorrectionDatabase;
 	IP_SALT?: string;
 	TURNSTILE_SECRET?: string;

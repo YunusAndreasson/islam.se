@@ -5,9 +5,9 @@
 //   /            renders the news bar under the lead from scratch. Nothing on
 //                the front page is edge-injected — the homepage is this site's
 //                most important document and it does not get a fetch-dependent
-//                Function in front of it.
+//                handler in front of it.
 //
-//   /nyheter/    normally has nothing to do: `functions/nyheter/index.js`
+//   /nyheter/    normally has nothing to do: `workers/site/src/nyheter/index.js`
 //                already rendered the list at the edge. It re-labels the
 //                relative timestamps against the reader's own clock (the edge
 //                render may have been cached for minutes), resolves a
@@ -28,12 +28,12 @@ import {
 	rangordna,
 	statusHtml,
 	tidsetiketter,
-} from "../../functions/nyheter/_nyheter.js";
+} from "../../workers/site/src/nyheter/nyheter.js";
 import { flashText, shareOrCopy } from "./clipboard";
 import { onPage } from "./page";
 
 /** The payload shape is declared once, as a JSDoc typedef beside the renderer. */
-type Nyhet = import("../../functions/nyheter/_nyheter.js").Nyhet;
+type Nyhet = import("../../workers/site/src/nyheter/nyheter.js").Nyhet;
 
 /** How long the feed may take before the bar gives up on it, as on a failure. */
 const GE_UPP_MS = 8000;

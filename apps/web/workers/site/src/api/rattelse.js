@@ -1,11 +1,11 @@
 // @ts-check
 // Reader-submitted corrections: validate, gate on Turnstile, store in D1, notify.
 //
-// The root _middleware.js passes non-GET straight to next(), so this route is
-// untouched by markdown negotiation.
+// ../markdown.js passes non-GET straight on, so this route is untouched by markdown
+// negotiation.
 //
 // The IP hash, the rate limit and the mailer hand-off are shared with
-// /api/moske-rattelse — see ./_corrections.js.
+// /api/moske-rattelse — see ./corrections.js.
 
 import {
 	clampField,
@@ -15,7 +15,7 @@ import {
 	notifyMailer,
 	readJsonObject,
 	storeCorrection,
-} from "./_corrections.js";
+} from "./corrections.js";
 
 const LIMITS = {
 	page: 200,
@@ -44,8 +44,8 @@ function isSitePath(page) {
 }
 
 // Same-origin guard. Comparing against the request's own host rather than a fixed
-// allowlist keeps this working on islam.se, on every per-deploy *.pages.dev preview
-// host, and under `wrangler pages dev` — an allowlist silently broke the last two.
+// allowlist keeps this working on islam.se, on the Worker's *.workers.dev host and on the
+// local server — an allowlist silently broke the last two.
 /** @param {Request} request */
 function sameOrigin(request) {
 	const origin = request.headers.get("origin");
@@ -82,13 +82,13 @@ async function passesTurnstile(token, ip, secret) {
 	return outcome?.success === true;
 }
 
-/** @param {import("./_types").CorrectionContext} context */
+/** @param {import("./types").CorrectionContext} context */
 export async function onRequestPost(context) {
 	const { request, env } = context;
 
 	if (!sameOrigin(request)) return fail("bad_origin", 403);
 
-	// ⚠️ Both are Pages project secrets and neither can be defaulted. An unset IP_SALT
+	// ⚠️ Both are secrets of this Worker and neither can be defaulted. An unset IP_SALT
 	// would hash the literal "undefined:<ip>", which is brute-forceable over the whole
 	// IPv4 space and breaks the promise in integritetspolicy.astro; an unset
 	// TURNSTILE_SECRET makes siteverify fail every reader with no server-side trace.

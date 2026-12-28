@@ -6,8 +6,6 @@
 // share the parts that must NOT drift: the salted IP hash, the per-hour rate limit,
 // and the fire-and-forget notification hand-off to the mailer Worker. Duplicating a
 // rate limiter is how one copy quietly stops matching the other.
-//
-// Pages does not route files whose name starts with `_`, so this is a plain module.
 
 /** Hard cap on submissions per hashed IP per hour, shared by both endpoints. */
 export const MAX_PER_HOUR = 5;
@@ -87,8 +85,8 @@ export async function hashIp(ip, salt) {
 /** Insert only if this IP is below the shared rolling-hour cap.
  * The condition and write execute as one statement, preventing concurrent
  * requests from all passing a separate COUNT query before any insert commits.
- * @param {import("./_types").CorrectionDatabase} db
- * @param {import("./_types").CorrectionInput} input
+ * @param {import("./types").CorrectionDatabase} db
+ * @param {import("./types").CorrectionInput} input
  * @returns {Promise<number | null>} null means the rate limit refused the insert. */
 export async function storeCorrection(db, input) {
 	const row = await db
@@ -122,7 +120,7 @@ export async function storeCorrection(db, input) {
  * notification must never fail the submission — the reporter would retry and we
  * would store it twice. Every failure path is logged and swallowed.
  */
-/** @param {import("./_types").MailerEnvironment} env
+/** @param {import("./types").MailerEnvironment} env
  * @param {{id: number} & Record<string, unknown>} payload
  * @param {string} label */
 export async function notifyMailer(env, payload, label) {

@@ -1,10 +1,10 @@
-import { EMAIL_PATTERN, readJsonObject } from "../../../functions/api/_corrections.js";
 import { escapeXml as escapeHtml } from "../../../src/lib/xml";
+import { EMAIL_PATTERN, readJsonObject } from "../../site/src/api/corrections.js";
 
 // Notification mailer for reader corrections.
 //
-// Pages Functions cannot hold a `send_email` binding, so /api/rattelse and
-// /api/moske-rattelse reach this Worker over a service binding. It has no route and no
+// /api/rattelse and /api/moske-rattelse reach this Worker over a service binding, so the
+// Worker that faces the web holds no way to send mail. This one has no route and no
 // workers.dev host: the service binding is the only way in.
 //
 // Two shapes arrive here, told apart by `kind`:
@@ -15,7 +15,7 @@ import { escapeXml as escapeHtml } from "../../../src/lib/xml";
 const MAX_FIELD = 4000;
 
 // Human-readable Swedish for the reason enum the app sends. Kept in sync with REASONS in
-// apps/mobile/src/lib/mosques/report.ts and the allowlist in functions/api/moske-rattelse.js.
+// apps/mobile/src/lib/mosques/report.ts and the allowlist in ../site/src/api/moske-rattelse.js.
 const REASON_LABELS = {
 	stangd: "Moskén har stängt",
 	adress: "Adressen stämmer inte",

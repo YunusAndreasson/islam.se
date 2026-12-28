@@ -3,7 +3,7 @@
 	"type": "module",
 	"version": "0.0.1",
 	"private": true,
-	"description": "The islam.se website: Astro on Cloudflare Pages",
+	"description": "The islam.se website: Astro on Cloudflare Workers",
 	"license": "MIT",
 	"homepage": "https://islam.se",
 	"repository": {
@@ -37,7 +37,7 @@
 		"test": "vitest run --project web",
 		"lint": "biome check .",
 		"knip": "knip --directory ../.. --workspace apps/web",
-		"check:edge": "wrangler pages functions build functions --outdir node_modules/.cache/pages-check && pnpm --filter @islam-se/rattelse-mailer exec cf build"
+		"check:edge": "node scripts/ship-test/e2e.mjs && pnpm --filter @islam-se/rattelse-mailer exec cf build"
 	},
 	"dependencies": {
 		"@astrojs/markdown-remark": "^7.4.0",

@@ -2,15 +2,14 @@
 // The news vocabulary, shared by the two surfaces that render it.
 //
 // Two consumers, one renderer:
-//   - `functions/nyheter/index.js` injects the list into the built /nyheter/
+//   - `index.js` beside this file injects the list into the built /nyheter/
 //     page at the edge, so crawlers and JS-less readers get real HTML.
 //   - `src/scripts/nyheter.ts` renders the news bar on the front page in the
 //     browser.
 //
-// It lives here rather than in `src/lib/` because a Pages Function is bundled
-// by wrangler and cannot reach into the Astro source tree, while Astro can
-// import a plain relative module from anywhere. The underscore prefix is this
-// project's existing "not a route" marker (`functions/api/_corrections.js`).
+// It lives here rather than in `src/lib/` because the Worker is bundled without
+// Astro's own module resolution, while Astro can import a plain relative module
+// from anywhere.
 //
 // Framework-free and dependency-free on purpose: it has to run inside a
 // Worker, inside Vite's browser bundle, and inside vitest.

@@ -34,7 +34,7 @@ import {
 	notifyMailer,
 	readJsonObject,
 	storeCorrection,
-} from "./_corrections.js";
+} from "./corrections.js";
 
 const LIMITS = {
 	mosque_id: 80,
@@ -68,7 +68,7 @@ function field(body, name) {
 	return clampField(body, name, LIMITS[name]);
 }
 
-/** @param {import("./_types").CorrectionContext} context */
+/** @param {import("./types").CorrectionContext} context */
 export async function onRequestPost(context) {
 	const { request, env } = context;
 

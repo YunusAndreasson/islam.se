@@ -1,17 +1,19 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MAX_PER_HOUR, storeCorrection } from "./_corrections.js";
-import type { CorrectionDatabase } from "./_types";
+import { MAX_PER_HOUR, storeCorrection } from "./corrections.js";
 import { onRequestPost as mosque } from "./moske-rattelse.js";
 import { onRequestPost as article } from "./rattelse.js";
+import type { CorrectionDatabase } from "./types";
 
 let sqlite: DatabaseSync;
 let database: CorrectionDatabase;
 beforeEach(() => {
 	sqlite = new DatabaseSync(":memory:");
 	for (const migration of ["0001_corrections.sql", "0002_mosque_corrections.sql"]) {
-		sqlite.exec(readFileSync(new URL(`../../migrations/${migration}`, import.meta.url), "utf8"));
+		sqlite.exec(
+			readFileSync(new URL(`../../../../migrations/${migration}`, import.meta.url), "utf8"),
+		);
 	}
 	database = {
 		prepare: (sql) => ({

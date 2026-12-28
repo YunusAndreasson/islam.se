@@ -1,4 +1,12 @@
-# Cloudflare Pages headers. https://developers.cloudflare.com/pages/configuration/headers/
+# Headers for every file the Worker's static assets send, and for what workers/site/src/pages.ts
+# builds from them. https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# EVERY matching rule applies, and a header two of them set is joined with a comma instead of
+# one winning. So no address may match two rules that set Cache-Control.
+
+# A copy of the site on Cloudflare's own host must not be indexed beside islam.se.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
 
 # Content-hashed, immutable build assets (JS, CSS, images, fonts all live here).
 # The filename changes whenever the bytes do, so browsers can keep them forever and
@@ -9,8 +17,7 @@
 # Audio is the heaviest thing on the site (191 MB; 92 MB of it Quran recitation across 240
 # files) and had no explicit Cache-Control at all, so phones revalidated it on every visit.
 # 30 days, NOT immutable: these filenames are not content-hashed, so a re-recorded narration
-# has to be able to propagate. Do not add a second /audio/... rule — Pages MERGES the headers
-# of every matching rule and joins duplicates with a comma instead of picking a winner.
+# has to be able to propagate.
 /audio/*
   Cache-Control: public, max-age=2592000
 
@@ -23,11 +30,25 @@
 # on a mosque's flaky wifi — lands on the browser's error page and the wall goes blank in
 # front of a congregation. stale-if-error serves the last good copy for a week instead, and
 # stale-while-revalidate keeps the reload instant. max-age stays short so a deploy is still
-# picked up the same night. One rule only: Pages MERGES the headers of every matching rule
-# and joins duplicates with a comma rather than picking a winner — and /* below
-# deliberately sets no Cache-Control, so there is nothing here to collide with.
-/bonetider/skarm/visa/
+# picked up the same night. The rule names the file, not the address: the Worker asks for the
+# file behind /bonetider/skarm/visa/.
+/bonetider/skarm/visa/index.html
   Cache-Control: public, max-age=600, stale-while-revalidate=604800, stale-if-error=604800
+
+# PDFs, icons and share images under a fixed name: four hours. The zone's Browser Cache TTL
+# said so while the site was on Pages, and a zone setting does not reach a Worker's answers.
+/*.pdf
+  Cache-Control: public, max-age=14400, must-revalidate
+/*/og.png
+  Cache-Control: public, max-age=14400, must-revalidate
+/:file.png
+  Cache-Control: public, max-age=14400, must-revalidate
+/:file.jpg
+  Cache-Control: public, max-age=14400, must-revalidate
+/:file.svg
+  Cache-Control: public, max-age=14400, must-revalidate
+/robots.txt
+  Cache-Control: public, max-age=14400, must-revalidate
 
 # Baseline security headers for every response. (Cache-Control is intentionally left
 # to Cloudflare's default for HTML so content edits go live without a stale window.)
@@ -41,7 +62,10 @@
 # COOP same-origin: nothing here opens a window it then talks to (sharing goes through
 # navigator.share or the clipboard, every target=_blank link is noopener), and Turnstile
 # on /ratta/ is a frame, which this header does not govern.
+# Access-Control-Allow-Origin: Pages sent it by itself, so other sites and the app may read
+# the public files. Workers does not.
 /*
+  Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
@@ -52,7 +76,7 @@
 # Machine-readable files with no search value of their own: calendar feeds, the client
 # search index and the AI-barometern raw data. Keep them out of the index so they never
 # compete with the pages that present them. (The markdown twins get an HTTP canonical
-# from functions/_middleware.js instead, so AI agents can still read them.)
+# from workers/site/src/markdown.js instead, so AI agents can still read them.)
 /bonetider/:stad/kalender.ics
   X-Robots-Tag: noindex
 

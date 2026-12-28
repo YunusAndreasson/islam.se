@@ -1,14 +1,14 @@
 // @ts-check
-// Markdown content negotiation for AI agents (a free, Pages-native stand-in for
-// Cloudflare's Pro-only "Markdown for Agents").
+// Markdown content negotiation for AI agents (a free stand-in for Cloudflare's Pro-only
+// "Markdown for Agents").
 //
 // When a request carries `Accept: text/markdown`, we serve the page's pre-built
 // markdown twin (essays: /{slug}.md from src/pages/[slug].md.ts; every other page:
 // /<path>/index.md from scripts/generate-markdown.ts) with `Content-Type: text/markdown`.
 // Browsers (Accept: text/html,...) are untouched and keep getting HTML.
 //
-// Invocation is scoped by public/_routes.json so this Function does NOT run on the
-// bulk asset paths (/_astro, /og, /audio) — only on page navigations.
+// index.ts keeps the bulk asset paths (/_astro, /og, /audio) out of here, and a file asked
+// for by its exact name is sent without starting the Worker at all.
 
 const CHARS_PER_TOKEN = 4; // rough estimate for the x-markdown-tokens hint
 
@@ -57,7 +57,7 @@ function twinCandidates(pathname) {
 /** @param {AssetEnvironment} env
  * @param {URL} assetUrl */
 async function fetchAsset(env, assetUrl) {
-	// ASSETS bypasses Functions; an origin fetch can re-enter this middleware.
+	// ASSETS reads the files; an origin fetch would come back to this Worker.
 	if (!env.ASSETS) return null;
 	try {
 		return await env.ASSETS.fetch(
@@ -116,7 +116,7 @@ export async function onRequest(context) {
 		const url = new URL(request.url);
 		for (const candidate of twinCandidates(url.pathname)) {
 			const asset = await fetchAsset(env, pathUrl(candidate, url.origin));
-			// Pages can answer missing assets with an HTML fallback and status 200.
+			// A missing twin must not become an HTML page labelled as markdown.
 			if (
 				!(
 					asset?.ok &&

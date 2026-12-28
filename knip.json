@@ -31,8 +31,8 @@
 			"ignoreBinaries": ["codex"]
 		},
 		"apps/web": {
-			"entry": ["functions/api/{rattelse,moske-rattelse}.js!", "scripts/*.{ts,mjs}"],
-			"project": ["src/**/*.{ts,astro}", "functions/**/*.{js,ts}", "scripts/**/*.{ts,mjs}"],
+			"entry": ["scripts/*.{ts,mjs}", "scripts/ship-test/fake-network.mjs"],
+			"project": ["src/**/*.{ts,astro}", "scripts/**/*.{ts,mjs}"],
 			"ignore": ["src/components/PrayerHorizon.astro"],
 			"ignoreBinaries": ["typst", "uvx"]
 		},

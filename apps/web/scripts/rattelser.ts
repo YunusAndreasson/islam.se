@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 // Read and triage reader-submitted corrections held in the islam-se-rattelser D1
-// database. Run from apps/web so wrangler picks up wrangler.jsonc.
+// database, through the `cf` of the Worker that writes them (workers/site).
 //
 //   pnpm rattelser              unhandled corrections
 //   pnpm rattelser --all        every correction
@@ -9,9 +9,13 @@
 //   pnpm rattelser --local      read the local dev database instead
 
 import { execFileSync } from "node:child_process";
+import { join } from "node:path";
 import { SITE_URL } from "../src/lib/config";
 
-const DB = "islam-se-rattelser";
+/** The folder of cloudflare.config.ts: --local reads the database kept beside it. */
+const WORKER = join(import.meta.dirname, "../workers/site");
+/** islam-se-rattelser, by the id that config binds it with. */
+const DB = "e1c0c473-1167-4986-ac36-4136d4b86493";
 
 interface Correction {
 	id: number;
@@ -58,38 +62,26 @@ function requireId(raw: string | undefined): number {
 	return id;
 }
 
+// `raw` and not `query`: cf's local database only answers the former. Rows arrive as
+// arrays beside one list of column names.
 function query<T>(sql: string, remote: boolean): T[] {
-	const args = [
-		"wrangler",
-		"d1",
-		"execute",
-		DB,
-		remote ? "--remote" : "--local",
-		"--json",
-		"--command",
-		sql,
-	];
+	const args = ["d1", "raw", DB, "--sql", sql, ...(remote ? [] : ["--local"])];
 	let out: string;
 	try {
-		out = execFileSync("npx", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+		out = execFileSync(join(WORKER, "node_modules/.bin/cf"), args, {
+			cwd: WORKER,
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "pipe"],
+		});
 	} catch (error) {
 		const err = error as { stderr?: string; stdout?: string };
 		console.error(err.stderr || err.stdout || String(error));
 		process.exit(1);
 	}
-	// ⚠️ wrangler prints a banner and log lines to stdout ahead of the payload, and one
-	// bracket in any of them ("[wrangler:info] …", an update notice) makes the first "["
-	// the wrong one. Try each candidate rather than assuming, so the triage tool cannot
-	// die on a SyntaxError over a version notice.
-	for (let i = out.indexOf("["); i !== -1; i = out.indexOf("[", i + 1)) {
-		try {
-			const parsed = JSON.parse(out.slice(i)) as { results?: T[] }[];
-			if (Array.isArray(parsed)) return parsed.flatMap((r) => r.results ?? []);
-		} catch {
-			// Not the start of the payload — keep looking.
-		}
-	}
-	return [];
+	const answer = JSON.parse(out) as { results: { columns: string[]; rows: unknown[][] } }[];
+	return answer.flatMap(({ results: { columns, rows } }) =>
+		rows.map((row) => Object.fromEntries(columns.map((name, i) => [name, row[i]])) as T),
+	);
 }
 
 function field(label: string, value: string | null): string {
