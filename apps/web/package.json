@@ -37,7 +37,7 @@
 		"test": "vitest run --project web",
 		"lint": "biome check .",
 		"knip": "knip --directory ../.. --workspace apps/web",
-		"check:edge": "wrangler pages functions build functions --outdir node_modules/.cache/pages-check && wrangler deploy --dry-run --config workers/rattelse-mailer/wrangler.jsonc --outdir node_modules/.cache/mailer-check"
+		"check:edge": "wrangler pages functions build functions --outdir node_modules/.cache/pages-check && pnpm --filter @islam-se/rattelse-mailer exec cf build"
 	},
 	"dependencies": {
 		"@astrojs/markdown-remark": "^7.4.0",

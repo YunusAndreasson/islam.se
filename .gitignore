@@ -36,6 +36,7 @@ dist/
 # Cloudflare — local Function secrets and the local D1/KV state
 .dev.vars
 .wrangler/
+.cloudflare/
 
 # Data files (keep structure, ignore content)
 data/sources/*

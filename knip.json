@@ -17,7 +17,8 @@
 			"project": ["src/**/*.ts"]
 		},
 		"apps/mcp-articles": {
-			"project": ["src/**/*.ts", "scripts/**/*.ts"]
+			"project": ["src/**/*.ts", "scripts/**/*.ts"],
+			"ignoreDependencies": ["wrangler"]
 		},
 		"apps/redaktion": {
 			"entry": ["src/{router,start}.{ts,tsx}!", "src/routes/**/*.{ts,tsx}!"],
@@ -31,14 +32,13 @@
 		},
 		"apps/web": {
 			"entry": ["functions/api/{rattelse,moske-rattelse}.js!", "scripts/*.{ts,mjs}"],
-			"project": [
-				"src/**/*.{ts,astro}",
-				"functions/**/*.{js,ts}",
-				"scripts/**/*.{ts,mjs}",
-				"workers/**/*.{js,ts}"
-			],
+			"project": ["src/**/*.{ts,astro}", "functions/**/*.{js,ts}", "scripts/**/*.{ts,mjs}"],
 			"ignore": ["src/components/PrayerHorizon.astro"],
 			"ignoreBinaries": ["typst", "uvx"]
+		},
+		"apps/web/workers/*": {
+			"project": ["src/**/*.{js,ts}"],
+			"ignoreDependencies": ["wrangler"]
 		}
 	},
 	"ignore": [".markdownlint-rules/**", "data/install-*.cjs"],

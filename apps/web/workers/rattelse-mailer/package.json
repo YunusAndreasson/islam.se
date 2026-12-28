@@ -1,0 +1,14 @@
+{
+	"name": "@islam-se/rattelse-mailer",
+	"version": "0.0.1",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"deploy": "cf deploy"
+	},
+	"devDependencies": {
+		"cf": "^1.4.0",
+		"wrangler": "^4.177.0"
+	}
+}

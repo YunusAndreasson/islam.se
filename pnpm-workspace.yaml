@@ -1,6 +1,7 @@
 packages:
   - "packages/*"
   - "apps/*"
+  - "apps/web/workers/*"
   # apps/mobile is a standalone Expo project with its own pnpm root + lockfile
   # (Metro needs nodeLinker: hoisted, which would clash with this repo's native
   # deps). Exclude it so root installs/`pnpm -r` never pull React Native in.
